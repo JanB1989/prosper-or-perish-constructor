@@ -441,7 +441,7 @@ replace = [
 file = "in_game/events/DHE/flavor_CAS.txt"
 replace = [
   { find = "is_coastal = yes", with = "pp_is_sea_coast = yes", count = 14 },
-  { find = "is_port = yes", with = "is_port = yes pp_is_sea_coast = yes", count = 1 },
+  { find = "is_port = yes", with = "is_port = yes pp_is_sea_coast = yes", count = 2 },   # 1.4.8: the trigger and the effect
 ]
 
 [[worldbuilder.navigation_scripts.patches]]

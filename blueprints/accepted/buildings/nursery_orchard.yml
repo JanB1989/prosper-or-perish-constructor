@@ -68,7 +68,12 @@ building:
 
     location_potential = {
         OR = {
-            var:pp_fruit_orchard_eligible > 0
+            # has_variable first (2026-11-28): the setup checks this before on_game_start sets the variable,
+            # and reading an unset var logged three script errors per start orchard
+            AND = {
+                has_variable = pp_fruit_orchard_eligible
+                var:pp_fruit_orchard_eligible > 0
+            }
             AND = {
                 NOT = { has_variable = pp_fruit_orchard_eligible }
                 pp_fruit_orchard_location_potential = yes

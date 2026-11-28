@@ -86,3 +86,14 @@ def test_page_data_and_markup(tmp_path: Path) -> None:
     drawn = set(re.findall(r"""\b(?:band|chart)\('([a-z]+)'""", SOCIETY_JS))
     assert {"big", "hist"} <= drawn <= boxes and {"grid", "grid2"} <= boxes
     assert not re.search(r"""<[a-z][^<>]*=[A-Za-z0-9_{}.-]+/>""", page)
+
+
+def test_slider_ends_come_from_the_values_own_name_not_from_each_word() -> None:
+    # 2026-11-28: "naval" is also the key of the good Naval Supplies; the page read "Land vs Naval Supplies"
+    import inspect
+
+    from prosper_or_perish_constructor import run_report_society
+
+    source = inspect.getsource(run_report_society.build_society_data)
+    assert "labels._text(key)" in source
+    assert "labels._text(left)" not in source and "labels._text(text)" not in source

@@ -249,14 +249,22 @@ def build_society_data(run: RunData, dataset: Path, out: Path, *, cache: Path | 
     write_data(out, "society/summary.js", summary)
     labels = run.labels
 
-    def pole(text: str) -> str:
-        return labels._text(text) or titleize(text)
+    def poles(key: str) -> tuple[str, str]:
+        """The slider's two ends from the game's own name of the whole value ("Land vs Naval"). Never look a pole's word
+        up by itself: "naval" is also the key of the good Naval Supplies (2026-11-28, the page read "Land vs Naval
+        Supplies")."""
+        name = labels._text(key) or ""
+        if " vs " in name:
+            left, right = name.split(" vs ", 1)
+            return left.strip(), right.strip()
+        left, right = key.split("_vs_", 1)
+        return titleize(left), titleize(right)
 
     values_meta = []
     for key in slider_keys:
-        left, right = key.split("_vs_", 1)
+        left, right = poles(key)
         values_meta.append({"id": key, "block": "values", "kind": "band", "min": -100, "max": 100, "unit": "num",
-                            "left": pole(left), "right": pole(right), "name": f"{pole(left)} vs {pole(right)}"})
+                            "left": left, "right": right, "name": f"{left} vs {right}"})
     for key, label, unit, kind, low, high in REALM:
         values_meta.append({"id": key, "block": "realm", "kind": kind, "min": low, "max": high, "unit": unit, "name": label})
     log(f"society page: {count} saves, {len(keys)} values, {len(known)} countries, {time.perf_counter() - started:.1f}s")

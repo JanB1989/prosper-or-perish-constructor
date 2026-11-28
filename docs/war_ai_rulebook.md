@@ -357,6 +357,14 @@ A naval war for pirates and every country that may hire privateers. Files: `casu
 
 # Alliance offer rule (PP, 2026-11-28, Jan; not tested in game)
 
+- REMOVED 2026-11-28 night, after observer run b46dfe26: with the REPLACE copy of vanilla's `alliance` relation in the
+  mod the world had 14 alliances at game start and none from 1542 to 1807 (342-573 in every save of the run before).
+  Even the alliances of the game start were gone, so the copy of the relation itself broke alliances, not only the
+  added offer line. The file, its test and its pin are deleted; alliances are pure vanilla again. It went into the run
+  without the in-game check that was planned for it. Do not copy or REPLACE a scripted relation again without a
+  test-mod check that the game's start alliances survive.
+
+
 - **Rule (AI only):** the alliance's `should_ai_offer_trigger` (the game's own condition for an AI offer, evaluated when
   the AI considers one: about 13 calls a day in a 1617 profile, cost not measurable) gets one line: no offer to a
   country whose land we want (`conquer_desire` > 20, vanilla's acceptance threshold) when it is far weaker

@@ -2089,6 +2089,12 @@ not of its people, wealth, control, rank or literacy.
 
 ## Alliance Offer Rule (2026-11-28, Jan; not tested in game)
 
+- REMOVED 2026-11-28 night, after observer run b46dfe26: with the REPLACE copy of vanilla's `alliance` relation in the
+  mod the world had 14 alliances at game start and none from 1542 to 1807 (342-573 in every save of the run before).
+  Even the alliances of the game start were gone, so the copy of the relation itself broke alliances, not only the
+  added offer line. The file, its test and its pin are deleted; alliances are pure vanilla again. It went into the run
+  without the in-game check that was planned for it. Do not copy or REPLACE a scripted relation again without a
+  test-mod check that the game's start alliances survive.
 - AI only: `scripted_relations/pp_alliance_offer_rule.txt` (REPLACE of vanilla `alliance`, vanilla pin) adds one line to
   `should_ai_offer_trigger`: no AI offer to a far weaker country (`relative_strength` < 0.33) whose land it wants
   (`conquer_desire` > 20) unless it `wants_to_subjugate` it. Evaluated only when the AI considers an offer (about 13 a

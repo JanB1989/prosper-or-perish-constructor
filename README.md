@@ -371,6 +371,11 @@ The pages of a report (2026-11-28):
   ledger (the game's great powers in rank order and, collapsed, the 40 largest countries: land, people by class,
   literacy, tax, income, gold, building levels, technology tree; per save, sortable).
 - `maps.html`: the world map videos.
+- `society.html` (`run_report_society.py`): every societal value as the game's slider (-100 left pole .. +100 right
+  pole) over the run, the median with the 16-84 % and 2.5-97.5 % bands of the countries (weighted by people or each
+  once), per world, world region and country size class, a country's own line against the world; the same for the
+  state of the realms (stability, prestige, government power, influence a month, war exhaustion, control, treasury and
+  debt in months of income, deficits, literacy); a summary table and the distribution at the chosen save.
 - `goods.html` (+ the old Trade, Prices and Town rights & industry sections and their videos), `food.html`,
   `budget.html` (+ Buildings, Countries), `knowledge.html` (+ Population, Institutions). A link to an old main-page
   section (`index.html#trade`) goes on to its new place.

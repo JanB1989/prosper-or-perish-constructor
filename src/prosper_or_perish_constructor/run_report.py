@@ -1895,6 +1895,7 @@ def write_page(run: RunData, out: Path, maps: list[dict[str, str]], payload: dic
         (out / MAPS_PAGE).write_text(maps_page(run.name, run.years, world_maps), encoding="utf-8")
     pages = [("goods.html", "Goods: what makes and uses them, trade, prices, towns"), ("food.html", "Food: stores, sources and eaters"),
              ("budget.html", "Budget: money, buildings, countries"), ("knowledge.html", "Knowledge and work: population, technology, literacy, jobs"),
+             ("society.html", "Societal values and the state of the realms"),
              (MAPS_PAGE, "Maps: the run as videos")]
     goods_link = "".join(f"<a href='{p}' class=goodslink>{esc(label)} →</a>" for p, label in pages if (out / p).is_file())
     # the main page: the overview sections, then any old section whose page is missing
@@ -2143,13 +2144,15 @@ def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, pl
     # promotion maps, and the charts here
     from prosper_or_perish_constructor.run_report_benchmarks import load_benchmarks
     from prosper_or_perish_constructor.run_report_knowledge import write_knowledge_page
+    from prosper_or_perish_constructor.run_report_society import write_society_page
 
     run.benchmarks = load_benchmarks(repo)
     knowledge: dict[str, Any] = {}
-    with ThreadPoolExecutor(6) as pool:
+    with ThreadPoolExecutor(7) as pool:
         budget_page = pool.submit(write_budget_page, run, out, repo=repo, dataset=dataset, cache=budget_cache, log=log)
         knowledge_page = pool.submit(write_knowledge_page, run, out, repo=repo, project=project, dataset=dataset,
                                      cache=out_root / ".knowledge_cache" / playthrough, results=knowledge, log=log)
+        society_page = pool.submit(write_society_page, run, out, dataset=dataset, cache=out_root / ".society_cache" / playthrough, log=log)
         pages = pool.submit(write_goods_page, run, out, repo=repo, project=project, dataset=dataset, cache=goods_cache,
                             canvas=canvas, fps=fps, prepared=prepared, log=log)
         location_maps = pool.submit(render_maps, run, canvas, out / "maps", repo=repo, project=project, fps=fps, log=log)
@@ -2161,6 +2164,7 @@ def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, pl
         pages.result()
         budget_page.result()
         knowledge_page.result()
+        society_page.result()
     run.benchmark_rows = benchmark_rows(run, knowledge)
     placed = overview(run, out, maps, payload, knowledge, dataset, log)
     page = write_page(run, out, maps, payload, placed)
@@ -2172,6 +2176,7 @@ def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, pl
         "food_page": (out / "food.html").is_file(),
         "budget_page": (out / "budget.html").is_file(),
         "knowledge_page": (out / "knowledge.html").is_file(),
+        "society_page": (out / "society.html").is_file(),
         "benchmarks": run.benchmark_rows,
         "moved_sections": placed,
         "maps_page": (out / "maps.html").is_file(),

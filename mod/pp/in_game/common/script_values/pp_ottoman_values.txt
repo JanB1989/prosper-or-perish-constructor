@@ -1,0 +1,8 @@
+﻿# Ottoman aim (docs/country_finetunes.md): the army the Ottomans need for the war for Egypt, twice Cairo's owner's
+# (scripted_triggers/pp_ottoman_triggers.txt pp_ottoman_egypt_war_ready). 1.5 x until the night of 2026-11-28: in the
+# test from 1487 the Ottomans declared at about that ratio in 1487, 1494 and 1510, lost land in Anatolia and stood at
+# 437 locations in 1511 (563 by 1507 in the run without the rule). Scope: the Ottoman country.
+pp_ottoman_egypt_army_needed = {
+	value = location:cairo.owner.army_size
+	multiply = 2
+}

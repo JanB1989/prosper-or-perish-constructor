@@ -1,4 +1,4 @@
-"""Ottoman aim at Egypt (docs/country_finetunes.md): the AI Ottomans declare the war for Egypt themselves once the power
+﻿"""Ottoman aim at Egypt (docs/country_finetunes.md): the AI Ottomans declare the war for Egypt themselves once the power
 base stands, and every other planned target counts next to nothing while Egypt stands."""
 
 import re
@@ -31,7 +31,7 @@ EFFECTS = GAME / "common" / "scripted_effects" / "pp_ottoman_effects.txt"
 def test_egypt_war_events_are_ai_only_and_chained():
     # The engine logs an error for a dynamic historical event without fire_only_once, so one event per war.
     text = EVENTS.read_text(encoding="utf-8-sig")
-    for n, event_id in enumerate(("pp_ottoman.3", "pp_ottoman.4", "pp_ottoman.5", "pp_ottoman.6")):
+    for n, event_id in enumerate(tuple(f"pp_ottoman.{i}" for i in range(3, 9))):
         event = _code(_block(text, event_id))
         assert "fire_only_once = yes" in event and "dynamic_historical_event" in event
         assert "is_ai = yes" in event
@@ -42,13 +42,15 @@ def test_egypt_war_events_are_ai_only_and_chained():
     effect = _code(_block(EFFECTS.read_text(encoding="utf-8-sig"), "pp_ottoman_declare_egypt_war"))
     assert "declare_war_with_cb" in effect and "location:cairo.owner" in effect
     assert "change_variable = { name = pp_ottoman_egypt_wars add = 1 }" in effect
+    assert "set_variable = { name = pp_ottoman_egypt_wars value = 1 }" in effect, "change_variable fails on an unset variable"
+    assert "annul_all_treaties_with" in effect and "add_historical_rival" in effect
 
 
-def test_egypt_war_ready_needs_peace_no_truce_and_a_larger_army():
+def test_egypt_war_ready_needs_no_truce_no_lost_war_and_a_larger_army():
     triggers = _code(TRIGGERS.read_text(encoding="utf-8-sig"))
     ready = _block(triggers, "pp_ottoman_egypt_war_ready")
-    for line in ("pp_ottoman_egypt_stands = yes", "at_war = no", "months_since_war >= 12",
-                 "has_truce_with = root", "army_size < root.army_size"):
+    for line in ("pp_ottoman_egypt_stands = yes", "is_in_losing_war = no", "is_at_war_with = root",
+                 "has_truce_with = root", "army_size >= pp_ottoman_egypt_army_needed"):
         assert line in ready, line
     stands = _block(triggers, "pp_ottoman_egypt_stands")
     assert "pp_ottoman_power_base = yes" in stands and "owns = location:cairo" in stands

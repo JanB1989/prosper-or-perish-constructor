@@ -30,14 +30,16 @@ pp_ottoman_egypt_stands = {
 	}
 }
 
-# Free to declare the war for Egypt (events/pp_ottoman_events.txt pp_ottoman.3): at peace for a year, no truce with
-# Cairo's owner, a larger army than it. Scope: the Ottoman country.
+# Free to declare the war for Egypt (events/pp_ottoman_events.txt pp_ottoman.3-.8): not already at war with Cairo's
+# owner, no truce with it, not losing any war we are in (wars declared on us do not block it: run 2ae8dd7a, Hungary's
+# coalition 1514), and an army at least twice as large as Cairo's owner's
+# (script_values/pp_ottoman_values.txt). Scope: the Ottoman country.
 pp_ottoman_egypt_war_ready = {
 	pp_ottoman_egypt_stands = yes
-	at_war = no
-	months_since_war >= 12
+	is_in_losing_war = no
+	army_size >= pp_ottoman_egypt_army_needed
 	location:cairo.owner = {
+		NOT = { is_at_war_with = root }
 		NOT = { has_truce_with = root }
-		army_size < root.army_size
 	}
 }

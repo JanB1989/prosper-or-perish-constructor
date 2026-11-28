@@ -106,13 +106,20 @@ Hand-tuned changes for single countries, one entry each: what and why.
   about 1537; the Mamluks attacked the tied-up Ottomans in 1534 and got back to 244 locations, with a new marriage and
   truce to 1552. The scripted +60 x2 Mamluk score did not beat the marriage and the northern targets. Now:
   `scripted_triggers/pp_ottoman_triggers.txt` `pp_ottoman_egypt_stands` (power base, Cairo held by a ruler from Egypt
-  or the Levant that is not an Ottoman subject) and `pp_ottoman_egypt_war_ready` (+ at peace, 12 months since the last
-  war, no truce with Cairo's owner, a larger army than it); events `pp_ottoman.3` to `.6` (AI only, the same
-  monthly-chance historical event window as `.1`/`.2`, one per war and each after the one before, because the engine
-  logs an error for a historical event that may fire twice) call `scripted_effects/pp_ottoman_effects.txt`
-  `pp_ottoman_declare_egypt_war`: `cb_annex` (take capital) on Cairo's owner, the declaration, a war count; while Egypt stands, `pp_ottoman_egypt_first` cuts every target outside Egypt and the Levant to a twentieth in the
+  or the Levant that is not an Ottoman subject) and `pp_ottoman_egypt_war_ready` (+ not at war with Cairo's owner, no
+  truce with it, not losing any war, so wars declared on the Ottomans do not block it, and an army at least 2 x Cairo's
+  owner's, `script_values/pp_ottoman_values.txt`; 1.5 x in the two test games); events `pp_ottoman.3` to `.8` (AI only, historical events with
+  monthly chance 100, so a war follows in the month the truce ends; one per war and each after the one before, because
+  the engine logs an error for a historical event that may fire twice) call `scripted_effects/pp_ottoman_effects.txt`
+  `pp_ottoman_declare_egypt_war`: all treaties with Cairo's owner annulled (the royal marriage; 1490 and 1537 in the
+  run), both rivals and historical rivals (a rival takes -100 off the AI's royal marriage chance), `cb_annex` (take
+  capital, conquered land at half cost) on Cairo's owner, the declaration, a war count; while Egypt stands, `pp_ottoman_egypt_first` cuts every target outside Egypt and the Levant to a twentieth in the
   war planner (defensive wars untouched). Once Cairo is Ottoman, `.2` and the North Africa aims take over as before.
-  `tests/test_ottoman_egypt.py`.
+  `tests/test_ottoman_egypt.py`. In game (two loads of run 2ae8dd7a's saves, army gate 1.5 x): the wars start, also
+  during Hungary's coalition war, and the marriage ends; Cairo fell in neither. From 1507: war 1515.10 to 1520.6, the
+  Ottoman Levant 29 -> 42 locations, Mamluks 169 -> 186. From 1487: wars 1487, about 1494 and 1510, Ottomans 437
+  locations in 1511 (563 by 1507 in the run), Mamluks 233 with 54 in Anatolia: they attacked too early, hence 2 x.
+  Open: the wars are declared, not yet won; the peace takes little land per war.
 - **Ottomans: the power base is size, then Egypt, then North Africa and Arabia** (2026-11-26, Jan, not tested in game).
   `scripted_triggers/pp_ottoman_triggers.txt`: `pp_ottoman_power_base` = owns Constantinople and at least 400 locations
   (was: no other ruler with a capital in Anatolia, which Cyprus, rebels and Mamluk vassals kept false until 1487-1767

@@ -33,20 +33,20 @@ pp_ottoman.2 = {
 # Hungary / Kiev wars came first, and the Mamluks won land back in 1534. So the AI Ottomans declare the war themselves
 # when they are free for it (scripted_triggers/pp_ottoman_triggers.txt, scripted_effects/pp_ottoman_effects.txt).
 # Egypt takes several wars: one historical event per war, each after the one before (the engine wants a dynamic
-# historical event to fire only once). AI only: a player decides his own wars.
+# historical event to fire only once); monthly chance 100, so a war follows the month the truce ends. AI only: a
+# player decides his own wars.
 pp_ottoman.3 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
-	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 25 }
+	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
 		is_ai = yes
 		pp_ottoman_egypt_war_ready = yes
 	}
 	immediate = { pp_ottoman_declare_egypt_war = yes }
 }
-
 pp_ottoman.4 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
-	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 25 }
+	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
 		is_ai = yes
 		var:pp_ottoman_egypt_wars ?= 1
@@ -54,10 +54,9 @@ pp_ottoman.4 = {
 	}
 	immediate = { pp_ottoman_declare_egypt_war = yes }
 }
-
 pp_ottoman.5 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
-	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 25 }
+	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
 		is_ai = yes
 		var:pp_ottoman_egypt_wars ?= 2
@@ -65,13 +64,32 @@ pp_ottoman.5 = {
 	}
 	immediate = { pp_ottoman_declare_egypt_war = yes }
 }
-
 pp_ottoman.6 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
-	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 25 }
+	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
 		is_ai = yes
 		var:pp_ottoman_egypt_wars ?= 3
+		pp_ottoman_egypt_war_ready = yes
+	}
+	immediate = { pp_ottoman_declare_egypt_war = yes }
+}
+pp_ottoman.7 = {
+	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
+	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
+	trigger = {
+		is_ai = yes
+		var:pp_ottoman_egypt_wars ?= 4
+		pp_ottoman_egypt_war_ready = yes
+	}
+	immediate = { pp_ottoman_declare_egypt_war = yes }
+}
+pp_ottoman.8 = {
+	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
+	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
+	trigger = {
+		is_ai = yes
+		var:pp_ottoman_egypt_wars ?= 5
 		pp_ottoman_egypt_war_ready = yes
 	}
 	immediate = { pp_ottoman_declare_egypt_war = yes }

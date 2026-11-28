@@ -179,21 +179,21 @@ pp_academy_next_level = {
 }
 
 # Location scope: the gold price of the next level before construction efficiency: the price key
-# (prices/pp_school_prices.txt, 30,000) x (1 + increase_per_level_cost 0.5 x the levels standing). Keep both numbers in
-# step with the building and the price file (tests/test_schools.py).
+# (prices/pp_school_prices.txt, 10,000) x (1 + increase_per_level_cost 1.0 x the levels standing); 30,000 and 0.5 until
+# the night of 2026-11-28. Keep both numbers in step with the building and the price file (tests/test_schools.py).
 pp_academy_next_price = {
 	value = this.pp_academy_levels
-	multiply = 0.5
+	multiply = 1
 	add = 1
-	multiply = 30000
+	multiply = 10000
 }
 
 # AI (2026-11-28, Jan: "They should be building it. If they are rich, they should be building it."): an AI-side weight,
 # because the engine values the Society at almost nothing (research speed about +2.8 for a level against a cost term of
 # about -0.0055 x its price: -39 at 7,200, -61 at 11,250, run 2ae8dd7a). 0 unless the owner has the advance, this is
 # the capital, a next level is allowed and the treasury holds the next level's price plus the AI's own reserve (1.5 x
-# tax base, the engine's war readiness rule); then 0.02 x the price: about 3.7 times the cost term at every level (600
-# for the first level, 6,300 for the last), so it beats the cost term and most ordinary candidates while it is
+# tax base, the engine's war readiness rule); then 0.02 x the price: about 3.7 times the cost term at every level (200
+# for the first level, 4,000 for the last at 10,000 x n), so it beats the cost term and most ordinary candidates while it is
 # affordable, and poor countries are never pushed into it. Not divided by income: that buries it for the rich.
 pp_academy_ai_weight = {
 	value = 0

@@ -1071,13 +1071,15 @@
   - Levels: two per three Universities, at most twenty (`pp_academy_university_levels`, walk for the capital only),
     and one at a time: `max_levels` is also capped at the levels standing + 1 (`pp_academy_next_level`; the engine
     counts a level under construction against max_levels, as for the logistics buildings). Build time 1,095 days.
-  - Price: own key `pp_academy_of_sciences_price` (`prices/pp_school_prices.txt`, 30,000 gold) with
-    `increase_per_level_cost = 0.5`: level n costs 15,000 x (n + 1) before construction efficiency, 30k / 45k / ...
-    / 315k, all twenty 3.45 M (England's 1837 income for about 46 years, the largest Chinese state's for 30).
+  - Price: own key `pp_academy_of_sciences_price` (`prices/pp_school_prices.txt`, 10,000 gold) with
+    `increase_per_level_cost = 1.0`: level n costs 10,000 x n before construction efficiency, cumulative 10k / 30k /
+    150k / 550k / 1.2 M / 2.1 M at 1 / 2 / 5 / 10 / 15 / 20 levels. Since the night of 2026-11-28 (Jan: "Reduce base
+    price by a really big amount, down to 10,000, but increase scaling"; run b46dfe26: 3 levels in the world, the
+    richest countries with the advance held under 30,000 gold, Britain 23,600); 30,000 and +50 % a level before.
   - AI weight `pp_academy_ai_weight` (an AI-side weight: the engine values the building at almost nothing; Jan asked
     for it): 0 unless the location is the capital, the owner has the advance, the Universities allow another level and
     the owner's gold covers the next level's price plus 1.5 x tax base (the AI's own readiness reserve,
-    `pp_academy_gold_spare`); then 0.02 x the next level's price (600 to 6,300, about 3.7x the cost term). Not divided
+    `pp_academy_gold_spare`); then 0.02 x the next level's price (200 to 4,000, about 3.7x the cost term). Not divided
     by income. `tests/test_schools.py` checks each rule.
   - Capital rule: no `remove_if`, no `location_potential`; `allow = { is_capital = yes country_has_no_other_copy_of_building }`.
     The engine applies `capital_country_modifier` only for the current capital's buildings (private
@@ -1992,7 +1994,10 @@ names them, read `0.11`.
   store. Jan: weaken the food buildings a little and keep subsistence a bit stronger, so the start planner balances
   the early game itself.
 - **Subsistence** `NLocation.SUBSISTENCE_AGRICULTURE` 1.21 -> 1.40 (`pp_defines_adjustments.txt`); the run report's
-  `SUBSISTENCE_RATE` 1.20 -> 1.388 (the define x 0.9915, `run_report_food.py`).
+  `SUBSISTENCE_RATE` 1.20 -> 1.388 (the define x 0.9915, `run_report_food.py`). 1.30 since the night of 2026-11-28
+  (Jan, after observer run b46dfe26: at 1.40 South Asia reached 326 M in 1837 against 162-207 M in the two runs before
+  and the world left its population band upwards from 1492; `SUBSISTENCE_RATE` 1.289). Same night: the Cookshop and
+  Public Kitchen peasant food line halved (-0.01 -> -0.005 per staffed level), improvement development base 0.00002.
 - **Cookshop / Public Kitchen** flat `local_monthly_food` 15 -> 7.5 / 18 -> 9 (blueprints); cap, recipes, preservation
   and consumption lines unchanged.
 - **Staple food makers x0.9**: `[building_scaling] provision_food_per_gold` 12 -> 10.8 (every buy-back Provision:
@@ -2036,9 +2041,11 @@ not of its people, wealth, control, rank or literacy.
   handover's land per level stays the single source. Lines are rounded to 5 decimals.
 - Arithmetic: long-run points a level sustains = monthly gain / decay per point (the `development` static modifier's
   `local_monthly_development`, -0.0001 a month; -0.0003 for a few hours on 2026-11-28, taken back the same day because it
-  sank the world about 2 points in the first century). Base 0.00003: one 10k level at weight 1 sustains 3 points in the
+  sank the world about 2 points in the first century). Base 0.00002 since 2026-11-28 night (Jan, after run b46dfe26:
+  the Yangtze delta went 32 -> 82 and Bengal 26 -> 69 at 0.00003): one 10k level at weight 1 sustains 2 points in the
   long run, with a time constant of 1 / (0.0001 x 12) = 830 years, so inside the game's 500 years what counts is about a
-  third of a point per century per 10k level at weight 1 (0.36 less the slow decay).
+  quarter of a point per century per 10k level at weight 1 (0.24 less the slow decay). The per-kind numbers and the
+  ceilings below were worked out at 0.00003: multiply them by two thirds.
 - Same day: the country-wide development from the burgher share is gone (`pp_pop_distribution_modifiers.txt`,
   `burghers_percentage_in_country`, was 0.02 then 0.01): by the definition a country's burgher share does not adapt the
   land of every one of its locations, and it made one-location states gain up to 73 points. The laborer share line

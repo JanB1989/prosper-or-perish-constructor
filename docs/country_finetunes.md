@@ -98,6 +98,21 @@ Hand-tuned changes for single countries, one entry each: what and why.
   on 18 country, culture and religion advances (Tamed Steppes, Chinampas, Holy Rivers, Fertile Rivers ...). Why: the mod
   values their only line, vanilla's food modifier, 0. Same for the event modifiers of England (`invested_in_farming_output`),
   Russia (`unattended_crops`) and Tunis (`tun_control_over_countryside_restored`) in `static_modifiers/pp_empty_effects.txt`.
+- **Ottomans: the AI declares the war for Egypt itself, and plans no other war while Egypt stands** (2026-11-28, Jan:
+  "100 % laser focused to go to Egypt"). Why, from run 2ae8dd7a (saves 1487-1547): the power base held from about 1497,
+  the Ottomans did take about 90 Mamluk locations in a war that ended 1503.7 (Mamluks 258 -> 169), then a truce to
+  1515.6; the Mamluks and the Ottomans had a royal marriage since 1490 (the AI target scorer multiplies a target with a
+  royal marriage by 0.1); Hungary attacked in 1514, and in 1518, right after, the planner chose Kiev, a war that ran to
+  about 1537; the Mamluks attacked the tied-up Ottomans in 1534 and got back to 244 locations, with a new marriage and
+  truce to 1552. The scripted +60 x2 Mamluk score did not beat the marriage and the northern targets. Now:
+  `scripted_triggers/pp_ottoman_triggers.txt` `pp_ottoman_egypt_stands` (power base, Cairo held by a ruler from Egypt
+  or the Levant that is not an Ottoman subject) and `pp_ottoman_egypt_war_ready` (+ at peace, 12 months since the last
+  war, no truce with Cairo's owner, a larger army than it); events `pp_ottoman.3` to `.6` (AI only, the same
+  monthly-chance historical event window as `.1`/`.2`, one per war and each after the one before, because the engine
+  logs an error for a historical event that may fire twice) call `scripted_effects/pp_ottoman_effects.txt`
+  `pp_ottoman_declare_egypt_war`: `cb_annex` (take capital) on Cairo's owner, the declaration, a war count; while Egypt stands, `pp_ottoman_egypt_first` cuts every target outside Egypt and the Levant to a twentieth in the
+  war planner (defensive wars untouched). Once Cairo is Ottoman, `.2` and the North Africa aims take over as before.
+  `tests/test_ottoman_egypt.py`.
 - **Ottomans: the power base is size, then Egypt, then North Africa and Arabia** (2026-11-26, Jan, not tested in game).
   `scripted_triggers/pp_ottoman_triggers.txt`: `pp_ottoman_power_base` = owns Constantinople and at least 400 locations
   (was: no other ruler with a capital in Anatolia, which Cyprus, rebels and Mamluk vassals kept false until 1487-1767

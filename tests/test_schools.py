@@ -385,13 +385,14 @@ def test_society_cap_is_two_levels_per_three_universities_at_most_twenty_one_at_
 
 def test_society_price_rises_with_every_level() -> None:
     first, step = _price_model()
-    assert first == 30000 and step == 0.5
+    # 2026-11-28 night (Jan: base down to 10,000, steeper scaling): level n costs 10,000 x n (was 30,000 + 15,000 a level)
+    assert first == 10000 and step == 1.0
     academy = _values(_blocks(SCHOOLS)["pp_academy_of_sciences"])
     assert "expensive" not in academy                                  # its own price, not the age's expensive one
     # engine: multiplier = 1 + increase_per_level_cost x levels standing (private construction_efficiency_140.md)
     prices = [first * (1 + step * standing) for standing in range(20)]
     assert all(b > a for a, b in zip(prices, prices[1:]))
-    assert prices[-1] == 315000 and sum(prices) == 3450000
+    assert prices[-1] == 200000 and sum(prices) == 2100000
     # the AI weight reads the same price
     text = _text(VALUES, "pp_academy_next_price")
     assert text == f"{{ value = this.pp_academy_levels multiply = {step:g} add = 1 multiply = {first:g} }}"

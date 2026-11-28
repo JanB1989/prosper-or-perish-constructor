@@ -242,12 +242,13 @@ gate = [{ culture = ["wu_culture","yue_wu_culture","wuzhou_culture","xuanzhou_cu
 # the handover's people per level as the stage writes it) x base x the weight of its kind (`ppc worldbuilder apply`,
 # buildings.patch_improvement_blueprints). Long-run points a level sustains = monthly gain / decay per point (the
 # development static modifier's local_monthly_development, -0.0001 a month; -0.0003 for a few hours on 2026-11-28):
-# with base 0.00003 one 10k level at weight 1 sustains 0.0003 / 0.0001 = 3 points, with a time constant of
-# 1 / (0.0001 x 12) = 830 years, so inside the game's 500 years what counts is the gain itself: about 0.35 points per
-# century per 10k level at weight 1 (0.0003 x 12 x 100 = 0.36, less the slow decay). Lines are rounded to 5 decimals
+# with base 0.00002 one 10k level at weight 1 sustains 0.0002 / 0.0001 = 2 points, with a time constant of
+# 1 / (0.0001 x 12) = 830 years, so inside the game's 500 years what counts is the gain itself: about 0.23 points per
+# century per 10k level at weight 1 (0.0002 x 12 x 100 = 0.24, less the slow decay). Lines are rounded to 5 decimals
 # (vanilla's precision for development lines).
 [worldbuilder.improvement_development]
-base_per_1000_people = 0.00003
+# 2026-11-28 night (Jan, after run b46dfe26: the Yangtze delta went 32 -> 82 and Bengal 26 -> 69): 0.00003 -> 0.00002
+base_per_1000_people = 0.00002
 decay_per_point = 0.0001            # keep equal to the development static modifier's decay (a test checks it); 0.0003 for a few hours on 2026-11-28
 
 # Weights by kind (2026-11-28, Jan: "a little bit dependent on the type of improvement"): works that reshape the land for

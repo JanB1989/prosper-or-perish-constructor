@@ -1,0 +1,15 @@
+﻿# Ottoman aim (docs/country_finetunes.md): the war for Egypt, declared by events/pp_ottoman_events.txt pp_ottoman.3-.6
+# on whoever holds Cairo (pp_ottoman_egypt_war_ready). Take-capital war goal: conquered land costs half in the peace.
+# Scope: the Ottoman country.
+pp_ottoman_declare_egypt_war = {
+	location:cairo.owner = { save_scope_as = pp_ottoman_egypt_target }
+	add_casus_belli = {
+		target = scope:pp_ottoman_egypt_target
+		type = casus_belli:cb_annex
+	}
+	declare_war_with_cb = {
+		target = scope:pp_ottoman_egypt_target
+		type = casus_belli:cb_annex
+	}
+	change_variable = { name = pp_ottoman_egypt_wars add = 1 }
+}

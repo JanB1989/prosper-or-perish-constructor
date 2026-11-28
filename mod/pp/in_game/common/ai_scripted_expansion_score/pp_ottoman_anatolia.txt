@@ -63,6 +63,29 @@ pp_ottoman_crush_mamluks = {
 	}
 }
 
+# While Egypt stands (scripted_triggers/pp_ottoman_triggers.txt): every target outside Egypt and the Levant counts a
+# twentieth, so the planner does not tie the army up in the north (run 2ae8dd7a: Kiev 1518-1537, then the Mamluks
+# attacked). Wars declared on the Ottomans are not touched.
+pp_ottoman_egypt_first = {
+	attacker_potential = {
+		tag = TUR
+		pp_ottoman_egypt_stands = yes
+	}
+	target_trigger = {
+		NOT = {
+			capital ?= {
+				OR = {
+					region = region:egypt_region
+					region = region:crescent_region
+				}
+			}
+		}
+	}
+	multiplier = {
+		add = -0.95
+	}
+}
+
 # Once Egypt is theirs: North Africa and Arabia. Every country ruling from the Maghreb, the Hejaz or Yemen scores +40
 # and counts half again as much.
 pp_ottoman_north_africa = {

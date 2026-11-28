@@ -11,3 +11,33 @@ pp_ottoman_holds_egypt = {
 	pp_ottoman_power_base = yes
 	owns = location:cairo
 }
+
+# Egypt still stands: the power base holds and a ruler from Egypt or the Levant (not an Ottoman subject) owns Cairo.
+# While it is true every other war target counts next to nothing (ai_scripted_expansion_score/pp_ottoman_anatolia.txt).
+# Scope: the Ottoman country.
+pp_ottoman_egypt_stands = {
+	pp_ottoman_power_base = yes
+	NOT = { owns = location:cairo }
+	location:cairo.owner ?= {
+		NOT = { this = root }
+		NOT = { is_subject_of = root }
+		capital ?= {
+			OR = {
+				region = region:egypt_region
+				region = region:crescent_region
+			}
+		}
+	}
+}
+
+# Free to declare the war for Egypt (events/pp_ottoman_events.txt pp_ottoman.3): at peace for a year, no truce with
+# Cairo's owner, a larger army than it. Scope: the Ottoman country.
+pp_ottoman_egypt_war_ready = {
+	pp_ottoman_egypt_stands = yes
+	at_war = no
+	months_since_war >= 12
+	location:cairo.owner = {
+		NOT = { has_truce_with = root }
+		army_size < root.army_size
+	}
+}

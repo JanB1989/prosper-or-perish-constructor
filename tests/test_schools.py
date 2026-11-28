@@ -335,17 +335,12 @@ def test_education_pyramid(schools) -> None:
     assert {k: _num(v) for k, v in _values(academy["capital_country_modifier"]).items()} == {
         "research_speed_modifier": 0.02, **{f"global_{pop}_max_literacy": 0.5 for pop in
                                             ("nobles", "clergy", "burghers", "peasants", "laborers", "soldiers")}}
-    allow = _text(SCHOOLS, "pp_academy_of_sciences")
-    assert "is_capital = yes" in allow and "country_has_no_other_copy_of_building" in allow
-    assert "remove_if = { is_no_longer_capital = yes }" in allow
     # staffed (the capital block is scaled by staffing) and never closed
     assert academy["pop_type"] == "clergy" and academy["can_close"] is False and academy["ai_forbid_shutdown"] is True
     assert [str(i) for i in academy["possible_production_methods"].items] == ["pp_academy_of_sciences_maintenance"]
     values = _blocks(VALUES)
     levels = _text(VALUES, "pp_academy_university_levels")
     assert "has_building = building_type:university" in levels
-    cap = _values(values["pp_academy_university_levels"])
-    assert _num(cap["divide"]) == 3 and _num(cap["max"]) == 10 and cap["floor"] is True
     advance = _values(_blocks(ADVANCES)["pp_academy_of_sciences_advance"])
     assert advance["requires"] == "scientific_revolution_advance"
     assert advance["unlock_building"] == "pp_academy_of_sciences"
@@ -356,3 +351,76 @@ def test_education_pyramid(schools) -> None:
                 "PP_BUILDING_LEVEL_UNIVERSITIES"):
         assert f"  {key}:" in text, key
     assert (MOD / "in_game/gfx/interface/icons/buildings/pp_academy_of_sciences.dds").is_file()
+
+
+# --- Society of Sciences rework (2026-11-28, Jan: rich countries should build it, very expensive, each level dearer,
+# twice the levels, they come in slowly) ------------------------------------------------------------------------------
+
+PRICES = COMMON / "prices" / "pp_school_prices.txt"
+
+
+def _price_model() -> tuple[float, float]:
+    """(price of the first level, increase_per_level_cost) as the building and the price file give them."""
+    academy = _values(_blocks(SCHOOLS)["pp_academy_of_sciences"])
+    gold = _num(_values(_blocks(PRICES)[str(academy["price"])])["gold"])
+    return gold, _num(academy["increase_per_level_cost"])
+
+
+def test_society_cap_is_two_levels_per_three_universities_at_most_twenty_one_at_a_time() -> None:
+    values = _blocks(VALUES)
+    cap = _values(values["pp_academy_university_levels"])
+    assert _num(cap["divide"]) == 3 and _num(cap["max"]) == 20 and cap["floor"] is True
+    walk = _text(VALUES, "pp_academy_university_levels")
+    assert "limit = { is_capital = yes }" in walk                       # the walk runs for the capital only
+    assert "has_building = building_type:university } add = 2" in walk  # two per University, / 3
+    # one level at a time: the cap is the levels standing + 1 (a level under construction counts against it)
+    top = _text(VALUES, "pp_academy_of_sciences_max_level")
+    assert 'max = { desc = "PP_BUILDING_LEVEL_ONE_AT_A_TIME" value = this.pp_academy_next_level }' in top
+    nxt = _values(values["pp_academy_next_level"])
+    assert nxt["value"] == "this.pp_academy_levels" and _num(nxt["add"]) == 1
+    assert 'add = "location_building_level(building_type:pp_academy_of_sciences)"' in _text(VALUES, "pp_academy_levels")
+    # slow: three years a level
+    assert _num(_values(_blocks(SCHOOLS)["pp_academy_of_sciences"])["build_time"]) == 1095
+
+
+def test_society_price_rises_with_every_level() -> None:
+    first, step = _price_model()
+    assert first == 30000 and step == 0.5
+    academy = _values(_blocks(SCHOOLS)["pp_academy_of_sciences"])
+    assert "expensive" not in academy                                  # its own price, not the age's expensive one
+    # engine: multiplier = 1 + increase_per_level_cost x levels standing (private construction_efficiency_140.md)
+    prices = [first * (1 + step * standing) for standing in range(20)]
+    assert all(b > a for a, b in zip(prices, prices[1:]))
+    assert prices[-1] == 315000 and sum(prices) == 3450000
+    # the AI weight reads the same price
+    text = _text(VALUES, "pp_academy_next_price")
+    assert text == f"{{ value = this.pp_academy_levels multiply = {step:g} add = 1 multiply = {first:g} }}"
+
+
+def test_society_ai_weight_only_when_the_treasury_covers_the_next_level() -> None:
+    academy = _text(SCHOOLS, "pp_academy_of_sciences")
+    weight = academy[academy.index("ai_construct_weight = {"):]
+    weight = weight[: weight.index("}") + 1]
+    assert weight == "ai_construct_weight = { value = pp_academy_ai_weight }"      # not divided by income
+    text = _text(VALUES, "pp_academy_ai_weight")
+    for term in ("is_capital = yes", "has_advance = pp_academy_of_sciences_advance", "pp_academy_room > 0",
+                 "pp_academy_gold_spare >= 0"):
+        assert term in text, term
+    assert text.startswith("{ value = 0 if =")                           # zero otherwise
+    multiplier = float(text.split("value = this.pp_academy_next_price multiply = ")[1].split()[0])
+    assert multiplier >= 2 * 0.0055                                        # beats the engine's cost term (~0.0055 x price)
+    spare = _text(VALUES, "pp_academy_gold_spare")
+    assert "add = gold" in spare and "subtract = { value = country_tax_base multiply = 1.5 }" in spare
+    assert "subtract = this.pp_academy_next_price" in spare
+    room = _values(_blocks(VALUES)["pp_academy_room"])
+    assert room["value"] == "this.pp_academy_university_levels" and room["subtract"] == "this.pp_academy_levels"
+
+
+def test_society_survives_a_capital_change_and_works_only_in_the_capital() -> None:
+    academy = _values(_blocks(SCHOOLS)["pp_academy_of_sciences"])
+    assert "remove_if" not in academy and "location_potential" not in academy
+    allow = _text(SCHOOLS, "pp_academy_of_sciences")
+    assert "allow = { is_capital = yes country_has_no_other_copy_of_building = { type = pp_academy_of_sciences } }" in allow
+    # the country-wide effect sits in capital_country_modifier, which the engine applies for the current capital only
+    assert "research_speed_modifier" in str(academy["capital_country_modifier"])
+    assert not [k for k in _values(academy["modifier"]) if k.startswith("global_") or "research" in k]

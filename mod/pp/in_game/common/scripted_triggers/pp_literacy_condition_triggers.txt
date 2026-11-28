@@ -1,0 +1,71 @@
+﻿# Prosper or Perish - literacy conditions (2026-11-28, Jan; hand-written). AGENTS.md "Literacy Conditions and Sources".
+# The mod's literacy rework leaves commoners near history's few percent and the learned classes (burghers, nobles,
+# clergy) high, so vanilla conditions that compare the country's average literacy with vanilla's late-game 50-55 can
+# no longer be met. These triggers read the literacy of one pop type instead, in the capital (the engine has no
+# country-level literacy per class; any_pop in one location costs a few pops). Thresholds from run 2ae8dd7a and
+# bd7d9616 so that each is first met at roughly the historic time by the kind of country it happened to
+# (tests/test_literacy_conditions.py, timing table in the AGENTS.md section). Used by the copies written by
+# [[worldbuilder.compat.replacements]] and [[worldbuilder.navigation_scripts.patches]] (constructor.toml) and by
+# disaster_growing_pain.py (CONDITIONS).
+
+# Location scope (the capital): England's Royal Society (eng_royal_society_decision; vanilla: every pop of the capital
+# at 50 on average). London's burghers passed it from 1627 in both runs; the decision opens with the Age of
+# Absolutism (1637) and also needs a philosopher or Wren / Boyle alive, so the 1650s-1660s.
+pp_royal_society_literacy_trigger = {
+	any_pop = {
+		pop_type = pop_type:burghers
+		pop_literacy >= 55
+	}
+}
+
+# Country scope: Sola Scriptura (church_aspects.12 for a literate realm, .13 otherwise; vanilla: country average 30).
+# A reformed realm whose townsmen read the Bible: met by half the ten largest reformed realms in the 1520s-1550s.
+pp_literate_reformed_realm_trigger = {
+	capital ?= {
+		any_pop = {
+			pop_type = pop_type:burghers
+			pop_literacy >= 40
+		}
+	}
+}
+
+# Country scope: the Revolution disaster's literacy branch (vanilla: country average above 55; the great-power branch
+# is unchanged). A capital whose townsmen nearly all read, or whose workers read: a quarter to a third of the states
+# with 20 or more locations from the Age of Revolutions on, not everyone at once.
+pp_revolution_literacy_trigger = {
+	capital ?= {
+		OR = {
+			any_pop = {
+				pop_type = pop_type:burghers
+				pop_literacy >= 80
+			}
+			any_pop = {
+				pop_type = pop_type:laborers
+				pop_literacy >= 35
+			}
+		}
+	}
+}
+
+# Country scope: Aspiration for Liberty's literacy branch (vanilla: country average above 50; the great-power branch is
+# unchanged). One step above the revolution's: a schooled working population or a fully reading town.
+pp_aspiration_literacy_trigger = {
+	capital ?= {
+		OR = {
+			any_pop = {
+				pop_type = pop_type:burghers
+				pop_literacy >= 85
+			}
+			any_pop = {
+				pop_type = pop_type:laborers
+				pop_literacy >= 40
+			}
+		}
+	}
+}
+
+# Country scope: the peasants' Local Schools estate building (vanilla: country average above 20). The country average
+# is what commoner schooling moves: England from about 1610, the median state with 20 or more locations about 1630.
+pp_local_schools_literacy_trigger = {
+	average_country_literacy > 8
+}

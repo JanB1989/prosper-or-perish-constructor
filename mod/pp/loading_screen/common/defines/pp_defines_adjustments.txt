@@ -241,6 +241,13 @@ NPop = {
 	# Vanilla 1.4 damping: approaching_capacity (-0.5 % growth) scales in from this share of population capacity.
 	# At 1 it never applies (PP keeps capacity pressure in its own overpopulation modifiers).
 	GROWTH_DAMPING_START = 1 # 0.6
+	# >>> literacy_sources: culture status penalties (config/literacy_sources.toml [culture_status]; generated)
+	PRIMARY_CULTURE_MAX_LITERACY = 0 # vanilla 0
+	ACCEPTED_CULTURE_MAX_LITERACY = 0 # vanilla 0
+	TOLERATED_CULTURE_MAX_LITERACY = 0 # vanilla 0
+	IGNORED_CULTURE_MAX_LITERACY = -2 # vanilla -5
+	DISCRIMINATED_CULTURE_MAX_LITERACY = -6 # vanilla -15
+	# <<< literacy_sources
 }
 
 NEstate = {

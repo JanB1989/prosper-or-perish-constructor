@@ -13,7 +13,7 @@ revolution_disaster = {
 		at_war = no
 		has_embraced_institution = institution:enlightenment
 		OR = {
-			average_country_literacy > 55
+			pp_revolution_literacy_trigger = yes # PP literacy conditions (vanilla: average_country_literacy > 55)
 			AND = {
 				is_great_power = yes
 				OR = {

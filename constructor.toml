@@ -236,6 +236,61 @@ strength = 3.0
 place_at_start = true
 gate = [{ culture = ["wu_culture","yue_wu_culture","wuzhou_culture","xuanzhou_culture","jixi_culture"], province = ["ningguo_province","huizhou_province","hangzhou_province","huzhou_province","jinhua_province","chuzhou_province","shaoxing_province","ningbo_province","taizhou_province"], climate = ["subtropical","subtropical_monsoon"], topography = ["hills","mountains","plateau","rolling"] }]
 
+# Development from land improvements (2026-11-28, Jan; not tested in game). Development is how far the land itself has
+# been adapted to human life (cleared, drained, irrigated, terraced), judged as if every person and building were gone.
+# Every land improvement level adds, in raw_modifier, local_monthly_development = its land (1 = 1,000 people of land,
+# the handover's people per level as the stage writes it) x base x the weight of its kind (`ppc worldbuilder apply`,
+# buildings.patch_improvement_blueprints). Long-run points a level sustains = monthly gain / decay per point (the
+# development static modifier's local_monthly_development, -0.0001 a month; -0.0003 for a few hours on 2026-11-28):
+# with base 0.00003 one 10k level at weight 1 sustains 0.0003 / 0.0001 = 3 points, with a time constant of
+# 1 / (0.0001 x 12) = 830 years, so inside the game's 500 years what counts is the gain itself: about 0.35 points per
+# century per 10k level at weight 1 (0.0003 x 12 x 100 = 0.36, less the slow decay). Lines are rounded to 5 decimals
+# (vanilla's precision for development lines).
+[worldbuilder.improvement_development]
+base_per_1000_people = 0.00003
+decay_per_point = 0.0001            # keep equal to the development static modifier's decay (a test checks it); 0.0003 for a few hours on 2026-11-28
+
+# Weights by kind (2026-11-28, Jan: "a little bit dependent on the type of improvement"): works that reshape the land for
+# good weigh more, plain clearance 1, the field-management tiers (a way of farming more than a change of the land) less.
+[worldbuilder.improvement_development.weights]
+land_clearance = 1.0
+# Field management 0.8, not lower: it is the largest cap nearly everywhere outside the rice lands, so at 0.6 the
+# Low Countries and the Po lost a third of their ceiling against the unweighted rule (measured 2026-11-28).
+field_management = 0.8
+field_management_convertible = 0.8
+field_management_improved = 0.8
+jiangnan_hill_terraces = 1.5          # terraced hillsides
+irrigation_systems = 1.3              # canals, wells, tanks
+irrigated_fields = 1.2                # levelled, bunded and channelled fields
+paddy_water_control = 1.3             # paddy dikes, sluices and drains
+jiangnan_canal_network = 1.4          # the delta's canals and dikes
+bund = 1.3                            # flood bunds and dikes
+field_drainage = 1.4                  # ditches and drains on wet ground
+polders = 1.5                         # land won from water
+qanats = 1.4                          # underground galleries
+khmer_baray = 1.4                     # reservoirs and channels
+incamisana = 1.5                      # Andean terraces and canals
+
+# Cap factors (2026-11-28, Jan: "Polder caps increase ... maybe even double", then the same day: "Give them some
+# normally and then some from their advances, and make it strong enough that they get really strong through the
+# polders"): a building's max level = (base + the owner's `modifier`) x its World Builder cap equation (clamps included),
+# before the levels of the buildings sharing its cap come off (buildings.cap_factor_spec; the handover stays untouched;
+# the game start uses the plain cap, so the 1337 works do not change). Each listed advance adds its step to the country
+# modifier (generated TRY_INJECT, in_game/common/advances/pp_wb_cap_factor_advances.txt). Polders share the water works'
+# cap: a polder location may take (factor) x that room in polders; the other water works keep the plain cap minus the
+# polder levels. Measured 2026-11-28 (long-run development with every cap full, decay -0.0001): Holland 49 at x1.5,
+# 66 at x4, 68 at x5 (most locations then reach development 100); Emilia 64, Lombardy 50.
+[worldbuilder.improvement_cap_factor.polders]
+base = 1.5                                   # every polder builder (the unlock, polders_advance, is Netherlandish)
+modifier = "pp_polders_cap_factor"
+
+[worldbuilder.improvement_cap_factor.polders.advances]
+polders_advance = 0.5               # age 2, Netherlandish culture group: the unlock itself, x2.0 with it
+an_early_urbanization = 1.0         # age 3, Netherlandish: towns finance the drainage boards (x3.0)
+fla_prospering_agriculture = 1.0    # age 3, Flanders only: the Flemish husbandry on reclaimed land
+netherlandish_ship_building = 1.0   # age 4, Netherlandish: millwrights and the wind-driven pumping mill (x4.0)
+a_trading_hub = 1.0                 # age 5, Holland / the Netherlands: merchant capital drains the great lakes, Beemster 1612 (x5.0)
+
 [worldbuilder.compat]
 # Vanilla scripts that test specific climate/vegetation/topography classes. They are copied into the mod with every
 # test of a vanilla parent class widened to its World Builder children (families from the export's
@@ -289,6 +344,41 @@ replace = [
 file = "main_menu/gfx/map/city_data/templates.txt"
 replace = [
   { find = "has_building_with_at_least_one_level:farming_village = 1", with = "has_building_with_at_least_one_level:wheat_farm = 1\n\t\t\t\thas_building_with_at_least_one_level:rice_farm = 1\n\t\t\t\thas_building_with_at_least_one_level:millet_farm = 1\n\t\t\t\thas_building_with_at_least_one_level:maize_farm = 1\n\t\t\t\thas_building_with_at_least_one_level:legume_farm = 1\n\t\t\t\thas_building_with_at_least_one_level:potato_farm = 1\n\t\t\t\thas_building_with_at_least_one_level:olive_farm = 1\n\t\t\t\thas_building_with_at_least_one_level:cattle_farm = 1", count = 1 },
+]
+
+# Literacy conditions (2026-11-28, Jan): vanilla compares the country's average literacy with numbers the mod's literacy
+# (commoners near history's few percent, the learned classes high) never reaches. Each reads the literacy of one pop
+# type in the capital instead (scripted_triggers/pp_literacy_condition_triggers.txt, script value pp_learned_literacy;
+# thresholds and the timing table: AGENTS.md "Literacy Conditions and Sources 2026-11-28",
+# tests/test_literacy_conditions.py). The two disasters are in disaster_growing_pain.py (CONDITIONS), the scholars'
+# zeal in the navigation patch of 00_catholic.txt.
+[[worldbuilder.compat.replacements]]
+# England's Royal Society: the capital's burghers instead of every pop of the capital at 50
+file = "in_game/common/decisions/flavor_decisions_eng.txt"
+replace = [
+  { find = "average_location_literacy > 50", with = "pp_royal_society_literacy_trigger = yes # PP literacy conditions (vanilla: average_location_literacy > 50)", count = 1 },
+]
+
+[[worldbuilder.compat.replacements]]
+# Sola Scriptura: the literate-realm event and its counterpart read the capital's burghers (vanilla: country average 30)
+file = "in_game/events/religion/church_aspects.txt"
+replace = [
+  { find = "average_country_literacy > 30", with = "pp_literate_reformed_realm_trigger = yes # PP literacy conditions (vanilla: average_country_literacy > 30)", count = 1 },
+  { find = "average_country_literacy < 30", with = "pp_literate_reformed_realm_trigger = no # PP literacy conditions (vanilla: average_country_literacy < 30)", count = 1 },
+]
+
+[[worldbuilder.compat.replacements]]
+# Imperial examination candidates: the capital's learned classes / 8 (vanilla: country average / 4)
+file = "in_game/events/imperial_examination_events.txt"
+replace = [
+  { find = "value = root.average_country_literacy\n\t\t\t\t\tdivide = 4", with = "value = root.capital.pp_learned_literacy # PP literacy conditions (vanilla: root.average_country_literacy / 4)\n\t\t\t\t\tdivide = 8", count = 18 },
+]
+
+[[worldbuilder.compat.replacements]]
+# the peasants' Local Schools: country average above 8 (vanilla 20); the file is also widened (vanilla_files)
+file = "in_game/common/building_types/estate_buildings.txt"
+replace = [
+  { find = "average_country_literacy > 20", with = "pp_local_schools_literacy_trigger = yes # PP literacy conditions (vanilla: average_country_literacy > 20)", count = 1 },
 ]
 
 [worldbuilder.navigation_scripts]
@@ -390,9 +480,13 @@ replace = [
 
 [[worldbuilder.navigation_scripts.patches]]
 # water access, sea only (EU5 1.4): mariners' zeal from sea ports
+# literacy conditions (2026-11-28, Jan; AGENTS.md "Literacy Conditions and Sources 2026-11-28"): the scholars' zeal of a
+# literate realm reads the capital's learned classes / 20 instead of the country average / 12
 file = "in_game/common/religious_order_zeal_modifiers/00_catholic.txt"
 replace = [
   { find = "is_port = yes", with = "is_port = yes pp_is_sea_coast = yes", count = 1 },
+  { find = "\t\taverage_country_literacy > 0\n", with = "\t\tcapital ?= { pp_learned_literacy > 0 } # PP literacy conditions (vanilla: average_country_literacy > 0)\n", count = 1 },
+  { find = "\t\tvalue = average_country_literacy\n\t\tdivide = 12\n", with = "\t\tvalue = capital.pp_learned_literacy # PP literacy conditions (vanilla: average_country_literacy / 12)\n\t\tdivide = 20\n", count = 1 },
 ]
 
 [[worldbuilder.navigation_scripts.patches]]
@@ -1185,6 +1279,18 @@ extra_share_skip = ["hand_work", "plantation", "logistics", "logistics_hand"]  #
 extra_share_spare_goods = ["local_food", "province_food_sales", "victuals"]    # buildings making these or a staple food keep their share (staples are fine)
 extra_share_spare_buildings = ["cookshop", "public_kitchen"]                   # they sell their meals for offset, their food is a flat modifier
 
+[production_labour.producers]
+# Labour yards (every method whose output is manual_labor; 2026-11-28, Jan: "They should not make a profit at base price
+# and should make a profit once the price increases a little bit. And there need to be tests for this"). Prices as
+# shares of labour's default price (5): at the floor (price_floor_share, 1 gold) no method makes a profit and none
+# passes the AI's margin gate; every method breaks even at break_even_share (1.5 gold) and pays at open_share (1.6
+# gold), where the Market leg opens too. Inputs are priced at their settled market price (start_market_stock.csv x
+# the default price): in run 2ae8dd7a the yards' inputs stood at 0.3-0.5 of default, so a recipe balanced at default
+# prices (break-even 2.2-2.5) still paid at the floor. Pinned dummy goods ([production_gate] pinned_goods) sit at the
+# floor share. tests/test_labour_producers.py finds the methods in the compiled mod.
+break_even_share = 0.30
+open_share = 0.32
+
 [farm_level_cost]
 # Farms (footprint farm_land) repeat their levels cheaper: this factor x the goods-derived increase_per_level_cost
 # (2026-09-30, reduce farm scaling). The increase-cost rule and the crop farm generator apply it.
@@ -1254,7 +1360,11 @@ pinned_goods = ["local_food", "offset", "logistics"]
 margin = 1.06
 # Steel (2026-10-15): nothing demands steel until some exists (its users switch methods only when it is in the market), so
 # its price sat at the base price and the 1.0 leg never opened; no steel mill in 9 full runs. Kept 1.06x the others' margin.
-margin_by_good = { steel = 1.12 }
+# Labour (2026-11-28, Jan: "at floor price the labour yard should not make money"): labour's base price is its floor (1
+# gold), so the 1.06 leg opened at the floor and the AI built 2,280 Daywork Yard levels by 1402 in run 2ae8dd7a with
+# labour never short. 0.67 opens at 1.05 / 0.67 = 1.57 gold (0.31 of the default; the 0.001 steps of the leg amounts
+# move it a little), just above the yards' break-even of 1.5 and below open_share ([production_labour.producers]).
+margin_by_good = { steel = 1.12, manual_labor = 0.67 }
 value = 0.01          # gold of the main good per level at base prices; the cost x market access must stay above 0.001
 input = "offset"
 slot_label = "Market"

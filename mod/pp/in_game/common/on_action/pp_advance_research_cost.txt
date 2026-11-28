@@ -4899,6 +4899,8 @@ pp_advance_research_cost = {
 			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_coastal_drift_nets value = 22.1 }
 			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_common_schooling_advance value = 36.25 }
 			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_common_schooling_advance value = 24.65 }
+			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_day_labour value = 28.75 }
+			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_day_labour value = 19.55 }
 			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_distant_water_fishing value = 40 }
 			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_distant_water_fishing value = 27.2 }
 			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_enclosed_sheep_walks value = 40 }

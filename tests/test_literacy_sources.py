@@ -6,6 +6,7 @@ one of the briefed sources fails here with the names in the message.
 
 from __future__ import annotations
 
+import dataclasses
 from decimal import Decimal
 from pathlib import Path
 
@@ -110,9 +111,14 @@ def test_estates_start_closer_to_history(rule: ls.Rule, vanilla: Path) -> None:
     assert [s.value for s in advances["organized_religion"].body if s.key == "global_clergy_max_literacy"] == ["20"]
 
 
+def _general(result: ls.Result) -> list[ls.Change]:
+    """The general rule's changes (the groups' are written by "literacy_sources [<group>]")."""
+    return [c for c, by in result.changes if not by.startswith(f"{ls.OWN_WRITER} [")]
+
+
 def test_no_positive_all_class_cap_is_left_in_scope(rule: ls.Rule, result: ls.Result, vanilla: Path) -> None:
     """Every cut object, as the game loads it now, gives a positive all-class cap only where an exception says so."""
-    cut = {(c.folder, c.obj) for c, _ in result.changes}
+    cut = {(c.folder, c.obj) for c in _general(result)}
     for folder, obj in cut:
         body = ls.effective_objects(vanilla, MOD, rule.folders[folder].path)[obj].body
         positive = [v for _b, k, v in ls.literacy_lines(body) if k == rule.split_key and Decimal(v) > 0]
@@ -122,10 +128,10 @@ def test_no_positive_all_class_cap_is_left_in_scope(rule: ls.Rule, result: ls.Re
 
 def test_local_caps_are_never_touched(rule: ls.Rule, result: ls.Result) -> None:
     assert not [k for k in rule.keys if k.startswith("local_") and "max_literacy" in k]
-    assert {c.key for c, _ in result.changes} <= rule.keys | set(rule.split_into)
+    assert {c.key for c in _general(result)} <= rule.keys | set(rule.split_into)
     # upper-class keys change only by the split or an explicit value
     explicit = {(f, o, k) for f, o, k in rule.values}
-    for change, _ in result.changes:
+    for change in _general(result):
         if change.key in UPPER and (change.folder, change.obj, change.key) not in explicit:
             assert Decimal(change.new) - Decimal(change.old or 0) > 0, change
 
@@ -160,15 +166,29 @@ def test_files_are_current(vanilla: Path) -> None:
 def test_written_blocks_are_the_effective_objects_with_only_literacy_numbers_changed(
         rule: ls.Rule, result: ls.Result, vanilla: Path) -> None:
     for name, blocks in result.written.items():
-        scope = rule.folders[name]
-        path = MOD / scope.path / ls.OUTPUT_NAME
-        written = {st._mode(s.key)[1]: (st._mode(s.key)[0], s.value)
-                   for s in st.parse_statements(path.read_text(encoding="utf-8-sig")) if s.key and s.is_block}
+        written = {}
+        for file_name in ls.OUTPUTS:
+            path = MOD / result.paths[name] / file_name
+            if path.is_file():
+                here = {st._mode(s.key)[1]: (st._mode(s.key)[0], s.value)
+                        for s in st.parse_statements(path.read_text(encoding="utf-8-sig")) if s.key and s.is_block}
+                assert all(ls.output_name(mode) == file_name for mode, _b in here.values()), (name, file_name)
+                written |= here
         assert set(written) == set(blocks), name
-        effective = ls.effective_objects(vanilla, MOD, scope.path, skip=(ls.OUTPUT_NAME,))
+        effective = ls.effective_objects(vanilla, MOD, result.paths[name], skip=ls.OUTPUTS)
         for key, (mode, body) in written.items():
+            owner = result.owner[(name, key)]
+            obj_rule = rule if owner == ls.GENERAL else rule.groups[owner].rule
+            scope = result.scopes[(name, key)]
+            cut = ls.cut_statements(obj_rule, scope, key, effective[key].body)[0]
+            if mode in ("INJECT", "TRY_INJECT"):
+                assert rule.groups[owner].mode == "inject", key
+                assert mode == ("INJECT" if effective[key].base_defined else "TRY_INJECT"), key
+                assert body == ls.inject_delta(effective[key].body, cut), key
+                assert all(ls.LITERACY_KEY.match(s.key) for b in body for s in b.value), f"{name}/{key}: non-literacy line"
+                continue
             assert mode == ("REPLACE" if effective[key].base_defined else "TRY_REPLACE"), key
-            assert body == ls.cut_statements(rule, scope, key, effective[key].body)[0], key
+            assert body == cut, key
 
             def strip(stmts):
                 return tuple(st.Stmt(s.key, s.op, strip(s.value)) if s.is_block else s
@@ -181,12 +201,17 @@ def test_one_replace_per_object(rule: ls.Rule, result: ls.Result, vanilla: Path)
     """The engine ignores injects into a replaced block, and two replaces make two owners: no object written here is
     replaced or injected by another mod file, and the file sorts after every vanilla and DLC file of its folder."""
     for name, blocks in result.written.items():
-        scope = rule.folders[name]
-        effective = ls.effective_objects(vanilla, MOD, scope.path)
-        for key in blocks:
+        effective = ls.effective_objects(vanilla, MOD, result.paths[name])
+        for key, (mode, _body) in blocks.items():
+            if mode in ("INJECT", "TRY_INJECT"):
+                continue   # an inject adds to whatever defines the object (the building pipeline injects too)
             mod_files = {f for _m, layer, f in effective[key].history if layer == "mod"}
             assert mod_files == {ls.OUTPUT_NAME}, f"{name}/{key}: also written by {mod_files - {ls.OUTPUT_NAME}}"
-        names = [p.name for p in st.layered_files(vanilla, None, scope.path)]   # the definitions load first
+        names = [p.name for p in st.layered_files(vanilla, None, result.paths[name])]   # the definitions load first
+        assert all(n < ls.INJECT_OUTPUT_NAME for n in names), (name, max(names))
+        if name == "building_types":   # the building pipeline's injects stay each building's last inject
+            pipeline = [p.name for p in (MOD / result.paths[name]).glob("zz_pp_*.txt")]
+            assert pipeline and all(ls.INJECT_OUTPUT_NAME < n for n in pipeline)
         assert all(n < ls.OUTPUT_NAME for n in names), (name, max(names))
 
 
@@ -212,3 +237,76 @@ def test_cut_lines_keeps_text_and_cuts_modifier_lines_only(rule: ls.Rule) -> Non
     with pytest.raises(ls.LiteracySourcesError):
         ls.cut_lines(rule, "laws", "x", "01_common.txt", ["a = {", "\tcountry_modifier = {", "\t\tglobal_max_literacy = 5",
                                                           "\t}", "}"])
+
+
+# ---------------------------------------------------------------------------------------------- groups (2026-11-28)
+def test_every_vanilla_literacy_source_is_covered(rule: ls.Rule, result: ls.Result, vanilla: Path) -> None:
+    """Jan, 2026-11-28: "catch everything at compilation time". Every vanilla and DLC object with a literacy line is
+    covered by the general rule, a group or [exempt]; the pass (and so ppc build) fails on one that is not."""
+    writers = ls.vanilla_writers(vanilla)
+    assert len(writers) > 300
+    assert set(writers) <= set(result.covered), sorted(set(writers) - set(result.covered))[:10]
+    assert set(rule.groups) == {"specific", "events", "choices", "schools", "wonders"}
+
+
+def test_an_uncovered_source_fails_the_pass(rule: ls.Rule, tmp_path: Path) -> None:
+    """A game update that adds a literacy line in a folder no group reads: the coverage check names it."""
+    folder = tmp_path / "game/in_game/common/new_things"
+    folder.mkdir(parents=True)
+    (folder / "00_new.txt").write_text("thing = { country_modifier = { global_monthly_literacy = 0.1 } }\n")
+    res = ls.Result([], {}, [], [], [])
+    ls._coverage(dataclasses.replace(rule, exempt={}), tmp_path, res)
+    assert any("in_game/common/new_things/thing" in p for p in res.problems), res.problems
+
+
+def test_group_factors_are_milder_than_the_general_rule(rule: ls.Rule) -> None:
+    """Country and culture advances and the other groups: reined in, but less than the general cut (Jan)."""
+    g = rule.groups
+    # an all-class +10 of a culture advance: +6 for everyone, the estates keep 10
+    body = st.parse_statements("global_max_literacy = 10 global_peasants_max_literacy = 10 global_monthly_literacy = 0.02")
+    out, _ = ls.cut_statements(g["specific"].rule, ls.FolderScope("advances", st.ADVANCES_DIR, ("*",), top_level=True),
+                               "x", body)
+    assert st.flat_text(out) == ("global_max_literacy = 6 global_nobles_max_literacy = 4 global_clergy_max_literacy = 4 "
+                                 "global_burghers_max_literacy = 4 global_peasants_max_literacy = 6 "
+                                 "global_monthly_literacy = 0.004")
+    # a penalty: x0.4, at most -1
+    assert g["specific"].rule.negative_value(Decimal(-2)) == "-1"
+    assert g["choices"].rule.negative_value(Decimal(-15)) == "-6"
+    for name in ("specific", "events", "choices"):
+        assert g[name].rule.split_keep_factor > rule.split_keep_factor
+        assert g[name].rule.max_factor > rule.max_factor
+    assert g["schools"].mode == g["wonders"].mode == "inject"
+
+
+def _value(result: ls.Result, folder: str, obj: str, key: str) -> str:
+    vals = [c.new for c, _ in result.changes if (c.folder, c.obj, c.key) == (folder, obj, key)]
+    assert vals, (folder, obj, key)
+    return vals[-1]
+
+
+def test_the_largest_left_out_sources_are_reined_in(result: ls.Result) -> None:
+    """The ones the audit named (2026-11-28): Invite Foreign Cleric to the chosen tier's top, the Jesuit College to the
+    Library's speed, a wonder to about six Library levels, the scholars' calling and the university town right to the
+    chosen tier."""
+    assert _value(result, "static_modifiers", "invited_foreign_cleric_modifier", "global_monthly_literacy") == "0.04"
+    assert _value(result, "static_modifiers", "literacy_drive", "global_monthly_literacy") == "0.04"
+    assert _value(result, "building_types", "jesuit_college", "local_monthly_literacy") == "0.008"
+    assert _value(result, "building_types", "globe_theatre", "local_monthly_literacy") == "0.05"
+    assert _value(result, "religious_order_callings", "scholars_calling", "local_monthly_literacy") == "0.04"
+    assert _value(result, "town_rights", "studium_privileges", "local_monthly_literacy") == "0.02"
+
+
+def test_building_injects_hold_differences_only(result: ls.Result) -> None:
+    jesuit = result.written["building_types"]["jesuit_college"]
+    assert jesuit[0] == "INJECT"
+    assert st.flat_text(jesuit[1]) == "modifier = { local_monthly_literacy = -0.092 }"
+
+
+def test_culture_status_penalties_are_scaled(rule: ls.Rule, result: ls.Result) -> None:
+    """Discriminated and ignored cultures: x0.4 (-15 -> -6, -5 -> -2), so a Village School level still teaches them."""
+    assert result.defines["DISCRIMINATED_CULTURE_MAX_LITERACY"] == ("-15", "-6")
+    assert result.defines["IGNORED_CULTURE_MAX_LITERACY"] == ("-5", "-2")
+    text = (MOD / rule.culture_status.file).read_text(encoding="utf-8-sig")
+    assert "\tDISCRIMINATED_CULTURE_MAX_LITERACY = -6 # vanilla -15" in text
+    npop = text.split("NPop = {", 1)[1].split("\n}", 1)[0]
+    assert "DISCRIMINATED_CULTURE_MAX_LITERACY = -6" in npop

@@ -63,6 +63,12 @@ def test_constructor_owned_unlocks_do_not_depend_on_age_focus_advances() -> None
     assert offenders == []
 
 
+# Advances after age one that unlock constructor buildings without an institution behind them, each by a decision:
+# pp_day_labour (2026-11-28, Jan): the labour yards' unlock, "something that pretty much almost everyone can research",
+# in the second age's general part so the game start cannot build yards while labour is not short anywhere.
+INSTITUTION_FREE_BY_DECISION = frozenset({"pp_day_labour"})
+
+
 def test_constructor_owned_unlocks_after_age_one_have_institution_gated_ancestry() -> None:
     data = load_eu5_data(
         profile="constructor",
@@ -84,6 +90,8 @@ def test_constructor_owned_unlocks_after_age_one_have_institution_gated_ancestry
     offenders: list[str] = []
     for row in advancement_rows:
         if _age_number(row.get("age")) <= 1 or has_institution_gated_ancestor(row["name"]):
+            continue
+        if row["name"] in INSTITUTION_FREE_BY_DECISION:
             continue
         offenders.extend(
             _institution_free_unlock_offenders(

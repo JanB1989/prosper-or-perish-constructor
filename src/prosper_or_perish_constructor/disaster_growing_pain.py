@@ -102,6 +102,35 @@ VANILLA: dict[str, str] = {
 }
 
 
+# Literacy conditions (2026-11-28, Jan; AGENTS.md "Literacy Conditions and Sources 2026-11-28"): the mod's literacy
+# never reaches vanilla's country averages of 50-55, so the literacy branch of these two disasters' can_start reads the
+# literacy of one pop type in the capital instead (scripted_triggers/pp_literacy_condition_triggers.txt). Exact
+# replacements on vanilla's text, each found exactly once (else the pass fails: vanilla changed, review it), applied
+# before the growing-pain rule; a disaster with conditions but no rule (aspiration_for_liberty, EXEMPT) is copied with
+# the replacements only.
+CONDITIONS: dict[str, tuple[tuple[str, str], ...]] = {
+    "revolution_disaster": (
+        ("average_country_literacy > 55",
+         "pp_revolution_literacy_trigger = yes # PP literacy conditions (vanilla: average_country_literacy > 55)"),),
+    "aspiration_for_liberty": (
+        ("average_country_literacy > 50",
+         "pp_aspiration_literacy_trigger = yes # PP literacy conditions (vanilla: average_country_literacy > 50)"),),
+}
+CONDITIONS_HEADER = ("# PP: written by `uv run ppc disasters apply` (src/prosper_or_perish_constructor/disaster_growing_pain.py, "
+                     "CONDITIONS: literacy conditions only); do not edit.")
+
+
+def apply_conditions(key: str, text: str) -> str:
+    """Vanilla's text of one disaster with its literacy replacements (unchanged without any)."""
+    for find, new in CONDITIONS.get(key, ()):
+        found = text.count(find)
+        if found != 1:
+            raise DisasterError(f"{key}: expected one {find!r} in vanilla's file, found {found}; vanilla changed, "
+                                "review CONDITIONS")
+        text = text.replace(find, new)
+    return text
+
+
 @dataclass(frozen=True)
 class Line:
     """One modifier line per step (five values, 25/30/35/40/45 years) and the vanilla value it is anchored on."""
@@ -623,16 +652,20 @@ def plan(game_root: Path) -> Result:
         raise DisasterError(f"{game_root}: no vanilla disasters")
     keys = {disaster_key(p): p for p in files}
     classify(set(keys))
+    unknown = set(CONDITIONS) - set(keys)
+    if unknown:
+        raise DisasterError(f"CONDITIONS names disasters vanilla no longer has: {', '.join(sorted(unknown))}")
     for key, path in sorted(keys.items(), key=lambda kv: kv[1].name):
-        if key in EXEMPT:
-            result.exempt.append(key)
-            continue
-        if key in VANILLA:
-            result.vanilla.append(key)
-            continue
         raw = path.read_bytes()
         bom = raw.startswith(b"\xef\xbb\xbf")
-        _, copy = rewrite(path.name, raw.decode("utf-8-sig"))
+        if key not in COVERED:
+            (result.exempt if key in EXEMPT else result.vanilla).append(key)
+            if key in CONDITIONS:   # the literacy conditions only
+                nl = "\r\n" if b"\r\n" in raw else "\n"
+                copy = f"{CONDITIONS_HEADER}{nl}{apply_conditions(key, raw.decode('utf-8-sig'))}"
+                result.copies.append(Copy(path.name, key, (b"\xef\xbb\xbf" if bom else b"") + copy.encode("utf-8")))
+            continue
+        _, copy = rewrite(path.name, apply_conditions(key, raw.decode("utf-8-sig")))
         result.copies.append(Copy(path.name, key, (b"\xef\xbb\xbf" if bom else b"") + copy.encode("utf-8")))
     covered_files = {k: p for k, p in keys.items() if k in COVERED}
     bom = b"\xef\xbb\xbf"
@@ -682,8 +715,10 @@ def file_hash(path: Path) -> str:
 
 
 def current_pins(game_root: Path) -> dict[str, str]:
-    """The vanilla files this pass reads: the covered disasters and disaster_triggers.txt."""
-    pins = {p.name: file_hash(p) for p in vanilla_files(game_root) if disaster_key(p) in COVERED}
+    """The vanilla files this pass reads: the covered disasters, those with literacy CONDITIONS and
+    disaster_triggers.txt."""
+    pins = {p.name: file_hash(p) for p in vanilla_files(game_root)
+            if disaster_key(p) in COVERED or disaster_key(p) in CONDITIONS}
     pins[VANILLA_TRIGGERS.name] = file_hash(Path(game_root) / VANILLA_TRIGGERS)
     return pins
 

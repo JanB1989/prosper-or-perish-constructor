@@ -240,8 +240,9 @@ def test_every_staple_food_maker_raises_the_cookshop_cap() -> None:
             if re.search(r"always\s*=\s*no", body) and "max_levels = 0" in body:
                 continue   # retired (farming_village)
             makes = set(re.findall(r"produced\s*=\s*(\w+)", body)) & STAPLE_FOODS
-            # a crop farm tier counts by its land since 2026-11-28 (farm tiers: 1 / 0.8 / 0.6 / 0.4 a level)
-            counted = re.search(r"local_pp_(?:farm|staple)_levels = (?:1|0\.\d+)\b", body) is not None
+            # one per standing level on every tier (2026-11-28, Jan: farms built count, not farm land)
+            assert not re.search(r"local_pp_(?:farm|staple)_levels = 0\.\d+", body), m.group(1)
+            counted = "local_pp_farm_levels = 1" in body or "local_pp_staple_levels = 1" in body
             if counted:
                 marked.add(m.group(1))
             if makes and not counted and path.name != "rural_buildings.txt":

@@ -81,7 +81,7 @@ tier_province_food_share = { 2 = 0.55, 3 = 0.55 }
 #     the same land and price the AI spreads its farms instead of stacking them in one location.
 # The stored months are the store refresh's applied months (script value pp_location_stored_months), the farm levels
 # the location's farm and orchard levels (modifier local_pp_farm_levels in every farm's raw_modifier: one per standing
-# level, a crop farm tier its land / 5 since 2026-11-28, so the spread reads farm land).
+# level on every tier; 2026-11-28 (Jan): farms built count, not farm land; land / 5 by tier for a few hours that day).
 [general.ai_construct_weight]
 slope = 400
 income_offset = 10
@@ -118,10 +118,12 @@ local_peasant_enfranchisment = 0.002
 local_laborers_desired_pop = 0
 local_soldiers_desired_pop = 0
 
-# 2026-11-28 (Jan, farm tiers): a later tier counts by its land, land per level / 5 (was 1 on every tier), so the
-# Cookshop / Public Kitchen cap (province farm levels / 5) and the farms' spread term read farm land, not levels
+# 2026-11-28 (Jan): every tier counts one per standing level ("It should be based on how many farms are built, not
+# counting farmland. It's a reward for building farms."): the Cookshop / Public Kitchen cap (province farm levels / 5),
+# the kitchens' AI weight by farms and the farms' spread term count levels built; 1 / 0.8 / 0.6 / 0.4 by land in
+# cb5b8481 the same day
 [general.tier_modifier.1]
-local_pp_farm_levels = 0.8
+local_pp_farm_levels = 1
 local_monthly_food = 1.35            # fallback, [age_food] sets it; 1.5 until 2026-11-28 (Jan's food set, x0.9)
 local_food_capacity = 50
 local_peasants_estate_power = 0.030
@@ -129,7 +131,7 @@ local_peasant_enfranchisment = 0.002
 local_laborers_desired_pop = 0
 
 [general.tier_modifier.2]
-local_pp_farm_levels = 0.6
+local_pp_farm_levels = 1
 local_monthly_food = 1.35            # fallback, [age_food] sets it; 1.5 until 2026-11-28 (Jan's food set, x0.9)
 local_food_capacity = 50
 local_peasants_estate_power = 0.021
@@ -137,7 +139,7 @@ local_peasant_enfranchisment = 0.002
 local_laborers_desired_pop = 0
 
 [general.tier_modifier.3]
-local_pp_farm_levels = 0.4
+local_pp_farm_levels = 1
 local_monthly_food = 2.7             # fallback, [age_food] sets it; 3.0 until 2026-11-28 (Jan's food set, x0.9)
 local_food_capacity = 50
 # 2026-11-28 (Jan, farm tiers): peasants work it, so no laborer room (was 0.002, the job room's base line)

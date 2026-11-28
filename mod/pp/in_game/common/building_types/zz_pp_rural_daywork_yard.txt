@@ -17,33 +17,36 @@ ai_forbid_shutdown = no
 build_time = village_build_time
 construction_demand = village_construction
 
+# 2026-11-28 (Jan, Labour Yards in AGENTS.md): every method breaks even at labour 1.5 gold (0.30 of its default
+# price) with its inputs at their settled market prices (start_market_stock.csv), so a fair loses money at the 1.0
+# floor and pays once labour is short; tests/test_labour_producers.py. Outputs were 1.45 / 1.45 / 1.5.
 unique_production_methods = {
-  pp_rural_daywork_yard_harvest_gangs = {
+  pp_rural_daywork_yard_ox_teams = {
     icon_type = building_type
     icon = rural_daywork_yard
     produced = manual_labor
-    output = 1.45
-    beer = 0.6
-    fiber_crops = 0.5
+    output = 0.781
+    livestock = 1.0
+    leather = 0.25
     category = building_maintenance
   }
   pp_rural_daywork_yard_ditch_gangs = {
     icon_type = building_type
     icon = rural_daywork_yard
     produced = manual_labor
-    output = 1.45
+    output = 0.804
     clay = 1.2
     lumber = 0.6
     beer = 0.35
     category = building_maintenance
   }
-  pp_rural_daywork_yard_ox_teams = {
+  pp_rural_daywork_yard_harvest_gangs = {
     icon_type = building_type
     icon = rural_daywork_yard
     produced = manual_labor
-    output = 1.5
-    livestock = 1.0
-    leather = 0.25
+    output = 0.928
+    beer = 0.6
+    fiber_crops = 0.5
     category = building_maintenance
   }
 }
@@ -51,9 +54,9 @@ unique_production_methods = {
   pp_rural_daywork_yard_market_sales = {
     icon_type = goods
     icon = manual_labor
-    offset = 0.017
+    offset = 0.015
     produced = manual_labor
-    output = 0.018
+    output = 0.01
     category = building_maintenance
   }
 }

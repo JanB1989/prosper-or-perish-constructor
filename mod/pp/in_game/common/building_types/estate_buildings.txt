@@ -1074,7 +1074,7 @@ local_schools = {
 	}
 
 	country_potential = {
-		average_country_literacy > 20
+		pp_local_schools_literacy_trigger = yes # PP literacy conditions (vanilla: average_country_literacy > 20)
 		NOT = { has_policy = uneducated_masses_education }
 	}
 

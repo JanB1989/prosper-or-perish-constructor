@@ -1,0 +1,7 @@
+﻿# Prosper or Perish - school prices (hand-written, building_types/pp_school_buildings.txt).
+# Society of Sciences (2026-11-28, Jan: "very expensive to build ... each level costing more and more, so it's a good
+# money sink"): the first level 30,000 gold, about five months of England's income in 1837 (run 2ae8dd7a); with the
+# building's increase_per_level_cost 0.5 level n costs 15,000 x (n + 1), the twentieth 315,000 and all twenty 3.45 M.
+# Final gold: zz_pp_building_price_stockpile.txt does not touch this key. The engine divides it by the construction
+# efficiency like every price.
+pp_academy_of_sciences_price = { gold = 30000 }

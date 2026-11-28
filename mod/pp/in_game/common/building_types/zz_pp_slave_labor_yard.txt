@@ -32,21 +32,15 @@ ai_forbid_shutdown = no
 build_time = plantation_build_time
 construction_demand = plantation_construction
 
+# 2026-11-28 (Jan, Labour Yards in AGENTS.md): every gang breaks even at labour 1.5 gold (0.30 of its default
+# price) with its inputs at their settled market prices (start_market_stock.csv); tests/test_labour_producers.py.
+# Outputs were 2.5 / 2.75 / 2.85 (provision grounds broke even at 1.63, so it gained a little).
 unique_production_methods = {
-  pp_slave_labor_yard_provision_grounds = {
-    icon_type = building_type
-    icon = slave_labor_yard
-    produced = manual_labor
-    output = 2.5
-    slaves_goods = 1.0
-    fiber_crops = 0.3
-    category = building_maintenance
-  }
   pp_slave_labor_yard_salt_fish_rations = {
     icon_type = building_type
     icon = slave_labor_yard
     produced = manual_labor
-    output = 2.75
+    output = 2.396
     slaves_goods = 0.8
     fish = 1.0
     salt = 0.08
@@ -56,10 +50,19 @@ unique_production_methods = {
     icon_type = building_type
     icon = slave_labor_yard
     produced = manual_labor
-    output = 2.85
+    output = 2.684
     slaves_goods = 0.8
     millet = 0.8
     cloth = 0.2
+    category = building_maintenance
+  }
+  pp_slave_labor_yard_provision_grounds = {
+    icon_type = building_type
+    icon = slave_labor_yard
+    produced = manual_labor
+    output = 2.718
+    slaves_goods = 1.0
+    fiber_crops = 0.3
     category = building_maintenance
   }
 }
@@ -67,9 +70,9 @@ unique_production_methods = {
   pp_slave_labor_yard_market_sales = {
     icon_type = goods
     icon = manual_labor
-    offset = 0.017
+    offset = 0.015
     produced = manual_labor
-    output = 0.018
+    output = 0.01
     category = building_maintenance
   }
 }

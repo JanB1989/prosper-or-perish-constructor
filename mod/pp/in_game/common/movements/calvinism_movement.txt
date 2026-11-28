@@ -1,4 +1,4 @@
-﻿# Prosper or Perish - vanilla calvinism_movement.txt (EU5 1.4.5) with every phase's spread (r0) a quarter faster; 2026-10-28, Jan: a stronger Reformation.
+﻿# Prosper or Perish - vanilla calvinism_movement.txt (EU5 1.4.5): spread (r0) +65 % in the boom, under Trent and in the fallthrough, +40 % after Trent (2026-10-28 +25 %, 2026-11-28 Jan: a stronger Reformation, then a little more); literacy counts through r0 (the place's reading), not per pop.
 calvinism_movement = {
 	religion = calvinist
 
@@ -34,12 +34,12 @@ calvinism_movement = {
 					years_since_situation_start < 48
 				}
 			}
-			value = { 0.0 0.0275 } # PP: vanilla 0.022, +25 % (2026-10-28, Jan: a stronger Reformation)
+			value = { 0.0 0.0363 } # PP: vanilla 0.022, +65 % (2026-10-28 +25 %, 2026-11-28 +50/+25 %, then +65/+40 %, Jan: a stronger Reformation)
 		}
 		# Council of Trent active: world watches, growth slows but does not pause.
 		else_if = {
 			limit = { situation:council_of_trent = { situation_is_active = yes } }
-			value = { 0.0 0.0125 } # PP: vanilla 0.010, +25 % (2026-10-28, Jan: a stronger Reformation)
+			value = { 0.0 0.0165 } # PP: vanilla 0.010, +65 % (2026-10-28 +25 %, 2026-11-28 +50/+25 %, then +65/+40 %, Jan: a stronger Reformation)
 		}
 		# Counter-Reformation: Trent ended, <60y since Reformation spawn.
 		else_if = {
@@ -47,20 +47,29 @@ calvinism_movement = {
 				situation:council_of_trent = { situation_has_ended = yes }
 				situation:reformation = { years_since_situation_start < 60 }
 			}
-			value = { 0.0 0.00375 } # PP: vanilla 0.003, +25 % (2026-10-28, Jan: a stronger Reformation)
+			value = { 0.0 0.0042 } # PP: vanilla 0.003, +40 % (2026-10-28 +25 %, 2026-11-28 +50/+25 %, then +65/+40 %, Jan: a stronger Reformation)
 		}
 		# Stable confessional boundaries: post-Trent and ≥60y since Reformation spawn.
 		else_if = {
 			limit = { situation:council_of_trent = { situation_has_ended = yes } }
-			value = { 0.0 0.00188 } # PP: vanilla 0.0015, +25 % (2026-10-28, Jan: a stronger Reformation)
+			value = { 0.0 0.0021 } # PP: vanilla 0.0015, +40 % (2026-10-28 +25 %, 2026-11-28 +50/+25 %, then +65/+40 %, Jan: a stronger Reformation)
 		}
 		# Fallthrough: ≥48y into the Reformation with Trent never convened (boom-exhaust safety).
 		else = {
-			value = { 0.0 0.0125 } # PP: vanilla 0.010, +25 % (2026-10-28, Jan: a stronger Reformation)
+			value = { 0.0 0.0165 } # PP: vanilla 0.010, +65 % (2026-10-28 +25 %, 2026-11-28 +50/+25 %, then +65/+40 %, Jan: a stronger Reformation)
 		}
 		
 		if = {
 			limit = { exists = root }
+			# PP literacy (2026-11-28, Jan: literacy counts, but the commoners' low literacy must not choke the
+			# Reformation): the place's reading (pp_institution_reading: four fifths the learned classes, one fifth
+			# everyone, 0..100) scales R0 from 0.75 (nobody reads) over 1 (half) to 1.25 (everyone); the engine's own
+			# per-pop literacy multiplier is off (literacy = neutral below).
+			multiply = {
+				value = pp_institution_reading
+				multiply = 0.005
+				add = 0.75
+			}
 			# Lever 2 — per-location amplifiers (multiplicative on top of the L1 phase value).
 			# Urban tier (graduated, mutually exclusive ranks — only one fires per location).
 			if = {
@@ -155,7 +164,7 @@ calvinism_movement = {
 	}
 
 	development = positive
-	literacy = positive
+	literacy = neutral # PP 2026-11-28: literacy counts through R0 (pp_institution_reading), vanilla positive
 	local_control = neutral
 	pop_satisfaction = negative
 

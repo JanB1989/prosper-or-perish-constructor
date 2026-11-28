@@ -48,6 +48,10 @@ from prosper_or_perish_constructor.start_technology import Stmt
 MOD_FOLDER = "pp"
 CONFIG = Path("config/literacy_sources.toml")
 OUTPUT_NAME = "zz_pp_literacy_sources.txt"
+# INJECTs (buildings) load after every vanilla file but before the building pipeline's zz_pp_<building>.txt, which stay
+# each building's last inject (building_footprint.owner_blocks: the footprint, job room and shutdown lines go there)
+INJECT_OUTPUT_NAME = "zz_a_pp_literacy_sources.txt"
+OUTPUTS = (OUTPUT_NAME, INJECT_OUTPUT_NAME)
 REPORT_DIR = Path("artifacts/data/literacy_sources")
 CHANGES_CSV = REPORT_DIR / "changes.csv"
 LEFT_OUT_CSV = REPORT_DIR / "left_out.csv"
@@ -73,6 +77,8 @@ class FolderScope:
     top_level: bool = False
     skip_tag_gated: bool = False
     ladder_age: str | None = None
+    blocks: tuple[str, ...] = ()            # more blocks whose lines count (besides every key ending in "modifier")
+    left_out_group: str | None = None       # the group that takes what the general rule leaves out here
 
     def file_scope(self, file_name: str) -> bool | None:
         """True in scope, False excluded, None in neither list."""
@@ -105,11 +111,31 @@ class Rule:
     folders: dict[str, FolderScope]
     exclude_objects: dict[tuple[str, str], str]
     left_out_folders: dict[str, str] = field(default_factory=dict)
+    # 2026-11-28 (Jan): the groups of [groups.*] take everything the general rule leaves out
+    split_keep_factor: Decimal = Decimal(0)      # share of a positive all-class cap kept for everyone (whole numbers)
+    extra_splits: tuple[tuple[str, tuple[str, ...]], ...] = ()   # more (all-class key, estate keys), e.g. local caps
+    negative_factor: Decimal = Decimal(1)        # negative caps (penalties) x this, whole numbers, at most -1
+    groups: dict[str, "Group"] = field(default_factory=dict)
+    exempt: dict[str, str] = field(default_factory=dict)          # "<path>" or "<path>:<object>" -> reason
+    culture_status: "CultureStatus | None" = None
+    exempt_defines: dict[str, str] = field(default_factory=dict)
+
+    @property
+    def splits(self) -> dict[str, tuple[str, ...]]:
+        return {self.split_key: self.split_into, **dict(self.extra_splits)}
 
     @property
     def keys(self) -> frozenset[str]:
         """Every key the rule reads (the estate keys only where an explicit value names them)."""
-        return frozenset({self.split_key, *self.max_keys, *self.speed_keys, *(k for _f, _o, k in self.values)})
+        return frozenset({self.split_key, *(k for k, _ in self.extra_splits), *self.max_keys, *self.speed_keys,
+                          *(k for _f, _o, k in self.values)})
+
+    def negative_value(self, old: Decimal) -> str | None:
+        """A penalty (negative cap) x negative_factor, whole numbers, at most -1; None when it stays."""
+        if old >= 0 or self.negative_factor == 1:
+            return None
+        new = min(Decimal(-1), (old * self.negative_factor).quantize(Decimal(1), rounding=ROUND_HALF_UP))
+        return None if new == old else _number(new)
 
     def new_value(self, folder: str, obj: str, key: str, value: str) -> str | None:
         """The new number for one line (not the split key), or None when it stays."""
@@ -119,7 +145,7 @@ class Rule:
             new = fixed
         elif key in self.max_keys:
             if old <= 0:
-                return None
+                return self.negative_value(old)
             new = max(self.max_minimum, (old * self.max_factor).quantize(Decimal(1), rounding=ROUND_HALF_UP))
         elif key in self.speed_keys:
             if old <= 0:
@@ -141,6 +167,79 @@ class Rule:
         return None if new == old else _number(new)
 
 
+@dataclass(frozen=True)
+class GroupSource:
+    """One folder (or the files of it that ``files`` names, globs on the defining vanilla file) a group covers."""
+    path: Path
+    files: tuple[str, ...] = ("*.txt",)
+    top_level: bool = False
+    blocks: tuple[str, ...] = ()
+
+    @property
+    def name(self) -> str:
+        return self.path.name
+
+    def scope(self) -> FolderScope:
+        return FolderScope(self.name, self.path, ("*",), top_level=self.top_level, blocks=self.blocks)
+
+    def takes(self, file_name: str) -> bool:
+        return any(fnmatch.fnmatchcase(file_name, g) for g in self.files)
+
+
+@dataclass(frozen=True)
+class Group:
+    """Literacy sources the general rule leaves out, with one factor each (2026-11-28, Jan: "rein them in").
+    ``mode`` replace: each changed object written whole as a REPLACE (like the general rule); inject: an INJECT that
+    adds the difference to each changed block (buildings: the building pipeline injects into the same objects, and
+    copies of a modifier add up)."""
+    name: str
+    about: str
+    mode: str
+    rule: "Rule"
+    sources: tuple[GroupSource, ...]
+
+
+@dataclass(frozen=True)
+class CultureStatus:
+    """The culture-status penalties on maximum literacy (vanilla defines), x factor, written into ``file``'s
+    ``namespace`` block between markers."""
+    file: Path
+    namespace: str
+    vanilla_file: Path
+    keys: tuple[str, ...]
+    factor: Decimal
+
+    def value(self, vanilla: Decimal) -> Decimal:
+        if vanilla >= 0:
+            return vanilla
+        return min(Decimal(-1), (vanilla * self.factor).quantize(Decimal(1), rounding=ROUND_HALF_UP))
+
+
+LOWER_CLASSES = ("peasants", "laborers", "soldiers")
+ESTATES = ("nobles", "clergy", "burghers")
+
+
+def _group_rule(base: "Rule", name: str, spec: dict) -> "Rule":
+    """A group's rule: the general rule's keys with the group's factors."""
+    local = bool(spec.get("local", False))
+    lower = {f"global_{c}_max_literacy" for c in LOWER_CLASSES} | (
+        {f"local_{c}_max_literacy" for c in LOWER_CLASSES} if local else set())
+    extra = ((("local_max_literacy", tuple(f"local_{e}_max_literacy" for e in ESTATES)),) if local else ())
+    values = {}
+    for dotted, value in spec.get("values", {}).items():
+        folder, obj, key = dotted.split(".")
+        values[(folder, obj, key)] = Decimal(str(value))
+    return dataclasses.replace(
+        base, split_exceptions={}, split_keep_factor=Decimal(str(spec["all_class_keep"])), extra_splits=extra,
+        max_keys=frozenset(lower), max_factor=Decimal(str(spec["lower_factor"])),
+        max_minimum=Decimal(str(spec.get("lower_minimum", 1))),
+        speed_keys=frozenset({"global_monthly_literacy", "local_monthly_literacy"}),
+        speed_factor=Decimal(str(spec["speed_factor"])), speed_decimals=3,
+        speed_minimum=Decimal(str(spec.get("speed_minimum", "0.001"))), speed_keep=Decimal(0),
+        speed_small_factor=Decimal(str(spec["speed_factor"])), speed_active_folders=frozenset(),
+        negative_factor=Decimal(str(spec.get("negative_factor", 1))), values=values, groups={})
+
+
 def _number(value: Decimal) -> str:
     text = format(value.normalize(), "f")
     return text
@@ -159,7 +258,7 @@ def load_rule(repo: Path) -> Rule:
     for name, spec in raw["folders"].items():
         folders[name] = FolderScope(name, Path(spec["path"]), tuple(spec.get("include", ())), tuple(spec.get("exclude", ())),
                                     bool(spec.get("top_level", False)), bool(spec.get("skip_tag_gated", False)),
-                                    spec.get("ladder_age"))
+                                    spec.get("ladder_age"), tuple(spec.get("blocks", ())), spec.get("left_out_group"))
     values = {}
     for section in ("base_rate", "estate_start"):
         for dotted, value in raw.get(section, {}).items():
@@ -175,7 +274,7 @@ def load_rule(repo: Path) -> Rule:
         folder, obj = dotted.split(".")
         exceptions[(folder, obj)] = (Decimal(str(spec["keep"])), Decimal(str(spec["estates"])))
     m, s = raw["max_literacy"], raw["speed"]
-    return Rule(
+    base = Rule(
         split_key=str(split["key"]), split_into=tuple(split["into"]), split_exceptions=exceptions,
         max_keys=frozenset(m["keys"]), max_factor=Decimal(str(m["factor"])), max_minimum=Decimal(str(m["minimum"])),
         speed_keys=frozenset(s["keys"]), speed_factor=Decimal(str(s["factor"])), speed_decimals=int(s["decimals"]),
@@ -188,6 +287,26 @@ def load_rule(repo: Path) -> Rule:
         values=values, folders=folders, exclude_objects=excluded,
         left_out_folders={str(k): str(v) for k, v in raw.get("left_out_folders", {}).items()},
     )
+    groups = {}
+    for gname, spec in raw.get("groups", {}).items():
+        mode = str(spec.get("mode", "replace"))
+        if mode not in ("replace", "inject"):
+            raise LiteracySourcesError(f"[groups.{gname}] mode must be replace or inject, not {mode}")
+        sources = tuple(GroupSource(Path(src["path"]), tuple(src.get("files", ("*.txt",))),
+                                    bool(src.get("top_level", False)), tuple(src.get("blocks", ())))
+                        for src in spec.get("sources", ()))
+        groups[gname] = Group(gname, str(spec.get("about", "")), mode, _group_rule(base, gname, spec), sources)
+    for scope in folders.values():
+        if scope.left_out_group and scope.left_out_group not in groups:
+            raise LiteracySourcesError(f"[folders.{scope.name}] left_out_group {scope.left_out_group} is no [groups.*]")
+    culture = None
+    if "culture_status" in raw:
+        cs = raw["culture_status"]
+        culture = CultureStatus(Path(cs["file"]), str(cs["namespace"]), Path(cs["vanilla_file"]), tuple(cs["keys"]),
+                                Decimal(str(cs["factor"])))
+    return dataclasses.replace(
+        base, groups=groups, exempt={str(k): str(v) for k, v in raw.get("exempt", {}).items()},
+        culture_status=culture, exempt_defines={str(k): str(v) for k, v in raw.get("exempt_defines", {}).items()})
 
 
 def try_load_rule(repo: Path) -> Rule | None:
@@ -263,7 +382,7 @@ class Change:
 
 
 def _counts(parent: str | None, top: bool, scope: FolderScope) -> bool:
-    return (top and scope.top_level) or (parent is not None and parent.endswith("modifier"))
+    return (top and scope.top_level) or (parent is not None and (parent.endswith("modifier") or parent in scope.blocks))
 
 
 def cut_statements(rule: Rule, scope: FolderScope, obj: str, body: tuple[Stmt, ...]) -> tuple[tuple[Stmt, ...], list[Change]]:
@@ -275,6 +394,7 @@ def cut_statements(rule: Rule, scope: FolderScope, obj: str, body: tuple[Stmt, .
     and the explicit values go through ``Rule.new_value``."""
     changes: list[Change] = []
     exception = rule.split_exceptions.get((scope.name, obj))
+    splits = rule.splits
 
     def walk(stmts: tuple[Stmt, ...], path: tuple[str, ...], top: bool) -> tuple[Stmt, ...]:
         out: list[Stmt] = []
@@ -287,18 +407,29 @@ def cut_statements(rule: Rule, scope: FolderScope, obj: str, body: tuple[Stmt, .
             if s.is_block:
                 out.append(dataclasses.replace(s, value=walk(s.value, (*path, s.key or "{}"), False)))  # type: ignore[arg-type]
                 continue
-            if counts and s.op == "=" and s.key == rule.split_key:
+            if counts and s.op == "=" and s.key in splits:
                 old = _decimal(scope.name, obj, s.key, str(s.value))
-                if old > 0:
-                    keep, per_estate = exception if exception is not None else (Decimal(0), old)
+                fixed = rule.values.get((scope.name, obj, s.key))
+                if old > 0 and fixed is None:
+                    if exception is not None and s.key == rule.split_key:
+                        keep, per_estate = exception
+                    else:   # the share kept for everyone; each estate keeps vanilla's whole value
+                        keep = (old * rule.split_keep_factor).quantize(Decimal(1), rounding=ROUND_HALF_UP)
+                        per_estate = old - keep
                     if keep > 0:
                         out.append(Stmt(s.key, s.op, _number(keep)) if keep != old else s)
                     if insert_at is None:
                         insert_at = len(out)   # the estate lines follow what stays for everyone
                     if keep != old:
                         changes.append(Change(scope.name, obj, block, s.key, str(s.value), _number(keep) if keep > 0 else ""))
-                    for estate in rule.split_into:
-                        adds[estate] = adds.get(estate, Decimal(0)) + per_estate
+                    if per_estate > 0:
+                        for estate in splits[s.key]:
+                            adds[estate] = adds.get(estate, Decimal(0)) + per_estate
+                    continue
+                new = _number(fixed) if fixed is not None else rule.negative_value(old)
+                if new is not None and new != str(s.value):
+                    changes.append(Change(scope.name, obj, block, s.key, str(s.value), new))
+                    out.append(Stmt(s.key, s.op, new))
                     continue
             elif counts and s.op == "=" and s.key in rule.keys:
                 new = rule.new_value(scope.name, obj, s.key, str(s.value))
@@ -411,24 +542,83 @@ def cut_lines(rule: Rule | None, folder: str, obj: str, origin_file: str, lines:
 @dataclass
 class Result:
     changes: list[tuple[Change, str]]            # (change, written by)
-    written: dict[str, dict[str, tuple[str, tuple[Stmt, ...]]]]   # folder -> object -> (mode, body)
+    written: dict[str, dict[str, tuple[str, tuple[Stmt, ...]]]]   # folder name -> object -> (mode, body)
     left_out: list[dict[str, str]]
     problems: list[str]
     changed: list[Path]
+    paths: dict[str, Path] = field(default_factory=dict)                 # folder name -> folder path
+    owner: dict[tuple[str, str], str] = field(default_factory=dict)      # (folder name, object) -> "general" / group
+    scopes: dict[tuple[str, str], FolderScope] = field(default_factory=dict)
+    covered: dict[tuple[str, str], str] = field(default_factory=dict)    # (folder path, object) -> how it is covered
+    defines: dict[str, tuple[str, str]] = field(default_factory=dict)    # define key -> (vanilla, new)
 
     @property
     def objects(self) -> int:
         return len({(c.folder, c.obj) for c, _ in self.changes})
 
 
+GENERAL = "general"
+
+
+def _sum_lines(stmts: tuple[Stmt, ...]) -> dict[str, Decimal]:
+    out: dict[str, Decimal] = {}
+    for s in stmts:
+        if not s.is_block and s.op == "=" and s.key and LITERACY_KEY.match(s.key):
+            out[s.key] = out.get(s.key, Decimal(0)) + Decimal(str(s.value))
+    return out
+
+
+def _diff(old: tuple[Stmt, ...], new: tuple[Stmt, ...]) -> list[Stmt]:
+    a, b = _sum_lines(old), _sum_lines(new)
+    return [Stmt(k, "=", _number(b.get(k, Decimal(0)) - a.get(k, Decimal(0)))) for k in sorted(a.keys() | b.keys())
+            if b.get(k, Decimal(0)) != a.get(k, Decimal(0))]
+
+
+def inject_delta(old: tuple[Stmt, ...], new: tuple[Stmt, ...]) -> tuple[Stmt, ...] | None:
+    """An INJECT body that adds new - old to every top-level block whose literacy lines the cut changed (copies of a
+    modifier block add up); None when a change sits deeper than one block or at the top level."""
+    if _diff(old, new) or len(old) != len(new):
+        return None
+    out: list[Stmt] = []
+    for a, b in zip(old, new):
+        if not a.is_block:
+            continue
+        if not b.is_block or a.key != b.key:
+            return None
+        inner_a = [s for s in a.value if s.is_block]   # type: ignore[union-attr]
+        inner_b = [s for s in b.value if s.is_block]   # type: ignore[union-attr]
+        if Counter(literacy_lines(tuple(inner_a))) != Counter(literacy_lines(tuple(inner_b))):
+            return None
+        delta = _diff(a.value, b.value)   # type: ignore[arg-type]
+        if delta:
+            out.append(Stmt(a.key, "=", tuple(delta)))
+    return tuple(out)
+
+
+def _left_out_rows(name: str, key: str, file: str, lines: list[tuple[str, str, str]], reason: str) -> list[dict[str, str]]:
+    return [{"folder": name, "object": key, "file": file, "block": b, "key": k, "value": v, "reason": reason}
+            for b, k, v in lines]
+
+
 def plan(rule: Rule, vanilla_root: Path, mod_root: Path) -> Result:
-    changes: list[tuple[Change, str]] = []
-    written: dict[str, dict[str, tuple[str, tuple[Stmt, ...]]]] = {}
-    left_out: list[dict[str, str]] = []
-    problems: list[str] = []
+    res = Result([], {}, [], [], [])
+    handoff: dict[str, list[tuple[GroupSource, str]]] = {}
+    dbs: dict[str, tuple[dict[str, Obj], dict[str, Obj]]] = {}
+
+    def databases(path: Path) -> tuple[dict[str, Obj], dict[str, Obj]]:
+        if str(path) not in dbs:
+            dbs[str(path)] = (effective_objects(vanilla_root, None, path),
+                              effective_objects(vanilla_root, mod_root, path, skip=OUTPUTS))
+        return dbs[str(path)]
+
+    def folder_name(name: str, path: Path) -> None:
+        if res.paths.setdefault(name, path) != path:
+            res.problems.append(f"two folders share the name {name}: {res.paths[name]} and {path}")
+
+    # the general rule ([folders.*])
     for name, scope in rule.folders.items():
-        vanilla_db = effective_objects(vanilla_root, None, scope.path)
-        mod_db = effective_objects(vanilla_root, mod_root, scope.path, skip=(OUTPUT_NAME,))
+        folder_name(name, scope.path)
+        vanilla_db, mod_db = databases(scope.path)
         for key in sorted(mod_db):
             obj, vanilla = mod_db[key], vanilla_db.get(key)
             lines = literacy_lines(obj.body)
@@ -436,13 +626,20 @@ def plan(rule: Rule, vanilla_root: Path, mod_root: Path) -> Result:
                 continue
             ok, reason = _in_scope(rule, scope, obj, vanilla)
             if ok is None:
-                problems.append(f"{name}/{key}: {reason}")
+                res.problems.append(f"{name}/{key}: {reason}")
                 continue
             if not ok:
-                left_out += [{"folder": name, "object": key, "file": obj.origin[1], "block": b, "key": k, "value": v,
-                              "reason": reason} for b, k, v in lines
-                             if k == rule.split_key or k in rule.max_keys or k in rule.speed_keys]
+                if vanilla is not None and scope.left_out_group:
+                    handoff.setdefault(scope.left_out_group, []).append(
+                        (GroupSource(scope.path, ("*",), scope.top_level, scope.blocks), key))
+                    continue
+                res.left_out += _left_out_rows(name, key, obj.origin[1], [
+                    (b, k, v) for b, k, v in lines if k == rule.split_key or k in rule.max_keys or k in rule.speed_keys],
+                    reason)
+                if vanilla is not None:
+                    res.covered[(str(scope.path), key)] = f"left out: {reason}"
                 continue
+            res.covered[(str(scope.path), key)] = GENERAL
             expected, wanted = cut_statements(rule, scope, key, vanilla.body)  # type: ignore[union-attr]
             if not wanted:
                 continue
@@ -453,35 +650,195 @@ def plan(rule: Rule, vanilla_root: Path, mod_root: Path) -> Result:
                 have = Counter(literacy_lines(obj.body))
                 want = Counter(literacy_lines(expected))
                 if have != want:
-                    problems.append(f"{name}/{key} is written by {owner}: literacy lines {sorted(have - want)} should be "
-                                    f"{sorted(want - have)}" + (" (run uv run ppc start-tech apply)" if ladder else ""))
-                changes += [(c, owner) for c in wanted]
+                    res.problems.append(f"{name}/{key} is written by {owner}: literacy lines {sorted(have - want)} should be "
+                                        f"{sorted(want - have)}" + (" (run uv run ppc start-tech apply)" if ladder else ""))
+                res.changes += [(c, owner) for c in wanted]
                 continue
             if "expand_rgo_" in st.flat_text(obj.body):
                 # rgo_cost_redirects.py injects into it (or would refuse a mod replace of it on the next build)
-                problems.append(f"{name}/{key} carries an expand_rgo_*_cost_modifier: let rgo_cost_redirects.py "
-                                "replace it and carry the literacy cut there (cut_lines)")
+                res.problems.append(f"{name}/{key} carries an expand_rgo_*_cost_modifier: let rgo_cost_redirects.py "
+                                    "replace it and carry the literacy cut there (cut_lines)")
                 continue
             body, done = cut_statements(rule, scope, key, obj.body)
             mode = "REPLACE" if obj.base_defined else "TRY_REPLACE"
-            written.setdefault(name, {})[key] = (mode, body)
-            changes += [(c, OWN_WRITER) for c in done]
-    # what the folders left out on purpose hold
+            res.written.setdefault(name, {})[key] = (mode, body)
+            res.owner[(name, key)] = GENERAL
+            res.scopes[(name, key)] = scope
+            res.changes += [(c, OWN_WRITER) for c in done]
+
+    # the groups ([groups.*]): what the general rule leaves out, and the folders it never reads
+    for gname, group in rule.groups.items():
+        items: list[tuple[GroupSource, str | None]] = [*handoff.get(gname, []), *((src, None) for src in group.sources)]
+        for src, only in items:
+            folder_name(src.name, src.path)
+            vanilla_db, mod_db = databases(src.path)
+            for key in ([only] if only else sorted(mod_db)):
+                obj, vanilla = mod_db.get(key), vanilla_db.get(key)
+                if obj is None or vanilla is None or (str(src.path), key) in res.covered:
+                    continue
+                lines = literacy_lines(obj.body)
+                if not lines or (only is None and not src.takes(vanilla.origin[1])):
+                    continue
+                _group_object(rule, group, src, key, obj, vanilla, lines, res)
+
+    _coverage(rule, vanilla_root, res)
+    if rule.culture_status is not None:
+        res.defines = culture_status_values(rule, vanilla_root)
+    # what the folders left out on purpose hold (folders no group covers)
     for rel, reason in rule.left_out_folders.items():
         db = effective_objects(vanilla_root, mod_root, Path(rel))
         for key in sorted(db):
-            for b, k, v in literacy_lines(db[key].body):
-                left_out.append({"folder": Path(rel).name, "object": key, "file": db[key].origin[1], "block": b,
-                                 "key": k, "value": v, "reason": reason})
-    return Result(changes, written, left_out, problems, [])
+            if (rel, key) in res.covered:
+                continue
+            res.left_out += _left_out_rows(Path(rel).name, key, db[key].origin[1], literacy_lines(db[key].body), reason)
+    return res
 
 
+def _group_object(rule: Rule, group: Group, src: GroupSource, key: str, obj: Obj, vanilla: Obj,
+                  lines: list[tuple[str, str, str]], res: Result) -> None:
+    name, scope = src.name, src.scope()
+    where = (str(src.path), key)
+    # a mod file that defines the object whole, before or after vanilla's file (a same-path copy carries vanilla's
+    # numbers): its numbers are the mod's own; the group leaves it alone
+    owners = [f for mode, layer, f in obj.history if layer == "mod" and f not in (*OUTPUTS, vanilla.origin[1])
+              and mode in ("REPLACE", "TRY_REPLACE", "REPLACE_OR_CREATE", "CREATE")]
+    owner = owners[-1] if owners else None
+    if owner:
+        res.covered[where] = f"{group.name}: written by {owner}"
+        res.left_out += _left_out_rows(name, key, vanilla.origin[1], lines,
+                                       f"group {group.name}: written by {owner} (the mod's own numbers)")
+        return
+    if group.mode == "replace" and "expand_rgo_" in st.flat_text(obj.body):
+        res.problems.append(f"{name}/{key} carries an expand_rgo_*_cost_modifier: let rgo_cost_redirects.py "
+                            "replace it and carry the literacy cut there (cut_lines)")
+        return
+    res.covered[where] = group.name
+    body, done = cut_statements(group.rule, scope, key, obj.body)
+    if not done:
+        return
+    if group.mode == "replace":
+        res.written.setdefault(name, {})[key] = ("REPLACE" if obj.base_defined else "TRY_REPLACE", body)
+    else:
+        delta = inject_delta(obj.body, body)
+        if delta is None:
+            res.problems.append(f"{name}/{key}: group {group.name} injects, but a literacy line sits deeper than one "
+                                "block; use a replace group for it")
+            return
+        res.written.setdefault(name, {})[key] = ("INJECT" if obj.base_defined else "TRY_INJECT", delta)
+    res.owner[(name, key)] = group.name
+    res.scopes[(name, key)] = scope
+    res.changes += [(c, f"{OWN_WRITER} [{group.name}]") for c in done]
+
+
+# ---------------------------------------------------------------------------------------------- coverage
+SCAN_ROOTS = ("in_game/common", "main_menu/common")
+WRITER_TEXT = re.compile(r"\b(?:global|local)_(?:\w+_)?(?:max|monthly)_literacy\s*=")
+
+
+def _scan_folders(vanilla_root: Path) -> list[Path]:
+    folders: set[Path] = set()
+    for root in st._game_roots(vanilla_root):
+        for top in SCAN_ROOTS:
+            base = Path(root) / top
+            if base.is_dir():
+                folders |= {p.relative_to(root) for p in base.iterdir() if p.is_dir()}
+    return sorted(folders)
+
+
+def vanilla_writers(vanilla_root: Path) -> dict[tuple[str, str], tuple[str, list[tuple[str, str, str]]]]:
+    """(folder path, object) -> (defining file, literacy lines) for every vanilla or DLC object with a literacy line
+    (only files that mention literacy are read)."""
+    out: dict[tuple[str, str], tuple[str, list[tuple[str, str, str]]]] = {}
+    for folder in _scan_folders(vanilla_root):
+        for path in st.layered_files(vanilla_root, None, folder):
+            text = path.read_text(encoding="utf-8-sig", errors="replace")
+            if not WRITER_TEXT.search(text):
+                continue
+            for stmt in st.parse_statements(text):
+                if stmt.key is None or not stmt.is_block:
+                    continue
+                _mode, key = st._mode(stmt.key)
+                lines = literacy_lines(stmt.value)   # type: ignore[arg-type]
+                if lines:
+                    file, old = out.get((str(folder), key), (path.name, []))
+                    out[(str(folder), key)] = (file, [*old, *lines])
+    return out
+
+
+def _coverage(rule: Rule, vanilla_root: Path, res: Result) -> None:
+    """Every vanilla and DLC object with a literacy line is covered: by the general rule, a group, or [exempt] with a
+    reason. A game update that adds one elsewhere fails the pass (Jan, 2026-11-28: "catch everything")."""
+    for (folder, key), (file, lines) in sorted(vanilla_writers(vanilla_root).items()):
+        if (folder, key) in res.covered:
+            continue
+        reason = rule.exempt.get(f"{folder}:{key}") or rule.exempt.get(folder)
+        if reason:
+            res.covered[(folder, key)] = f"exempt: {reason}"
+            continue
+        res.problems.append(f"{folder}/{key} ({file}): literacy lines no group covers "
+                            f"{sorted({k for _b, k, _v in lines})}; add its folder or file to a [groups.*] source or "
+                            "to [exempt] in config/literacy_sources.toml")
+    used = {k for k in rule.exempt}
+    hit = {f"{f}:{k}" for f, k in res.covered} | {f for f, _ in res.covered}
+    for name in sorted(used - hit):
+        res.problems.append(f"[exempt] {name} matches no vanilla literacy source any more (vanilla changed?)")
+
+
+# ---------------------------------------------------------------------------------------------- culture status
+_DEFINE = re.compile(r"^\s*([A-Z_]+)\s*=\s*(-?[0-9.]+)", re.M)
+_BEGIN = "\t# >>> literacy_sources: culture status penalties (config/literacy_sources.toml [culture_status]; generated)"
+_END = "\t# <<< literacy_sources"
+
+
+def culture_status_values(rule: Rule, vanilla_root: Path) -> dict[str, tuple[str, str]]:
+    """key -> (vanilla, new) for the culture-status penalties; every vanilla define with LITERACY in its name must be
+    listed there or in [exempt_defines]."""
+    cs = rule.culture_status
+    assert cs is not None
+    text = (Path(vanilla_root) / "game" / cs.vanilla_file).read_text(encoding="utf-8-sig")
+    found = dict(_DEFINE.findall(text))
+    out = {}
+    for key in cs.keys:
+        if key not in found:
+            raise LiteracySourcesError(f"[culture_status] {key} is not in vanilla's {cs.vanilla_file}")
+        out[key] = (found[key], _number(cs.value(Decimal(found[key]))))
+    missing = sorted(k for k in found if "LITERACY" in k and k not in cs.keys and k not in rule.exempt_defines)
+    if missing:
+        raise LiteracySourcesError(f"vanilla literacy defines neither in [culture_status] nor [exempt_defines]: {missing}")
+    return out
+
+
+def render_defines(rule: Rule, current: str, values: dict[str, tuple[str, str]]) -> str:
+    """The mod's define file with the culture-status block (between markers) at the end of the namespace."""
+    cs = rule.culture_status
+    assert cs is not None
+    block = [_BEGIN, *(f"\t{k} = {new} # vanilla {old}" for k, (old, new) in values.items()), _END]
+    lines = current.split("\n")
+    if _BEGIN in lines:
+        a, b = lines.index(_BEGIN), lines.index(_END)
+        lines[a:b + 1] = block
+        return "\n".join(lines)
+    start = next((i for i, x in enumerate(lines) if re.match(rf"^{cs.namespace}\s*=\s*\{{", x)), None)
+    if start is None:
+        raise LiteracySourcesError(f"{cs.file}: no {cs.namespace} block")
+    depth = 0
+    for i in range(start, len(lines)):
+        code = lines[i].split("#", 1)[0]
+        depth += code.count("{") - code.count("}")
+        if depth == 0:
+            lines[i:i] = block
+            return "\n".join(lines)
+    raise LiteracySourcesError(f"{cs.file}: {cs.namespace} block not closed")
+
+
+# ---------------------------------------------------------------------------------------------- output
 def render(scope: FolderScope, blocks: dict[str, tuple[str, tuple[Stmt, ...]]]) -> str:
     lines = [
         f"# {_HEADER}",
-        "# Country-wide literacy sources (config/literacy_sources.toml): the generic objects with a country-wide maximum",
-        "# literacy or literacy speed, each whole as the game merges it (vanilla, DLC folders, the mod) with only those",
-        "# lines changed (an all-class cap moved to the three estates, lower-class caps and speed cut).",
+        "# Literacy sources (config/literacy_sources.toml): the general rule's objects (an all-class cap moved to the",
+        "# three estates, lower-class caps and speed cut) and the groups' (each with its own factors), each REPLACE whole",
+        "# as the game merges it (vanilla, DLC folders, the mod) with only those lines changed; an INJECT adds the",
+        "# difference to each changed block (copies of a modifier add up).",
     ]
     for key in sorted(blocks):
         mode, body = blocks[key]
@@ -498,10 +855,24 @@ def _csv_text(header: tuple[str, ...], rows: list[dict[str, object]]) -> str:
     return buffer.getvalue()
 
 
+def output_name(mode: str) -> str:
+    """The file a block of this mode is written to."""
+    return INJECT_OUTPUT_NAME if mode in ("INJECT", "TRY_INJECT") else OUTPUT_NAME
+
+
+def output_folders(rule: Rule) -> dict[str, Path]:
+    """Every folder name this pass may write to -> its path."""
+    out = {name: scope.path for name, scope in rule.folders.items()}
+    for group in rule.groups.values():
+        out.update({src.name: src.path for src in group.sources})
+    return out
+
+
 def apply(repo: Path, project: Path, mod_root: Path | None = None, vanilla_root: Path | None = None, *,
           write: bool = True) -> Result:
-    """Write (or with ``write=False`` only compare) the replace files; with ``write`` also the reports. Raises on a
-    problem (a file in neither list, another owner's numbers off the rule)."""
+    """Write (or with ``write=False`` only compare) the replace files and the culture-status defines; with ``write``
+    also the reports. Raises on a problem (a file in neither list, another owner's numbers off the rule, a literacy
+    source no group covers)."""
     from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root as configured_vanilla_root
 
     repo = Path(repo)
@@ -511,16 +882,22 @@ def apply(repo: Path, project: Path, mod_root: Path | None = None, vanilla_root:
     result = plan(rule, vanilla_root, mod_root)
     if result.problems:
         raise LiteracySourcesError("literacy sources: " + "; ".join(result.problems))
-    for name, scope in rule.folders.items():
-        path = mod_root / scope.path / OUTPUT_NAME
-        blocks = result.written.get(name, {})
-        if blocks:
-            if st._write(path, render(scope, blocks), write=write, bom=True):
-                result.changed.append(scope.path / OUTPUT_NAME)
-        elif path.is_file():
-            result.changed.append(scope.path / OUTPUT_NAME)
-            if write:
-                path.unlink()
+    for name, path_rel in output_folders(rule).items():
+        for file_name in OUTPUTS:
+            path = mod_root / path_rel / file_name
+            blocks = {k: v for k, v in result.written.get(name, {}).items() if output_name(v[0]) == file_name}
+            if blocks:
+                if st._write(path, render(FolderScope(name, path_rel, ()), blocks), write=write, bom=True):
+                    result.changed.append(path_rel / file_name)
+            elif path.is_file():
+                result.changed.append(path_rel / file_name)
+                if write:
+                    path.unlink()
+    if rule.culture_status is not None:
+        target = mod_root / rule.culture_status.file
+        current = target.read_text(encoding="utf-8-sig")
+        if st._write(target, render_defines(rule, current, result.defines), write=write, bom=True):
+            result.changed.append(rule.culture_status.file)
     if write:
         rows = [{"folder": c.folder, "object": c.obj, "block": c.block, "key": c.key, "old": c.old, "new": c.new,
                  "written_by": by} for c, by in result.changes]
@@ -531,14 +908,18 @@ def apply(repo: Path, project: Path, mod_root: Path | None = None, vanilla_root:
 
 
 def summary(result: Result, *, check: bool = False) -> str:
-    per_folder = Counter(c.folder for c, _ in result.changes)
-    objects = Counter(f for f, _ in {(c.folder, c.obj) for c, _ in result.changes})
-    own = sum(len(v) for v in result.written.values())
+    per_owner = Counter(result.owner.values())
+    general = [c for c, by in result.changes if not by.startswith(f"{OWN_WRITER} [")]
+    objects = len({(c.folder, c.obj) for c in general})
+    own = per_owner.get(GENERAL, 0)
     if check:
         state = "current" if not result.changed else "OFF (run uv run ppc literacy apply): " + ", ".join(map(str, result.changed))
     else:
         state = f"{len(result.changed)} files rewritten" if result.changed else "unchanged"
-    parts = ", ".join(f"{f} {objects[f]}/{per_folder[f]}" for f in sorted(per_folder))
-    return (f"Literacy sources: {result.objects} objects, {len(result.changes)} values cut (objects/values: {parts}); "
-            f"{own} replaced here, {result.objects - own} by their own pass; {len(result.left_out)} literacy lines "
-            f"left out; {state}.")
+    groups = ", ".join(f"{g} {n}" for g, n in sorted(per_owner.items()) if g != GENERAL)
+    covered = Counter(v.split(":")[0] for v in result.covered.values())
+    return (f"Literacy sources: general {objects} objects, {len(general)} values ({own} replaced here, {objects - own} by "
+            f"their own pass); groups (objects written): {groups or 'none'}; {len(result.covered)} vanilla sources "
+            f"covered ({', '.join(f'{k} {v}' for k, v in sorted(covered.items()))}); culture status "
+            f"{', '.join(f'{k} {o} -> {n}' for k, (o, n) in result.defines.items()) or 'not set'}; "
+            f"{len(result.left_out)} literacy lines left as they are; {state}.")

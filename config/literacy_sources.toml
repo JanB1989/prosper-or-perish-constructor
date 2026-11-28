@@ -83,6 +83,7 @@ active_minimum = 0.01
 path = "in_game/common/advances"
 top_level = true                 # an advance's body is its modifier
 ladder_age = "age_1_traditions"  # these are written by the starting technology ladder
+left_out_group = "specific"      # what the general rule leaves out here: [groups.specific]
 include = ["0_age_of_*.txt", "1_*.txt", "2_*.txt", "3_*.txt", "4_choices_*.txt", "colonial_nations.txt", "ctype_*.txt",
            "government_*.txt", "diplomacy_unlocks.txt", "canal_advances.txt", "new_world.txt"]
 exclude = ["country_*.txt", "culture_*.txt", "religion_*.txt", "region_*.txt", "frankokratia.txt", "beyliks.txt",
@@ -94,17 +95,20 @@ include = ["*.txt"]
 
 [folders.laws]
 path = "in_game/common/laws"
+left_out_group = "specific"
 include = ["*.txt"]
 exclude = ["02_country_specific.txt", "d009_02_country_specific.txt"]
 
 [folders.government_reforms]
 path = "in_game/common/government_reforms"
+left_out_group = "specific"
 skip_tag_gated = true
 include = ["common.txt", "monarchy.txt", "republic.txt", "steppe_horde.txt", "theocracy.txt"]
 exclude = ["country_specific.txt", "d009_*.txt"]
 
 [folders.estate_privileges]
 path = "in_game/common/estate_privileges"
+left_out_group = "specific"
 skip_tag_gated = true
 include = ["*.txt"]
 
@@ -120,23 +124,119 @@ include = ["*.txt"]
 path = "in_game/common/religious_schools"
 include = ["*.txt"]
 
-# Folders left out on purpose (Jan decides later); the pass lists their literacy lines in
-# artifacts/data/literacy_sources/left_out.csv: "<path>" = reason.
+# Folders left out on purpose (none since 2026-11-28: every literacy source is in the general rule, a group or
+# [exempt]); the pass lists literacy lines of folders named here in artifacts/data/literacy_sources/left_out.csv.
 [left_out_folders]
-"in_game/common/building_types" = "buildings (another pass; unique and event-only buildings)"
-"in_game/common/gods" = "gods"
-"in_game/common/avatars" = "avatars"
-"in_game/common/cabinet_actions" = "cabinet actions"
-"in_game/common/bureaucracies" = "bureaucracies"
-"in_game/common/parliament_issues" = "parliament issues (only while in debate)"
-"in_game/common/religious_order_callings" = "religious order callings"
-"in_game/common/traits" = "character traits"
-"in_game/common/artist_types" = "artist types"
-"in_game/common/holy_site_types" = "holy site types (local)"
-"in_game/common/town_rights" = "town rights (local)"
-"main_menu/common/static_modifiers" = "static modifiers (timed event modifiers, local modifiers)"
 
 # Objects in an included file that stay anyway: "<folder>.<object>" = reason.
 [exclude_objects]
 "government_reforms.citizenship_through_service" = "only with the Latinization vs Hellenization value (Fate of the Phoenix, Byzantine successors)"
 "government_reforms.latin_tutors" = "only with the Latinization vs Hellenization value (Fate of the Phoenix, Byzantine successors)"
+
+# ======================================================================================================== groups
+# 2026-11-28 (Jan: "I don't mind country and culture advances [that give literacy]; these can exist, but they need to
+# be reined in also, though not as much as our general rein-in. Discriminated culture stuff, these all need to be
+# reined in. So audit every one of these ... Probably needs a config for this, so that we can change it at
+# compilation time and catch everything"). Every vanilla and DLC object with a literacy line is covered: by the
+# general rule above, by one group below, or by [exempt]; `ppc literacy apply|check` (and so `ppc build`) fails on one
+# that is not, so a game update cannot add a literacy source unseen.
+# Each group: all_class_keep = share of a positive all-class cap (global_max_literacy, and local_max_literacy where
+# local = true) kept for everyone, the rest goes to nobles, clergy and burghers so each estate keeps vanilla's value
+# (the general rule keeps 0); lower_factor = peasants', laborers' and soldiers' caps (general 0.4); speed_factor =
+# global_/local_monthly_literacy (general: 0.08 passive, 0.4 chosen); negative_factor = penalties (negative caps);
+# values = explicit numbers, "<folder>.<object>.<key>" = value. Whole numbers for caps (at least 1, penalties at most
+# -1), three decimals for speed (at least 0.001). mode replace: the changed object whole as a REPLACE into
+# <folder>/zz_pp_literacy_sources.txt; mode inject: an INJECT adding the difference to each changed block (buildings,
+# which the building pipeline injects into).
+
+[groups.specific]
+about = "country, culture, religion and region advances; country-specific laws, reforms and estate privileges; bureaucracies"
+mode = "replace"
+all_class_keep = 0.6   # +10 for everyone -> +6 for the commoners, +10 for each estate (general: 0 and +10)
+lower_factor = 0.6     # +10 -> +6 (general +4)
+speed_factor = 0.2     # 0.02 -> 0.004 (general passive 0.08: 0.02 -> 0.004 at its minimum)
+negative_factor = 0.4
+local = true
+sources = [
+  { path = "in_game/common/bureaucracies" },
+]
+
+[groups.events]
+about = "timed and event modifiers (static modifiers), character traits, artist types"
+mode = "replace"
+all_class_keep = 0.6
+lower_factor = 0.6
+speed_factor = 0.4     # like what a country chooses: 0.1 -> 0.04 a month while the modifier runs (ten Village School levels)
+negative_factor = 0.4
+local = true
+sources = [
+  { path = "main_menu/common/static_modifiers", top_level = true },
+  { path = "in_game/common/traits" },
+  { path = "in_game/common/artist_types" },
+]
+# Invite Foreign Cleric (a generic action any country can take, 0.33 a month in vanilla, 41 x the general passive
+# scale): to the chosen tier's top, like a law at 0.1 (0.04)
+values = { "static_modifiers.invited_foreign_cleric_modifier.global_monthly_literacy" = 0.04 }
+
+[groups.choices]
+about = "what a country picks outside the general folders: cabinet actions, parliament issues, religious order callings, gods, avatars, holy sites, town rights"
+mode = "replace"
+all_class_keep = 0.6
+lower_factor = 0.6
+speed_factor = 0.4     # the general rule's chosen tier
+negative_factor = 0.4
+local = true
+sources = [
+  { path = "in_game/common/cabinet_actions" },
+  { path = "in_game/common/parliament_issues", blocks = ["modifier_when_in_debate"] },
+  { path = "in_game/common/religious_order_callings" },
+  { path = "in_game/common/gods" },
+  { path = "in_game/common/avatars" },
+  { path = "in_game/common/holy_site_types" },
+  { path = "in_game/common/town_rights" },
+]
+
+[groups.schools]
+about = "buildings that stand in many places (culture, religion, estate, town, foreign buildings: Jesuit College ...): the Library's scale"
+mode = "inject"
+all_class_keep = 0.6   # country-wide caps a building gives (capital_country_modifier); local caps stay, like every local cap
+lower_factor = 0.6
+speed_factor = 0.08    # 0.1 -> 0.008, the Library's speed (vanilla 0.1)
+negative_factor = 0.4
+local = false
+sources = [
+  { path = "in_game/common/building_types", files = ["culture_buildings.txt", "religion_buildings.txt", "estate_buildings.txt", "town_buildings.txt", "foreign_buildings.txt"] },
+]
+
+[groups.wonders]
+about = "unique, capital and event-only buildings (one in the world or one per country)"
+mode = "inject"
+all_class_keep = 0.6
+lower_factor = 0.6
+speed_factor = 0.2     # 0.25 -> 0.05: about six Library levels for one wonder
+negative_factor = 0.4
+local = false
+sources = [
+  { path = "in_game/common/building_types", files = ["unique_buildings.txt", "event_only_buildings.txt", "capital_buildings.txt", "d009_*.txt", "D008_*.txt"] },
+]
+
+# Literacy lines left as they are on purpose: "<folder path>" or "<folder path>:<object>" = reason.
+[exempt]
+
+# The culture-status penalties on maximum literacy (vanilla defines): x factor, so a discriminated culture's commoners
+# keep part of the 5-10 points a Village School level gives them (vanilla -15 would wipe out one and a half levels).
+[culture_status]
+file = "loading_screen/common/defines/pp_defines_adjustments.txt"
+namespace = "NPop"
+vanilla_file = "loading_screen/common/defines/00_defines.txt"
+keys = ["PRIMARY_CULTURE_MAX_LITERACY", "ACCEPTED_CULTURE_MAX_LITERACY", "TOLERATED_CULTURE_MAX_LITERACY",
+        "IGNORED_CULTURE_MAX_LITERACY", "DISCRIMINATED_CULTURE_MAX_LITERACY"]
+factor = 0.4
+
+# Vanilla defines with LITERACY in the name that are no source: "<key>" = reason.
+[exempt_defines]
+"AI_LITERACY_LOCAL_GROWTH_RATE_IMPORTANCE" = "AI valuation of literacy, no source"
+"AI_LITERACY_GLOBAL_GROWTH_RATE_IMPORTANCE" = "AI valuation of literacy, no source"
+"AI_LITERACY_UTILITY_FACTOR" = "AI valuation of literacy, no source"
+"AI_LITERACY_BELOW_TARGET_UTILITY_FACTOR" = "AI valuation of literacy, no source"
+"INTEL_THRESHOLD_LOCATION_LITERACY" = "spy network threshold to see a location's literacy, no source"

@@ -2858,10 +2858,7 @@ pp_cplan_right_allow_studium_privileges = {
 	scope:target = {
 		custom_tooltip = {
 			text = studium_privileges_rank_tt
-			OR = {
-				location_rank = location_rank:city
-				location_rank = location_rank:megalopolis
-			}
+			OR = { location_rank = location_rank:city location_rank = location_rank:megalopolis }
 		}
 	}
 }
@@ -3210,9 +3207,7 @@ pp_cplan_right_site_novo_brdo_charter = {
 }
 
 pp_cplan_right_potential_borough_customals = {
-	culture = {
-		has_culture_group = culture_group:british_group
-	}
+	culture = { has_culture_group = culture_group:british_group }
 }
 pp_cplan_right_allow_borough_customals = {
 	scope:target = {
@@ -3485,10 +3480,7 @@ pp_cplan_right_site_imperial_breadbasket_rights = {
 pp_cplan_right_potential_scholai_literacy_rights = {
 	OR = {
 		culture = { has_culture_group = culture_group:greek_group }
-		culture_group_percentage_in_country = {
-			culture_group = culture_group:greek_group
-			value > 0.25
-		}
+		culture_group_percentage_in_country = { culture_group = culture_group:greek_group value > 0.25 }
 	}
 }
 pp_cplan_right_allow_scholai_literacy_rights = {

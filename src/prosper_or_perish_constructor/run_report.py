@@ -347,7 +347,14 @@ def load_run(dataset: Path, playthrough: str | None = None, labels: Labels | Non
 
         standing = buildings.filter(pl.col("snapshot_id").is_in(wanted)
                                     & pl.col("building_type").is_in(improvements.members["building_type"].to_list()))
-        run.improvements = room(improvements, locations, standing.collect())
+        # the owners' advances for the cap factor steps (polders, 2026-11-28); without the table only the base factor
+        advances = None
+        steps = sorted({a for _, s in improvements.factors.values() for a in s})
+        scan = _scan_optional(dataset, "country_advances", playthrough) if steps else None
+        if scan is not None:
+            advances = (scan.filter(pl.col("snapshot_id").is_in(wanted) & pl.col("advance").is_in(steps))
+                        .select("snapshot_id", pl.col("country_id").cast(pl.Int64), "advance").collect())
+        run.improvements = room(improvements, locations, standing.collect(), advances)
     _load_investment(run, dataset, wanted)
     _load_urban(run, dataset, wanted)
     return run

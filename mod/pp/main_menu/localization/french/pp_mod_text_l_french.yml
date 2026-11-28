@@ -155,8 +155,6 @@
   pp_pan_amalgamation_mines_desc: "Stamp mills and retort furnaces support larger precious-metal recovery where gold and mercury deposits can sustain the work."
   pp_suez_canal_advance_tt: "Unlocks the #Y $build_suez_canal.title$#! [decision|e]"
   pp_panama_canal_advance_tt: "Unlocks the #Y $build_panama_canal.title$#! [decision|e]"
- # pp_alliance_aim_rule_l_english.yml
- pp_alliance_aim_rule_tt: "Neither of us already rules much of the land it means to take from the other while the other is far weaker. A realm that dominates a land it aims at makes no [alliance|e] or [guarantee|e] with its weak holders."
  # pp_alum_quarry_l_english.yml
 
 # >>> eu5-building-pipeline:alum_quarry:localization
@@ -3282,7 +3280,7 @@ PP_EU_LAND_SOURCES: "Where Arable Land Comes From"
 PP_EU_LAND_SOURCE_NATURAL: "The Land Itself"
 PP_EU_LAND_SOURCE_NATURAL_DESC: "[climate|e], [vegetation|e], [topography|e], soil, fertility, rivers and coasts decide what the land can feed. Fertile river valleys feed many, deserts and mountains few."
 PP_EU_LAND_SOURCE_IMPROVEMENTS: "Land Improvements"
-PP_EU_LAND_SOURCE_IMPROVEMENTS_DESC: "Clearing, draining, irrigating and terracing win new land. How far a location can be improved depends on its geography and grows with its [development|e]."
+PP_EU_LAND_SOURCE_IMPROVEMENTS_DESC: "Clearing, draining, irrigating and terracing win new land. How far a location can be improved depends on its geography and grows with its [development|e]. The works themselves raise its [development|e] slowly over the generations, the most where drains, dikes, canals and terraces reshape the land for good."
 PP_EU_LAND_SOURCE_BUILDINGS: "Work in Town"
 PP_EU_LAND_SOURCE_BUILDINGS_DESC: "Whoever works in a [building|e] no longer lives off a plot of their own: their land is [pp_townsfolk|e], which adds as much as it uses. A job for an idle peasant frees their share of the [ShowModifier('pp_subsistence_land')]."
 PP_EU_LAND_IMPROVEMENTS_ROW: "#T Land improvements#!\neach where the land suits it"
@@ -7527,6 +7525,8 @@ PP_BUILDING_MAINTENANCE_RULE_ACTIVE: ""
   MODIFIER_TYPE_NAME_pp_hanseatic_shipwright_guild_price_cost_modifier: "[ShowBuildingTypeName('hanseatic_shipwright_guild')|e] Cost"
   MODIFIER_TYPE_DESC_pp_hsa_burgtor_price_cost_modifier: "Affects the cost of building [ShowBuildingTypeName('hsa_burgtor')|e]."
   MODIFIER_TYPE_NAME_pp_hsa_burgtor_price_cost_modifier: "[ShowBuildingTypeName('hsa_burgtor')|e] Cost"
+  MODIFIER_TYPE_DESC_pp_academy_of_sciences_price_cost_modifier: "Affects the cost of building [ShowBuildingTypeName('academy_of_sciences')|e]."
+  MODIFIER_TYPE_NAME_pp_academy_of_sciences_price_cost_modifier: "[ShowBuildingTypeName('academy_of_sciences')|e] Cost"
  # pp_modifiers_l_english.yml
 STATIC_MODIFIER_NAME_pp_harder_ai_harder_modifier: "Harder AI Food Efficiency"
 STATIC_MODIFIER_NAME_pp_harder_ai_very_hard_modifier: "Very Hard AI Food Efficiency"
@@ -9596,6 +9596,8 @@ PP_RGO_CHIP_HELP: "The raw material this [location|e] produces. Its natural [rgo
  # pp_rural_daywork_yard_l_english.yml
 
 # >>> eu5-building-pipeline:rural_daywork_yard:localization
+  pp_day_labour: "Day Labour"
+  pp_day_labour_desc: "Villages and towns learn to hire hands by the day. Households that cannot live from their own fields go to a [ShowBuildingTypeName('rural_daywork_yard')|e] or a [ShowBuildingTypeName('hired_labor_yard')|e] for wages, and the work they sell becomes [ShowGoodsName('manual_labor')|e] in the market. It pays only where hands are scarce."
   rural_daywork_yard: "Hiring Fair"
   rural_daywork_yard_desc: "Peasant households come to a village hiring fair to take paid work in the fields, with their oxen, and at ditches and dykes nearby."
   rural_daywork_yard_slot_0: "Day Workers"
@@ -9804,13 +9806,15 @@ PP_RGO_CHIP_HELP: "The raw material this [location|e] produces. Its natural [rgo
   PP_BUILDING_LEVEL_EDUCATION_POLICY: "From the $education_masses_law$ policy"
   PP_BUILDING_LEVEL_SPECIALIZATION_RIGHTS: "From Specialization Town Rights"
   pp_academy_of_sciences: "Society of Sciences"
-  pp_academy_of_sciences_desc: "A learned society under the patronage of the state, where scholars meet, write to their peers abroad, repeat each other's experiments and print what they find. It stands in our capital and speeds up the [research|e] of the whole country. It draws its fellows from our [ShowBuildingTypeName('university')|e] buildings: the more of them the country holds, the larger the society can grow."
+  pp_academy_of_sciences_desc: "A learned society under the patronage of the state, where scholars meet, write to their peers abroad, repeat each other's experiments and print what they find. It stands in our capital and speeds up the [research|e] and raises the [literacy|e] of the whole country. It draws its fellows from our [ShowBuildingTypeName('university')|e] buildings: the more of them the country holds, the larger the society can grow. It grows one level at a time, slowly, and every level costs more than the last. It keeps its levels when the capital is lost for a time or moved, but it works only while it stands in our [capital|e]."
   pp_academy_of_sciences_maintenance: "[ShowBuildingTypeName('pp_academy_of_sciences')|e] Upkeep"
   pp_academy_of_sciences_maintenance_desc: "The fellows need books and paper for their transactions, glass for lenses and vessels and fine instruments for their experiments."
   pp_academy_of_sciences_advance: "Societies of Sciences"
   pp_academy_of_sciences_advance_desc: "Natural philosophers no longer work alone. Under a charter of the state they form a society that meets, tests and publishes. We may build the [ShowBuildingTypeName('pp_academy_of_sciences')|e] in our capital."
   PP_BUILDING_LEVEL_LOCATION_RANK: "From the Rank of the Location"
   PP_BUILDING_LEVEL_UNIVERSITIES: "From the [ShowBuildingTypeName('university')|e] Buildings of our Country"
+  PP_BUILDING_LEVEL_ONE_AT_A_TIME: "One Level at a Time"
+  pp_academy_of_sciences_price: "[ShowBuildingTypeName('pp_academy_of_sciences')|e] Price"
   MODIFIER_TYPE_NAME_local_pp_nobles_literacy: "Literacy of the [ShowPopTypeName('nobles')]"
   MODIFIER_TYPE_DESC_local_pp_nobles_literacy: "How well the [ShowPopTypeName('nobles')] of this location read. A new [institution|e] takes hold where the upper classes can read about it."
   MODIFIER_TYPE_NAME_local_pp_clergy_literacy: "Literacy of the [ShowPopTypeName('clergy')]"
@@ -12145,6 +12149,9 @@ PP_RGO_CHIP_HELP: "The raw material this [location|e] produces. Its natural [rgo
   BUILDING_LEVEL_WB_MAXIMUM: "Upper limit"
   BUILDING_LEVEL_WB_FIRST_LEVEL: "Room for one level"
   BUILDING_LEVEL_WB_QUEUED: "Related [buildings|e] under construction"
+  BUILDING_LEVEL_WB_CAP_FACTOR: "Works on a larger scale"
+  BUILDING_LEVEL_WB_CAP_FACTOR_BASE: "Base"
+  BUILDING_LEVEL_WB_CAP_FACTOR_ADVANCES: "From our advances"
   BUILDING_LEVEL_WB_CLIMATE_ARCTIC: "$arctic$ ([climate|e])"
   BUILDING_LEVEL_WB_CLIMATE_ARID: "$arid$ ([climate|e])"
   BUILDING_LEVEL_WB_CLIMATE_COLD_ARID: "$cold_arid$ ([climate|e])"
@@ -12241,6 +12248,9 @@ PP_RGO_CHIP_HELP: "The raw material this [location|e] produces. Its natural [rgo
   MODIFIER_TYPE_DESC_pp_wb_levels_polders: "Each level of [ShowBuildingTypeName('polders')|e] takes one level of the [ShowBuildingTypeName('irrigation_systems')|e] Capacity it shares with related [buildings|e]."
   MODIFIER_TYPE_NAME_pp_wb_levels_qanats: "Uses [ShowBuildingTypeName('irrigation_systems')|e] Capacity"
   MODIFIER_TYPE_DESC_pp_wb_levels_qanats: "Each level of [ShowBuildingTypeName('qanats')|e] takes one level of the [ShowBuildingTypeName('irrigation_systems')|e] Capacity it shares with related [buildings|e]."
+ # pp_wb_cap_factor_l_english.yml
+  MODIFIER_TYPE_NAME_pp_polders_cap_factor: "Larger [ShowBuildingTypeName('polders')|e] Works"
+  MODIFIER_TYPE_DESC_pp_polders_cap_factor: "Each point lets every location of ours hold the room of its [ShowBuildingTypeName('polders')|e] once more."
  # pp_weapon_factory_l_english.yml
 
 # >>> eu5-building-pipeline:weapon_factory:localization

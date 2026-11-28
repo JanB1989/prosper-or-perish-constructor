@@ -34,6 +34,7 @@ REPLACE:irrigation_systems = {
     local_population_capacity = 5
     pp_wb_levels_irrigation_systems = 1
     free_building_levels = 0.5
+    local_monthly_development = 0.0002
   }
 
   unique_production_methods = {

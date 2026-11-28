@@ -1,0 +1,16 @@
+﻿# Prosper or Perish - literacy conditions (2026-11-28, Jan; hand-written). AGENTS.md "Literacy Conditions and Sources".
+
+# Location scope, 0..100: the literacy of the learned classes (nobles, clergy and burghers together, by size), from the
+# hidden estate modifiers of pp_institution_spread.txt; 0 where none of them live. Read through the capital by the
+# scholars' calling zeal (00_catholic.txt: / 20, vanilla country average / 12) and the imperial examination candidates
+# (imperial_examination_events.txt: / 8, vanilla country average / 4). Median over the capitals of the twenty most
+# populous states: 28 in 1402, 31-41 in 1502, 45-52 in 1602, 62-65 in 1702, 75-80 in 1802 (runs 2ae8dd7a, bd7d9616).
+pp_learned_literacy = {
+	value = 0
+	if = {
+		limit = { pp_upper_class_share > 0 }
+		value = pp_upper_class_literate
+		divide = pp_upper_class_share
+		multiply = 100
+	}
+}

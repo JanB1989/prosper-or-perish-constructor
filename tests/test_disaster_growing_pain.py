@@ -136,7 +136,25 @@ def test_copies_are_current_and_vanilla_is_the_reviewed_one(game) -> None:
     assert dgp.read_pins(ROOT) == dgp.current_pins(game), (
         "a vanilla disaster file changed: review its class, can_end and EXIT_NUMBERS, then ppc disasters apply and pin")
     names = {p.name for p in COPIES.glob("*.txt")}
-    assert names == {p.name for k, p in _vanilla(game).items() if k in dgp.COVERED}, "only general disasters are copied"
+    assert names == {p.name for k, p in _vanilla(game).items() if k in dgp.COVERED or k in dgp.CONDITIONS}, (
+        "only general disasters and those with literacy conditions are copied")
+
+
+def test_literacy_condition_copies_are_vanilla_with_the_replacements_only(game) -> None:
+    """2026-11-28 (Jan): the literacy branch of the revolution and Aspiration for Liberty reads one pop type in the
+    capital; a disaster outside the growing-pain rule is vanilla's text with those replacements and nothing else."""
+    assert set(dgp.CONDITIONS) == {"revolution_disaster", "aspiration_for_liberty"}
+    for key, source in _vanilla(game).items():
+        if key not in dgp.CONDITIONS:
+            continue
+        ctext = (COPIES / source.name).read_text(encoding="utf-8-sig")
+        start = re.sub(r"#[^\n]*", "", ctext).split("can_start", 1)[1].split("can_end", 1)[0]
+        assert "average_country_literacy" not in start, key
+        for _find, new in dgp.CONDITIONS[key]:
+            assert ctext.count(new) == 1, (key, new)
+        if key not in dgp.COVERED:
+            vtext = dgp.apply_conditions(key, source.read_text(encoding="utf-8-sig"))
+            assert ctext == f"{dgp.CONDITIONS_HEADER}\n{vtext}", key
 
 
 def test_each_copy_is_vanilla_with_the_rule_added(game) -> None:
@@ -144,7 +162,7 @@ def test_each_copy_is_vanilla_with_the_rule_added(game) -> None:
         if key not in dgp.COVERED:
             continue
         relief = dgp.COVERED[key].relief is not None
-        vtext = source.read_text(encoding="utf-8-sig")
+        vtext = dgp.apply_conditions(key, source.read_text(encoding="utf-8-sig"))
         ctext = (COPIES / source.name).read_text(encoding="utf-8-sig")
         vkey, vin, vdis = _parts(vtext)
         ckey, cin, cdis = _parts(ctext)

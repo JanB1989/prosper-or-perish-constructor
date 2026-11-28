@@ -66,6 +66,48 @@
   Workers are laid off whenever profit at full staffing is negative unless the AI subsidises; `can_close` /
   `ai_forbid_shutdown` do not stop that.
 
+## Labour Yards 2026-11-28
+
+- Why (Jan: "It should not be the case that at floor price the labour yard makes money ... They should not make a profit
+  at base price and should make a profit once the price increases a little bit. And there need to be tests for this";
+  "I still want it behind an advance to stop the initial build-up"). Run 2ae8dd7a: labour was never short. The good's
+  own base production (3.0 per 1,000 idle peasants) made 564k a month against 5.2k demanded in 1342, no market had
+  demand above production in any snapshot, and the price sat at its floor (0.21 of default) from 1342 on. Yet Daywork
+  Yards (Hiring Fairs) went from 230 levels in 1342 to 2,280 in 1402 (Porters' Halls 3 -> 378) at falling profit (0.73
+  -> 0.21 gold a level a month) and staffing (100 -> 74 %): their recipes broke even at 2.2-2.5 gold with inputs at
+  default prices, but the inputs stood at 0.3-0.5 of default (break-even 0.8-1.0), and the Market leg (margin 1.06 at
+  labour's base price, which is its floor) passed the AI's 1.05 gate at the floor. `ppc labour check` skips methods
+  that make labour, so nothing saw it. The setup places no labour yard (the 230 levels were built in 1337-42, while
+  the start price of 5 gold fell to the floor).
+- Retune: every method whose output is `manual_labor` breaks even at labour 1.5 gold (0.30 of its default price) with
+  its inputs at their settled market prices (`start_market_stock.csv` x the default price). Inputs kept, outputs set:
+  Hiring Fair harvest gangs 1.45 -> 0.928, ditch gangs 1.45 -> 0.804, ox teams 1.5 -> 0.781; Porters' Hall sack
+  porters 2.85 -> 1.94, labour exchange 4 -> 3.37, carters 4.1 -> 3.45; Slave Gang Barracks provision grounds 2.5 ->
+  2.718 (it broke even at 1.63), salt fish 2.75 -> 2.396, grain rations 2.85 -> 2.684. The Market leg's margin for
+  labour is 0.67 (`[production_gate.leg] margin_by_good`; the leg is 0.015 offset -> 0.01 labour), so the AI's gate
+  opens at 1.57 gold (0.31 of default). At
+  the floor every method makes 0.67 of its cost, so even a +45 % output bonus does not pay there. The same break-even
+  everywhere keeps the order of the yards: profit per level = output x (price - 1.5), and the dearer Porters' Hall makes
+  two to four times the Hiring Fair's labour per level.
+- Rule and test: `[production_labour.producers]` (break_even_share 0.30, open_share 0.32) and
+  `tests/test_labour_producers.py`, which finds every labour-making method in the compiled mod: profit <= 0 and margin
+  below the AI threshold at the floor, profit > 0 at open_share, break-even at the configured share (to the output
+  rounding), every Market leg below the threshold at the floor and at or above it at open_share. A new labour producer
+  is covered without editing the test; a good without a settled price fails it by name.
+- Advance Day Labour (`pp_day_labour`, rural_daywork_yard blueprint): unlocks all three yards (the age-3 Labour
+  Exchange method gate stays). Second age (Jan: a short research time, because the AI researches one advance at a
+  time and a dear one blocks everything else; labour was short nowhere before 1452, and the retune already stops the
+  yards at the floor), general, under Renaissance Urbanisation (towns grow, hands are hired for wages; one of the
+  general second-age advances most countries reach), normal cost (25 x 1.15 = 28.75 points while the second age is
+  current, about 2.4 years at research 1.0; 19.55 once it is past), `ai_weight` 40. Nobody starts in the second age,
+  so the starting technology ladder does not list it and no start building depends on it (the setup places no labour
+  yard). Expected from when Renaissance Urbanisation reached half of each start group's land in run 2ae8dd7a
+  (snapshots every 10 years), plus two to three years and the AI's pick: groups 8-9 about 1425-1435, group 7 about
+  1415-1425, group 6 about 1435-1445, groups 2-5 about 1555. Earlier the same day it was a first-age advance under
+  Peasant Connections at ladder level 10 (cost 0.5, then 6.0). The Construction Plan builds through
+  `location_and_owner_can_build`, which reads the unlock.
+  Icon: the Hiring Fair art at 256 px (`main_menu/gfx/interface/advance/pp_day_labour.dds`). Not tested in game.
+
 ## Farm Tiers 2026-11-28
 
 - What (Jan, 2026-11-28; not tested in game): the crop farm tiers 0-3 (all eight chains, cattle included) take more
@@ -97,10 +139,15 @@
   land per level plus its own and its lower tiers' standing levels one for one (an upgrade converts one level), and
   the land a conversion frees shows as free land afterwards; the "other farms under construction" helper is one per
   land in such a line. The land bars read every farm's own land (`arable_land_bar.py`); the start places only tier 0.
-- Level counters: `local_pp_farm_levels` per tier 1 / 0.8 / 0.6 / 0.4 (land / 5). Readers: the Cookshop / Public
-  Kitchen cap (`food_level_counts.py` sums counter x level, so the cap counts farm land / 5), the kitchens' AI weight
-  by province farms (same sum), the farms' spread term (-4 per counted level: by land), the Construction Plan's
-  maker list and the vanilla `farming_village` replacement (presence only).
+- Level counters: `local_pp_farm_levels` = 1 per standing level on every tier (2026-11-28, Jan: "It should be based
+  on how many farms are built, not counting farmland. It's a reward for building farms."; cb5b8481 had 1 / 0.8 / 0.6 /
+  0.4 by land for a few hours). Readers: the Cookshop / Public Kitchen cap (`food_level_counts.py` sums counter x
+  level: province farm levels / 5), the kitchens' AI weight by province farms (same sum), the farms' spread term (-4
+  per farm level in the location), the Construction Plan's maker list and the vanilla `farming_village` replacement
+  (presence only). Effect: on arable land a tier 3 location holds 2.5x the levels of tier 0 (land 2 against 5), so a
+  fully upgraded arable province can reach up to 2.5x the kitchen cap from its farms (cattle land is 2 on every tier:
+  no change there); the farm spread term pushes 2.5x harder against an upgraded location. The start places only tier 0,
+  so the start model does not move.
 - Every land farm that makes food makes at least 0.2 a level more than its workers did as subsistence peasants
   (`tests/test_land_farm_food.py`, reads `SUBSISTENCE_AGRICULTURE`; workers of any class count, food = flat food + each
   slot's largest Province Food output; land farms without food, horses, elephants, plantations, are left out): sheep
@@ -362,8 +409,8 @@
   Provisioned Crews methods break even at victuals 2.4 at default prices (run 5: Extra Rations took 219 of the mills'
   235 victuals in 1522, a quarter of all victuals demand, mostly at a loss).
 - Cookshop / Public Kitchen = farm reward (2026-10-03, Jan): `cookshop_max_level` = the province's standing farm,
-  orchard, fishery and flock levels / 5, a crop farm tier counting by its land, land per level / 5 (1 / 0.8 / 0.6 / 0.4
-  since 2026-11-28, see Farm Tiers) (`pp_location_province_farm_levels`; the counters `local_pp_farm_levels` /
+  orchard, fishery and flock levels / 5, one per level on every crop farm tier (Jan, 2026-11-28: a reward for farms
+  built, not farm land; see Farm Tiers) (`pp_location_province_farm_levels`; the counters `local_pp_farm_levels` /
   `local_pp_staple_levels` sit in `raw_modifier`, so staffing does not move the cap and the over-cap cull does not eat
   Cookshops; crop_farms.py renders them there, `start_simulation` reads both blocks) + half a level per standing
   Victualling Yard level in the province (2026-10-04, Jan: raw `local_pp_victualling_yard_levels`,
@@ -1006,15 +1053,40 @@
   (`pp_library_max_level`: 1, town 2, city and megalopolis 3); a University needs two Library levels in its location
   (`pp_library_levels >= 2` in `allow`, read only when it is built). The **Academy of Sciences**
   (`pp_academy_of_sciences`, `building_types/pp_school_buildings.txt`) stands in the capital: one level per three
-  Universities of the country, at most ten (`pp_academy_university_levels`, a walk over the owner's locations that runs
-  for the capital only), research speed per staffed level through `capital_country_modifier` and, since 2026-11-28
+  Universities of the country, at most ten (two per three, at most twenty, since the rework below;
+  `pp_academy_university_levels`, a walk over the owner's locations that runs for the capital only), research speed per staffed level through `capital_country_modifier` and, since 2026-11-28
   (Jan: a small country-wide bonus, never the country's main source), half a point of maximum literacy for every
   class per staffed level (`global_<class>_max_literacy = 0.5` for the six classes; five points at ten levels; run
-  bd7d9616: nine countries built it from 1692, six levels at most, 18 in 1837), gone when the capital
-  moves (`remove_if`), unlocked by `pp_academy_of_sciences_advance` (Scientific Revolution tree). It uses
-  `location_potential = { counts_as_capital = yes }` like vanilla's Chancery (a capital building should go with the
-  capital). The University's AI weight (`pp_university_ai_weight`) gets a push once the owner holds that advance; the
-  engine values the Academy itself. Icons are vanilla placeholders.
+  bd7d9616: nine countries built it from 1692, six levels at most, 18 in 1837), unlocked by
+  `pp_academy_of_sciences_advance` (Scientific Revolution tree). Until the rework below it was gone when the capital
+  moved (`remove_if`) and had `location_potential = { counts_as_capital = yes }` like vanilla's Chancery. The
+  University's AI weight (`pp_university_ai_weight`) gets a push once the owner holds that advance; the Society's own
+  weight is in the rework below. Icons are vanilla placeholders.
+- **Society of Sciences rework (2026-11-28, Jan; not tested in game).** Run 2ae8dd7a: 23 countries could build it by
+  1837, 6 did (14 of 50 levels); it had no AI weight and the engine values its research at about +2.8 against a cost
+  term of about -0.0055 x the price (-39 to -61 at the age's expensive price, 7,200 / 11,250), so rich countries with the
+  advance never built it; England lost its 4 levels in 1808 when London changed owner for a moment (`remove_if`).
+  Jan: "If they are rich, they should be building it. It should be very expensive ... each level costing more and
+  more, so it's a good money sink, giving literacy for big empires ... they need to come in slowly also."
+  - Levels: two per three Universities, at most twenty (`pp_academy_university_levels`, walk for the capital only),
+    and one at a time: `max_levels` is also capped at the levels standing + 1 (`pp_academy_next_level`; the engine
+    counts a level under construction against max_levels, as for the logistics buildings). Build time 1,095 days.
+  - Price: own key `pp_academy_of_sciences_price` (`prices/pp_school_prices.txt`, 30,000 gold) with
+    `increase_per_level_cost = 0.5`: level n costs 15,000 x (n + 1) before construction efficiency, 30k / 45k / ...
+    / 315k, all twenty 3.45 M (England's 1837 income for about 46 years, the largest Chinese state's for 30).
+  - AI weight `pp_academy_ai_weight` (an AI-side weight: the engine values the building at almost nothing; Jan asked
+    for it): 0 unless the location is the capital, the owner has the advance, the Universities allow another level and
+    the owner's gold covers the next level's price plus 1.5 x tax base (the AI's own readiness reserve,
+    `pp_academy_gold_spare`); then 0.02 x the next level's price (600 to 6,300, about 3.7x the cost term). Not divided
+    by income. `tests/test_schools.py` checks each rule.
+  - Capital rule: no `remove_if`, no `location_potential`; `allow = { is_capital = yes country_has_no_other_copy_of_building }`.
+    The engine applies `capital_country_modifier` only for the current capital's buildings (private
+    `education_pyramid_149.md` 3), so levels outside the capital stand without effect and are kept (a cap below the
+    standing levels removes nothing). A capital lost for a while: the levels come back to work with it. A capital
+    moved for good: the old Society idles and the one-per-country rule blocks a new one until it is destroyed or the
+    capital returns. A new owner whose capital it becomes uses it if it has no Society of its own.
+  - Twenty staffed levels: research speed +40 % and maximum literacy +10 for every class country-wide (per level
+    unchanged: +2 %, +0.5).
 - Game start: `[worldbuilder.start.foundations]` (constructor.toml, `start_simulation.lay_foundations`) gives every
   location with a start University two Library levels before the invalid rows are dropped, and the advance lock leaves
   those rows alone (Gladzor). All 23 historic Universities stay.
@@ -1107,6 +1179,103 @@
   peasant food at game start.
 - Text: one sentence in the Village School's description. Tests: `tests/test_literate_peasants.py`,
   `tests/test_land_script_values.py`.
+
+### Literacy and Disease Resistance 2026-11-28 (Jan; not tested in game)
+
+- What: the `average_literacy` static modifier (`pp_country_modifiers.txt`, strength = the country's average literacy
+  0..1) carries `global_disease_resistance = 0.25` (Jan: "On average literacy is the best spot"; no per-class lines).
+  Run 2ae8dd7a: +0.011 world-wide in 1347 (Western Europe +0.011, East Asia +0.020), +0.015 in 1502, +0.031 in 1702,
+  +0.048 in 1837 (England +0.052, Korea +0.086, Venice +0.13). Compare: a Public Health advance +0.11 / +0.13, vanilla's
+  medicine advances +0.03 to +0.07, Segregate the Infected +0.15.
+- Black Death kept from getting weaker (Jan): the bubonic plague's start resistance (`main_menu/setup/1337/19_diseases.txt`,
+  same-path copy of vanilla, two numbers) Europe 0.1 -> 0.08, the Asian and African regions 0.4 -> 0.37: cut by about
+  twice what literacy adds in 1347, still below the 0.5 at which the plague's stagnation and R0 cut start. The Great
+  Pestilence and the other diseases keep vanilla's start; the Americas gain at most +0.006 by 1502 (literacy 2-3 %).
+- Engine (EU5 1.4.9, private decompile `re/c149/f_2f310c0.ann.c`): the modifier resistance of a location is max(0, its
+  local sum) + the owner's global + rural (non-city) + the disease's own modifier, clamped to 0..
+  `NDisease.MAX_INTRINSIC_DISEASE_RESISTANCE`; so a negative local line never cancels a global one. How it combines
+  with the stored per-disease resistance of the setup and enters mortality and spread was NOT traced (no disease
+  simulator in the repo). First-order estimate if deaths scale with (1 - resistance): Europe's Black Death loss 34.9 %
+  -> about 35.2 % (resistance 0.10 -> 0.091), the Great Pestilence about 0.5 % fewer deaths in the Americas.
+- Text: one sentence in the literacy concept (`game_concept_literacy_desc`). Tests:
+  `tests/test_literacy_disease_resistance.py` (the line and its bound, no pop-type lines, the setup copy against vanilla).
+
+## Literacy Conditions and Sources 2026-11-28 (Jan; not tested in game)
+
+- Why: an audit of every script reader of literacy (vanilla, DLC, mod) against the rework's levels (run 2ae8dd7a,
+  1837: all people 18.8 %, clergy 78, burghers 75, nobles 66, commoners 16-23; England 21, the largest states 5-32):
+  vanilla compares the country's average with 30-55, which the mod reaches only in micro states. Jan: read a specific
+  pop type, aim for historic timing, "check that this works"; rein in country and culture advances "though not as
+  much as our general rein-in", the discriminated-culture penalties, and "catch everything" at compile time.
+- **Conditions** read one pop type in the capital (the engine has no country-level class literacy; `any_pop` in one
+  location), thresholds in `scripted_triggers/pp_literacy_condition_triggers.txt`, the learned classes' literacy as
+  `pp_learned_literacy` (location, 0..100, `script_values/pp_literacy_condition_values.txt`, from the estate modifiers
+  of `pp_institution_spread.txt`). Each change sits in the file's existing writer: `[[worldbuilder.compat.replacements]]`
+  (Royal Society decision, church_aspects.txt, imperial_examination_events.txt, estate_buildings.txt),
+  the navigation patch of `00_catholic.txt` (`constructor.toml`), `disaster_growing_pain.py` `CONDITIONS` (revolution,
+  Aspiration for Liberty: a condition-only copy, its vanilla file pinned in `tests/disaster_vanilla_pins.csv`). Each
+  replacement must match exactly (game updates fail the build). Timing: `tools/literacy_condition_timing.py <runs>`
+  (any_pop = the largest pop literacy of the type, as the engine reads it):
+
+  | Condition | Old | New | Run 2ae8dd7a | Run bd7d9616 | History |
+  |---|---|---|---|---|---|
+  | Royal Society (ENG/GBR, age 5 from 1637, + a philosopher or Wren/Boyle) | capital average > 50: never | capital burghers >= 55 | London from 1627, so 1637 | the same | 1660 |
+  | Sola Scriptura literate realm (`.12`, else `.13`) | country average > 30: 1 of 7 reformed states | capital burghers >= 40 | first 1522, 4 of 7 reformed states with 20+ locations, median 1567 | first 1517, 13 of 18, England 1607 | literate Protestant realms, 16th c. |
+  | Revolution, literacy branch (age 6 from 1737, Enlightenment embraced; GP branch unchanged) | average > 55: no state with 20+ locations | capital burghers >= 80 or laborers >= 35 | 51 of 154 states with 20+ locations (median 1747), England 1797, 8 of the top 20 | 60 of 156 (1737), England 1787, 10 of 20 | 1776-1848, the leading states |
+  | Aspiration for Liberty, literacy branch (age 6, stability < 20, absolutist) | average > 50: none | capital burghers >= 85 or laborers >= 40 | 43 of 154 (median 1772), 5 of the top 20, England never | 55 of 156 (median 1762), England 1812 | early 19th c. |
+  | Local Schools (peasants' estate building) | average > 20: England 1802, median 1722, 51 of 154 | country average > 8 | England 1617, median 1642, 118 of 154 | England 1607, median 1642, 127 of 156 | parish schools 16th-17th c. |
+  | Scholars' calling zeal | country average / 12 | capital learned / 20 | median of the 20 largest capitals 28-75 from 1402 to 1802: 1.4 to 3.8 | | vanilla late about 4 |
+  | Imperial examination candidates | country average / 4 | capital learned / 8 | the 20 largest capitals' median 45-80 from 1602 to 1802: +6 to +10 | | vanilla late about +10 |
+
+  Left as they are (they scale a reward or pick a place): character and art values (golden century, succession
+  crisis, mission events), satisfaction scalings, `order_by`, the Enlightenment/Scientific Revolution birth (European
+  University towns above 30: 21 in 1502, 96 in 1752), `flavor_eng.126.c` (97 % of British people at 3+).
+  Granada's `flavor_gra.23` (>= 40) stays: Granada reaches 42 by 1702 in run 2ae8dd7a. Tests:
+  `tests/test_literacy_conditions.py`, `test_disaster_growing_pain.py`.
+- **Reformation** (six full runs, reformed share of Latin Christendom in Europe by 1602): 0.165 and 0.347 in the two runs
+  with vanilla-like commoner literacy (5d232536, 97a9c752, German peasants 26-30 %), 0.186 / 0.159 / 0.335 / 0.267 in
+  the four with low commoner literacy (b18a10d6, defb89f2, bd7d9616, 2ae8dd7a, 7-13 %): no measurable effect of the
+  rework, about two thirds of history (a third), too weak in Germany (26-43 % against a majority), the Low Countries,
+  Bohemia and Hungary in most runs, too strong in Italy (8-27 %), large rollback after 1600 (reformed states 45 -> 15
+  by 1652 in four runs). Change: `literacy = neutral` (the engine's per-pop multiplier, formula unknown) and R0 x (0.75
+  + 0.005 x `pp_institution_reading`) in both movements, so literacy counts through the place's reading (0.75 .. 1.25,
+  mostly the learned classes); boom, Trent and fallthrough phases +65 % of vanilla, the two later phases +40 % (were
+  +25 % each; Jan the same day: "a little bit" stronger in general).
+  Rollback after 1600 (six runs, 5-year snapshots 1517-1712, reformed states that stopped being reformed): 172 flipped
+  while 80-100 % of their people and estates were still reformed (clustered 1600-1635, Saxony, Mecklenburg, Brandenburg,
+  Bohemia, Wurttemberg; in bd7d9616 two of them turned Hussite with 93-97 % Lutheran people: a state conversion to the
+  emperor's faith), 68 as subjects of a ruler of the other faith, 19 following a non-reformed majority, 149 gone
+  (annexed, mostly one-province tags). The people follow the state: their reformed share is 0.24 after 25 years and 0.07
+  after 50 (median). Most likely Enforce Religious Unity (hre.txt, emperor only, once the Reformation situation ended);
+  not changed (Jan). Proposal for Jan: let it target only states with at least 40 % of the emperor's faith (vanilla's own
+  rule for converting by choice). Side effects: the HRE stays mixed, emperors keep their gold, fewer reformed states
+  flip back.
+  Assumption: the share follows R0 less than linearly (saturation, state conversions); expected about +15-25 % reformed
+  people by 1600, not measured.
+- **Sources**: `config/literacy_sources.toml` `[groups.*]` cover everything the general rule leaves out, each with one
+  factor set (all-class cap kept for everyone, the estates keep vanilla's value; lower-class caps; speed; penalties x0.4),
+  `[exempt]` for deliberate exceptions; `ppc literacy apply|check` fails on any vanilla or DLC object with a literacy line
+  that nothing covers (`vanilla_writers`, 348 objects today). Groups: specific (country/culture/religion/region advances,
+  country-specific laws, reforms, privileges, bureaucracies; keep 0.6, lower 0.6, speed 0.2), events (static modifiers,
+  traits, artist types; 0.6 / 0.6 / 0.4; Invite Foreign Cleric 0.33 -> 0.04 explicit), choices (cabinet actions,
+  parliament issues, callings, gods, avatars, holy sites, town rights; 0.6 / 0.6 / 0.4), schools (culture, religion,
+  estate, town, foreign buildings; inject, speed 0.08: Jesuit College 0.1 -> 0.008), wonders (unique, capital, event
+  buildings; inject, speed 0.2: 0.25 -> 0.05). Buildings get an `INJECT` that adds the difference (the building pipeline
+  injects into the same objects); every other group writes whole `REPLACE`s into `<folder>/zz_pp_literacy_sources.txt`
+  (pins in `tests/vanilla_replace_pins.csv`). Objects a mod file defines whole are left to it (listed in
+  `left_out.csv`). Culture status (`[culture_status]`, written between markers into `pp_defines_adjustments.txt` NPop):
+  ignored -5 -> -2, discriminated -15 -> -6.
+- Load order, established from the saves (2026-11-28): a mod `REPLACE` / `TRY_REPLACE` applies even when its file sorts
+  before the vanilla file that defines the object, so the mod's files load after vanilla's and the file name orders only
+  the mod's own files. Evidence: `caravan_stop` runs the mod's `pp_caravan_stop_maintenance` from 1352 in runs 2ae8dd7a,
+  bd7d9616 and defb89f2 (REPLACE in `pp_gold_to_jewelry_buildings.txt`, vanilla in `unique_buildings.txt`); the Hansa Town
+  Hall's upkeep fell to a third with its `TRY_REPLACE` in `pp_hansa_maintenance.txt` (before `unsorted_building_inputs.txt`;
+  0.38 gold a level in 1352 of run 2ae8dd7a, 1.09 in defb89f2 before the change). The game logs show no duplicate or
+  missing-target messages for any of the twelve such blocks. So the gymnasium, the Reformation's 30-country limit and the
+  other ten ran as written; nothing was moved (a first move of three buildings the same day was undone). Injects: none
+  measured; the same layer order makes the 39 early `TRY_INJECT`s work, not proven. `main_menu/common/X` and
+  `in_game/common/X` are one database. `tests/test_replace_load_order.py` guards the real silent failures: an override
+  of a key nothing defines (a `TRY_` is a no-op) and a plain redefinition of a vanilla object (rejected as a duplicate).
 
 ## Hansa Members (2026-11-25, Jan)
 
@@ -1852,16 +2021,76 @@ names them, read `0.11`.
   16,067, Granaries 846 -> 812; victuals in the planner's markets: supply 382 -> 281 against demand 780 -> 562 a month,
   markets covered 17 -> 55 of 130.
 
-## Alliance Aim Rule (2026-11-28, Jan; not tested in game)
+## Development from Land Improvements 2026-11-28
 
-- A country cannot ally or guarantee another when it holds an explicit conquest aim (positive conquest area preference
-  listing areas or regions) on land of the other, its union partners or direct subjects, has at least three times their
-  combined locations, and already owns a third of the ownable locations of the aimed area or region; both directions;
-  standing relations end without turning into the other relation. Behaviour and run numbers: `docs/war_ai_rulebook.md`
-  "Alliance aim rule".
-- Files: `scripted_triggers/pp_alliance_can_exist.txt` (REPLACE `alliance_can_exist`), `scripted_relations/
-  pp_alliance_aim_rule_relations.txt` (REPLACE `alliance`, `guarantee`; vanilla pins), `scripted_triggers/
-  pp_alliance_aim_rule_triggers.txt`, `script_values/pp_alliance_aim_rule_values.txt`, loc
-  `pp_alliance_aim_rule_l_english.yml`. Generated: `scripted_triggers/pp_alliance_aim_land_triggers.txt` from the area
-  preference files (`uv run python -m prosper_or_perish_constructor.alliance_aim_rule`); `tests/test_alliance_aim_rule.py`
-  fails when it is stale, when a copy drifts from vanilla, or when a call site loses the rule.
+Jan, 2026-11-28 (not tested in game). **Development is how far a location has been adapted to human flourishing: take
+away every person and every building, and ask whether the land is still obviously made for people to live there
+(wild animals killed, swamps drained, forest cleared) or would look like wild nature.** It is a property of the land,
+not of its people, wealth, control, rank or literacy.
+
+- Rule: every land improvement level carries, in `raw_modifier` (improvements have no workers or inputs, so the line
+  stands whole while the level stands; never in `modifier`), `local_monthly_development` = its land in capacity units
+  (1 = 1,000 people, the value the stage writes as `local_population_capacity`) x `base_per_1000_people` x the weight of
+  its kind. `[worldbuilder.improvement_development]` in `constructor.toml` holds base, decay and weights;
+  `ppc worldbuilder apply` (`buildings.patch_improvement_blueprints`, `improvement_development`) writes the line, so the
+  handover's land per level stays the single source. Lines are rounded to 5 decimals.
+- Arithmetic: long-run points a level sustains = monthly gain / decay per point (the `development` static modifier's
+  `local_monthly_development`, -0.0001 a month; -0.0003 for a few hours on 2026-11-28, taken back the same day because it
+  sank the world about 2 points in the first century). Base 0.00003: one 10k level at weight 1 sustains 3 points in the
+  long run, with a time constant of 1 / (0.0001 x 12) = 830 years, so inside the game's 500 years what counts is about a
+  third of a point per century per 10k level at weight 1 (0.36 less the slow decay).
+- Same day: the country-wide development from the burgher share is gone (`pp_pop_distribution_modifiers.txt`,
+  `burghers_percentage_in_country`, was 0.02 then 0.01): by the definition a country's burgher share does not adapt the
+  land of every one of its locations, and it made one-location states gain up to 73 points. The laborer share line
+  (+0.003 x share, local) stays (not decided).
+- Polder caps by advances (2026-11-28, Jan: "Give them some normally and then some from their advances, and make it
+  strong enough that they get really strong through the polders"; replaces the plain x2 of the same morning):
+  `[worldbuilder.improvement_cap_factor.polders]` base 1.5 + the country modifier `pp_polders_cap_factor`, raised by
+  advances (generated TRY_INJECT `in_game/common/advances/pp_wb_cap_factor_advances.txt`, modifier type, icon and name
+  by `buildings.write_cap_factor_advances`): polders_advance +0.5 (age 2, Netherlandish, the unlock), an_early_urbanization
+  +1 (age 3, Netherlandish), fla_prospering_agriculture +1 (age 3, Flanders), netherlandish_ship_building +1 (age 4,
+  Netherlandish), a_trading_hub +1 (age 5, Holland / the Netherlands). Holland and Flanders reach x5, other
+  Netherlandish realms x4. The cap script value multiplies the water works' equation by `pp_wb_cap_factor_polders` after
+  its clamps, before the other water works' levels come off (tooltip rows "Works on a larger scale", "Base", "From our
+  advances"). The handover is untouched; the start uses the plain cap (setup unchanged: 207 polder levels, 41 in the Low
+  Countries); the start rules read owner modifiers as 0. `improvement_room.room` counts a factor member's room where it
+  stands (base + the owner's steps from the dataset's `country_advances`; run_report passes them).
+- Polder sizing (long-run development with every cap full and the development term of the caps fed back, decay
+  -0.0001; same measure for the Po): Holland 46 at the plain cap, 49 at x1.5, 66 at x4, 68 at x5 (most of its locations
+  reach development 100); Emilia 64, Lombardy 50. Polder levels per Holland location 2.9 (plain) -> 5.8 (x2) -> 8.8 (x3)
+  -> 13.1 (x4) -> 17.8 (x5), about 89k people of land each at x5. Built as the advances arrive (assumed 1440 / 1500 /
+  1560 / 1640), the polders add about 3.5 points by 1600, 7 by 1700, 12 by 1837 per location. Cost about 13,400 gold per
+  location for 18 levels (475 gold, +7 % a level), about 175,000 for the 13 Holland locations, some 58 years of Holland's
+  1642 income in run 2ae8dd7a (253 a month; 113 in 1542, 661 in 1837).
+- Weights (Jan: "a little bit dependent on the type of improvement"): works that reshape the land for good weigh more,
+  plain clearance 1, field management (a way of farming more than a change of the land) less. Monthly gain per level
+  and long-run points: land clearance 1.0 (0.0003, 1.0), field management 0.8 (0.00024, 0.8), convertible 0.8
+  (0.00036, 1.2), improved 0.8 (0.00048, 1.6), Jiangnan hill terraces 1.5 (0.00135, 4.5), irrigation systems 1.3
+  (0.0002, 0.67), irrigated fields 1.2 (0.00036, 1.2), paddy water control 1.3 (0.00039, 1.3), Jiangnan canal network
+  1.4 (0.00105, 3.5), bunds 1.3 (0.0002, 0.67), field drainage 1.4 (0.00021, 0.7), polders 1.5 (0.00023, 0.77), qanats
+  1.4 (0.00021, 0.7), Khmer baray 1.4 (0.00031, 1.03), incamisana 1.5 (0.00034, 1.13). Field management at 0.6 cut the
+  Low Countries' and the Po's ceiling by a third (it is their largest cap), so it is 0.8.
+- Measured ceiling (every improvement cap full at start development, run 2ae8dd7a's 1342 owners; regional and
+  culture-locked buildings count only where they stand; in points at 1 per 10k level, x3 for the long run at the
+  -0.0001 decay): world mean 13.2 points (unweighted 14.0); most Jiangnan 32,
+  Kinai 31, Bengal 29.5, Java 28, Emilia (Po) 27, Lombardy 22; Holland, Flanders, Brabant 13-14; least desert, tundra,
+  arctic and steppe (Arabia, Tibet, Xinjiang, Mongolia 2.6-4), Egypt 5.6, Persia 4.6, Andes 5.4 by their caps (Jan
+  2026-11-28: Egypt may stay low). Compounding (development raising the caps) adds about 7 %; no runaway.
+- Sizing (replay of six runs at weight 1, decay -0.0003): +0.7 / +1.2 / +2.2 points world mean by 1442 / 1542 / 1837,
+  world capacity about +43 M people by 1837 (development is +1,000 people of land per point). Replay of the final set
+  (decay -0.0001, no idle-peasant loss, no burgher gain, weighted improvements on the runs' own levels), world mean
+  17.6 / 20.6 / 32.7 against the runs' 16.9 / 19.3 / 28.5; East China 28.9 / 35.2 / 57.0 (runs 24.0 / 25.8 / 33.5);
+  Bengal 26.4 / 30.0 / 48.3 (22.9 / 21.7 / 22.0); one-location towns and cities 29.2 / 36.1 / 50.5 (31.6 / 41.1 /
+  62.6). It adds nothing at game start: the start model and capacity checks are unchanged.
+- Tests: `tests/test_improvement_development.py` (every improvement carries the line proportional to land and weight,
+  no other building carries a flat development line in `raw_modifier`, flat lines in `modifier` only on the allow list,
+  the config's arithmetic against the static modifier). Player text: the Europedia's Land Improvements line says the
+  works raise development (no numbers); the gain shows in each building's tooltip by itself.
+
+## Alliance Offer Rule (2026-11-28, Jan; not tested in game)
+
+- AI only: `scripted_relations/pp_alliance_offer_rule.txt` (REPLACE of vanilla `alliance`, vanilla pin) adds one line to
+  `should_ai_offer_trigger`: no AI offer to a far weaker country (`relative_strength` < 0.33) whose land it wants
+  (`conquer_desire` > 20) unless it `wants_to_subjugate` it. Evaluated only when the AI considers an offer (about 13 a
+  day). Behaviour, run numbers and the dropped daily rule: `docs/war_ai_rulebook.md` "Alliance offer rule". Never put
+  conditions into `alliance_can_exist` or a relation's `will_expire_trigger` (evaluated daily for every relation).

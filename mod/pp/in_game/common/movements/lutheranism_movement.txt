@@ -1,4 +1,4 @@
-﻿# Prosper or Perish - vanilla lutheranism_movement.txt (EU5 1.4.5) with every phase's spread (r0) a quarter faster; 2026-10-28, Jan: a stronger Reformation.
+﻿# Prosper or Perish - vanilla lutheranism_movement.txt (EU5 1.4.5): spread (r0) +65 % in the boom, under Trent and in the fallthrough, +40 % after Trent (2026-10-28 +25 %, 2026-11-28 Jan: a stronger Reformation, then a little more); literacy counts through r0 (the place's reading), not per pop.
 lutheranism_movement = {
 	religion = lutheran
 
@@ -31,12 +31,12 @@ lutheranism_movement = {
 				NOT = { situation:council_of_trent = { situation_is_active = yes } }
 				NOT = { situation:council_of_trent = { situation_has_ended = yes } }
 			}
-			value = { 0.0 0.0375 } # PP: vanilla 0.030, +25 % (2026-10-28, Jan: a stronger Reformation)
+			value = { 0.0 0.0495 } # PP: vanilla 0.030, +65 % (2026-10-28 +25 %, 2026-11-28 +50/+25 %, then +65/+40 %, Jan: a stronger Reformation)
 		}
 		# Council of Trent active: world watches, growth slows but does not pause.
 		else_if = {
 			limit = { situation:council_of_trent = { situation_is_active = yes } }
-			value = { 0.0 0.015 } # PP: vanilla 0.012, +25 % (2026-10-28, Jan: a stronger Reformation)
+			value = { 0.0 0.0198 } # PP: vanilla 0.012, +65 % (2026-10-28 +25 %, 2026-11-28 +50/+25 %, then +65/+40 %, Jan: a stronger Reformation)
 		}
 		# Counter-Reformation: Trent ended, <60y since Reformation spawn — borders harden.
 		else_if = {
@@ -44,20 +44,29 @@ lutheranism_movement = {
 				situation:council_of_trent = { situation_has_ended = yes }
 				situation:reformation = { years_since_situation_start < 60 }
 			}
-			value = { 0.0 0.005 } # PP: vanilla 0.004, +25 % (2026-10-28, Jan: a stronger Reformation)
+			value = { 0.0 0.0056 } # PP: vanilla 0.004, +40 % (2026-10-28 +25 %, 2026-11-28 +50/+25 %, then +65/+40 %, Jan: a stronger Reformation)
 		}
 		# Stable confessional boundaries: post-Trent and ≥60y since Reformation spawn.
 		else_if = {
 			limit = { situation:council_of_trent = { situation_has_ended = yes } }
-			value = { 0.0 0.0025 } # PP: vanilla 0.002, +25 % (2026-10-28, Jan: a stronger Reformation)
+			value = { 0.0 0.0028 } # PP: vanilla 0.002, +40 % (2026-10-28 +25 %, 2026-11-28 +50/+25 %, then +65/+40 %, Jan: a stronger Reformation)
 		}
 		# Fallthrough: pre-boom (<5y post-spawn), or boom-exhaust (≥40y, Trent never convened).
 		else = {
-			value = { 0.0 0.015 } # PP: vanilla 0.012, +25 % (2026-10-28, Jan: a stronger Reformation)
+			value = { 0.0 0.0198 } # PP: vanilla 0.012, +65 % (2026-10-28 +25 %, 2026-11-28 +50/+25 %, then +65/+40 %, Jan: a stronger Reformation)
 		}
 
 		if = {
 			limit = { exists = root }
+			# PP literacy (2026-11-28, Jan: literacy counts, but the commoners' low literacy must not choke the
+			# Reformation): the place's reading (pp_institution_reading: four fifths the learned classes, one fifth
+			# everyone, 0..100) scales R0 from 0.75 (nobody reads) over 1 (half) to 1.25 (everyone); the engine's own
+			# per-pop literacy multiplier is off (literacy = neutral below).
+			multiply = {
+				value = pp_institution_reading
+				multiply = 0.005
+				add = 0.75
+			}
 			# Lever 2 — per-location amplifiers (multiplicative on top of the L1 phase value).
 			# Urban tier (graduated, mutually exclusive ranks — only one fires per location).
 			if = {
@@ -159,7 +168,7 @@ lutheranism_movement = {
 	}
 
 	development = positive
-	literacy = positive
+	literacy = neutral # PP 2026-11-28: literacy counts through R0 (pp_institution_reading), vanilla positive
 	local_control = neutral
 	pop_satisfaction = negative		# unhappy pops are more receptive to reform
 

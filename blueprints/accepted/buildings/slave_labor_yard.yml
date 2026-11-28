@@ -9,9 +9,9 @@ building:
   production_method_slots:
     - name: slot_0
       methods:
-        - pp_slave_labor_yard_provision_grounds
         - pp_slave_labor_yard_salt_fish_rations
         - pp_slave_labor_yard_grain_rations
+        - pp_slave_labor_yard_provision_grounds
     - name: slot_1
       methods:
         - pp_slave_labor_yard_market_sales
@@ -50,17 +50,13 @@ building:
     build_time = plantation_build_time
     construction_demand = plantation_construction
 
+    # 2026-11-28 (Jan, Labour Yards in AGENTS.md): every gang breaks even at labour 1.5 gold (0.30 of its default
+    # price) with its inputs at their settled market prices (start_market_stock.csv); tests/test_labour_producers.py.
+    # Outputs were 2.5 / 2.75 / 2.85 (provision grounds broke even at 1.63, so it gained a little).
     unique_production_methods = {
-      pp_slave_labor_yard_provision_grounds = {
-        produced = manual_labor
-        output = 2.5
-        slaves_goods = 1.0
-        fiber_crops = 0.3
-        category = building_maintenance
-      }
       pp_slave_labor_yard_salt_fish_rations = {
         produced = manual_labor
-        output = 2.75
+        output = 2.396
         slaves_goods = 0.8
         fish = 1.0
         salt = 0.08
@@ -68,18 +64,25 @@ building:
       }
       pp_slave_labor_yard_grain_rations = {
         produced = manual_labor
-        output = 2.85
+        output = 2.684
         slaves_goods = 0.8
         millet = 0.8
         cloth = 0.2
         category = building_maintenance
       }
+      pp_slave_labor_yard_provision_grounds = {
+        produced = manual_labor
+        output = 2.718
+        slaves_goods = 1.0
+        fiber_crops = 0.3
+        category = building_maintenance
+      }
     }
     unique_production_methods = {
       pp_slave_labor_yard_market_sales = {
-        offset = 0.017
+        offset = 0.015
         produced = manual_labor
-        output = 0.018
+        output = 0.01
         category = building_maintenance
       }
     }
@@ -113,7 +116,7 @@ icon:
   prompt: 'Material-rich painterly historical EU5 building icon for Slave Gang Barracks: a fenced forced-labor worksite, timber barrack, hand tools and rough stone blocks, elevated three-quarter view, isolated transparent cutout.'
 evaluation:
   allow_rules:
-    profit_percent: Manual labor sits at its 20% floor of 1 gold; the gangs lose money there and pay from a labour price of about 1.3, the cheapest labour in the market.
+    profit_percent: Manual labor sits at its 20% floor of 1 gold; with inputs at their settled market prices the gangs lose money there and break even at a labour price of 1.5, like every labour yard (2026-11-28).
     input_throughput: Gangs consume enslaved people and their rations rather than following ordinary colonial-building throughput.
     output_throughput: The barracks add labour to the market only when labour is scarce enough to pay for the gangs.
     amortization_months: Labour prices above the floor determine whether the barracks earn enough to repay their cost.

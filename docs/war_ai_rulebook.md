@@ -355,27 +355,22 @@ A naval war for pirates and every country that may hire privateers. Files: `casu
   (vanilla wokou ratios), Recently Razed for a year. A navy that sits still raids nothing more (no periodic hook);
   naval morale -25 % while on; ends by itself at peace. AI weight 25; whether AI navies switch it on is unknown.
 
-# Alliance aim rule (PP, 2026-11-28, Jan; not tested in game)
+# Alliance offer rule (PP, 2026-11-28, Jan; not tested in game)
 
-- **Why:** in run 2ae8dd7a Muscovy, four to ten times stronger, stayed allied with Bryansk 1621-1763; Bryansk's union
-  junior Yaroslavl held Tver, one of the cities Russia needs. The AI never attacks an ally (or a country it
-  guarantees), the minor gains most by allying the realm that wants its land, and nothing in vanilla's acceptance reads
-  the proposer's wish for the recipient's land. Raising conquer desire cannot help: Muscovy's was already at the cap on
-  every Bryansk and Yaroslavl location, and the AI's search for allies does not look at it.
-- **Rule (AI and player alike, both directions):** a country cannot ally or guarantee another country when it holds an
-  explicit conquest aim (a positive conquest area preference that lists areas or regions; the home-region preference is
-  out) on land that the other country, its union partners or its direct subjects own, AND it has at least three times
-  their combined locations, AND it already owns at least a third of the ownable locations of the aimed area or region
-  that holds that land. A standing alliance or guarantee ends when this becomes true; the alliance then does not turn
-  into a guarantee, nor the guarantee into an alliance. Royal marriages, unions and the HRE's protection of its members
-  are not touched.
-- **Where:** `scripted_triggers/pp_alliance_can_exist.txt` (REPLACE of vanilla `alliance_can_exist`, read by the
-  alliance's `offer_enabled` and `will_expire_trigger`), `scripted_relations/pp_alliance_aim_rule_relations.txt`
-  (REPLACE of `alliance` and `guarantee`), `scripted_triggers/pp_alliance_aim_rule_triggers.txt`,
-  `script_values/pp_alliance_aim_rule_values.txt`, generated `scripted_triggers/pp_alliance_aim_land_triggers.txt`
-  (`uv run python -m prosper_or_perish_constructor.alliance_aim_rule`); `tests/test_alliance_aim_rule.py`, vanilla pins.
-- **Run 2ae8dd7a, offline:** 0-7 alliances per 25-year step would end or be refused (0-4 outside China): Muscovy-Bryansk
-  1642-1742; Bohemia with Jawor (5 locations) 1542-1837 and Meissen 1642; France-Brittany 1392-1417; Naples-Papal States
-  (Benevento) 1642-1692; Habsburg minors (Gorizia, Lower Bavaria, Cilli). Not touched: every Iberian and British Isles
-  pair, Poland-Lithuania, Poland-Hungary, Habsburgs-Bohemia, Muscovy-Kiev, Sweden-Denmark. Small countries (1-25
-  locations) alive 50 years later: 80 % allied, 71 % unallied.
+- **Rule (AI only):** the alliance's `should_ai_offer_trigger` (the game's own condition for an AI offer, evaluated when
+  the AI considers one: about 13 calls a day in a 1617 profile, cost not measurable) gets one line: no offer to a
+  country whose land we want (`conquer_desire` > 20, vanilla's acceptance threshold) when it is far weaker
+  (`relative_strength` below 0.33, the ally search's too-weak value), unless we want to make it our subject peacefully
+  (`wants_to_subjugate`). A player decides for himself. Copy: `scripted_relations/pp_alliance_offer_rule.txt` (REPLACE,
+  vanilla pin), `tests/test_alliance_offer_rule.py`.
+- **Why the exception:** alliances are a real path to vassals. Run 2ae8dd7a: of 3,715 new overlord-subject pairs
+  between 5-year saves (2,115 vassals), 142 were allied in the save before (all vassals, 6.7 % of new vassals; 178
+  allied at some earlier save); the engine's peaceful subjugation scores an ally x1.25 (`ALLIANCE_SUBJUGATION_FACTOR`).
+- **Expected:** Muscovy (desire 100 on every Bryansk location, Bryansk with Yaroslavl and Smolensk under a third of its
+  strength) no longer offers to Bryansk; France-Brittany, Bohemia-Jawor and Naples-Papal States likewise when the bigger
+  side proposes. Offers from the weak side are judged by vanilla's acceptance, which already reads the receiver's desire
+  for the proposer's land. Standing alliances are not ended.
+- **Tried and dropped the same day:** a scripted bar in `alliance_can_exist` (and the guarantee's conditions) that also
+  ended standing alliances. It worked in game (Muscovy-Bryansk refused in 1617, Bohemia-Jawor ended), but the engine
+  evaluates a relation's `will_expire_trigger` every day for every alliance and the rule took about 8 % of all script
+  time (3 % after a rewrite). Jan: no daily or pulsing scripts for this. Do not put conditions there.

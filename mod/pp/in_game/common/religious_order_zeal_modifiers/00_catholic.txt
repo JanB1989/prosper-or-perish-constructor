@@ -243,11 +243,11 @@ zeal_bountiful_realm = {
 zeal_literate_realm = {
 	valid_for_callings = { scholars_calling }
 	country_trigger = {
-		average_country_literacy > 0
+		capital ?= { pp_learned_literacy > 0 } # PP literacy conditions (vanilla: average_country_literacy > 0)
 	}
 	country_scale = {
-		value = average_country_literacy
-		divide = 12
+		value = capital.pp_learned_literacy # PP literacy conditions (vanilla: average_country_literacy / 12)
+		divide = 20
 	}
 	value = 1
 }

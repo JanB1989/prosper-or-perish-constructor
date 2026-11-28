@@ -15,6 +15,9 @@ from prosper_or_perish_constructor.arable_land_bar import Building, CapUnit, Mod
 ROOT = Path(__file__).resolve().parents[1]
 MOD_ROOT = ROOT / "mod/pp"
 SHARED, SINGLE = "pp_wb_cap_terraces_shared", "pp_wb_cap_clearing_terms"
+import tomllib as _tomllib
+
+CAP_FACTORS = _tomllib.loads((ROOT / "constructor.toml").read_text(encoding="utf-8"))["worldbuilder"].get("improvement_cap_factor", {})
 
 
 NICHE = {"terraces_improved": {"family": "terraces", "gate": []},
@@ -299,7 +302,15 @@ def test_mod_caps_and_gates_are_the_games_script_values(built) -> None:
                 assert caps.get((f"{tag}@{development}", unit.equation), 0.0) == (game if may else 0), (tag, development, unit)
                 for key in unit.members:
                     body = rules.buildings[key]
-                    assert max(0, math.floor(rules.value(first(body, "max_levels"), context) + 1e-9)) == game, (tag, key)
+                    # a cap factor ([worldbuilder.improvement_cap_factor], polders x2 since 2026-11-28) multiplies the
+                    # clamped sum before the engine floors it
+                    # the base only: the rules read the owner's modifiers as 0 (no owner in the sample context)
+                    factor = float(CAP_FACTORS.get(key, {}).get("base", 1.0))
+                    expected = game
+                    if factor != 1:
+                        merged_one = unit.equation in first_levels and first_levels[unit.equation] <= equation + 1e-9 < 1
+                        expected = max(0, math.floor(min(max(1.0 if merged_one else equation, 0.0), unit.limit) * factor + 1e-9))
+                    assert max(0, math.floor(rules.value(first(body, "max_levels"), context) + 1e-9)) == expected, (tag, key)
                     if development == developments[0]:
                         culture = {"dominant_culture": cultures[key]} if key in cultures else {}
                         assert rules.test(first(body, "location_potential"), {**context, **culture}) == ((tag, key) in gates), (tag, key)

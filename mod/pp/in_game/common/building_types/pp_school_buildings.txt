@@ -105,14 +105,24 @@ pp_trade_school = {
 }
 
 # Academy of Sciences (education pyramid 2026-11-27, Jan): the top of the pyramid, in the capital. Shown to the player as the
-# "Society of Sciences" (Jan: vanilla has two event buildings named Academy of Sciences, Russia's and Bavaria's). One level per three
-# Universities of the country (pp_academy_of_sciences_max_level, at most ten); each staffed level gives the whole
-# country research speed (capital_country_modifier: applied for the current capital, scaled by level, staffing and
-# upkeep bought). Unlocked by the advance pp_academy_of_sciences_advance (Scientific Revolution tree).
-# location_potential like vanilla's Chancery: a capital building, shown only in the capital, gone when the capital
-# moves (remove_if); the project rule against owner gates in location_potential is about buildings that should survive
-# an owner change, this one should not. The engine values research speed in a capital block very highly, so it carries
-# no AI weight. No pp_education_priority tag: staffed like any other building.
+# "Society of Sciences" (Jan: vanilla has two event buildings named Academy of Sciences, Russia's and Bavaria's).
+# Each staffed level gives the whole country research speed and maximum literacy (capital_country_modifier: the engine
+# applies it only for the CURRENT capital's buildings, scaled by level, staffing and upkeep bought; private notes
+# education_pyramid_149.md 3). Unlocked by the advance pp_academy_of_sciences_advance (Scientific Revolution tree).
+# Rework 2026-11-28 (Jan: "If they are rich, they should be building it. It should be very expensive to build ... each
+# level costing more and more, so it's a good money sink, giving literacy for big empires ... they need to come in
+# slowly also"; run 2ae8dd7a: 6 of 23 countries that could built it, 14 of 50 levels):
+# - levels: two per three Universities, at most twenty (pp_academy_of_sciences_max_level), and one level at a time
+#   (the cap is the levels built + 1; the engine counts a level under construction against max_levels);
+# - price: its own key, 30,000 gold for the first level, +50 % of that per level standing (increase_per_level_cost):
+#   level n costs 15,000 x (n + 1), all twenty 3.45 M (prices/pp_school_prices.txt); three years a level;
+# - AI: a weight that builds it when the treasury covers the next level with a reserve (pp_academy_ai_weight);
+# - no remove_if and no location_potential (2026-11-28): the levels survive when the capital location changes owner
+#   for a while or the capital moves. They work only while they stand in their owner's capital (the engine's rule for
+#   capital_country_modifier); new levels only in the capital (allow), one Society per country. Levels left in a former
+#   capital stand without effect until it is the capital again; a new owner whose capital it becomes uses them, if it
+#   has no Society of its own (one per country). Owner and capital gates go in allow, never in location_potential.
+# No pp_education_priority tag: staffed like any other building.
 pp_academy_of_sciences = {
 	audio_tier = 3
 	is_foreign = no
@@ -128,23 +138,26 @@ pp_academy_of_sciences = {
 	city = yes
 	megalopolis = yes
 
-	expensive = yes
+	# 2026-11-28 (Jan): its own price, rising with every level (was expensive = yes: the age's expensive price, 7,200 in
+	# age 5 and 11,250 in age 6, the same for every level)
+	price = pp_academy_of_sciences_price
+	increase_per_level_cost = 0.5
 
 	forbidden_for_estates = yes
 
-	build_time = large_cultural_building_time
-
-	location_potential = {
-		counts_as_capital = yes
-	}
+	build_time = 1095 # 2026-11-28 (Jan: they come in slowly): three years a level (was large_cultural_building_time, 730)
 
 	allow = {
 		is_capital = yes
 		country_has_no_other_copy_of_building = { type = pp_academy_of_sciences }
 	}
 
-	remove_if = {
-		is_no_longer_capital = yes
+	# AI-side weight (2026-11-28, Jan asked for it): the engine values the research speed at about +2.8 against a cost
+	# term of about -0.0055 x the price, so rich countries with the advance never built it. pp_academy_ai_weight is 0
+	# unless the owner's gold covers the next level and its reserve; then twice the cost term and more. Not divided by
+	# income: that buries it for the rich states it is meant for.
+	ai_construct_weight = {
+		value = pp_academy_ai_weight
 	}
 
 	modifier = {
@@ -152,10 +165,10 @@ pp_academy_of_sciences = {
 	}
 
 	capital_country_modifier = {
-		research_speed_modifier = 0.02
+		research_speed_modifier = 0.02 # per staffed level: +40 % at all twenty (2026-11-28, Jan: fine next to the many other research speed sources, because the top levels are so expensive)
 		# 2026-11-28 (Jan: a small country-wide bonus, never the country's main source): half a point of maximum
-		# literacy for every class per staffed level, five points at the ten levels thirty Universities allow. Run
-		# bd7d9616: nine countries built it, six levels at most.
+		# literacy for every class per staffed level, ten points at the twenty levels thirty Universities allow (five
+		# at ten until the rework the same day). Run bd7d9616: nine countries built it, six levels at most.
 		global_nobles_max_literacy = 0.5
 		global_clergy_max_literacy = 0.5
 		global_burghers_max_literacy = 0.5

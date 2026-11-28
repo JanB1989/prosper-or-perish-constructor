@@ -1,6 +1,8 @@
 ﻿l_english:
 
 # >>> eu5-building-pipeline:rural_daywork_yard:localization
+  pp_day_labour: "Day Labour"
+  pp_day_labour_desc: "Villages and towns learn to hire hands by the day. Households that cannot live from their own fields go to a [ShowBuildingTypeName('rural_daywork_yard')|e] or a [ShowBuildingTypeName('hired_labor_yard')|e] for wages, and the work they sell becomes [ShowGoodsName('manual_labor')|e] in the market. It pays only where hands are scarce."
   rural_daywork_yard: "Hiring Fair"
   rural_daywork_yard_desc: "Peasant households come to a village hiring fair to take paid work in the fields, with their oxen, and at ditches and dykes nearby."
   rural_daywork_yard_slot_0: "Day Workers"

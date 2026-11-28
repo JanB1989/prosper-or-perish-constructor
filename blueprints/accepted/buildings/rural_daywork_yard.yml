@@ -9,9 +9,9 @@ building:
   production_method_slots:
     - name: slot_0
       methods:
-        - pp_rural_daywork_yard_harvest_gangs
-        - pp_rural_daywork_yard_ditch_gangs
         - pp_rural_daywork_yard_ox_teams
+        - pp_rural_daywork_yard_ditch_gangs
+        - pp_rural_daywork_yard_harvest_gangs
     - name: slot_1
       methods:
         - pp_rural_daywork_yard_market_sales
@@ -35,35 +35,38 @@ building:
     build_time = village_build_time
     construction_demand = village_construction
 
+    # 2026-11-28 (Jan, Labour Yards in AGENTS.md): every method breaks even at labour 1.5 gold (0.30 of its default
+    # price) with its inputs at their settled market prices (start_market_stock.csv), so a fair loses money at the 1.0
+    # floor and pays once labour is short; tests/test_labour_producers.py. Outputs were 1.45 / 1.45 / 1.5.
     unique_production_methods = {
-      pp_rural_daywork_yard_harvest_gangs = {
+      pp_rural_daywork_yard_ox_teams = {
         produced = manual_labor
-        output = 1.45
-        beer = 0.6
-        fiber_crops = 0.5
+        output = 0.781
+        livestock = 1.0
+        leather = 0.25
         category = building_maintenance
       }
       pp_rural_daywork_yard_ditch_gangs = {
         produced = manual_labor
-        output = 1.45
+        output = 0.804
         clay = 1.2
         lumber = 0.6
         beer = 0.35
         category = building_maintenance
       }
-      pp_rural_daywork_yard_ox_teams = {
+      pp_rural_daywork_yard_harvest_gangs = {
         produced = manual_labor
-        output = 1.5
-        livestock = 1.0
-        leather = 0.25
+        output = 0.928
+        beer = 0.6
+        fiber_crops = 0.5
         category = building_maintenance
       }
     }
     unique_production_methods = {
       pp_rural_daywork_yard_market_sales = {
-        offset = 0.017
+        offset = 0.015
         produced = manual_labor
-        output = 0.018
+        output = 0.01
         category = building_maintenance
       }
     }
@@ -72,8 +75,28 @@ building:
 prices:
   - key: pp_rural_daywork_yard_price
     body: '{gold = 45}'
+advancements:
+  # Day Labour (2026-11-28, Jan: "I still want it behind an advance to stop the initial build-up"): unlocks every labour
+  # yard. Second age (Jan, the same day: a short research time, so nothing blocks research for years; the AI researches
+  # one advance at a time), general (no institution, culture, religion or government gate), under Renaissance
+  # Urbanisation, which half of the leading countries' land held by about 1412-1422 in run 2ae8dd7a. Normal cost:
+  # 25 x 1.15 = 28.75 research while the second age is current (about 2.4 years at research 1.0), 17 x 1.15 = 19.55
+  # once it is past (1437). Nobody starts in the second age, so the starting technology ladder does not list it. A
+  # moderate AI weight (the ladder's gates weigh 50-300). Earlier the same day: first age under Peasant Connections,
+  # ladder level 10, research cost 0.5, then 6.0 (ten years of research for one advance).
+  - key: pp_day_labour
+    body: |2-
+      icon = pp_day_labour
+      age = age_2_renaissance
+      requires = renaissance_urbanisation
+      unlock_building = rural_daywork_yard
+      unlock_building = hired_labor_yard
+      unlock_building = slave_labor_yard
+      ai_weight = { add = 40 }
 localization:
   entries:
+    pp_day_labour: Day Labour
+    pp_day_labour_desc: "Villages and towns learn to hire hands by the day. Households that cannot live from their own fields go to a [ShowBuildingTypeName('rural_daywork_yard')|e] or a [ShowBuildingTypeName('hired_labor_yard')|e] for wages, and the work they sell becomes [ShowGoodsName('manual_labor')|e] in the market. It pays only where hands are scarce."
     rural_daywork_yard: Hiring Fair
     rural_daywork_yard_desc: Peasant households come to a village hiring fair to take paid work in the fields, with their oxen, and at ditches and dykes nearby.
     rural_daywork_yard_slot_0: Day Workers
@@ -94,7 +117,7 @@ icon:
   prompt: 'Material-rich painterly historical EU5 building icon for a Hiring Fair: thatched village work shed, peasant day workers, ox cart, tools and a ploughed patch, elevated three-quarter view, isolated transparent cutout.'
 evaluation:
   allow_rules:
-    profit_percent: Manual labor sits at its 20% floor of 1 gold; every day-work method loses money there and pays from a labour price of about 1.4-1.5.
+    profit_percent: Manual labor sits at its 20% floor of 1 gold; with inputs at their settled market prices every day-work method loses money there and breaks even at a labour price of 1.5 (2026-11-28).
     input_throughput: Day workers are paid in ale and twine, oxen and harness, or clay and timber for earthworks rather than following normal village manufacturing throughput.
     output_throughput: The fair adds labour to the market only when labour is scarce enough to pay for its workers.
     amortization_months: Labour prices above the floor determine whether the fair earns enough to repay its cost.

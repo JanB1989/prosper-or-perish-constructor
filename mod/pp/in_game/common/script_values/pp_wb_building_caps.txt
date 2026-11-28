@@ -1184,9 +1184,24 @@ pp_wb_queued_pp_wb_cap_field_drainage = {
 	}
 }
 
+pp_wb_cap_factor_polders = {
+	add = {
+		desc = "BUILDING_LEVEL_WB_CAP_FACTOR_BASE"
+		value = 1.5
+	}
+	add = {
+		desc = "BUILDING_LEVEL_WB_CAP_FACTOR_ADVANCES"
+		value = owner.modifier:pp_polders_cap_factor
+	}
+}
+
 pp_wb_cap_polders = {
 	add = pp_wb_cap_water_control_shared
 	if = { limit = { development > 500 pp_wb_cap_water_control_shared > 15 } max = { desc = "BUILDING_LEVEL_WB_MAXIMUM" value = 15 } }
+	multiply = {
+		desc = "BUILDING_LEVEL_WB_CAP_FACTOR"
+		value = this.pp_wb_cap_polders_building_level_wb_cap_factor
+	}
 	if = { limit = { pp_wb_standing_irrigation_systems > 0 } subtract = {
 		desc = "BUILDING_LEVEL_WB_SHARED_IRRIGATION_SYSTEMS"
 		value = this.pp_wb_cap_polders_building_level_wb_shared_irrigation_syst
@@ -1219,6 +1234,10 @@ pp_wb_cap_polders = {
 }
 
 # Tooltip helpers of pp_wb_cap_polders (cap_tooltips.py): each is one row of the cap, read through this.
+pp_wb_cap_polders_building_level_wb_cap_factor = {
+	value = pp_wb_cap_factor_polders
+}
+
 pp_wb_cap_polders_building_level_wb_shared_irrigation_syst = {
 	value = pp_wb_standing_irrigation_systems
 }
@@ -1250,6 +1269,7 @@ pp_wb_cap_polders_building_level_wb_queued = {
 pp_wb_cap_polders_open = {
 	value = pp_wb_cap_water_control_shared
 	max = 15
+	multiply = pp_wb_cap_factor_polders
 	subtract = pp_wb_standing_irrigation_systems
 	subtract = pp_wb_standing_qanats
 	subtract = pp_wb_standing_bund

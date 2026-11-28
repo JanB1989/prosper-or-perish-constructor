@@ -187,11 +187,13 @@ def merge_rounding(raw: Mapping[str, object] | None, scale: float) -> tuple[floa
 
 
 def cap_script_value(contract: Contract, key: str, equation: Mapping[str, object], scale: float, level_limit: int, *, name: str | None = None,
-                     offset: float = 0.0, first_level: float | None = None) -> str:
-    """A building's own cap: ``<name>_terms`` (the equation's rows) flattened into the tooltip, then its clamps."""
+                     offset: float = 0.0, first_level: float | None = None, factor_rows: list[str] | None = None) -> str:
+    """A building's own cap: ``<name>_terms`` (the equation's rows) flattened into the tooltip, then its clamps, then
+    its cap factor (``factor_rows``, ``cap_factor_spec``)."""
     name = name or f"pp_wb_cap_{key}"
     terms = f"{name}_terms"
-    cap = "\n".join([f"{name} = {{", f"\tadd = {terms}", *clamp_rows(terms, equation, scale, level_limit, offset, first_level), "}"])
+    cap = "\n".join([f"{name} = {{", f"\tadd = {terms}", *clamp_rows(terms, equation, scale, level_limit, offset, first_level),
+                     *(factor_rows or []), "}"])
     return cap + "\n\n" + terms_value(contract, terms, equation, scale, offset)
 
 
@@ -317,14 +319,91 @@ def queued_value(name: str, siblings: list[str]) -> str:
                       "\t}", "}"])
 
 
-def shared_cap_value(name: str, source: str, siblings: list[str], clamps: list[str], top: int, maximum: int | None = None) -> str:
+CAP_FACTOR_SECTION = "improvement_cap_factor"
+CAP_FACTOR_LABEL = "BUILDING_LEVEL_WB_CAP_FACTOR"
+CAP_FACTOR_VALUE = "pp_wb_cap_factor_{key}"
+CAP_FACTOR_ADVANCES_PATH = Path("in_game/common/advances/pp_wb_cap_factor_advances.txt")
+CAP_FACTOR_TYPES_PATH = Path("main_menu/common/modifier_type_definitions/pp_wb_cap_factor.txt")
+CAP_FACTOR_ICONS_PATH = Path("main_menu/common/modifier_icons/pp_wb_cap_factor.txt")
+CAP_FACTOR_LOC_PATH = Path("main_menu/localization/english/pp_wb_cap_factor_l_english.yml")
+
+
+def cap_factor_spec(cfg: WorldBuilderConfig, key: str) -> dict[str, object]:
+    """``[worldbuilder.improvement_cap_factor.<key>]``: base (every owner), modifier (the country modifier the
+    ``advances`` raise, one step each) and advances {advance: step}. A building's cap = (base + the owner's modifier) x
+    its equation (clamps included), before the levels of the buildings sharing the cap come off (2026-11-28, Jan:
+    polders). Base 1 and no advances without an entry."""
+    section = cfg.raw.get(CAP_FACTOR_SECTION)
+    spec = section.get(key) if isinstance(section, dict) else None
+    if not isinstance(spec, dict):
+        return {"base": 1.0, "modifier": None, "advances": {}}
+    advances = spec.get("advances") if isinstance(spec.get("advances"), dict) else {}
+    if advances and not spec.get("modifier"):
+        raise ValueError(f"[worldbuilder.{CAP_FACTOR_SECTION}.{key}]: advances need a modifier")
+    return {"base": float(spec.get("base", 1.0)), "modifier": str(spec["modifier"]) if spec.get("modifier") else None,
+            "advances": {str(a): float(s) for a, s in advances.items()}}
+
+
+def cap_factor(cfg: WorldBuilderConfig, key: str) -> float:
+    """The base cap factor (what every owner has, and what the game start uses: the start places no level on it)."""
+    return float(cap_factor_spec(cfg, key)["base"])
+
+
+def cap_factor_value(key: str, spec: Mapping[str, object]) -> str:
+    """``pp_wb_cap_factor_<key>``: the base plus the owner's steps from advances (location scope)."""
+    lines = [f"{CAP_FACTOR_VALUE.format(key=key)} = {{", "\tadd = {", f'\t\tdesc = "{CAP_FACTOR_LABEL}_BASE"', f"\t\tvalue = {_fmt(float(spec['base']))}", "\t}"]
+    if spec.get("modifier"):
+        # as vanilla's irrigant_cap reads owner.modifier:irrigant_cap_level in a max level
+        lines += ["\tadd = {", f'\t\tdesc = "{CAP_FACTOR_LABEL}_ADVANCES"', f"\t\tvalue = owner.modifier:{spec['modifier']}", "\t}"]
+    lines.append("}")
+    return "\n".join(lines)
+
+
+def _factor_row(key: str, spec: Mapping[str, object] | None) -> list[str]:
+    if not spec or (float(spec["base"]) == 1 and not spec.get("modifier")):
+        return []
+    return [f'\tmultiply = {{ desc = "{CAP_FACTOR_LABEL}" value = {CAP_FACTOR_VALUE.format(key=key)} }}']
+
+
+def write_cap_factor_advances(cfg: WorldBuilderConfig, keys: list[str], mod_root: Path) -> dict[str, int]:
+    """The country modifiers the cap factors read (type, icon, name) and the advances that raise them (TRY_INJECT one
+    line each); the files go when no factor has advances."""
+    injects, types, icons, loc = [GENERATED, ""], [GENERATED, ""], [GENERATED, ""], ["l_english:"]
+    count = 0
+    for key in keys:
+        spec = cap_factor_spec(cfg, key)
+        modifier = spec["modifier"]
+        if not modifier:
+            continue
+        types += [f"{modifier} = {{", "\tcolor = good", "\tdecimals = 1", "\tgame_data = {", "\t\tcategory = country", "\t}", "}", ""]
+        icons += [f"{modifier} = {{", f'\tpositive = "gfx/interface/icons/buildings/{key}.dds"', f'\tnegative = "gfx/interface/icons/buildings/{key}.dds"', "}", ""]
+        loc += [f'  MODIFIER_TYPE_NAME_{modifier}: "Larger {building_link(key)} Works"',
+                f'  MODIFIER_TYPE_DESC_{modifier}: "Each point lets every location of ours hold the room of its {building_link(key)} once more."']
+        for advance, step in spec["advances"].items():
+            injects += [f"TRY_INJECT:{advance} = {{", f"\t{modifier} = {_fmt(step)}", "}", ""]
+            count += 1
+    for path, lines in ((CAP_FACTOR_ADVANCES_PATH, injects), (CAP_FACTOR_TYPES_PATH, types), (CAP_FACTOR_ICONS_PATH, icons), (CAP_FACTOR_LOC_PATH, loc)):
+        target = mod_root / path
+        if not count:
+            if target.is_file():
+                target.unlink()
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text("﻿" + "\n".join(lines).rstrip() + "\n", encoding="utf-8", newline="\n")
+    return {"advance_steps": count}
+
+
+def shared_cap_value(name: str, source: str, siblings: list[str], clamps: list[str], top: int, maximum: int | None = None,
+                     factor_rows: list[str] | None = None) -> str:
     """``name`` = the family's cap equation (``source``, its rows flattened into the tooltip, ``clamps`` its clamp rows)
-    minus the levels the other family members stand at (whole levels, ``standing_value``) and have under construction
-    (``queued_value``). A member's row and the minimum show only where they change the value; ``<name>_open`` (the same
-    sum before this cap's own clamps, no rows) is what the clamps test."""
+    x the cap factor (``factor_rows``, ``cap_factor_spec``) minus the levels the other family members stand at (whole
+    levels, ``standing_value``) and have under construction (``queued_value``). A member's row and the minimum show only
+    where they change the value; ``<name>_open`` (the same sum before this cap's own clamps, no rows) is what the clamps
+    test."""
     used = [STANDING_VALUE.format(key=sibling) for sibling in siblings]
     queued = QUEUED_VALUE.format(cap=name) if siblings else None
-    lines = [f"{name} = {{", f"\tadd = {source}", *clamps]
+    factor_rows = list(factor_rows or [])
+    lines = [f"{name} = {{", f"\tadd = {source}", *clamps, *factor_rows]
     for sibling, level in zip(siblings, used):
         lines.append(f'\tif = {{ limit = {{ {level} > 0 }} subtract = {{ desc = "BUILDING_LEVEL_WB_SHARED_{sibling.upper()}" value = {level} }} }}')
     if queued:
@@ -336,7 +415,9 @@ def shared_cap_value(name: str, source: str, siblings: list[str], clamps: list[s
     lines.append("}")
     # the family's minimum is left out: a sum below 0 stays below 0 after the members' levels come off
     taken = [*used, queued] if queued else []
-    open_lines = [f"{name}_open = {{", f"\tvalue = {source}", f"\tmax = {top}", *(f"\tsubtract = {c}" for c in taken), "}"]
+    factor_ref = re.search(r"value = (\S+) \}$", factor_rows[0]).group(1) if factor_rows else None
+    open_lines = [f"{name}_open = {{", f"\tvalue = {source}", f"\tmax = {top}", *([f"\tmultiply = {factor_ref}"] if factor_ref else []),
+                  *(f"\tsubtract = {c}" for c in taken), "}"]
     blocks = ["\n".join(lines), "\n".join(open_lines)]
     if queued:
         blocks.append(queued_value(name, siblings))
@@ -442,15 +523,19 @@ def write_caps(contract: Contract, cfg: WorldBuilderConfig, mod_root: Path) -> d
         equation = json.loads(str(row["cap_equation_json"]))
         limit = int(row.get("level_limit") or cfg.level_limit)
         people = float(row["unit_people_per_level"]) / scale
+        spec = cap_factor_spec(cfg, key)
+        factor_rows = _factor_row(key, spec)
+        if factor_rows:
+            blocks.append(cap_factor_value(key, spec))
         info[key] = {"kind": kind, "unit_people": people, "unit_units": units(people), "scale": scale, "limit": int(round(limit * scale)),
-                     "offset": offset, "first_level": first_level}
+                     "offset": offset, "first_level": first_level, "cap_factor": float(spec["base"])}
         group = str(row.get("cap_group") or "")
         generals = groups.get(group, [key]) if group else [key]
         sharers = [*generals, *(n for g in generals for n in shared.get(g, []))]
         capacities.setdefault(group or key, sharers)
         labels.update(term_labels(contract, equation))
         if len(sharers) == 1:
-            blocks.append(cap_script_value(contract, key, equation, scale, limit, offset=offset, first_level=first_level))
+            blocks.append(cap_script_value(contract, key, equation, scale, limit, offset=offset, first_level=first_level, factor_rows=factor_rows))
             continue
         source = f"pp_wb_cap_{group or key}_shared"
         if group:
@@ -466,7 +551,7 @@ def write_caps(contract: Contract, cfg: WorldBuilderConfig, mod_root: Path) -> d
         if group:
             info[key]["group"] = group
         clamps, top = clamp_rows(source, equation, scale, limit, offset, first_level), int(round(limit * scale))
-        blocks.append(shared_cap_value(f"pp_wb_cap_{key}", source, [k for k in sharers if k != key], clamps, top))
+        blocks.append(shared_cap_value(f"pp_wb_cap_{key}", source, [k for k in sharers if k != key], clamps, top, factor_rows=factor_rows))
         for niche in shared.get(key, []):
             strength = float(cfg.niche[niche]["strength"])
             niche_people = people * strength
@@ -482,6 +567,7 @@ def write_caps(contract: Contract, cfg: WorldBuilderConfig, mod_root: Path) -> d
         raise ValueError(f"[worldbuilder.buildings.niche] family is not a mapped general building: {', '.join(missing)}")
     blocks.extend(standing_value(k) for k in sorted(counters))
     write_level_types(counters, capacities, mod_root)
+    write_cap_factor_advances(cfg, sorted(info), mod_root)
     text = "\n\n".join([GENERATED, "# Improvement building level caps: base + attribute class terms + levels per development point x development.",
                           "# The equation (<key>_terms, or <group or key>_shared for buildings sharing a cap) is named unlabelled, so the",
                           "# max-level tooltip lists its rows; a shared cap subtracts the other members' levels. Clamp and member rows show",
@@ -495,8 +581,12 @@ def write_caps(contract: Contract, cfg: WorldBuilderConfig, mod_root: Path) -> d
            '  BUILDING_LEVEL_WB_FREE_FARMLAND: "Free Arable Land"', '  BUILDING_LEVEL_WB_MINIMUM: "Minimum"',
            '  BUILDING_LEVEL_WB_MAXIMUM: "Upper limit"', '  BUILDING_LEVEL_WB_FIRST_LEVEL: "Room for one level"',
            '  BUILDING_LEVEL_WB_QUEUED: "Related [buildings|e] under construction"']
+    if CAP_FACTOR_LABEL in keys:
+        loc += [f'  {CAP_FACTOR_LABEL}: "Works on a larger scale"', f'  {CAP_FACTOR_LABEL}_BASE: "Base"',
+                f'  {CAP_FACTOR_LABEL}_ADVANCES: "From our advances"']
     fixed = ("BUILDING_LEVEL_WB_BASE", "BUILDING_LEVEL_WB_DEVELOPMENT", "BUILDING_LEVEL_WB_FREE_FARMLAND",
-             "BUILDING_LEVEL_WB_MINIMUM", "BUILDING_LEVEL_WB_MAXIMUM", "BUILDING_LEVEL_WB_FIRST_LEVEL", "BUILDING_LEVEL_WB_QUEUED")
+             "BUILDING_LEVEL_WB_MINIMUM", "BUILDING_LEVEL_WB_MAXIMUM", "BUILDING_LEVEL_WB_FIRST_LEVEL", "BUILDING_LEVEL_WB_QUEUED",
+             CAP_FACTOR_LABEL, f"{CAP_FACTOR_LABEL}_BASE", f"{CAP_FACTOR_LABEL}_ADVANCES")
     for key in keys:
         if key in fixed:
             continue
@@ -542,8 +632,9 @@ def _raw_modifier_blocks(body: str) -> list[tuple[int, int, str, list[str]]]:
     return blocks
 
 
-def _replace_raw_modifier(body: str, lines: Mapping[str, str], *, drop_prefixes: tuple[str, ...] = ()) -> str:
-    """Set lines in the raw_modifier block (merging duplicate blocks), dropping keys with the given prefixes; create it if absent."""
+def _replace_raw_modifier(body: str, lines: Mapping[str, str], *, drop_prefixes: tuple[str, ...] = (),
+                          drop_keys: tuple[str, ...] = ()) -> str:
+    """Set lines in the raw_modifier block (merging duplicate blocks), dropping keys with the given prefixes or names; create it if absent."""
     blocks = _raw_modifier_blocks(body)
     if not blocks:
         indent = re.search(r"^([ \t]*)modifier\s*=\s*\{", body, re.MULTILINE)
@@ -556,7 +647,7 @@ def _replace_raw_modifier(body: str, lines: Mapping[str, str], *, drop_prefixes:
         for line in inner:
             key, _, value = line.partition("=")
             key, value = key.strip(), value.strip()
-            if key and value and key not in lines and not key.startswith(drop_prefixes):
+            if key and value and key not in lines and not key.startswith(drop_prefixes) and key not in drop_keys:
                 merged.setdefault(key, value)
     merged.update(lines)
     pad = blocks[0][2]
@@ -625,6 +716,40 @@ def _save_blueprint(path: Path, data: dict) -> None:
     path.write_text(yaml.dump(data, Dumper=_Dumper, sort_keys=False, allow_unicode=True, width=10_000), encoding="utf-8")
 
 
+# Development from land improvements (2026-11-28, Jan): each level adds a flat monthly development = its land (capacity
+# units, 1 = 1,000 people) x [worldbuilder.improvement_development] base x the weight of its kind, in raw_modifier (an
+# improvement has no workers or inputs, so the line stands whole while the level stands).
+DEVELOPMENT_KEY = "local_monthly_development"
+DEVELOPMENT_SECTION = "improvement_development"
+DEVELOPMENT_DECIMALS = 5   # the engine's script numbers are fixed point; vanilla writes development lines to 5 decimals
+
+
+def improvement_development_config(cfg: WorldBuilderConfig) -> dict[str, object] | None:
+    """base (monthly development per capacity unit), decay (per point a month), weights; None without the section."""
+    section = cfg.raw.get(DEVELOPMENT_SECTION)
+    if not isinstance(section, dict):
+        return None
+    weights = section.get("weights") if isinstance(section.get("weights"), dict) else {}
+    return {"base": float(section["base_per_1000_people"]), "decay": float(section["decay_per_point"]),
+            "weights": {str(k): float(v) for k, v in weights.items()}}
+
+
+def improvement_development_value(base: float, units_per_level: float, weight: float) -> float:
+    return round(base * units_per_level * weight, DEVELOPMENT_DECIMALS)
+
+
+def improvement_development(cfg: WorldBuilderConfig, key: str, units_per_level: float) -> str | None:
+    """The level's raw_modifier development line, or None when the config has no section."""
+    conf = improvement_development_config(cfg)
+    if conf is None:
+        return None
+    weights = conf["weights"]
+    if key not in weights:
+        raise ValueError(f"[worldbuilder.{DEVELOPMENT_SECTION}.weights] has no weight for improvement building {key}")
+    value = improvement_development_value(float(conf["base"]), units_per_level, float(weights[key]))
+    return f"{value:.{DEVELOPMENT_DECIMALS}f}".rstrip("0").rstrip(".")
+
+
 def patch_improvement_blueprints(contract: Contract, cfg: WorldBuilderConfig, repo: Path, caps: Mapping[str, Mapping[str, float]]) -> list[str]:
     """Point each mapped blueprint at its cap value, set its capacity per level and its gate."""
     patched: list[str] = []
@@ -649,7 +774,10 @@ def patch_improvement_blueprints(contract: Contract, cfg: WorldBuilderConfig, re
         # improvement counts twice and keeps one.
         employment = re.search(r"(?m)^\s*employment_size\s*=\s*([0-9.]+)", body)
         raw["free_building_levels"] = "1" if employment and float(employment.group(1)) > 0 else "0.5"
-        body = _replace_raw_modifier(body, raw, drop_prefixes=("farm_capacity_from_", "pp_wb_levels_"))
+        development = improvement_development(cfg, key, float(info["unit_units"]))
+        if development is not None:
+            raw[DEVELOPMENT_KEY] = development
+        body = _replace_raw_modifier(body, raw, drop_prefixes=("farm_capacity_from_", "pp_wb_levels_"), drop_keys=(DEVELOPMENT_KEY,))
         lock = [str(l) for l in cfg.niche.get(key, {}).get("lock", [])]
         extra_gate = cfg.niche.get(key, {}).get("gate", [])
         marker = cfg.niche.get(key, {}).get("marker")
@@ -735,14 +863,18 @@ def patch_farm_blueprints(cfg: WorldBuilderConfig, repo: Path, farm_buildings: l
 
 
 def cap_levels(equation: Mapping[str, object], attributes: Mapping[str, object], scale: float, limit: int,
-               offset: float = 0.0, first_level: float | None = None) -> int:
+               offset: float = 0.0, first_level: float | None = None, factor: float = 1.0) -> int:
     """The cap as the game evaluates it: scaled base (+ the merge offset) + matching class terms + development term,
-    floored, at least one level from ``first_level`` (``merge_rounding``), clamped."""
+    floored, at least one level from ``first_level`` (``merge_rounding``), clamped; with ``factor`` (``cap_factor``)
+    the clamped sum is multiplied before the engine floors it."""
     cap = float(equation["base_levels"]) * scale + offset
     for term in equation["class_terms"]:
         if str(attributes.get(str(term["attribute"]))) == str(term["value"]):
             cap += float(term["levels"]) * scale
     cap += float(equation["levels_per_development_point"]) * scale * float(attributes.get("development") or 0.0)
+    if factor != 1:
+        value = 1.0 if first_level is not None and first_level <= cap + 1e-9 < 1 else cap
+        return int(math.floor(min(max(value, 0.0), float(limit)) * factor + 1e-9))
     levels = int(math.floor(cap + 1e-9))
     if first_level is not None and cap + 1e-9 >= first_level:
         levels = max(levels, 1)
@@ -817,6 +949,8 @@ def write_setup(contract: Contract, cfg: WorldBuilderConfig, caps: Mapping[str, 
                 level = int(math.floor((people / float(caps[key]["unit_people"]) if people is not None else start * scale) + 0.5 + 1e-9))
             else:
                 level = int(math.floor(start * scale + 1e-9))
+            # The start uses the plain cap: a cap factor ([worldbuilder.improvement_cap_factor], polders x2 since
+            # 2026-11-28) is room to build more in game, not evidence of more works standing in 1337.
             cap = (cap_levels(equations[kind], by_tag.get(tag, {}), scale, limit, float(caps[key].get("offset") or 0.0), caps[key].get("first_level"))
                    if tag in by_tag else level)
             if level > min(cap, limit):

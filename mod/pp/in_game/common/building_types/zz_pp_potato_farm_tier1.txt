@@ -4,7 +4,7 @@ is_foreign = no
 increase_per_level_cost = 0.07
 max_levels = farm_capacity_max_potato_farmstead
 pop_type = peasants
-employment_size = 1.25
+employment_size = 1.5
 category = village_category
 custom_tags = { farming_capacity pp_food_security_priority pp_staple_food_priority }
 icon = potato_farmstead
@@ -57,9 +57,9 @@ unique_production_methods = {
     pp_potato_farmstead_base = {
         icon_type = building_type
         icon = potato_farmstead
-        manual_labor = 0.018
+        manual_labor = 0.012
         produced = potato
-        output = 0.092
+        output = 0.059
         category = building_maintenance
     }
 }
@@ -72,14 +72,14 @@ unique_production_methods = {
     pp_potato_farmstead_manured_ridges = {
         icon_type = building_type
         icon = potato_farmstead
-        livestock = 0.1
-        clay = 0.19
-        fiber_crops = 0.059
-        tools = 0.013
-        manual_labor = 0.072
+        livestock = 0.066
+        clay = 0.12
+        fiber_crops = 0.038
+        tools = 0.009
+        manual_labor = 0.042
         produced = potato
-        output = 0.747
-        debug_max_profit = 0.172
+        output = 0.478
+        debug_max_profit = 0.196
         category = building_maintenance
     }
 }
@@ -87,22 +87,22 @@ unique_production_methods = {
     pp_potato_farmstead_provision = {
         icon_type = goods
         icon = potato
-        potato = 0.015
+        potato = 0.01
         produced = local_food
-        output = 2.07
-        debug_max_profit = 43.516
+        output = 1.328
+        debug_max_profit = 41.839
         category = building_maintenance
     }
 }
 
 raw_modifier = {
   pp_levels_potato_farmstead = 1
-  local_pp_farm_levels = 1
-  local_population_capacity = -5
+  local_pp_farm_levels = 0.8
+  local_population_capacity = -4
 }
 
 modifier = {
-    local_monthly_food = 3.15
+    local_monthly_food = 2.02
     local_food_capacity = 50
     local_peasants_estate_power = 0.03
     local_peasant_enfranchisment = 0.002

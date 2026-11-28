@@ -1018,6 +1018,11 @@ first_level = true
 arable = { land = 5, reserve = 0 }
 plantation = { land = 10, reserve = 0 }
 herd = { land = 2, reserve = 0 }
+# 2026-11-28 (Jan, farm tiers): the later crop farm tiers take less land per level (were arable, 5): an upgrade frees
+# land for more levels, which employ more peasants (config/crop_farms.toml tier_output_scale, tier_employment_size)
+arable_tier1 = { land = 4, reserve = 0 }
+arable_tier2 = { land = 3, reserve = 0 }
+arable_tier3 = { land = 2, reserve = 0 }
 
 [worldbuilder.farm_land.classes]
 # cash crops take twice the land of grain; their methods carry the throughput to pay for it (2026-09-26: outputs x4)
@@ -1030,6 +1035,10 @@ plantation = [
 # the English royal forest and the elephant hunting grounds produce on the land too (2026-10-27, Jan; were the
 # land_reserve footprint class)
 herd = ["sheep_farms", "hurdled_sheepcotes", "enclosed_sheep_walks", "horse_breeders", "stud_farm", "elephant_kraal", "camel_herders", "camel_stud", "cattle_farm", "cattle_farmstead", "cattle_rotations", "cattle_model_farm", "eng_royal_forest", "elephant_hunting_grounds"]
+# 2026-11-28 (Jan, farm tiers): the arable crop farms' tiers 1-3 (config/crop_farms.toml tier_land_class); tier 0 stays arable
+arable_tier1 = ["wheat_farmstead", "rice_farmstead", "millet_farmstead", "maize_farmstead", "legume_farmstead", "potato_farmstead", "olive_farmstead"]
+arable_tier2 = ["wheat_rotations", "rice_rotations", "millet_rotations", "maize_rotations", "legume_rotations", "potato_rotations", "olive_rotations"]
+arable_tier3 = ["wheat_model_farm", "rice_model_farm", "millet_model_farm", "maize_model_farm", "legume_model_farm", "potato_model_farm", "olive_model_farm"]
 
 [building_footprint]
 # Every accepted blueprint carries `footprint: <class>`. ppc build/sync writes

@@ -1263,8 +1263,12 @@ def test_crop_farmsteads_keep_crop_specific_worked_methods() -> None:
             outputs[method] = float(re.search(r"(?m)^\s*output\s*=\s*(\d+(?:\.\d+)?)\b", blocks[method]).group(1))
 
     assert len(set(signatures.values())) == len(signatures)   # every crop works its fields differently
-    assert max(outputs.values()) < 0.70 * 1.15   # [age_food] age 3 throughput x1.15
-    assert min(outputs.values()) > 0.40
+    # [age_food] age 3 throughput x1.15; x the tier's tier_output_scale since 2026-11-28 (farm tiers, 0.64 at tier 1)
+    from prosper_or_perish_constructor.crop_farms import output_scale
+
+    scale = output_scale(table, 1)
+    assert max(outputs.values()) < 0.70 * 1.15 * scale
+    assert min(outputs.values()) > 0.40 * scale
 
 
 def test_blueprint_upgrade_successors_load_after_obsolete_predecessors() -> None:

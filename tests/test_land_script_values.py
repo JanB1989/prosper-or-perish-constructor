@@ -125,6 +125,26 @@ def test_free_land_reads_the_subsistence_land_as_the_engine_applied_it():
     assert EVAL.value("pp_land_bar_left_flat", ctx) == pytest.approx(LAND_LEFT)
 
 
+def test_a_tier_with_less_land_counts_the_tiers_it_replaces_one_for_one():
+    """Farm tiers (2026-11-28, Jan): the arable tiers take 5 / 4 / 3 / 2 land per level. A tier's max is its free land
+    in its own land per level plus its own and its lower tiers' standing levels one for one (an upgrade converts a
+    level); the land a conversion frees is free land afterwards."""
+    land = _land_per_level()
+    assert [land[b] for b in ("wheat_farm", "wheat_farmstead", "wheat_rotations", "wheat_model_farm")] == [5, 4, 3, 2]
+    # 20 more land (improvements), 3 Wheat Farm levels standing on 15 of it: 14.2 free
+    ctx = sanlorenzo(wheat_farm={"level": 3})
+    ctx["modifiers"]["pp_levels_wheat_farm"] = 3
+    ctx["modifiers"]["local_population_capacity"] = FLAT + 20 - 15
+    assert farm_max("wheat_farm", ctx) == 2 + 3
+    assert farm_max("wheat_model_farm", ctx) == 7 + 3
+    # two of them upgraded to Model Farms: they hold 2 x 2 instead of 2 x 5, so 20.2 is free
+    ctx = sanlorenzo(wheat_farm={"level": 1}, wheat_model_farm={"level": 2})
+    ctx["modifiers"].update({"pp_levels_wheat_farm": 1, "pp_levels_wheat_model_farm": 2})
+    ctx["modifiers"]["local_population_capacity"] = FLAT + 20 - 5 - 4
+    assert farm_max("wheat_model_farm", ctx) == 10 + 3
+    assert farm_max("wheat_farm", ctx) == 4 + 1
+
+
 def test_every_land_farm_cap_is_its_levels_plus_the_free_land_in_its_levels():
     land = _land_per_level()
     for building in LAND_FARM_BUILDINGS:

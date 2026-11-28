@@ -2413,7 +2413,7 @@ pp_cplan_business_pick = {
 	if = {
 		limit = {
 			scope:pp_cplan_country = { has_variable = pp_cplan_bz_cattle_farmstead }
-			pp_cplan_staff = { type = peasants size = 1.25 }
+			pp_cplan_staff = { type = peasants size = 1.5 }
 			can_build_building = building_type:cattle_farmstead
 			pp_cplan_room_cattle_farmstead >= 1
 			NOT = { any_buildings_in_location = { building_type = building_type:cattle_farmstead building_level > 0 is_opened = no } }
@@ -2423,13 +2423,13 @@ pp_cplan_business_pick = {
 		save_temporary_scope_value_as = { name = pp_cplan_r value = pp_cplan_bz_roi_cattle_farmstead }
 		if = {
 			limit = { scope:pp_cplan_r > var:pp_cplan_bz_roi }
-			pp_cplan_business_take = { g = livestock out = 0.598 demand = workshop_construction }
+			pp_cplan_business_take = { g = livestock out = 0.383 demand = workshop_construction }
 		}
 	}
 	if = {
 		limit = {
 			scope:pp_cplan_country = { has_variable = pp_cplan_bz_cattle_model_farm }
-			pp_cplan_staff = { type = laborers size = 0.8 }
+			pp_cplan_staff = { type = peasants size = 2 }
 			can_build_building = building_type:cattle_model_farm
 			pp_cplan_room_cattle_model_farm >= 1
 			NOT = { any_buildings_in_location = { building_type = building_type:cattle_model_farm building_level > 0 is_opened = no } }
@@ -2439,13 +2439,13 @@ pp_cplan_business_pick = {
 		save_temporary_scope_value_as = { name = pp_cplan_r value = pp_cplan_bz_roi_cattle_model_farm }
 		if = {
 			limit = { scope:pp_cplan_r > var:pp_cplan_bz_roi }
-			pp_cplan_business_take = { g = livestock out = 1.155 demand = workshop_construction }
+			pp_cplan_business_take = { g = livestock out = 0.568 demand = workshop_construction }
 		}
 	}
 	if = {
 		limit = {
 			scope:pp_cplan_country = { has_variable = pp_cplan_bz_cattle_rotations }
-			pp_cplan_staff = { type = peasants size = 1 }
+			pp_cplan_staff = { type = peasants size = 1.75 }
 			can_build_building = building_type:cattle_rotations
 			pp_cplan_room_cattle_rotations >= 1
 			NOT = { any_buildings_in_location = { building_type = building_type:cattle_rotations building_level > 0 is_opened = no } }
@@ -2455,7 +2455,7 @@ pp_cplan_business_pick = {
 		save_temporary_scope_value_as = { name = pp_cplan_r value = pp_cplan_bz_roi_cattle_rotations }
 		if = {
 			limit = { scope:pp_cplan_r > var:pp_cplan_bz_roi }
-			pp_cplan_business_take = { g = livestock out = 0.75 demand = workshop_construction }
+			pp_cplan_business_take = { g = livestock out = 0.374 demand = workshop_construction }
 		}
 	}
 	if = {
@@ -3709,7 +3709,7 @@ pp_cplan_business_pick = {
 	if = {
 		limit = {
 			scope:pp_cplan_country = { has_variable = pp_cplan_bz_legume_farmstead }
-			pp_cplan_staff = { type = peasants size = 1.25 }
+			pp_cplan_staff = { type = peasants size = 1.5 }
 			can_build_building = building_type:legume_farmstead
 			pp_cplan_room_legume_farmstead >= 1
 			NOT = { any_buildings_in_location = { building_type = building_type:legume_farmstead building_level > 0 is_opened = no } }
@@ -3719,13 +3719,13 @@ pp_cplan_business_pick = {
 		save_temporary_scope_value_as = { name = pp_cplan_r value = pp_cplan_bz_roi_legume_farmstead }
 		if = {
 			limit = { scope:pp_cplan_r > var:pp_cplan_bz_roi }
-			pp_cplan_business_take = { g = legumes out = 0.77 demand = workshop_construction }
+			pp_cplan_business_take = { g = legumes out = 0.493 demand = workshop_construction }
 		}
 	}
 	if = {
 		limit = {
 			scope:pp_cplan_country = { has_variable = pp_cplan_bz_legume_model_farm }
-			pp_cplan_staff = { type = laborers size = 0.8 }
+			pp_cplan_staff = { type = peasants size = 2 }
 			can_build_building = building_type:legume_model_farm
 			pp_cplan_room_legume_model_farm >= 1
 			NOT = { any_buildings_in_location = { building_type = building_type:legume_model_farm building_level > 0 is_opened = no } }
@@ -3735,13 +3735,13 @@ pp_cplan_business_pick = {
 		save_temporary_scope_value_as = { name = pp_cplan_r value = pp_cplan_bz_roi_legume_model_farm }
 		if = {
 			limit = { scope:pp_cplan_r > var:pp_cplan_bz_roi }
-			pp_cplan_business_take = { g = legumes out = 1.655 demand = workshop_construction }
+			pp_cplan_business_take = { g = legumes out = 0.81 demand = workshop_construction }
 		}
 	}
 	if = {
 		limit = {
 			scope:pp_cplan_country = { has_variable = pp_cplan_bz_legume_rotations }
-			pp_cplan_staff = { type = peasants size = 1 }
+			pp_cplan_staff = { type = peasants size = 1.75 }
 			can_build_building = building_type:legume_rotations
 			pp_cplan_room_legume_rotations >= 1
 			NOT = { any_buildings_in_location = { building_type = building_type:legume_rotations building_level > 0 is_opened = no } }
@@ -3751,7 +3751,7 @@ pp_cplan_business_pick = {
 		save_temporary_scope_value_as = { name = pp_cplan_r value = pp_cplan_bz_roi_legume_rotations }
 		if = {
 			limit = { scope:pp_cplan_r > var:pp_cplan_bz_roi }
-			pp_cplan_business_take = { g = legumes out = 1.185 demand = workshop_construction }
+			pp_cplan_business_take = { g = legumes out = 0.594 demand = workshop_construction }
 		}
 	}
 	if = {
@@ -3821,7 +3821,7 @@ pp_cplan_business_pick = {
 	if = {
 		limit = {
 			scope:pp_cplan_country = { has_variable = pp_cplan_bz_maize_farmstead }
-			pp_cplan_staff = { type = peasants size = 1.25 }
+			pp_cplan_staff = { type = peasants size = 1.5 }
 			can_build_building = building_type:maize_farmstead
 			pp_cplan_room_maize_farmstead >= 1
 			NOT = { any_buildings_in_location = { building_type = building_type:maize_farmstead building_level > 0 is_opened = no } }
@@ -3831,13 +3831,13 @@ pp_cplan_business_pick = {
 		save_temporary_scope_value_as = { name = pp_cplan_r value = pp_cplan_bz_roi_maize_farmstead }
 		if = {
 			limit = { scope:pp_cplan_r > var:pp_cplan_bz_roi }
-			pp_cplan_business_take = { g = maize out = 0.77 demand = workshop_construction }
+			pp_cplan_business_take = { g = maize out = 0.493 demand = workshop_construction }
 		}
 	}
 	if = {
 		limit = {
 			scope:pp_cplan_country = { has_variable = pp_cplan_bz_maize_model_farm }
-			pp_cplan_staff = { type = laborers size = 0.8 }
+			pp_cplan_staff = { type = peasants size = 2 }
 			can_build_building = building_type:maize_model_farm
 			pp_cplan_room_maize_model_farm >= 1
 			NOT = { any_buildings_in_location = { building_type = building_type:maize_model_farm building_level > 0 is_opened = no } }
@@ -3847,13 +3847,13 @@ pp_cplan_business_pick = {
 		save_temporary_scope_value_as = { name = pp_cplan_r value = pp_cplan_bz_roi_maize_model_farm }
 		if = {
 			limit = { scope:pp_cplan_r > var:pp_cplan_bz_roi }
-			pp_cplan_business_take = { g = maize out = 1.665 demand = workshop_construction }
+			pp_cplan_business_take = { g = maize out = 0.817 demand = workshop_construction }
 		}
 	}
 	if = {
 		limit = {
 			scope:pp_cplan_country = { has_variable = pp_cplan_bz_maize_rotations }
-			pp_cplan_staff = { type = peasants size = 1 }
+			pp_cplan_staff = { type = peasants size = 1.75 }
 			can_build_building = building_type:maize_rotations
 			pp_cplan_room_maize_rotations >= 1
 			NOT = { any_buildings_in_location = { building_type = building_type:maize_rotations building_level > 0 is_opened = no } }
@@ -3863,7 +3863,7 @@ pp_cplan_business_pick = {
 		save_temporary_scope_value_as = { name = pp_cplan_r value = pp_cplan_bz_roi_maize_rotations }
 		if = {
 			limit = { scope:pp_cplan_r > var:pp_cplan_bz_roi }
-			pp_cplan_business_take = { g = maize out = 1.175 demand = workshop_construction }
+			pp_cplan_business_take = { g = maize out = 0.587 demand = workshop_construction }
 		}
 	}
 	if = {
@@ -4029,7 +4029,7 @@ pp_cplan_business_pick = {
 	if = {
 		limit = {
 			scope:pp_cplan_country = { has_variable = pp_cplan_bz_millet_farmstead }
-			pp_cplan_staff = { type = peasants size = 1.25 }
+			pp_cplan_staff = { type = peasants size = 1.5 }
 			can_build_building = building_type:millet_farmstead
 			pp_cplan_room_millet_farmstead >= 1
 			NOT = { any_buildings_in_location = { building_type = building_type:millet_farmstead building_level > 0 is_opened = no } }
@@ -4039,13 +4039,13 @@ pp_cplan_business_pick = {
 		save_temporary_scope_value_as = { name = pp_cplan_r value = pp_cplan_bz_roi_millet_farmstead }
 		if = {
 			limit = { scope:pp_cplan_r > var:pp_cplan_bz_roi }
-			pp_cplan_business_take = { g = millet out = 0.782 demand = workshop_construction }
+			pp_cplan_business_take = { g = millet out = 0.501 demand = workshop_construction }
 		}
 	}
 	if = {
 		limit = {
 			scope:pp_cplan_country = { has_variable = pp_cplan_bz_millet_model_farm }
-			pp_cplan_staff = { type = laborers size = 0.8 }
+			pp_cplan_staff = { type = peasants size = 2 }
 			can_build_building = building_type:millet_model_farm
 			pp_cplan_room_millet_model_farm >= 1
 			NOT = { any_buildings_in_location = { building_type = building_type:millet_model_farm building_level > 0 is_opened = no } }
@@ -4055,13 +4055,13 @@ pp_cplan_business_pick = {
 		save_temporary_scope_value_as = { name = pp_cplan_r value = pp_cplan_bz_roi_millet_model_farm }
 		if = {
 			limit = { scope:pp_cplan_r > var:pp_cplan_bz_roi }
-			pp_cplan_business_take = { g = millet out = 1.665 demand = workshop_construction }
+			pp_cplan_business_take = { g = millet out = 0.817 demand = workshop_construction }
 		}
 	}
 	if = {
 		limit = {
 			scope:pp_cplan_country = { has_variable = pp_cplan_bz_millet_rotations }
-			pp_cplan_staff = { type = peasants size = 1 }
+			pp_cplan_staff = { type = peasants size = 1.75 }
 			can_build_building = building_type:millet_rotations
 			pp_cplan_room_millet_rotations >= 1
 			NOT = { any_buildings_in_location = { building_type = building_type:millet_rotations building_level > 0 is_opened = no } }
@@ -4071,7 +4071,7 @@ pp_cplan_business_pick = {
 		save_temporary_scope_value_as = { name = pp_cplan_r value = pp_cplan_bz_roi_millet_rotations }
 		if = {
 			limit = { scope:pp_cplan_r > var:pp_cplan_bz_roi }
-			pp_cplan_business_take = { g = millet out = 1.175 demand = workshop_construction }
+			pp_cplan_business_take = { g = millet out = 0.587 demand = workshop_construction }
 		}
 	}
 	if = {
@@ -4221,7 +4221,7 @@ pp_cplan_business_pick = {
 	if = {
 		limit = {
 			scope:pp_cplan_country = { has_variable = pp_cplan_bz_olive_farmstead }
-			pp_cplan_staff = { type = peasants size = 1.25 }
+			pp_cplan_staff = { type = peasants size = 1.5 }
 			can_build_building = building_type:olive_farmstead
 			pp_cplan_room_olive_farmstead >= 1
 			NOT = { any_buildings_in_location = { building_type = building_type:olive_farmstead building_level > 0 is_opened = no } }
@@ -4231,13 +4231,13 @@ pp_cplan_business_pick = {
 		save_temporary_scope_value_as = { name = pp_cplan_r value = pp_cplan_bz_roi_olive_farmstead }
 		if = {
 			limit = { scope:pp_cplan_r > var:pp_cplan_bz_roi }
-			pp_cplan_business_take = { g = olives out = 0.77 demand = workshop_construction }
+			pp_cplan_business_take = { g = olives out = 0.493 demand = workshop_construction }
 		}
 	}
 	if = {
 		limit = {
 			scope:pp_cplan_country = { has_variable = pp_cplan_bz_olive_model_farm }
-			pp_cplan_staff = { type = laborers size = 0.8 }
+			pp_cplan_staff = { type = peasants size = 2 }
 			can_build_building = building_type:olive_model_farm
 			pp_cplan_room_olive_model_farm >= 1
 			NOT = { any_buildings_in_location = { building_type = building_type:olive_model_farm building_level > 0 is_opened = no } }
@@ -4247,13 +4247,13 @@ pp_cplan_business_pick = {
 		save_temporary_scope_value_as = { name = pp_cplan_r value = pp_cplan_bz_roi_olive_model_farm }
 		if = {
 			limit = { scope:pp_cplan_r > var:pp_cplan_bz_roi }
-			pp_cplan_business_take = { g = olives out = 1.665 demand = workshop_construction }
+			pp_cplan_business_take = { g = olives out = 0.813 demand = workshop_construction }
 		}
 	}
 	if = {
 		limit = {
 			scope:pp_cplan_country = { has_variable = pp_cplan_bz_olive_rotations }
-			pp_cplan_staff = { type = peasants size = 1 }
+			pp_cplan_staff = { type = peasants size = 1.75 }
 			can_build_building = building_type:olive_rotations
 			pp_cplan_room_olive_rotations >= 1
 			NOT = { any_buildings_in_location = { building_type = building_type:olive_rotations building_level > 0 is_opened = no } }
@@ -4263,7 +4263,7 @@ pp_cplan_business_pick = {
 		save_temporary_scope_value_as = { name = pp_cplan_r value = pp_cplan_bz_roi_olive_rotations }
 		if = {
 			limit = { scope:pp_cplan_r > var:pp_cplan_bz_roi }
-			pp_cplan_business_take = { g = olives out = 1.175 demand = workshop_construction }
+			pp_cplan_business_take = { g = olives out = 0.587 demand = workshop_construction }
 		}
 	}
 	if = {
@@ -4445,7 +4445,7 @@ pp_cplan_business_pick = {
 	if = {
 		limit = {
 			scope:pp_cplan_country = { has_variable = pp_cplan_bz_potato_farmstead }
-			pp_cplan_staff = { type = peasants size = 1.25 }
+			pp_cplan_staff = { type = peasants size = 1.5 }
 			can_build_building = building_type:potato_farmstead
 			pp_cplan_room_potato_farmstead >= 1
 			NOT = { any_buildings_in_location = { building_type = building_type:potato_farmstead building_level > 0 is_opened = no } }
@@ -4455,13 +4455,13 @@ pp_cplan_business_pick = {
 		save_temporary_scope_value_as = { name = pp_cplan_r value = pp_cplan_bz_roi_potato_farmstead }
 		if = {
 			limit = { scope:pp_cplan_r > var:pp_cplan_bz_roi }
-			pp_cplan_business_take = { g = potato out = 0.839 demand = workshop_construction }
+			pp_cplan_business_take = { g = potato out = 0.537 demand = workshop_construction }
 		}
 	}
 	if = {
 		limit = {
 			scope:pp_cplan_country = { has_variable = pp_cplan_bz_potato_model_farm }
-			pp_cplan_staff = { type = laborers size = 0.8 }
+			pp_cplan_staff = { type = peasants size = 2 }
 			can_build_building = building_type:potato_model_farm
 			pp_cplan_room_potato_model_farm >= 1
 			NOT = { any_buildings_in_location = { building_type = building_type:potato_model_farm building_level > 0 is_opened = no } }
@@ -4471,13 +4471,13 @@ pp_cplan_business_pick = {
 		save_temporary_scope_value_as = { name = pp_cplan_r value = pp_cplan_bz_roi_potato_model_farm }
 		if = {
 			limit = { scope:pp_cplan_r > var:pp_cplan_bz_roi }
-			pp_cplan_business_take = { g = potato out = 1.695 demand = workshop_construction }
+			pp_cplan_business_take = { g = potato out = 0.831 demand = workshop_construction }
 		}
 	}
 	if = {
 		limit = {
 			scope:pp_cplan_country = { has_variable = pp_cplan_bz_potato_rotations }
-			pp_cplan_staff = { type = peasants size = 1 }
+			pp_cplan_staff = { type = peasants size = 1.75 }
 			can_build_building = building_type:potato_rotations
 			pp_cplan_room_potato_rotations >= 1
 			NOT = { any_buildings_in_location = { building_type = building_type:potato_rotations building_level > 0 is_opened = no } }
@@ -4487,7 +4487,7 @@ pp_cplan_business_pick = {
 		save_temporary_scope_value_as = { name = pp_cplan_r value = pp_cplan_bz_roi_potato_rotations }
 		if = {
 			limit = { scope:pp_cplan_r > var:pp_cplan_bz_roi }
-			pp_cplan_business_take = { g = potato out = 1.185 demand = workshop_construction }
+			pp_cplan_business_take = { g = potato out = 0.594 demand = workshop_construction }
 		}
 	}
 	if = {
@@ -4701,7 +4701,7 @@ pp_cplan_business_pick = {
 	if = {
 		limit = {
 			scope:pp_cplan_country = { has_variable = pp_cplan_bz_rice_farmstead }
-			pp_cplan_staff = { type = peasants size = 1.25 }
+			pp_cplan_staff = { type = peasants size = 1.5 }
 			can_build_building = building_type:rice_farmstead
 			pp_cplan_room_rice_farmstead >= 1
 			NOT = { any_buildings_in_location = { building_type = building_type:rice_farmstead building_level > 0 is_opened = no } }
@@ -4711,13 +4711,13 @@ pp_cplan_business_pick = {
 		save_temporary_scope_value_as = { name = pp_cplan_r value = pp_cplan_bz_roi_rice_farmstead }
 		if = {
 			limit = { scope:pp_cplan_r > var:pp_cplan_bz_roi }
-			pp_cplan_business_take = { g = rice out = 0.828 demand = workshop_construction }
+			pp_cplan_business_take = { g = rice out = 0.53 demand = workshop_construction }
 		}
 	}
 	if = {
 		limit = {
 			scope:pp_cplan_country = { has_variable = pp_cplan_bz_rice_model_farm }
-			pp_cplan_staff = { type = laborers size = 0.8 }
+			pp_cplan_staff = { type = peasants size = 2 }
 			can_build_building = building_type:rice_model_farm
 			pp_cplan_room_rice_model_farm >= 1
 			NOT = { any_buildings_in_location = { building_type = building_type:rice_model_farm building_level > 0 is_opened = no } }
@@ -4727,13 +4727,13 @@ pp_cplan_business_pick = {
 		save_temporary_scope_value_as = { name = pp_cplan_r value = pp_cplan_bz_roi_rice_model_farm }
 		if = {
 			limit = { scope:pp_cplan_r > var:pp_cplan_bz_roi }
-			pp_cplan_business_take = { g = rice out = 1.685 demand = workshop_construction }
+			pp_cplan_business_take = { g = rice out = 0.828 demand = workshop_construction }
 		}
 	}
 	if = {
 		limit = {
 			scope:pp_cplan_country = { has_variable = pp_cplan_bz_rice_rotations }
-			pp_cplan_staff = { type = peasants size = 1 }
+			pp_cplan_staff = { type = peasants size = 1.75 }
 			can_build_building = building_type:rice_rotations
 			pp_cplan_room_rice_rotations >= 1
 			NOT = { any_buildings_in_location = { building_type = building_type:rice_rotations building_level > 0 is_opened = no } }
@@ -4743,7 +4743,7 @@ pp_cplan_business_pick = {
 		save_temporary_scope_value_as = { name = pp_cplan_r value = pp_cplan_bz_roi_rice_rotations }
 		if = {
 			limit = { scope:pp_cplan_r > var:pp_cplan_bz_roi }
-			pp_cplan_business_take = { g = rice out = 1.175 demand = workshop_construction }
+			pp_cplan_business_take = { g = rice out = 0.587 demand = workshop_construction }
 		}
 	}
 	if = {
@@ -5597,7 +5597,7 @@ pp_cplan_business_pick = {
 	if = {
 		limit = {
 			scope:pp_cplan_country = { has_variable = pp_cplan_bz_wheat_farmstead }
-			pp_cplan_staff = { type = peasants size = 1.25 }
+			pp_cplan_staff = { type = peasants size = 1.5 }
 			can_build_building = building_type:wheat_farmstead
 			pp_cplan_room_wheat_farmstead >= 1
 			NOT = { any_buildings_in_location = { building_type = building_type:wheat_farmstead building_level > 0 is_opened = no } }
@@ -5607,13 +5607,13 @@ pp_cplan_business_pick = {
 		save_temporary_scope_value_as = { name = pp_cplan_r value = pp_cplan_bz_roi_wheat_farmstead }
 		if = {
 			limit = { scope:pp_cplan_r > var:pp_cplan_bz_roi }
-			pp_cplan_business_take = { g = wheat out = 0.828 demand = workshop_construction }
+			pp_cplan_business_take = { g = wheat out = 0.53 demand = workshop_construction }
 		}
 	}
 	if = {
 		limit = {
 			scope:pp_cplan_country = { has_variable = pp_cplan_bz_wheat_model_farm }
-			pp_cplan_staff = { type = laborers size = 0.8 }
+			pp_cplan_staff = { type = peasants size = 2 }
 			can_build_building = building_type:wheat_model_farm
 			pp_cplan_room_wheat_model_farm >= 1
 			NOT = { any_buildings_in_location = { building_type = building_type:wheat_model_farm building_level > 0 is_opened = no } }
@@ -5623,13 +5623,13 @@ pp_cplan_business_pick = {
 		save_temporary_scope_value_as = { name = pp_cplan_r value = pp_cplan_bz_roi_wheat_model_farm }
 		if = {
 			limit = { scope:pp_cplan_r > var:pp_cplan_bz_roi }
-			pp_cplan_business_take = { g = wheat out = 1.685 demand = workshop_construction }
+			pp_cplan_business_take = { g = wheat out = 0.824 demand = workshop_construction }
 		}
 	}
 	if = {
 		limit = {
 			scope:pp_cplan_country = { has_variable = pp_cplan_bz_wheat_rotations }
-			pp_cplan_staff = { type = peasants size = 1 }
+			pp_cplan_staff = { type = peasants size = 1.75 }
 			can_build_building = building_type:wheat_rotations
 			pp_cplan_room_wheat_rotations >= 1
 			NOT = { any_buildings_in_location = { building_type = building_type:wheat_rotations building_level > 0 is_opened = no } }
@@ -5639,7 +5639,7 @@ pp_cplan_business_pick = {
 		save_temporary_scope_value_as = { name = pp_cplan_r value = pp_cplan_bz_roi_wheat_rotations }
 		if = {
 			limit = { scope:pp_cplan_r > var:pp_cplan_bz_roi }
-			pp_cplan_business_take = { g = wheat out = 1.175 demand = workshop_construction }
+			pp_cplan_business_take = { g = wheat out = 0.587 demand = workshop_construction }
 		}
 	}
 	if = {
@@ -6904,15 +6904,15 @@ pp_cplan_market_do = {
 	}
 	else_if = {
 		limit = { OR = { scope:pp_cplan_btype = building_type:legume_farmstead } }
-		pp_cplan_market_$do$_good = { g = legumes out = 0.77 }
+		pp_cplan_market_$do$_good = { g = legumes out = 0.493 }
 	}
 	else_if = {
 		limit = { OR = { scope:pp_cplan_btype = building_type:legume_rotations } }
-		pp_cplan_market_$do$_good = { g = legumes out = 1.185 }
+		pp_cplan_market_$do$_good = { g = legumes out = 0.594 }
 	}
 	else_if = {
 		limit = { OR = { scope:pp_cplan_btype = building_type:legume_model_farm } }
-		pp_cplan_market_$do$_good = { g = legumes out = 1.655 }
+		pp_cplan_market_$do$_good = { g = legumes out = 0.81 }
 	}
 	else_if = {
 		limit = { OR = { scope:pp_cplan_btype = building_type:distillers_guild } }
@@ -6935,16 +6935,16 @@ pp_cplan_market_do = {
 		pp_cplan_market_$do$_good = { g = livestock out = 0.151 }
 	}
 	else_if = {
-		limit = { OR = { scope:pp_cplan_btype = building_type:cattle_farmstead } }
-		pp_cplan_market_$do$_good = { g = livestock out = 0.598 }
+		limit = { OR = { scope:pp_cplan_btype = building_type:cattle_rotations } }
+		pp_cplan_market_$do$_good = { g = livestock out = 0.374 }
 	}
 	else_if = {
-		limit = { OR = { scope:pp_cplan_btype = building_type:cattle_rotations } }
-		pp_cplan_market_$do$_good = { g = livestock out = 0.75 }
+		limit = { OR = { scope:pp_cplan_btype = building_type:cattle_farmstead } }
+		pp_cplan_market_$do$_good = { g = livestock out = 0.383 }
 	}
 	else_if = {
 		limit = { OR = { scope:pp_cplan_btype = building_type:cattle_model_farm } }
-		pp_cplan_market_$do$_good = { g = livestock out = 1.155 }
+		pp_cplan_market_$do$_good = { g = livestock out = 0.568 }
 	}
 	else_if = {
 		limit = { OR = { scope:pp_cplan_btype = building_type:shoen } }
@@ -6968,15 +6968,15 @@ pp_cplan_market_do = {
 	}
 	else_if = {
 		limit = { OR = { scope:pp_cplan_btype = building_type:maize_farmstead } }
-		pp_cplan_market_$do$_good = { g = maize out = 0.77 }
+		pp_cplan_market_$do$_good = { g = maize out = 0.493 }
 	}
 	else_if = {
 		limit = { OR = { scope:pp_cplan_btype = building_type:maize_rotations } }
-		pp_cplan_market_$do$_good = { g = maize out = 1.175 }
+		pp_cplan_market_$do$_good = { g = maize out = 0.587 }
 	}
 	else_if = {
 		limit = { OR = { scope:pp_cplan_btype = building_type:maize_model_farm } }
-		pp_cplan_market_$do$_good = { g = maize out = 1.665 }
+		pp_cplan_market_$do$_good = { g = maize out = 0.817 }
 	}
 	else_if = {
 		limit = { OR = { scope:pp_cplan_btype = building_type:marble_quarry } }
@@ -7012,15 +7012,15 @@ pp_cplan_market_do = {
 	}
 	else_if = {
 		limit = { OR = { scope:pp_cplan_btype = building_type:millet_farmstead } }
-		pp_cplan_market_$do$_good = { g = millet out = 0.782 }
+		pp_cplan_market_$do$_good = { g = millet out = 0.501 }
 	}
 	else_if = {
 		limit = { OR = { scope:pp_cplan_btype = building_type:millet_rotations } }
-		pp_cplan_market_$do$_good = { g = millet out = 1.175 }
+		pp_cplan_market_$do$_good = { g = millet out = 0.587 }
 	}
 	else_if = {
 		limit = { OR = { scope:pp_cplan_btype = building_type:millet_model_farm } }
-		pp_cplan_market_$do$_good = { g = millet out = 1.665 }
+		pp_cplan_market_$do$_good = { g = millet out = 0.817 }
 	}
 	else_if = {
 		limit = { OR = { scope:pp_cplan_btype = building_type:naval_supplies_guild } }
@@ -7044,15 +7044,15 @@ pp_cplan_market_do = {
 	}
 	else_if = {
 		limit = { OR = { scope:pp_cplan_btype = building_type:olive_farmstead } }
-		pp_cplan_market_$do$_good = { g = olives out = 0.77 }
+		pp_cplan_market_$do$_good = { g = olives out = 0.493 }
 	}
 	else_if = {
 		limit = { OR = { scope:pp_cplan_btype = building_type:olive_rotations } }
-		pp_cplan_market_$do$_good = { g = olives out = 1.175 }
+		pp_cplan_market_$do$_good = { g = olives out = 0.587 }
 	}
 	else_if = {
 		limit = { OR = { scope:pp_cplan_btype = building_type:olive_model_farm } }
-		pp_cplan_market_$do$_good = { g = olives out = 1.665 }
+		pp_cplan_market_$do$_good = { g = olives out = 0.813 }
 	}
 	else_if = {
 		limit = { OR = { scope:pp_cplan_btype = building_type:paper_guild } }
@@ -7096,15 +7096,15 @@ pp_cplan_market_do = {
 	}
 	else_if = {
 		limit = { OR = { scope:pp_cplan_btype = building_type:potato_farmstead } }
-		pp_cplan_market_$do$_good = { g = potato out = 0.839 }
+		pp_cplan_market_$do$_good = { g = potato out = 0.537 }
 	}
 	else_if = {
 		limit = { OR = { scope:pp_cplan_btype = building_type:potato_rotations } }
-		pp_cplan_market_$do$_good = { g = potato out = 1.185 }
+		pp_cplan_market_$do$_good = { g = potato out = 0.594 }
 	}
 	else_if = {
 		limit = { OR = { scope:pp_cplan_btype = building_type:potato_model_farm } }
-		pp_cplan_market_$do$_good = { g = potato out = 1.695 }
+		pp_cplan_market_$do$_good = { g = potato out = 0.831 }
 	}
 	else_if = {
 		limit = { OR = { scope:pp_cplan_btype = building_type:pottery_guild } }
@@ -7128,15 +7128,15 @@ pp_cplan_market_do = {
 	}
 	else_if = {
 		limit = { OR = { scope:pp_cplan_btype = building_type:rice_farmstead } }
-		pp_cplan_market_$do$_good = { g = rice out = 0.828 }
+		pp_cplan_market_$do$_good = { g = rice out = 0.53 }
 	}
 	else_if = {
 		limit = { OR = { scope:pp_cplan_btype = building_type:rice_rotations } }
-		pp_cplan_market_$do$_good = { g = rice out = 1.175 }
+		pp_cplan_market_$do$_good = { g = rice out = 0.587 }
 	}
 	else_if = {
 		limit = { OR = { scope:pp_cplan_btype = building_type:rice_model_farm } }
-		pp_cplan_market_$do$_good = { g = rice out = 1.685 }
+		pp_cplan_market_$do$_good = { g = rice out = 0.828 }
 	}
 	else_if = {
 		limit = { OR = { scope:pp_cplan_btype = building_type:saffron_croft } }
@@ -7332,15 +7332,15 @@ pp_cplan_market_do = {
 	}
 	else_if = {
 		limit = { OR = { scope:pp_cplan_btype = building_type:wheat_farmstead } }
-		pp_cplan_market_$do$_good = { g = wheat out = 0.828 }
+		pp_cplan_market_$do$_good = { g = wheat out = 0.53 }
 	}
 	else_if = {
 		limit = { OR = { scope:pp_cplan_btype = building_type:wheat_rotations } }
-		pp_cplan_market_$do$_good = { g = wheat out = 1.175 }
+		pp_cplan_market_$do$_good = { g = wheat out = 0.587 }
 	}
 	else_if = {
 		limit = { OR = { scope:pp_cplan_btype = building_type:wheat_model_farm } }
-		pp_cplan_market_$do$_good = { g = wheat out = 1.685 }
+		pp_cplan_market_$do$_good = { g = wheat out = 0.824 }
 	}
 	else_if = {
 		limit = { OR = { scope:pp_cplan_btype = building_type:eng_royal_forest } }
@@ -7885,15 +7885,15 @@ pp_cplan_market_count_building = {
 	}
 	else_if = {
 		limit = { building_type = building_type:legume_farmstead }
-		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = legumes out = 0.77 } }
+		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = legumes out = 0.493 } }
 	}
 	else_if = {
 		limit = { building_type = building_type:legume_rotations }
-		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = legumes out = 1.185 } }
+		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = legumes out = 0.594 } }
 	}
 	else_if = {
 		limit = { building_type = building_type:legume_model_farm }
-		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = legumes out = 1.655 } }
+		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = legumes out = 0.81 } }
 	}
 	else_if = {
 		limit = { building_type = building_type:distillers_guild }
@@ -7916,16 +7916,16 @@ pp_cplan_market_count_building = {
 		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = livestock out = 0.151 } }
 	}
 	else_if = {
-		limit = { building_type = building_type:cattle_farmstead }
-		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = livestock out = 0.598 } }
+		limit = { building_type = building_type:cattle_rotations }
+		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = livestock out = 0.374 } }
 	}
 	else_if = {
-		limit = { building_type = building_type:cattle_rotations }
-		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = livestock out = 0.75 } }
+		limit = { building_type = building_type:cattle_farmstead }
+		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = livestock out = 0.383 } }
 	}
 	else_if = {
 		limit = { building_type = building_type:cattle_model_farm }
-		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = livestock out = 1.155 } }
+		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = livestock out = 0.568 } }
 	}
 	else_if = {
 		limit = { building_type = building_type:shoen }
@@ -7949,15 +7949,15 @@ pp_cplan_market_count_building = {
 	}
 	else_if = {
 		limit = { building_type = building_type:maize_farmstead }
-		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = maize out = 0.77 } }
+		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = maize out = 0.493 } }
 	}
 	else_if = {
 		limit = { building_type = building_type:maize_rotations }
-		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = maize out = 1.175 } }
+		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = maize out = 0.587 } }
 	}
 	else_if = {
 		limit = { building_type = building_type:maize_model_farm }
-		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = maize out = 1.665 } }
+		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = maize out = 0.817 } }
 	}
 	else_if = {
 		limit = { building_type = building_type:marble_quarry }
@@ -7993,15 +7993,15 @@ pp_cplan_market_count_building = {
 	}
 	else_if = {
 		limit = { building_type = building_type:millet_farmstead }
-		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = millet out = 0.782 } }
+		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = millet out = 0.501 } }
 	}
 	else_if = {
 		limit = { building_type = building_type:millet_rotations }
-		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = millet out = 1.175 } }
+		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = millet out = 0.587 } }
 	}
 	else_if = {
 		limit = { building_type = building_type:millet_model_farm }
-		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = millet out = 1.665 } }
+		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = millet out = 0.817 } }
 	}
 	else_if = {
 		limit = { building_type = building_type:naval_supplies_guild }
@@ -8025,15 +8025,15 @@ pp_cplan_market_count_building = {
 	}
 	else_if = {
 		limit = { building_type = building_type:olive_farmstead }
-		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = olives out = 0.77 } }
+		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = olives out = 0.493 } }
 	}
 	else_if = {
 		limit = { building_type = building_type:olive_rotations }
-		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = olives out = 1.175 } }
+		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = olives out = 0.587 } }
 	}
 	else_if = {
 		limit = { building_type = building_type:olive_model_farm }
-		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = olives out = 1.665 } }
+		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = olives out = 0.813 } }
 	}
 	else_if = {
 		limit = { building_type = building_type:paper_guild }
@@ -8077,15 +8077,15 @@ pp_cplan_market_count_building = {
 	}
 	else_if = {
 		limit = { building_type = building_type:potato_farmstead }
-		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = potato out = 0.839 } }
+		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = potato out = 0.537 } }
 	}
 	else_if = {
 		limit = { building_type = building_type:potato_rotations }
-		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = potato out = 1.185 } }
+		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = potato out = 0.594 } }
 	}
 	else_if = {
 		limit = { building_type = building_type:potato_model_farm }
-		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = potato out = 1.695 } }
+		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = potato out = 0.831 } }
 	}
 	else_if = {
 		limit = { building_type = building_type:pottery_guild }
@@ -8109,15 +8109,15 @@ pp_cplan_market_count_building = {
 	}
 	else_if = {
 		limit = { building_type = building_type:rice_farmstead }
-		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = rice out = 0.828 } }
+		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = rice out = 0.53 } }
 	}
 	else_if = {
 		limit = { building_type = building_type:rice_rotations }
-		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = rice out = 1.175 } }
+		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = rice out = 0.587 } }
 	}
 	else_if = {
 		limit = { building_type = building_type:rice_model_farm }
-		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = rice out = 1.685 } }
+		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = rice out = 0.828 } }
 	}
 	else_if = {
 		limit = { building_type = building_type:saffron_croft }
@@ -8313,15 +8313,15 @@ pp_cplan_market_count_building = {
 	}
 	else_if = {
 		limit = { building_type = building_type:wheat_farmstead }
-		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = wheat out = 0.828 } }
+		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = wheat out = 0.53 } }
 	}
 	else_if = {
 		limit = { building_type = building_type:wheat_rotations }
-		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = wheat out = 1.175 } }
+		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = wheat out = 0.587 } }
 	}
 	else_if = {
 		limit = { building_type = building_type:wheat_model_farm }
-		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = wheat out = 1.685 } }
+		scope:pp_cplan_this_market = { pp_cplan_market_count_add = { g = wheat out = 0.824 } }
 	}
 	else_if = {
 		limit = { building_type = building_type:eng_royal_forest }

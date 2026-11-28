@@ -4,6 +4,13 @@
 
 pp_farm_land_class_2 = {
 	OR = {
+		building_type = building_type:wheat_model_farm
+		building_type = building_type:rice_model_farm
+		building_type = building_type:millet_model_farm
+		building_type = building_type:maize_model_farm
+		building_type = building_type:legume_model_farm
+		building_type = building_type:potato_model_farm
+		building_type = building_type:olive_model_farm
 		building_type = building_type:cattle_farm
 		building_type = building_type:cattle_farmstead
 		building_type = building_type:cattle_rotations
@@ -20,36 +27,37 @@ pp_farm_land_class_2 = {
 		building_type = building_type:camel_stud
 	}
 }
+pp_farm_land_class_3 = {
+	OR = {
+		building_type = building_type:wheat_rotations
+		building_type = building_type:rice_rotations
+		building_type = building_type:millet_rotations
+		building_type = building_type:maize_rotations
+		building_type = building_type:legume_rotations
+		building_type = building_type:potato_rotations
+		building_type = building_type:olive_rotations
+	}
+}
+pp_farm_land_class_4 = {
+	OR = {
+		building_type = building_type:wheat_farmstead
+		building_type = building_type:rice_farmstead
+		building_type = building_type:millet_farmstead
+		building_type = building_type:maize_farmstead
+		building_type = building_type:legume_farmstead
+		building_type = building_type:potato_farmstead
+		building_type = building_type:olive_farmstead
+	}
+}
 pp_farm_land_class_5 = {
 	OR = {
 		building_type = building_type:wheat_farm
-		building_type = building_type:wheat_farmstead
-		building_type = building_type:wheat_rotations
-		building_type = building_type:wheat_model_farm
 		building_type = building_type:rice_farm
-		building_type = building_type:rice_farmstead
-		building_type = building_type:rice_rotations
-		building_type = building_type:rice_model_farm
 		building_type = building_type:millet_farm
-		building_type = building_type:millet_farmstead
-		building_type = building_type:millet_rotations
-		building_type = building_type:millet_model_farm
 		building_type = building_type:maize_farm
-		building_type = building_type:maize_farmstead
-		building_type = building_type:maize_rotations
-		building_type = building_type:maize_model_farm
 		building_type = building_type:legume_farm
-		building_type = building_type:legume_farmstead
-		building_type = building_type:legume_rotations
-		building_type = building_type:legume_model_farm
 		building_type = building_type:potato_farm
-		building_type = building_type:potato_farmstead
-		building_type = building_type:potato_rotations
-		building_type = building_type:potato_model_farm
 		building_type = building_type:olive_farm
-		building_type = building_type:olive_farmstead
-		building_type = building_type:olive_rotations
-		building_type = building_type:olive_model_farm
 		building_type = building_type:fruit_orchard
 		building_type = building_type:nursery_orchard
 		building_type = building_type:pomological_orchard

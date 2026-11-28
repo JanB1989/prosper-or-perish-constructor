@@ -21,196 +21,196 @@ farm_capacity = {
 
 farm_capacity_max_wheat_farm = {
 	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_5_reserve_0 }
-	if = { limit = { pp_farm_queued_levels_wheat_farm < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_wheat_farm } }
+	if = { limit = { pp_farm_queued_levels_wheat_farm_land_5 < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_wheat_farm_land_5 } }
 	add = { desc = "PP_BUILDING_LEVEL_FARM_OWN_LEVELS" value = this.farm_capacity_max_wheat_farm_own_levels }
 	min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 }
 }
 
 farm_capacity_max_wheat_farmstead = {
-	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_5_reserve_0 }
-	if = { limit = { pp_farm_queued_levels_wheat_farm < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_wheat_farm } }
+	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_4_reserve_0 }
+	if = { limit = { pp_farm_queued_levels_wheat_farm_land_4 < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_wheat_farm_land_4 } }
 	add = { desc = "PP_BUILDING_LEVEL_FARM_OWN_LEVELS" value = this.farm_capacity_max_wheat_farmstead_own_levels }
 	min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 }
 }
 
 farm_capacity_max_wheat_rotations = {
-	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_5_reserve_0 }
-	if = { limit = { pp_farm_queued_levels_wheat_farm < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_wheat_farm } }
+	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_3_reserve_0 }
+	if = { limit = { pp_farm_queued_levels_wheat_farm_land_3 < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_wheat_farm_land_3 } }
 	add = { desc = "PP_BUILDING_LEVEL_FARM_OWN_LEVELS" value = this.farm_capacity_max_wheat_rotations_own_levels }
 	min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 }
 }
 
 farm_capacity_max_wheat_model_farm = {
-	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_5_reserve_0 }
-	if = { limit = { pp_farm_queued_levels_wheat_farm < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_wheat_farm } }
+	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_2_reserve_0 }
+	if = { limit = { pp_farm_queued_levels_wheat_farm_land_2 < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_wheat_farm_land_2 } }
 	add = { desc = "PP_BUILDING_LEVEL_FARM_OWN_LEVELS" value = this.farm_capacity_max_wheat_model_farm_own_levels }
 	min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 }
 }
 
 farm_capacity_max_rice_farm = {
 	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_5_reserve_0 }
-	if = { limit = { pp_farm_queued_levels_rice_farm < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_rice_farm } }
+	if = { limit = { pp_farm_queued_levels_rice_farm_land_5 < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_rice_farm_land_5 } }
 	add = { desc = "PP_BUILDING_LEVEL_FARM_OWN_LEVELS" value = this.farm_capacity_max_rice_farm_own_levels }
 	min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 }
 }
 
 farm_capacity_max_rice_farmstead = {
-	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_5_reserve_0 }
-	if = { limit = { pp_farm_queued_levels_rice_farm < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_rice_farm } }
+	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_4_reserve_0 }
+	if = { limit = { pp_farm_queued_levels_rice_farm_land_4 < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_rice_farm_land_4 } }
 	add = { desc = "PP_BUILDING_LEVEL_FARM_OWN_LEVELS" value = this.farm_capacity_max_rice_farmstead_own_levels }
 	min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 }
 }
 
 farm_capacity_max_rice_rotations = {
-	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_5_reserve_0 }
-	if = { limit = { pp_farm_queued_levels_rice_farm < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_rice_farm } }
+	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_3_reserve_0 }
+	if = { limit = { pp_farm_queued_levels_rice_farm_land_3 < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_rice_farm_land_3 } }
 	add = { desc = "PP_BUILDING_LEVEL_FARM_OWN_LEVELS" value = this.farm_capacity_max_rice_rotations_own_levels }
 	min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 }
 }
 
 farm_capacity_max_rice_model_farm = {
-	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_5_reserve_0 }
-	if = { limit = { pp_farm_queued_levels_rice_farm < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_rice_farm } }
+	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_2_reserve_0 }
+	if = { limit = { pp_farm_queued_levels_rice_farm_land_2 < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_rice_farm_land_2 } }
 	add = { desc = "PP_BUILDING_LEVEL_FARM_OWN_LEVELS" value = this.farm_capacity_max_rice_model_farm_own_levels }
 	min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 }
 }
 
 farm_capacity_max_millet_farm = {
 	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_5_reserve_0 }
-	if = { limit = { pp_farm_queued_levels_millet_farm < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_millet_farm } }
+	if = { limit = { pp_farm_queued_levels_millet_farm_land_5 < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_millet_farm_land_5 } }
 	add = { desc = "PP_BUILDING_LEVEL_FARM_OWN_LEVELS" value = this.farm_capacity_max_millet_farm_own_levels }
 	min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 }
 }
 
 farm_capacity_max_millet_farmstead = {
-	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_5_reserve_0 }
-	if = { limit = { pp_farm_queued_levels_millet_farm < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_millet_farm } }
+	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_4_reserve_0 }
+	if = { limit = { pp_farm_queued_levels_millet_farm_land_4 < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_millet_farm_land_4 } }
 	add = { desc = "PP_BUILDING_LEVEL_FARM_OWN_LEVELS" value = this.farm_capacity_max_millet_farmstead_own_levels }
 	min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 }
 }
 
 farm_capacity_max_millet_rotations = {
-	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_5_reserve_0 }
-	if = { limit = { pp_farm_queued_levels_millet_farm < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_millet_farm } }
+	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_3_reserve_0 }
+	if = { limit = { pp_farm_queued_levels_millet_farm_land_3 < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_millet_farm_land_3 } }
 	add = { desc = "PP_BUILDING_LEVEL_FARM_OWN_LEVELS" value = this.farm_capacity_max_millet_rotations_own_levels }
 	min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 }
 }
 
 farm_capacity_max_millet_model_farm = {
-	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_5_reserve_0 }
-	if = { limit = { pp_farm_queued_levels_millet_farm < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_millet_farm } }
+	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_2_reserve_0 }
+	if = { limit = { pp_farm_queued_levels_millet_farm_land_2 < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_millet_farm_land_2 } }
 	add = { desc = "PP_BUILDING_LEVEL_FARM_OWN_LEVELS" value = this.farm_capacity_max_millet_model_farm_own_levels }
 	min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 }
 }
 
 farm_capacity_max_maize_farm = {
 	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_5_reserve_0 }
-	if = { limit = { pp_farm_queued_levels_maize_farm < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_maize_farm } }
+	if = { limit = { pp_farm_queued_levels_maize_farm_land_5 < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_maize_farm_land_5 } }
 	add = { desc = "PP_BUILDING_LEVEL_FARM_OWN_LEVELS" value = this.farm_capacity_max_maize_farm_own_levels }
 	min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 }
 }
 
 farm_capacity_max_maize_farmstead = {
-	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_5_reserve_0 }
-	if = { limit = { pp_farm_queued_levels_maize_farm < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_maize_farm } }
+	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_4_reserve_0 }
+	if = { limit = { pp_farm_queued_levels_maize_farm_land_4 < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_maize_farm_land_4 } }
 	add = { desc = "PP_BUILDING_LEVEL_FARM_OWN_LEVELS" value = this.farm_capacity_max_maize_farmstead_own_levels }
 	min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 }
 }
 
 farm_capacity_max_maize_rotations = {
-	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_5_reserve_0 }
-	if = { limit = { pp_farm_queued_levels_maize_farm < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_maize_farm } }
+	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_3_reserve_0 }
+	if = { limit = { pp_farm_queued_levels_maize_farm_land_3 < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_maize_farm_land_3 } }
 	add = { desc = "PP_BUILDING_LEVEL_FARM_OWN_LEVELS" value = this.farm_capacity_max_maize_rotations_own_levels }
 	min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 }
 }
 
 farm_capacity_max_maize_model_farm = {
-	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_5_reserve_0 }
-	if = { limit = { pp_farm_queued_levels_maize_farm < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_maize_farm } }
+	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_2_reserve_0 }
+	if = { limit = { pp_farm_queued_levels_maize_farm_land_2 < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_maize_farm_land_2 } }
 	add = { desc = "PP_BUILDING_LEVEL_FARM_OWN_LEVELS" value = this.farm_capacity_max_maize_model_farm_own_levels }
 	min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 }
 }
 
 farm_capacity_max_legume_farm = {
 	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_5_reserve_0 }
-	if = { limit = { pp_farm_queued_levels_legume_farm < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_legume_farm } }
+	if = { limit = { pp_farm_queued_levels_legume_farm_land_5 < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_legume_farm_land_5 } }
 	add = { desc = "PP_BUILDING_LEVEL_FARM_OWN_LEVELS" value = this.farm_capacity_max_legume_farm_own_levels }
 	min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 }
 }
 
 farm_capacity_max_legume_farmstead = {
-	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_5_reserve_0 }
-	if = { limit = { pp_farm_queued_levels_legume_farm < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_legume_farm } }
+	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_4_reserve_0 }
+	if = { limit = { pp_farm_queued_levels_legume_farm_land_4 < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_legume_farm_land_4 } }
 	add = { desc = "PP_BUILDING_LEVEL_FARM_OWN_LEVELS" value = this.farm_capacity_max_legume_farmstead_own_levels }
 	min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 }
 }
 
 farm_capacity_max_legume_rotations = {
-	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_5_reserve_0 }
-	if = { limit = { pp_farm_queued_levels_legume_farm < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_legume_farm } }
+	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_3_reserve_0 }
+	if = { limit = { pp_farm_queued_levels_legume_farm_land_3 < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_legume_farm_land_3 } }
 	add = { desc = "PP_BUILDING_LEVEL_FARM_OWN_LEVELS" value = this.farm_capacity_max_legume_rotations_own_levels }
 	min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 }
 }
 
 farm_capacity_max_legume_model_farm = {
-	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_5_reserve_0 }
-	if = { limit = { pp_farm_queued_levels_legume_farm < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_legume_farm } }
+	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_2_reserve_0 }
+	if = { limit = { pp_farm_queued_levels_legume_farm_land_2 < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_legume_farm_land_2 } }
 	add = { desc = "PP_BUILDING_LEVEL_FARM_OWN_LEVELS" value = this.farm_capacity_max_legume_model_farm_own_levels }
 	min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 }
 }
 
 farm_capacity_max_potato_farm = {
 	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_5_reserve_0 }
-	if = { limit = { pp_farm_queued_levels_potato_farm < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_potato_farm } }
+	if = { limit = { pp_farm_queued_levels_potato_farm_land_5 < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_potato_farm_land_5 } }
 	add = { desc = "PP_BUILDING_LEVEL_FARM_OWN_LEVELS" value = this.farm_capacity_max_potato_farm_own_levels }
 	min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 }
 }
 
 farm_capacity_max_potato_farmstead = {
-	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_5_reserve_0 }
-	if = { limit = { pp_farm_queued_levels_potato_farm < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_potato_farm } }
+	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_4_reserve_0 }
+	if = { limit = { pp_farm_queued_levels_potato_farm_land_4 < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_potato_farm_land_4 } }
 	add = { desc = "PP_BUILDING_LEVEL_FARM_OWN_LEVELS" value = this.farm_capacity_max_potato_farmstead_own_levels }
 	min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 }
 }
 
 farm_capacity_max_potato_rotations = {
-	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_5_reserve_0 }
-	if = { limit = { pp_farm_queued_levels_potato_farm < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_potato_farm } }
+	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_3_reserve_0 }
+	if = { limit = { pp_farm_queued_levels_potato_farm_land_3 < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_potato_farm_land_3 } }
 	add = { desc = "PP_BUILDING_LEVEL_FARM_OWN_LEVELS" value = this.farm_capacity_max_potato_rotations_own_levels }
 	min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 }
 }
 
 farm_capacity_max_potato_model_farm = {
-	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_5_reserve_0 }
-	if = { limit = { pp_farm_queued_levels_potato_farm < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_potato_farm } }
+	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_2_reserve_0 }
+	if = { limit = { pp_farm_queued_levels_potato_farm_land_2 < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_potato_farm_land_2 } }
 	add = { desc = "PP_BUILDING_LEVEL_FARM_OWN_LEVELS" value = this.farm_capacity_max_potato_model_farm_own_levels }
 	min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 }
 }
 
 farm_capacity_max_olive_farm = {
 	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_5_reserve_0 }
-	if = { limit = { pp_farm_queued_levels_olive_farm < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_olive_farm } }
+	if = { limit = { pp_farm_queued_levels_olive_farm_land_5 < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_olive_farm_land_5 } }
 	add = { desc = "PP_BUILDING_LEVEL_FARM_OWN_LEVELS" value = this.farm_capacity_max_olive_farm_own_levels }
 	min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 }
 }
 
 farm_capacity_max_olive_farmstead = {
-	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_5_reserve_0 }
-	if = { limit = { pp_farm_queued_levels_olive_farm < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_olive_farm } }
+	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_4_reserve_0 }
+	if = { limit = { pp_farm_queued_levels_olive_farm_land_4 < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_olive_farm_land_4 } }
 	add = { desc = "PP_BUILDING_LEVEL_FARM_OWN_LEVELS" value = this.farm_capacity_max_olive_farmstead_own_levels }
 	min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 }
 }
 
 farm_capacity_max_olive_rotations = {
-	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_5_reserve_0 }
-	if = { limit = { pp_farm_queued_levels_olive_farm < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_olive_farm } }
+	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_3_reserve_0 }
+	if = { limit = { pp_farm_queued_levels_olive_farm_land_3 < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_olive_farm_land_3 } }
 	add = { desc = "PP_BUILDING_LEVEL_FARM_OWN_LEVELS" value = this.farm_capacity_max_olive_rotations_own_levels }
 	min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 }
 }
 
 farm_capacity_max_olive_model_farm = {
-	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_5_reserve_0 }
-	if = { limit = { pp_farm_queued_levels_olive_farm < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_olive_farm } }
+	add = { desc = "BUILDING_LEVEL_WB_FREE_FARMLAND" value = this.pp_free_farmland_levels_land_2_reserve_0 }
+	if = { limit = { pp_farm_queued_levels_olive_farm_land_2 < 0 } add = { desc = "PP_BUILDING_LEVEL_FARM_UNDER_CONSTRUCTION" value = this.pp_farm_queued_levels_olive_farm_land_2 } }
 	add = { desc = "PP_BUILDING_LEVEL_FARM_OWN_LEVELS" value = this.farm_capacity_max_olive_model_farm_own_levels }
 	min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 }
 }
@@ -982,6 +982,8 @@ pp_farm_land_queued_outside_camel_herders = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:camel_herders building_type = building_type:camel_stud } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -994,6 +996,8 @@ pp_farm_land_queued_outside_cattle_farm = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:cattle_farm building_type = building_type:cattle_farmstead building_type = building_type:cattle_rotations building_type = building_type:cattle_model_farm } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -1006,6 +1010,8 @@ pp_farm_land_queued_outside_chili_plantation = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:chili_plantation } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -1018,6 +1024,8 @@ pp_farm_land_queued_outside_clove_grove = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:clove_grove } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -1030,6 +1038,8 @@ pp_farm_land_queued_outside_cocoa_grove = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:cocoa_grove building_type = building_type:managed_cocoa_grove } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -1042,6 +1052,8 @@ pp_farm_land_queued_outside_coffee_grove = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:coffee_grove building_type = building_type:terraced_coffee_grove } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -1054,6 +1066,8 @@ pp_farm_land_queued_outside_cotton_farm = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:cotton_farm building_type = building_type:market_cotton_farm } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -1066,6 +1080,8 @@ pp_farm_land_queued_outside_cotton_plantation = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:cotton_plantation } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -1078,6 +1094,8 @@ pp_farm_land_queued_outside_dye_plantation = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:dye_plantation } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -1090,6 +1108,8 @@ pp_farm_land_queued_outside_elephant_hunting_grounds = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:elephant_hunting_grounds } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -1102,6 +1122,8 @@ pp_farm_land_queued_outside_elephant_kraal = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:elephant_kraal } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -1114,6 +1136,8 @@ pp_farm_land_queued_outside_eng_royal_forest = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:eng_royal_forest } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -1126,6 +1150,8 @@ pp_farm_land_queued_outside_fiber_crops_farm = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:fiber_crops_farm building_type = building_type:fiber_dressing_yard } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -1138,6 +1164,8 @@ pp_farm_land_queued_outside_fruit_orchard = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:fruit_orchard building_type = building_type:nursery_orchard building_type = building_type:pomological_orchard } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -1150,6 +1178,8 @@ pp_farm_land_queued_outside_horse_breeders = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:horse_breeders building_type = building_type:stud_farm } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -1162,6 +1192,8 @@ pp_farm_land_queued_outside_incense_grove = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:incense_grove } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -1174,6 +1206,8 @@ pp_farm_land_queued_outside_legume_farm = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:legume_farm building_type = building_type:legume_farmstead building_type = building_type:legume_rotations building_type = building_type:legume_model_farm } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -1186,6 +1220,8 @@ pp_farm_land_queued_outside_maize_farm = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:maize_farm building_type = building_type:maize_farmstead building_type = building_type:maize_rotations building_type = building_type:maize_model_farm } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -1198,6 +1234,8 @@ pp_farm_land_queued_outside_millet_farm = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:millet_farm building_type = building_type:millet_farmstead building_type = building_type:millet_rotations building_type = building_type:millet_model_farm } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -1210,6 +1248,8 @@ pp_farm_land_queued_outside_olive_farm = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:olive_farm building_type = building_type:olive_farmstead building_type = building_type:olive_rotations building_type = building_type:olive_model_farm } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -1222,6 +1262,8 @@ pp_farm_land_queued_outside_pepper_garden = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:pepper_garden building_type = building_type:managed_pepper_garden } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -1234,6 +1276,8 @@ pp_farm_land_queued_outside_potato_farm = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:potato_farm building_type = building_type:potato_farmstead building_type = building_type:potato_rotations building_type = building_type:potato_model_farm } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -1246,6 +1290,8 @@ pp_farm_land_queued_outside_rice_farm = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:rice_farm building_type = building_type:rice_farmstead building_type = building_type:rice_rotations building_type = building_type:rice_model_farm } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -1258,6 +1304,8 @@ pp_farm_land_queued_outside_saffron_croft = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:saffron_croft building_type = building_type:saffron_kiln_croft } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -1270,6 +1318,8 @@ pp_farm_land_queued_outside_sericulture_farm = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:sericulture_farm building_type = building_type:regulated_sericulture_farm } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -1282,6 +1332,8 @@ pp_farm_land_queued_outside_sheep_farms = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:sheep_farms building_type = building_type:hurdled_sheepcotes building_type = building_type:enclosed_sheep_walks } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -1294,6 +1346,8 @@ pp_farm_land_queued_outside_simplers_grove = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:simplers_grove } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -1306,6 +1360,8 @@ pp_farm_land_queued_outside_sugar_plantation = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:sugar_plantation } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -1318,6 +1374,8 @@ pp_farm_land_queued_outside_sugarcane_farm = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:sugarcane_farm building_type = building_type:trapiche_sugarcane_farm } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -1330,6 +1388,8 @@ pp_farm_land_queued_outside_tea_garden = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:tea_garden building_type = building_type:tea_sorting_garden } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -1342,6 +1402,8 @@ pp_farm_land_queued_outside_tobacco_farm = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:tobacco_farm building_type = building_type:market_tobacco_farm } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -1354,6 +1416,8 @@ pp_farm_land_queued_outside_tobacco_plantation = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:tobacco_plantation } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -1366,6 +1430,8 @@ pp_farm_land_queued_outside_vineyard_estate = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:vineyard_estate } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -1378,6 +1444,8 @@ pp_farm_land_queued_outside_wheat_farm = {
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction >= 1 NOT = { OR = { building_type = building_type:wheat_farm building_type = building_type:wheat_farmstead building_type = building_type:wheat_rotations building_type = building_type:wheat_model_farm } } }
 		if = { limit = { pp_farm_land_class_2 = yes } add = 2 if = { limit = { building_levels_under_construction >= 2 } add = 2 } if = { limit = { building_levels_under_construction >= 3 } add = 2 } if = { limit = { building_levels_under_construction >= 4 } add = 2 } if = { limit = { building_levels_under_construction >= 5 } add = 2 } }
+		else_if = { limit = { pp_farm_land_class_3 = yes } add = 3 if = { limit = { building_levels_under_construction >= 2 } add = 3 } if = { limit = { building_levels_under_construction >= 3 } add = 3 } if = { limit = { building_levels_under_construction >= 4 } add = 3 } if = { limit = { building_levels_under_construction >= 5 } add = 3 } }
+		else_if = { limit = { pp_farm_land_class_4 = yes } add = 4 if = { limit = { building_levels_under_construction >= 2 } add = 4 } if = { limit = { building_levels_under_construction >= 3 } add = 4 } if = { limit = { building_levels_under_construction >= 4 } add = 4 } if = { limit = { building_levels_under_construction >= 5 } add = 4 } }
 		else_if = { limit = { pp_farm_land_class_5 = yes } add = 5 if = { limit = { building_levels_under_construction >= 2 } add = 5 } if = { limit = { building_levels_under_construction >= 3 } add = 5 } if = { limit = { building_levels_under_construction >= 4 } add = 5 } if = { limit = { building_levels_under_construction >= 5 } add = 5 } }
 		else_if = { limit = { pp_farm_land_class_10 = yes } add = 10 if = { limit = { building_levels_under_construction >= 2 } add = 10 } if = { limit = { building_levels_under_construction >= 3 } add = 10 } if = { limit = { building_levels_under_construction >= 4 } add = 10 } if = { limit = { building_levels_under_construction >= 5 } add = 10 } }
 	}
@@ -1607,7 +1675,49 @@ pp_farm_queued_levels_incense_grove = {
 	}
 }
 
-pp_farm_queued_levels_legume_farm = {
+pp_farm_queued_levels_legume_farm_land_2 = {
+	value = 0
+	if = {
+		limit = { pp_free_farmland_levels_land_2_reserve_0 > 0 }
+		value = modifier:local_population_capacity
+		subtract = pp_townsfolk_capacity
+		subtract = pp_farm_land_queued_outside_legume_farm
+		divide = 2
+		floor = yes
+		min = 0
+		subtract = pp_free_farmland_levels_land_2_reserve_0
+	}
+}
+
+pp_farm_queued_levels_legume_farm_land_3 = {
+	value = 0
+	if = {
+		limit = { pp_free_farmland_levels_land_3_reserve_0 > 0 }
+		value = modifier:local_population_capacity
+		subtract = pp_townsfolk_capacity
+		subtract = pp_farm_land_queued_outside_legume_farm
+		divide = 3
+		floor = yes
+		min = 0
+		subtract = pp_free_farmland_levels_land_3_reserve_0
+	}
+}
+
+pp_farm_queued_levels_legume_farm_land_4 = {
+	value = 0
+	if = {
+		limit = { pp_free_farmland_levels_land_4_reserve_0 > 0 }
+		value = modifier:local_population_capacity
+		subtract = pp_townsfolk_capacity
+		subtract = pp_farm_land_queued_outside_legume_farm
+		divide = 4
+		floor = yes
+		min = 0
+		subtract = pp_free_farmland_levels_land_4_reserve_0
+	}
+}
+
+pp_farm_queued_levels_legume_farm_land_5 = {
 	value = 0
 	if = {
 		limit = { pp_free_farmland_levels_land_5_reserve_0 > 0 }
@@ -1621,7 +1731,49 @@ pp_farm_queued_levels_legume_farm = {
 	}
 }
 
-pp_farm_queued_levels_maize_farm = {
+pp_farm_queued_levels_maize_farm_land_2 = {
+	value = 0
+	if = {
+		limit = { pp_free_farmland_levels_land_2_reserve_0 > 0 }
+		value = modifier:local_population_capacity
+		subtract = pp_townsfolk_capacity
+		subtract = pp_farm_land_queued_outside_maize_farm
+		divide = 2
+		floor = yes
+		min = 0
+		subtract = pp_free_farmland_levels_land_2_reserve_0
+	}
+}
+
+pp_farm_queued_levels_maize_farm_land_3 = {
+	value = 0
+	if = {
+		limit = { pp_free_farmland_levels_land_3_reserve_0 > 0 }
+		value = modifier:local_population_capacity
+		subtract = pp_townsfolk_capacity
+		subtract = pp_farm_land_queued_outside_maize_farm
+		divide = 3
+		floor = yes
+		min = 0
+		subtract = pp_free_farmland_levels_land_3_reserve_0
+	}
+}
+
+pp_farm_queued_levels_maize_farm_land_4 = {
+	value = 0
+	if = {
+		limit = { pp_free_farmland_levels_land_4_reserve_0 > 0 }
+		value = modifier:local_population_capacity
+		subtract = pp_townsfolk_capacity
+		subtract = pp_farm_land_queued_outside_maize_farm
+		divide = 4
+		floor = yes
+		min = 0
+		subtract = pp_free_farmland_levels_land_4_reserve_0
+	}
+}
+
+pp_farm_queued_levels_maize_farm_land_5 = {
 	value = 0
 	if = {
 		limit = { pp_free_farmland_levels_land_5_reserve_0 > 0 }
@@ -1635,7 +1787,49 @@ pp_farm_queued_levels_maize_farm = {
 	}
 }
 
-pp_farm_queued_levels_millet_farm = {
+pp_farm_queued_levels_millet_farm_land_2 = {
+	value = 0
+	if = {
+		limit = { pp_free_farmland_levels_land_2_reserve_0 > 0 }
+		value = modifier:local_population_capacity
+		subtract = pp_townsfolk_capacity
+		subtract = pp_farm_land_queued_outside_millet_farm
+		divide = 2
+		floor = yes
+		min = 0
+		subtract = pp_free_farmland_levels_land_2_reserve_0
+	}
+}
+
+pp_farm_queued_levels_millet_farm_land_3 = {
+	value = 0
+	if = {
+		limit = { pp_free_farmland_levels_land_3_reserve_0 > 0 }
+		value = modifier:local_population_capacity
+		subtract = pp_townsfolk_capacity
+		subtract = pp_farm_land_queued_outside_millet_farm
+		divide = 3
+		floor = yes
+		min = 0
+		subtract = pp_free_farmland_levels_land_3_reserve_0
+	}
+}
+
+pp_farm_queued_levels_millet_farm_land_4 = {
+	value = 0
+	if = {
+		limit = { pp_free_farmland_levels_land_4_reserve_0 > 0 }
+		value = modifier:local_population_capacity
+		subtract = pp_townsfolk_capacity
+		subtract = pp_farm_land_queued_outside_millet_farm
+		divide = 4
+		floor = yes
+		min = 0
+		subtract = pp_free_farmland_levels_land_4_reserve_0
+	}
+}
+
+pp_farm_queued_levels_millet_farm_land_5 = {
 	value = 0
 	if = {
 		limit = { pp_free_farmland_levels_land_5_reserve_0 > 0 }
@@ -1649,7 +1843,49 @@ pp_farm_queued_levels_millet_farm = {
 	}
 }
 
-pp_farm_queued_levels_olive_farm = {
+pp_farm_queued_levels_olive_farm_land_2 = {
+	value = 0
+	if = {
+		limit = { pp_free_farmland_levels_land_2_reserve_0 > 0 }
+		value = modifier:local_population_capacity
+		subtract = pp_townsfolk_capacity
+		subtract = pp_farm_land_queued_outside_olive_farm
+		divide = 2
+		floor = yes
+		min = 0
+		subtract = pp_free_farmland_levels_land_2_reserve_0
+	}
+}
+
+pp_farm_queued_levels_olive_farm_land_3 = {
+	value = 0
+	if = {
+		limit = { pp_free_farmland_levels_land_3_reserve_0 > 0 }
+		value = modifier:local_population_capacity
+		subtract = pp_townsfolk_capacity
+		subtract = pp_farm_land_queued_outside_olive_farm
+		divide = 3
+		floor = yes
+		min = 0
+		subtract = pp_free_farmland_levels_land_3_reserve_0
+	}
+}
+
+pp_farm_queued_levels_olive_farm_land_4 = {
+	value = 0
+	if = {
+		limit = { pp_free_farmland_levels_land_4_reserve_0 > 0 }
+		value = modifier:local_population_capacity
+		subtract = pp_townsfolk_capacity
+		subtract = pp_farm_land_queued_outside_olive_farm
+		divide = 4
+		floor = yes
+		min = 0
+		subtract = pp_free_farmland_levels_land_4_reserve_0
+	}
+}
+
+pp_farm_queued_levels_olive_farm_land_5 = {
 	value = 0
 	if = {
 		limit = { pp_free_farmland_levels_land_5_reserve_0 > 0 }
@@ -1677,7 +1913,49 @@ pp_farm_queued_levels_pepper_garden = {
 	}
 }
 
-pp_farm_queued_levels_potato_farm = {
+pp_farm_queued_levels_potato_farm_land_2 = {
+	value = 0
+	if = {
+		limit = { pp_free_farmland_levels_land_2_reserve_0 > 0 }
+		value = modifier:local_population_capacity
+		subtract = pp_townsfolk_capacity
+		subtract = pp_farm_land_queued_outside_potato_farm
+		divide = 2
+		floor = yes
+		min = 0
+		subtract = pp_free_farmland_levels_land_2_reserve_0
+	}
+}
+
+pp_farm_queued_levels_potato_farm_land_3 = {
+	value = 0
+	if = {
+		limit = { pp_free_farmland_levels_land_3_reserve_0 > 0 }
+		value = modifier:local_population_capacity
+		subtract = pp_townsfolk_capacity
+		subtract = pp_farm_land_queued_outside_potato_farm
+		divide = 3
+		floor = yes
+		min = 0
+		subtract = pp_free_farmland_levels_land_3_reserve_0
+	}
+}
+
+pp_farm_queued_levels_potato_farm_land_4 = {
+	value = 0
+	if = {
+		limit = { pp_free_farmland_levels_land_4_reserve_0 > 0 }
+		value = modifier:local_population_capacity
+		subtract = pp_townsfolk_capacity
+		subtract = pp_farm_land_queued_outside_potato_farm
+		divide = 4
+		floor = yes
+		min = 0
+		subtract = pp_free_farmland_levels_land_4_reserve_0
+	}
+}
+
+pp_farm_queued_levels_potato_farm_land_5 = {
 	value = 0
 	if = {
 		limit = { pp_free_farmland_levels_land_5_reserve_0 > 0 }
@@ -1691,7 +1969,49 @@ pp_farm_queued_levels_potato_farm = {
 	}
 }
 
-pp_farm_queued_levels_rice_farm = {
+pp_farm_queued_levels_rice_farm_land_2 = {
+	value = 0
+	if = {
+		limit = { pp_free_farmland_levels_land_2_reserve_0 > 0 }
+		value = modifier:local_population_capacity
+		subtract = pp_townsfolk_capacity
+		subtract = pp_farm_land_queued_outside_rice_farm
+		divide = 2
+		floor = yes
+		min = 0
+		subtract = pp_free_farmland_levels_land_2_reserve_0
+	}
+}
+
+pp_farm_queued_levels_rice_farm_land_3 = {
+	value = 0
+	if = {
+		limit = { pp_free_farmland_levels_land_3_reserve_0 > 0 }
+		value = modifier:local_population_capacity
+		subtract = pp_townsfolk_capacity
+		subtract = pp_farm_land_queued_outside_rice_farm
+		divide = 3
+		floor = yes
+		min = 0
+		subtract = pp_free_farmland_levels_land_3_reserve_0
+	}
+}
+
+pp_farm_queued_levels_rice_farm_land_4 = {
+	value = 0
+	if = {
+		limit = { pp_free_farmland_levels_land_4_reserve_0 > 0 }
+		value = modifier:local_population_capacity
+		subtract = pp_townsfolk_capacity
+		subtract = pp_farm_land_queued_outside_rice_farm
+		divide = 4
+		floor = yes
+		min = 0
+		subtract = pp_free_farmland_levels_land_4_reserve_0
+	}
+}
+
+pp_farm_queued_levels_rice_farm_land_5 = {
 	value = 0
 	if = {
 		limit = { pp_free_farmland_levels_land_5_reserve_0 > 0 }
@@ -1845,7 +2165,49 @@ pp_farm_queued_levels_vineyard_estate = {
 	}
 }
 
-pp_farm_queued_levels_wheat_farm = {
+pp_farm_queued_levels_wheat_farm_land_2 = {
+	value = 0
+	if = {
+		limit = { pp_free_farmland_levels_land_2_reserve_0 > 0 }
+		value = modifier:local_population_capacity
+		subtract = pp_townsfolk_capacity
+		subtract = pp_farm_land_queued_outside_wheat_farm
+		divide = 2
+		floor = yes
+		min = 0
+		subtract = pp_free_farmland_levels_land_2_reserve_0
+	}
+}
+
+pp_farm_queued_levels_wheat_farm_land_3 = {
+	value = 0
+	if = {
+		limit = { pp_free_farmland_levels_land_3_reserve_0 > 0 }
+		value = modifier:local_population_capacity
+		subtract = pp_townsfolk_capacity
+		subtract = pp_farm_land_queued_outside_wheat_farm
+		divide = 3
+		floor = yes
+		min = 0
+		subtract = pp_free_farmland_levels_land_3_reserve_0
+	}
+}
+
+pp_farm_queued_levels_wheat_farm_land_4 = {
+	value = 0
+	if = {
+		limit = { pp_free_farmland_levels_land_4_reserve_0 > 0 }
+		value = modifier:local_population_capacity
+		subtract = pp_townsfolk_capacity
+		subtract = pp_farm_land_queued_outside_wheat_farm
+		divide = 4
+		floor = yes
+		min = 0
+		subtract = pp_free_farmland_levels_land_4_reserve_0
+	}
+}
+
+pp_farm_queued_levels_wheat_farm_land_5 = {
 	value = 0
 	if = {
 		limit = { pp_free_farmland_levels_land_5_reserve_0 > 0 }
@@ -1870,6 +2232,20 @@ pp_free_farmland_levels_land_2_reserve_0 = {
 	value = modifier:local_population_capacity
 	subtract = pp_townsfolk_capacity
 	divide = 2
+	floor = yes
+}
+
+pp_free_farmland_levels_land_3_reserve_0 = {
+	value = modifier:local_population_capacity
+	subtract = pp_townsfolk_capacity
+	divide = 3
+	floor = yes
+}
+
+pp_free_farmland_levels_land_4_reserve_0 = {
+	value = modifier:local_population_capacity
+	subtract = pp_townsfolk_capacity
+	divide = 4
 	floor = yes
 }
 

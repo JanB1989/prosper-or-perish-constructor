@@ -65,6 +65,47 @@
   crop farm loses money (so none lays off workers) on land 0 in a -0.5 harvest or on land -0.10 in a -0.4 harvest.
   Workers are laid off whenever profit at full staffing is negative unless the AI subsidises; `can_close` /
   `ai_forbid_shutdown` do not stop that.
+
+## Farm Tiers 2026-11-28
+
+- What (Jan, 2026-11-28; not tested in game): the crop farm tiers 0-3 (all eight chains, cattle included) take more
+  hands per level and make less per level; the arable tiers also take less land, so the same land holds more levels
+  and more peasant jobs. Per level, tiers 0 / 1 / 2 / 3: land 5 / 4 / 3 / 2 thousand people (cattle 2 on every tier),
+  workers 1.25 / 1.5 / 1.75 / 2.0 thousand peasants (tier 3 was 1.0 laborers, 0.8 after the employment cut; tiers 1-2
+  were 1.25 / 1.0), everything the tier makes and uses x 1 / 0.64 / 0.5 / 0.49 (`tier_output_scale` in
+  `config/crop_farms.toml`: every method, goods in and out, the flat food and the Provisioning, on top of `[age_food]`
+  and `tier_cultivation_throughput`; `[age_food]` stays as it is for the other farming buildings). That is about
+  2.9 / 3.3 / 5.1 / 6.9 food and a profit of 0.80 / 1.02 / 1.63 / 2.13 a level at default prices with Province Food
+  at 0.5 (was 2.9 / 5.2 / 10.2 / 14.1 and 0.80 / 1.59 / 3.26 / 4.35); per 1,000 of land 0.58 / 0.84 / 1.71 / 3.44
+  food (a subsistence peasant makes 1.40 on his 1,000), so tiers 0-1 take more land for their food than subsistence
+  and tiers 2-3 less. Jan's first set, 0.8 / 0.5 / 0.4, breaks "an upgrade is never worse per level"
+  (`tests/test_upgrade_not_worse.py`, Province Food at 0.10 there): farmsteads out-earn the rotations, legume Model
+  Farms make less than legume rotations (which buy no legumes). 0.64 / 0.5 / 0.49 is the passing set closest to it; a
+  larger Province Food share (0.8 / 0.9) would let 0.8 / 0.5 / 0.46 pass but moves every staple good's store curve
+  factor (`tests/test_staple_foods.py`).
+- Why: an upgrade made 3.5-4.8x the food of tier 0 with 20-36 % fewer workers, so upgrades filled the stores, crops
+  fell to a third to a half of default and the farm weight went negative (59-86 % of farm locations with free land and
+  idle peasants, run 2ae8dd7a). Western Europe 1652-1837: +1.3k new crop levels, 7k+ upgrades, peasants +49 M, farm
+  jobs +1 M. Subsistence is the labour price (a farm worker makes 1.6-2.5x a subsistence peasant on tiers 1-3 now,
+  3-12.6x before). Replay model (`pp_workspace/growth_replay`, on Jan's first set): the change bites after about 1600;
+  world 989 M in 1837 without and 1,036 M with literate peasants, against a 1,029 M baseline.
+- Start (new game): only tier 0 is placed, so the start barely moves: crop farm levels 15,857 -> 15,774, Cookshops
+  2,338 -> 2,291 (the sheep's food), validator world +2.39 -> +2.42 % in 96 months, 12 collapsing pools as before.
+- Land per tier: `[worldbuilder.farm_land]` classes `arable_tier1..3` (land 4 / 3 / 2) list the arable tiers 1-3;
+  `tier_land_class` in `config/crop_farms.toml` names them (the generator checks both agree). One upgrade line may take
+  different land per level (`scripts/generate_rural_capacity_values.py`): a tier's max counts the free land in its own
+  land per level plus its own and its lower tiers' standing levels one for one (an upgrade converts one level), and
+  the land a conversion frees shows as free land afterwards; the "other farms under construction" helper is one per
+  land in such a line. The land bars read every farm's own land (`arable_land_bar.py`); the start places only tier 0.
+- Level counters: `local_pp_farm_levels` per tier 1 / 0.8 / 0.6 / 0.4 (land / 5). Readers: the Cookshop / Public
+  Kitchen cap (`food_level_counts.py` sums counter x level, so the cap counts farm land / 5), the kitchens' AI weight
+  by province farms (same sum), the farms' spread term (-4 per counted level: by land), the Construction Plan's
+  maker list and the vanilla `farming_village` replacement (presence only).
+- Every land farm that makes food makes at least 0.2 a level more than its workers did as subsistence peasants
+  (`tests/test_land_farm_food.py`, reads `SUBSISTENCE_AGRICULTURE`; workers of any class count, food = flat food + each
+  slot's largest Province Food output; land farms without food, horses, elephants, plantations, are left out): sheep
+  farms flat food 0.225 -> 1.09, hurdled sheepcotes 0 -> 0.66, camel herders 0.225 -> 0.73, camel stud none -> 0.73
+  (they netted -0.66 / -0.45 / -0.30 / -0.53 at subsistence 1.40).
 - New, upgraded and game-start buildings take in every slot the best allowed method whose inputs are in the market, else
   the allowed method with the largest output, else the slot's first method (EU5 1.4.9, tested in game 2026-11-22; an
   upgrade picks every slot again). The order still decides that fallback.
@@ -321,7 +362,8 @@
   Provisioned Crews methods break even at victuals 2.4 at default prices (run 5: Extra Rations took 219 of the mills'
   235 victuals in 1522, a quarter of all victuals demand, mostly at a loss).
 - Cookshop / Public Kitchen = farm reward (2026-10-03, Jan): `cookshop_max_level` = the province's standing farm,
-  orchard, fishery and flock levels / 5 (`pp_location_province_farm_levels`; the counters `local_pp_farm_levels` /
+  orchard, fishery and flock levels / 5, a crop farm tier counting by its land, land per level / 5 (1 / 0.8 / 0.6 / 0.4
+  since 2026-11-28, see Farm Tiers) (`pp_location_province_farm_levels`; the counters `local_pp_farm_levels` /
   `local_pp_staple_levels` sit in `raw_modifier`, so staffing does not move the cap and the over-cap cull does not eat
   Cookshops; crop_farms.py renders them there, `start_simulation` reads both blocks) + half a level per standing
   Victualling Yard level in the province (2026-10-04, Jan: raw `local_pp_victualling_yard_levels`,
@@ -1809,3 +1851,17 @@ names them, read `0.11`.
   Victualling Yards 184 -> 109, Granges 0 -> 0, Cookshops 2,160 -> 2,338, Taverns 1,887 -> 2,085, crop farms 16,567 ->
   16,067, Granaries 846 -> 812; victuals in the planner's markets: supply 382 -> 281 against demand 780 -> 562 a month,
   markets covered 17 -> 55 of 130.
+
+## Alliance Aim Rule (2026-11-28, Jan; not tested in game)
+
+- A country cannot ally or guarantee another when it holds an explicit conquest aim (positive conquest area preference
+  listing areas or regions) on land of the other, its union partners or direct subjects, has at least three times their
+  combined locations, and already owns a third of the ownable locations of the aimed area or region; both directions;
+  standing relations end without turning into the other relation. Behaviour and run numbers: `docs/war_ai_rulebook.md`
+  "Alliance aim rule".
+- Files: `scripted_triggers/pp_alliance_can_exist.txt` (REPLACE `alliance_can_exist`), `scripted_relations/
+  pp_alliance_aim_rule_relations.txt` (REPLACE `alliance`, `guarantee`; vanilla pins), `scripted_triggers/
+  pp_alliance_aim_rule_triggers.txt`, `script_values/pp_alliance_aim_rule_values.txt`, loc
+  `pp_alliance_aim_rule_l_english.yml`. Generated: `scripted_triggers/pp_alliance_aim_land_triggers.txt` from the area
+  preference files (`uv run python -m prosper_or_perish_constructor.alliance_aim_rule`); `tests/test_alliance_aim_rule.py`
+  fails when it is stale, when a copy drifts from vanilla, or when a call site loses the rule.

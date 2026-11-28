@@ -3,8 +3,8 @@ cattle_model_farm = {
 is_foreign = no
 increase_per_level_cost = 0.08
 max_levels = farm_capacity_max_cattle_model_farm
-pop_type = laborers
-employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+pop_type = peasants
+employment_size = 2
 category = village_category
 custom_tags = { farming_capacity pp_food_security_priority pp_staple_food_priority }
 icon = cattle_model_farm
@@ -51,9 +51,9 @@ unique_production_methods = {
     pp_cattle_model_farm_base = {
         icon_type = building_type
         icon = cattle_model_farm
-        manual_labor = 0.043
+        manual_labor = 0.021
         produced = livestock
-        output = 0.145
+        output = 0.071
         category = building_maintenance
     }
 }
@@ -66,13 +66,13 @@ unique_production_methods = {
     pp_cattle_model_farm_dairy_breeding = {
         icon_type = building_type
         icon = cattle_model_farm
-        tools = 0.06
-        horses = 0.12
-        legumes = 0.23
-        pottery = 0.4
-        manual_labor = 0.11
+        tools = 0.029
+        horses = 0.059
+        legumes = 0.11
+        pottery = 0.2
+        manual_labor = 0.052
         produced = livestock
-        output = 1.01
+        output = 0.497
         debug_max_profit = 0
         category = building_maintenance
     }
@@ -81,24 +81,24 @@ unique_production_methods = {
     pp_cattle_model_farm_provision = {
         icon_type = goods
         icon = livestock
-        livestock = 0.016
+        livestock = 0.008
         produced = local_food
-        output = 7.735
-        debug_max_profit = 102.965
+        output = 3.788
+        debug_max_profit = 100.828
         category = building_maintenance
     }
 }
 
 raw_modifier = {
   pp_levels_cattle_model_farm = 1
-  local_pp_farm_levels = 1
+  local_pp_farm_levels = 0.4
   local_population_capacity = -2
 }
 
 modifier = {
-	local_laborers_desired_pop = 3.202 # job_room base 0.002
-    local_monthly_food = 6.328
+    local_monthly_food = 3.1
     local_food_capacity = 50
+    local_laborers_desired_pop = 0
     local_wheat_output_modifier = 0.01
     local_millet_output_modifier = 0.01
     local_maize_output_modifier = 0.01

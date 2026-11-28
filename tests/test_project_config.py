@@ -2357,9 +2357,18 @@ def test_normalized_production_sites_use_unit_employment_and_baseline_prices() -
     # 1.25 is not the cut reference, so their laborer tiers keep it); their age 4-5 tiers are back to the unit size
     # (2026-10-14, Jan: later farms need fewer hands); every other site the unit size
     later_tiers = {"offshore_fishery", "managed_forest_village", "pomological_orchard", "enclosed_sheep_walks"}
+    # the crop farm tiers take their own workers per level (2026-11-28, Jan, farm tiers: 1.25 / 1.5 / 1.75 / 2.0,
+    # config/crop_farms.toml tier_employment_size; tiers 2-3 were 1.0)
+    from prosper_or_perish_constructor import crop_farms
+
+    table = crop_farms.load_crop_table(ROOT)
+    crop_tiers = {table.building(crop, tier): float(table.tier_value("tier_employment_size", tier))
+                  for crop in table.crops for tier in crop_farms.TIERS}
 
     def unit(building: str) -> float:
-        if building in later_tiers or building.endswith(("_rotations", "_model_farm")):
+        if building in crop_tiers:
+            return crop_tiers[building]
+        if building in later_tiers:
             return 1.0
         return 1.25 if building in PROVISIONED_GOOD_BY_BUILDING else 1.0
 

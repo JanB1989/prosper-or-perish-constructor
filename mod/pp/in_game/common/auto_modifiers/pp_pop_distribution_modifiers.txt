@@ -1,6 +1,6 @@
 ﻿# Gives flat global development modifier based on percentage of global burghers, small incentive to urbanize
 TRY_INJECT:burghers_percentage_in_country = {
-    global_monthly_development = 0.0200
+    global_monthly_development = 0.0100 # 0.02 until 2026-11-28 (Jan): with the building caps that read development it fed itself (development -> workshop caps -> burghers), city-state capitals gained up to 73 points by 1837 (Erfurt; Venice 39 -> 71) while empires lost
     global_monthly_prosperity = 0.002
     global_merchant_capacity_modifier = 1.0
 }

@@ -4,7 +4,7 @@ is_foreign = no
 increase_per_level_cost = 0.07
 max_levels = farm_capacity_max_rice_rotations
 pop_type = peasants
-employment_size = 1
+employment_size = 1.75
 category = village_category
 custom_tags = { farming_capacity pp_food_security_priority pp_staple_food_priority }
 icon = rice_rotations
@@ -57,9 +57,9 @@ unique_production_methods = {
     pp_rice_rotations_base = {
         icon_type = building_type
         icon = rice_rotations
-        manual_labor = 0.019
+        manual_labor = 0.009
         produced = rice
-        output = 0.095
+        output = 0.047
         category = building_maintenance
     }
 }
@@ -72,26 +72,26 @@ unique_production_methods = {
     pp_rice_rotations_double_cropping = {
         icon_type = building_type
         icon = rice_rotations
-        tools = 0.03
-        livestock = 0.22
-        clay = 0.5
-        lumber = 0.072
-        manual_labor = 0.097
+        tools = 0.015
+        livestock = 0.11
+        clay = 0.25
+        lumber = 0.036
+        manual_labor = 0.049
         produced = rice
-        output = 1.04
+        output = 0.52
         debug_max_profit = 0
         category = building_maintenance
     }
     pp_rice_rotations_chain_pump = {
         icon_type = building_type
         icon = rice_rotations
-        tools = 0.03
-        livestock = 0.12
-        clay = 0.22
-        lumber = 0.23
-        manual_labor = 0.1
+        tools = 0.015
+        livestock = 0.061
+        clay = 0.11
+        lumber = 0.12
+        manual_labor = 0.044
         produced = rice
-        output = 1.08
+        output = 0.54
         debug_max_profit = 0
         category = building_maintenance
     }
@@ -100,22 +100,22 @@ unique_production_methods = {
     pp_rice_rotations_provision = {
         icon_type = goods
         icon = rice
-        rice = 0.016
+        rice = 0.008
         produced = local_food
-        output = 5.631
-        debug_max_profit = 112.528
+        output = 2.809
+        debug_max_profit = 112.266
         category = building_maintenance
     }
 }
 
 raw_modifier = {
   pp_levels_rice_rotations = 1
-  local_pp_farm_levels = 1
-  local_population_capacity = -5
+  local_pp_farm_levels = 0.6
+  local_population_capacity = -3
 }
 
 modifier = {
-    local_monthly_food = 4.607
+    local_monthly_food = 2.299
     local_food_capacity = 50
     local_peasants_estate_power = 0.021
     local_peasant_enfranchisment = 0.002

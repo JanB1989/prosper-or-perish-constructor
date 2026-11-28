@@ -238,6 +238,9 @@ def _queued_levels_helper(target: str, land: float, reserve: float, free: str) -
     family = FARM_FAMILIES.get(target, (target,))
     outside = _queued_outside_helper(target)
     name = f"pp_farm_queued_levels_{family[0]}"
+    if len(FARM_FAMILY_LANDS.get(family[0], {land})) > 1:
+        # a line whose tiers take different land per level (crop farm tiers, 2026-11-28): one helper per land
+        name += f"_land_{land:g}".replace(".", "_")
     if name not in FARM_HELPERS:
         rows = [
             _line("value = 0", 1),
@@ -267,9 +270,15 @@ def _farm_land_triggers_file() -> str:
     return "\n".join(lines) + "\n"
 
 
+FARM_FAMILY_LANDS: dict[str, set[float]] = {}   # an upgrade line's first farm -> the land per level of its tiers
+
+
 def _set_farm_families(omissions: dict[str, tuple[str, ...]]) -> None:
     """Upgrade lines from the max-level omissions (each farm omits itself and the lower tiers it replaces) and the
-    land classes; every farm of one line must take the same land per level."""
+    land classes. The tiers of one line may take different land per level (2026-11-28, Jan, farm tiers: arable crop
+    tiers 5 / 4 / 3 / 2): a tier's max counts its free land in its own land per level and the lower tiers' standing
+    levels one for one (an upgrade converts a level; the land it frees shows as free land after the conversion); every
+    tier of a line must take the same reserve."""
     per_building, default = _farm_land_constants()
     parent = {b: b for b in LAND_FARM_BUILDINGS}
 
@@ -285,12 +294,14 @@ def _set_farm_families(omissions: dict[str, tuple[str, ...]]) -> None:
     for building in LAND_FARM_BUILDINGS:
         lines.setdefault(root(building), []).append(building)
     FARM_FAMILIES.clear()
+    FARM_FAMILY_LANDS.clear()
     for members in lines.values():
         family = tuple(sorted(members, key=lambda b: len(omissions.get(b, (b,)))))
-        constants = {per_building.get(b, default) for b in family}
-        if len(constants) != 1:
-            raise ValueError(f"farm upgrade line {family} takes different land per level: {sorted(constants)}")
+        reserves = {per_building.get(b, default)[1] for b in family}
+        if len(reserves) != 1:
+            raise ValueError(f"farm upgrade line {family} keeps different reserves: {sorted(reserves)}")
         FARM_FAMILIES.update({b: family for b in family})
+        FARM_FAMILY_LANDS[family[0]] = {per_building.get(b, default)[0] for b in family}
     classes: dict[float, list[str]] = {}
     for building in LAND_FARM_BUILDINGS:
         classes.setdefault(per_building.get(building, default)[0], []).append(building)

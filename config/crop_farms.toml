@@ -17,10 +17,25 @@ tier_base_output = { 0 = 0.06, 1 = 0.08, 2 = 0.07, 3 = 0.10 }
 # manual_labor of the passive base method (slot 0) for the arable crops; cattle overrides with crops.base_labour
 tier_base_labour = { 0 = 0.012, 1 = 0.016, 2 = 0.014, 3 = 0.02 }
 base_labour_class = "base"                  # base methods are tagged `base` in the blueprint labour block
-tier_pop_type = { 0 = "peasants", 1 = "peasants", 2 = "peasants", 3 = "laborers" }
-# workers per level (x 1,000): 1.25 since 2026-10-05 (early-game nerf); tiers 2-3 back to 1.0 on 2026-10-14 (Jan: later farms
-# need fewer hands, same output; the laborer tier then takes the [building_scaling.employment_cut] to 0.8)
-tier_employment_size = { 0 = 1.25, 1 = 1.25, 2 = 1.0, 3 = 1.0 }
+# 2026-11-28 (Jan, farm tiers): every tier works with peasants (tier 3 was laborers, 0.8 a level after the employment cut)
+tier_pop_type = { 0 = "peasants", 1 = "peasants", 2 = "peasants", 3 = "peasants" }
+# workers per level (x 1,000): 1.25 since 2026-10-05 (early-game nerf); tiers 2-3 back to 1.0 on 2026-10-14.
+# 2026-11-28 (Jan, farm tiers): an upgrade takes more hands on less land (was 1.25 / 1.25 / 1.0 / 1.0): run 2ae8dd7a
+# upgraded 7k+ Western European levels 1652-1837 that each made 3.5-4.8x the food with 20-36 % fewer workers, so farm
+# jobs grew 1 M while the peasants grew 49 M
+tier_employment_size = { 0 = 1.25, 1 = 1.5, 2 = 1.75, 3 = 2.0 }
+# 2026-11-28 (Jan, farm tiers): factor on everything a tier makes and uses per level (every method, goods in and out,
+# the flat food and the Provisioning), on top of [age_food] and tier_cultivation_throughput; was 1 on every tier. With
+# the land per level of [worldbuilder.farm_land] arable_tier1..3 (5 / 4 / 3 / 2) the later tiers make more food per
+# land than the one they replace but less per level than before, so the same land holds more levels and more workers.
+# Jan's 1 / 0.8 / 0.5 / 0.4 breaks the rule that an upgrade earns and makes at least what it replaces per level
+# (tests/test_upgrade_not_worse.py): the farmsteads would out-earn the rotations, and the legume Model Farms would make
+# less than the legume rotations (they buy no legumes). 0.64 / 0.5 / 0.49 is the passing set closest to it, tier 2
+# kept; a larger Province Food share (0.8 / 0.9) would let 0.8 / 0.5 / 0.46 pass but moves the store curve factor of
+# every staple good (tests/test_staple_foods.py), so it is not used
+tier_output_scale = { 0 = 1.0, 1 = 0.64, 2 = 0.5, 3 = 0.49 }
+# the [worldbuilder.farm_land] class of each tier, per crop land_class (a class not listed keeps the crop's land_class)
+tier_land_class = { arable = { 1 = "arable_tier1", 2 = "arable_tier2", 3 = "arable_tier3" } }
 tier_build_time = { 0 = "village_build_time", 1 = "workshop_build_time", 2 = "workshop_build_time", 3 = "workshop_build_time" }
 tier_construction_demand = { 0 = "village_construction", 1 = "workshop_construction", 2 = "workshop_construction", 3 = "workshop_construction" }
 tier_increase_per_level_cost = { 0 = 0.15, 1 = 0.15, 2 = 0.15, 3 = 0.15 }
@@ -30,9 +45,10 @@ tier_local_monthly_food = { 0 = 1.35, 1 = 1.35, 2 = 1.35, 3 = 2.7 }
 tier_icon = { 0 = "", 1 = "husbandry_farmstead", 2 = "farming_village_rotations", 3 = "model_farm" }
 tier_can_close = { 0 = false, 1 = true, 2 = true, 3 = true }
 tier_obsoletes_previous = { 0 = false, 1 = true, 2 = true, 3 = true }   # obsolete = <previous tier building of the same crop>
-# land each level takes (raw_modifier local_population_capacity), as the blueprints carry it today; the World Builder
-# farm stage rewrites it from [worldbuilder.farm_land] by land_class (arable land 5, herd land 2)
-tier_land_today = { 0 = -5, 1 = -2, 2 = -5, 3 = -5 }
+# land each level takes (raw_modifier local_population_capacity), for reading only: the generator takes it from
+# [worldbuilder.farm_land] by the tier's class (tier_land_class): arable 5 / 4 / 3 / 2 since 2026-11-28 (was 5 on every
+# tier), herd (cattle) 2 on every tier
+tier_land_today = { 0 = -5, 1 = -4, 2 = -3, 3 = -2 }
 footprint = "farm_land"
 location_potential_base = "pp_general_farmable_food_location_potential"   # AND-ed with crops.location_rule unless location_rule_standalone
 max_levels_pattern = "farm_capacity_max_{building}"
@@ -64,7 +80,8 @@ tier_province_food_share = { 2 = 0.55, 3 = 0.55 }
 #   - crowding_per_level x farm levels already in the location (at most crowding_cap_levels): among places with about
 #     the same land and price the AI spreads its farms instead of stacking them in one location.
 # The stored months are the store refresh's applied months (script value pp_location_stored_months), the farm levels
-# the location's farm and orchard levels (modifier local_pp_farm_levels, one per standing level in every farm's raw_modifier).
+# the location's farm and orchard levels (modifier local_pp_farm_levels in every farm's raw_modifier: one per standing
+# level, a crop farm tier its land / 5 since 2026-11-28, so the spread reads farm land).
 [general.ai_construct_weight]
 slope = 400
 income_offset = 10
@@ -101,8 +118,10 @@ local_peasant_enfranchisment = 0.002
 local_laborers_desired_pop = 0
 local_soldiers_desired_pop = 0
 
+# 2026-11-28 (Jan, farm tiers): a later tier counts by its land, land per level / 5 (was 1 on every tier), so the
+# Cookshop / Public Kitchen cap (province farm levels / 5) and the farms' spread term read farm land, not levels
 [general.tier_modifier.1]
-local_pp_farm_levels = 1
+local_pp_farm_levels = 0.8
 local_monthly_food = 1.35            # fallback, [age_food] sets it; 1.5 until 2026-11-28 (Jan's food set, x0.9)
 local_food_capacity = 50
 local_peasants_estate_power = 0.030
@@ -110,7 +129,7 @@ local_peasant_enfranchisment = 0.002
 local_laborers_desired_pop = 0
 
 [general.tier_modifier.2]
-local_pp_farm_levels = 1
+local_pp_farm_levels = 0.6
 local_monthly_food = 1.35            # fallback, [age_food] sets it; 1.5 until 2026-11-28 (Jan's food set, x0.9)
 local_food_capacity = 50
 local_peasants_estate_power = 0.021
@@ -118,10 +137,11 @@ local_peasant_enfranchisment = 0.002
 local_laborers_desired_pop = 0
 
 [general.tier_modifier.3]
-local_pp_farm_levels = 1
+local_pp_farm_levels = 0.4
 local_monthly_food = 2.7             # fallback, [age_food] sets it; 3.0 until 2026-11-28 (Jan's food set, x0.9)
 local_food_capacity = 50
-local_laborers_desired_pop = 0.002
+# 2026-11-28 (Jan, farm tiers): peasants work it, so no laborer room (was 0.002, the job room's base line)
+local_laborers_desired_pop = 0
 
 # Tier advances (unlock the tier's building of every crop chain)
 [tier_advance.pp_manuring_and_seed_stores]

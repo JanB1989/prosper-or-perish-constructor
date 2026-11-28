@@ -395,11 +395,14 @@ def load_context(repo: Path, project: Path, table: CropTable, *, gates: bool = T
     for crop in table.crops:
         for tier in TIERS:
             building = table.building(crop, tier)
-            if context.land_class(building) != crop.land_class:
+            expected = tier_land_class(table, crop, tier)
+            if context.land_class(building) != expected:
                 raise ValueError(
-                    f"{building}: crop table land_class {crop.land_class!r}, but [worldbuilder.farm_land.classes] puts it in "
-                    f"{context.land_class(building)!r}"
+                    f"{building}: crop table land class {expected!r} (land_class / tier_land_class), but "
+                    f"[worldbuilder.farm_land.classes] puts it in {context.land_class(building)!r}"
                 )
+            if expected not in context.farm_land:
+                raise ValueError(f"{building}: land class {expected!r} is not in [worldbuilder.farm_land]")
     if gates:
         context.gates = current_gates(repo, project, table)
     return context
@@ -499,6 +502,23 @@ def cultivation_throughput(table: CropTable, tier: int) -> float:
     return value
 
 
+def output_scale(table: CropTable, tier: int) -> float:
+    """``tier_output_scale`` of the tier (2026-11-28, Jan, farm tiers): a factor on everything the tier makes and uses
+    per level, every method (goods in and out), the flat food and the Provisioning, on top of the [age_food] and
+    cultivation factors; 1 when not listed."""
+    value = float(dict(table.general.get("tier_output_scale", {})).get(str(tier), 1.0))
+    if not 0 < value <= 1:
+        raise ValueError(f"general.tier_output_scale.{tier} must be in (0, 1]: {value}")
+    return value
+
+
+def tier_land_class(table: CropTable, crop: Crop, tier: int) -> str:
+    """The [worldbuilder.farm_land] class of a crop farm tier: ``tier_land_class`` by the crop's land_class, else the
+    crop's land_class (2026-11-28, Jan: the later arable tiers take less land per level)."""
+    by_class = dict(table.general.get("tier_land_class", {})).get(crop.land_class, {})
+    return str(dict(by_class).get(str(tier), crop.land_class))
+
+
 def _scale(value: float, factor: float) -> float:
     from prosper_or_perish_constructor.age_food import scaled
 
@@ -533,16 +553,16 @@ def _cultivation_method(table: CropTable, crop: Crop, method: CropMethod, buildi
     )
 
 
-def _hive_method(table: CropTable, tier: int, building: str) -> RenderedMethod:
+def _hive_method(table: CropTable, tier: int, building: str, factor: float = 1.0) -> RenderedMethod:
     hive = table.raw["beekeeping"][str(tier)]
-    inputs = {str(k): float(v) for k, v in dict(hive.get("inputs", {})).items()}
+    inputs = {str(k): _scale(float(v), factor) for k, v in dict(hive.get("inputs", {})).items()}
     if float(hive.get("manual_labor", 0) or 0):
-        inputs[LABOUR_GOOD] = float(hive["manual_labor"])
+        inputs[LABOUR_GOOD] = _scale(float(hive["manual_labor"]), factor)
     return RenderedMethod(
         name=f"pp_{building}_{hive['key']}",
         inputs=inputs,
         produced="beeswax",
-        output=float(hive["output"]),
+        output=_scale(float(hive["output"]), factor),
         labour_class=str(hive.get("labour_class") or table.tier_value("tier_labour_class", tier)),
         kind="beekeeping",
     )
@@ -569,21 +589,23 @@ def render_blueprint(table: CropTable, crop: Crop, tier: int, context: RenderCon
     slots: list[tuple[str, list[RenderedMethod]]] = []
     factor = tier_throughput(table, tier, context)   # [age_food]: the tier's age scales every crop method
     cultivation_factor = cultivation_throughput(table, tier)   # farm trade-off: the late tiers' smaller cultivation
-    slots.append(("base", [_labour_pass(_base_method(table, crop, tier, building, factor), building, context)]))
+    scale = output_scale(table, tier)   # farm tiers (2026-11-28): less per level on less land, every method and the food
+    slots.append(("base", [_labour_pass(_base_method(table, crop, tier, building, factor * scale), building, context)]))
     cultivation = [_selector(f"pp_{building}_no_cultivation")]
     cultivation += [
-        _labour_pass(_cultivation_method(table, crop, method, building, factor * cultivation_factor), building, context)
+        _labour_pass(_cultivation_method(table, crop, method, building, factor * cultivation_factor * scale), building, context)
         for method in crop.tier_methods(tier)
     ]
     slots.append(("cultivation", cultivation))
     if has_beekeeping(table, crop, tier):
-        hives = _labour_pass(_hive_method(table, tier, building), building, context)
+        hives = _labour_pass(_hive_method(table, tier, building, scale), building, context)
         slots.append(("beekeeping", [_selector(f"pp_{building}_no_beekeeping"), hives]))
-    base_output = Decimal(str(_scale(float(table.tier_value("tier_base_output", tier)), factor)))
+    base_output = Decimal(str(_scale(float(table.tier_value("tier_base_output", tier)), factor * scale)))
     price = Decimal(str(context.prices.get(crop.good, 1.0)))
     ages = getattr(context.age_food, "ages", {}) if context.age_food is not None else {}
     flat_food = (ages[tier_age(table, tier)].flat_food if tier_age(table, tier) in ages   # [age_food]: the age's flat food
                  else float(dict(general.get("tier_modifier", {}).get(str(tier), {})).get("local_monthly_food", 0.0)))
+    flat_food = _scale(float(flat_food), scale)   # the crop tiers' own factor; [age_food] keeps the other buildings' food
     # the tier's flat food and Provision; a tier with tier_province_food_share makes that share of the two as Province Food
     amounts, flat_food = provisioning.crop_food_split(base_output, Decimal(str(flat_food)), good_price=price,
                                                       config=context.provisioning,
@@ -736,6 +758,11 @@ def render_blueprint(table: CropTable, crop: Crop, tier: int, context: RenderCon
             rules: dict[str, str] = {}
             if method.kind == "base":
                 rules = dict(evaluation.get("herd_base_allow_rules" if crop.land_class == "herd" else "base_allow_rules", {}))
+                if abs(scale - 1.0) > 1e-9:
+                    # farm tiers (2026-11-28, Jan): more workers, a smaller passive output per level
+                    rules.setdefault("base_output_per_1k", (
+                        f"Farm tiers (crop_farms.toml tier_output_scale x{_num(scale)}): the passive baseline is smaller "
+                        "per level and the tier has more workers per level, on purpose."))
             elif method.kind == "beekeeping":
                 rules = dict(evaluation.get("beekeeping_allow_rules", {}))
             if rules:
@@ -782,6 +809,12 @@ def render_blueprint(table: CropTable, crop: Crop, tier: int, context: RenderCon
         if abs(factor - 1.0) > 1e-9:
             reason += f"; food relief of {tier_age(table, tier)} (age_food.py, throughput x{_num(factor)}) on top"
         allow_rules.update({"input_throughput": reason + ".", "output_throughput": reason + "."})
+    if abs(scale - 1.0) > 1e-9:
+        # farm tiers (2026-11-28, Jan): the tier makes less per level on less land, with more hands
+        reason = (f"Farm tiers (crop_farms.toml tier_output_scale x{_num(scale)}): the tier makes less per level on less "
+                  "land with more workers, so the same land holds more levels and more peasant jobs")
+        for key in ("input_throughput", "output_throughput"):
+            allow_rules[key] = (allow_rules[key].rstrip(".") + "; " + reason + ".") if key in allow_rules else reason + "."
     blueprint["evaluation"] = {"allow_rules": allow_rules, "production_methods": per_method}
     if context.gate_config is not None:
         from prosper_or_perish_constructor import production_gate

@@ -4,7 +4,7 @@ is_foreign = no
 increase_per_level_cost = 0.08
 max_levels = farm_capacity_max_cattle_farmstead
 pop_type = peasants
-employment_size = 1.25
+employment_size = 1.5
 category = village_category
 custom_tags = { farming_capacity pp_food_security_priority pp_staple_food_priority }
 icon = cattle_farmstead
@@ -51,9 +51,9 @@ unique_production_methods = {
     pp_cattle_farmstead_base = {
         icon_type = building_type
         icon = cattle_farmstead
-        manual_labor = 0.028
+        manual_labor = 0.018
         produced = livestock
-        output = 0.092
+        output = 0.059
         category = building_maintenance
     }
 }
@@ -66,14 +66,14 @@ unique_production_methods = {
     pp_cattle_farmstead_stall_feeding = {
         icon_type = building_type
         icon = cattle_farmstead
-        livestock = 0.12
-        legumes = 0.099
-        clay = 0.12
-        lumber = 0.046
-        manual_labor = 0.066
+        livestock = 0.076
+        legumes = 0.064
+        clay = 0.076
+        lumber = 0.03
+        manual_labor = 0.043
         produced = livestock
-        output = 0.506
-        debug_max_profit = 0.200
+        output = 0.324
+        debug_max_profit = 0.193
         category = building_maintenance
     }
 }
@@ -81,22 +81,22 @@ unique_production_methods = {
     pp_cattle_farmstead_provision = {
         icon_type = goods
         icon = livestock
-        livestock = 0.01
+        livestock = 0.007
         produced = local_food
-        output = 2.07
-        debug_max_profit = 43.516
+        output = 1.328
+        debug_max_profit = 39.799
         category = building_maintenance
     }
 }
 
 raw_modifier = {
   pp_levels_cattle_farmstead = 1
-  local_pp_farm_levels = 1
+  local_pp_farm_levels = 0.8
   local_population_capacity = -2
 }
 
 modifier = {
-    local_monthly_food = 3.15
+    local_monthly_food = 2.02
     local_food_capacity = 50
     local_peasants_estate_power = 0.03
     local_peasant_enfranchisment = 0.002

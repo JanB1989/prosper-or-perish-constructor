@@ -112,9 +112,9 @@ pp_lprof_t_livestock = {
 		pp_lprof_upgrade = { old = cattle_rotations type = cattle_model_farm demand = workshop_construction cat = std ipl = 0.08 est = pp_cplan_bz_est_cattle_model_farm hasest = yes }
 		pp_lprof_upgrade = { old = cattle_farmstead type = cattle_rotations demand = workshop_construction cat = std ipl = 0.08 est = pp_cplan_bz_est_cattle_rotations hasest = yes }
 		pp_lprof_upgrade = { old = cattle_farm type = cattle_farmstead demand = workshop_construction cat = std ipl = 0.08 est = pp_cplan_bz_est_cattle_farmstead hasest = yes }
-		pp_lprof_expand = { type = cattle_model_farm demand = workshop_construction cat = std ipl = 0.08 pt = laborers sz = 0.8 lc = yes }
-		pp_lprof_expand = { type = cattle_rotations demand = workshop_construction cat = std ipl = 0.08 pt = peasants sz = 1 lc = yes }
-		pp_lprof_expand = { type = cattle_farmstead demand = workshop_construction cat = std ipl = 0.08 pt = peasants sz = 1.25 lc = yes }
+		pp_lprof_expand = { type = cattle_model_farm demand = workshop_construction cat = std ipl = 0.08 pt = peasants sz = 2 lc = yes }
+		pp_lprof_expand = { type = cattle_rotations demand = workshop_construction cat = std ipl = 0.08 pt = peasants sz = 1.75 lc = yes }
+		pp_lprof_expand = { type = cattle_farmstead demand = workshop_construction cat = std ipl = 0.08 pt = peasants sz = 1.5 lc = yes }
 		pp_lprof_expand = { type = cattle_farm demand = village_construction cat = std ipl = 0.08 pt = peasants sz = 1.25 lc = yes }
 		# every standing one at its highest level, nothing else stopped them: another one starts
 		if = {
@@ -127,15 +127,15 @@ pp_lprof_t_livestock = {
 			pp_lprof_more = yes
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:cattle_model_farm } } } }
-				pp_lprof_start = { type = cattle_model_farm demand = workshop_construction cat = std ipl = 0.08 pt = laborers sz = 0.8 est = pp_cplan_bz_est_cattle_model_farm hasest = yes how = cost }
+				pp_lprof_start = { type = cattle_model_farm demand = workshop_construction cat = std ipl = 0.08 pt = peasants sz = 2 est = pp_cplan_bz_est_cattle_model_farm hasest = yes how = cost }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:cattle_rotations building_type = building_type:cattle_model_farm } } } }
-				pp_lprof_start = { type = cattle_rotations demand = workshop_construction cat = std ipl = 0.08 pt = peasants sz = 1 est = pp_cplan_bz_est_cattle_rotations hasest = yes how = cost }
+				pp_lprof_start = { type = cattle_rotations demand = workshop_construction cat = std ipl = 0.08 pt = peasants sz = 1.75 est = pp_cplan_bz_est_cattle_rotations hasest = yes how = cost }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:cattle_farmstead building_type = building_type:cattle_model_farm building_type = building_type:cattle_rotations } } } }
-				pp_lprof_start = { type = cattle_farmstead demand = workshop_construction cat = std ipl = 0.08 pt = peasants sz = 1.25 est = pp_cplan_bz_est_cattle_farmstead hasest = yes how = cost }
+				pp_lprof_start = { type = cattle_farmstead demand = workshop_construction cat = std ipl = 0.08 pt = peasants sz = 1.5 est = pp_cplan_bz_est_cattle_farmstead hasest = yes how = cost }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:cattle_farm building_type = building_type:cattle_farmstead building_type = building_type:cattle_model_farm building_type = building_type:cattle_rotations } } } }
@@ -146,9 +146,9 @@ pp_lprof_t_livestock = {
 		}
 	}
 	else = {
-		pp_lprof_start = { type = cattle_model_farm demand = workshop_construction cat = std ipl = 0.08 pt = laborers sz = 0.8 est = pp_cplan_bz_est_cattle_model_farm hasest = yes how = cost }
-		pp_lprof_start = { type = cattle_rotations demand = workshop_construction cat = std ipl = 0.08 pt = peasants sz = 1 est = pp_cplan_bz_est_cattle_rotations hasest = yes how = cost }
-		pp_lprof_start = { type = cattle_farmstead demand = workshop_construction cat = std ipl = 0.08 pt = peasants sz = 1.25 est = pp_cplan_bz_est_cattle_farmstead hasest = yes how = cost }
+		pp_lprof_start = { type = cattle_model_farm demand = workshop_construction cat = std ipl = 0.08 pt = peasants sz = 2 est = pp_cplan_bz_est_cattle_model_farm hasest = yes how = cost }
+		pp_lprof_start = { type = cattle_rotations demand = workshop_construction cat = std ipl = 0.08 pt = peasants sz = 1.75 est = pp_cplan_bz_est_cattle_rotations hasest = yes how = cost }
+		pp_lprof_start = { type = cattle_farmstead demand = workshop_construction cat = std ipl = 0.08 pt = peasants sz = 1.5 est = pp_cplan_bz_est_cattle_farmstead hasest = yes how = cost }
 		pp_lprof_start = { type = cattle_farm demand = village_construction cat = std ipl = 0.08 pt = peasants sz = 1.25 est = pp_cplan_bz_est_cattle_farm hasest = yes how = cost }
 		pp_lprof_start_pick = yes
 	}
@@ -601,9 +601,9 @@ pp_lprof_t_legumes = {
 		pp_lprof_upgrade = { old = legume_rotations type = legume_model_farm demand = workshop_construction cat = std ipl = 0.07 est = pp_cplan_bz_est_legume_model_farm hasest = yes }
 		pp_lprof_upgrade = { old = legume_farmstead type = legume_rotations demand = workshop_construction cat = std ipl = 0.07 est = pp_cplan_bz_est_legume_rotations hasest = yes }
 		pp_lprof_upgrade = { old = legume_farm type = legume_farmstead demand = workshop_construction cat = std ipl = 0.07 est = pp_cplan_bz_est_legume_farmstead hasest = yes }
-		pp_lprof_expand = { type = legume_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 lc = yes }
-		pp_lprof_expand = { type = legume_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 lc = yes }
-		pp_lprof_expand = { type = legume_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 lc = yes }
+		pp_lprof_expand = { type = legume_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 lc = yes }
+		pp_lprof_expand = { type = legume_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 lc = yes }
+		pp_lprof_expand = { type = legume_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 lc = yes }
 		pp_lprof_expand = { type = legume_farm demand = village_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 lc = yes }
 		# every standing one at its highest level, nothing else stopped them: another one starts
 		if = {
@@ -616,15 +616,15 @@ pp_lprof_t_legumes = {
 			pp_lprof_more = yes
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:legume_model_farm } } } }
-				pp_lprof_start = { type = legume_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 est = pp_cplan_bz_est_legume_model_farm hasest = yes how = cost }
+				pp_lprof_start = { type = legume_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 est = pp_cplan_bz_est_legume_model_farm hasest = yes how = cost }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:legume_rotations building_type = building_type:legume_model_farm } } } }
-				pp_lprof_start = { type = legume_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 est = pp_cplan_bz_est_legume_rotations hasest = yes how = cost }
+				pp_lprof_start = { type = legume_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 est = pp_cplan_bz_est_legume_rotations hasest = yes how = cost }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:legume_farmstead building_type = building_type:legume_model_farm building_type = building_type:legume_rotations } } } }
-				pp_lprof_start = { type = legume_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 est = pp_cplan_bz_est_legume_farmstead hasest = yes how = cost }
+				pp_lprof_start = { type = legume_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 est = pp_cplan_bz_est_legume_farmstead hasest = yes how = cost }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:legume_farm building_type = building_type:legume_farmstead building_type = building_type:legume_model_farm building_type = building_type:legume_rotations } } } }
@@ -635,9 +635,9 @@ pp_lprof_t_legumes = {
 		}
 	}
 	else = {
-		pp_lprof_start = { type = legume_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 est = pp_cplan_bz_est_legume_model_farm hasest = yes how = cost }
-		pp_lprof_start = { type = legume_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 est = pp_cplan_bz_est_legume_rotations hasest = yes how = cost }
-		pp_lprof_start = { type = legume_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 est = pp_cplan_bz_est_legume_farmstead hasest = yes how = cost }
+		pp_lprof_start = { type = legume_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 est = pp_cplan_bz_est_legume_model_farm hasest = yes how = cost }
+		pp_lprof_start = { type = legume_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 est = pp_cplan_bz_est_legume_rotations hasest = yes how = cost }
+		pp_lprof_start = { type = legume_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 est = pp_cplan_bz_est_legume_farmstead hasest = yes how = cost }
 		pp_lprof_start = { type = legume_farm demand = village_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 est = pp_cplan_bz_est_legume_farm hasest = yes how = cost }
 		pp_lprof_start_pick = yes
 	}
@@ -653,9 +653,9 @@ pp_lprof_t_maize = {
 		pp_lprof_upgrade = { old = maize_rotations type = maize_model_farm demand = workshop_construction cat = std ipl = 0.07 est = pp_cplan_bz_est_maize_model_farm hasest = yes }
 		pp_lprof_upgrade = { old = maize_farmstead type = maize_rotations demand = workshop_construction cat = std ipl = 0.07 est = pp_cplan_bz_est_maize_rotations hasest = yes }
 		pp_lprof_upgrade = { old = maize_farm type = maize_farmstead demand = workshop_construction cat = std ipl = 0.07 est = pp_cplan_bz_est_maize_farmstead hasest = yes }
-		pp_lprof_expand = { type = maize_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 lc = yes }
-		pp_lprof_expand = { type = maize_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 lc = yes }
-		pp_lprof_expand = { type = maize_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 lc = yes }
+		pp_lprof_expand = { type = maize_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 lc = yes }
+		pp_lprof_expand = { type = maize_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 lc = yes }
+		pp_lprof_expand = { type = maize_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 lc = yes }
 		pp_lprof_expand = { type = maize_farm demand = village_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 lc = yes }
 		# every standing one at its highest level, nothing else stopped them: another one starts
 		if = {
@@ -668,15 +668,15 @@ pp_lprof_t_maize = {
 			pp_lprof_more = yes
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:maize_model_farm } } } }
-				pp_lprof_start = { type = maize_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 est = pp_cplan_bz_est_maize_model_farm hasest = yes how = cost }
+				pp_lprof_start = { type = maize_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 est = pp_cplan_bz_est_maize_model_farm hasest = yes how = cost }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:maize_rotations building_type = building_type:maize_model_farm } } } }
-				pp_lprof_start = { type = maize_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 est = pp_cplan_bz_est_maize_rotations hasest = yes how = cost }
+				pp_lprof_start = { type = maize_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 est = pp_cplan_bz_est_maize_rotations hasest = yes how = cost }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:maize_farmstead building_type = building_type:maize_model_farm building_type = building_type:maize_rotations } } } }
-				pp_lprof_start = { type = maize_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 est = pp_cplan_bz_est_maize_farmstead hasest = yes how = cost }
+				pp_lprof_start = { type = maize_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 est = pp_cplan_bz_est_maize_farmstead hasest = yes how = cost }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:maize_farm building_type = building_type:maize_farmstead building_type = building_type:maize_model_farm building_type = building_type:maize_rotations } } } }
@@ -687,9 +687,9 @@ pp_lprof_t_maize = {
 		}
 	}
 	else = {
-		pp_lprof_start = { type = maize_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 est = pp_cplan_bz_est_maize_model_farm hasest = yes how = cost }
-		pp_lprof_start = { type = maize_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 est = pp_cplan_bz_est_maize_rotations hasest = yes how = cost }
-		pp_lprof_start = { type = maize_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 est = pp_cplan_bz_est_maize_farmstead hasest = yes how = cost }
+		pp_lprof_start = { type = maize_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 est = pp_cplan_bz_est_maize_model_farm hasest = yes how = cost }
+		pp_lprof_start = { type = maize_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 est = pp_cplan_bz_est_maize_rotations hasest = yes how = cost }
+		pp_lprof_start = { type = maize_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 est = pp_cplan_bz_est_maize_farmstead hasest = yes how = cost }
 		pp_lprof_start = { type = maize_farm demand = village_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 est = pp_cplan_bz_est_maize_farm hasest = yes how = cost }
 		pp_lprof_start_pick = yes
 	}
@@ -705,9 +705,9 @@ pp_lprof_t_millet = {
 		pp_lprof_upgrade = { old = millet_rotations type = millet_model_farm demand = workshop_construction cat = std ipl = 0.07 est = pp_cplan_bz_est_millet_model_farm hasest = yes }
 		pp_lprof_upgrade = { old = millet_farmstead type = millet_rotations demand = workshop_construction cat = std ipl = 0.07 est = pp_cplan_bz_est_millet_rotations hasest = yes }
 		pp_lprof_upgrade = { old = millet_farm type = millet_farmstead demand = workshop_construction cat = std ipl = 0.07 est = pp_cplan_bz_est_millet_farmstead hasest = yes }
-		pp_lprof_expand = { type = millet_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 lc = yes }
-		pp_lprof_expand = { type = millet_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 lc = yes }
-		pp_lprof_expand = { type = millet_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 lc = yes }
+		pp_lprof_expand = { type = millet_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 lc = yes }
+		pp_lprof_expand = { type = millet_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 lc = yes }
+		pp_lprof_expand = { type = millet_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 lc = yes }
 		pp_lprof_expand = { type = millet_farm demand = village_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 lc = yes }
 		# every standing one at its highest level, nothing else stopped them: another one starts
 		if = {
@@ -720,15 +720,15 @@ pp_lprof_t_millet = {
 			pp_lprof_more = yes
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:millet_model_farm } } } }
-				pp_lprof_start = { type = millet_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 est = pp_cplan_bz_est_millet_model_farm hasest = yes how = cost }
+				pp_lprof_start = { type = millet_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 est = pp_cplan_bz_est_millet_model_farm hasest = yes how = cost }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:millet_rotations building_type = building_type:millet_model_farm } } } }
-				pp_lprof_start = { type = millet_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 est = pp_cplan_bz_est_millet_rotations hasest = yes how = cost }
+				pp_lprof_start = { type = millet_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 est = pp_cplan_bz_est_millet_rotations hasest = yes how = cost }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:millet_farmstead building_type = building_type:millet_model_farm building_type = building_type:millet_rotations } } } }
-				pp_lprof_start = { type = millet_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 est = pp_cplan_bz_est_millet_farmstead hasest = yes how = cost }
+				pp_lprof_start = { type = millet_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 est = pp_cplan_bz_est_millet_farmstead hasest = yes how = cost }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:millet_farm building_type = building_type:millet_farmstead building_type = building_type:millet_model_farm building_type = building_type:millet_rotations } } } }
@@ -739,9 +739,9 @@ pp_lprof_t_millet = {
 		}
 	}
 	else = {
-		pp_lprof_start = { type = millet_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 est = pp_cplan_bz_est_millet_model_farm hasest = yes how = cost }
-		pp_lprof_start = { type = millet_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 est = pp_cplan_bz_est_millet_rotations hasest = yes how = cost }
-		pp_lprof_start = { type = millet_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 est = pp_cplan_bz_est_millet_farmstead hasest = yes how = cost }
+		pp_lprof_start = { type = millet_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 est = pp_cplan_bz_est_millet_model_farm hasest = yes how = cost }
+		pp_lprof_start = { type = millet_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 est = pp_cplan_bz_est_millet_rotations hasest = yes how = cost }
+		pp_lprof_start = { type = millet_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 est = pp_cplan_bz_est_millet_farmstead hasest = yes how = cost }
 		pp_lprof_start = { type = millet_farm demand = village_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 est = pp_cplan_bz_est_millet_farm hasest = yes how = cost }
 		pp_lprof_start_pick = yes
 	}
@@ -757,9 +757,9 @@ pp_lprof_t_potato = {
 		pp_lprof_upgrade = { old = potato_rotations type = potato_model_farm demand = workshop_construction cat = std ipl = 0.07 est = pp_cplan_bz_est_potato_model_farm hasest = yes }
 		pp_lprof_upgrade = { old = potato_farmstead type = potato_rotations demand = workshop_construction cat = std ipl = 0.07 est = pp_cplan_bz_est_potato_rotations hasest = yes }
 		pp_lprof_upgrade = { old = potato_farm type = potato_farmstead demand = workshop_construction cat = std ipl = 0.07 est = pp_cplan_bz_est_potato_farmstead hasest = yes }
-		pp_lprof_expand = { type = potato_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 lc = yes }
-		pp_lprof_expand = { type = potato_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 lc = yes }
-		pp_lprof_expand = { type = potato_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 lc = yes }
+		pp_lprof_expand = { type = potato_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 lc = yes }
+		pp_lprof_expand = { type = potato_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 lc = yes }
+		pp_lprof_expand = { type = potato_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 lc = yes }
 		pp_lprof_expand = { type = potato_farm demand = village_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 lc = yes }
 		# every standing one at its highest level, nothing else stopped them: another one starts
 		if = {
@@ -772,15 +772,15 @@ pp_lprof_t_potato = {
 			pp_lprof_more = yes
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:potato_model_farm } } } }
-				pp_lprof_start = { type = potato_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 est = pp_cplan_bz_est_potato_model_farm hasest = yes how = cost }
+				pp_lprof_start = { type = potato_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 est = pp_cplan_bz_est_potato_model_farm hasest = yes how = cost }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:potato_rotations building_type = building_type:potato_model_farm } } } }
-				pp_lprof_start = { type = potato_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 est = pp_cplan_bz_est_potato_rotations hasest = yes how = cost }
+				pp_lprof_start = { type = potato_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 est = pp_cplan_bz_est_potato_rotations hasest = yes how = cost }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:potato_farmstead building_type = building_type:potato_model_farm building_type = building_type:potato_rotations } } } }
-				pp_lprof_start = { type = potato_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 est = pp_cplan_bz_est_potato_farmstead hasest = yes how = cost }
+				pp_lprof_start = { type = potato_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 est = pp_cplan_bz_est_potato_farmstead hasest = yes how = cost }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:potato_farm building_type = building_type:potato_farmstead building_type = building_type:potato_model_farm building_type = building_type:potato_rotations } } } }
@@ -791,9 +791,9 @@ pp_lprof_t_potato = {
 		}
 	}
 	else = {
-		pp_lprof_start = { type = potato_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 est = pp_cplan_bz_est_potato_model_farm hasest = yes how = cost }
-		pp_lprof_start = { type = potato_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 est = pp_cplan_bz_est_potato_rotations hasest = yes how = cost }
-		pp_lprof_start = { type = potato_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 est = pp_cplan_bz_est_potato_farmstead hasest = yes how = cost }
+		pp_lprof_start = { type = potato_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 est = pp_cplan_bz_est_potato_model_farm hasest = yes how = cost }
+		pp_lprof_start = { type = potato_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 est = pp_cplan_bz_est_potato_rotations hasest = yes how = cost }
+		pp_lprof_start = { type = potato_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 est = pp_cplan_bz_est_potato_farmstead hasest = yes how = cost }
 		pp_lprof_start = { type = potato_farm demand = village_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 est = pp_cplan_bz_est_potato_farm hasest = yes how = cost }
 		pp_lprof_start_pick = yes
 	}
@@ -809,9 +809,9 @@ pp_lprof_t_rice = {
 		pp_lprof_upgrade = { old = rice_rotations type = rice_model_farm demand = workshop_construction cat = std ipl = 0.07 est = pp_cplan_bz_est_rice_model_farm hasest = yes }
 		pp_lprof_upgrade = { old = rice_farmstead type = rice_rotations demand = workshop_construction cat = std ipl = 0.07 est = pp_cplan_bz_est_rice_rotations hasest = yes }
 		pp_lprof_upgrade = { old = rice_farm type = rice_farmstead demand = workshop_construction cat = std ipl = 0.07 est = pp_cplan_bz_est_rice_farmstead hasest = yes }
-		pp_lprof_expand = { type = rice_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 lc = yes }
-		pp_lprof_expand = { type = rice_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 lc = yes }
-		pp_lprof_expand = { type = rice_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 lc = yes }
+		pp_lprof_expand = { type = rice_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 lc = yes }
+		pp_lprof_expand = { type = rice_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 lc = yes }
+		pp_lprof_expand = { type = rice_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 lc = yes }
 		pp_lprof_expand = { type = rice_farm demand = village_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 lc = yes }
 		# every standing one at its highest level, nothing else stopped them: another one starts
 		if = {
@@ -824,15 +824,15 @@ pp_lprof_t_rice = {
 			pp_lprof_more = yes
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:rice_model_farm } } } }
-				pp_lprof_start = { type = rice_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 est = pp_cplan_bz_est_rice_model_farm hasest = yes how = cost }
+				pp_lprof_start = { type = rice_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 est = pp_cplan_bz_est_rice_model_farm hasest = yes how = cost }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:rice_rotations building_type = building_type:rice_model_farm } } } }
-				pp_lprof_start = { type = rice_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 est = pp_cplan_bz_est_rice_rotations hasest = yes how = cost }
+				pp_lprof_start = { type = rice_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 est = pp_cplan_bz_est_rice_rotations hasest = yes how = cost }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:rice_farmstead building_type = building_type:rice_model_farm building_type = building_type:rice_rotations } } } }
-				pp_lprof_start = { type = rice_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 est = pp_cplan_bz_est_rice_farmstead hasest = yes how = cost }
+				pp_lprof_start = { type = rice_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 est = pp_cplan_bz_est_rice_farmstead hasest = yes how = cost }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:rice_farm building_type = building_type:rice_farmstead building_type = building_type:rice_model_farm building_type = building_type:rice_rotations } } } }
@@ -843,9 +843,9 @@ pp_lprof_t_rice = {
 		}
 	}
 	else = {
-		pp_lprof_start = { type = rice_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 est = pp_cplan_bz_est_rice_model_farm hasest = yes how = cost }
-		pp_lprof_start = { type = rice_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 est = pp_cplan_bz_est_rice_rotations hasest = yes how = cost }
-		pp_lprof_start = { type = rice_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 est = pp_cplan_bz_est_rice_farmstead hasest = yes how = cost }
+		pp_lprof_start = { type = rice_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 est = pp_cplan_bz_est_rice_model_farm hasest = yes how = cost }
+		pp_lprof_start = { type = rice_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 est = pp_cplan_bz_est_rice_rotations hasest = yes how = cost }
+		pp_lprof_start = { type = rice_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 est = pp_cplan_bz_est_rice_farmstead hasest = yes how = cost }
 		pp_lprof_start = { type = rice_farm demand = village_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 est = pp_cplan_bz_est_rice_farm hasest = yes how = cost }
 		pp_lprof_start_pick = yes
 	}
@@ -861,9 +861,9 @@ pp_lprof_t_wheat = {
 		pp_lprof_upgrade = { old = wheat_rotations type = wheat_model_farm demand = workshop_construction cat = std ipl = 0.07 est = pp_cplan_bz_est_wheat_model_farm hasest = yes }
 		pp_lprof_upgrade = { old = wheat_farmstead type = wheat_rotations demand = workshop_construction cat = std ipl = 0.07 est = pp_cplan_bz_est_wheat_rotations hasest = yes }
 		pp_lprof_upgrade = { old = wheat_farm type = wheat_farmstead demand = workshop_construction cat = std ipl = 0.07 est = pp_cplan_bz_est_wheat_farmstead hasest = yes }
-		pp_lprof_expand = { type = wheat_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 lc = yes }
-		pp_lprof_expand = { type = wheat_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 lc = yes }
-		pp_lprof_expand = { type = wheat_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 lc = yes }
+		pp_lprof_expand = { type = wheat_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 lc = yes }
+		pp_lprof_expand = { type = wheat_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 lc = yes }
+		pp_lprof_expand = { type = wheat_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 lc = yes }
 		pp_lprof_expand = { type = wheat_farm demand = village_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 lc = yes }
 		# every standing one at its highest level, nothing else stopped them: another one starts
 		if = {
@@ -876,15 +876,15 @@ pp_lprof_t_wheat = {
 			pp_lprof_more = yes
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:wheat_model_farm } } } }
-				pp_lprof_start = { type = wheat_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 est = pp_cplan_bz_est_wheat_model_farm hasest = yes how = cost }
+				pp_lprof_start = { type = wheat_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 est = pp_cplan_bz_est_wheat_model_farm hasest = yes how = cost }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:wheat_rotations building_type = building_type:wheat_model_farm } } } }
-				pp_lprof_start = { type = wheat_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 est = pp_cplan_bz_est_wheat_rotations hasest = yes how = cost }
+				pp_lprof_start = { type = wheat_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 est = pp_cplan_bz_est_wheat_rotations hasest = yes how = cost }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:wheat_farmstead building_type = building_type:wheat_model_farm building_type = building_type:wheat_rotations } } } }
-				pp_lprof_start = { type = wheat_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 est = pp_cplan_bz_est_wheat_farmstead hasest = yes how = cost }
+				pp_lprof_start = { type = wheat_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 est = pp_cplan_bz_est_wheat_farmstead hasest = yes how = cost }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:wheat_farm building_type = building_type:wheat_farmstead building_type = building_type:wheat_model_farm building_type = building_type:wheat_rotations } } } }
@@ -895,9 +895,9 @@ pp_lprof_t_wheat = {
 		}
 	}
 	else = {
-		pp_lprof_start = { type = wheat_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 est = pp_cplan_bz_est_wheat_model_farm hasest = yes how = cost }
-		pp_lprof_start = { type = wheat_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 est = pp_cplan_bz_est_wheat_rotations hasest = yes how = cost }
-		pp_lprof_start = { type = wheat_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 est = pp_cplan_bz_est_wheat_farmstead hasest = yes how = cost }
+		pp_lprof_start = { type = wheat_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 est = pp_cplan_bz_est_wheat_model_farm hasest = yes how = cost }
+		pp_lprof_start = { type = wheat_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 est = pp_cplan_bz_est_wheat_rotations hasest = yes how = cost }
+		pp_lprof_start = { type = wheat_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 est = pp_cplan_bz_est_wheat_farmstead hasest = yes how = cost }
 		pp_lprof_start = { type = wheat_farm demand = village_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 est = pp_cplan_bz_est_wheat_farm hasest = yes how = cost }
 		pp_lprof_start_pick = yes
 	}
@@ -1122,9 +1122,9 @@ pp_lprof_t_olives = {
 		pp_lprof_upgrade = { old = olive_rotations type = olive_model_farm demand = workshop_construction cat = std ipl = 0.11 est = pp_cplan_bz_est_olive_model_farm hasest = yes }
 		pp_lprof_upgrade = { old = olive_farmstead type = olive_rotations demand = workshop_construction cat = std ipl = 0.11 est = pp_cplan_bz_est_olive_rotations hasest = yes }
 		pp_lprof_upgrade = { old = olive_farm type = olive_farmstead demand = workshop_construction cat = std ipl = 0.11 est = pp_cplan_bz_est_olive_farmstead hasest = yes }
-		pp_lprof_expand = { type = olive_model_farm demand = workshop_construction cat = std ipl = 0.11 pt = laborers sz = 0.8 lc = yes }
-		pp_lprof_expand = { type = olive_rotations demand = workshop_construction cat = std ipl = 0.11 pt = peasants sz = 1 lc = yes }
-		pp_lprof_expand = { type = olive_farmstead demand = workshop_construction cat = std ipl = 0.11 pt = peasants sz = 1.25 lc = yes }
+		pp_lprof_expand = { type = olive_model_farm demand = workshop_construction cat = std ipl = 0.11 pt = peasants sz = 2 lc = yes }
+		pp_lprof_expand = { type = olive_rotations demand = workshop_construction cat = std ipl = 0.11 pt = peasants sz = 1.75 lc = yes }
+		pp_lprof_expand = { type = olive_farmstead demand = workshop_construction cat = std ipl = 0.11 pt = peasants sz = 1.5 lc = yes }
 		pp_lprof_expand = { type = olive_farm demand = village_construction cat = std ipl = 0.11 pt = peasants sz = 1.25 lc = yes }
 		# every standing one at its highest level, nothing else stopped them: another one starts
 		if = {
@@ -1137,15 +1137,15 @@ pp_lprof_t_olives = {
 			pp_lprof_more = yes
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:olive_model_farm } } } }
-				pp_lprof_start = { type = olive_model_farm demand = workshop_construction cat = std ipl = 0.11 pt = laborers sz = 0.8 est = pp_cplan_bz_est_olive_model_farm hasest = yes how = cost }
+				pp_lprof_start = { type = olive_model_farm demand = workshop_construction cat = std ipl = 0.11 pt = peasants sz = 2 est = pp_cplan_bz_est_olive_model_farm hasest = yes how = cost }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:olive_rotations building_type = building_type:olive_model_farm } } } }
-				pp_lprof_start = { type = olive_rotations demand = workshop_construction cat = std ipl = 0.11 pt = peasants sz = 1 est = pp_cplan_bz_est_olive_rotations hasest = yes how = cost }
+				pp_lprof_start = { type = olive_rotations demand = workshop_construction cat = std ipl = 0.11 pt = peasants sz = 1.75 est = pp_cplan_bz_est_olive_rotations hasest = yes how = cost }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:olive_farmstead building_type = building_type:olive_model_farm building_type = building_type:olive_rotations } } } }
-				pp_lprof_start = { type = olive_farmstead demand = workshop_construction cat = std ipl = 0.11 pt = peasants sz = 1.25 est = pp_cplan_bz_est_olive_farmstead hasest = yes how = cost }
+				pp_lprof_start = { type = olive_farmstead demand = workshop_construction cat = std ipl = 0.11 pt = peasants sz = 1.5 est = pp_cplan_bz_est_olive_farmstead hasest = yes how = cost }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:olive_farm building_type = building_type:olive_farmstead building_type = building_type:olive_model_farm building_type = building_type:olive_rotations } } } }
@@ -1156,9 +1156,9 @@ pp_lprof_t_olives = {
 		}
 	}
 	else = {
-		pp_lprof_start = { type = olive_model_farm demand = workshop_construction cat = std ipl = 0.11 pt = laborers sz = 0.8 est = pp_cplan_bz_est_olive_model_farm hasest = yes how = cost }
-		pp_lprof_start = { type = olive_rotations demand = workshop_construction cat = std ipl = 0.11 pt = peasants sz = 1 est = pp_cplan_bz_est_olive_rotations hasest = yes how = cost }
-		pp_lprof_start = { type = olive_farmstead demand = workshop_construction cat = std ipl = 0.11 pt = peasants sz = 1.25 est = pp_cplan_bz_est_olive_farmstead hasest = yes how = cost }
+		pp_lprof_start = { type = olive_model_farm demand = workshop_construction cat = std ipl = 0.11 pt = peasants sz = 2 est = pp_cplan_bz_est_olive_model_farm hasest = yes how = cost }
+		pp_lprof_start = { type = olive_rotations demand = workshop_construction cat = std ipl = 0.11 pt = peasants sz = 1.75 est = pp_cplan_bz_est_olive_rotations hasest = yes how = cost }
+		pp_lprof_start = { type = olive_farmstead demand = workshop_construction cat = std ipl = 0.11 pt = peasants sz = 1.5 est = pp_cplan_bz_est_olive_farmstead hasest = yes how = cost }
 		pp_lprof_start = { type = olive_farm demand = village_construction cat = std ipl = 0.11 pt = peasants sz = 1.25 est = pp_cplan_bz_est_olive_farm hasest = yes how = cost }
 		pp_lprof_start_pick = yes
 	}
@@ -3390,38 +3390,38 @@ pp_lprof_t_food_farms = {
 		pp_lprof_upgrade = { old = potato_farm type = potato_farmstead demand = workshop_construction cat = std ipl = 0.07 est = pp_cplan_bz_est_potato_farmstead hasest = yes }
 		pp_lprof_upgrade = { old = rice_farm type = rice_farmstead demand = workshop_construction cat = std ipl = 0.07 est = pp_cplan_bz_est_rice_farmstead hasest = yes }
 		pp_lprof_upgrade = { old = wheat_farm type = wheat_farmstead demand = workshop_construction cat = std ipl = 0.07 est = pp_cplan_bz_est_wheat_farmstead hasest = yes }
-		pp_lprof_expand = { type = cattle_model_farm demand = workshop_construction cat = std ipl = 0.08 pt = laborers sz = 0.8 lc = yes }
-		pp_lprof_expand = { type = legume_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 lc = yes }
-		pp_lprof_expand = { type = maize_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 lc = yes }
-		pp_lprof_expand = { type = millet_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 lc = yes }
-		pp_lprof_expand = { type = olive_model_farm demand = workshop_construction cat = std ipl = 0.11 pt = laborers sz = 0.8 lc = yes }
-		pp_lprof_expand = { type = potato_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 lc = yes }
-		pp_lprof_expand = { type = rice_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 lc = yes }
-		pp_lprof_expand = { type = wheat_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 lc = yes }
-		pp_lprof_expand = { type = cattle_rotations demand = workshop_construction cat = std ipl = 0.08 pt = peasants sz = 1 lc = yes }
+		pp_lprof_expand = { type = cattle_model_farm demand = workshop_construction cat = std ipl = 0.08 pt = peasants sz = 2 lc = yes }
+		pp_lprof_expand = { type = legume_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 lc = yes }
+		pp_lprof_expand = { type = maize_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 lc = yes }
+		pp_lprof_expand = { type = millet_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 lc = yes }
+		pp_lprof_expand = { type = olive_model_farm demand = workshop_construction cat = std ipl = 0.11 pt = peasants sz = 2 lc = yes }
+		pp_lprof_expand = { type = potato_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 lc = yes }
+		pp_lprof_expand = { type = rice_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 lc = yes }
+		pp_lprof_expand = { type = wheat_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 lc = yes }
+		pp_lprof_expand = { type = cattle_rotations demand = workshop_construction cat = std ipl = 0.08 pt = peasants sz = 1.75 lc = yes }
 		pp_lprof_expand = { type = enclosed_sheep_walks demand = workshop_construction cat = std ipl = 0.08 pt = laborers sz = 0.8 lc = yes }
-		pp_lprof_expand = { type = legume_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 lc = yes }
-		pp_lprof_expand = { type = maize_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 lc = yes }
-		pp_lprof_expand = { type = millet_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 lc = yes }
+		pp_lprof_expand = { type = legume_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 lc = yes }
+		pp_lprof_expand = { type = maize_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 lc = yes }
+		pp_lprof_expand = { type = millet_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 lc = yes }
 		pp_lprof_expand = { type = offshore_fishery demand = workshop_construction cat = std ipl = 0.18 pt = laborers sz = 0.8 lc = yes }
-		pp_lprof_expand = { type = olive_rotations demand = workshop_construction cat = std ipl = 0.11 pt = peasants sz = 1 lc = yes }
+		pp_lprof_expand = { type = olive_rotations demand = workshop_construction cat = std ipl = 0.11 pt = peasants sz = 1.75 lc = yes }
 		pp_lprof_expand = { type = pomological_orchard demand = workshop_construction cat = std ipl = 0.11 pt = laborers sz = 0.8 lc = yes }
-		pp_lprof_expand = { type = potato_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 lc = yes }
-		pp_lprof_expand = { type = rice_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 lc = yes }
-		pp_lprof_expand = { type = wheat_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 lc = yes }
+		pp_lprof_expand = { type = potato_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 lc = yes }
+		pp_lprof_expand = { type = rice_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 lc = yes }
+		pp_lprof_expand = { type = wheat_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 lc = yes }
 		pp_lprof_expand = { type = camel_stud demand = workshop_construction cat = std ipl = 0.08 pt = laborers sz = 1.25 lc = yes }
-		pp_lprof_expand = { type = cattle_farmstead demand = workshop_construction cat = std ipl = 0.08 pt = peasants sz = 1.25 lc = yes }
+		pp_lprof_expand = { type = cattle_farmstead demand = workshop_construction cat = std ipl = 0.08 pt = peasants sz = 1.5 lc = yes }
 		pp_lprof_expand = { type = drift_net_fishery demand = workshop_construction cat = std ipl = 0.18 pt = laborers sz = 1.25 lc = yes }
 		pp_lprof_expand = { type = hurdled_sheepcotes demand = workshop_construction cat = std ipl = 0.08 pt = peasants sz = 1.25 lc = yes }
-		pp_lprof_expand = { type = legume_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 lc = yes }
-		pp_lprof_expand = { type = maize_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 lc = yes }
-		pp_lprof_expand = { type = millet_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 lc = yes }
+		pp_lprof_expand = { type = legume_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 lc = yes }
+		pp_lprof_expand = { type = maize_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 lc = yes }
+		pp_lprof_expand = { type = millet_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 lc = yes }
 		pp_lprof_expand = { type = net_curing_yard demand = workshop_construction cat = std ipl = 0.18 pt = peasants sz = 1.25 lc = yes }
 		pp_lprof_expand = { type = nursery_orchard demand = workshop_construction cat = std ipl = 0.11 pt = peasants sz = 1.25 lc = yes }
-		pp_lprof_expand = { type = olive_farmstead demand = workshop_construction cat = std ipl = 0.11 pt = peasants sz = 1.25 lc = yes }
-		pp_lprof_expand = { type = potato_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 lc = yes }
-		pp_lprof_expand = { type = rice_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 lc = yes }
-		pp_lprof_expand = { type = wheat_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 lc = yes }
+		pp_lprof_expand = { type = olive_farmstead demand = workshop_construction cat = std ipl = 0.11 pt = peasants sz = 1.5 lc = yes }
+		pp_lprof_expand = { type = potato_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 lc = yes }
+		pp_lprof_expand = { type = rice_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 lc = yes }
+		pp_lprof_expand = { type = wheat_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 lc = yes }
 		pp_lprof_expand = { type = camel_herders demand = basic_construction_needs cat = std ipl = 0.08 pt = laborers sz = 1.25 lc = yes }
 		pp_lprof_expand = { type = cattle_farm demand = village_construction cat = std ipl = 0.08 pt = peasants sz = 1.25 lc = yes }
 		pp_lprof_expand = { type = eng_royal_forest demand = village_construction cat = std ipl = 0.11 pt = peasants sz = 1.25 lc = yes }
@@ -3448,39 +3448,39 @@ pp_lprof_t_food_farms = {
 			pp_lprof_more = yes
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:cattle_model_farm } } } }
-				pp_lprof_start = { type = cattle_model_farm demand = workshop_construction cat = std ipl = 0.08 pt = laborers sz = 0.8 est = pp_cplan_bz_est_cattle_model_farm hasest = yes how = roi }
+				pp_lprof_start = { type = cattle_model_farm demand = workshop_construction cat = std ipl = 0.08 pt = peasants sz = 2 est = pp_cplan_bz_est_cattle_model_farm hasest = yes how = roi }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:legume_model_farm } } } }
-				pp_lprof_start = { type = legume_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 est = pp_cplan_bz_est_legume_model_farm hasest = yes how = roi }
+				pp_lprof_start = { type = legume_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 est = pp_cplan_bz_est_legume_model_farm hasest = yes how = roi }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:maize_model_farm } } } }
-				pp_lprof_start = { type = maize_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 est = pp_cplan_bz_est_maize_model_farm hasest = yes how = roi }
+				pp_lprof_start = { type = maize_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 est = pp_cplan_bz_est_maize_model_farm hasest = yes how = roi }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:millet_model_farm } } } }
-				pp_lprof_start = { type = millet_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 est = pp_cplan_bz_est_millet_model_farm hasest = yes how = roi }
+				pp_lprof_start = { type = millet_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 est = pp_cplan_bz_est_millet_model_farm hasest = yes how = roi }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:olive_model_farm } } } }
-				pp_lprof_start = { type = olive_model_farm demand = workshop_construction cat = std ipl = 0.11 pt = laborers sz = 0.8 est = pp_cplan_bz_est_olive_model_farm hasest = yes how = roi }
+				pp_lprof_start = { type = olive_model_farm demand = workshop_construction cat = std ipl = 0.11 pt = peasants sz = 2 est = pp_cplan_bz_est_olive_model_farm hasest = yes how = roi }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:potato_model_farm } } } }
-				pp_lprof_start = { type = potato_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 est = pp_cplan_bz_est_potato_model_farm hasest = yes how = roi }
+				pp_lprof_start = { type = potato_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 est = pp_cplan_bz_est_potato_model_farm hasest = yes how = roi }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:rice_model_farm } } } }
-				pp_lprof_start = { type = rice_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 est = pp_cplan_bz_est_rice_model_farm hasest = yes how = roi }
+				pp_lprof_start = { type = rice_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 est = pp_cplan_bz_est_rice_model_farm hasest = yes how = roi }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:wheat_model_farm } } } }
-				pp_lprof_start = { type = wheat_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 est = pp_cplan_bz_est_wheat_model_farm hasest = yes how = roi }
+				pp_lprof_start = { type = wheat_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 est = pp_cplan_bz_est_wheat_model_farm hasest = yes how = roi }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:cattle_rotations building_type = building_type:cattle_model_farm } } } }
-				pp_lprof_start = { type = cattle_rotations demand = workshop_construction cat = std ipl = 0.08 pt = peasants sz = 1 est = pp_cplan_bz_est_cattle_rotations hasest = yes how = roi }
+				pp_lprof_start = { type = cattle_rotations demand = workshop_construction cat = std ipl = 0.08 pt = peasants sz = 1.75 est = pp_cplan_bz_est_cattle_rotations hasest = yes how = roi }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:enclosed_sheep_walks } } } }
@@ -3488,15 +3488,15 @@ pp_lprof_t_food_farms = {
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:legume_rotations building_type = building_type:legume_model_farm } } } }
-				pp_lprof_start = { type = legume_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 est = pp_cplan_bz_est_legume_rotations hasest = yes how = roi }
+				pp_lprof_start = { type = legume_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 est = pp_cplan_bz_est_legume_rotations hasest = yes how = roi }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:maize_rotations building_type = building_type:maize_model_farm } } } }
-				pp_lprof_start = { type = maize_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 est = pp_cplan_bz_est_maize_rotations hasest = yes how = roi }
+				pp_lprof_start = { type = maize_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 est = pp_cplan_bz_est_maize_rotations hasest = yes how = roi }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:millet_rotations building_type = building_type:millet_model_farm } } } }
-				pp_lprof_start = { type = millet_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 est = pp_cplan_bz_est_millet_rotations hasest = yes how = roi }
+				pp_lprof_start = { type = millet_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 est = pp_cplan_bz_est_millet_rotations hasest = yes how = roi }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:offshore_fishery } } } }
@@ -3504,7 +3504,7 @@ pp_lprof_t_food_farms = {
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:olive_rotations building_type = building_type:olive_model_farm } } } }
-				pp_lprof_start = { type = olive_rotations demand = workshop_construction cat = std ipl = 0.11 pt = peasants sz = 1 est = pp_cplan_bz_est_olive_rotations hasest = yes how = roi }
+				pp_lprof_start = { type = olive_rotations demand = workshop_construction cat = std ipl = 0.11 pt = peasants sz = 1.75 est = pp_cplan_bz_est_olive_rotations hasest = yes how = roi }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:pomological_orchard } } } }
@@ -3512,15 +3512,15 @@ pp_lprof_t_food_farms = {
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:potato_rotations building_type = building_type:potato_model_farm } } } }
-				pp_lprof_start = { type = potato_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 est = pp_cplan_bz_est_potato_rotations hasest = yes how = roi }
+				pp_lprof_start = { type = potato_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 est = pp_cplan_bz_est_potato_rotations hasest = yes how = roi }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:rice_rotations building_type = building_type:rice_model_farm } } } }
-				pp_lprof_start = { type = rice_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 est = pp_cplan_bz_est_rice_rotations hasest = yes how = roi }
+				pp_lprof_start = { type = rice_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 est = pp_cplan_bz_est_rice_rotations hasest = yes how = roi }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:wheat_rotations building_type = building_type:wheat_model_farm } } } }
-				pp_lprof_start = { type = wheat_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 est = pp_cplan_bz_est_wheat_rotations hasest = yes how = roi }
+				pp_lprof_start = { type = wheat_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 est = pp_cplan_bz_est_wheat_rotations hasest = yes how = roi }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:camel_stud } } } }
@@ -3528,7 +3528,7 @@ pp_lprof_t_food_farms = {
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:cattle_farmstead building_type = building_type:cattle_model_farm building_type = building_type:cattle_rotations } } } }
-				pp_lprof_start = { type = cattle_farmstead demand = workshop_construction cat = std ipl = 0.08 pt = peasants sz = 1.25 est = pp_cplan_bz_est_cattle_farmstead hasest = yes how = roi }
+				pp_lprof_start = { type = cattle_farmstead demand = workshop_construction cat = std ipl = 0.08 pt = peasants sz = 1.5 est = pp_cplan_bz_est_cattle_farmstead hasest = yes how = roi }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:drift_net_fishery building_type = building_type:offshore_fishery } } } }
@@ -3540,15 +3540,15 @@ pp_lprof_t_food_farms = {
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:legume_farmstead building_type = building_type:legume_model_farm building_type = building_type:legume_rotations } } } }
-				pp_lprof_start = { type = legume_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 est = pp_cplan_bz_est_legume_farmstead hasest = yes how = roi }
+				pp_lprof_start = { type = legume_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 est = pp_cplan_bz_est_legume_farmstead hasest = yes how = roi }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:maize_farmstead building_type = building_type:maize_model_farm building_type = building_type:maize_rotations } } } }
-				pp_lprof_start = { type = maize_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 est = pp_cplan_bz_est_maize_farmstead hasest = yes how = roi }
+				pp_lprof_start = { type = maize_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 est = pp_cplan_bz_est_maize_farmstead hasest = yes how = roi }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:millet_farmstead building_type = building_type:millet_model_farm building_type = building_type:millet_rotations } } } }
-				pp_lprof_start = { type = millet_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 est = pp_cplan_bz_est_millet_farmstead hasest = yes how = roi }
+				pp_lprof_start = { type = millet_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 est = pp_cplan_bz_est_millet_farmstead hasest = yes how = roi }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:net_curing_yard } } } }
@@ -3560,19 +3560,19 @@ pp_lprof_t_food_farms = {
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:olive_farmstead building_type = building_type:olive_model_farm building_type = building_type:olive_rotations } } } }
-				pp_lprof_start = { type = olive_farmstead demand = workshop_construction cat = std ipl = 0.11 pt = peasants sz = 1.25 est = pp_cplan_bz_est_olive_farmstead hasest = yes how = roi }
+				pp_lprof_start = { type = olive_farmstead demand = workshop_construction cat = std ipl = 0.11 pt = peasants sz = 1.5 est = pp_cplan_bz_est_olive_farmstead hasest = yes how = roi }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:potato_farmstead building_type = building_type:potato_model_farm building_type = building_type:potato_rotations } } } }
-				pp_lprof_start = { type = potato_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 est = pp_cplan_bz_est_potato_farmstead hasest = yes how = roi }
+				pp_lprof_start = { type = potato_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 est = pp_cplan_bz_est_potato_farmstead hasest = yes how = roi }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:rice_farmstead building_type = building_type:rice_model_farm building_type = building_type:rice_rotations } } } }
-				pp_lprof_start = { type = rice_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 est = pp_cplan_bz_est_rice_farmstead hasest = yes how = roi }
+				pp_lprof_start = { type = rice_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 est = pp_cplan_bz_est_rice_farmstead hasest = yes how = roi }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:wheat_farmstead building_type = building_type:wheat_model_farm building_type = building_type:wheat_rotations } } } }
-				pp_lprof_start = { type = wheat_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 est = pp_cplan_bz_est_wheat_farmstead hasest = yes how = roi }
+				pp_lprof_start = { type = wheat_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 est = pp_cplan_bz_est_wheat_farmstead hasest = yes how = roi }
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:camel_herders building_type = building_type:camel_stud } } } }
@@ -3639,38 +3639,38 @@ pp_lprof_t_food_farms = {
 		}
 	}
 	else = {
-		pp_lprof_start = { type = cattle_model_farm demand = workshop_construction cat = std ipl = 0.08 pt = laborers sz = 0.8 est = pp_cplan_bz_est_cattle_model_farm hasest = yes how = roi }
-		pp_lprof_start = { type = legume_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 est = pp_cplan_bz_est_legume_model_farm hasest = yes how = roi }
-		pp_lprof_start = { type = maize_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 est = pp_cplan_bz_est_maize_model_farm hasest = yes how = roi }
-		pp_lprof_start = { type = millet_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 est = pp_cplan_bz_est_millet_model_farm hasest = yes how = roi }
-		pp_lprof_start = { type = olive_model_farm demand = workshop_construction cat = std ipl = 0.11 pt = laborers sz = 0.8 est = pp_cplan_bz_est_olive_model_farm hasest = yes how = roi }
-		pp_lprof_start = { type = potato_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 est = pp_cplan_bz_est_potato_model_farm hasest = yes how = roi }
-		pp_lprof_start = { type = rice_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 est = pp_cplan_bz_est_rice_model_farm hasest = yes how = roi }
-		pp_lprof_start = { type = wheat_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = laborers sz = 0.8 est = pp_cplan_bz_est_wheat_model_farm hasest = yes how = roi }
-		pp_lprof_start = { type = cattle_rotations demand = workshop_construction cat = std ipl = 0.08 pt = peasants sz = 1 est = pp_cplan_bz_est_cattle_rotations hasest = yes how = roi }
+		pp_lprof_start = { type = cattle_model_farm demand = workshop_construction cat = std ipl = 0.08 pt = peasants sz = 2 est = pp_cplan_bz_est_cattle_model_farm hasest = yes how = roi }
+		pp_lprof_start = { type = legume_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 est = pp_cplan_bz_est_legume_model_farm hasest = yes how = roi }
+		pp_lprof_start = { type = maize_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 est = pp_cplan_bz_est_maize_model_farm hasest = yes how = roi }
+		pp_lprof_start = { type = millet_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 est = pp_cplan_bz_est_millet_model_farm hasest = yes how = roi }
+		pp_lprof_start = { type = olive_model_farm demand = workshop_construction cat = std ipl = 0.11 pt = peasants sz = 2 est = pp_cplan_bz_est_olive_model_farm hasest = yes how = roi }
+		pp_lprof_start = { type = potato_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 est = pp_cplan_bz_est_potato_model_farm hasest = yes how = roi }
+		pp_lprof_start = { type = rice_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 est = pp_cplan_bz_est_rice_model_farm hasest = yes how = roi }
+		pp_lprof_start = { type = wheat_model_farm demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 2 est = pp_cplan_bz_est_wheat_model_farm hasest = yes how = roi }
+		pp_lprof_start = { type = cattle_rotations demand = workshop_construction cat = std ipl = 0.08 pt = peasants sz = 1.75 est = pp_cplan_bz_est_cattle_rotations hasest = yes how = roi }
 		pp_lprof_start = { type = enclosed_sheep_walks demand = workshop_construction cat = std ipl = 0.08 pt = laborers sz = 0.8 est = pp_cplan_bz_est_enclosed_sheep_walks hasest = yes how = roi }
-		pp_lprof_start = { type = legume_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 est = pp_cplan_bz_est_legume_rotations hasest = yes how = roi }
-		pp_lprof_start = { type = maize_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 est = pp_cplan_bz_est_maize_rotations hasest = yes how = roi }
-		pp_lprof_start = { type = millet_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 est = pp_cplan_bz_est_millet_rotations hasest = yes how = roi }
+		pp_lprof_start = { type = legume_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 est = pp_cplan_bz_est_legume_rotations hasest = yes how = roi }
+		pp_lprof_start = { type = maize_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 est = pp_cplan_bz_est_maize_rotations hasest = yes how = roi }
+		pp_lprof_start = { type = millet_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 est = pp_cplan_bz_est_millet_rotations hasest = yes how = roi }
 		pp_lprof_start = { type = offshore_fishery demand = workshop_construction cat = std ipl = 0.18 pt = laborers sz = 0.8 est = pp_cplan_bz_est_offshore_fishery hasest = yes how = roi }
-		pp_lprof_start = { type = olive_rotations demand = workshop_construction cat = std ipl = 0.11 pt = peasants sz = 1 est = pp_cplan_bz_est_olive_rotations hasest = yes how = roi }
+		pp_lprof_start = { type = olive_rotations demand = workshop_construction cat = std ipl = 0.11 pt = peasants sz = 1.75 est = pp_cplan_bz_est_olive_rotations hasest = yes how = roi }
 		pp_lprof_start = { type = pomological_orchard demand = workshop_construction cat = std ipl = 0.11 pt = laborers sz = 0.8 est = pp_cplan_bz_est_pomological_orchard hasest = yes how = roi }
-		pp_lprof_start = { type = potato_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 est = pp_cplan_bz_est_potato_rotations hasest = yes how = roi }
-		pp_lprof_start = { type = rice_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 est = pp_cplan_bz_est_rice_rotations hasest = yes how = roi }
-		pp_lprof_start = { type = wheat_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1 est = pp_cplan_bz_est_wheat_rotations hasest = yes how = roi }
+		pp_lprof_start = { type = potato_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 est = pp_cplan_bz_est_potato_rotations hasest = yes how = roi }
+		pp_lprof_start = { type = rice_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 est = pp_cplan_bz_est_rice_rotations hasest = yes how = roi }
+		pp_lprof_start = { type = wheat_rotations demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.75 est = pp_cplan_bz_est_wheat_rotations hasest = yes how = roi }
 		pp_lprof_start = { type = camel_stud demand = workshop_construction cat = std ipl = 0.08 pt = laborers sz = 1.25 est = pp_cplan_bz_est_camel_stud hasest = yes how = roi }
-		pp_lprof_start = { type = cattle_farmstead demand = workshop_construction cat = std ipl = 0.08 pt = peasants sz = 1.25 est = pp_cplan_bz_est_cattle_farmstead hasest = yes how = roi }
+		pp_lprof_start = { type = cattle_farmstead demand = workshop_construction cat = std ipl = 0.08 pt = peasants sz = 1.5 est = pp_cplan_bz_est_cattle_farmstead hasest = yes how = roi }
 		pp_lprof_start = { type = drift_net_fishery demand = workshop_construction cat = std ipl = 0.18 pt = laborers sz = 1.25 est = pp_cplan_bz_est_drift_net_fishery hasest = yes how = roi }
 		pp_lprof_start = { type = hurdled_sheepcotes demand = workshop_construction cat = std ipl = 0.08 pt = peasants sz = 1.25 est = pp_cplan_bz_est_hurdled_sheepcotes hasest = yes how = roi }
-		pp_lprof_start = { type = legume_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 est = pp_cplan_bz_est_legume_farmstead hasest = yes how = roi }
-		pp_lprof_start = { type = maize_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 est = pp_cplan_bz_est_maize_farmstead hasest = yes how = roi }
-		pp_lprof_start = { type = millet_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 est = pp_cplan_bz_est_millet_farmstead hasest = yes how = roi }
+		pp_lprof_start = { type = legume_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 est = pp_cplan_bz_est_legume_farmstead hasest = yes how = roi }
+		pp_lprof_start = { type = maize_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 est = pp_cplan_bz_est_maize_farmstead hasest = yes how = roi }
+		pp_lprof_start = { type = millet_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 est = pp_cplan_bz_est_millet_farmstead hasest = yes how = roi }
 		pp_lprof_start = { type = net_curing_yard demand = workshop_construction cat = std ipl = 0.18 pt = peasants sz = 1.25 est = pp_cplan_bz_est_net_curing_yard hasest = yes how = roi }
 		pp_lprof_start = { type = nursery_orchard demand = workshop_construction cat = std ipl = 0.11 pt = peasants sz = 1.25 est = pp_cplan_bz_est_nursery_orchard hasest = yes how = roi }
-		pp_lprof_start = { type = olive_farmstead demand = workshop_construction cat = std ipl = 0.11 pt = peasants sz = 1.25 est = pp_cplan_bz_est_olive_farmstead hasest = yes how = roi }
-		pp_lprof_start = { type = potato_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 est = pp_cplan_bz_est_potato_farmstead hasest = yes how = roi }
-		pp_lprof_start = { type = rice_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 est = pp_cplan_bz_est_rice_farmstead hasest = yes how = roi }
-		pp_lprof_start = { type = wheat_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.25 est = pp_cplan_bz_est_wheat_farmstead hasest = yes how = roi }
+		pp_lprof_start = { type = olive_farmstead demand = workshop_construction cat = std ipl = 0.11 pt = peasants sz = 1.5 est = pp_cplan_bz_est_olive_farmstead hasest = yes how = roi }
+		pp_lprof_start = { type = potato_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 est = pp_cplan_bz_est_potato_farmstead hasest = yes how = roi }
+		pp_lprof_start = { type = rice_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 est = pp_cplan_bz_est_rice_farmstead hasest = yes how = roi }
+		pp_lprof_start = { type = wheat_farmstead demand = workshop_construction cat = std ipl = 0.07 pt = peasants sz = 1.5 est = pp_cplan_bz_est_wheat_farmstead hasest = yes how = roi }
 		pp_lprof_start = { type = camel_herders demand = basic_construction_needs cat = std ipl = 0.08 pt = laborers sz = 1.25 est = pp_cplan_bz_est_camel_herders hasest = yes how = roi }
 		pp_lprof_start = { type = cattle_farm demand = village_construction cat = std ipl = 0.08 pt = peasants sz = 1.25 est = pp_cplan_bz_est_cattle_farm hasest = yes how = roi }
 		pp_lprof_start = { type = eng_royal_forest demand = village_construction cat = std ipl = 0.11 pt = peasants sz = 1.25 est = pp_cplan_bz_est_eng_royal_forest hasest = yes how = roi }

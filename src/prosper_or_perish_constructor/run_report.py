@@ -1567,6 +1567,18 @@ td.wide{min-width:240px;color:var(--muted);font-size:12px} td.pos{color:var(--po
 .more{display:block;margin:8px 16px 0;font:inherit;font-size:13px;background:none;border:none;color:var(--accent);cursor:pointer;padding:0}
 a{color:var(--accent)} footer{margin-top:40px;font-size:12px;color:var(--muted)}
 nav a.goodslink{background:var(--accent);color:#fff}
+.bm-list{display:flex;flex-direction:column;padding:2px 8px 8px}
+.bm-row{display:grid;grid-template-columns:minmax(140px,24rem) minmax(120px,1fr) 5.5rem 6.5rem;align-items:center;gap:10px;padding:5px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:13px}
+.bm-row:hover{background:var(--chip)} .bm-title{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bm-pic{display:block;width:100%;height:30px;overflow:visible} .bm-value{text-align:right;font-variant-numeric:tabular-nums}
+.bm-band{fill:#1baf7a;fill-opacity:.28;stroke:#1baf7a;stroke-opacity:.7;stroke-width:1;vector-effect:non-scaling-stroke}
+.bm-in{stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke} .bm-out{stroke:var(--neg);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.bm-mark{stroke-width:3} .bm-axis{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke} .bm-tick{font-size:9px;fill:var(--muted);text-anchor:middle}
+.bm-chip{justify-self:start;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.bm-chip.ok{background:color-mix(in srgb,#1baf7a 22%,transparent);color:var(--pos)} .bm-chip.off{background:color-mix(in srgb,var(--neg) 18%,transparent);color:var(--neg)}
+.bm-chip.none{background:var(--chip);color:var(--muted)}
+.bm-notes{padding:0 16px 12px;font-size:12px;color:var(--muted)} .bm-notes li{margin:4px 0}
+@media (max-width:640px){.bm-row{grid-template-columns:1fr 5rem 5.5rem;grid-template-areas:'t v c' 'p p p';row-gap:2px}.bm-title{grid-area:t}.bm-picbox{grid-area:p}.bm-value{grid-area:v}.bm-chip{grid-area:c}}
 img.gi{width:18px;height:18px;vertical-align:-4px} td.good{white-space:nowrap} td.good img.gi{margin-right:6px}
 td.goods{white-space:nowrap} td.goods .gv{display:inline-block;margin-right:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 td.goods .gv img.gi{margin-right:3px}
@@ -1807,7 +1819,7 @@ def _chart_card(c: dict[str, Any], payload: dict[str, Any] | None = None) -> str
     esc = html.escape
     buttons = "".join(f"<button type=button>{esc(v['label'])}</button>" for v in c["views"]) if len(c["views"]) > 1 else ""
     legend = _goods_legend(payload or {}, c["goods_legend"] == "goods") if c.get("goods_legend") else ""
-    return (f"<section class=card><header><h3>{esc(c['title'])}</h3><div class=views>{buttons}</div></header>"
+    return (f"<section class=card id='chart-{esc(c['key'])}'><header><h3>{esc(c['title'])}</h3><div class=views>{buttons}</div></header>"
             f"<div class=chart data-key='{esc(c['key'])}' style='height:{int(c['height'])}px'></div>"
             f"<p class=caption>{esc(c['caption'])}</p>{legend}</section>")
 
@@ -1966,7 +1978,18 @@ def benchmark_rows(run: RunData, knowledge: Mapping[str, Any] | None = None) -> 
     if knowledge and knowledge.get("world"):
         literacy = list(zip(knowledge["years"], knowledge["world"].get("lit_all") or []))
     columns = [c for c in ("snapshot_id", "total_population", "macro_region", "super_region") if c in run.locations.columns]
-    return evaluate_all(run.benchmarks, run_measures(run.locations.select(columns), xs, literacy))
+    return evaluate_all(run.benchmarks, run_measures(run.locations.select(columns), xs, literacy, economy_of(run, xs)))
+
+
+def economy_of(run: RunData, xs: Mapping[str, float] | None = None) -> dict[str, list[tuple[float, float]]]:
+    from prosper_or_perish_constructor.run_report_benchmarks import economy_series
+
+    goods = getattr(run, "market_goods", None)
+    if goods is None or goods.is_empty() or "possible_tax" not in run.locations.columns:
+        return {}
+    xs = xs if xs is not None else dict(xaxis(run).select("snapshot_id", "x").iter_rows())
+    return economy_series(goods.select("snapshot_id", "good_id", "production", "default_price"),
+                          run.locations.select("snapshot_id", "total_population", "possible_tax"), dict(xs))
 
 
 def overview(run: RunData, out: Path, maps: list[dict[str, str]], payload: dict[str, Any], knowledge: Mapping[str, Any],
@@ -1977,11 +2000,8 @@ def overview(run: RunData, out: Path, maps: list[dict[str, str]], payload: dict[
 
     charts = payload["charts"]
     at = next((i for i, c in enumerate(charts) if c["key"] == "world_population"), None)
-    if at is not None:
-        ov.recovery_marks(run, charts[at]["views"][0]["option"], run.benchmark_rows)
-    literacy = ov.literacy_chart(run, knowledge)
-    if literacy is not None:
-        charts.insert(0 if at is None else at + 1, literacy)
+    headline = [c for c in (ov.literacy_chart(run, knowledge), ov.economy_chart(run), ov.plague_chart(run)) if c is not None]
+    charts[(0 if at is None else at + 1):(0 if at is None else at + 1)] = headline
     speed = next((c for c in charts if c["key"] == "seconds_per_year"), None)
     if speed is not None and dataset is not None:
         compared = ov.comparison_view(ov.speed_comparison(dataset, run.playthrough_id))
@@ -1994,20 +2014,78 @@ def overview(run: RunData, out: Path, maps: list[dict[str, str]], payload: dict[
     return placed
 
 
+BENCHMARK_CHARTS = {"world_population": "world_population", "world_literacy": "world_literacy", "world_output": "economy",
+                    "world_output_per_head": "economy"}  # the rest: the plague chart
+
+
+SPARK_W, SPARK_H = 300, 30  # the panel's picture, in its own units (it scales to the column)
+SPARK_YEARS = (1337.0, 1837.0)
+# the fixed scales of the single-number benchmarks: years, and shares lost
+BULLET_SCALES = {"year": (1350.0, 1650.0), "share": (0.0, 0.6)}
+
+
+def _spark(row: dict[str, Any]) -> str:
+    """The run's line inside its band ribbon over the run's years; stretches outside the band in the warning colour."""
+    track = [p for p in row.get("track") or [] if p[1] is not None]
+    if len(track) < 2:
+        return ""
+    values = [v for p in track for v in (p[1], p[2], p[3])]
+    log = min(values) > 0 and max(values) / min(values) > 4
+    f = (lambda v: math.log(v)) if log else (lambda v: v)  # noqa: E731
+    lo, hi = min(f(v) for v in values), max(f(v) for v in values)
+    hi = hi if hi > lo else lo + 1
+    x0, x1 = SPARK_YEARS
+    X = lambda x: (x - x0) / (x1 - x0) * SPARK_W  # noqa: E731
+    Y = lambda v: SPARK_H - 2 - (f(v) - lo) / (hi - lo) * (SPARK_H - 4)  # noqa: E731
+    ribbon = " ".join(f"{X(x):.1f},{Y(h):.1f}" for x, _, _, h in track) + " " + " ".join(f"{X(x):.1f},{Y(l_):.1f}" for x, _, l_, _ in reversed(track))
+    segments = []
+    for (xa, va, la, ha), (xb, vb, lb, hb) in zip(track, track[1:]):
+        out = not (la <= va <= ha) or not (lb <= vb <= hb)
+        segments.append(f"<line x1='{X(xa):.1f}' y1='{Y(va):.1f}' x2='{X(xb):.1f}' y2='{Y(vb):.1f}' class='{'bm-out' if out else 'bm-in'}'/>")
+    return (f"<svg class=bm-pic viewBox='0 0 {SPARK_W} {SPARK_H}' preserveAspectRatio='none' aria-hidden=true>"
+            f"<polygon points='{ribbon}' class='bm-band'/>{''.join(segments)}</svg>")  # quoted: class=bm-band/> reads as the class "bm-band/" and never closes
+
+
+def _bullet(row: dict[str, Any]) -> str:
+    """The band as a shaded segment on a fixed scale, the run's value as a marker."""
+    band, value = row.get("band_now") or [None, None], row.get("value")
+    scale = BULLET_SCALES["year" if row.get("unit") == "year" else "share"]
+    if band[0] is None or band[1] is None:
+        return ""
+    lo, hi = scale
+    X = lambda v: max(0.0, min(1.0, (v - lo) / (hi - lo))) * SPARK_W  # noqa: E731
+    marker = ""
+    if value is not None:
+        cls = "bm-in" if band[0] <= value <= band[1] else "bm-out"
+        marker = f"<line x1='{X(value):.1f}' y1='2' x2='{X(value):.1f}' y2='{SPARK_H - 2}' class='{cls} bm-mark'/>"
+    ticks = ""  # the picture stretches with its column: no text inside it, the value stands next to it
+    return (f"<svg class=bm-pic viewBox='0 0 {SPARK_W} {SPARK_H}' preserveAspectRatio='none' aria-hidden=true>"
+            f"<line x1='0' y1='{SPARK_H / 2}' x2='{SPARK_W}' y2='{SPARK_H / 2}' class='bm-axis'/>"
+            f"<rect x='{X(band[0]):.1f}' y='6' width='{X(band[1]) - X(band[0]):.1f}' height='{SPARK_H - 16}' class='bm-band'/>{ticks}{marker}</svg>")
+
+
 def _benchmark_panel(rows: list[dict[str, Any]]) -> str:
+    """One slim row per benchmark: title, picture, value, status chip; the words in the tooltip and the notes below."""
     if not rows:
         return ""
     esc = html.escape
-    colour = {"inside": "var(--pos)", "no data": "var(--muted)"}
-    body = "".join(
-        f"<tr><td><b>{esc(r['title'])}</b><div class=muted style='font-size:12px'>{esc(r['note'])}</div></td>"
-        f"<td class=num>{esc(r.get('display_value') or '–')}</td><td class=wide>{esc(r.get('band') or '')}</td>"
-        f"<td style='color:{colour.get(r['status'], 'var(--neg)')};font-weight:600;white-space:nowrap'>{esc(r['status'])}</td>"
-        f"<td class=wide>{esc(r.get('summary') or '')}</td></tr>" for r in rows)
-    return ("<section class=card id=benchmarks-panel><header><h3>Benchmarks</h3></header><div class=table-wrap><table>"
-            "<thead><tr><th>Benchmark</th><th class=num>Run</th><th>Target band</th><th>Status</th><th>Where it leaves the band</th></tr></thead>"
-            f"<tbody>{body}</tbody></table></div><p class=caption>Bands from published estimates, generous on purpose (config/run_benchmarks.toml, "
-            "with sources). Run: the last save inside the band's years, or the measured year or share.</p></section>")
+    items, notes = [], []
+    for r in rows:
+        status = r["status"]
+        chip = "ok" if status == "inside" else "none" if status == "no data" else "off"
+        tip = f"{r['title']}: {r.get('summary') or ''}. Band {r.get('band') or ''}. {r['note']}"
+        picture = (_spark(r) if r.get("track") else _bullet(r)) or (
+            f"<svg class=bm-pic viewBox='0 0 {SPARK_W} {SPARK_H}' aria-hidden=true></svg>")  # no data: the row keeps its shape
+        items.append(
+            f"<a class=bm-row href='#chart-{BENCHMARK_CHARTS.get(r['id'], 'plague')}' title='{esc(tip)}'>"
+            f"<span class=bm-title>{esc(r['title'])}</span><span class=bm-picbox>{picture}</span>"
+            f"<span class=bm-value>{esc(r.get('display_value') or '–')}</span><span class='bm-chip {chip}'>{esc(status)}</span></a>")
+        notes.append(f"<li><b>{esc(r['title'])}</b>: {esc(r.get('summary') or '')}. Band {esc(r.get('band') or '')}. {esc(r['note'])} "
+                     f"<span class=muted>Sources: {esc('; '.join(r.get('sources') or []))}</span></li>")
+    return ("<section class=card id=benchmarks-panel><header><h3>Benchmarks</h3><span class=muted style='font-size:12px'>"
+            "run against its target band (shaded) · click a row for its chart</span></header>"
+            f"<div class=bm-list>{''.join(items)}</div>"
+            f"<details class=bm-notes><summary>Where each leaves the band, the bands and their sources</summary><ul>{''.join(notes)}</ul></details></section>")
 
 
 def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, playthrough: str | None = None,

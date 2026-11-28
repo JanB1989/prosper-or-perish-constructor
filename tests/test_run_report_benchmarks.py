@@ -74,3 +74,53 @@ def test_panel_rows_for_a_small_run() -> None:
     assert rows["plague_depth_europe"]["value"] == pytest.approx(1 - 350 / 420)
     panel = rr._benchmark_panel(list(rows.values()))
     assert "World population" in panel and "Benchmarks" in panel and "inside" in panel
+    # one slim row per benchmark, a picture in each (sparkline over time, bullet bar for one number), each a link to its chart
+    assert panel.count("class=bm-row") == len(rows) and panel.count("<svg class=bm-pic") == len(rows)
+    assert "href='#chart-world_population'" in panel and "href='#chart-plague'" in panel
+
+
+def test_the_economy_index_starts_at_one_without_bookkeeping_goods() -> None:
+    goods = pl.DataFrame({"snapshot_id": ["a", "a", "a", "b", "b", "b"], "good_id": ["wheat", "cloth", "offset"] * 2,
+                          "production": [10.0, 5.0, 1000.0, 20.0, 10.0, 5.0], "default_price": [1.0, 2.0, 1.0, 1.0, 2.0, 1.0]})
+    locations = pl.DataFrame({"snapshot_id": ["a", "b"], "total_population": [100.0, 125.0], "possible_tax": [4.0, 6.0]})
+    series = rb.economy_series(goods, locations, {"a": 1342.0, "b": 1347.0})
+    assert series["output_index"] == [(1342.0, 1.0), (1347.0, 2.0)]  # 20 -> 40 at default prices, offset left out
+    assert series["output_per_head_index"][1][1] == pytest.approx(2.0 / 1.25)
+    assert series["tax_index"][1][1] == pytest.approx(1.5) and series["tax_per_head_index"][1][1] == pytest.approx(1.5 / 1.25)
+    output = next(b for b in rb.load_benchmarks(REPO) if b.id == "world_output")
+    assert output.band(1337) == (0.9, 1.1) and output.band(1550)[0] == pytest.approx((0.9 + 1.15) / 2)
+
+
+def test_the_black_death_chart_indexes_on_the_last_save_before_the_plague() -> None:
+    from prosper_or_perish_constructor import run_report_overview as ov
+
+    years = [1342, 1347, 1352, 1400, 1440, 1460]
+    pops = [90.0, 100.0, 60.0, 80.0, 95.0, 105.0]
+    locations = pl.DataFrame({"snapshot_id": [f"s{y}" for y in years], "total_population": pops,
+                              "macro_region": ["western_europe"] * 6, "super_region": ["europe"] * 6})
+    run = SimpleNamespace(locations=locations, benchmarks=rb.load_benchmarks(REPO),
+                          snapshots=pl.DataFrame({"snapshot_id": [f"s{y}" for y in years], "year": years, "date_sort": [y * 10000 + 101 for y in years]}))
+    chart = ov.plague_chart(run)
+    europe = chart["views"][0]["option"]["series"]
+    west = europe[0]
+    assert [v for _, v in west["data"]][1] == 100.0 and [v for _, v in west["data"]][2] == 60.0
+    marks = {p["value"] for p in west["markPoint"]["data"]}
+    assert marks == {"-40 %", "1460"}  # the trough's loss and the year back at 100
+    areas = west["markArea"]["data"]
+    assert [a[0].get("yAxis") for a in areas][0] == 50.0  # loss target 30-50 % = index 50-70
+
+
+def test_generated_markup_never_ends_an_unquoted_attribute_with_a_slash() -> None:
+    # 2026-11-28: `class=bm-band/>` reads as the class "bm-band/" and the element never closes, so the benchmark
+    # panel's small pictures came out as black shapes without their marker
+    import re
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1] / "src" / "prosper_or_perish_constructor"
+    bad = {
+        f"{path.name}:{number}"
+        for path in sorted(root.glob("run_report*.py"))
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1)
+        if re.search(r"""<[a-z][^<>]*=[A-Za-z0-9_{}.-]+/>""", line.split("#", 1)[0])
+    }
+    assert bad == set()

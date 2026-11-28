@@ -72,26 +72,119 @@ def literacy_chart(run: RunData, knowledge: Mapping[str, Any]) -> dict[str, Any]
                  [view("Literacy", "pct", option)], height=380)
 
 
-def recovery_marks(run: RunData, option: dict[str, Any], rows: list[dict[str, Any]]) -> None:
-    """The Black Death recovery benchmarks on the world population chart: the target years shaded, the run's years as lines."""
-    if not option.get("series"):
-        return
-    first = option["series"][0]
-    marks, areas = [], []
-    for key, label in (("recovery_western_europe", "Western Europe"), ("recovery_europe", "Europe")):
+PLAGUE_UNTIL = 1600.0  # the recovery chart's last year
+PLAGUE_COLOURS = {"western_europe": "#2a78d6", "europe": "#eb6834", "world": WORLD}
+
+
+def plague_series(run: RunData, area: tuple[str, str] | None) -> list[tuple[float, float]]:
+    """(year, people) of an area (None: the world) up to PLAGUE_UNTIL."""
+    from prosper_or_perish_constructor.run_report_benchmarks import area_population
+
+    xs = dict(xaxis(run).select("snapshot_id", "x").iter_rows())
+    spec = ["world"] if area is None else [area[0], area[1]]
+    columns = [c for c in ("snapshot_id", "total_population", "macro_region", "super_region") if c in run.locations.columns]
+    return [(x, v) for x, v in area_population(run.locations.select(columns), xs, spec) if x <= PLAGUE_UNTIL]
+
+
+def plague_chart(run: RunData) -> dict[str, Any] | None:
+    """Europe and the world after the Black Death as an index (last save before 1348 = 100): the recovery target years
+    shaded upright, the loss target as a flat band, the run's trough and recovery year marked on each line."""
+    from prosper_or_perish_constructor.run_report_benchmarks import PLAGUE_START, plague_loss, recovery_year
+
+    def indexed(series: list[tuple[float, float]]) -> list[tuple[float, float]] | None:
+        before = [v for x, v in series if x < PLAGUE_START]
+        return [(x, v / before[-1] * 100) for x, v in series] if before and before[-1] else None
+
+    def build(areas: list[tuple[str, str, tuple[str, str] | None]], loss_key: str, recovery: bool) -> dict[str, Any] | None:
+        series, xs_all = [], []
+        for name, colour_key, area in areas:
+            raw = plague_series(run, area)
+            line = indexed(raw)
+            if not line:
+                continue
+            xs_all = [x for x, _ in line]
+            year, _ = recovery_year(raw)
+            loss = plague_loss(raw)
+            trough = min((p for p in line if PLAGUE_START <= p[0] <= 1362), key=lambda p: p[1], default=None)
+            points = []
+            if trough is not None and loss is not None:
+                points.append({"coord": [_ms(trough[0]), _r(trough[1])], "value": f"-{loss * 100:.0f} %",
+                               "label": {"position": "bottom", "fontSize": 11}})
+            if recovery and year is not None:
+                points.append({"coord": [_ms(year), 100], "value": f"{year:.0f}",
+                               "label": {"position": "top" if not series else "bottom", "fontSize": 11}})
+            series.append({"type": "line", "name": f"{name}", "color": PLAGUE_COLOURS[colour_key], "showSymbol": False,
+                           "lineStyle": {"width": 2.5}, "data": [[_ms(x), _r(v)] for x, v in line],
+                           "markPoint": {"symbol": "circle", "symbolSize": 8, "data": points,
+                                         "label": {"formatter": "{c}", "color": PLAGUE_COLOURS[colour_key], "fontWeight": "bold"}}})
+        if not series:
+            return None
+        option = line_option(xs_all, [], unit="index", y_min=None)
+        option["series"] = series
+        option["color"] = [s["color"] for s in series]
+        first = series[0]
+        first["markLine"] = {"silent": True, "symbol": "none", "label": {"show": False},
+                             "lineStyle": {"type": "dashed", "color": "#8a8a86", "width": 1}, "data": [{"yAxis": 100}]}
+        areas_ = []
+        target = benchmark(run, loss_key)
+        if target is not None and target.low is not None and target.high is not None:
+            areas_.append([{"yAxis": 100 - target.high * 100, "name": "loss target"}, {"yAxis": 100 - target.low * 100}])
+        rec = benchmark(run, "recovery_western_europe") if recovery else None
+        if rec is not None and rec.low is not None and rec.high is not None:
+            areas_.append([{"xAxis": _ms(rec.low), "name": "back at 100: target years"}, {"xAxis": _ms(rec.high)}])
+        if areas_:
+            first["markArea"] = {"silent": True, "itemStyle": {"color": BAND_COLOUR, "opacity": 0.13},
+                                 "label": {"show": True, "position": "insideTopLeft", "fontSize": 10, "color": BAND_COLOUR}, "data": areas_}
+        return option
+
+    europe = build([("Western Europe", "western_europe", ("macro_region", "western_europe")), ("Europe", "europe", ("super_region", "europe"))],
+                   "plague_depth_europe", True)
+    world = build([("World", "world", None)], "plague_depth_world", False)
+    views = [view(label, "index", option) for label, option in (("Europe", europe), ("World", world)) if option is not None]
+    if not views:
+        return None
+    return chart("plague", "overview", "After the Black Death",
+                 "People as an index, the last save before 1348 = 100, until 1600. Shaded upright: the years by which Europe should "
+                 "be back at 100; shaded flat: how deep the plague should cut (loss target). The dots mark the run's trough "
+                 "(with its loss) and the year each line is back at 100.", views, height=420)
+
+
+def economy_chart(run: RunData) -> dict[str, Any] | None:
+    """World output and output per head as an index (the first save = 1) against Maddison's world GDP band; log scale
+    when the run leaves the band far behind, so the band stays visible."""
+    from prosper_or_perish_constructor.run_report import economy_of
+    from prosper_or_perish_constructor.run_report_benchmarks import band_values
+
+    series = economy_of(run)
+    if not series:
+        return None
+    xs = xaxis(run)["x"].to_list()
+
+    def aligned(key: str) -> list[float | None]:
+        by = dict(series.get(key) or [])
+        return [by.get(x) for x in xs]
+
+    views = []
+    for label, main, cross, key in (("Output", "output_index", "tax_index", "world_output"),
+                                    ("Per head", "output_per_head_index", "tax_per_head_index", "world_output_per_head")):
+        values, nominal = aligned(main), aligned(cross)
+        option = line_option(xs, [{"name": "Goods made, constant prices", "values": values, "color": WORLD, "width": 3},
+                                  {"name": "Tax base (nominal)", "values": nominal, "color": "#eb6834", "dashed": True}], unit="ratio", y_min=None)
+        colours = [WORLD, "#eb6834"]
         target = benchmark(run, key)
-        if target is None:
-            continue
-        if not areas and target.low is not None and target.high is not None:
-            areas.append([{"xAxis": _ms(target.low), "name": "back at the 1347 level (target band)"}, {"xAxis": _ms(target.high)}])
-        row = next((r for r in rows if r["id"] == key), None)
-        if row and row.get("value"):
-            marks.append({"xAxis": _ms(row["value"]), "label": {"formatter": f"{label} back {row['value']:.0f}", "fontSize": 10}})
-    if areas:
-        first["markArea"] = {"silent": True, "itemStyle": {"color": BAND_COLOUR, "opacity": 0.1},
-                             "label": {"show": True, "position": "insideTop", "fontSize": 10}, "data": areas}
-    if marks:
-        first["markLine"] = {"silent": True, "symbol": "none", "lineStyle": {"type": "dotted", "color": "#8a8a86"}, "data": marks}
+        top = max([v for v in values + nominal if v is not None] or [1.0])
+        if target is not None:
+            lows, highs = band_values(target, xs)
+            option["series"] += band_series(xs, lows, highs)
+            colours += [BAND_COLOUR, BAND_COLOUR]
+            if top > 2 * max(hi for _, _, hi in target.points):
+                option["yAxis"] = {"type": "log", "logBase": 2, "axisLabel": {"formatter": "fn:unit:ratio"}}
+        option["color"] = colours
+        views.append(view(label, "ratio", option))
+    return chart("economy", "overview", "World economy against game start",
+                 "Goods made in every market at constant default prices, the first save = 1 (no gold amounts), with the "
+                 "tax base as a nominal cross-check; the shaded band is world GDP (Maddison) on the same base year, generous. "
+                 "A log scale when the run runs far above the band.", views, height=400)
 
 
 def ledger_tables(run: RunData, knowledge: Mapping[str, Any]) -> list[dict[str, Any]]:

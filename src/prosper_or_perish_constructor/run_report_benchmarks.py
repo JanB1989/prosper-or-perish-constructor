@@ -26,7 +26,9 @@ import polars as pl
 BENCHMARKS = Path("config/run_benchmarks.toml")
 PLAGUE_START = 1348.0  # the last save before this year is the pre-plague level
 PLAGUE_END = 1362.0  # the trough is looked for until here (the first two waves)
-MEASURES = ("world_population", "world_literacy", "recovery_year", "plague_loss")
+MEASURES = ("world_population", "world_literacy", "recovery_year", "plague_loss", "output_index", "output_per_head_index",
+            "tax_index", "tax_per_head_index")
+ECONOMY = ("output_index", "output_per_head_index", "tax_index", "tax_per_head_index")
 
 
 @dataclass
@@ -146,7 +148,33 @@ def plague_loss(series: list[tuple[float, float]], start: float = PLAGUE_START, 
     return 1.0 - min(during) / before[-1]
 
 
-def run_measures(locations: pl.DataFrame, xs: dict[str, float], literacy: list[tuple[float, float | None]] | None) -> dict[str, Any]:
+def economy_series(market_goods: pl.DataFrame, locations: pl.DataFrame, xs: dict[str, float]) -> dict[str, list[tuple[float, float]]]:
+    """The economy as an index, the first save = 1 (no gold amounts: the game's units have no meaning outside it):
+    output_index = every market's production of every real good x its default price (constant prices; the mod's
+    bookkeeping goods left out), tax_index = the locations' possible tax (nominal, a cross-check), each also per head."""
+    from prosper_or_perish_constructor.run_report_charts import DUMMY_GOODS
+
+    if market_goods.is_empty() or locations.is_empty():
+        return {}
+    output = (market_goods.filter(~pl.col("good_id").is_in(sorted(DUMMY_GOODS)) & (pl.col("default_price") > 0))
+              .group_by("snapshot_id").agg((pl.col("production").fill_null(0.0) * pl.col("default_price")).sum().alias("output")))
+    people = locations.group_by("snapshot_id").agg(pl.col("total_population").sum().alias("people"),
+                                                   pl.col("possible_tax").fill_null(0.0).sum().alias("tax"))
+    rows = sorted((xs[s], o, p, t) for s, o, p, t in output.join(people, on="snapshot_id").select("snapshot_id", "output", "people", "tax").iter_rows()
+                  if s in xs and p)
+    if not rows or not rows[0][1] or not rows[0][3]:
+        return {}
+    _, o0, p0, t0 = rows[0]
+    return {
+        "output_index": [(x, o / o0) for x, o, _, _ in rows],
+        "output_per_head_index": [(x, (o / p) / (o0 / p0)) for x, o, p, _ in rows],
+        "tax_index": [(x, t / t0) for x, _, _, t in rows],
+        "tax_per_head_index": [(x, (t / p) / (t0 / p0)) for x, _, p, t in rows],
+    }
+
+
+def run_measures(locations: pl.DataFrame, xs: dict[str, float], literacy: list[tuple[float, float | None]] | None,
+                 economy: dict[str, list[tuple[float, float]]] | None = None) -> dict[str, Any]:
     """measure -> {"series": [(year, value)]} or {"value": v, "last": last year of the run}. locations: snapshot_id,
     total_population (thousands), macro_region, super_region; literacy: (year, all people's literacy 0..100)."""
     out: dict[str, Any] = {}
@@ -162,6 +190,8 @@ def run_measures(locations: pl.DataFrame, xs: dict[str, float], literacy: list[t
             out[f"recovery_year:{kind}:{key}"] = {"value": year, "last": last}
             out[f"plague_loss:{kind}:{key}"] = {"value": plague_loss(series), "last": last}
     out["plague_loss:world"] = {"value": plague_loss(world), "last": last}
+    for key, series in (economy or {}).items():
+        out[key] = {"series": series}
     return out
 
 
@@ -176,6 +206,8 @@ def _fmt(value: float | None, unit: str) -> str:
         return f"{value:.0f}"
     if "share" in unit:
         return f"{value * 100:.1f} %"
+    if unit.startswith("index"):
+        return f"{value:.2f}×"
     return f"{value:,.0f}"
 
 
@@ -205,6 +237,8 @@ def evaluate(benchmark: Benchmark, measure: dict[str, Any] | None) -> dict[str, 
                 sides.append((x, "inside", 0.0))
         row["value"] = checked[-1][1]
         row["last_year"] = checked[-1][0]
+        row["band_now"] = list(checked[-1][2])
+        row["track"] = [[x, v, lo, hi] for x, v, (lo, hi) in checked]  # the panel's sparkline
         runs: list[list[Any]] = []  # [from, to, side, index of the last save]
         for i, (x, side, _) in enumerate(sides):
             if side == "inside":
@@ -226,6 +260,7 @@ def evaluate(benchmark: Benchmark, measure: dict[str, Any] | None) -> dict[str, 
             row["summary"] = f"inside at all {len(sides)} saves"
         return row
     row["band"] = f"{_fmt(benchmark.low, benchmark.unit)}-{_fmt(benchmark.high, benchmark.unit)}"
+    row["band_now"] = [benchmark.low, benchmark.high]
     value = (measure or {}).get("value")
     if measure is None:
         row["summary"] = "the run has no such measure"

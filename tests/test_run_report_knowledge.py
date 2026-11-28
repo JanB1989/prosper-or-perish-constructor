@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -213,6 +214,23 @@ def test_no_page_uses_an_element_id_twice() -> None:
 
     for page in (budget_page_html("r", (1, 2)), food_page_html("r", (1, 2)), goods_page_html("r", (1, 2)), maps_page("r", (1, 2), "")):
         assert _ids(page) == []
+
+
+def test_the_main_page_ids_are_unique_and_every_benchmark_chart_has_its_box(tmp_path: Path) -> None:
+    from prosper_or_perish_constructor import run_report as rr
+    from prosper_or_perish_constructor import run_report_benchmarks as rb
+    from prosper_or_perish_constructor import run_report_overview as ov
+
+    years = [1342, 1347, 1352, 1400, 1460]
+    locations = pl.DataFrame({"snapshot_id": [f"s{y}" for y in years], "total_population": [90.0, 100.0, 60.0, 80.0, 105.0],
+                              "macro_region": ["western_europe"] * 5, "super_region": ["europe"] * 5})
+    run = SimpleNamespace(locations=locations, benchmarks=rb.load_benchmarks(Path(__file__).resolve().parents[1]),
+                          snapshots=pl.DataFrame({"snapshot_id": [f"s{y}" for y in years], "year": years, "date_sort": [y * 10000 + 101 for y in years]}))
+    rows = rr.benchmark_rows(run, None)
+    cards = rr._chart_card(ov.plague_chart(run)) + rr._benchmark_panel(rows)
+    assert _ids(cards) == [] and "id='chart-plague'" in cards
+    targets = set(re.findall(r"href='#chart-([a-z_]+)'", cards))
+    assert targets <= {"plague", *rr.BENCHMARK_CHARTS.values()}
 
 
 def test_no_element_id_twice_and_every_chart_draws_into_its_own_box() -> None:

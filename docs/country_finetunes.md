@@ -295,3 +295,5 @@ Hand-tuned changes for single countries, one entry each: what and why.
   Castile plans no war on a country ruling from France before 1450 (the war target's province is taken regardless of
   the -1); France's realm aim softened to +10 / x2 (runs 5e45c44e, cacbb6a6, cf982ee6: France lost land to Brittany,
   Bourbon, Foix in those wars).
+
+Observer run 0f0a5482 (2026-11-28 night, mod e1232e07, the 2 x gate): the power base came late, about 1630 (Hungary held the Balkans from 1482, the Ottomans stood at 200-340 locations until 1627). Then four scripted wars: 1638-1650 took the whole Levant and Arabia (151 locations), 1667-1672 lost about ten locations, 1678-1682 took nothing and ended with a royal marriage, 1692-1697 took Cairo and Alexandria. The marriage of 1682 stayed listed after the treaties were annulled in 1692 and did not stop the war. After Cairo the game's own wars took the rest (Mamluks at one location from 1777; Mecca 1742, Baghdad 1822; 1,149 Ottoman locations in 1837). One game.

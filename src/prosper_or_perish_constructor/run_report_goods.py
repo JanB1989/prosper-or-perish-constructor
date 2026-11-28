@@ -682,8 +682,10 @@ def index_payload(run: RunData, built: dict[str, Any], recipes: Recipes, dataset
     value = dict(made_last.iter_rows()) if made_last.height else {}
     goods = []
     for good in index.lists["good"]:
+        # labour stays in the list (its makers, buyers and price matter) but out of the output shares: idle peasants
+        # make so much of it that it read as nine tenths of the economy (Jan, 2026-11-28)
         goods.append({"id": good, "name": labels.good(good), "group": groups.get(good, "other"),
-                      "price": prices.get(good), "icon": run.good_icons.get(good)})
+                      "price": prices.get(good), "icon": run.good_icons.get(good), "noshare": good == LABOUR_GOOD})
     good_order = sorted(range(len(goods)), key=lambda i: (order.get(goods[i]["group"], 99), -(value.get(goods[i]["id"]) or 0.0), goods[i]["name"]))
     buildings = []
     for key in index.lists["building"]:

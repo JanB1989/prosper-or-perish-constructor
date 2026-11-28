@@ -536,7 +536,8 @@ GOODS_JS = r"""
     let total = 0;
     for (let g = 0; g < n; g++) {
       const pg = goodPrice(g);
-      for (const r of D.by[g].p) if (inRegion(r[3])) made[g] += (r[4] || 0) * pg;
+      // a good marked noshare (labour) keeps its place in the list but counts in nobody's share of output
+      if (!IX.goods[g].noshare) { for (const r of D.by[g].p) if (inRegion(r[3])) made[g] += (r[4] || 0) * pg; }
       total += made[g];
       let pv = 0, vol = 0;
       for (const r of D.by[g].m) if (inRegion(r[1])) { pv += r[2] || 0; vol += r[3] || 0; if (S.r >= 0) months[g] = r[10]; }

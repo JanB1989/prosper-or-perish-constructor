@@ -1,0 +1,1362 @@
+﻿# PP: written by `uv run python -m prosper_or_perish_constructor.alliance_aim_rule` (alliance_aim_rule.py); do not edit.
+# Alliance aim rule: true when $holder$ holds an explicit conquest aim on land of $target$, its union partners or
+# its direct subjects, and $holder$ owns at least a third of the ownable locations of the aimed area or region
+# that holds that land. The size test is in pp_alliance_aim_rule_triggers.txt and runs first.
+pp_alliance_aim_land_dominated = {
+	OR = {
+		AND = { # aragon_conquer_mediterranean_islands, modifier 5.5
+			$holder$ = { has_area_preference = aragon_conquer_mediterranean_islands }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = sardinia_area }
+					area:sardinia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = liguria_area }
+					area:liguria_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # austria_bohemia_conquest, modifier 4
+			$holder$ = { has_area_preference = austria_bohemia_conquest }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = bohemia_area }
+					area:bohemia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = moravia_area }
+					area:moravia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = silesia_area }
+					area:silesia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # austria_empire_conquest, modifier 6
+			$holder$ = { has_area_preference = austria_empire_conquest }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = slavonia_area }
+					area:slavonia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = croatia_area }
+					area:croatia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = bosnia_area }
+					area:bosnia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = serbia_area }
+					area:serbia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # austria_hungary_conquest, modifier 8
+			$holder$ = { has_area_preference = austria_hungary_conquest }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = carpathia_region }
+					region:carpathia_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # austria_minor_conquest, modifier 10
+			$holder$ = { has_area_preference = austria_minor_conquest }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = austria_area }
+					area:austria_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = upper_austria_area }
+					area:upper_austria_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = styria_area }
+					area:styria_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = carinthia_area }
+					area:carinthia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = salzburg_area }
+					area:salzburg_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = tirol_area }
+					area:tirol_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = slovenia_area }
+					area:slovenia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # austria_northern_italy_conquest, modifier 8
+			$holder$ = { has_area_preference = austria_northern_italy_conquest }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = veneto_area }
+					area:veneto_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = lombardy_area }
+					area:lombardy_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = emilia_area }
+					area:emilia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = piemonte_area }
+					area:piemonte_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = tuscany_area }
+					area:tuscany_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # austria_swiss_intention, modifier 2
+			$holder$ = { has_area_preference = austria_swiss_intention }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = eastern_switzerland_area }
+					area:eastern_switzerland_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = central_switzerland_area }
+					area:central_switzerland_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = western_switzerland_area }
+					area:western_switzerland_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # bohemia_core_region, modifier 5
+			$holder$ = { has_area_preference = bohemia_core_region }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = bohemia_area }
+					area:bohemia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = moravia_area }
+					area:moravia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = silesia_area }
+					area:silesia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # brandenburg_conquest, modifier 5
+			$holder$ = { has_area_preference = brandenburg_conquest }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = brandenburg_area }
+					area:brandenburg_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = pomerania_area }
+					area:pomerania_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = silesia_area }
+					area:silesia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = greater_poland_area }
+					area:greater_poland_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # byzantium_conquer_anatolia, modifier 5
+			$holder$ = { has_area_preference = byzantium_conquer_anatolia }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = anatolia_region }
+					region:anatolia_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # byzantium_conquer_balkans, modifier 5
+			$holder$ = { has_area_preference = byzantium_conquer_balkans }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = balkan_region }
+					region:balkan_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # byzantium_conquer_italy, modifier 2.5
+			$holder$ = { has_area_preference = byzantium_conquer_italy }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = italy_region }
+					region:italy_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # castile_conquer_maghreb, modifier 5
+			$holder$ = { has_area_preference = castile_conquer_maghreb }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = sus_area }
+					area:sus_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = morocco_area }
+					area:morocco_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # castile_conquer_new_world, modifier 10
+			$holder$ = { has_area_preference = castile_conquer_new_world }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = mesoamerica_region }
+					region:mesoamerica_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = central_america_region }
+					region:central_america_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = colombia_region }
+					region:colombia_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = andes_region }
+					region:andes_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = la_plata_region }
+					region:la_plata_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = chaco_region }
+					region:chaco_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # castile_conquer_spain, modifier 10
+			$holder$ = { has_area_preference = castile_conquer_spain }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = granada_area }
+					area:granada_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = andalusia_area }
+					area:andalusia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = murcia_area }
+					area:murcia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = valencia_area }
+					area:valencia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = aragon_area }
+					area:aragon_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = catalonia_area }
+					area:catalonia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = navarre_area }
+					area:navarre_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # castile_conquer_spain_secondary, modifier 2
+			$holder$ = { has_area_preference = castile_conquer_spain_secondary }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = granada_area }
+					area:granada_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = andalusia_area }
+					area:andalusia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = murcia_area }
+					area:murcia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = valencia_area }
+					area:valencia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = aragon_area }
+					area:aragon_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = catalonia_area }
+					area:catalonia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = navarre_area }
+					area:navarre_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # castile_conquer_the_strait, modifier 10
+			$holder$ = { has_area_preference = castile_conquer_the_strait }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = granada_area }
+					area:granada_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = andalusia_area }
+					area:andalusia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = murcia_area }
+					area:murcia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # china_chinese_unification, modifier 25
+			$holder$ = { has_area_preference = china_chinese_unification }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = west_china_region }
+					region:west_china_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = north_china_region }
+					region:north_china_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = east_china_region }
+					region:east_china_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = south_china_region }
+					region:south_china_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # china_expanded_ambition, modifier 3
+			$holder$ = { has_area_preference = china_expanded_ambition }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = tibet_region }
+					region:tibet_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = xinjiang_region }
+					region:xinjiang_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = mongolia_region }
+					region:mongolia_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = manchuria_region }
+					region:manchuria_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # england_conquer_britain, modifier 5
+			$holder$ = { has_area_preference = england_conquer_britain }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = great_britain_region }
+					region:great_britain_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # england_conquer_france, modifier 15
+			$holder$ = { has_area_preference = england_conquer_france }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = france_region }
+					region:france_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # england_conquer_ireland, modifier 3
+			$holder$ = { has_area_preference = england_conquer_ireland }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = ireland_region }
+					region:ireland_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # ethiopia_conquest, modifier 5
+			$holder$ = { has_area_preference = ethiopia_conquest }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = ethiopia_region }
+					region:ethiopia_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = somalia_region }
+					region:somalia_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = nubia_region }
+					region:nubia_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # foreign_league_italy_conquest, modifier 6
+			$holder$ = { has_area_preference = foreign_league_italy_conquest }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = italy_region }
+					region:italy_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # france_conquer_northern_italy, modifier 3
+			$holder$ = { has_area_preference = france_conquer_northern_italy }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = lombardy_area }
+					area:lombardy_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = piemonte_area }
+					area:piemonte_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = liguria_area }
+					area:liguria_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = tuscany_area }
+					area:tuscany_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = emilia_area }
+					area:emilia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = veneto_area }
+					area:veneto_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # france_english_holdings, modifier 100
+			$holder$ = { has_area_preference = france_english_holdings }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = france_region }
+					region:france_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # france_little_bit_of_hre, modifier 4
+			$holder$ = { has_area_preference = france_little_bit_of_hre }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = franche_comte_area }
+					area:franche_comte_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = provence_area }
+					area:provence_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # france_revolutionary_conquer_europe, modifier 15
+			$holder$ = { has_area_preference = france_revolutionary_conquer_europe }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = iberia_region }
+					region:iberia_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = north_german_region }
+					region:north_german_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = south_german_region }
+					region:south_german_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = italy_region }
+					region:italy_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # german_unification_conquest, modifier 5
+			$holder$ = { has_area_preference = german_unification_conquest }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = brandenburg_area }
+					area:brandenburg_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = pomerania_area }
+					area:pomerania_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = silesia_area }
+					area:silesia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = greater_poland_area }
+					area:greater_poland_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = mecklenburg_area }
+					area:mecklenburg_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = lower_saxony_area }
+					area:lower_saxony_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = holstein_area }
+					area:holstein_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = westphalia_area }
+					area:westphalia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = upper_saxony_area }
+					area:upper_saxony_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = hesse_area }
+					area:hesse_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = rhineland_area }
+					area:rhineland_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = franconia_area }
+					area:franconia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = swabia_area }
+					area:swabia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = bavaria_area }
+					area:bavaria_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # lithuania_conquer_livonia, modifier 10
+			$holder$ = { has_area_preference = lithuania_conquer_livonia }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = baltic_area }
+					area:baltic_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # lithuania_conquer_ruthenia, modifier 10
+			$holder$ = { has_area_preference = lithuania_conquer_ruthenia }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = zaporizhzhia_area }
+					area:zaporizhzhia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = smolensk_area }
+					area:smolensk_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = ruthenia_region }
+					region:ruthenia_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # majapahit_conquest, modifier 5
+			$holder$ = { has_area_preference = majapahit_conquest }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = indonesia_region }
+					region:indonesia_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # morocco_conquer_iberia, modifier 10
+			$holder$ = { has_area_preference = morocco_conquer_iberia }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = iberia_region }
+					region:iberia_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # morocco_conquer_iberia_secondary, modifier 2
+			$holder$ = { has_area_preference = morocco_conquer_iberia_secondary }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = iberia_region }
+					region:iberia_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # morocco_conquer_the_strait, modifier 10
+			$holder$ = { has_area_preference = morocco_conquer_the_strait }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = granada_area }
+					area:granada_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = andalusia_area }
+					area:andalusia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = murcia_area }
+					area:murcia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # naples_conquer_siciliy, modifier 10
+			$holder$ = { has_area_preference = naples_conquer_siciliy }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = apulia_area }
+					area:apulia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = campania_area }
+					area:campania_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = basilicata_area }
+					area:basilicata_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = abruzzo_area }
+					area:abruzzo_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = sicily_area }
+					area:sicily_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # novgorod_conquest, modifier 3
+			$holder$ = { has_area_preference = novgorod_conquest }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = baltic_area }
+					area:baltic_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = finland_area }
+					area:finland_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = karelia_area }
+					area:karelia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = kola_area }
+					area:kola_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # ottoman_expansion_anatolia, modifier 2
+			$holder$ = { has_area_preference = ottoman_expansion_anatolia }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = anatolia_region }
+					region:anatolia_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # ottoman_expansion_arabia, modifier 2
+			$holder$ = { has_area_preference = ottoman_expansion_arabia }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = hedjaz_area }
+					area:hedjaz_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = north_yemen_area }
+					area:north_yemen_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = south_yemen_area }
+					area:south_yemen_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # ottoman_expansion_balkan, modifier 1
+			$holder$ = { has_area_preference = ottoman_expansion_balkan }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = balkan_region }
+					region:balkan_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # ottoman_expansion_byzantium, modifier 5
+			$holder$ = { has_area_preference = ottoman_expansion_byzantium }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = thrace_area }
+					area:thrace_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # ottoman_expansion_carpathia, modifier 0.5
+			$holder$ = { has_area_preference = ottoman_expansion_carpathia }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = carpathia_region }
+					region:carpathia_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # ottoman_expansion_caucasus, modifier 0.1
+			$holder$ = { has_area_preference = ottoman_expansion_caucasus }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = caucasus_region }
+					region:caucasus_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # ottoman_expansion_crescent_egypt, modifier 2
+			$holder$ = { has_area_preference = ottoman_expansion_crescent_egypt }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = crescent_region }
+					region:crescent_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = egypt_region }
+					region:egypt_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # ottoman_expansion_hre, modifier 0.1
+			$holder$ = { has_area_preference = ottoman_expansion_hre }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = styria_area }
+					area:styria_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = carinthia_area }
+					area:carinthia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = austria_area }
+					area:austria_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = upper_austria_area }
+					area:upper_austria_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = salzburg_area }
+					area:salzburg_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = tirol_area }
+					area:tirol_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = veneto_area }
+					area:veneto_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = lombardy_area }
+					area:lombardy_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = emilia_area }
+					area:emilia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # ottoman_expansion_maghreb, modifier 2
+			$holder$ = { has_area_preference = ottoman_expansion_maghreb }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = maghreb_region }
+					region:maghreb_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # ottoman_expansion_persia, modifier 2
+			$holder$ = { has_area_preference = ottoman_expansion_persia }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = azerbaijan_area }
+					area:azerbaijan_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = mazandaran_area }
+					area:mazandaran_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = iraq_ajam_area }
+					area:iraq_ajam_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = kordestan_area }
+					area:kordestan_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = khuzestan_area }
+					area:khuzestan_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # ottoman_expansion_pontic, modifier 0.1
+			$holder$ = { has_area_preference = ottoman_expansion_pontic }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = crimea_area }
+					area:crimea_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = yedisan_area }
+					area:yedisan_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = pryazovia_area }
+					area:pryazovia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = azov_area }
+					area:azov_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = matrega_area }
+					area:matrega_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # persia_caucasus_conquest, modifier 5
+			$holder$ = { has_area_preference = persia_caucasus_conquest }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = caucasus_region }
+					region:caucasus_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # poland_conquer_prussia, modifier 5
+			$holder$ = { has_area_preference = poland_conquer_prussia }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = prussia_area }
+					area:prussia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # poland_conquer_ruthenia, modifier 2.5
+			$holder$ = { has_area_preference = poland_conquer_ruthenia }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = zaporizhzhia_area }
+					area:zaporizhzhia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = ruthenia_region }
+					region:ruthenia_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # pp_balkans_go_north, modifier 2
+			$holder$ = { has_area_preference = pp_balkans_go_north }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = carpathia_region }
+					region:carpathia_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # pp_brandenburg_marches, modifier 3
+			$holder$ = { has_area_preference = pp_brandenburg_marches }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = brandenburg_area }
+					area:brandenburg_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = pomerania_area }
+					area:pomerania_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = mecklenburg_area }
+					area:mecklenburg_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # pp_brandenburg_prussia, modifier 3
+			$holder$ = { has_area_preference = pp_brandenburg_prussia }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = prussia_area }
+					area:prussia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # pp_castile_conquer_maghreb, modifier 10
+			$holder$ = { has_area_preference = pp_castile_conquer_maghreb }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = maghreb_region }
+					region:maghreb_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # pp_england_french_claims, modifier 4
+			$holder$ = { has_area_preference = pp_england_french_claims }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = gascony_area }
+					area:gascony_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = guyenne_area }
+					area:guyenne_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = poitou_area }
+					area:poitou_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = normandy_area }
+					area:normandy_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = picardy_area }
+					area:picardy_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # pp_france_consolidate_realm, modifier 2
+			$holder$ = { has_area_preference = pp_france_consolidate_realm }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = france_region }
+					region:france_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # pp_kiev_go_west, modifier 2
+			$holder$ = { has_area_preference = pp_kiev_go_west }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = carpathia_region }
+					region:carpathia_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # pp_muscovy_conquer_steppe, modifier 2
+			$holder$ = { has_area_preference = pp_muscovy_conquer_steppe }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = steppes_region }
+					region:steppes_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = ural_region }
+					region:ural_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # pp_muscovy_gather_russian_lands, modifier 2
+			$holder$ = { has_area_preference = pp_muscovy_gather_russian_lands }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = russian_region }
+					region:russian_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # pp_ottoman_crush_mamluks, modifier 5
+			$holder$ = { has_area_preference = pp_ottoman_crush_mamluks }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = egypt_region }
+					region:egypt_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = crescent_region }
+					region:crescent_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # pp_ottoman_north_africa, modifier 3
+			$holder$ = { has_area_preference = pp_ottoman_north_africa }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = hedjaz_area }
+					area:hedjaz_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = north_yemen_area }
+					area:north_yemen_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = south_yemen_area }
+					area:south_yemen_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = maghreb_region }
+					region:maghreb_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # pp_portugal_morocco, modifier 3
+			$holder$ = { has_area_preference = pp_portugal_morocco }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = morocco_area }
+					area:morocco_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # prussia_conquest, modifier 5
+			$holder$ = { has_area_preference = prussia_conquest }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = brandenburg_area }
+					area:brandenburg_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = pomerania_area }
+					area:pomerania_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = silesia_area }
+					area:silesia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = greater_poland_area }
+					area:greater_poland_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = mecklenburg_area }
+					area:mecklenburg_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = lower_saxony_area }
+					area:lower_saxony_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = holstein_area }
+					area:holstein_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = westphalia_area }
+					area:westphalia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # russia_conquer_region, modifier 25
+			$holder$ = { has_area_preference = russia_conquer_region }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = severia_area }
+					area:severia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = russian_region }
+					region:russian_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = steppes_region }
+					region:steppes_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = ural_region }
+					region:ural_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # russia_conquer_ruthenia_baltic, modifier 10
+			$holder$ = { has_area_preference = russia_conquer_ruthenia_baltic }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = baltic_area }
+					area:baltic_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = samogitia_area }
+					area:samogitia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = lithuania_area }
+					area:lithuania_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = ruthenia_region }
+					region:ruthenia_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # russia_conquer_scandinavia, modifier 5
+			$holder$ = { has_area_preference = russia_conquer_scandinavia }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = karelia_area }
+					area:karelia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = kola_area }
+					area:kola_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = finland_area }
+					area:finland_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # russia_conquer_siberia, modifier 10
+			$holder$ = { has_area_preference = russia_conquer_siberia }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = middle_amur_area }
+					area:middle_amur_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = lower_amur_area }
+					area:lower_amur_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = khorasan_region }
+					region:khorasan_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = west_siberia_region }
+					region:west_siberia_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = east_siberia_region }
+					region:east_siberia_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # saxony_conquest, modifier 5
+			$holder$ = { has_area_preference = saxony_conquest }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = upper_saxony_area }
+					area:upper_saxony_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # scotland_conquer_scotland, modifier 5
+			$holder$ = { has_area_preference = scotland_conquer_scotland }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = scottish_lowlands_area }
+					area:scottish_lowlands_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = scottish_highlands_area }
+					area:scottish_highlands_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = hebrides_area }
+					area:hebrides_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = northern_isles_area }
+					area:northern_isles_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # siciliy_conquer_naples, modifier 10
+			$holder$ = { has_area_preference = siciliy_conquer_naples }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = apulia_area }
+					area:apulia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = campania_area }
+					area:campania_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = basilicata_area }
+					area:basilicata_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = abruzzo_area }
+					area:abruzzo_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = sicily_area }
+					area:sicily_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # sweden_swedish_empire_conquests, modifier 15
+			$holder$ = { has_area_preference = sweden_swedish_empire_conquests }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = west_novgorod_area }
+					area:west_novgorod_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = baltic_area }
+					area:baltic_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = skaneland_area }
+					area:skaneland_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = pomerania_area }
+					area:pomerania_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = mecklenburg_area }
+					area:mecklenburg_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = holstein_area }
+					area:holstein_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = scandinavian_region }
+					region:scandinavian_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # taungoo_conquest, modifier 5
+			$holder$ = { has_area_preference = taungoo_conquest }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = kachin_area }
+					area:kachin_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = irrawady_area }
+					area:irrawady_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = hill_area }
+					area:hill_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = arakhan_area }
+					area:arakhan_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = irrawady_delta_area }
+					area:irrawady_delta_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = chao_phraya_area }
+					area:chao_phraya_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = northern_tai_highland_area }
+					area:northern_tai_highland_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = shan_highland_area }
+					area:shan_highland_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # timurids_anatolian_conquest, modifier 15
+			$holder$ = { has_area_preference = timurids_anatolian_conquest }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = armenian_highlands_area }
+					area:armenian_highlands_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = armenia_area }
+					area:armenia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = crescent_region }
+					region:crescent_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = anatolia_region }
+					region:anatolia_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # timurids_chinese_conquest, modifier 5
+			$holder$ = { has_area_preference = timurids_chinese_conquest }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = xinjiang_region }
+					region:xinjiang_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = west_china_region }
+					region:west_china_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # timurids_indian_conquest, modifier 7.5
+			$holder$ = { has_area_preference = timurids_indian_conquest }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = hindustan_region }
+					region:hindustan_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # timurids_timur_conquests, modifier 15
+			$holder$ = { has_area_preference = timurids_timur_conquests }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = khorasan_region }
+					region:khorasan_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_region = { target = $target$ region = persia_region }
+					region:persia_region = { any_ownable_location_in_region = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+		AND = { # venice_conquest, modifier 3
+			$holder$ = { has_area_preference = venice_conquest }
+			OR = {
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = veneto_area }
+					area:veneto_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = slovenia_area }
+					area:slovenia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = croatia_area }
+					area:croatia_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = morea_area }
+					area:morea_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+				AND = {
+					pp_alliance_aim_side_owns_in_area = { target = $target$ area = aegean_archipelago_area }
+					area:aegean_archipelago_area = { any_ownable_location_in_area = { owner ?= $holder$ percent >= 0.333 } }
+				}
+			}
+		}
+	}
+}

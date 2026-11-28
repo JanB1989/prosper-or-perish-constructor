@@ -221,6 +221,24 @@ def line_option(xs: list[float], series: list[dict[str, Any]], *, unit: str, sta
     }
 
 
+BAND_COLOUR = "#1baf7a"
+
+
+def band_series(xs: list[float], lows: list[float | None], highs: list[float | None], name: str = "target band") -> list[dict[str, Any]]:
+    """A shaded band between lows and highs (two stacked series, one legend entry), drawn over the chart's series."""
+    base = {"type": "line", "name": name, "stack": "band", "showSymbol": False, "silent": True, "z": 5,
+            "color": BAND_COLOUR, "tooltip": {"show": False}}
+    return [
+        {**base, "data": [[_ms(x), _r(lo)] for x, lo in zip(xs, lows)], "lineStyle": {"width": 1, "type": "dashed", "opacity": 0.8}},
+        {**base, "data": [[_ms(x), None if lo is None or hi is None else _r(hi - lo)] for x, lo, hi in zip(xs, lows, highs)],
+         "lineStyle": {"width": 1, "type": "dashed", "opacity": 0.8}, "areaStyle": {"opacity": 0.18, "color": BAND_COLOUR}},
+    ]
+
+
+def benchmark(run: RunData, key: str) -> Any:
+    return next((b for b in getattr(run, "benchmarks", []) or [] if b.id == key), None)
+
+
 def heat_option(xlabels: list[str], ylabels: list[str], data: list[list[Any]], *, vmin: float, vmax: float,
                 colors: tuple[list[str], list[str]], scale_label: str, goods_axis: bool = False) -> dict[str, Any]:
     """data rows are [x index, y index, colour value (clamped to vmin..vmax), tooltip fields...]; colors: the ramp
@@ -325,16 +343,38 @@ def population_charts(run: RunData, x: pl.DataFrame) -> list[dict[str, Any]]:
     palette = region_palette(run)
     pop = _by_key(regions, "region", "population", x)
     world = _aligned(agg, "total", x)
+    target = benchmark(run, "world_population")
+    if target is not None:
+        from prosper_or_perish_constructor.run_report_benchmarks import band_values
+
+        option = line_option(xs, [_series("World", [None if v is None else v / 1000 for v in world], WORLD, width=3)], unit="mpeople")
+        option["series"] += band_series(xs, *band_values(target, xs))
+        option["color"] = [WORLD, BAND_COLOUR, BAND_COLOUR]
+        charts.insert(0, chart(
+            "world_population", "overview", "World population against its target band",
+            "Every location's people, summed per save; the shaded band is where published estimates of world population put "
+            "it (config/run_benchmarks.toml, generous).", [view("People", "mpeople", option)], height=420))
+    recovery = benchmark(run, "recovery_western_europe")
     people = [_series(label, [None if v is None else v / 1000 for v in pop.get(key, [])], color) for key, label, color in palette]
     index = [_series("World", _index(world), WORLD, width=3)] + [
         _series(label, _index(pop.get(key, [])), color, width=1.6) for key, label, color in palette]
     growth = [_series("World", _growth(world, xs), WORLD, width=3)] + [
         _series(label, _growth(pop.get(key, []), xs), color, width=1.6) for key, label, color in palette]
+    people_option = line_option(xs, people, unit="mpeople")
+    marked = ""
+    if recovery is not None and recovery.low is not None and recovery.high is not None:
+        at = next((i for i, (key, _, _) in enumerate(palette) if key == "western_europe"), None)
+        if at is not None and at < len(people_option["series"]):
+            people_option["series"][at]["markArea"] = {
+                "silent": True, "itemStyle": {"color": BAND_COLOUR, "opacity": 0.12},
+                "label": {"show": True, "position": "insideTop", "fontSize": 11, "formatter": "Western Europe back at its 1347 level"},
+                "data": [[{"xAxis": _ms(recovery.low)}, {"xAxis": _ms(recovery.high)}]]}
+            marked = " The shaded years are when Western Europe should be back at its pre-plague population (target band)."
     charts.append(chart(
         "population_by_region", "population", "Population by world region",
         "Population of each world region (EU5 sub-continent; ocean and river-navigation pseudo-regions left out). "
-        "Growth per year is the average yearly rate between two saves.",
-        [view("People", "mpeople", line_option(xs, people, unit="mpeople")),
+        "Growth per year is the average yearly rate between two saves." + marked,
+        [view("People", "mpeople", people_option),
          view("Index", "index", line_option(xs, index, unit="index", y_min=None, reference=100.0)),
          view("Growth per year", "pct2", line_option(xs, growth, unit="pct2", y_min=None, reference=0.0))], height=500))
 
@@ -1233,11 +1273,30 @@ def speed_charts(run: RunData, x: pl.DataFrame) -> list[dict[str, Any]]:
          "showSymbol": False, "smooth": 0.3, "lineStyle": {"width": 3}, "emphasis": {"focus": "series"}},
     ]
     pauses = len(segments) - len(kept)
-    caption = (f"Wall-clock seconds the game took per game year between two consecutive saves (the saves' file times), "
-               f"{average:.1f} s on average. Includes saving. "
+    # game years per real minute, every stretch drawn; paused stretches shaded, not hidden
+    per_minute: list[list[Any]] = []
+    for s in segments:
+        rate = _r(s["years"] / s["seconds"] * 60)
+        per_minute += [[_ms(s["start"]), rate], [_ms(s["end"]), rate]]
+    minute_option = line_option(xs, [], unit="num")
+    minute_option["color"] = [CATEGORICAL[0]]
+    minute_option["series"] = [{
+        "type": "line", "name": "Game years per real minute", "data": per_minute, "showSymbol": False, "lineStyle": {"width": 1.5},
+        "areaStyle": {"opacity": 0.18}, "emphasis": {"focus": "series"},
+        "markLine": {"silent": True, "symbol": "none", "label": {"formatter": f"average {60 / average:.2f}", "position": "insideEndTop"},
+                     "lineStyle": {"type": "dashed", "color": "#8a8a86", "width": 1}, "data": [{"yAxis": _r(60 / average)}]},
+        "markArea": {"silent": True, "itemStyle": {"color": "#e34948", "opacity": 0.12}, "label": {"show": True, "fontSize": 10, "position": "insideTop"},
+                     "data": [[{"xAxis": _ms(s["start"]), "name": "paused"}, {"xAxis": _ms(s["end"])}] for s in segments if s["pause"]]},
+    }]
+    wall = sum(s["seconds"] for s in segments)
+    running_time = sum(s["seconds"] for s in kept) + sum(s["years"] * average for s in segments if s["pause"])
+    caption = (f"How fast the run ran, from the saves' file times (kept in the dataset's manifest): {sum(s['years'] for s in segments):.0f} game years "
+               f"in {wall / 3600:.1f} h between the first and the last save, {running_time / 3600:.1f} h without the pauses; "
+               f"{60 / average:.2f} game years per real minute ({average:.1f} s per game year) on average. Includes saving. "
                + (f"{pauses} stretch{'es' if pauses != 1 else ''} more than {PAUSE_FACTOR}× slower than {'their' if pauses != 1 else 'its'} "
-                  f"neighbours (paused, about {paused / 60:.0f} min) left out." if pauses else "No paused stretches found."))
-    return [chart("seconds_per_year", "speed", "Seconds per game year", caption, [view("Seconds", "sec", option)], height=380)]
+                  f"neighbours (paused, about {paused / 60:.0f} min) are shaded and stay out of the averages." if pauses else "No paused stretches found."))
+    return [chart("seconds_per_year", "speed", "Game speed on the PC that ran it", caption,
+                  [view("Game years per minute", "num", minute_option), view("Seconds per game year", "sec", option)], height=380)]
 
 
 def build_payload(run: RunData) -> dict[str, Any]:

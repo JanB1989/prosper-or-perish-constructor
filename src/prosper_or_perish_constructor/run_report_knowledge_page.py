@@ -44,7 +44,7 @@ KNOWLEDGE_JS = r"""
 
   let IX = null, SUM = null;
   const SERIES = new Map();
-  const S = {k: 0, s: 0, tv: 0, rv: 0, lv: 0, ev: 0, cv: 0, c: 'burghers'};
+  const S = {k: 0, s: 0, tv: 0, rv: 0, lv: 0, ev: 0, cv: 0, c: 'burghers', bv: 0, hv: 0, ce: 0, ee: 0, b: 'pp_village_school'};
   const scopeIndex = new Map(), charts = {};
   const scope = i => IX.scopes[i] || {name: '?'};
 
@@ -74,14 +74,20 @@ KNOWLEDGE_JS = r"""
     const fmt = FORMAT[unit] || num;
     const out = series.filter(s => s.values.some(v => v != null)).map(s => ({
       type: 'line', name: s.name, color: s.color, showSymbol: false, emphasis: {focus: 'series'},
-      lineStyle: {width: s.width || 2, type: s.dashed ? 'dashed' : 'solid'},
+      lineStyle: {width: s.area ? 0.6 : s.width || 2, type: s.dashed ? 'dashed' : 'solid'},
+      stack: s.stack, areaStyle: s.area ? {opacity: 0.8} : undefined,
       data: s.values.map((v, j) => [xs[j], v == null ? null : v]),
     }));
     if (!out.length) { el.clear(); el.setOption({title: {text: 'No data for this choice', left: 'center', top: 'middle', textStyle: {color: MUTED, fontSize: 13, fontWeight: 'normal'}}}, true); return; }
     out[0].markLine = {silent: true, symbol: 'none', label: {show: false}, lineStyle: {type: 'dashed', color: MUTED, width: 1}, data: [{xAxis: xs[S.s]}]};
+    if (opts.band) {  // the target band: two stacked series, one legend entry
+      const B = opts.band, base = {type: 'line', name: 'target band', stack: 'band', showSymbol: false, silent: true, z: 5, color: '#1baf7a', lineStyle: {width: 1, type: 'dashed', opacity: 0.8}};
+      out.push({...base, data: B.low.map((v, j) => [xs[j], v])},
+        {...base, areaStyle: {opacity: 0.18, color: '#1baf7a'}, data: B.high.map((v, j) => [xs[j], v == null || B.low[j] == null ? null : v - B.low[j]])});
+    }
     const y = {type: 'value', axisLabel: {formatter: v => fmt(v)}};
     if (opts.max != null) y.max = opts.max;
-    if (opts.min != null) y.min = opts.min; else y.min = 0;
+    if (opts.min === undefined) y.min = 0; else if (opts.min !== null) y.min = opts.min;
     el.setOption({
       backgroundColor: 'transparent', tooltip: {trigger: 'axis', confine: true, valueFormatter: v => fmt(v)},
       legend: {type: 'scroll', top: 0, left: 0, right: 0, textStyle: {color: INK}},
@@ -90,6 +96,30 @@ KNOWLEDGE_JS = r"""
       yAxis: y, series: out,
     }, true);
   }
+  // curves over the years after a start (x: years after), not over the run
+  function curves(id, lags, series, unit, opts = {}) {
+    const el = chart(id);
+    const fmt = FORMAT[unit] || num;
+    const out = series.filter(s => s.values && s.values.some(v => v != null)).map(s => ({
+      type: 'line', name: s.name, color: s.color, showSymbol: true, symbolSize: 4, emphasis: {focus: 'series'},
+      lineStyle: {width: s.width || 2, type: s.dashed ? 'dashed' : 'solid'},
+      data: s.values.map((v, j) => [lags[j], v == null ? null : v]),
+    }));
+    if (!out.length) { el.clear(); el.setOption({title: {text: 'No cases for this choice', left: 'center', top: 'middle', textStyle: {color: MUTED, fontSize: 13, fontWeight: 'normal'}}}, true); return; }
+    const y = {type: 'value', axisLabel: {formatter: v => fmt(v)}};
+    if (opts.max != null) y.max = opts.max;
+    if (opts.min === undefined) y.min = 0; else if (opts.min !== null) y.min = opts.min;
+    el.setOption({
+      backgroundColor: 'transparent', tooltip: {trigger: 'axis', confine: true, valueFormatter: v => fmt(v)},
+      legend: {type: 'scroll', top: 0, left: 0, right: 0, textStyle: {color: INK}},
+      grid: {left: 8, right: 16, top: 40, bottom: 30, containLabel: true},
+      xAxis: {type: 'value', min: lags[0], max: lags[lags.length - 1], name: 'years after', nameLocation: 'middle', nameGap: 24, axisLabel: {formatter: v => String(v)}},
+      yAxis: y, series: out,
+    }, true);
+  }
+  let DYN = {};
+  const dynScope = () => (scope(S.k).kind === 'country' ? 0 : S.k);
+  const dynNote = () => (scope(S.k).kind === 'country' ? ' (the world: per country the samples are too small)' : '');
   const regions = () => IX.scopes.map((s, i) => i).filter(i => IX.scopes[i].kind === 'region' && SUM[String(i)]);
 
   // ---------------------------------------------------------------- technology
@@ -124,7 +154,8 @@ KNOWLEDGE_JS = r"""
 
   // ---------------------------------------------------------------- literacy
   function litChart(E) {
-    if (S.lv === 0) lines('lit', [line('All people', WORLD, E.lit_all, {width: 3}), ...IX.popTypes.map(p => line(p.name, p.color, E['lit_' + p.id]))], 'lit', {max: 100});
+    const band = S.k === 0 && IX.bands ? IX.bands.lit_all : null;  // the benchmark is world-wide
+    if (S.lv === 0) lines('lit', [line('All people', WORLD, E.lit_all, {width: 3}), ...IX.popTypes.map(p => line(p.name, p.color, E['lit_' + p.id]))], 'lit', {max: 100, band});
     else lines('lit', [line('All people', WORLD, E.low_all, {width: 3}), ...IX.popTypes.map(p => line(p.name, p.color, E['low_' + p.id]))], 'pct', {max: 1});
   }
   function regionTable(cells) {
@@ -170,6 +201,66 @@ KNOWLEDGE_JS = r"""
     return `<table class=gt><thead><tr><th>Class</th>${col.map(([h]) => `<th class=num>${esc(h)}</th>`).join('')}</tr></thead><tbody>` +
       IX.classes.map(x => `<tr class="grp flat"><td class=lead><i class=dot style="background:${x.color}"></i>${esc(x.name)}</td>${col.map(([, f]) => `<td class=num>${f(x.id)}</td>`).join('')}</tr>`).join('') + '</tbody></table>';
   }
+  // surplus (idle people) above zero, shortage (unfilled jobs) below, net as a line
+  function balanceChart(E) {
+    const c = S.c, jobs = E['jobs_' + c] || [];
+    const f = S.bv === 1 ? ((v, i) => (v == null || !jobs[i]) ? null : v / jobs[i]) : (v => v);
+    const map = (key, sign = 1) => (E[key + '_' + c] || []).map((v, i) => { const x = f(v, i); return x == null ? null : sign * x; });
+    const net = (E['idle_' + c] || []).map((v, i) => { const u = (E['unfilled_' + c] || [])[i]; return v == null || u == null ? null : f(v - u, i); });
+    lines('balance', [
+      line('Idle, no open job in their location', '#e34948', map('idle_only'), {stack: 'up', area: true}),
+      line('Idle where jobs are open', '#f3a6a5', map('matched'), {stack: 'up', area: true}),
+      line('Open jobs, no idle people in their location', '#2a78d6', map('open_only', -1), {stack: 'down', area: true}),
+      line('Open jobs where people are idle', '#9ec5f4', map('matched', -1), {stack: 'down', area: true}),
+      line('Net (idle - unfilled)', WORLD, net, {width: 2.5}),
+    ], S.bv === 1 ? 'pct' : 'people', {min: null});
+  }
+  const eraOf = i => IX.dynamics.eras[i];
+  function cohortChart() {
+    const D = DYN[String(dynScope())] || {};
+    const side = S.hv === 0 ? 'short' : 'surplus';
+    const era = eraOf(S.ce).id;
+    const lags = IX.dynamics.cohortLags;
+    const series = IX.classes.map(x => { const e = ((D[side] || {})[x.id] || {})[era]; return line(x.name, x.color, e ? e.mean : null, {width: x.id === S.c ? 3.5 : 1.8}); });
+    const own = ((D[side] || {})[S.c] || {})[era];
+    if (own) series.push(line(`${className(S.c)}: quartiles`, '#9a9a96', own.q25, {dashed: true}), line(`${className(S.c)}: 75th percentile`, '#9a9a96', own.q75, {dashed: true}));
+    curves('cohort', lags, series, 'pct', {max: 1});
+    $('#cohortnote').textContent = `${side === 'short' ? 'Shortages' : 'Surpluses'} starting ${eraOf(S.ce).name.toLowerCase()}${dynNote()}.`;
+  }
+  const yrs = v => v == null ? '> 50' : v.toFixed(0);
+  function cohortTable() {
+    const D = DYN[String(dynScope())] || {};
+    const eras = IX.dynamics.eras;
+    const cell = (side, c, e) => { const x = ((D[side] || {})[c] || {})[e.id]; return x ? yrs(x.half) : '–'; };
+    return `<table class=gt><thead><tr><th>Class</th>${eras.map(e => `<th class=num title="Shortages: years until half is filled">Shortage · ${esc(e.name)}</th>`).join('')}${eras.map(e => `<th class=num title="Surpluses: years until half is employed or gone">Surplus · ${esc(e.name)}</th>`).join('')}</tr></thead><tbody>` +
+      IX.classes.map(x => `<tr class="grp flat"><td class=lead><i class=dot style="background:${x.color}"></i>${esc(x.name)}</td>${eras.map(e => `<td class=num>${cell('short', x.id, e)}</td>`).join('')}${eras.map(e => `<td class=num>${cell('surplus', x.id, e)}</td>`).join('')}</tr>`).join('') + '</tbody></table>';
+  }
+  const buildingName = b => (IX.schools.find(s => s.id === b) || {name: b}).name;
+  function eventChart() {
+    const D = DYN[String(dynScope())] || {};
+    const ev = ((D.events || {})[S.b] || {})[eraOf(S.ee).id];
+    const lags = IX.dynamics.eventLags;
+    curves('events', lags, ev ? [line('Gain per level added (mean)', '#1baf7a', ev.mean, {width: 3}), line('25th percentile', '#9ec5f4', ev.q25, {dashed: true}),
+      line('75th percentile', '#256abf', ev.q75, {dashed: true}), line('Comparable locations, no new level', '#9a9a96', ev.control, {width: 2.5})] : [], 'num', {min: null});
+    const taught = (IX.dynamics.events.find(e => e.id === S.b) || {}).taught || '';
+    $('#eventnote').textContent = `${buildingName(S.b)}, literacy of ${taught}; ${ev ? ev.n + ' events' : 'no events'} ${eraOf(S.ee).name.toLowerCase()}${dynNote()}.`;
+  }
+  function eventTable() {
+    const D = DYN[String(dynScope())] || {};
+    const rows = [];
+    for (const e of IX.dynamics.events) for (const era of IX.dynamics.eras) {
+      const x = ((D.events || {})[e.id] || {})[era.id];
+      if (!x) continue;
+      const c50 = x.control ? x.control[IX.dynamics.eventLags.indexOf(50)] : null;
+      rows.push(`<tr class="grp flat"><td class=lead>${esc(buildingName(e.id))}</td><td>${esc(era.name)}</td><td class=num>${x.n}</td><td class=num>${num(x.g10)}</td><td class=num>${num(x.g25)}</td><td class=num>${num(x.g50)}</td><td class=num>${num(c50)}</td><td class=num>${x.half == null ? '–' : x.half.toFixed(0)}</td><td class=num>${x.ninety == null ? '–' : x.ninety.toFixed(0)}</td><td class=num>${num(x.rate10)}</td></tr>`);
+    }
+    if (!rows.length) return '<div class=empty>No school events here.</div>';
+    return `<table class=gt><thead><tr><th>School</th><th>Era</th><th class=num>Events</th><th class=num title="Literacy points per level added">After 10 years</th><th class=num>After 25</th><th class=num>After 50</th><th class=num title="Comparable locations, same region and window, no new level">Comparable, 50</th><th class=num title="Years until half of the 50-year gain">Years to half</th><th class=num title="Years until nine tenths of the 50-year gain">Years to 90 %</th><th class=num title="Points a year in the first decade">Per year, first decade</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+  }
+  function vsgChart(E) {
+    const shades = ['#9a9a96', '#9ec5f4', '#6da7ec', '#256abf', '#123055'];
+    lines('vsgroups', Array.from({length: IX.vsGroups}, (_, b) => line(b === IX.vsGroups - 1 ? `${b} or more levels` : `${b} level${b === 1 ? '' : 's'}`, shades[b % shades.length], E['vsg_' + b], {width: b ? 2 : 3})), 'lit', {max: 100});
+  }
   const sbar = f => `<span class=sbar><i style="width:${Math.max(0, Math.min(100, (f || 0) * 100)).toFixed(1)}%"></i></span>`;
 
   // ---------------------------------------------------------------- page
@@ -201,19 +292,21 @@ KNOWLEDGE_JS = r"""
     $('#scopelist').innerHTML = h;
   }
   function writeHash() {
-    const h = `#k=${encodeURIComponent(scope(S.k).id)}&s=${S.s}&tv=${S.tv}&rv=${S.rv}&lv=${S.lv}&ev=${S.ev}&cv=${S.cv}&c=${S.c}`;
+    const h = `#k=${encodeURIComponent(scope(S.k).id)}&s=${S.s}${VIEWS.map(([key]) => `&${key}=${S[key]}`).join('')}&c=${S.c}&b=${S.b}`;
     if (location.hash !== h) history.replaceState(null, '', h);
   }
   function readHash() {
     const p = new URLSearchParams(location.hash.slice(1));
     if (p.has('k') && scopeIndex.has(p.get('k'))) S.k = scopeIndex.get(p.get('k'));
     if (p.has('s')) { const s = Number(p.get('s')); if (s >= 0 && s < IX.saves.length) S.s = s; }
-    for (const [key, id] of [['tv', '#techviews'], ['rv', '#regionviews'], ['lv', '#litviews'], ['ev', '#schoolviews'], ['cv', '#classviews']]) {
+    for (const [key, id] of VIEWS) {
       if (p.has(key)) { const v = Number(p.get(key)); if (v >= 0 && v < document.querySelectorAll(id + ' button').length) S[key] = v; }
     }
     if (IX.classes.some(c => c.id === p.get('c'))) S.c = p.get('c');
+    if (IX.dynamics.events.some(e => e.id === p.get('b'))) S.b = p.get('b');
   }
-  const VIEWS = [['tv', '#techviews'], ['rv', '#regionviews'], ['lv', '#litviews'], ['ev', '#schoolviews'], ['cv', '#classviews']];
+  const VIEWS = [['tv', '#techviews'], ['rv', '#regionviews'], ['lv', '#litviews'], ['ev', '#schoolviews'], ['cv', '#classviews'],
+    ['bv', '#balanceviews'], ['hv', '#cohortviews'], ['ce', '#cohorteras'], ['ee', '#eventeras']];
   let token = 0;
   async function render() {
     const mine = ++token;
@@ -221,6 +314,7 @@ KNOWLEDGE_JS = r"""
     $('#save').value = String(S.s);
     for (const [key, id] of VIEWS) document.querySelectorAll(id + ' button').forEach((b, i) => b.classList.toggle('active', i === S[key]));
     document.querySelectorAll('#classpick button').forEach(b => b.classList.toggle('active', b.dataset.c === S.c));
+    document.querySelectorAll('#eventpick button').forEach(b => b.classList.toggle('active', b.dataset.b === S.b));
     buildList();
     const E = await seriesOf(S.k);
     if (mine !== token) return;
@@ -238,11 +332,18 @@ KNOWLEDGE_JS = r"""
     $('#leaders').innerHTML = leadersTable();
     litChart(E);
     $('#littable').innerHTML = litTable();
+    eventChart();
+    $('#eventtable').innerHTML = eventTable();
+    vsgChart(E);
     schoolChart(E);
     $('#schooltable').innerHTML = schoolTable();
     $('#classtitle').textContent = `Classes and jobs: ${className(S.c)}`;
     classChart(E);
     $('#classtable').innerHTML = classTable(E);
+    $('#balancetitle').textContent = `Surplus and shortage: ${className(S.c)}`;
+    balanceChart(E);
+    cohortChart();
+    $('#cohorttable').innerHTML = cohortTable();
   }
   function select(k) { S.k = k; render(); window.scrollTo({top: 0}); }
 
@@ -254,7 +355,13 @@ KNOWLEDGE_JS = r"""
       $('#head').innerHTML = '<div class=empty>The knowledge data did not load. This page reads files next to it, so open it from the published site or over a local web server.</div>';
       return;
     }
+    DYN = await loadData('knowledge/dynamics.js').catch(() => ({}));
     IX.scopes.forEach((s, i) => scopeIndex.set(s.id, i));
+    const eraButtons = IX.dynamics.eras.map(e => `<button type=button>${esc(e.name)}</button>`).join('');
+    $('#cohorteras').innerHTML = eraButtons;
+    $('#eventeras').innerHTML = eraButtons;
+    $('#eventpick').innerHTML = IX.dynamics.events.map(e => `<button type=button data-b="${e.id}">${esc(buildingName(e.id))}</button>`).join('');
+    document.querySelectorAll('#eventpick button').forEach(b => b.addEventListener('click', () => { S.b = b.dataset.b; render(); }));
     S.s = IX.saves.length - 1;
     readHash();
     $('#runname').textContent = `${IX.run} · ${IX.years[0]}–${IX.years[1]}`;
@@ -326,9 +433,22 @@ def knowledge_page_html(run_name: str, years: tuple[int, int]) -> str:
   <p class=lead>The literacy of the pops, weighted by their size; unowned land counts.</p>
   <section class=card><header><h3>Literacy by pop type</h3><div class=views id=litviews><button type=button>Literacy</button><button type=button>At 5 % or less</button></div></header>
     <div id=lit class=chart style="height:420px"></div>
-    <p class=caption>Literacy: each pop type's mean literacy and that of all people. At 5 % or less: the share of each pop type's people whose pop has a literacy of 5 % or less.</p></section>
+    <p class=caption>Literacy: each pop type's mean literacy and that of all people; for the world, the shaded band is where historical
+    reconstructions put the share of people who can read (target band). At 5 % or less: the share of each pop type's people whose pop has a literacy of 5 % or less.</p></section>
   <section class=card><header><h3>Literacy by world region at the chosen save</h3></header><div class=table-wrap id=littable></div>
     <p class=caption>Mean literacy per pop type; the last column is the share of all people at 5 % or less.</p></section>
+  <section class=card><header><h3>How fast literacy follows a new school level</h3><div class=views id=eventpick></div><div class=views id=eventeras></div></header>
+    <div id=events class=chart style="height:400px"></div>
+    <p class=caption><span id=eventnote></span> An event: a location's level of the school is higher than at the save before. Its gain: the literacy
+    (size-weighted) of the pop types the school teaches, N years later, minus that at the save before, per level added. Grey: locations of
+    the same region and window whose level did not rise. The saves hold each pop's literacy, not its maximum, so the curve shows how
+    literacy moves, not how far below its cap it is. World and world regions only.</p></section>
+  <section class=card><header><h3>School events at a glance</h3></header><div class=table-wrap id=eventtable></div>
+    <p class=caption>Literacy points per level added after 10, 25 and 50 years (mean over events), the years until half and nine tenths of the
+    50-year gain are reached, and the points a year in the first decade.</p></section>
+  <section class=card><header><h3>Commoner literacy by Village School levels</h3></header>
+    <div id=vsgroups class=chart style="height:380px"></div>
+    <p class=caption>Peasants, laborers and soldiers, size-weighted, in locations grouped by their Village School levels at each save.</p></section>
 
   <h2 id=education>Education buildings</h2>
   <p class=lead>Levels of the schools and places of learning, and how many owned locations have a Village School.</p>
@@ -349,6 +469,19 @@ def knowledge_page_html(run_name: str, years: tuple[int, int]) -> str:
     Share of all people: every class. Jobs filled: the filled share of every class's jobs.</p></section>
   <section class=card><header><h3>Classes at the chosen save</h3></header><div class=table-wrap id=classtable></div>
     <p class=caption>At work = people - idle. Jobs in closed buildings count as unfilled; closed buildings: how many buildings of the class are closed.</p></section>
+  <section class=card><header><h3 id=balancetitle>Surplus and shortage</h3><div class=views id=balanceviews><button type=button>People</button><button type=button>Share of the class's jobs</button></div></header>
+    <div id=balance class=chart style="height:420px"></div>
+    <p class=caption>Above zero the idle people of the class picked, below zero its unfilled jobs; the line is idle minus unfilled. Light parts meet
+    in the same location (idle people where jobs are open), dark parts do not (idle people where no job is open, open jobs where nobody is idle).</p></section>
+  <section class=card><header><h3>How fast a shortage fills</h3><div class=views id=cohortviews><button type=button>Shortages</button><button type=button>Surpluses</button></div><div class=views id=cohorteras></div></header>
+    <div id=cohort class=chart style="height:400px"></div>
+    <p class=caption><span id=cohortnote></span> A shortage: a location's unfilled jobs of a class minus its idle people of the class, at least a tenth
+    of the class's jobs there and at least 100 people, counted at the save it starts. The curve is the share of that gap still open N years later
+    (weighted by its size, at most the starting gap); jobs and people change meanwhile, so it follows the remaining gap, not the original
+    jobs. A surplus the other way round (idle minus unfilled, against the class's people). Dashed: quartiles of the class picked.</p></section>
+  <section class=card><header><h3>Years until half is filled</h3></header><div class=table-wrap id=cohorttable></div>
+    <p class=caption>From the curves above, per class and the era a shortage or surplus started in; "&gt; 50": not within 50 years.</p></section>
+  <!--pp-moved-sections-->
 </div>
 </div>
 <script src="{ECHARTS_URL}"></script>

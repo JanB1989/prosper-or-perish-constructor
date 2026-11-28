@@ -772,6 +772,7 @@ def goods_page_html(run_name: str, years: tuple[int, int]) -> str:
     good, so it shows which markets are full, not how long a stock lasts. The dashed vertical line marks the chosen save.</p></section>
   <section class=card><header><h3>By world region</h3></header><div id=regions class=chart style="height:320px"></div>
     <p class=caption>Value made and used per world region in the chosen save. Click a region to show only it (again for the world).</p></section>
+  <!--pp-moved-sections-->
 </div>
 </div>
 <script src="{ECHARTS_URL}"></script>

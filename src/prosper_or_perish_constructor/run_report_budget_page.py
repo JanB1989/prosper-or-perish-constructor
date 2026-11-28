@@ -518,6 +518,7 @@ def budget_page_html(run_name: str, years: tuple[int, int]) -> str:
     Tax base by good: the ten largest goods of this scope.</p></section>
   <section class=card id=partscard><header><h3 id=partstitle>By world region</h3></header><div id=parts class=chart style="height:320px"></div>
     <p class=caption>A country counts in the region of its capital. Click to open it.</p></section>
+  <!--pp-moved-sections-->
 </div>
 </div>
 <script src="{ECHARTS_URL}"></script>

@@ -361,6 +361,23 @@ graphs/report/<playthrough>/charts/*.png    progression charts
 
 `uv run ppc report` rebuilds it on its own (`--playthrough` for another run, `--fps`, `--width`).
 
+The pages of a report (2026-11-28):
+
+- `index.html`, the overview: the summary tiles, links to every page, the **Benchmarks** panel (each benchmark of
+  `config/run_benchmarks.toml` with the run's value, its band and whether and where the run leaves it; the same rows in
+  `report.json` under `benchmarks`, computed by `run_report_benchmarks.evaluate_all`), world population and world
+  literacy against their target bands with the Black Death recovery marks, the game speed (game years per real minute
+  from the save file times the manifest keeps; pauses shaded; every run of the dataset compared) and the great powers
+  ledger (the game's great powers in rank order and, collapsed, the 40 largest countries: land, people by class,
+  literacy, tax, income, gold, building levels, technology tree; per save, sortable).
+- `maps.html`: the world map videos.
+- `goods.html` (+ the old Trade, Prices and Town rights & industry sections and their videos), `food.html`,
+  `budget.html` (+ Buildings, Countries), `knowledge.html` (+ Population, Institutions). A link to an old main-page
+  section (`index.html#trade`) goes on to its new place.
+
+Benchmarks are global and generous on purpose (Jan: a plausible scenario, not a regional fit); edit the bands and
+their sources in `config/run_benchmarks.toml`; `tests/test_run_report_benchmarks.py` checks the file.
+
 Institutions: the engine table `location_institutions` (spread 0..100 per location and institution, kept per snapshot)
 gives the institution map video (institutions at 100 % spread per location), the Institutions section (institutions
 per person, world and world regions, and the share of the world's people living where each institution is present)
@@ -376,7 +393,10 @@ the owned land's people; plus how evenly the people share it and the leading cou
 size-weighted, and the share of people at 5 % or less; (3) Village School, Trade School, Library, University and
 Society of Sciences levels and the share of owned locations with a Village School; (4) per class its people, idle
 people, jobs (building level x employment size from the built mod, the RGOs' places as laborer jobs), jobs filled and
-unfilled (a closed building's jobs count as unfilled) and its share of all people. Cached per save in
+unfilled (a closed building's jobs count as unfilled) and its share of all people, the surplus and shortage split by
+whether idle people and open jobs meet in the same location, and how fast a shortage or surplus closes (cohort curves,
+`run_report_knowledge_dynamics.py`); and how fast literacy follows a new school level (event study against comparable
+locations; the saves hold no literacy cap). Cached per save in
 `graphs/report/.knowledge_cache/<run>/`. The research map stays among the maps; the research charts moved here.
 
 Land improvements (`src/prosper_or_perish_constructor/improvement_room.py`): the Buildings section's chart "Land

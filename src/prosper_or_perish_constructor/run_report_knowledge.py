@@ -38,8 +38,11 @@ from prosper_or_perish_constructor.run_report_data import write_data
 if TYPE_CHECKING:
     from prosper_or_perish_constructor.run_report import RunData
 
-CACHE_VERSION = "knowledge-1"
-TABLES = ("cells", "countries")
+CACHE_VERSION = "knowledge-3"
+TABLES = ("cells", "countries", "locs")
+COMMONERS = ("peasants", "laborers", "soldiers")  # the Village School's pop types
+ESTATES = ("nobles", "clergy", "burghers")  # the Library's and University's
+VS_GROUPS = 5  # locations by Village School levels: 0, 1, 2, 3, 4 or more
 POP_TYPES = ("nobles", "clergy", "burghers", "laborers", "soldiers", "peasants", "slaves", "tribesmen")
 CLASSES = ("burghers", "laborers", "soldiers", "clergy", "nobles", "peasants")
 SCHOOLS: tuple[tuple[str, str, str], ...] = (
@@ -155,8 +158,9 @@ def load_knowledge_data(repo: Path, project: Path) -> KnowledgeData:
 def _sum_columns() -> list[str]:
     cols = ["people", "owned_people", "locations", "owned_locations", "vs_locations", "rgo_places", "rgo_filled"]
     cols += [f"{k}_{p}" for p in POP_TYPES for k in ("size", "lit", "low")]
-    cols += [f"{k}_{c}" for c in CLASSES for k in ("pop", "idle", "jobs", "filled", "closed_jobs", "closed")]
+    cols += [f"{k}_{c}" for c in CLASSES for k in ("pop", "idle", "jobs", "filled", "closed_jobs", "closed", "matched", "idle_only", "open_only")]
     cols += [f"lv_{s}" for s, _, _ in SCHOOLS]
+    cols += [f"vsg_{k}_{b}" for b in range(VS_GROUPS) for k in ("size", "lit")]
     return cols
 
 
@@ -168,7 +172,7 @@ def save_knowledge(dataset: Path, playthrough: str, snapshot: str, data: Knowled
     def read(table: str, columns: list[str]) -> pl.DataFrame:
         return _read(dataset, table, playthrough, snapshot, columns)
 
-    numeric = ["total_population", "max_raw_material_workers", "rgo_employed",
+    numeric = ["total_population", "max_raw_material_workers", "rgo_employed", "tax", "possible_tax",
                *[f"population_{c}" for c in CLASSES], *[f"unemployed_{c}" for c in CLASSES]]
     locations = read("locations", ["location_id", "owner_country_id", "macro_region", "super_region", *numeric])
     if locations.is_empty():
@@ -201,7 +205,7 @@ def save_knowledge(dataset: Path, playthrough: str, snapshot: str, data: Knowled
         *[pl.col("level").filter(pl.col("building_type") == s).sum().alias(f"lv_{s}") for s, _, _ in SCHOOLS],
     )
     owned = pl.col("owner_country_id").is_not_null()
-    cells = (
+    per_location = (
         locations.join(literacy, on="location_id", how="left").join(work, on="location_id", how="left")
         .with_columns(pl.exclude("location_id", "owner_country_id", "macro_region", "super_region", "region").fill_null(0.0))
         .with_columns(
@@ -216,7 +220,29 @@ def save_knowledge(dataset: Path, playthrough: str, snapshot: str, data: Knowled
             (pl.col("jobs_laborers") + pl.col("max_raw_material_workers")).alias("jobs_laborers"),
             (pl.col("filled_laborers") + pl.min_horizontal("rgo_employed", "max_raw_material_workers")).alias("filled_laborers"),
         )
-        .group_by("owner_country_id", "region").agg(pl.col(c).sum() for c in _sum_columns())
+    )
+    # where idle people and open jobs of a class meet in the same location, and where only one of them is
+    unfilled = {c: (pl.col(f"jobs_{c}") - pl.col(f"filled_{c}")).clip(lower_bound=0.0) for c in CLASSES}
+    commoners = [pl.col(f"{k}_{p}") for p in COMMONERS for k in ("size",)]
+    bin_ = pl.col(f"lv_{VILLAGE_SCHOOL}").clip(0, VS_GROUPS - 1).cast(pl.Int64)
+    per_location = per_location.with_columns(
+        *[pl.min_horizontal(pl.col(f"idle_{c}"), unfilled[c]).alias(f"matched_{c}") for c in CLASSES],
+        *[(pl.col(f"idle_{c}") - pl.min_horizontal(pl.col(f"idle_{c}"), unfilled[c])).alias(f"idle_only_{c}") for c in CLASSES],
+        *[(unfilled[c] - pl.min_horizontal(pl.col(f"idle_{c}"), unfilled[c])).alias(f"open_only_{c}") for c in CLASSES],
+        *[(unfilled[c] - pl.col(f"idle_{c}")).alias(f"gap_{c}") for c in CLASSES],
+        pl.sum_horizontal(commoners).alias("size_com"), pl.sum_horizontal(pl.col(f"lit_{p}") for p in COMMONERS).alias("lit_com"),
+        pl.sum_horizontal(pl.col(f"size_{p}") for p in ESTATES).alias("size_est"), pl.sum_horizontal(pl.col(f"lit_{p}") for p in ESTATES).alias("lit_est"),
+    ).with_columns(
+        *[pl.when(bin_ == b).then(pl.col("size_com")).otherwise(0.0).alias(f"vsg_size_{b}") for b in range(VS_GROUPS)],
+        *[pl.when(bin_ == b).then(pl.col("lit_com")).otherwise(0.0).alias(f"vsg_lit_{b}") for b in range(VS_GROUPS)],
+    )
+    cells = per_location.group_by("owner_country_id", "region").agg(pl.col(c).sum() for c in _sum_columns())
+    # per location, for the dynamics (shortages followed over the saves, the school event study)
+    locs = per_location.select(
+        "location_id", "region",
+        *[pl.col(f"{k}_{c}").cast(pl.Float32) for c in CLASSES for k in ("gap", "jobs", "pop")],
+        *[pl.col(f"{k}_{g}").cast(pl.Float32) for g in ("com", "burghers", "est") for k in ("lit", "size")],
+        *[pl.col(f"lv_{s}").cast(pl.Float32) for s, _, _ in SCHOOLS],
     )
 
     advances = read("country_advances", ["country_id", "advance"])
@@ -240,16 +266,32 @@ def save_knowledge(dataset: Path, playthrough: str, snapshot: str, data: Knowled
                 *[pl.col("cost").filter(tree & (pl.col("age") == i)).sum().alias(f"age_{i}") for i in range(len(data.age_keys))])
         )
         held = people.select("country_id").join(held, on="country_id", how="left").with_columns(pl.col(tech_columns).fill_null(0.0))
-    meta = read("countries", ["country_id", "country_tag", "country_name"])
+    meta = read("countries", ["country_id", "country_tag", "country_name", "capital"])
     if meta.is_empty():
-        meta = pl.DataFrame(schema={"country_id": pl.Int64, "country_tag": pl.String, "country_name": pl.String})
+        meta = pl.DataFrame(schema={"country_id": pl.Int64, "country_tag": pl.String, "country_name": pl.String, "capital": pl.Int64})
+    # the great powers ledger of the main page: rank, money, tax, buildings, capital region
+    ai = read("country_ai", ["country_id", "great_power_rank", "income", "gold"])
+    if ai.is_empty():
+        ai = pl.DataFrame(schema={"country_id": pl.Int64, "great_power_rank": pl.Int64, "income": pl.Float64, "gold": pl.Float64})
+    owned_frame = locations.filter(owned)
+    taxes = owned_frame.group_by("owner_country_id").agg(
+        pl.len().cast(pl.Float64).alias("locations"), pl.col("tax").sum(), pl.col("possible_tax").sum()).rename({"owner_country_id": "country_id"})
+    levels = (standing.group_by("location_id").agg(pl.col("level").sum())
+              .join(owned_frame.select("location_id", "owner_country_id"), on="location_id")
+              .group_by("owner_country_id").agg(pl.col("level").sum().alias("levels")).rename({"owner_country_id": "country_id"}))
+    capitals = locations.select(pl.col("location_id").alias("capital"), pl.col("region").alias("capital_region"))
     countries = (
         people.join(held, on="country_id", how="left")
-        .join(meta.select(pl.col("country_id").cast(pl.Int64), pl.col("country_tag").alias("tag"), pl.col("country_name").alias("name"))
-              .unique("country_id"), on="country_id", how="left")
-        .select("country_id", "tag", "name", "people", *[pl.col(c).cast(pl.Float64) for c in tech_columns])
+        .join(meta.select(pl.col("country_id").cast(pl.Int64), pl.col("country_tag").alias("tag"), pl.col("country_name").alias("name"),
+                          pl.col("capital").cast(pl.Int64)).unique("country_id"), on="country_id", how="left")
+        .join(capitals, on="capital", how="left")
+        .join(ai.select(pl.col("country_id").cast(pl.Int64), pl.col("great_power_rank").cast(pl.Int64).alias("gp_rank"),
+                        pl.col("income").cast(pl.Float64), pl.col("gold").cast(pl.Float64)).unique("country_id"), on="country_id", how="left")
+        .join(taxes, on="country_id", how="left").join(levels, on="country_id", how="left")
+        .select("country_id", "tag", "name", "people", *[pl.col(c).cast(pl.Float64) for c in tech_columns],
+                "capital_region", "gp_rank", "income", "gold", "locations", "tax", "possible_tax", pl.col("levels").fill_null(0.0))
     )
-    return {"cells": cells, "countries": countries}
+    return {"cells": cells, "countries": countries, "locs": locs}
 
 
 def _cached(folder: Path | None, compute: Callable[[], dict[str, pl.DataFrame] | None]) -> dict[str, pl.DataFrame] | None:
@@ -321,6 +363,11 @@ def scope_figures(sums: dict[str, float], totals: dict[str, Any]) -> dict[str, f
         out[f"jobs_{c}"], out[f"filled_{c}"], out[f"unfilled_{c}"] = jobs, filled, max(0.0, jobs - filled)
         out[f"closed_jobs_{c}"], out[f"closed_{c}"] = sums.get(f"closed_jobs_{c}"), sums.get(f"closed_{c}")
         out[f"share_{c}"] = _div(people, sums.get("people"))
+        for k in ("matched", "idle_only", "open_only"):
+            out[f"{k}_{c}"] = sums.get(f"{k}_{c}")
+    for b in range(VS_GROUPS):
+        out[f"vsg_{b}"] = _div(sums.get(f"vsg_lit_{b}"), sums.get(f"vsg_size_{b}"))
+        out[f"vsg_size_{b}"] = sums.get(f"vsg_size_{b}")
     return out
 
 
@@ -435,6 +482,7 @@ def build_knowledge_data(run: RunData, dataset: Path, out: Path, data: Knowledge
         else:
             summary[str(scope)] = entry
     write_data(out, "knowledge/summary.js", summary)
+    write_data(out, "knowledge/dynamics.js", _dynamics(loaded, snapshots, scopes, data, cache, log))
     regions = {key: (label, colour) for key, label, colour in palette}
     scope_list = []
     for i, key in enumerate(scopes):
@@ -448,7 +496,39 @@ def build_knowledge_data(run: RunData, dataset: Path, out: Path, data: Knowledge
             scope_list.append({"id": key, "name": run.labels.country(tag, name), "kind": "country", "tag": tag, "file": files.get(i)})
     log(f"knowledge page: {count} saves ({computed} computed, {count - computed} cached), {len(known)} countries, "
         f"{time.perf_counter() - started:.1f}s")
-    return {"saves": saves, "scopes": scope_list, "totals": totals}
+    return {"saves": saves, "scopes": scope_list, "totals": totals, "world": series.get(0, {}),
+            "years": [_year(s) for s in snapshots], "loaded": loaded}
+
+
+def _year(snap: dict[str, Any]) -> float:
+    parts = str(snap.get("date") or snap.get("year") or "0").split(".")
+    year = float(parts[0])
+    return year + (int(parts[1]) - 1) / 12 if len(parts) > 1 else year
+
+
+def _dynamics(loaded: list[dict[str, pl.DataFrame] | None], snapshots: list[dict[str, Any]], scopes: list[str],
+              data: KnowledgeData, cache: Path | None, log: Callable[[str], None]) -> dict[str, Any]:
+    """Shortage and school event curves (run_report_knowledge_dynamics) for the world and the regions; cached as one
+    JSON for the run's saves."""
+    from prosper_or_perish_constructor import run_report_knowledge_dynamics as kd
+
+    started = time.perf_counter()
+    region_scope = {key[2:]: i for i, key in enumerate(scopes) if key.startswith("r:")}
+    digest = hashlib.sha1(json.dumps([[s["snapshot_id"] for s in snapshots], data.digest, CACHE_VERSION, kd.__doc__,
+                                      kd.COHORT_LAGS, kd.EVENT_LAGS, kd.MIN_PEOPLE, kd.SHARE]).encode()).hexdigest()[:12]
+    target = cache / f"dynamics.{digest}.json" if cache else None
+    if target is not None and target.is_file():
+        try:
+            return json.loads(target.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            pass
+    frames = [None if f is None else f.get("locs") for f in loaded]
+    result = kd.dynamics(frames, [_year(s) for s in snapshots], region_scope, [0, *region_scope.values()], CLASSES)
+    if target is not None:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps(result, allow_nan=False), encoding="utf-8")
+    log(f"knowledge page: shortage and school curves {time.perf_counter() - started:.1f}s")
+    return result
 
 
 def index_payload(run: RunData, built: dict[str, Any], data: KnowledgeData) -> dict[str, Any]:
@@ -465,12 +545,21 @@ def index_payload(run: RunData, built: dict[str, Any], data: KnowledgeData) -> d
         "classes": [{"id": c, "name": titleize(c), "color": POP_COLOURS.get(c, "#9a9a96")} for c in CLASSES],
         "schools": [{"id": s, "name": name, "color": colour} for s, name, colour in SCHOOLS],
         "lowLiteracy": LOW_LITERACY, "quantiles": [{"id": key, "q": q} for q, key in QUANTILES],
+        "vsGroups": VS_GROUPS, "dynamics": _dynamics_meta(),
     }
 
 
+def _dynamics_meta() -> dict[str, Any]:
+    from prosper_or_perish_constructor.run_report_knowledge_dynamics import meta
+
+    return meta()
+
+
 def write_knowledge_page(run: RunData, out: Path, *, repo: Path, project: Path, dataset: Path, cache: Path | None = None,
-                         data: KnowledgeData | None = None, log: Callable[[str], None] = print) -> Path | None:
-    """The knowledge and work page; None when the run has no save with locations."""
+                         data: KnowledgeData | None = None, results: dict[str, Any] | None = None,
+                         log: Callable[[str], None] = print) -> Path | None:
+    """The knowledge and work page; None when the run has no save with locations. `results` (if given) receives the
+    world's series (`world`), the saves' years (`years`) and the loaded per-save tables (`loaded`) for the main page."""
     data = data or load_knowledge_data(repo, project)
     if data.unresolved:
         log(f"knowledge page: {len(data.unresolved)} buildings without a resolvable employment size count no jobs")
@@ -478,7 +567,17 @@ def write_knowledge_page(run: RunData, out: Path, *, repo: Path, project: Path, 
     if built is None:
         log("knowledge page: no save with locations; skipped")
         return None
-    write_data(out, "knowledge/index.js", index_payload(run, built, data))
+    if results is not None:
+        results.update({k: built[k] for k in ("world", "years", "loaded", "totals")})
+    payload = index_payload(run, built, data)
+    target = next((b for b in getattr(run, "benchmarks", []) or [] if b.id == "world_literacy"), None)
+    if target is not None:
+        from prosper_or_perish_constructor.run_report_benchmarks import band_values
+
+        lows, highs = band_values(target, built["years"])
+        payload["bands"] = {"lit_all": {"low": [None if v is None else v * 100 for v in lows],
+                                        "high": [None if v is None else v * 100 for v in highs]}}
+    write_data(out, "knowledge/index.js", payload)
     from prosper_or_perish_constructor.run_report_knowledge_page import knowledge_page_html
 
     path = out / "knowledge.html"

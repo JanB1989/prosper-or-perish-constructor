@@ -1,0 +1,108 @@
+# Benchmarks for observer runs (Jan, 2026-11-28): bands where we want the run's numbers to be, roughly.
+# Global only (the evidence for regions is slim; we want a plausible scenario, not a min-max fit), generous bands.
+# Read by src/prosper_or_perish_constructor/run_report_benchmarks.py: the run report draws the bands behind its charts
+# and lists every benchmark with the run's status in the Benchmarks panel of the main page and in report.json.
+#
+# Each benchmark:
+#   id, title, measure (what the report computes, see run_report_benchmarks.MEASURES), unit, note, sources (list)
+#   points = [[year, low, high], ...]   a band over time, years ascending, interpolated linearly between the points
+#   or low / high                        one value (a year, a share)
+# Shares are 0..1. Population in millions of people.
+
+[[benchmark]]
+id = "world_population"
+title = "World population"
+measure = "world_population"
+unit = "million people"
+note = "Published world estimates, widened a little. The game starts near 400 M in 1337 (the start setup), inside the band."
+points = [
+    [1337, 350, 480],   # ~1340: McEvedy & Jones 360 (1300), Biraben 432 (1300) / 443 (1340), Durand 360-432 (1300)
+    [1400, 320, 440],   # after the Black Death: McEvedy & Jones 350, Biraben 374, HYDE ~390
+    [1500, 400, 540],   # McEvedy & Jones 425, Maddison 438, Biraben 461, HYDE 461, Durand 440-540
+    [1600, 480, 600],   # McEvedy & Jones 545, Maddison 556, Biraben 579, Durand 498-579
+    [1700, 580, 700],   # McEvedy & Jones 610, Maddison 603, Biraben 679, Durand 641-679
+    [1800, 850, 1050],  # McEvedy & Jones 900, Biraben 954, Durand 890-980, HYDE ~990
+    [1837, 1030, 1280], # Maddison 1,042 (1820), HYDE ~1,260 (1850), McEvedy & Jones 1,200 (1850)
+]
+sources = [
+    "Klein Goldewijk et al., HYDE 3.2/3.3 (anthropogenic land-use and population database)",
+    "McEvedy & Jones, Atlas of World Population History (1978)",
+    "Maddison, The World Economy: Historical Statistics (2003) / Maddison Project",
+    "Biraben, Essai sur l'evolution du nombre des hommes, Population 34 (1979)",
+    "Durand, Historical estimates of world population, Population and Development Review 3 (1977)",
+    "US Census Bureau, Historical estimates of world population (summary table of the above)",
+]
+
+[[benchmark]]
+id = "world_literacy"
+title = "World literacy, all people"
+measure = "world_literacy"
+unit = "share of people"
+note = "Game literacy is each pop's literacy (the share of the pop that can read), weighted by pop size, so it reads as the share of all people who can read. Generous band: world-wide reconstructions are thin before 1800."
+points = [
+    [1337, 0.01, 0.08],
+    [1500, 0.02, 0.10],
+    [1600, 0.03, 0.11],
+    [1700, 0.05, 0.14],
+    [1800, 0.07, 0.17],
+    [1837, 0.08, 0.18],  # about 12 % of the world could read in 1820
+]
+sources = [
+    "Our World in Data, Literate and illiterate world population (van Zanden et al. 2014, OECD How Was Life?; world 12 % in 1820)",
+    "Buringh & van Zanden, Charting the rise of the West, Journal of Economic History 69 (2009) (book production and literacy, Europe)",
+    "Allen, Progress and poverty in early modern Europe, Economic History Review 56 (2003) (literacy of European cities)",
+    "UNESCO, Progress of literacy in various countries (1953) (19th-century reconstructions)",
+]
+
+[[benchmark]]
+id = "recovery_western_europe"
+title = "Western Europe back at its pre-plague population"
+measure = "recovery_year:macro_region:western_europe"
+unit = "year"
+low = 1450
+high = 1550
+note = "100 to 200 years after 1347; France and Italy regained their 1340 level in the 16th century, England took longer (about 1600-1650)."
+sources = [
+    "Livi Bacci, The Population of Europe (2000)",
+    "Herlihy, The Black Death and the Transformation of the West (1997)",
+    "Broadberry, Campbell et al., British Economic Growth 1270-1870 (2015) (England's 1348 level again only in the 17th century)",
+]
+
+[[benchmark]]
+id = "recovery_europe"
+title = "Europe back at its pre-plague population"
+measure = "recovery_year:super_region:europe"
+unit = "year"
+low = 1450
+high = 1550
+note = "Europe as a whole: back at its 1340 level around 1500 in the standard series (McEvedy & Jones, Biraben)."
+sources = [
+    "McEvedy & Jones, Atlas of World Population History (1978)",
+    "Livi Bacci, The Population of Europe (2000)",
+]
+
+[[benchmark]]
+id = "plague_depth_europe"
+title = "Black Death: share of Europe's people lost"
+measure = "plague_loss:super_region:europe"
+unit = "share"
+low = 0.30
+high = 0.50
+note = "From the last save before 1348 to the lowest save until 1362 (the first two waves)."
+sources = [
+    "Benedictow, The Black Death 1346-1353: The Complete History (2004) (about 50-60 %, the high end)",
+    "Herlihy (1997); Livi Bacci (2000); Gottfried, The Black Death (1983) (about a third)",
+]
+
+[[benchmark]]
+id = "plague_depth_world"
+title = "Black Death: share of the world's people lost"
+measure = "plague_loss:world"
+unit = "share"
+low = 0.10
+high = 0.30
+note = "World-wide the plague hit Europe, the Middle East and North Africa; East Asia's 14th-century losses are disputed. Same window as for Europe."
+sources = [
+    "Biraben (1979): world 443 M in 1340, 374 M in 1400 (-16 % over 60 years, the recovery between the waves included)",
+    "McEvedy & Jones (1978): world 360 M in 1300, 350 M in 1400",
+]

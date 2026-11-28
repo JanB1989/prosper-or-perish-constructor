@@ -564,8 +564,9 @@ def test_research_points_price_held_advances_for_land_owners_and_feed_map_charts
         assert video["key"] == "research" and (tmp_path / "maps" / "research.mp4").stat().st_size > 0
         assert logs[0].startswith("map research: 1 frames")  # the save without the table is left out
         page = rr.write_page(run, tmp_path, [video], payload).read_text(encoding="utf-8")
-        assert page.index("<h2 id=maps>") < page.index("maps/research.mp4")  # among the maps
-        assert "<h2 id=" not in page[page.index("<h2 id=maps>") + 1:page.index("maps/research.mp4")]
+        # the world maps are on their own page, linked from the overview
+        assert "maps/research.mp4" not in page and "href='maps.html'" in page
+        assert "maps/research.mp4" in (tmp_path / "maps.html").read_text(encoding="utf-8")
 
 
 def test_speed_chart_from_save_times_leaves_pauses_out(tmp_path: Path) -> None:
@@ -580,7 +581,11 @@ def test_speed_chart_from_save_times_leaves_pauses_out(tmp_path: Path) -> None:
     assert [s["pause"] for s in segments] == [False, False, False, True, False, False]
     assert all(abs(v - 25) < 1e-9 for _, v in speed_running(segments))
     (chart,) = speed_charts(run, xaxis(run))
-    assert chart["section"] == "speed" and "25.0 s on average" in chart["caption"] and "1 stretch " in chart["caption"]
+    assert chart["section"] == "speed" and "(25.0 s per game year) on average" in chart["caption"] and "1 stretch " in chart["caption"]
+    # game years per minute: 60 / 25 = 2.4, every stretch drawn, the paused one shaded
+    minutes = chart["views"][0]["option"]["series"][0]
+    assert minutes["markLine"]["data"][0]["yAxis"] == 2.4 and len(minutes["markArea"]["data"]) == 1
+    assert "30 game years in 0.3 h" in chart["caption"]
     # datasets without save file times get no chart
     assert not speed_segments(xaxis(run), snapshots.drop("mtime"))
     # the Years tile carries the same average

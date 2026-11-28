@@ -175,6 +175,9 @@ class RunData:
     improvements: pl.DataFrame = field(default_factory=pl.DataFrame)
     # the labour good per snapshot and market, the columns of market_goods (labour_charts, the goods page)
     labour: pl.DataFrame = field(default_factory=pl.DataFrame)
+    # config/run_benchmarks.toml (run_report_benchmarks.load_benchmarks) and their rows for this run (evaluate_all)
+    benchmarks: list[Any] = field(default_factory=list)
+    benchmark_rows: list[dict[str, Any]] = field(default_factory=list)
 
     @property
     def investment_prices(self) -> str:
@@ -1522,20 +1525,14 @@ def _summary(run: RunData) -> dict[str, object]:
             "burgher_first": burgher.get(first), "burgher_last": burgher.get(last), "leaders": leaders, **urban, **improvements}
 
 
-SECTIONS = (
-    ("population", "Population", "Who lives where, and how many have work."),
-    ("institutions", "Institutions", "How far the institutions have spread: a location has an institution once its "
-                                     "spread reaches 100 %."),
-    ("trade", "Trade", "What moved between markets and what did not: the routes and the trade balance of every market "
-                       "as videos, then trade per goods group, per good and per market."),
-    ("prices", "Prices", "Every good's price against its base price, and whether the world uses more than it makes."),
-    ("buildings", "Buildings", "Building levels, what they cost to build, and how much of the possible land "
-                               "improvement stands."),
-    ("towns", "Town rights & industry", "Which town rights and industry promotions the AI grants, where, and whether they "
-                                        "sit where their goods are made."),
-    ("countries", "Countries", "The largest countries by population and by income."),
-    ("speed", "Game speed", "How long the game took per game year, from the times the saves were written."),
+# the main page (2026-11-28, Jan: the overview and the benchmarks); the old sections are on their sub pages
+# (run_report_overview.MOVED: population, institutions -> knowledge; trade, prices, towns -> goods; buildings, countries -> budget)
+MAIN_SECTIONS = (
+    ("overview", "Benchmarks over the run", "The run's headline numbers against the bands we want them in (config/run_benchmarks.toml)."),
+    ("speed", "Game speed", "How fast the run ran, from the times the saves were written."),
+    ("powers", "Great powers", "The great powers and the largest countries at the chosen save: land, people, literacy, money, buildings, technology."),
 )
+SECTION_VIDEOS = {"trade": TRADE_VIDEOS, "towns": PROMOTION_VIDEOS}
 
 ECHARTS_URL = "https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"
 
@@ -1738,7 +1735,7 @@ PAGE_JS = r"""
     let snap = spec.snapshots.length - 1;
     while (snap > 0 && !(spec.rows[snap] || []).length) snap--;
     select.value = String(snap);
-    let sortIndex = Math.max(0, spec.columns.findIndex(c => c.key === spec.sort)), desc = true, all = false;
+    let sortIndex = Math.max(0, spec.columns.findIndex(c => c.key === spec.sort)), desc = !spec.ascending, all = false;
     const render = () => {
       const q = search.value.trim().toLowerCase();
       let rows = spec.rows[snap] || [];
@@ -1823,7 +1820,10 @@ def _table_card(t: dict[str, Any]) -> str:
             f"<p class=caption>{esc(t['caption'])}</p></section>")
 
 
-def write_page(run: RunData, out: Path, maps: list[dict[str, str]], payload: dict[str, Any]) -> Path:
+def write_page(run: RunData, out: Path, maps: list[dict[str, str]], payload: dict[str, Any],
+               placed: Mapping[str, str] | None = None) -> Path:
+    """The main page: overview, benchmarks, game speed, great powers. `placed`: old sections already drawn on a sub page
+    (run_report_overview.move_sections); the others stay here. The world maps go to maps.html."""
     start, end = run.years
     summary = _summary(run)
     first, last = summary["first"], summary["last"]  # type: ignore[assignment]
@@ -1866,27 +1866,37 @@ def write_page(run: RunData, out: Path, maps: list[dict[str, str]], payload: dic
                           f"{float(summary['improvements_first']) * 100:.0f}% in {start}"))  # type: ignore[arg-type]
     tile_html = "".join(f"<div class=tile><div class=label>{esc(a)}</div><div class=value>{esc(b)}</div><div class=sub>{esc(c)}</div></div>"
                         for a, b, c in tiles)
-    section_videos = {"trade": TRADE_VIDEOS, "towns": PROMOTION_VIDEOS}
-    in_sections = {key for keys in section_videos.values() for key in keys}
+    from prosper_or_perish_constructor.run_report_overview import MAPS_PAGE, MOVED, maps_page, redirect_js
+
+    placed = dict(placed or {})
+    in_sections = {key for keys in SECTION_VIDEOS.values() for key in keys}
     world_maps = "".join(_video_card(m) for m in maps if m["key"] not in in_sections)
-    sections, nav = [], ["<a href='#maps'>Maps</a>"]
-    goods_link = "<a href='goods.html' class=goodslink>Goods: what makes and uses them →</a>" if (out / "goods.html").is_file() else ""
-    if (out / "food.html").is_file():
-        goods_link += "<a href='food.html' class=goodslink>Food: stores, sources and eaters →</a>"
-    if (out / "budget.html").is_file():
-        goods_link += "<a href='budget.html' class=goodslink>Budget: where the money comes from and goes →</a>"
-    if (out / "knowledge.html").is_file():
-        goods_link += "<a href='knowledge.html' class=goodslink>Knowledge and work: technology, literacy, schools, jobs →</a>"
-    for key, title, lead in SECTIONS:
-        charts = [c for c in payload["charts"] if c["section"] == key]
-        tables = [t for t in payload["tables"] if t["section"] == key]
-        videos = "".join(_video_card(m) for m in maps if m["key"] in section_videos.get(key, ()))
+    sections, nav = [], []
+    if world_maps:
+        (out / MAPS_PAGE).write_text(maps_page(run.name, run.years, world_maps), encoding="utf-8")
+    pages = [("goods.html", "Goods: what makes and uses them, trade, prices, towns"), ("food.html", "Food: stores, sources and eaters"),
+             ("budget.html", "Budget: money, buildings, countries"), ("knowledge.html", "Knowledge and work: population, technology, literacy, jobs"),
+             (MAPS_PAGE, "Maps: the run as videos")]
+    goods_link = "".join(f"<a href='{p}' class=goodslink>{esc(label)} →</a>" for p, label in pages if (out / p).is_file())
+    # the main page: the overview sections, then any old section whose page is missing
+    main_sections = [*MAIN_SECTIONS, *[(k, title, lead) for k, (_, title, lead) in MOVED.items() if k not in placed]]
+    keys = {k for k, _, _ in main_sections}
+    shown = {**payload, "charts": [c for c in payload["charts"] if c["section"] in keys],
+             "tables": [t for t in payload["tables"] if t["section"] in keys]}
+    for key, title, lead in main_sections:
+        charts = [c for c in shown["charts"] if c["section"] == key]
+        tables = [t for t in shown["tables"] if t["section"] == key]
+        videos = "".join(_video_card(m) for m in maps if m["key"] in SECTION_VIDEOS.get(key, ()))
         if not (charts or tables or videos):
             continue
         nav.append(f"<a href='#{key}'>{esc(title)}</a>")
-        body = (f"<div class=grid>{videos}</div>" if videos else "") + "".join(_chart_card(c, payload) for c in charts) + "".join(
-            _table_card(t) for t in tables)
+        cards = "".join(f"<details><summary>{esc(t['title'])}</summary>{_table_card(t)}</details>" if t.get("collapsed") else _table_card(t)
+                        for t in tables)
+        body = (f"<div class=grid>{videos}</div>" if videos else "") + "".join(_chart_card(c, shown) for c in charts) + cards
         sections.append(f"<h2 id={key}>{esc(title)}</h2><p class=lead>{esc(lead)}</p>{body}")
+    if world_maps and not (out / MAPS_PAGE).is_file():
+        sections.append(f"<h2 id=maps>Maps</h2><p class=lead>One frame per save.</p><div class=grid>{world_maps}</div>")
+    payload = shown
     data = json.dumps(payload, separators=(",", ":"), allow_nan=False).replace("</", "<\\/")
     page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1899,13 +1909,14 @@ def write_page(run: RunData, out: Path, maps: list[dict[str, str]], payload: dic
 <div class=muted>Prosper or Perish · observer run {start}–{end} · {run.snapshots.height} saves</div>
 <div class=tiles>{tile_html}</div>
 <nav>{goods_link}{''.join(nav)}</nav>
-<h2 id=maps>Maps</h2><p class=lead>One frame per save.</p><div class=grid>{world_maps}</div>
+{_benchmark_panel(run.benchmark_rows)}
 {''.join(sections)}
 <footer>Generated {datetime.now().strftime('%Y-%m-%d %H:%M')} by <code>ppc report</code> from {run.snapshots.height} saves. Charts: Apache ECharts.</footer>
 </main>
 <script id=report-data type="application/json">{data}</script>
 <script src="{ECHARTS_URL}"></script>
 <script>{PAGE_JS}</script>
+<script>{redirect_js(placed)}</script>
 </body></html>
 """
     path = out / "index.html"
@@ -1941,6 +1952,62 @@ def _improvement_model(repo: Path, project: Path, log: Callable[[str], None]) ->
         return None
     log(f"improvements: {len(model.units)} caps, {model.members.height} buildings ({time.perf_counter() - started:.1f}s)")
     return model
+
+
+def benchmark_rows(run: RunData, knowledge: Mapping[str, Any] | None = None) -> list[dict[str, Any]]:
+    """The run's status on every benchmark (run_report_benchmarks); knowledge: write_knowledge_page's results (the
+    world's literacy)."""
+    from prosper_or_perish_constructor.run_report_benchmarks import evaluate_all, run_measures
+
+    if not run.benchmarks:
+        return []
+    xs = dict(xaxis(run).select("snapshot_id", "x").iter_rows())
+    literacy = None
+    if knowledge and knowledge.get("world"):
+        literacy = list(zip(knowledge["years"], knowledge["world"].get("lit_all") or []))
+    columns = [c for c in ("snapshot_id", "total_population", "macro_region", "super_region") if c in run.locations.columns]
+    return evaluate_all(run.benchmarks, run_measures(run.locations.select(columns), xs, literacy))
+
+
+def overview(run: RunData, out: Path, maps: list[dict[str, str]], payload: dict[str, Any], knowledge: Mapping[str, Any],
+             dataset: Path | None, log: Callable[[str], None] = print) -> dict[str, str]:
+    """The main page's headline charts and ledger into the payload, then the old sections onto their sub pages; returns
+    section -> page (run_report_overview)."""
+    from prosper_or_perish_constructor import run_report_overview as ov
+
+    charts = payload["charts"]
+    at = next((i for i, c in enumerate(charts) if c["key"] == "world_population"), None)
+    if at is not None:
+        ov.recovery_marks(run, charts[at]["views"][0]["option"], run.benchmark_rows)
+    literacy = ov.literacy_chart(run, knowledge)
+    if literacy is not None:
+        charts.insert(0 if at is None else at + 1, literacy)
+    speed = next((c for c in charts if c["key"] == "seconds_per_year"), None)
+    if speed is not None and dataset is not None:
+        compared = ov.comparison_view(ov.speed_comparison(dataset, run.playthrough_id))
+        if compared is not None:
+            speed["views"].append(compared)
+            speed["caption"] += " Runs compared: game years per minute of every run in the dataset with 20 saves or more (this run dark)."
+    payload["tables"] += ov.ledger_tables(run, knowledge)
+    placed = ov.move_sections(out, payload, maps, SECTION_VIDEOS)
+    log(f"overview: sections moved {placed}")
+    return placed
+
+
+def _benchmark_panel(rows: list[dict[str, Any]]) -> str:
+    if not rows:
+        return ""
+    esc = html.escape
+    colour = {"inside": "var(--pos)", "no data": "var(--muted)"}
+    body = "".join(
+        f"<tr><td><b>{esc(r['title'])}</b><div class=muted style='font-size:12px'>{esc(r['note'])}</div></td>"
+        f"<td class=num>{esc(r.get('display_value') or '–')}</td><td class=wide>{esc(r.get('band') or '')}</td>"
+        f"<td style='color:{colour.get(r['status'], 'var(--neg)')};font-weight:600;white-space:nowrap'>{esc(r['status'])}</td>"
+        f"<td class=wide>{esc(r.get('summary') or '')}</td></tr>" for r in rows)
+    return ("<section class=card id=benchmarks-panel><header><h3>Benchmarks</h3></header><div class=table-wrap><table>"
+            "<thead><tr><th>Benchmark</th><th class=num>Run</th><th>Target band</th><th>Status</th><th>Where it leaves the band</th></tr></thead>"
+            f"<tbody>{body}</tbody></table></div><p class=caption>Bands from published estimates, generous on purpose (config/run_benchmarks.toml, "
+            "with sources). Run: the last save inside the band's years, or the measured year or share.</p></section>")
 
 
 def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, playthrough: str | None = None,
@@ -1995,12 +2062,15 @@ def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, pl
                                       good_icon_sources(repo, project), out, log)
     # independent steps side by side: the goods and food pages (from the flows above), the map videos, the trade and
     # promotion maps, and the charts here
+    from prosper_or_perish_constructor.run_report_benchmarks import load_benchmarks
     from prosper_or_perish_constructor.run_report_knowledge import write_knowledge_page
 
+    run.benchmarks = load_benchmarks(repo)
+    knowledge: dict[str, Any] = {}
     with ThreadPoolExecutor(6) as pool:
         budget_page = pool.submit(write_budget_page, run, out, repo=repo, dataset=dataset, cache=budget_cache, log=log)
         knowledge_page = pool.submit(write_knowledge_page, run, out, repo=repo, project=project, dataset=dataset,
-                                     cache=out_root / ".knowledge_cache" / playthrough, log=log)
+                                     cache=out_root / ".knowledge_cache" / playthrough, results=knowledge, log=log)
         pages = pool.submit(write_goods_page, run, out, repo=repo, project=project, dataset=dataset, cache=goods_cache,
                             canvas=canvas, fps=fps, prepared=prepared, log=log)
         location_maps = pool.submit(render_maps, run, canvas, out / "maps", repo=repo, project=project, fps=fps, log=log)
@@ -2012,7 +2082,9 @@ def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, pl
         pages.result()
         budget_page.result()
         knowledge_page.result()
-    page = write_page(run, out, maps, payload)
+    run.benchmark_rows = benchmark_rows(run, knowledge)
+    placed = overview(run, out, maps, payload, knowledge, dataset, log)
+    page = write_page(run, out, maps, payload, placed)
     (out / "report.json").write_text(json.dumps({
         "playthrough_id": run.playthrough_id, "name": run.name, "years": run.years, "saves": run.snapshots.height,
         "maps": maps, "charts": [{"key": c["key"], "section": c["section"], "title": c["title"]} for c in payload["charts"]],
@@ -2021,6 +2093,9 @@ def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, pl
         "food_page": (out / "food.html").is_file(),
         "budget_page": (out / "budget.html").is_file(),
         "knowledge_page": (out / "knowledge.html").is_file(),
+        "benchmarks": run.benchmark_rows,
+        "moved_sections": placed,
+        "maps_page": (out / "maps.html").is_file(),
     }, indent=2), encoding="utf-8")
     log(f"report written to {page} ({page.stat().st_size / 1e6:.1f} MB) in {time.perf_counter() - started:.1f}s")
     return page

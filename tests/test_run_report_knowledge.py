@@ -33,7 +33,8 @@ def _dataset(root: Path) -> Path:
                       "location_id": [1, 2, 1, 1, 3], "level": [3.0, 2.0, 5.0, 2.0, 1.0], "employed": [0.25, None, 4.0, 0.1, 0.1],
                       "open": [True, False, True, True, True]},
         "country_advances": {"country_id": [1, 1, 1, 2], "advance": ["a", "b", "x", "c"]},
-        "countries": {"country_id": [1, 2], "country_tag": ["FRA", "PRE"], "country_name": ["France", "Pretender"]},
+        "countries": {"country_id": [1, 2], "country_tag": ["FRA", "PRE"], "country_name": ["France", "Pretender"], "capital": [1, None]},
+        "country_ai": {"country_id": [1, 2], "great_power_rank": [1, None], "income": [10.0, 1.0], "gold": [5.0, 0.0]},
     }
     dataset = root / "dataset"
     for table, data in tables.items():
@@ -126,17 +127,104 @@ def test_page_data_per_scope_and_cache(tmp_path: Path) -> None:
     assert "knowledge/index.js" in page and "knowledge/summary.js" in page and 'name="robots"' in page and "index.html" in page
 
 
+def test_a_shortage_that_halves_in_ten_years() -> None:
+    import numpy as np
+
+    from prosper_or_perish_constructor import run_report_knowledge_dynamics as kd
+
+    years = [1395.0 + 5 * i for i in range(8)]
+    # location 0: no shortage, then 1,000 unfilled jobs that fall by a quarter every five years; 5,000 jobs there
+    # location 1: a gap of 50 people, below the threshold, never counts
+    gap = np.array([[0.0, 1.0, 0.75, 0.5, 0.25, 0.0, -0.2, 0.0], [0.05] * 8], dtype=np.float32)
+    jobs = np.full_like(gap, 5.0)
+    hist = kd.cohort_curves(gap, jobs, np.array([1, 1]), years, 2)
+    curve = kd.cohort_payload(hist, 0)
+    assert curve["all"]["weight"] == 1.0 and "e1" in curve and "e2" not in curve  # started in 1400
+    assert curve["all"]["mean"][:5] == [1.0, 0.75, 0.5, 0.25, 0.0]
+    assert curve["all"]["half"] == 10.0 and curve["all"]["mean"][-1] is None  # 50 years later is past the run's end
+    # the surplus at 1425 (200 idle people of 1,000 people would be one): the other direction
+    people = np.full_like(gap, 1.0)
+    assert kd.cohort_payload(kd.cohort_curves(gap, people, np.array([1, 1]), years, 2, surplus=True), 0)["all"]["mean"][:2] == [1.0, 0.0]
+
+
+def test_a_school_event_with_a_known_gain() -> None:
+    import numpy as np
+
+    from prosper_or_perish_constructor import run_report_knowledge_dynamics as kd
+
+    years = [1400.0 + 5 * i for i in range(6)]
+    # location 0 gains a Village School level at the third save: literacy 10 -> 12, 15, 20 (one level);
+    # location 1, same region, no school: +1 point every save
+    levels = np.array([[0, 0, 1, 1, 1, 1], [0] * 6], dtype=np.float32)
+    lit = np.array([[10, 10, 12, 15, 20, 20], [5, 6, 7, 8, 9, 10]], dtype=np.float32)
+    size = np.ones_like(lit)
+    hist = kd.event_curves(levels, lit, size, np.array([1, 1]), years, 2)
+    event = kd.event_payload(hist, 0)["all"]
+    assert event["n"] == 1
+    assert event["mean"][:4] == [2.0, 5.0, 10.0, 10.0]  # 0, 5, 10, 15 years after
+    assert event["control"][:3] == [1.0, 2.0, 3.0]  # the comparable location over the same windows
+    assert event["g10"] == 10.0 and event["rate10"] == 1.0 and event["g50"] is None
+
+
+def test_the_great_powers_ledger_and_the_moved_sections(tmp_path: Path) -> None:
+    from prosper_or_perish_constructor import run_report_overview as ov
+    from prosper_or_perish_constructor.run_report import Labels
+
+    data = _data()
+    flows = rk.save_knowledge(_dataset(tmp_path), "run", "s1", data)
+    france = flows["countries"].row(0, named=True)
+    assert france["gp_rank"] == 1 and france["capital_region"] == "western_europe" and france["levels"] == 12.0
+    locations = pl.DataFrame({"snapshot_id": ["s1"], "total_population": [100.0], "unemployed_peasants": [0.0],
+                              "macro_region": ["western_europe"], "super_region": ["europe"]})
+    run = SimpleNamespace(labels=Labels(), locations=locations,
+                          snapshots=pl.DataFrame({"snapshot_id": ["s1"], "year": [1337], "date": ["1337.4.1"], "date_sort": [13370401]}))
+    great, large = ov.ledger_tables(run, {"loaded": [flows], "totals": data.tree_totals()})
+    columns = [c["key"] for c in great["columns"]]
+    row = dict(zip(columns, great["rows"][0][0]))
+    assert row["rank"] == 1 and row["country"] == "France" and row["locations"] == 2 and row["people"] == 150.0
+    assert row["share"] == pytest.approx(150 / 160 * 100) and row["burghers"] == 15.0 and row["tree"] == 50.0
+    assert row["literacy"] == pytest.approx(1040 / 45, rel=1e-3) and row["region"] == "Western Europe"
+    assert large["collapsed"] and len(large["rows"][0]) == 1  # the landless pretender never appears
+    # an old section goes to the end of its page's main column with its data and the chart script
+    page = tmp_path / "goods.html"
+    page.write_text(f"<html><body><div class=main>x{ov.MOVED_MARK}</div><script src=e></script></body></html>", encoding="utf-8")
+    payload = {"charts": [{"key": "price_index", "section": "prices", "title": "P", "caption": "c", "height": 300,
+                           "views": [{"label": "a", "unit": "num", "option": {}}]}], "tables": [], "goods": {}, "groups": []}
+    placed = ov.move_sections(tmp_path, payload, [], {})
+    text = page.read_text(encoding="utf-8")
+    assert placed == {"prices": "goods.html"} and "<h2 id=prices>" in text and 'data-key=\'price_index\'' in text
+    assert text.index("<h2 id=prices>") < text.index("</div><script src=e>") and "report-data" in text
+    assert "goods.html#prices" in ov.redirect_js(placed)
+
+
+def _ids(html: str) -> list[str]:
+    import re
+    from collections import Counter
+
+    ids = Counter(re.findall(r"""<[a-z0-9]+[^<>]*?\bid=["']?([A-Za-z0-9_-]+)""", html))
+    return [name for name, n in ids.items() if n > 1]
+
+
+def test_no_page_uses_an_element_id_twice() -> None:
+    from prosper_or_perish_constructor.run_report_budget_page import budget_page_html
+    from prosper_or_perish_constructor.run_report_food_page import food_page_html
+    from prosper_or_perish_constructor.run_report_goods_page import goods_page_html
+    from prosper_or_perish_constructor.run_report_overview import maps_page
+
+    for page in (budget_page_html("r", (1, 2)), food_page_html("r", (1, 2)), goods_page_html("r", (1, 2)), maps_page("r", (1, 2), "")):
+        assert _ids(page) == []
+
+
 def test_no_element_id_twice_and_every_chart_draws_into_its_own_box() -> None:
     # 2026-11-28: the Education heading and its chart both had id "schools"; the chart drew into the heading, so the
     # heading lost its text and "Schools over the run" stayed empty
     import re
-    from collections import Counter
 
     from prosper_or_perish_constructor.run_report_knowledge_page import KNOWLEDGE_JS, knowledge_page_html
 
     html = knowledge_page_html("run", (1342, 1837))
-    ids = Counter(re.findall(r"""<[a-z0-9]+[^<>]*?\bid=["']?([A-Za-z0-9_-]+)""", html))
-    assert [name for name, n in ids.items() if n > 1] == []
+    assert _ids(html) == []
     boxes = set(re.findall(r"""<div id=["']?([A-Za-z0-9_-]+)["']? class=["']?chart""", html))
-    drawn = set(re.findall(r"""\blines\('([a-z_]+)'""", KNOWLEDGE_JS))
+    drawn = set(re.findall(r"""\b(?:lines|curves)\('([a-z_]+)'""", KNOWLEDGE_JS))
+    assert {"balance", "cohort", "events", "vsgroups"} <= drawn
     assert drawn and drawn <= boxes

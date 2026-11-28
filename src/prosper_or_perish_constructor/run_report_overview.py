@@ -5,7 +5,6 @@ speed, the great powers ledger; every other section of the old main page is draw
 - `literacy_chart`: the world's literacy (all people, from the knowledge page's tables) against its target band;
 - `ledger_tables`: the great powers in the game's rank order and the largest countries by people, per save, from the
   knowledge page's per-save tables (land owners only, so dead countries never appear);
-- `speed_comparison`: game years per real minute of every run in the dataset (save file times kept in the manifest).
 """
 
 from __future__ import annotations
@@ -249,40 +248,6 @@ def ledger_tables(run: RunData, knowledge: Mapping[str, Any]) -> list[dict[str, 
          "caption": "The same columns for the most populous countries of the save; rank is empty for countries that are no great power.",
          "columns": columns, "snapshots": labels, "rows": large, "sort": "people", "limit": LARGE_COUNTRIES, "collapsed": True},
     ]
-
-
-def speed_comparison(dataset: Path, current: str) -> list[dict[str, Any]]:
-    """[{run, name, years_per_minute, hours, saves}] for every run in the dataset with at least 20 saves, oldest first."""
-    manifest = pl.read_parquet(dataset / "manifest.parquet")
-    out = []
-    for (playthrough,), part in manifest.group_by("playthrough_id"):
-        if part.height < 20 or part["mtime"].null_count() == part.height:
-            continue
-        snapshots = part.select("snapshot_id", "date", "year", "date_sort", "mtime").unique("snapshot_id").sort("date_sort")
-        holder = type("Run", (), {"snapshots": snapshots})()
-        segments = speed_segments(xaxis(holder), snapshots)
-        average = speed_average(segments)
-        if average is None:
-            continue
-        branch = playthrough[36:].lstrip("_")  # a reloaded older save: <id>_r<yyyy_mm_dd>
-        name = playthrough[:8] + (f" ({branch[:5]})" if branch else "")
-        out.append({"run": playthrough, "name": name, "current": playthrough == current,
-                    "years_per_minute": 60.0 / average, "hours": (snapshots["mtime"].max() - snapshots["mtime"].min()) / 3600,
-                    "started": float(snapshots["mtime"].min()), "saves": snapshots.height})
-    return sorted(out, key=lambda r: r["started"])
-
-
-def comparison_view(rows: list[dict[str, Any]]) -> dict[str, Any] | None:
-    if len(rows) < 2:
-        return None
-    option = {
-        "tooltip": {"trigger": "axis", "confine": True}, "grid": {"left": 8, "right": 20, "top": 20, "bottom": 30, "containLabel": True},
-        "xAxis": {"type": "category", "data": [r["name"] for r in rows], "axisLabel": {"interval": 0, "rotate": 30}},
-        "yAxis": {"type": "value", "name": "game years per minute"},
-        "series": [{"type": "bar", "name": "Game years per minute", "data": [
-            {"value": _r(r["years_per_minute"]), "itemStyle": {"color": WORLD if r["current"] else "#6da7ec"}} for r in rows]}],
-    }
-    return view("Runs compared", "num", option)
 
 
 # --------------------------------------------------------------------------------------------------------

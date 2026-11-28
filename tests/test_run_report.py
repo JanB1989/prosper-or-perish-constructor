@@ -581,10 +581,10 @@ def test_speed_chart_from_save_times_leaves_pauses_out(tmp_path: Path) -> None:
     assert [s["pause"] for s in segments] == [False, False, False, True, False, False]
     assert all(abs(v - 25) < 1e-9 for _, v in speed_running(segments))
     (chart,) = speed_charts(run, xaxis(run))
-    assert chart["section"] == "speed" and "(25.0 s per game year) on average" in chart["caption"] and "1 stretch " in chart["caption"]
-    # game years per minute: 60 / 25 = 2.4, every stretch drawn, the paused one shaded
-    minutes = chart["views"][0]["option"]["series"][0]
-    assert minutes["markLine"]["data"][0]["yAxis"] == 2.4 and len(minutes["markArea"]["data"]) == 1
+    assert chart["section"] == "speed" and "25.0 seconds per game year on average" in chart["caption"] and "1 stretch " in chart["caption"]
+    # 2026-11-28 (Jan): one view only, seconds per game year, as the chart was before; the per-minute view and the
+    # comparison of runs are gone
+    assert [v["label"] if "label" in v else v.get("name") for v in chart["views"]] == ["Seconds per game year"]
     assert "30 game years in 0.3 h" in chart["caption"]
     # datasets without save file times get no chart
     assert not speed_segments(xaxis(run), snapshots.drop("mtime"))

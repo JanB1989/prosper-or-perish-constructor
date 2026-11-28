@@ -1273,30 +1273,15 @@ def speed_charts(run: RunData, x: pl.DataFrame) -> list[dict[str, Any]]:
          "showSymbol": False, "smooth": 0.3, "lineStyle": {"width": 3}, "emphasis": {"focus": "series"}},
     ]
     pauses = len(segments) - len(kept)
-    # game years per real minute, every stretch drawn; paused stretches shaded, not hidden
-    per_minute: list[list[Any]] = []
-    for s in segments:
-        rate = _r(s["years"] / s["seconds"] * 60)
-        per_minute += [[_ms(s["start"]), rate], [_ms(s["end"]), rate]]
-    minute_option = line_option(xs, [], unit="num")
-    minute_option["color"] = [CATEGORICAL[0]]
-    minute_option["series"] = [{
-        "type": "line", "name": "Game years per real minute", "data": per_minute, "showSymbol": False, "lineStyle": {"width": 1.5},
-        "areaStyle": {"opacity": 0.18}, "emphasis": {"focus": "series"},
-        "markLine": {"silent": True, "symbol": "none", "label": {"formatter": f"average {60 / average:.2f}", "position": "insideEndTop"},
-                     "lineStyle": {"type": "dashed", "color": "#8a8a86", "width": 1}, "data": [{"yAxis": _r(60 / average)}]},
-        "markArea": {"silent": True, "itemStyle": {"color": "#e34948", "opacity": 0.12}, "label": {"show": True, "fontSize": 10, "position": "insideTop"},
-                     "data": [[{"xAxis": _ms(s["start"]), "name": "paused"}, {"xAxis": _ms(s["end"])}] for s in segments if s["pause"]]},
-    }]
     wall = sum(s["seconds"] for s in segments)
     running_time = sum(s["seconds"] for s in kept) + sum(s["years"] * average for s in segments if s["pause"])
     caption = (f"How fast the run ran, from the saves' file times (kept in the dataset's manifest): {sum(s['years'] for s in segments):.0f} game years "
                f"in {wall / 3600:.1f} h between the first and the last save, {running_time / 3600:.1f} h without the pauses; "
-               f"{60 / average:.2f} game years per real minute ({average:.1f} s per game year) on average. Includes saving. "
+               f"{average:.1f} seconds per game year on average. Includes saving. "
                + (f"{pauses} stretch{'es' if pauses != 1 else ''} more than {PAUSE_FACTOR}× slower than {'their' if pauses != 1 else 'its'} "
                   f"neighbours (paused, about {paused / 60:.0f} min) are shaded and stay out of the averages." if pauses else "No paused stretches found."))
     return [chart("seconds_per_year", "speed", "Game speed on the PC that ran it", caption,
-                  [view("Game years per minute", "num", minute_option), view("Seconds per game year", "sec", option)], height=380)]
+                  [view("Seconds per game year", "sec", option)], height=380)]  # one view only (Jan, 2026-11-28)
 
 
 def build_payload(run: RunData) -> dict[str, Any]:

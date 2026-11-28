@@ -2009,12 +2009,6 @@ def overview(run: RunData, out: Path, maps: list[dict[str, str]], payload: dict[
     at = next((i for i, c in enumerate(charts) if c["key"] == "world_population"), None)
     headline = [c for c in (ov.literacy_chart(run, knowledge), ov.economy_chart(run), ov.plague_chart(run)) if c is not None]
     charts[(0 if at is None else at + 1):(0 if at is None else at + 1)] = headline
-    speed = next((c for c in charts if c["key"] == "seconds_per_year"), None)
-    if speed is not None and dataset is not None:
-        compared = ov.comparison_view(ov.speed_comparison(dataset, run.playthrough_id))
-        if compared is not None:
-            speed["views"].append(compared)
-            speed["caption"] += " Runs compared: game years per minute of every run in the dataset with 20 saves or more (this run dark)."
     payload["tables"] += ov.ledger_tables(run, knowledge)
     placed = ov.move_sections(out, payload, maps, SECTION_VIDEOS)
     log(f"overview: sections moved {placed}")

@@ -1053,10 +1053,11 @@
   (`pp_library_max_level`: 1, town 2, city and megalopolis 3); a University needs two Library levels in its location
   (`pp_library_levels >= 2` in `allow`, read only when it is built). The **Academy of Sciences**
   (`pp_academy_of_sciences`, `building_types/pp_school_buildings.txt`) stands in the capital: one level per three
-  Universities of the country, at most ten (two per three, at most twenty, since the rework below;
+  Universities of the country, at most ten (two per three, at most twenty, since the rework below; four per three, at
+  most forty, since the half steps of 2026-11-29;
   `pp_academy_university_levels`, a walk over the owner's locations that runs for the capital only), research speed per staffed level through `capital_country_modifier` and, since 2026-11-28
   (Jan: a small country-wide bonus, never the country's main source), half a point of maximum literacy for every
-  class per staffed level (`global_<class>_max_literacy = 0.5` for the six classes; five points at ten levels; run
+  class per staffed level (`global_<class>_max_literacy = 0.5` for the six classes, 0.25 since 2026-11-29; five points at ten levels; run
   bd7d9616: nine countries built it from 1692, six levels at most, 18 in 1837), unlocked by
   `pp_academy_of_sciences_advance` (Scientific Revolution tree). Until the rework below it was gone when the capital
   moved (`remove_if`) and had `location_potential = { counts_as_capital = yes }` like vanilla's Chancery. The
@@ -1089,6 +1090,28 @@
     capital returns. A new owner whose capital it becomes uses it if it has no Society of its own.
   - Twenty staffed levels: research speed +40 % and maximum literacy +10 for every class country-wide (per level
     unchanged: +2 %, +0.5).
+- **Society of Sciences half steps (2026-11-29, Jan; not tested in game; replaces the numbers above).** Run 0f0a5482:
+  5 levels in the world at 10,000 x n. Jan's rule: half the effect per level, twice the levels and everything that
+  feeds the cap, so each step is half as large and the full build-out gives the same; the price is cut to what the AI
+  can pay.
+  - Levels: twice the old cap, 2 x floor(2 x University sites / 3), at most forty (`pp_academy_university_levels`;
+    1 site 0, 2 sites 2, 3 sites 4, 12 sites 16), still one at a time; 548 days a level (1,095 before).
+  - Price: 2,500 gold (`pp_academy_of_sciences_price`), `increase_per_level_cost = 0.2`: level n costs
+    2,500 + 500 x (n - 1), level 16 10,000, level 40 22,000, all forty 490,000 (the old twenty cost 2.1 M). Why: the
+    AI can only pay what it holds, about 3 x its tax base.
+  - Per staffed level: research speed +1 %, maximum literacy +0.25 for each of the six classes, local cultural
+    influence 0.125; upkeep books, paper, glass 0.25 and tools 0.1. Employment per level unchanged
+    (`religious_building_employment`). At forty staffed levels: +40 % research, +10 literacy per class, as before.
+  - AI weight: `pp_academy_gold_spare` = owner's gold - next price; the 1.5 x tax base reserve is gone (run 0f0a5482:
+    21 countries had the advance and room, none met price + reserve; the AI keeps about 3 x its tax base and builds
+    only while its gold stands at 3 x tax base or more). Weight 200 + 0.02 x the next price (250 to 640; 200 is the
+    size at which the run's five levels were bought, 0.02 x 2,500 alone is not proven).
+  - Replay, not an in-game test: each country's gold per five-year snapshot (the AI builds only at 3 x tax base and
+    buys what it can pay): the old rule gives 4-5 levels in run 0f0a5482, the run built 5. The new numbers give
+    55-78 levels in 18-20 of the 22 countries with two or more University sites in that run (France 3-16, the Papal
+    States 12, Castile 3-4, Hungary 0-3, Milan 0-6; the low figure counts only months seen at the buffer), and
+    112-129 levels in 26-28 of 31 countries in run 2ae8dd7a (Great Britain 16, Spain 16, Two Sicilies 16-24).
+    5,000 x n gave 18 levels in 12 of 22.
 - Game start: `[worldbuilder.start.foundations]` (constructor.toml, `start_simulation.lay_foundations`) gives every
   location with a start University two Library levels before the invalid rows are dropped, and the advance lock leaves
   those rows alone (Gladzor). All 23 historic Universities stay.

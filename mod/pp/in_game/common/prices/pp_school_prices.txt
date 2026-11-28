@@ -4,6 +4,10 @@
 # countries with the advance held under 30,000 gold: "Reduce base price by a really big amount, down to 10,000, but
 # increase scaling"): the first level 10,000 gold (was 30,000); with the building's increase_per_level_cost 1.0 (was
 # 0.5) level n costs 10,000 x n, the twentieth 200,000 and all twenty 2.1 M.
+# 2026-11-29 (after run 0f0a5482: 5 levels in the world; twice the levels, half the effect per level): the first level
+# 2,500 gold, +500 per level standing (increase_per_level_cost 0.2): level n costs 2,500 + 500 x (n - 1), level 16
+# 10,000, level 40 22,000, all forty 490,000 against 2.1 M for the old twenty. Why: the AI can only pay what it holds,
+# about 3 x its tax base (a replay of each country's gold in runs 0f0a5482 and 2ae8dd7a; pp_school_values.txt).
 # Final gold: zz_pp_building_price_stockpile.txt does not touch this key. The engine divides it by the construction
 # efficiency like every price.
-pp_academy_of_sciences_price = { gold = 10000 }
+pp_academy_of_sciences_price = { gold = 2500 }

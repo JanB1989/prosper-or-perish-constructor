@@ -28,13 +28,14 @@ pp_trade_school_maintenance = {
 	category = building_maintenance
 }
 
-# Academy of Sciences (education pyramid 2026-11-27): upkeep per level. Provisional.
+# Academy of Sciences (education pyramid 2026-11-27): upkeep per level. Provisional. Halved 2026-11-29 with the half
+# steps (half the effect per level, twice the levels; was books, paper, glass 0.5 and tools 0.2).
 pp_academy_of_sciences_maintenance = {
 	icon_type = building_type
 	icon = pp_academy_of_sciences
-	books = 0.5
-	paper = 0.5
-	glass = 0.5 # lenses and vessels
-	tools = 0.2 # instruments
+	books = 0.25
+	paper = 0.25
+	glass = 0.25 # lenses and vessels
+	tools = 0.1 # instruments
 	category = building_maintenance
 }

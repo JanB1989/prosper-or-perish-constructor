@@ -132,8 +132,10 @@ pp_library_levels = {
 }
 
 # Academy of Sciences, shown as the Society of Sciences (capital only). Rework 2026-11-28 (Jan: "double the possible
-# levels based on universities ... they need to come in slowly also"): two levels per three Universities in the owner's
-# locations, at most twenty (one per three, at most ten, until then), and one level at a time: the cap is the levels
+# levels based on universities ... they need to come in slowly also"): since 2026-11-29 twice the old cap,
+# 2 x floor(2 x University sites / 3) in the owner's locations, at most forty (half the effect per level, twice the
+# levels; the first step still needs two sites: 1 site 0, 2 sites 2, 3 sites 4, 12 sites 16). floor(2 x sites / 3), at
+# most twenty, from 2026-11-28; one per three, at most ten, before. One level at a time: the cap is the levels
 # standing + 1, and the engine counts a level under construction against max_levels, so the next can start only when
 # it is finished (the logistics buildings' rule, pp_logistics_level_caps.txt). Outside the capital the cap is 0 (new
 # levels only in the capital; standing levels above a cap are kept): the University walk runs for the capital only.
@@ -161,7 +163,8 @@ pp_academy_university_levels = {
 	}
 	divide = 3
 	floor = yes
-	max = 20
+	multiply = 2
+	max = 40
 }
 
 # Location scope: the Society's levels standing here, and that + 1 (the one-at-a-time cap)
@@ -179,22 +182,32 @@ pp_academy_next_level = {
 }
 
 # Location scope: the gold price of the next level before construction efficiency: the price key
-# (prices/pp_school_prices.txt, 10,000) x (1 + increase_per_level_cost 1.0 x the levels standing); 30,000 and 0.5 until
-# the night of 2026-11-28. Keep both numbers in step with the building and the price file (tests/test_schools.py).
+# (prices/pp_school_prices.txt, 2,500 since 2026-11-29) x (1 + increase_per_level_cost 0.2 x the levels standing):
+# 2,500 + 500 a level standing; 10,000 and 1.0 from the night of 2026-11-28, 30,000 and 0.5 before. Keep both numbers
+# in step with the building and the price file (tests/test_schools.py).
 pp_academy_next_price = {
 	value = this.pp_academy_levels
-	multiply = 1
+	multiply = 0.2
 	add = 1
-	multiply = 10000
+	multiply = 2500
 }
 
 # AI (2026-11-28, Jan: "They should be building it. If they are rich, they should be building it."): an AI-side weight,
 # because the engine values the Society at almost nothing (research speed about +2.8 for a level against a cost term of
 # about -0.0055 x its price: -39 at 7,200, -61 at 11,250, run 2ae8dd7a). 0 unless the owner has the advance, this is
-# the capital, a next level is allowed and the treasury holds the next level's price plus the AI's own reserve (1.5 x
-# tax base, the engine's war readiness rule); then 0.02 x the price: about 3.7 times the cost term at every level (200
-# for the first level, 4,000 for the last at 10,000 x n), so it beats the cost term and most ordinary candidates while it is
-# affordable, and poor countries are never pushed into it. Not divided by income: that buries it for the rich.
+# the capital, a next level is allowed and the treasury holds the next level's price; then 200 + 0.02 x the price
+# (250 for the first level, 640 for the fortieth at 22,000). 200 is the size at which run 0f0a5482's five levels were
+# bought (0.02 x the price alone, 50 at 2,500, is not proven); the price term keeps it above the engine's cost term at
+# every level. Poor countries are never pushed into it. Not divided by income: that buries it for the rich.
+# The reserve of 1.5 x tax base on top of the price went on 2026-11-29: in run 0f0a5482, 21 countries had the advance
+# and room and none ever met it, because the AI keeps about 3 x its tax base in gold, spends the rest and builds only
+# while its gold stands at 3 x tax base or more.
+# Replay, not an in-game test (2026-11-29): each country's gold per five-year snapshot (the AI builds only at 3 x tax
+# base and buys what it can pay): the old rule gives 4-5 levels in run 0f0a5482, the run built 5. The new numbers give
+# 55-78 levels in 18-20 of the 22 countries with two or more University sites in that run (France 3-16, the Papal
+# States 12, Castile 3-4, Hungary 0-3, Milan 0-6; the low figure counts only months seen at the buffer), and 112-129
+# levels in 26-28 of 31 countries in run 2ae8dd7a (Great Britain 16, Spain 16, Two Sicilies 16-24). 5,000 x n gave 18
+# levels in 12 of 22.
 pp_academy_ai_weight = {
 	value = 0
 	if = {
@@ -206,6 +219,7 @@ pp_academy_ai_weight = {
 		}
 		value = this.pp_academy_next_price
 		multiply = 0.02
+		add = 200
 	}
 }
 
@@ -215,12 +229,12 @@ pp_academy_room = {
 	subtract = this.pp_academy_levels
 }
 
-# Location scope: the owner's gold left after the next level and the reserve (1.5 x tax base); negative = not affordable
+# Location scope: the owner's gold left after the next level; negative = not affordable (no reserve since 2026-11-29,
+# see pp_academy_ai_weight)
 pp_academy_gold_spare = {
 	value = 0
 	scope:owner ?= {
 		add = gold
-		subtract = { value = country_tax_base multiply = 1.5 }
 	}
 	subtract = this.pp_academy_next_price
 }

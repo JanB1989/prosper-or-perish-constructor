@@ -1,0 +1,64 @@
+﻿# Prosper or Perish - the realm keeps its seat (2026-11-29).
+# When rebels win a civil war and take over the country they rose against, the new rulers sit in the capital the
+# country had when the war began, if they hold it. Without this the capital ends where the rebels first raised their
+# flag: in run fda925aa England was ruled from Abbeville, a rural settlement in Picardy, from 1547 to 1837 (control
+# around London 0.70 before the war, about 0.52 for the rest of the game), in run 669f8e8e from Yarmouth after 1562,
+# and France's seat moved four times in its five civil wars.
+# Tested in game 2026-11-29 on a copy of that run's 1542 save: without this England's rebels sat in Abbeville in 1557,
+# with it in London (London's control 1.0, the realm's 0.58 in 1567 against 0.47 in the run).
+# The game calls both on_actions itself, once per civil war: nothing runs on a schedule. The same rule for players and
+# the AI. The game does not call on_civil_war_annexed when rebels take a country over (seen in the same test), so the
+# seat is taken in on_civil_war_lost.
+
+# root = the country the civil war is fought against, scope:target = the rebel country.
+on_civil_war_start = {
+	on_actions = {
+		pp_civil_war_seat_mark
+	}
+}
+
+pp_civil_war_seat_mark = {
+	effect = {
+		if = {
+			limit = {
+				exists = scope:target
+				exists = capital
+			}
+			capital = { save_scope_as = pp_civil_war_old_seat }
+			scope:target = {
+				set_variable = {
+					name = pp_civil_war_seat
+					value = scope:pp_civil_war_old_seat
+				}
+			}
+		}
+	}
+}
+
+# root = scope:loser = the country that lost its civil war, scope:winner = the rebels, who own its land by now.
+on_civil_war_lost = {
+	on_actions = {
+		pp_civil_war_seat_take
+	}
+}
+
+pp_civil_war_seat_take = {
+	effect = {
+		if = {
+			limit = {
+				exists = scope:winner
+				scope:winner = { has_variable = pp_civil_war_seat }
+			}
+			scope:winner = {
+				var:pp_civil_war_seat = { save_scope_as = pp_civil_war_old_seat }
+				if = {
+					limit = {
+						scope:pp_civil_war_old_seat = { owner ?= scope:winner }
+					}
+					set_capital = scope:pp_civil_war_old_seat
+				}
+				remove_variable = pp_civil_war_seat
+			}
+		}
+	}
+}

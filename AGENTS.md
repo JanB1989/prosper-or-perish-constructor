@@ -1428,6 +1428,29 @@
   `test_town_hall_upkeep_a_third_of_vanilla`, `test_members_think_well_of_the_league`,
   `test_kontors_demanded_only_in_the_winners_towns`).
 
+## Civil War Seat (2026-11-29)
+
+`mod/pp/in_game/common/on_action/pp_civil_war_seat.txt` (hand-written): rebels who win a civil war and take the country
+over rule from the capital the country had when the war began, if they hold it. `on_civil_war_start` (root = the
+country risen against, `scope:target` = the rebels) stores that capital on the rebel country (`pp_civil_war_seat`);
+`on_civil_war_lost` (`scope:winner` = the rebels) sets the winner's capital to it and drops the variable. No schedule,
+no AI condition.
+
+- Why: without it the capital ends where the rebels first raised their flag. Run fda925aa: a religious civil war took
+  England over in 1547 and the realm was ruled from Abbeville, a rural settlement in Picardy, until 1837 (control
+  around London 0.70 before, about 0.52 after; the whole realm 0.66 in 1502, 0.50-0.55 afterwards). Run 669f8e8e:
+  Yarmouth after 1562. France's seat moved four times in five civil wars. A country above 150 locations changed its
+  country id under the same tag 13 times in run fda925aa and 9 times in 669f8e8e.
+- Tested in game 2026-11-29 in a throwaway layer on a copy of run fda925aa's 1542 save (four rounds). Engine facts
+  found: the game does NOT call `on_civil_war_annexed` when rebels take a country over (one call in about a hundred
+  civil wars); it calls `on_civil_war_annex` (root = the rebels, before), moves the rebels' capital to the old seat
+  (`on_capital_moved`), calls `on_civil_war_lost`, and moves the capital away again afterwards unless a script set it
+  in `on_civil_war_lost`. Without the rule England's new rulers sat in Abbeville in 1557, with it in London (London's
+  control 1.0; the realm's control 0.58 in 1567 against 0.47 in the run at the same date). No script errors.
+- Not measured: the long-run size. Expect about +0.1 control for a country hit this way; it does not make a country
+  rich (see the hub notes of 2026-11-29 on why the European crowns stay poor at home).
+- `tests/test_civil_war_seat.py`.
+
 ## Long Disasters: Growing Pain (2026-11-27, Jan; not tested in game)
 
 - Why: a vanilla disaster has no timer, it ends only when `can_end` holds, and while it runs the AI declares no war and

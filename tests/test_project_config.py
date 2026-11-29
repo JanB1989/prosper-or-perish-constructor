@@ -318,33 +318,33 @@ EDUCATION_POP_TYPES = {
 # Trade School; the Library has neither any more.
 EDUCATION_PROMOTION_SPEEDS = {
     "library": None,
-    "university": 0.005,
-    "pp_village_school": 0.002,
+    "university": 0.0025,  # half steps 2026-11-29 (0.005 / 0.002 until then)
+    "pp_village_school": 0.001,
     "pp_trade_school": None,
 }
 EDUCATION_DESIRED_POP_MODIFIERS = {
     # spare room (2026-11-27, Jan): the schooling buildings give room for the classes they teach, which new production
     # buildings hire from (AGENTS.md "Job Room"). Burghers and laborers x 5: their flat room counts a fifth.
-    "library": {"local_burghers_desired_pop": 1.25, "local_clergy_desired_pop": 0.1, "local_nobles_desired_pop": 0.05},
-    "pp_village_school": {"local_laborers_desired_pop": 1},  # 0.2 idle laborers x 5 (2026-11-28; 0.8 before, no soldiers)
-    "pp_trade_school": {"local_burghers_desired_pop": 2.7},  # 0.5 x 5 of its own + 4 x its 0.05 jobs given back (job_room.py)
+    # half steps 2026-11-29: half per level, twice the levels
+    "library": {"local_burghers_desired_pop": 0.625, "local_clergy_desired_pop": 0.05, "local_nobles_desired_pop": 0.025},
+    "pp_village_school": {"local_laborers_desired_pop": 0.5},  # 0.1 idle laborers x 5 (no soldiers)
+    "pp_trade_school": {"local_burghers_desired_pop": 1.35},  # 0.25 x 5 of its own + 4 x its 0.025 jobs given back (job_room.py)
     "university": {
-        "local_burghers_desired_pop": 3,
-        "local_clergy_desired_pop": 0.3,
-        "local_nobles_desired_pop": 0.2,
+        "local_burghers_desired_pop": 1.5,
+        "local_clergy_desired_pop": 0.15,
+        "local_nobles_desired_pop": 0.1,
     },
 }
 EDUCATION_MAINTENANCE_INPUTS = {
-    "library": {
-        "paper": 0.2,
-        "books": 0.5,
-        "glass": 0.1,
+    "library": {  # half steps 2026-11-29: no paper (0.2 / 0.5 / 0.1 until then)
+        "books": 0.1,
+        "glass": 0.025,
     },
-    "university": {
-        "paper": 1.0,
-        "books": 0.5,
-        "glass": 0.5,
-        "beeswax": 0.1,
+    "university": {  # half per level since 2026-11-29
+        "paper": 0.5,
+        "books": 0.25,
+        "glass": 0.25,
+        "beeswax": 0.05,
     },
 }
 EMPLOYMENT_SYSTEMS_WITH_FOOD_SECURITY_PRIORITY = (
@@ -2584,14 +2584,14 @@ def test_prosperity_advances_cut_peasant_food_consumption_without_capacity_or_go
         "TRY_INJECT:rotherham_plough",
     )
     # 2026-10-27 (Jan): the former capacity % (5/5/6/7/8/9) at half size (-3/-3/-3/-4/-4/-5), then a third of that
-    # (world 1.39 bn by 1837 in run 3f8fec0a), rounded to whole percent
+    # (world 1.39 bn by 1837 in run 3f8fec0a), rounded to whole percent; 2026-11-29 (Jan, growth replay on run
+    # 0f0a5482): shifted to the late game, reformation none (-0.01), absolutism -0.03 (-0.01), rotherham -0.08 (-0.02)
     expected_consumption = {
         "TRY_INJECT:fertile_lands": -0.01,
         "TRY_INJECT:food_advance_renaissance": -0.01,
         "TRY_INJECT:new_world_crops": -0.01,
-        "TRY_INJECT:food_advance_reformation": -0.01,
-        "TRY_INJECT:food_advance_absolutism": -0.01,
-        "TRY_INJECT:rotherham_plough": -0.02,
+        "TRY_INJECT:food_advance_absolutism": -0.03,
+        "TRY_INJECT:rotherham_plough": -0.08,
     }
 
     for advance in checked_advances:

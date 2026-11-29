@@ -11,3 +11,13 @@
 # Final gold: zz_pp_building_price_stockpile.txt does not touch this key. The engine divides it by the construction
 # efficiency like every price.
 pp_academy_of_sciences_price = { gold = 2500 }
+
+# Education buildings in half steps (2026-11-29, Jan, after run 0f0a5482; AGENTS.md "Education buildings in half
+# steps"): a cheap first level, +25 % of it per level standing (increase_per_level_cost 0.25 on the building), half the
+# effect per level and twice the levels, so the full build-out costs about what it did. Until then the age price of the
+# unlocking advance for every level: Library 115 (age 1), Village / Trade School 225 (age 2), University 900 (expensive
+# age 2). Final gold like the Society's key.
+pp_village_school_price = { gold = 60 }  # 60, 75 ... 165: eight levels 900 (four at 225 = 900)
+pp_trade_school_price = { gold = 60 }    # 60 ... 135: six levels 585 (three at 225 = 675)
+pp_library_price = { gold = 35 }         # 35 ... 78.75: six levels 341 (three at 115 = 345)
+pp_university_price = { gold = 450 }     # flat: two levels 900 (one at 900)

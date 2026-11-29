@@ -24,13 +24,13 @@ pp_reckoning_schools_advance = {
 	ai_weight = { add = 150 }
 }
 
-# Confessionalism: catechism for every child; one more Village School level (pp_village_school_levels, read by
-# pp_village_school_max_level).
+# Confessionalism: catechism for every child; two more Village School levels (pp_village_school_levels, read by
+# pp_village_school_max_level; one until the half steps of 2026-11-29).
 pp_common_schooling_advance = {
 	age = age_4_reformation
 	icon = pp_common_schooling_advance
 	requires = confessionalism_advance
-	pp_village_school_levels = 1
+	pp_village_school_levels = 2
 	ai_weight = { add = 150 }
 }
 

@@ -1154,6 +1154,42 @@
   few chosen sources in left-out folders (parliament issues, peasant cabinet action, religious order callings, two town
   rights) keep vanilla's numbers. The University gives burghers and nobles 5 maximum literacy again (was 10, then 0).
 
+### Education buildings in half steps (2026-11-29, Jan; not tested in game)
+
+- Jan: the education buildings were not aligned, the first level should be cheap, the Village School too strong per
+  level; halve what a level gives, double the levels and what feeds them. Per level (old -> new):
+  - Village School: price 225 (age-2 price, every level) -> own key `pp_village_school_price` 60 +
+    `increase_per_level_cost` 0.25 (60, 75 ... 165; eight levels 900 = four old); levels 4 -> 8 (base, Printing Press,
+    Common Schooling `pp_village_school_levels`, education policy 1 -> 2 each); lower-class literacy 10 -> 5, speed
+    0.004 -> 0.002, promotion 0.002 -> 0.001, laborer room 1 -> 0.5; upkeep beeswax 0.015, clay 0.05, labour 0.25;
+    workers 0.05 -> 0.025 clergy.
+  - Trade School: 225 -> `pp_trade_school_price` 60 + 0.25; levels 1 / 3 -> 2 / 6 (specialization right +2 -> +4);
+    burghers 10 -> 5, speed 0.004 -> 0.002, room base 2.5 -> 1.25 (+ the job room give-back 4 x 0.025); upkeep books
+    0.075, beeswax 0.025, labour 0.25; workers 0.025 burghers.
+  - Library: 115 (age-1 price) -> `pp_library_price` 35 + 0.25; levels rural / town / city 1 / 2 / 3 -> 2 / 4 / 6;
+    upper-class literacy 5 -> 2.5, speed 0.008 -> 0.004, institution growth 0.125, cultural influence 0.05, room halved;
+    upkeep books 0.1, glass 0.025, no paper (was paper 0.2, books 0.5, glass 0.1: 1.5 % of its price a month, the
+    others 0.2-0.5 %); workers 0.1 -> 0.05 clergy.
+  - University: expensive age-2 price 900 -> `pp_university_price` 450 flat; levels 1 -> 2; needs 4 Library levels (2);
+    burghers and nobles 5 -> 2.5, speed 0.03 -> 0.015, promotion, migration, cultural influence and room halved, upkeep
+    halved; workers 0.025 clergy. The Society of Sciences still counts University sites, so a second level does not
+    raise its cap. Start: `[worldbuilder.start.foundations]` lays four Library levels under the 23 historic Universities.
+  - AI weights unchanged. Prices in `prices/pp_school_prices.txt` are final gold (the stockpile file does not touch them).
+- Findings in run 0f0a5482 (scratchpad `edu`, not in the repo): level caps never bind (Village Schools 8,745 of 63,098
+  possible levels in 1837, 23 % of eligible locations have one, only 24-39 % of school sites at their cap; Library 3,617
+  of 24,520; University 245 of 1,020 sites). Gold stops schools: the crown builds only with spare gold above 3 x tax base
+  (rate about 0 below half a school's price, rising steeply with spare gold / price); estates need 2 x the price (450) and
+  the median clergy estate holds 11-78 gold. Estates pay about half the Village Schools (crown 52 %, tribes 27 %, clergy
+  20 %; Trade School crown 50 %, tribes 44 %); Library and University crown only. The weight / (income + 10) does not
+  predict crown building; workers and upkeep never stop it. Before the change every level cost the same (no
+  `increase_per_level_cost`), and prices did not move with the age.
+- Replay on the run's own money (country x 5-year period, build rate by spare gold / price read from the run; holdout on
+  alternate periods reproduces today's builds within 2-8 % per building): Village School levels x1.7-1.9, Trade School
+  x2.1-2.6, Library x1.6-1.8, University x1.3; world literacy in 1837 12.1-12.8 % (13.3 % in the run). Weak point: the
+  price response is read across countries (richer against poorer), not from a run with other prices; if only the estates
+  respond the world ends at about 10.5 %, if nobody does at 9.6 % (below the 10-20 % band). Watch Village School levels
+  and world literacy in the next observer run.
+
 ### Literacy sources (the cut, same day)
 
 - Jan: literacy is earned by local buildings, so the country-wide sources are cut. `config/literacy_sources.toml` +

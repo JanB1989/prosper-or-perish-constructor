@@ -28189,7 +28189,7 @@ pp_cplan_room_uffizi = {
 	subtract = "location_building_level(building_type:uffizi)"
 }
 pp_cplan_room_university = {
-	value = 1
+	value = 2
 	subtract = "location_building_level(building_type:university)"
 }
 pp_cplan_room_urban_parliament_seat = {

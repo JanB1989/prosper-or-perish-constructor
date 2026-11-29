@@ -53,20 +53,21 @@ TRY_INJECT:new_world_crops = {
 TRY_INJECT:food_advance_reformation = {
 	global_food_capacity_modifier = 0.10
 	ai_weight = { add = 15 }
-	global_peasants_food_consumption = -0.01   # was global_population_capacity_modifier = 0.07
-	global_food_decay = -0.0005   # [age_food] age_4_reformation (age_food.py)
+	# 2026-11-29 (Jan, growth replay on run 0f0a5482): no peasant food cut here, moved to the later advances (was -0.01)
 }
 # food_advance_absolutism: Norfolk Four-Course, Seed Drill, Scientific Animal Husbandry
 TRY_INJECT:food_advance_absolutism = {
 	global_food_capacity_modifier = 0.12
 	ai_weight = { add = 15 }
-	global_peasants_food_consumption = -0.01   # was global_population_capacity_modifier = 0.08
-	global_food_decay = -0.0005   # [age_food] age_5_absolutism (age_food.py)
+	# 2026-11-29 (Jan, growth replay on run 0f0a5482: relief from the mid to the late game): -0.01 -> -0.03
+	global_peasants_food_consumption = -0.03   # was global_population_capacity_modifier = 0.08
+	global_food_decay = -0.0015   # [age_food] age_5_absolutism (age_food.py)
 }
 # rotherham_plough: Reaper, Steel Plow, Guano, Steam Trawling (fish 50% – pp_steam_trawling adds 100%)
 TRY_INJECT:rotherham_plough = {
 	global_food_capacity_modifier = 0.12
 	ai_weight = { add = 15 }
-	global_peasants_food_consumption = -0.02   # was global_population_capacity_modifier = 0.09
+	# 2026-11-29 (Jan, growth replay on run 0f0a5482: relief from the mid to the late game): -0.02 -> -0.08
+	global_peasants_food_consumption = -0.08   # was global_population_capacity_modifier = 0.09
 }
 # There are other modifiers from gods or religious_aspects maybe worth changing aswell

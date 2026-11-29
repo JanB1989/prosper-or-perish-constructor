@@ -15,7 +15,10 @@ pp_village_school = {
 	max_levels = pp_village_school_max_level
 
 	category = cultural_category
-	employment_size = religious_building_employment # 0.05, half the Library's cultural_employment
+	# Half steps 2026-11-29 (Jan, after run 0f0a5482; AGENTS.md "Education buildings in half steps"): half the price,
+	# effect, upkeep and workers per level, twice the levels, the full build-out unchanged (eight levels cost 900 gold
+	# as four did at 225).
+	employment_size = 0.025 # 2026-11-29 half steps (religious_building_employment 0.05 until then)
 	custom_tags = { pp_education_priority }
 
 	AI_ignore_available_worker_flag = yes
@@ -29,22 +32,28 @@ pp_village_school = {
 
 	build_time = cultural_building_time
 
+	# 2026-11-29: its own price, 60 gold for the first level, +25 % of that (15) per level standing: 60, 75 ... 165
+	# (prices/pp_school_prices.txt; the age-2 price 225 for every level until then). Estates pay twice the base, 120.
+	price = pp_village_school_price
+	increase_per_level_cost = 0.25
+
 	ai_construct_weight = {
 		value = pp_village_school_ai_weight
 		divide = { value = scope:owner.monthly_income_total add = 10 }
 	}
 
 	modifier = {
-		local_peasants_max_literacy = 10 # 5 until 2026-11-26: commoners get no country-wide literacy any more
-		local_laborers_max_literacy = 10
-		local_soldiers_max_literacy = 10
-		local_monthly_literacy = 0.004 # 0.01 until 2026-11-27 (every literacy speed x0.4)
-		local_pop_promotion_speed = 0.002 # moved from the Library (2026-11-25)
+		local_peasants_max_literacy = 5 # 10 until 2026-11-29 (half steps); 5 until 2026-11-26
+		local_laborers_max_literacy = 5
+		local_soldiers_max_literacy = 5
+		local_monthly_literacy = 0.002 # 0.004 until 2026-11-29; 0.01 until 2026-11-27 (every literacy speed x0.4)
+		local_pop_promotion_speed = 0.001 # 0.002 until 2026-11-29; moved from the Library (2026-11-25)
 		# Spare room for laborers: 0.2 idle laborers per level (2026-11-28, Jan: "it's fine if it gives some
 		# laborers"; the line is x 5 because flat room counts a fifth under the job room rule). 0.8 per level and 0.1
 		# soldiers from 11-27 parked 11.9 M idle laborers and 1.5 M soldiers by 1837 (run bd7d9616, 14,875 school
 		# levels); at 0.2 that is about 3 M. No soldier room. The RGO's spare half place stays the main spare room.
-		local_laborers_desired_pop = 1 # 0.2 x 5 (job room: flat room counts a fifth)
+		# 2026-11-29 half steps: 0.1 idle laborers per level (twice the levels).
+		local_laborers_desired_pop = 0.5 # 0.1 x 5 (job room: flat room counts a fifth)
 	}
 
 	possible_production_methods = {
@@ -63,7 +72,7 @@ pp_trade_school = {
 	max_levels = pp_trade_school_max_level
 
 	category = cultural_category
-	employment_size = small_burgher_employment # 0.05
+	employment_size = 0.025 # 2026-11-29 half steps (small_burgher_employment 0.05 until then)
 	custom_tags = { pp_education_priority }
 
 	AI_ignore_available_worker_flag = yes
@@ -75,6 +84,11 @@ pp_trade_school = {
 	forbidden_for_estates = no
 
 	build_time = cultural_building_time
+
+	# 2026-11-29 half steps: its own price, 60 gold for the first level, +25 % (15) per level standing (the age-2 price
+	# 225 for every level until then).
+	price = pp_trade_school_price
+	increase_per_level_cost = 0.25
 
 	# education pyramid 2026-11-27 (Jan): the burghers' school stands on the commoners' school.
 	allow = {
@@ -88,11 +102,12 @@ pp_trade_school = {
 	}
 
 	modifier = {
-		local_burghers_desired_pop = 2.7 # job_room base 2.5
-		local_burghers_max_literacy = 10
-		local_monthly_literacy = 0.004 # 0.01 until 2026-11-27
+		local_burghers_desired_pop = 1.35 # job_room base 1.25
+		local_burghers_max_literacy = 5 # 10 until 2026-11-29 (half steps)
+		local_monthly_literacy = 0.002 # 0.004 until 2026-11-29; 0.01 until 2026-11-27
 		# spare room (2026-11-27, Jan: at least a building): two guild levels (0.25 each) per school level; 0.3 since
 		# 2026-11-25, when it moved here from the Library. A typical town promotes about one burgher a month.
+		# 2026-11-29 half steps: one guild level per school level (base 1.25 = 0.25 x 5), twice the levels.
 	}
 
 	possible_production_methods = {

@@ -45,3 +45,10 @@ def test_bubonic_plague_keeps_stronger_vanilla_migration_penalty() -> None:
 
     assert isinstance(location_modifier, CList)
     assert location_modifier.values("local_migration_attraction") == [-5.0]
+
+
+def test_bubonic_plague_mortality_roll_is_narrow() -> None:
+    # 2026-11-29 (Jan): same mean as vanilla { 0.3 0.6 }, narrower ([[worldbuilder.compat.replacements]])
+    text = (ROOT / "mod/pp/in_game/common/diseases/bubonic_plague.txt").read_text(encoding="utf-8-sig")
+    assert text.count("mortality_rate = { 0.40 0.50 }") == 1
+    assert "mortality_rate = { 0.3 0.6 }" not in text

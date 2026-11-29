@@ -202,6 +202,9 @@ pp_lead_mine_cupola_smelting_price_cost_modifier = {
 pp_lead_mine_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
+pp_library_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
 pp_lumber_mill_improved_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
@@ -361,10 +364,19 @@ pp_tools_guild_price_cost_modifier = {
 pp_trade_office_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
+pp_trade_school_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
 pp_trapiche_sugarcane_farm_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
+pp_university_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
 pp_victualling_yard_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_village_school_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
 pp_water_sawmill_price_cost_modifier = {

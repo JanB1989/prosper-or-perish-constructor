@@ -26,6 +26,7 @@ METHODS = COMMON / "production_methods" / "pp_culture_maintenance_adjustments.tx
 CULTURE = COMMON / "building_types" / "pp_culture_building_adjustments.txt"
 POPS = COMMON / "pop_types" / "pp_pop_adjustments.txt"
 RIGHTS = COMMON / "town_rights" / "pp_specialization_town_rights.txt"
+PRICES = COMMON / "prices" / "pp_school_prices.txt"
 LOC = MOD / "main_menu" / "localization" / "english" / "pp_schools_l_english.yml"
 
 
@@ -73,12 +74,13 @@ SCHOOL_RULES = {
         "max_levels": "pp_village_school_max_level",
         "ranks": {"rural_settlement", "town", "city", "megalopolis"},
         "modifier": {
-            "local_peasants_max_literacy": 10, "local_laborers_max_literacy": 10, "local_soldiers_max_literacy": 10,
-            "local_monthly_literacy": 0.004, "local_pop_promotion_speed": 0.002,
-            "local_laborers_desired_pop": 1,  # spare room: 0.2 idle laborers x 5 (2026-11-28)
+            # 2026-11-29 half steps: half per level, twice the levels (10 / 0.004 / 0.002 / 1 until then)
+            "local_peasants_max_literacy": 5, "local_laborers_max_literacy": 5, "local_soldiers_max_literacy": 5,
+            "local_monthly_literacy": 0.002, "local_pop_promotion_speed": 0.001,
+            "local_laborers_desired_pop": 0.5,  # spare room: 0.1 idle laborers x 5
         },
         "method": "pp_village_school_maintenance",
-        "upkeep": {"beeswax": 0.03, "clay": 0.1, "manual_labor": 0.5},
+        "upkeep": {"beeswax": 0.015, "clay": 0.05, "manual_labor": 0.25},
         "weight": "pp_village_school_ai_weight",
     },
     "pp_trade_school": {
@@ -86,11 +88,11 @@ SCHOOL_RULES = {
         "max_levels": "pp_trade_school_max_level",
         "ranks": {"town", "city", "megalopolis"},
         "modifier": {
-            "local_burghers_max_literacy": 10, "local_monthly_literacy": 0.004,
-            "local_burghers_desired_pop": 2.7,  # spare room 0.5 x 5 + 4 x its 0.05 jobs given back (job_room.py)
+            "local_burghers_max_literacy": 5, "local_monthly_literacy": 0.002,
+            "local_burghers_desired_pop": 1.35,  # spare room 0.25 x 5 + 4 x its 0.025 jobs given back (job_room.py)
         },
         "method": "pp_trade_school_maintenance",
-        "upkeep": {"books": 0.15, "beeswax": 0.05, "manual_labor": 0.5},
+        "upkeep": {"books": 0.075, "beeswax": 0.025, "manual_labor": 0.25},
         "weight": "pp_trade_school_ai_weight",
     },
 }
@@ -110,8 +112,11 @@ def test_school_buildings(schools, key) -> None:
     assert {k: _num(v) for k, v in _values(body["modifier"]).items()} == rule["modifier"]
     assert [str(i) for i in body["possible_production_methods"].items] == [rule["method"]]
     assert rule["weight"] in str(body["ai_construct_weight"])
-    # small staff: below the Library's cultural_employment (0.1)
-    assert body["employment_size"] in {"religious_building_employment", "small_burgher_employment"}
+    # small staff: half of religious_building_employment per level since the half steps of 2026-11-29
+    assert _num(body["employment_size"]) == 0.025
+    # own price: a cheap first level, +25 % of it per level standing (2026-11-29)
+    assert body["price"] == f"{key}_price" and _num(body["increase_per_level_cost"]) == 0.25
+    assert _num(_values(_blocks(PRICES)[f"{key}_price"])["gold"]) == 60
 
 
 @pytest.mark.parametrize("key", sorted(SCHOOL_RULES))
@@ -128,19 +133,27 @@ def test_school_caps_and_weights() -> None:
     values = _blocks(VALUES)
     village = values["pp_village_school_max_level"]
     rows = [_values(e.value) for e in village.entries if e.key == "add"]
-    # base, Printing Press, Common Schooling (owner modifier), education policy: 1 + 1 + 1 + 1 at most
+    # base, Printing Press, Common Schooling (owner modifier), education policy: 2 + 2 + 2 + 2 at most (half steps
+    # 2026-11-29; 1 each until then)
     assert [r["desc"] for r in rows] == [
         "BUILDING_LEVEL_BASE", "PP_BUILDING_LEVEL_PRINTING_PRESS", "BUILDING_LEVEL_FROM_OWNER_MODIFIERS",
         "PP_BUILDING_LEVEL_EDUCATION_POLICY",
     ]
     assert [str(r["value"]) for r in rows] == [
-        "1", "this.pp_village_school_printing_press_level", "scope:owner.modifier:pp_village_school_levels",
+        "2", "this.pp_village_school_printing_press_level", "scope:owner.modifier:pp_village_school_levels",
         "this.pp_village_school_education_level",
     ]
     assert "printing_press_advance" in str(values["pp_village_school_printing_press_level"])
     assert "pp_educates_the_masses" in str(values["pp_village_school_education_level"])
+    assert "value = 2 }" in _text(VALUES, "pp_village_school_printing_press_level")
+    assert "value = 2 }" in _text(VALUES, "pp_village_school_education_level")
+    assert "value = 4 }" in _text(VALUES, "pp_trade_school_specialization_level")
+    library_rows = [_values(e.value) for e in values["pp_library_max_level"].entries if e.key == "add"]
+    assert [str(r["value"]) for r in library_rows] == ["2", "this.pp_library_rank_level"]
+    rank = _text(VALUES, "pp_library_rank_level")
+    assert "location_rank:town } value = 2 }" in rank and rank.endswith("value = 4 } }")  # 2 / 4 / 6
     trade = [_values(e.value) for e in values["pp_trade_school_max_level"].entries if e.key == "add"]
-    assert [str(r["value"]) for r in trade] == ["1", "this.pp_trade_school_specialization_level"]
+    assert [str(r["value"]) for r in trade] == ["2", "this.pp_trade_school_specialization_level"]
     assert "pp_has_specialization_town_rights" in str(values["pp_trade_school_specialization_level"])
 
     def weight(key):
@@ -193,26 +206,36 @@ def test_school_advances_sit_in_institution_trees(vanilla, key) -> None:
     assert str(root["depth"]) == "0"
     assert f"institution:{institution}" in str(root["allow"])
     if unlock is None:
-        assert _num(body["pp_village_school_levels"]) == 1
+        assert _num(body["pp_village_school_levels"]) == 2  # half steps 2026-11-29 (1 until then)
 
 
 def test_library_and_university(vanilla) -> None:
     culture = _blocks(CULTURE)
     library = _values(_values(culture["REPLACE:library"])["modifier"])
     assert {k: _num(v) for k, v in library.items()} == {
-        "local_cultural_influence": 0.1, "local_nobles_max_literacy": 5, "local_burghers_max_literacy": 5,
-        "local_clergy_max_literacy": 5, "local_monthly_literacy": 0.008, "local_institution_growth_modifier": 0.25,
-        "local_burghers_desired_pop": 1.25, "local_clergy_desired_pop": 0.1, "local_nobles_desired_pop": 0.05,
-    }
+        "local_cultural_influence": 0.05, "local_nobles_max_literacy": 2.5, "local_burghers_max_literacy": 2.5,
+        "local_clergy_max_literacy": 2.5, "local_monthly_literacy": 0.004, "local_institution_growth_modifier": 0.125,
+        "local_burghers_desired_pop": 0.625, "local_clergy_desired_pop": 0.05, "local_nobles_desired_pop": 0.025,
+    }  # half steps 2026-11-29: every line half per level
     assert "pp_library_ai_weight" in str(_values(culture["REPLACE:library"])["ai_construct_weight"])
     # education pyramid (2026-11-27): Library levels by rank, two of them allow a University
     assert _values(culture["REPLACE:library"])["max_levels"] == "pp_library_max_level"
-    assert "pp_library_levels >= 2" in _text(CULTURE, "REPLACE:university")
+    assert "pp_library_levels >= 4" in _text(CULTURE, "REPLACE:university")  # 2 until the half steps of 2026-11-29
+    lib, uni = _values(culture["REPLACE:library"]), _values(culture["REPLACE:university"])
+    # half steps 2026-11-29: own prices (Library 35 + 25 % a level, University 450 flat), half the staff
+    assert lib["price"] == "pp_library_price" and _num(lib["increase_per_level_cost"]) == 0.25
+    assert lib["employment_size"] == "religious_building_employment"
+    assert uni["price"] == "pp_university_price" and "expensive" not in uni and "increase_per_level_cost" not in uni
+    assert _num(uni["max_levels"]) == 2 and _num(uni["employment_size"]) == 0.025
+    prices = _blocks(PRICES)
+    assert {k: _num(_values(prices[f"pp_{k}_price"])["gold"]) for k in ("library", "university")} == {"library": 35, "university": 450}
+    assert {k: _num(v) for k, v in _values(_blocks(METHODS)["pp_library_maintenance"]).items()
+            if k not in {"icon_type", "icon", "category"}} == {"books": 0.1, "glass": 0.025}  # no paper
     university = _values(_values(culture["REPLACE:university"])["modifier"])
     # the Library sets how high, the University how fast (2026-11-27): half its old cap, no institution growth, a big speed
-    assert _num(university["local_monthly_literacy"]) == 0.03
+    assert _num(university["local_monthly_literacy"]) == 0.015  # 0.03 until the half steps of 2026-11-29
     assert {k: _num(v) for k, v in university.items() if "max_literacy" in k} == {
-        "local_burghers_max_literacy": 5, "local_nobles_max_literacy": 5}
+        "local_burghers_max_literacy": 2.5, "local_nobles_max_literacy": 2.5}
     assert not [k for k in university if "institution" in k]
 
 
@@ -228,13 +251,14 @@ def test_schooling_buildings_give_spare_room_and_the_ai_builds_them_where_it_is_
 
     # each level covers at least one building level of the class it is for (Jan): a laborer building level employs
     # 0.8, a guild level 0.25
-    assert room(schools["pp_village_school"]) == {"local_laborers_desired_pop": 1}  # 0.2 idle laborers x 5 (2026-11-28), no soldiers
-    assert room(schools["pp_trade_school"]) == {"local_burghers_desired_pop": 2.7}  # 0.5 x 5 + 4 x its 0.05 jobs (job_room.py)
-    assert room(culture["REPLACE:library"]) == {  # burghers 0.25 x 5 (job room: flat room counts a fifth)
-        "local_burghers_desired_pop": 1.25, "local_clergy_desired_pop": 0.1, "local_nobles_desired_pop": 0.05}
-    assert room(culture["REPLACE:university"]) == {  # burghers 0.6 x 5
-        "local_burghers_desired_pop": 3, "local_clergy_desired_pop": 0.3,
-        "local_nobles_desired_pop": 0.2}
+    # half steps 2026-11-29: half per level, twice the levels
+    assert room(schools["pp_village_school"]) == {"local_laborers_desired_pop": 0.5}  # 0.1 idle laborers x 5, no soldiers
+    assert room(schools["pp_trade_school"]) == {"local_burghers_desired_pop": 1.35}  # 0.25 x 5 + 4 x its 0.025 jobs (job_room.py)
+    assert room(culture["REPLACE:library"]) == {  # burghers 0.125 x 5 (job room: flat room counts a fifth)
+        "local_burghers_desired_pop": 0.625, "local_clergy_desired_pop": 0.05, "local_nobles_desired_pop": 0.025}
+    assert room(culture["REPLACE:university"]) == {  # burghers 0.3 x 5
+        "local_burghers_desired_pop": 1.5, "local_clergy_desired_pop": 0.15,
+        "local_nobles_desired_pop": 0.1}
     # none of it in raw_modifier, where staffing would not matter
     for body in (schools["pp_village_school"], schools["pp_trade_school"], culture["REPLACE:library"], culture["REPLACE:university"]):
         assert "desired_pop" not in str(_values(body).get("raw_modifier", ""))
@@ -360,9 +384,6 @@ def test_education_pyramid(schools) -> None:
 
 # --- Society of Sciences rework (2026-11-28, Jan: rich countries should build it, very expensive, each level dearer,
 # twice the levels, they come in slowly) ------------------------------------------------------------------------------
-
-PRICES = COMMON / "prices" / "pp_school_prices.txt"
-
 
 def _price_model() -> tuple[float, float]:
     """(price of the first level, increase_per_level_cost) as the building and the price file give them."""

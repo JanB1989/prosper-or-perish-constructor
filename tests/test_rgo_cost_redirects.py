@@ -86,6 +86,11 @@ def test_pop_rgo_building_cost_classification_uses_raw_material_methods() -> Non
 
         # Society of Sciences (2026-11-28, Jan): its own price, rising with every level
         "pp_academy_of_sciences": "pp_academy_of_sciences_price",
+        # education buildings in half steps (2026-11-29, Jan): a cheap first level, +25 % per level standing
+        "pp_village_school": "pp_village_school_price",
+        "pp_trade_school": "pp_trade_school_price",
+        "library": "pp_library_price",
+        "university": "pp_university_price",
 
         # merchant houses (2026-11-24, Jan): one step = 10 vanilla Fondaco levels of price
         "trade_office": "pp_trade_office_price",

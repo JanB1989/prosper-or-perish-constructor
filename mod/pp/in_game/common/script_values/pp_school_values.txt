@@ -6,10 +6,11 @@
 # Village School: 1 level with Village Schools (the advance unlocks the building), +1 with the Printing Press advance,
 # +1 with Common Schooling (its country modifier pp_village_school_levels), +1 while the owner's Education of the
 # Masses law is a policy that teaches the common people (scripted trigger pp_educates_the_masses). At most 4.
+# 2026-11-29 half steps (half the effect per level): every source gives 2, at most 8.
 pp_village_school_max_level = {
 	add = {
 		desc = "BUILDING_LEVEL_BASE"
-		value = 1
+		value = 2
 	}
 	add = {
 		desc = "PP_BUILDING_LEVEL_PRINTING_PRESS"
@@ -29,7 +30,7 @@ pp_village_school_printing_press_level = {
 	value = 0
 	if = {
 		limit = { scope:owner = { has_advance = printing_press_advance } }
-		value = 1
+		value = 2
 	}
 }
 
@@ -37,17 +38,17 @@ pp_village_school_education_level = {
 	value = 0
 	if = {
 		limit = { scope:owner = { pp_educates_the_masses = yes } }
-		value = 1
+		value = 2
 	}
 }
 
 # Trade School: 1 level with Reckoning Schools (the advance unlocks the building), +1 where the town holds one of the
 # mod's specialization town rights, charter or rights (scripted trigger pp_has_specialization_town_rights): +2 since
-# 2026-11-27 (Jan), +1 before. At most 3.
+# 2026-11-27 (Jan), +1 before. At most 3. 2026-11-29 half steps: base 2, +4 with a specialization right, at most 6.
 pp_trade_school_max_level = {
 	add = {
 		desc = "BUILDING_LEVEL_BASE"
-		value = 1
+		value = 2
 	}
 	add = {
 		desc = "PP_BUILDING_LEVEL_SPECIALIZATION_RIGHTS"
@@ -59,7 +60,7 @@ pp_trade_school_specialization_level = {
 	value = 0
 	if = {
 		limit = { pp_has_specialization_town_rights = yes }
-		value = 2
+		value = 4
 	}
 }
 
@@ -93,11 +94,12 @@ pp_library_ai_weight = {
 }
 
 # Education pyramid (2026-11-27, Jan): Libraries -> University -> Academy of Sciences.
-# Library: 1 level anywhere, +1 in a town, +2 in a city or megalopolis.
+# Library: 1 level anywhere, +1 in a town, +2 in a city or megalopolis. 2026-11-29 half steps: 2 anywhere, +2 in a
+# town, +4 in a city or megalopolis (2 / 4 / 6).
 pp_library_max_level = {
 	add = {
 		desc = "BUILDING_LEVEL_BASE"
-		value = 1
+		value = 2
 	}
 	add = {
 		desc = "PP_BUILDING_LEVEL_LOCATION_RANK"
@@ -109,7 +111,7 @@ pp_library_rank_level = {
 	value = 0
 	if = {
 		limit = { location_rank ?= location_rank:town }
-		value = 1
+		value = 2
 	}
 	else_if = {
 		limit = {
@@ -118,11 +120,11 @@ pp_library_rank_level = {
 				location_rank ?= location_rank:megalopolis
 			}
 		}
-		value = 2
+		value = 4
 	}
 }
 
-# Location scope: the Library levels standing here. The University needs two (its allow).
+# Location scope: the Library levels standing here. The University needs four (its allow; two until 2026-11-29).
 pp_library_levels = {
 	value = 0
 	if = {

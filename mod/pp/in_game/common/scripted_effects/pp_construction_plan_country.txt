@@ -822,7 +822,7 @@ pp_cplan_country_buildings = {
 		limit = { has_variable = pp_cplan_pub_library }
 		if = {
 			limit = { can_build_building = building_type:library }
-			pp_cplan_country_public = { type = library line = library demand = library_construction ipl = 0 cat = std where = pp_cplan_pub_anywhere }
+			pp_cplan_country_public = { type = library line = library demand = library_construction ipl = 0.25 cat = std where = pp_cplan_pub_anywhere }
 		}
 	}
 	if = {

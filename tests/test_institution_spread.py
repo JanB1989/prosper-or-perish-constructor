@@ -83,6 +83,12 @@ def test_reading_and_rank_factor() -> None:
             assert f"local_pp_{estate}_{kind} = {{" in types
 
 
+def test_trade_spread_halfcost() -> None:
+    # 2026-11-29 (Jan, run 0f0a5482): trade carries institutions twice as far as vanilla's 25
+    defines = (ROOT / "mod/pp/loading_screen/common/defines/pp_defines_adjustments.txt").read_text(encoding="utf-8-sig")
+    assert re.search(r"^\s*INSTITUTION_TRADE_SPREAD_RANGE_HALFCOST = 50\b", defines, re.MULTILINE)
+
+
 def test_institution_files_are_vanilla_with_one_line_changed(vanilla) -> None:
     sources = sorted(p for p in (vanilla / "institution").glob("*.txt") if p.name != "readme.txt")
     copies = sorted((COMMON / "institution").glob("*.txt"))

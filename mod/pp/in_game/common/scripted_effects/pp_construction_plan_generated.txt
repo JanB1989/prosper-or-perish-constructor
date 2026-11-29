@@ -637,7 +637,7 @@ pp_cplan_btype_data = {
 		save_temporary_scope_value_as = { name = pp_cplan_ipl value = 0.19 }
 	}
 	else_if = {
-		limit = { OR = { scope:pp_cplan_btype = building_type:ivory_hunting_camp scope:pp_cplan_btype = building_type:lumber_mill scope:pp_cplan_btype = building_type:lumber_mill_improved scope:pp_cplan_btype = building_type:naval_supplies_manufactory scope:pp_cplan_btype = building_type:naval_supplies_mill scope:pp_cplan_btype = building_type:naval_supplies_workshop scope:pp_cplan_btype = building_type:seljuk_mint scope:pp_cplan_btype = building_type:water_sawmill } }
+		limit = { OR = { scope:pp_cplan_btype = building_type:ivory_hunting_camp scope:pp_cplan_btype = building_type:lumber_mill scope:pp_cplan_btype = building_type:lumber_mill_improved scope:pp_cplan_btype = building_type:naval_supplies_manufactory scope:pp_cplan_btype = building_type:naval_supplies_mill scope:pp_cplan_btype = building_type:naval_supplies_workshop scope:pp_cplan_btype = building_type:pp_academy_of_sciences scope:pp_cplan_btype = building_type:seljuk_mint scope:pp_cplan_btype = building_type:water_sawmill } }
 		save_temporary_scope_value_as = { name = pp_cplan_ipl value = 0.2 }
 	}
 	else_if = {
@@ -647,6 +647,10 @@ pp_cplan_btype_data = {
 	else_if = {
 		limit = { OR = { scope:pp_cplan_btype = building_type:transport_office } }
 		save_temporary_scope_value_as = { name = pp_cplan_ipl value = 0.23 }
+	}
+	else_if = {
+		limit = { OR = { scope:pp_cplan_btype = building_type:library scope:pp_cplan_btype = building_type:pp_trade_school scope:pp_cplan_btype = building_type:pp_village_school } }
+		save_temporary_scope_value_as = { name = pp_cplan_ipl value = 0.25 }
 	}
 	else_if = {
 		limit = { OR = { scope:pp_cplan_btype = building_type:grange } }
@@ -697,7 +701,7 @@ pp_cplan_btype_data = {
 		save_temporary_scope_value_as = { name = pp_cplan_ipl value = 0.75 }
 	}
 	else_if = {
-		limit = { OR = { scope:pp_cplan_btype = building_type:hanseatic_shipwright_guild scope:pp_cplan_btype = building_type:hsa_burgtor scope:pp_cplan_btype = building_type:pp_academy_of_sciences } }
+		limit = { OR = { scope:pp_cplan_btype = building_type:hanseatic_shipwright_guild scope:pp_cplan_btype = building_type:hsa_burgtor } }
 		save_temporary_scope_value_as = { name = pp_cplan_ipl value = 1 }
 	}
 	else_if = {

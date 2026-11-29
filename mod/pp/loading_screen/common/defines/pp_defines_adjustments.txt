@@ -270,6 +270,9 @@ NCountry = {
 	# 300 later on 2026-11-24 (Jan, the mellow trade reach: auto_modifiers/pp_trade_reach.txt cuts the range advances of
 	# countries that are not built for trade, so far trade gets a little cheaper again). Not tested in game.
 	MERCHANT_DISTANCE_COST_DIVISOR = 300 # 800 vanilla, 200 on 2026-11-24
+	# 2026-11-29 (Jan): run 0f0a5482, a trade counted 25 / (25 + 5 x route cost), about 2 % for Aden-Alexandria, so
+	# trade barely carried institutions (Scientific Revolution in 0 % of South and East Asia by 1837).
+	INSTITUTION_TRADE_SPREAD_RANGE_HALFCOST = 50 # 25
 }
 
 NUnit = {

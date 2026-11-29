@@ -382,6 +382,14 @@ replace = [
   { find = "average_country_literacy > 20", with = "pp_local_schools_literacy_trigger = yes # PP literacy conditions (vanilla: average_country_literacy > 20)", count = 1 },
 ]
 
+[[worldbuilder.compat.replacements]]
+# 2026-11-29 (Jan): the Black Death's mortality roll narrower, same mean; four runs lost 28-37 % of Western Europe
+# from this roll alone. The file is also widened (vanilla_files).
+file = "in_game/common/diseases/bubonic_plague.txt"
+replace = [
+  { find = "mortality_rate = { 0.3 0.6 }", with = "mortality_rate = { 0.40 0.50 } # PP 2026-11-29 (vanilla { 0.3 0.6 })", count = 1 },
+]
+
 [worldbuilder.navigation_scripts]
 # Vanilla scripts that route fleets over water (find_route, create_route from 1.4), put ships on the map or send an
 # expedition along waypoints (add_new_waypoint, EU5 1.4: travel_mode = sea legs cross open water only). The navigable river channels
@@ -811,7 +819,8 @@ laborer_conversion_share = 0.5        # share of a location's peasants that may 
 # Education pyramid (2026-11-27, Jan): a building of the game start brings the buildings it is built upon, so the
 # start still holds only what could be built there. The 23 historic Universities need two Library levels in their
 # place (the University's allow): building = { needed building = levels }. Laid before the invalid rows are dropped.
-university = { library = 2 }
+# Four since 2026-11-29 (education half steps: Library levels 2 / 4 / 6, a University needs four).
+university = { library = 4 }
 
 [worldbuilder.start.merchant_houses]
 # Merchant houses (trade_office, fondaco, hanseatic_kontor; 2026-11-24, Jan; AGENTS.md "Merchant Houses"): the whole
@@ -1247,8 +1256,10 @@ not_buildings = []
 age_1_traditions = { flat_food = 1.575, throughput = 1.0 }
 age_2_renaissance = { flat_food = 1.575, throughput = 1.0, advance = "food_advance_renaissance", global_food_decay = 0.0 }
 age_3_discovery = { flat_food = 3.15, throughput = 1.15, advance = "new_world_crops", global_food_decay = -0.0008 }
-age_4_reformation = { flat_food = 8.1, throughput = 1.35, advance = "food_advance_reformation", global_food_decay = -0.0005 }
-age_5_absolutism = { flat_food = 10.8, throughput = 1.45, advance = "food_advance_absolutism", global_food_decay = -0.0005 }
+# 2026-11-29 (Jan, growth replay on run 0f0a5482: food relief from the mid game to the late game): food decay
+# age 4 -0.0005 -> 0, age 5 -0.0005 -> -0.0015
+age_4_reformation = { flat_food = 8.1, throughput = 1.35, advance = "food_advance_reformation", global_food_decay = 0.0 }
+age_5_absolutism = { flat_food = 10.8, throughput = 1.45, advance = "food_advance_absolutism", global_food_decay = -0.0015 }
 # AI weight of a farming upgrade where its predecessor stands (divided by owner income + 10, like the farm weight):
 # the engine gives a replacement no profit gate but only AI_UPGRADE_BUILDING_UTILITY (0.001), so farmsteads stalled at
 # 19 % (run b033350e, 1550)

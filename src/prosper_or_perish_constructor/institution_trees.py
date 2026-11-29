@@ -1,32 +1,39 @@
-"""No economy in the institution-free advance trees (Jan, 2026-11-29).
+"""No economy outside the institution trees (Jan, 2026-11-29).
 
-From the second age on, the part of each age's advance tree that needs no institution keeps only what a country pays
-for to be strong (military, naval and fort advances, the port buildings, administration, diplomacy, health). Every
-advance that improves the economy (output, production, trade, tax, building cost, food, promotion, control, literacy,
-town rights) moves into an institution tree of its age: it hangs directly under that institution's root advance,
-which carries the gate (``allow = { has_embraced_institution = ... }``), vanilla's pattern for an institution tree.
+From the second age on, an advance that needs no institution improves no economy. That holds for the general part of
+each age's tree and for the country, culture, religion and government advances alike. What stays there is what a
+country pays for to be strong or how it is ruled: military, naval and fort advances, the port buildings, cabinet
+seats, government size, diplomacy, religion, health. Every advance that directly improves the economy (output,
+production, trade, tax, money, building cost, food, people, control, literacy, town rights, roads) hangs directly
+under the root advance of an institution of its age, which carries the gate
+(``allow = { has_embraced_institution = ... }``), vanilla's pattern for an institution tree.
 
 ``config/institution_trees.toml`` is the source of truth:
 
 - ``[economy]``: the rule, as modifier keys, key patterns and unlocks that count as economy;
-- ``[move]``: advance = the institution root advance it goes under;
-- ``[keep] advances``: every other institution-free advance from the second age on.
+- ``[move]``: general advance = the institution root advance it goes under;
+- ``[keep] advances``: every other institution-free general advance from the second age on;
+- ``[targets]``: where a country, culture, religion or government advance with economy goes (by age and theme),
+  ``[targets.override]`` for single ones.
 
-Every such advance is in exactly one of the two lists; a kept advance may carry nothing the rule calls economy and a
-moved one must carry something of it. A game update that adds, removes or changes one fails the pass until the
-config is brought up to date.
+Every institution-free general advance is in exactly one of the two lists; a kept one may carry nothing the rule
+calls economy and a moved one must carry something of it. The specific advances follow the rule by themselves. A
+game update that adds or changes an advance fails the pass (general) or moves it (specific).
 
 Output: ``in_game/common/advances/zzz_pp_institution_trees.txt``, the last advance file the game loads. It holds
 
 - each moved advance as a (TRY_)REPLACE of its effective block with ``requires = <institution root>``;
-- each advance that required a moved one (most are country, culture or religion advances that hang off the general
-  spine) with that requirement replaced by the moved advance's nearest kept ancestor, so it stays exactly as
-  reachable as it was. An advance the RGO cost redirects write (``pp_rgo_building_cost_redirects.txt``) is left under
-  its parent: that file must stay its only replace.
+- each advance that required a moved one with that requirement replaced by the moved advance's nearest kept
+  ancestor, so it stays exactly as reachable as it was;
+- the ``@constants`` those blocks use (a constant belongs to the file that defines it);
+- for an advance the RGO cost redirects inject into (``pp_rgo_building_cost_redirects.txt`` sums what it finds in the
+  block, so a replace here would feed it its own numbers back: the two files flipped between builds when tried), no
+  replace: one with economy gets an inject of the institution's ``allow`` and stays where it stands; one that only
+  required a moved advance stays under it.
 
-The block is the effective one (vanilla, DLC folders and every other mod file, the literacy cut and the starting
-technology ladder included), so nothing another file set is lost. ``literacy_sources.py`` reads the advances without
-this file (it would cut its own numbers twice); every other reader sees the tree with it.
+A replaced block is the effective one (vanilla, DLC folders and every other mod file, the literacy cut and the
+starting technology ladder included), so nothing another file set is lost. ``literacy_sources.py`` reads the
+advances without this file (it would cut its own numbers twice); every other reader sees the tree with it.
 """
 
 from __future__ import annotations
@@ -43,10 +50,13 @@ OUTPUT_NAME = "zzz_pp_institution_trees.txt"
 OUTPUT = st.ADVANCES_DIR / OUTPUT_NAME
 CONFIG = Path("config/institution_trees.toml")
 FIRST_AGE = "age_1_traditions"
+BUILDINGS_DIR = Path("in_game/common/building_types")
+METHODS_DIR = Path("in_game/common/production_methods")
 REDIRECTS_FILE = "pp_rgo_building_cost_redirects.txt"
 _HEADER = ("GENERATED by `uv run ppc institution-trees apply` (src/prosper_or_perish_constructor/institution_trees.py); "
            "do not edit.")
 _INSTITUTION = re.compile(r"has_embraced_institution = institution:(\w+)")
+_VARIABLE = re.compile(r"(?m)^\s*@(\w+)\s*=\s*([^\s#]+)")
 
 
 class InstitutionTreesError(ValueError):
@@ -54,32 +64,83 @@ class InstitutionTreesError(ValueError):
 
 
 @dataclass(frozen=True)
+class Buildings:
+    producers: frozenset[str]          # building types with a goods output
+    category: dict[str, str]           # building type -> its category
+
+
+def buildings(vanilla_root: Path, mod_root: Path) -> Buildings:
+    """Which building types make goods, and each one's category, from every building file (vanilla, DLC, the mod)."""
+    methods: dict[str, str] = {}
+    for path in st.layered_files(vanilla_root, mod_root, METHODS_DIR):
+        for stmt in st.parse_statements(path.read_text(encoding="utf-8-sig")):
+            if stmt.key and stmt.is_block:
+                key = st._mode(stmt.key)[1]
+                methods[key] = methods.get(key, "") + " " + st.flat_text(stmt.value)  # type: ignore[arg-type]
+    producing_methods = {key for key, text in methods.items() if "produced =" in text}
+    text_of: dict[str, str] = {}
+    for path in st.layered_files(vanilla_root, mod_root, BUILDINGS_DIR):
+        for stmt in st.parse_statements(path.read_text(encoding="utf-8-sig")):
+            if stmt.key and stmt.is_block:
+                key = st._mode(stmt.key)[1]
+                text_of[key] = text_of.get(key, "") + " " + st.flat_text(stmt.value)  # type: ignore[arg-type]
+    producers, category = set(), {}
+    for key, text in text_of.items():
+        if "produced =" in text or producing_methods & set(re.findall(r"\b\w+\b", text)):
+            producers.add(key)
+        found = re.findall(r"\bcategory = (\w+_category)\b", text)
+        if found:
+            category[key] = found[0]
+    return Buildings(frozenset(producers), category)
+
+
+@dataclass(frozen=True)
 class Config:
-    moves: dict[str, str]                    # advance -> institution root advance
+    moves: dict[str, str]                    # general advance -> institution root advance
     keep: frozenset[str]
     keys: frozenset[str]
     patterns: tuple[re.Pattern[str], ...]
     unlocks: dict[str, frozenset[str]]       # unlock key -> the unlocked things that count ("*" = every one)
+    producers: bool                          # unlock_building of a building with a goods output counts
+    building_categories: frozenset[str]      # unlock_building of a building of these categories counts
+    targets: dict[str, tuple[str, str]]      # age -> (production root, knowledge root) for the specific advances
+    knowledge: re.Pattern[str]               # economy that goes under the knowledge root
+    override: dict[str, str]                 # specific advance -> institution root advance
 
-    def economy_of(self, advance: st.Advance) -> list[str]:
+    def economy_of(self, advance: st.Advance, info: Buildings | None = None) -> list[str]:
         """What the rule calls economy in one advance, as ``key`` or ``key = value``."""
         found = []
         for stmt in advance.body:
             if stmt.key is None:
                 continue
-            if stmt.key in self.unlocks:
-                wanted = self.unlocks[stmt.key]
-                if not stmt.is_block and ("*" in wanted or str(stmt.value) in wanted):
-                    found.append(f"{stmt.key} = {stmt.value}")
+            if stmt.key.startswith("unlock_"):
+                if stmt.is_block:
+                    continue
+                value = str(stmt.value)
+                wanted = self.unlocks.get(stmt.key, frozenset())
+                hit = "*" in wanted or value in wanted
+                if not hit and stmt.key == "unlock_building" and info is not None:
+                    hit = (self.producers and value in info.producers) or info.category.get(value) in self.building_categories
+                if hit:
+                    found.append(f"{stmt.key} = {value}")
             elif stmt.key in self.keys or any(p.search(stmt.key) for p in self.patterns):
                 found.append(stmt.key)
         return found
+
+    def target_of(self, key: str, age: str, economy: list[str]) -> str | None:
+        if key in self.override:
+            return self.override[key]
+        if age not in self.targets:
+            return None
+        production, knowledge = self.targets[age]
+        return knowledge if self.knowledge.search(" ".join(economy)) else production
 
 
 def load_config(repo: Path) -> Config:
     path = Path(repo) / CONFIG
     raw = tomllib.loads(path.read_text(encoding="utf-8"))
     economy = raw.get("economy", {})
+    targets = raw.get("targets", {})
     moves = {str(k): str(v) for k, v in raw.get("move", {}).items()}
     keep = [str(k) for k in raw.get("keep", {}).get("advances", [])]
     if len(set(keep)) != len(keep):
@@ -87,21 +148,27 @@ def load_config(repo: Path) -> Config:
     return Config(
         moves=moves, keep=frozenset(keep), keys=frozenset(str(k) for k in economy.get("keys", [])),
         patterns=tuple(re.compile(str(p)) for p in economy.get("patterns", [])),
-        unlocks={str(k): frozenset(str(x) for x in v) for k, v in economy.get("unlocks", {}).items()})
+        unlocks={str(k): frozenset(str(x) for x in v) for k, v in economy.get("unlocks", {}).items()},
+        producers=bool(economy.get("producers", True)),
+        building_categories=frozenset(str(c) for c in economy.get("building_categories", [])),
+        targets={str(age): (str(v["production"]), str(v["knowledge"])) for age, v in targets.items()
+                 if isinstance(v, dict) and "production" in v},
+        knowledge=re.compile(str(targets.get("knowledge_pattern", "$^"))),
+        override={str(k): str(v) for k, v in targets.get("override", {}).items()})
 
 
 @dataclass
 class Plan:
     blocks: dict[str, tuple[str, tuple[st.Stmt, ...]]] = field(default_factory=dict)   # advance -> (mode, body)
     moved: dict[str, str] = field(default_factory=dict)             # advance -> institution root advance
+    moved_specific: set[str] = field(default_factory=set)           # the moved advances that are not general ones
     reparented: dict[str, list[str]] = field(default_factory=dict)  # advance -> its new requires
-    left_under: list[tuple[str, str]] = field(default_factory=list)  # (advance, moved parent) the redirects own
+    gated: dict[str, tuple[str, str]] = field(default_factory=dict)  # advance -> (inject mode, institution): allow injected
+    left_under: list[tuple[str, str]] = field(default_factory=list)  # (advance, moved parent) the redirects inject into
     problems: list[str] = field(default_factory=list)
-    free: set[str] = field(default_factory=set)
-    variables: dict[str, str] = field(default_factory=dict)        # @name -> value, for the references in the blocks
-
-
-_VARIABLE = re.compile(r"(?m)^\s*@(\w+)\s*=\s*([^\s#]+)")
+    free: set[str] = field(default_factory=set)                     # general, no institution, second age on
+    specific: set[str] = field(default_factory=set)                 # country / culture / religion / government, same
+    variables: dict[str, str] = field(default_factory=dict)         # @name -> value, for the references in the blocks
 
 
 def file_variables(vanilla_root: Path, mod_root: Path) -> tuple[dict[str, str], set[str]]:
@@ -137,43 +204,99 @@ def institution_roots(advances: dict[str, st.Advance]) -> dict[str, str]:
     return out
 
 
-def free_advances(advances: dict[str, st.Advance]) -> set[str]:
-    """Advances from the second age on that neither they nor an ancestor gate (no institution, no country)."""
+def inside_institutions(advances: dict[str, st.Advance]) -> set[str]:
+    """Advances an institution gates: their own ``allow`` names one (a tree's root, also where another condition
+    stands beside it as in the New World tree), or an ancestor's does (``requires`` and ``in_tree_of``)."""
+    memo: dict[str, bool] = {}
+
+    def inside(key: str, stack: tuple[str, ...] = ()) -> bool:
+        if key in memo:
+            return memo[key]
+        adv = advances.get(key)
+        if adv is None or key in stack:
+            return False
+        allow = " ".join(st._flat(s) for s in adv.body if s.key == "allow")
+        found = bool(_INSTITUTION.search(allow)) or any(inside(p, (*stack, key)) for p in (*adv.requires, *adv.in_tree_of))
+        memo[key] = found
+        return found
+
+    return {key for key in advances if inside(key)}
+
+
+def outside_institutions(advances: dict[str, st.Advance]) -> tuple[set[str], set[str]]:
+    """(general, specific) advances from the second age on that no institution gates, by themselves or an ancestor.
+    General: nothing gates them at all; specific: a country, culture, religion, government or country type does."""
     gate = st.gate_classes(advances)
-    return {k for k, a in advances.items() if gate.get(k) == "free" and a.age and a.age != FIRST_AGE}
+    inside = inside_institutions(advances)
+    later = {k for k, a in advances.items() if a.age and a.age != FIRST_AGE and k not in inside}
+    return ({k for k in later if gate.get(k) == "free"}, {k for k in later if gate.get(k) != "free"})
+
+
+def free_advances(advances: dict[str, st.Advance]) -> set[str]:
+    return outside_institutions(advances)[0]
 
 
 def plan(config: Config, vanilla_root: Path, mod_root: Path) -> Plan:
     advances = st.effective_advances(vanilla_root, mod_root, skip=(OUTPUT_NAME,), mod_last=True)
-    out = Plan(free=free_advances(advances))
+    info = buildings(vanilla_root, mod_root)
+    out = Plan()
+    out.free, out.specific = outside_institutions(advances)
     roots = institution_roots(advances)
     both = sorted(set(config.moves) & config.keep)
     if both:
         out.problems.append(f"in [move] and in [keep]: {', '.join(both)}")
     unknown = sorted(out.free - set(config.moves) - config.keep)
     if unknown:
-        out.problems.append("institution-free advances from the second age on that the config does not list (put each "
-                            f"in [move] or [keep]): {', '.join(unknown)}")
+        out.problems.append("institution-free general advances from the second age on that the config does not list "
+                            f"(put each in [move] or [keep]): {', '.join(unknown)}")
     gone = sorted((set(config.moves) | config.keep) - out.free)
     if gone:
-        out.problems.append(f"listed, but no institution-free advance from the second age on: {', '.join(gone)}")
+        out.problems.append(f"listed, but no institution-free general advance from the second age on: {', '.join(gone)}")
     for key in sorted(config.keep & out.free):
-        economy = config.economy_of(advances[key])
+        economy = config.economy_of(advances[key], info)
         if economy:
             out.problems.append(f"{key} is kept in the free tree but carries economy ({', '.join(economy)})")
+    moved: dict[str, str] = {}
     for key, target in sorted(config.moves.items()):
         if key not in out.free:
             continue
+        if not config.economy_of(advances[key], info):
+            out.problems.append(f"{key} is moved but carries nothing the [economy] rule names")
+        moved[key] = target
+    def redirect_owned(adv: st.Advance) -> bool:
+        """The RGO cost redirects inject into the block and sum what they find in it: no replace here."""
+        return any(name == REDIRECTS_FILE for _, _, name in adv.history) or "expand_rgo_" in st.flat_text(adv.body)
+
+    gate_here: dict[str, str] = {}   # redirect-owned advance with economy -> the institution root whose gate it takes
+    for key in sorted(out.specific):
+        economy = config.economy_of(advances[key], info)
+        if not economy:
+            continue
+        target = config.target_of(key, advances[key].age, economy)
+        if target is None:
+            out.problems.append(f"{key} ({advances[key].age}) carries economy and [targets] names no institution for its age")
+            continue
+        if redirect_owned(advances[key]):
+            if any(s.key == "allow" for s in advances[key].body):
+                out.problems.append(f"{key} carries economy, the RGO cost redirects own its block and it has an allow of "
+                                    "its own: gate it by hand")
+            gate_here[key] = target
+            continue
+        moved[key] = target
+        out.moved_specific.add(key)
+    for key in sorted(moved):
+        if redirect_owned(advances[key]):
+            out.problems.append(f"{key} is in [move] but the RGO cost redirects own its block")
+    for key, target in sorted({**moved, **gate_here}.items()):
         if target not in roots:
             out.problems.append(f"{key}: {target} is no institution root advance")
         elif advances[target].age != advances[key].age:
             out.problems.append(f"{key} ({advances[key].age}) cannot hang under {target} ({advances[target].age})")
-        if not config.economy_of(advances[key]):
-            out.problems.append(f"{key} is moved but carries nothing the [economy] rule names")
     if out.problems:
         return out
+    for key, target in sorted(gate_here.items()):
+        out.gated[key] = ("INJECT" if advances[key].base_defined else "TRY_INJECT", roots[target])
 
-    moved = {k: t for k, t in config.moves.items() if k in out.free}
     memo: dict[str, list[str]] = {}
     # the kept root of each age's free tree (vanilla's depth = 0 advance without an institution): where the children
     # of a moved advance that had no parent itself go
@@ -207,8 +330,7 @@ def plan(config: Config, vanilla_root: Path, mod_root: Path) -> Plan:
     for key, adv in sorted(advances.items()):
         if key in moved or not any(parent in moved for parent in adv.requires):
             continue
-        if any(name == REDIRECTS_FILE for _, _, name in adv.history) or "expand_rgo_" in st.flat_text(adv.body):
-            # rgo_cost_redirects.py owns the block (or injects its redirect into it) and refuses another replace
+        if redirect_owned(adv):
             out.left_under += [(key, parent) for parent in adv.requires if parent in moved]
             continue
         new: list[str] = []
@@ -238,25 +360,33 @@ def plan(config: Config, vanilla_root: Path, mod_root: Path) -> Plan:
 def render(result: Plan) -> str:
     lines = [
         f"# {_HEADER}",
-        "# No economy in the institution-free advance trees (config/institution_trees.toml): from the second age on an",
-        "# advance that improves the economy hangs under an institution's root advance; an advance that required a",
-        "# moved one requires that advance's nearest kept ancestor instead. Every block is the effective block (vanilla,",
-        "# DLC folders, the mod's other files) with only its requires changed.",
+        "# No economy outside the institution trees (config/institution_trees.toml): from the second age on an advance",
+        "# that improves the economy hangs under an institution's root advance; an advance that required a moved one",
+        "# requires that advance's nearest kept ancestor instead. Every block is the effective block (vanilla, DLC",
+        "# folders, the mod's other files) with only its requires changed.",
         "",
     ]
     if result.variables:
         lines.append("# the constants the copied blocks use, with the value of the file that defines them")
         lines += [f"@{name} = {value}" for name, value in sorted(result.variables.items())]
         lines.append("")
-    lines.append("# moved into an institution tree")
-    for key in sorted(result.moved, key=lambda k: (result.moved[k], k)):
-        mode, body = result.blocks[key]
-        lines += ["", f"{mode}:{key} = {{", *st.render_statements(body, 1), "}"]
-    lines += ["", "# required a moved advance: now under its nearest kept ancestor"]
-    for key in sorted(result.reparented):
-        mode, body = result.blocks[key]
-        lines += ["", f"{mode}:{key} = {{", *st.render_statements(body, 1), "}"]
-    return "\n".join(lines) + "\n"
+    general = sorted((k for k in result.moved if k not in result.moved_specific), key=lambda k: (result.moved[k], k))
+    specific = sorted(result.moved_specific, key=lambda k: (result.moved[k], k))
+    for title, keys in (("# general advances moved into an institution tree", general),
+                        ("# country, culture, religion and government advances moved into an institution tree", specific),
+                        ("# required a moved advance: now under its nearest kept ancestor", sorted(result.reparented))):
+        lines.append(title)
+        for key in keys:
+            mode, body = result.blocks[key]
+            lines += ["", f"{mode}:{key} = {{", *st.render_statements(body, 1), "}"]
+        lines.append("")
+    if result.gated:
+        lines += ["# economy in an advance the RGO cost redirects inject into: gated where it stands, no replace", ""]
+        for key in sorted(result.gated):
+            mode, institution = result.gated[key]
+            lines.append(f"{mode}:{key} = {{ allow = {{ has_embraced_institution = institution:{institution} }} }}")
+        lines.append("")
+    return "\n".join(lines).rstrip("\n") + "\n"
 
 
 @dataclass
@@ -285,7 +415,12 @@ def summary(result: Result, *, check: bool = False) -> str:
         state = "current" if not result.changed else "OFF (run uv run ppc institution-trees apply)"
     else:
         state = "rewritten" if result.changed else "unchanged"
-    left = f", {len(plan_.left_under)} left under a moved advance (RGO cost redirects)" if plan_.left_under else ""
-    return (f"Institution trees: {len(plan_.free)} institution-free advances from the second age on, {len(plan_.moved)} "
-            f"moved under an institution, {len(plan_.reparented)} that required one re-attached to a kept ancestor{left}; "
+    general = len(plan_.moved) - len(plan_.moved_specific)
+    extra = ""
+    if plan_.gated or plan_.left_under:
+        extra = (f", {len(plan_.gated)} gated where they stand and {len(plan_.left_under)} left under a moved advance "
+                 "(RGO cost redirects)")
+    return (f"Institution trees: from the second age on {general} of {len(plan_.free)} institution-free general advances and "
+            f"{len(plan_.moved_specific)} of {len(plan_.specific)} country, culture, religion and government advances "
+            f"moved under an institution, {len(plan_.reparented)} that required one re-attached to a kept ancestor{extra}; "
             f"{OUTPUT_NAME} {state}.")

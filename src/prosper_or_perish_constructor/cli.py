@@ -1497,8 +1497,6 @@ def _institution_trees(args: argparse.Namespace, extra: Sequence[str], repo: Pat
             print(f"moved: {key} -> {target}")
         for key, parents in sorted(result.plan.reparented.items()):
             print(f"re-attached: {key} -> {', '.join(parents)}")
-        for key, parent in result.plan.left_under:
-            print(f"left under {parent}: {key}")
     print(institution_trees.summary(result, check=check))
     return 1 if check and result.changed else 0
 

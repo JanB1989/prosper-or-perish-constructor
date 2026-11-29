@@ -1,42 +1,75 @@
-# No economy in the institution-free advance trees (Jan, 2026-11-29): src/prosper_or_perish_constructor/institution_trees.py,
+# No economy outside the institution trees (Jan, 2026-11-29): src/prosper_or_perish_constructor/institution_trees.py,
 # `uv run ppc institution-trees apply|check`, AGENTS.md "No Economy in the Free Trees".
 #
-# From the second age on the institution-free part of each age's tree keeps only what a country pays for to be strong
-# (military, naval and fort advances, port and administration buildings, diplomacy, health). An advance that improves the
-# economy hangs under the root advance of an institution of its age. Every institution-free advance from the second age on
-# is in [move] or in [keep]; the pass fails on one that is in neither, on a kept one that carries something of [economy]
-# and on a moved one that carries nothing of it.
+# From the second age on an advance that needs no institution improves no economy: the general part of each age's tree
+# and the country, culture, religion and government advances alike. What stays is what a country pays for to be strong
+# or how it is ruled (military, naval and fort advances, port and administration buildings, cabinet seats, government
+# size, diplomacy, religion, health). An advance that directly improves the economy hangs under the root advance of an
+# institution of its age.
 
 [economy]
 # modifier keys that count as economy
 keys = [
     "global_construction_speed", "global_monthly_food_modifier", "global_food_capacity_modifier", "global_food_capacity",
-    "global_food_decay", "global_peasants_food_consumption", "global_pop_promotion_speed_modifier", "tax_income_efficiency",
-    "max_bonds", "max_bonds_modifier", "bank_interest", "minting_income_factor",
-    "monthly_inflation", "minting_inflation_threshold", "global_merchant_power", "global_merchant_capacity_modifier",
-    "merchant_power_from_maritime", "merchant_power_from_maritime_modifier", "trade_land_efficiency", "trade_sea_efficiency",
-    "max_tariff", "merchant_maintenance_efficiency", "global_trade_center_power", "selling_efficiency",
-    "trade_range", "trade_range_modifier", "trade_company_headquarters_level", "global_max_rgo_size_modifier",
-    "global_max_rgo_size_modifier_in_rural", "global_max_rgo_size_modifier_in_non_rural", "global_rgo_build_time", "raw_material_in_province_impact",
-    "global_production_efficiency", "global_build_buildings_efficiency", "global_urban_build_buildings_efficiency", "global_rural_build_buildings_efficiency",
-    "megalopolis_upgrade_cost_modifier", "city_upgrade_cost_modifier", "town_upgrade_cost_modifier", "global_road_building_time",
-    "build_gravel_road_cost_modifier", "build_paved_road_cost_modifier", "build_modern_road_cost_modifier", "subject_income_modifier",
-    "global_bureaucracy_maintenance_efficiency", "global_distance_from_capital_speed_propagation", "global_monthly_control", "global_monthly_control_decline",
-    "road_cost_on_distance_from_capital", "sea_cost_on_distance_from_capital_when_maritime", "port_cost_distance_from_capital", "num_local_governors",
-    "global_monthly_development", "non_rural_migration_attraction", "capital_possible_town_rights",
+    "global_food_decay", "global_pop_promotion_speed_modifier", "tax_income_efficiency", "max_bonds",
+    "max_bonds_modifier", "bank_interest", "minting_income_factor", "monthly_inflation",
+    "minting_inflation_threshold", "goods_gold_impacts_inflation", "total_loan_capacity_modifier", "monthly_loan_capacity_investment",
+    "global_merchant_power", "global_merchant_capacity_modifier", "merchant_power_from_maritime", "merchant_power_from_maritime_modifier",
+    "trade_land_efficiency", "trade_sea_efficiency", "max_tariff", "tariff_impact_on_price",
+    "merchant_maintenance_efficiency", "global_trade_center_power", "global_trade_protection_factor", "selling_efficiency",
+    "export_efficiency", "import_efficiency", "trade_income", "global_trades_per_burgher",
+    "max_trade_subventions", "trade_range", "trade_range_modifier", "trade_company_headquarters_level",
+    "global_max_rgo_size_modifier", "global_max_rgo_size_modifier_in_rural", "global_max_rgo_size_modifier_in_non_rural", "global_rgo_build_time",
+    "raw_material_in_province_impact", "global_raw_material_output", "global_production_efficiency", "building_upkeep_efficiency",
+    "subject_income_modifier", "tribute_payment_received_modifier", "mercenary_payment_to_owner", "global_bureaucracy_maintenance_efficiency",
+    "global_distance_from_capital_speed_propagation", "global_monthly_control", "global_monthly_control_decline", "global_monthly_urban_control",
+    "global_max_control", "global_max_rural_control", "sea_cost_on_distance_from_capital_when_maritime", "port_cost_distance_from_capital",
+    "num_local_governors", "global_monthly_development", "global_monthly_prosperity", "global_non_rural_monthly_prosperity",
+    "non_rural_migration_attraction", "rural_migration_attraction", "global_population_capacity_modifier", "global_population_growth",
+    "capital_possible_town_rights", "pp_polders_cap_factor",
 ]
-# key patterns (goods output, literacy)
-patterns = ['^global_\w+_output_modifier$', '_max_literacy$', 'literacy_spread', '^global_\w*literacy']
+# key patterns: goods output, literacy, building cost, pop food use, class room, estate tax ceilings, proximity,
+# settlement upgrades, roads, RGO expansion
+patterns = [
+    '^global_\w+_output_modifier$',
+    'literacy',
+    'build_buildings_efficiency$',
+    '^global_\w+_food_consumption$',
+    '_desired_pop$',
+    '_max_tax$',
+    '_proximity_impact$',
+    '_upgrade_cost_modifier$',
+    'road_building_time|_road_cost_modifier$|^road_cost_on_distance',
+    '^expand_rgo_',
+]
+# unlock_building counts when the building makes goods, or is of one of these categories
+producers = true
+building_categories = ["trade_category"]
 
-# unlocks that count as economy ("*": every one): production and trade buildings, production methods, town rights
+# unlocks that count as economy ("*": every one): production methods, town rights, roads; the named buildings, law
+# and cabinet action
 [economy.unlocks]
 unlock_building = ["rural_daywork_yard", "hired_labor_yard", "slave_labor_yard", "merchants_quarters", "construction_center", "stock_exchange", "clearing_house", "tax_assessor"]
 unlock_production_method = ["*"]
 unlock_town_rights = ["*"]
+unlock_road_type = ["*"]
 unlock_law = ["economical_policies_law"]
 unlock_cabinet_action = ["increase_control_area"]
 
-# advance = the institution root advance it hangs under (same age)
+# Where a country, culture, religion or government advance with economy goes: the production root of its age, or the
+# knowledge root when its economy matches knowledge_pattern (food, people, control, tax, literacy).
+[targets]
+knowledge_pattern = 'food|literacy|control|proximity|capital_speed_propagation|distance_from_capital|local_governors|tax|bureaucracy|development|promotion|town_rights|unlock_law|unlock_cabinet_action|subject_income|tribute|population|desired_pop|prosperity|migration|polders'
+age_2_renaissance = { production = "banking_advance", knowledge = "renaissance_advance" }
+age_3_discovery = { production = "new_world_advance", knowledge = "printing_press_advance" }
+age_4_reformation = { production = "global_trade_advance", knowledge = "confessionalism_advance" }
+age_5_absolutism = { production = "manufactories_advance", knowledge = "scientific_revolution_advance" }
+age_6_revolutions = { production = "industrialization_advance", knowledge = "enlightenment_advance" }
+
+# single specific advances that go elsewhere
+[targets.override]
+
+# general advance = the institution root advance it hangs under (same age)
 [move]
 # age_2_renaissance: banking_advance
 construction_speed_renaissance = "banking_advance"
@@ -70,6 +103,7 @@ construction_speed_discovery = "printing_press_advance"
 efficient_construction_plans = "printing_press_advance"
 local_governor_advance = "printing_press_advance"
 organised_construction = "printing_press_advance"
+paved_road_advance = "printing_press_advance"
 pop_promotion_speed_age_3 = "printing_press_advance"
 town_rights_aod_advance = "printing_press_advance"
 town_rights_enable = "printing_press_advance"
@@ -130,7 +164,7 @@ the_gold_standard = "industrialization_advance"
 town_rights_rev_advance = "industrialization_advance"
 urbanization = "industrialization_advance"
 
-# stay in the institution-free tree
+# general advances that stay in the institution-free tree
 [keep]
 advances = [
     # age_2_renaissance
@@ -150,9 +184,9 @@ advances = [
     "foreign_embassies", "gov_reform_discovery_a", "government_size_discovery", "hire_artist_cost_modifier_advance_disc",
     "house_of_parliament_advance", "improved_manuever", "improved_rams", "lazaretto_advance",
     "military_drill", "missionary_schools", "naval_cadets", "naval_drill",
-    "naval_morale_advance_2", "oak_forests_for_ships", "organised_mercenary_payment", "paved_road_advance",
-    "power_projection_advance_4", "preaching_missions", "quality_education", "regulate_court_procedures",
-    "ships_penny", "surgery_advance", "the_old_and_infirm", "vetting",
+    "naval_morale_advance_2", "oak_forests_for_ships", "organised_mercenary_payment", "power_projection_advance_4",
+    "preaching_missions", "quality_education", "regulate_court_procedures", "ships_penny",
+    "surgery_advance", "the_old_and_infirm", "vetting",
     # age_4_reformation
     "cabinet", "camp_followers", "copper_bottoms", "counter_espionage_action_advance",
     "crown_power_advance_reformation", "cultural_ties", "cultures_capacity_mil_choice", "defensive_army",

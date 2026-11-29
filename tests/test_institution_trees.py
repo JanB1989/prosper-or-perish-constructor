@@ -1,7 +1,7 @@
-"""No economy in the institution-free advance trees from the second age on (institution_trees.py, Jan 2026-11-29)."""
+"""No economy outside the institution trees from the second age on (institution_trees.py, Jan 2026-11-29)."""
 from __future__ import annotations
 
-from collections import defaultdict
+import re
 from pathlib import Path
 
 import pytest
@@ -27,6 +27,18 @@ def config() -> it.Config:
 
 
 @pytest.fixture(scope="module")
+def info(vanilla: Path) -> it.Buildings:
+    return it.buildings(vanilla, MOD)
+
+
+@pytest.fixture(scope="module")
+def result(config: it.Config, vanilla: Path) -> it.Plan:
+    plan = it.plan(config, vanilla, MOD)
+    assert not plan.problems, plan.problems
+    return plan
+
+
+@pytest.fixture(scope="module")
 def before(vanilla: Path) -> dict[str, st.Advance]:
     return st.effective_advances(vanilla, MOD, skip=(it.OUTPUT_NAME,), mod_last=True)
 
@@ -36,48 +48,68 @@ def after(vanilla: Path) -> dict[str, st.Advance]:
     return st.effective_advances(vanilla, MOD, skip=(), mod_last=True)   # every file, the ladder's too
 
 
-def test_the_file_touches_no_first_age_advance(vanilla: Path, before: dict[str, st.Advance]) -> None:
+def test_the_file_is_current(vanilla: Path) -> None:
+    current = it.apply(REPO, PROJECT, MOD, vanilla, write=False)
+    assert not current.changed, "run uv run ppc institution-trees apply"
+
+
+def test_the_file_touches_no_first_age_advance(result: it.Plan, before: dict[str, st.Advance]) -> None:
     """The starting technology ladder writes the first age and must have the last word there; this file sorts after
     it and stays out of that age."""
-    result = it.plan(it.load_config(REPO), vanilla, MOD)
     assert not [key for key in result.blocks if before[key].age == it.FIRST_AGE]
-    ladder = set(st.output_blocks(MOD))
-    assert not ladder & set(result.blocks)
+    assert not set(st.output_blocks(MOD)) & set(result.blocks)
 
 
-def test_the_file_is_current(vanilla: Path) -> None:
-    result = it.apply(REPO, PROJECT, MOD, vanilla, write=False)
-    assert not result.changed, "run uv run ppc institution-trees apply"
-
-
-def test_every_free_advance_from_the_second_age_is_listed_once(config: it.Config, before: dict[str, st.Advance]) -> None:
+def test_every_free_general_advance_from_the_second_age_is_listed_once(config: it.Config, before: dict[str, st.Advance]) -> None:
     free = it.free_advances(before)
     assert not set(config.moves) & config.keep
     assert free == set(config.moves) | config.keep
 
 
-def test_the_free_trees_carry_no_economy(config: it.Config, after: dict[str, st.Advance]) -> None:
-    """The rule itself: what is left without an institution improves no output, trade, tax, building, food, control or
-    literacy."""
-    free = it.free_advances(after)
+def test_no_advance_outside_an_institution_carries_economy(config: it.Config, info: it.Buildings,
+                                                          after: dict[str, st.Advance]) -> None:
+    """The rule itself, on the tree the game loads: from the second age on, what needs no institution improves no
+    output, trade, tax, money, building, food, people, control, literacy, town right or road. The general advances
+    and the country, culture, religion and government advances alike."""
+    free, specific = it.outside_institutions(after)
     assert free == config.keep
-    offenders = {key: config.economy_of(after[key]) for key in sorted(free) if config.economy_of(after[key])}
-    assert not offenders
+    offenders = {key: config.economy_of(after[key], info) for key in sorted(free | specific)
+                 if config.economy_of(after[key], info)}
+    assert not offenders, dict(list(offenders.items())[:10])
 
 
-def test_moved_advances_hang_under_an_institution_root_of_their_age(config: it.Config, after: dict[str, st.Advance]) -> None:
+def test_the_rule_names_what_it_must(config: it.Config, info: it.Buildings, before: dict[str, st.Advance]) -> None:
+    """A guard on the rule's reach: these stand for the kinds of economy it has to catch, and for what it leaves."""
+    def economy(body: str) -> list[str]:
+        return config.economy_of(st.Advance("x", st.parse_statements(body)), info)
+
+    for line in ("global_wheat_output_modifier = 0.1", "global_production_efficiency = 0.05", "tax_income_efficiency = 0.1",
+                 "global_merchant_capacity_modifier = 0.1", "global_monthly_food_modifier = 0.1", "global_nobles_max_literacy = 5",
+                 "global_monthly_control = 0.001", "mountains_proximity_impact = -0.1", "unlock_road_type = paved_road",
+                 "build_paved_road_cost_modifier = -0.1", "unlock_town_rights = royal_market_rights",
+                 "unlock_production_method = any_method", "unlock_building = merchants_quarters",
+                 "unlock_building = por_feitoria", "global_rural_build_buildings_efficiency = 0.05", "bank_interest = -0.01"):
+        assert economy(line), line
+    producer = sorted(info.producers)[0]
+    assert economy(f"unlock_building = {producer}"), producer
+    for line in ("government_size = 1", "country_cabinet_efficiency = 0.1", "discipline = 0.05", "global_manpower_modifier = 0.1",
+                 "unlock_building = shipyard", "unlock_building = council_hall", "global_crown_estate_power = 0.1",
+                 "diplomatic_capacity = 1", "food_consumption_modifier = -0.1", "global_disease_resistance = 0.05",
+                 "unlock_unit = a_something", "fort_limit_modifier = 0.1"):
+        assert not economy(line), line
+
+
+def test_moved_advances_hang_under_an_institution_root_of_their_age(result: it.Plan, after: dict[str, st.Advance]) -> None:
     roots = it.institution_roots(after)
-    gate = st.gate_classes(after)
-    for key, target in config.moves.items():
+    inside = it.inside_institutions(after)
+    assert result.moved_specific and len(result.moved) > len(result.moved_specific)
+    for key, target in result.moved.items():
         assert after[key].requires == [target], key
         assert target in roots and after[target].age == after[key].age, key
-        assert gate[key] in ("institution", "institution_or_geo"), (key, gate[key])
+        assert key in inside, key
 
 
-def test_only_the_requires_of_a_block_change(vanilla: Path, before: dict[str, st.Advance], after: dict[str, st.Advance]) -> None:
-    result = it.plan(it.load_config(REPO), vanilla, MOD)
-    assert not result.problems
-
+def test_only_the_requires_of_a_block_change(result: it.Plan, before: dict[str, st.Advance], after: dict[str, st.Advance]) -> None:
     def without_requires(adv: st.Advance) -> list[str]:
         return [st._flat(s) if s.is_block else f"{s.key} {s.op} {s.value}" for s in adv.body if s.key not in ("requires", "depth")]
 
@@ -89,8 +121,6 @@ def test_the_file_defines_every_constant_its_blocks_use(vanilla: Path) -> None:
     """An ``@name`` is a constant of the file that defines it. A block copied here must find it here: in game the
     re-attached fort limit advance logged "Failed to find a valid event target link '@fort_limit_modifier_increase'"
     and lost its value (2026-11-29)."""
-    import re
-
     text = (MOD / it.OUTPUT).read_text(encoding="utf-8-sig")
     code = "\n".join(line.split("#", 1)[0] for line in text.splitlines())
     defined = dict(re.findall(r"(?m)^@(\w+)\s*=\s*(\S+)", code))
@@ -109,24 +139,39 @@ def test_the_file_defines_every_constant_its_blocks_use(vanilla: Path) -> None:
             assert not missing, (name, missing)
 
 
-def test_every_other_advance_is_as_reachable_as_before(vanilla: Path, before: dict[str, st.Advance],
+def test_redirect_owned_advances_are_gated_by_an_inject_never_replaced(result: it.Plan, before: dict[str, st.Advance],
+                                                                       after: dict[str, st.Advance]) -> None:
+    """The RGO cost redirects inject into these blocks and sum what they find there. A replace here fed them their own
+    numbers back and the two files flipped between builds (2026-11-29): economy there takes the institution's allow by
+    an inject, and one that only required a moved advance stays under it."""
+    owned = {key for key, adv in before.items()
+             if any(name == it.REDIRECTS_FILE for _, _, name in adv.history) or "expand_rgo_" in st.flat_text(adv.body)}
+    assert not owned & set(result.blocks)
+    assert set(result.gated) <= owned and {key for key, _parent in result.left_under} <= owned
+    for key, (mode, institution) in result.gated.items():
+        assert mode in ("INJECT", "TRY_INJECT")
+        allow = " ".join(st._flat(s) for s in after[key].body if s.key == "allow")
+        assert f"has_embraced_institution = institution:{institution}" in allow, key
+        assert sum(1 for s in after[key].body if s.key == "allow") == 1, key
+    assert len(result.gated) <= 30 and len(result.left_under) <= 15, (len(result.gated), len(result.left_under))
+
+
+def test_every_other_advance_is_as_reachable_as_before(result: it.Plan, before: dict[str, st.Advance],
                                                         after: dict[str, st.Advance]) -> None:
-    """An advance that required a moved one hangs under that advance's nearest kept ancestor: its gate (free, an
-    institution, a country) is what it was. Only the moved advances changed, and the few the RGO cost redirects own,
-    which stay under a moved advance, with what hangs below them."""
-    result = it.plan(it.load_config(REPO), vanilla, MOD)
-    children: dict[str, list[str]] = defaultdict(list)
+    """An advance that required a moved one hangs under that advance's nearest kept ancestor: an institution gates it
+    exactly if one did before. Only the moved and the gated advances changed, and what hangs below a gated one or
+    below one the redirects keep under a moved advance."""
+    children: dict[str, list[str]] = {}
     for key, adv in after.items():
         for parent in adv.requires:
-            children[parent].append(key)
-    allowed = set(result.moved)
-    stack = [key for key, _parent in result.left_under]
+            children.setdefault(parent, []).append(key)
+    allowed = set(result.moved) | set(result.gated)
+    stack = [*result.gated, *(key for key, _parent in result.left_under)]
     while stack:
         key = stack.pop()
-        if key not in allowed:
-            allowed.add(key)
-            stack.extend(children.get(key, []))
-    gate_before, gate_after = st.gate_classes(before), st.gate_classes(after)
-    changed = {key for key in before if gate_before.get(key) != gate_after.get(key)}
+        allowed.add(key)
+        stack.extend(child for child in children.get(key, []) if child not in allowed)
+    inside_before, inside_after = it.inside_institutions(before), it.inside_institutions(after)
+    changed = {key for key in before if (key in inside_before) != (key in inside_after)}
     assert changed <= allowed, sorted(changed - allowed)[:20]
-    assert len(result.left_under) <= 10, result.left_under
+    assert not inside_before - inside_after   # nothing left an institution's tree

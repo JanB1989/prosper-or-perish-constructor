@@ -1489,43 +1489,61 @@ upgrading buildings"; defence should follow the economy ("NATO says 2 % of GDP")
 
 ## No Economy in the Free Trees (2026-11-29, Jan)
 
-Jan's rule: from the second age on, the part of each age's advance tree that needs no institution holds only what a
-country pays for to be strong. It may be an armory or a dock; it is never a production building, an output increase
-or anything else that improves the economy. Everything that does hangs in an institution tree.
+Jan's rule: from the second age on, an advance that needs no institution improves no economy. In the general part of
+each age's tree "there are only things that cost money but are useful. It could be armories, it could be docks ... but
+it is never a production building upgrade, an output increase, or anything alike." The country, culture, religion and
+government advances follow the same rule: cabinet seats and government size are fine, "nothing that directly improves
+the economy", and roads go too. Everything that does hangs in an institution tree.
 
 - **Source of truth:** `config/institution_trees.toml`. `[economy]` is the rule as modifier keys, key patterns and
-  unlocks (output, production efficiency, RGO size and build time, building cost and speed, trade and merchants, tax,
-  bonds and minting, food, promotion speed, control and proximity, development, town upgrades and town rights, road
-  cost, literacy caps; the unlocks of labour yards, Merchants' Quarters, Construction Center, Stock Exchange, Clearing
-  House, Tax Assessor, the economic policies law, the control cabinet action). `[move]` gives each moved advance the
-  institution root advance it hangs under (same age); `[keep] advances` lists the rest. Every institution-free advance
-  from the second age on is in exactly one of the two; a kept one may carry nothing of `[economy]`.
+  unlocks: goods output, production efficiency, raw-material output, RGO size and build time, building cost, speed and
+  upkeep, trade and merchants, tariffs, tax and estate tax ceilings, bonds, loans, minting and inflation, food and pop
+  food use, promotion speed, population capacity and growth, class room, migration attraction, prosperity, control
+  and proximity, development, town upgrades and town rights, roads (the unlock and the cost), literacy (caps and
+  speed), the polder cap; `unlock_building` of a building that makes goods or is of the trade category, the labour
+  yards, Construction Center, Stock Exchange, Clearing House, Tax Assessor; every production method; the economic
+  policies law and the control cabinet action. `[move]` gives each moved general advance the institution root it
+  hangs under (same age); `[keep] advances` lists the other general ones; `[targets]` says where a specific advance
+  with economy goes (the production root of its age, or the knowledge root when its economy is food, people, control,
+  tax or literacy). Every institution-free general advance is in exactly one list; a kept one may carry nothing of
+  `[economy]`. The specific advances follow the rule by themselves.
 - **Pass:** `institution_trees.py`, `uv run ppc institution-trees apply|check`, part of `ppc build` after the literacy
   sources. It writes `in_game/common/advances/zzz_pp_institution_trees.txt`, the last advance file: each moved advance
-  as a replace of its effective block with `requires = <institution root>`, and each advance that required a moved
-  one (237, nearly all country, culture and religion advances that hang off the general spine) with that requirement
-  replaced by the moved advance's nearest kept ancestor, so it is exactly as reachable as before. Only `requires`
-  changes in a block.
-- **State:** 261 institution-free advances in ages 2 to 6; 80 moved (age 2: Banking 9, Renaissance 5; age 3: New World
-  7, Printing Press 8, Pike and Shot 1; age 4: Global Trade 9, Confessionalism 5; age 5: Manufactories 8, Scientific
-  Revolution 9; age 6: Industrialization 12, Enlightenment 7), 181 kept (military, navy, forts, levies and units,
-  diplomacy, subjects, government size and reform slots, crown power, court, laws that are not economic, religion and
-  culture, health, colonization, the port line, council halls, the lazaretto, the paved road). Seven advances stay
-  under a moved one because the RGO cost redirects own their block and refuse a second replace (Folwark System,
-  Mining Tradition, Canal de Castilla, three mining advances, the Parnassus mines): they need that institution now.
+  as a replace of its effective block with `requires = <institution root>`; each advance that required a moved one
+  with that requirement replaced by the moved advance's nearest kept ancestor, so it is exactly as reachable as
+  before; the `@constants` those blocks use. Only `requires` changes in a block.
+- **State:** ages 2 to 6. General: 81 of 261 institution-free advances moved (age 2: Banking 9, Renaissance 5; age 3:
+  New World 7, Printing Press 9 with the paved road, Pike and Shot 1; age 4: Global Trade 9, Confessionalism 5; age 5:
+  Manufactories 8, Scientific Revolution 9; age 6: Industrialization 12, Enlightenment 7), 180 kept (military, navy,
+  forts, levies and units, diplomacy, subjects, government size and reform slots, crown power, court, laws that are
+  not economic, religion and culture, health, colonization, the port line, council halls, the lazaretto). Specific:
+  298 of 900 moved. 153 advances that required a moved one re-attached.
+- **RGO cost redirects:** `pp_rgo_building_cost_redirects.txt` injects into some advances and sums what it finds in
+  the block. A replace of such a block here fed it its own numbers back and the two files flipped between builds, so
+  those are never replaced: 11 with economy take the institution's `allow` by an inject and stay where they stand
+  (Folwark System, Mining Tradition, Canal de Castilla, the Po agriculture and others), 7 that only required a moved
+  advance stay under it.
 - **Kept on purpose, to name when the rule is discussed:** crown power, court spending efficiency, the colonial
-  advances, life expectancy and disease resistance, the paved road unlock.
+  advances, life expectancy and disease resistance, research speed and institution growth bonuses in national trees,
+  devastation recovery, maritime presence.
+- **The New World tree** keeps the mod's exception (Christian Iberian countries research it without the
+  institution); advances under its root count as inside an institution.
 - **What the data said before it was done (run 9c48e8ee):** only 22 institution-free general advances unlock a
   building and six of those make profit; two thirds of Korea's building profit in 1702 came from buildings that need
   no advance at all, 6 % from the free tree. So this closes the direct bonuses (food, construction speed, merchant
-  capacity, RGO size, promotion speed, estate literacy caps), not the bulk of an economy without institutions.
-- **Engine and tooling facts found on the way:** `st.effective_advances` merged the folder in plain file-name order,
-  so an inject of a mod file whose name sorts before a vanilla file was lost in that view (the game loads the mod's
-  files last); `mod_last=True` gives the real order and this pass uses it. `literacy_sources.py` reads the folders
-  without this pass's file (`READ_SKIP`), or its cut would apply twice.
-- **Tests:** `tests/test_institution_trees.py` (the file is current, every free advance is listed once, the free trees
-  carry no economy, moved advances hang under a root of their age, only `requires` changes, every other advance keeps
-  its gate, no first-age advance is touched).
+  capacity, RGO size, promotion speed, literacy caps, national output bonuses), not the bulk of an economy without
+  institutions. The first age is untouched.
+- **Engine and tooling facts found on the way:** a copied block loses the `@constants` of the file it came from
+  (seen in game: "Failed to find a valid event target link '@fort_limit_modifier_increase'"; the file defines the
+  ones it uses). `st.effective_advances` merged the folder in plain file-name order, so an inject of a mod file whose
+  name sorts before a vanilla file was lost in that view (the game loads the mod's files last); `mod_last=True` gives
+  the real order and this pass uses it. `literacy_sources.py` reads the folders without this pass's file
+  (`READ_SKIP`), or its cut would apply twice. Two `ppc build` runs in a row must leave the generated files
+  identical: that is the check for passes feeding each other.
+- **Tests:** `tests/test_institution_trees.py` (the file is current, every free general advance is listed once, no
+  advance outside an institution carries economy, the rule names what it must, moved advances hang under a root of
+  their age, only `requires` changes, constants are defined, redirect-owned advances are never replaced, every other
+  advance is as reachable as before, no first-age advance is touched).
 
 ## Civil War Seat (2026-11-29)
 

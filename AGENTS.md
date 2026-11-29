@@ -1433,6 +1433,14 @@
 Jan: "this should protect Europe a little bit and in general decrease their spending, allowing for more spending into
 upgrading buildings"; defence should follow the economy ("NATO says 2 % of GDP"), not eat the surplus first.
 
+- **The rule (Jan): money must stop military expansion before manpower does.** The AI stops recruiting at whichever
+  runs out first, gold room or manpower room. While manpower runs out first, the army grows with every armory, the
+  manpower target (sized to the army) is never met, and the AI keeps turning its building upkeep budget into manpower
+  buildings. When gold runs out first, the regiment count follows income, the target for that army is reachable, and
+  once it is met more manpower buildings are worth nothing to the AI; the army grows again only with income. The
+  regiment's gold price is the lever that makes gold bind (the engine adds a quarter of the surplus to the budget, so
+  the define alone cannot). With the numbers below gold binds for some countries, not all (army budget about 4-12 % of
+  income, army pay at double price about 3-10 %); regiment gold x 3 or x 4 would make it bind for all.
 - **What it was.** The five manpower buildings (armory, training fields, barracks, regimental camp, conscription
   centre) took firearms, leather and weaponry as upkeep: 2.5-9 gold a level a month, ten times a library. The armory
   advance is age 2, held in Europe from 1397-1437 and in Asia from 1497-1747. In run fda925aa military building upkeep

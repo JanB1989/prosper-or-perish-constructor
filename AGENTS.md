@@ -1433,6 +1433,17 @@
 Jan: "this should protect Europe a little bit and in general decrease their spending, allowing for more spending into
 upgrading buildings"; defence should follow the economy ("NATO says 2 % of GDP"), not eat the surplus first.
 
+- **Port buildings (2026-11-29 evening, Jan: "we need to adjust the navy thing, reduce it").** Run 9c48e8ee, every
+  large independent country-save 1452-1837: Europe keeps 33 % of income, Asia 43 %. Of those 10 points the navy is
+  5.0 (shipyards, docks, forts 5.6 % of income against 2.4 %; navy pay 5.4 / 3.6), buildings that come per location
+  3.4 (a European location has 26k people, an Asian one 47k), the army 2.3. The armory gap closed (manpower buildings
+  3.7 / 2.7 %, before 14.1 / 7.4), and the AI put the freed upkeep into the port line: 8.7 Shipyard levels per 100
+  ships in Europe (1.3 before), Asia 2.4 (1.0). The port line (Dock, Dry Dock, Shipyard, Grand Shipyard, Naval Base;
+  one building per port, each tier replaces the one below) now takes a quarter of its goods: a Shipyard about 1.6
+  gold a month instead of 6.5. Calculated on that run: Europe's port upkeep 4.4 % of income -> 1.1 %, Asia 1.3 ->
+  0.3; the AI spent about 40 % of the armory saving on other upkeep buildings, so expect two of the three points
+  net. Demand lost world-wide: tar about 7 %, victuals 9 %, naval supplies and tools 4 %, lumber 2 % (all stood at
+  0.5-0.75 of default price in 1837). Ships keep their upkeep (the value of their goods). Not tested in game.
 - **The rule (Jan): money must stop military expansion before manpower does.** The AI stops recruiting at whichever
   runs out first, gold room or manpower room. While manpower runs out first, the army grows with every armory, the
   manpower target (sized to the army) is never met, and the AI keeps turning its building upkeep budget into manpower

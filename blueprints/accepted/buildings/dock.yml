@@ -31,12 +31,15 @@ building:
         build_time = medium_port_building_time
 
         unique_production_methods = {
+            # 2026-11-29 (Jan): a quarter of the goods it took until then. After the armory's arms goods moved to the regiments
+            # the AI put the freed upkeep into port buildings (8.7 Shipyard levels per 100 ships in Europe, 1.3 before; 5.6 %
+            # of a large European country's income, Asia 2.4 %); see AGENTS.md "Army Cost on the Regiments", port buildings.
             pp_dock_maintenance = {
-                tar = 0.25 # caulking and paying the hulls, tarred rigging, was 0.2
-                naval_supplies = 0.1
-                tools = 0.13 # 2026-10-05: tools an accelerant, was 0.2
-                lumber = 0.28 # timber, spars and planking for repairs, was 0.2
-                victuals = 0.4
+                tar = 0.06
+                naval_supplies = 0.025
+                tools = 0.03
+                lumber = 0.07
+                victuals = 0.1
                 category = building_maintenance
             }
         }

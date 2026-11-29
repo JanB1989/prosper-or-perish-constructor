@@ -64,3 +64,29 @@ def test_ai_keeps_a_larger_manpower_reserve_and_a_small_army_budget() -> None:
                         ("AI_ESSENTIAL_MANPOWER_UTILITY_VALUE", "0.125"), ("AI_DESIRED_ARMY_MANPOWER_RECOVERY_MONTHS", "180"),
                         ("AI_MAINTENANCE_BUDGET_RATIO", "0.05"), ("AI_MAINTENANCE_BUDGET_RATIO_AGE_INCREASE", "0.005")):
         assert re.search(rf"^\s*{name} = {re.escape(value)}\s*$", defines, re.M), name
+
+
+PORT_UPKEEP = {"dock": {"tar": 0.06, "naval_supplies": 0.025, "tools": 0.03, "lumber": 0.07, "victuals": 0.1},
+               "dry_dock": {"tar": 0.125, "naval_supplies": 0.05, "tools": 0.065, "lumber": 0.14, "victuals": 0.2},
+               "shipyard": {"tar": 0.25, "naval_supplies": 0.1, "tools": 0.13, "lumber": 0.28, "victuals": 0.4},
+               "grand_shipyard": {"tar": 0.5, "naval_supplies": 0.2, "tools": 0.26, "lumber": 0.55, "victuals": 0.8},
+               "naval_base": {"tar": 0.95, "naval_supplies": 0.375, "tools": 0.46, "lumber": 1.05, "victuals": 1.25}}
+
+
+def test_port_buildings_take_a_quarter_of_their_old_upkeep() -> None:
+    """Run 9c48e8ee: once armories were cheap the AI's freed upkeep went into Shipyards (the navy's armory: sailors),
+    5.6 % of a large European country's income. The port line takes a quarter of its old goods, each tier still
+    twice the one below it."""
+    for building, goods in PORT_UPKEEP.items():
+        blueprint = _code((ROOT / "blueprints" / "accepted" / "buildings" / f"{building}.yml").read_text(encoding="utf-8-sig"))
+        method = blueprint[blueprint.index(f"pp_{building}_maintenance = {{"):]
+        method = method[: method.index("}")]
+        found = {name: float(value) for name, value in re.findall(r"(\w+)\s*=\s*([\d.]+)", method)}
+        assert found == goods, building
+        compiled = GAME / "common" / "building_types" / f"zz_pp_{building}.txt"
+        if compiled.exists():
+            text = _code(compiled.read_text(encoding="utf-8-sig"))
+            block = text[text.index(f"pp_{building}_maintenance = {{"):]
+            block = block[: block.index("}")]
+            assert {name: float(value) for name, value in re.findall(r"(\w+)\s*=\s*([\d.]+)", block)} == goods, f"compiled {building}"
+    assert PORT_UPKEEP["shipyard"]["tar"] == 2 * PORT_UPKEEP["dry_dock"]["tar"] == PORT_UPKEEP["grand_shipyard"]["tar"] / 2

@@ -23,14 +23,17 @@ REPLACE:grand_shipyard = {
 
 
     unique_production_methods = {
+        # 2026-11-29 (Jan): a quarter of the goods it took until then. After the armory's arms goods moved to the regiments
+        # the AI put the freed upkeep into port buildings (8.7 Shipyard levels per 100 ships in Europe, 1.3 before; 5.6 %
+        # of a large European country's income, Asia 2.4 %); see AGENTS.md "Army Cost on the Regiments", port buildings.
         pp_grand_shipyard_maintenance = {
             icon_type = building_type
             icon = grand_shipyard
-            tar = 2.0 # caulking and paying the hulls, tarred rigging, was 1.6
-            naval_supplies = 0.8
-            tools = 1.04 # 2026-10-05: tools an accelerant, was 1.6
-            lumber = 2.2 # timber, spars and planking for repairs, was 1.6
-            victuals = 3.2
+            tar = 0.5
+            naval_supplies = 0.2
+            tools = 0.26
+            lumber = 0.55
+            victuals = 0.8
             category = building_maintenance
         }
     }

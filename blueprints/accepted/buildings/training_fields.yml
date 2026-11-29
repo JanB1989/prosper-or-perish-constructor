@@ -33,12 +33,12 @@ building:
     	}
     	
     	unique_production_methods = {
+    		# 2026-11-29 (Jan): the arms goods (firearms, leather, weaponry) left this upkeep. An army's cost sits on its
+    		# regiments now (prices/pp_army_upkeep.txt, goods_demand/pp_army_maintenance_demands.txt); see AGENTS.md
+    		# "Army Cost on the Regiments".
     		pp_training_fields_maintenance = {
-    			firearms = 0.6
-    			leather = 0.6
     			cloth = 0.12
     			paper = 0.24
-    			weaponry = 0.6
     			victuals = 0.25
     			category = building_maintenance
     		}
@@ -47,7 +47,7 @@ building:
 localization:
   entries:
     pp_training_fields_maintenance: "[ShowBuildingTypeName('training_fields')|e] Maintenance"
-    pp_training_fields_maintenance_desc: "Arms, leather, uniforms, muster rolls and rations keep the troops on the drill grounds supplied."
+    pp_training_fields_maintenance_desc: "Uniforms, muster rolls and rations keep the troops on the drill grounds supplied."
 
 evaluation:
   allow_rules:

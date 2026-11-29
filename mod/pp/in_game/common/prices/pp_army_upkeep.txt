@@ -1,0 +1,30 @@
+﻿# Prosper or Perish - army cost on the regiments (2026-11-29, Jan). AGENTS.md "Army Cost on the Regiments".
+# A regiment's monthly gold is twice vanilla's; its manpower maintenance is vanilla's. The arms goods that the manpower
+# buildings (armory, training fields, barracks, regimental camp, conscription centre) used to take as upkeep are gone
+# from those buildings: in run fda925aa their upkeep was 3.6 times the pay of all standing regiments (9,077 against
+# 2,545 gold a month in 1702) and sat in the AI's building maintenance budget, 13-20 % of a European crown's income.
+# Vanilla values are in the comments; port this file when a game update changes prices/02_units.txt.
+TRY_REPLACE:army_heavy_infantry_maintenance = {
+	gold = 1 # 0.5
+	manpower = 0.02
+}
+TRY_REPLACE:army_light_infantry_maintenance = {
+	gold = 0.8 # 0.4
+	manpower = 0.02
+}
+TRY_REPLACE:army_heavy_cavalry_maintenance = {
+	gold = 3 # 1.5
+	manpower = 0.04
+}
+TRY_REPLACE:army_light_cavalry_maintenance = {
+	gold = 2 # 1
+	manpower = 0.04
+}
+TRY_REPLACE:army_artillery_maintenance = {
+	gold = 4 # 2
+	manpower = 0.04
+}
+TRY_REPLACE:army_auxiliary_maintenance = {
+	gold = 2 # 1
+	manpower = 0.02
+}

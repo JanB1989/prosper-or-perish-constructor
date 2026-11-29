@@ -1,0 +1,177 @@
+﻿# Prosper or Perish - regiments consume the arms (2026-11-29, Jan). AGENTS.md "Army Cost on the Regiments".
+# Firearms, weaponry and leather in every regiment's monthly goods are 6 times vanilla's (vanilla in the comments):
+# the manpower buildings no longer take arms as upkeep, and they were about 45 % of the world's demand for firearms,
+# 28 % for weaponry and 26 % for leather (run fda925aa, 1702). The goods are market demand only; the regiment's gold
+# price is prices/pp_army_upkeep.txt. Generated from vanilla's goods_demand/army_demands.txt: port on game updates.
+TRY_REPLACE:infantry_maintenance = {
+	firearms = 0.6 # 0.1
+	weaponry = 0.6 # 0.1
+	leather = 0.36 # 0.06
+	category = regiment_maintenance
+}
+TRY_REPLACE:heavy_infantry_maintenance = {
+	firearms = 0.6 # 0.1
+	weaponry = 0.6 # 0.1
+	leather = 0.36 # 0.06
+	tools = 0.04
+	category = regiment_maintenance
+}
+TRY_REPLACE:early_infantry_maintenance = {
+	weaponry = 0.6 # 0.1
+	leather = 0.36 # 0.06
+	category = regiment_maintenance
+}
+TRY_REPLACE:early_heavy_infantry_maintenance = {
+	weaponry = 0.6 # 0.1
+	leather = 0.36 # 0.06
+	category = regiment_maintenance
+}
+TRY_REPLACE:archer_infantry_maintenance = {
+	weaponry = 0.36 # 0.06
+	leather = 0.36 # 0.06
+	lumber = 0.06
+	category = regiment_maintenance
+}
+TRY_REPLACE:pikemen_maintenance = {
+	weaponry = 0.48 # 0.08
+	leather = 0.48 # 0.08
+	lumber = 0.08
+	tools = 0.08
+	category = regiment_maintenance
+}
+TRY_REPLACE:rifle_infantry_maintenance = {
+	firearms = 3.6 # 0.6
+	weaponry = 0.6 # 0.1
+	leather = 0.36 # 0.06
+	category = regiment_maintenance
+}
+TRY_REPLACE:steppe_horse_auxiliary_maintenance = {
+	leather = 0.12 # 0.02
+	horses = 1.0
+	salt = 0.02
+	category = regiment_maintenance
+}
+TRY_REPLACE:heavy_cavalry_maintenance = {
+	leather = 0.6 # 0.1
+	weaponry = 1.2 # 0.2
+	cloth = 0.1
+	horses = 1.0
+	tools = 0.2
+	category = regiment_maintenance
+}
+TRY_REPLACE:expensive_heavy_cavalry_maintenance = {
+	leather = 1.2 # 0.2
+	weaponry = 2.4 # 0.4
+	cloth = 0.2
+	horses = 2.0
+	tools = 0.4
+	category = regiment_maintenance
+}
+TRY_REPLACE:auxuliary_maintenance = {
+	paper = 0.04
+	medicaments = 0.04
+	tools = 0.04
+	leather = 0.24 # 0.04
+	salt = 0.05
+	category = regiment_maintenance
+}
+TRY_REPLACE:elephant_auxiliary_maintenance = {
+	paper = 0.1
+	medicaments = 0.1
+	tools = 0.1
+	leather = 0.6 # 0.1
+	cloth = 0.1
+	salt = 0.05
+	elephants = 0.4
+	category = regiment_maintenance
+}
+TRY_REPLACE:elephant_cavalry_maintenance = {
+	leather = 0.6 # 0.1
+	cloth = 0.1
+	elephants = 2.0
+	weaponry = 0.6 # 0.1
+	category = regiment_maintenance
+}
+TRY_REPLACE:elephant_infantry_maintenance = {
+	leather = 0.6 # 0.1
+	elephants = 1.0
+	weaponry = 1.2 # 0.2
+	lumber = 1.0
+	category = regiment_maintenance
+}
+TRY_REPLACE:camel_auxiliary_maintenance = {
+	camels = 0.1
+	leather = 0.24 # 0.04
+	medicaments = 0.04
+	salt = 0.025
+	category = regiment_maintenance
+}
+TRY_REPLACE:camel_cavalry_early_maintenance = {
+	leather = 0.24 # 0.04
+	cloth = 0.04
+	camels = 0.25
+	weaponry = 0.3 # 0.05
+	category = regiment_maintenance
+}
+TRY_REPLACE:camel_cavalry_late_maintenance = {
+	leather = 0.24 # 0.04
+	cloth = 0.04
+	camels = 0.25
+	weaponry = 0.3 # 0.05
+	firearms = 0.3 # 0.05
+	category = regiment_maintenance
+}
+TRY_REPLACE:camel_heavy_cavalry_early_maintenance = {
+	leather = 0.6 # 0.1
+	cloth = 0.1
+	camels = 0.5
+	weaponry = 1.2 # 0.2
+	tools = 0.2
+	category = regiment_maintenance
+}
+TRY_REPLACE:camel_heavy_cavalry_late_maintenance = {
+	leather = 0.6 # 0.1
+	cloth = 0.1
+	camels = 0.5
+	weaponry = 1.2 # 0.2
+	firearms = 0.3 # 0.05
+	tools = 0.2
+	category = regiment_maintenance
+}
+TRY_REPLACE:a_tribesmen_maintenance = {
+	weaponry = 0.6 # 0.1
+	category = regiment_maintenance
+}
+TRY_REPLACE:a_warriors_maintenance = {
+	weaponry = 0.6 # 0.1
+	leather = 0.6 # 0.1
+	category = regiment_maintenance
+}
+TRY_REPLACE:a_champions_maintenance = {
+	weaponry = 1.2 # 0.2
+	leather = 1.2 # 0.2
+	category = regiment_maintenance
+}
+TRY_REPLACE:a_chieftains_maintenance = {
+	weaponry = 1.2 # 0.2
+	leather = 1.2 # 0.2
+	jewelry = 0.1
+	category = regiment_maintenance
+}
+TRY_REPLACE:clan_retainers_maintenance = {
+	weaponry = 0.24 # 0.04
+	leather = 0.12 # 0.02
+	category = regiment_maintenance
+}
+TRY_REPLACE:clan_retainer_cavalry_maintenance = {
+	weaponry = 0.24 # 0.04
+	leather = 0.12 # 0.02
+	horses = 0.04
+	category = regiment_maintenance
+}
+TRY_REPLACE:tornadizos_maintenance = {
+	weaponry = 0.48 # 0.08
+	leather = 0.3 # 0.05
+	horses = 0.5
+	category = regiment_maintenance
+}

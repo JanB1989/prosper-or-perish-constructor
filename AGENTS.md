@@ -1428,6 +1428,46 @@
   `test_town_hall_upkeep_a_third_of_vanilla`, `test_members_think_well_of_the_league`,
   `test_kontors_demanded_only_in_the_winners_towns`).
 
+## Army Cost on the Regiments (2026-11-29, Jan)
+
+Jan: "this should protect Europe a little bit and in general decrease their spending, allowing for more spending into
+upgrading buildings"; defence should follow the economy ("NATO says 2 % of GDP"), not eat the surplus first.
+
+- **What it was.** The five manpower buildings (armory, training fields, barracks, regimental camp, conscription
+  centre) took firearms, leather and weaponry as upkeep: 2.5-9 gold a level a month, ten times a library. The armory
+  advance is age 2, held in Europe from 1397-1437 and in Asia from 1497-1747. In run fda925aa military building upkeep
+  was 12-20 % of a large European country's income from 1450 on (Asia: none until 1550, 13 % by 1800), 3.6 times the
+  pay of all standing regiments; Europe's surplus fell from 41 % of income (1400) to 22-29 %, Asia's stayed near 40 %.
+  It all sat in the AI's building maintenance budget and crowded out everything else there.
+- **What the engine does** (1.4.9 code, private notes `army_ai_149.md`): the AI recruits until its regiments' manpower
+  maintenance reaches about 80 % of manpower income (the margin define sets the share); gold never binds; the value
+  of a building's manpower never saturates because the army grows with it; extra levels of a building the country
+  already has skip the maintenance budget.
+- **What changed.**
+  - Blueprints: the arms goods are gone from the five upkeep methods (cloth, paper, victuals stay: about 1 gold a
+    level).
+  - `prices/pp_army_upkeep.txt`: a regiment's monthly gold is twice vanilla's, its manpower maintenance unchanged.
+  - `goods_demand/pp_army_maintenance_demands.txt`: firearms, weaponry and leather in the regiments' monthly goods x 6
+    (market demand only; the buildings had been 45 / 28 / 26 % of world demand for the three).
+  - Defines (`pp_defines_adjustments.txt`): `AI_REQUIRED_MANPOWER_SURPLUS_MARGIN` 0.5 (about a fifth fewer regiments
+    at the same manpower), `MAXIMUM_MANPOWER_MAXIMUM_VALUE` 0.4 and `AI_ESSENTIAL_MANPOWER_UTILITY_VALUE` 0.125 (manpower
+    worth half to the AI when it compares buildings), `AI_DESIRED_ARMY_MANPOWER_RECOVERY_MONTHS` 180,
+    `AI_MAINTENANCE_BUDGET_RATIO` 0.05 and its age increase 0.005 (the safety net: army + navy pay at most 17-27 % of
+    income should manpower stop binding; 39-48 % with vanilla's numbers).
+- **Expected, from the run's own country data** (`calc_shift.py` in the session scratchpad; no game): defence
+  (military buildings + army + navy) for a large European country 24-31 % of income -> 16-19 %, its surplus 20-29 % ->
+  30-38 %; Asia 16-19 % -> 11 %. Compounded with the measured growth link, Europe's tax base per head x 1.5 by 1837.
+  Worst case (armories at three times today's levels, the gold budget binding): Europe as today, Asia 6-8 points
+  worse than today.
+- **Seen in game** (one test, a copy of the run's 1702 save with the same files in a layer, ten game years, with a
+  smaller margin and no cut to the manpower value): building upkeep 4.7 -> 1.0 gold a level, world military building
+  upkeep 7,215 -> 1,815, army pay 1,475 -> 2,816, defence 21 % -> 15 % of income, surplus 39 % -> 44 %; regiments +27 %
+  and Asia's armories 219 -> 340, which is why the margin went up and the manpower value down afterwards (not run again).
+  Halving the regiments' manpower maintenance was tried and dropped: 40 % more regiments in twenty years.
+- **Watch in the next run:** armory levels and regiments in Asia, firearms and weaponry prices (firearms fell about a
+  quarter in the test at x 4 goods), navies (the gold budget is shared with them), manpower pools.
+- Not touched: sailors, docks and shipyards (the same pattern on the naval side). `tests/test_army_cost.py`.
+
 ## Civil War Seat (2026-11-29)
 
 `mod/pp/in_game/common/on_action/pp_civil_war_seat.txt` (hand-written): rebels who win a civil war and take the country

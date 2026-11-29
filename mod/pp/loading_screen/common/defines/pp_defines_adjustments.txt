@@ -124,6 +124,23 @@ NAI = {
 	# heavy realms looked as strong as professional armies they lose to (1807: France 99 %, Mamluks 86 % of counted
 	# army from levies, Ottomans 29 %). At 0.5 a regular counts as 6 levies. Not tested in game.
 	WAR_BALANCE_LEVIES_IMPORTANCE = 0.5 # 1
+	# Army cost on the regiments (2026-11-29, Jan: defence should follow the economy, the surplus goes into building
+	# first). Read in the 1.4.9 code (private notes army_ai_149.md): the AI recruits until its regiments' manpower
+	# maintenance reaches monthly manpower x (1 - margin + margin x (1 - margin) x pool fill), about 80 % at the
+	# vanilla margin; gold never binds; a building's manpower is valued on two curves that never saturate because the
+	# army grows with the manpower, so the AI kept buying armories until its building maintenance budget was full.
+	# - A larger reserve: the standing army takes about 62 % of manpower income instead of 79 % (about a fifth fewer
+	#   regiments at the same manpower).
+	AI_REQUIRED_MANPOWER_SURPLUS_MARGIN = 0.5 # 0.33333
+	# - Manpower is worth half as much to the AI when it compares buildings (and laws, privileges, advances).
+	MAXIMUM_MANPOWER_MAXIMUM_VALUE = 0.4 # 0.85
+	AI_ESSENTIAL_MANPOWER_UTILITY_VALUE = 0.125 # 0.25
+	AI_DESIRED_ARMY_MANPOWER_RECOVERY_MONTHS = 180 # 48
+	# - The gold budget for armies and navies: the safety net if manpower ever stops binding. The engine adds a
+	#   quarter of the surplus on top (hard-coded), so army + navy pay can reach about 0.8 x this + a fifth of what the
+	#   other costs leave: 17-27 % of income for the countries of run fda925aa with these numbers, 39-48 % with vanilla's.
+	AI_MAINTENANCE_BUDGET_RATIO = 0.05 # 0.2
+	AI_MAINTENANCE_BUDGET_RATIO_AGE_INCREASE = 0.005 # 0.025
 }
 
 NEconomy = {

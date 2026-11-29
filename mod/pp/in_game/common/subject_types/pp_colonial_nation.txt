@@ -85,7 +85,10 @@ REPLACE:colonial_nation = {
 	minimum_opinion_for_offer = 100
 
 	great_power_score_transfer = 0.75 # the amount of Great Power Score that is transferred from the Subject to the Overlord
-	merchants_to_overlord_fraction = 0.33 #percentage of merchant power that goes to the overlord
+	# PP 2026-11-29 (Jan: the colonial powers use the trade of their colonies): 0.66, vanilla 0.33. The engine moves this
+	# share of the colonial nation's merchant capacity and power to the overlord (run 669f8e8e: every colonial nation at
+	# 0.67 of its own capacity, the overlord uses 99 % of what it gets).
+	merchants_to_overlord_fraction = 0.66 #percentage of merchant power that goes to the overlord
 
 	
 	government = republic

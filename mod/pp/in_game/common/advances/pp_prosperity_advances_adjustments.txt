@@ -46,7 +46,8 @@ TRY_INJECT:new_world_crops = {
 	global_food_capacity_modifier = 0.08
 	global_food_capacity = 20
 	ai_weight = { add = 15 }
-	global_peasants_food_consumption = -0.01   # was global_population_capacity_modifier = 0.06
+	# 2026-11-29 (Jan: the mid game a little lower; replay on run 669f8e8e): no peasant food relief here any more
+	# (-0.01, held by about every owner from 1502); it moved to rotherham_plough.
 	global_food_decay = -0.0008   # [age_food] age_3_discovery (age_food.py)
 }
 # food_advance_reformation: Grand Banks Cod, early Columbian adoption
@@ -67,7 +68,9 @@ TRY_INJECT:food_advance_absolutism = {
 TRY_INJECT:rotherham_plough = {
 	global_food_capacity_modifier = 0.12
 	ai_weight = { add = 15 }
-	# 2026-11-29 (Jan, growth replay on run 0f0a5482: relief from the mid to the late game): -0.02 -> -0.08
-	global_peasants_food_consumption = -0.08   # was global_population_capacity_modifier = 0.09
+	# 2026-11-29 (Jan, growth replay on run 0f0a5482: relief from the mid to the late game): -0.02 -> -0.08; the same
+	# day after run 669f8e8e (world above its band 1572-1722, Asia on subsistence): -0.15, with new_world_crops' -0.01
+	# gone (replay: world -4 % in 1602, -8 % in 1702, -1 % in 1837).
+	global_peasants_food_consumption = -0.15   # was global_population_capacity_modifier = 0.09
 }
 # There are other modifiers from gods or religious_aspects maybe worth changing aswell

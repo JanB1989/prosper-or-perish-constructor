@@ -1663,6 +1663,17 @@
   Guianas, Gulf coast, Louisiana and Florida for sugar; Brazil's north-east, Mexico, the US South for cotton; the
   Chesapeake, Bahia, Cuba for tobacco). Too much: cotton in the Chesapeake (62 sites) and the Mediterranean; too little:
   the Atlantic islands (1 colonial sugar site; Madeira and the Canaries are hills).
+- The colonies' trade goes to the overlord (2026-11-29, Jan, after run 669f8e8e; not tested in game). Measured in that
+  run: merchant capacity is full everywhere and earns about the same on every route (1.0-1.2 gold a month per unit;
+  1.6-1.8 in American markets), Spain's colonial nations held 125 capacity on 971 locations and 15 M people (a third
+  of Spain's Marketplace levels per town, half its burgher share), and no colonial power ever researched
+  `colonial_administration_advance` (the AI scores an advance by its modifiers, a building unlock counts next to
+  nothing), so the overlord's own building for a colonial town was never built. Three numbers:
+  `merchants_to_overlord_fraction` 0.33 -> 0.66 in `pp_colonial_nation.txt` (static replay: Spain's income +1.2 %,
+  Britain's +2.7 % in 1837; the colonial nations lose that trade); `colonial_administration_advance` gets
+  `ai_weight` 50 (`advances/pp_colonial_advances_adjustments.txt`); Colonial Administration gives 0.5 merchant
+  capacity and power per level (vanilla 0.2; blueprint `colonial_administration.yml`, the injected lines add 0.3).
+  Whether the AI then builds it is not known: read its levels and the overlords' capacity in the next run.
 - Colonial nations focus the three crops: `global_<crop>_output_modifier` 0.5 (was 0.1) in `pp_colonial_nation.txt`.
 - Colonial nations set no trade policy: `max_tariff = -2`, `max_trade_subventions = -2` in the same subject_modifier.
   A rate is held between minus the subvention cap and the tariff cap, each clamped to 0..1, so the cap is 0 for the AI

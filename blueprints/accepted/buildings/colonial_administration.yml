@@ -14,3 +14,11 @@ building:
     raw_modifier = {
       free_building_levels = 1
     }
+    # 2026-11-29 (Jan: the colonial powers use the trade of their colonies): merchant capacity and power per level
+    # 0.2 -> 0.5 (these lines add to vanilla's 0.2 each). In run 669f8e8e Spain's colonial nations held 125 merchant
+    # capacity on 971 locations, capacity was full everywhere and earned 1.6-1.8 gold a month per unit in American
+    # markets against 1.0 in Spain's home markets.
+    modifier = {
+      merchant_capacity_from_building = 0.3
+      merchant_power_from_building = 0.3
+    }

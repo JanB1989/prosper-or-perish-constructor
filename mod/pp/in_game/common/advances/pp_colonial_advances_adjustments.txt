@@ -1,0 +1,8 @@
+﻿# Colonial Administration (vanilla foreign building: the overlord builds it in a town of its colonial nation and gets
+# merchant capacity and power in that market). In run 669f8e8e no colonial power ever researched this advance (Spain,
+# Great Britain, France, Genoa: 440-480 advances each, never this one; 344 small countries held it), so the building
+# was never built: the AI scores an advance by its modifiers and gives a building unlock next to nothing. An AI weight
+# like the mod's other building advances carry (2026-11-29, Jan: the colonial powers use the trade of their colonies).
+TRY_INJECT:colonial_administration_advance = {
+	ai_weight = { add = 50 }
+}

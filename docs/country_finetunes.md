@@ -108,9 +108,11 @@ Hand-tuned changes for single countries, one entry each: what and why.
   `scripted_triggers/pp_ottoman_triggers.txt` `pp_ottoman_egypt_stands` (power base, Cairo held by a ruler from Egypt
   or the Levant that is not an Ottoman subject) and `pp_ottoman_egypt_war_ready` (+ not at war with Cairo's owner, no
   truce with it, not losing any war, so wars declared on the Ottomans do not block it, and an army at least 2 x Cairo's
-  owner's, `script_values/pp_ottoman_values.txt`; 1.5 x in the two test games); events `pp_ottoman.3` to `.8` (AI only, historical events with
-  monthly chance 100, so a war follows in the month the truce ends; one per war and each after the one before, because
-  the engine logs an error for a historical event that may fire twice) call `scripted_effects/pp_ottoman_effects.txt`
+  owner's, `script_values/pp_ottoman_values.txt`; 1.5 x in the two test games); events `pp_ottoman.3` to `.42` (AI only, `is_ai` in every trigger, a player decides
+  his own wars; historical events with monthly chance 100, so a war follows in the month the truce ends; one per war and
+  each after the one before, because the engine logs an error for a historical event that may fire twice; forty since
+  2026-11-29: the six of `.3` to `.8` were spent by 1642 in run 669f8e8e, with the Ottomans at 430-620 locations, and
+  Cairo stayed Mamluk, while in run 0f0a5482 the wars of 1638-1697 with a larger empire took it) call `scripted_effects/pp_ottoman_effects.txt`
   `pp_ottoman_declare_egypt_war`: all treaties with Cairo's owner annulled (the royal marriage; 1490 and 1537 in the
   run), both rivals and historical rivals (a rival takes -100 off the AI's royal marriage chance), `cb_annex` (take
   capital, conquered land at half cost) on Cairo's owner, the declaration, a war count; while Egypt stands, `pp_ottoman_egypt_first` cuts every target outside Egypt and the Levant to a twentieth in the

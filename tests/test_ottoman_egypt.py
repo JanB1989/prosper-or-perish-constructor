@@ -30,15 +30,20 @@ EFFECTS = GAME / "common" / "scripted_effects" / "pp_ottoman_effects.txt"
 
 def test_egypt_war_events_are_ai_only_and_chained():
     # The engine logs an error for a dynamic historical event without fire_only_once, so one event per war.
+    # Forty of them: six ran out in 1642 in run 669f8e8e and Cairo stayed Mamluk. Wars come ten years apart at the
+    # closest (a war and its truce), so forty last from the earliest power base (1447) to the end of the game.
     text = EVENTS.read_text(encoding="utf-8-sig")
-    for n, event_id in enumerate(tuple(f"pp_ottoman.{i}" for i in range(3, 9))):
+    event_ids = re.findall(r"^(pp_ottoman\.\d+) = \{", text, re.M)
+    war_events = [i for i in event_ids if "pp_ottoman_declare_egypt_war" in _code(_block(text, i))]
+    assert war_events == [f"pp_ottoman.{i}" for i in range(3, 43)]
+    for n, event_id in enumerate(war_events):
         event = _code(_block(text, event_id))
         assert "fire_only_once = yes" in event and "dynamic_historical_event" in event
-        assert "is_ai = yes" in event
+        assert "is_ai = yes" in event, f"{event_id}: a player decides his own wars"
         assert "pp_ottoman_egypt_war_ready = yes" in event
         assert "pp_ottoman_declare_egypt_war = yes" in event
         if n:
-            assert f"var:pp_ottoman_egypt_wars ?= {n}" in event
+            assert re.search(rf"var:pp_ottoman_egypt_wars \?= {n}\n", event)
     effect = _code(_block(EFFECTS.read_text(encoding="utf-8-sig"), "pp_ottoman_declare_egypt_war"))
     assert "declare_war_with_cb" in effect and "location:cairo.owner" in effect
     assert "change_variable = { name = pp_ottoman_egypt_wars add = 1 }" in effect

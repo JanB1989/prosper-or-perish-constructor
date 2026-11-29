@@ -4,7 +4,7 @@
 writes `graphs/report/<run>/`:
 
 - `maps/*.mp4` - one H.264 video per map (political, population, population change, unemployment, development,
-  institutions, building levels, building investment, trade between world regions, the largest trade routes, market trade
+  institutions, research points, building levels, building investment, trade between world regions, the largest trade routes, market trade
   balance, industry promotions), one frame per save, sized to stay
   under 10 MB so Discord and GitHub play it inline; `maps/*.png` - the last frame of each (a poster / thumbnail);
 - `index.html` - the page: summary tiles, the videos and the interactive charts and tables of
@@ -15,8 +15,13 @@ writes `graphs/report/<run>/`:
   heatmap axes, tables and the goods-group legends, with the name on hover;
 - `goods.html` + `goods/` - the goods page (`run_report_goods`): for every good, save and world region what makes it
   and what uses it, by building and production method, as a flow chart and tables, linked from the report's nav;
+- `budget.html` + `budget/` - the budget page (`run_report_budget`): per save, world region and large country where the
+  money comes from (down to goods), who gets it (estates, state) and where it goes, as a flow chart, tables and over time;
 - `food.html` + `food/` - the food page (`run_report_food`): how food reaches the province stores (subsistence, RGOs,
-  farms, Cookshops by recipe, Taverns) and where it goes (pops, spoilage, Granges), months stored, every province.
+  farms, Cookshops by recipe, Taverns) and where it goes (pops, spoilage, Granges), months stored, every province;
+- `knowledge.html` + `knowledge/` - the knowledge and work page (`run_report_knowledge`): per world region and large
+  country over the run, research points and the share of the advance tree held, literacy by pop type, school levels,
+  and each class's people, idle people, jobs filled and unfilled. The research points map stays among the maps.
 
 Before reading the run, the report brings two derived parts of the dataset up to date: the building investment
 table and the engine-only tables (trade routes, merchants, country economy) of snapshots ingested before the
@@ -47,11 +52,14 @@ from PIL import Image, ImageDraw, ImageFont
 
 from prosper_or_perish_constructor.run_report_charts import (
     DUMMY_GOODS,
+    LABOUR_GOOD,
     GOODS_GROUPS,
+    PriceScale,
     build_payload,
     burgher_trade_share,
     goods_group_expr,
     land_region_expr,
+    load_price_scale,
     region_trade,
     region_trade_totals,
     speed_average,
@@ -131,7 +139,8 @@ class RunData:
     buildings_by_category: pl.DataFrame  # snapshot_id, building_category, levels
     countries: pl.DataFrame
     # per snapshot, market and good (no mod bookkeeping goods): group, price, default_price, supply, demand,
-    # production (supplied_Production), imports (supplied_Trade), exports (demanded_Trade), burgher_trade
+    # production (supplied_Production), imports (supplied_Trade), exports (demanded_Trade), burgher_trade, stockpile,
+    # stock_cap (the market's stockpile cap, null when the save has no bookkeeping good to read it from)
     market_goods: pl.DataFrame = field(default_factory=pl.DataFrame)
     markets: pl.DataFrame = field(default_factory=pl.DataFrame)  # snapshot_id, market_id, center_slug
     # routes that ran (engine table trades, happened = yes): snapshot_id, from_market (exporter), to_market
@@ -147,7 +156,13 @@ class RunData:
     # engine table location_institutions, institutions at 100 % spread: snapshot_id, institution, population (thousands
     # living where it is present); locations then carry `institutions` (count, null in snapshots without the table)
     institutions: pl.DataFrame = field(default_factory=pl.DataFrame)
+    # engine table country_advances priced by the advances' research cost: snapshot_id, country_id, points (sum of the
+    # research cost of every advance held), land owners only; locations then carry `research` (the owner's points,
+    # null where unowned or in snapshots without the table); research_saves: the snapshots that have it
+    research: pl.DataFrame = field(default_factory=pl.DataFrame)
+    research_saves: list[str] = field(default_factory=list)
     good_icons: dict[str, str] = field(default_factory=dict)  # good_id -> page-relative PNG (write_good_icons)
+    price_scale: PriceScale = field(default_factory=PriceScale)  # the price colours (load_price_scale)
     # engine tables town_rights and industry_promotions (empty for snapshots ingested before the dataset kept them)
     town_rights: pl.DataFrame = field(default_factory=pl.DataFrame)  # snapshot_id, town_right_id, location_id, type
     promotions: pl.DataFrame = field(default_factory=pl.DataFrame)  # snapshot_id, promotion_id, country_id, area, type
@@ -158,6 +173,11 @@ class RunData:
     urban: UrbanCatalog = field(default_factory=UrbanCatalog)  # town right and industry type definitions
     # land improvements built and possible per snapshot and cap (improvement_room.room); empty without the model
     improvements: pl.DataFrame = field(default_factory=pl.DataFrame)
+    # the labour good per snapshot and market, the columns of market_goods (labour_charts, the goods page)
+    labour: pl.DataFrame = field(default_factory=pl.DataFrame)
+    # config/run_benchmarks.toml (run_report_benchmarks.load_benchmarks) and their rows for this run (evaluate_all)
+    benchmarks: list[Any] = field(default_factory=list)
+    benchmark_rows: list[dict[str, Any]] = field(default_factory=list)
 
     @property
     def investment_prices(self) -> str:
@@ -204,9 +224,10 @@ def run_snapshots(dataset: Path, playthrough: str) -> pl.DataFrame:
 
 
 def load_run(dataset: Path, playthrough: str | None = None, labels: Labels | None = None,
-             improvements: RoomModel | None = None) -> RunData:
+             improvements: RoomModel | None = None, advance_costs: Mapping[str, float] | None = None) -> RunData:
     """``improvements``: the improvement caps of the built mod (improvement_room.load_model); None leaves the
-    improvements chart out."""
+    improvements chart out. ``advance_costs``: research cost per advance (load_advance_costs); None or empty leaves
+    the Research section out."""
     playthrough = playthrough or latest_playthrough(dataset)
     snapshots = run_snapshots(dataset, playthrough)
     # the game writes playthrough_name only for some starts (e.g. "England #7558ddce"); else the id's first block
@@ -222,6 +243,7 @@ def load_run(dataset: Path, playthrough: str | None = None, labels: Labels | Non
     ]
     locations = _scan(dataset, "locations", playthrough).select(loc_columns).filter(pl.col("snapshot_id").is_in(wanted)).collect()
     locations, institutions = _institutions(dataset, playthrough, wanted, locations)
+    locations, research, research_saves = _research(dataset, playthrough, wanted, locations, advance_costs or {})
     buildings = _scan(dataset, "buildings", playthrough).select("snapshot_id", "building_type", "location_slug", "level")
     catalog = (
         _scan(dataset, "building_catalog", playthrough)
@@ -267,20 +289,32 @@ def load_run(dataset: Path, playthrough: str | None = None, labels: Labels | Non
         )
         .drop("location_population")
     )
-    market_goods = (
+    # the save keeps no stockpile cap, but the bookkeeping goods always sit at it (the engine's local oversupply): the
+    # largest of their stocks is the market's cap
+    stock_caps = (
         _scan(dataset, "market_goods", playthrough)
-        .filter(pl.col("snapshot_id").is_in(wanted) & ~pl.col("good_id").is_in(sorted(DUMMY_GOODS))
-                & (pl.col("default_price") > 0))
-        .select(
-            "snapshot_id", "market_id", "good_id", goods_group_expr().alias("group"), "price", "default_price",
-            pl.col("supply").fill_null(0.0), pl.col("demand").fill_null(0.0),
-            pl.col("supplied_Production").fill_null(0.0).alias("production"),
-            pl.col("supplied_Trade").fill_null(0.0).alias("imports"),
-            pl.col("demanded_Trade").fill_null(0.0).alias("exports"),
-            pl.col("demanded_BurgherTrades").fill_null(0.0).alias("burgher_trade"),
-        )
-        .collect()
+        .filter(pl.col("snapshot_id").is_in(wanted) & pl.col("good_id").is_in(sorted(DUMMY_GOODS)))
+        .group_by("snapshot_id", "market_id").agg(pl.col("stockpile").max().alias("stock_cap"))
     )
+    def goods_rows(which: pl.Expr) -> pl.DataFrame:
+        return (
+            _scan(dataset, "market_goods", playthrough)
+            .filter(pl.col("snapshot_id").is_in(wanted) & which & (pl.col("default_price") > 0))
+            .select(
+                "snapshot_id", "market_id", "good_id", goods_group_expr().alias("group"), "price", "default_price",
+                pl.col("supply").fill_null(0.0), pl.col("demand").fill_null(0.0),
+                pl.col("supplied_Production").fill_null(0.0).alias("production"),
+                pl.col("supplied_Trade").fill_null(0.0).alias("imports"),
+                pl.col("demanded_Trade").fill_null(0.0).alias("exports"),
+                pl.col("demanded_BurgherTrades").fill_null(0.0).alias("burgher_trade"),
+                pl.col("stockpile").fill_null(0.0),
+            )
+            .join(stock_caps, on=["snapshot_id", "market_id"], how="left")
+            .collect()
+        )
+
+    market_goods = goods_rows(~pl.col("good_id").is_in(sorted(DUMMY_GOODS)))
+    labour = goods_rows(pl.col("good_id") == LABOUR_GOOD)  # the labour chart and the goods page's labour entry
     markets = (
         _scan(dataset, "markets", playthrough)
         .filter(pl.col("snapshot_id").is_in(wanted))
@@ -306,13 +340,21 @@ def load_run(dataset: Path, playthrough: str | None = None, labels: Labels | Non
         names = goods_scan.select("good_id", "good_name").unique("good_id").collect()
         labels.goods = {**{g: n for g, n in names.iter_rows() if n}, **labels.goods}
     run = RunData(playthrough, str(name), snapshots, locations, building_levels, buildings_by_category, countries,
-                  market_goods, markets, trades, economy, labels, institutions=institutions)
+                  market_goods, markets, trades, economy, labels, institutions=institutions, labour=labour,
+                  research=research, research_saves=research_saves)
     if improvements is not None:
         from prosper_or_perish_constructor.improvement_room import room
 
         standing = buildings.filter(pl.col("snapshot_id").is_in(wanted)
                                     & pl.col("building_type").is_in(improvements.members["building_type"].to_list()))
-        run.improvements = room(improvements, locations, standing.collect())
+        # the owners' advances for the cap factor steps (polders, 2026-11-28); without the table only the base factor
+        advances = None
+        steps = sorted({a for _, s in improvements.factors.values() for a in s})
+        scan = _scan_optional(dataset, "country_advances", playthrough) if steps else None
+        if scan is not None:
+            advances = (scan.filter(pl.col("snapshot_id").is_in(wanted) & pl.col("advance").is_in(steps))
+                        .select("snapshot_id", pl.col("country_id").cast(pl.Int64), "advance").collect())
+        run.improvements = room(improvements, locations, standing.collect(), advances)
     _load_investment(run, dataset, wanted)
     _load_urban(run, dataset, wanted)
     return run
@@ -377,6 +419,69 @@ def _institutions(dataset: Path, playthrough: str, wanted: list[str],
         .group_by("snapshot_id", "institution").agg(pl.col("total_population").sum().alias("population"))
     )
     return locations, population
+
+
+_ADVANCE_COST = re.compile(r"name = pp_advance_cost key = advance_type:(\S+) value = ([0-9.]+)")
+
+
+def load_advance_costs(repo: Path, project: Path) -> dict[str, float]:
+    """Research cost of every advance (the built mod's generated pp_advance_research_cost.txt, the cost while the
+    advance's age is current); empty when the file is missing."""
+    import tomllib
+
+    from prosper_or_perish_constructor.advance_research_cost import OUTPUT
+
+    mod_root = tomllib.loads(project.read_text(encoding="utf-8")).get("project", {}).get("mod_root") or "mod/pp"
+    path = (Path(mod_root) if Path(mod_root).is_absolute() else repo / mod_root) / OUTPUT
+    if not path.is_file():
+        return {}
+    return {k: float(v) for k, v in _ADVANCE_COST.findall(path.read_text(encoding="utf-8-sig"))}
+
+
+def _research(dataset: Path, playthrough: str, wanted: list[str], locations: pl.DataFrame,
+              costs: Mapping[str, float]) -> tuple[pl.DataFrame, pl.DataFrame, list[str]]:
+    """Research points per land-owning country (engine table country_advances, each advance at its research cost;
+    an advance without a cost counts 0): adds the owner's points `research` to the locations and returns the points
+    per snapshot and country and the snapshots that have the table."""
+    empty = locations.with_columns(pl.lit(None, dtype=pl.Float64).alias("research"))
+    scan = _scan_optional(dataset, "country_advances", playthrough)
+    if scan is None or not costs:
+        return empty, pl.DataFrame(), []
+    root = dataset / "tables" / "country_advances" / f"playthrough_id={playthrough}"
+    have = {f.stem for f in root.glob("*.parquet")}
+    saves = [s for s in wanted if s in have]
+    price = pl.LazyFrame({"advance": list(costs), "cost": [float(v) for v in costs.values()]})
+    points = (
+        scan.filter(pl.col("snapshot_id").is_in(saves))
+        .select("snapshot_id", pl.col("country_id").cast(pl.Int64), "advance")
+        .join(price, on="advance", how="left")
+        .group_by("snapshot_id", "country_id").agg(pl.col("cost").fill_null(0.0).sum().alias("points"))
+        .collect()
+    )
+    owners = (locations.filter(pl.col("owner_country_id").is_not_null() & pl.col("snapshot_id").is_in(saves))
+              .select("snapshot_id", pl.col("owner_country_id").cast(pl.Int64).alias("country_id")).unique())
+    # every land owner counts, one without a researched advance at 0
+    research = owners.join(points, on=["snapshot_id", "country_id"], how="left").with_columns(pl.col("points").fill_null(0.0))
+    locations = (
+        locations.with_columns(pl.col("owner_country_id").cast(pl.Int64).alias("_owner"))
+        .join(research.rename({"country_id": "_owner", "points": "research"}), on=["snapshot_id", "_owner"], how="left")
+        .drop("_owner")
+    )
+    return locations, research, saves
+
+
+def research_per_person(locations: pl.DataFrame, order: list[str]) -> list[tuple[str, float]]:
+    """(snapshot_id, research points per person over the owned land) per save that has research data, in save order."""
+    if "research" not in locations.columns:
+        return []
+    rows = (
+        locations.filter(pl.col("research").is_not_null())
+        .group_by("snapshot_id")
+        .agg((pl.col("research") * pl.col("total_population")).sum().alias("w"), pl.col("total_population").sum().alias("p"))
+        .filter(pl.col("p") > 0)
+    )
+    by = {r["snapshot_id"]: r["w"] / r["p"] for r in rows.to_dicts()}
+    return [(snap, by[snap]) for snap in order if snap in by]
 
 
 def _load_investment(run: RunData, dataset: Path, wanted: list[str]) -> None:
@@ -657,6 +762,10 @@ class MapSpec:
     subtitle: str
     values: Callable[[RunData, pl.DataFrame], pl.DataFrame] | None  # snapshot locations -> slug, value
     scale: Callable[[pl.DataFrame], Scale] | None
+    nodata_label: str = "no data"
+    skip_empty: bool = False  # leave out the saves without a single value (a table older snapshots lack)
+    # key figures in the bar: snapshot locations -> [(label, value)]; None: population and countries
+    stats: Callable[[RunData, pl.DataFrame], list[tuple[str, str]]] | None = None
 
 
 def _values_array(canvas: MapCanvas, frame: pl.DataFrame) -> np.ndarray:
@@ -715,6 +824,27 @@ def _institution_values(run: RunData, locs: pl.DataFrame) -> pl.DataFrame:
     return locs.select("slug", pl.col("institutions").alias("value"))
 
 
+def _research_values(run: RunData, locs: pl.DataFrame) -> pl.DataFrame:
+    return locs.select("slug", pl.col("research").alias("value"))
+
+
+def _research_stats(run: RunData, locs: pl.DataFrame) -> list[tuple[str, str]]:
+    owned = locs.filter(pl.col("research").is_not_null())
+    people = float(owned["total_population"].sum() or 0.0)
+    per_person = float((owned["research"] * owned["total_population"]).sum()) / people if people else float("nan")
+    return [("points per person", _format_number(per_person)), ("highest country", _format_number(float(owned["research"].max() or 0.0)))]
+
+
+def _research_scale(frames: pl.DataFrame) -> Scale:
+    """Linear from 0 to the largest points (99.5th percentile) in round steps: the points of a run span about one
+    decade, so a log scale would leave one tick and little contrast; linear shows the climb over the years."""
+    values = frames["value"].drop_nulls()
+    high = max(1.0, float(values.quantile(0.995) or 1.0)) if values.len() else 1.0
+    raw = high / 5
+    step = next(m * 10 ** math.floor(math.log10(raw)) for m in (1, 2, 2.5, 5, 10) if m * 10 ** math.floor(math.log10(raw)) >= raw)
+    return _linear_scale(0.0, high, [(float(v), _format_number(v) if v else "0") for v in np.arange(0.0, high + 1e-9, step)])
+
+
 def _count_scale(frames: pl.DataFrame) -> Scale:
     high = max(1.0, float(frames["value"].max() or 1.0))
     step = max(1, math.ceil(high / 6))
@@ -762,6 +892,8 @@ def default_maps() -> list[MapSpec]:
                                         [(v, f"{v:.0f}") for v in np.linspace(0, max(1.0, float(f["value"].quantile(0.995) or 1.0)), 5)])),
         MapSpec("institutions", "Institutions", "Institutions present in every location (spread at 100 %)",
                 _institution_values, _count_scale),
+        MapSpec("research", "Research points", "Research cost of every advance the owner holds, summed",
+                _research_values, _research_scale, nodata_label="unowned", skip_empty=True, stats=_research_stats),
         MapSpec("buildings", "Building levels", "Sum of building levels per location (log scale)", _building_values,
                 lambda f: _log_scale(f)),
         MapSpec("investment", "Building investment", "Gold the buildings of a location cost to build (log scale)",
@@ -845,6 +977,8 @@ def render_maps(run: RunData, canvas: MapCanvas, out: Path, *, repo: Path, proje
         specs = [s for s in specs if s.key not in {"investment", "investment_change"}]
     if run.institutions.is_empty():
         specs = [s for s in specs if s.key != "institutions"]
+    if run.research.is_empty() or "research" not in run.locations.columns:
+        specs = [s for s in specs if s.key != "research"]
     snapshots = run.snapshots.to_dicts()
     by_snapshot = run.locations.partition_by("snapshot_id", as_dict=True)
     first = by_snapshot.get((snapshots[0]["snapshot_id"],), pl.DataFrame())
@@ -886,11 +1020,13 @@ def render_maps(run: RunData, canvas: MapCanvas, out: Path, *, repo: Path, proje
                 values = (locs.filter(pl.col("owner_country_id").is_not_null()).select("slug", "owner_country_id")
                           .join(rgb.drop("snapshot_id"), on="owner_country_id", how="inner")
                           if rgb is not None and not locs.is_empty() else pl.DataFrame())
+            if spec.skip_empty and (values.is_empty() or values["value"].drop_nulls().is_empty()):
+                continue
             frames.append((snap, values))
         scale = None
         if spec.scale is not None:
             scale = spec.scale(pl.concat([f for _, f in frames if not f.is_empty()]).filter(pl.col("value").is_finite()))
-        composer = FrameComposer(canvas, spec.title, spec.subtitle, scale)
+        composer = FrameComposer(canvas, spec.title, spec.subtitle, scale, nodata_label=spec.nodata_label)
         video = out / f"{spec.key}.mp4"
         writer = VideoWriter(video, composer.width, composer.height, fps, max_kbps)
         last = None
@@ -906,12 +1042,10 @@ def render_maps(run: RunData, canvas: MapCanvas, out: Path, *, repo: Path, proje
             else:
                 location_rgb = scale.colours(_values_array(canvas, values))
             stats = world_by.get(snap["snapshot_id"], {})
-            frame = composer.compose(
-                _paint(canvas, location_rgb),
-                str(snap.get("year") or snap.get("date") or ""),
-                [("population", _format_number(float(stats.get("population") or 0) * 1000)),
-                 ("countries", str(stats.get("countries") or 0))],
-            )
+            figures = (spec.stats(run, by_snapshot.get((snap["snapshot_id"],), pl.DataFrame())) if spec.stats is not None
+                       else [("population", _format_number(float(stats.get("population") or 0) * 1000)),
+                             ("countries", str(stats.get("countries") or 0))])
+            frame = composer.compose(_paint(canvas, location_rgb), str(snap.get("year") or snap.get("date") or ""), figures)
             writer.write(frame)
             last = frame
         if last is not None:
@@ -1378,6 +1512,8 @@ def _summary(run: RunData) -> dict[str, object]:
         urban = {"rights_last": count(run.town_rights, last), "rights_first": count(run.town_rights, run.urban_saves[0]),
                  "promotions_last": count(run.promotions, last)}
     per_person = institutions_per_person(run.locations, run.snapshots["snapshot_id"].to_list())
+    research = research_per_person(run.locations, run.snapshots["snapshot_id"].to_list())
+    years = dict(run.snapshots.select("snapshot_id", "year").iter_rows())
     improvements: dict[str, float] = {}
     if not run.improvements.is_empty():
         from prosper_or_perish_constructor.improvement_room import world
@@ -1390,24 +1526,20 @@ def _summary(run: RunData) -> dict[str, object]:
             "investment_first": world_investment.get(first), "investment_last": world_investment.get(last),
             "institutions_first": per_person[0] if per_person else None,
             "institutions_last": per_person[-1] if per_person else None,
+            "research_first": research[0][1] if research else None, "research_last": research[-1][1] if research else None,
+            "research_first_year": years.get(research[0][0]) if research else None,
             "trade_first": trade.get(first), "trade_last": trade.get(last),
             "burgher_first": burgher.get(first), "burgher_last": burgher.get(last), "leaders": leaders, **urban, **improvements}
 
 
-SECTIONS = (
-    ("population", "Population", "Who lives where, and how many have work."),
-    ("institutions", "Institutions", "How far the institutions have spread: a location has an institution once its "
-                                     "spread reaches 100 %."),
-    ("trade", "Trade", "What moved between markets and what did not: the routes and the trade balance of every market "
-                       "as videos, then trade per goods group, per good and per market."),
-    ("prices", "Prices", "Every good's price against its base price, and whether the world uses more than it makes."),
-    ("buildings", "Buildings", "Building levels, what they cost to build, and how much of the possible land "
-                               "improvement stands."),
-    ("towns", "Town rights & industry", "Which town rights and industry promotions the AI grants, where, and whether they "
-                                        "sit where their goods are made."),
-    ("countries", "Countries", "The largest countries by population and by income."),
-    ("speed", "Game speed", "How long the game took per game year, from the times the saves were written."),
+# the main page (2026-11-28, Jan: the overview and the benchmarks); the old sections are on their sub pages
+# (run_report_overview.MOVED: population, institutions -> knowledge; trade, prices, towns -> goods; buildings, countries -> budget)
+MAIN_SECTIONS = (
+    ("overview", "Benchmarks over the run", "The run's headline numbers against the bands we want them in (config/run_benchmarks.toml)."),
+    ("speed", "Game speed", "How fast the run ran, from the times the saves were written."),
+    ("powers", "Great powers", "The great powers and the largest countries at the chosen save: land, people, literacy, money, buildings, technology."),
 )
+SECTION_VIDEOS = {"trade": TRADE_VIDEOS, "towns": PROMOTION_VIDEOS}
 
 ECHARTS_URL = "https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"
 
@@ -1442,6 +1574,18 @@ td.wide{min-width:240px;color:var(--muted);font-size:12px} td.pos{color:var(--po
 .more{display:block;margin:8px 16px 0;font:inherit;font-size:13px;background:none;border:none;color:var(--accent);cursor:pointer;padding:0}
 a{color:var(--accent)} footer{margin-top:40px;font-size:12px;color:var(--muted)}
 nav a.goodslink{background:var(--accent);color:#fff}
+.bm-list{display:flex;flex-direction:column;padding:2px 8px 8px}
+.bm-row{display:grid;grid-template-columns:minmax(140px,24rem) minmax(120px,1fr) 5.5rem 6.5rem;align-items:center;gap:10px;padding:5px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:13px}
+.bm-row:hover{background:var(--chip)} .bm-title{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bm-pic{display:block;width:100%;height:30px;overflow:visible} .bm-value{text-align:right;font-variant-numeric:tabular-nums}
+.bm-band{fill:#1baf7a;fill-opacity:.28;stroke:#1baf7a;stroke-opacity:.7;stroke-width:1;vector-effect:non-scaling-stroke}
+.bm-in{stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke} .bm-out{stroke:var(--neg);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.bm-mark{stroke-width:3} .bm-axis{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke} .bm-tick{font-size:9px;fill:var(--muted);text-anchor:middle}
+.bm-chip{justify-self:start;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.bm-chip.ok{background:color-mix(in srgb,#1baf7a 22%,transparent);color:var(--pos)} .bm-chip.off{background:color-mix(in srgb,var(--neg) 18%,transparent);color:var(--neg)}
+.bm-chip.none{background:var(--chip);color:var(--muted)}
+.bm-notes{padding:0 16px 12px;font-size:12px;color:var(--muted)} .bm-notes li{margin:4px 0}
+@media (max-width:640px){.bm-row{grid-template-columns:1fr 5rem 5.5rem;grid-template-areas:'t v c' 'p p p';row-gap:2px}.bm-title{grid-area:t}.bm-picbox{grid-area:p}.bm-value{grid-area:v}.bm-chip{grid-area:c}}
 img.gi{width:18px;height:18px;vertical-align:-4px} td.good{white-space:nowrap} td.good img.gi{margin-right:6px}
 td.goods{white-space:nowrap} td.goods .gv{display:inline-block;margin-right:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 td.goods .gv img.gi{margin-right:3px}
@@ -1536,7 +1680,7 @@ PAGE_JS = r"""
       if (name === 'heat') return heatTip(view, root);
       if (name === 'year') return v => String(new Date(v).getUTCFullYear());
       if (name === 'unit') return v => fmt(v, arg || view.unit);
-      if (name === 'pow2') return v => Math.pow(2, v).toFixed(Math.abs(v) > 1.5 ? 1 : 2) + '×';
+      if (name === 'pow2') return v => (Math.pow(2, v) * Number(arg || 1)).toFixed(Math.abs(v) > 1.5 ? 1 : 2) + '×';
       if (name === 'pow2n') return v => String(Math.round(Math.pow(2, v)));
       if (name === 'goodlabel') return goodLabel;
       if (name === 'goodrich') return goodRich();
@@ -1550,9 +1694,13 @@ PAGE_JS = r"""
     el.dataset.ready = '1';
     const spec = specs[el.dataset.key];
     const chart = echarts.init(el, dark ? 'dark' : null);
-    // a good's icon on a heatmap axis names itself on hover
+    // a good's icon on a heatmap axis names itself on hover and opens the good's price spread on the goods page
     chart.on('mouseover', p => { if (p.componentType === 'yAxis' && GOODS[p.value]) el.title = goodName(p.value); });
     chart.on('mouseout', p => { if (p.componentType === 'yAxis') el.title = ''; });
+    chart.on('click', p => {
+      if (p.componentType === 'yAxis' && GOODS[p.value] && document.querySelector("a.goodslink[href='goods.html']"))
+        window.location.href = 'goods.html#g=' + encodeURIComponent(p.value) + '&tv=3';
+    });
     const buttons = el.closest('.card').querySelectorAll('.views button');
     const show = i => {
       const view = spec.views[i];
@@ -1606,7 +1754,7 @@ PAGE_JS = r"""
     let snap = spec.snapshots.length - 1;
     while (snap > 0 && !(spec.rows[snap] || []).length) snap--;
     select.value = String(snap);
-    let sortIndex = Math.max(0, spec.columns.findIndex(c => c.key === spec.sort)), desc = true, all = false;
+    let sortIndex = Math.max(0, spec.columns.findIndex(c => c.key === spec.sort)), desc = !spec.ascending, all = false;
     const render = () => {
       const q = search.value.trim().toLowerCase();
       let rows = spec.rows[snap] || [];
@@ -1678,7 +1826,7 @@ def _chart_card(c: dict[str, Any], payload: dict[str, Any] | None = None) -> str
     esc = html.escape
     buttons = "".join(f"<button type=button>{esc(v['label'])}</button>" for v in c["views"]) if len(c["views"]) > 1 else ""
     legend = _goods_legend(payload or {}, c["goods_legend"] == "goods") if c.get("goods_legend") else ""
-    return (f"<section class=card><header><h3>{esc(c['title'])}</h3><div class=views>{buttons}</div></header>"
+    return (f"<section class=card id='chart-{esc(c['key'])}'><header><h3>{esc(c['title'])}</h3><div class=views>{buttons}</div></header>"
             f"<div class=chart data-key='{esc(c['key'])}' style='height:{int(c['height'])}px'></div>"
             f"<p class=caption>{esc(c['caption'])}</p>{legend}</section>")
 
@@ -1691,7 +1839,10 @@ def _table_card(t: dict[str, Any]) -> str:
             f"<p class=caption>{esc(t['caption'])}</p></section>")
 
 
-def write_page(run: RunData, out: Path, maps: list[dict[str, str]], payload: dict[str, Any]) -> Path:
+def write_page(run: RunData, out: Path, maps: list[dict[str, str]], payload: dict[str, Any],
+               placed: Mapping[str, str] | None = None) -> Path:
+    """The main page: overview, benchmarks, game speed, great powers. `placed`: old sections already drawn on a sub page
+    (run_report_overview.move_sections); the others stay here. The world maps go to maps.html."""
     start, end = run.years
     summary = _summary(run)
     first, last = summary["first"], summary["last"]  # type: ignore[assignment]
@@ -1717,6 +1868,10 @@ def write_page(run: RunData, out: Path, maps: list[dict[str, str]], payload: dic
     if summary.get("institutions_last") is not None:
         tiles.insert(3, ("Institutions per person", f"{float(summary['institutions_last']):.1f}",  # type: ignore[arg-type]
                          f"{float(summary['institutions_first'] or 0):.1f} in {start}"))  # type: ignore[arg-type]
+    if summary.get("research_last") is not None:
+        at = 4 if summary.get("institutions_last") is not None else 3
+        tiles.insert(at, ("Research points per person", _format_number(float(summary["research_last"])),  # type: ignore[arg-type]
+                          f"{_format_number(float(summary['research_first'] or 0))} in {summary['research_first_year']}"))  # type: ignore[arg-type]
     if summary.get("rights_last") is not None:
         tiles.insert(-1, ("Town rights", str(summary["rights_last"]),
                           f"{summary['rights_first']} in {start} · {summary['promotions_last']} industry promotions"))
@@ -1730,23 +1885,38 @@ def write_page(run: RunData, out: Path, maps: list[dict[str, str]], payload: dic
                           f"{float(summary['improvements_first']) * 100:.0f}% in {start}"))  # type: ignore[arg-type]
     tile_html = "".join(f"<div class=tile><div class=label>{esc(a)}</div><div class=value>{esc(b)}</div><div class=sub>{esc(c)}</div></div>"
                         for a, b, c in tiles)
-    section_videos = {"trade": TRADE_VIDEOS, "towns": PROMOTION_VIDEOS}
-    in_sections = {key for keys in section_videos.values() for key in keys}
+    from prosper_or_perish_constructor.run_report_overview import MAPS_PAGE, MOVED, maps_page, redirect_js
+
+    placed = dict(placed or {})
+    in_sections = {key for keys in SECTION_VIDEOS.values() for key in keys}
     world_maps = "".join(_video_card(m) for m in maps if m["key"] not in in_sections)
-    sections, nav = [], ["<a href='#maps'>Maps</a>"]
-    goods_link = "<a href='goods.html' class=goodslink>Goods: what makes and uses them →</a>" if (out / "goods.html").is_file() else ""
-    if (out / "food.html").is_file():
-        goods_link += "<a href='food.html' class=goodslink>Food: stores, sources and eaters →</a>"
-    for key, title, lead in SECTIONS:
-        charts = [c for c in payload["charts"] if c["section"] == key]
-        tables = [t for t in payload["tables"] if t["section"] == key]
-        videos = "".join(_video_card(m) for m in maps if m["key"] in section_videos.get(key, ()))
+    sections, nav = [], []
+    if world_maps:
+        (out / MAPS_PAGE).write_text(maps_page(run.name, run.years, world_maps), encoding="utf-8")
+    pages = [("goods.html", "Goods: what makes and uses them, trade, prices, towns"), ("food.html", "Food: stores, sources and eaters"),
+             ("budget.html", "Budget: money, buildings, countries"), ("knowledge.html", "Knowledge and work: population, technology, literacy, jobs"),
+             ("society.html", "Societal values and the state of the realms"),
+             (MAPS_PAGE, "Maps: the run as videos")]
+    goods_link = "".join(f"<a href='{p}' class=goodslink>{esc(label)} →</a>" for p, label in pages if (out / p).is_file())
+    # the main page: the overview sections, then any old section whose page is missing
+    main_sections = [*MAIN_SECTIONS, *[(k, title, lead) for k, (_, title, lead) in MOVED.items() if k not in placed]]
+    keys = {k for k, _, _ in main_sections}
+    shown = {**payload, "charts": [c for c in payload["charts"] if c["section"] in keys],
+             "tables": [t for t in payload["tables"] if t["section"] in keys]}
+    for key, title, lead in main_sections:
+        charts = [c for c in shown["charts"] if c["section"] == key]
+        tables = [t for t in shown["tables"] if t["section"] == key]
+        videos = "".join(_video_card(m) for m in maps if m["key"] in SECTION_VIDEOS.get(key, ()))
         if not (charts or tables or videos):
             continue
         nav.append(f"<a href='#{key}'>{esc(title)}</a>")
-        body = (f"<div class=grid>{videos}</div>" if videos else "") + "".join(_chart_card(c, payload) for c in charts) + "".join(
-            _table_card(t) for t in tables)
+        cards = "".join(f"<details><summary>{esc(t['title'])}</summary>{_table_card(t)}</details>" if t.get("collapsed") else _table_card(t)
+                        for t in tables)
+        body = (f"<div class=grid>{videos}</div>" if videos else "") + "".join(_chart_card(c, shown) for c in charts) + cards
         sections.append(f"<h2 id={key}>{esc(title)}</h2><p class=lead>{esc(lead)}</p>{body}")
+    if world_maps and not (out / MAPS_PAGE).is_file():
+        sections.append(f"<h2 id=maps>Maps</h2><p class=lead>One frame per save.</p><div class=grid>{world_maps}</div>")
+    payload = shown
     data = json.dumps(payload, separators=(",", ":"), allow_nan=False).replace("</", "<\\/")
     page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1759,13 +1929,14 @@ def write_page(run: RunData, out: Path, maps: list[dict[str, str]], payload: dic
 <div class=muted>Prosper or Perish · observer run {start}–{end} · {run.snapshots.height} saves</div>
 <div class=tiles>{tile_html}</div>
 <nav>{goods_link}{''.join(nav)}</nav>
-<h2 id=maps>Maps</h2><p class=lead>One frame per save.</p><div class=grid>{world_maps}</div>
+{_benchmark_panel(run.benchmark_rows)}
 {''.join(sections)}
 <footer>Generated {datetime.now().strftime('%Y-%m-%d %H:%M')} by <code>ppc report</code> from {run.snapshots.height} saves. Charts: Apache ECharts.</footer>
 </main>
 <script id=report-data type="application/json">{data}</script>
 <script src="{ECHARTS_URL}"></script>
 <script>{PAGE_JS}</script>
+<script>{redirect_js(placed)}</script>
 </body></html>
 """
     path = out / "index.html"
@@ -1803,6 +1974,122 @@ def _improvement_model(repo: Path, project: Path, log: Callable[[str], None]) ->
     return model
 
 
+def benchmark_rows(run: RunData, knowledge: Mapping[str, Any] | None = None) -> list[dict[str, Any]]:
+    """The run's status on every benchmark (run_report_benchmarks); knowledge: write_knowledge_page's results (the
+    world's literacy)."""
+    from prosper_or_perish_constructor.run_report_benchmarks import evaluate_all, run_measures
+
+    if not run.benchmarks:
+        return []
+    xs = dict(xaxis(run).select("snapshot_id", "x").iter_rows())
+    literacy = None
+    if knowledge and knowledge.get("world"):
+        literacy = list(zip(knowledge["years"], knowledge["world"].get("lit_all") or []))
+    columns = [c for c in ("snapshot_id", "total_population", "macro_region", "super_region") if c in run.locations.columns]
+    return evaluate_all(run.benchmarks, run_measures(run.locations.select(columns), xs, literacy, economy_of(run, xs)))
+
+
+def economy_of(run: RunData, xs: Mapping[str, float] | None = None) -> dict[str, list[tuple[float, float]]]:
+    from prosper_or_perish_constructor.run_report_benchmarks import economy_series
+
+    goods = getattr(run, "market_goods", None)
+    if goods is None or goods.is_empty() or "possible_tax" not in run.locations.columns:
+        return {}
+    xs = xs if xs is not None else dict(xaxis(run).select("snapshot_id", "x").iter_rows())
+    return economy_series(goods.select("snapshot_id", "good_id", "production", "default_price"),
+                          run.locations.select("snapshot_id", "total_population", "possible_tax"), dict(xs))
+
+
+def overview(run: RunData, out: Path, maps: list[dict[str, str]], payload: dict[str, Any], knowledge: Mapping[str, Any],
+             dataset: Path | None, log: Callable[[str], None] = print) -> dict[str, str]:
+    """The main page's headline charts and ledger into the payload, then the old sections onto their sub pages; returns
+    section -> page (run_report_overview)."""
+    from prosper_or_perish_constructor import run_report_overview as ov
+
+    charts = payload["charts"]
+    at = next((i for i, c in enumerate(charts) if c["key"] == "world_population"), None)
+    headline = [c for c in (ov.literacy_chart(run, knowledge), ov.economy_chart(run), ov.plague_chart(run)) if c is not None]
+    charts[(0 if at is None else at + 1):(0 if at is None else at + 1)] = headline
+    payload["tables"] += ov.ledger_tables(run, knowledge)
+    placed = ov.move_sections(out, payload, maps, SECTION_VIDEOS)
+    log(f"overview: sections moved {placed}")
+    return placed
+
+
+BENCHMARK_CHARTS = {"world_population": "world_population", "world_literacy": "world_literacy", "world_output": "economy",
+                    "world_output_per_head": "economy"}  # the rest: the plague chart
+
+
+SPARK_W, SPARK_H = 300, 30  # the panel's picture, in its own units (it scales to the column)
+SPARK_YEARS = (1337.0, 1837.0)
+# the fixed scales of the single-number benchmarks: years, and shares lost
+BULLET_SCALES = {"year": (1350.0, 1650.0), "share": (0.0, 0.6)}
+
+
+def _spark(row: dict[str, Any]) -> str:
+    """The run's line inside its band ribbon over the run's years; stretches outside the band in the warning colour."""
+    track = [p for p in row.get("track") or [] if p[1] is not None]
+    if len(track) < 2:
+        return ""
+    values = [v for p in track for v in (p[1], p[2], p[3])]
+    log = min(values) > 0 and max(values) / min(values) > 4
+    f = (lambda v: math.log(v)) if log else (lambda v: v)  # noqa: E731
+    lo, hi = min(f(v) for v in values), max(f(v) for v in values)
+    hi = hi if hi > lo else lo + 1
+    x0, x1 = SPARK_YEARS
+    X = lambda x: (x - x0) / (x1 - x0) * SPARK_W  # noqa: E731
+    Y = lambda v: SPARK_H - 2 - (f(v) - lo) / (hi - lo) * (SPARK_H - 4)  # noqa: E731
+    ribbon = " ".join(f"{X(x):.1f},{Y(h):.1f}" for x, _, _, h in track) + " " + " ".join(f"{X(x):.1f},{Y(l_):.1f}" for x, _, l_, _ in reversed(track))
+    segments = []
+    for (xa, va, la, ha), (xb, vb, lb, hb) in zip(track, track[1:]):
+        out = not (la <= va <= ha) or not (lb <= vb <= hb)
+        segments.append(f"<line x1='{X(xa):.1f}' y1='{Y(va):.1f}' x2='{X(xb):.1f}' y2='{Y(vb):.1f}' class='{'bm-out' if out else 'bm-in'}'/>")
+    return (f"<svg class=bm-pic viewBox='0 0 {SPARK_W} {SPARK_H}' preserveAspectRatio='none' aria-hidden=true>"
+            f"<polygon points='{ribbon}' class='bm-band'/>{''.join(segments)}</svg>")  # quoted: class=bm-band/> reads as the class "bm-band/" and never closes
+
+
+def _bullet(row: dict[str, Any]) -> str:
+    """The band as a shaded segment on a fixed scale, the run's value as a marker."""
+    band, value = row.get("band_now") or [None, None], row.get("value")
+    scale = BULLET_SCALES["year" if row.get("unit") == "year" else "share"]
+    if band[0] is None or band[1] is None:
+        return ""
+    lo, hi = scale
+    X = lambda v: max(0.0, min(1.0, (v - lo) / (hi - lo))) * SPARK_W  # noqa: E731
+    marker = ""
+    if value is not None:
+        cls = "bm-in" if band[0] <= value <= band[1] else "bm-out"
+        marker = f"<line x1='{X(value):.1f}' y1='2' x2='{X(value):.1f}' y2='{SPARK_H - 2}' class='{cls} bm-mark'/>"
+    ticks = ""  # the picture stretches with its column: no text inside it, the value stands next to it
+    return (f"<svg class=bm-pic viewBox='0 0 {SPARK_W} {SPARK_H}' preserveAspectRatio='none' aria-hidden=true>"
+            f"<line x1='0' y1='{SPARK_H / 2}' x2='{SPARK_W}' y2='{SPARK_H / 2}' class='bm-axis'/>"
+            f"<rect x='{X(band[0]):.1f}' y='6' width='{X(band[1]) - X(band[0]):.1f}' height='{SPARK_H - 16}' class='bm-band'/>{ticks}{marker}</svg>")
+
+
+def _benchmark_panel(rows: list[dict[str, Any]]) -> str:
+    """One slim row per benchmark: title, picture, value, status chip; the words in the tooltip and the notes below."""
+    if not rows:
+        return ""
+    esc = html.escape
+    items, notes = [], []
+    for r in rows:
+        status = r["status"]
+        chip = "ok" if status == "inside" else "none" if status == "no data" else "off"
+        tip = f"{r['title']}: {r.get('summary') or ''}. Band {r.get('band') or ''}. {r['note']}"
+        picture = (_spark(r) if r.get("track") else _bullet(r)) or (
+            f"<svg class=bm-pic viewBox='0 0 {SPARK_W} {SPARK_H}' aria-hidden=true></svg>")  # no data: the row keeps its shape
+        items.append(
+            f"<a class=bm-row href='#chart-{BENCHMARK_CHARTS.get(r['id'], 'plague')}' title='{esc(tip)}'>"
+            f"<span class=bm-title>{esc(r['title'])}</span><span class=bm-picbox>{picture}</span>"
+            f"<span class=bm-value>{esc(r.get('display_value') or '–')}</span><span class='bm-chip {chip}'>{esc(status)}</span></a>")
+        notes.append(f"<li><b>{esc(r['title'])}</b>: {esc(r.get('summary') or '')}. Band {esc(r.get('band') or '')}. {esc(r['note'])} "
+                     f"<span class=muted>Sources: {esc('; '.join(r.get('sources') or []))}</span></li>")
+    return ("<section class=card id=benchmarks-panel><header><h3>Benchmarks</h3><span class=muted style='font-size:12px'>"
+            "run against its target band (shaded) · click a row for its chart</span></header>"
+            f"<div class=bm-list>{''.join(items)}</div>"
+            f"<details class=bm-notes><summary>Where each leaves the band, the bands and their sources</summary><ul>{''.join(notes)}</ul></details></section>")
+
+
 def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, playthrough: str | None = None,
                  width: int = 1920, fps: int = 6, log: Callable[[str], None] = print) -> Path:
     if shutil.which("ffmpeg") is None:
@@ -1827,7 +2114,21 @@ def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, pl
     goods_cache = out_root / ".goods_cache" / playthrough
     prepared = prepare_goods_flows(playthrough, run_snapshots(dataset, playthrough)["snapshot_id"].to_list(), repo=repo,
                                    project=project, dataset=dataset, cache=goods_cache, log=log)
-    run = load_run(dataset, playthrough, labels=load_labels(repo, project), improvements=_improvement_model(repo, project, log))
+    from prosper_or_perish_constructor.run_report_budget import prepare_budget_flows, write_budget_page
+
+    budget_cache = out_root / ".budget_cache" / playthrough
+    budget_saves = run_snapshots(dataset, playthrough).select("snapshot_id", "year", "date").to_dicts()
+    for snap in budget_saves:
+        snap["month"] = int(str(snap["date"]).split(".")[1])
+    prepare_budget_flows(playthrough, budget_saves, dataset=dataset, cache=budget_cache, log=log)
+    advance_costs = load_advance_costs(repo, project)
+    log(f"research: {len(advance_costs)} advances with a research cost" if advance_costs
+        else "research: left out (no pp_advance_research_cost.txt in the built mod)")
+    run = load_run(dataset, playthrough, labels=load_labels(repo, project), improvements=_improvement_model(repo, project, log),
+                   advance_costs=advance_costs)
+    if run.research_saves:
+        log(f"research: {len(run.research_saves)} of {run.snapshots.height} saves have the researched advances")
+    run.price_scale = load_price_scale(project)
     if run.urban_saves:
         run.urban = load_urban_catalog(repo, project)
     log(f"run {run.name} ({run.playthrough_id}): {run.snapshots.height} saves {run.years[0]}-{run.years[1]}")
@@ -1836,11 +2137,22 @@ def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, pl
         shutil.rmtree(out)
     out.mkdir(parents=True)
     canvas = build_canvas(repo, project, width)
-    run.good_icons = write_good_icons(run.market_goods["good_id"].to_list() if not run.market_goods.is_empty() else [],
+    run.good_icons = write_good_icons((run.market_goods["good_id"].to_list() if not run.market_goods.is_empty() else [])
+                                       + ([] if run.labour.is_empty() else [LABOUR_GOOD]),
                                       good_icon_sources(repo, project), out, log)
     # independent steps side by side: the goods and food pages (from the flows above), the map videos, the trade and
     # promotion maps, and the charts here
-    with ThreadPoolExecutor(4) as pool:
+    from prosper_or_perish_constructor.run_report_benchmarks import load_benchmarks
+    from prosper_or_perish_constructor.run_report_knowledge import write_knowledge_page
+    from prosper_or_perish_constructor.run_report_society import write_society_page
+
+    run.benchmarks = load_benchmarks(repo)
+    knowledge: dict[str, Any] = {}
+    with ThreadPoolExecutor(7) as pool:
+        budget_page = pool.submit(write_budget_page, run, out, repo=repo, dataset=dataset, cache=budget_cache, log=log)
+        knowledge_page = pool.submit(write_knowledge_page, run, out, repo=repo, project=project, dataset=dataset,
+                                     cache=out_root / ".knowledge_cache" / playthrough, results=knowledge, log=log)
+        society_page = pool.submit(write_society_page, run, out, dataset=dataset, cache=out_root / ".society_cache" / playthrough, log=log)
         pages = pool.submit(write_goods_page, run, out, repo=repo, project=project, dataset=dataset, cache=goods_cache,
                             canvas=canvas, fps=fps, prepared=prepared, log=log)
         location_maps = pool.submit(render_maps, run, canvas, out / "maps", repo=repo, project=project, fps=fps, log=log)
@@ -1850,13 +2162,24 @@ def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, pl
         log(f"charts: {len(payload['charts'])}, tables: {len(payload['tables'])}")
         maps = location_maps.result() + trade_maps.result() + promotion_map.result()
         pages.result()
-    page = write_page(run, out, maps, payload)
+        budget_page.result()
+        knowledge_page.result()
+        society_page.result()
+    run.benchmark_rows = benchmark_rows(run, knowledge)
+    placed = overview(run, out, maps, payload, knowledge, dataset, log)
+    page = write_page(run, out, maps, payload, placed)
     (out / "report.json").write_text(json.dumps({
         "playthrough_id": run.playthrough_id, "name": run.name, "years": run.years, "saves": run.snapshots.height,
         "maps": maps, "charts": [{"key": c["key"], "section": c["section"], "title": c["title"]} for c in payload["charts"]],
         "tables": [{"key": t["key"], "section": t["section"], "title": t["title"]} for t in payload["tables"]],
         "goods_page": (out / "goods.html").is_file(),
         "food_page": (out / "food.html").is_file(),
+        "budget_page": (out / "budget.html").is_file(),
+        "knowledge_page": (out / "knowledge.html").is_file(),
+        "society_page": (out / "society.html").is_file(),
+        "benchmarks": run.benchmark_rows,
+        "moved_sections": placed,
+        "maps_page": (out / "maps.html").is_file(),
     }, indent=2), encoding="utf-8")
     log(f"report written to {page} ({page.stat().st_size / 1e6:.1f} MB) in {time.perf_counter() - started:.1f}s")
     return page
@@ -1874,6 +2197,7 @@ def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, pl
 
 DEFAULT_SITE_REPO = "JanB1989/prosper-or-perish-preview"
 RELEASED_DOCS_URL = "https://janb1989.github.io/prosper-or-perish-constructor/"
+RELEASED_RUNS_URL = "https://janb1989.github.io/prosper-or-perish-preview/runs/"
 
 
 @dataclass
@@ -1941,8 +2265,9 @@ def _pinned_groups(runs: list[dict[str, object]]) -> list[tuple[str, list[dict[s
     return sorted(groups.items(), key=lambda item: natural(item[0]), reverse=True)
 
 
-def _site_index(runs: list[dict[str, object]], title: str) -> str:
+def _site_index(runs: list[dict[str, object]], title: str, latest_url: str | None = None) -> str:
     esc = html.escape
+    latest = f'<p><a href="{esc(latest_url)}">Latest observer run →</a></p>' if latest_url else ""
 
     def grid(group: list[dict[str, object]]) -> str:
         cards = "".join(
@@ -1973,6 +2298,7 @@ h2{{margin:32px 0 0;font-size:20px}}
 .card img{{display:block;width:100%;background:#12161c}} .card div{{padding:10px 14px}} .card span{{color:var(--muted);font-size:13px}}
 </style></head><body><main><p><a href="../">← Work-in-progress docs</a></p><h1>{esc(title)}</h1>
 <p style="color:var(--muted)">Observer runs of the Prosper or Perish mod for Europa Universalis V: map videos and progression charts{order}</p>
+{latest}
 {sections}</main></body></html>
 """
 
@@ -1986,16 +2312,76 @@ def _placeholder_root(site: Path) -> None:
         )
 
 
+def _stage_run(report_dir: Path, target: Path, run_url: str, pinned: str | None = None) -> dict[str, object]:
+    """Copy a built report to its place in a staged site: publish time, pin, noindex, absolute preview image."""
+    report = json.loads((report_dir / "report.json").read_text(encoding="utf-8"))
+    if target.exists():
+        shutil.rmtree(target)
+    shutil.copytree(report_dir, target)
+    report["published_at"] = datetime.now().isoformat(timespec="microseconds")
+    report.pop("pinned", None)
+    if pinned:
+        report["pinned"] = pinned
+    (target / "report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    # absolute preview image for link unfurls (Discord and other chat apps)
+    page = target / "index.html"
+    page.write_text(
+        _noindex(page.read_text(encoding="utf-8").replace('content="maps/political.png"', f'content="{run_url}maps/political.png"')),
+        encoding="utf-8",
+    )
+    return report
+
+
+# The latest-run site (default JanB1989/prosper-or-perish-latest-run) holds ONE run, the newest, and nothing else, so a
+# publish is quick: no clone (the staged site is a fresh repository made from the report folder), one push of that
+# run, and GitHub Pages rebuilds ~200 MB instead of the preview site's 1.1 GB (3-6 minutes there). The run sits in a
+# folder named after it, so a browser never mixes the cached files of two runs; the site root forwards to it. The
+# preview site keeps the release examples (pinned runs) and is only pushed to for those.
+
+DEFAULT_LATEST_SITE_REPO = "JanB1989/prosper-or-perish-latest-run"
+
+
+def _latest_root(report: dict[str, object], run_id: str, examples_url: str) -> str:
+    esc = html.escape
+    return (
+        '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+        f'<meta http-equiv="refresh" content="0; url={esc(run_id)}/"><title>Prosper or Perish: latest run</title></head>'
+        f'<body style="font:15px/1.5 system-ui,sans-serif;margin:28px"><p><a href="{esc(run_id)}/">Latest observer run: '
+        f'{esc(str(report["name"]))}</a></p><p><a href="{esc(examples_url)}">Example games of the releases</a></p></body></html>'
+    )
+
+
+def prepare_latest_publish(
+    report_dir: Path, *, site_repo: str, work_root: Path, remote: str | None = None, examples_url: str | None = None
+) -> PublishPlan:
+    """Stage the latest-run site: this run and nothing else, as a fresh repository (no clone); nothing is pushed yet."""
+    owner, name = site_repo.split("/", 1)
+    remote = remote or f"https://github.com/{site_repo}.git"
+    url = f"https://{owner.lower()}.github.io/{name}/"
+    site = work_root / name
+    if site.exists():
+        shutil.rmtree(site)
+    site.mkdir(parents=True)
+    run_id = str(json.loads((report_dir / "report.json").read_text(encoding="utf-8"))["playthrough_id"])
+    report = _stage_run(report_dir, site / run_id, f"{url}{run_id}/")
+    (site / "index.html").write_text(_latest_root(report, run_id, examples_url or RELEASED_RUNS_URL), encoding="utf-8")
+    (site / ".nojekyll").write_text("", encoding="utf-8")
+    _git(site, "init", "--quiet", "-b", "staging")
+    _git(site, "remote", "add", "origin", remote)
+    return PublishPlan(site=site, remote=remote, url=url, runs=[report], added=run_id, dropped=[], message=f"Latest run {run_id}")
+
+
 def prepare_publish(
     report_dir: Path,
     *,
     site_repo: str,
     work_root: Path,
-    keep: int = 5,
+    keep: int = 3,
     remote: str | None = None,
     title: str = "Prosper or Perish runs",
     pin: str | None = None,
     unpin: bool = False,
+    latest_url: str | None = None,
 ) -> PublishPlan:
     """Stage a site checkout with this run added under runs/; nothing is pushed yet.
 
@@ -2010,25 +2396,7 @@ def prepare_publish(
     target = runs_dir / run_id
     site_meta = target / "report.json"
     old_pin = json.loads(site_meta.read_text(encoding="utf-8")).get("pinned") if site_meta.is_file() else None
-    if target.exists():
-        shutil.rmtree(target)
-    shutil.copytree(report_dir, target)
-    report["published_at"] = datetime.now().isoformat(timespec="microseconds")
-    report.pop("pinned", None)
-    pinned = None if unpin else pin or old_pin
-    if pinned:
-        report["pinned"] = pinned
-    (target / "report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
-    # absolute preview image for link unfurls (Discord and other chat apps)
-    page = target / "index.html"
-    page.write_text(
-        _noindex(
-            page.read_text(encoding="utf-8").replace(
-                'content="maps/political.png"', f'content="{url}runs/{run_id}/maps/political.png"'
-            )
-        ),
-        encoding="utf-8",
-    )
+    _stage_run(report_dir, target, f"{url}runs/{run_id}/", None if unpin else pin or old_pin)
     # newest first; the run being published always leads its group; pinned runs first and never dropped
     runs = sorted(_published_runs(runs_dir), key=lambda r: str(r["playthrough_id"]) == run_id, reverse=True)
     unpinned = [r for r in runs if not r.get("pinned")]
@@ -2036,7 +2404,7 @@ def prepare_publish(
     for old in dropped:
         shutil.rmtree(runs_dir / old, ignore_errors=True)
     runs = [r for _, group in _pinned_groups(runs) for r in group] + unpinned[:keep]
-    (runs_dir / "index.html").write_text(_site_index(runs, title), encoding="utf-8")
+    (runs_dir / "index.html").write_text(_site_index(runs, title, latest_url), encoding="utf-8")
     _placeholder_root(site)
     (site / ".nojekyll").write_text("", encoding="utf-8")
     message = f"Publish {len(runs)} run(s), newest {run_id}"

@@ -1,0 +1,340 @@
+﻿# >>> eu5-building-pipeline:cookshop:building
+cookshop = {
+	is_foreign = no
+# Non-raw producer with its own price key: 40 gold and a normal level cost since 2026-10-01 (was 75 gold and the
+# triple urbanisation-brake cost 0.39).
+# Farm reward (2026-10-03, Jan): one level per 5 standing staple food levels in the province (cookshop_max_level, counted in raw_modifier since 2026-10-03:
+# farms and orchards, and since 2026-10-03 fisheries, flocks, hunting forests and palm groves through
+# local_pp_staple_levels), about five
+# farm levels' throughput per level. Its recipes buy a little staple and drink and sell meals for offset at a thin
+# margin (dish 1.08, drink 1.2, at any store); its food is the flat local_monthly_food in its modifier, which
+# follows staffing and the inputs it gets, not the store.
+increase_per_level_cost = 0.10
+price = pp_cookshop_price
+	max_levels = cookshop_max_level
+	pop_type = laborers
+	employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+	category = consumer_goods_category
+	custom_tags = { pp_food_security_priority pp_direct_food_priority }
+	icon = cookshop
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+	# the province capital only (2026-10-10, Jan; was towns and up or the province capital, which gave every town the
+	# province's whole cap). Every owner of a split province has its own capital and store. The cap is one budget
+	# per province: kitchens left behind when the engine moves the capital keep working and count against it, so a
+	# new capital only builds what is left. An allow, not a location_potential: the engine re-checks the potential
+	# on an owner change and would delete the building.
+	allow = {
+		is_province_capital = yes
+	}
+	# AI (2026-10-03, farm reward): build them up to the cap wherever the farms allow, store or not. The AI values
+	# their food only while the province loses food, so elsewhere this positive weight carries them past their cost;
+	# more farms in the province weigh more. Divided by the owner's income like the farm weight (the AI's scores run
+	# about 30x higher in poor countries than in rich ones).
+	ai_construct_weight = {
+		value = 20
+		add = { value = pp_location_province_farm_levels divide = 40 max = 1 multiply = 40 }
+		divide = { value = scope:owner.monthly_income_total add = 10 }
+		# the AI answers a low province store (pp_food_urgency_weight, flat)
+		add = pp_food_urgency_weight
+	}
+	build_time = workshop_build_time
+	construction_demand = workshop_construction
+	ai_forbid_shutdown = no
+	forbidden_for_estates = no
+	important_for_AI = yes
+	AI_ignore_available_worker_flag = yes
+	# ==========================================
+	# 1. MAIN DISH (pick ONE)
+	# - a little of the market's staples cooked into meals, sold for offset at margin 1.08; the food itself is the
+	#   building's flat local_monthly_food
+	# ==========================================
+	unique_production_methods = {
+		# --- AMERICA ---
+		pp_cookshop_pozole_serve = {
+			icon_type = building_type
+			icon = cookshop
+			maize = 0.12
+			wild_game = 0.15
+			chili = 0.022
+			manual_labor = 0.068
+			produced = offset
+			output = 0.484
+			category = building_maintenance
+		}
+		pp_cookshop_pemmican_serve = {
+			icon_type = building_type
+			icon = cookshop
+			wild_game = 0.25
+			livestock = 0.053
+			fruit = 0.057
+			manual_labor = 0.062
+			produced = offset
+			output = 0.484
+			category = building_maintenance
+		}
+
+		# --- EUROPE ---
+		pp_cookshop_livestock_pottage_serve = {
+			icon_type = building_type
+			icon = cookshop
+			wheat = 0.17
+			livestock = 0.12
+			legumes = 0.035
+			manual_labor = 0.063
+			produced = offset
+			output = 0.484
+			category = building_maintenance
+		}
+		pp_cookshop_honey_gruel_serve = {
+			icon_type = building_type
+			icon = cookshop
+			wheat = 0.12
+			fruit = 0.082
+			beeswax = 0.092
+			manual_labor = 0.062
+			produced = offset
+			output = 0.484
+			category = building_maintenance
+		}
+		pp_cookshop_camel_stew_serve = {
+			icon_type = building_type
+			icon = cookshop
+			camels = 0.113
+			salt = 0.011
+			manual_labor = 0.065
+			produced = offset
+			output = 0.484
+			category = building_maintenance
+		}
+		pp_cookshop_mediterranean_fish_serve = {
+			icon_type = building_type
+			icon = cookshop
+			fish = 0.28
+			olives = 0.085
+			wine = 0.011
+			manual_labor = 0.062
+			produced = offset
+			output = 0.485
+			category = building_maintenance
+		}
+
+		# --- OCEANIA (NEW) ---
+		pp_cookshop_ika_mata_serve = {
+			icon_type = building_type
+			icon = cookshop
+			fish = 0.24
+			fruit = 0.12
+			salt = 0.005
+			manual_labor = 0.065
+			produced = offset
+			output = 0.486
+			category = building_maintenance
+		}
+		# --- ASIA ---
+		pp_cookshop_khichdi_serve = {
+			icon_type = building_type
+			icon = cookshop
+			rice = 0.19
+			legumes = 0.17
+			pepper = 0.006
+			manual_labor = 0.061
+			produced = offset
+			output = 0.487
+			category = building_maintenance
+		}
+		pp_cookshop_fish_congee_serve = {
+			icon_type = building_type
+			icon = cookshop
+			rice = 0.19
+			fish = 0.17
+			pepper = 0.006
+			manual_labor = 0.061
+			produced = offset
+			output = 0.487
+			category = building_maintenance
+		}
+		pp_cookshop_mutton_and_pease_serve = {
+			icon_type = building_type
+			icon = cookshop
+			wool = 0.12
+			legumes = 0.057
+			salt = 0.006
+			manual_labor = 0.064
+			produced = offset
+			output = 0.487
+			category = building_maintenance
+		}
+
+		pp_cookshop_surstromming_serve = {
+			icon_type = building_type
+			icon = cookshop
+			fish = 0.24
+			millet = 0.025
+			salt = 0.025
+			manual_labor = 0.061
+			produced = offset
+			output = 0.487
+			category = building_maintenance
+		}
+		# Hokkien braised pork on rice (Fujian, Taiwan): pork, soy sauce, a little rock sugar
+		pp_cookshop_khong_bah_png_serve = {
+			icon_type = building_type
+			icon = cookshop
+			rice = 0.19
+			livestock = 0.08
+			legumes = 0.05
+			sugar = 0.01
+			manual_labor = 0.062
+			produced = offset
+			output = 0.488
+			category = building_maintenance
+		}
+
+		# --- BASE GOODS COVERAGE (all_base_goods): sugar, beeswax as honey ---
+		pp_cookshop_kheer_serve = {
+			icon_type = building_type
+			icon = cookshop
+			rice = 0.19
+			sugar = 0.017
+			livestock = 0.1
+			manual_labor = 0.062
+			produced = offset
+			output = 0.489
+			category = building_maintenance
+		}
+
+		# --- AFRICA (NEW) ---
+		pp_cookshop_meat_tajine_serve = {
+			icon_type = building_type
+			icon = cookshop
+			livestock = 0.18
+			fruit = 0.081
+			saffron = 0.008
+			manual_labor = 0.063
+			produced = offset
+			output = 0.49
+			category = building_maintenance
+		}
+		# 2026-10-14, Jan: wild game instead of fur 0.12 (same gold); fur is a luxury, not food
+		pp_cookshop_boreal_hunter_stew_serve = {
+			icon_type = building_type
+			icon = cookshop
+			wild_game = 0.24
+			millet = 0.1
+			salt = 0.01
+			manual_labor = 0.064
+			produced = offset
+			output = 0.49
+			category = building_maintenance
+		}
+		pp_cookshop_labskaus_serve = {
+			icon_type = building_type
+			icon = cookshop
+			potato = 0.053
+			fish = 0.085
+			livestock = 0.17
+			manual_labor = 0.062
+			produced = offset
+			output = 0.491
+			category = building_maintenance
+		}
+		pp_cookshop_saltfish_porridge_serve = {
+			icon_type = building_type
+			icon = cookshop
+			millet = 0.14
+			fish = 0.2
+			salt = 0.011
+			manual_labor = 0.064
+			produced = offset
+			output = 0.496
+			category = building_maintenance
+		}
+	}
+	# ==========================================
+	# 2. DRINK (pick ONE), sold at the door for offset: the kitchen's small earner and the AI's gate slot
+	# - Well Water: no drink good, a little labour (always available, so the gate never falls back to the dish)
+	# - one drink good each at margin 1.2
+	# ==========================================
+	unique_production_methods = {
+		pp_cookshop_coffee = {
+			icon_type = building_type
+			icon = cookshop
+			coffee = 0.065
+			manual_labor = 0.034
+			produced = offset
+			output = 0.275
+			category = building_maintenance
+		}
+		pp_cookshop_beer = {
+			icon_type = building_type
+			icon = cookshop
+			beer = 0.098
+			manual_labor = 0.034
+			produced = offset
+			output = 0.276
+			category = building_maintenance
+		}
+		pp_cookshop_wine = {
+			icon_type = building_type
+			icon = cookshop
+			wine = 0.098
+			manual_labor = 0.034
+			produced = offset
+			output = 0.276
+			category = building_maintenance
+		}
+		pp_cookshop_chocolate = {
+			icon_type = building_type
+			icon = cookshop
+			cocoa = 0.049
+			manual_labor = 0.035
+			produced = offset
+			output = 0.277
+			category = building_maintenance
+		}
+		pp_cookshop_tea = {
+			icon_type = building_type
+			icon = cookshop
+			tea = 0.067
+			manual_labor = 0.03
+			produced = offset
+			output = 0.277
+			category = building_maintenance
+		}
+		pp_cookshop_liquor = {
+			icon_type = building_type
+			icon = cookshop
+			liquor = 0.08
+			manual_labor = 0.031
+			produced = offset
+			output = 0.277
+			category = building_maintenance
+		}
+		pp_cookshop_well_water = {
+			icon_type = building_type
+			icon = cookshop
+			manual_labor = 0.05
+			produced = offset
+			output = 0.06
+			category = building_maintenance
+		}
+	}
+
+	modifier = {
+		local_laborers_desired_pop = 3.2 # job_room
+		# the kitchen's food (2026-10-03: was 10 plus about 40 Province Food from the recipes): about five farm levels'
+		# food per level, scaled by staffing and by the inputs the kitchen gets
+		# 2026-11-28 (Jan, food set after run 2ae8dd7a): halved, 15.0 -> 7.5
+		local_monthly_food = 7.5
+		# people eat the perishables: a little less food spoils in store, and the peasants eat a little less
+		local_food_preservation_efficiency_modifier = 0.04
+		local_peasants_food_consumption = -0.005 # 2026-11-28 night (Jan, after run b46dfe26): halved, was -0.01
+		# no food capacity (was 400, removed 2026-09-30): the Granary is the capacity building
+		local_migration_attraction = 0.025
+	}
+	can_close = no # building_shutdown
+}
+# <<< eu5-building-pipeline:cookshop:building

@@ -1,0 +1,45 @@
+﻿# Ottoman aim (docs/country_finetunes.md): the power base stands once the Ottomans hold Constantinople and are large
+# enough. No check on who else rules from Anatolia: Cyprus, rebels and Mamluk vassals kept the old gate shut for
+# centuries. It ends again if the empire shrinks. Scope: the Ottoman country.
+pp_ottoman_power_base = {
+	owns = location:constantinople
+	num_locations >= 400
+}
+
+# Egypt is theirs: the next step is North Africa and Arabia. Scope: the Ottoman country.
+pp_ottoman_holds_egypt = {
+	pp_ottoman_power_base = yes
+	owns = location:cairo
+}
+
+# Egypt still stands: the power base holds and a ruler from Egypt or the Levant (not an Ottoman subject) owns Cairo.
+# While it is true every other war target counts next to nothing (ai_scripted_expansion_score/pp_ottoman_anatolia.txt).
+# Scope: the Ottoman country.
+pp_ottoman_egypt_stands = {
+	pp_ottoman_power_base = yes
+	NOT = { owns = location:cairo }
+	location:cairo.owner ?= {
+		NOT = { this = root }
+		NOT = { is_subject_of = root }
+		capital ?= {
+			OR = {
+				region = region:egypt_region
+				region = region:crescent_region
+			}
+		}
+	}
+}
+
+# Free to declare the war for Egypt (events/pp_ottoman_events.txt pp_ottoman.3-.8): not already at war with Cairo's
+# owner, no truce with it, not losing any war we are in (wars declared on us do not block it: run 2ae8dd7a, Hungary's
+# coalition 1514), and an army at least twice as large as Cairo's owner's
+# (script_values/pp_ottoman_values.txt). Scope: the Ottoman country.
+pp_ottoman_egypt_war_ready = {
+	pp_ottoman_egypt_stands = yes
+	is_in_losing_war = no
+	army_size >= pp_ottoman_egypt_army_needed
+	location:cairo.owner = {
+		NOT = { is_at_war_with = root }
+		NOT = { has_truce_with = root }
+	}
+}

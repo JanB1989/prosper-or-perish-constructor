@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-MOD_ROOT = ROOT / "mod" / "Prosper or Perish (Population Growth & Food Rework)"
+MOD_ROOT = ROOT / "mod" / "pp"
 GRANT = re.compile(r"^\s*nobles_estate_allowed_to_build_roads\s*=\s*yes", re.M)
 TOP_LEVEL = re.compile(r"^(?:[A-Z_]+:)?(\w+)\s*=\s*\{", re.M)
 

@@ -58,10 +58,10 @@ building:
             category = building_maintenance
         }
         pp_ivory_hunting_camp_caravan_hunts = {
-            weaponry = 0.12 # hunting arms
-            livestock = 0.11 # pack animals
-            tools = 0.026 # tusk extraction gear
-            manual_labor = 0.14
+            weaponry = 0.11 # hunting arms
+            livestock = 0.099 # pack animals
+            tools = 0.023 # tusk extraction gear
+            manual_labor = 0.2
             produced = ivory
             output = 0.222
             category = building_maintenance
@@ -69,9 +69,9 @@ building:
     }
     unique_production_methods = {
         pp_ivory_hunting_camp_market_sales = {
-            offset = 0.012
+            offset = 0.015
             produced = ivory
-            output = 0.003
+            output = 0.004
             category = building_maintenance
         }
     }
@@ -89,11 +89,14 @@ localization:
     ivory_hunting_camp: Ivory Hunting Camp
     ivory_hunting_camp_desc: Frontier camps gather tusks from ivory grounds and move them by caravan. Organized hunting parties require arms, pack animals, and supplies.
     pp_ivory_hunting_camp_base_ivory: Ivory Grounds
+    pp_ivory_hunting_camp_base_ivory_desc: "The ivory ground itself: what the land gives before any hunter improves on it."
     pp_ivory_hunting_camp_scavenged_tusks: Ivory Gathering
+    pp_ivory_hunting_camp_scavenged_tusks_desc: "The camp collects tusks from elephants that died in the bush and trades for what local hunters bring in."
     pp_ivory_hunting_camp_caravan_hunts: Caravan Hunts
-    ivory_hunting_camp_slot_2: Market
+    pp_ivory_hunting_camp_caravan_hunts_desc: "Armed hunting parties go out with pack animals for weeks, take the elephants and carry the tusks back by caravan. Ivory moved this way from the African interior to coastal markets for centuries."
     pp_ivory_hunting_camp_market_sales: Market Sales
     pp_ivory_hunting_camp_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
+    ivory_hunting_camp_slot_2: Market
 icon:
   source_png: ../assets/icons/ivory_hunting_camp.png
   output_dds: ivory_hunting_camp.dds

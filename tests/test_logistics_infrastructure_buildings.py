@@ -7,7 +7,7 @@ from prosper_or_perish_constructor import yaml_io
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MOD_ROOT = ROOT / "mod" / "Prosper or Perish (Population Growth & Food Rework)"
+MOD_ROOT = ROOT / "mod" / "pp"
 BLUEPRINTS = ROOT / "blueprints" / "accepted" / "buildings"
 RIVER_BLUEPRINT = BLUEPRINTS / "river_boatmen_yard.yml"
 # building -> (logistics class, site cap of its one-level-at-a-time max_levels or None, rank flags)
@@ -158,7 +158,7 @@ def test_logistics_buildings_are_laborer_buildings_that_never_close() -> None:
         # market access and owner conditions never go into location_potential (the game re-checks it on owner change)
         potential = _block(body, "location_potential") if "location_potential = {" in body else ""
         assert "market_access" not in potential and "owner" not in potential and "development" not in potential
-        assert _block(body, "raw_modifier").split() == ["local_market_access", "=", "0.1"]
+        assert _block(body, "raw_modifier").split() == ["local_market_access", "=", "0.15"]
 
 
 def test_transport_office_opens_in_cities_and_developed_towns() -> None:
@@ -241,10 +241,11 @@ def test_victuals_trade_templates_split_export_and_import_flows() -> None:
     for text in yard_texts:
         for gone in ("river_barges", "merchantmen", "armed_convoy"):
             assert f"pp_victualling_yard_{gone}" not in text
-        assert re.search(r"pp_victualling_yard_grain_shipment = \{[^}]*wheat = 2\.332[^}]*output = 0\.932", text, re.S)
-        # every staple shipment shares the grain numbers (1 gold, 12 food each): food-neutral
+        # output 0.932 until the 2026-11-28 food set (Jan: the Yard weaker, same staples)
+        assert re.search(r"pp_victualling_yard_grain_shipment = \{[^}]*wheat = 2\.332[^}]*output = 0\.75\b", text, re.S)
+        # every staple shipment shares the grain numbers (1 gold of the staple each)
         for good in ("rice", "millet", "maize", "legumes", "fish"):
-            assert re.search(rf"pp_victualling_yard_{good}_shipment = \{{[^}}]*{good} = 2\.332[^}}]*output = 0\.932", text, re.S)
+            assert re.search(rf"pp_victualling_yard_{good}_shipment = \{{[^}}]*{good} = 2\.332[^}}]*output = 0\.75\b", text, re.S)
         assert "surplus_sales" not in text and "province_food_sales" not in text
         assert not re.search(r"\bvictuals = -", text)
         assert "export_tally" not in text

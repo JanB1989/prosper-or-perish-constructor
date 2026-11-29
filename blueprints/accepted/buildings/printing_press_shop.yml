@@ -36,20 +36,20 @@ building:
     graphical_tags = { factory_medium }
     unique_production_methods = {
         pp_printing_press_shop_printing_press_leather_maintenance = {
-            lead = 0.286
-            paper = 0.988
-            leather = 0.175
-            manual_labor = 0.429
+            lead = 0.26
+            paper = 0.89
+            leather = 0.16
+            manual_labor = 0.72
             produced = books
             output = 1.358
             debug_max_profit = workshop_profit_margin
             category = workshop_input
         }
         pp_printing_press_shop_printing_press_maintenance = {
-            lead = 0.286
-            paper = 0.988
-            lumber = 0.351
-            manual_labor = 0.429
+            lead = 0.26
+            paper = 0.89
+            lumber = 0.31
+            manual_labor = 0.75
             produced = books
             output = 1.36
             debug_max_profit = workshop_profit_margin
@@ -58,10 +58,10 @@ building:
         pp_printing_press_shop_legacy_scriptorium_leather_maintenance = {
             icon_type = goods
             icon = leather
-            dyes = 0.15
-            paper = 0.61
-            leather = 0.15
-            manual_labor = 0.4
+            dyes = 0.14
+            paper = 0.53
+            leather = 0.14
+            manual_labor = 0.67
             produced = books
             output = 1.02
             debug_max_profit = workshop_profit_margin
@@ -70,10 +70,10 @@ building:
         pp_printing_press_shop_legacy_scriptorium_maintenance = {
             icon_type = building_type
             icon = scriptorium
-            dyes = 0.15
-            paper = 0.59
-            lumber = 0.3
-            manual_labor = 0.39
+            dyes = 0.14
+            paper = 0.51
+            lumber = 0.27
+            manual_labor = 0.65
             produced = books
             output = 1.02
             debug_max_profit = workshop_profit_margin
@@ -82,9 +82,9 @@ building:
     }
     unique_production_methods = {
         pp_printing_press_shop_market_sales = {
-            offset = 0.012
+            offset = 0.017
             produced = books
-            output = 0.004
+            output = 0.006
             category = building_maintenance
         }
     }
@@ -92,6 +92,7 @@ building:
     increase_per_level_cost = 0.21
     modifier = {
         local_books_output_modifier = -0.0025  # manufacturing tiers 2026-10-06: stack malus per staffed level
+        local_monthly_literacy = 0.002  # literacy rework 2026-11-25 (Jan): print shops spread reading where they stand; 0.005 until 2026-11-27
     }
     raw_modifier = {
         local_pp_books_line_levels = 1  # manufacturing tiers 2026-10-06: line levels for the town rights
@@ -106,11 +107,13 @@ building:
 localization:
   entries:
     printing_press_shop_slot_0: "[ShowBuildingTypeName('printing_press_shop')|e] Work"
-    printing_press_shop_slot_1: Market
     pp_printing_press_shop_printing_press_maintenance: Printing
+    pp_printing_press_shop_printing_press_maintenance_desc: "Type is cast from a lead alloy, set by hand and printed on a screw press, the method Gutenberg brought to Mainz around 1450. The books are bound in boards."
     pp_printing_press_shop_printing_press_leather_maintenance: $printing_press_leather_maintenance$
+    pp_printing_press_shop_printing_press_leather_maintenance_desc: "The printer has his books bound in leather over boards. These sturdy volumes for churches, scholars and libraries cost more, but they can last for centuries."
     pp_printing_press_shop_market_sales: Market Sales
     pp_printing_press_shop_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
+    printing_press_shop_slot_1: Market
     pp_printing_press_shop_legacy_scriptorium_leather_maintenance: "$scriptorium_leather_maintenance$ (Old Ways)"
     pp_printing_press_shop_legacy_scriptorium_leather_maintenance_desc: "An older way of working, kept from the [ShowBuildingTypeName('scriptorium')|e]. It still runs on its old materials, but turns out less per level than the methods of this age."
     pp_printing_press_shop_legacy_scriptorium_maintenance: "$scriptorium_maintenance$ (Old Ways)"

@@ -111,7 +111,9 @@ def test_shared_caps_keep_their_numbers_with_conditional_rows(tmp_path):
     def cap(key: str, development: float, arid: bool = False, high: bool = False, **levels: int) -> float:
         ctx = {"development": development, "climate": "arid" if arid else "continental",
                "static_modifiers": {"pp_wb_fertility_high"} if high else set(),
-               "modifiers": {f"pp_wb_levels_{k}": float(v) for k, v in levels.items()}}
+               "buildings": {k: v for k, v in levels.items()},
+               # a short upkeep good scales the raw_modifier counter: the cap must not see it
+               "modifiers": {f"pp_wb_levels_{k}": 0.5 * v for k, v in levels.items()}}
         return rules.value("pp_wb_cap_" + key, ctx)
 
     # base 2 + arid 1 + high fertility 2 + 0.03 per development point, clamped to 20, minus the other member's levels, >= 0
@@ -178,13 +180,22 @@ def test_niche_buildings_share_the_family_cap_and_are_stronger(tmp_path):
     # as the cap's own; another member's levels and the minimum show only where they change the value
     general = text.split("pp_wb_cap_land_clearance = {")[1].split("\n}")[0]
     assert general.startswith("\n\tadd = pp_wb_cap_land_clearance_shared\n")
-    assert ('\tif = { limit = { modifier:pp_wb_levels_terraces_x > 0 } subtract = { desc = "BUILDING_LEVEL_WB_SHARED_TERRACES_X" '
-            "value = modifier:pp_wb_levels_terraces_x } }") in general
-    assert ("\tif = { limit = { OR = { modifier:pp_wb_levels_terraces_x > 0 } pp_wb_cap_land_clearance_open < 0 } "
-            'min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 } }') in general
-    assert "pp_wb_cap_land_clearance_open = {\n\tvalue = pp_wb_cap_land_clearance_shared\n\tmax = 20\n\tsubtract = modifier:pp_wb_levels_terraces_x\n}" in text
+    # whole standing levels and the levels under construction, never the input-scaled raw_modifier counter
+    # (2026-11-13, Treviso: a Bund short of its upkeep good opened a Drainage Ditches level that was not there)
+    assert "modifier:pp_wb_levels_" not in text
+    assert ('\tif = { limit = { pp_wb_standing_terraces_x > 0 } subtract = { desc = "BUILDING_LEVEL_WB_SHARED_TERRACES_X" '
+            "value = pp_wb_standing_terraces_x } }") in general
+    assert ('\tif = { limit = { pp_wb_queued_pp_wb_cap_land_clearance > 0 } subtract = { desc = "BUILDING_LEVEL_WB_QUEUED" '
+            "value = pp_wb_queued_pp_wb_cap_land_clearance } }") in general
+    assert ("\tif = { limit = { OR = { pp_wb_standing_terraces_x > 0 pp_wb_queued_pp_wb_cap_land_clearance > 0 } "
+            'pp_wb_cap_land_clearance_open < 0 } min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 } }') in general
+    assert ("pp_wb_cap_land_clearance_open = {\n\tvalue = pp_wb_cap_land_clearance_shared\n\tmax = 20\n"
+            "\tsubtract = pp_wb_standing_terraces_x\n\tsubtract = pp_wb_queued_pp_wb_cap_land_clearance\n}") in text
+    assert 'pp_wb_standing_terraces_x = {\n\tvalue = "location_building_level(building_type:terraces_x)"\n}' in text
+    queued = text.split("pp_wb_queued_pp_wb_cap_land_clearance = {")[1].split("\n}")[0]
+    assert "OR = { building_type = building_type:terraces_x }" in queued and "land_clearance" not in queued
     niche = text.split("pp_wb_cap_terraces_x = {")[1].split("\n}")[0]
-    assert niche.startswith("\n\tadd = pp_wb_cap_land_clearance_shared\n") and "modifier:pp_wb_levels_land_clearance > 0" in niche
+    assert niche.startswith("\n\tadd = pp_wb_cap_land_clearance_shared\n") and "pp_wb_standing_land_clearance > 0" in niche
     # the family's upper limit (base 2 + 3 class levels + 0.03 per development point) can only bind past development 500
     assert '\tif = { limit = { development > 500 pp_wb_cap_land_clearance_shared > 20 } max = { desc = "BUILDING_LEVEL_WB_MAXIMUM" value = 20 } }' in general
     assert caps["terraces_x"]["unit_units"] == round(5.2 * 1.5, 2) and caps["terraces_x"]["niche"] and caps["terraces_x"]["family"] == "land_clearance"
@@ -223,7 +234,7 @@ def test_cap_group_members_share_one_cap_and_keep_their_1337_works(tmp_path):
     # each member: the group's equation minus every other member's levels, the niche of a member included
     for key, others in (("bund", ("field_drainage", "baray_x")), ("field_drainage", ("bund", "baray_x")), ("baray_x", ("bund", "field_drainage"))):
         block = text.split(f"pp_wb_cap_{key} = {{")[1].split("\n}")[0]
-        assert "add = pp_wb_cap_water_shared" in block and all(f"modifier:pp_wb_levels_{o}" in block for o in others)
+        assert "add = pp_wb_cap_water_shared" in block and all(f"pp_wb_standing_{o}" in block for o in others)
     assert caps["bund"]["group"] == "water" and caps["baray_x"]["group"] == "water" and caps["baray_x"]["shared"]
     # 1337 works above the cap stop at the cap: no building stands above its cap (2026-10-24, Jan)
     out = wb_buildings.write_setup(c, cfg, caps, {"a": "SWE"}, tmp_path)
@@ -294,6 +305,35 @@ def test_setup_never_places_more_levels_than_the_cap(tmp_path):
     out = wb_buildings.write_setup(c2, _cfg(tmp_path), caps, {"a": "SWE"}, tmp_path)
     assert out["clamped_to_cap"] == 1
     assert "land_clearance = { tag = SWE level = 3 location = a }" in (tmp_path / wb_buildings.SETUP_PATH).read_text(encoding="utf-8-sig")
+
+
+def test_merged_levels_round_with_the_offset_and_keep_the_first_level(tmp_path):
+    """level_scale 0.5 merges two levels (2026-11-27, Jan): the merged sum carries the offset, a location whose unmerged
+    cap holds one level keeps one merged level, and the 1337 works come from the ledger's people, rounded half up."""
+    import dataclasses
+
+    c = _contract(tmp_path)
+    raw = {"level_rounding": {"offset": 0.3, "first_level": True}}
+    assert wb_buildings.merge_rounding(raw, 1.0) == (0.0, None) and wb_buildings.merge_rounding(raw, 2.0) == (0.0, None)
+    assert wb_buildings.merge_rounding(raw, 0.5) == (0.3, 0.799)       # 0.8, tested a hair lower (float sums)
+    eq = json.loads(c.building_types["cap_equation_json"][0])
+    # unmerged 2 + arid 1 + 0.03 x 20 = 3.6 -> 3 levels; merged 1.8 + 0.3 = 2.1 -> 2 levels
+    a = {"climate": "arid", "fertility": "moderate", "development": 20.0}
+    assert wb_buildings.cap_levels(eq, a, 0.5, 10, 0.3, 0.799) == 2
+    # an unmerged cap of exactly one level is a merged 0.8: one merged level, not none
+    one = {"base_levels": 2, "levels_per_development_point": 0, "class_terms": [{"attribute": "climate", "value": "arid", "levels": -1}]}
+    assert wb_buildings.cap_levels(one, {"climate": "arid", "development": 0.0}, 0.5, 10, 0.3, 0.799) == 1
+    assert wb_buildings.cap_levels(one, {"climate": "arid", "development": 0.0}, 0.5, 10, 0.3) == 0
+    text = wb_buildings.cap_script_value(c, "x", one, 0.5, 20, offset=0.3, first_level=0.799)
+    assert ('\tif = { limit = { pp_wb_cap_x_terms >= 0.799 pp_wb_cap_x_terms < 1 } '
+            'min = { desc = "BUILDING_LEVEL_WB_FIRST_LEVEL" value = 1 } }') in text
+    assert "\t\tvalue = 1.3\n" in text                                     # base 2 x 0.5 + the offset 0.3
+    # setup: a's 1337 works are 15,600 people (3 levels of 5,200): 1.5 merged levels of 10,400 round up to 2
+    c2 = dataclasses.replace(c, location_buildings=c.location_buildings.with_columns(pl.Series("starting_ledger_people", [15600.0, 0.0])))
+    caps = {"land_clearance": {"kind": "clearing", "unit_people": 10400.0, "unit_units": 10.4, "scale": 0.5, "limit": 10,
+                               "offset": 0.3, "first_level": 0.799}}
+    wb_buildings.write_setup(c2, _cfg(tmp_path), caps, {"a": "SWE"}, tmp_path)
+    assert "land_clearance = { tag = SWE level = 2 location = a }" in (tmp_path / wb_buildings.SETUP_PATH).read_text(encoding="utf-8-sig")
 
 
 def test_static_modifiers_cover_reference_classes_and_are_placed_in_the_setup(tmp_path):
@@ -493,7 +533,7 @@ def test_population_capacity_cell_bands_the_gauge_and_names_both_sides_of_the_ra
     # EU5 1.4: one template draws the population cell of the location card and of the location view header
     template = """template location_card_population_button_body {
 \tblock "location_card_population_size" {
-\t\tsize = { 120 28 }
+\t\tsize = { 100 28 }
 \t}
 \thbox = {
 \t\tvbox = {
@@ -533,7 +573,7 @@ def test_population_capacity_cell_bands_the_gauge_and_names_both_sides_of_the_ra
     copy = out[out.index("template pp_location_card_population_button_body"):]
     assert "using = pp_location_card_population_button_body" in out.split("window = {")[0]   # the location card switches
     assert "\t\tusing = location_card_population_button_body\n\t\tblockoverride" in out          # the header does not
-    assert "size = { 139 28 }" in copy and "size = { 120 28 }" not in copy   # only the card's cell widens
+    assert "size = { 139 28 }" in copy and "size = { 100 28 }" not in copy   # only the card's cell widens
     assert "ignoreinvisible = yes" in copy                      # the hidden gauges must not reserve rows
     assert "GetTotalPopulation]@population!" not in copy
 
@@ -614,7 +654,7 @@ def test_river_levels_live_in_config_not_in_ignored_injects() -> None:
     )
 
     repo = Path(__file__).resolve().parents[1]
-    mod = repo / "mod/Prosper or Perish (Population Growth & Food Rework)"
+    mod = repo / "mod/pp"
     adjustments = (mod / wb_modifiers.ADJUSTMENTS_PATH).read_text(encoding="utf-8-sig")
     assert "river_flowing_through" not in "\n".join(l.split("#", 1)[0] for l in adjustments.splitlines())
     assert "river_level" in STATIC_MODIFIER_FACTORS_NOT_COMPILED
@@ -650,7 +690,7 @@ def test_rgo_chip_lists_the_bonus_of_the_location_raw_material_only():
 
 
 def test_rgo_chip_help_is_localized():
-    loc = (Path(__file__).resolve().parents[1] / "mod/Prosper or Perish (Population Growth & Food Rework)/main_menu/localization/english/pp_rgo_modifiers_l_english.yml").read_text(encoding="utf-8-sig")
+    loc = (Path(__file__).resolve().parents[1] / "mod/pp/main_menu/localization/english/pp_rgo_modifiers_l_english.yml").read_text(encoding="utf-8-sig")
     assert "\nPP_RGO_CHIP_HELP:" in loc
 
 
@@ -681,7 +721,9 @@ def test_terrain_free_building_levels_come_from_the_weights_sheet() -> None:
 
 def test_zero_employment_buildings_support_their_own_level() -> None:
     # 2026-09-30: the engine counts raw levels of every building (employment 0 included) against the free building
-    # levels, so a worker-less building gives one free level per level.
+    # levels, so a worker-less building supports its own level. Since 2026-11-24 the allowance is doubled (country base
+    # value +100 %) and a staffed level counts twice: a worker-less level counts once, so it carries half a free level
+    # (doubled to one); a capacity building with workers counts twice and keeps one.
     import re as _re
 
     import yaml as _yaml
@@ -696,7 +738,10 @@ def test_zero_employment_buildings_support_their_own_level() -> None:
         body = str((_yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("building", {}).get("body", ""))
         zero = _re.search(r"(?m)^\s*employment_size\s*=\s*0(?:\.0+)?\s*$", body)
         capacity = "max_levels = pp_wb_cap_" in body   # farmland units, not buildings that need logistics
-        if (zero or capacity) and "free_building_levels = 1" not in body:
+        if not (zero or capacity):
+            continue
+        want = "free_building_levels = 0.5" if zero else "free_building_levels = 1"
+        if not _re.search(rf"(?m)^\s*{_re.escape(want)}\s*$", body):
             missing.append(rel)
     assert missing == []
 
@@ -724,7 +769,7 @@ def test_foreign_buildings_support_their_own_level() -> None:
     monaco = _re.search(r"(?ms)^rock_of_monaco = \{[^\n]*\n(?P<body>.*?)\n\}", events)
     assert monaco is not None and _re.search(r"(?m)^\s*is_foreign = yes", monaco.group("body"))
     foreign.append("rock_of_monaco")
-    mod = next((repo / "mod").glob("Prosper*Rework*"))
+    mod = repo / "mod" / "pp"
     owners = building_footprint.owner_blocks(mod, vanilla)
     for key in foreign:
         owner = owners[key]
@@ -736,7 +781,7 @@ def test_foreign_buildings_support_their_own_level() -> None:
 
 def test_river_restore_sees_the_engine_river() -> None:
     # the engine's river_flowing_through_N is invisible to has_location_modifier; has_river reads it (no double river)
-    mod = next((Path(__file__).resolve().parents[1] / "mod").glob("Prosper*Rework*"))
+    mod = Path(__file__).resolve().parents[1] / "mod" / "pp"
     text = (mod / "in_game/common/scripted_triggers/pp_navigation_rivers.txt").read_text(encoding="utf-8-sig")
     assert "pp_navigation_has_river = { OR = { has_river = yes" in text
 
@@ -781,3 +826,144 @@ def test_hostile_movement_config_matches_the_handover_classes():
     config = tomllib.loads((repo / "constructor.toml").read_text(encoding="utf-8"))["worldbuilder"]["hostile_movement"]
     assert set(config) == {"topography", "vegetation", "soil_type"}   # never rivers (Jan, 2026-10-07)
     assert all(0 < v <= 0.45 for classes in config.values() for v in classes.values())   # x1.5 on 2026-10-16 (Jan)
+
+
+def _effects_contract(tmp_path: Path) -> Contract:
+    base = _contract(tmp_path)
+    extra = pl.DataFrame({"attribute": ["vegetation", "soil_type"], "value": ["swamp", "clay"], "capacity_people": [1300.0, 1100.0],
+                          "game_key": ["ha1300_veg_swamp", "ha1300_soil_is_clay"]})
+    rows = pl.concat([base.attribute_rows, extra], how="diagonal")
+    la = base.location_attributes.with_columns(pl.Series("vegetation", ["swamp", "grasslands"]), pl.Series("soil_type", ["clay", "loam"]))
+    return Contract(root=base.root, meta=base.meta, attribute_rows=rows, building_types=base.building_types, location_buildings=base.location_buildings,
+                    location_targets=base.location_targets, location_attributes=la, goods_floor=base.goods_floor)
+
+
+def _block(text: str, header: str) -> str:
+    start = text.index(header + " = {")
+    return text[start: text.index("\n}", start)]
+
+
+def test_attribute_effects_land_on_class_injects_and_static_modifiers(tmp_path):
+    import dataclasses
+    c = _effects_contract(tmp_path)
+    vanilla, export = tmp_path / "vanilla", tmp_path / "export"
+    types = vanilla / wb_modifiers.MODIFIER_TYPES_DIR
+    types.mkdir(parents=True)
+    (types / "00_modifier_types.txt").write_text("".join(f"{k}={{\n\tpercent=yes\n}}\n" for k in (
+        "local_fur_output_modifier", "local_road_building_time", "local_supply_limit_modifier", "local_clay_output_modifier")), encoding="utf-8")
+    (vanilla / "game/main_menu/common/static_modifiers").mkdir(parents=True)
+    (vanilla / "game/main_menu/common/static_modifiers/location.txt").write_text("", encoding="utf-8")
+    for d in ("climates", "vegetation", "topography"):
+        (export / "in_game/common" / d).mkdir(parents=True)
+    # the class's own lines: a vanilla fur line (replaced like a goods row) and the swamp's road time (kept, the effect adds)
+    (export / "in_game/common/climates/00_default.txt").write_text("arid = {\n\tlocation_modifier = {\n\t\tlocal_fur_output_modifier = 0.02\n\t}\n}\n", encoding="utf-8")
+    (export / "in_game/common/vegetation/ha1300_global_vegetation.txt").write_text("ha1300_veg_swamp = {\n\tlocation_modifier = {\n\t\tlocal_road_building_time = 1.0\n\t}\n}\n", encoding="utf-8")
+    effects = {"climate": {"arid": {"local_fur_output_modifier": 0.10}}, "vegetation": {"swamp": {"local_road_building_time": 0.30}},
+               "soil_type": {"clay": {"local_clay_output_modifier": 0.10}},
+               "fertility": {"high": {"local_supply_limit_modifier": 0.05}, "moderate": {"local_supply_limit_modifier": 0.075}}}
+    wb_modifiers.write_class_injects(c, export, tmp_path, tmp_path, vanilla, hostile_config={"vegetation": {"swamp": 0.35}}, effects_config=effects)
+    climates = (tmp_path / "in_game/common/climates/pp_wb_attribute_rows.txt").read_text(encoding="utf-8-sig")
+    assert "local_fur_output_modifier = 0.08" in _block(climates, "TRY_INJECT:arid")     # 0.10 in game: vanilla's 0.02 replaced
+    assert climates.count("local_fur_output_modifier") == 1
+    swamp = _block((tmp_path / "in_game/common/vegetation/pp_wb_attribute_rows.txt").read_text(encoding="utf-8-sig"), "TRY_INJECT:ha1300_veg_swamp")
+    assert "local_road_building_time = 0.3" in swamp and "hostile_movement_cost = 0.35" in swamp   # on top of the class's 1.0
+    cfg = dataclasses.replace(_cfg(tmp_path), raw={"attribute_effects": effects, "hostile_movement": {"soil_type": {"clay": 0.075}}})
+    wb_modifiers.write_static_modifiers(c, cfg, tmp_path, vanilla)
+    statics = (tmp_path / wb_modifiers.STATIC_MODIFIERS_PATH).read_text(encoding="utf-8-sig")
+    clay = _block(statics, "pp_wb_soil_clay")
+    assert "local_clay_output_modifier = 0.1" in clay and "hostile_movement_cost" in clay and "local_population_capacity = 1.1" in clay
+    assert "local_supply_limit_modifier = 0.05" in _block(statics, "pp_wb_fertility_high")
+    # the reference class (no fit row) carries effects too; a tuned third decimal is written as set
+    assert "local_supply_limit_modifier = 0.075" in _block(statics, "pp_wb_fertility_moderate")
+    assert statics.count("local_supply_limit_modifier") == 2 and statics.count("local_clay_output_modifier") == 1
+
+
+def test_attribute_effects_refuse_lines_owned_elsewhere_and_unknown_names(tmp_path):
+    c = _effects_contract(tmp_path)
+    known = {"local_road_building_time", "local_fur_output_modifier"}
+    assert wb_modifiers.attribute_effects({"vegetation": {"swamp": {"local_road_building_time": 0.3}}}, c, known) == {("vegetation", "swamp"): {"local_road_building_time": 0.3}}
+    bad = [
+        ({"river_level": {"1": {"local_road_building_time": 0.1}}}, "only climate"),                 # rivers: [worldbuilder.river_levels]
+        ({"vegetation": {"swampz": {"local_road_building_time": 0.1}}}, "unknown classes"),
+        ({"climate": {"arid": {"local_wheat_output_modifier": 0.1}}}, "fit owns the wheat"),          # a fitted good
+        ({"climate": {"arid": {"local_population_capacity": 1.0}}}, "not hand-set here"),            # capacity is the fit's
+        ({"climate": {"arid": {"local_monthly_food_modifier": 0.1}}}, "not hand-set here"),          # no food on attributes
+        ({"soil_type": {"clay": {"hostile_movement_cost": 0.1}}}, "not hand-set here"),             # its own section
+        ({"climate": {"arid": {"local_fur_output_modifer": 0.1}}}, "no modifier type"),             # a typo
+        ({"climate": {"arid": {"local_fur_output_modifier": "0.1"}}}, "must be a number"),
+        ({"climate": {"arid": 0.1}}, "expected a table"),
+    ]
+    for raw, message in bad:
+        with pytest.raises(ValueError, match=message):
+            wb_modifiers.attribute_effects(raw, c, known)
+    export = tmp_path / "export"
+    for d in ("climates", "vegetation", "topography"):
+        (export / "in_game/common" / d).mkdir(parents=True)
+    with pytest.raises(ValueError, match="no attribute row"):   # grasslands is the reference vegetation: no inject block carries it
+        wb_modifiers.write_class_injects(c, export, tmp_path, tmp_path, effects_config={"vegetation": {"grasslands": {"local_road_building_time": 0.1}}})
+
+
+def _game_and_handover():
+    """(repo, vanilla root, contract) of this checkout, or a skip when the vanilla mirror or the handover is missing."""
+    from prosper_or_perish_constructor.worldbuilder.contract import load_config, load_contract
+    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
+
+    repo = Path(__file__).resolve().parents[1]
+    vanilla = vanilla_root(repo, repo / "constructor.toml")
+    if not (vanilla / wb_modifiers.MODIFIER_TYPES_DIR).is_dir():
+        pytest.skip(f"vanilla game files not available at {vanilla}")
+    handover = load_config(repo, repo / "constructor.toml").handover
+    if not (handover / "attribute_rows.csv").is_file():
+        pytest.skip(f"World Builder handover not available at {handover}")
+    return repo, vanilla, load_contract(handover)
+
+
+def _effects_config(repo: Path) -> dict:
+    import tomllib
+    return tomllib.loads((repo / "constructor.toml").read_text(encoding="utf-8"))["worldbuilder"]["attribute_effects"]
+
+
+def test_attribute_effects_config_is_small_and_names_game_modifiers_and_handover_classes():
+    repo, vanilla, contract = _game_and_handover()
+    config = _effects_config(repo)
+    effects = wb_modifiers.attribute_effects(config, contract, wb_modifiers.game_modifier_types(vanilla))   # raises on anything unknown
+    assert effects and set(config) <= set(wb_modifiers.ATTRIBUTE_EFFECT_ATTRIBUTES)
+    for (attribute, value), lines in effects.items():
+        for key, number in lines.items():
+            limit = 0.15 if key.endswith("_output_modifier") else 0.5    # Jan 2026-11-22: keep the output lines small
+            assert abs(number) <= limit, (attribute, value, key, number)
+
+
+def test_built_mod_carries_and_shows_the_attribute_effects():
+    """The class injects and static modifiers of the built mod hold every configured line, and the location-window
+    chips (attribute_tooltips views, read from the files the game loads) show it: goods output in the goods table,
+    the rest among the effects, on top of the class's own line."""
+    import re
+
+    from prosper_or_perish_constructor import attribute_tooltips as tt
+
+    repo, vanilla, contract = _game_and_handover()
+    mod = repo / "mod/pp"
+    effects = wb_modifiers.attribute_effects(_effects_config(repo), contract)
+    views = tt.build_views(vanilla, mod)
+    by_view = {(view.attribute, view.value): view for attribute_views in views.values() for view in attribute_views}
+    statics = (mod / wb_modifiers.STATIC_MODIFIERS_PATH).read_text(encoding="utf-8-sig")
+    for (attribute, value), lines in effects.items():
+        if attribute in wb_modifiers.STATIC_ATTRIBUTES:
+            block = _block(statics, wb_modifiers.STATIC_ATTRIBUTES[attribute] + value)
+            view = by_view[("soil" if attribute == "soil_type" else attribute, value)]
+            own: dict[str, str] = {}
+        else:
+            key = wb_modifiers.game_key_of(contract, attribute, value)
+            inject = (mod / "in_game/common" / wb_modifiers.CLASS_DIRS[attribute] / "pp_wb_attribute_rows.txt").read_text(encoding="utf-8-sig")
+            block = _block(inject, f"TRY_INJECT:{key}")
+            view = by_view[(attribute, key)]
+            files = [p for p in tt.game_files(vanilla, mod, f"in_game/common/{wb_modifiers.CLASS_DIRS[attribute]}") if p.name != "pp_wb_attribute_rows.txt"]
+            own = tt.modifier_lines(tt.definitions(files)[key], "location_modifier")   # the class without the mod's inject
+        for name, number in lines.items():
+            assert f"{name} = {wb_modifiers._fmt_fine(number)}" in block, (attribute, value, name)   # no vanilla class has these output lines
+            good = re.fullmatch(r"local_(\w+)_output_modifier", name)
+            if good:
+                assert (good[1], pytest.approx(number)) in view.goods, (attribute, value, name)
+            else:
+                assert float(view.effects[name]) == pytest.approx(float(own.get(name, 0)) + number), (attribute, value, name)

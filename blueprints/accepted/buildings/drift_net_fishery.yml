@@ -96,16 +96,16 @@ building:
         pp_drift_net_fishery_provision = {
             fish = 0.137
             produced = local_food
-            output = 1.648
+            output = 1.483
             debug_max_profit = 0
             category = building_maintenance
         }
     }
     unique_production_methods = {
         pp_drift_net_fishery_market_sales = {
-            offset = 0.01
+            offset = 0.017
             produced = fish
-            output = 0.01
+            output = 0.018
             category = building_maintenance
         }
     }
@@ -115,7 +115,7 @@ building:
     }
 
     modifier = {
-        local_monthly_food = 3.5
+        local_monthly_food = 3.15
         local_food_capacity = 50
         local_fish_output_modifier = -0.007
         local_merchant_capacity = 0.045
@@ -141,8 +141,11 @@ localization:
     pp_coastal_drift_nets: Coastal Drift Nets
     pp_coastal_drift_nets_desc: Coastal crews use hemp nets, simple sailcloth, and shore-side brining to work seasonal shoals before purpose-built herring busses.
     pp_drift_net_fishery_base_catch: Coastal Waters
+    pp_drift_net_fishery_base_catch_desc: "The waters themselves: what the fishermen take with lines and small nets before any better gear."
     pp_drift_net_fishery_no_coastal_gear: No Coastal Drift Nets
+    pp_drift_net_fishery_no_coastal_gear_desc: "No drift nets are set here; the crews fish with lines and hand nets alone."
     pp_drift_net_fishery_coastal_drift_nets: Coastal Drift Nets
+    pp_drift_net_fishery_coastal_drift_nets_desc: "Crews pay out long walls of hemp net at dusk and let them drift with the tide, so that shoals of herring and pilchard swim into the meshes. The catch is brined on the shore before it spoils."
     pp_drift_net_fishery_provision: Provision with Fish
     pp_drift_net_fishery_provision_desc: The household buys its own catch back and cooks for the province. The lower the province store is, the more food it makes of it.
     pp_drift_net_fishery_market_sales: Market Sales

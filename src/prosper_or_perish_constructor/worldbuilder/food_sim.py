@@ -37,7 +37,7 @@ Per pool and month (rules calibrated on the pre-plague saves 1337.4 / 1341.3 / 1
   against ``cookshop_cost``, their inputs' share of the revenue at 12 months);
 * Taverns, Granges and Victualling Yards ramp their staffing the same way at the market victuals price (2.7): the
   Tavern serves 24 Province Food (x the modifier) from 0.8 victuals and pays below ~7 stored months; the Grange takes
-  24 food, packs 0.6 victuals and earns Surplus Sales (+0.13 per year above 12 months, -3.0 per year below, -5.0 per
+  24 food, packs 0.6 victuals and earns Surplus Sales (+0.225 per year above 12 months, -3.0 per year below, -5.0 per
   staffed Tavern level), so it pays above ~17 months; the harbour Yard takes 8 food and follows the victuals price
   alone; a starving pool packs no victuals. Taverns only get the victuals their market has (staffed Yards and other
   producers; pops compete); a starving pool loses the noble who staffs its Tavern at 0.09 a year;
@@ -152,8 +152,8 @@ class SimRules:
     emp_elasticity: float = 0.5
     free_land: float = 0.0              # fitted stand-in (0.4 x the drop below the start size) before the free-land modifiers below
     # free-land modifiers (pp_capacity_pressure_effects.txt), engine-scaled per location (migration.free_land_scales)
-    abundant_peasant_food: float = -0.4     # abundant_free_land local_peasants_food_consumption (-0.5 until 2026-10-28)
-    available_peasant_food: float = -0.25   # available_free_land local_peasants_food_consumption (-0.32 until 2026-10-28)
+    abundant_peasant_food: float = -0.3     # abundant_free_land local_peasants_food_consumption (-0.5 until 2026-10-28, -0.4 until 2026-11-28)
+    available_peasant_food: float = -0.175  # available_free_land local_peasants_food_consumption (-0.32 until 2026-10-28, -0.25 until 2026-11-28)
     abundant_food: float = 1.0              # abundant_free_land local_monthly_food (foraging)
     # prosperity (0..1 per location; the mod's prosperity inject: every settled pop type +40 % food at 100 %), dynamics
     # fitted on the 100-year run 1342-1437 (saves r7bee, 249k location pairs): dP/yr = +0.0181 x stored years
@@ -205,13 +205,13 @@ class SimRules:
     # first tick (config/start_markets.csv, predicted from a start save) instead of the nearest-centre proxy
     market_assignment: bool = False
     # Store lever (store_lever.py; SimRules.from_project reads these from constructor.toml, the Tavern and Grange
-    # blueprints and the mod's province_starving, the defaults are the values of 2026-10-03)
+    # blueprints and the mod's province_starving, the defaults are the values of 2026-11-27)
     pivot_months: float = 12.0
     # the store curve ([stored_food.curve]): (stored months, Province Food output as a share of an empty store's),
     # linear between the knots; the output modifier is share / share at the pivot - 1
     food_curve: tuple = ((0.0, 1.0), (6.0, 0.8), (12.0, 0.65), (18.0, 0.5), (24.0, 0.4))
     sales_low: float = -3.0             # Surplus Sales output per year below the pivot
-    sales_full: float = 0.13
+    sales_full: float = 0.225           # 2026-11-27 (was 0.13)
     starving_food: float = 1.0          # province_starving: Province Food output
     starving_victuals: float = -2.0     # province_starving: victuals output (a starving province packs nothing)
     food_price: float = 0.10            # Province Food at its floor
@@ -224,7 +224,7 @@ class SimRules:
     tavern_sales_cut: float = -5.0      # Surplus Sales output per staffed Tavern level in the location
     # harbour Victualling Yard (per level; blueprints/accepted/buildings/victualling_yard.yml): 8 food and shipped
     # grain for 1.2 victuals, no storage leg; its grain is bought at grain_price, the shipping goods cost about 0.32
-    harbor_yard_victuals: float = 0.932 # a Grain Shipment (the Provisions slot is gone since 2026-10-03)
+    harbor_yard_victuals: float = 0.75  # a Grain Shipment (the Provisions slot is gone since 2026-10-03); 0.932 until 2026-11-28 (Jan's food set)
     harbor_yard_grain: float = 2.332
     grain_price: float = 1.0
     harbor_yard_labour: float = 0.0     # the grain shipment has no labour or shipping goods
@@ -232,7 +232,7 @@ class SimRules:
     yard_victuals: float = 0.6          # Porters (loose stores)
     yard_packing_victuals: float = 0.0  # a Packing method's extra victuals (what-if; its goods cost is not modelled)
     yard_sales: float = 4.0             # province_food_sales (Surplus Sales, the Grange's leg alone)
-    yard_fixed: float = 6.233           # labour 0.08 + offset 2.323 (Haulage) + 3.83 (Surplus Sales), 2026-10-03 evening
+    yard_fixed: float = 6.01            # labour 0.08 + offset 2.1 (Haulage) + 3.83 (Surplus Sales), 2026-11-27
 
     @classmethod
     def from_raw(cls, raw: Mapping[str, Any] | None) -> "SimRules":
@@ -327,7 +327,8 @@ class Pool:
     start_food: float
     victuals_demand: float      # the pops' and other buildings' victuals demand at start
     victuals_other_supply: float = 0.0
-    harbor_yards: float = 0.0          # staffed harbour Victualling Yard levels (``yards`` counts the Granges)
+    victuals_base_supply: float = 0.0  # the victuals common good at start (base_production x idle peasants k); scales with N
+    harbor_yards: float = 0.0        # staffed harbour Victualling Yard levels (``yards`` counts the Granges)
     overpop: list = field(default_factory=list)   # [(peasants k, pop / capacity)] per location
     overpop_consumption: float = 0.25
     peasant_share: float = 0.6         # share of the demand the peasants eat (the harvest roll moves it)
@@ -516,7 +517,7 @@ def simulate(pools: list[Pool], rules: SimRules) -> list[dict[str, Any]]:
                 p = pools[i]
                 f = N[i] / base[i]
                 supply += (p.yards * s_yard[i] * rules.yard_packed() + p.harbor_yards * s_harbor[i] * rules.harbor_yard_victuals
-                           + p.victuals_other_supply)
+                           + p.victuals_other_supply + p.victuals_base_supply * f)
                 demand += p.victuals_demand * f
                 buy += p.taverns * s_tav[i] * rules.tavern_victuals
             total = demand + buy
@@ -862,6 +863,7 @@ def pools_from_simulation(sim, budgets: Mapping[tuple, Mapping[str, Any]]) -> li
             taverns=taverns, yards=yards, capacity=b["food_capacity"],
             start_food=model.start_food_share * b["food_capacity"], victuals_demand=victuals,
             victuals_other_supply=other_supply, harbor_yards=harbor_yards, overpop=pairs,
+            victuals_base_supply=float(getattr(sim, "victuals_base", 0.0)) * float(b.get("idle_peasants_k", 0.0)),
             overpop_consumption=model.overpopulation_consumption,
             peasant_share=peasant_food / demand0 if demand0 > 1e-9 else 0.0,
             tribesmen_food=tribesmen_food, tribal_fed_share=fed_num / fed_den if fed_den > 1e-9 else 0.0,

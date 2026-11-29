@@ -105,16 +105,16 @@ building:
         pp_camel_herders_provision = {
             camels = 0.038
             produced = local_food
-            output = 1.36
+            output = 1.224
             debug_max_profit = 0
             category = building_maintenance
         }
     }
     unique_production_methods = {
         pp_camel_herders_market_sales = {
-            offset = 0.012
+            offset = 0.017
             produced = camels
-            output = 0.004
+            output = 0.006
             category = building_maintenance
         }
     }
@@ -126,7 +126,9 @@ building:
     }
 
     modifier = {
-        local_monthly_food = 0.25
+        # 2026-11-28 (Jan's food set): x0.9, was 0.25. 2026-11-28 (Jan, labour price): 0.225 -> 0.73, so a level
+        # makes at least 0.2 food more than its workers made as subsistence peasants (tests/test_land_farm_food.py)
+        local_monthly_food = 0.73
     }
 localization:
   entries:
@@ -135,11 +137,12 @@ localization:
     camel_herders_slot_0: Desert Grazing
     camel_herders_slot_1: Herding and Feeding
     camel_herders_slot_2: Provisioning
-    camel_herders_slot_3: Market
     pp_camel_herders_provision: Provision with Camel
     pp_camel_herders_provision_desc: The household buys its own camels back and cooks for the province. The lower the province store is, the more food it makes of it.
     pp_camel_herders_base_camels: Desert Grazing
+    pp_camel_herders_base_camels_desc: "The herd itself: what the camels raise on desert browse and well water before any extra feeding."
     pp_camel_herders_free_range: Free-Ranging Herds
+    pp_camel_herders_free_range_desc: "No feed is carried here; the camels find their own grazing between the wells."
     pp_camel_herders_millet_fodder: Millet and Sorghum Fodder
     pp_camel_herders_millet_fodder_desc: On the desert edge, herders carry their camels through the dry season on millet and sorghum grown for them.
     pp_camel_herders_well_circuits: Well Circuits
@@ -148,6 +151,7 @@ localization:
     pp_camel_herders_dates_and_fish_desc: Along the coasts, herders feed their camels date stones, spoiled dates and sun-dried sardines when the grazing fails.
     pp_camel_herders_market_sales: Market Sales
     pp_camel_herders_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
+    camel_herders_slot_3: Market
 icon:
   source_png: ../assets/icons/camel_herders.png
   output_dds: camel_herders.dds

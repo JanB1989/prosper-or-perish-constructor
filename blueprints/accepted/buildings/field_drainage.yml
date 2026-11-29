@@ -12,6 +12,10 @@ building:
   possible_production_methods: []
   body: |-
     is_foreign = no
+    is_indestructible = yes
+    # Bankruptcy exemption (2026-11-27): the engine's bankruptcy skips building types with a non-empty country_potential;
+    # side effect: estates never pick this type for their own construction.
+    country_potential = { always = yes }
     max_levels = pp_wb_cap_field_drainage
     increase_per_level_cost = 0.07
     pop_type = peasants
@@ -42,7 +46,8 @@ building:
     raw_modifier = {
       local_population_capacity = 5
       pp_wb_levels_field_drainage = 1
-      free_building_levels = 1
+      free_building_levels = 0.5
+      local_monthly_development = 0.00014
     }
 
     unique_production_methods = {
@@ -60,6 +65,7 @@ localization:
   entries:
     field_drainage_slot_0: Upkeep
     pp_field_drainage_upkeep: Village Upkeep
+    pp_field_drainage_upkeep_desc: Village labour keeps the ditches clear and the drains running.
     field_drainage: Drainage Ditches
     field_drainage_desc: Open ditches, raised cultivation ridges, and collector drains remove excess water from inland wet ground and keep crop roots aerated.
     pp_field_drainage_price: '[ShowBuildingTypeName(''field_drainage'')|e] Price'

@@ -1,0 +1,11 @@
+﻿# >>> eu5-building-pipeline:rural_daywork_yard:advancement
+pp_day_labour = {
+icon = pp_day_labour
+age = age_2_renaissance
+requires = renaissance_urbanisation
+unlock_building = rural_daywork_yard
+unlock_building = hired_labor_yard
+unlock_building = slave_labor_yard
+ai_weight = { add = 40 }
+}
+# <<< eu5-building-pipeline:rural_daywork_yard:advancement

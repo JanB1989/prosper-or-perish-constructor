@@ -35,24 +35,24 @@ building:
     graphical_tags = { factory_medium }
     unique_production_methods = {
         pp_cloth_workshop_fiber_crops_cloth_workshop_maintenance = {
-            fiber_crops = 1.43
-            manual_labor = 0.312
+            fiber_crops = 1.28
+            manual_labor = 0.61
             produced = cloth
             output = 1.223
             category = workshop_input
             debug_max_profit = workshop_profit_margin
         }
         pp_cloth_workshop_wool_cloth_workshop_maintenance = {
-            wool = 1.417
-            manual_labor = 0.403
+            wool = 1.28
+            manual_labor = 0.75
             produced = cloth
             output = 1.496
             debug_max_profit = workshop_profit_margin
             category = workshop_input
         }
         pp_cloth_workshop_cotton_cloth_workshop_maintenance = {
-            cotton = 1.183
-            manual_labor = 0.403
+            cotton = 1.07
+            manual_labor = 0.74
             produced = cloth
             output = 1.496
             debug_max_profit = workshop_profit_margin
@@ -61,9 +61,9 @@ building:
     }
     unique_production_methods = {
         pp_cloth_workshop_market_sales = {
-            offset = 0.012
+            offset = 0.017
             produced = cloth
-            output = 0.004
+            output = 0.006
             category = building_maintenance
         }
     }
@@ -88,12 +88,15 @@ building:
 localization:
   entries:
     cloth_workshop_slot_0: "[ShowBuildingTypeName('cloth_workshop')|e] Work"
-    cloth_workshop_slot_1: Market
     pp_cloth_workshop_cotton_cloth_workshop_maintenance: Cotton Cloth
+    pp_cloth_workshop_cotton_cloth_workshop_maintenance_desc: "Spinners and weavers turn bought cotton into calico and muslin. Indian cotton cloth set the standard of quality that every other maker tried to match."
     pp_cloth_workshop_wool_cloth_workshop_maintenance: Wool Cloth
+    pp_cloth_workshop_wool_cloth_workshop_maintenance_desc: "A clothier sends wool out to spinners and brings the yarn back to his weavers, then sells the bolts. This trade built the wealth of towns from Ypres to Norwich."
     pp_cloth_workshop_fiber_crops_cloth_workshop_maintenance: Linen Cloth
+    pp_cloth_workshop_fiber_crops_cloth_workshop_maintenance_desc: "The workshop buys flax from the countryside and keeps spinners and weavers at work all year. Linen from Flanders, Westphalia and Silesia was sold across Europe."
     pp_cloth_workshop_market_sales: Market Sales
     pp_cloth_workshop_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
+    cloth_workshop_slot_1: Market
 evaluation:
   allow_rules:
     profit_percent: Converted vanilla producer balanced by profit per building against the farming benchmark; throughput and margin bands are advisory here.

@@ -1,0 +1,94 @@
+﻿# >>> eu5-building-pipeline:sand_washery:building
+sand_washery = {
+is_foreign = no
+increase_per_level_cost = 0.10
+price = pp_sand_washery_price
+max_levels = pp_rural_building_cap_tier_1
+pop_type = laborers
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+category = rgo_building_category
+icon = sand_washery
+rural_settlement = yes
+town = yes
+city = yes
+megalopolis = yes
+obsolete = sand_pit
+build_time = workshop_build_time
+# buildable everywhere, so no location_potential (2026-10-24: was "sand RGO OR not sand RGO")
+construction_demand = workshop_construction
+ai_forbid_shutdown = no
+forbidden_for_estates = no
+important_for_AI = no
+
+# upgrade not worse 2026-11-06: own method outputs x1.1, inputs kept; it earned less per level than the
+# Sand Pit it replaces (tests/test_upgrade_not_worse.py)
+unique_production_methods = {
+    pp_sand_washery_base_sand = {
+        icon_type = building_type
+        icon = sand_washery
+        manual_labor = 0.012
+        produced = sand
+        output = 0.121
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_sand_washery_no_screening = {
+        icon_type = building_type
+        icon = sand_washery
+        category = building_maintenance
+    }
+    pp_sand_washery_riddle_screens = {
+        icon_type = building_type
+        icon = sand_washery
+        lumber = 0.046 # riddle frames, troughs
+        tools = 0.005 # shovels
+        fiber_crops = 0.01 # woven riddles
+        manual_labor = 0.036
+        produced = sand
+        output = 0.319
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_sand_washery_no_washing = {
+        icon_type = building_type
+        icon = sand_washery
+        category = building_maintenance
+    }
+    pp_sand_washery_glass_sand_washing = {
+        icon_type = building_type
+        icon = sand_washery
+        lumber = 0.049 # washing troughs, sluices
+        tools = 0.006 # shovels, rakes
+        fiber_crops = 0.012 # fine sieves
+        manual_labor = 0.038
+        produced = sand
+        output = 0.341
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_sand_washery_market_sales = {
+        icon_type = goods
+        icon = sand
+        offset = 0.017
+        produced = sand
+        output = 0.036
+        category = building_maintenance
+    }
+}
+
+
+modifier = {
+	local_laborers_desired_pop = 3.2 # job_room
+    local_migration_attraction = 0.003
+    local_population_growth = -0.0000
+}
+	can_close = no # building_shutdown
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_sand
+}
+}
+# <<< eu5-building-pipeline:sand_washery:building

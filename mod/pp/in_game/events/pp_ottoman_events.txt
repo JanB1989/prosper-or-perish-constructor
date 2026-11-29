@@ -1,0 +1,96 @@
+﻿namespace = pp_ottoman
+
+# Ottoman aim (docs/country_finetunes.md): once the power base stands (Constantinople + Anatolia), the Ottomans want the
+# Levant and Egypt (vanilla's own Egypt preference comes only from 1475, at x1).
+pp_ottoman.1 = {
+	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
+	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 20 }
+	trigger = {
+		NOT = { has_area_preference = pp_ottoman_crush_mamluks }
+		pp_ottoman_power_base = yes
+	}
+	immediate = {
+		add_area_preference = pp_ottoman_crush_mamluks
+	}
+}
+
+# Once Egypt is theirs: North Africa and Arabia (vanilla's own aims there come at x1 and only after its Egypt aim).
+pp_ottoman.2 = {
+	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
+	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 20 }
+	trigger = {
+		NOT = { has_area_preference = pp_ottoman_north_africa }
+		pp_ottoman_holds_egypt = yes
+	}
+	immediate = {
+		add_area_preference = pp_ottoman_north_africa
+	}
+}
+
+
+# The war for Egypt (Jan 2026-11-28: the AI Ottomans must go for the Mamluks once the power base stands). In run
+# 2ae8dd7a the AI planner never picked the Mamluks after the 1503 war: a royal marriage (x0.1 conquest factor) and
+# Hungary / Kiev wars came first, and the Mamluks won land back in 1534. So the AI Ottomans declare the war themselves
+# when they are free for it (scripted_triggers/pp_ottoman_triggers.txt, scripted_effects/pp_ottoman_effects.txt).
+# Egypt takes several wars: one historical event per war, each after the one before (the engine wants a dynamic
+# historical event to fire only once); monthly chance 100, so a war follows the month the truce ends. AI only: a
+# player decides his own wars.
+pp_ottoman.3 = {
+	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
+	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
+	trigger = {
+		is_ai = yes
+		pp_ottoman_egypt_war_ready = yes
+	}
+	immediate = { pp_ottoman_declare_egypt_war = yes }
+}
+pp_ottoman.4 = {
+	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
+	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
+	trigger = {
+		is_ai = yes
+		var:pp_ottoman_egypt_wars ?= 1
+		pp_ottoman_egypt_war_ready = yes
+	}
+	immediate = { pp_ottoman_declare_egypt_war = yes }
+}
+pp_ottoman.5 = {
+	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
+	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
+	trigger = {
+		is_ai = yes
+		var:pp_ottoman_egypt_wars ?= 2
+		pp_ottoman_egypt_war_ready = yes
+	}
+	immediate = { pp_ottoman_declare_egypt_war = yes }
+}
+pp_ottoman.6 = {
+	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
+	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
+	trigger = {
+		is_ai = yes
+		var:pp_ottoman_egypt_wars ?= 3
+		pp_ottoman_egypt_war_ready = yes
+	}
+	immediate = { pp_ottoman_declare_egypt_war = yes }
+}
+pp_ottoman.7 = {
+	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
+	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
+	trigger = {
+		is_ai = yes
+		var:pp_ottoman_egypt_wars ?= 4
+		pp_ottoman_egypt_war_ready = yes
+	}
+	immediate = { pp_ottoman_declare_egypt_war = yes }
+}
+pp_ottoman.8 = {
+	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
+	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
+	trigger = {
+		is_ai = yes
+		var:pp_ottoman_egypt_wars ?= 5
+		pp_ottoman_egypt_war_ready = yes
+	}
+	immediate = { pp_ottoman_declare_egypt_war = yes }
+}

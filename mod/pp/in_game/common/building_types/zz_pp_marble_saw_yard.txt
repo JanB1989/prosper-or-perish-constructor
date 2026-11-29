@@ -1,0 +1,107 @@
+﻿# >>> eu5-building-pipeline:marble_saw_yard:building
+marble_saw_yard = {
+is_foreign = no
+increase_per_level_cost = 0.10
+price = pp_marble_saw_yard_price
+max_levels = pp_rural_building_cap_tier_1
+pop_type = laborers
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+category = rgo_building_category
+custom_tags = { pp_mine_building }
+icon = marble_saw_yard
+rural_settlement = yes
+town = yes
+city = yes
+megalopolis = yes
+obsolete = marble_quarry
+build_time = workshop_build_time
+
+location_potential = {
+    raw_material = goods:marble
+}
+construction_demand = workshop_construction
+ai_forbid_shutdown = no
+forbidden_for_estates = no
+important_for_AI = no
+
+unique_production_methods = {
+    pp_marble_saw_yard_base_marble = {
+        icon_type = building_type
+        icon = marble_saw_yard
+        manual_labor = 0.08
+        produced = marble
+        output = 0.08
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_marble_saw_yard_no_secondary = {
+        icon_type = building_type
+        icon = marble_saw_yard
+        category = building_maintenance
+    }
+    pp_marble_saw_yard_sand = {
+        icon_type = building_type
+        icon = marble_saw_yard
+        lumber = 0.041 # screens, barrows
+        tools = 0.004 # shovels
+        manual_labor = 0.032
+        produced = sand
+        output = 0.198
+        category = building_maintenance
+    }
+    pp_marble_saw_yard_stone = {
+        icon_type = building_type
+        icon = marble_saw_yard
+        lumber = 0.047 # skids, barrows
+        tools = 0.005 # hammers
+        manual_labor = 0.037
+        produced = stone
+        output = 0.144
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_marble_saw_yard_no_primary = {
+        icon_type = building_type
+        icon = marble_saw_yard
+        category = building_maintenance
+    }
+    pp_marble_saw_yard_marble = {
+        icon_type = building_type
+        icon = marble_saw_yard
+        lumber = 0.33 # saw frames, water wheels, skids
+        tools = 0.062 # saw blades, chisels
+        leather = 0.056 # belts, straps
+        sand = 0.44 # sawing grit
+        manual_labor = 0.42
+        produced = marble
+        output = 0.35
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_marble_saw_yard_market_sales = {
+        icon_type = goods
+        icon = marble
+        offset = 0.019
+        produced = marble
+        output = 0.004
+        category = building_maintenance
+    }
+}
+
+
+modifier = {
+	local_laborers_desired_pop = 3.2 # job_room
+    local_population_growth = -0.00015
+    local_migration_attraction = 0.010
+    local_marble_output_modifier = 0.01875
+}
+	can_close = no # building_shutdown
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_marble
+}
+}
+# <<< eu5-building-pipeline:marble_saw_yard:building

@@ -1,0 +1,49 @@
+﻿# >>> eu5-building-pipeline:field_management:building
+field_management = {
+is_foreign = no
+is_indestructible = yes
+# Bankruptcy exemption (2026-11-27): the engine's bankruptcy skips building types with a non-empty country_potential;
+# side effect: estates never pick this type for their own construction.
+country_potential = { always = yes }
+max_levels = pp_wb_cap_field_management
+increase_per_level_cost = 0.10
+pop_type = peasants
+employment_size = 0.20
+price = pp_field_management_price
+category = infrastructure_category
+custom_tags = { pp_food_security_priority pp_water_control_priority }
+icon = field_management
+rural_settlement = yes
+town = yes
+city = yes
+megalopolis = yes
+build_time = infrastructure_build_time
+
+
+construction_demand = village_construction
+
+# Tier 1 of 3 (field_management_convertible, field_management_improved). No upkeep in the whole family
+# (2026-10-05): thousands of standing levels ate the crown's income (France 1342: ~10 of 25 gold a month).
+unique_production_methods = {
+  pp_field_management_maintenance = {
+    icon_type = building_type
+    icon = field_management
+    category = building_maintenance
+  }
+}
+
+raw_modifier = {
+  local_population_capacity = 10
+  pp_wb_levels_field_management = 1
+  free_building_levels = 1
+  local_monthly_development = 0.00016
+}
+
+modifier = {
+}
+
+forbidden_for_estates = no
+ai_forbid_shutdown = yes
+	can_close = no # building_shutdown
+}
+# <<< eu5-building-pipeline:field_management:building

@@ -61,10 +61,10 @@ building:
             category = building_maintenance
         }
         pp_incense_grove_tapping_camps = {
-            fiber_crops = 0.10 # collection cloth and baskets (a few more baskets)
-            lumber = 0.096 # drying racks and shelters
-            tools = 0.016 # tapping knives
-            manual_labor = 0.092
+            fiber_crops = 0.089 # collection cloth and baskets (a few more baskets)
+            lumber = 0.085 # drying racks and shelters
+            tools = 0.014 # tapping knives
+            manual_labor = 0.14
             produced = incense
             output = 0.222
             category = building_maintenance
@@ -72,9 +72,9 @@ building:
     }
     unique_production_methods = {
         pp_incense_grove_market_sales = {
-            offset = 0.01
+            offset = 0.019
             produced = incense
-            output = 0.004
+            output = 0.008
             category = building_maintenance
         }
     }
@@ -94,8 +94,11 @@ localization:
     incense_grove: Incense Grove
     incense_grove_desc: Dry groves of frankincense and myrrh trees yield fragrant resin from cut bark. Tapping camps make the harvest steadier and easier to dry.
     pp_incense_grove_base_incense: Resin Trees
+    pp_incense_grove_base_incense_desc: "The trees themselves: what the frankincense and myrrh yield to plain gathering before any tapping."
     pp_incense_grove_wild_resins: Wild Resin Gathering
+    pp_incense_grove_wild_resins_desc: "No tapping camps are kept here; gatherers collect the resin that weeps from the bark."
     pp_incense_grove_tapping_camps: Tapping Camps
+    pp_incense_grove_tapping_camps_desc: "Tappers scrape small cuts into the bark and return weeks later to collect the hardened tears of resin, which dry in shelters before sorting. Southern Arabia and the Horn of Africa have supplied this incense since antiquity."
     pp_incense_grove_market_sales: Market Sales
     pp_incense_grove_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
     incense_grove_slot_2: Market

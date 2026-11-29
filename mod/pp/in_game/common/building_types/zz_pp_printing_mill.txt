@@ -1,0 +1,97 @@
+﻿# >>> eu5-building-pipeline:printing_mill:building
+REPLACE:printing_mill = {
+# manufacturing tiers 2026-10-06: tier 4, own methods x2.0 goods in and out, margin +0.12
+audio_tier = 5
+is_foreign = no
+pop_type = laborers
+is_mill = yes
+max_levels = mills_max_level
+startup_ramp_target = mills_startup_ramp_target
+category = consumer_goods_category
+employment_size = 1.16   # manufacturing tiers 2026-10-06: 0.8 after the employment cut x1.45
+town = yes
+city = yes
+megalopolis = yes
+obsolete = printing_manufactory
+build_time = mills_build_time
+graphical_tags = { factory_large }
+unique_production_methods = {
+    pp_printing_mill_printing_mill_leather_maintenance = {
+        icon_type = goods
+        icon = leather
+        lead = 1.29
+        paper = 7.11
+        leather = 1.03
+        manual_labor = 3
+        produced = books
+        output = 8.915
+        debug_max_profit = mills_profit_margin
+        category = mills_input
+    }
+    pp_printing_mill_printing_mill_maintenance = {
+        icon_type = building_type
+        icon = printing_mill
+        lead = 1.29
+        paper = 7.11
+        lumber = 2.07
+        manual_labor = 3.05
+        produced = books
+        output = 8.938
+        debug_max_profit = mills_profit_margin
+        category = mills_input
+    }
+    pp_printing_mill_legacy_scriptorium_leather_maintenance = {
+        icon_type = goods
+        icon = leather
+        dyes = 0.51
+        paper = 1.93
+        leather = 0.51
+        manual_labor = 2.45
+        produced = books
+        output = 3.77
+        debug_max_profit = mills_profit_margin
+        category = mills_input
+    }
+    pp_printing_mill_legacy_scriptorium_maintenance = {
+        icon_type = building_type
+        icon = scriptorium
+        dyes = 0.5
+        paper = 1.89
+        lumber = 0.99
+        manual_labor = 2.4
+        produced = books
+        output = 3.77
+        debug_max_profit = mills_profit_margin
+        category = mills_input
+    }
+}
+unique_production_methods = {
+    pp_printing_mill_market_sales = {
+        icon_type = goods
+        icon = books
+        offset = 0.017
+        produced = books
+        output = 0.006
+        category = building_maintenance
+    }
+}
+construction_demand = mill_construction
+raw_modifier = {
+    local_pp_books_line_levels = 1  # manufacturing tiers 2026-10-06: line levels for the town rights
+    local_burghers_desired_pop = 0.05
+}
+increase_per_level_cost = 0.16
+# manufacturing tiers 2026-10-06: the engine scores a replacement with AI_UPGRADE_BUILDING_UTILITY 0.001, so the
+# AI barely upgraded; 200 / (income + 10) where the predecessor stands, like the farm upgrades
+ai_construct_weight = {
+    value = 0
+    if = { limit = { has_building = building_type:printing_manufactory } add = 200 }
+    divide = { value = scope:owner.monthly_income_total add = 10 }
+    add = pp_market_short_books
+}
+	can_close = no # building_shutdown
+	modifier = {
+		local_laborers_desired_pop = 4.64 # job_room
+	}
+}
+# <<< eu5-building-pipeline:printing_mill:building

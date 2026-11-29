@@ -97,11 +97,13 @@ building:
     important_for_AI = no
     can_close = yes
 
+    # upgrade not worse 2026-11-06: own method outputs x1.25, inputs kept; it earned less per level than the
+    # Salt Mine it replaces (tests/test_upgrade_not_worse.py)
     unique_production_methods = {
         pp_salt_mine_improved_base_salt = {
-            manual_labor = 0.07
+            manual_labor = 0.088
             produced = salt
-            output = 0.070
+            output = 0.088
             category = building_maintenance
         }
     }
@@ -110,21 +112,21 @@ building:
             category = building_maintenance
         }
         pp_salt_mine_improved_timbered_haulage = {
-            lumber = 0.48 # timbered galleries, haulage tracks
-            tools = 0.095 # pumps and picks
-            horses = 0.097 # hauling teams
-            leather = 0.12 # harness, buckets, salt sacks
-            manual_labor = 0.3
+            lumber = 0.43 # timbered galleries, haulage tracks
+            tools = 0.085 # pumps and picks
+            horses = 0.087 # hauling teams
+            leather = 0.11 # harness, buckets, salt sacks
+            manual_labor = 0.48
             produced = salt
-            output = 0.366
+            output = 0.458
             category = building_maintenance
         }
     }
     unique_production_methods = {
         pp_salt_mine_improved_market_sales = {
-            offset = 0.01
+            offset = 0.019
             produced = salt
-            output = 0.002
+            output = 0.004
             category = building_maintenance
         }
     }
@@ -144,8 +146,11 @@ localization:
     salt_mine_improved: Improved Salt Mine
     salt_mine_improved_desc: Timbered galleries, drainage, and better haulage let salt mines work larger seams and move heavier blocks without turning every salt source into a mine.
     pp_salt_mine_improved_base_salt: Surveyed Salt Workings
+    pp_salt_mine_improved_base_salt_desc: "The surveyed salt workings themselves: what the ground gives before the timbered galleries add to it."
     pp_salt_mine_improved_no_primary: No Improved Haulage
+    pp_salt_mine_improved_no_primary_desc: "No timbered galleries or hoists are worked here; the mine gives only what its seam yields on its own."
     pp_salt_mine_improved_timbered_haulage: Timbered Galleries and Hoists
+    pp_salt_mine_improved_timbered_haulage_desc: "Timbered galleries open larger chambers, and horse-driven hoists lift the salt blocks up the shafts while teams haul them along the levels. Pumps keep the water away from the salt, which it would dissolve."
     pp_salt_mine_improved_market_sales: Market Sales
     pp_salt_mine_improved_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
     salt_mine_improved_slot_2: Market
@@ -162,6 +167,8 @@ evaluation:
       production_efficiency: 1.0
     pp_salt_mine_improved_timbered_haulage:
       production_efficiency: 1.15
+      allow_rules:
+        output_throughput: Upgrade not worse 2026-11-06, outputs x1.25 so it earns more per level than the Salt Mine it replaces (tests/test_upgrade_not_worse.py).
     pp_salt_mine_improved_market_sales:
       allow_rules:
         profit_percent: The Market Sales gate leg is balanced at its gate margin, not at a profit band.

@@ -70,18 +70,18 @@ building:
             category = building_maintenance
         }
         pp_gem_gravel_pit_sand = {
-            lumber = 0.032 # screens, barrows
+            lumber = 0.028 # screens, barrows
             tools = 0.004 # shovels
-            manual_labor = 0.015
+            manual_labor = 0.022
             produced = sand
             output = 0.192
             category = building_maintenance
         }
         pp_gem_gravel_pit_gold = {
-            lumber = 0.057 # washing troughs, cradles
-            tools = 0.008 # pans, shovels
-            fiber_crops = 0.014 # panning baskets, sieves
-            manual_labor = 0.032
+            lumber = 0.05 # washing troughs, cradles
+            tools = 0.007 # pans, shovels
+            fiber_crops = 0.012 # panning baskets, sieves
+            manual_labor = 0.052
             produced = goods_gold
             output = 0.026
             category = building_maintenance
@@ -92,10 +92,10 @@ building:
             category = building_maintenance
         }
         pp_gem_gravel_pit_gems = {
-            lumber = 0.41 # pit shoring, washing troughs
-            tools = 0.055 # picks, shovels
-            fiber_crops = 0.14 # gravel baskets, sieves
-            manual_labor = 0.27
+            lumber = 0.37 # pit shoring, washing troughs
+            tools = 0.049 # picks, shovels
+            fiber_crops = 0.13 # gravel baskets, sieves
+            manual_labor = 0.38
             produced = gems
             output = 0.385
             category = building_maintenance
@@ -103,9 +103,9 @@ building:
     }
     unique_production_methods = {
         pp_gem_gravel_pit_market_sales = {
-            offset = 0.012
+            offset = 0.015
             produced = gems
-            output = 0.003
+            output = 0.004
             category = building_maintenance
         }
     }
@@ -126,11 +126,17 @@ localization:
     gem_gravel_pit: Gem Gravel Pit
     gem_gravel_pit_desc: Workers dig alluvial gravel from shallow pits and stream beds, then wash it in baskets and pans. Heavy sand may yield gemstones, gold specks, and clean sand.
     pp_gem_gravel_pit_base_gems: Gem Gravel Outcrop
+    pp_gem_gravel_pit_base_gems_desc: "The gem gravel itself: what the outcrop gives before any digger improves on it."
     pp_gem_gravel_pit_no_primary: No Gem Washing
+    pp_gem_gravel_pit_no_primary_desc: "No gravel is dug and washed in baskets; a few hands only pick stones from the surface gravel."
     pp_gem_gravel_pit_gems: Hand-Washed Gem Gravel
+    pp_gem_gravel_pit_gems_desc: "Diggers lift gravel from shallow pits and stream beds and wash it in round baskets, swirling the light earth away. Sorters pick the bright stones from what remains, as in the gem pits of Ceylon, worked this way for centuries."
     pp_gem_gravel_pit_no_secondary: No Secondary Output
+    pp_gem_gravel_pit_no_secondary_desc: "No sand or gold specks are saved from the washing; the washers keep to the stones."
     pp_gem_gravel_pit_gold: Gold Speck Washing
+    pp_gem_gravel_pit_gold_desc: "Heavy gold specks gather with the gem stones at the bottom of the pans. Washers work the last of the concentrate in wooden cradles and baskets to save them."
     pp_gem_gravel_pit_sand: Washed Sand Sorting
+    pp_gem_gravel_pit_sand_desc: "The clean sand left after washing is screened from the gravel. It is sold to builders and glassmakers, so the washing floors earn a little more."
     pp_gem_gravel_pit_market_sales: Market Sales
     pp_gem_gravel_pit_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
     gem_gravel_pit_slot_3: Market

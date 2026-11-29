@@ -35,22 +35,22 @@ building:
     graphical_tags = { factory_large }
     unique_production_methods = {
         pp_tannery_mill_leather_mill_maintenance = {
-            livestock = 10.66
-            sand = 4.44
-            tar = 1.1 # tar and oils for currying and waterproof finishes
-            tools = 0.72 # tools cut to a running cost (~10 %)
-            manual_labor = 0.96
+            livestock = 9.67
+            sand = 4.03
+            tar = 1 # tar and oils for currying and waterproof finishes
+            tools = 0.65 # tools cut to a running cost (~10 %)
+            manual_labor = 3.1
             produced = leather
             output = 8.948
             debug_max_profit = mills_profit_margin
             category = mills_input
         }
         pp_tannery_mill_tannery_mill_maintenance = {
-            wild_game = 16.48
-            sand = 4.12
-            tar = 0.96 # tar and oils for currying and waterproof finishes
-            tools = 0.72 # tools cut to a running cost (~10 %)
-            manual_labor = 0.92
+            wild_game = 14.9
+            sand = 3.73
+            tar = 0.87 # tar and oils for currying and waterproof finishes
+            tools = 0.65 # tools cut to a running cost (~10 %)
+            manual_labor = 3.1
             produced = leather
             output = 8.949
             debug_max_profit = mills_profit_margin
@@ -59,9 +59,9 @@ building:
     }
     unique_production_methods = {
         pp_tannery_mill_market_sales = {
-            offset = 0.012
+            offset = 0.017
             produced = leather
-            output = 0.004
+            output = 0.006
             category = building_maintenance
         }
     }
@@ -86,7 +86,9 @@ localization:
   entries:
     tannery_mill_slot_0: "[ShowBuildingTypeName('tannery_mill')|e] Work"
     pp_tannery_mill_leather_mill_maintenance: Livestock Hides
+    pp_tannery_mill_leather_mill_maintenance_desc: "Large tanyards grind bark in mills and keep hundreds of cattle hides in their pits. Curriers finish the leather in bulk for boots, belts and machine belting."
     pp_tannery_mill_tannery_mill_maintenance: Wild Game Hides
+    pp_tannery_mill_tannery_mill_maintenance_desc: "Deer and other game hides from distant trading posts are tanned in bulk in the great yards. They are dressed into soft leather for gloves, breeches and clothing."
     pp_tannery_mill_market_sales: Market Sales
     pp_tannery_mill_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
     tannery_mill_slot_1: Market

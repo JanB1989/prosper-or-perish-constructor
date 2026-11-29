@@ -129,9 +129,9 @@ def test_masons_are_ranked_by_profit_after_inputs() -> None:
     # The first version ranked by the masonry price alone; nobles kept building loss-making masons (2026-10-16).
     block = candidate_blocks()["mason"]
     assert '"market.market_price(goods:masonry)" multiply = 0.5' in block
-    assert '"market.market_price(goods:stone)" multiply = 0.32' in block
-    assert '"market.market_price(goods:clay)" multiply = 0.64' in block
-    assert '"market.market_price(goods:manual_labor)" multiply = 0.11' in block
+    assert '"market.market_price(goods:stone)" multiply = 0.28' in block
+    assert '"market.market_price(goods:clay)" multiply = 0.57' in block
+    assert '"market.market_price(goods:manual_labor)" multiply = 0.15' in block
     assert "pp_noble_investment_keep_better_location = { index = " in block
     effects = EFFECTS_PATH.read_text(encoding="utf-8-sig")
     assert "multiply = pp_noble_investment_min_margin" in effects
@@ -383,8 +383,8 @@ def test_nobles_add_arable_land_where_it_is_full() -> None:
         assert "estate_gold >=" in block, building
     assert "has_advance = pp_field_management_convertible" in blocks["field_management_convertible"]
     assert "unemployed_pops_of_pop_type_in_location" not in blocks["field_drainage"]  # no workers
-    assert '"unemployed_pops_of_pop_type_in_location(pop_type:peasants)" >= 0.15' in blocks["field_management_convertible"]
-    assert "capacity = 7.5 }" in blocks["field_management_convertible"]
+    assert '"unemployed_pops_of_pop_type_in_location(pop_type:peasants)" >= 0.3' in blocks["field_management_convertible"]
+    assert "capacity = 15 }" in blocks["field_management_convertible"]
 
 
 def test_land_search_has_its_own_cooldown_and_ranks_land_per_gold() -> None:

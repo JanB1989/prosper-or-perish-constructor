@@ -8,10 +8,12 @@
   recipe], building inputs ``c`` [good, building, method, region, wanted, received, recipe], other demand ``d``
   [good, bucket, region, wanted, received], trade and other supply ``s`` [good, bucket, region, amount], market
   figures ``m`` [good, region, price x volume, volume, supply, demand, stockpile, markets short, markets in surplus,
-  markets] and trade between world regions ``x`` [good, region, imports, exports] (the trade routes that ran and
-  cross the region's border); amounts are goods per month, indices point into the index lists (-1 = none);
-- `goods/summary.js`: per good and save the world production, use and price, and production / use by building
-  type, for the charts over the run.
+  markets, months stored], months stored in the world ``w`` [good, months], trade between world regions ``x`` [good,
+  region, imports, exports] (the trade routes that ran and cross the region's border) and the workforce ``f`` [good or
+  -1 = no goods output, building, region, workers] (`save_workforce`); amounts are goods per month,
+  indices point into the index lists (-1 = none); months stored = the typical market's stock ÷ its demand (`_weighted_median`);
+- `goods/summary.js`: per good and save the world production, use and price, production / use by building type,
+  and the spread over markets of the price, the months stored and the stock fill (`market_bands`), for the charts over the run.
 
 How production is split. A market's totals per good are exact (`supplied_Production`, `demanded_Building`,
 `taken_Building`). A good's `base_production` x the market's idle peasants (thousands) is part of that production
@@ -39,6 +41,7 @@ import polars as pl
 from prosper_or_perish_constructor.run_report_data import write_data
 from prosper_or_perish_constructor.run_report_charts import (
     DUMMY_GOODS,
+    LABOUR_GOOD,
     OTHER_GREY,
     land_region_expr,
     region_palette,
@@ -48,7 +51,10 @@ from prosper_or_perish_constructor.run_report_charts import (
 if TYPE_CHECKING:
     from prosper_or_perish_constructor.run_report import RunData
 
-CACHE_VERSION = "goods-5"
+CACHE_VERSION = "goods-10"
+# What the goods page leaves out: the bookkeeping goods except labour, which it lists as a good of its own (what
+# makes it, which buildings buy it, its price over the markets).
+HIDDEN_GOODS = DUMMY_GOODS - {LABOUR_GOOD}
 RGO = "rgo"  # pseudo building of the RGO rows
 OTHER = "_other"  # pseudo building for market totals no recipe explains
 IDLE = "_idle"  # pseudo building of the goods' base production by idle peasants
@@ -58,11 +64,18 @@ DEMAND_BUCKETS: tuple[tuple[str, str, str], ...] = (
     ("Construction", "Construction", "#a0522d"),
     ("Units", "Armies & navies", "#e34948"),
     ("Roads", "Roads", "#7d8b2a"),
-    ("Consumption", "Consumption", "#4a3aa7"),
+    ("Minting", "Minting", "#c9a227"),
+    ("SlaveRgos", "Slave RGOs", "#8a4f7d"),
+    ("Consumption", "Religious orders & government", "#4a3aa7"),
     ("Temporary", "Temporary", "#9a9a96"),
     ("Trade", "Exports", "#5fb8c4"),
     ("BurgherTrades", "Burgher trade out", "#00a3a3"),
 )
+# The market's demanded_Consumption is three things, told apart by the good: the coin laws' metals are minted (vanilla
+# laws: <good>_used_for_minting; no other demand in that bucket names them, event demands are Temporary), slaves go to
+# the slave RGOs (slave_rgo_demands), and the rest is religious orders, bureaucracy and colonial charters.
+MINTED_GOODS = frozenset({"goods_gold", "silver", "copper"})
+SPLIT_BUCKETS = frozenset({"Minting", "SlaveRgos"})  # not columns of market_goods: taken out of Consumption per good
 SUPPLY_BUCKETS: tuple[tuple[str, str, str], ...] = (
     ("Trade", "Imports", "#5fb8c4"),
     ("BurgherTrades", "Burgher trade in", "#00a3a3"),
@@ -95,7 +108,7 @@ PAGE_GROUP_BY_SUBCATEGORY = {
     "luxury_crafts": "crafts", "books_and_paper": "crafts", "medicinals": "crafts",
     "metal_goods": "industry", "military_goods": "industry", "naval_goods": "industry", "industrial_inputs": "industry",
 }
-FLOW_TABLES = ("producers", "consumers", "demand", "supply", "market", "trade")
+FLOW_TABLES = ("producers", "consumers", "demand", "supply", "market", "stock_months", "trade", "workforce")
 FACTOR_LIMITS = (0.02, 50.0)
 
 
@@ -182,19 +195,25 @@ def fit_factors(actual: np.ndarray, buildings: np.ndarray, rgos: np.ndarray) -> 
     return (min(high, max(low, fb if fb else 1.0)), min(high, max(low, fr if fr else 1.0)))
 
 
+def _weighted_median(frame: pl.DataFrame, by: list[str], value: str, weight: str) -> pl.DataFrame:
+    """Per group the value that half of the group's weight lies under: the typical market of a good, not the sum of them."""
+    ranked = frame.sort([*by, value]).with_columns((pl.col(weight).cum_sum().over(by) / pl.col(weight).sum().over(by)).alias("_share"))
+    return ranked.group_by(by).agg(pl.col(value).filter(pl.col("_share") >= 0.5 - 1e-9).first())
+
+
 def save_flows(dataset: Path, playthrough: str, snapshot: str, recipes: Recipes) -> dict[str, Any]:
     """Producers, building inputs, other demand and supply and market figures of one save, keyed by name (the
     caller turns names into indices)."""
     def read(table: str, columns: list[str]) -> pl.DataFrame:
         return _read(dataset, table, playthrough, snapshot, columns)
 
-    buckets = [b for b, _, _ in DEMAND_BUCKETS]
+    buckets = [b for b, _, _ in DEMAND_BUCKETS if b not in SPLIT_BUCKETS]
     supplies = [b for b, _, _ in SUPPLY_BUCKETS]
     goods = read("market_goods", [
         "market_id", "good_id", "price", "default_price", "supply", "demand", "stockpile", "supplied_Production",
         "demanded_Building", "taken_Building", *[f"demanded_{b}" for b in buckets], *[f"taken_{b}" for b in buckets],
         *[f"supplied_{b}" for b in supplies]])
-    goods = goods.filter(~pl.col("good_id").is_in(sorted(DUMMY_GOODS)) & (pl.col("default_price") > 0)).with_columns(
+    goods = goods.filter(~pl.col("good_id").is_in(sorted(HIDDEN_GOODS)) & (pl.col("default_price") > 0)).with_columns(
         pl.exclude("market_id", "good_id").cast(pl.Float64).fill_null(0.0))
     locations = read("locations", ["location_id", "slug", "market_id", "raw_material", "rgo_employed", "macro_region",
                                    "super_region", "unemployed_peasants"])
@@ -253,7 +272,7 @@ def save_flows(dataset: Path, playthrough: str, snapshot: str, recipes: Recipes)
         .join(made.group_by(keys).agg(pl.col("recipe").sum().alias("b")), on=keys, how="full", coalesce=True)
         .join(rgo.group_by(keys).agg(pl.col("recipe").sum().alias("r")), on=keys, how="full", coalesce=True)
         .with_columns(pl.col("actual", "b", "r").fill_null(0.0))
-        .filter(~pl.col("good_id").is_in(sorted(DUMMY_GOODS)))
+        .filter(~pl.col("good_id").is_in(sorted(HIDDEN_GOODS)))
     )
     factors = {}
     for (good,), part in nominal.partition_by("good_id", as_dict=True).items():
@@ -301,22 +320,29 @@ def save_flows(dataset: Path, playthrough: str, snapshot: str, recipes: Recipes)
     regional = goods.join(markets, on="market_id", how="left").with_columns(pl.col("region").fill_null(OTHER_REGION))
     demand = pl.concat([
         regional.group_by("good_id", "region").agg(pl.col(f"demanded_{b}").sum().alias("wanted"), pl.col(f"taken_{b}").sum().alias("received")).with_columns(pl.lit(b).alias("bucket"))
-        for b in buckets]).filter(pl.col("wanted") + pl.col("received") > 0)
+        for b in buckets]).filter(pl.col("wanted") + pl.col("received") > 0).with_columns(
+        pl.when(pl.col("bucket") != "Consumption").then(pl.col("bucket"))
+        .when(pl.col("good_id").is_in(sorted(MINTED_GOODS))).then(pl.lit("Minting"))
+        .when(pl.col("good_id") == "slaves_goods").then(pl.lit("SlaveRgos"))
+        .otherwise(pl.col("bucket")).alias("bucket"))
     supply = pl.concat([
         regional.group_by("good_id", "region").agg(pl.col(f"supplied_{b}").sum().alias("amount")).with_columns(pl.lit(b).alias("bucket"))
         for b in supplies]).filter(pl.col("amount") > 0)
+    stocked = regional.filter(pl.col("demand") > 0).with_columns((pl.col("stockpile") / pl.col("demand")).alias("months"))
     market = regional.with_columns((pl.col("supply") + pl.col("demand")).alias("volume")).group_by("good_id", "region").agg(
         (pl.col("price") * pl.col("volume")).sum().alias("pv"), pl.col("volume").sum(), pl.col("supply").sum(), pl.col("demand").sum(),
         pl.col("stockpile").sum(),
         ((pl.col("demand") > 0.01) & (pl.col("supply") < 0.9 * pl.col("demand"))).sum().alias("short"),
         ((pl.col("supplied_Production") > 0.01) & (pl.col("supply") > 1.1 * pl.col("demand"))).sum().alias("surplus"),
-        ((pl.col("supply") + pl.col("demand")) > 0).sum().alias("markets"))
+        ((pl.col("supply") + pl.col("demand")) > 0).sum().alias("markets"),
+    ).join(_weighted_median(stocked, ["good_id", "region"], "months", "demand"), on=["good_id", "region"], how="left")
+    stock_months = _weighted_median(stocked, ["good_id"], "months", "demand")
     # trade between world regions: the routes that ran, by the regions of their two markets
     routes = read("trades", ["good_id", "from_market", "to_market", "cached", "happened"])
     trade = pl.DataFrame(schema={"good_id": pl.String, "region": pl.String, "imports": pl.Float64, "exports": pl.Float64})
     if routes.height:
         ran = (
-            routes.filter((pl.col("happened") == "yes") & ~pl.col("good_id").is_in(sorted(DUMMY_GOODS)))
+            routes.filter((pl.col("happened") == "yes") & ~pl.col("good_id").is_in(sorted(HIDDEN_GOODS)))
             .join(markets.rename({"market_id": "from_market", "region": "from_region"}), on="from_market", how="left")
             .join(markets.rename({"market_id": "to_market", "region": "to_region"}), on="to_market", how="left")
             .with_columns(pl.col("from_region", "to_region").fill_null(OTHER_REGION), pl.col("cached").cast(pl.Float64).fill_null(0.0))
@@ -326,11 +352,53 @@ def save_flows(dataset: Path, playthrough: str, snapshot: str, recipes: Recipes)
         exports = ran.group_by("good_id", pl.col("from_region").alias("region")).agg(pl.col("cached").sum().alias("exports"))
         trade = imports.join(exports, on=["good_id", "region"], how="full", coalesce=True).with_columns(
             pl.col("imports", "exports").fill_null(0.0)).filter(pl.col("imports") + pl.col("exports") > 0)
-    return {"producers": producers, "consumers": consumers, "demand": demand, "supply": supply, "market": market, "trade": trade}
+    workforce = save_workforce(buildings, methods, locations, goods, recipes)
+    return {"producers": producers, "consumers": consumers, "demand": demand, "supply": supply, "market": market, "stock_months": stock_months,
+            "trade": trade, "workforce": workforce}
+
+
+def save_workforce(buildings: pl.DataFrame, methods: pl.DataFrame, locations: pl.DataFrame, goods: pl.DataFrame,
+                   recipes: Recipes) -> pl.DataFrame:
+    """Every employed worker of the save by the good they make: [good_id, building_type, region, workers] (thousands).
+
+    RGO workers (`locations.rgo_employed`) all make the location's raw material. A building's workers
+    (`buildings.employed`) are split over the goods its active methods make by their value at the default price (output
+    per level x default price, summed over the building's slots); the save does not say more. Dummy goods (offset,
+    logistics, Province Food, ...; not labour) count as no output, so a building that makes only those (Taverns, Cookshops, logistics
+    buildings) or has no producing method (government, forts, ...) is a row with good_id null: "no goods output". Idle
+    peasants are not employed and never count. The workers sum to the world's employed people (RGO + building jobs)."""
+    region_of_location = locations.select("location_id", "region")
+    price = goods.group_by("good_id").agg(pl.col("default_price").max().alias("dp"))  # tradeable goods only
+    jobs = (
+        buildings.filter(pl.col("employed").fill_null(0.0) > 0)
+        .join(region_of_location, on="location_id", how="left")
+        .select("building_id", "building_type", pl.col("region").fill_null(OTHER_REGION), pl.col("employed").cast(pl.Float64))
+    )
+    value = (
+        methods.join(recipes.outputs, on="method").join(price, on="good_id", how="inner")
+        .group_by("building_id", "good_id").agg((pl.col("per_level") * pl.col("dp")).sum().alias("v"))
+        .filter(pl.col("v") > 0)
+    )
+    made = jobs.join(value, on="building_id", how="left").with_columns(
+        pl.when(pl.col("v").is_null()).then(pl.col("employed"))
+        .otherwise(pl.col("employed") * pl.col("v") / pl.col("v").sum().over("building_id")).alias("workers"))
+    rgo = locations.filter(pl.col("raw_material").is_not_null() & (pl.col("rgo_employed").fill_null(0.0) > 0)).select(
+        pl.col("raw_material").alias("good_id"), pl.lit(RGO).alias("building_type"), "region", pl.col("rgo_employed").cast(pl.Float64).alias("workers"))
+    return pl.concat([made.select("good_id", "building_type", "region", "workers"), rgo]).group_by(
+        "good_id", "building_type", "region").agg(pl.col("workers").sum()).filter(pl.col("workers") > 0)
 
 
 # --------------------------------------------------------------------------------------------------------
 # Page data
+
+
+def page_market_goods(run: RunData) -> pl.DataFrame:
+    """RunData.market_goods plus the labour good's rows: the goods the page lists."""
+    if run.labour.is_empty():
+        return run.market_goods
+    if run.market_goods.is_empty():
+        return run.labour
+    return pl.concat([run.market_goods, run.labour], how="diagonal_relaxed")
 
 
 def _sig(value: float | None, digits: int = 4) -> float | int | None:
@@ -374,11 +442,15 @@ def encode_save(flows: dict[str, Any], index: Index) -> dict[str, list[list[Any]
     s = [[of("good", r["good_id"]), supplies[r["bucket"]], of("region", r["region"]), _sig(r["amount"])]
          for r in flows["supply"].iter_rows(named=True)]
     m = [[of("good", r["good_id"]), of("region", r["region"]), _sig(r["pv"]), _sig(r["volume"]), _sig(r["supply"]), _sig(r["demand"]),
-          _sig(r["stockpile"]), r["short"], r["surplus"], r["markets"]]
+          _sig(r["stockpile"]), r["short"], r["surplus"], r["markets"], _sig(r["months"], 3)]
          for r in flows["market"].iter_rows(named=True)]
+    w = [[of("good", r["good_id"]), _sig(r["months"], 3)] for r in flows["stock_months"].iter_rows(named=True)]
     x = [[of("good", r["good_id"]), of("region", r["region"]), _sig(r["imports"]), _sig(r["exports"])]
          for r in flows["trade"].iter_rows(named=True)]
-    return {"p": p, "c": c, "d": d, "s": s, "m": m, "x": x}
+    # workforce: [good (-1 = no goods output), building, region, workers (thousands)]
+    f = [[of("good", r["good_id"]), of("building", r["building_type"]), of("region", r["region"]), _sig(r["workers"])]
+         for r in flows["workforce"].sort("workers", descending=True).iter_rows(named=True)]
+    return {"p": p, "c": c, "d": d, "s": s, "m": m, "w": w, "x": x, "f": f}
 
 
 def _summary_rows(flows: dict[str, Any]) -> dict[str, dict[str, Any]]:
@@ -394,6 +466,36 @@ def _summary_rows(flows: dict[str, Any]) -> dict[str, dict[str, Any]]:
         out.setdefault(good, {"made": {}, "used": {}})["used"][f"@{bucket}"] = amount
     for good, pv, volume in flows["market"].group_by("good_id").agg(pl.col("pv").sum(), pl.col("volume").sum()).iter_rows():
         out.setdefault(good, {"made": {}, "used": {}})["price"] = pv / volume if volume else None
+    return out
+
+
+BAND_SHARES = (0.1, 0.25, 0.5, 0.75, 0.9)
+BAND_MONTHS_MAX = 24.0  # months stored in the charts over the run: a glut reads as this, so the normal range stays readable
+
+
+def market_bands(market_goods: pl.DataFrame, snapshots: list[str]) -> dict[str, dict[str, list[Any]]]:
+    """Per good: {"price": [...], "months": [...], "fill": [...]} with one entry per save, [10, 25, 50, 75, 90 %] of the
+    markets that trade the good or None. Price ÷ the good's default price and fill = the market's stock of the good ÷ its
+    stockpile cap (RunData.market_goods.stock_cap), each market weighted by its supply + demand of the good; months =
+    the market's stock ÷ its demand, up to BAND_MONTHS_MAX, each market weighted by its demand."""
+    if market_goods.is_empty() or "stock_cap" not in market_goods.columns:
+        return {}
+    by = ["snapshot_id", "good_id"]
+    frame = market_goods.select(
+        *by, (pl.col("supply") + pl.col("demand")).alias("w"), pl.col("demand").alias("d"), (pl.col("price") / pl.col("default_price")).alias("price"),
+        pl.when(pl.col("demand") > 0).then((pl.col("stockpile") / pl.col("demand")).clip(upper_bound=BAND_MONTHS_MAX)).alias("months"),
+        pl.when(pl.col("stock_cap") > 0).then((pl.col("stockpile") / pl.col("stock_cap")).clip(0.0, 1.0)).alias("fill"))
+    at = {s: i for i, s in enumerate(snapshots)}
+    out: dict[str, dict[str, list[Any]]] = {}
+    for value, weight in (("price", "w"), ("months", "d"), ("fill", "w")):
+        ranked = frame.filter((pl.col(weight) > 0) & pl.col(value).is_finite()).sort([*by, value]).with_columns(
+            (pl.col(weight).cum_sum().over(by) / pl.col(weight).sum().over(by)).alias("share"))
+        bands = ranked.group_by(by).agg(
+            *[pl.col(value).filter(pl.col("share") >= q - 1e-9).first().alias(f"q{i}") for i, q in enumerate(BAND_SHARES)])
+        for snapshot, good, *values in bands.iter_rows():
+            if snapshot in at:
+                entry = out.setdefault(good, {k: [None] * len(snapshots) for k in ("price", "months", "fill")})
+                entry[value][at[snapshot]] = [_sig(round(v, 3), 3) if value == "fill" else _sig(v, 3) for v in values]
     return out
 
 
@@ -507,6 +609,7 @@ def build_goods_data(run: RunData, dataset: Path, out: Path, recipes: Recipes, *
 
     # over the run: production by building type and use by building type / bucket (top 8 + other) per good
     summary: dict[str, Any] = {}
+    bands = market_bands(page_market_goods(run), [s["snapshot_id"] for s in snapshots])
     goods = sorted({g for s in summaries for g in s})
     for good in goods:
         rows = [s.get(good, {"made": {}, "used": {}}) for s in summaries]
@@ -515,6 +618,8 @@ def build_goods_data(run: RunData, dataset: Path, out: Path, recipes: Recipes, *
             "used": [_sig(sum(r["used"].values())) for r in rows],
             "price": [_sig(r.get("price")) for r in rows],
         }
+        if good in bands:
+            entry["bands"] = bands[good]
         for side in ("made", "used"):
             peak: dict[str, float] = {}
             for r in rows:
@@ -569,15 +674,18 @@ def index_payload(run: RunData, built: dict[str, Any], recipes: Recipes, dataset
     method_names = catalog("production_method_catalog", "production_method", "production_method_name")
     # goods: every good any save has, in the report's order (group, then the most produced at the last save)
     groups = page_groups(repo) if repo else {}
-    prices = {g: p for g, p in run.market_goods.select("good_id", "default_price").unique("good_id").iter_rows()} if not run.market_goods.is_empty() else {}
+    listed = page_market_goods(run)
+    prices = {g: p for g, p in listed.select("good_id", "default_price").unique("good_id").iter_rows()} if not listed.is_empty() else {}
     order = {k: i for i, (k, _, _) in enumerate(PAGE_GROUPS)}
-    made_last = run.market_goods.filter(pl.col("snapshot_id") == last).group_by("good_id").agg(
-        (pl.col("production") * pl.col("default_price")).sum().alias("v")) if not run.market_goods.is_empty() else pl.DataFrame()
+    made_last = listed.filter(pl.col("snapshot_id") == last).group_by("good_id").agg(
+        (pl.col("production") * pl.col("default_price")).sum().alias("v")) if not listed.is_empty() else pl.DataFrame()
     value = dict(made_last.iter_rows()) if made_last.height else {}
     goods = []
     for good in index.lists["good"]:
+        # labour stays in the list (its makers, buyers and price matter) but out of the output shares: idle peasants
+        # make so much of it that it read as nine tenths of the economy (Jan, 2026-11-28)
         goods.append({"id": good, "name": labels.good(good), "group": groups.get(good, "other"),
-                      "price": prices.get(good), "icon": run.good_icons.get(good)})
+                      "price": prices.get(good), "icon": run.good_icons.get(good), "noshare": good == LABOUR_GOOD})
     good_order = sorted(range(len(goods)), key=lambda i: (order.get(goods[i]["group"], 99), -(value.get(goods[i]["id"]) or 0.0), goods[i]["name"]))
     buildings = []
     for key in index.lists["building"]:
@@ -601,6 +709,8 @@ def index_payload(run: RunData, built: dict[str, Any], recipes: Recipes, dataset
             regions.append({"id": key, "name": "Seas and other" if key == OTHER_REGION else titleize(key), "color": OTHER_GREY})
     return {
         "run": run.name, "years": list(run.years), "saves": built["saves"], "regions": regions, "goods": goods,
+        "priceScale": {"cheap": run.price_scale.cheap, "normal": run.price_scale.normal, "dear": run.price_scale.dear, "note": run.price_scale.note,
+                       "normalMonths": run.price_scale.normal_months, "cheapMonths": run.price_scale.cheap_months},
         "goodOrder": good_order, "groups": [{"key": k, "label": label, "color": colour} for k, label, colour in PAGE_GROUPS],
         "buildings": buildings, "methods": methods,
         "demand": [{"id": b, "name": label, "color": colour} for b, label, colour in DEMAND_BUCKETS],

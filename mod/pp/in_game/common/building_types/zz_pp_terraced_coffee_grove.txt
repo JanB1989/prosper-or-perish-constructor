@@ -1,0 +1,99 @@
+﻿# >>> eu5-building-pipeline:terraced_coffee_grove:building
+terraced_coffee_grove = {
+is_foreign = no
+increase_per_level_cost = 0.11
+price = pp_terraced_coffee_grove_price
+max_levels = farm_capacity_max_terraced_coffee_grove
+pop_type = laborers
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+category = rgo_building_category
+custom_tags = { farming_capacity }
+icon = terraced_coffee_grove
+rural_settlement = yes
+town = yes
+city = yes
+megalopolis = yes
+obsolete = coffee_grove
+build_time = workshop_build_time
+
+location_potential = {
+    raw_material = goods:coffee
+}
+
+construction_demand = workshop_construction
+ai_forbid_shutdown = no
+forbidden_for_estates = no
+important_for_AI = no
+
+unique_production_methods = {
+    pp_terraced_coffee_grove_base_coffee = {
+        icon_type = building_type
+        icon = terraced_coffee_grove
+        manual_labor = 0.18
+        produced = coffee
+        output = 0.3
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_terraced_coffee_grove_open_grove = {
+        icon_type = building_type
+        icon = terraced_coffee_grove
+        category = building_maintenance
+    }
+    pp_terraced_coffee_grove_terraced_shade_gardens = {
+        icon_type = building_type
+        icon = terraced_coffee_grove
+        fiber_crops = 0.11 # shade ties and harvest sacks
+        furniture = 0.093 # light nursery and shade frames
+        manual_labor = 0.14
+        produced = coffee
+        output = 0.356
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_terraced_coffee_grove_no_washing = {
+        icon_type = building_type
+        icon = terraced_coffee_grove
+        category = building_maintenance
+    }
+    pp_terraced_coffee_grove_washing_frames = {
+        icon_type = building_type
+        icon = terraced_coffee_grove
+        fiber_crops = 0.28 # drying mats and sacks
+        pottery = 0.23 # washing and fermentation vessels
+        furniture = 0.15 # light pulping and washing frames
+        manual_labor = 0.38
+        produced = coffee
+        output = 0.901
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_terraced_coffee_grove_market_sales = {
+        icon_type = goods
+        icon = coffee
+        offset = 0.017
+        produced = coffee
+        output = 0.006
+        category = building_maintenance
+    }
+}
+
+raw_modifier = {
+  pp_levels_terraced_coffee_grove = 1
+  local_population_capacity = -10
+}
+
+modifier = {
+	local_laborers_desired_pop = 3.2 # job_room
+    local_migration_attraction = 0.003
+}
+	can_close = no # building_shutdown
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_coffee
+}
+}
+# <<< eu5-building-pipeline:terraced_coffee_grove:building

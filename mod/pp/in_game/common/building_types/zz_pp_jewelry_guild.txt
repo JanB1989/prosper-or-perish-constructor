@@ -1,0 +1,132 @@
+﻿# >>> eu5-building-pipeline:jewelry_guild:building
+REPLACE:jewelry_guild = {
+# manufacturing tiers 2026-10-06: tier 1, own methods x0.7 goods in and out
+audio_tier = 1
+is_foreign = no
+pop_type = burghers
+max_levels = jewelry_guild_max_level
+startup_ramp_target = guild_startup_ramp_target
+category = consumer_goods_category
+employment_size = 0.25   # [building_scaling.employment_cut] reference 0.3
+town = yes
+city = yes
+megalopolis = yes
+build_time = guild_build_time
+graphical_tags = { factory_small }
+unique_production_methods = {
+    pp_jewelry_guild_ivory_enhancement = {
+        icon_type = goods
+        icon = ivory
+        ivory = 0.063
+        manual_labor = 0.073
+        produced = jewelry
+        output = 0.07
+        category = guild_input
+        debug_max_profit = guild_profit_margin
+    }
+    pp_jewelry_guild_amber_enhancement = {
+        icon_type = goods
+        icon = amber
+        amber = 0.063
+        manual_labor = 0.073
+        produced = jewelry
+        output = 0.07
+        category = guild_input
+        debug_max_profit = guild_profit_margin
+    }
+    pp_jewelry_guild_gems_enhancement = {
+        icon_type = goods
+        icon = gems
+        gems = 0.063
+        manual_labor = 0.073
+        produced = jewelry
+        output = 0.07
+        category = guild_input
+        debug_max_profit = guild_profit_margin
+    }
+    pp_jewelry_guild_pearls_enhancement = {
+        icon_type = goods
+        icon = pearls
+        pearls = 0.063
+        manual_labor = 0.073
+        produced = jewelry
+        output = 0.07
+        category = guild_input
+        debug_max_profit = guild_profit_margin
+    }
+}
+unique_production_methods = {
+    pp_jewelry_guild_gold_base = {
+        icon_type = goods
+        icon = goods_gold
+        goods_gold = 0.33
+        manual_labor = 0.94
+        produced = jewelry
+        output = 0.7
+        category = guild_input
+        debug_max_profit = guild_profit_margin
+    }
+    pp_jewelry_guild_silver_base = {
+        icon_type = goods
+        icon = silver
+        silver = 0.45
+        manual_labor = 0.77
+        produced = jewelry
+        output = 0.7
+        category = guild_input
+        debug_max_profit = guild_profit_margin
+    }
+    pp_jewelry_guild_copper_base = {
+        icon_type = goods
+        icon = copper
+        copper = 0.89
+        manual_labor = 0.81
+        produced = jewelry
+        output = 0.7
+        category = guild_input
+        debug_max_profit = guild_profit_margin
+    }
+    # Gem cutting (lapidary, 2026-10-14, Jan): gems as the main material, same margin as the metal bases at
+    # default prices; takes up the gem glut and eases the short gold and silver.
+    pp_jewelry_guild_gems_base = {
+        icon_type = building_type
+        icon = jewelry_guild
+        gems = 0.67
+        manual_labor = 0.81
+        produced = jewelry
+        output = 0.7
+        category = guild_input
+        debug_max_profit = guild_profit_margin
+    }
+}
+unique_production_methods = {
+    pp_jewelry_guild_market_sales = {
+        icon_type = goods
+        icon = jewelry
+        offset = 0.019
+        produced = jewelry
+        output = 0.004
+        category = building_maintenance
+    }
+}
+custom_tags = {
+    guild
+}
+construction_demand = guild_construction
+# Non-raw producer: double price and triple level cost (2026-09-30, urbanisation brake).
+increase_per_level_cost = 0.56
+price = pp_jewelry_guild_price
+modifier = {
+	local_burghers_desired_pop = 1 # job_room
+    local_jewelry_output_modifier = -0.005  # manufacturing tiers 2026-10-06: stack malus per staffed level
+}
+raw_modifier = {
+    local_pp_jewelry_line_levels = 1  # manufacturing tiers 2026-10-06: line levels for the town rights
+}
+	can_close = no # building_shutdown
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_jewelry
+}
+}
+# <<< eu5-building-pipeline:jewelry_guild:building

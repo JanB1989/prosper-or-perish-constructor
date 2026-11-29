@@ -13,7 +13,7 @@ from dataclasses import replace
 from pathlib import Path
 
 import polars as pl
-from eu5gameparser.clausewitz.parser import parse_file
+from eu5gameparser.clausewitz.parser import parse_file, parse_text
 from eu5gameparser.clausewitz.serializer import render_entry
 from eu5gameparser.clausewitz.syntax import CList
 
@@ -22,7 +22,7 @@ from . import start_food_model_v2 as fm
 from . import start_placement as sp
 from .market_capacity import write as write_market_caps
 from .modifiers import setup_modifier_keys
-from .start_rules import Rules, Unresolved, entries, first
+from .start_rules import Rules, Unresolved, entries, first, load_scripted_geographies
 from ..setup_layout import SETUP_DIR
 
 # Bumped on every change of a location's building levels in the plan (_TrackedCounter): the province farm and Yard
@@ -210,6 +210,79 @@ def additional_setups(vanilla_root, mod_root):
         if "building_manager" in text:
             result[name] = (parse_file(path), setup_counts(path))
     return result
+
+
+MERCHANT_HOUSES = ("trade_office", "fondaco", "hanseatic_kontor")
+
+
+def parse_merchant_houses(raw):
+    """The configured start houses ``houses`` ("TAG:building:location:step") as (building, tag, location, step)."""
+    out = []
+    for text in (raw or {}).get("houses", ()):
+        parts = str(text).split(":")
+        if len(parts) != 4 or parts[1] not in MERCHANT_HOUSES or not parts[3].isdigit() or not 1 <= int(parts[3]) <= 4:
+            raise ValueError(f"[worldbuilder.start.merchant_houses] houses: bad entry {text!r} (TAG:building:location:step)")
+        out.append((parts[1], parts[0], parts[2], int(parts[3])))
+    return out
+
+
+def merchant_house_rows(sim, doc, raw):
+    """Start merchant houses (2026-11-24, Jan; AGENTS.md "Merchant Houses"): every vanilla setup row of a Trade Office,
+    Fondaco or Hanseatic Kontor is replaced by the configured list ``houses`` ("TAG:building:location:step"), a
+    historically grounded start that obeys the building rules. Each configured house must stand where its building's
+    rank, location_potential and allow hold, read as the setup audit reads them (without the World Builder river, whose
+    harbour share the engine may not trace); a house that does not fails the build. Rows are per owner, so
+    ``sim.counts`` is set to the configured sum in every location that had or gets a house. Returns (doc, one report
+    row per vanilla or configured house: before = vanilla level, after = configured step)."""
+    houses = parse_merchant_houses(raw)
+    before = {}
+    touched = set()
+    managers = []
+    target = None
+    for top in doc.entries:
+        if top.key != "building_manager" or not isinstance(top.value, CList):
+            managers.append(top)
+            continue
+        rows = []
+        for entry in top.value.entries:
+            if entry.key not in MERCHANT_HOUSES or not isinstance(entry.value, CList):
+                rows.append(entry)
+                continue
+            loc, tag = str(first(entry.value, "location")), str(first(entry.value, "tag"))
+            before[entry.key, tag, loc] = before.get((entry.key, tag, loc), 0) + int(first(entry.value, "level", 0))
+            touched.add(loc)
+        if target is None:
+            target = len(managers)
+        managers.append(replace(top, value=replace(top.value, entries=rows)))
+    if houses and target is None:
+        raise ValueError("start setup has no building_manager for the merchant houses")
+    after = {}
+    bad = []
+    for key, tag, loc, step in houses:
+        if (key, tag, loc) in after:
+            raise ValueError(f"start merchant house listed twice: {tag}:{key}:{loc}")
+        if loc not in sim.locations or not sim.merchant_house_site(loc, key):
+            bad.append(f"{tag}:{key}:{loc}")
+        after[key, tag, loc] = step
+    if bad:
+        raise ValueError("start merchant houses off their sites (rank, site rule): " + ", ".join(bad))
+    if houses:
+        text = "\n".join(f"{key} = {{ tag = {tag} level = {step} location = {loc} }}" for key, tag, loc, step in houses)
+        top = managers[target]
+        added = list(parse_text(text).entries)
+        managers[target] = replace(top, value=replace(top.value, entries=[*top.value.entries, *added]))
+    totals = defaultdict(Counter)
+    for (key, _tag, loc), step in after.items():
+        totals[loc][key] += step
+        touched.add(loc)
+    for loc in touched:
+        if loc in sim.locations:
+            for key in MERCHANT_HOUSES:
+                sim.counts[loc][key] = totals[loc][key]
+    report = [{"building": key, "owner": tag, "location": loc, "before": before.get((key, tag, loc), 0),
+               "after": after.get((key, tag, loc), 0)}
+              for key, tag, loc in sorted(set(before) | set(after), key=lambda k: (k[1], k[0], k[2]))]
+    return replace(doc, entries=managers), report
 
 
 TOPUP_PATH = Path("in_game/common/scripted_effects/pp_start_river_topup.txt")
@@ -424,11 +497,13 @@ class Simulation:
     food_mult: dict = {}
     rgo_k: dict = {}
     victuals_pop_factors: dict = {}
+    victuals_base: float = 0.0   # victuals base_production (the common good) per 1,000 idle peasants a month
     victuals: dict = {}
     province_food: dict = {}   # building -> Province Food per staffed level (province_food_per_level)
     crop_cfg = None            # crop_allocation.CropConfig; None skips the crop farms
     food_model = fm.FoodModelConfig()
     yield_k: dict = {}         # location -> food per 1,000 jobless peasants/slaves (start_food_model_v2)
+    tech_gate = None           # start_technology.StartBuildingGate; None keeps every building (no ladder)
 
     def __init__(
         self,
@@ -509,6 +584,8 @@ class Simulation:
         self.neighbors = defaultdict(list)
         self.navigation = cfg.raw.get("_navigation", {})
         self.water = cfg.raw.get("_water_access")
+        # engine is_adjacent_to_lake (coast.py, from the map's lakes list); the World Builder flag counts navigable lakes
+        self.lake_shores = cfg.raw.get("_lake_shores")
         self.refresh_navigation()
         # Engine start state the pops file does not show: setup promotion out of the peasants, the RGO's own
         # workers, and the local food modifier of rank and classes (scales subsistence and building food alike).
@@ -518,6 +595,11 @@ class Simulation:
         self.yield_k = {}
         self.food_model = fm.FoodModelConfig.from_raw((cfg.raw.get("start") or {}).get("food_model"))
         self.victuals_pop_factors = rules.victuals_pop_factors()
+        # the victuals common good: idle peasants put base_production x their thousands into the market every month
+        # (engine, measured 2026-10-09), so the market's victuals balance counts it beside the Yards
+        victuals_body = rules.goods.get("victuals")
+        self.victuals_base = (float(first(victuals_body, "base_production", 0) or 0)
+                              if isinstance(victuals_body, CList) else 0.0)
         setup_keys = setup_modifier_keys(contract)
         # The engine's province capitals at game start (config/start_province_capitals.txt, read from a start save):
         # the setup files do not name them and no rule reproduces the engine's pick.
@@ -613,8 +695,8 @@ class Simulation:
                 "is_province_capital": tag in self.province_capitals if self.province_capitals is not None else False,
                 "num_roads": 0,   # setup roads are not modelled: a lower bound for road-scaled caps
                 "climate": climate_key(a.get("climate") or loc.get("climate")),
-                "is_adjacent_to_lake": str(a.get("is_adjacent_to_lake", "")).lower()
-                == "true",
+                "is_adjacent_to_lake": (tag in self.lake_shores) if self.lake_shores is not None
+                else str(a.get("is_adjacent_to_lake", "")).lower() == "true",
                 "market_access": 0.0,
                 "max_rgo_workers": 0.0,
                 "is_market_center": tag in market_centres,
@@ -908,6 +990,40 @@ class Simulation:
             cached = cache[state] = self.rules.cap(key, self.ctx(tag), gates=gates)
         return cached
 
+    def merchant_house_site(self, tag, key):
+        """Whether a setup row of ``key`` may stand in ``tag``: rank and placement gates as the setup audit reads them
+        (no river: the audit's view). A rule the evaluator cannot read fails the build, as in the audit."""
+        body = self.rules.buildings.get(key)
+        if body is None:
+            return False
+        ctx = self.ctx(tag)
+        if ctx.get("has_river"):
+            ctx = without_river(ctx, self.rules)
+        ctx = {**ctx, "placement": True}
+        if not rank_allowed(body, ctx.get("location_rank", "rural_settlement")):
+            return False
+        return all(self.rules.test(node, ctx) for _gate, node in placement_gates(body))
+
+    def lay_foundations(self, raw):
+        """Give every location that holds a setup building the buildings it is built upon
+        (``[worldbuilder.start.foundations]``: building = { needed building = levels }), e.g. two Library levels under
+        a historic University. Runs before ``drop_invalid``, so the row passes its own allow. The advance lock
+        (``drop_locked``) leaves these rows alone: the historic building stood, so did what it stood on (Gladzor's
+        University under an owner without the Library advance). Returns the rows added."""
+        added = []
+        kept = self.__dict__.setdefault("foundation_rows", set())
+        for key, needs in sorted((raw or {}).items()):
+            for tag in sorted(self.locations):
+                if not self.counts[tag].get(key, 0):
+                    continue
+                for dep, level in sorted(needs.items()):
+                    have = self.counts[tag].get(dep, 0)
+                    kept.add((tag, dep))
+                    if have < int(level):
+                        self.counts[tag][dep] = int(level)
+                        added.append({"location": tag, "building": dep, "before": have, "after": int(level), "for": key})
+        return added
+
     def drop_invalid(self):
         """Remove setup rows that break the building's own rules: a location rank the building may not stand in, a
         failing location_potential (vanilla tar kilns on land the World Builder made unwooded) or a failing allow
@@ -929,6 +1045,28 @@ class Simulation:
                         pass
                 if not valid:
                     self.trimmed.append({"location": tag, "building": key, "before": n, "after": 0})
+                    self.counts[tag][key] = 0
+
+    def tech_locked(self, tag, key):
+        """(advance, its level, the owner's group) when the owner's starting technology group lacks the ladder advance
+        that unlocks ``key`` (start_technology.StartBuildingGate), else None."""
+        gate = self.tech_gate
+        return gate.locked(self.owners.get(tag), key) if gate is not None else None
+
+    def drop_locked(self):
+        """Remove setup rows of buildings whose unlocking ladder advance is above the owner's group (2026-11-25, Jan:
+        a country keeps a start building only when its group holds the advance). Decided by the level alone; vanilla's
+        institution and region conditions stay as they were. Rebuilt from the sources every run, so raising a group
+        brings the levels back."""
+        removed = self.__dict__.setdefault("tech_removed", [])
+        for tag in sorted(self.locations):
+            for key, n in sorted(self.counts[tag].items()):
+                need = self.tech_locked(tag, key) if n else None
+                if need and (tag, key) in self.__dict__.get("foundation_rows", ()):
+                    need = None
+                if need:
+                    removed.append({"tag": self.owners[tag], "building": key, "location": tag, "levels": n,
+                                    "advance": need[0], "advance_level": need[1], "group": need[2], "source": "setup"})
                     self.counts[tag][key] = 0
 
     def river_topup(self):
@@ -1049,6 +1187,11 @@ class Simulation:
         num = self.numbers.get(key)
         if not num:
             return 0
+        if wanted > 0 and (need := self.tech_locked(tag, key)):
+            self.rejections[key + ": starting technology"] += 1
+            skipped = self.__dict__.setdefault("tech_skipped", {})
+            skipped[(tag, key)] = (max(wanted, skipped.get((tag, key), (0,))[0]), need)
+            return 0
         pool = self.pools[tag]
         count = 0
         for _ in range(max(wanted, 0)):
@@ -1153,7 +1296,7 @@ class Simulation:
         for group, tags in (
             (g, self.groups[g]) for g in (groups if groups is not None else self.groups)
         ):
-            demand = overpop = jobless = workers = subs = own_food = day0_flat = serve_food = market_food = pop = store = 0.0
+            demand = overpop = jobless = idle_peasants = workers = subs = own_food = day0_flat = serve_food = market_food = pop = store = 0.0
             cookshop = taverns = yards = 0
             packers = Counter()
             cap_rows = []
@@ -1180,6 +1323,8 @@ class Simulation:
                     have = max(0.0, types.get(kind, 0.0))
                     idle = max(0.0, have - employed.get(kind, 0.0))
                     jobless += idle
+                    if kind == "peasants":
+                        idle_peasants += idle
                     workers += have
                     subs += idle * y
                 mult = self.food_mult.get(tag, 1.0)
@@ -1223,6 +1368,7 @@ class Simulation:
                 "overpopulation": overpop,
                 "subsistence": subs,
                 "subsistence_workers_k": jobless,
+                "idle_peasants_k": idle_peasants,
                 "workers_k": workers,
                 "jobs_k": workers - jobless,
                 "building_food": own_food,
@@ -1403,8 +1549,9 @@ class Simulation:
 
     def victuals_v2(self, members, budgets):
         """(supply, demand without the Taverns, Tavern levels) of the market's victuals per month: configured producers
-        (the Victualling Yards' victuals follow their pool's surplus: market_victuals_use; Cookshops make none); the
-        pops' demand (game demand x ``pop_demand_scale``) and other configured consumers."""
+        (the Victualling Yards' victuals follow their pool's surplus: market_victuals_use; Cookshops make none) and the
+        common good (victuals base_production x the idle peasants, in thousands); the pops' demand (game demand x
+        ``pop_demand_scale``) and other configured consumers."""
         v = self.start.victuals
         model = self.food_model
         serve_keys = self.serve_keys()
@@ -1412,6 +1559,7 @@ class Simulation:
         supply = demand = 0.0
         imports = 0
         for group in members:
+            supply += self.victuals_base * float(budgets[group].get("idle_peasants_k", 0.0))
             for tag in self.groups[group]:
                 for key, n in self.staffed[tag].items():
                     if not n:
@@ -2121,6 +2269,7 @@ def check_river_size_modifier(rules):
 def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations, development=None):
     write_market_caps(repo, mod_root)
     rules = Rules(repo, project)
+    rules.geographies = load_scripted_geographies(Path(vanilla_root) / "game", mod_root)
     check_river_size_modifier(rules)
     start = sp.StartConfig.from_raw(cfg.raw.get("start"))
     owners = sp.load_owners(vanilla_root, mod_root)
@@ -2184,7 +2333,14 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
         improvement_keys=set(caps),
         market_centres=centres,
     )
+    doc, merchant_houses = merchant_house_rows(sim, doc, (cfg.raw.get("start") or {}).get("merchant_houses"))
+    from prosper_or_perish_constructor import start_technology
+
+    if (Path(repo) / start_technology.CONFIG).is_file():
+        sim.tech_gate = start_technology.StartBuildingGate.load(repo, vanilla_root, mod_root)
+    sim.lay_foundations((cfg.raw.get("start") or {}).get("foundations"))
     sim.drop_invalid()
+    sim.drop_locked()
     sim.clamp()
     sim.refresh_navigation()
     # Keep source rows split: improvements, expanded vanilla presets, new plan.
@@ -2252,8 +2408,21 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
         if n
     ]
     sp.write_start_setup(placements, mod_root)
+    tech_rows = list(getattr(sim, "tech_removed", []))
+    tech_rows += [{"tag": owners[tag], "building": key, "location": tag, "levels": wanted, "advance": need[0],
+                   "advance_level": need[1], "group": need[2], "source": "placement"}
+                  for (tag, key), (wanted, need) in sorted(getattr(sim, "tech_skipped", {}).items())]
+    if sim.tech_gate is not None:
+        start_technology.write_removed(repo, tech_rows)
     setup_validation = validate_setup(sim, repo, vanilla_root, mod_root)
-    pop_report = sp.write_pops(vanilla_root, mod_root, sim.conversions)
+    # Laborers under the job room rule: the setup holds the laborers outside the buildings (the RGO's), the game's
+    # own start adds the building workers. The planner's conversions stand for the pops it simulates; the file gets
+    # the setup's (job_room.start_laborer_targets, AGENTS.md "Job Room").
+    from prosper_or_perish_constructor import job_room
+
+    laborer_targets = job_room.start_laborer_targets(repo, project, vanilla_root, mod_root)
+    pop_report = sp.write_pops(vanilla_root, mod_root, sp.with_setup_laborers(sp.load_pops(vanilla_root), sim.conversions, laborer_targets))
+    pop_report["setup_laborers_k"] = round(sum(laborer_targets.values()), 1)
     for rel in sp.LEGACY_FILES:
         if rel.endswith("07_cities_and_buildings.txt"):
             continue
@@ -2276,6 +2445,10 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
             "after": pl.Int64,
         },
     ).write_csv(folder / "clamped_buildings.csv")
+    pl.DataFrame(
+        merchant_houses,
+        schema={"building": pl.String, "owner": pl.String, "location": pl.String, "before": pl.Int64, "after": pl.Int64},
+    ).write_csv(folder / "merchant_houses.csv")
     sensitivity = []
     for factor in sorted({1.0, 1.25, float(rules.subsistence), 1.75, 2.0}):
         b = list(sim.budgets(factor).values())
@@ -2411,6 +2584,15 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
         "over_cap_rows": 0,
         "setup_validation": setup_validation,
         "clamped_rows": len(sim.trimmed),
+        "start_technology": {
+            "removed_rows": sum(r["source"] == "setup" for r in tech_rows),
+            "removed_levels": sum(int(r["levels"]) for r in tech_rows if r["source"] == "setup"),
+            "placements_skipped": sum(r["source"] == "placement" for r in tech_rows),
+            "table": str(start_technology.REMOVED_REPORT),
+        },
+        "merchant_houses": {"rows": len(merchant_houses), "kept": sum(r["after"] > 0 for r in merchant_houses),
+                            "levels_before": sum(r["before"] for r in merchant_houses),
+                            "levels_after": sum(r["after"] for r in merchant_houses)},
         "clamped_levels": sum(r["before"] - r["after"] for r in sim.trimmed),
         "provinces": len(budgets),
         "provinces_short_of_food": sum(b["shortfall"] > 1e-6 for b in budgets.values()),

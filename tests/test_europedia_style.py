@@ -20,7 +20,7 @@ from scripts.generate_variable_harvests import exempt_goods
 from test_gui_blocks import _calls, _vanilla
 
 ROOT = Path(__file__).resolve().parents[1]
-MOD_ROOT = ROOT / "mod" / "Prosper or Perish (Population Growth & Food Rework)"
+MOD_ROOT = ROOT / "mod" / "pp"
 STYLE = MOD_ROOT / "in_game/gui/shared/pp_europedia_style.gui"
 GENERATED = MOD_ROOT / location_status.EUROPEDIA_HARVEST_GUI
 EUROPEDIA = MOD_ROOT / "in_game/gui/encyclopedia_lateralview.gui"
@@ -377,8 +377,8 @@ def test_trade_goods_bookkeeping_goods_are_the_dummy_goods():
 
 def test_trade_goods_victuals_users_follow_the_buildings():
     """The victuals rows show every building whose methods buy victuals (the Tavern has its own step): armies and
-    fleets = the military and naval ones, carriers = those making logistics, work crews = the rest. The pops row shows
-    the pops the victuals goods file gives a demand, most per head first."""
+    fleets = the military and naval ones, carriers = those making logistics, work crews = the rest. No pops row:
+    pops buy no victuals since 2026-11-28."""
     users = {k: b for k, b in _building_blocks().items() if re.search(r"(?m)^\s*victuals\s*=\s*[\d.]+", b)}
     military = {k for k, b in users.items() if re.search(r"(?m)^\s*category\s*=\s*(?:military|naval)_category\b", b)}
     carriers = {k for k, b in users.items() if re.search(r"(?m)^\s*produced\s*=\s*logistics\b", b)}
@@ -387,18 +387,11 @@ def test_trade_goods_victuals_users_follow_the_buildings():
     assert military and set(rows["PP_EU_GOODS_MILITARY_ROW"]) == military
     assert carriers and set(rows["PP_EU_GOODS_CARRIERS_ROW"]) == carriers
     assert set(rows["PP_EU_GOODS_CREWS_ROW"]) == set(users) - military - carriers - {"tavern"}
+    # no Pops row since 2026-11-28 (Jan's food set): the victuals goods file gives no pop type a demand
     card = _card("trade_goods")
-    m = re.search(r'blockoverride "row_label" \{ text = "PP_EU_GOODS_POPS_ROW" \}\s*blockoverride "row_goods" \{', card)
-    pops = re.findall(r"ShowPopTypeName\('(\w+)'\)", card[m.end():_block_end(card, m.end())])
     goods = (MOD_ROOT / "in_game/common/goods/pp_goods_victuals.txt").read_text(encoding="utf-8-sig")
-
-    def table(name: str) -> dict[str, float]:
-        body = re.search(rf"{name}\s*=\s*\{{([^}}]*)\}}", goods).group(1)
-        return {pop: float(value) for pop, value in re.findall(r"(\w+)\s*=\s*([\d.]+)", body)}
-
-    assert sorted(pops) == sorted(p for p, v in table("demand_add").items() if v > 0)
-    multiply = table("demand_multiply")
-    assert pops == sorted(pops, key=lambda p: -multiply[p])   # "nobles most"
+    assert "demand_add" not in "\n".join(line.split("#", 1)[0] for line in goods.splitlines())
+    assert "PP_EU_GOODS_POPS_ROW" not in card
 
 
 def test_trade_goods_odd_methods_exist():
@@ -616,14 +609,15 @@ def test_population_growth_scale_follows_the_store():
     assert [growth[s] for s in sorted(growth)] == sorted(growth.values())
     assert empty == 0 and growth[empty] == 0 and full == max(growth)
     decline = _rank_growth()
-    assert decline["town"] == decline["city"] == decline["megalopolis"] < decline["rural_settlement"] < 0
+    # cities and megalopolises carry the most, towns less (2026-11-25, Jan), rural settlements the least
+    assert decline["city"] == decline["megalopolis"] < decline["town"] < decline["rural_settlement"] < 0
     for step, rank in ((rural, "rural_settlement"), (towns, "town")):
         assert abs(growth[step] + decline[rank]) < 1e-9 and growth[step - 1] + decline[rank] < 0, step
     assert empty < rural < towns < grows < full
-    assert growth[grows] + decline["town"] > 0
+    assert growth[grows] + decline["city"] > 0
     starving = (MOD_ROOT / "main_menu/common/static_modifiers/pp_location_modifier_adjustments.txt").read_text(encoding="utf-8-sig")
     block = re.search(r"(?s)TRY_REPLACE:province_starving = \{(.*?)\n\}", starving).group(1)
-    assert float(re.search(r"\blocal_population_growth = (-?[\d.]+)", block).group(1)) < decline["town"]
+    assert float(re.search(r"\blocal_population_growth = (-?[\d.]+)", block).group(1)) < decline["city"]
 
 
 def test_banners_are_paintings_of_their_own():

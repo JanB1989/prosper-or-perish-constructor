@@ -1,0 +1,118 @@
+﻿# >>> eu5-building-pipeline:silver_mine:building
+silver_mine = {
+is_foreign = no
+increase_per_level_cost = 0.21
+price = pp_silver_mine_price
+max_levels = rural_building_cap
+pop_type = laborers
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+category = rgo_building_category
+custom_tags = { pp_mine_building }
+icon = silver_mine
+rural_settlement = yes
+town = yes
+city = yes
+megalopolis = yes
+build_time = village_build_time
+
+location_potential = {
+    raw_material = goods:silver
+}
+construction_demand = mercury_patio_construction
+ai_forbid_shutdown = no
+forbidden_for_estates = no
+important_for_AI = no
+
+unique_production_methods = {
+    pp_silver_mine_base_silver = {
+        icon_type = building_type
+        icon = silver_mine
+        manual_labor = 0.084
+        produced = silver
+        output = 0.07
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_silver_mine_no_secondary = {
+        icon_type = building_type
+        icon = silver_mine
+        category = building_maintenance
+    }
+    pp_silver_mine_lead = {
+        icon_type = building_type
+        icon = silver_mine
+        lumber = 0.047 # props, ore hearth wood
+        tools = 0.007 # picks, tongs
+        coal = 0.016 # lead smelting fuel
+        manual_labor = 0.05
+        produced = lead
+        output = 0.100
+        category = building_maintenance
+    }
+    pp_silver_mine_gold = {
+        icon_type = building_type
+        icon = silver_mine
+        lumber = 0.044 # props, parting hearths
+        tools = 0.006 # picks, tongs
+        coal = 0.012 # parting and cupellation fuel
+        manual_labor = 0.046
+        produced = goods_gold
+        output = 0.026
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_silver_mine_no_primary = {
+        icon_type = building_type
+        icon = silver_mine
+        category = building_maintenance
+    }
+    pp_silver_mine_fire_setting = {
+        icon_type = building_type
+        icon = silver_mine
+        lumber = 0.21
+        beeswax = 0.086
+        manual_labor = 0.43
+        produced = silver
+        output = 0.168
+        category = building_maintenance
+    }
+    pp_silver_mine_silver = {
+        icon_type = building_type
+        icon = silver_mine
+        lumber = 0.22 # pit props, galleries
+        tools = 0.044 # picks, wedges, hammers
+        beeswax = 0.065
+        coal = 0.088 # smelting and cupellation fuel
+        manual_labor = 0.31
+        produced = silver
+        output = 0.21
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_silver_mine_market_sales = {
+        icon_type = goods
+        icon = silver
+        offset = 0.017
+        produced = silver
+        output = 0.003
+        category = building_maintenance
+    }
+}
+
+
+modifier = {
+	local_laborers_desired_pop = 3.2 # job_room
+    local_population_growth = -0.00015
+    local_migration_attraction = 0.010
+    local_silver_output_modifier = 0.01125
+}
+	can_close = no # building_shutdown
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_silver
+}
+}
+# <<< eu5-building-pipeline:silver_mine:building

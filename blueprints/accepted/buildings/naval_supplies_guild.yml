@@ -31,11 +31,11 @@ building:
     graphical_tags = { factory_small }
     unique_production_methods = {
         pp_naval_supplies_guild_naval_supplies_guild_maintenance = {
-            lumber = 0.133
-            fiber_crops = 0.343
-            tar = 0.371
-            cloth = 0.034
-            manual_labor = 0.287
+            lumber = 0.12
+            fiber_crops = 0.31
+            tar = 0.33
+            cloth = 0.03
+            manual_labor = 0.47
             produced = naval_supplies
             output = 0.7
             debug_max_profit = guild_profit_margin
@@ -44,9 +44,9 @@ building:
     }
     unique_production_methods = {
         pp_naval_supplies_guild_market_sales = {
-            offset = 0.012
+            offset = 0.017
             produced = naval_supplies
-            output = 0.004
+            output = 0.006
             category = building_maintenance
         }
     }
@@ -72,6 +72,7 @@ localization:
     pp_naval_supplies_guild_price: "[ShowBuildingTypeName('naval_supplies_guild')|e] Price"
     naval_supplies_guild_slot_0: "[ShowBuildingTypeName('naval_supplies_guild')|e] Work"
     pp_naval_supplies_guild_naval_supplies_guild_maintenance: Naval Supplies
+    pp_naval_supplies_guild_naval_supplies_guild_maintenance_desc: "Ropemakers twist hemp into cordage, and the yard tars rope and timber against the sea. Every ship needs miles of rope and barrels of pitch."
     pp_naval_supplies_guild_market_sales: Market Sales
     pp_naval_supplies_guild_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
     naval_supplies_guild_slot_1: Market

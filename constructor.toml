@@ -1,6 +1,6 @@
 [project]
 name = "Prosper or Perish Constructor"
-mod_root = "mod/Prosper or Perish (Population Growth & Food Rework)"
+mod_root = "mod/pp"
 
 [artifacts]
 root = "artifacts"
@@ -56,13 +56,13 @@ burgher_building_employment_size = 0.3
 # Provisioning slot of calorie buildings (provisioning.py): per level of a building whose base output equals the
 # reference, the gold of its own good bought back and the Province Food per gold of that good.
 provision_input_per_level = 0.08
-provision_food_per_gold = 12
+provision_food_per_gold = 10.8   # 12 until 2026-11-28 (Jan's food set after run 2ae8dd7a: staple food makers' Province Food x0.9)
 provisioning_reference_base_output = 0.06
 # Crop farms (farm v3, 2026-10-02): Provision takes a token of the crop and makes a fixed Province Food amount per
 # level, so the farm sells nearly all its crop and Provision is its AI gate (open at any crop price); the AI's price
 # response is the farm's ai_construct_weight (config/crop_farms.toml [general.ai_construct_weight]).
 crop_provision_input_gold = 0.01
-crop_provision_food_per_level = 1.5
+crop_provision_food_per_level = 1.35   # 1.5 until 2026-11-28 (Jan's food set: farm food x0.9)
 
 # Fewer workers per level (2026-10-03, Jan): every building of the pop type whose employment_size is the reference gets
 # the new size at finalize (after the footprint, which keeps the reference, so population capacity stays). Output and
@@ -112,6 +112,7 @@ sync_geography = true
 apply_on_build = true
 # Improvements (2026-10-05, Jan): every level is worth the World Builder's one unit (5,000 people) and no building has
 # more than 15 levels, so level counts and prices are comparable; caps never clamp the 1337 works (see write_setup).
+# Since 2026-11-27 most improvements merge two of those levels into one ([worldbuilder.level_scale] below).
 level_limit = 15
 
 # Hand-set flavour effects on the shore modifiers (pp_wb_coastal, pp_wb_lake), next to the fitted rows.
@@ -162,6 +163,34 @@ woods = 0.075
 peat = 0.15                        # bog ground
 clay = 0.075                      # mud in the wet season
 
+# Hand-set attribute effects (2026-11-22, Jan; first values, to be tuned): small flavour lines per World Builder class,
+# `<class> = { <modifier> = <value> }`. `ppc worldbuilder apply` writes them into the climate/vegetation/topography class
+# injects and the soil/fertility static modifiers, like the hostile movement cost above, and adds them on top of what the
+# class already carries (vanilla's class lines stay). Capacity, food, hostile movement and the goods the World Builder fit
+# owns stay out (the stage refuses them); an output line hits every source of the good in the location, its RGO and every
+# building making it. Keep the output lines small (Jan). Rivers and shores have their own sections.
+[worldbuilder.attribute_effects.climate]
+arctic = { local_fur_output_modifier = 0.10 }             # fur RGOs, Forest Villages
+subpolar = { local_fur_output_modifier = 0.10 }
+subpolar_oceanic = { local_fur_output_modifier = 0.05 }
+
+[worldbuilder.attribute_effects.vegetation]
+tundra = { local_fur_output_modifier = 0.05 }             # adds to the cold climates' line
+coniferous_forest = { local_tar_output_modifier = 0.10 }  # pine resin: Tar Kilns
+marsh = { local_road_building_time = 0.30 }               # the class has no road line of its own (as grasslands)
+swamp = { local_road_building_time = 0.30 }               # on top of the class's +100 % (as forest): +130 %
+
+[worldbuilder.attribute_effects.soil_type]
+clay = { local_clay_output_modifier = 0.10 }              # clay RGOs, Clay Pits/Washmills, fireclay and alum side methods
+stony = { local_road_building_time = -0.20 }              # gravel for the roadbed at hand
+peat = { local_road_building_time = 0.30 }                # bog ground has to be drained first
+
+[worldbuilder.attribute_effects.fertility]
+very_high = { local_supply_limit_modifier = 0.10 }        # armies live off rich land
+high = { local_supply_limit_modifier = 0.05 }
+low = { local_supply_limit_modifier = -0.05 }
+very_low = { local_supply_limit_modifier = -0.10 }
+
 [worldbuilder.buildings.map]
 # World Builder ledger type -> blueprint key
 clearing = "land_clearance"
@@ -206,6 +235,62 @@ family = "field_management"
 strength = 3.0
 place_at_start = true
 gate = [{ culture = ["wu_culture","yue_wu_culture","wuzhou_culture","xuanzhou_culture","jixi_culture"], province = ["ningguo_province","huizhou_province","hangzhou_province","huzhou_province","jinhua_province","chuzhou_province","shaoxing_province","ningbo_province","taizhou_province"], climate = ["subtropical","subtropical_monsoon"], topography = ["hills","mountains","plateau","rolling"] }]
+
+# Development from land improvements (2026-11-28, Jan; not tested in game). Development is how far the land itself has
+# been adapted to human life (cleared, drained, irrigated, terraced), judged as if every person and building were gone.
+# Every land improvement level adds, in raw_modifier, local_monthly_development = its land (1 = 1,000 people of land,
+# the handover's people per level as the stage writes it) x base x the weight of its kind (`ppc worldbuilder apply`,
+# buildings.patch_improvement_blueprints). Long-run points a level sustains = monthly gain / decay per point (the
+# development static modifier's local_monthly_development, -0.0001 a month; -0.0003 for a few hours on 2026-11-28):
+# with base 0.00002 one 10k level at weight 1 sustains 0.0002 / 0.0001 = 2 points, with a time constant of
+# 1 / (0.0001 x 12) = 830 years, so inside the game's 500 years what counts is the gain itself: about 0.23 points per
+# century per 10k level at weight 1 (0.0002 x 12 x 100 = 0.24, less the slow decay). Lines are rounded to 5 decimals
+# (vanilla's precision for development lines).
+[worldbuilder.improvement_development]
+# 2026-11-28 night (Jan, after run b46dfe26: the Yangtze delta went 32 -> 82 and Bengal 26 -> 69): 0.00003 -> 0.00002
+base_per_1000_people = 0.00002
+decay_per_point = 0.0001            # keep equal to the development static modifier's decay (a test checks it); 0.0003 for a few hours on 2026-11-28
+
+# Weights by kind (2026-11-28, Jan: "a little bit dependent on the type of improvement"): works that reshape the land for
+# good weigh more, plain clearance 1, the field-management tiers (a way of farming more than a change of the land) less.
+[worldbuilder.improvement_development.weights]
+land_clearance = 1.0
+# Field management 0.8, not lower: it is the largest cap nearly everywhere outside the rice lands, so at 0.6 the
+# Low Countries and the Po lost a third of their ceiling against the unweighted rule (measured 2026-11-28).
+field_management = 0.8
+field_management_convertible = 0.8
+field_management_improved = 0.8
+jiangnan_hill_terraces = 1.5          # terraced hillsides
+irrigation_systems = 1.3              # canals, wells, tanks
+irrigated_fields = 1.2                # levelled, bunded and channelled fields
+paddy_water_control = 1.3             # paddy dikes, sluices and drains
+jiangnan_canal_network = 1.4          # the delta's canals and dikes
+bund = 1.3                            # flood bunds and dikes
+field_drainage = 1.4                  # ditches and drains on wet ground
+polders = 1.5                         # land won from water
+qanats = 1.4                          # underground galleries
+khmer_baray = 1.4                     # reservoirs and channels
+incamisana = 1.5                      # Andean terraces and canals
+
+# Cap factors (2026-11-28, Jan: "Polder caps increase ... maybe even double", then the same day: "Give them some
+# normally and then some from their advances, and make it strong enough that they get really strong through the
+# polders"): a building's max level = (base + the owner's `modifier`) x its World Builder cap equation (clamps included),
+# before the levels of the buildings sharing its cap come off (buildings.cap_factor_spec; the handover stays untouched;
+# the game start uses the plain cap, so the 1337 works do not change). Each listed advance adds its step to the country
+# modifier (generated TRY_INJECT, in_game/common/advances/pp_wb_cap_factor_advances.txt). Polders share the water works'
+# cap: a polder location may take (factor) x that room in polders; the other water works keep the plain cap minus the
+# polder levels. Measured 2026-11-28 (long-run development with every cap full, decay -0.0001): Holland 49 at x1.5,
+# 66 at x4, 68 at x5 (most locations then reach development 100); Emilia 64, Lombardy 50.
+[worldbuilder.improvement_cap_factor.polders]
+base = 1.5                                   # every polder builder (the unlock, polders_advance, is Netherlandish)
+modifier = "pp_polders_cap_factor"
+
+[worldbuilder.improvement_cap_factor.polders.advances]
+polders_advance = 0.5               # age 2, Netherlandish culture group: the unlock itself, x2.0 with it
+an_early_urbanization = 1.0         # age 3, Netherlandish: towns finance the drainage boards (x3.0)
+fla_prospering_agriculture = 1.0    # age 3, Flanders only: the Flemish husbandry on reclaimed land
+netherlandish_ship_building = 1.0   # age 4, Netherlandish: millwrights and the wind-driven pumping mill (x4.0)
+a_trading_hub = 1.0                 # age 5, Holland / the Netherlands: merchant capital drains the great lakes, Beemster 1612 (x5.0)
 
 [worldbuilder.compat]
 # Vanilla scripts that test specific climate/vegetation/topography classes. They are copied into the mod with every
@@ -260,6 +345,49 @@ replace = [
 file = "main_menu/gfx/map/city_data/templates.txt"
 replace = [
   { find = "has_building_with_at_least_one_level:farming_village = 1", with = "has_building_with_at_least_one_level:wheat_farm = 1\n\t\t\t\thas_building_with_at_least_one_level:rice_farm = 1\n\t\t\t\thas_building_with_at_least_one_level:millet_farm = 1\n\t\t\t\thas_building_with_at_least_one_level:maize_farm = 1\n\t\t\t\thas_building_with_at_least_one_level:legume_farm = 1\n\t\t\t\thas_building_with_at_least_one_level:potato_farm = 1\n\t\t\t\thas_building_with_at_least_one_level:olive_farm = 1\n\t\t\t\thas_building_with_at_least_one_level:cattle_farm = 1", count = 1 },
+]
+
+# Literacy conditions (2026-11-28, Jan): vanilla compares the country's average literacy with numbers the mod's literacy
+# (commoners near history's few percent, the learned classes high) never reaches. Each reads the literacy of one pop
+# type in the capital instead (scripted_triggers/pp_literacy_condition_triggers.txt, script value pp_learned_literacy;
+# thresholds and the timing table: AGENTS.md "Literacy Conditions and Sources 2026-11-28",
+# tests/test_literacy_conditions.py). The two disasters are in disaster_growing_pain.py (CONDITIONS), the scholars'
+# zeal in the navigation patch of 00_catholic.txt.
+[[worldbuilder.compat.replacements]]
+# England's Royal Society: the capital's burghers instead of every pop of the capital at 50
+file = "in_game/common/decisions/flavor_decisions_eng.txt"
+replace = [
+  { find = "average_location_literacy > 50", with = "pp_royal_society_literacy_trigger = yes # PP literacy conditions (vanilla: average_location_literacy > 50)", count = 1 },
+]
+
+[[worldbuilder.compat.replacements]]
+# Sola Scriptura: the literate-realm event and its counterpart read the capital's burghers (vanilla: country average 30)
+file = "in_game/events/religion/church_aspects.txt"
+replace = [
+  { find = "average_country_literacy > 30", with = "pp_literate_reformed_realm_trigger = yes # PP literacy conditions (vanilla: average_country_literacy > 30)", count = 1 },
+  { find = "average_country_literacy < 30", with = "pp_literate_reformed_realm_trigger = no # PP literacy conditions (vanilla: average_country_literacy < 30)", count = 1 },
+]
+
+[[worldbuilder.compat.replacements]]
+# Imperial examination candidates: the capital's learned classes / 8 (vanilla: country average / 4)
+file = "in_game/events/imperial_examination_events.txt"
+replace = [
+  { find = "value = root.average_country_literacy\n\t\t\t\t\tdivide = 4", with = "value = root.capital.pp_learned_literacy # PP literacy conditions (vanilla: root.average_country_literacy / 4)\n\t\t\t\t\tdivide = 8", count = 18 },
+]
+
+[[worldbuilder.compat.replacements]]
+# the peasants' Local Schools: country average above 8 (vanilla 20); the file is also widened (vanilla_files)
+file = "in_game/common/building_types/estate_buildings.txt"
+replace = [
+  { find = "average_country_literacy > 20", with = "pp_local_schools_literacy_trigger = yes # PP literacy conditions (vanilla: average_country_literacy > 20)", count = 1 },
+]
+
+[[worldbuilder.compat.replacements]]
+# 2026-11-29 (Jan): the Black Death's mortality roll narrower, same mean; four runs lost 28-37 % of Western Europe
+# from this roll alone. The file is also widened (vanilla_files).
+file = "in_game/common/diseases/bubonic_plague.txt"
+replace = [
+  { find = "mortality_rate = { 0.3 0.6 }", with = "mortality_rate = { 0.40 0.50 } # PP 2026-11-29 (vanilla { 0.3 0.6 })", count = 1 },
 ]
 
 [worldbuilder.navigation_scripts]
@@ -366,9 +494,13 @@ replace = [
 
 [[worldbuilder.navigation_scripts.patches]]
 # water access, sea only (EU5 1.4): mariners' zeal from sea ports
+# literacy conditions (2026-11-28, Jan; AGENTS.md "Literacy Conditions and Sources 2026-11-28"): the scholars' zeal of a
+# literate realm reads the capital's learned classes / 20 instead of the country average / 12
 file = "in_game/common/religious_order_zeal_modifiers/00_catholic.txt"
 replace = [
   { find = "is_port = yes", with = "is_port = yes pp_is_sea_coast = yes", count = 1 },
+  { find = "\t\taverage_country_literacy > 0\n", with = "\t\tcapital ?= { pp_learned_literacy > 0 } # PP literacy conditions (vanilla: average_country_literacy > 0)\n", count = 1 },
+  { find = "\t\tvalue = average_country_literacy\n\t\tdivide = 12\n", with = "\t\tvalue = capital.pp_learned_literacy # PP literacy conditions (vanilla: average_country_literacy / 12)\n\t\tdivide = 20\n", count = 1 },
 ]
 
 [[worldbuilder.navigation_scripts.patches]]
@@ -446,7 +578,7 @@ replace = [
 file = "in_game/events/DHE/flavor_CAS.txt"
 replace = [
   { find = "is_coastal = yes", with = "pp_is_sea_coast = yes", count = 14 },
-  { find = "is_port = yes", with = "is_port = yes pp_is_sea_coast = yes", count = 1 },
+  { find = "is_port = yes", with = "is_port = yes pp_is_sea_coast = yes", count = 2 },   # 1.4.8: trigger + effect of flavor_cas.35/36
 ]
 
 [[worldbuilder.navigation_scripts.patches]]
@@ -688,6 +820,68 @@ max_cookshop_levels_per_location = 6
 laborer_conversion_share = 0.5        # share of a location's peasants that may become the Cookshops' laborers
 # No setup exceptions (2026-10-23, Jan): a vanilla setup building that fails its building's rank, location_potential or
 # allow is removed from the setup (start_simulation drop_invalid); no building rule names start locations.
+[worldbuilder.start.foundations]
+# Education pyramid (2026-11-27, Jan): a building of the game start brings the buildings it is built upon, so the
+# start still holds only what could be built there. The 23 historic Universities need two Library levels in their
+# place (the University's allow): building = { needed building = levels }. Laid before the invalid rows are dropped.
+# Four since 2026-11-29 (education half steps: Library levels 2 / 4 / 6, a University needs four).
+university = { library = 4 }
+
+[worldbuilder.start.merchant_houses]
+# Merchant houses (trade_office, fondaco, hanseatic_kontor; 2026-11-24, Jan; AGENTS.md "Merchant Houses"): the whole
+# start list ("TAG:building:location:step"); every vanilla house row is replaced by it. Each house must stand on a site
+# by its building's rules (the build fails otherwise), one per owner and market (config/start_markets.txt), no
+# landless bank or trading house as builder except `landless_builders`, step 1, step 2 only for the great houses.
+# tests/test_merchant_houses.py checks it. Estimated cap (1 + 7 x raw trade reach, from run 5023bdba at 1342) in
+# brackets after each builder. Historic houses on sites the rule refuses: AGENTS.md "Merchant Houses".
+landless_builders = ["HSA"]   # the Hanseatic League is a building country in vanilla and the Kontor's only builder
+houses = [
+  # Venice [8]
+  "VEN:trade_office:constantinople:2",  # the Venetian quarter
+  "VEN:trade_office:alexandria:2",      # the fondaci dei Veneziani
+  "VEN:trade_office:trebizond:1",       # fondaco from 1319
+  "VEN:trade_office:tunis:1",           # fondaco by treaty
+  "VEN:trade_office:bruges:1",          # the Flanders galleys' consul
+  "VEN:trade_office:london:1",          # the Flanders galleys
+  "VEN:trade_office:naples:1",
+  # Genoa [6] (Pera is Genoa's own; Caffa is the Horde's in game)
+  "GEN:fondaco:kaffa:2",                # Caffa, head of the Genoese Black Sea trade
+  "GEN:trade_office:alexandria:1",
+  "GEN:trade_office:tunis:1",
+  "GEN:trade_office:sevilla:1",         # the largest Genoese colony in Castile
+  "GEN:trade_office:bruges:1",          # the Genoese loggia
+  "GEN:trade_office:trebizond:1",       # Leontokastron
+  # Aragon, the Catalan consulates [5]
+  "ARA:trade_office:tunis:1",
+  "ARA:trade_office:alexandria:1",
+  "ARA:trade_office:constantinople:1",
+  "ARA:trade_office:sevilla:1",
+  "ARA:trade_office:messina:1",
+  # Granada [4] (vanilla's trans-Saharan offices on the two sites left)
+  "GRA:trade_office:fez:1",
+  "GRA:trade_office:niani:1",
+  # the Hanseatic League [1 by rule, landless; history demands its four kontors]
+  "HSA:hanseatic_kontor:london:2",      # the Steelyard
+  "HSA:hanseatic_kontor:bruges:2",
+  "HSA:hanseatic_kontor:novgorod:2",    # the Peterhof
+  "HSA:hanseatic_kontor:bergen:1",      # Bryggen
+  # Pisa [5]
+  "PIS:trade_office:tunis:1",           # the Pisan fondaco
+  # Ragusa [7]
+  "RAG:trade_office:constantinople:1",
+  # the Mamluks [4]: the Karimi merchants of Egypt in Aden
+  "MAM:trade_office:adan:1",
+  # Rasulid Yemen [4]: Arab merchants of Calicut
+  "YEM:trade_office:kozhikode:1",
+  # Hormuz [6]: Persian merchants in Cambay, Calicut and Quanzhou
+  "ORM:trade_office:khambat:1",
+  "ORM:trade_office:kozhikode:1",
+  "ORM:trade_office:jinjiang:1",
+  # Yuan China [4]: Chinese traders at Temasek
+  "CHI:trade_office:temasek:1",
+  # Kilwa [6]: the Sofala gold trade
+  "ZAN:trade_office:sofala:1",
+]
 [worldbuilder.start.processors]
 # raw material -> building placed at game start (its laborers are converted from local peasants); levels as before
 alum = { building = "alum_quarry", levels = 1 }
@@ -778,7 +972,7 @@ pop_demand_scale = 0.305  # observed pop demand vs the goods file's demand_add x
 # victuals per building level as the market shows them (food-check refits). Cookshops make none since 2026-09-25 (Serve
 # only); the Grange packs 1.5 per level loose, the harbour Victualling Yard makes 3 (20 food + shipped grain) and the
 # Tavern buys 2 (the former 90-food Victualler's measured 1.8 x 2/3).
-producers = { victualling_yard = 0.932, grange = 0.6 }   # 2026-10-03: the Yard ships grain only; the Grange packs 24 food
+producers = { victualling_yard = 0.75, grange = 0.6 }   # 2026-10-03: the Yard ships grain only; the Grange packs 24 food; Yard 0.932 -> 0.75 2026-11-28 (Jan's food set)
 consumers = { tavern = 1.2, lumber_mill = 0.3 }
 [worldbuilder.start.province_food]
 # Province Food (the local_food good, 1 food per unit) one staffed level makes on top of its local_monthly_food, as the
@@ -816,8 +1010,8 @@ capacity = { per_development = 2.13, per_population_k = 11.64, per_location = 57
 # 2026-09-30: the three victuals buildings scaled x0.4 (inputs, outputs and food modifier together)
 tavern_victuals_per_level = 0.8    # victuals a staffed Tavern buys per month (24 food, 30 per victual)
 yard_victuals_per_level = 0.6      # victuals a staffed Grange packs per month (24 food, loose stores)
-harbor_yard_victuals_per_level = 0.932   # victuals a staffed harbour Victualling Yard makes (2.33 shipped grain, no store
-                                         # food since 2026-10-03)
+harbor_yard_victuals_per_level = 0.75    # victuals a staffed harbour Victualling Yard makes (2.33 shipped grain, no store
+                                         # food since 2026-10-03); 0.932 until 2026-11-28 (Jan's food set: the Yard weaker)
 grange_at_start = false           # no Granges at game start (2026-10-03): every store starts far above its rest point;
                                   # the AI builds Granges where food really piles up (the Grange's ai_construct_weight)
 # Food deficits (2026-10-03, Jan: farms almost always where they make sense, Taverns only in rare cases): before any
@@ -832,7 +1026,7 @@ granary_store_months = 60.0
 # for offset and the food is the flat local_monthly_food only
 cookshop_serve_share = 1.0
 cookshop_drink_food = 0.0          # drink slot Province Food per level (none since 2026-10-03: drinks sell for offset)
-victuals_target = 1.1              # per market: victuals supply >= demand (Taverns + pops) x this
+victuals_target = 1.0              # per market: victuals supply >= demand (Taverns + pops) x this; 1.1 until 2026-11-28 (Jan's food set)
 yard_surplus_share = 0.25          # Yards only in pools that feed themselves by more than +25 %
 yard_min_capacity_months = 20.0    # ... and whose store can reach the Grange's band (20 months)
 harbor_yard_min_capacity_months = 12.0   # the harbour Yard's band starts lower (break-even about 12 months stored)
@@ -851,8 +1045,9 @@ serve_fallback_raw_goods_share = 0.5   # when the market cannot supply the Taver
 margin = 2.0
 [worldbuilder.start.construction_materials.goods.lumber]
 producers = { lumber_mill = 0.70, water_sawmill = 1.0, lumber_mill_improved = 1.0 }
-rgo_output_per_location = 0.58     # lumber is also a raw material: nb.eu5 RGO output 2,905 on 2,514 locations,
-                                   # halved by global_raw_material_output -0.5 (2026-10-03)
+rgo_output_per_location = 0.32     # lumber is also a raw material: nb.eu5 RGO output 2,905 on 2,514 locations, 0.58 at
+                                   # global_raw_material_output -0.5 (run 16fe282a measured 0.55-0.57), x 0.40 / 0.55 at -0.65
+                                   # (0.42), x 0.30 / 0.40 at -0.75 (2026-11-28)
 place = ["lumber_mill"]
 construction_per_million_pops = 0.61
 per_tavern = 0.25
@@ -906,6 +1101,24 @@ buildings = { wheat = "wheat_farm", rice = "rice_farm", millet = "millet_farm", 
 # multiply levels, divide people per level; 1.0 keeps the World Builder units. Empty since 2026-10-05: the World Builder
 # itself fits every improvement in one 5,000-people unit (was irrigated fields 8, field management 3, land clearance and
 # irrigation systems 2, which let irrigated fields stack to 160 levels).
+# Merged levels since 2026-11-27 (Jan: "twice as big, twice the price, half as many levels"): the AI values a level at
+# its capacity, and a 5,000-people level ranked just below every farm in the queues (China built half its room). 0.5 =
+# one level holds 10,000 people, at most 8 levels; the niche members (the field management tiers, Jiangnan works) follow
+# their family. The water works (irrigation systems, qanats, bunds, drainage, polders and their niches) keep 5,000: two
+# thirds of their caps are one level, and merging would double or delete them. Rounding: [worldbuilder.level_rounding].
+# Blueprint prices x2.05 and increase_per_level_cost 0.13 (0.10 after [building_scaling]) keep the gold per person of a
+# full build-out; employment_size x2 keeps the workers per person.
+land_clearance = 0.5
+field_management = 0.5
+irrigated_fields = 0.5
+paddy_water_control = 0.5
+
+[worldbuilder.level_rounding]
+# Merged levels (level_scale below 1, worldbuilder/buildings.py merge_rounding): offset added to the merged cap sum before
+# the engine floors it (0.3: even caps stay exact, the world's room at game start within 1.5 % per building), and
+# first_level keeps one level where the unmerged cap held one (no location loses a building it had room for).
+offset = 0.3
+first_level = true
 
 [worldbuilder.farm_land]
 # capacity units (1 unit = 1,000 people) a farm level takes from subsistence land, and the land that must stay.
@@ -914,6 +1127,11 @@ buildings = { wheat = "wheat_farm", rice = "rice_farm", millet = "millet_farm", 
 arable = { land = 5, reserve = 0 }
 plantation = { land = 10, reserve = 0 }
 herd = { land = 2, reserve = 0 }
+# 2026-11-28 (Jan, farm tiers): the later crop farm tiers take less land per level (were arable, 5): an upgrade frees
+# land for more levels, which employ more peasants (config/crop_farms.toml tier_output_scale, tier_employment_size)
+arable_tier1 = { land = 4, reserve = 0 }
+arable_tier2 = { land = 3, reserve = 0 }
+arable_tier3 = { land = 2, reserve = 0 }
 
 [worldbuilder.farm_land.classes]
 # cash crops take twice the land of grain; their methods carry the throughput to pay for it (2026-09-26: outputs x4)
@@ -926,6 +1144,10 @@ plantation = [
 # the English royal forest and the elephant hunting grounds produce on the land too (2026-10-27, Jan; were the
 # land_reserve footprint class)
 herd = ["sheep_farms", "hurdled_sheepcotes", "enclosed_sheep_walks", "horse_breeders", "stud_farm", "elephant_kraal", "camel_herders", "camel_stud", "cattle_farm", "cattle_farmstead", "cattle_rotations", "cattle_model_farm", "eng_royal_forest", "elephant_hunting_grounds"]
+# 2026-11-28 (Jan, farm tiers): the arable crop farms' tiers 1-3 (config/crop_farms.toml tier_land_class); tier 0 stays arable
+arable_tier1 = ["wheat_farmstead", "rice_farmstead", "millet_farmstead", "maize_farmstead", "legume_farmstead", "potato_farmstead", "olive_farmstead"]
+arable_tier2 = ["wheat_rotations", "rice_rotations", "millet_rotations", "maize_rotations", "legume_rotations", "potato_rotations", "olive_rotations"]
+arable_tier3 = ["wheat_model_farm", "rice_model_farm", "millet_model_farm", "maize_model_farm", "legume_model_farm", "potato_model_farm", "olive_model_farm"]
 
 [building_footprint]
 # Every accepted blueprint carries `footprint: <class>`. ppc build/sync writes
@@ -965,10 +1187,13 @@ extractive_open = 0           # 0.05 quarries, pits, diggings, salt pans
 
 # Which buildings WITHOUT goods output may be closed (2026-10-05, Jan): "never" writes can_close = no and
 # ai_forbid_shutdown = yes into the building (finalize step, building_shutdown.py; ppc shutdown apply|check), "keep"
-# leaves the engine default. Keyed by footprint class; a blueprint overrides with `shutdown: never | keep`.
-# Buildings with a goods output are never touched (a producer that loses money must stay closable). Why: the AI's
-# maintenance budget closed and reopened temples, libraries, marketplaces ... 5-13 times a game; only military
+# leaves the engine default. Keyed by footprint class; a blueprint overrides with `shutdown: never | keep`. Why: the
+# AI's maintenance budget closed and reopened temples, libraries, marketplaces ... 5-13 times a game; only military
 # buildings are worth mothballing.
+# Buildings WITH a goods output (2026-11-27, Jan; until then never touched): nobody closes them. Each gets
+# can_close = no and nothing else, whatever its class below says, so the player's button and the AI's closing are both
+# gone while the AI still subsidises (no ai_forbid_shutdown). A producer that loses money lays workers off instead, and
+# [job_room] takes its room for the class with them. A blueprint's `shutdown: keep` leaves a producer closable.
 [building_shutdown.classes]
 farm_land = "keep"
 capacity_source = "never"
@@ -996,6 +1221,28 @@ military_grounds = "keep"
 estate_land = "never"
 extractive_open = "never"
 
+[job_room]
+# The people of a class take its room, their workplaces give it back (2026-11-27, Jan: "I want surplus to demote";
+# job_room.py, finalize, after the employment cut). The engine counts a building's jobs in the class's equilibrium
+# whether anyone works there or not, and nothing on a building can take that room away again (every block of a
+# building is scaled by its input fulfilment, 0 while nobody works there). So each person of a listed class takes
+# room_per_head places (the pop type's pop_percentage_impact: local_<pop>_desired_pop_scaled = -k, hand-written in
+# pp_pop_adjustments.txt, checked at every build), and every blueprint building with a goods output and that pop type
+# gives k x its jobs back per level in `modifier` (scaled by staffing; the size follows the building's final
+# employment_size). Idle people of the class allowed = (flat room + unfilled jobs) / (1 + k): an unfilled job and
+# every flat source of room counts 1 / (1 + k), so the flat room numbers the mod sets for a listed class are its
+# old ones x (1 + k): location ranks, schooling buildings, the RGO level (laborers work there: 1.5 -> 7.5 gives
+# the workers' room back too) and devastation's cut. The same pass writes the one-off start step for the burghers
+# (pp_job_room_start: a day into a new game it fills the open jobs from the peasants, because the engine sizes the
+# classes before any building has workers). Laborers need no start step but the pops setup (2026-11-28): the game's
+# start fills a class up to its room as the room reads with the setup's people, and the setup held 2 M laborers, so
+# with the RGO level at 7.5 it made 142 M on day 0 (the evening of 11-27, withdrawn then). The World Builder stage
+# now writes the laborers outside the buildings into the pops setup, per location 1.5 x the RGO level plus the
+# rank's flat room, from the peasants' own groups (config/start_laborers.csv, tools/start_laborers.py); the game
+# adds the building workers itself and ends where it did without the rule. AGENTS.md "Job Room".
+room_per_head = { burghers = 4, laborers = 4 }
+not_buildings = []
+
 [age_food]
 # Food relief by age (2026-10-03, Jan: age 2 stays tough, age 3 brings decent relief, later ages keep the progression;
 # age_food.py, `ppc age-food apply|check`, the crop farm generator reads it for the farm tiers).
@@ -1009,11 +1256,15 @@ extractive_open = "never"
 # 2026-10-07 (Jan, start food deficits): ages 1-2 flat food 1.5 -> 1.75 (the start-tier staple buildings outside this
 # table moved by the same +0.25 by hand: fishing/forest village, orchard, ocean fishery, sheep); later ages unchanged
 # 2026-10-14 (Jan: late growth flat, ~+250 M people short by 1837): ages 4/5 flat food 4.5 / 6.0 -> 9.0 / 12.0
-age_1_traditions = { flat_food = 1.75, throughput = 1.0 }
-age_2_renaissance = { flat_food = 1.75, throughput = 1.0, advance = "food_advance_renaissance", global_food_decay = 0.0 }
-age_3_discovery = { flat_food = 3.5, throughput = 1.15, advance = "new_world_crops", global_food_decay = -0.0008 }
-age_4_reformation = { flat_food = 9.0, throughput = 1.35, advance = "food_advance_reformation", global_food_decay = -0.0005 }
-age_5_absolutism = { flat_food = 12.0, throughput = 1.45, advance = "food_advance_absolutism", global_food_decay = -0.0005 }
+# 2026-11-28 (Jan's food set after run 2ae8dd7a: farm food -10 %, subsistence stronger): every flat_food x0.9, was
+# 1.75 / 1.75 / 3.5 / 9.0 / 12.0 (the hand-set start-tier staple buildings outside this table by the same factor)
+age_1_traditions = { flat_food = 1.575, throughput = 1.0 }
+age_2_renaissance = { flat_food = 1.575, throughput = 1.0, advance = "food_advance_renaissance", global_food_decay = 0.0 }
+age_3_discovery = { flat_food = 3.15, throughput = 1.15, advance = "new_world_crops", global_food_decay = -0.0008 }
+# 2026-11-29 (Jan, growth replay on run 0f0a5482: food relief from the mid game to the late game): food decay
+# age 4 -0.0005 -> 0, age 5 -0.0005 -> -0.0015
+age_4_reformation = { flat_food = 8.1, throughput = 1.35, advance = "food_advance_reformation", global_food_decay = 0.0 }
+age_5_absolutism = { flat_food = 10.8, throughput = 1.45, advance = "food_advance_absolutism", global_food_decay = -0.0015 }
 # AI weight of a farming upgrade where its predecessor stands (divided by owner income + 10, like the farm weight):
 # the engine gives a replacement no profit gate but only AI_UPGRADE_BUILDING_UTILITY (0.001), so farmsteads stalled at
 # 19 % (run b033350e, 1550)
@@ -1038,6 +1289,24 @@ price_floor_share = 0.2       # balance labour at its price floor: 20 % of the d
 tolerance = 0.02              # a method within this share of its class is left alone (a rounding step moves about 0.01)
 min_good_share = 0.05         # goods worth less than this share of a method's input cost are folded into the rest
 max_goods = 4                 # at most this many goods per method besides labour (the cheapest go first)
+# Stockpile branch (2026-11-01, Jan): building inputs are 59 % of world demand in run 67859be2, and pop cuts cannot reach iron,
+# tools or lumber. Every share class pays this much more labour (the cost stays, the goods scale down about 10 %), except:
+extra_share = 0.09
+extra_share_skip = ["hand_work", "plantation", "logistics", "logistics_hand"]  # already labour-heavy, or slaves stand for the work
+extra_share_spare_goods = ["local_food", "province_food_sales", "victuals"]    # buildings making these or a staple food keep their share (staples are fine)
+extra_share_spare_buildings = ["cookshop", "public_kitchen"]                   # they sell their meals for offset, their food is a flat modifier
+
+[production_labour.producers]
+# Labour yards (every method whose output is manual_labor; 2026-11-28, Jan: "They should not make a profit at base price
+# and should make a profit once the price increases a little bit. And there need to be tests for this"). Prices as
+# shares of labour's default price (5): at the floor (price_floor_share, 1 gold) no method makes a profit and none
+# passes the AI's margin gate; every method breaks even at break_even_share (1.5 gold) and pays at open_share (1.6
+# gold), where the Market leg opens too. Inputs are priced at their settled market price (start_market_stock.csv x
+# the default price): in run 2ae8dd7a the yards' inputs stood at 0.3-0.5 of default, so a recipe balanced at default
+# prices (break-even 2.2-2.5) still paid at the floor. Pinned dummy goods ([production_gate] pinned_goods) sit at the
+# floor share. tests/test_labour_producers.py finds the methods in the compiled mod.
+break_even_share = 0.30
+open_share = 0.32
 
 [farm_level_cost]
 # Farms (footprint farm_land) repeat their levels cheaper: this factor x the goods-derived increase_per_level_cost
@@ -1100,15 +1369,329 @@ pinned_goods = ["local_food", "offset", "logistics"]
 # is (1 + output modifiers) x the good's market price / base price x margin, so the AI builds when the good is dear and
 # stops when it is cheap: at margin 1.0 and the 1.05 threshold it opens at 1.05x the base price without output bonus,
 # earlier on good land. Storage-leg gates (grange, tavern), services and logistics keep their own gate.
-margin = 1.0
+# Stockpile prices (branch stockpile-prices, 2026-11-02, Jan): the engine's default prices are x1.55 (see [stockpile_prices]),
+# so the leg's margin = 1.05 / (1.55 x the price / default it should open at). This gate sets where stocks settle: the AI
+# stops building below it, whatever the demand. 1.06 opens at 0.64x the default (0.99x the old base price), about 2.9 months
+# of stock where supply meets demand, 5.0 with +20 % output (at x1.6: 0.62x, 3.3 and 5.5; 0.667 at x2 opened at 1.3 and 2.7,
+# run 67859be2 sat there). Watch: at 1.0 and x2 (5.2 months) producers refined locally in the trade simulator.
+margin = 1.06
 # Steel (2026-10-15): nothing demands steel until some exists (its users switch methods only when it is in the market), so
-# its price sat at the base price and the 1.0 leg never opened; no steel mill in 9 full runs. At 1.06 it opens from 0.99x.
-margin_by_good = { steel = 1.06 }
+# its price sat at the base price and the 1.0 leg never opened; no steel mill in 9 full runs. Kept 1.06x the others' margin.
+# Labour (2026-11-28, Jan: "at floor price the labour yard should not make money"): labour's base price is its floor (1
+# gold), so the 1.06 leg opened at the floor and the AI built 2,280 Daywork Yard levels by 1402 in run 2ae8dd7a with
+# labour never short. 0.67 opens at 1.05 / 0.67 = 1.57 gold (0.31 of the default; the 0.001 steps of the leg amounts
+# move it a little), just above the yards' break-even of 1.5 and below open_share ([production_labour.producers]).
+margin_by_good = { steel = 1.12, manual_labor = 0.67 }
 value = 0.01          # gold of the main good per level at base prices; the cost x market access must stay above 0.001
 input = "offset"
 slot_label = "Market"
 method_name = "Market Sales"
 method_desc = "A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price."
+
+[start_market_stock]
+# Every market starts with roughly the stock it settles at (start_market_stock.py, finalize; 2026-11-04, Jan). Per good:
+# (months(settled price) - existing_months) x max(start use, start make), engine factors in start_market_stock.csv.
+existing_months = 2        # stock the engine itself gives a market at game start, in months of supply (day-0 save: 2.1)
+min_amount = 1             # no line for less
+not_goods = ["offset", "logistics", "local_food", "manual_labor", "province_food_sales"]
+
+[location_plan]
+# Location plan (2026-11-07, Jan; plans as town rights since 2026-11-19): the player decides what a location is for.
+# A plan is a town right without conditions and without a bonus (town_plans.py, pp_plan_<plan>), set in the Location
+# Plan window; the Construction Plan's Locations group builds toward the held plans (location_profiles.py, the plan
+# engine; Location Profiles and the building marks are gone). location_plan.py writes the picker, the toggles and the
+# map marker at finalize.
+# Goods never offered (dummy goods nobody plans for).
+hidden_goods = ["offset", "logistics", "local_food", "manual_labor", "province_food_sales"]
+# Icons per row in the picker.
+per_row = 11
+
+[market_short_weight]
+# The AI reacts a little when its market runs short of a good (market_short_weight.py, finalize): every producer's
+# ai_construct_weight gets, last, amount x clamp(1 - market stock / monthly market demand) x clamp(owner tax base /
+# tax_base_full) for its main good, only where the market's monthly demand is above demand_floor. Nothing changes from one
+# month of stock upward. Tested against other forms in docs/ai_building_rulebook.md "Short market weight".
+amount = 20
+demand_floor = 1
+tax_base_full = 2000
+# outputs that are not goods anyone stocks: a building is never there for these
+not_goods = ["offset", "logistics", "local_food", "manual_labor", "province_food_sales", "export_sales", "export_tally", "manual_labor_cost", "province_food_purchase"]
+
+[construction_plan]
+# Player-only construction rules (branch player-construction-manager, 2026-11-06, Jan; construction_plan.py writes the
+# generated parts at finalize, docs/player_construction_manager.md). The AI never runs them: the monthly pass fires only
+# for countries with is_ai = no that switched the plan on. The window has two tabs: Global settings (these defaults,
+# the player changes them there) and Towns and Buildings (the settings of that rule group,
+# construction_plan_country.py, 2026-11-10; the Location profiles tab is gone since 2026-11-19).
+# Budgets that save (2026-11-10): every
+# rule group has a purse; each month the gold above the reserve that is in no purse yet is shared by the weights, a
+# construction must fit in its group's purse, the first thing a group cannot pay for is what it saves for (it builds
+# nothing more that month), and a group that saves for nothing hands its purse on to the groups that do.
+reserve_gold = 1000           # gold kept back: no construction starts that would take the treasury below it (Jan 2026-11-09)
+# Monthly budget (2026-11-20, Jan: "below that: spend this much"): the most new gold a monthly pass shares out among
+# the rule groups' purses; the rest of the gold above the reserve stays the player's until a later month. The window's
+# row under the reserve moves it by these steps (click, right-click); 0 (below the smallest step) = no limit, the default.
+budget_step = 10
+budget_step_big = 100
+access_threshold = 97         # logistics: build where market access is below this, in % (Jan 2026-11-08)
+improve_fill_pct = 90         # improvements: build where population over capacity reaches this, in % (Jan 2026-11-08; steps of 10)
+weights = { profiles = 5, food = 5, logistics = 5, improve = 5, business = 5, country = 5 }   # each rule group, 0 (off) .. 10: its part of the gold above the reserve = its weight / the sum (Jan 2026-11-09); profiles = the window's "Locations", country = "Towns and Buildings" (2026-11-10)
+business_years = 10           # businesses: a level of any building that makes goods while it pays back within this many years (Jan 2026-11-09)
+# Script time (Jan 2026-11-10: the monthly pass took 0.3-0.4 s in a 330-location country; docs/player_construction_manager.md
+# "Script time"). The pass still runs every month, but a rule group LOOKS (walks what it wants, best first) only in its
+# months; between looks it only builds what it saves for once its purse can pay. The game's months (1..12) of every look:
+# food / logistics / improve / profiles = the whole group; business = the months it ranks its stored picks again while it
+# saves (when it does not save it ranks them every month); upgrades / public / ranks / rights = the rules of Towns and
+# Buildings, one a look; market_count = when the market limit counts afresh what is under construction; business_types =
+# when the country's part of the business can-build check is asked again. Placeholders (Jan tunes them).
+look_months = { food = [1, 4, 7, 10], logistics = [2, 5, 8, 11], improve = [3, 9], profiles = [3, 6, 9, 12], business = [2, 8], upgrades = [4, 10], public = [6, 12], ranks = [2, 8], rights = [5, 11], market_count = [2, 5, 8, 11], business_types = [5, 11] }
+business_sites = 16           # businesses: the sites whose pick (their best business) is worked out anew each month; the picks are kept on the locations
+business_cycle_months = 24    # ... but at least so many that every location is seen within this many months, however large the country
+business_tries = 6            # businesses: the stored picks a look tries to build, best first
+# The Locations look in daily slices (2026-11-20; a look over thousands of plans in one day froze the game, about
+# 0.47 ms a location): the look orders all its locations at once and walks K a day, K = max(look_slice_min,
+# ceil(locations / look_slice_days)), the first K on the look's day. Up to look_slice_min locations: all on that day.
+look_slice_min = 60
+look_slice_days = 24          # at most this many days a look (must stay below the shortest month: 28)
+business_market_share = 10    # market limit against spam (2026-11-10; a PLACEHOLDER, Jan tunes it): a level of a building that makes a market good starts only while the output of that good under construction in the location's market, this level included, stays within this % of the market's monthly demand for it; one level is always allowed while none is under construction. Applies to the Businesses group (a location's plans are forced and pass it)
+farm_sites_per_province = 4   # food: locations tried for a staple food maker, best payback first
+hungry_months = 6             # food: a farm (or a Tavern where none can be built) where a normal year leaves less than this a year from now
+# Baseline rules (Jan 2026-11-08). Every check reads the game as it stands; nothing is counted from pass to pass, so
+# the pass can run at any rhythm (Jan: no stored history). Short-lived effects are taken out instead (a blacklist):
+# this year's Variable Harvest (its peasant food consumption, read from the pp_harvest_* modifiers) and spoilage are
+# taken out of the food numbers, and the event modifiers in access_blacklist out of market access. The food rules
+# read "the store a year from now in a normal year" = stored months + 12 x the month's food gain without them.
+granary_capacity_months = 24  # Granary: while the province can store less than this many months of its consumption
+granary_fill_pct = 85         # Granary: and its store is at least this full, in %, and a normal year still adds food
+grange_surplus_pct = 5        # Grange: the store holds 24 months and a normal month still adds this share of consumption
+famine_months = 3             # Tavern first where a normal year leaves less than this in the store a year from now
+yard_payback_years = 10       # Victualling Yard: next level while it pays back within this; a first one where victuals cost their default price or more
+tavern_victuals = 10          # a Tavern only where its market holds at least this much victuals
+construction_goods_months = 12  # start a construction only where its market holds this many months of its goods draw (test world 2026-11-08)
+access_blacklist = ["staple_port_commercial_stagnation_modifier"]   # event modifiers taken out of market access
+# Food chain answers, first one that can be built. Kitchens are built whenever the Cookshop budget allows (Jan
+# 2026-11-08); the successor first (an old tier cannot be built once its successor is researched). Farms: the line
+# that pays back fastest at the market's prices and the location's output, at its highest buildable tier.
+kitchens = ["public_kitchen", "cookshop"]
+taverns = ["tavern"]
+# The Trade plan's buildings (town plans, 2026-11-20, Jan: the buildings that carry trade), in start order: where none
+# of them stands, the first that can be built here starts; once the standing ones are at their highest level, the
+# next one in this order. The Marketplace line (later tiers come by upgrade), the Port Authority, then the market
+# centre's buildings. Not here: Hired Labor Yard, Smuggler's Cove, unique buildings (Al-Qaysariyya).
+trade_plan = ["marketplace", "merchants_quarters", "grand_marketplace", "commerce_center", "port_authority", "clearing_house", "customs_house", "stock_exchange", "trading_hub", "entrepot", "market_warehouse"]
+granaries = ["granary"]
+granges = ["grange"]
+yards = ["victualling_yard"]
+# Logistics buildings, first that can be built wins (their zones never overlap; river and coast before roads).
+logistics_order = ["river_boatmen_yard", "coastal_shipping_office", "transport_office", "carrier_inn", "pp_caravanserai", "pp_oasis_caravan_station", "pp_yam_station", "pp_banjara_tanda", "pp_llama_caravan_post"]
+# Goods no business is built for (not traded, or another rule makes them).
+hidden_goods = ["offset", "logistics", "local_food", "manual_labor", "province_food_sales"]
+# Payback (Jan 2026-11-06: the one money number the plan decides on, not cost or profit): a level's build cost (the
+# engine's own formula, calibrated in game: base x (1 + increase_per_level_cost x levels) / max(0.5, 1 + build
+# efficiency) x the construction goods' clamped price factor) over its monthly profit x 12. A business's profit: each
+# slot's best recipe at the market's prices and the location's output, this year's Variable Harvest taken out.
+
+[construction_plan_country]
+# The Construction Plan's "Towns and Buildings" tab (Jan 2026-11-10; construction_plan_country.py writes its script, tab
+# and texts at finalize, docs/construction_plan_country.md): public buildings, town and city upgrades and urban rights
+# for the whole country. Everything is off until the player ticks it. The numbers below are the lines' starting values
+# and steps (placeholders, Jan tunes them); the player moves the lines in the tab.
+#
+# Public buildings the player may tick, in the tab's order: administration, learning, health, trade and harbour,
+# infrastructure, then the capital's buildings. One level each, in every location that can have it. A building with
+# later tiers (obsolete = <older tier>: dock -> dry dock -> ...) is one tile under its first tier's key; the plan
+# builds the highest tier the country can build. Not here: multi-level producers (market_village) and what the other
+# rule groups build (granary, tavern, grange, victualling_yard, kitchens, logistics, improvements).
+# A building here whose modifier does nothing but raise goods' output in its location (sawmill, windmill,
+# local_smelters, terraces: read from its own local_<good>_output_modifier lines, nothing to configure) is built only
+# in locations that make one of those goods (2026-11-10); elsewhere the player marks the building in the location.
+public_buildings = [
+    "early_council_hall", "minting_office",
+    "library", "university",
+    "hospital",
+    "counting_house", "wharf", "protected_harbor", "dock",
+    "bridge_infrastructure", "pound_lock_canal_infrastructure", "fortress_granary", "sawmill", "windmill",
+    "local_smelters", "terraces", "lazaretto", "funduq", "caravan_stop", "maghreb_palm_irrigation",
+    "confucian_academy", "confucian_school", "zhixian", "tambo",
+    "royal_court", "house_of_parliament", "republican_assembly", "chancery", "supreme_court", "tax_assessor",
+    "war_college", "admiralty", "order_headquarters", "royal_garden", "chieftain_hall", "khan_ordu", "patrician_hall",
+    "sacred_council", "gymnasium_building",
+]
+control_pct = 50             # public buildings only where a location's maximum control reaches this, in %
+control_step = 10            # one click of - / + (the line runs 0..100)
+town_population = 30         # rural settlements become towns from this many thousand people
+town_population_step = 5
+town_population_min = 5
+town_population_max = 100
+keep_influence = 50          # urban rights only while this much political influence is left after the grant
+keep_influence_step = 5
+keep_influence_max = 100
+# Urban rights the rule tries first, in this order; then the specialization rights, then the rest in the game's order.
+rights_order = []
+tiles_per_row = 11           # like the Location Plan picker
+
+[rural_town_goods]
+# The AI does not build a rural-capable producer (rural_settlement = yes) at a rural location whose province has a town of
+# the same owner while the country evaluating it also has a town-only producer of ANY good that building can make (researched
+# if an advance unlocks it, country_potential passes): every method counts, active or not, main good or side good, and no
+# weight, price or shortage opens it (docs/ai_building_rulebook.md 2.5b).
+# So a side method can shut a whole building out of most of the map: check the good against the town-only producers before
+# giving a rural building a method. tests/test_rural_town_goods.py fails on a pair (building, good) that is not listed
+# below and on a listed pair that no longer holds. A pair counts whatever advance the town-only producer needs, because a
+# country can research it later.
+
+[rural_town_goods.allowed]
+# Meant so: the town has the real workshop, the rural one is for provinces without a town.
+market_village = ["beer", "jewelry", "pottery", "tools", "weaponry"]
+rural_clothmaker = ["cloth"]
+rural_glassmaker = ["glass"]
+# Labour sits at its price floor: no need for more of it at these sites.
+rural_daywork_yard = ["manual_labor"]
+# Rare culture or colonial buildings.
+tatara = ["tools", "weaponry"]
+pounamou_carver = ["jewelry"]
+slave_center = ["slaves_goods"]
+# Undecided (Jan, 2026-11-01): the good is the building's purpose, a town workshop happens to make it too.
+dye_plantation = ["dyes"]
+incense_grove = ["incense"]
+regulated_sericulture_farm = ["silk"]
+saltpeter_beds = ["saltpeter"]
+sericulture_farm = ["silk"]
+simplers_grove = ["medicaments"]
+vineyard_estate = ["wine"]
+# Undecided (Jan, 2026-11-01): one of several goods of the building.
+forest_village = ["leather"]
+managed_forest_village = ["leather"]
+# Undecided (Jan, 2026-11-01): the town offices make logistics too; opening these changes market access across the map.
+carrier_inn = ["logistics"]
+pp_banjara_tanda = ["logistics"]
+pp_caravanserai = ["logistics"]
+pp_llama_caravan_post = ["logistics"]
+pp_oasis_caravan_station = ["logistics"]
+pp_yam_station = ["logistics"]
+river_boatmen_yard = ["logistics"]
+
+[tier_lines]
+# Upgrade lines whose lowest tier needs a raw material, + extra_lines - exclude_lines (tier_lines.py, finalize pass; 2026-11-01,
+# Jan, from run 6ee05b7e). A researched successor freezes the old tier, and upper tiers cost 4-24x the base for 1.0-1.5x its
+# profit, so these lines stopped growing where people could afford them. `ppc tier-lines` lists the result. Gold is final,
+# zz_pp_building_price_stockpile.txt does not touch these keys.
+payback_months = 180    # a tier's worth = its profit per level at base goods prices x this
+base_min = 75           # lowest tier: its worth, inside these
+base_max = 100
+step_min = 1.5          # higher tier: its worth, inside these multiples of the tier below
+step_max = 2.0
+round_to = 25
+# The gold in the price keys = that price x price_factor, in steps of final_round_to. 1.30 (2026-11-06, Jan): the flat -0.3
+# local_build_buildings_efficiency every location rank had moved into the building prices (zz_pp_building_price_stockpile.txt
+# carries the same factor). Run 77768726, gold spent per 50 years: 1.32 early, 1.29 late, 1.30 over the run.
+# 1.50 (2026-11-28, Jan: building prices up by a sensible rounded amount, 10-25 %, so the economy and the AI's catching
+# up go slower): +15 % on every building price in gold, for players and AI alike. Run bd7d9616 ended with the highest tax
+# base of six runs (256k) and 298 M gold of buildings.
+price_factor = 1.50
+final_round_to = 5
+extra_lines = ["sand_pit", "fiber_crops_farm", "horse_breeders"]  # no raw material gate, same problem
+# charcoal: its recipe loses money at base prices and it already takes 65 % of clay demand; villages and camels: AI weights
+exclude_lines = ["charcoal_maker", "mining_village", "fishing_village", "forest_village", "camel_herders"]
+level_bonus_factor = 0.75   # the line's own local_<good>_output_modifier per level, where positive
+depth_per_tier = 0.25       # tiers on rural_building_cap: second tier x1.25, third x1.5 (Jan: higher tiers go deeper)
+
+[tier_lines.price_overrides]
+# Crafts without an AI upgrade weight whose upgrade hardly got built (levels at 1837, old tier vs upgrade): the price step
+# back to about the profit step. Only the price changes.
+winery_manufactory = 600    # 1,709 vs 32, was 1200
+paper_manufactory = 600     # 4,084 vs 406, was 1200
+dyes_workshop = 300         # 1,428 vs 48, was 600
+saltpeter_workshop = 300    # 1,023 vs 68, was 600
+
+[stockpile_prices]
+# Branch stockpile-prices (2026-10-31, Jan): prices follow the market stockpile. in_game/common/goods/
+# zz_pp_goods_stockpile_prices.txt (`ppc stockpile apply`) raises every default_market_price x base_price_mult except the
+# floor-pinned dummy goods; NMarket.STOCKPILE_TRADE_IMPACT_ON_SUPPLY_SCALE 6.7 with the bleed from the first unit puts a
+# market with supply = demand at the default price when empty and at 0.635x it at 3 months of stock. x1.6 (2026-11-01, Jan,
+# was x2): 3 months of stock is then about the old price; prices and nominal incomes fall with it (and minting, which
+# follows income), price / default does not. production_labour.load_prices divides the raise back out, so labour, gate
+# legs, logistics, Old Ways recipes, crop farms and ship upkeep keep their amounts.
+# x1.55 (2026-11-02, Jan, "rein in the economy very marginally"): -3.1 % on every raised price. At run ebdb631e's quantities
+# world building profit -3.1 %, tax base and state income about -3 %, because Province Food, logistics and offset revenue
+# (pinned) offset the labour bill (pinned); per building median -4 %, thin workshops -10 %, food and logistics buildings up.
+# The Market legs keep their amounts, so they open at the same gold price, a higher price / default (see [production_gate.leg]).
+base_price_mult = 1.55  # 1.6 until 2026-11-02
+keep_base_price = ["offset", "logistics", "local_food", "manual_labor", "province_food_sales"]
+
+[stockpile_prices.report_price_scale]
+# The run report's price colours, as price / default (2026-11-01, Jan): 1x is an empty stock here, not a normal price. Where
+# supply = demand: normal 3 months of stock, cheap 12 months, dear an empty stock. Without this table the report uses 0.8 / 1 / 1.25.
+cheap = 0.38
+normal = 0.63
+dear = 1.0
+note = "about 3 months of stock; at 1× the stock is empty"
+normal_months = 3
+cheap_months = 12
+
+[stockpile_prices.pop_demand]
+# A good's pop demand x this, on every pop type (demand_multiply in the same file; 2026-11-01, Jan). The engine's price brake
+# on pop demand has no setting per good or pop type and only acts above the default price, so this is the tuning per good.
+# From run 67859be2 (saves 1634-1834): the cut that takes the good to demand / production 0.98 with the other changes of that
+# day, for goods where pops are at least a quarter of the demand and that production did not catch up with. No staple foods.
+amber = 0.4
+cocoa = 0.4
+coffee = 0.4
+porcelain = 0.5
+tobacco = 0.65  # 0.5 until 2026-11-27 (Jan: fit history; 38 months of stock after demand opened around 1640, the cut's reason gone)
+salt = 0.55
+tea = 0.65
+ivory = 0.7
+sugar = 0.8     # 0.7 until 2026-11-27 (Jan: fit history; in world balance at 0.5-0.6 of default)
+fine_cloth = 0.8
+pearls = 0.85
+leather = 0.9
+wine = 0.9
+incense = 0.95
+
+[stockpile_prices.price_factor]
+# On top of the raise (2026-10-31, Jan: oversupplied goods a little cheaper, undersupplied a little dearer). From run
+# 06aedac2 1352-1542: r = the good's median price / the year's all-goods median (drift cancels), r <= 0.6 -> 0.85,
+# <= 0.8 -> 0.9, >= 1.25 -> 1.1, >= 1.6 -> 1.15; goods under 0.1 % of world demand left out unless at the floor in 30 %
+# of their markets. Staple foods are never cut (the run's food fell short; rice, olives, legumes, livestock, wool kept).
+# The passes and the AI weights keep reading the old base price, so only the engine's market price moves.
+# 2026-11-02 (Jan): moved against the whole of run ebdb631e, one step each; demand-weighted -0.06 % of world goods value.
+# Under = share of demand short (under 1 month of stock, 5 % unmet); glut = 12+ months of stock below half the default; price
+# and gate = price / default. Goods far above their gate (tea, coffee, cocoa, incense, 0.8-1.4) stay: their farms already earn
+# the most, the gate is not what holds them back. Staple foods are never cut; goods at 0.85 stay at the bottom of the range.
+beeswax = 0.85
+pepper = 0.85
+saffron = 0.85
+alum = 0.85
+marble = 0.85
+cloves = 0.85
+saltpeter = 0.9  # 0.85 until 2026-11-02: gate at 0.73 above its price 0.65, 16 % of late demand on under 3 months of stock behind it
+tin = 0.9  # 0.85 until 2026-11-02: glut 93-96 % until 1550 (what the 0.85 was for), 9 % then 4 % after 1650; short 8 % late, price 0.81
+chili = 0.85
+elephants = 0.85
+fine_cloth = 0.9
+cotton = 0.9
+silk = 0.9
+stone = 0.85  # 0.9 until 2026-11-02: glut 27 %, under 0.4 %, price 0.54; cheaper input for masons at break-even
+copper = 0.9  # checked 2026-11-02, run ebdb631e: 1.0 adds 4, 2, 13 sites past workers and gold at 1597, 1642, 1807; growth has no step at this gate
+dyes = 0.9
+masonry = 0.9
+gems = 0.85  # 0.9 until 2026-11-02: glut 25 %, under 0.1 %, price 0.54; no pit near a loss, cheaper input for jewelry guilds
+sand = 0.95  # 1.0 until 2026-11-02: glut 31 % (25 %+ in 78 of 100 saves), under 2.4 %, price 0.60 at its gate, in every era
+pearls = 0.9
+ivory = 0.9
+medicaments = 0.9
+salt = 1.1
+weaponry = 1.1
+paper = 1.1
+glass = 1.1
+books = 1.1
+pottery = 1.1
+firearms = 1.1
+camels = 1.1
+cannons = 1.1
+fur = 1.15
+amber = 1.15
 
 [legacy_methods]
 # An upgrade never takes a recipe away (2026-10-04, Jan). Vanilla's manufacturing lines drop the older tiers' recipes on
@@ -1164,7 +1747,7 @@ wine = ["winery", "winery_manufactory"]
 # the zone sizes (ppc build prints it). Order: ppc labour apply, ppc logistics apply, ppc gate apply.
 good = "logistics"
 input_cost = 3.0              # gold per level per method at default prices, manual_labor and floor goods at 1
-market_access = 0.10          # raw_modifier local_market_access per level
+market_access = 0.15          # raw_modifier local_market_access per level (0.10 until 2026-11-24, Jan)
 # allow: market_access < this. 2026-10-23 (Jan): 0.99 (was 0.85), buildable as soon as a location falls below full
 # access. Checked first: no war, occupation, blockade, devastation or plague term moves market access; the only timed
 # minus is vanilla's staple port stagnation event option; market changes move it (run 4c623702: drops below 0.99 ~1.5x
@@ -1265,8 +1848,10 @@ local_defensive = -0.24    # defensiveness: -24 % at an empty store, 2 % per mon
 
 [stored_food.full]
 # Full Stores: per year above the pivot (size 1 at 24 months)
-local_province_food_sales_output_modifier = 0.13    # the Grange's Surplus Sales (2026-10-03 evening, was 0.34: a
-# flatter store term makes the victuals price move the Grange's stop point 13.9 months per gold instead of 5.3)
+local_province_food_sales_output_modifier = 0.225   # the Grange's Surplus Sales (2026-11-27, Jan: "Grange fix";
+# was 0.13 from 2026-10-03 evening, 0.34 before): with the Haulage offset 2.1 the Grange packs down to 38.8 - 8 x the
+# victuals price stored months (8 months per gold; was 63.53 - 13.85 x price, which paid only above victuals 2.86 and
+# left 14-18 months between the Tavern's fill point and the Grange). Now the gap is about 11 months at every price.
 # (Province Food output and the staples: the store curve below; was Province Food -0.75 per year, staples 0)
 local_defensive = 0.24     # defensiveness: +24 % at 24 months, 2 % per month above the pivot (2026-10-05, Jan)
 

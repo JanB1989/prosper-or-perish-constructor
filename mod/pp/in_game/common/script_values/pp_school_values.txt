@@ -1,0 +1,276 @@
+﻿# Prosper or Perish - schools (literacy rework 2026-11-25, Jan; hand-written). building_types/pp_school_buildings.txt.
+# Location scope, scope:owner = the building's owner, as in vanilla's building_caps.txt.
+# Every row of a cap is one labelled number (cap_tooltips.py: a row with steps would show as sub-rows), so each
+# condition sits in a helper read through this.
+
+# Village School: 1 level with Village Schools (the advance unlocks the building), +1 with the Printing Press advance,
+# +1 with Common Schooling (its country modifier pp_village_school_levels), +1 while the owner's Education of the
+# Masses law is a policy that teaches the common people (scripted trigger pp_educates_the_masses). At most 4.
+# 2026-11-29 half steps (half the effect per level): every source gives 2, at most 8.
+pp_village_school_max_level = {
+	add = {
+		desc = "BUILDING_LEVEL_BASE"
+		value = 2
+	}
+	add = {
+		desc = "PP_BUILDING_LEVEL_PRINTING_PRESS"
+		value = this.pp_village_school_printing_press_level
+	}
+	add = {
+		desc = "BUILDING_LEVEL_FROM_OWNER_MODIFIERS"
+		value = scope:owner.modifier:pp_village_school_levels
+	}
+	add = {
+		desc = "PP_BUILDING_LEVEL_EDUCATION_POLICY"
+		value = this.pp_village_school_education_level
+	}
+}
+
+pp_village_school_printing_press_level = {
+	value = 0
+	if = {
+		limit = { scope:owner = { has_advance = printing_press_advance } }
+		value = 2
+	}
+}
+
+pp_village_school_education_level = {
+	value = 0
+	if = {
+		limit = { scope:owner = { pp_educates_the_masses = yes } }
+		value = 2
+	}
+}
+
+# Trade School: 1 level with Reckoning Schools (the advance unlocks the building), +1 where the town holds one of the
+# mod's specialization town rights, charter or rights (scripted trigger pp_has_specialization_town_rights): +2 since
+# 2026-11-27 (Jan), +1 before. At most 3. 2026-11-29 half steps: base 2, +4 with a specialization right, at most 6.
+pp_trade_school_max_level = {
+	add = {
+		desc = "BUILDING_LEVEL_BASE"
+		value = 2
+	}
+	add = {
+		desc = "PP_BUILDING_LEVEL_SPECIALIZATION_RIGHTS"
+		value = this.pp_trade_school_specialization_level
+	}
+}
+
+pp_trade_school_specialization_level = {
+	value = 0
+	if = {
+		limit = { pp_has_specialization_town_rights = yes }
+		value = 4
+	}
+}
+
+# AI (ai_construct_weight, divided there by the owner's monthly income + 10 like the Library's): the engine values the
+# schools' class literacy caps at about zero, so this flat weight is what builds them. Location values only.
+# Village School: 30 + 2 per 1,000 people of the location, at most 150.
+pp_village_school_ai_weight = {
+	value = population
+	multiply = 2
+	add = 30
+	max = 150
+}
+
+# Trade School: 30 + 10 per 1,000 burghers of the location, at most 150.
+pp_trade_school_ai_weight = {
+	value = num_pop_type:burghers
+	multiply = 10
+	add = 30
+	max = 150
+}
+
+# Library (2026-11-25): it now raises the literacy cap of nobles, burghers and clergy and gives no promotion any more,
+# so its weight follows those classes: 20 + 10 per 1,000 nobles, burghers and clergy of the location, at most 150.
+pp_library_ai_weight = {
+	value = num_pop_type:nobles
+	add = num_pop_type:burghers
+	add = num_pop_type:clergy
+	multiply = 10
+	add = 20
+	max = 150
+}
+
+# Education pyramid (2026-11-27, Jan): Libraries -> University -> Academy of Sciences.
+# Library: 1 level anywhere, +1 in a town, +2 in a city or megalopolis. 2026-11-29 half steps: 2 anywhere, +2 in a
+# town, +4 in a city or megalopolis (2 / 4 / 6).
+pp_library_max_level = {
+	add = {
+		desc = "BUILDING_LEVEL_BASE"
+		value = 2
+	}
+	add = {
+		desc = "PP_BUILDING_LEVEL_LOCATION_RANK"
+		value = this.pp_library_rank_level
+	}
+}
+
+pp_library_rank_level = {
+	value = 0
+	if = {
+		limit = { location_rank ?= location_rank:town }
+		value = 2
+	}
+	else_if = {
+		limit = {
+			OR = {
+				location_rank ?= location_rank:city
+				location_rank ?= location_rank:megalopolis
+			}
+		}
+		value = 4
+	}
+}
+
+# Location scope: the Library levels standing here. The University needs four (its allow; two until 2026-11-29).
+pp_library_levels = {
+	value = 0
+	if = {
+		limit = { has_building = building_type:library }
+		add = "location_building_level(building_type:library)"
+	}
+}
+
+# Academy of Sciences, shown as the Society of Sciences (capital only). Rework 2026-11-28 (Jan: "double the possible
+# levels based on universities ... they need to come in slowly also"): since 2026-11-29 twice the old cap,
+# 2 x floor(2 x University sites / 3) in the owner's locations, at most forty (half the effect per level, twice the
+# levels; the first step still needs two sites: 1 site 0, 2 sites 2, 3 sites 4, 12 sites 16). floor(2 x sites / 3), at
+# most twenty, from 2026-11-28; one per three, at most ten, before. One level at a time: the cap is the levels
+# standing + 1, and the engine counts a level under construction against max_levels, so the next can start only when
+# it is finished (the logistics buildings' rule, pp_logistics_level_caps.txt). Outside the capital the cap is 0 (new
+# levels only in the capital; standing levels above a cap are kept): the University walk runs for the capital only.
+pp_academy_of_sciences_max_level = {
+	add = {
+		desc = "PP_BUILDING_LEVEL_UNIVERSITIES"
+		value = this.pp_academy_university_levels
+	}
+	max = {
+		desc = "PP_BUILDING_LEVEL_ONE_AT_A_TIME"
+		value = this.pp_academy_next_level
+	}
+}
+
+pp_academy_university_levels = {
+	value = 0
+	if = {
+		limit = { is_capital = yes }
+		scope:owner ?= {
+			every_owned_location = {
+				limit = { has_building = building_type:university }
+				add = 2
+			}
+		}
+	}
+	divide = 3
+	floor = yes
+	multiply = 2
+	max = 40
+}
+
+# Location scope: the Society's levels standing here, and that + 1 (the one-at-a-time cap)
+pp_academy_levels = {
+	value = 0
+	if = {
+		limit = { has_building = building_type:pp_academy_of_sciences }
+		add = "location_building_level(building_type:pp_academy_of_sciences)"
+	}
+}
+
+pp_academy_next_level = {
+	value = this.pp_academy_levels
+	add = 1
+}
+
+# Location scope: the gold price of the next level before construction efficiency: the price key
+# (prices/pp_school_prices.txt, 2,500 since 2026-11-29) x (1 + increase_per_level_cost 0.2 x the levels standing):
+# 2,500 + 500 a level standing; 10,000 and 1.0 from the night of 2026-11-28, 30,000 and 0.5 before. Keep both numbers
+# in step with the building and the price file (tests/test_schools.py).
+pp_academy_next_price = {
+	value = this.pp_academy_levels
+	multiply = 0.2
+	add = 1
+	multiply = 2500
+}
+
+# AI (2026-11-28, Jan: "They should be building it. If they are rich, they should be building it."): an AI-side weight,
+# because the engine values the Society at almost nothing (research speed about +2.8 for a level against a cost term of
+# about -0.0055 x its price: -39 at 7,200, -61 at 11,250, run 2ae8dd7a). 0 unless the owner has the advance, this is
+# the capital, a next level is allowed and the treasury holds the next level's price; then 200 + 0.02 x the price
+# (250 for the first level, 640 for the fortieth at 22,000). 200 is the size at which run 0f0a5482's five levels were
+# bought (0.02 x the price alone, 50 at 2,500, is not proven); the price term keeps it above the engine's cost term at
+# every level. Poor countries are never pushed into it. Not divided by income: that buries it for the rich.
+# The reserve of 1.5 x tax base on top of the price went on 2026-11-29: in run 0f0a5482, 21 countries had the advance
+# and room and none ever met it, because the AI keeps about 3 x its tax base in gold, spends the rest and builds only
+# while its gold stands at 3 x tax base or more.
+# Replay, not an in-game test (2026-11-29): each country's gold per five-year snapshot (the AI builds only at 3 x tax
+# base and buys what it can pay): the old rule gives 4-5 levels in run 0f0a5482, the run built 5. The new numbers give
+# 55-78 levels in 18-20 of the 22 countries with two or more University sites in that run (France 3-16, the Papal
+# States 12, Castile 3-4, Hungary 0-3, Milan 0-6; the low figure counts only months seen at the buffer), and 112-129
+# levels in 26-28 of 31 countries in run 2ae8dd7a (Great Britain 16, Spain 16, Two Sicilies 16-24). 5,000 x n gave 18
+# levels in 12 of 22.
+pp_academy_ai_weight = {
+	value = 0
+	if = {
+		limit = {
+			is_capital = yes
+			scope:owner ?= { has_advance = pp_academy_of_sciences_advance }
+			pp_academy_room > 0
+			pp_academy_gold_spare >= 0
+		}
+		value = this.pp_academy_next_price
+		multiply = 0.02
+		add = 200
+	}
+}
+
+# Location scope: levels the Universities still allow here (capital only, else <= 0)
+pp_academy_room = {
+	value = this.pp_academy_university_levels
+	subtract = this.pp_academy_levels
+}
+
+# Location scope: the owner's gold left after the next level; negative = not affordable (no reserve since 2026-11-29,
+# see pp_academy_ai_weight)
+pp_academy_gold_spare = {
+	value = 0
+	scope:owner ?= {
+		add = gold
+	}
+	subtract = this.pp_academy_next_price
+}
+
+# Spare room (2026-11-27, Jan: "the AI will build these in a sensible manner if that type is missing"). Since
+# job_room.py an unfilled job gives little room for its workers' class, so a building that is short of workers
+# can only hire from idle people of that class. Location scope, read by the schooling buildings'
+# ai_construct_weight (added before their income divide): 100 while the location has an open building of that class that
+# is not fully staffed and fewer idle people of the class than the threshold (one guild level's jobs). The cheap test
+# comes first; the building walk runs only where idle people are few. Burghers only since 2026-11-28: the laborers'
+# spare room is the RGO's spare half place, in every location, and the schools no longer give them any.
+pp_spare_room_weight_burghers = {
+	value = 0
+	if = {
+		limit = {
+			"unemployed_pops_of_pop_type_in_location(pop_type:burghers)" < 0.25
+			any_buildings_in_location = {
+				building_pop_type = burghers
+				is_opened = yes
+				is_full_capacity = no
+			}
+		}
+		value = 100
+	}
+}
+
+# AI: the University's weight (location scope; divided by the owner's income there). The promotion term it had, plus a
+# flat push once the owner can build the Academy of Sciences: the engine never builds a University in order to raise
+# the Academy's cap (and values the Academy itself at almost nothing: pp_academy_ai_weight, 2026-11-28).
+pp_university_ai_weight = {
+	value = pp_promotion_signal
+	multiply = 150
+	if = {
+		limit = { scope:owner ?= { has_advance = pp_academy_of_sciences_advance } }
+		add = 100
+	}
+}

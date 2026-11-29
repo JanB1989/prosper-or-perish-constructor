@@ -31,10 +31,10 @@ building:
     graphical_tags = { factory_small }
     unique_production_methods = {
         pp_pottery_guild_pottery_maintenance = {
-            clay = 0.651
-            lumber = 0.098 # kiln fuel
-            tools = 0.02 # tools cut to a running cost (~10 %)
-            manual_labor = 0.091
+            clay = 0.58
+            lumber = 0.088 # kiln fuel
+            tools = 0.018 # tools cut to a running cost (~10 %)
+            manual_labor = 0.15
             produced = pottery
             output = 0.7
             debug_max_profit = guild_profit_margin
@@ -43,9 +43,9 @@ building:
     }
     unique_production_methods = {
         pp_pottery_guild_market_sales = {
-            offset = 0.01
+            offset = 0.017
             produced = pottery
-            output = 0.01
+            output = 0.018
             category = building_maintenance
         }
     }
@@ -68,6 +68,7 @@ localization:
     pp_pottery_guild_price: "[ShowBuildingTypeName('pottery_guild')|e] Price"
     pottery_guild_slot_0: "[ShowBuildingTypeName('pottery_guild')|e] Work"
     pp_pottery_guild_pottery_maintenance: Pottery
+    pp_pottery_guild_pottery_maintenance_desc: "Potters throw clay on the wheel into jugs, pots and bowls and glaze them. The ware is fired in a wood-fired kiln and sold for the kitchen and the market."
     pp_pottery_guild_market_sales: Market Sales
     pp_pottery_guild_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
     pottery_guild_slot_1: Market

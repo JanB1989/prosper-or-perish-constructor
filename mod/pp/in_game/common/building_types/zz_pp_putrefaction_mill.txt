@@ -1,0 +1,56 @@
+﻿# >>> eu5-building-pipeline:putrefaction_mill:building
+REPLACE:putrefaction_mill = {
+audio_tier = 5
+startup_ramp_target = mills_startup_ramp_target
+is_foreign = no
+increase_per_level_cost = 0.14
+pop_type = laborers
+max_levels = manufactory_max_level
+category = basic_industry_category
+employment_size = 0.5
+town = yes
+city = yes
+megalopolis = yes
+build_time = manufactory_build_time
+graphical_tags = { factory_large }
+obsolete = putrefaction_works
+
+location_potential = {
+    NOT = { raw_material = goods:saltpeter }
+}
+unique_production_methods = {
+    pp_putrefaction_mill_demands = {
+        icon_type = building_type
+        icon = putrefaction_mill
+        pottery = 0.96
+        livestock = 1.74
+        manual_labor = 0.53
+        produced = saltpeter
+        output = 4.0
+        debug_max_profit = 0.339
+        category = mills_input
+    }
+}
+unique_production_methods = {
+    pp_putrefaction_mill_market_sales = {
+        icon_type = goods
+        icon = saltpeter
+        offset = 0.017
+        produced = saltpeter
+        output = 0.009
+        category = building_maintenance
+    }
+}
+
+custom_tags = { lategame_manufactory }
+construction_demand = mill_construction
+	can_close = no # building_shutdown
+	modifier = {
+		local_laborers_desired_pop = 2 # job_room
+	}
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_saltpeter
+}
+}
+# <<< eu5-building-pipeline:putrefaction_mill:building

@@ -70,7 +70,8 @@ Each month the country walks its queue **from the highest utility down** and sta
      - The walk starts only when treasury ≥ the "Gold Buffer Target" = **3 × the country's tax base** (sum of
        location tax; `AI_BUFFER_TAX_BASE_FACTOR`, doubled in some war state).
      - Checked: the logged target ÷ (3 × Σ tax) has median 0.99, and 95 % of lab starts had treasury ≥ the target.
-     - After the gate, an entry starts if the treasury covers its price. The first entry it cannot pay stops the walk.
+     - After the gate, an entry starts if the treasury covers its price. The first entry it cannot pay stops the walk
+       (gold-only prices; a price with any other currency is skipped instead, see 2.2c).
      - Entries walked past leave the queue.
      - A country only processes its queue every max(4 − rank, 1) months: counties every 3, duchies every 2,
        kingdoms and empires monthly (`AI_CONSTRUCTION_DAILY_RANK_BASE_DIVISION`). The lab's gaps between starts
@@ -98,8 +99,12 @@ The automation panel's building systems are not a separate brain:
   - So everything this rulebook says about what the AI values also holds for an automated player.
   - A mod change that steers the AI steers automated players too.
 - The other toggles only switch parts of that pipeline on or off:
-  - **"Destroy Buildings"**: acts only if "Buildings" is also on, as the game says.
-  - **"Close and Open Buildings"** and **"Subsidize Buildings"**: use the AI's close/reopen and subsidy routines.
+  - **"Destroy Buildings"**: acts only if "Buildings" is also on, as the game says. It runs the AI's fort-demolition
+    routine and nothing else: forts over the fort budget or with overlapping zones of control. "Destroy Estate
+    Buildings" does the same for estate-owned forts. Neither ever demolishes an economic building (checked in 1.4.9).
+  - **"Close and Open Buildings"** and **"Subsidize Buildings"**: use the AI's close/reopen and subsidy pass for
+    producing buildings (section 4), without the AI's 2-8 month cadence. Players never get the maintenance-budget close
+    of buildings without goods output.
   - **"Production methods"**: uses the AI's method switcher.
   - **"Finances"**: uses the AI's budget-slider routine (including the food slider in 2.4h).
 - **"Auto-Expand Buildings"** is separate and has no utility. For each building the player marked, it builds the
@@ -112,6 +117,54 @@ The automation panel's building systems are not a separate brain:
   - the country passes the same affordability check as the queue.
 - The per-location candidate list and utilities are the AI's. The PP rule "give buildings the AI should want a
   valued effect" (2.4d) applies to automation as well.
+
+### 2.2c Prices in other currencies (EU5 1.4.9, read in the engine 2026-11-22; checked on saves, not tested in game)
+
+A building's `price` can hold any price currency, `political_influence` included. No vanilla, DLC or PP building
+costs political influence. Seven vanilla buildings cost religious influence: the orthodox and miaphysite monasteries,
+the Novodevichy Convent, Debere Meshwae, the Lutheran and Calvinist preachers and the merchant guild chapel.
+
+- **Score.** Each currency of the price is its own cost term: -1.2 (`BUILDING_THRESHOLD_FACTOR`) x the cost horizon
+  x the currency's AI value x the amount.
+  - Political influence has a flat AI value of `AI_PI_INHERENT_UTIL` (0.0001) per point. Its stock, the 100 cap
+    and its income play no part, except that the cost counts only up to what the country holds. At 0 influence the
+    influence part costs nothing in the score.
+  - In gold: 1 influence weighs about 6 gold for the median late-game PP AI (20 influence about 100-120 gold). For
+    a poor AI near its gold buffer it weighs about 0.1 gold, and the most for rich AIs with large treasuries.
+  - Religious influence has no AI value: the vanilla monastery and preacher prices score 0.
+- **Queue.** Candidates are scored and queued without a price check.
+  - In the walk, an entry whose price has any non-gold part and that the country cannot pay (the other currency or
+    the gold) is skipped. The walk goes on with the next entry, and the skipped entry leaves the queue until the next
+    rebuild.
+  - Only a gold-only price stops the walk so the AI saves up (2.2).
+  - So the AI never saves influence, and never saves gold, for a building with a non-gold price. It builds one only
+    in a walk where it can pay all of it at once.
+  - Each start lowers the influence the rest of that walk sees.
+- **No reserve.** The building AI keeps no political influence back.
+  - The other AI spenders act only above a saved stock (NAI defines): expeditions 99, town rights 95, industry
+    promotion 85, culture acceptance 70, estate privileges 50.
+  - Influence-priced buildings can hold the stock below those lines and delay them.
+- **Payment.** Every currency is paid in full when construction starts. A cancel refunds 80 % (`REFUND_FACTOR`), 100 %
+  early on. `increase_per_level_cost`, the upgrade discount and build efficiency scale the influence part like the gold.
+- **Estates** check and pay gold only (x `ESTATE_MAX_PRICE_MULTIPLIER`). Estates build a building they may build
+  without paying the other currency.
+- **Player automation.** "Buildings" automation runs the same walk: it spends influence down to the price and skips
+  when short. "Auto-Expand Buildings" expands whenever influence covers the price.
+- **Measured.** Data: run 97a9c752 (1347-1837, 5-year saves) and Jan's Venice game (1340-1516). Counted: AI land
+  owners, without the Pope.
+  - Political influence is plentiful. At the 100 cap: 22 % in 1347, 44 % in 1402, 67-79 % from 1452 on.
+  - Before 1450 kingdoms and empires hold a median of 77-80 (10th percentile about 37).
+  - Income is 1.4-2.5 a month, and about 70 % of it is earned at the cap and lost.
+  - Religious influence is scarce: the median orthodox AI holds 6-12.
+  - In 97a9c752 the AI started the influence-priced orthodox monastery 2 times, against 261 starts of the gold
+    monastery. About 90 % of orthodox monasteries come from the clergy parliament agenda.
+- **Trap: a short queue of unaffordable entries.** A small country whose few queue entries all cost a currency it
+  lacks skips them all. The empty queue is rebuilt the next month with the same entries, because their cost in that
+  currency scores little or nothing. So no gold building ever gets in.
+  - Seen in 33 country-saves of small orthodox countries with only monastery entries.
+  - Within a month, 3 % of them started anything, against 27 % of small countries with a gold top entry.
+- **For PP.** A political influence price rarely blocks the AI, because most AIs sit at the cap. It lowers the
+  score and draws on the stock that town rights and expeditions wait for.
 
 ### 2.3 What makes a country build more or less
 
@@ -629,7 +682,12 @@ loan capacity changes, and market prices via `stockpile` per good.
 ### 2.4g Farms in Jan's game (save 1398.3.6, FOOD_PRICE 0.10; `hook/farms_*.py`)
 
 Measured from the save's queues and running constructions. The save has no term breakdowns.
-- **Only countries build farms**: every crop farm is `forbidden_for_estates`.
+- **In practice only countries build farms.** At the time of this run every crop farm was `forbidden_for_estates`.
+  Since 2026-10-03 the crop farms are open to estates (`config/crop_farms.toml`), yet in run ebdb631e (2026-11-02,
+  99 five-year saves) estates still paid for no crop farm, herd, Tavern, Cookshop or logistics building. Until
+  2026-11-22 fifteen of the 241 production buildings were banned for estates (the sheep and orchard lines, Stud Farm,
+  Camel Stud, the English royal forest, the fishing village and its Net Curing Yard, both forest villages, the Rural
+  Clothmaker and the Rural Glassmaker); since then every production building is open to them.
 - Running country constructions (started within the last year): horse breeders 43, fruit orchard 31, millet 28,
   wheat 23, legume 20, cattle 16, rice 8, fibre crops 6, hurdled sheepcotes 6, others 1–2.
   - Horse breeders stand out: 43 constructions against 508 existing buildings and 58 queue entries.
@@ -726,7 +784,9 @@ The **"Too low profit margin"** gate (utility × 0) hits about half of all candi
 - PP builds on this since 2026-09-29: every production blueprint names its gate with `gate_method:`, and
   `ppc gate apply` puts that method's block last and the method last in it (base blocks first, the blocks that follow the
   province store last, the rest by output value; `constructor.toml` `[production_gate]`, test
-  `tests/test_production_gate.py`). A slot's **first** method is what new and game-start buildings run.
+  `tests/test_production_gate.py`). New, upgraded and game-start buildings take in every slot the best allowed method
+  whose inputs are in the market, else the allowed method with the largest output, else the slot's first method (EU5
+  1.4.9, tested in game 2026-11-22; it was read as "the first method" from a 1.3.11 test).
 - **Gate leg (2026-09-30).** From 09-29 to 09-30 farms, fisheries, orchards and forest villages gated on **Provision**,
   which buys the building's own crop: the dearer the crop, the lower the margin, so the AI stopped building new farms
   exactly when their crop was short (h03 lab run: new Wheat Farms 0 % gated at wheat 1.05-1.25, 89 % at 1.7-2.2,
@@ -771,6 +831,70 @@ with ≥ 5 locations, 4,000+ candidates):
 | Populous, any development | rural glassmaker, rural daywork yard, forest/fishing village, irrigation | 0.15-0.3 / 0.3-0.5 |
 | Anywhere | cookshop, tavern, mason, tar kiln, rural clothmaker, market village, field management, land clearance | ~0.5 / ~0.5 / ~0.5 |
 
+### 2.5b Rural producers next to a town (verified 2026-11-01)
+
+The AI scores a rural-capable producer (`rural_settlement = yes`) 0 at a rural location whose province has a town of the
+same owner, when a method of it makes a good that a method of a town-only producer also makes and both buildings are
+available to the country that evaluates it: the advance researched if one unlocks the building, and `country_potential`
+passes. That country is the builder, not the location owner, so a foreign building goes by the foreign country. Town, city
+and megalopolis all count; a town of another owner in the same province does not.
+
+- Every method counts: active or not, main good or side good. One side method shuts the whole building out.
+- No `ai_construct_weight`, price or shortage opens it. A market whose only free sites are such locations gets no
+  entry, so it looks as if the AI ignores the shortage.
+- When it starts depends on the town-only producer:
+  - For everyone from day 1, because one of them needs no advance and has no condition: dyes (dyes guild), logistics
+    (transport office, coastal shipping office), leather (tannery), wine (winery), saltpeter (saltpeter guild), cloth, glass,
+    jewelry, beer (brewery), pottery, manual labor (hired labour yard).
+  - Once the country researches it: incense (perfumery), silk (silk guild; the ablaq palace does not count, a variable gates
+    it), medicaments (apothecary), tools and weaponry (the guild advances).
+  - Only for countries that can use it: slaves, for non-Christian countries (the slave market's condition).
+- Measured over run 97f9d39a (1342-1837): iron mines gained 2 of 1,464 levels at such sites, other rural producers keep
+  a median 83 % of their rural levels there. The iron mines' ochre method (dyes) was the only cause; it is gone since
+  2026-11-01, like the pigment method of the mercury tiers.
+
+Check a new method's good against the town-only producers. `tests/test_rural_town_goods.py` fails on any pair of a
+rural-capable building and a good a town-only building also makes, whatever advance that building needs (a country can
+research it later), unless it is listed in `[rural_town_goods.allowed]` (`constructor.toml`).
+
+### 2.5c Short market weight (tested 2026-11-02)
+
+Why shortages sit: the AI's score counts about a third of a site's real profit and turns positive at about 4 years of real
+payback, whatever the price between 0.3 and 1.0 x default; most short markets' sites are narrowly negative on cost. Only 33 of
+224 producers had a weight that read a price at all. So every producer now gets, as the last line of its
+`ai_construct_weight` (finalize, `market_short_weight.py`, `[market_short_weight]`), for its main good:
+
+    20 x clamp(1 - market stock / monthly market demand) x clamp(owner tax base / 2000)     where market demand > 1
+
+Full at an empty market, 0 from one month of stock. The weight is added after the engine's multipliers, so it tips sites that
+were narrowly negative in short markets; sites the engine scores exactly 0 (profit gate, 2.5b) stay 0. The tax base part keeps
+small countries with idle gold from building on it. Main good = the good of the building's market leg, else its largest
+output by value.
+
+Tested on the save of a run against the same save without it (same mod otherwise):
+
+- 10 years from 1652 (the worst shortages of a run), five checkpoints: markets under band 20.1 -> 16.4 %, unmet demand 7.7
+  -> 6.3 %, in-glut goods unchanged, trade share +0.8 points, standing levels +0.2 %, new levels +8 %, running constructions
+  +13 %, treasuries +2 %. Levels above control staff and earn like control's own new levels. All five checkpoints moved the
+  same way; one save swings about 3 points on its own.
+- 4 years from 1752 (calm): nothing moves beyond noise, the term sleeps when markets are fine.
+- No visible change in tick time; no script errors on the reads.
+- 100 years from 1597 against the run's own saves, ten checkpoints: under band 12.4 -> 8.4 % (lower at 8 of 10; worst year
+  24.5 -> 14.9 %), thin 25.2 -> 23.1 %, unmet 4.7 -> 3.4 %, over 5.4 -> 5.7 %, trade share 26.1 -> 26.4 %, levels +3.2 % at
+  the end, running constructions +12 %, treasuries -5 %, closed levels 4.8 -> 4.9 %. Biggest gains: cannons, firearms, copper,
+  naval supplies, paper, coal, tools, weaponry, salt, tea. The cost: a few small goods with a world glut still build where
+  one market runs dry (pearls, saffron, lacquerware, mercury, silk).
+- Shortage moves from "under" to "thin" (under a month of stock but demand nearly met); 10 years do not lift it to a
+  comfortable stock.
+
+Tried and worse: price instead of stock (fewer short-market builds), payback on the recipe (builds goods in band), scaling by
+the building's price (no gain on firearms and cannons), `AI_ignore_available_worker_flag` (one year: +33 % constructions, no
+band moves, a boom).
+
+What it cannot do: no same-market weight brings tea, coffee, cocoa or amber to a market without sites; salt, wheat and fruit
+are held by land or harvest, not by rank; a market behind the check for idle workers never reaches the term. Building ends
+about one shortage in five; falling demand and imports end the rest.
+
 ## 3. Estates (verified)
 
 - An estate does **not** use a queue. It keeps **one planned project** (`estate_manager.database.*.building` +
@@ -783,6 +907,39 @@ with ≥ 5 locations, 4,000+ candidates):
 - **Experiment (1437): +200 gold to the burghers of a random half of countries: in 190 of 490 treated countries the
   burghers started a construction within one month, in 2 of 469 untreated.** They built 104 gravel roads, 32 local
   markets, 30 burgher mansions, then guilds. Burghers are not unwilling, they are broke.
+
+### 3.1 The estate planner (EU5 1.4.9, read 2026-11-22; replayed on run ebdb631e, not tested in game)
+
+The estates do not use the country's scored queue and never read a building's `ai_construct_weight`. Once a month an
+estate without a plan runs its own planner:
+
+1. Types: only buildings whose worker pop type belongs to the estate (nobles: noble, laborer, soldier, peasant and
+   slave buildings, because the peasants estate hands its people to the nobles; burghers: burgher buildings; clergy:
+   clergy buildings; tribes: nearly all), unlocked by advances, not `forbidden_for_estates`. The estate's own estate
+   buildings are a separate mode, more likely at low satisfaction, and need control below
+   `ESTATE_BUILD_MAX_CONTROL_THRESHOLD` (0.75).
+2. Locations must have room: building levels plus constructions at most 0.75 x the free building levels, and at most
+   one estate construction running there.
+3. It draws random types until one has a valid location. A location is valid when it has spare peasants and laborers
+   and free workers of the building's pop type, the type is allowed at that rank and passes its script conditions and
+   max levels, market access is at least 0.5, the construction goods and one recipe per slot are available, the
+   control share (1 - control in practice) is at least 0.2, and **every good the building produces is short in that
+   market** (supply below 1.5 x demand). In a rural location every produced good must also sell at 1.5 x its default
+   price or more, so nearly all estate production starts are in towns and cities.
+4. The best location wins: control share / (constructions + 1) x population / (current level + 1), plus noise.
+5. Cost = gold price x `ESTATE_MAX_PRICE_MULTIPLIER`. The plan starts when the estate's gold covers it, last month's
+   balance is not negative, and it holds about a year of income or its comparative wealth is at the cap. A plan it
+   cannot afford is kept, never re-drawn.
+
+Consequences in PP:
+- Every building that makes one of the mod's placeholder goods (Province Food, offset, logistics, manual labour,
+  province food sales) fails the "short in the market" rule everywhere, because those goods have a huge supply and
+  almost no demand in every market. So estates never build a staple crop farm, a provisioning herd or fishery, a
+  Tavern, Cookshop, Public Kitchen, Grange, logistics building or labour yard, although all are open to them. The
+  Victualling Yard makes only victuals and passes.
+- Estates build where the crown is weak: 97 % of noble starts are at control 0.8 or less (median 0.44).
+- The planner cannot spend a rich estate's gold: one plan a month at most, a few hundred gold each. Noble estates start
+  44-79 buildings a year world-wide, 3-14 % of their income; the 50 richest hold 53-90 % of all noble gold.
 
 ## 4. Mod scripts that build or remove buildings
 
@@ -807,7 +964,34 @@ therefore deleted temporarily closed buildings that the AI then rebuilt at full 
 20.1k review culls 1337-1446 (masons 6.1k, cookshops 2.6k, libraries 1.5k with ~2.7k built to keep 1.15k,
 marketplaces 1.4k); run f3368e9e: culls grew from ~600 to 1,026 levels per 5 years by 1417-1422, more than bankruptcy.
 
-### Maintenance budget: closing and reopening buildings without goods output (EU5 1.4, 2026-10-04)
+### Producing buildings: layoffs, closing, subsidies, reopening (EU5 1.4; unchanged in 1.4.9, checked 2026-11-22)
+
+- **Layoffs (monthly, every building, AI and player):** a building whose profit at full staffing is negative and that is
+  not subsidised lays off `UNPROFITABLE_BUILDING_WORKERS_LAID_OFF_PERCENTAGE` of its jobs a month (vanilla 10, PP 15);
+  otherwise it rehires `PROFITABLE_BUILDING_WORKERS_REHIRED_PERCENTAGE` (vanilla 10, PP 15) up to full staffing. Only
+  full-staff profit counts; the number of free workers does not.
+- **Who gets the workers** when a location has fewer pops than jobs: a pop type with a surplus fills every job of that
+  type; otherwise the owner's employment system `priority` orders the open buildings, the highest is filled first, equal
+  values share pro rata, closed buildings get none. No wage or profit test beyond what the priority script reads.
+  (Read on 1.3.11; not re-read since, and nothing points to a change.)
+- **The AI's close/subsidy pass** runs on the country's cadence month (every 8 / 6 / 4 / 2 months for county / duchy /
+  kingdom / empire; no define). A candidate is an open, unsubsidised producing building with negative profit last
+  month (at its actual staffing), not `ai_forbid_shutdown`, not estate-built. One decision per country, market and type
+  per pass. The decision is the sign of the AI's score for one new level of that type at that location, without the
+  build price and without `ai_construct_weight`, and gated like a new building:
+  - score above 0: subsidise (no gold test);
+  - score below 0: close, if the building may close (`can_close`, owned by the country, not a fort);
+  - score exactly 0 (the profit-margin gate or the urbanization ban): nothing; the building keeps laying off workers.
+  - Every subsidised building is rescored with the build price and `ai_construct_weight`; below 0 the subsidy ends
+    (so subsidies flip on and off while one score is positive and the other negative).
+- **Reopening:** each closed producing building has a `AI_CHANCE_TO_REOPEN_PROFITABLE_BUILDING` (0.25) chance per pass to
+  be rescored and reopens above `AI_UTILITY_MARGIN_REQUIRED_TO_REOPEN_BUILDING` (0.20); its profit is not checked.
+- **Nothing in this pass looks at workers**: not the building's staffing, not vacancies, not idle pops. Missing workers
+  only stop NEW buildings (the worker check at candidate generation: about 1,000 spare peasants and laborers in the
+  location, and the building's own pop type not already short there; `AI_ignore_available_worker_flag` and upgrades of
+  an `obsolete` predecessor skip it). No routine closes or removes a building because workers are short.
+
+### Maintenance budget: closing and reopening buildings without goods output (EU5 1.4, 2026-10-04; unchanged in 1.4.9)
 
 Libraries, temples, monasteries, universities, marketplaces, armories, docks, assemblies and the like (no goods output)
 are closed and reopened by the country's maintenance budget, not by profit:
@@ -834,6 +1018,11 @@ depends almost only on the leeway (closures per building per century at 0.2: 11 
 Observer runs 4f95382e and 1eaa2d96 (0.15 x 2.5) measured closed share 40 % -> 24-25 % and 11.4 % -> 5.9 % newly
 closed per 5 years (half, not three quarters).
 
+Since 2026-11-27 no building with a goods output can be closed either: every one carries `can_close = no` (the player
+and the AI alike; the AI still subsidises, because the building stays in its pass), and a producer that loses money
+lays workers off instead. For burghers the room follows the people at work (AGENTS.md "Job Room"). Not tested in
+game. The closing rules above describe the engine and the runs made before that day.
+
 Since 2026-10-05 only military buildings without goods output can close at all: every other one carries
 `can_close = no` and `ai_forbid_shutdown = yes` (the AI never closed a building with `ai_forbid_shutdown`, e.g. 147k
 granary snapshots in run 4f95382e), written by footprint class (`[building_shutdown.classes]`, AGENTS.md "Building
@@ -841,9 +1030,18 @@ Shutdown"). Their maintenance always counts, so an over-budget AI closes its bar
 stops building new ones; had they stayed open in run 4f95382e, AI building maintenance would have been ~12 % higher
 (~3.4 % of world income, worst for small countries with a university or grand palace).
 
-### Engine paths that remove building levels (verified 2026-09-30)
+### Engine paths that remove building levels (verified 2026-09-30; unchanged in 1.4.9, checked 2026-11-22)
 
-The AI never demolishes ordinary economic buildings. Levels disappear through these engine paths:
+The AI never demolishes ordinary economic buildings, and it never downgrades a building. Its own demolitions are:
+- **Forts**: at peace, a fort whose zone of control overlaps a neighbouring own fort, and, when fort maintenance is far
+  over the fort budget (`AI_ALLOWED_FORT_BUDGET`) six months after a war, the one fort it values least.
+  `ai_destroy_weight` is read only here, so it steers which fort goes and nothing else.
+- **Governor seats**: a second building with `local_proximity_source` closer than `AI_PROXIMITY_SOURCE_MINIMUM_DISTANCE`
+  to another one (countries with tax base of at least `AI_LOCAL_GOVERNOR_TAX_BASE_THRESHOLD`), one per pass.
+- **Town swaps**: countries whose time horizon reaches `AI_BUILDING_OPTIMIZATION_TIMEMULTI_THRESHOLD` (250) may swap two
+  buildings between two towns (build both, demolish the two they replace). How often this happens was never measured.
+
+Levels otherwise disappear through these engine paths:
 
 - **Bankruptcy** (gold still negative after the forced estate loans): each building the bankrupt country owns in its
   own locations has an 11 % chance to be hit, whatever its type, employment or open state (a few types are exempt).

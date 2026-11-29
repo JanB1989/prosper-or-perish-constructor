@@ -1,0 +1,67 @@
+﻿# >>> eu5-building-pipeline:scriptorium:building
+REPLACE:scriptorium = {
+# manufacturing tiers 2026-10-06: tier 1, own methods x0.7 goods in and out
+audio_tier = 1
+is_foreign = no
+pop_type = clergy
+max_levels = guild_max_level
+startup_ramp_target = guild_startup_ramp_target
+category = consumer_goods_category
+employment_size = 0.3
+town = yes
+city = yes
+megalopolis = yes
+build_time = guild_build_time
+unique_production_methods = {
+    pp_scriptorium_scriptorium_maintenance = {
+        icon_type = building_type
+        icon = scriptorium
+        dyes = 0.029
+        paper = 0.11
+        lumber = 0.058
+        manual_labor = 0.14
+        produced = books
+        output = 0.21
+        debug_max_profit = guild_profit_margin
+        category = guild_input
+    }
+    pp_scriptorium_scriptorium_leather_maintenance = {
+        icon_type = goods
+        icon = leather
+        dyes = 0.029
+        paper = 0.11
+        leather = 0.029
+        manual_labor = 0.14
+        produced = books
+        output = 0.21
+        debug_max_profit = guild_profit_margin
+        category = guild_input
+    }
+}
+unique_production_methods = {
+    pp_scriptorium_market_sales = {
+        icon_type = goods
+        icon = books
+        offset = 0.017
+        produced = books
+        output = 0.006
+        category = building_maintenance
+    }
+}
+construction_demand = guild_construction
+# Non-raw producer: double price and triple level cost (2026-09-30, urbanisation brake).
+increase_per_level_cost = 0.47
+price = pp_scriptorium_price
+modifier = {
+    local_books_output_modifier = -0.005  # manufacturing tiers 2026-10-06: stack malus per staffed level
+}
+raw_modifier = {
+    local_pp_books_line_levels = 1  # manufacturing tiers 2026-10-06: line levels for the town rights
+}
+	can_close = no # building_shutdown
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_books
+}
+}
+# <<< eu5-building-pipeline:scriptorium:building

@@ -1,0 +1,118 @@
+﻿# >>> eu5-building-pipeline:pp_caravanserai:building
+pp_caravanserai = {
+is_foreign = no
+max_levels = pp_caravanserai_logistics_max_level
+increase_per_level_cost = 0.19
+pop_type = laborers
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+category = infrastructure_category
+custom_tags = { pp_logistics pp_rural_logistics_priority }
+icon = pp_caravanserai
+rural_settlement = yes
+town = yes
+always_add_demands = yes
+ai_forbid_shutdown = yes
+build_time = infrastructure_build_time
+
+# the dry lands of the caravan roads (pp_logistics_zone_triggers.txt), geography only
+location_potential = {
+  pp_logistics_zone_caravan = yes
+}
+allow = {
+  market_access < 0.99
+  total_building_levels >= 15
+}
+construction_demand = pp_caravanserai_construction
+
+unique_production_methods = {
+  pp_caravanserai_logistics_network = {
+    icon_type = building_type
+    icon = pp_caravanserai
+    produced = logistics
+    output = 0.3
+    category = building_maintenance
+  }
+}
+unique_production_methods = {
+  pp_caravanserai_pack_camels = {
+    icon_type = building_type
+    icon = pp_caravanserai
+    camels = 0.25
+    victuals = 0.35
+    leather = 0.12
+    wool = 0.1
+    manual_labor = 0.59
+    produced = logistics
+    output = 3.9
+    category = building_maintenance
+  }
+  pp_caravanserai_camel_drivers = {
+    icon_type = building_type
+    icon = pp_caravanserai
+    camels = 0.12
+    victuals = 0.38
+    leather = 0.057
+    manual_labor = 1.33
+    produced = logistics
+    output = 3.9
+    category = building_maintenance
+  }
+  pp_caravanserai_escorted_caravans = {
+    icon_type = building_type
+    icon = pp_caravanserai
+    camels = 0.19
+    horses = 0.11
+    victuals = 0.33
+    leather = 0.13
+    paper = 0.066
+    manual_labor = 0.59
+    produced = logistics
+    output = 4.05
+    category = building_maintenance
+  }
+}
+
+raw_modifier = {
+  local_market_access = 0.15
+}
+
+modifier = {
+	local_laborers_desired_pop = 3.2 # job_room
+  local_stone_output_modifier = -0.015
+  local_marble_output_modifier = -0.015
+  local_clay_output_modifier = -0.015
+  local_sand_output_modifier = -0.015
+  local_coal_output_modifier = -0.015
+  local_iron_output_modifier = -0.015
+  local_copper_output_modifier = -0.015
+  local_tin_output_modifier = -0.015
+  local_lead_output_modifier = -0.015
+  local_salt_output_modifier = -0.015
+  local_saltpeter_output_modifier = -0.015
+  local_alum_output_modifier = -0.015
+  local_lumber_output_modifier = -0.0075
+  local_wheat_output_modifier = -0.0075
+  local_rice_output_modifier = -0.0075
+  local_millet_output_modifier = -0.0075
+  local_maize_output_modifier = -0.0075
+  local_legumes_output_modifier = -0.0075
+  local_potato_output_modifier = -0.0113
+  local_olives_output_modifier = -0.0052
+  local_livestock_output_modifier = -0.0038
+  local_fish_output_modifier = -0.0075
+  local_fruit_output_modifier = -0.009
+  local_wild_game_output_modifier = -0.006
+  local_wool_output_modifier = -0.0038
+  local_camels_output_modifier = -0.003
+  local_institution_growth_modifier = 0.05
+  local_supply_limit_modifier = 0.05
+  local_disease_resistance = -0.05
+}
+
+ai_construct_weight = {
+  # heavily built locations at low market access first (flat, ppc logistics)
+  value = pp_logistics_urgency_weight
+}
+	can_close = no # building_shutdown
+}
+# <<< eu5-building-pipeline:pp_caravanserai:building

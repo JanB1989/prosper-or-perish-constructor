@@ -23,7 +23,6 @@ building:
     - name: slot_1
       methods:
         - pp_quicksilver_retort_no_secondary
-        - pp_quicksilver_retort_dyes
         - pp_quicksilver_retort_stone
     - name: slot_2
       methods:
@@ -70,18 +69,10 @@ building:
         pp_quicksilver_retort_no_secondary = {
             category = building_maintenance
         }
-        pp_quicksilver_retort_dyes = {
-            lumber = 0.051 # grinding troughs
-            tools = 0.005 # mortars, shovels
-            manual_labor = 0.012
-            produced = dyes
-            output = 0.027
-            category = building_maintenance
-        }
         pp_quicksilver_retort_stone = {
-            lumber = 0.051 # skids, barrows
-            tools = 0.005 # hammers
-            manual_labor = 0.012
+            lumber = 0.046 # skids, barrows
+            tools = 0.004 # hammers
+            manual_labor = 0.024
             produced = stone
             output = 0.14
             category = building_maintenance
@@ -92,11 +83,11 @@ building:
             category = building_maintenance
         }
         pp_quicksilver_retort_mercury = {
-            lumber = 0.46 # retort fuel, timbering
-            tools = 0.075 # picks, furnace irons
-            beeswax = 0.093
-            pottery = 0.25 # clay aludels and condensing jars
-            manual_labor = 0.17
+            lumber = 0.41 # retort fuel, timbering
+            tools = 0.067 # picks, furnace irons
+            beeswax = 0.083
+            pottery = 0.22 # clay aludels and condensing jars
+            manual_labor = 0.33
             produced = mercury
             output = 0.610
             category = building_maintenance
@@ -104,9 +95,9 @@ building:
     }
     unique_production_methods = {
         pp_quicksilver_retort_market_sales = {
-            offset = 0.012
+            offset = 0.017
             produced = mercury
-            output = 0.004
+            output = 0.006
             category = building_maintenance
         }
     }
@@ -127,11 +118,15 @@ localization:
     quicksilver_retort: Quicksilver Retort
     quicksilver_retort_desc: Timbered shafts feed retort furnaces where cinnabar is roasted into quicksilver. The mercury is stored for precious-metal refining and other trades.
     pp_quicksilver_retort_base_mercury: Surveyed Cinnabar Seam
+    pp_quicksilver_retort_base_mercury_desc: "The surveyed cinnabar seam: what the mapped vein gives before the works improve on it."
     pp_quicksilver_retort_no_primary: No Mercury Retorting
+    pp_quicksilver_retort_no_primary_desc: "No retort furnaces are fired; a few hands only roast cinnabar from the seam in small pots."
     pp_quicksilver_retort_mercury: Retort Furnace Works
+    pp_quicksilver_retort_mercury_desc: "The ore is roasted in furnaces whose fumes pass through long chains of clay pots, the aludels, where the quicksilver cools and gathers. Such furnaces, first built in Peru, served the great mines of Almaden and Huancavelica."
     pp_quicksilver_retort_no_secondary: No Gangue Sorting
+    pp_quicksilver_retort_no_secondary_desc: "No gangue stone is sold from the shafts; the barren rock goes to the waste heaps by the furnaces."
     pp_quicksilver_retort_stone: Gangue Stone Sorting
-    pp_quicksilver_retort_dyes: Cinnabar Pigment Sorting
+    pp_quicksilver_retort_stone_desc: "Gangue rock from the deeper shafts is sorted at the pit head and sold to builders as rough stone. The growing waste heaps earn their keep."
     pp_quicksilver_retort_market_sales: Market Sales
     pp_quicksilver_retort_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
     quicksilver_retort_slot_3: Market
@@ -161,12 +156,6 @@ evaluation:
         profit_percent: Gangue stone sorting is an ancillary quicksilver byproduct, intentionally less profitable than primary mercury retorting.
         input_throughput: Gangue stone sorting is an ancillary quicksilver byproduct, intentionally less profitable than primary mercury retorting.
         output_throughput: Gangue stone sorting is an ancillary quicksilver byproduct, intentionally less profitable than primary mercury retorting.
-    pp_quicksilver_retort_dyes:
-      production_efficiency: 0.75
-      allow_rules:
-        profit_percent: Cinnabar pigment sorting is an ancillary quicksilver byproduct, intentionally less profitable than primary mercury retorting.
-        input_throughput: Cinnabar pigment sorting is an ancillary quicksilver byproduct, intentionally less profitable than primary mercury retorting.
-        output_throughput: Cinnabar pigment sorting is an ancillary quicksilver byproduct, intentionally less profitable than primary mercury retorting.
     pp_quicksilver_retort_market_sales:
       allow_rules:
         profit_percent: The Market Sales gate leg is balanced at its gate margin, not at a profit band.

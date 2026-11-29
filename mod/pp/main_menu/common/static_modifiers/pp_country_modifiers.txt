@@ -1,0 +1,50 @@
+﻿TRY_INJECT:inflation_impact = {
+	building_upkeep_efficiency = 0.80
+	food_purchase_efficiency = 1 # cancels vanilla's -1; does nothing in PP (markets hold no food)
+}
+
+# Grain imports (parliament): the grain comes as victuals, PP's only food between provinces, instead of food purchase
+# efficiency, which does nothing in PP (2026-10-17, Jan).
+TRY_INJECT:parl_grain_imports_mod = {
+	food_purchase_efficiency = -0.3 # cancels vanilla's +0.3
+	global_victuals_output_modifier = 0.03
+}
+
+# Exploration slider: +50 % progress x slider (vanilla +100 %). The other +50 % is a base value in
+# pp_country_base_values.txt, so an exploration keeps moving when the AI's saving mode cuts the slider to 0.
+TRY_REPLACE:exploration_maintenance_mod = {
+	game_data = {
+		category = country
+	}
+	exploration_mission_speed_modifier = 0.5
+}
+
+# Average control: no research speed (vanilla +-25 % around 50 % control). Crown power from population stays vanilla.
+TRY_REPLACE:average_control_50 = {
+	game_data = {
+		category = country
+	}
+	crown_power_from_population = 0.5
+}
+
+# Research from the country's average literacy (2026-11-26, Jan): research stays on the average, the game's own
+# link, and the average follows the learned estates because commoners read as little as they did in history
+# (country-wide literacy goes to clergy, nobles and burghers only; commoners rise through Village Schools).
+# Real history, 19 societies 1337-1800: average literacy against the estates' literacy correlates at about 0.8
+# (pp_workspace/literacy/history_proxy_test.py). The average is lower than before, so a point is worth 1.2 % research
+# (vanilla 1 %): a country that schools its commoners researches about as fast as before from 1600 on.
+TRY_REPLACE:average_literacy = {
+	game_data = {
+		category = country
+	}
+	research_speed_modifier = 1.2
+	monthly_towards_innovative = societal_value_monthly_move
+	skill_of_new_artists = 0.1
+	# 2026-11-28 (Jan: "put disease resistance on a global average literacy ... On average literacy is the best spot"):
+	# a reading country keeps its physicians, quarantine rules and clean water: 0.25 at full literacy (strength = the
+	# average 0..1, the research line above is 1.2 % per point). Run 2ae8dd7a: +0.011 in 1347 (average 4.4 %), +0.031
+	# in 1702, +0.048 in 1837 (19 %; England +0.052, Korea +0.086, the best-read city states +0.13). Every location of
+	# the country (global_ = country category, added to each location's resistance). The Black Death is kept from
+	# getting weaker by the bubonic plague's start resistance (main_menu/setup/1337/19_diseases.txt).
+	global_disease_resistance = 0.25
+}

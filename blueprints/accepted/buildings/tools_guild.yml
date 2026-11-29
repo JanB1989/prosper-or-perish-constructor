@@ -35,33 +35,33 @@ building:
     graphical_tags = { factory_small }
     unique_production_methods = {
         pp_tools_guild_stone_tools_guild_maintenance = {
-            stone = 0.406
-            manual_labor = 0.069
+            stone = 0.37
+            manual_labor = 0.11
             produced = tools
             output = 0.175
             debug_max_profit = guild_profit_margin
             category = guild_input
         }
         pp_tools_guild_copper_tools_guild_maintenance = {
-            copper = 0.315
-            manual_labor = 0.161
+            copper = 0.28
+            manual_labor = 0.27
             produced = tools
             output = 0.392
             debug_max_profit = guild_profit_margin
             category = guild_input
         }
         pp_tools_guild_bronze_tools_guild_maintenance = {
-            copper = 0.329
-            tin = 0.027
-            manual_labor = 0.168
+            copper = 0.29
+            tin = 0.024
+            manual_labor = 0.29
             produced = tools
             output = 0.42
             debug_max_profit = guild_profit_margin
             category = guild_input
         }
         pp_tools_guild_metalwork_guild_maintenance = {
-            iron = 0.504
-            manual_labor = 0.287
+            iron = 0.45
+            manual_labor = 0.48
             produced = tools
             output = 0.7
             debug_max_profit = guild_profit_margin
@@ -70,9 +70,9 @@ building:
     }
     unique_production_methods = {
         pp_tools_guild_market_sales = {
-            offset = 0.013
+            offset = 0.034
             produced = tools
-            output = 0.004
+            output = 0.011
             category = building_maintenance
         }
     }
@@ -99,9 +99,13 @@ localization:
     pp_tools_guild_price: "[ShowBuildingTypeName('tools_guild')|e] Price"
     tools_guild_slot_0: "[ShowBuildingTypeName('tools_guild')|e] Work"
     pp_tools_guild_metalwork_guild_maintenance: Iron Tools
+    pp_tools_guild_metalwork_guild_maintenance_desc: "The village and town smiths forge iron at the anvil into ploughshares, sickles, axes and nails. These are the tools that every farm and every trade depends on."
     pp_tools_guild_stone_tools_guild_maintenance: Stone Tools
+    pp_tools_guild_stone_tools_guild_maintenance_desc: "Where metal is rare, toolmakers flake and grind hard stone into axes, adzes, knives and blades. The skill remained central in much of the Americas and the Pacific."
     pp_tools_guild_bronze_tools_guild_maintenance: Bronze Tools
+    pp_tools_guild_bronze_tools_guild_maintenance_desc: "Copper alloyed with a little tin gives bronze, which is harder and holds an edge. Bronze tools were cast in moulds and finished by hammering."
     pp_tools_guild_copper_tools_guild_maintenance: Copper Tools
+    pp_tools_guild_copper_tools_guild_maintenance_desc: "Smiths hammer and anneal copper into knives, chisels, needles and axe heads. Copper is soft and blunts quickly, but it is easy to work and to mend."
     pp_tools_guild_market_sales: Market Sales
     pp_tools_guild_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
     tools_guild_slot_1: Market

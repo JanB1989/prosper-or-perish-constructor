@@ -353,6 +353,7 @@ class RenderContext:
     gate_prices: dict[str, float] = field(default_factory=dict)  # base prices with the evaluation overrides
     farm_cost_factor: tuple[Any, frozenset[str]] = (1, frozenset())  # [farm_level_cost] factor, footprints
     age_food: Any = None  # age_food.AgeFoodConfig: flat food and method throughput per age (None: the table's own values)
+    price_raise: dict[str, float] = field(default_factory=dict)  # [stockpile_prices]: engine default / the `prices` one
 
     def land_class(self, building: str) -> str:
         """The [worldbuilder.farm_land] class of a farm building, as ``worldbuilder.buildings.farm_constants`` finds it."""
@@ -384,6 +385,7 @@ def load_context(repo: Path, project: Path, table: CropTable, *, gates: bool = T
         farm_cost_factor=farm_level_cost_factor(project),
         farm_land={str(k): {"land": float(v["land"]), "reserve": float(v["reserve"])} for k, v in farm_land_section.items()},
         farm_classes=classes,
+        price_raise={crop.good: production_labour.stockpile_price_raise(raw, crop.good) for crop in table.crops},
     )
     context.gate_config = production_gate.load_config(project)
     from prosper_or_perish_constructor import age_food
@@ -393,11 +395,14 @@ def load_context(repo: Path, project: Path, table: CropTable, *, gates: bool = T
     for crop in table.crops:
         for tier in TIERS:
             building = table.building(crop, tier)
-            if context.land_class(building) != crop.land_class:
+            expected = tier_land_class(table, crop, tier)
+            if context.land_class(building) != expected:
                 raise ValueError(
-                    f"{building}: crop table land_class {crop.land_class!r}, but [worldbuilder.farm_land.classes] puts it in "
-                    f"{context.land_class(building)!r}"
+                    f"{building}: crop table land class {expected!r} (land_class / tier_land_class), but "
+                    f"[worldbuilder.farm_land.classes] puts it in {context.land_class(building)!r}"
                 )
+            if expected not in context.farm_land:
+                raise ValueError(f"{building}: land class {expected!r} is not in [worldbuilder.farm_land]")
     if gates:
         context.gates = current_gates(repo, project, table)
     return context
@@ -497,6 +502,23 @@ def cultivation_throughput(table: CropTable, tier: int) -> float:
     return value
 
 
+def output_scale(table: CropTable, tier: int) -> float:
+    """``tier_output_scale`` of the tier (2026-11-28, Jan, farm tiers): a factor on everything the tier makes and uses
+    per level, every method (goods in and out), the flat food and the Provisioning, on top of the [age_food] and
+    cultivation factors; 1 when not listed."""
+    value = float(dict(table.general.get("tier_output_scale", {})).get(str(tier), 1.0))
+    if not 0 < value <= 1:
+        raise ValueError(f"general.tier_output_scale.{tier} must be in (0, 1]: {value}")
+    return value
+
+
+def tier_land_class(table: CropTable, crop: Crop, tier: int) -> str:
+    """The [worldbuilder.farm_land] class of a crop farm tier: ``tier_land_class`` by the crop's land_class, else the
+    crop's land_class (2026-11-28, Jan: the later arable tiers take less land per level)."""
+    by_class = dict(table.general.get("tier_land_class", {})).get(crop.land_class, {})
+    return str(dict(by_class).get(str(tier), crop.land_class))
+
+
 def _scale(value: float, factor: float) -> float:
     from prosper_or_perish_constructor.age_food import scaled
 
@@ -531,16 +553,16 @@ def _cultivation_method(table: CropTable, crop: Crop, method: CropMethod, buildi
     )
 
 
-def _hive_method(table: CropTable, tier: int, building: str) -> RenderedMethod:
+def _hive_method(table: CropTable, tier: int, building: str, factor: float = 1.0) -> RenderedMethod:
     hive = table.raw["beekeeping"][str(tier)]
-    inputs = {str(k): float(v) for k, v in dict(hive.get("inputs", {})).items()}
+    inputs = {str(k): _scale(float(v), factor) for k, v in dict(hive.get("inputs", {})).items()}
     if float(hive.get("manual_labor", 0) or 0):
-        inputs[LABOUR_GOOD] = float(hive["manual_labor"])
+        inputs[LABOUR_GOOD] = _scale(float(hive["manual_labor"]), factor)
     return RenderedMethod(
         name=f"pp_{building}_{hive['key']}",
         inputs=inputs,
         produced="beeswax",
-        output=float(hive["output"]),
+        output=_scale(float(hive["output"]), factor),
         labour_class=str(hive.get("labour_class") or table.tier_value("tier_labour_class", tier)),
         kind="beekeeping",
     )
@@ -567,21 +589,23 @@ def render_blueprint(table: CropTable, crop: Crop, tier: int, context: RenderCon
     slots: list[tuple[str, list[RenderedMethod]]] = []
     factor = tier_throughput(table, tier, context)   # [age_food]: the tier's age scales every crop method
     cultivation_factor = cultivation_throughput(table, tier)   # farm trade-off: the late tiers' smaller cultivation
-    slots.append(("base", [_labour_pass(_base_method(table, crop, tier, building, factor), building, context)]))
+    scale = output_scale(table, tier)   # farm tiers (2026-11-28): less per level on less land, every method and the food
+    slots.append(("base", [_labour_pass(_base_method(table, crop, tier, building, factor * scale), building, context)]))
     cultivation = [_selector(f"pp_{building}_no_cultivation")]
     cultivation += [
-        _labour_pass(_cultivation_method(table, crop, method, building, factor * cultivation_factor), building, context)
+        _labour_pass(_cultivation_method(table, crop, method, building, factor * cultivation_factor * scale), building, context)
         for method in crop.tier_methods(tier)
     ]
     slots.append(("cultivation", cultivation))
     if has_beekeeping(table, crop, tier):
-        hives = _labour_pass(_hive_method(table, tier, building), building, context)
+        hives = _labour_pass(_hive_method(table, tier, building, scale), building, context)
         slots.append(("beekeeping", [_selector(f"pp_{building}_no_beekeeping"), hives]))
-    base_output = Decimal(str(_scale(float(table.tier_value("tier_base_output", tier)), factor)))
+    base_output = Decimal(str(_scale(float(table.tier_value("tier_base_output", tier)), factor * scale)))
     price = Decimal(str(context.prices.get(crop.good, 1.0)))
     ages = getattr(context.age_food, "ages", {}) if context.age_food is not None else {}
     flat_food = (ages[tier_age(table, tier)].flat_food if tier_age(table, tier) in ages   # [age_food]: the age's flat food
                  else float(dict(general.get("tier_modifier", {}).get(str(tier), {})).get("local_monthly_food", 0.0)))
+    flat_food = _scale(float(flat_food), scale)   # the crop tiers' own factor; [age_food] keeps the other buildings' food
     # the tier's flat food and Provision; a tier with tier_province_food_share makes that share of the two as Province Food
     amounts, flat_food = provisioning.crop_food_split(base_output, Decimal(str(flat_food)), good_price=price,
                                                       config=context.provisioning,
@@ -680,7 +704,12 @@ def render_blueprint(table: CropTable, crop: Crop, tier: int, context: RenderCon
         entries[f"{building}_slot_{index}"] = slot_labels[kind]
     entries[f"{building}_slot_{len(slots)}"] = str(loc.get("slot_provisioning", provisioning.SLOT_LABEL))
     entries[f"pp_{building}_base"] = crop.slot0_name
+    base_desc = dict(loc.get("base_desc", {})).get(crop.slot0_name)
+    if base_desc:
+        entries[f"pp_{building}_base_desc"] = str(base_desc)
     entries[f"pp_{building}_no_cultivation"] = str(loc.get("no_cultivation", "No Cultivation"))
+    if loc.get("no_cultivation_desc"):
+        entries[f"pp_{building}_no_cultivation_desc"] = str(loc["no_cultivation_desc"])
     for method in crop.tier_methods(tier):
         entries[f"pp_{building}_{method.key}"] = method.name
         if method.desc:
@@ -688,6 +717,8 @@ def render_blueprint(table: CropTable, crop: Crop, tier: int, context: RenderCon
     if has_beekeeping(table, crop, tier):
         hive = table.raw["beekeeping"][str(tier)]
         entries[f"pp_{building}_no_beekeeping"] = str(loc.get("no_beekeeping", "No Beekeeping"))
+        if loc.get("no_beekeeping_desc"):
+            entries[f"pp_{building}_no_beekeeping_desc"] = str(loc["no_beekeeping_desc"])
         entries[f"pp_{building}_{hive['key']}"] = str(hive["name"])
         if hive.get("desc"):
             entries[f"pp_{building}_{hive['key']}_desc"] = str(hive["desc"])
@@ -708,6 +739,7 @@ def render_blueprint(table: CropTable, crop: Crop, tier: int, context: RenderCon
         advancements.append({"key": key, "body": _general_advance_body(table, crop, context.gates.get(crop.good))})
         entries[key] = str(spec["name"])
         entries[f"{key}_desc"] = str(spec["desc"])
+        entries[f"{key}_tt"] = f"Unlocks [ShowBuildingTypeName('{building}')|e]"
     if crop.stem == TIER_ADVANCE_HOST_STEM:
         for key, spec in table.raw.get("advances", {}).items():
             if cultivation_advance_tier(table, spec) != tier:
@@ -726,6 +758,11 @@ def render_blueprint(table: CropTable, crop: Crop, tier: int, context: RenderCon
             rules: dict[str, str] = {}
             if method.kind == "base":
                 rules = dict(evaluation.get("herd_base_allow_rules" if crop.land_class == "herd" else "base_allow_rules", {}))
+                if abs(scale - 1.0) > 1e-9:
+                    # farm tiers (2026-11-28, Jan): more workers, a smaller passive output per level
+                    rules.setdefault("base_output_per_1k", (
+                        f"Farm tiers (crop_farms.toml tier_output_scale x{_num(scale)}): the passive baseline is smaller "
+                        "per level and the tier has more workers per level, on purpose."))
             elif method.kind == "beekeeping":
                 rules = dict(evaluation.get("beekeeping_allow_rules", {}))
             if rules:
@@ -772,6 +809,12 @@ def render_blueprint(table: CropTable, crop: Crop, tier: int, context: RenderCon
         if abs(factor - 1.0) > 1e-9:
             reason += f"; food relief of {tier_age(table, tier)} (age_food.py, throughput x{_num(factor)}) on top"
         allow_rules.update({"input_throughput": reason + ".", "output_throughput": reason + "."})
+    if abs(scale - 1.0) > 1e-9:
+        # farm tiers (2026-11-28, Jan): the tier makes less per level on less land, with more hands
+        reason = (f"Farm tiers (crop_farms.toml tier_output_scale x{_num(scale)}): the tier makes less per level on less "
+                  "land with more workers, so the same land holds more levels and more peasant jobs")
+        for key in ("input_throughput", "output_throughput"):
+            allow_rules[key] = (allow_rules[key].rstrip(".") + "; " + reason + ".") if key in allow_rules else reason + "."
     blueprint["evaluation"] = {"allow_rules": allow_rules, "production_methods": per_method}
     if context.gate_config is not None:
         from prosper_or_perish_constructor import production_gate
@@ -813,6 +856,12 @@ def ai_construct_weight_lines(table: CropTable, crop: Crop, tier: int = 0, conte
         "        add = {",
         f'            value = "market.market_price(goods:{good})"',
         f'            divide = "default_price(goods:{good})"',
+    ]
+    mult = context.price_raise.get(good, 1.0) if context is not None else 1.0
+    if abs(mult - 1.0) > 1e-9:
+        # [stockpile_prices]: the engine's default price is raised; the weight keeps reading price / the old default
+        lines.append(f"            multiply = {_num(mult)}")
+    lines += [
         f"            multiply = {{ value = 1 add = modifier:local_{good}_output_modifier subtract = {STAPLE_LINE_VALUE} }}",
         "            subtract = 1",
         f"            multiply = {_num(slope)}",
@@ -893,6 +942,10 @@ def _general_advance_body(table: CropTable, crop: Crop, gate: RgoUnlockGate | No
         f"requires = {spec['requires']}",
         # other buildings' methods that come with the crop (the Victualling Yard's maize shipment)
         *(f"unlock_production_method = {method}" for method in spec.get("unlock_production_methods", ())),
+        # a card line where nothing else shows (the tooltip entry below shows in the tooltip's header only)
+        *([f"global_{crop.good}_output_modifier = {_num(float(spec['output']))}"] if spec.get("output") else []),
+        # the farm line asks has_advance in country_potential: an unlock_building would lock out the native lands
+        f"pure_tooltip_entry = {table.general_advance(crop)}_tt",
         f"ai_weight = {{ add = {int(table.unlocks.get('ai_weight', 50))} }}",
         "potential = {",
         "    exists = capital",

@@ -21,7 +21,7 @@ from prosper_or_perish_constructor.rural_capacity import LAND_FARM_BUILDINGS
 from prosper_or_perish_constructor.script_eval import ScriptEval
 
 ROOT = Path(__file__).resolve().parents[1]
-MOD_ROOT = ROOT / "mod" / "Prosper or Perish (Population Growth & Food Rework)"
+MOD_ROOT = ROOT / "mod" / "pp"
 EVAL = ScriptEval(MOD_ROOT)
 
 FLAT = 59.168
@@ -35,10 +35,12 @@ def sanlorenzo(*, can_build: set[str] | None = None, **buildings: dict) -> dict:
         "game": {"population": POPULATION, "development": 27.42777, "climate": "oceanic", "topography": "hills",
                  "vegetation": "forest", "unemployed_peasants": 0.00001},
         "modifiers": {"local_population_capacity": FLAT, "pp_subsistence_land_size": 0.0,
-                      "pp_levels_cattle_farm": 21, "pp_levels_horse_breeders": 13, "pp_wb_levels_field_management": 4},
+                      "pp_levels_cattle_farm": 21, "pp_levels_horse_breeders": 13, "pp_wb_levels_field_management": 2},
         "location_modifiers": set(),
+        # the probe read 4 Field Management and 1 Land Clearance levels of 5,000 people; in merged levels (10,000 since
+        # 2026-11-27) the nearest is 2 + 1
         "buildings": {"cattle_farm": {"level": 21, "queued": 0}, "horse_breeders": {"level": 13, "queued": 0},
-                      "field_management": {"level": 4, "queued": 0}, "land_clearance": {"level": 1, "queued": 0},
+                      "field_management": {"level": 2, "queued": 0}, "land_clearance": {"level": 1, "queued": 0},
                       "lumber_mill": {"level": 2, "queued": 0}},
         "can_build": set(can_build or set()),
         "owner": {"modifiers": {}, "can_build": set(can_build or set())},
@@ -123,6 +125,26 @@ def test_free_land_reads_the_subsistence_land_as_the_engine_applied_it():
     assert EVAL.value("pp_land_bar_left_flat", ctx) == pytest.approx(LAND_LEFT)
 
 
+def test_a_tier_with_less_land_counts_the_tiers_it_replaces_one_for_one():
+    """Farm tiers (2026-11-28, Jan): the arable tiers take 5 / 4 / 3 / 2 land per level. A tier's max is its free land
+    in its own land per level plus its own and its lower tiers' standing levels one for one (an upgrade converts a
+    level); the land a conversion frees is free land afterwards."""
+    land = _land_per_level()
+    assert [land[b] for b in ("wheat_farm", "wheat_farmstead", "wheat_rotations", "wheat_model_farm")] == [5, 4, 3, 2]
+    # 20 more land (improvements), 3 Wheat Farm levels standing on 15 of it: 14.2 free
+    ctx = sanlorenzo(wheat_farm={"level": 3})
+    ctx["modifiers"]["pp_levels_wheat_farm"] = 3
+    ctx["modifiers"]["local_population_capacity"] = FLAT + 20 - 15
+    assert farm_max("wheat_farm", ctx) == 2 + 3
+    assert farm_max("wheat_model_farm", ctx) == 7 + 3
+    # two of them upgraded to Model Farms: they hold 2 x 2 instead of 2 x 5, so 20.2 is free
+    ctx = sanlorenzo(wheat_farm={"level": 1}, wheat_model_farm={"level": 2})
+    ctx["modifiers"].update({"pp_levels_wheat_farm": 1, "pp_levels_wheat_model_farm": 2})
+    ctx["modifiers"]["local_population_capacity"] = FLAT + 20 - 5 - 4
+    assert farm_max("wheat_model_farm", ctx) == 10 + 3
+    assert farm_max("wheat_farm", ctx) == 4 + 1
+
+
 def test_every_land_farm_cap_is_its_levels_plus_the_free_land_in_its_levels():
     land = _land_per_level()
     for building in LAND_FARM_BUILDINGS:
@@ -139,22 +161,34 @@ def test_every_land_farm_cap_is_its_levels_plus_the_free_land_in_its_levels():
 # --- improvement caps and the room on the bar -------------------------------------------------------------------
 
 def test_sanlorenzo_improvement_caps_are_the_ones_the_game_showed():
+    """The game showed 13.822 and 2.411 in World Builder levels (5,000 people); since 2026-11-27 a level holds two of
+    them ([worldbuilder.level_scale] 0.5) and the merged sum carries the rounding offset 0.3."""
     ctx = sanlorenzo()
-    assert EVAL.value("pp_wb_cap_field_management_shared", ctx) == pytest.approx(13.822, abs=1e-3)
-    assert EVAL.value("pp_wb_cap_land_clearance_terms", ctx) == pytest.approx(2.411, abs=1e-3)
+    assert EVAL.value("pp_wb_cap_field_management_shared", ctx) == pytest.approx(13.822 / 2 + 0.3, abs=1e-3)
+    assert EVAL.value("pp_wb_cap_land_clearance_terms", ctx) == pytest.approx(2.411 / 2 + 0.3, abs=1e-3)
+
+
+def test_merged_caps_keep_one_level_where_the_unmerged_cap_held_one():
+    """A World Builder cap of one level (5,000 people) is a merged sum of 0.8: the cap keeps one 10,000-people level."""
+    ctx = sanlorenzo()
+    ctx["game"]["development"] = 0.0
+    ctx["location_modifiers"] = {"pp_wb_fertility_very_low"}                # land clearance: base 2 - 1 = 1 level
+    assert EVAL.value("pp_wb_cap_land_clearance_terms", ctx) == pytest.approx(0.8, abs=1e-3)
+    assert EVAL.value("pp_wb_cap_land_clearance", ctx) == 1
 
 
 def test_sanlorenzo_bar_shows_the_land_the_improvements_could_still_add():
-    """Field Management cap 13 levels (floored) with 4 Marled Fields (5 each) standing, Land Clearance cap 2 with 1."""
-    marled = sanlorenzo(can_build={"field_management", "land_clearance"})
-    assert EVAL.value("pp_land_bar_room", marled) == pytest.approx(13 * 5 - 4 * 5 + 2 * 5 - 1 * 5)
-    # Improved Fields researched (Marled Fields obsolete): the 4 standing levels upgrade, every level gives 10
-    improved = sanlorenzo(can_build={"field_management_improved", "land_clearance"})
-    assert EVAL.value("pp_land_bar_room", improved) == pytest.approx(13 * 10 - 4 * 5 + 5)
+    """Field Management cap 7 merged levels (floored 7.211) with 2 Marled Fields (10 each) standing, Land Clearance
+    cap 1 (floored 1.506) with none."""
+    marled = sanlorenzo(can_build={"field_management", "land_clearance"}, field_management={"level": 2}, land_clearance={"level": 0})
+    assert EVAL.value("pp_land_bar_room", marled) == pytest.approx(7 * 10 - 2 * 10 + 1 * 10)
+    # Improved Fields researched (Marled Fields obsolete): the 2 standing levels upgrade, every level gives 20
+    improved = sanlorenzo(can_build={"field_management_improved", "land_clearance"}, field_management={"level": 2}, land_clearance={"level": 0})
+    assert EVAL.value("pp_land_bar_room", improved) == pytest.approx(7 * 20 - 2 * 10 + 10)
     # the location can build it but its owner has not researched it: no room from that tier
-    unresearched = sanlorenzo(can_build={"field_management_improved", "land_clearance"})
+    unresearched = sanlorenzo(can_build={"field_management_improved", "land_clearance"}, field_management={"level": 2}, land_clearance={"level": 0})
     unresearched["owner"]["can_build"] = {"land_clearance"}
-    assert EVAL.value("pp_land_bar_room", unresearched) == pytest.approx(5)
+    assert EVAL.value("pp_land_bar_room", unresearched) == pytest.approx(10)
     # nothing buildable, or no owner: no room
     assert EVAL.value("pp_land_bar_room", sanlorenzo()) == 0
     ownerless = sanlorenzo(can_build={"field_management"})
@@ -164,20 +198,21 @@ def test_sanlorenzo_bar_shows_the_land_the_improvements_could_still_add():
 
 def test_room_is_zero_when_the_caps_are_full_and_never_negative():
     full = sanlorenzo(can_build={"field_management", "land_clearance"},
-                      field_management={"level": 13}, land_clearance={"level": 2})
+                      field_management={"level": 7}, land_clearance={"level": 1})
     assert EVAL.value("pp_land_bar_room", full) == 0
     over = sanlorenzo(can_build={"field_management", "land_clearance"},
-                      field_management={"level": 15}, land_clearance={"level": 4})
+                      field_management={"level": 8}, land_clearance={"level": 2})
     assert EVAL.value("pp_land_bar_room", over) == 0
 
 
 def test_alexandria_upgrades_count_as_room():
-    """Alexandria 1837 (the other session's case): 7 Marled Fields under a cap of 6, Improved Fields researched."""
-    ctx = sanlorenzo(can_build={"field_management_improved"}, field_management={"level": 7})
-    ctx["modifiers"]["pp_wb_levels_field_management"] = 7
-    ctx["game"]["climate"] = "arid"                                         # -6: cap 6.82 -> 6 levels
-    assert EVAL.value("pp_wb_cap_field_management_shared", ctx) == pytest.approx(6.8228, abs=1e-3)
-    assert EVAL.value("pp_land_bar_room_field_management_shared", ctx) == pytest.approx(6 * 10 - 7 * 5)
+    """Alexandria 1837 (the other session's case, in merged levels): 4 Marled Fields under a cap of 3, Improved Fields
+    researched."""
+    ctx = sanlorenzo(can_build={"field_management_improved"}, field_management={"level": 4})
+    ctx["modifiers"]["pp_wb_levels_field_management"] = 4
+    ctx["game"]["climate"] = "arid"                                         # -6 (-3 merged): cap 3.71 -> 3 levels
+    assert EVAL.value("pp_wb_cap_field_management_shared", ctx) == pytest.approx(6.8228 / 2 + 0.3, abs=1e-3)
+    assert EVAL.value("pp_land_bar_room_field_management_shared", ctx) == pytest.approx(3 * 20 - 4 * 10)
     # without the upgrade researched the cap is full (7 standing levels over a cap of 6): no room
     ctx["can_build"] = ctx["owner"]["can_build"] = {"field_management"}
     assert EVAL.value("pp_land_bar_room_field_management_shared", ctx) == 0
@@ -224,14 +259,32 @@ def test_capacity_bar_is_the_engine_capacity_and_its_parts_fill_one_scale():
     assert v("pp_land_bar_capacity") == pytest.approx(FLAT * multiplier)          # what the engine compares with
     assert v("pp_land_bar_left") == pytest.approx(LAND_LEFT * multiplier)
     assert v("pp_land_bar_farms") == pytest.approx(68 * multiplier)               # 21 x 2 + 13 x 2
-    assert v("pp_land_bar_improvements") == pytest.approx(25 * multiplier)        # 4 x 5 + 1 x 5
-    assert v("pp_land_bar_natural") == pytest.approx((LAND_LEFT + 68 - 25) * multiplier)
-    assert v("pp_land_bar_room") == pytest.approx(50 * multiplier)
+    assert v("pp_land_bar_improvements") == pytest.approx(30 * multiplier)        # 2 x 10 + 1 x 10
+    assert v("pp_land_bar_natural") == pytest.approx((LAND_LEFT + 68 - 30) * multiplier)
+    assert v("pp_land_bar_room") == pytest.approx(50 * multiplier)                # (7 - 2) x 10 + (1 - 1) x 10
     # one scale: townsfolk <= capacity <= capacity + farms <= + room = 1 (the land is longer than the population)
     shares = [v(f"pp_land_bar_f_{p}") for p in ("townsfolk_room", "capacity", "held", "land")]
     assert shares == sorted(shares) and shares[-1] == pytest.approx(1.0)
     assert v("pp_land_bar_f_held") - v("pp_land_bar_f_capacity") == pytest.approx(68 * multiplier / v("pp_land_bar_scale"))
     assert v("pp_land_bar_f_land") - v("pp_land_bar_f_held") == pytest.approx(50 * multiplier / v("pp_land_bar_scale"))
+
+
+def test_literate_peasants_land_has_its_own_row_and_the_rows_add_up():
+    """2026-11-28 (Jan): the peasants' literacy_impact adds capacity and writes the same land into a marker; the
+    tooltip shows it as its own row, so Natural Arable Land stays the location's own land and the rows still sum to
+    the capacity the engine compares with."""
+    ctx = sanlorenzo()
+    ctx["modifiers"]["local_population_capacity"] = FLAT + 0.6           # peasants at 6 % literacy: 10 x 0.06
+    ctx["modifiers"]["local_pp_literate_peasant_land"] = 0.6
+    v = lambda name: EVAL.value(name, ctx)  # noqa: E731
+    assert v("pp_land_bar_literacy") == pytest.approx(0.6)
+    assert v("pp_land_bar_natural") == pytest.approx(LAND_LEFT + 68 - 30)  # unchanged by the literacy
+    rows = (v("pp_land_bar_townsfolk_room") + v("pp_land_bar_natural") + v("pp_land_bar_improvements")
+            + v("pp_land_bar_literacy") - v("pp_land_bar_farms"))
+    assert rows == pytest.approx(v("pp_land_bar_capacity")) == pytest.approx(FLAT + 0.6)
+    # the farm caps read the flat total: the literate land is farmland like any other
+    assert farm_max("cattle_farm", ctx) == 25
+    assert EVAL.value("pp_free_farmland_levels_land_2_reserve_0", ctx) == math.floor((LAND_LEFT + 0.6) / 2)
 
 
 def test_farms_beyond_the_land_hold_only_the_land_there_is():
@@ -253,3 +306,23 @@ def test_window_draws_the_room_after_the_farms_with_its_legend_entry():
            f"FixedPointToFloat(LocationView.GetLocation.MakeScope.{held}))" in panel
     # the legend entry and the tooltip row (the tooltip is laid over both rows of the panel)
     assert panel.count('text = "PP_LAND_BAR_ROOM"') == alb.gui_block().count('text = "PP_LAND_BAR_ROOM"') >= 3
+
+
+def test_shared_caps_count_whole_and_queued_levels_not_the_counters():
+    """Treviso, 2026-11-13 (Jan, Venice, Construction Plan): the water family cap was 1.68 levels with one Bund
+    standing. The Bund counter (raw_modifier, scaled by input fulfilment) read under 0.68 while its upkeep good was
+    short, so Drainage Ditches saw a level of room that was not there; the plan built it again and again. The caps
+    count whole standing levels and the other members levels under construction."""
+    ctx = sanlorenzo(bund={"level": 1})
+    ctx["game"]["development"] = 300.0                      # room for three levels in the family
+    ctx["modifiers"]["pp_wb_levels_bund"] = 0.3              # the Bund short of its upkeep good
+    shared = min(15.0, EVAL.value("pp_wb_cap_water_control_shared", ctx))
+    assert shared >= 3
+    assert EVAL.value("pp_wb_cap_field_drainage", ctx) == pytest.approx(shared - 1)
+    # another member under construction takes its room now, not when it is finished
+    ctx["buildings"]["polders"] = {"level": 0, "queued": 1}
+    assert EVAL.value("pp_wb_cap_field_drainage", ctx) == pytest.approx(shared - 2)
+    assert EVAL.value("pp_wb_cap_bund", ctx) == pytest.approx(shared - 1)   # its own level is not subtracted
+    # its own levels under construction stay the engine s business (it counts them against the max itself)
+    ctx["buildings"]["field_drainage"] = {"level": 0, "queued": 1}
+    assert EVAL.value("pp_wb_cap_field_drainage", ctx) == pytest.approx(shared - 2)

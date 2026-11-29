@@ -1,0 +1,96 @@
+﻿# >>> eu5-building-pipeline:maghreb_palm_irrigation:building
+REPLACE:maghreb_palm_irrigation = {
+audio_tier = 2
+is_special = yes
+is_foreign = no
+pop_type = peasants
+max_levels = 1
+employment_size = 1.25
+# a staple food maker (2026-10-04): staffed with the farms and fisheries (pp_employment_priority.txt)
+custom_tags = { pp_food_security_priority pp_staple_food_priority }
+category = trade_category
+rural_settlement = yes
+town = yes
+city = yes
+megalopolis = yes
+country_potential = {
+    OR = {
+        culture = {
+            has_culture_group = culture_group:maghrebi_group
+        }
+        culture = {
+            has_culture_group = culture_group:amazigh_group
+        }
+    }
+}
+allow = {
+    OR = { climate = arid climate = hot_semi_arid }
+    OR = {
+        vegetation = desert
+        OR = { vegetation = sparse vegetation = ha1300_veg_scrubland vegetation = ha1300_veg_tundra }
+    }
+    OR = {
+        region = region:maghreb_region
+        region = region:sahel_region
+    }
+}
+can_destroy = {
+    always = yes
+}
+# the AI answers a low province store (pp_food_urgency_weight, flat)
+ai_construct_weight = {
+    value = 0
+    add = pp_food_urgency_weight
+    add = pp_market_short_fruit
+}
+build_time = trade_post_build_time
+raw_modifier = {
+  local_pp_staple_levels = 1  # counts toward the province's Cookshop cap like a farm level (a staple food maker)
+}
+
+modifier = {
+    local_monthly_development_modifier = 0.2
+    local_life_expectancy = 2
+    supply_limit = 2.5
+}
+construction_demand = maghreb_palm_irrigation_building_construction
+unique_production_methods = {
+    pp_maghreb_palm_irrigation_maghreb_palm_irrigation_maintenance = {
+        icon_type = building_type
+        icon = irrigation_systems
+        produced = fruit
+        output = 0.8
+        lumber = 0.17
+        clay = 0.19 # channel and foggara lining (more upkeep of the earthworks)
+        tools = 0.023 # hoes and palm knives: a small running cost
+        stone = 0.14 # sluice stones and channel facing
+        manual_labor = 0.14
+        debug_max_profit = rural_profit_margin
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_maghreb_palm_irrigation_provision = {
+        icon_type = goods
+        icon = fruit
+        fruit = 0.08
+        produced = local_food
+        output = 0.864
+        debug_max_profit = 2.484
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_maghreb_palm_irrigation_market_sales = {
+        icon_type = goods
+        icon = fruit
+        offset = 0.017
+        produced = fruit
+        output = 0.018
+        category = building_maintenance
+    }
+}
+increase_per_level_cost = 0.19
+	can_close = no # building_shutdown
+}
+# <<< eu5-building-pipeline:maghreb_palm_irrigation:building

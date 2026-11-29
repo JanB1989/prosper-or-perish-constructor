@@ -1,0 +1,113 @@
+﻿# Ottoman aim (docs/country_finetunes.md): Anatolia before the Balkans, Constantinople excepted. No single target country.
+
+# The Ottomans prefer every country that rules from Anatolia (not their own subjects).
+pp_ottoman_anatolia_first = {
+	attacker_potential = {
+		tag = TUR
+	}
+	target_trigger = {
+		NOT = { is_subject_of = scope:attacker }
+		capital ?= { region = region:anatolia_region }
+	}
+	score = {
+		add = 30
+	}
+}
+
+# While a country other than their subjects still rules from Anatolia, Balkan and Carpathian targets count a quarter;
+# whoever holds Constantinople is exempt.
+pp_ottoman_balkans_later = {
+	attacker_potential = {
+		tag = TUR
+		any_country = {
+			NOT = { this = root }
+			NOT = { is_subject_of = root }
+			capital ?= { region = region:anatolia_region }
+		}
+	}
+	target_trigger = {
+		NOT = { owns = location:constantinople }
+		capital ?= {
+			OR = {
+				region = region:balkan_region
+				region = region:carpathia_region
+			}
+		}
+	}
+	multiplier = {
+		add = -0.75
+	}
+}
+
+# Once the power base stands (Constantinople + size, scripted_triggers/pp_ottoman_triggers.txt): crush the
+# Mamluks. Every country ruling from the Levant or Egypt scores +60 and counts double.
+pp_ottoman_crush_mamluks = {
+	attacker_potential = {
+		tag = TUR
+		pp_ottoman_power_base = yes
+	}
+	target_trigger = {
+		NOT = { is_subject_of = scope:attacker }
+		capital ?= {
+			OR = {
+				region = region:egypt_region
+				region = region:crescent_region
+			}
+		}
+	}
+	score = {
+		add = 60
+	}
+	multiplier = {
+		add = 1
+	}
+}
+
+# While Egypt stands (scripted_triggers/pp_ottoman_triggers.txt): every target outside Egypt and the Levant counts a
+# twentieth, so the planner does not tie the army up in the north (run 2ae8dd7a: Kiev 1518-1537, then the Mamluks
+# attacked). Wars declared on the Ottomans are not touched.
+pp_ottoman_egypt_first = {
+	attacker_potential = {
+		tag = TUR
+		pp_ottoman_egypt_stands = yes
+	}
+	target_trigger = {
+		NOT = {
+			capital ?= {
+				OR = {
+					region = region:egypt_region
+					region = region:crescent_region
+				}
+			}
+		}
+	}
+	multiplier = {
+		add = -0.95
+	}
+}
+
+# Once Egypt is theirs: North Africa and Arabia. Every country ruling from the Maghreb, the Hejaz or Yemen scores +40
+# and counts half again as much.
+pp_ottoman_north_africa = {
+	attacker_potential = {
+		tag = TUR
+		pp_ottoman_holds_egypt = yes
+	}
+	target_trigger = {
+		NOT = { is_subject_of = scope:attacker }
+		capital ?= {
+			OR = {
+				region = region:maghreb_region
+				area = area:hedjaz_area
+				area = area:north_yemen_area
+				area = area:south_yemen_area
+			}
+		}
+	}
+	score = {
+		add = 40
+	}
+	multiplier = {
+		add = 0.5
+	}
+}

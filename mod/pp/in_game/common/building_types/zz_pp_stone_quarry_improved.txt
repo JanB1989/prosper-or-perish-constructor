@@ -1,0 +1,114 @@
+﻿# >>> eu5-building-pipeline:stone_quarry_improved:building
+stone_quarry_improved = {
+is_foreign = no
+increase_per_level_cost = 0.10
+price = pp_stone_quarry_improved_price
+max_levels = pp_rural_building_cap_tier_1
+pop_type = laborers
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+category = rgo_building_category
+custom_tags = { pp_mine_building }
+icon = stone_quarry_improved
+rural_settlement = yes
+town = yes
+city = yes
+megalopolis = yes
+obsolete = stone_quarry
+build_time = workshop_build_time
+
+location_potential = {
+    OR = {
+        raw_material = goods:stone
+        topography = mountains
+        topography = plateau
+        topography = hills
+    }
+}
+construction_demand = workshop_construction
+ai_forbid_shutdown = no
+forbidden_for_estates = no
+important_for_AI = no
+
+unique_production_methods = {
+    pp_stone_quarry_improved_base_stone = {
+        icon_type = building_type
+        icon = stone_quarry_improved
+        manual_labor = 0.03
+        produced = stone
+        output = 0.15
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_stone_quarry_improved_no_secondary = {
+        icon_type = building_type
+        icon = stone_quarry_improved
+        category = building_maintenance
+    }
+    pp_stone_quarry_improved_rubble_breaking = {
+        icon_type = building_type
+        icon = stone_quarry_improved
+        lumber = 0.062 # sorting screens, bins, barrows
+        tools = 0.006 # hammers and sieves
+        manual_labor = 0.04
+        produced = sand
+        output = 0.30
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_stone_quarry_improved_no_primary = {
+        icon_type = building_type
+        icon = stone_quarry_improved
+        category = building_maintenance
+    }
+    pp_stone_quarry_improved_ox_haulage = {
+        icon_type = building_type
+        icon = stone_quarry_improved
+        lumber = 0.36 # skids, block sledges, rollers
+        tools = 0.057 # picks, wedges, dressing tools
+        leather = 0.03 # yokes and straps
+        livestock = 0.12 # ox haulage teams
+        manual_labor = 0.34
+        produced = stone
+        output = 1.47
+        category = building_maintenance
+    }
+    pp_stone_quarry_improved_crane_winch_quarrying = {
+        icon_type = building_type
+        icon = stone_quarry_improved
+        lumber = 0.4 # crane frame, skids
+        tools = 0.063 # chisels, wedges
+        leather = 0.072 # slings, straps, tackle
+        horses = 0.039 # hoist and cart teams
+        manual_labor = 0.37
+        produced = stone
+        output = 1.66
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_stone_quarry_improved_market_sales = {
+        icon_type = goods
+        icon = stone
+        offset = 0.017
+        produced = stone
+        output = 0.018
+        category = building_maintenance
+    }
+}
+
+
+modifier = {
+	local_laborers_desired_pop = 3.2 # job_room
+    local_population_growth = -0.00015
+    local_migration_attraction = 0.010
+    local_stone_output_modifier = 0.01875
+}
+	can_close = no # building_shutdown
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_stone
+}
+}
+# <<< eu5-building-pipeline:stone_quarry_improved:building

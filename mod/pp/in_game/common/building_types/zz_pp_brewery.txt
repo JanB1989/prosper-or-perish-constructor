@@ -1,0 +1,132 @@
+﻿# >>> eu5-building-pipeline:brewery:building
+REPLACE:brewery = {
+# manufacturing tiers 2026-10-06: tier 1, own methods x0.7 goods in and out
+audio_tier = 1
+is_foreign = no
+pop_type = burghers
+max_levels = guild_max_level
+startup_ramp_target = guild_startup_ramp_target
+category = consumer_goods_category
+employment_size = 0.25   # [building_scaling.employment_cut] reference 0.3
+town = yes
+city = yes
+megalopolis = yes
+build_time = guild_build_time
+graphical_tags = { factory_small }
+unique_production_methods = {
+    pp_brewery_wheat_brewery_maintenance = {
+        icon_type = goods
+        icon = wheat
+        wheat = 0.6
+        lumber = 0.19 # casks, mash tun and fuel for the boil
+        tools = 0.038 # tools cut to a running cost (~10 %)
+        manual_labor = 0.32
+        produced = beer
+        output = 0.7
+        debug_max_profit = guild_profit_margin
+        category = guild_input
+    }
+    pp_brewery_millet_brewery_maintenance = {
+        icon_type = goods
+        icon = millet
+        millet = 0.6
+        lumber = 0.19 # casks, mash tun and fuel for the boil
+        tools = 0.038 # tools cut to a running cost (~10 %)
+        manual_labor = 0.32
+        produced = beer
+        output = 0.7
+        debug_max_profit = guild_profit_margin
+        category = guild_input
+    }
+    pp_brewery_fruit_brewery_maintenance = {
+        icon_type = goods
+        icon = fruit
+        fruit = 0.63
+        lumber = 0.17 # casks, vats and press timber
+        tools = 0.038 # tools cut to a running cost (~10 %)
+        manual_labor = 0.31
+        produced = beer
+        output = 0.7
+        debug_max_profit = guild_profit_margin
+        category = guild_input
+    }
+    pp_brewery_maize_brewery_maintenance = {
+        icon_type = goods
+        icon = maize
+        maize = 0.86
+        pottery = 0.18
+        manual_labor = 0.31
+        produced = beer
+        output = 0.7
+        debug_max_profit = guild_profit_margin
+        category = guild_input
+    }
+    pp_brewery_honey_brewery_maintenance = {
+        icon_type = goods
+        icon = beeswax
+        beeswax = 0.16
+        millet = 0.31
+        lumber = 0.17 # casks, vats and fuel for the boil
+        tools = 0.038 # tools cut to a running cost (~10 %)
+        manual_labor = 0.31
+        produced = beer
+        output = 0.7
+        debug_max_profit = guild_profit_margin
+        category = guild_input
+    }
+    pp_brewery_rice_brewery_maintenance = {
+        icon_type = goods
+        icon = rice
+        rice = 0.6
+        lumber = 0.19 # casks, steaming fuel and vats
+        tools = 0.038 # tools cut to a running cost (~10 %)
+        manual_labor = 0.32
+        produced = beer
+        output = 0.7
+        debug_max_profit = guild_profit_margin
+        category = guild_input
+    }
+    pp_brewery_bavarian_brewery_maintenance = {
+        icon_type = goods
+        icon = wheat
+        wheat = 0.81
+        lumber = 0.18 # casks, mash tun and fuel for the boil
+        tools = 0.045 # tools cut to a running cost (~10 %)
+        manual_labor = 0.38
+        produced = beer
+        output = 0.84
+        category = guild_input
+        debug_max_profit = guild_profit_margin
+    }
+}
+unique_production_methods = {
+    pp_brewery_market_sales = {
+        icon_type = goods
+        icon = beer
+        offset = 0.017
+        produced = beer
+        output = 0.009
+        category = building_maintenance
+    }
+}
+custom_tags = {
+    guild
+}
+construction_demand = guild_construction
+# Non-raw producer: double price and triple level cost (2026-09-30, urbanisation brake).
+increase_per_level_cost = 0.34
+price = pp_brewery_price
+modifier = {
+	local_burghers_desired_pop = 1 # job_room
+    local_beer_output_modifier = -0.005  # manufacturing tiers 2026-10-06: stack malus per staffed level
+}
+raw_modifier = {
+    local_pp_beer_line_levels = 1  # manufacturing tiers 2026-10-06: line levels for the town rights
+}
+	can_close = no # building_shutdown
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_beer
+}
+}
+# <<< eu5-building-pipeline:brewery:building

@@ -1,8 +1,0 @@
-﻿# >>> eu5-building-pipeline:local_smelters:building
-INJECT:local_smelters = {
-	town = yes
-	city = yes
-	can_close = no # building_shutdown
-	ai_forbid_shutdown = yes # building_shutdown
-}
-# <<< eu5-building-pipeline:local_smelters:building

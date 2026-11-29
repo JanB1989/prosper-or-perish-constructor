@@ -1,0 +1,129 @@
+﻿# >>> eu5-building-pipeline:distiller_mill:building
+REPLACE:distiller_mill = {
+# manufacturing tiers 2026-10-06: tier 4, own methods x2.0 goods in and out, margin +0.12
+audio_tier = 5
+is_foreign = no
+pop_type = laborers
+is_mill = yes
+max_levels = mills_max_level
+startup_ramp_target = mills_startup_ramp_target
+category = consumer_goods_category
+employment_size = 1.16   # manufacturing tiers 2026-10-06: 0.8 after the employment cut x1.45
+town = yes
+city = yes
+megalopolis = yes
+build_time = mills_build_time
+graphical_tags = { factory_large }
+obsolete = distiller_manufactory
+unique_production_methods = {
+    pp_distiller_mill_sugar_distillery_mill_maintenance = {
+        icon_type = goods
+        icon = sugar
+        sugar = 4.65
+        glass = 0.98
+        manual_labor = 2.55
+        produced = liquor
+        output = 8.932
+        category = mills_input
+        debug_max_profit = mills_profit_margin
+    }
+    pp_distiller_mill_rice_distillery_mill_maintenance = {
+        icon_type = goods
+        icon = rice
+        rice = 13.1
+        glass = 1.27
+        manual_labor = 2.5
+        produced = liquor
+        output = 8.932
+        category = mills_input
+        debug_max_profit = mills_profit_margin
+    }
+    pp_distiller_mill_potato_distillery_mill_maintenance = {
+        icon_type = goods
+        icon = potato
+        potato = 13.2
+        glass = 1.23
+        manual_labor = 2.55
+        produced = liquor
+        output = 8.932
+        category = mills_input
+        debug_max_profit = mills_profit_margin
+    }
+    pp_distiller_mill_wheat_distillery_mill_maintenance = {
+        icon_type = goods
+        icon = wheat
+        wheat = 13.2
+        glass = 1.23
+        manual_labor = 2.55
+        produced = liquor
+        output = 8.932
+        category = mills_input
+        debug_max_profit = mills_profit_margin
+    }
+    pp_distiller_mill_scottish_whisky_distillery_mill_maintenance = {
+        icon_type = goods
+        icon = millet
+        millet = 13
+        glass = 1.3
+        manual_labor = 2.5
+        produced = liquor
+        output = 8.932
+        category = mills_input
+        debug_max_profit = mills_profit_margin
+    }
+    pp_distiller_mill_legacy_beer_liquor_workshop_maintenance = {
+        icon_type = goods
+        icon = beer
+        beer = 3.78
+        glass = 0.44
+        manual_labor = 2.05
+        produced = liquor
+        output = 5.02
+        debug_max_profit = mills_profit_margin
+        category = mills_input
+    }
+    pp_distiller_mill_legacy_wine_liquor_workshop_maintenance = {
+        icon_type = goods
+        icon = wine
+        wine = 3.78
+        glass = 0.44
+        manual_labor = 2.05
+        produced = liquor
+        output = 5.02
+        debug_max_profit = mills_profit_margin
+        category = mills_input
+    }
+}
+unique_production_methods = {
+    pp_distiller_mill_market_sales = {
+        icon_type = goods
+        icon = liquor
+        offset = 0.019
+        produced = liquor
+        output = 0.008
+        category = building_maintenance
+    }
+}
+custom_tags = {
+    lategame_manufactory
+}
+construction_demand = mill_construction
+raw_modifier = {
+    local_pp_liquor_line_levels = 1  # manufacturing tiers 2026-10-06: line levels for the town rights
+    local_burghers_desired_pop = 0.05
+}
+increase_per_level_cost = 0.11
+# manufacturing tiers 2026-10-06: the engine scores a replacement with AI_UPGRADE_BUILDING_UTILITY 0.001, so the
+# AI barely upgraded; 200 / (income + 10) where the predecessor stands, like the farm upgrades
+ai_construct_weight = {
+    value = 0
+    if = { limit = { has_building = building_type:distiller_manufactory } add = 200 }
+    divide = { value = scope:owner.monthly_income_total add = 10 }
+    add = pp_market_short_liquor
+}
+	can_close = no # building_shutdown
+	modifier = {
+		local_laborers_desired_pop = 4.64 # job_room
+	}
+}
+# <<< eu5-building-pipeline:distiller_mill:building

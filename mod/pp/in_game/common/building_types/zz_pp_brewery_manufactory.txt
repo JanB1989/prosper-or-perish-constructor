@@ -1,0 +1,109 @@
+﻿# >>> eu5-building-pipeline:brewery_manufactory:building
+REPLACE:brewery_manufactory = {
+# manufacturing tiers 2026-10-06: tier 3, own methods x1.7 goods in and out, margin +0.1
+audio_tier = 3
+is_foreign = no
+pop_type = burghers
+max_levels = manufactory_max_level
+startup_ramp_target = manufactory_startup_ramp_target
+category = consumer_goods_category
+employment_size = 0.325   # manufacturing tiers 2026-10-06: 0.25 after the employment cut x1.3
+town = yes
+city = yes
+megalopolis = yes
+build_time = manufactory_build_time
+graphical_tags = { factory_large }
+obsolete = beer_workshop
+unique_production_methods = {
+    pp_brewery_manufactory_brewery_manufactory_maintenance = {
+        icon_type = building_type
+        icon = brewery_manufactory
+        lumber = 0.69 # casks, malt kiln and copper fuel
+        wheat = 3.57
+        tools = 0.18 # tools cut to a running cost (~10 %)
+        manual_labor = 1
+        produced = beer
+        output = 3.719
+        debug_max_profit = manufactory_profit_margin
+        category = manufactory_input
+    }
+    pp_brewery_manufactory_legacy_fruit_beer_workshop_maintenance = {
+        icon_type = goods
+        icon = fruit
+        fruit = 1.95
+        lumber = 0.55
+        tools = 0.11
+        manual_labor = 0.76
+        produced = beer
+        output = 2.36
+        debug_max_profit = manufactory_profit_margin
+        category = manufactory_input
+    }
+    pp_brewery_manufactory_legacy_maize_beer_workshop_maintenance = {
+        icon_type = goods
+        icon = maize
+        maize = 2.66
+        pottery = 0.62
+        manual_labor = 0.75
+        produced = beer
+        output = 2.36
+        debug_max_profit = manufactory_profit_margin
+        category = manufactory_input
+    }
+    pp_brewery_manufactory_legacy_millet_beer_workshop_maintenance = {
+        icon_type = goods
+        icon = millet
+        millet = 1.87
+        lumber = 0.6
+        tools = 0.11
+        manual_labor = 0.76
+        produced = beer
+        output = 2.36
+        debug_max_profit = manufactory_profit_margin
+        category = manufactory_input
+    }
+    pp_brewery_manufactory_legacy_rice_beer_workshop_maintenance = {
+        icon_type = goods
+        icon = rice
+        rice = 1.87
+        lumber = 0.6
+        tools = 0.11
+        manual_labor = 0.76
+        produced = beer
+        output = 2.36
+        debug_max_profit = manufactory_profit_margin
+        category = manufactory_input
+    }
+}
+unique_production_methods = {
+    pp_brewery_manufactory_market_sales = {
+        icon_type = goods
+        icon = beer
+        offset = 0.017
+        produced = beer
+        output = 0.009
+        category = building_maintenance
+    }
+}
+custom_tags = {
+    midgame_manufactory
+}
+construction_demand = manufactory_construction
+increase_per_level_cost = 0.11
+raw_modifier = {
+    local_pp_beer_line_levels = 1  # manufacturing tiers 2026-10-06: line levels for the town rights
+}
+# manufacturing tiers 2026-10-06: the engine scores a replacement with AI_UPGRADE_BUILDING_UTILITY 0.001, so the
+# AI barely upgraded; 200 / (income + 10) where the predecessor stands, like the farm upgrades
+ai_construct_weight = {
+    value = 0
+    if = { limit = { has_building = building_type:beer_workshop } add = 200 }
+    divide = { value = scope:owner.monthly_income_total add = 10 }
+    add = pp_market_short_beer
+}
+	can_close = no # building_shutdown
+	modifier = {
+		local_burghers_desired_pop = 1.3 # job_room
+	}
+}
+# <<< eu5-building-pipeline:brewery_manufactory:building

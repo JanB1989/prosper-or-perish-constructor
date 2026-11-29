@@ -1,0 +1,100 @@
+﻿# >>> eu5-building-pipeline:amber_collector:building
+amber_collector = {
+is_foreign = no
+increase_per_level_cost = 0.19
+price = pp_amber_collector_price
+max_levels = rural_building_cap
+pop_type = laborers
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+category = rgo_building_category
+icon = amber_collector
+rural_settlement = yes
+town = yes
+city = yes
+megalopolis = yes
+build_time = village_build_time
+
+location_potential = {
+    raw_material = goods:amber
+}
+construction_demand = basic_construction_needs
+ai_forbid_shutdown = no
+forbidden_for_estates = no
+important_for_AI = no
+
+unique_production_methods = {
+    pp_amber_collector_base_amber = {
+        icon_type = building_type
+        icon = amber_collector
+        manual_labor = 0.031
+        produced = amber
+        output = 0.039
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_amber_collector_no_sand = {
+        icon_type = building_type
+        icon = amber_collector
+        category = building_maintenance
+    }
+    pp_amber_collector_sand_horses = {
+        icon_type = building_type
+        icon = amber_collector
+        horses = 0.029
+        manual_labor = 0.033
+        produced = sand
+        output = 0.288
+        category = building_maintenance
+    }
+    pp_amber_collector_sand_livestock = {
+        icon_type = building_type
+        icon = amber_collector
+        livestock = 0.058
+        manual_labor = 0.033
+        produced = sand
+        output = 0.288
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_amber_collector_no_beach_gathering = {
+        icon_type = building_type
+        icon = amber_collector
+        category = building_maintenance
+    }
+    pp_amber_collector_basket_gathering = {
+        icon_type = building_type
+        icon = amber_collector
+        fiber_crops = 0.08 # baskets, carrying mats and amber-fishing scoop nets
+        tools = 0.008 # sorting knives
+        lumber = 0.021 # long poles for the scoop nets, drying racks
+        manual_labor = 0.083
+        produced = amber
+        output = 0.087
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_amber_collector_market_sales = {
+        icon_type = goods
+        icon = amber
+        offset = 0.015
+        produced = amber
+        output = 0.004
+        category = building_maintenance
+    }
+}
+
+
+modifier = {
+	local_laborers_desired_pop = 3.2 # job_room
+    local_migration_attraction = 0.003
+}
+	can_close = no # building_shutdown
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_amber
+}
+}
+# <<< eu5-building-pipeline:amber_collector:building

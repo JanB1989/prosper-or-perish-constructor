@@ -1,0 +1,111 @@
+﻿# >>> eu5-building-pipeline:gold_stamp_mill:building
+gold_stamp_mill = {
+is_foreign = no
+increase_per_level_cost = 0.21
+price = pp_gold_stamp_mill_price
+max_levels = pp_rural_building_cap_tier_1
+pop_type = laborers
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+category = rgo_building_category
+custom_tags = { pp_mine_building }
+icon = gold_stamp_mill
+rural_settlement = yes
+town = yes
+city = yes
+megalopolis = yes
+obsolete = gold_diggings
+build_time = workshop_build_time
+
+location_potential = {
+    raw_material = goods:goods_gold
+}
+construction_demand = workshop_construction
+ai_forbid_shutdown = no
+forbidden_for_estates = no
+important_for_AI = no
+
+unique_production_methods = {
+    pp_gold_stamp_mill_base_gold = {
+        icon_type = building_type
+        icon = gold_stamp_mill
+        manual_labor = 0.18
+        produced = goods_gold
+        output = 0.1
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_gold_stamp_mill_no_secondary = {
+        icon_type = building_type
+        icon = gold_stamp_mill
+        category = building_maintenance
+    }
+    pp_gold_stamp_mill_silver = {
+        icon_type = building_type
+        icon = gold_stamp_mill
+        lumber = 0.053 # stamp frames, troughs
+        tools = 0.01 # stamp shoes, tongs
+        mercury = 0.008
+        coal = 0.025 # retorting and parting fuel
+        manual_labor = 0.049
+        produced = silver
+        output = 0.047
+        category = building_maintenance
+    }
+    pp_gold_stamp_mill_copper = {
+        icon_type = building_type
+        icon = gold_stamp_mill
+        lumber = 0.052 # stamp frames, troughs
+        tools = 0.008 # stamp shoes, tongs
+        mercury = 0.008
+        coal = 0.016 # copper smelting fuel
+        manual_labor = 0.043
+        produced = copper
+        output = 0.1
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_gold_stamp_mill_no_primary = {
+        icon_type = building_type
+        icon = gold_stamp_mill
+        category = building_maintenance
+    }
+    pp_gold_stamp_mill_gold = {
+        icon_type = building_type
+        icon = gold_stamp_mill
+        lumber = 0.44 # stamp frames, water wheels, launders
+        tools = 0.071 # stamp shoes, picks
+        mercury = 0.071
+        cloth = 0.11 # blanket strakes catch fine gold
+        manual_labor = 0.38
+        produced = goods_gold
+        output = 0.26
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_gold_stamp_mill_market_sales = {
+        icon_type = goods
+        icon = goods_gold
+        offset = 0.017
+        produced = goods_gold
+        output = 0.002
+        category = building_maintenance
+    }
+}
+
+
+modifier = {
+	local_laborers_desired_pop = 3.2 # job_room
+    local_population_growth = -0.00015
+    local_migration_attraction = 0.010
+    local_goods_gold_output_modifier = 0.01875
+}
+	can_close = no # building_shutdown
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_goods_gold
+}
+}
+# <<< eu5-building-pipeline:gold_stamp_mill:building

@@ -32,16 +32,16 @@ building:
     build_time = guild_build_time
     unique_production_methods = {
         pp_mason_stone_bricks = {
-            stone = 0.32
-            manual_labor = 0.11
+            stone = 0.28
+            manual_labor = 0.15
             produced = masonry
             output = 0.5
             debug_max_profit = rural_profit_margin
             category = guild_input
         }
         pp_mason_clay_bricks = {
-            clay = 0.64
-            manual_labor = 0.11
+            clay = 0.57
+            manual_labor = 0.15
             produced = masonry
             output = 0.5
             debug_max_profit = rural_profit_margin
@@ -50,9 +50,9 @@ building:
     }
     unique_production_methods = {
         pp_mason_market_sales = {
-            offset = 0.01
+            offset = 0.017
             produced = masonry
-            output = 0.01
+            output = 0.018
             category = building_maintenance
         }
     }
@@ -62,10 +62,12 @@ localization:
   entries:
     mason_slot_0: "[ShowBuildingTypeName('mason')|e] Work"
     pp_mason_stone_bricks: Stone Bricks
+    pp_mason_stone_bricks_desc: "Masons dress quarried stone with chisel and mallet into squared blocks, each fitted to its neighbour. Walls, bridges, towers and churches across the age were raised from such dressed stone."
     pp_mason_clay_bricks: Clay Bricks
-    mason_slot_1: Market
+    pp_mason_clay_bricks_desc: "Clay is shaped in wooden moulds, dried and fired in kilns into bricks. Where stone is scarce, whole cities and churches were built of brick, as along the Baltic coast."
     pp_mason_market_sales: Market Sales
     pp_mason_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
+    mason_slot_1: Market
 evaluation:
   allow_rules:
     profit_percent: Converted vanilla producer balanced by profit per building against the farming benchmark; throughput and margin bands are advisory here.

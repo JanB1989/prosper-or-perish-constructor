@@ -1,0 +1,79 @@
+﻿# >>> eu5-building-pipeline:fiber_crops_farm:building
+REPLACE:fiber_crops_farm = {
+audio_tier = 1
+startup_ramp_target = rural_startup_ramp_target
+is_foreign = no
+increase_per_level_cost = 0.08
+price = pp_fiber_crops_farm_price
+max_levels = farm_capacity_max_fiber_crops_farm
+pop_type = laborers
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+rural_settlement = yes
+town = yes
+city = yes
+megalopolis = yes
+
+location_potential = {
+    pp_fiber_crops_farm_location_potential = yes
+}
+
+category = rgo_building_category
+
+custom_tags = { farming_capacity }
+build_time = rural_build_time
+
+unique_production_methods = {
+    pp_fiber_crops_farm_base_fiber_crops = {
+        icon_type = building_type
+        icon = fiber_crops_farm
+        manual_labor = 0.035
+        produced = fiber_crops
+        output = 0.088
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_fiber_crops_farm_field_harvest = {
+        icon_type = building_type
+        icon = fiber_crops_farm
+        category = building_maintenance
+    }
+    pp_fiber_crops_farm_retting_yards = {
+        icon_type = building_type
+        icon = fiber_crops_farm
+        livestock = 0.065 # manure and light draught
+        clay = 0.13 # lined retting pits
+        coal = 0.022 # controlled drying heat
+        leather = 0.012 # soft handling pads and aprons
+        manual_labor = 0.093
+        produced = fiber_crops
+        output = 0.187
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_fiber_crops_farm_market_sales = {
+        icon_type = goods
+        icon = fiber_crops
+        offset = 0.017
+        produced = fiber_crops
+        output = 0.009
+        category = building_maintenance
+    }
+}
+
+construction_demand = farm_constructions
+raw_modifier = {
+  pp_levels_fiber_crops_farm = 1
+  local_population_capacity = -5
+}
+	can_close = no # building_shutdown
+	modifier = {
+		local_laborers_desired_pop = 3.2 # job_room
+	}
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_fiber_crops
+}
+}
+# <<< eu5-building-pipeline:fiber_crops_farm:building

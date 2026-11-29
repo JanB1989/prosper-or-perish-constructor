@@ -1,0 +1,19 @@
+﻿l_english:
+
+# >>> eu5-building-pipeline:rice_rotations:localization
+  rice_rotations: "Rice Paddy Estate"
+  rice_rotations_desc: "Bunded paddies carry more than one crop of rice in a year. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+  rice_rotations_slot_0: "Paddies"
+  rice_rotations_slot_1: "Cultivation"
+  rice_rotations_slot_2: "Provisioning"
+  pp_rice_rotations_base: "Paddies"
+  pp_rice_rotations_base_desc: "The paddies themselves: what the rice land yields with plain work before any improved husbandry."
+  pp_rice_rotations_no_cultivation: "No Cultivation"
+  pp_rice_rotations_no_cultivation_desc: "No improved husbandry is practised here; the land gives what plain work takes from it."
+  pp_rice_rotations_double_cropping: "Double Cropping"
+  pp_rice_rotations_double_cropping_desc: "An early and a late rice crop follow each other on the same paddy."
+  pp_rice_rotations_chain_pump: "Chain-Pump Paddies"
+  pp_rice_rotations_chain_pump_desc: "Treadle chain pumps lift water onto the higher paddies."
+  pp_rice_rotations_provision: "Provision with Rice"
+  pp_rice_rotations_provision_desc: "The household keeps back a little of its crop and cooks for the province. The lower the province store is, the more food it makes of it."
+# <<< eu5-building-pipeline:rice_rotations:localization

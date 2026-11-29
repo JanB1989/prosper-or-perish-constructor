@@ -7,6 +7,8 @@ import pytest
 
 from prosper_or_perish_constructor import run_report as rr
 
+ROOT_PROJECT = Path(__file__).resolve().parents[1] / "constructor.toml"
+
 
 def _fake_report(root: Path, playthrough: str, name: str) -> Path:
     report = root / playthrough
@@ -54,6 +56,32 @@ def test_publish_keeps_newest_runs_in_one_commit(tmp_path: Path) -> None:
     page = (check / "runs" / "run_b" / "index.html").read_text(encoding="utf-8")
     assert 'content="https://someone.github.io/runs/runs/run_b/maps/political.png"' in page
     assert '<meta name="robots" content="noindex">' in page
+
+
+def test_latest_site_holds_one_run_and_needs_no_clone(tmp_path: Path) -> None:
+    remote = _bare_site(tmp_path)
+    reports = tmp_path / "reports"
+    for playthrough, name in (("run_a", "First run"), ("run_b", "Second run")):
+        plan = rr.prepare_latest_publish(
+            _fake_report(reports, playthrough, name), site_repo="Someone/latest", work_root=tmp_path / "work", remote=remote,
+            examples_url="https://someone.github.io/preview/runs/",
+        )
+        rr.push_publish(plan)
+
+    assert plan.url == "https://someone.github.io/latest/" and plan.added == "run_b"
+    check = tmp_path / "check"
+    subprocess.run(["git", "clone", "-q", remote, str(check)], check=True)
+    log = subprocess.run(["git", "-C", str(check), "log", "--oneline"], capture_output=True, text=True, check=True)
+    assert len(log.stdout.splitlines()) == 1
+    # the earlier run and whatever else the site held are gone: the site is this run and its forwarding root
+    assert sorted(p.name for p in check.iterdir() if p.name != ".git") == [".nojekyll", "index.html", "run_b"]
+    root = (check / "index.html").read_text(encoding="utf-8")
+    assert 'url=run_b/' in root and "Second run" in root and "https://someone.github.io/preview/runs/" in root
+    page = (check / "run_b" / "index.html").read_text(encoding="utf-8")
+    assert 'content="https://someone.github.io/latest/run_b/maps/political.png"' in page
+    assert '<meta name="robots" content="noindex">' in page
+    assert "published_at" in json.loads((check / "run_b" / "report.json").read_text(encoding="utf-8"))
+    assert "published_at" not in json.loads((reports / "run_b" / "report.json").read_text(encoding="utf-8"))
 
 
 def _publish(report: Path, remote: str, work: Path, **options) -> rr.PublishPlan:
@@ -254,6 +282,31 @@ def _trade_run():
                       good_icons={"cloth": "icons/cloth.png"})
 
 
+def test_price_colours_centre_on_the_normal_price(tmp_path: Path) -> None:
+    """On stockpile prices 1x is an empty stock: the heatmap's neutral colour is the configured normal price, its legend and
+    tooltip still read price / base, and a project without the table keeps the plain scale around the base price."""
+    import math
+
+    from prosper_or_perish_constructor.run_report_charts import PriceScale, build_payload, load_price_scale
+
+    run = _trade_run()
+    plain = {c["key"]: c for c in build_payload(run)["charts"]}["price_heatmap"]["views"][0]
+    assert plain["option"]["visualMap"]["formatter"] == "fn:pow2:1"
+    run.price_scale = PriceScale(0.38, 0.63, 1.0, "about 3 months of stock")
+    chart = {c["key"]: c for c in build_payload(run)["charts"]}["price_heatmap"]
+    centred = chart["views"][0]["option"]
+    assert centred["visualMap"]["formatter"] == "fn:pow2:0.63" and "0.63×" in chart["caption"] and "about 3 months" in chart["caption"]
+    rows = centred["series"][0]["data"]
+    assert rows
+    for row in rows:
+        assert row[2] == pytest.approx(max(-1.0, min(1.0, math.log2(row[3] / 0.63))), abs=0.002)  # row[3]: the real price / base
+
+    assert load_price_scale(ROOT_PROJECT) == PriceScale(0.38, 0.63, 1.0, "about 3 months of stock; at 1× the stock is empty")
+    bare = tmp_path / "constructor.toml"
+    bare.write_text("[stockpile_prices]\nbase_price_mult = 1.5\n", encoding="utf-8")
+    assert load_price_scale(bare) == PriceScale()
+
+
 def test_payload_splits_peasants_filters_regions_and_ranks_countries() -> None:
     from prosper_or_perish_constructor.run_report_charts import build_payload
 
@@ -277,6 +330,22 @@ def test_payload_splits_peasants_filters_regions_and_ranks_countries() -> None:
     assert payload["goods"] == {"wheat": {"name": "Wheat", "group": "farming"},
                                 "cloth": {"name": "Cloth", "group": "produced", "icon": "icons/cloth.png"}}
     assert charts["price_heatmap"]["goods_legend"] == "groups" and charts["world_trade"]["goods_legend"] == "goods"
+
+
+def test_labour_cost_chart_weights_markets_by_their_labour_demand() -> None:
+    from prosper_or_perish_constructor.run_report_charts import build_payload
+
+    run = _trade_run()
+    assert "labour_cost" not in {c["key"] for c in build_payload(run)["charts"]}  # a dataset without the labour good
+    run.labour = pl.DataFrame({
+        "snapshot_id": ["s1", "s1", "s2", "s2"], "market_id": [1, 2, 1, 2], "price": [1.0, 2.0, 1.0, 3.0],
+        "default_price": [5.0] * 4, "supply": [100.0, 40.0, 100.0, 40.0], "demand": [10.0, 30.0, 10.0, 30.0]})
+    chart = {c["key"]: c for c in build_payload(run)["charts"]}["labour_cost"]
+    assert chart["section"] == "prices"
+    price, used = ({s["name"]: [v for _, v in s["data"]] for s in view["option"]["series"]} for view in chart["views"])
+    assert price["Western Europe"] == pytest.approx([0.2, 0.2]) and price["British Isles"] == pytest.approx([0.4, 0.6])
+    assert price["World"] == pytest.approx([0.35, 0.5])  # London asks for three times Paris's labour
+    assert used["World"] == pytest.approx([40 / 140 * 100] * 2, abs=0.01) and used["Western Europe"] == pytest.approx([10.0, 10.0])
 
 
 def test_burgher_trade_chart_compares_burgher_and_country_trade() -> None:
@@ -429,6 +498,77 @@ def test_institutions_count_full_spread_per_location_and_feed_map_chart_and_tile
     assert abs(shares["Feudalism"][-1][1] - 225 / 226.5 * 100) < 0.01
 
 
+def test_research_points_price_held_advances_for_land_owners_and_feed_map_charts_and_page(tmp_path: Path, monkeypatch) -> None:
+    import shutil
+
+    import numpy as np
+
+    from prosper_or_perish_constructor.run_report_charts import build_payload
+
+    # the cost file of the built mod: the current-age map counts, the past-age map does not
+    mod = tmp_path / "mod" / "pp" / "in_game" / "common" / "on_action"
+    mod.mkdir(parents=True)
+    (mod / "pp_advance_research_cost.txt").write_text(
+        "﻿x = {\n"
+        "\t\t\tadd_to_global_variable_map = { name = pp_advance_cost key = advance_type:a value = 10 }\n"
+        "\t\t\tadd_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:a value = 7.5 }\n"
+        "\t\t\tadd_to_global_variable_map = { name = pp_advance_cost key = advance_type:b value = 5 }\n"
+        "\t\t\tadd_to_global_variable_map = { name = pp_advance_cost key = advance_type:c value = 2.5 }\n}\n", encoding="utf-8")
+    project = tmp_path / "constructor.toml"
+    project.write_text('[project]\nmod_root = "mod/pp"\n', encoding="utf-8")
+    costs = rr.load_advance_costs(tmp_path, project)
+    assert costs == {"a": 10.0, "b": 5.0, "c": 2.5}
+
+    run = _trade_run()
+    run.locations = run.locations.with_columns(
+        pl.col("slug").replace_strict({"paris": 1, "london": 2, "atlantis": 3}, return_dtype=pl.Int64).alias("location_id"),
+        pl.col("owner").cast(pl.Int64).alias("owner_country_id"))
+    folder = tmp_path / "tables" / "country_advances" / "playthrough_id=run"
+    folder.mkdir(parents=True)
+    # only s2 has the table; FRA holds a, b and an advance without a cost, ENG a, the landless pretender (3) everything
+    pl.DataFrame({"snapshot_id": ["s2"] * 7, "country_id": [2, 2, 2, 1, 3, 3, 3],
+                  "advance": ["a", "b", "z", "a", "a", "b", "c"]}).write_parquet(folder / "s2.parquet")
+    run.locations, run.research, run.research_saves = rr._research(tmp_path, "run", ["s1", "s2"], run.locations, costs)
+
+    assert run.research_saves == ["s2"]
+    assert sorted(run.research.select("country_id", "points").rows()) == [(1, 10.0), (2, 15.0)]
+    research = {(s, slug): v for s, slug, v in run.locations.select("snapshot_id", "slug", "research").iter_rows()}
+    assert research[("s2", "paris")] == 15.0 and research[("s2", "london")] == 10.0
+    assert research[("s2", "atlantis")] is None and research[("s1", "paris")] is None  # unowned; save without the table
+    assert rr.research_per_person(run.locations, ["s1", "s2"]) == [("s2", (150 * 15 + 75 * 10) / 225)]
+    scale = rr._research_scale(pl.DataFrame({"value": [1_600.0, 9_000.0, 20_000.0, None]}))
+    assert scale.kind == "linear" and scale.low == 0.0
+    assert [label for _, label in scale.ticks][:4] == ["0", "5.0k", "10.0k", "15.0k"]  # round steps up to the top value
+    assert scale.ticks[-1][0] <= scale.high
+
+    payload = build_payload(run)
+    # the research charts are on the knowledge page now (run_report_knowledge); the tile and the map stay here
+    assert not [c for c in payload["charts"] if c["section"] == "research"]
+    (tmp_path / "knowledge.html").write_text("", encoding="utf-8")
+    page = rr.write_page(run, tmp_path, [], payload).read_text(encoding="utf-8")
+    assert "<h2 id=research>" not in page and "Research points per person" in page and "in 1347" in page
+    assert "href='knowledge.html'" in page
+
+    if shutil.which("ffmpeg"):
+        index = np.full((20, 40), -1, dtype=np.int32)
+        index[4:16, 4:18], index[4:16, 18:30], index[4:16, 30:34] = 0, 1, 2
+        canvas = rr.MapCanvas(index=index, tags=["paris", "london", "atlantis"], width=40, height=20,
+                              tag_index={"paris": 0, "london": 1, "atlantis": 2})
+        monkeypatch.setattr(rr, "_country_colours", lambda repo, project, tags: {})  # only the political map uses them
+        monkeypatch.setattr(rr, "political_colours", lambda run, setup: pl.DataFrame(
+            schema={"snapshot_id": pl.String, "owner_country_id": pl.Int64, "rgb": pl.Int64}))
+        logs: list[str] = []
+        spec = next(s for s in rr.default_maps() if s.key == "research")
+        (video,) = rr.render_maps(run, canvas, tmp_path / "maps", repo=tmp_path, project=project, fps=2, specs=[spec],
+                                  log=logs.append)
+        assert video["key"] == "research" and (tmp_path / "maps" / "research.mp4").stat().st_size > 0
+        assert logs[0].startswith("map research: 1 frames")  # the save without the table is left out
+        page = rr.write_page(run, tmp_path, [video], payload).read_text(encoding="utf-8")
+        # the world maps are on their own page, linked from the overview
+        assert "maps/research.mp4" not in page and "href='maps.html'" in page
+        assert "maps/research.mp4" in (tmp_path / "maps.html").read_text(encoding="utf-8")
+
+
 def test_speed_chart_from_save_times_leaves_pauses_out(tmp_path: Path) -> None:
     from prosper_or_perish_constructor.run_report_charts import build_payload, speed_charts, speed_running, speed_segments, xaxis
 
@@ -441,7 +581,11 @@ def test_speed_chart_from_save_times_leaves_pauses_out(tmp_path: Path) -> None:
     assert [s["pause"] for s in segments] == [False, False, False, True, False, False]
     assert all(abs(v - 25) < 1e-9 for _, v in speed_running(segments))
     (chart,) = speed_charts(run, xaxis(run))
-    assert chart["section"] == "speed" and "25.0 s on average" in chart["caption"] and "1 stretch " in chart["caption"]
+    assert chart["section"] == "speed" and "25.0 seconds per game year on average" in chart["caption"] and "1 stretch " in chart["caption"]
+    # 2026-11-28 (Jan): one view only, seconds per game year, as the chart was before; the per-minute view and the
+    # comparison of runs are gone
+    assert [v["label"] if "label" in v else v.get("name") for v in chart["views"]] == ["Seconds per game year"]
+    assert "30 game years in 0.3 h" in chart["caption"]
     # datasets without save file times get no chart
     assert not speed_segments(xaxis(run), snapshots.drop("mtime"))
     # the Years tile carries the same average

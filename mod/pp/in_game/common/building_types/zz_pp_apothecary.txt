@@ -1,0 +1,62 @@
+﻿# >>> eu5-building-pipeline:apothecary:building
+REPLACE:apothecary = {
+audio_tier = 2
+is_foreign = no
+pop_type = burghers
+max_levels = guild_max_level
+startup_ramp_target = guild_startup_ramp_target
+category = basic_industry_category
+employment_size = 0.25   # [building_scaling.employment_cut] reference 0.3
+town = yes
+city = yes
+megalopolis = yes
+build_time = guild_build_time
+graphical_tags = { factory_small }
+unique_production_methods = {
+    pp_apothecary_natural_medicine_apotechary = {
+        icon_type = goods
+        icon = wild_game
+        wild_game = 0.037
+        fiber_crops = 0.15
+        manual_labor = 0.09
+        produced = medicaments
+        output = 0.5
+        debug_max_profit = guild_profit_margin
+        category = guild_input
+    }
+    pp_apothecary_ancient_medicine_apotechary = {
+        icon_type = goods
+        icon = mercury
+        mercury = 0.014
+        ivory = 0.072
+        manual_labor = 0.099
+        produced = medicaments
+        output = 0.5
+        debug_max_profit = guild_profit_margin
+        category = guild_input
+    }
+}
+unique_production_methods = {
+    pp_apothecary_market_sales = {
+        icon_type = goods
+        icon = medicaments
+        offset = 0.017
+        produced = medicaments
+        output = 0.018
+        category = building_maintenance
+    }
+}
+construction_demand = guild_construction
+# Non-raw producer: double price and triple level cost (2026-09-30, urbanisation brake).
+increase_per_level_cost = 0.52
+price = pp_apothecary_price
+	can_close = no # building_shutdown
+	modifier = {
+		local_burghers_desired_pop = 1 # job_room
+	}
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_medicaments
+}
+}
+# <<< eu5-building-pipeline:apothecary:building

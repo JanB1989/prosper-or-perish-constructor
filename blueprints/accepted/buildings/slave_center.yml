@@ -55,28 +55,28 @@ building:
     build_time = colonise_build_time
     unique_production_methods = {
         pp_slave_center_slave_center_maintenance = {
-            stone = 0.8 # walled compound and pens (2026-10-05: takes the tools share, was 0.39)
-            tools = 0.09 # 2026-10-05: tools an accelerant, was 0.39
-            firearms = 0.19
-            paper = 0.47 # factors' ledgers and bills of lading (was 0.19)
-            manual_labor = 0.43
+            stone = 0.72 # walled compound and pens (2026-10-05: takes the tools share, was 0.39)
+            tools = 0.081 # 2026-10-05: tools an accelerant, was 0.39
+            firearms = 0.17
+            paper = 0.42 # factors' ledgers and bills of lading (was 0.19)
+            manual_labor = 0.7
             produced = slaves_goods
-            output = 1.0
+            output = 2.0 # vanilla 1; 2026-11-27 (Jan): the sites that hold slaves supply the Atlantic trade
             debug_max_profit = -1
             category = building_maintenance
         }
     }
     unique_production_methods = {
         pp_slave_center_market_sales = {
-            offset = 0.012
+            offset = 0.017
             produced = slaves_goods
-            output = 0.004
+            output = 0.006
             category = building_maintenance
         }
     }
     construction_demand = simple_colony_construction
     modifier = {
-        building_enslavement_power = 0.2
+        building_enslavement_power = 0.3 # vanilla 0.20; 2026-11-27 (Jan): the refill keeps up with the larger trade
         local_slave_pop_satisfaction = -0.05
     }
     # foreign building (2026-10-01): each level supports itself
@@ -88,6 +88,7 @@ localization:
   entries:
     slave_center_slot_0: "[ShowBuildingTypeName('slave_center')|e] Work"
     pp_slave_center_slave_center_maintenance: "[ShowBuildingTypeName('slave_center')|e] Maintenance"
+    pp_slave_center_slave_center_maintenance_desc: "A walled compound where captives are held in pens under armed guard until the factors sell them on. Ledgers and bills of lading record every person as cargo."
     pp_slave_center_market_sales: Market Sales
     pp_slave_center_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
     slave_center_slot_1: Market

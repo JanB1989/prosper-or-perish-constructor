@@ -5,7 +5,7 @@ The page (`run_report.write_page`) renders them with Apache ECharts from one JSO
 - a chart is ``{key, section, title, caption, height, views: [{label, unit, option, fields?}]}``; ``option`` is an
   ECharts option in which strings ``fn:<name>[:<arg>]`` stand for the page's formatter functions (JSON carries no
   functions): ``fn:axis:<unit>`` (axis tooltip), ``fn:heat`` (heatmap tooltip from the view's ``fields``),
-  ``fn:year``, ``fn:unit:<unit>``, ``fn:pow2`` (log2 colour scale labels);
+  ``fn:year``, ``fn:unit:<unit>``, ``fn:pow2[:<centre>]`` (log2 colour scale labels, around ``centre``);
 - a table is ``{key, section, title, caption, columns, snapshots, rows, sort}``: ``rows[i]`` are the rows of save
   ``i`` (one list per row, in column order), the page shows the last save and offers the others;
 - ``goods`` is ``{good_id: {name, group, icon?}}`` (icon: page-relative PNG) in display order and ``groups`` the goods
@@ -21,7 +21,10 @@ from __future__ import annotations
 
 import math
 import statistics
+import tomllib
+from dataclasses import dataclass
 from datetime import datetime
+from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 import polars as pl
@@ -31,6 +34,9 @@ if TYPE_CHECKING:
 
 # Mod bookkeeping goods without a real market (pinned 1-gold offsets, province food accounting, labour, logistics).
 DUMMY_GOODS = frozenset({"offset", "logistics", "local_food", "manual_labor", "province_food_sales"})
+# The labour good production methods buy: out of the price heatmap and the world sums, but it has its own chart
+# (labour_charts) and is a good of its own on the goods page.
+LABOUR_GOOD = "manual_labor"
 
 # Goods groups (display order): key, label, colour on a light surface, colour on the dark video map.
 GOODS_GROUPS: tuple[tuple[str, str, str, str], ...] = (
@@ -215,6 +221,24 @@ def line_option(xs: list[float], series: list[dict[str, Any]], *, unit: str, sta
     }
 
 
+BAND_COLOUR = "#1baf7a"
+
+
+def band_series(xs: list[float], lows: list[float | None], highs: list[float | None], name: str = "target band") -> list[dict[str, Any]]:
+    """A shaded band between lows and highs (two stacked series, one legend entry), drawn over the chart's series."""
+    base = {"type": "line", "name": name, "stack": "band", "showSymbol": False, "silent": True, "z": 5,
+            "color": BAND_COLOUR, "tooltip": {"show": False}}
+    return [
+        {**base, "data": [[_ms(x), _r(lo)] for x, lo in zip(xs, lows)], "lineStyle": {"width": 1, "type": "dashed", "opacity": 0.8}},
+        {**base, "data": [[_ms(x), None if lo is None or hi is None else _r(hi - lo)] for x, lo, hi in zip(xs, lows, highs)],
+         "lineStyle": {"width": 1, "type": "dashed", "opacity": 0.8}, "areaStyle": {"opacity": 0.18, "color": BAND_COLOUR}},
+    ]
+
+
+def benchmark(run: RunData, key: str) -> Any:
+    return next((b for b in getattr(run, "benchmarks", []) or [] if b.id == key), None)
+
+
 def heat_option(xlabels: list[str], ylabels: list[str], data: list[list[Any]], *, vmin: float, vmax: float,
                 colors: tuple[list[str], list[str]], scale_label: str, goods_axis: bool = False) -> dict[str, Any]:
     """data rows are [x index, y index, colour value (clamped to vmin..vmax), tooltip fields...]; colors: the ramp
@@ -319,16 +343,38 @@ def population_charts(run: RunData, x: pl.DataFrame) -> list[dict[str, Any]]:
     palette = region_palette(run)
     pop = _by_key(regions, "region", "population", x)
     world = _aligned(agg, "total", x)
+    target = benchmark(run, "world_population")
+    if target is not None:
+        from prosper_or_perish_constructor.run_report_benchmarks import band_values
+
+        option = line_option(xs, [_series("World", [None if v is None else v / 1000 for v in world], WORLD, width=3)], unit="mpeople")
+        option["series"] += band_series(xs, *band_values(target, xs))
+        option["color"] = [WORLD, BAND_COLOUR, BAND_COLOUR]
+        charts.insert(0, chart(
+            "world_population", "overview", "World population against its target band",
+            "Every location's people, summed per save; the shaded band is where published estimates of world population put "
+            "it (config/run_benchmarks.toml, generous).", [view("People", "mpeople", option)], height=420))
+    recovery = benchmark(run, "recovery_western_europe")
     people = [_series(label, [None if v is None else v / 1000 for v in pop.get(key, [])], color) for key, label, color in palette]
     index = [_series("World", _index(world), WORLD, width=3)] + [
         _series(label, _index(pop.get(key, [])), color, width=1.6) for key, label, color in palette]
     growth = [_series("World", _growth(world, xs), WORLD, width=3)] + [
         _series(label, _growth(pop.get(key, []), xs), color, width=1.6) for key, label, color in palette]
+    people_option = line_option(xs, people, unit="mpeople")
+    marked = ""
+    if recovery is not None and recovery.low is not None and recovery.high is not None:
+        at = next((i for i, (key, _, _) in enumerate(palette) if key == "western_europe"), None)
+        if at is not None and at < len(people_option["series"]):
+            people_option["series"][at]["markArea"] = {
+                "silent": True, "itemStyle": {"color": BAND_COLOUR, "opacity": 0.12},
+                "label": {"show": True, "position": "insideTop", "fontSize": 11, "formatter": "Western Europe back at its 1347 level"},
+                "data": [[{"xAxis": _ms(recovery.low)}, {"xAxis": _ms(recovery.high)}]]}
+            marked = " The shaded years are when Western Europe should be back at its pre-plague population (target band)."
     charts.append(chart(
         "population_by_region", "population", "Population by world region",
         "Population of each world region (EU5 sub-continent; ocean and river-navigation pseudo-regions left out). "
-        "Growth per year is the average yearly rate between two saves.",
-        [view("People", "mpeople", line_option(xs, people, unit="mpeople")),
+        "Growth per year is the average yearly rate between two saves." + marked,
+        [view("People", "mpeople", people_option),
          view("Index", "index", line_option(xs, index, unit="index", y_min=None, reference=100.0)),
          view("Growth per year", "pct2", line_option(xs, growth, unit="pct2", y_min=None, reference=0.0))], height=500))
 
@@ -402,6 +448,30 @@ def _goods_world(run: RunData) -> pl.DataFrame:
     )
 
 
+@dataclass(frozen=True)
+class PriceScale:
+    """The report's price colours, as price / default: neutral at ``normal``, full blue at ``cheap``, full red at ``dear``.
+    The months stored beside them read the same way: full red at an empty stock, neutral at ``normal_months``, full blue at
+    ``cheap_months``."""
+
+    cheap: float = 0.8
+    normal: float = 1.0
+    dear: float = 1.25
+    note: str = ""  # what the normal price means, for the captions
+    normal_months: float = 3.0
+    cheap_months: float = 12.0
+
+
+def load_price_scale(project: Path) -> PriceScale:
+    """[stockpile_prices.report_price_scale], or the plain scale around the default price."""
+    raw = tomllib.loads(Path(project).read_text(encoding="utf-8-sig"))
+    section = (raw.get("stockpile_prices") or {}).get("report_price_scale")
+    if not section:
+        return PriceScale()
+    return PriceScale(float(section["cheap"]), float(section["normal"]), float(section["dear"]), str(section.get("note", "")),
+                      float(section.get("normal_months", PriceScale.normal_months)), float(section.get("cheap_months", PriceScale.cheap_months)))
+
+
 HEAT_ROW = 20  # px per good in the goods heatmaps (fits the 18 px icon)
 
 
@@ -452,6 +522,7 @@ def _heat_data(world: pl.DataFrame, x: pl.DataFrame, goods: list[tuple[str, str,
 def price_charts(run: RunData, x: pl.DataFrame, world: pl.DataFrame) -> list[dict[str, Any]]:
     xs = x["x"].to_list()
     labels = x["label"].to_list()
+    scale = run.price_scale
     goods = _goods_rows(world, run, x)
     ylabels = [good for good, _, _ in goods]
     first = world.join(x.head(1).select("snapshot_id"), on="snapshot_id").select("good_id", pl.col("price_ratio").alias("first_ratio"))
@@ -460,17 +531,18 @@ def price_charts(run: RunData, x: pl.DataFrame, world: pl.DataFrame) -> list[dic
               pl.col("markets_short")]
     tip = [["Price ÷ base", 3, "ratio"], ["Change since first save", 4, "ratio"], ["World production", 5, "num"],
            ["World use", 6, "num"], ["Markets short", 7, "count"]]
-    price = heat_option(labels, ylabels, _heat_data(w, x, goods, pl.col("price_ratio").log(2), fields, -1.0, 1.0),
-                        vmin=-1.0, vmax=1.0, colors=PRICE_HEAT, scale_label="fn:pow2", goods_axis=True)
+    price = heat_option(labels, ylabels, _heat_data(w, x, goods, (pl.col("price_ratio") / scale.normal).log(2), fields, -1.0, 1.0),
+                        vmin=-1.0, vmax=1.0, colors=PRICE_HEAT, scale_label=f"fn:pow2:{scale.normal:g}", goods_axis=True)
     change = heat_option(labels, ylabels,
                          _heat_data(w, x, goods, (pl.col("price_ratio") / pl.col("first_ratio")).log(2), fields, -1.0, 1.0),
                          vmin=-1.0, vmax=1.0, colors=PRICE_HEAT, scale_label="fn:pow2", goods_axis=True)
     charts = [chart(
         "price_heatmap", "prices", "Prices of every good",
-        "World price of each good (markets weighted by traded volume) as a multiple of its base price; red = dearer, "
+        "World price of each good (markets weighted by traded volume) as a multiple of its base price, the colours centred on "
+        f"the normal price {scale.normal:g}×{' (' + scale.note + ')' if scale.note else ''}: red = dearer, "
         "blue = cheaper. Goods grouped (the coloured bar: farming, mining, gathering/hunting/forestry, manufactured), "
-        "the most produced first; hover a cell or an icon for the name. Mod bookkeeping goods (offset, logistics, "
-        "province food, labour) are left out.",
+        "the most produced first; hover a cell or an icon for the name, click an icon for the good's spread of price and "
+        "stock over the markets (goods page). Mod bookkeeping goods (offset, logistics, province food) are left out; labour has its own chart below and its own entry on the goods page.",
         [view("Price ÷ base", "ratio", price, fields=tip), view("Change since first save", "ratio", change, fields=tip)],
         height=_heat_height(goods), goods_legend="groups")]
 
@@ -487,16 +559,56 @@ def price_charts(run: RunData, x: pl.DataFrame, world: pl.DataFrame) -> list[dic
     groups = [(k, label, colour) for k, label, colour, _ in GOODS_GROUPS if k in idx]
     charts.append(chart(
         "price_index", "prices", "Prices, use and production by goods group",
-        "Price index: price ÷ base of every good, weighted by its world use at base price. Use ÷ production: what pops, "
+        "Price index: price ÷ base of every good, weighted by its world use at base price (dashed: the normal price). Use ÷ production: what pops, "
         "buildings, construction and armies take (without trade between markets) against what is produced; above 1 "
         "the world uses more than it makes (stocks run down, prices climb). Production at base prices.",
         [view("Price index", "ratio", line_option(xs, [_series("All goods", _aligned(total, "index", x), WORLD, width=3)] + [
-            _series(label, idx[k], colour) for k, label, colour in groups], unit="ratio", y_min=None, reference=1.0)),
+            _series(label, idx[k], colour) for k, label, colour in groups], unit="ratio", y_min=None, reference=scale.normal)),
          view("Use ÷ production", "ratio", line_option(xs, [_series("All goods", _aligned(total, "use_ratio", x), WORLD, width=3)] + [
              _series(label, use[k], colour) for k, label, colour in groups], unit="ratio", y_min=None, reference=1.0)),
          view("Production value", "gold", line_option(xs, [_series(label, pv[k], colour) for k, label, colour in groups],
                                                       unit="gold", stack=True))], goods_legend="goods"))
     return charts
+
+
+def labour_charts(run: RunData, x: pl.DataFrame) -> list[dict[str, Any]]:
+    """Labour cost: the price of the labour good against its base price, and what the methods ask for against the
+    labour on offer; world and world regions (the region of each market's centre, markets weighted by their labour
+    demand)."""
+    if run.labour.is_empty() or run.markets.is_empty():
+        return []
+    region_of = run.locations.filter(land_region_expr()).select(
+        "snapshot_id", pl.col("slug").alias("center_slug"), pl.col("macro_region").alias("region"))
+    rows = (
+        run.labour.join(run.markets.select("snapshot_id", "market_id", "center_slug"), on=["snapshot_id", "market_id"], how="inner")
+        .join(region_of, on=["snapshot_id", "center_slug"], how="inner")
+    )
+
+    def summed(by: list[str]) -> pl.DataFrame:
+        return rows.group_by(by).agg(
+            (pl.col("price") / pl.col("default_price") * pl.col("demand")).sum().alias("weighted"),
+            pl.col("demand").sum(), pl.col("supply").sum(),
+        ).with_columns(
+            pl.when(pl.col("demand") > 0).then(pl.col("weighted") / pl.col("demand")).alias("price_ratio"),
+            pl.when(pl.col("supply") > 0).then(pl.col("demand") / pl.col("supply") * 100).alias("used"))
+
+    xs = x["x"].to_list()
+    regions, world = summed(["snapshot_id", "region"]), summed(["snapshot_id"])
+    palette = region_palette(run)
+
+    def lines(value: str) -> list[dict[str, Any]]:
+        by_region = _by_key(regions, "region", value, x)
+        return [_series("World", _aligned(world, value, x), WORLD, width=3)] + [
+            _series(label, by_region[key], colour, width=1.6) for key, label, colour in palette if key in by_region]
+
+    return [chart(
+        "labour_cost", "prices", "Labour cost",
+        "Price of the labour good that production methods buy, as a multiple of its base price (dashed: a fifth of base, "
+        "the lowest a price can go). Labour used: the labour the methods ask for as a share of the labour on offer; "
+        "near 100 % labour is scarce and its price climbs. World and world regions (the region of each market's "
+        "centre), markets weighted by their labour demand.",
+        [view("Price ÷ base", "ratio", line_option(xs, lines("price_ratio"), unit="ratio", y_min=None, reference=0.2)),
+         view("Labour used", "pct", line_option(xs, lines("used"), unit="pct"))])]
 
 
 def trade_charts(run: RunData, x: pl.DataFrame, world: pl.DataFrame) -> list[dict[str, Any]]:
@@ -546,7 +658,8 @@ def trade_charts(run: RunData, x: pl.DataFrame, world: pl.DataFrame) -> list[dic
         "Per good and save. Imported share: imports ÷ (production + imports) of all markets. Unmet demand: demand no "
         "market could supply (Σ max(0, demand − supply) ÷ Σ demand). Markets short: supply below 90 % of demand; in "
         "surplus: producing and supply above 110 % of demand. A good with markets short and markets in surplus at the "
-        "same time is one trade does not carry.",
+        "same time is one trade does not carry. Click a good's icon for its spread of price and stock over the markets "
+        "(goods page).",
         [view("Imported share", "pct", heat_option(labels, ylabels, _heat_data(w, x, goods, pl.col("import_share"), fields, 0.0, 60.0),
                                                     vmin=0.0, vmax=60.0, colors=SEQUENTIAL_HEAT, scale_label="fn:unit:pct0",
                                                     goods_axis=True), fields=tip),
@@ -1160,17 +1273,21 @@ def speed_charts(run: RunData, x: pl.DataFrame) -> list[dict[str, Any]]:
          "showSymbol": False, "smooth": 0.3, "lineStyle": {"width": 3}, "emphasis": {"focus": "series"}},
     ]
     pauses = len(segments) - len(kept)
-    caption = (f"Wall-clock seconds the game took per game year between two consecutive saves (the saves' file times), "
-               f"{average:.1f} s on average. Includes saving. "
+    wall = sum(s["seconds"] for s in segments)
+    running_time = sum(s["seconds"] for s in kept) + sum(s["years"] * average for s in segments if s["pause"])
+    caption = (f"How fast the run ran, from the saves' file times (kept in the dataset's manifest): {sum(s['years'] for s in segments):.0f} game years "
+               f"in {wall / 3600:.1f} h between the first and the last save, {running_time / 3600:.1f} h without the pauses; "
+               f"{average:.1f} seconds per game year on average. Includes saving. "
                + (f"{pauses} stretch{'es' if pauses != 1 else ''} more than {PAUSE_FACTOR}× slower than {'their' if pauses != 1 else 'its'} "
-                  f"neighbours (paused, about {paused / 60:.0f} min) left out." if pauses else "No paused stretches found."))
-    return [chart("seconds_per_year", "speed", "Seconds per game year", caption, [view("Seconds", "sec", option)], height=380)]
+                  f"neighbours (paused, about {paused / 60:.0f} min) are shaded and stay out of the averages." if pauses else "No paused stretches found."))
+    return [chart("seconds_per_year", "speed", "Game speed on the PC that ran it", caption,
+                  [view("Seconds per game year", "sec", option)], height=380)]  # one view only (Jan, 2026-11-28)
 
 
 def build_payload(run: RunData) -> dict[str, Any]:
     """Every chart and table of the page, in section order."""
     x = xaxis(run)
-    charts = population_charts(run, x) + institution_charts(run, x)
+    charts = population_charts(run, x) + institution_charts(run, x)  # research: the knowledge page (run_report_knowledge)
     tables: list[dict[str, Any]] = []
     goods: dict[str, dict[str, Any]] = {}
     if not run.market_goods.is_empty():
@@ -1182,6 +1299,7 @@ def build_payload(run: RunData) -> dict[str, Any]:
         tables += region_trade_tables(run, x, flows)
         tables += trade_tables(run, x, world)
         charts += price_charts(run, x, world)
+    charts += labour_charts(run, x)
     charts += building_charts(run, x) + improvement_charts(run, x)
     from prosper_or_perish_constructor.run_report_urban import urban_charts  # it imports this module
 

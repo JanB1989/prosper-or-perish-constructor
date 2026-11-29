@@ -1,0 +1,56 @@
+﻿# >>> eu5-building-pipeline:tar_kiln:building
+REPLACE:tar_kiln = {
+audio_tier = 1
+is_foreign = no
+pop_type = laborers
+max_levels = rural_building_cap
+startup_ramp_target = rural_startup_ramp_target
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+category = basic_industry_category
+rural_settlement = yes
+town = yes
+city = yes
+megalopolis = yes
+location_potential = {
+    OR = {
+        OR = { vegetation = woods vegetation = ha1300_veg_thicket vegetation = ha1300_veg_dry_forest }
+        OR = { vegetation = forest vegetation = ha1300_veg_coniferous_forest vegetation = ha1300_veg_mixed_forest vegetation = ha1300_veg_swamp }
+        vegetation = jungle
+        raw_material = goods:lumber
+    }
+}
+unique_production_methods = {
+    pp_tar_kiln_tar_kiln_maintenance = {
+        icon_type = building_type
+        icon = tar_kiln
+        produced = tar
+        output = 1.0
+        lumber = 0.81
+        manual_labor = 0.52
+        category = guild_input
+        debug_max_profit = rural_profit_margin
+    }
+}
+unique_production_methods = {
+    pp_tar_kiln_market_sales = {
+        icon_type = goods
+        icon = tar
+        offset = 0.017
+        produced = tar
+        output = 0.009
+        category = building_maintenance
+    }
+}
+build_time = rural_build_time
+construction_demand = guild_construction
+increase_per_level_cost = 0.17
+	can_close = no # building_shutdown
+	modifier = {
+		local_laborers_desired_pop = 3.2 # job_room
+	}
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_tar
+}
+}
+# <<< eu5-building-pipeline:tar_kiln:building

@@ -71,9 +71,9 @@ building:
             category = building_maintenance
         }
         pp_terraced_coffee_grove_terraced_shade_gardens = {
-            fiber_crops = 0.12 # shade ties and harvest sacks
-            furniture = 0.104 # light nursery and shade frames
-            manual_labor = 0.088
+            fiber_crops = 0.11 # shade ties and harvest sacks
+            furniture = 0.093 # light nursery and shade frames
+            manual_labor = 0.14
             produced = coffee
             output = 0.356
             category = building_maintenance
@@ -84,10 +84,10 @@ building:
             category = building_maintenance
         }
         pp_terraced_coffee_grove_washing_frames = {
-            fiber_crops = 0.308 # drying mats and sacks
-            pottery = 0.26 # washing and fermentation vessels
-            furniture = 0.172 # light pulping and washing frames
-            manual_labor = 0.228
+            fiber_crops = 0.28 # drying mats and sacks
+            pottery = 0.23 # washing and fermentation vessels
+            furniture = 0.15 # light pulping and washing frames
+            manual_labor = 0.38
             produced = coffee
             output = 0.901
             category = building_maintenance
@@ -95,9 +95,9 @@ building:
     }
     unique_production_methods = {
         pp_terraced_coffee_grove_market_sales = {
-            offset = 0.012
+            offset = 0.017
             produced = coffee
-            output = 0.004
+            output = 0.006
             category = building_maintenance
         }
     }
@@ -127,11 +127,16 @@ localization:
     terraced_coffee_grove_desc: Terraced coffee groves step shaded trees across wet hillsides. Washing frames, pottery vessels, and woven drying mats keep cherries moving from harvest to cured beans.
     pp_terraced_coffee_grove: Terraced Coffee Groves
     pp_terraced_coffee_grove_base_coffee: Coffee Trees
+    pp_terraced_coffee_grove_base_coffee_desc: "The trees themselves: what the coffee groves yield with plain picking before any washing."
     pp_terraced_coffee_grove_desc: Terracing, shade gardens, and wet processing organize coffee groves for steadier upland harvests.
     pp_terraced_coffee_grove_no_washing: No Washing Frames
+    pp_terraced_coffee_grove_no_washing_desc: "No washing frames stand here; the cherries are dried whole in the sun."
     pp_terraced_coffee_grove_open_grove: Open Groves
+    pp_terraced_coffee_grove_open_grove_desc: "No terraces are built here; the coffee trees stand open on the slope."
     pp_terraced_coffee_grove_terraced_shade_gardens: Terraced Shade Gardens
+    pp_terraced_coffee_grove_terraced_shade_gardens_desc: "Growers cut terraces into the steep hillsides, as in the coffee highlands of Yemen, and often plant the trees under taller shade trees. The terraces hold soil and water, and the shade keeps the trees bearing for longer."
     pp_terraced_coffee_grove_washing_frames: Pulping & Washing Frames
+    pp_terraced_coffee_grove_washing_frames_desc: "Pulping frames squeeze the beans out of the fresh cherries, and the beans ferment in clay vessels before they are washed and laid out on woven mats. The terraced groves send down a cleaner, better graded bean."
     pp_terraced_coffee_grove_market_sales: Market Sales
     pp_terraced_coffee_grove_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
     terraced_coffee_grove_slot_3: Market

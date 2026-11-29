@@ -32,7 +32,15 @@ from prosper_or_perish_constructor import yaml_io
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MOD_ROOT = ROOT / "mod" / "Prosper or Perish (Population Growth & Food Rework)"
+
+
+def _stockpile_building_gold(gold: float) -> float:
+    """Branch stockpile-prices: a building price in gold x1.5 x [tier_lines] price_factor (the rank build efficiency,
+    2026-11-06), in steps of 5 (prices/zz_pp_building_price_stockpile.txt)."""
+    from prosper_or_perish_constructor import tier_lines
+
+    return float(tier_lines.final_gold(gold * 1.5, tier_lines.load_config(ROOT / "constructor.toml")))
+MOD_ROOT = ROOT / "mod" / "pp"
 ESTATE_PRIVILEGE_ADJUSTMENTS = (
     MOD_ROOT / "in_game" / "common" / "estate_privileges" / "pp_estate_privilege_adjustments.txt"
 )
@@ -299,39 +307,44 @@ FOOD_SECURITY_PRIORITY_TAGS_BY_GROUP = {
 }
 EDUCATION_PRIORITY_TAG = "pp_education_priority"
 EDUCATION_PRIORITY_BONUS = 20000000
-EDUCATION_PRIORITY_BUILDINGS = ("library", "university")
+EDUCATION_PRIORITY_BUILDINGS = ("library", "university", "pp_village_school", "pp_trade_school")
 EDUCATION_POP_TYPES = {
     "library": "clergy",
     "university": "clergy",
+    "pp_village_school": "clergy",
+    "pp_trade_school": "burghers",
 }
+# Literacy rework 2026-11-25 (Jan): the Library's promotion speed moved to the Village School, its burgher room to the
+# Trade School; the Library has neither any more.
 EDUCATION_PROMOTION_SPEEDS = {
-    "library": 0.002,
-    "university": 0.005,
+    "library": None,
+    "university": 0.0025,  # half steps 2026-11-29 (0.005 / 0.002 until then)
+    "pp_village_school": 0.001,
+    "pp_trade_school": None,
 }
 EDUCATION_DESIRED_POP_MODIFIERS = {
-    "library": {
-        "local_laborers_desired_pop": 0.6,
-        "local_burghers_desired_pop": 0.3,
-        "local_clergy_desired_pop": 0.1,
-    },
+    # spare room (2026-11-27, Jan): the schooling buildings give room for the classes they teach, which new production
+    # buildings hire from (AGENTS.md "Job Room"). Burghers and laborers x 5: their flat room counts a fifth.
+    # half steps 2026-11-29: half per level, twice the levels
+    "library": {"local_burghers_desired_pop": 0.625, "local_clergy_desired_pop": 0.05, "local_nobles_desired_pop": 0.025},
+    "pp_village_school": {"local_laborers_desired_pop": 0.5},  # 0.1 idle laborers x 5 (no soldiers)
+    "pp_trade_school": {"local_burghers_desired_pop": 1.35},  # 0.25 x 5 of its own + 4 x its 0.025 jobs given back (job_room.py)
     "university": {
-        "local_laborers_desired_pop": 1.2,
-        "local_burghers_desired_pop": 0.6,
-        "local_clergy_desired_pop": 0.3,
-        "local_nobles_desired_pop": 0.2,
+        "local_burghers_desired_pop": 1.5,
+        "local_clergy_desired_pop": 0.15,
+        "local_nobles_desired_pop": 0.1,
     },
 }
 EDUCATION_MAINTENANCE_INPUTS = {
-    "library": {
-        "paper": 0.2,
-        "books": 0.5,
-        "glass": 0.1,
+    "library": {  # half steps 2026-11-29: no paper (0.2 / 0.5 / 0.1 until then)
+        "books": 0.1,
+        "glass": 0.025,
     },
-    "university": {
-        "paper": 1.0,
-        "books": 0.5,
-        "glass": 0.5,
-        "beeswax": 0.1,
+    "university": {  # half per level since 2026-11-29
+        "paper": 0.5,
+        "books": 0.25,
+        "glass": 0.25,
+        "beeswax": 0.05,
     },
 }
 EMPLOYMENT_SYSTEMS_WITH_FOOD_SECURITY_PRIORITY = (
@@ -361,7 +374,7 @@ def test_constructor_config_loads() -> None:
     config = load_project_config(ROOT / "constructor.toml")
 
     assert config.name == "Prosper or Perish Constructor"
-    assert config.mod_root == ROOT / "mod" / "Prosper or Perish (Population Growth & Food Rework)"
+    assert config.mod_root == ROOT / "mod" / "pp"
     if (ROOT / "constructor.local.toml").exists():
         assert config.deploy_target is not None
     else:
@@ -402,12 +415,12 @@ def test_constructor_path_configuration_is_portable_and_documented(tmp_path: Pat
     assert r'C:\Games\steamapps\common\Europa Universalis V' in load_order_text
     assert "/mnt/c/Games/steamapps/common/Europa Universalis V" in load_order_text
     assert "Windows drive paths on WSL/Linux" in load_order_text
-    assert 'root = "mod/Prosper or Perish (Population Growth & Food Rework)"' in load_order_text
+    assert 'root = "mod/pp"' in load_order_text
 
     assert r'C:\Games\steamapps\common\Europa Universalis V' in load_order_example
     assert "/mnt/c/Games/steamapps/common/Europa Universalis V" in load_order_example
     assert "/mnt/d/SteamLibrary/steamapps/common/Europa Universalis V" in load_order_example
-    assert 'root = "mod/Prosper or Perish (Population Growth & Food Rework)"' in load_order_example
+    assert 'root = "mod/pp"' in load_order_example
 
     assert "/mnt/c/Users/<windows-user>/Documents/Paradox Interactive/Europa Universalis V" in local_example
 
@@ -667,10 +680,10 @@ def test_education_building_priorities_are_in_employment_systems() -> None:
         modifier = values["modifier"]
         assert isinstance(modifier, CList)
         modifier_values = _entry_values(modifier)
-        for modifier_key, expected_value in EDUCATION_DESIRED_POP_MODIFIERS[building].items():
-            assert modifier_values[modifier_key] == expected_value
+        desired = {k: v for k, v in modifier_values.items() if k.endswith("_desired_pop")}
+        assert desired == EDUCATION_DESIRED_POP_MODIFIERS[building], building
 
-        assert modifier_values["local_pop_promotion_speed"] == EDUCATION_PROMOTION_SPEEDS[building]
+        assert modifier_values.get("local_pop_promotion_speed") == EDUCATION_PROMOTION_SPEEDS[building], building
 
     library_maintenance = production_methods["pp_library_maintenance"]
     assert isinstance(library_maintenance, CList)
@@ -1598,20 +1611,22 @@ def test_water_control_capacity_buildings_use_scaled_gold_prices() -> None:
         "polders": ("pp_polders_price", 210.0),
         "khmer_baray": ("pp_khmer_baray_price", 240.0),
         "incamisana": ("pp_incamisana_price", 240.0),
-        "land_clearance": ("pp_land_clearance_price", 145.0),
-        "field_management": ("pp_field_management_price", 130.0),
-        "field_management_convertible": ("pp_field_management_convertible_price", 195.0),
-        "field_management_improved": ("pp_field_management_improved_price", 260.0),
+        # 2026-11-27: the merged improvements (10,000 people a level) cost 2.05x, so a full build-out costs the same per person
+        "land_clearance": ("pp_land_clearance_price", 300.0),
+        "field_management": ("pp_field_management_price", 270.0),
+        "field_management_convertible": ("pp_field_management_convertible_price", 400.0),
+        "field_management_improved": ("pp_field_management_improved_price", 530.0),
         "field_drainage": ("pp_field_drainage_price", 135.0),
-        "irrigated_fields": ("pp_irrigated_fields_price", 175.0),
-        "paddy_water_control": ("pp_paddy_water_control_price", 160.0),
+        "irrigated_fields": ("pp_irrigated_fields_price", 360.0),
+        "paddy_water_control": ("pp_paddy_water_control_price", 325.0),
         "qanats": ("pp_qanats_price", 240.0),
         "aqueduct_system": ("expand_aqueduct_system", 1000.0),
     }
 
     for building, (price_key, gold) in expected_prices.items():
         assert buildings[building]["price"] == price_key
-        assert buildings[building]["price_gold"] == gold
+        # branch stockpile-prices: every building price x1.5 x1.30, rounded to 5 (prices/zz_pp_building_price_stockpile.txt)
+        assert buildings[building]["price_gold"] == _stockpile_building_gold(gold)
 
 
 def test_excluded_buildings_do_not_use_land_farm_capacity_pool() -> None:
@@ -1913,7 +1928,9 @@ def test_yearly_closed_building_review_is_removed() -> None:
     for path in scripts:
         text = path.read_text(encoding="utf-8-sig", errors="replace")
         assert "pp_ai_building_review" not in text, path
-        assert "is_opened = no" not in text, path
+        # no script culls closed levels again (the Construction Plan reads a closed building only to leave it alone)
+        if "is_opened = no" in text:
+            assert not re.search(r"destroy_building|remove_building|change_building_level|set_building_level", text), path
 
 
 CULL_LOG_FIELDS = (
@@ -2210,6 +2227,18 @@ def test_land_owning_farmers_is_a_full_privilege_replacement() -> None:
     assert modifier_values["global_peasants_estate_power"] == 0.5
 
 
+def test_agricultural_cultivation_keeps_vanilla_effects_without_direct_food() -> None:
+    entries = {entry.key: entry.value for entry in parse_file(GOVERNMENT_REFORM_ADJUSTMENTS).entries}
+    country_modifier = _entry_values(entries["REPLACE:agricultural_cultivation"])["country_modifier"]
+    assert isinstance(country_modifier, CList)
+    modifier_values = _entry_values(country_modifier)
+    assert modifier_values["monthly_towards_land"] == "societal_value_monthly_move"
+    assert "monthly_towards_serfdom" not in modifier_values
+    assert modifier_values["global_monthly_prosperity"] == 0.001
+    assert "global_monthly_food_modifier" not in modifier_values
+    assert modifier_values["global_wheat_output_modifier"] == 0.075
+
+
 def test_powerful_magnates_food_modifier_is_zeroed_by_replacement() -> None:
     parsed = parse_file(GOVERNMENT_REFORM_ADJUSTMENTS)
     entries = {entry.key: entry.value for entry in parsed.entries}
@@ -2300,20 +2329,21 @@ def test_cookshop_building_line_has_resolved_prices() -> None:
     buildings = {row["name"]: row for row in annotated.buildings.to_dicts()}
 
     # [building_price_brake]: the Cookshop pays its own price key, 40 gold since 2026-10-01 (75 on 2026-09-30, the brake's 100)
+    # Branch stockpile-prices: every building price x1.5 x1.30, rounded to 5 (prices/zz_pp_building_price_stockpile.txt).
     assert buildings["cookshop"]["price"] == "pp_cookshop_price"
     assert buildings["cookshop"]["effective_price"] == "pp_cookshop_price"
-    assert buildings["cookshop"]["effective_price_gold"] == 40.0
+    assert buildings["cookshop"]["effective_price_gold"] == _stockpile_building_gold(40.0)
     assert buildings["cookshop"]["price_kind"] == "explicit"
 
     assert buildings["public_kitchen"]["price"] is None
     assert buildings["public_kitchen"]["effective_price"] == "p_building_age_5_absolutism"
-    assert buildings["public_kitchen"]["effective_price_gold"] == 800.0
+    assert buildings["public_kitchen"]["effective_price_gold"] == _stockpile_building_gold(800.0)
     assert buildings["public_kitchen"]["price_kind"] == "baseline_age"
 
     assert buildings["tavern"]["price"] == "pp_tavern_price"
-    assert buildings["tavern"]["price_gold"] == 70.0  # doubled 2026-10-01: the expensive urban option
+    assert buildings["tavern"]["price_gold"] == _stockpile_building_gold(70.0)  # doubled 2026-10-01: the expensive urban option
     assert buildings["tavern"]["effective_price"] == "pp_tavern_price"
-    assert buildings["tavern"]["effective_price_gold"] == 70.0  # doubled 2026-10-01: the expensive urban option
+    assert buildings["tavern"]["effective_price_gold"] == _stockpile_building_gold(70.0)  # doubled 2026-10-01: the expensive urban option
     assert buildings["tavern"]["price_kind"] == "explicit"
 
 
@@ -2321,15 +2351,24 @@ def test_normalized_production_sites_use_unit_employment_and_baseline_prices() -
     from prosper_or_perish_constructor.provisioning import PROVISIONED_GOOD_BY_BUILDING
 
     scoped_blueprints = _normalized_production_site_blueprints()
-    assert len(scoped_blueprints) == 132   # 102 before the crop farm split: 4 farm tiers became 32; +2 camel herders/stud
+    assert len(scoped_blueprints) == 134   # +2 amber diggings and deep copper works 2026-11-02; 102 before the crop farm split: 4 farm tiers became 32; +2 camel herders/stud
 
     # the staple food buildings employ 1.25 per level, peasants and laborers alike (2026-10-05, Jan, early-game nerf;
     # 1.25 is not the cut reference, so their laborer tiers keep it); their age 4-5 tiers are back to the unit size
     # (2026-10-14, Jan: later farms need fewer hands); every other site the unit size
     later_tiers = {"offshore_fishery", "managed_forest_village", "pomological_orchard", "enclosed_sheep_walks"}
+    # the crop farm tiers take their own workers per level (2026-11-28, Jan, farm tiers: 1.25 / 1.5 / 1.75 / 2.0,
+    # config/crop_farms.toml tier_employment_size; tiers 2-3 were 1.0)
+    from prosper_or_perish_constructor import crop_farms
+
+    table = crop_farms.load_crop_table(ROOT)
+    crop_tiers = {table.building(crop, tier): float(table.tier_value("tier_employment_size", tier))
+                  for crop in table.crops for tier in crop_farms.TIERS}
 
     def unit(building: str) -> float:
-        if building in later_tiers or building.endswith(("_rotations", "_model_farm")):
+        if building in crop_tiers:
+            return crop_tiers[building]
+        if building in later_tiers:
             return 1.0
         return 1.25 if building in PROVISIONED_GOOD_BY_BUILDING else 1.0
 
@@ -2345,12 +2384,15 @@ def test_normalized_production_sites_use_unit_employment_and_baseline_prices() -
     # [building_price_brake]: non-raw producers carry their own doubled price, every other site the age price
     from prosper_or_perish_constructor.goods_categories import _price_brake, accepted_blueprint_paths_by_building
 
+    from prosper_or_perish_constructor import tier_lines
+
     _factor, braked = _price_brake(ROOT / "constructor.toml", accepted_blueprint_paths_by_building(ROOT))
+    tiered = {tier.tag for tier in tier_lines.plan(ROOT, ROOT / "constructor.toml")}
     assert {"cloth_guild", "cookshop", "tools_guild"} <= braked and "mason" not in braked
     for building in scoped_buildings:
         expected = _rendered_employment(buildings[building]["pop_type"], unit(building))
         assert buildings[building]["employment_size"] == expected, building
-        if building in braked:
+        if building in braked or building in tiered:
             assert buildings[building]["price"] == f"pp_{building}_price", building
             assert buildings[building]["price_kind"] == "explicit", building
         else:
@@ -2368,13 +2410,19 @@ def test_normalized_production_sites_use_unit_employment_and_baseline_prices() -
         assert victualling_yard["price_kind"] == "explicit"
 
 
-def test_victuals_pop_demand_uses_scalar_database_value() -> None:
+def test_victuals_have_no_pop_demand() -> None:
+    """No pop demand for victuals since 2026-11-28 (Jan's food set; was victuals = 1 in pop_demand and demand_add /
+    demand_multiply in the goods file): written like vanilla's goods without pop demand."""
     entries = {entry.key: entry.value for entry in parse_file(GOODS_DEMAND).entries}
     pop_demand = entries["REPLACE:pop_demand"]
     assert isinstance(pop_demand, CList)
 
     values = _entry_values(pop_demand)
-    assert values["victuals"] == 1
+    assert "victuals" not in values
+    goods = (ROOT / "mod" / "pp" / "in_game" / "common" / "goods" / "pp_goods_victuals.txt").read_text(encoding="utf-8-sig")
+    body = "\n".join(line.split("#", 1)[0] for line in goods.splitlines())
+    for key in ("demand_add", "demand_multiply", "wealth_impact_threshold", "development_threshold"):
+        assert key not in body
 
 
 def _vanilla_goods_demand_objects() -> dict[str, dict[str, object]]:
@@ -2394,7 +2442,7 @@ def test_pop_demand_replace_keeps_vanilla_content() -> None:
     vanilla = _vanilla_goods_demand_objects()["pop_demand"]
     values = _entry_values({e.key: e.value for e in parse_file(GOODS_DEMAND).entries}["REPLACE:pop_demand"])
     assert set(vanilla) <= set(values)
-    assert set(values) - set(vanilla) == {"victuals", "silk"}
+    assert set(values) - set(vanilla) == {"silk"}   # victuals left on 2026-11-28 (no pop demand, Jan's food set)
     changed = {key for key in vanilla if str(values[key]) != str(vanilla[key])}
     assert changed == {"wheat", "rice", "millet", "maize", "potato", "legumes", "livestock", "fish", "wild_game",
                        "camels", "fruit", "olives", "horses", "salt", "tea", "cocoa"}
@@ -2470,12 +2518,12 @@ def test_silk_is_a_farmed_upper_class_luxury() -> None:
 
 def test_jewelry_guild_cuts_gems_in_its_base_slot() -> None:
     """2026-10-14 (Jan): gems feed the jewelry guild's base slot (gem cutting) next to gold, silver and copper, at the
-    metal bases' margin at default prices (0.75 gems x 4 + labour for 0.7 jewelry x 5)."""
+    metal bases' margin at default prices (0.67 gems x 4 + labour for 0.7 jewelry x 5)."""
     text = (ROOT / "blueprints" / "accepted" / "buildings" / "jewelry_guild.yml").read_text(encoding="utf-8")
     slot = re.search(r"- name: slot_1\n    methods:\n((?:    - \S+\n)+)", text).group(1)
     assert "pp_jewelry_guild_gems_base" in slot and "pp_jewelry_guild_silver_base" in slot
     body = re.search(r"pp_jewelry_guild_gems_base = \{\n(.*?)\n\s*\}", text, flags=re.S).group(1)
-    assert re.search(r"^\s*gems = 0\.75$", body, flags=re.M) and re.search(r"^\s*output = 0\.7$", body, flags=re.M)
+    assert re.search(r"^\s*gems = 0\.67$", body, flags=re.M) and re.search(r"^\s*output = 0\.7$", body, flags=re.M)
 
 
 def test_staple_and_victuals_transport_costs() -> None:
@@ -2491,8 +2539,13 @@ def test_staple_and_victuals_transport_costs() -> None:
                     merged[entry.key.split(":")[-1]] = str(values["transport_cost"])
     expected = {good: 0.7 for good in ("wheat", "rice", "millet", "maize", "potato", "fish", "olives", "wild_game")}
     expected |= {"legumes": 1.0, "fruit": 1.0, "wool": 1.25, "victuals": 1.0}
+    # 2026-11-27 (Jan): the three plantation crops at half the merchant capacity per unit
+    expected |= {"sugar": 0.5, "cotton": 0.5, "tobacco": 0.5}
+    # the same day: cocoa and coffee too (short in Europe, stock piled up in the Americas)
+    expected |= {"cocoa": 0.5, "coffee": 0.5}
     assert {good: float(merged[good]) for good in expected} == expected
     assert "livestock" not in merged
+    assert "dyes" in merged and float(merged["dyes"]) == 1.0  # the 2026-10-06 floor stays
 
 
 def test_staple_and_horse_pop_demand_cut() -> None:
@@ -2531,14 +2584,14 @@ def test_prosperity_advances_cut_peasant_food_consumption_without_capacity_or_go
         "TRY_INJECT:rotherham_plough",
     )
     # 2026-10-27 (Jan): the former capacity % (5/5/6/7/8/9) at half size (-3/-3/-3/-4/-4/-5), then a third of that
-    # (world 1.39 bn by 1837 in run 3f8fec0a), rounded to whole percent
+    # (world 1.39 bn by 1837 in run 3f8fec0a), rounded to whole percent; 2026-11-29 (Jan, growth replay on run
+    # 0f0a5482): shifted to the late game, reformation none (-0.01), absolutism -0.03 (-0.01), rotherham -0.08 (-0.02)
     expected_consumption = {
         "TRY_INJECT:fertile_lands": -0.01,
         "TRY_INJECT:food_advance_renaissance": -0.01,
         "TRY_INJECT:new_world_crops": -0.01,
-        "TRY_INJECT:food_advance_reformation": -0.01,
-        "TRY_INJECT:food_advance_absolutism": -0.01,
-        "TRY_INJECT:rotherham_plough": -0.02,
+        "TRY_INJECT:food_advance_absolutism": -0.03,
+        "TRY_INJECT:rotherham_plough": -0.08,
     }
 
     for advance in checked_advances:
@@ -2568,6 +2621,19 @@ def test_capitals_colonial_nations_and_ville_franche_give_no_population_capacity
     subjects = {entry.key: entry.value for entry in load_merged_directory(profile, "subject_types").entries}
     subject_modifier = _entry_values(subjects["colonial_nation"])["subject_modifier"]
     assert "global_population_capacity_modifier" not in _entry_values(subject_modifier)
+
+
+def test_colonial_nations_set_no_trade_policy_and_focus_plantation_crops() -> None:
+    # 2026-11-27 (Jan): colonial nations may not tariff or subsidise. A rate is held between minus the subvention cap
+    # and the tariff cap, each clamped to 0..1, so each total must stay at or below 0.
+    profile = LoadOrderConfig.load(ROOT / "constructor.load_order.toml").profile("constructor")
+    subjects = {entry.key: entry.value for entry in load_merged_directory(profile, "subject_types").entries}
+    values = _entry_values(_entry_values(subjects["colonial_nation"])["subject_modifier"])
+    assert float(values["max_tariff"]) <= -1.0
+    assert float(values["max_trade_subventions"]) <= -1.0
+    for good in ("sugar", "cotton", "tobacco"):
+        assert float(values[f"global_{good}_output_modifier"]) == 0.5
+    assert float(values["global_cocoa_output_modifier"]) == 0.1
 
 
 def test_land_vs_naval_output_modifiers_are_capped_and_targeted() -> None:
@@ -2968,16 +3034,21 @@ def test_victuals_trade_construction_and_coastal_saltern_debug_keys_are_localize
     base_values = _entry_values(base)
     assert base_values["output"] == 0.08
 
-    worked_methods = body.values("unique_production_methods")[1]
+    # slot 1 is the location-gated Sun Pans slot (2026-11-22); the worked methods follow it
+    sun_pans_slot = body.values("unique_production_methods")[1]
+    assert isinstance(sun_pans_slot, CList)
+    assert list(_entry_values(sun_pans_slot)) == ["pp_coastal_saltern_no_sun_pans", "pp_coastal_saltern_sun_pans"]
+
+    worked_methods = body.values("unique_production_methods")[2]
     assert isinstance(worked_methods, CList)
     lined_pans = _entry_values(worked_methods)["pp_coastal_saltern_lined_evaporation_pans"]
     assert isinstance(lined_pans, CList)
     values = _entry_values(lined_pans)
     assert values["output"] == 0.24
-    # production labour (primary class share) replaced part of the goods on 2026-09-23
-    assert values["clay"] == 1.09
-    assert values["pottery"] == 0.31
-    assert values["manual_labor"] == 0.19
+    # production labour (primary class share + extra_share) replaced part of the goods
+    assert values["clay"] == 0.97
+    assert values["pottery"] == 0.28
+    assert values["manual_labor"] == 0.28
 
 
 def test_salt_rgo_bonus_reduces_food_decay_without_affecting_saltpeter() -> None:

@@ -54,6 +54,8 @@ building:
             has_river = yes
             is_adjacent_to_lake = yes
             raw_material = goods:clay
+            # 2026-11-22 (Jan): also on clay soil; soil never changes, so location_potential is safe here
+            has_location_modifier = pp_wb_soil_clay
         }
     }
     construction_demand = workshop_construction
@@ -62,11 +64,13 @@ building:
     important_for_AI = no
     can_close = yes
 
+    # upgrade not worse 2026-11-06: own method outputs x1.4, inputs kept; it earned less per level than the
+    # Clay Pit it replaces (tests/test_upgrade_not_worse.py)
     unique_production_methods = {
         pp_clay_washmill_base_clay = {
-            manual_labor = 0.011
+            manual_labor = 0.015
             produced = clay
-            output = 0.11
+            output = 0.154
             category = building_maintenance
         }
     }
@@ -75,11 +79,11 @@ building:
             category = building_maintenance
         }
         pp_clay_washmill_levigation_ponds = {
-            lumber = 0.048 # pond boards, sluices
+            lumber = 0.043 # pond boards, sluices
             tools = 0.005 # spades
-            manual_labor = 0.017
+            manual_labor = 0.026
             produced = clay
-            output = 0.23
+            output = 0.322
             category = building_maintenance
         }
     }
@@ -88,29 +92,29 @@ building:
             category = building_maintenance
         }
         pp_clay_washmill_horse_pugging = {
-            lumber = 0.13 # pug mill, tubs
-            tools = 0.016 # spades, pug blades
-            horses = 0.017
-            manual_labor = 0.055
+            lumber = 0.12 # pug mill, tubs
+            tools = 0.014 # spades, pug blades
+            horses = 0.015
+            manual_labor = 0.085
             produced = clay
-            output = 0.69
+            output = 0.966
             category = building_maintenance
         }
         pp_clay_washmill_ox_pugging = {
-            lumber = 0.115 # pug mill, tubs
-            tools = 0.016 # spades, pug blades
-            livestock = 0.059 # oxen turning the pug mill
-            manual_labor = 0.056
+            lumber = 0.1 # pug mill, tubs
+            tools = 0.014 # spades, pug blades
+            livestock = 0.053 # oxen turning the pug mill
+            manual_labor = 0.098
             produced = clay
-            output = 0.69
+            output = 0.966
             category = building_maintenance
         }
     }
     unique_production_methods = {
         pp_clay_washmill_market_sales = {
-            offset = 0.01
+            offset = 0.017
             produced = clay
-            output = 0.02
+            output = 0.036
             category = building_maintenance
         }
     }
@@ -138,16 +142,22 @@ localization:
     clay_washmill: Clay Washmill
     clay_washmill_desc: Horse- or ox-driven pugmills turn clay inside brick-lined wash pits, mixing dug clay with water before it settles into a more regular body for brick, tile, and pottery work. Levigation ponds skim finer clay from the slurry while coarse grit settles out.
     pp_clay_washmill_base_clay: Surveyed Clay Beds
+    pp_clay_washmill_base_clay_desc: "The surveyed clay beds: what the ground gives before the works improve on them."
     pp_clay_washmill_no_preparation: No Clay Preparation
+    pp_clay_washmill_no_preparation_desc: "No pugmill kneads the clay; the diggers sell it as it comes from the bed."
     pp_clay_washmill_horse_pugging: Horse Pugmill
+    pp_clay_washmill_horse_pugging_desc: "A horse walks a circle around a tub where an upright shaft drives blades through the wet clay. The pugmill kneads it to an even body far faster than treading it underfoot."
     pp_clay_washmill_ox_pugging: Ox Pugmill
+    pp_clay_washmill_ox_pugging_desc: "An ox turns the pugmill shaft in slow circles, cutting and kneading the wet clay into an even body for bricks and tiles. Oxen are slower than horses but cheaper to keep."
     pp_clay_washmill_no_refining: No Clay Refining
+    pp_clay_washmill_no_refining_desc: "No clay is run through settling ponds; it is sold with its grit still in."
     pp_clay_washmill_levigation_ponds: Levigation Ponds
+    pp_clay_washmill_levigation_ponds_desc: "Clay is stirred into water and run through a chain of settling ponds. Grit and sand sink first, and the finest clay settles last, ready for good pottery and tile."
     pp_clay_washmill: Clay Washmills
     pp_clay_washmill_desc: Brick-lined wash pits, settling ponds, and horse- or ox-driven pugmills prepare more consistent clay for ceramic trades.
-    clay_washmill_slot_3: Market
     pp_clay_washmill_market_sales: Market Sales
     pp_clay_washmill_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
+    clay_washmill_slot_3: Market
 icon:
   source_png: ../assets/icons/clay_washmill.png
   output_dds: clay_washmill.dds
@@ -169,16 +179,22 @@ evaluation:
   production_methods:
     pp_clay_washmill_base_clay:
       production_efficiency: 1.00
+      allow_rules:
+        base_output_per_1k: Upgrade not worse 2026-11-06, outputs x1.4 so it earns more per level than the Clay Pit it replaces (tests/test_upgrade_not_worse.py).
     pp_clay_washmill_no_preparation:
       production_efficiency: 1.00
     pp_clay_washmill_horse_pugging:
       production_efficiency: 1.05
+      allow_rules:
+        profit_percent: Upgrade not worse 2026-11-06, outputs x1.4 so it earns more per level than the Clay Pit it replaces (tests/test_upgrade_not_worse.py).
     pp_clay_washmill_ox_pugging:
       production_efficiency: 1.05
     pp_clay_washmill_no_refining:
       production_efficiency: 1.00
     pp_clay_washmill_levigation_ponds:
       production_efficiency: 1.05
+      allow_rules:
+        profit_percent: Upgrade not worse 2026-11-06, outputs x1.4 so it earns more per level than the Clay Pit it replaces (tests/test_upgrade_not_worse.py).
     pp_clay_washmill_market_sales:
       allow_rules:
         profit_percent: The Market Sales gate leg is balanced at its gate margin, not at a profit band.

@@ -2,6 +2,138 @@
 
 Hand-tuned changes for single countries, one entry each: what and why.
 
+- **Russia and Lithuania: Russia can form, Vladimir joins Muscovy, Lithuania takes Ruthenia** (2026-11-27, Jan, not
+  tested in game). Why: in 13 full runs Russia never formed; Muscovy reached the 50 % in 6 and was stopped in 5 by the
+  city of Vladimir alone. Vladimir (VLR) starts with Muscovy's ruler (Ivan Kalita rules MOS, VLR, NOV, NZH, KOS, UGL and GRS
+  in vanilla's setup): a personal union, IO `union`, no senior partner on day 0, Muscovy
+  senior and VLR junior by 1347 (run 5d232536), VLR out of the union by 1492; no location passed between the two in 12
+  of 13 runs. Vanilla content gives no union a way to fold a member in (`enable_annexation_of_members` has no source),
+  and union members cannot declare war on each other, so no aim could reach it. Meanwhile Kyiv ate the Golden Horde
+  (largest East Slavic state 1402-1502 in 5-6 runs) and Hungary ended as Ruthenia's largest owner in 7 runs. Jan: a
+  targeted change, no general rule for union seniors; "the Lithuanian aim makes sense".
+  - Forming Russia (`formable_countries/pp_formable_adjustments.txt`, TRY_REPLACE of vanilla `RUS_f`): Novgorod, Tver
+    and Vladimir count when the former, one of its subjects or a union partner holds them (was: owns each); Moscow,
+    the capital rule, not a subject, 50 % of the Russian region plus Severia and Kursk stay. Forming takes no land:
+    vanilla's `form_effect` only sets the rank, subjects and union partners keep theirs. The same rule for Vladimir and
+    Novgorod in `rus_proclaim_tsardom_decision` (`decisions/pp_russia_decisions.txt`, TRY_REPLACE).
+  - The Patrimony of Vladimir (`pp_mos_vladimir_patrimony_decision`, same file): Muscovy/Russia, while in a union with
+    an AI Vladimir that is the junior side, not a subject, at peace, owning Moscow, annexes it (vanilla's
+    `annex_country`, as Navarre's Normandy decision). The AI takes it at once (ai_will_do 100); a player chooses. Picked
+    over an aim (union members cannot fight each other), a cheaper union integration (vanilla has none to make cheaper)
+    and a setup change (the setup is the World Builder's generated start; removing a country breaks the start ladder
+    tests). Vladimir's own expansion (76-145 locations in 4 runs: Nizhny Novgorod, Kostroma, Suzdal, Murom) ends; that
+    land is Muscovy's to take now, by its Gathering of the Russian Lands aim.
+  - `russia_conquer_region` (vanilla x26 on Russia, the steppe, the Urals and Severia, given at `on_game_start` to every
+    country with its capital in the Russian region): only Muscovy and Russia keep it; `pp_russia_conquer_region_trim`
+    removes it a day after the grant (`on_action/pp_country_finetunes.txt`). Smolensk, Novgorod, Tver, Ryazan and the
+    rest keep the setup's `generic_conquer_home_region`. A gift trimmed, like the Maghreb's control gifts below.
+  - Lithuania (`ai_scripted_expansion_score/target pp_lithuania_ruthenia.txt`): +30 target score on every country
+    ruling from Ruthenia or the Smolensk area, war targets even where they are not neighbours after 36 months of peace
+    (the Ottoman and Brandenburg pattern: a candidate list of every such country, score = tax base x 10 + 30; it opens
+    a planned war only, the peace AI still takes border land by its own rules); vanilla's `lithuania_conquer_ruthenia`
+    (setup preference of LIT) 5 -> 10 with the Smolensk area added (REPLACE in `pp_conquest_preferences.txt`; Lithuania
+    took Kyiv in 1362 and Smolensk in 1404). Lithuania is not a lucky nation: no strength or one-war rule.
+  - Retired: Hungary's Ruthenia aim of 2026-10-09 (`pp_hungary_go_east` x2, `pp_hungary_east_focus` +30,
+    `pp_hungary_east_targets`); Kiev's `pp_kiev_go_west` stays.
+  Only a new game shows: whether the AI takes the decision on the first day (or the first AI decision pass), whether
+  annexing a union partner by script keeps the union's other members (Nizhny Novgorod, Kostroma) in it, Lithuania's
+  wars against Kyiv and Smolensk, and Russia forming. `tests/test_russia_lithuania.py`.
+
+- **Maghreb: the control gifts of the base game and Across the Pillars cut** (2026-11-27, Jan, not tested in game).
+  Why: in four observer runs Morocco, Tlemcen and Tunis never declined; their population-weighted control rose from
+  about 0.32 in 1342 to 0.85-0.91 in 1837, inland and desert included, above Western Europe (0.67-0.76) and about 0.2
+  above Castile at equal proximity. Part of it were permanent country and region gifts with no counterweight. Jan: "It's
+  fine if their cities have decent control, but inland should be hard." Rule: flat monthly control to a fifth (the size
+  of the 0.0005 base rate), maximum rural control and the Atlas proximity relief halved, separatism and rebel growth
+  reliefs by a third; every other line, the flavour and a conditional gift's bad side stay vanilla. Objects (mod value,
+  vanilla in brackets):
+  - Makhzan bureaucracy (Morocco, DLC; `bureaucracies/pp_bureaucracy_adjustments.txt`, TRY_REPLACE): neutral monthly
+    control 0.0005 (0.0025); Central Makhzan's +25 % impact on it stays.
+  - Support of the Banu Abd al-Wad (Tlemcen reform; `government_reforms/pp_government_reform_adjustments.txt`,
+    REPLACE with the DLC's stability inject in the copy): monthly control 0.002 x (tribes satisfaction - 0.5) while the
+    tribes are above half satisfaction, at most +0.001 (+0.005); below half 0.01 x as vanilla, down to -0.005. Its
+    tooltip line `monthly_control_with_tribes_satisfaction` named vanilla's range; it reads without numbers now
+    (`localization/replace/english/pp_vanilla_overrides_l_english.yml`).
+  - Desert Power upgrade (Maghrebi and Amazigh tribes privilege; `estate_privileges/pp_estate_privilege_adjustments.txt`,
+    TRY_REPLACE): monthly control 0.0005 (0.0025).
+  - Ibadi Majlis (reform from a Maghrebi culture decision; REPLACE): monthly control 0.001 (0.005).
+  - Local Tribal Strongholds (tribes privilege, capital in the Maghreb; existing TRY_REPLACE): maximum rural control
+    0.025 (0.05). Negotiated Authority (policy of Morocco's Bled al-Makhzen law, DLC; `laws/pp_law_adjustments.txt`,
+    TRY_REPLACE of the whole law): maximum rural control 0.025 (0.05).
+  - Atlas Strongholds (Morocco advance; `advances/pp_country_advances_adjustments.txt`, TRY_REPLACE): hills proximity
+    impact -0.1 (-0.2), mountains -0.165 (-0.33).
+  - Guardians of Ifriqiya (Tunis reform; REPLACE): separatism -0.1 (-0.15), rebel growth -0.00067 (-0.001).
+  - Separatism -0.033 (-0.05): advances Moroccan Bay'a (Moroccan culture), Agraw Council (Amazigh culture group),
+    Caliphal Claim (Tunis). Separatism -0.1 (-0.15) Agraw Federation (Kabyle), -0.067 (-0.1) Amenokal Paramountcy
+    (Tuareg) and Diwan of the Azzaba (Mozabite), DLC reforms (TRY_REPLACE).
+  - Research cost: Across the Pillars' six tribes privileges (Abid al-Bukhari, Gharb War Tribes, Guich Tribes, Masmuda
+    Atlas Pact, Tuareg Imghad Vassalage, Zenati Mounted Levy) now pay the tribes privileges' -0.075 research like the
+    base game's (`zz_pp_tribes_privileges_research.txt`, TRY_INJECT); Desert Power carries it in its replacement.
+  Left alone: pure flavour (Shurfa Status, the Marinid Zenata confederation, Bay'a law, Al-Caid, Morocco's privileges:
+  legitimacy, devotion, prestige, slots, estate power); the advances' stability decay reliefs (-0.00025 each, the
+  common size of country advances everywhere); timed event modifiers (Maghrebi culture events 25 years, the Saharan
+  trade post 100 years, Garrisoned Stronghold 10 years); town rights (Medina Charter +0.05 local max control in towns:
+  cities may keep decent control); maluses (Makhzan's and Diwan al-Gharb's separatism, Ibadi Imamate's max control).
+  `tests/test_maghreb_control.py` pins each value as a ratio of today's vanilla; a game update that moves one fails
+  there. Expect: the Maghreb loses control inland over the centuries (base rate and its proximity only), a little
+  less tax and manpower, more separatism and rebels; players of these countries see the same cut values.
+
+- **Start adjustments: the AI takes them, a player chooses** (2026-11-19, Jan, not tested in game). A country's change to
+  the vanilla treasury is one scripted effect, `pp_start_adjustment_<tag>` in
+  `scripted_effects/pp_country_start_adjustments.txt` (the numbers live only there): Ottomans +1,500, Byzantium -1,000,
+  Muscovy +500 gold. On the first day of a new game, `pp_country_start_adjustments` (`on_action/pp_country_finetunes.txt`,
+  after the `delay = { days = 1 }` of `on_game_start`, so every player holds a country and `is_ai` means who plays) gives
+  an AI country its effect, always, observer games included (every country is AI there); a human player gets the
+  country's event (`events/pp_start_adjustment_events.txt`: `pp_start_adjustments.1` Ottomans, `.2` Byzantium, `.3`
+  Muscovy). "Take this start" calls the same effect (ai_chance 100), "Keep the vanilla start" changes nothing (0). The
+  text says what PP changes and why, with no numbers: the option tooltip shows the effect. Only money goes this way; aims,
+  conquest preferences, opinions, advances, formables and privileges stay as they are, for players too. Replaces
+  `pp_country_finetune_start_gold`, which gave the gold at `on_game_start` to every country, players included. Why:
+  Discord "Byzantium starts with -900 gold (vanilla they start with ~30)" (2026-11-16): vanilla's setup gold plus PP's
+  -1,000; Jan: players of these countries decide, the AI always takes it. A new money adjustment = its effect, its event
+  and text (`main_menu/localization/english/pp_country_finetunes_l_english.yml`) and its branch in the on_action;
+  `tests/test_country_start_adjustments.py` ties them together and fails on any other treasury change in an on_action.
+- **Country advances that showed a bare title get goods output** (2026-11-02, Jan, not tested in game).
+  `advances/pp_empty_advance_effects.txt` injects vanilla's food tier number as output of the goods each advance is about,
+  on 18 country, culture and religion advances (Tamed Steppes, Chinampas, Holy Rivers, Fertile Rivers ...). Why: the mod
+  values their only line, vanilla's food modifier, 0. Same for the event modifiers of England (`invested_in_farming_output`),
+  Russia (`unattended_crops`) and Tunis (`tun_control_over_countryside_restored`) in `static_modifiers/pp_empty_effects.txt`.
+- **Ottomans: the AI declares the war for Egypt itself, and plans no other war while Egypt stands** (2026-11-28, Jan:
+  "100 % laser focused to go to Egypt"). Why, from run 2ae8dd7a (saves 1487-1547): the power base held from about 1497,
+  the Ottomans did take about 90 Mamluk locations in a war that ended 1503.7 (Mamluks 258 -> 169), then a truce to
+  1515.6; the Mamluks and the Ottomans had a royal marriage since 1490 (the AI target scorer multiplies a target with a
+  royal marriage by 0.1); Hungary attacked in 1514, and in 1518, right after, the planner chose Kiev, a war that ran to
+  about 1537; the Mamluks attacked the tied-up Ottomans in 1534 and got back to 244 locations, with a new marriage and
+  truce to 1552. The scripted +60 x2 Mamluk score did not beat the marriage and the northern targets. Now:
+  `scripted_triggers/pp_ottoman_triggers.txt` `pp_ottoman_egypt_stands` (power base, Cairo held by a ruler from Egypt
+  or the Levant that is not an Ottoman subject) and `pp_ottoman_egypt_war_ready` (+ not at war with Cairo's owner, no
+  truce with it, not losing any war, so wars declared on the Ottomans do not block it, and an army at least 2 x Cairo's
+  owner's, `script_values/pp_ottoman_values.txt`; 1.5 x in the two test games); events `pp_ottoman.3` to `.8` (AI only, historical events with
+  monthly chance 100, so a war follows in the month the truce ends; one per war and each after the one before, because
+  the engine logs an error for a historical event that may fire twice) call `scripted_effects/pp_ottoman_effects.txt`
+  `pp_ottoman_declare_egypt_war`: all treaties with Cairo's owner annulled (the royal marriage; 1490 and 1537 in the
+  run), both rivals and historical rivals (a rival takes -100 off the AI's royal marriage chance), `cb_annex` (take
+  capital, conquered land at half cost) on Cairo's owner, the declaration, a war count; while Egypt stands, `pp_ottoman_egypt_first` cuts every target outside Egypt and the Levant to a twentieth in the
+  war planner (defensive wars untouched). Once Cairo is Ottoman, `.2` and the North Africa aims take over as before.
+  `tests/test_ottoman_egypt.py`. In game (two loads of run 2ae8dd7a's saves, army gate 1.5 x): the wars start, also
+  during Hungary's coalition war, and the marriage ends; Cairo fell in neither. From 1507: war 1515.10 to 1520.6, the
+  Ottoman Levant 29 -> 42 locations, Mamluks 169 -> 186. From 1487: wars 1487, about 1494 and 1510, Ottomans 437
+  locations in 1511 (563 by 1507 in the run), Mamluks 233 with 54 in Anatolia: they attacked too early, hence 2 x.
+  Open: the wars are declared, not yet won; the peace takes little land per war.
+- **Ottomans: the power base is size, then Egypt, then North Africa and Arabia** (2026-11-26, Jan, not tested in game).
+  `scripted_triggers/pp_ottoman_triggers.txt`: `pp_ottoman_power_base` = owns Constantinople and at least 400 locations
+  (was: no other ruler with a capital in Anatolia, which Cyprus, rebels and Mamluk vassals kept false until 1487-1767
+  in nine runs; the size gate is first true 1447-1527 in 10 of 13 runs and ends if the empire shrinks). The Mamluk war
+  target needs 12 months of peace (was 24): a war moves about 25 locations, Egypt takes several. New step
+  `pp_ottoman_holds_egypt` (power base + Cairo): every ruler in the Maghreb, the Hejaz or Yemen scores +40 and x1.5 and
+  is a war target across the sea (`pp_ottoman_north_africa` score, `pp_ottoman_north_africa_targets`), and
+  `pp_ottoman.2` adds the preference `pp_ottoman_north_africa` (x3). Vanilla aims: Persia 1 -> 2, Hungary 1 -> 0.5,
+  Caucasus, Pontic shore and the Empire 0.1 (Caucasus and Pontic were 0.5), `pp_ottoman_less_northeast` -0.25 -> -0.5.
+  Why: in the nine runs since 2026-11-01 the north-east share of Ottoman land did not move (24-33 %), the Levant fell
+  before 1650 in 3, Egypt once (1777), the Maghreb never; the Ottoman tax base was 1.3-4x the Mamluks' by 1492, and
+  where the old gate held by 1490 the Levant fell 1517-1607. Preferences alone moved nothing; the gate and the war
+  spacing are the levers. Watch: Ottomans losing Mamluk wars (5 of 9 runs lost land to them), wars across the sea
+  against Tunis and Morocco, Hungary and the Habsburgs growing with less pressure.
 - **Ottomans: a little more towards the Mamluks, North Africa and Arabia, a little less northeast** (2026-11-01, Jan, not
   tested in game). `area_preferences/pp_conquest_preferences.txt` REPLACEs vanilla's aims, which keep vanilla's steps: Levant
   + Egypt, Maghreb, Hejaz + Yemen modifier 1 -> 2; Caucasus and Pontic shore 1 -> 0.5. New `pp_ottoman_less_northeast`
@@ -26,7 +158,8 @@ Hand-tuned changes for single countries, one entry each: what and why.
 - **France** (2026-10-05, `pp_estate_privilege_adjustments.txt`): Great Offices of the Crown +10 points noble max tax.
   Why: its powerful nobles were taxable at only 4-5 %, so the crown went bankrupt and France fell apart in observer runs.
 - **France +500, Ottomans +1,500, Byzantium -1,000 starting gold** (2026-10-05, `on_action/pp_country_finetunes.txt`).
-  Why: France and the Ottomans went bankrupt early in observer runs; Byzantium took the Ottoman land.
+  Why: France and the Ottomans went bankrupt early in observer runs; Byzantium took the Ottoman land. France's gold is
+  gone since 2026-10-22; the other two are start adjustments since 2026-11-19 (top entry).
 - **Castile/Spain aimed at the Reconquista, then the Maghreb; no Castile-Portugal wars meanwhile** (2026-10-07;
   replaces the +200 Iberian Concord opinion of 2026-10-06, which the AI's war-target choice ignores).
   `ai_scripted_expansion_score/pp_reconquista.txt`: CAS/SPA and POR `never_attack` each other while a Muslim country
@@ -95,9 +228,10 @@ Hand-tuned changes for single countries, one entry each: what and why.
   Carpathians (Hungary, Wallachia, Moldavia), and targets ruling from the steppe, the Volga or Russia count x0.25; HUN
   +30 on every country ruling from Ruthenia (Kiev, Halych); MOS/RUS +30 on every country ruling from the steppe or the
   Volga (the Golden Horde and its heirs); all of them war targets even if not neighbours (after 36 months of peace).
+  (Hungary's Ruthenia half retired 2026-11-27, top entry.)
   At start the conquest preferences `pp_kiev_go_west` (Carpathians), `pp_hungary_go_east` (Ruthenia) and
   `pp_muscovy_conquer_steppe` (steppe + Volga), x2 each, and Muscovy +500 starting gold
-  (`on_action/pp_country_finetunes.txt`). Why: Kiev grew to 250-1,260 locations in most runs by eating the Golden
+  (`on_action/pp_country_finetunes.txt`; a start adjustment since 2026-11-19, top entry). Why: Kiev grew to 250-1,260 locations in most runs by eating the Golden
   Horde's steppe while Muscovy stayed small; Jan: Kiev and Hungary should fight each other, and Muscovy needs a push.
 - **Ottomans +5 culture capacity** (2026-10-09, Jan, `advances/pp_country_advances_adjustments.txt`): all on
   Seljuk Heritage, researched at game start. Why: in run
@@ -161,3 +295,5 @@ Hand-tuned changes for single countries, one entry each: what and why.
   Castile plans no war on a country ruling from France before 1450 (the war target's province is taken regardless of
   the -1); France's realm aim softened to +10 / x2 (runs 5e45c44e, cacbb6a6, cf982ee6: France lost land to Brittany,
   Bourbon, Foix in those wars).
+
+Observer run 0f0a5482 (2026-11-28 night, mod e1232e07, the 2 x gate): the power base came late, about 1630 (Hungary held the Balkans from 1482, the Ottomans stood at 200-340 locations until 1627). Then four scripted wars: 1638-1650 took the whole Levant and Arabia (151 locations), 1667-1672 lost about ten locations, 1678-1682 took nothing and ended with a royal marriage, 1692-1697 took Cairo and Alexandria. The marriage of 1682 stayed listed after the treaties were annulled in 1692 and did not stop the war. After Cairo the game's own wars took the rest (Mamluks at one location from 1777; Mecca 1742, Baghdad 1822; 1,149 Ottoman locations in 1837). One game.

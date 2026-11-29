@@ -1,0 +1,109 @@
+﻿# >>> eu5-building-pipeline:cannon_workshop:building
+REPLACE:cannon_workshop = {
+# manufacturing tiers 2026-10-06: tier 2, own methods x1.3 goods in and out, margin +0.05
+audio_tier = 2
+is_foreign = no
+pop_type = burghers
+max_levels = workshop_max_level
+startup_ramp_target = workshop_startup_ramp_target
+category = weapons_industry_category
+employment_size = 0.287   # manufacturing tiers 2026-10-06: 0.25 after the employment cut x1.15
+obsolete = cannon_maker
+town = yes
+city = yes
+megalopolis = yes
+build_time = workshop_build_time
+graphical_tags = { factory_medium }
+unique_production_methods = {
+    pp_cannon_workshop_cannon_workshop_ammunition_stone_maintenance = {
+        icon_type = goods
+        icon = stone
+        stone = 0.11
+        saltpeter = 0.11
+        manual_labor = 0.088
+        produced = cannons
+        output = 0.135
+        debug_max_profit = 0.032
+        category = workshop_input
+    }
+    pp_cannon_workshop_cannon_workshop_ammunition_lead_maintenance = {
+        icon_type = goods
+        icon = lead
+        lead = 0.13
+        saltpeter = 0.13
+        manual_labor = 0.1
+        produced = cannons
+        output = 0.203
+        debug_max_profit = 0.094
+        category = workshop_input
+    }
+    pp_cannon_workshop_cannon_workshop_ammunition_iron_maintenance = {
+        icon_type = goods
+        icon = iron
+        iron = 0.15
+        saltpeter = 0.12
+        manual_labor = 0.16
+        produced = cannons
+        output = 0.272
+        debug_max_profit = workshop_profit_margin
+        category = workshop_input
+    }
+}
+unique_production_methods = {
+    pp_cannon_workshop_cannon_workshop_iron_maintenance = {
+        icon_type = goods
+        icon = iron
+        iron = 1.17
+        tools = 0.13
+        manual_labor = 1.05
+        produced = cannons
+        output = 1.5
+        debug_max_profit = workshop_profit_margin
+        category = workshop_input
+    }
+    pp_cannon_workshop_cannon_workshop_bronze_maintenance = {
+        icon_type = goods
+        icon = copper
+        copper = 1.16
+        tin = 0.29
+        tools = 0.14
+        manual_labor = 1.1
+        produced = cannons
+        output = 1.5
+        debug_max_profit = workshop_profit_margin
+        category = workshop_input
+    }
+}
+unique_production_methods = {
+    pp_cannon_workshop_market_sales = {
+        icon_type = goods
+        icon = cannons
+        offset = 0.015
+        produced = cannons
+        output = 0.004
+        category = building_maintenance
+    }
+}
+custom_tags = {
+    workshop
+}
+construction_demand = workshop_construction
+increase_per_level_cost = 0.19
+modifier = {
+	local_burghers_desired_pop = 1.148 # job_room
+    local_cannons_output_modifier = -0.0025  # manufacturing tiers 2026-10-06: stack malus per staffed level
+}
+raw_modifier = {
+    local_pp_cannons_line_levels = 1  # manufacturing tiers 2026-10-06: line levels for the town rights
+}
+# manufacturing tiers 2026-10-06: the engine scores a replacement with AI_UPGRADE_BUILDING_UTILITY 0.001, so the
+# AI barely upgraded; 200 / (income + 10) where the predecessor stands, like the farm upgrades
+ai_construct_weight = {
+    value = 0
+    if = { limit = { has_building = building_type:cannon_maker } add = 200 }
+    divide = { value = scope:owner.monthly_income_total add = 10 }
+    add = pp_market_short_cannons
+}
+	can_close = no # building_shutdown
+}
+# <<< eu5-building-pipeline:cannon_workshop:building

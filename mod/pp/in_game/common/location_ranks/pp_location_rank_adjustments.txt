@@ -1,0 +1,76 @@
+﻿# In general cities and towns are now way worse at producing food.
+# The -0.004 growth gate below also applies to tribesmen on owned land (their share-weighted offset was removed 2026-09-26).
+# The tribesmen birth brake is on the topography classes (worldbuilder/modifiers.py): unowned land gets no rank modifiers.
+# Construction is slower in every rank and slowest in cities and megalopolises (local_construction_speed). The flat -0.3 build efficiency every rank had is in the building prices since 2026-11-06 (x1.30).
+# They are better at storing food though.
+TRY_INJECT:megalopolis = {
+	rank_modifier = {
+		# job room (2026-11-27): the rank's flat burgher and laborer room x 5 (vanilla 4 -> 20), flat room counts a fifth
+		local_burghers_desired_pop = 16
+		local_laborers_desired_pop = 16
+		local_population_capacity = -360   # vanilla 400: net +40 (x1,000 people) of housing for the rank
+		local_population_capacity_modifier = -0.5
+		local_trade_center_power = -0.05   # vanilla 0.05: rank gives no market attraction
+		local_integration_speed_modifier = 1.00   # vanilla -1.00: rank never slows integration (Jan, 2026-11-13)
+		local_food_production_mult = 0.3   # vanilla -0.3: no food penalty from the rank
+		local_province_food_sales_output_modifier = 0.10
+		local_offset_output_modifier = 0.10
+		local_population_growth = -0.004 # This is purely for balancing. The idea is that population should grow ONLY at X months of food stored
+
+		free_building_levels = -152
+		local_construction_speed = -0.8
+	}
+}
+TRY_INJECT:city = {
+	rank_modifier = {
+		# job room (2026-11-27): burghers and laborers 0.5 x 5 = 2.5 (vanilla 1.0; -0.50 here until then), flat room
+		# counts a fifth
+		local_burghers_desired_pop = 1.5
+		local_laborers_desired_pop = 1.5
+		local_soldiers_desired_pop = -0.05
+		local_nobles_desired_pop = -0.025
+		local_clergy_desired_pop = -0.05
+
+		local_population_capacity = -75   # vanilla 100: net +25 (x1,000 people) of housing for the rank
+		local_population_capacity_modifier = -0.25
+		local_trade_center_power = -0.025   # vanilla 0.025: rank gives no market attraction
+		local_integration_speed_modifier = 0.5   # vanilla -0.5: rank never slows integration (Jan, 2026-11-13)
+		local_food_production_mult = 0.2   # vanilla -0.2: no food penalty from the rank
+		local_province_food_sales_output_modifier = 0.05
+		local_offset_output_modifier = 0.05
+
+		local_population_growth = -0.004 # This is purely for balancing. The idea is that population should grow ONLY at X months of food stored
+
+		free_building_levels = -58
+		local_construction_speed = -0.55
+	}
+}
+
+TRY_INJECT:town = {
+	rank_modifier = {
+		# job room (2026-11-27): the rank's flat burgher and laborer room x 5 (vanilla 0.2 -> 1.0), flat room counts a fifth
+		local_burghers_desired_pop = 0.8
+		local_laborers_desired_pop = 0.8
+		local_population_growth = -0.003 # The growth gate. Jan, 2026-11-25: a town sits between the two: 0.1 points a year better than a city (-0.004), 0.1 worse than a rural settlement (-0.004 here + vanilla's 0.002)
+
+		local_population_capacity = -10   # vanilla 20: net +10 (x1,000 people) of housing for the rank
+		local_population_capacity_modifier = -0.10
+		local_integration_speed_modifier = 0.25   # vanilla -0.25: rank never slows integration (Jan, 2026-11-13)
+		local_food_production_mult = 0.1   # vanilla -0.1: no food penalty from the rank
+		local_province_food_sales_output_modifier = 0.025
+		local_offset_output_modifier = 0.025
+		free_building_levels = 11
+		local_construction_speed = -0.3
+	}
+}
+
+TRY_INJECT:rural_settlement = {
+	rank_modifier = {
+		local_max_rgo_size_modifier = -0.50
+		local_province_food_sales_output_modifier = 0.00
+		local_offset_output_modifier = 0.00
+		free_building_levels = 30
+		local_population_growth = -0.004 # This is purely for balancing. The idea is that population should grow ONLY at X months of food stored
+		local_construction_speed = -0.3
+	}
+}

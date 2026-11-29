@@ -1,0 +1,45 @@
+﻿# >>> eu5-building-pipeline:jiangnan_hill_terraces:building
+jiangnan_hill_terraces = {
+is_foreign = no
+is_indestructible = yes
+# Bankruptcy exemption (2026-11-27): the engine's bankruptcy skips building types with a non-empty country_potential;
+# side effect: estates never pick this type for their own construction.
+country_potential = { always = yes }
+max_levels = pp_wb_cap_jiangnan_hill_terraces
+increase_per_level_cost = 0.10
+pop_type = peasants
+employment_size = 0.30
+price = pp_jiangnan_hill_terraces_price
+category = infrastructure_category
+custom_tags = { pp_food_security_priority pp_water_control_priority }
+icon = jiangnan_hill_terraces
+rural_settlement = yes
+town = yes
+city = yes
+megalopolis = yes
+build_time = infrastructure_build_time
+location_potential = {
+  OR = { dominant_culture ?= culture:wu_culture dominant_culture ?= culture:yue_wu_culture dominant_culture ?= culture:wuzhou_culture dominant_culture ?= culture:xuanzhou_culture dominant_culture ?= culture:jixi_culture }
+  OR = { province_definition = province_definition:ningguo_province province_definition = province_definition:huizhou_province province_definition = province_definition:hangzhou_province province_definition = province_definition:huzhou_province province_definition = province_definition:jinhua_province province_definition = province_definition:chuzhou_province province_definition = province_definition:shaoxing_province province_definition = province_definition:ningbo_province province_definition = province_definition:taizhou_province }
+  OR = { climate = subtropical climate = ha1300_climate_subtropical_monsoon }
+  OR = { topography = hills topography = mountains topography = plateau topography = ha1300_topo_rolling }
+}
+construction_demand = village_construction
+unique_production_methods = {
+  pp_jiangnan_hill_terraces_maintenance = {
+    icon_type = building_type
+    icon = jiangnan_hill_terraces
+    category = building_maintenance
+  }
+}
+raw_modifier = {
+  local_population_capacity = 30
+  pp_wb_levels_jiangnan_hill_terraces = 1
+  free_building_levels = 1
+  local_monthly_development = 0.0009
+}
+forbidden_for_estates = no
+ai_forbid_shutdown = yes
+	can_close = no # building_shutdown
+}
+# <<< eu5-building-pipeline:jiangnan_hill_terraces:building

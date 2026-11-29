@@ -2,7 +2,7 @@
 
 Static HTML + one script; the data comes from `goods/index.js`, `goods/summary.js` and one `goods/<n>.js` per
 save (written by `run_report_goods`), fetched when needed, so the page itself stays small. Layout: the goods list on
-the left (grouped, searchable, price badge), save / region / detail pickers on top, then for the chosen good its
+the left (grouped, searchable, share of output, share of the workforce, stock and price), save / region / detail pickers on top, then for the chosen good its
 figures, a flow chart (inputs -> producers -> good -> users -> products, by value at base price; any good in it
 opens that good), producer and user tables (buildings that open into their production methods, with the recipe per
 level), the run over time and the split by world region. State lives in the URL hash (#g=cloth&s=12&r=...&d=method).
@@ -17,7 +17,7 @@ from prosper_or_perish_constructor.run_report_data import LOADER_JS
 
 GOODS_CSS = r"""
 body{margin:0}
-.app{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
+.app{display:grid;grid-template-columns:350px minmax(0,1fr);min-height:100vh}
 .side{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);background:var(--card);padding:14px 10px 30px}
 .side .back{display:block;font-size:13px;margin:0 6px 4px;text-decoration:none}
 .side .run{font-size:12px;color:var(--muted);margin:0 6px 10px}
@@ -25,14 +25,17 @@ body{margin:0}
 .glist h4{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:16px 6px 4px;display:flex;align-items:center;gap:6px}
 .glist h4 i{display:inline-block;width:10px;height:10px;border-radius:2px}
 .glist a{display:flex;align-items:center;gap:8px;padding:3px 6px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:13px;line-height:22px}
-.glist a:hover{background:var(--chip)} .glist a.on{background:var(--accent);color:#fff} .glist a.on .badge{color:#fff}
+.glist a:hover{background:var(--chip)} .glist a.on{background:var(--accent);color:#fff} .glist a.on .badge{color:#fff!important}
 .glist img{width:20px;height:20px} .glist .noicon{display:inline-block;width:20px}
-.glist h4 .gshare{margin-left:auto;font-variant-numeric:tabular-nums;letter-spacing:0;text-transform:none}
+.glist h4 .gshare,.glist h4 .gwork{font-variant-numeric:tabular-nums;letter-spacing:0;text-transform:none;min-width:38px;text-align:right}
+.glist h4 .gshare{margin-left:auto} .glist h4 .gwork{margin-left:2px;margin-right:82px}
 .glist .share{margin-left:auto;font-size:11px;font-variant-numeric:tabular-nums;color:var(--ink);min-width:38px;text-align:right}
+.glist .work{font-size:11px;font-variant-numeric:tabular-nums;color:var(--ink);min-width:38px;text-align:right}
 .glist .badge{font-size:11px;font-variant-numeric:tabular-nums;color:var(--muted);min-width:36px;text-align:right}
-.glist a.on .share{color:#fff} .glist .legend{display:flex;gap:6px;font-size:11px;color:var(--muted);margin:8px 6px 0}
-.glist .legend span:first-child{margin-left:auto;min-width:38px;text-align:right} .glist .legend span:last-child{min-width:36px;text-align:right}
-.badge.hi{color:var(--neg)!important} .badge.lo{color:var(--pos)!important}
+.glist .months{font-size:11px;font-variant-numeric:tabular-nums;min-width:30px;text-align:right}
+.glist a.on .share,.glist a.on .work{color:#fff} .glist a.on .months{color:#fff!important} .glist .legend{display:flex;gap:8px;font-size:11px;color:var(--muted);margin:8px 6px 0}
+.glist .legend span{text-align:right} .glist .legend .l-share{margin-left:auto;min-width:38px} .glist .legend .l-work{min-width:38px} .glist .legend .l-months{min-width:30px} .glist .legend .l-price{min-width:36px}
+.glist .nonegoods{font-size:11px;color:var(--muted);margin:0 6px;line-height:1.45}
 .main{padding:0 22px 48px;min-width:0}
 .bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;position:sticky;top:0;background:var(--bg);padding:12px 0 10px;z-index:5;border-bottom:1px solid var(--line);margin-bottom:16px;font-size:13px;color:var(--muted)}
 .bar select,.bar button{font:inherit;font-size:13px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
@@ -116,7 +119,9 @@ GOODS_JS = r"""
       for (const r of by[g].m) { pv += r[2] || 0; vol += r[3] || 0; }
       if (vol > 0) price[g] = pv / vol / goodPrice(g);
     }
-    return {by, mIn, mOut, price};
+    const months = new Array(n).fill(null);
+    for (const r of raw.w || []) months[r[0]] = r[1];
+    return {by, mIn, mOut, price, months, f: raw.f || []};
   }
   function loadSave(i) {
     if (!SAVES.has(i)) SAVES.set(i, loadData(IX.saves[i].file).then(prepare));
@@ -431,10 +436,40 @@ GOODS_JS = r"""
          {type: 'line', name: 'Used', showSymbol: false, color: '#eb6834', lineStyle: {width: 2.5}, data: e.used.map((v, j) => [xs[j], v])},
          {type: 'line', name: 'Price ÷ base', yAxisIndex: 1, showSymbol: false, color: INK, lineStyle: {width: 1.5, type: 'dashed'},
           data: e.price.map((v, j) => [xs[j], v == null ? null : v / goodPrice(g)])}]},
+      bandView(e.bands && e.bands.price, '#2a78d6', v => v.toFixed(2) + '×',
+               {type: 'value', min: 0, axisLabel: {formatter: v => v.toFixed(1) + '×'}}, [IX.priceScale.normal, 1]),
+      bandView(e.bands && e.bands.months, '#1baf7a', v => monthsText(v) + ' months',
+               {type: 'value', min: 0, axisLabel: {formatter: v => v + ' mo'}}, [IX.priceScale.normalMonths]),
+      bandView(e.bands && e.bands.fill, '#8c8c88', v => Math.round(v * 100) + ' %',
+               {type: 'value', min: 0, max: 1, axisLabel: {formatter: v => Math.round(v * 100) + ' %'}}, null),
     ];
     const option = views[S.tv];
-    option.series.forEach((s, i) => { if (i === 0) s.markLine = marker; });
+    option.series[0].markLine = option.ref == null ? marker : {...marker, data: [...marker.data, ...[...new Set(option.ref)].map(yAxis => ({yAxis}))]};
+    delete option.ref;
     return option;
+    // the spread over markets: median line, middle half and 80 % as stacked areas on an invisible 10 % line
+    function bandView(rows, color, fmt, yAxis, ref) {
+      const at = (j, k) => rows && rows[j] ? rows[j][k] : null;
+      const gap = (j, a, b) => rows && rows[j] ? rows[j][b] - rows[j][a] : null;
+      const layer = (name, opacity, f) => ({type: 'line', name, stack: 'band', showSymbol: false, silent: true, color, lineStyle: {width: 0},
+        emphasis: {disabled: true}, ...(opacity ? {areaStyle: {color, opacity}, itemStyle: {opacity: Math.min(1, 2 * opacity)}} : {}),
+        data: xs.map((x, j) => [x, f(j)])});
+      const tip = ps => {
+        const j = ps[0].dataIndex, r = rows && rows[j];
+        const head = `<b>${esc(IX.saves[j].label)}</b>`;
+        if (!r) return `${head}<br>no market trades it`;
+        return head + [['90 % of the volume below', 4], ['75 % below', 3], ['Median', 2], ['25 % below', 1], ['10 % below', 0]]
+          .map(([n, k]) => `<br>${n} <b>${fmt(r[k])}</b>`).join('');
+      };
+      return {...base, ref, yAxis,
+        tooltip: {trigger: 'axis', confine: true, formatter: tip},
+        legend: {...base.legend, selectedMode: false, data: ['Median', 'Middle half', '80 %']},
+        title: rows ? undefined : {text: 'No market data for this good in this report', left: 'center', top: 'middle', textStyle: {color: MUTED, fontSize: 13, fontWeight: 'normal'}},
+        series: [
+          {type: 'line', name: 'Median', showSymbol: false, color, lineStyle: {width: 2.5}, z: 3, data: xs.map((x, j) => [x, at(j, 2)])},
+          layer('', 0, j => at(j, 0)), layer('80 %', 0.16, j => gap(j, 0, 1)), layer('Middle half', 0.38, j => gap(j, 1, 3)),
+          layer('80 %', 0.16, j => gap(j, 3, 4))]};
+    }
   }
   function regionOption(D, g) {
     const rows = D.by[g], pg = goodPrice(g);
@@ -471,7 +506,7 @@ GOODS_JS = r"""
   }
   function writeHash() {
     const r = S.r >= 0 ? IX.regions[S.r].id : 'world';
-    const h = `#g=${encodeURIComponent(IX.goods[S.g].id)}&s=${S.s}&r=${encodeURIComponent(r)}&d=${S.d}`;
+    const h = `#g=${encodeURIComponent(IX.goods[S.g].id)}&s=${S.s}&r=${encodeURIComponent(r)}&d=${S.d}&tv=${S.tv}`;
     if (location.hash !== h) history.replaceState(null, '', h);
   }
   function readHash() {
@@ -480,6 +515,7 @@ GOODS_JS = r"""
     if (p.has('s')) { const s = Number(p.get('s')); if (s >= 0 && s < IX.saves.length) S.s = s; }
     if (p.has('r')) S.r = regionIndex.has(p.get('r')) ? regionIndex.get(p.get('r')) : -1;
     if (p.get('d') === 'method' || p.get('d') === 'building') S.d = p.get('d');
+    if (p.has('tv')) { const tv = Number(p.get('tv')); if (tv >= 0 && tv < document.querySelectorAll('#timeviews button').length) S.tv = tv; }
   }
   function select(g, push = true) {
     if (g == null || !IX.goods[g]) return;
@@ -496,36 +532,73 @@ GOODS_JS = r"""
   }
   // each good's share of all output (production value at base price) and its price ÷ base, in the chosen region
   function outputShares(D) {
-    const n = IX.goods.length, made = new Array(n).fill(0), price = new Array(n).fill(null);
+    const n = IX.goods.length, made = new Array(n).fill(0), price = new Array(n).fill(null), months = S.r >= 0 ? new Array(n).fill(null) : D.months;
     let total = 0;
     for (let g = 0; g < n; g++) {
       const pg = goodPrice(g);
-      for (const r of D.by[g].p) if (inRegion(r[3])) made[g] += (r[4] || 0) * pg;
+      // a good marked noshare (labour) keeps its place in the list but counts in nobody's share of output
+      if (!IX.goods[g].noshare) { for (const r of D.by[g].p) if (inRegion(r[3])) made[g] += (r[4] || 0) * pg; }
       total += made[g];
       let pv = 0, vol = 0;
-      for (const r of D.by[g].m) if (inRegion(r[1])) { pv += r[2] || 0; vol += r[3] || 0; }
+      for (const r of D.by[g].m) if (inRegion(r[1])) { pv += r[2] || 0; vol += r[3] || 0; if (S.r >= 0) months[g] = r[10]; }
       if (vol > 0) price[g] = pv / vol / pg;
     }
-    return {share: made.map(v => total > 0 ? v / total : 0), price, total};
+    return {share: made.map(v => total > 0 ? v / total : 0), price, months, total, ...workforceShares(D)};
   }
+  // each good's share of the employed people (RGO + building jobs) in the chosen region; buildings that make no
+  // tradeable good (services, logistics, government) are the rest, `none`, by building type
+  function workforceShares(D) {
+    const n = IX.goods.length, workers = new Array(n).fill(0), none = new Map();
+    let total = 0, rest = 0;
+    for (const r of D.f) {
+      if (!inRegion(r[2])) continue;
+      const v = r[3] || 0;
+      total += v;
+      if (r[0] >= 0) workers[r[0]] += v; else { rest += v; none.set(r[1], (none.get(r[1]) || 0) + v); }
+    }
+    const noneBy = [...none.entries()].sort((a, b) => b[1] - a[1]);
+    return {work: total > 0 ? workers.map(v => v / total) : null, workers, workTotal: total, noneShare: total > 0 ? rest / total : null, noneWorkers: rest, noneBy};
+  }
+  const monthsText = m => m >= 99.5 ? '99+' : m >= 9.95 ? m.toFixed(0) : m.toFixed(1);
+  const mixColor = (token, share) => `color-mix(in srgb,var(${token}) ${Math.round(Math.min(1, Math.max(0, share)) * 100)}%,var(--muted))`;
+  // like the price beside it: red = scarce (empty), neutral at the normal months stored, blue = glut (IX.priceScale)
+  const monthsColor = m => {
+    const s = IX.priceScale;
+    return m < s.normalMonths ? mixColor('--neg', 1 - m / s.normalMonths) : mixColor('--pos', (m - s.normalMonths) / (s.cheapMonths - s.normalMonths));
+  };
+  // around the normal price, not the base price: blue = cheap, neutral = normal, red = dear (IX.priceScale)
+  const priceColor = p => {
+    const s = IX.priceScale;
+    return p < s.normal ? mixColor('--pos', (s.normal - p) / (s.normal - s.cheap)) : mixColor('--neg', (p - s.normal) / (s.dear - s.normal));
+  };
   const shareText = f => f >= 0.0995 ? (f * 100).toFixed(0) + '%' : f >= 0.00095 ? (f * 100).toFixed(1) + '%' : f > 0 ? '<0.1%' : '–';
   function buildList(D) {
     const q = $('#search').value.trim().toLowerCase();
     const where = S.r >= 0 ? IX.regions[S.r].name : 'the world';
     const O = D ? outputShares(D) : null;
-    let h = `<div class=legend title="Share: the good's production value at base price ÷ the value of everything produced in ${esc(where)}. Price: price ÷ base price."><span>share</span><span>price</span></div>`;
+    const wk = i => O && O.work ? O.work[i] : null;
+    const workTip = `Work: the people working for the good ÷ all employed people in ${esc(where)} (RGO and building jobs, ${O && O.work ? num(O.workTotal * 1000) : '–'}): its RGOs' workers plus the workers of the buildings that make it; a building that makes several goods splits its workers by the value of its outputs at base price. Buildings that make no tradeable good are the line at the end.`;
+    let h = `<div class=legend title="${workTip} Share: the good's production value at base price ÷ the value of everything produced in ${esc(where)}. Months: how many months of its demand the typical market holds in stock: the market's stock ÷ its demand, the median of the markets weighted by demand, so stock in markets that hardly use the good barely counts; red empty, neutral at ${IX.priceScale.normalMonths} months, blue from ${IX.priceScale.cheapMonths}. Price: price ÷ base price, each market weighted by its supply + demand of the good; neutral colour at the normal price ${IX.priceScale.normal}×${IX.priceScale.note ? ' (' + esc(IX.priceScale.note) + ')' : ''}, red dearer, blue cheaper."><span class=l-share>share</span><span class=l-work>work</span><span class=l-months>months</span><span class=l-price>price</span></div>`;
     for (const grp of IX.groups) {
       let items = IX.goodOrder.filter(i => IX.goods[i].group === grp.key && (!q || IX.goods[i].name.toLowerCase().includes(q)));
       if (!items.length) continue;
       if (O) items = items.slice().sort((a, b) => O.share[b] - O.share[a] || goodName(a).localeCompare(goodName(b)));
-      const gshare = O ? IX.goodOrder.filter(i => IX.goods[i].group === grp.key).reduce((a, i) => a + O.share[i], 0) : null;
-      h += `<h4><i style="background:${grp.color}"></i>${esc(grp.label)}<span class=gshare title="share of all output in ${esc(where)}">${gshare == null ? '' : shareText(gshare)}</span></h4>`;
+      const members = IX.goodOrder.filter(i => IX.goods[i].group === grp.key);
+      const gshare = O ? members.reduce((a, i) => a + O.share[i], 0) : null;
+      const gwork = O && O.work ? members.reduce((a, i) => a + O.work[i], 0) : null;
+      h += `<h4><i style="background:${grp.color}"></i>${esc(grp.label)}<span class=gshare title="share of all output in ${esc(where)}">${gshare == null ? '' : shareText(gshare)}</span>` +
+        `<span class=gwork title="share of all employed people in ${esc(where)}">${gwork == null ? '' : shareText(gwork)}</span></h4>`;
       for (const i of items) {
-        const pr = O ? O.price[i] : null, sh = O ? O.share[i] : null;
-        const cls = pr == null ? '' : pr > 1.25 ? ' hi' : pr < 0.8 ? ' lo' : '';
-        h += `<a href="#" data-i="${i}" class="${i === S.g ? 'on' : ''}" title="${esc(goodName(i))}: ${sh == null ? '' : shareText(sh) + ' of all output in ' + esc(where) + ', '}price ${pr == null ? '–' : pr.toFixed(2) + '× base'}">` +
-          `${imgHtml(i) || '<span class=noicon></span>'}<span>${esc(IX.goods[i].name)}</span><span class=share>${sh == null ? '' : shareText(sh)}</span><span class="badge${cls}">${pr == null ? '' : pr.toFixed(2) + '×'}</span></a>`;
+        const pr = O ? O.price[i] : null, sh = O ? O.share[i] : null, mo = O ? O.months[i] : null, wf = wk(i);
+        h += `<a href="#" data-i="${i}" class="${i === S.g ? 'on' : ''}" title="${esc(goodName(i))}: ${sh == null ? '' : shareText(sh) + ' of all output in ' + esc(where) + ', '}${wf == null ? '' : shareText(wf) + ' of the workforce (' + num(O.workers[i] * 1000) + ' workers), '}${mo == null ? '' : monthsText(mo) + ' months stored in the typical market, '}price ${pr == null ? '–' : pr.toFixed(2) + '× base'}">` +
+          `${imgHtml(i) || '<span class=noicon></span>'}<span>${esc(IX.goods[i].name)}</span><span class=share>${sh == null ? '' : shareText(sh)}</span><span class=work>${wf == null ? '' : shareText(wf)}</span><span class=months${mo == null ? '' : ` style="color:${monthsColor(mo)}"`}>${mo == null ? '' : monthsText(mo)}</span><span class=badge${pr == null ? '' : ` style="color:${priceColor(pr)}"`}>${pr == null ? '' : pr.toFixed(2) + '×'}</span></a>`;
       }
+    }
+    // the workers of buildings that make no tradeable good: so the work column adds up to all employed people
+    if (O && O.work && !q) {
+      const top = O.noneBy.slice(0, 8).map(([b, v]) => `${bName(b)} ${shareText(v / O.workTotal)}`).join(', ');
+      h += `<h4><i style="background:#9a9a96"></i>No goods output<span class=gshare></span><span class=gwork title="share of all employed people in ${esc(where)}">${shareText(O.noneShare)}</span></h4>` +
+        `<div class=nonegoods>${num(O.noneWorkers * 1000)} people work in buildings that make no tradeable good (services, kitchens and taverns, logistics, government, forts…): ${esc(top)}${O.noneBy.length > 8 ? ', …' : '.'}</div>`;
     }
     $('#goodlist').innerHTML = h || '<div class=empty>No good matches.</div>';
   }
@@ -537,12 +610,13 @@ GOODS_JS = r"""
     const t = [
       ['Made', num(X.made) + ' / mo', num(X.made * pg) + ' gold at base price'],
       ['Share of output', shareText(O.share[X.g]), `of everything made in ${S.r >= 0 ? IX.regions[S.r].name : 'the world'} (${num(O.total)} gold / mo)`],
+      ['Share of workforce', O.work ? shareText(O.work[X.g]) : '–', O.work ? `${num(O.workers[X.g] * 1000)} of ${num(O.workTotal * 1000)} employed people (RGO and building jobs)` : 'no workforce data in this report'],
       ['Used', num(X.used) + ' / mo', `${num(X.usedB)} by buildings · ${num(X.usedD)} other`],
       ['Unmet demand', pct(unmet), `${num(Math.max(0, X.wanted - X.used))} / mo wanted but not received`],
       ['Price ÷ base', ratio(priceRatio), `base price ${num(pg)} gold`],
       ['Output ÷ recipe', ratio(X.efficiency), 'buildings, roughly: efficiency, modifiers, inputs, access'],
       ['Markets', `${X.mk.short} short`, `${X.mk.surplus} in surplus of ${X.mk.markets}`],
-      ['Stockpile', num(X.mk.stock), 'in the markets'],
+      ['Months stored', O.months[X.g] == null ? '–' : monthsText(O.months[X.g]), `in the typical market · ${num(X.mk.stock)} in stock in all`],
     ];
     if (S.r >= 0) t.push(['Trade with other regions', `${num(X.imports - X.exports)} net`, `${num(X.imports)} in · ${num(X.exports)} out per month`]);
     return t.map(([a, b, c]) => `<div class=tile><div class=label>${esc(a)}</div><div class=value>${esc(b)}</div><div class=sub>${esc(c)}</div></div>`).join('');
@@ -687,13 +761,19 @@ def goods_page_html(run_name: str, years: tuple[int, int]) -> str:
       roughly. RGOs: units per 1,000 workers.</p></section>
     <section class=card><header><h3>Users</h3><span class=muted id=ccount></span></header><div class=table-wrap id=ctable></div>
       <p class=caption>Buildings (by method) and the other demand of the markets: pops, construction, armies and navies (upkeep and
-      new units), roads. Got: what they received ÷ what they wanted.</p></section>
+      new units), roads, minting (gold, silver and copper, by each country's coin law), slaves for slave RGOs, religious orders and
+      government (bureaucracy, colonial charters). Got: what they received ÷ what they wanted.</p></section>
   </div>
-  <section class=card><header><h3>Over the run</h3><div class=views id=timeviews><button type=button>Producers</button><button type=button>Users</button><button type=button>Made, used, price</button></div></header>
+  <section class=card><header><h3>Over the run</h3><div class=views id=timeviews><button type=button>Producers</button><button type=button>Users</button><button type=button>Made, used, price</button><button type=button>Price across markets</button><button type=button>Months across markets</button><button type=button>Fill across markets</button></div></header>
     <div id=time class=chart style="height:400px"></div>
-    <p class=caption>World totals per save, the eight largest producers or users and the rest. The dashed line marks the chosen save.</p></section>
+    <p class=caption>World totals per save, the eight largest producers or users and the rest. Across markets: how the markets that trade
+    the good spread; the line is the median, the dark band the middle half and the light band 80 % of the markets, each weighted by its
+    demand (months) or its supply + demand of the good (price, fill). Price ÷ the good's base price (dashed: the normal price and 1×); months = the
+    market's stock of the good ÷ its demand, 24 or more reads 24 (dashed: normal); fill = its stock ÷ its stockpile cap, the same cap for every
+    good, so it shows which markets are full, not how long a stock lasts. The dashed vertical line marks the chosen save.</p></section>
   <section class=card><header><h3>By world region</h3></header><div id=regions class=chart style="height:320px"></div>
     <p class=caption>Value made and used per world region in the chosen save. Click a region to show only it (again for the world).</p></section>
+  <!--pp-moved-sections-->
 </div>
 </div>
 <script src="{ECHARTS_URL}"></script>

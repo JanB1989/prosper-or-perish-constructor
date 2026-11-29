@@ -38,70 +38,70 @@ building:
     graphical_tags = { factory_small }
     unique_production_methods = {
         pp_brewery_wheat_brewery_maintenance = {
-            wheat = 0.665
-            lumber = 0.217 # casks, mash tun and fuel for the boil
-            tools = 0.042 # tools cut to a running cost (~10 %)
-            manual_labor = 0.196
+            wheat = 0.6
+            lumber = 0.19 # casks, mash tun and fuel for the boil
+            tools = 0.038 # tools cut to a running cost (~10 %)
+            manual_labor = 0.32
             produced = beer
             output = 0.7
             debug_max_profit = guild_profit_margin
             category = guild_input
         }
         pp_brewery_millet_brewery_maintenance = {
-            millet = 0.665
-            lumber = 0.217 # casks, mash tun and fuel for the boil
-            tools = 0.042 # tools cut to a running cost (~10 %)
-            manual_labor = 0.196
+            millet = 0.6
+            lumber = 0.19 # casks, mash tun and fuel for the boil
+            tools = 0.038 # tools cut to a running cost (~10 %)
+            manual_labor = 0.32
             produced = beer
             output = 0.7
             debug_max_profit = guild_profit_margin
             category = guild_input
         }
         pp_brewery_fruit_brewery_maintenance = {
-            fruit = 0.7
-            lumber = 0.189 # casks, vats and press timber
-            tools = 0.042 # tools cut to a running cost (~10 %)
-            manual_labor = 0.196
+            fruit = 0.63
+            lumber = 0.17 # casks, vats and press timber
+            tools = 0.038 # tools cut to a running cost (~10 %)
+            manual_labor = 0.31
             produced = beer
             output = 0.7
             debug_max_profit = guild_profit_margin
             category = guild_input
         }
         pp_brewery_maize_brewery_maintenance = {
-            maize = 0.959
-            pottery = 0.203
-            manual_labor = 0.189
+            maize = 0.86
+            pottery = 0.18
+            manual_labor = 0.31
             produced = beer
             output = 0.7
             debug_max_profit = guild_profit_margin
             category = guild_input
         }
         pp_brewery_honey_brewery_maintenance = {
-            beeswax = 0.175
-            millet = 0.35
-            lumber = 0.189 # casks, vats and fuel for the boil
-            tools = 0.042 # tools cut to a running cost (~10 %)
-            manual_labor = 0.196
+            beeswax = 0.16
+            millet = 0.31
+            lumber = 0.17 # casks, vats and fuel for the boil
+            tools = 0.038 # tools cut to a running cost (~10 %)
+            manual_labor = 0.31
             produced = beer
             output = 0.7
             debug_max_profit = guild_profit_margin
             category = guild_input
         }
         pp_brewery_rice_brewery_maintenance = {
-            rice = 0.665
-            lumber = 0.217 # casks, steaming fuel and vats
-            tools = 0.042 # tools cut to a running cost (~10 %)
-            manual_labor = 0.196
+            rice = 0.6
+            lumber = 0.19 # casks, steaming fuel and vats
+            tools = 0.038 # tools cut to a running cost (~10 %)
+            manual_labor = 0.32
             produced = beer
             output = 0.7
             debug_max_profit = guild_profit_margin
             category = guild_input
         }
         pp_brewery_bavarian_brewery_maintenance = {
-            wheat = 0.91
-            lumber = 0.203 # casks, mash tun and fuel for the boil
-            tools = 0.05 # tools cut to a running cost (~10 %)
-            manual_labor = 0.224
+            wheat = 0.81
+            lumber = 0.18 # casks, mash tun and fuel for the boil
+            tools = 0.045 # tools cut to a running cost (~10 %)
+            manual_labor = 0.38
             produced = beer
             output = 0.84
             category = guild_input
@@ -110,9 +110,9 @@ building:
     }
     unique_production_methods = {
         pp_brewery_market_sales = {
-            offset = 0.01
+            offset = 0.017
             produced = beer
-            output = 0.005
+            output = 0.009
             category = building_maintenance
         }
     }
@@ -142,12 +142,19 @@ localization:
     pp_brewery_price: "[ShowBuildingTypeName('brewery')|e] Price"
     brewery_slot_0: "[ShowBuildingTypeName('brewery')|e] Work"
     pp_brewery_wheat_brewery_maintenance: Wheat Beer
+    pp_brewery_wheat_brewery_maintenance_desc: "Brewers malt the grain, mash it in a wooden tun and boil the wort with hops before it ferments in casks. Hopped beer kept longer than the old ale and spread through the towns of northern Europe."
     pp_brewery_millet_brewery_maintenance: Millet Beer
+    pp_brewery_millet_brewery_maintenance_desc: "Millet is sprouted, dried and boiled into a thick, sour beer that ferments within a day or two. Across Africa and in the Himalaya such beer was food as much as drink."
     pp_brewery_fruit_brewery_maintenance: Fruit Cider
+    pp_brewery_fruit_brewery_maintenance_desc: "Apples and pears are crushed in a press and the juice is left to ferment in wooden casks. Normandy, the West of England and the Basque country made cider their everyday drink."
     pp_brewery_maize_brewery_maintenance: Maize Beer
+    pp_brewery_maize_brewery_maintenance_desc: "Maize is sprouted or chewed to start the ferment, then boiled and left to work in big clay jars. Andean chicha was brewed this way for feasts and for the work crews of the Inca."
     pp_brewery_bavarian_brewery_maintenance: Bavarian Beer
+    pp_brewery_bavarian_brewery_maintenance_desc: "Brewing is allowed only in the cold months, and the beer lagers slowly in deep cellars until it comes out clear and strong. From 1602 the dukes of Bavaria kept the brewing of wheat beer as their own privilege."
     pp_brewery_honey_brewery_maintenance: Honey Bragget
+    pp_brewery_honey_brewery_maintenance_desc: "The brewers ferment honey together with malted grain, a cross between mead and ale. Bragget was an old drink of Wales and England, sweet, rich and strong."
     pp_brewery_rice_brewery_maintenance: Rice Beer
+    pp_brewery_rice_brewery_maintenance_desc: "Steamed rice is mixed with a starter cake of moulds and yeast and left in jars to ferment. Villages from Assam to Southeast Asia brewed such mild, cloudy rice beer for daily drink and for feasts."
     pp_brewery_market_sales: Market Sales
     pp_brewery_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
     brewery_slot_1: Market

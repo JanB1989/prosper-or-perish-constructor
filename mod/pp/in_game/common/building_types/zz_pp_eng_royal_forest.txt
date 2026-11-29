@@ -1,0 +1,90 @@
+﻿# >>> eu5-building-pipeline:eng_royal_forest:building
+REPLACE:eng_royal_forest = {
+audio_tier = 2
+is_special = yes
+is_foreign = no
+# a land farm (herd land, 2026-10-27, Jan): one level, and only while the arable land has room for it
+max_levels = {
+    value = farm_capacity_max_eng_royal_forest
+    max = 1
+}
+startup_ramp_target = rural_startup_ramp_target
+pop_type = peasants
+forbidden_for_estates = no # every production building is open to estates (Jan 2026-11-22)
+category = government_category
+employment_size = 1.25
+# a staple food maker (2026-10-04): staffed with the farms and fisheries (pp_employment_priority.txt)
+custom_tags = { pp_food_security_priority pp_staple_food_priority farming_capacity }
+rural_settlement = yes
+country_potential = {
+    has_or_had_tag = ENG
+}
+location_potential = {
+    is_core_of = scope:actor
+    development < 20
+    NOR = {
+        vegetation = farmland
+    }
+}
+# the AI answers a low province store (pp_food_urgency_weight, flat)
+ai_construct_weight = {
+    value = 0
+    add = pp_food_urgency_weight
+    add = pp_market_short_wild_game
+}
+build_time = rural_build_time
+expensive = yes
+allow_wrong_startup = yes
+unique_production_methods = {
+    pp_eng_royal_forest_eng_royal_forest_maintenance = {
+        icon_type = building_type
+        icon = eng_royal_forest
+        produced = wild_game
+        output = 1.0
+        weaponry = 0.095
+        wine = 0.095
+        horses = 0.095
+        manual_labor = 0.17
+        debug_max_profit = rural_profit_margin
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_eng_royal_forest_provision = {
+        icon_type = goods
+        icon = wild_game
+        wild_game = 0.08
+        produced = local_food
+        output = 0.864
+        debug_max_profit = 2.484
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_eng_royal_forest_market_sales = {
+        icon_type = goods
+        icon = wild_game
+        offset = 0.017
+        produced = wild_game
+        output = 0.018
+        category = building_maintenance
+    }
+}
+construction_demand = village_construction
+raw_modifier = {
+  local_pp_staple_levels = 1  # counts toward the province's Cookshop cap like a farm level (a staple food maker)
+  pp_levels_eng_royal_forest = 1
+  local_population_capacity = -2
+}
+
+modifier = {
+    local_monthly_food = 1.35   # 2026-11-28 (Jan's food set): x0.9, was 1.5
+    local_crown_estate_power = 0.5
+    local_max_control = 0.05
+    local_monthly_development_modifier = -0.1
+    cannot_upgrade_location = yes
+}
+increase_per_level_cost = 0.11
+	can_close = no # building_shutdown
+}
+# <<< eu5-building-pipeline:eng_royal_forest:building

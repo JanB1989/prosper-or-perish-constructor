@@ -1,0 +1,74 @@
+﻿# >>> eu5-building-pipeline:ivory_hunting_camp:building
+ivory_hunting_camp = {
+is_foreign = no
+increase_per_level_cost = 0.20
+max_levels = rural_building_cap
+pop_type = laborers
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+category = rgo_building_category
+icon = ivory_hunting_camp
+rural_settlement = yes
+town = yes
+city = yes
+megalopolis = yes
+build_time = village_build_time
+
+location_potential = {
+    raw_material = goods:ivory
+}
+construction_demand = basic_construction_needs
+ai_forbid_shutdown = no
+forbidden_for_estates = no
+important_for_AI = no
+
+unique_production_methods = {
+    pp_ivory_hunting_camp_base_ivory = {
+        icon_type = building_type
+        icon = ivory_hunting_camp
+        manual_labor = 0.08
+        produced = ivory
+        output = 0.100
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_ivory_hunting_camp_scavenged_tusks = {
+        icon_type = building_type
+        icon = ivory_hunting_camp
+        category = building_maintenance
+    }
+    pp_ivory_hunting_camp_caravan_hunts = {
+        icon_type = building_type
+        icon = ivory_hunting_camp
+        weaponry = 0.11 # hunting arms
+        livestock = 0.099 # pack animals
+        tools = 0.023 # tusk extraction gear
+        manual_labor = 0.2
+        produced = ivory
+        output = 0.222
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_ivory_hunting_camp_market_sales = {
+        icon_type = goods
+        icon = ivory
+        offset = 0.015
+        produced = ivory
+        output = 0.004
+        category = building_maintenance
+    }
+}
+
+
+modifier = {
+	local_laborers_desired_pop = 3.2 # job_room
+    local_migration_attraction = 0.003
+}
+	can_close = no # building_shutdown
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_ivory
+}
+}
+# <<< eu5-building-pipeline:ivory_hunting_camp:building

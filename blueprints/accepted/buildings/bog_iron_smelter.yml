@@ -42,6 +42,9 @@ building:
         OR = {
             is_adjacent_to_lake = yes
             topography = wetlands
+            # 2026-11-22 (Jan): bog ore also forms in peat bogs and swamps (marsh left out: its 2,241 locations would double the sites); soil and vegetation never change, so location_potential is safe here
+            has_location_modifier = pp_wb_soil_peat
+            vegetation = ha1300_veg_swamp
         }
         NOR = {
             raw_material = goods:coal
@@ -61,8 +64,8 @@ building:
     }
     unique_production_methods = {
         pp_bog_iron_maintenance = {
-            coal = 0.37 # charcoal, furnace fuel
-            manual_labor = 0.16
+            coal = 0.33 # charcoal, furnace fuel
+            manual_labor = 0.24
             produced = iron
             output = 0.31
             debug_max_profit = 0.2
@@ -71,9 +74,9 @@ building:
     }
     unique_production_methods = {
         pp_bog_iron_smelter_market_sales = {
-            offset = 0.014
+            offset = 0.01
             produced = iron
-            output = 0.004
+            output = 0.003
             category = building_maintenance
         }
     }
@@ -87,9 +90,10 @@ localization:
     bog_iron_smelter: Bog Iron Smelter
     bog_iron_smelter_desc: A small wetland ironworks that gathers, roasts, and smelts bog iron where conventional ore deposits are absent.
     pp_bog_iron_maintenance: Bog Iron Smelting
-    bog_iron_smelter_slot_1: Market
+    pp_bog_iron_maintenance_desc: "Iron ore that settles in bogs and lake beds is dug, dried and roasted, then smelted with charcoal in a small clay bloomery. The spongy bloom is hammered into usable iron."
     pp_bog_iron_smelter_market_sales: Market Sales
     pp_bog_iron_smelter_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
+    bog_iron_smelter_slot_1: Market
 icon:
   source_dds: /mnt/c/Games/steamapps/common/Europa Universalis V/game/main_menu/gfx/interface/icons/buildings/bog_iron_smelter.dds
   output_dds: bog_iron_smelter.dds

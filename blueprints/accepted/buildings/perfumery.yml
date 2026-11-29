@@ -36,9 +36,9 @@ building:
     graphical_tags = { factory_large }
     unique_production_methods = {
         pp_perfumery_blended_incense = {
-            liquor = 0.19
-            pepper = 0.23
-            manual_labor = 0.13
+            liquor = 0.17
+            pepper = 0.21
+            manual_labor = 0.28
             produced = incense
             output = 1
             debug_max_profit = 0.6
@@ -47,9 +47,9 @@ building:
     }
     unique_production_methods = {
         pp_perfumery_market_sales = {
-            offset = 0.01
+            offset = 0.019
             produced = incense
-            output = 0.004
+            output = 0.008
             category = building_maintenance
         }
     }
@@ -62,6 +62,7 @@ localization:
   entries:
     perfumery_slot_0: Blended Incense
     pp_perfumery_blended_incense: Blended Incense
+    pp_perfumery_blended_incense_desc: "Perfumers steep pepper and other spices in distilled spirit and blend the scented extract into incense and fumigating powders. Churches, temples and wealthy households burn it to sweeten the air."
     pp_perfumery_market_sales: Market Sales
     pp_perfumery_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
     perfumery_slot_1: Market

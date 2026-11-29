@@ -1,0 +1,16 @@
+﻿l_english:
+
+# >>> eu5-building-pipeline:printing_mill:localization
+  printing_mill_slot_0: "[ShowBuildingTypeName('printing_mill')|e] Work"
+  pp_printing_mill_printing_mill_maintenance: "Printing"
+  pp_printing_mill_printing_mill_maintenance_desc: "Iron hand presses do finer work, and the first steam presses print over a thousand sheets an hour. Cheap books, newspapers and pamphlets reach a growing reading public in town and country."
+  pp_printing_mill_printing_mill_leather_maintenance: "$printing_mill_leather_maintenance$"
+  pp_printing_mill_printing_mill_leather_maintenance_desc: "Fast presses print large editions, and the bindery puts the better copies into calf or morocco leather. Buyers who want their books to last pay for the binding."
+  pp_printing_mill_market_sales: "Market Sales"
+  pp_printing_mill_market_sales_desc: "A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price."
+  printing_mill_slot_1: "Market"
+  pp_printing_mill_legacy_scriptorium_leather_maintenance: "$scriptorium_leather_maintenance$ (Old Ways)"
+  pp_printing_mill_legacy_scriptorium_leather_maintenance_desc: "An older way of working, kept from the [ShowBuildingTypeName('scriptorium')|e]. It still runs on its old materials, but turns out less per level than the methods of this age."
+  pp_printing_mill_legacy_scriptorium_maintenance: "$scriptorium_maintenance$ (Old Ways)"
+  pp_printing_mill_legacy_scriptorium_maintenance_desc: "An older way of working, kept from the [ShowBuildingTypeName('scriptorium')|e]. It still runs on its old materials, but turns out less per level than the methods of this age."
+# <<< eu5-building-pipeline:printing_mill:localization

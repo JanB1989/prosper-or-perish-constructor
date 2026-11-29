@@ -1,0 +1,590 @@
+"""Job room: the people of a class take its room, their workplaces give it back (2026-11-27, Jan).
+
+The engine counts a building's jobs (employment_size x level) in its pop type's equilibrium whether anyone works there
+or not: a building that laid its workers off, or that never found any, still lets people promote into the class, and
+they sit idle (run b18a10d6, 1837: 1.5 M burghers and 15.9 M laborers unemployed next to unfilled jobs in open
+buildings). Jan: "I want surplus to demote."
+
+Nothing on a building can take that room away again: every modifier block of a building is scaled by its input
+fulfilment, which is 0 while nobody works there (measured in game the same day; the first version, a raw_modifier and
+a modifier line that cancelled, lost its negative line exactly in the empty building). So the negative line sits on
+the people instead, who are always there. For a class in ``[job_room] room_per_head`` at k:
+
+    pop type:   pop_percentage_impact = { local_<pop>_desired_pop_scaled = -k }   # hand-written, checked here
+    building:   modifier = { local_<pop>_desired_pop = k x E }                    # per level, x staffing; written here
+
+The pop type's block is applied at the class's share of the location's people and the ``_scaled`` room modifier is
+multiplied by the location's people, so the first line is -k room per person of the class. E is the building's jobs
+per level, so the second gives k back per filled job. With the engine's own count of every job once:
+
+    idle people of the class allowed = (flat room + unfilled jobs) / (1 + k)
+
+People at work are always covered; an unfilled job, in an empty building as in a short-staffed one, counts 1 / (1 + k)
+of a place, and so does every flat source of room (ranks, schools, laws).
+
+Written at finalize, after the employment cut: E is read from the building's final employment_size at every build, so
+it follows any change of a building's employment by itself. Every building that employs a listed class carries the
+line, production building or not: a person at work in a building without it would take room and get none back.
+Laborers also work in RGOs, which are no buildings: the ``rgo_level`` static modifier gives their room and the room
+they take back per RGO level (hand-written, 1.5 x (1 + k); tests/test_job_room.py). A
+vanilla building the mod only injects into gets the line in its INJECT (modifier blocks add up). ``not_buildings``
+takes single buildings out. The line carries a marker comment; a building that leaves the set loses it again. A line
+of the same key the building's own block already has is folded into ours (the engine would otherwise see the key
+twice) and comes back when ours goes.
+
+Game start. When a new game starts the engine sizes every class to its room in one pass, and at that moment no
+building has workers: nothing is given back yet, so a listed class is cut to (flat room + jobs) / (1 + k) and the rest
+go back to the peasants (in game 2026-11-27, k = 4: 1.83 M burghers on day 0 against 3.88 M in a game without any of
+this, and a million at work after three years, because promotion refills only a few thousand a month).
+``pp_job_room_start`` (on_game_start, a day in, once; never a pulse) does the fill for those jobs: per owned location
+and class, the jobs of its open buildings that nobody fills (``pp_job_room_open_<pop>``, read from the buildings in
+the running game) are filled from the peasants, every peasant pop giving the same share. The people get the culture
+and religion the engine's own fill gives them: those of the class's largest pop in the location; where the class has
+no pop there, the owner's culture and religion for an upper class, the peasants' own otherwise. Where the setup gives
+a class several groups in a location (Stockholm's Swedish, Holsatian and Lower Saxon burghers) each group is first
+brought back to its setup size, the largest first (``pp_job_room_group``, one generated line per group, read from the
+mod's pops setup at every build), within the class's open jobs; the location variable ``pp_job_room_done_<pop>``
+carries what the groups took, for that one step.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from decimal import Decimal
+from pathlib import Path
+import re
+import tomllib
+
+from prosper_or_perish_constructor import building_footprint as bf
+from prosper_or_perish_constructor import building_shutdown as bs
+
+CONFIG_SECTION = "job_room"
+MARKER = "# job_room"
+BLOCK = "modifier"  # scaled by staffing: the line that gives the room back
+POP_TYPES = Path("in_game/common/pop_types")
+START_DELAY_DAYS = 1  # after the game's own sizing of the classes, before the first monthly tick
+VALUES = Path("in_game/common/script_values/pp_job_room_values.txt")
+EFFECTS = Path("in_game/common/scripted_effects/pp_job_room_effects.txt")
+ON_ACTION = Path("in_game/common/on_action/pp_job_room.txt")
+HEADER = "\ufeff# Generated by ppc finalize (job_room.py); do not edit by hand.\n"
+MAX_SHARE = "0.9"  # of a location's peasants, the most the start step moves into one class
+
+_POP_RE = re.compile(r"^[ \t]*pop_type\s*=\s*(?P<pop>[A-Za-z_0-9]+)", re.MULTILINE)
+_EMPLOYMENT_RE = re.compile(r"^[ \t]*employment_size\s*=\s*(?P<value>[^\s#{}]+)", re.MULTILINE)
+_MARKED_RE = re.compile(
+    r"^(?P<indent>[ \t]*)(?P<key>local_[a-z_0-9]+_desired_pop)\s*=\s*\S+[ \t]*#\s*job_room(?:[ \t]+base[ \t]+(?P<base>-?[0-9.]+))?[^\n]*\n?",
+    re.MULTILINE,
+)
+_HAS_CAP_RE = re.compile(r"^[ \t]*has_cap\s*=\s*(?P<value>yes|no)", re.MULTILINE)
+_UPPER_RE = re.compile(r"^[ \t]*upper\s*=\s*(?P<value>yes|no)", re.MULTILINE)
+
+
+@dataclass(frozen=True)
+class Config:
+    room_per_head: dict[str, Decimal]  # pop type -> k, the room each person of the class takes
+    not_buildings: frozenset[str]
+
+
+@dataclass
+class Result:
+    written: list[str] = field(default_factory=list)
+    room_per_head: dict[str, Decimal] = field(default_factory=dict)
+    other_pop: list[str] = field(default_factory=list)
+    no_jobs: list[str] = field(default_factory=list)  # of a listed class, but nobody works there (worker-less improvements)
+    excluded: list[str] = field(default_factory=list)
+    files_changed: int = 0
+
+
+def load_config(project: Path) -> Config:
+    raw = tomllib.loads(project.read_text(encoding="utf-8-sig")).get(CONFIG_SECTION)
+    if (not isinstance(raw, dict) or not isinstance(raw.get("not_buildings"), list)
+            or not isinstance(raw.get("room_per_head"), dict)):
+        raise ValueError(f"{project}: [{CONFIG_SECTION}] needs room_per_head (pop type -> room each person takes, may "
+                         "be empty) and not_buildings (a list of building keys, may be empty)")
+    heads = {str(pop): Decimal(str(value)) for pop, value in raw["room_per_head"].items()}
+    bad = sorted(pop for pop, value in heads.items() if value <= 0)
+    if bad:
+        raise ValueError(f"{project}: [{CONFIG_SECTION}] room_per_head must be above 0: {', '.join(bad)}")
+    return Config(heads, frozenset(raw["not_buildings"]))
+
+
+def pop_type_bodies(vanilla_root: Path, mod_root: Path) -> dict[str, str]:
+    """Pop type -> its definition as the game reads it: vanilla's, then the mod's (a REPLACE is the whole definition,
+    an INJECT adds to vanilla's)."""
+    bodies: dict[str, str] = {}
+    for path in bf.vanilla_files(vanilla_root, POP_TYPES):
+        text = bf._read(path)
+        for block in bf.blocks(path, text):
+            bodies[block.key] = text[block.open + 1: block.close]
+    for path in sorted((mod_root / POP_TYPES).glob("*.txt")):
+        text = bf._read(path)
+        for block in bf.blocks(path, text):
+            body = text[block.open + 1: block.close]
+            bodies[block.key] = bodies.get(block.key, "") + "\n" + body if block.mode in bf._INJECT_MODES else body
+    return bodies
+
+
+def upper_pop_types(vanilla_root: Path, mod_root: Path) -> frozenset[str]:
+    """The upper classes (``upper = yes``): a pop of theirs the game makes at game start gets the owner's culture."""
+    out = set()
+    for pop, body in pop_type_bodies(vanilla_root, mod_root).items():
+        flags = _UPPER_RE.findall(bf._depth_zero_text(body))
+        if flags and flags[-1] == "yes":
+            out.add(pop)
+    return frozenset(out)
+
+
+def pop_type_problems(config: Config, vanilla_root: Path, mod_root: Path) -> list[str]:
+    """What is wrong with the hand-written half: each listed class needs an equilibrium and the per-person line."""
+    bodies = pop_type_bodies(vanilla_root, mod_root)
+    problems: list[str] = []
+    for pop, k in sorted(config.room_per_head.items()):
+        body = bodies.get(pop)
+        if body is None:
+            problems.append(f"[{CONFIG_SECTION}] room_per_head: no pop type {pop}")
+            continue
+        caps = _HAS_CAP_RE.findall(bf._depth_zero_text(body))
+        if not caps or caps[-1] != "yes":
+            problems.append(f"[{CONFIG_SECTION}] room_per_head: {pop} has no equilibrium (has_cap = yes)")
+        found = _top_block(body, "pop_percentage_impact")
+        inner = body[found[1] + 1: found[2]] if found else ""
+        line = re.search(rf"^[ \t]*local_{pop}_desired_pop_scaled\s*=\s*(?P<value>-?[0-9.]+)", inner, re.MULTILINE)
+        if line is None or Decimal(line.group("value")) != -k:
+            problems.append(f"pop type {pop}: pop_percentage_impact needs local_{pop}_desired_pop_scaled = {fmt(-k)} "
+                            f"([{CONFIG_SECTION}] room_per_head)")
+    return problems
+
+
+def fmt(value: Decimal) -> str:
+    text = format(value.normalize(), "f")
+    return "0" if text in ("-0", "") else text
+
+
+def _top_block(body: str, name: str) -> tuple[re.Match[str], int, int] | None:
+    """The first top-level ``name = { ... }`` of the body: (match, open, close)."""
+    zero = bf._depth_zero_opens(body)
+    pairs = bf._brace_pairs(body)
+    for match in re.finditer(rf"^(?P<indent>[ \t]*){name}\s*=\s*\{{", body, re.MULTILINE):
+        if match.end() - 1 in zero:
+            return match, match.end() - 1, pairs[match.end() - 1]
+    return None
+
+
+def _clear(body: str, drop_empty: bool) -> str:
+    """Take our marked line out of the top-level modifier block: a folded line comes back at its base value. A block
+    left empty goes with ``drop_empty`` (the building leaves the set); otherwise it stays where it is, so writing the
+    line again puts it back in the same place whatever later passes appended to the building."""
+    found = _top_block(body, BLOCK)
+    if found is None:
+        return body
+    match, open_, close = found
+    inner = body[open_ + 1: close]
+    if MARKER not in inner:
+        return body
+
+    def restore(m: re.Match[str]) -> str:
+        return f"{m.group('indent')}{m.group('key')} = {m.group('base')}\n" if m.group("base") is not None else ""
+
+    inner = _MARKED_RE.sub(restore, inner)
+    if inner.strip() or not drop_empty:
+        return body[: open_ + 1] + inner + body[close:]
+    end = close + 1 + (body[close + 1: close + 2] == "\n")
+    return body[: match.start()] + body[end:]
+
+
+def set_room(body: str, pop: str | None, room: Decimal | None) -> str:
+    """The body with the job room line of ``pop`` at ``room`` per level (None: without it)."""
+    body = _clear(body, drop_empty=pop is None or room is None)
+    if pop is None or room is None:
+        return body
+    key = f"local_{pop}_desired_pop"
+    own = re.compile(rf"^[ \t]*{key}\s*=\s*(?P<value>-?[0-9.]+)[^\n]*\n?", re.MULTILINE)
+    found = _top_block(body, BLOCK)
+    if found is None:
+        indent = bf._body_indent(body)
+        block = f"{indent}{BLOCK} = {{\n{indent}{bf._step(indent)}{key} = {fmt(room)} {MARKER}\n{indent}}}\n"
+        head = body.rstrip(" \t")
+        return head + ("" if head.endswith("\n") or not head else "\n") + block
+    match, open_, close = found
+    indent = match.group("indent")
+    inner = body[open_ + 1: close]
+    note = MARKER
+    existing = own.search(inner)
+    if existing:
+        base = Decimal(existing.group("value"))
+        room += base
+        note = f"{MARKER} base {fmt(base)}"
+        inner = inner[: existing.start()] + inner[existing.end():]
+    line = f"\n{indent}{bf._step(indent)}{key} = {fmt(room)} {note}"
+    if not inner.strip():
+        return body[: open_ + 1] + line + f"\n{indent}" + body[close:]
+    return body[: open_ + 1] + line + ("" if inner.startswith("\n") else "\n") + inner + body[close:]
+
+
+START_LABORERS = Path("config/start_laborers.csv")  # tools/start_laborers.py
+LOCATION_RANKS = Path("in_game/common/location_ranks")
+STATIC_MODIFIERS = Path("main_menu/common/static_modifiers")
+
+
+def _flat_room(folder_texts: list[str], block_key: str, key: str) -> Decimal:
+    """Sum of ``key`` in the blocks named ``block_key`` (vanilla's and the mod's INJECT add up; a later definition of
+    the whole block replaces the earlier one, as the game reads it)."""
+    total = Decimal(0)
+    for text in folder_texts:
+        for match in re.finditer(rf"^(?P<mode>(?:INJECT|TRY_INJECT|REPLACE|TRY_REPLACE):)?{block_key}\s*=\s*\{{", text, re.MULTILINE):
+            close = bf._brace_pairs(text)[match.end() - 1]
+            body = text[match.end(): close]
+            found = sum((Decimal(v) for v in re.findall(rf"^[ \t]*{key}\s*=\s*(-?[0-9.]+)", body, re.MULTILINE)), Decimal(0))
+            total = total + found if (match.group("mode") or "").startswith(("INJECT", "TRY_INJECT")) else found
+    return total
+
+
+RGO_PEOPLE_PER_LEVEL = 10.0  # thousands of peasants, slaves and tribesmen of the setup per RGO level at game start
+RGO_PEOPLE_MARGIN = 0.02
+LOWER_POPS = ("peasants", "slaves", "tribesmen")
+SLAVES_WORK = 0.5  # thousands of slaves in the reference game from which its free_laborers cap applies
+
+
+def start_laborer_plan(repo: Path, project: Path, vanilla_root: Path, mod_root: Path) -> tuple[dict[str, float], dict[str, tuple[float, float]]]:
+    """(location -> the laborers, in thousands, the pops setup has to hold; location -> the laborers the start step
+    gives back to the peasants), for laborers under the rule; ({}, {}) otherwise.
+
+    The game's start sizes a class once: it fills it up to its room as the room reads with the setup's people. With
+    the rule every laborer takes k room and an RGO level gives 1.5 x (1 + k) (its workers, what they take, the spare
+    half place), so the game ends where it does without the rule exactly when the setup already holds 1.5 x the RGO
+    level plus the rank's flat room: the game then adds the building workers itself, as before. Where the location has
+    slaves the reference file caps that by the laborers it had outside its buildings in a game without the rule: slaves
+    do the RGO's work first and the game's start leaves the laborers out there. Elsewhere the cap would be wrong (322
+    locations had no idle laborers a month into the reference game and came out 2,000-10,000 too high with it).
+
+    The RGO's own size at game start follows the setup too (in game 2026-11-28: one level per 10,000 peasants, slaves
+    and tribesmen of the setup, 1 to 5; laborers do not count, and 1,132 RGOs came out a level smaller when the setup
+    first held them). So the setup never takes a location's lower pops below its RGO level x 10,000. Where that leaves
+    the setup short by d laborers the game's start promotes 4 d too many; that surplus is what the start step gives
+    back (``pp_job_room_trim``, once, never more than the laborers idle then, and never below the laborers the
+    setup was meant to hold plus those at work in buildings: where the peasants ran out the start promoted fewer).
+
+    Returns location -> setup laborers and location -> (trim size, laborers outside buildings to keep)."""
+    config = load_config(project)
+    k = config.room_per_head.get("laborers")
+    path = repo / START_LABORERS
+    if k is None:
+        return {}, {}
+    if not path.is_file():
+        raise ValueError(f"job room: laborers are listed but {START_LABORERS} is missing (tools/start_laborers.py)")
+    import csv
+
+    from prosper_or_perish_constructor.worldbuilder import start_placement as sp
+
+    def texts(relative: Path) -> list[str]:
+        files = list(bf.vanilla_files(vanilla_root, relative)) + sorted((mod_root / relative).glob("*.txt"))
+        return [bf._read(file) for file in files]
+
+    rank_texts, static_texts = texts(LOCATION_RANKS), texts(STATIC_MODIFIERS)
+    per_level = float(_flat_room(static_texts, "rgo_level", "local_laborers_desired_pop") / (1 + k))
+    rank_room = {rank: float(_flat_room(rank_texts, rank, "local_laborers_desired_pop") / (1 + k))
+                 for rank in ("rural_settlement", "town", "city", "megalopolis")}
+    ranks = sp.load_ranks(vanilla_root, mod_root)
+    pops = sp.load_pops(vanilla_root)
+    setup: dict[str, float] = {}
+    trim: dict[str, tuple[float, float]] = {}
+    with path.open(encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            location, level = row["location"], float(row["rgo_level"])
+            want = per_level * level + rank_room.get(ranks.get(location, "rural_settlement"), 0.0)
+            if float(row["slaves"]) > SLAVES_WORK:
+                want = min(want, float(row["free_laborers"]))
+            groups = pops.get(location, [])
+            have = sum(p.size_k for p in groups if p.type == "laborers")
+            lower = sum(p.size_k for p in groups if p.type in LOWER_POPS)
+            peasants = sum(p.size_k for p in groups if p.type == "peasants")
+            convert = max(0.0, want - have)
+            if level >= 2:  # one level needs no people
+                room = max(0.0, lower - RGO_PEOPLE_PER_LEVEL * level - RGO_PEOPLE_MARGIN)
+                if convert > room and peasants * 0.98 > room:  # the RGO's size, not the peasants, is what stops it
+                    short = convert - room
+                    convert = room
+                    if short * float(k) >= 0.05:
+                        trim[location] = (round(short * float(k), 3), round(have + convert + short, 3))
+            convert = min(convert, peasants * 0.98)  # what the peasants can give (start_placement.with_setup_laborers)
+            setup[location] = round(have + convert, 3)
+    return setup, trim
+
+
+def start_laborer_targets(repo: Path, project: Path, vanilla_root: Path, mod_root: Path, ranks: dict[str, str] | None = None) -> dict[str, float]:
+    """Location -> the laborers (thousands) the pops setup has to hold (``start_laborer_plan``)."""
+    return start_laborer_plan(repo, project, vanilla_root, mod_root)[0]
+
+
+SetupGroup = tuple[str, str, str, str, str]  # location, pop type, culture, religion, size in thousands
+
+
+def setup_groups(mod_root: Path, pop_types: list[str]) -> list[SetupGroup]:
+    """The setup's groups of a class in a location where it has several, the largest first, for the listed classes
+    (the mod's pops setup, written by the World Builder stage)."""
+    from prosper_or_perish_constructor.worldbuilder import start_placement as sp
+
+    path = mod_root / sp.POPS_SETUP_PATH
+    if not path.is_file():
+        return []
+    out: list[SetupGroup] = []
+    for location, pops in sorted(sp.parse_pops(path.read_text(encoding="utf-8-sig")).items()):
+        for pop in pop_types:
+            sizes: dict[tuple[str, str], Decimal] = {}
+            for entry in pops:
+                if entry.type == pop and entry.culture and entry.religion:
+                    key = (entry.culture, entry.religion)
+                    sizes[key] = sizes.get(key, Decimal(0)) + Decimal(str(entry.size_k))
+            if len(sizes) < 2:
+                continue
+            out += [(location, pop, culture, religion, fmt(sizes[(culture, religion)]))
+                    for culture, religion in sorted(sizes, key=lambda key: (-sizes[key], key))]
+    return out
+
+
+def support_files(pop_types: list[str], upper: frozenset[str], groups: list[SetupGroup] = (),
+                  trims: dict[str, tuple[float, float]] | None = None) -> dict[Path, str]:
+    """The one-off start step for the listed classes: script values, effects and on_action. ``trims``: location ->
+    (laborers, in thousands, the game's start promotes too many; the laborers outside buildings to keep)
+    (``start_laborer_plan``): the surplus goes back to the peasants."""
+    trims = trims or {}
+    values = HEADER + (
+        "# Location scope. pp_job_room_open_<class>: the jobs for the class in the open buildings here that nobody fills,\n"
+        "# in thousands. pp_job_room_left_<class>: those the start step has not filled yet (the setup's groups come\n"
+        "# first). pp_job_room_share_<class>: the share of the location's peasants that fills them, at most "
+        f"{MAX_SHARE}.\n"
+    )
+    steps = ""
+    grouped = {group[1] for group in groups}  # only these classes ever set pp_job_room_done_<class>
+    for pop in pop_types:
+        values += (
+            f"pp_job_room_open_{pop} = {{\n\tvalue = 0\n\tevery_buildings_in_location = {{\n"
+            f"\t\tlimit = {{ building_pop_type = {pop} is_opened = yes }}\n"
+            "\t\tadd = { value = building_employment_size_amount subtract = building_employed_amount min = 0 }\n\t}\n}\n"
+            f"pp_job_room_left_{pop} = {{\n\tvalue = pp_job_room_open_{pop}\n"
+            + (f"\tif = {{\n\t\tlimit = {{ has_variable = pp_job_room_done_{pop} }}\n"
+               f"\t\tsubtract = var:pp_job_room_done_{pop}\n\t}}\n" if pop in grouped else "")
+            + "\tmin = 0\n}\n"
+            f"pp_job_room_share_{pop} = {{\n\tvalue = pp_job_room_left_{pop}\n"
+            f"\tdivide = {{ value = num_pop_type:peasants min = 0.001 }}\n\tmin = 0\n\tmax = {MAX_SHARE}\n}}\n"
+        )
+
+        def move(extra: str, tabs: str) -> str:
+            return (f"{tabs}every_pop = {{\n{tabs}\tlimit = {{ pop_type = pop_type:peasants }}\n"
+                    f"{tabs}\tsplit_pop = {{ fraction = scope:pp_job_room_share type = pop_type:{pop}{extra} }}\n{tabs}}}\n")
+
+        like = " culture = scope:pp_job_room_like.culture religion = scope:pp_job_room_like.religion"
+        owner = " culture = scope:pp_job_room_location.owner.culture religion = scope:pp_job_room_location.owner.religion"
+        steps += (
+            f"\t# {pop}\n\tif = {{\n\t\tlimit = {{ pp_job_room_share_{pop} > 0 }}\n"
+            f"\t\tsave_temporary_scope_value_as = {{ name = pp_job_room_share value = pp_job_room_share_{pop} }}\n"
+            f"\t\tif = {{\n\t\t\tlimit = {{ any_pop = {{ pop_type = pop_type:{pop} }} }}\n"
+            f"\t\t\tordered_pop = {{\n\t\t\t\tlimit = {{ pop_type = pop_type:{pop} }}\n\t\t\t\torder_by = pop_size\n"
+            "\t\t\t\tmax = 1\n\t\t\t\tsave_temporary_scope_as = pp_job_room_like\n\t\t\t}\n"
+            + move(like, "\t\t\t") + "\t\t}\n"
+        )
+        if pop in upper:
+            steps += "\t\telse_if = {\n\t\t\tlimit = { exists = owner }\n" + move(owner, "\t\t\t") + "\t\t}\n"
+        steps += "\t\telse = {\n" + move("", "\t\t\t") + "\t\t}\n\t}\n"
+        if pop in grouped:
+            steps += f"\tremove_variable = pp_job_room_done_{pop}\n"
+    effects = HEADER + (
+        "# Location scope, once, a day into a new game (on_action/pp_job_room.txt). When a new game starts the engine sizes\n"
+        "# every class to its room while no building has workers yet, and without workers a building gives none of the\n"
+        "# room back that its people take (job_room.py). This does the fill for those jobs: per class, the open jobs of the\n"
+        "# location's buildings are filled from its peasants, every peasant pop giving the same share (read one class\n"
+        "# after the other, each over the peasants left). Culture and religion as in the engine's own fill: those of the\n"
+        "# class's largest pop here; where it has none, the owner's for an upper class, the peasants' own otherwise.\n"
+        "pp_job_room_restore = {\n\tsave_temporary_scope_as = pp_job_room_location\n" + steps + "}\n\n"
+        "# Location scope, before pp_job_room_restore: one group of a class the setup defines here beside the class's\n"
+        "# largest. The engine's start trimmed the setup's groups alike; this brings the group back to its setup size from\n"
+        "# the peasants, within the class's open jobs, and notes what it took (pp_job_room_done_<class>).\n"
+        "pp_job_room_group = {\n"
+        "\tif = {\n\t\tlimit = { pp_job_room_left_$pop$ > 0 }\n"
+        "\t\tsave_temporary_scope_value_as = { name = pp_job_room_want value = $size$ }\n"
+        "\t\trandom_pop = {\n"
+        "\t\t\tlimit = { pop_type = pop_type:$pop$ culture = culture:$culture$ religion = religion:$religion$ }\n"
+        "\t\t\tsave_temporary_scope_value_as = { name = pp_job_room_want value = { value = $size$ subtract = pop_size min = 0 } }\n"
+        "\t\t}\n"
+        "\t\tsave_temporary_scope_value_as = { name = pp_job_room_move value = { value = scope:pp_job_room_want max = pp_job_room_left_$pop$ } }\n"
+        "\t\tif = {\n\t\t\tlimit = { scope:pp_job_room_move > 0.0005 }\n"
+        "\t\t\tsave_temporary_scope_value_as = { name = pp_job_room_share value = { value = scope:pp_job_room_move "
+        f"divide = {{ value = num_pop_type:peasants min = 0.001 }} max = {MAX_SHARE} }} }}\n"
+        "\t\t\tevery_pop = {\n\t\t\t\tlimit = { pop_type = pop_type:peasants }\n"
+        "\t\t\t\tsplit_pop = { fraction = scope:pp_job_room_share type = pop_type:$pop$ culture = culture:$culture$ religion = religion:$religion$ }\n"
+        "\t\t\t}\n"
+        "\t\t\tif = {\n\t\t\t\tlimit = { has_variable = pp_job_room_done_$pop$ }\n"
+        "\t\t\t\tchange_variable = { name = pp_job_room_done_$pop$ add = scope:pp_job_room_move }\n\t\t\t}\n"
+        "\t\t\telse = {\n\t\t\t\tset_variable = { name = pp_job_room_done_$pop$ value = scope:pp_job_room_move }\n\t\t\t}\n"
+        "\t\t}\n\t}\n}\n"
+    )
+    if trims:
+        values += (
+            "# Location scope: the laborers at work in the buildings here, in thousands (pp_job_room_trim).\n"
+            "pp_job_room_at_work_laborers = {\n\tvalue = 0\n\tevery_buildings_in_location = {\n"
+            "\t\tlimit = { building_pop_type = laborers }\n\t\tadd = building_employed_amount\n\t}\n}\n"
+        )
+        effects += (
+            "\n# Location scope, once: $size$ thousand laborers back to the peasants; never more than the laborers idle\n"
+            "# here, and never below $keep$ thousand laborers outside the buildings. The pops setup holds the laborers\n"
+            "# outside the buildings, but not below the people the RGO's own starting size needs; where that leaves the\n"
+            "# setup short the game's start promotes four times the shortfall too many (job_room.start_laborer_plan),\n"
+            "# fewer where the peasants ran out. Every laborer pop gives the same share and keeps its culture and religion.\n"
+            "pp_job_room_trim = {\n"
+            "\tsave_temporary_scope_value_as = { name = pp_job_room_spare value = { value = num_pop_type:laborers "
+            "subtract = pp_job_room_at_work_laborers subtract = $keep$ min = 0 } }\n"
+            "\tsave_temporary_scope_value_as = { name = pp_job_room_move value = { "
+            "value = \"unemployed_pops_of_pop_type_in_location(pop_type:laborers)\" max = $size$ max = scope:pp_job_room_spare } }\n"
+            "\tif = {\n\t\tlimit = { scope:pp_job_room_move > 0.0005 }\n"
+            "\t\tsave_temporary_scope_value_as = { name = pp_job_room_share value = { value = scope:pp_job_room_move "
+            f"divide = {{ value = num_pop_type:laborers min = 0.001 }} max = {MAX_SHARE} }} }}\n"
+            "\t\tevery_pop = {\n\t\t\tlimit = { pop_type = pop_type:laborers }\n"
+            "\t\t\tsplit_pop = { fraction = scope:pp_job_room_share type = pop_type:peasants }\n\t\t}\n\t}\n}\n"
+        )
+    trim_rows = "".join(
+        f"\t\tlocation:{location} = {{ pp_job_room_trim = {{ size = {fmt(Decimal(str(size)))} keep = {fmt(Decimal(str(keep)))} }} }}\n"
+        for location, (size, keep) in sorted(trims.items()))
+    rows = ""
+    by_location: dict[str, list[SetupGroup]] = {}
+    for group in groups:
+        by_location.setdefault(group[0], []).append(group)
+    for location, items in sorted(by_location.items()):
+        rows += f"\t\tlocation:{location} = {{\n" + "".join(
+            f"\t\t\tpp_job_room_group = {{ pop = {pop} culture = {culture} religion = {religion} size = {size} }}\n"
+            for _location, pop, culture, religion, size in items) + "\t\t}\n"
+    on_action = HEADER + (
+        f"# Once, {START_DELAY_DAYS} day into a new game: after the game's own fill of the classes, before the first monthly tick.\n"
+        "on_game_start = {\n\ton_actions = {\n"
+        f"\t\tdelay = {{ days = {START_DELAY_DAYS} }}\n\t\tpp_job_room_start\n\t}}\n}}\n\n"
+        "pp_job_room_start = {\n\teffect = {\n"
+        "\t\t# where the setup gives a class several groups in a location: each back to its setup size, the largest first\n" + rows +
+        "\t\t# then the open jobs left, into the class's largest group\n"
+        "\t\tevery_country = {\n\t\t\tevery_owned_location = {\n"
+        "\t\t\t\tpp_job_room_restore = yes\n\t\t\t}\n\t\t}\n"
+        + ("\t\t# laborers the game's start promoted too many, where the setup could not hold them all (the RGO's size)\n"
+           + trim_rows if trim_rows else "")
+        + "\t}\n}\n"
+    )
+    return {VALUES: values, EFFECTS: effects, ON_ACTION: on_action}
+
+
+SETUP_SIZED = frozenset({"laborers"})  # sized by the game's own start from the pops setup: no start fill
+
+
+def start_files(config: Config, vanilla_root: Path, mod_root: Path, trims: dict[str, tuple[float, float]] | None = None) -> dict[Path, str]:
+    """The generated files of the start step, for the classes of the config that need it (none: no files). Laborers
+    need no fill: the pops setup holds their people outside the buildings (``start_laborer_plan``), so the game's own
+    start adds the building workers; only its ``trims`` ride along."""
+    pops = sorted(set(config.room_per_head) - SETUP_SIZED)
+    if not pops:
+        return {}
+    return support_files(pops, upper_pop_types(vanilla_root, mod_root), setup_groups(mod_root, pops), trims)
+
+
+def targets(repo: Path, mod_root: Path, project: Path, vanilla_root: Path) -> tuple[dict[str, tuple[str, Decimal]], Result]:
+    """Building key -> (pop type, room given back per level = k x jobs) for the buildings that carry the line (every
+    blueprint building that employs a listed class), and who was left out."""
+    config = load_config(project)
+    owners = bf.owner_blocks(mod_root, vanilla_root)
+    vanilla = bf.vanilla_definitions(vanilla_root)
+    values = bf.script_values(vanilla_root, mod_root)
+    result = Result(room_per_head=dict(sorted(config.room_per_head.items())))
+    out: dict[str, tuple[str, Decimal]] = {}
+    unresolved: list[str] = []
+    for key in sorted(bs.blueprint_rules(repo)) if config.room_per_head else ():
+        block = owners.get(key)
+        if block is None:
+            continue
+        text = bf._read(block.path)
+        body = text[block.open + 1: block.close]
+        inherited = vanilla.get(key, "") if block.mode in bf._INJECT_MODES else ""
+        if key in config.not_buildings:
+            result.excluded.append(key)
+            continue
+        tops = bf._depth_zero_text(body) + "\n" + (bf._depth_zero_text(inherited) if inherited else "")
+        pop = _POP_RE.search(tops)
+        if not pop or pop.group("pop") not in config.room_per_head:
+            result.other_pop.append(key)
+            continue
+        size = _EMPLOYMENT_RE.search(tops)
+        employment = bf._resolve(size.group("value"), values) if size else None
+        if employment is None:
+            unresolved.append(f"{key}: employment_size {size.group('value') if size else '(none)'}")
+            continue
+        if employment <= 0:
+            result.no_jobs.append(key)
+            continue
+        out[key] = (pop.group("pop"), employment * config.room_per_head[pop.group("pop")])
+    unresolved += pop_type_problems(config, vanilla_root, mod_root)
+    if unresolved:
+        raise ValueError("job room:\n" + "\n".join(f"- {u}" for u in unresolved))
+    result.written = sorted(out)
+    return out, result
+
+
+def apply(repo: Path, mod_root: Path, project: Path, vanilla_root: Path) -> Result:
+    wanted, result = targets(repo, mod_root, project, vanilla_root)
+    owners = bf.owner_blocks(mod_root, vanilla_root)
+    edits: dict[Path, list[tuple[bf.Block, tuple[str, Decimal] | None]]] = {}
+    for key, _rule in bs.blueprint_rules(repo).items():
+        block = owners.get(key)
+        if block is not None:
+            edits.setdefault(block.path, []).append((block, wanted.get(key)))
+    for path, items in edits.items():
+        original = bf._read(path)
+        text = original
+        for block, target in sorted(items, key=lambda item: -item[0].open):
+            body = text[block.open + 1: block.close]
+            if target is None and MARKER not in body:
+                continue
+            new = set_room(body, *(target if target else (None, None)))
+            text = text[: block.open + 1] + new + text[block.close:]
+        if text != original:
+            path.write_text(text, encoding="utf-8-sig", newline="\n")
+            result.files_changed += 1
+    files = start_files(load_config(project), vanilla_root, mod_root, start_laborer_plan(repo, project, vanilla_root, mod_root)[1])
+    for relative in (VALUES, EFFECTS, ON_ACTION):
+        path = mod_root / relative
+        text = files.get(relative)
+        if text is None:
+            if path.exists():
+                path.unlink()
+                result.files_changed += 1
+        elif not path.exists() or path.read_text(encoding="utf-8") != text:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8", newline="\n")
+            result.files_changed += 1
+    return result
+
+
+def check(repo: Path, mod_root: Path, project: Path, vanilla_root: Path) -> list[str]:
+    """Buildings whose compiled definition does not carry exactly the line it should (run ppc build / sync)."""
+    wanted, _result = targets(repo, mod_root, project, vanilla_root)
+    owners = bf.owner_blocks(mod_root, vanilla_root)
+    problems: list[str] = []
+    for key, _rule in sorted(bs.blueprint_rules(repo).items()):
+        block = owners.get(key)
+        if block is None:
+            continue
+        text = bf._read(block.path)
+        body = text[block.open + 1: block.close]
+        target = wanted.get(key)
+        if set_room(body, *(target if target else (None, None))) != body:
+            problems.append(f"{key}: job room line not written (run ppc build)")
+    files = start_files(load_config(project), vanilla_root, mod_root, start_laborer_plan(repo, project, vanilla_root, mod_root)[1])
+    for relative in (VALUES, EFFECTS, ON_ACTION):
+        path = mod_root / relative
+        if (path.read_text(encoding="utf-8") if path.exists() else None) != files.get(relative):
+            problems.append(f"{relative}: not current (run ppc build)")
+    return problems
+
+
+def summary(result: Result) -> str:
+    heads = ", ".join(f"{pop} {fmt(k)}" for pop, k in result.room_per_head.items()) or "none"
+    return (
+        f"Job room: {len(result.written)} buildings give their workers' room back as far as they are staffed "
+        f"(room each person takes: {heads}; {len(result.other_pop)} buildings of other pop types and "
+        f"{len(result.no_jobs)} without jobs left out"
+        + (f", {len(result.excluded)} excluded by name" if result.excluded else "")
+        + f"), {result.files_changed} files changed."
+    )

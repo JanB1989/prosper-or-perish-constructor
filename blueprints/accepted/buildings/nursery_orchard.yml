@@ -60,7 +60,7 @@ building:
         # the AI answers a low province store (pp_food_urgency_weight, flat)
         add = pp_food_urgency_weight
     }
-    forbidden_for_estates = yes
+    forbidden_for_estates = no # every production building is open to estates (Jan 2026-11-22)
     ai_forbid_shutdown = no
     can_close = yes
     build_time = workshop_build_time
@@ -68,7 +68,12 @@ building:
 
     location_potential = {
         OR = {
-            var:pp_fruit_orchard_eligible > 0
+            # has_variable first (2026-11-28): the setup checks this before on_game_start sets the variable,
+            # and reading an unset var logged three script errors per start orchard
+            AND = {
+                has_variable = pp_fruit_orchard_eligible
+                var:pp_fruit_orchard_eligible > 0
+            }
             AND = {
                 NOT = { has_variable = pp_fruit_orchard_eligible }
                 pp_fruit_orchard_location_potential = yes
@@ -118,16 +123,16 @@ building:
         pp_nursery_orchard_provision = {
             fruit = 0.131
             produced = local_food
-            output = 1.568
+            output = 1.411
             debug_max_profit = 0
             category = building_maintenance
         }
     }
     unique_production_methods = {
         pp_nursery_orchard_market_sales = {
-            offset = 0.01
+            offset = 0.017
             produced = fruit
-            output = 0.01
+            output = 0.018
             category = building_maintenance
         }
     }
@@ -139,7 +144,7 @@ building:
     }
 
     modifier = {
-        local_monthly_food = 3.5
+        local_monthly_food = 3.15
         local_food_capacity = 50
     }
 advancements:
@@ -158,19 +163,23 @@ localization:
     nursery_orchard_slot_1: Beekeeping
     nursery_orchard_slot_2: Nursery Rows
     nursery_orchard_slot_3: Provisioning
-    nursery_orchard_slot_4: Market
     pp_orchard_nurseries: Orchard Nurseries
     pp_orchard_nurseries_desc: Nursery rows, waxed grafts, and careful basket handling let village orchards replace poor trees and bring steadier fruit to market.
     pp_nursery_orchard_base_fruit: Fruit Trees
+    pp_nursery_orchard_base_fruit_desc: "The trees themselves: what the orchard yields with plain picking before any orchard work."
     pp_nursery_orchard_nursery_rows: Nursery Rows
+    pp_nursery_orchard_nursery_rows_desc: "Growers raise seedlings in pots and nursery rows, graft them with scions of good trees and plant them out where old trees have failed. The orchard renews itself and keeps its best kinds."
     pp_nursery_orchard_no_primary: No Nursery Rows
+    pp_nursery_orchard_no_primary_desc: "No young trees are raised here; the old trees stand until they die."
     pp_nursery_orchard_no_beekeeping: No Beekeeping
+    pp_nursery_orchard_no_beekeeping_desc: "No hives are kept here; the household leaves the bees to the wild."
     pp_nursery_orchard_yard_hives: Yard Hives
     pp_nursery_orchard_yard_hives_desc: Rows of hives stand between the young trees, so the nursery blossom sets well and the wax comes in with the fruit.
     pp_nursery_orchard_provision: Provision with Fruit
     pp_nursery_orchard_provision_desc: The household buys its own fruit back and cooks for the province. The lower the province store is, the more food it makes of it.
     pp_nursery_orchard_market_sales: Market Sales
     pp_nursery_orchard_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
+    nursery_orchard_slot_4: Market
 icon:
   source_png: ../assets/icons/nursery_orchard.png
   output_dds: nursery_orchard.dds

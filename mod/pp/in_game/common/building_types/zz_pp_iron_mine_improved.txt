@@ -1,0 +1,114 @@
+﻿# >>> eu5-building-pipeline:iron_mine_improved:building
+iron_mine_improved = {
+is_foreign = no
+increase_per_level_cost = 0.19
+price = pp_iron_mine_improved_price
+max_levels = pp_rural_building_cap_tier_1
+pop_type = laborers
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+category = rgo_building_category
+custom_tags = { pp_mine_building }
+icon = iron_mine_improved
+rural_settlement = yes
+town = yes
+city = yes
+megalopolis = yes
+obsolete = iron_mine
+build_time = workshop_build_time
+
+location_potential = {
+    raw_material = goods:iron
+}
+construction_demand = workshop_construction
+ai_forbid_shutdown = no
+forbidden_for_estates = no
+important_for_AI = no
+
+unique_production_methods = {
+    pp_iron_mine_improved_base_iron = {
+        icon_type = building_type
+        icon = iron_mine_improved
+        manual_labor = 0.056
+        produced = iron
+        output = 0.08
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_iron_mine_improved_no_primary = {
+        icon_type = building_type
+        icon = iron_mine_improved
+        category = building_maintenance
+    }
+    pp_iron_mine_improved_ore_dressing_floors = {
+        icon_type = building_type
+        icon = iron_mine_improved
+        fiber_crops = 0.17 # sacks, screens (x1.12 tools-free fallback)
+        cloth = 0.087 # sorting cloths
+        beeswax = 0.043 # candles, seals
+        manual_labor = 0.21
+        produced = iron
+        output = 0.352 # raised with its inputs: tools-free fallback, margin kept
+        category = building_maintenance
+    }
+    pp_iron_mine_improved_horse_whim_haulage = {
+        icon_type = building_type
+        icon = iron_mine_improved
+        horses = 0.14 # whim draft teams
+        leather = 0.07 # harness, buckets
+        beeswax = 0.039 # mine candles, seals
+        manual_labor = 0.2
+        produced = iron
+        output = 0.358
+        category = building_maintenance
+    }
+    pp_iron_mine_improved_iron = {
+        icon_type = building_type
+        icon = iron_mine_improved
+        lumber = 0.36 # timbering, dressing floors
+        tools = 0.071 # picks, stamp shoes
+        beeswax = 0.071 # mine candles, seals
+        coal = 0.21 # ore roasting kilns
+        manual_labor = 0.43
+        produced = iron
+        output = 0.672
+        category = building_maintenance
+    }
+    pp_iron_mine_improved_slitting_dressed_ore = {
+        icon_type = building_type
+        icon = iron_mine_improved
+        lumber = 0.39 # timbering, bar racks
+        tools = 0.08 # slitting rolls, dressing tools
+        beeswax = 0.08 # candles, pump seals
+        coal = 0.22 # ore roasting kilns
+        manual_labor = 0.48
+        produced = iron
+        output = 0.734
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_iron_mine_improved_market_sales = {
+        icon_type = goods
+        icon = iron
+        offset = 0.01
+        produced = iron
+        output = 0.003
+        category = building_maintenance
+    }
+}
+
+
+modifier = {
+	local_laborers_desired_pop = 3.2 # job_room
+    local_population_growth = -0.00015
+    local_migration_attraction = 0.010
+    local_iron_output_modifier = 0.01875
+}
+	can_close = no # building_shutdown
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_iron
+}
+}
+# <<< eu5-building-pipeline:iron_mine_improved:building

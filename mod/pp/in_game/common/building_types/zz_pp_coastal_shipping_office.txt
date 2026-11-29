@@ -1,0 +1,123 @@
+﻿# >>> eu5-building-pipeline:coastal_shipping_office:building
+coastal_shipping_office = {
+is_foreign = no
+max_levels = pp_coastal_shipping_office_logistics_max_level
+increase_per_level_cost = 0.15
+pop_type = laborers
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+category = infrastructure_category
+custom_tags = { pp_logistics pp_coastal_logistics_priority }
+icon = coastal_shipping_office
+town = yes
+city = yes
+megalopolis = yes
+always_add_demands = yes
+ai_forbid_shutdown = yes
+build_time = infrastructure_build_time
+
+location_potential = {
+  is_port = yes
+}
+allow = {
+  market_access < 0.99
+  total_building_levels >= 15
+}
+construction_demand = pp_coastal_shipping_office_construction
+
+unique_production_methods = {
+  pp_coastal_shipping_office_logistics_network = {
+    icon_type = building_type
+    icon = coastal_shipping_office
+    produced = logistics
+    output = 0.3
+    category = building_maintenance
+  }
+}
+unique_production_methods = {
+  pp_coastal_shipping_office_maintenance = {
+    icon_type = building_type
+    icon = coastal_shipping_office
+    naval_supplies = 0.23
+    tar = 0.13 # caulking the coasters (was 0.095)
+    lumber = 0.19
+    tools = 0.09 # 2026-10-05: tools an accelerant, was 0.11
+    victuals = 0.23
+    paper = 0.047
+    manual_labor = 0.64
+    produced = logistics
+    output = 4.05
+    category = building_maintenance
+  }
+  pp_coastal_shipping_office_hand_crews = {
+    icon_type = building_type
+    icon = coastal_shipping_office
+    naval_supplies = 0.13
+    tar = 0.052
+    lumber = 0.13
+    tools = 0.044
+    victuals = 0.26
+    manual_labor = 1.36
+    produced = logistics
+    output = 4.05
+    category = building_maintenance
+  }
+  pp_coastal_shipping_office_rigged_coasters = {
+    icon_type = building_type
+    icon = coastal_shipping_office
+    naval_supplies = 0.38 # sails and rigging (was 0.33)
+    tar = 0.093 # caulking the coasters, tarred rigging (was 0.055)
+    lumber = 0.092
+    tools = 0.09 # 2026-10-05: tools an accelerant, was 0.16
+    victuals = 0.18
+    paper = 0.037
+    manual_labor = 0.61
+    produced = logistics
+    output = 4.2
+    category = building_maintenance
+  }
+}
+
+raw_modifier = {
+  local_market_access = 0.15
+}
+
+modifier = {
+	local_laborers_desired_pop = 3.2 # job_room
+  local_stone_output_modifier = -0.005
+  local_marble_output_modifier = -0.005
+  local_clay_output_modifier = -0.005
+  local_sand_output_modifier = -0.005
+  local_coal_output_modifier = -0.005
+  local_iron_output_modifier = -0.005
+  local_copper_output_modifier = -0.005
+  local_tin_output_modifier = -0.005
+  local_lead_output_modifier = -0.005
+  local_salt_output_modifier = -0.005
+  local_saltpeter_output_modifier = -0.005
+  local_alum_output_modifier = -0.005
+  local_lumber_output_modifier = -0.0025
+  local_wheat_output_modifier = -0.0025
+  local_rice_output_modifier = -0.0025
+  local_millet_output_modifier = -0.0025
+  local_maize_output_modifier = -0.0025
+  local_legumes_output_modifier = -0.0025
+  local_potato_output_modifier = -0.0038
+  local_olives_output_modifier = -0.0017
+  local_livestock_output_modifier = -0.0013
+  local_fish_output_modifier = -0.0025
+  local_fruit_output_modifier = -0.003
+  local_wild_game_output_modifier = -0.002
+  local_wool_output_modifier = -0.0013
+  local_camels_output_modifier = -0.001
+  local_institution_growth_modifier = 0.05
+  local_supply_limit_modifier = 0.05
+  local_disease_resistance = -0.05
+}
+
+ai_construct_weight = {
+  # heavily built locations at low market access first (flat, ppc logistics)
+  value = pp_logistics_urgency_weight
+}
+	can_close = no # building_shutdown
+}
+# <<< eu5-building-pipeline:coastal_shipping_office:building

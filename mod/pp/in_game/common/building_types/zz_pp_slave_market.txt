@@ -1,0 +1,71 @@
+﻿# >>> eu5-building-pipeline:slave_market:building
+REPLACE:slave_market = {
+audio_tier = 2
+is_foreign = no
+max_levels = slave_market_max_level
+startup_ramp_target = rural_startup_ramp_target
+pop_type = burghers
+category = government_category
+employment_size = 0.25   # [building_scaling.employment_cut] reference 0.3
+rural_settlement = no
+town = yes
+city = yes
+megalopolis = yes
+country_potential = {
+    religion ?= {
+        group != religion_group:christian
+    }
+}
+allow = {
+    scope:actor = {
+        has_slavery = yes
+    }
+}
+remove_if = {
+    scope:actor = {
+        has_slavery = no
+    }
+}
+build_time = generic_town_build_time
+unique_production_methods = {
+    # 2026-11-27 (Jan): a quarter of the old size, margin kept (output 2.0 -> 0.5, every input x0.25). A traded unit
+    # carries people only from markets with slaves at their slave buildings, which Old World markets rarely hold,
+    # so their goods were filling American demand with nobody behind them.
+    pp_slave_market_slave_market_maintenance = {
+        icon_type = building_type
+        icon = slave_market
+        leather = 0.16 # fetters and straps (0.64 until 2026-11-27)
+        tools = 0.04 # 0.16 until 2026-11-27
+        weaponry = 0.095 # 0.38 until 2026-11-27
+        paper = 0.135 # bills of sale and ledgers (0.54 until 2026-11-27)
+        manual_labor = 0.35 # 1.4 until 2026-11-27
+        produced = slaves_goods
+        output = 0.5 # vanilla 2.0
+        debug_max_profit = rural_profit_margin
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_slave_market_market_sales = {
+        icon_type = goods
+        icon = slaves_goods
+        offset = 0.017
+        produced = slaves_goods
+        output = 0.006
+        category = building_maintenance
+    }
+}
+modifier = {
+	local_burghers_desired_pop = 1 # job_room
+    building_enslavement_power = 0.1
+    local_slave_pop_satisfaction = -0.025
+}
+construction_demand = town_building_construction
+increase_per_level_cost = 0.15
+	can_close = no # building_shutdown
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_slaves_goods
+}
+}
+# <<< eu5-building-pipeline:slave_market:building

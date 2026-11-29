@@ -42,6 +42,9 @@ building:
         OR = {
             is_adjacent_to_lake = yes
             topography = wetlands
+            # 2026-11-22 (Jan): bog ore also forms in peat bogs and swamps (marsh left out: its 2,241 locations would double the sites); soil and vegetation never change, so location_potential is safe here
+            has_location_modifier = pp_wb_soil_peat
+            vegetation = ha1300_veg_swamp
         }
         NOR = {
             raw_material = goods:coal
@@ -59,33 +62,35 @@ building:
             raw_material = goods:mercury
         }
     }
+    # upgrade not worse 2026-11-06: own method outputs x1.1, inputs kept; it earned less per level than the
+    # Blast Furnace it replaces (tests/test_upgrade_not_worse.py)
     unique_production_methods = {
         pp_bog_iron_smelter_coke_blast_furnace_maintenance = {
-            coal = 0.37 # coke fuel, furnace heat
-            tools = 0.05 # tuyere, bellows upkeep
-            lumber = 0.074 # racks, furnace frames
-            stone = 0.08 # limestone flux
-            manual_labor = 0.09
+            coal = 0.33 # coke fuel, furnace heat
+            tools = 0.045 # tuyere, bellows upkeep
+            lumber = 0.066 # racks, furnace frames
+            stone = 0.072 # limestone flux
+            manual_labor = 0.21
             produced = iron
-            output = 0.41
+            output = 0.451
             category = building_maintenance
         }
         pp_bog_iron_smelter_hot_blast_refining_maintenance = {
-            coal = 0.41 # coke fuel, hot blast
-            tools = 0.064 # blast gear, repairs
-            lumber = 0.083 # drying racks, staging
-            stone = 0.09 # limestone flux
-            manual_labor = 0.12
+            coal = 0.37 # coke fuel, hot blast
+            tools = 0.058 # blast gear, repairs
+            lumber = 0.075 # drying racks, staging
+            stone = 0.082 # limestone flux
+            manual_labor = 0.24
             produced = iron
-            output = 0.46
+            output = 0.506
             category = building_maintenance
         }
     }
     unique_production_methods = {
         pp_bog_iron_smelter_coke_blast_furnace_market_sales = {
-            offset = 0.014
+            offset = 0.01
             produced = iron
-            output = 0.004
+            output = 0.003
             category = building_maintenance
         }
     }
@@ -99,10 +104,12 @@ localization:
     bog_iron_smelter_coke_blast_furnace: Coke-Fired Bog Iron Furnace
     bog_iron_smelter_coke_blast_furnace_desc: Coke fuel and hot-blast practice bring late bog ironworks to their highest output, though they still depend on small wetland ore beds.
     pp_bog_iron_smelter_coke_blast_furnace_maintenance: Coke-Fired Bog Iron Work
+    pp_bog_iron_smelter_coke_blast_furnace_maintenance_desc: "Coal baked into coke replaces charcoal, so the furnace no longer waits on the woods. With limestone as flux it smelts the bog ore in larger and steadier charges."
     pp_bog_iron_smelter_hot_blast_refining_maintenance: Hot Blast Bog Iron Refining
-    bog_iron_smelter_coke_blast_furnace_slot_1: Market
+    pp_bog_iron_smelter_hot_blast_refining_maintenance_desc: "The air for the blast is heated in iron pipes before it enters the furnace, so the hotter fire smelts more bog ore on far less fuel. Neilson's hot blast of 1828 spread quickly through the ironworks."
     pp_bog_iron_smelter_coke_blast_furnace_market_sales: Market Sales
     pp_bog_iron_smelter_coke_blast_furnace_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
+    bog_iron_smelter_coke_blast_furnace_slot_1: Market
 icon:
   source_png: ../assets/icons/bog_iron_smelter_coke_blast_furnace.png
   output_dds: bog_iron_smelter_coke_blast_furnace.dds
@@ -114,10 +121,12 @@ evaluation:
     pp_bog_iron_smelter_coke_blast_furnace_maintenance:
       production_efficiency: 1.05
       allow_rules:
+        profit_percent: Upgrade not worse 2026-11-06, outputs x1.1 so it earns more per level than the Blast Furnace it replaces (tests/test_upgrade_not_worse.py).
         input_throughput: Coke-fired bog iron remains a smaller wetland fallback.
     pp_bog_iron_smelter_hot_blast_refining_maintenance:
       production_efficiency: 1.05
       allow_rules:
+        profit_percent: Upgrade not worse 2026-11-06, outputs x1.1 so it earns more per level than the Blast Furnace it replaces (tests/test_upgrade_not_worse.py).
         input_throughput: Hot-blast bog iron improves late throughput without matching deposit mines.
     pp_bog_iron_smelter_coke_blast_furnace_market_sales:
       allow_rules:

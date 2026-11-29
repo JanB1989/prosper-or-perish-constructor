@@ -57,7 +57,10 @@ WORLDBUILDER_CODE_AND_DATA = (
     "src/prosper_or_perish_constructor/free_building_levels.py",
     "src/prosper_or_perish_constructor/goods_categories.py",      # crop_farms (start crop allocation) imports these
     "src/prosper_or_perish_constructor/interface_dds.py",         # the geography sync copies icons in the game format
+    "src/prosper_or_perish_constructor/job_room.py",              # the pops setup holds the laborers outside buildings
+    "src/prosper_or_perish_constructor/building_shutdown.py",     # job_room imports it
     "src/prosper_or_perish_constructor/location_baseline.py",
+    "src/prosper_or_perish_constructor/location_methods.py",     # production_gate reads the methods' location gates
     "src/prosper_or_perish_constructor/logistics.py",            # production_labour skips its network methods
     "src/prosper_or_perish_constructor/production_gate.py",
     "src/prosper_or_perish_constructor/production_labour.py",
@@ -65,6 +68,8 @@ WORLDBUILDER_CODE_AND_DATA = (
     "src/prosper_or_perish_constructor/rural_capacity.py",
     "src/prosper_or_perish_constructor/setup_layout.py",          # the setup folder every setup writer uses
     "src/prosper_or_perish_constructor/staple_foods.py",          # the staple crops of the start crop allocation
+    "src/prosper_or_perish_constructor/start_technology.py",      # the start buildings a ladder group keeps
+    "src/prosper_or_perish_constructor/literacy_sources.py",      # the ladder applies the literacy cut to its advances
     "src/prosper_or_perish_constructor/stored_food.py",           # store_lever (start-food validator) reads its config
     "src/prosper_or_perish_constructor/store_lever.py",           # the start-food validator reads the store lever's numbers
     "src/prosper_or_perish_constructor/vanilla_food_productivity.py",   # script value resolution (EU5 1.4 override rule)
@@ -393,6 +398,68 @@ def _build_parser() -> argparse.ArgumentParser:
         help="apply writes the price file (and the new prices' modifier types, icons and names) from vanilla unit types, goods demands and default prices; check reports whether they are current.",
     )
     ship_upkeep.add_argument("--verbose", action="store_true", help="also print every ship with its old and new base upkeep.")
+    start_tech = _add_command(
+        subcommands,
+        "start-tech",
+        "Starting technology ladder: first-age advance levels, each country's group and the start buildings it keeps (config/starting_technology.toml).",
+        _start_tech,
+    )
+    start_tech.add_argument(
+        "action",
+        choices=("apply", "check"),
+        help="apply writes the advance file, the setup level file, the start building table and the reports; check reports whether they are current.",
+    )
+    start_tech.add_argument("--verbose", action="store_true", help="also list the floors and the setup things that need a ladder advance.")
+    literacy = _add_command(
+        subcommands,
+        "literacy",
+        "Country-wide literacy sources: cut the generic max literacy and literacy speed (config/literacy_sources.toml).",
+        _literacy,
+    )
+    literacy.add_argument(
+        "action",
+        choices=("apply", "check"),
+        help="apply writes the replace files (<folder>/zz_pp_literacy_sources.txt) and the reports; check reports whether they are current.",
+    )
+    literacy.add_argument("--verbose", action="store_true", help="also print every changed value.")
+    disasters = _add_command(
+        subcommands,
+        "disasters",
+        "Long general disasters: growing pain from 25 years, the end with less stability from 50: same-path copies of "
+        "vanilla's disasters (in_game/common/disasters, disaster_growing_pain.py).",
+        _disasters,
+    )
+    disasters.add_argument(
+        "action",
+        choices=("apply", "check", "pin"),
+        help="apply writes the copies, relief triggers, step modifiers and their text; check reports whether they are "
+        "current and vanilla matches the pins; pin records the vanilla files read (tests/disaster_vanilla_pins.csv).",
+    )
+    disasters.add_argument("--verbose", action="store_true", help="also print every disaster's class and reason.")
+    advance_cost = _add_command(
+        subcommands,
+        "advance-cost",
+        "Research cost of every advance as global variables, for the advance tree's research-time chip (in_game/common/on_action/pp_advance_research_cost.txt).",
+        _advance_cost,
+    )
+    advance_cost.add_argument(
+        "action",
+        choices=("apply", "check"),
+        help="apply writes the on_action file from the advances and the research cost defines; check reports whether it is current.",
+    )
+    stockpile = _add_command(
+        subcommands,
+        "stockpile",
+        "Stockpile prices: the goods' raised default prices and pop demand factors from [stockpile_prices] (in_game/common/goods/zz_pp_goods_stockpile_prices.txt).",
+        _stockpile,
+    )
+    _add_command(
+        subcommands,
+        "tier-lines",
+        "Upgrade lines bound to a raw material: the price, depth and level bonus of each tier from [tier_lines].",
+        _tier_lines,
+    )
+    stockpile.add_argument("action", choices=("apply", "check"), help="apply writes the goods file; check reports it off.")
     blockade = _add_command(
         subcommands,
         "blockade",
@@ -421,6 +488,25 @@ def _build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="also list every building with its gate method and base-price margin.",
     )
+    start_stock = _add_command(
+        subcommands,
+        "start-stock",
+        "Fill every market once at game start with roughly the stock it settles at (start_market_stock.csv).",
+        _start_stock,
+    )
+    start_stock.add_argument(
+        "action",
+        choices=("apply", "check", "calibrate", "presence"),
+        help="apply writes the on_action (the finalize pass does this at every build); check says whether it is current and, "
+        "with --save, how far a day-0 save's targets sit from the settled prices; calibrate rewrites the table; presence rewrites "
+        "start_market_goods.csv (the goods each market produces) from saves of a new game, day 0 and about a month in.",
+    )
+    start_stock.add_argument(
+        "--save", type=Path, action="append", default=[],
+        help="A .eu5 save, or a folder of its engine tables: one day-0 save for check and calibrate, one or more for presence.",
+    )
+    start_stock.add_argument("--runs", nargs="*", default=[], help="calibrate: dataset runs for the settled prices (default: the newest five full runs).")
+    start_stock.add_argument("--year", type=int, default=1362, help="calibrate: the year stocks count as settled.")
     logistics = _add_command(
         subcommands,
         "logistics",
@@ -518,6 +604,23 @@ def _build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=None,
         help="Report output directory. Defaults to reports/eu5_update_audit/<old>..<new>.",
+    )
+    vanilla_pins = _add_command(
+        subcommands,
+        "vanilla-pins",
+        "Pin each vanilla block the mod replaces whole to the vanilla text last reviewed.",
+        _vanilla_pins,
+    )
+    vanilla_pins.add_argument(
+        "action",
+        choices=("check", "record"),
+        help="check lists replaced blocks whose vanilla text changed; record writes today's text as reviewed, after porting.",
+    )
+    vanilla_pins.add_argument(
+        "--load-order",
+        type=Path,
+        default=CONSTRUCTOR_LOAD_ORDER,
+        help="Load-order TOML path relative to --repo. Defaults to constructor.load_order.toml.",
     )
     output_modifiers = _add_command(
         subcommands,
@@ -652,20 +755,79 @@ def _build_parser() -> argparse.ArgumentParser:
     report.add_argument("--width", type=int, default=1920, help="Video and map width in pixels (default 1920).")
     report.add_argument("--fps", type=int, default=6, help="Saves shown per second in the map videos (default 6).")
     report.add_argument("--no-build", action="store_true", help="Reuse the report already in --out instead of building it.")
-    report.add_argument("--publish", action="store_true", help="Stage the report on the GitHub Pages site and show the plan.")
+    report.add_argument(
+        "--publish", action="store_true",
+        help="Stage the report on a GitHub Pages site and show the plan: the latest-run site (this run only, quick), "
+        "or with --pin / --unpin / --keep the preview site that keeps the release examples.",
+    )
     report.add_argument("--yes", action="store_true", help="With --publish: push the staged site (the run becomes public).")
     report.add_argument("--create-site", action="store_true", help="Create the public site repository and enable GitHub Pages.")
-    report.add_argument("--site-repo", default=None, help="owner/name of the preview site repository (default [report] site_repo).")
+    report.add_argument(
+        "--site-repo", default=None,
+        help="owner/name of the site repository (default [report] latest_site_repo, or site_repo for the preview site).",
+    )
     report.add_argument(
         "--keep", type=int, default=None,
-        help="Unpinned runs kept on the site, newest first (default [report] keep, 5); pinned runs always stay.",
+        help="Preview site: unpinned runs kept, newest first (default [report] keep, 0); pinned runs always stay.",
     )
     pinning = report.add_mutually_exclusive_group()
     pinning.add_argument(
         "--pin", default=None, metavar="LABEL",
-        help="With --publish: pin this run under LABEL (e.g. 0.10); it stays online, listed first as an example game.",
+        help="With --publish: put this run on the preview site, pinned under LABEL (e.g. 0.10); it stays online as an example game.",
     )
-    pinning.add_argument("--unpin", action="store_true", help="With --publish: remove this run's pin.")
+    pinning.add_argument("--unpin", action="store_true", help="With --publish: remove this run's pin on the preview site.")
+    plan_report = _add_command(
+        subcommands,
+        "plan-report",
+        "Report on a Construction Plan test run (saves, the plan's test log in debug.log, error.log): what it built, "
+        "against a baseline run; profile rule states; food stores and market access; stalled constructions; plan errors.",
+        _plan_report,
+    )
+    plan_report.add_argument(
+        "--save", action="append", default=[],
+        help="A save of the run: a name in the save folder or a path; repeat (sorted by game date).",
+    )
+    plan_report.add_argument("--glob", default=None, help="Add the run's saves by a file pattern in the save folder, e.g. 'pp_plan_c*'.")
+    plan_report.add_argument(
+        "--baseline", action="append", default=[],
+        help="A save of the control run without the plan, same start; repeat.",
+    )
+    plan_report.add_argument("--country", default=None, help="Country tag (default: the one owning most locations in the first save).")
+    plan_report.add_argument("--debug-log", type=Path, default=None, help="Log with the plan's PPCPLAN lines (default: the game's logs/debug.log).")
+    plan_report.add_argument(
+        "--error-log", type=Path, action="append", default=None,
+        help="error.log to scan for plan lines (default: the game's logs/error.log); repeat for rotated logs.",
+    )
+    plan_report.add_argument("--out", type=Path, default=None, help="Output folder (default artifacts/plan_test/<today>/report).")
+    plan_run_report = _add_command(
+        subcommands,
+        "plan-run-report",
+        "Compare an unattended Construction Plan run with a control run for one country (yearly saves of both): "
+        "buildings by kind, closed and under-staffed levels, treasury, income, tax base, population, stored food, "
+        "market access, the plan's constructions, purses and savings, the markets it built for, stops, a verdict.",
+        _plan_run_report,
+    )
+    for side, what in (("plan", "the plan run"), ("control", "the control run (the normal AI builds)")):
+        plan_run_report.add_argument(
+            f"--{side}", action="append", default=[],
+            help=f"A save of {what}: a name in the save folder or a path; repeat.",
+        )
+        plan_run_report.add_argument(f"--{side}-glob", default=None, help=f"Saves of {what} by a file pattern in the save folder.")
+        plan_run_report.add_argument(
+            f"--{side}-dir", type=Path, default=None,
+            help=f"A folder with the saves of {what} (pp_run_loop.ps1 writes pp_testing/runs/<label>): every *.eu5 in it.",
+        )
+    plan_run_report.add_argument("--country", default=None, help="Country tag in the plan run's first save (default: the country that runs the plan).")
+    plan_run_report.add_argument(
+        "--debug-log", type=Path, default=None,
+        help="The plan run's debug.log (default: logs/debug.log in --plan-dir, else the game's logs/debug.log).",
+    )
+    plan_run_report.add_argument(
+        "--error-log", type=Path, action="append", default=None,
+        help="The plan run's error.log (default: logs/error*.log in --plan-dir, else the game's logs/error.log); repeat.",
+    )
+    plan_run_report.add_argument("--run-log", type=Path, default=None, help="pp_run_loop.ps1's run.log of the plan run (default: run.log in --plan-dir).")
+    plan_run_report.add_argument("--out", type=Path, default=None, help="Output folder (default artifacts/plan_test/<today>/run_report).")
     publish_wip = _add_command(
         subcommands,
         "publish-wip",
@@ -1110,9 +1272,19 @@ def _worldbuilder_apply_on_build(project: Path) -> bool:
     return bool(isinstance(section, dict) and section.get("apply_on_build", True))
 
 
+def _refresh_start_building_table(repo: Path, project: Path) -> None:
+    """The start stage reads which buildings a ladder group may start with from a table, not from the advance files
+    (an advance edit does not rerun the start setup); bring it up to date before the stage looks."""
+    from prosper_or_perish_constructor import start_technology
+
+    if (repo / start_technology.CONFIG).is_file() and start_technology.refresh_building_table(repo, project):
+        print(f"Starting technology: {start_technology.BUILDINGS_CSV} rewritten from the advances.", flush=True)
+
+
 def _worldbuilder_apply(repo: Path, project: Path) -> dict[str, object]:
     from prosper_or_perish_constructor.worldbuilder.stage import apply
 
+    _refresh_start_building_table(repo, project)
     report = apply(repo, project, _project_mod_root(repo, project))
     print(
         "World Builder stage applied: "
@@ -1256,6 +1428,81 @@ def _ship_upkeep(args: argparse.Namespace, extra: Sequence[str], repo: Path, pro
     return 0 if args.action == "apply" or not changed else 1
 
 
+def _advance_cost(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
+    if extra:
+        raise SystemExit("advance-cost does not accept extra arguments.")
+    from prosper_or_perish_constructor import advance_research_cost
+
+    write = args.action == "apply"
+    rows, changed = advance_research_cost.apply(repo, project, _project_mod_root(repo, project), write=write)
+    print(advance_research_cost.summary(rows, changed, write))
+    return 0 if write or not changed else 1
+
+
+def _start_tech(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
+    if extra:
+        raise SystemExit("start-tech does not accept extra arguments.")
+    from prosper_or_perish_constructor import start_technology
+
+    check = args.action == "check"
+    result = start_technology.apply(repo, project, _project_mod_root(repo, project), write=not check)
+    if args.verbose:
+        for group in result.floors:
+            print(f"floor: {group.tag} {group.csv_group} -> {group.level} ({group.floor})")
+        for row in result.requirements:
+            if row["countries_affected"]:
+                print(f"needs {row['advance']} ({row['advance_level']}): {row['kind']} {row['thing']} [{row['how']}"
+                      f"{', negated' if row['negated'] else ''}] {row['countries_affected']} of {row['countries_using']}"
+                      f" ({row['affected_with_vanilla_levels']} with vanilla levels, {row['newly_affected']} new)")
+    print(start_technology.summary(result, check=check))
+    return 1 if check and result.changed else 0
+
+
+def _literacy(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
+    if extra:
+        raise SystemExit("literacy does not accept extra arguments.")
+    from prosper_or_perish_constructor import literacy_sources
+
+    check = args.action == "check"
+    result = literacy_sources.apply(repo, project, _project_mod_root(repo, project), write=not check)
+    if args.verbose:
+        for change, by in result.changes:
+            print(f"{change.folder}/{change.obj} [{change.block}] {change.key}: {change.old} -> {change.new} ({by})")
+    print(literacy_sources.summary(result, check=check))
+    return 1 if check and result.changed else 0
+
+
+def _disasters(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
+    if extra:
+        raise SystemExit("disasters does not accept extra arguments.")
+    from prosper_or_perish_constructor import disaster_growing_pain as dbp
+
+    if args.action == "pin":
+        pins = dbp.write_pins(repo, project)
+        print(f"Disaster pins: {len(pins)} vanilla files recorded in {dbp.PINS_PATH}.")
+        return 0
+    check = args.action == "check"
+    result = dbp.apply(repo, project, _project_mod_root(repo, project), write=not check)
+    if args.verbose:
+        for key, spec in sorted(dbp.COVERED.items()):
+            relief = f"{spec.relief[0]} -> {spec.relief[1]}" if spec.relief else "no stability bar, no relief"
+            print(f"covered {key}: {spec.kind}; {relief}")
+        for key, why in sorted(dbp.VANILLA.items()):
+            print(f"vanilla {key}: {why}")
+        for key, why in sorted(dbp.EXEMPT.items()):
+            print(f"exempt {key}: {why}")
+    print(dbp.summary(result, check=check))
+    from prosper_or_perish_constructor.cap_tooltips import game_root
+    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
+
+    pins, now = dbp.read_pins(repo), dbp.current_pins(game_root(vanilla_root(repo, project)))
+    moved = sorted(name for name in set(pins) | set(now) if pins.get(name) != now.get(name))
+    if moved:
+        print(f"Vanilla disaster files changed since the review: {', '.join(moved)} (review the class, the can_end and "
+              "EXIT_NUMBERS, then ppc disasters apply and ppc disasters pin).")
+    return 1 if check and (result.changed or result.removed or moved) else 0
+
+
 def _blockade(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
     if extra:
         raise SystemExit("blockade does not accept extra arguments.")
@@ -1336,6 +1583,42 @@ def _gate(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: P
     return 0
 
 
+def _stockpile(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
+    if extra:
+        raise SystemExit("stockpile does not accept extra arguments.")
+    from prosper_or_perish_constructor import stockpile_prices
+
+    goods, changed = stockpile_prices.apply(repo, project, write=args.action == "apply")
+    state = ("written" if changed else "unchanged") if args.action == "apply" else ("OFF (run ppc stockpile apply)" if changed else "in step")
+    print(f"stockpile prices: {goods} goods, {stockpile_prices.OUTPUT} {state}.")
+    return 0 if args.action == "apply" or not changed else 1
+
+
+def _tier_lines(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
+    if extra:
+        raise SystemExit("tier-lines does not accept extra arguments.")
+    from prosper_or_perish_constructor import tier_lines
+
+    config = tier_lines.load_config(project)
+    for tier in tier_lines.plan(repo, project):
+        depth = f" {tier_lines.cap_name(tier.tier)}" if tier.deepens else ""
+        bonus = "".join(f" {good} +{value} -> {value * config.level_bonus_factor}" for good, value in tier.bonus)
+        print(f"{tier.line:22} {tier.tier} {tier.tag:32} profit {tier.value:6.2f} price {tier.price:5}{depth}{bonus}")
+    return 0
+
+
+def _print_stockpile_check(repo: Path, project: Path) -> None:
+    """Build-time summary; printed, not fatal (ppc stockpile apply brings the goods file back in step)."""
+    from prosper_or_perish_constructor import stockpile_prices
+
+    try:
+        _, changed = stockpile_prices.apply(repo, project, write=False)
+    except Exception as exc:  # noqa: BLE001 - the build must not fail on the advisory check
+        print(f"Stockpile prices check skipped: {exc}", flush=True)
+        return
+    print(f"Stockpile prices: {'OFF, run ppc stockpile apply' if changed else 'in step'}.", flush=True)
+
+
 def _print_gate_check(repo: Path, project: Path) -> None:
     """Build-time summary; problems are printed, not fatal (flag new production buildings with ppc gate apply)."""
     from prosper_or_perish_constructor import production_gate
@@ -1355,6 +1638,53 @@ def _print_gate_check(repo: Path, project: Path) -> None:
         f"{legs} gate legs missing or stale "
         f"(run ppc gate apply), {len(result.problems)} problems.",
         flush=True,
+    )
+
+
+def _start_stock(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
+    if extra:
+        raise SystemExit("start-stock does not accept extra arguments.")
+    from prosper_or_perish_constructor import start_market_stock
+    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
+
+    mod_root = _project_mod_root(repo, project)
+    game = vanilla_root(repo, project)
+    if args.action == "presence":
+        if not args.save:
+            raise SystemExit("start-stock presence needs --save (saves of a new game: day 0 and about a month in).")
+        markets, rows = start_market_stock.write_presence(repo, project, args.save)
+        print(f"{start_market_stock.PRESENCE}: {markets} markets, {rows} goods produced.")
+        return 0
+    if len(args.save) > 1:
+        raise SystemExit(f"start-stock {args.action} takes one --save (a day-0 save).")
+    save = args.save[0] if args.save else None
+    if args.action == "calibrate":
+        if save is None:
+            raise SystemExit("start-stock calibrate needs --save (a day-0 save).")
+        count = start_market_stock.calibrate(repo, project, mod_root, game, save=save, runs=args.runs, year=args.year)
+        print(f"{start_market_stock.TABLE}: {count} goods.")
+        return 0
+    result = start_market_stock.apply(repo, project, mod_root, game, write=args.action == "apply")
+    print(_start_stock_line(result))
+    if args.action == "check" and save is not None:
+        miss = start_market_stock.check_against_save(repo, project, mod_root, game, save)
+        print(
+            f"Target against the settled price in {save.name}: typical miss {miss['typical_miss']:.0f} %, mean {miss['mean_miss']:+.0f} % "
+            f"(no added stock: {miss['typical_miss_without']:.0f} %, {miss['mean_miss_without']:+.0f} %)."
+        )
+    return 1 if args.action == "check" and (result.changed or result.missing_goods or result.unlisted_markets) else 0
+
+
+def _start_stock_line(result) -> str:
+    if result.skipped:
+        return "Start market stock: inputs unchanged."
+    return (
+        f"Start market stock: {result.lines} rows in {result.markets} markets, {result.goods} goods, {result.gold:,.0f} gold at default prices"
+        + f"; {result.dropped_rows} rows ({result.dropped_gold:,.0f} gold) left out where the market does not produce the good"
+        + (" (rewritten)" if result.changed else " (unchanged)")
+        + (f"; no table row for {', '.join(result.missing_goods)} (run ppc start-stock calibrate)" if result.missing_goods else "")
+        + (f"; no goods list for {', '.join(result.unlisted_markets)} (run ppc start-stock presence)" if result.unlisted_markets else "")
+        + "."
     )
 
 
@@ -1508,9 +1838,9 @@ def _apply_building_shutdown(repo: Path, project: Path, mod_root: Path) -> None:
 
     result = building_shutdown.apply(repo, mod_root, project, vanilla_root(repo, project))
     print(
-        f"Building shutdown: {len(result.locked)} buildings without goods output locked open "
-        f"({result.kept} closable by class, {result.producing_skipped} skipped for their goods output) across "
-        f"{result.files_changed} changed files.",
+        f"Building shutdown: {len(result.locked)} buildings without goods output locked open, "
+        f"{len(result.producers)} production buildings nobody may close (the AI still subsidises them), "
+        f"{result.kept} closable by class, across {result.files_changed} changed files.",
         flush=True,
     )
 
@@ -1523,6 +1853,23 @@ def _apply_employment_cut(repo: Path, project: Path, mod_root: Path) -> None:
     counts = ", ".join(f"{pop} {n}" for pop, n in result.buildings.items())
     print(f"Employment cut ([building_scaling.employment_cut]): {counts} buildings across {result.files_changed} changed files.",
           flush=True)
+
+
+def _apply_job_room(repo: Path, project: Path, mod_root: Path) -> None:
+    from prosper_or_perish_constructor import job_room
+    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
+
+    print(job_room.summary(job_room.apply(repo, mod_root, project, vanilla_root(repo, project))), flush=True)
+
+
+def _apply_tier_lines(repo: Path, project: Path, mod_root: Path) -> None:
+    from prosper_or_perish_constructor import tier_lines
+    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
+
+    result = tier_lines.apply(repo, project, mod_root, vanilla_root(repo, project))
+    missing = f"; not in the mod: {', '.join(result.not_in_mod)}" if result.not_in_mod else ""
+    print(f"Tier lines ([tier_lines]): {result.buildings} buildings in {result.lines} lines, "
+          f"{result.files_changed} files changed{missing}.", flush=True)
 
 
 def _build(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
@@ -1553,8 +1900,12 @@ def _build_stages(clock: "_StageClock", extra: Sequence[str], repo: Path, projec
     if build_code != 0:
         return build_code
     clock.run("finalize", _finalize_constructor_mod, repo, project)
+    blank_code = clock.run("blank effect check", _check_blank_effects, repo)
+    if blank_code != 0:
+        return blank_code
     for label, check in (
         ("age food check", _print_age_food_check),
+        ("stockpile check", _print_stockpile_check),
         ("labour check", _print_labour_check),
         ("legacy check", _print_legacy_check),
         ("logistics check", _print_logistics_check),
@@ -1562,6 +1913,24 @@ def _build_stages(clock: "_StageClock", extra: Sequence[str], repo: Path, projec
     ):
         clock.run(label, check, repo, project)
     _print_food_sim(repo)
+    return 0
+
+
+def _check_blank_effects(repo: Path) -> int:
+    """Fatal, unlike the summaries above: what would show nothing in game never builds or deploys."""
+    from prosper_or_perish_constructor.blank_effects import dead_modifier_blocks, empty_advances
+
+    empty = empty_advances(repo / CONSTRUCTOR_LOAD_ORDER)
+    dead = dead_modifier_blocks(repo / CONSTRUCTOR_LOAD_ORDER)
+    for line in empty:
+        print(f"Empty advance: {line}", flush=True)
+    for line in dead:
+        print(f"Dead modifier block: {line}", flush=True)
+    if empty or dead:
+        print(f"{len(empty) + len(dead)} show nothing in game: give each a live effect line "
+              "(a pure_tooltip_entry does not show on an advance's card).", flush=True)
+        return 1
+    print("Blank effects: none.", flush=True)
     return 0
 
 
@@ -1617,6 +1986,8 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
     _apply_building_footprint(repo, project, mod_root)
     _apply_building_shutdown(repo, project, mod_root)
     _apply_employment_cut(repo, project, mod_root)
+    _apply_job_room(repo, project, mod_root)  # after the cut: it reads the final employment_size
+    _apply_tier_lines(repo, project, mod_root)
     if local_free_building_levels_sheet_csv_path(repo).is_file():
         compile_free_building_level_modifiers(repo, mod_root)
     _ensure_farming_capacity_raw_modifier_bridges(repo, mod_root)
@@ -1731,6 +2102,75 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
         + (" (rewritten)." if counts.changed else " (unchanged)."),
         flush=True,
     )
+    from prosper_or_perish_constructor import line_level_counts
+
+    lines = line_level_counts.write(mod_root)
+    print(
+        f"Specialization rights count whole line levels: {len(lines.lines)} lines, "
+        f"{sum(lines.lines.values())} building types" + (" (rewritten)." if lines.changed else " (unchanged)."),
+        flush=True,
+    )
+    from prosper_or_perish_constructor import market_short_weight
+    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
+
+    short = market_short_weight.apply(project, mod_root, vanilla_root(repo, project))
+    print(
+        f"Short market weight: {short.producers} producers of {short.goods} goods, {short.new_blocks} new weight blocks, "
+        f"{short.files_changed} files changed" + (f"; not in the mod: {', '.join(short.not_in_mod)}." if short.not_in_mod else "."),
+        flush=True,
+    )
+    from prosper_or_perish_constructor import town_plans  # the plan rights: before construction_plan_country reads them
+
+    print(town_plans.summary(town_plans.apply(repo, project, mod_root, vanilla_root(repo, project))), flush=True)
+    from prosper_or_perish_constructor import location_plan
+
+    lplan = location_plan.apply(repo, project, mod_root, vanilla_root(repo, project))
+    print(
+        f"Location plan (player plans): {len(lplan.items)} items, {lplan.files_changed} files changed"
+        + (f"; no icon for: {', '.join(lplan.missing_icons)}." if lplan.missing_icons else "."),
+        flush=True,
+    )
+    from prosper_or_perish_constructor import town_plan_settings_gui  # the Construction Plan window's Plans tab
+
+    print(town_plan_settings_gui.summary(
+        town_plan_settings_gui.apply(repo, project, mod_root, vanilla_root(repo, project))), flush=True)
+    from prosper_or_perish_constructor import location_profiles  # the plan engine (targets, the plans' turn)
+
+    changed = location_profiles.apply(repo, project, mod_root, vanilla_root(repo, project))
+    print(f"Location plan engine: {changed} files changed.", flush=True)
+    from prosper_or_perish_constructor import construction_plan
+
+    plan = construction_plan.apply(repo, project, mod_root, vanilla_root(repo, project))
+    print(
+        f"Construction Plan (player rules): {len(plan.businesses)} business types, {len(plan.farm_lines)} farm lines, "
+        f"{len(plan.logistics)} logistics buildings, {plan.files_changed} files changed"
+        + (f"; UNKNOWN buildings: {', '.join(plan.missing)}." if plan.missing else "."),
+        flush=True,
+    )
+    from prosper_or_perish_constructor import construction_plan_country
+
+    print(construction_plan_country.summary(
+        construction_plan_country.apply(repo, project, mod_root, vanilla_root(repo, project))), flush=True)
+    from prosper_or_perish_constructor import plan_closer  # plans free their workers: the lists the rule reads
+
+    print(plan_closer.summary(plan_closer.apply(repo, project, mod_root, vanilla_root(repo, project))), flush=True)
+    from prosper_or_perish_constructor import start_technology  # after every step that writes advances
+
+    print(start_technology.summary(start_technology.apply(repo, project, mod_root, vanilla_root(repo, project))), flush=True)
+    from prosper_or_perish_constructor import literacy_sources  # after the ladder and the RGO redirects: it checks theirs
+
+    print(literacy_sources.summary(literacy_sources.apply(repo, project, mod_root, vanilla_root(repo, project))), flush=True)
+    from prosper_or_perish_constructor import disaster_growing_pain
+
+    print(disaster_growing_pain.summary(
+        disaster_growing_pain.apply(repo, project, mod_root, vanilla_root(repo, project))), flush=True)
+    from prosper_or_perish_constructor import advance_research_cost  # after the ladder: it reads the ladder's costs
+
+    print(advance_research_cost.summary(*advance_research_cost.apply(repo, project, mod_root, vanilla_root(repo, project))),
+          flush=True)
+    from prosper_or_perish_constructor import start_market_stock
+
+    print(_start_stock_line(start_market_stock.apply(repo, project, mod_root, vanilla_root(repo, project))), flush=True)
     from prosper_or_perish_constructor import loc_replace
 
     overrides = loc_replace.apply(mod_root, cap_tooltips.game_root(vanilla_root(repo, project)))
@@ -1740,22 +2180,9 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
         f"({overrides.kept} kept, {len(overrides.dropped_equal)} dropped as word-for-word vanilla).",
         flush=True,
     )
-    from prosper_or_perish_constructor import seasonal_harvests
-
-    harvests = seasonal_harvests.apply(mod_root)
-    moved = sum(len(keys) for keys in harvests.moved.values())
-    print(
-        f"Seasonal Harvests: standalone mod holds the main mod's {harvests.copied} harvest files "
-        f"({len(harvests.changed)} changed, {len(harvests.removed)} stale removed); {harvests.keys} shared texts in "
-        f"{Path(seasonal_harvests.SHARED_LOCALIZATION).name} ({moved} moved from other English files).",
-        flush=True,
-    )
     from prosper_or_perish_constructor import loc_languages   # last text pass: copies every English file
 
-    standalone = mod_root.parent / seasonal_harvests.STANDALONE_FOLDER
-    shipped = [p for p in (*seasonal_harvests.COPIED, seasonal_harvests.SHARED_LOCALIZATION) if p.endswith("_l_english.yml")]
-    print(loc_languages.summary({"main mod": loc_languages.apply(mod_root, separate=shipped),
-                                 **({"Seasonal Harvests": loc_languages.apply(standalone, separate=shipped)} if standalone.is_dir() else {})}), flush=True)
+    print(loc_languages.summary({"main mod": loc_languages.apply(mod_root)}), flush=True)
     _normalize_interface_dds(mod_root)
     _ensure_constructor_text_boms(mod_root)
 
@@ -2370,6 +2797,28 @@ def _update_audit(
     return 0
 
 
+def _vanilla_pins(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
+    if extra:
+        raise SystemExit("vanilla-pins does not accept extra arguments.")
+    from eu5gameparser.load_order import LoadOrderConfig
+    from prosper_or_perish_constructor import vanilla_pins
+    from prosper_or_perish_constructor.update_audit import _project_mod_root
+
+    load_order = _resolve_repo_relative_path(repo, args.load_order)
+    game_root = LoadOrderConfig.load(load_order).vanilla_root / "game"
+    current = vanilla_pins.current_pins(_project_mod_root(repo, project), game_root)
+    pins_path = repo / vanilla_pins.PINS_PATH
+    problems = vanilla_pins.pin_problems(current, vanilla_pins.load_pins(pins_path))
+    for problem in problems:
+        print(problem)
+    if args.action == "record":
+        vanilla_pins.write_pins(pins_path, current)
+        print(f"vanilla pins: {len(current)} replaced blocks recorded in {pins_path}")
+        return 0
+    print(f"vanilla pins: {len(current)} replaced blocks, {len(problems)} to review")
+    return 1 if problems else 0
+
+
 def _output_modifiers(
     args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path
 ) -> int:
@@ -2480,6 +2929,8 @@ def _load_province_food_sales_profitability_rows(
     )
     from eu5_mod_orchestrator.config import load_project_config
 
+    from prosper_or_perish_constructor import production_labour
+
     config = load_project_config(project)
     blueprint_path = config.accepted_blueprints_dir / PROVINCE_FOOD_SALES_PROFITABILITY_BLUEPRINT
     if not blueprint_path.is_file():
@@ -2489,7 +2940,7 @@ def _load_province_food_sales_profitability_rows(
         blueprint_path,
         config,
         price_by_good={
-            **load_balance_prices(profile=profile, load_order_path=load_order_path),
+            **production_labour.stockpile_base_prices(project, load_balance_prices(profile=profile, load_order_path=load_order_path)),
             **config.blueprint_evaluation.price_overrides,
         },
         raw_material_goods=load_raw_material_goods(
@@ -3289,8 +3740,13 @@ def _load_production_throughput_inputs(
         data.advancements,
         include_specific_unlocks=include_specific,
     )
+    from prosper_or_perish_constructor.location_methods import gated_method_names
+
     goods = sorted(str(row["name"]) for row in data.goods.to_dicts())
-    return goods, annotated.production_methods.to_dicts(), list(AGE_ORDER)
+    # a location-gated method runs only where its gate holds (location_methods.py): throughput outside every gate
+    gated = gated_method_names(profile, load_order_path)
+    methods = [row for row in annotated.production_methods.to_dicts() if row["name"] not in gated]
+    return goods, methods, list(AGE_ORDER)
 
 
 def _production_throughput_rows(
@@ -3519,10 +3975,19 @@ def _report(args: argparse.Namespace, extra: Sequence[str], repo: Path, project:
 
     with project.open("rb") as handle:
         settings = tomllib.load(handle).get("report", {})
-    site_repo = args.site_repo or settings.get("site_repo", run_report.DEFAULT_SITE_REPO)
-    keep = args.keep or int(settings.get("keep", 5))
+    # the latest-run site takes every publish; the preview site only the kept ones (a pin, its removal, a keep count)
+    latest = pin is None and not args.unpin and args.keep is None
+    preview_repo = settings.get("site_repo", run_report.DEFAULT_SITE_REPO)
+    if latest:
+        site_repo = args.site_repo or settings.get("latest_site_repo", run_report.DEFAULT_LATEST_SITE_REPO)
+    else:
+        site_repo = args.site_repo or preview_repo
+    keep = args.keep if args.keep is not None else int(settings.get("keep", 0))
     if args.create_site:
-        run_report.create_site_repo(site_repo)
+        if latest:
+            run_report.create_site_repo(site_repo, description="Prosper or Perish: the latest observer-run report")
+        else:
+            run_report.create_site_repo(site_repo)
         owner, name = site_repo.split("/", 1)
         print(f"created {site_repo}; GitHub Pages will serve https://{owner.lower()}.github.io/{name}/", flush=True)
         if not args.publish:
@@ -3543,8 +4008,24 @@ def _report(args: argparse.Namespace, extra: Sequence[str], repo: Path, project:
     if not args.publish:
         return 0
 
+    work_root = repo / "artifacts" / "report_site"
+    if latest:
+        owner, name = preview_repo.split("/", 1)
+        plan = run_report.prepare_latest_publish(
+            report_dir, site_repo=site_repo, work_root=work_root, examples_url=f"https://{owner.lower()}.github.io/{name}/runs/"
+        )
+        print(f"site {site_repo} -> {plan.url} (this run only)", flush=True)
+        if not args.yes:
+            print("dry run: nothing was pushed. Add --yes to make this public.", flush=True)
+            return 0
+        run_report.push_publish(plan)
+        print(f"published: {plan.url}{plan.added}/ (GitHub Pages needs about a minute)", flush=True)
+        return 0
+    latest_repo = settings.get("latest_site_repo", run_report.DEFAULT_LATEST_SITE_REPO)
+    owner, name = latest_repo.split("/", 1)
     plan = run_report.prepare_publish(
-        report_dir, site_repo=site_repo, work_root=repo / "artifacts" / "report_site", keep=keep, pin=pin, unpin=args.unpin
+        report_dir, site_repo=site_repo, work_root=work_root, keep=keep, pin=pin, unpin=args.unpin,
+        latest_url=f"https://{owner.lower()}.github.io/{name}/",
     )
     print(f"site {site_repo} -> {plan.url}", flush=True)
     for run in plan.runs:
@@ -3558,6 +4039,128 @@ def _report(args: argparse.Namespace, extra: Sequence[str], repo: Path, project:
         return 0
     run_report.push_publish(plan)
     print(f"published: {plan.url}runs/{plan.added}/ (GitHub Pages may take a minute to update)", flush=True)
+    return 0
+
+
+def _plan_report(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
+    if extra:
+        raise SystemExit("plan-report does not accept extra arguments.")
+    from datetime import date
+
+    from prosper_or_perish_constructor import construction_plan
+    from prosper_or_perish_constructor import plan_test_report as ptr
+    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
+
+    save_dir = _resolve_save_dir(repo, None)
+
+    def resolve(name: str) -> Path:
+        path = Path(name).expanduser()
+        if path.is_file():
+            return path
+        candidate = save_dir / (name if name.endswith(".eu5") else f"{name}.eu5")
+        if not candidate.is_file():
+            raise SystemExit(f"no save {name!r} (looked for {candidate})")
+        return candidate
+
+    run_paths = [resolve(name) for name in args.save]
+    if args.glob:
+        run_paths += sorted(p for p in save_dir.glob(args.glob) if p.suffix == ".eu5")
+    run_paths = list(dict.fromkeys(run_paths))
+    if not run_paths:
+        raise SystemExit("plan-report needs --save or --glob (the run's saves).")
+    base_paths = list(dict.fromkeys(resolve(name) for name in args.baseline))
+    load_order = repo / "constructor.load_order.toml"
+    run = [ptr.load_snapshot(path, load_order) for path in run_paths]
+    baseline = [ptr.load_snapshot(path, load_order) for path in base_paths]
+
+    logs = save_dir.parent / "logs"
+    debug = _repo_path(repo, args.debug_log) if args.debug_log else logs / "debug.log"
+    debug_lines = ptr.read_lines(debug) if debug.is_file() else None
+    if debug_lines is None:
+        print(f"plan-report: no debug log at {debug}", flush=True)
+    error_paths = [_repo_path(repo, p) for p in args.error_log] if args.error_log else [logs / "error.log"]
+    error_lines: list[str] | None = None
+    for path in error_paths:
+        if path.is_file():
+            error_lines = (error_lines or []) + ptr.read_lines(path)
+        else:
+            print(f"plan-report: no error log at {path}", flush=True)
+
+    kinds = ptr.building_kinds(repo, project, _project_mod_root(repo, project), vanilla_root(repo, project))
+    out = _repo_path(repo, args.out) if args.out else repo / "artifacts" / "plan_test" / date.today().isoformat() / "report"
+    page = ptr.build_report(
+        run, out, baseline=baseline, country=args.country, debug_lines=debug_lines, debug_source=str(debug),
+        error_lines=error_lines, error_source=", ".join(str(p) for p in error_paths), kinds=kinds,
+        settings=ptr.settings_from_config(project),
+        improve_fill_pct=float(construction_plan.load_config(project).improve_fill_pct),
+    )
+    print(f"open: {page}", flush=True)
+    return 0
+
+
+def _plan_run_report(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
+    if extra:
+        raise SystemExit("plan-run-report does not accept extra arguments.")
+    from datetime import date
+
+    from prosper_or_perish_constructor import plan_run_report as prr
+    from prosper_or_perish_constructor import plan_test_report as ptr
+    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
+
+    save_dir = _resolve_save_dir(repo, None)
+
+    def saves(names: Sequence[str], pattern: str | None, folder: Path | None) -> list[Path]:
+        paths = []
+        for name in names:
+            path = Path(name).expanduser()
+            if not path.is_file():
+                path = save_dir / (name if name.endswith(".eu5") else f"{name}.eu5")
+            if not path.is_file():
+                raise SystemExit(f"no save {name!r} (looked for {path})")
+            paths.append(path)
+        if pattern:
+            paths += sorted(p for p in save_dir.glob(pattern) if p.suffix == ".eu5")
+        if folder is not None:
+            paths += sorted(folder.expanduser().glob("*.eu5"))
+        return list(dict.fromkeys(paths))
+
+    plan_paths = saves(args.plan, args.plan_glob, args.plan_dir)
+    if not plan_paths:
+        raise SystemExit("plan-run-report needs the plan run's saves (--plan, --plan-glob or --plan-dir).")
+    control_paths = saves(args.control, args.control_glob, args.control_dir)
+    load_order = repo / "constructor.load_order.toml"
+    plan = [ptr.load_snapshot(path, load_order) for path in plan_paths]
+    control = [ptr.load_snapshot(path, load_order) for path in control_paths]
+
+    # the logs: given, else the ones pp_run_loop.ps1 copied beside the plan run's saves, else the game's own
+    run_dir = args.plan_dir.expanduser() if args.plan_dir is not None else None
+    game_logs = save_dir.parent / "logs"
+    kept = run_dir / "logs" if run_dir is not None and (run_dir / "logs" / "debug.log").is_file() else None
+    debug = args.debug_log.expanduser() if args.debug_log else (kept or game_logs) / "debug.log"
+    debug_lines = ptr.read_lines(debug) if debug.is_file() else None
+    if debug_lines is None:
+        print(f"plan-run-report: no debug log at {debug}", flush=True)
+    if args.error_log:
+        error_paths = [p.expanduser() for p in args.error_log]
+    elif kept is not None:
+        error_paths = sorted(kept.glob("error*.log"))
+    else:
+        error_paths = [game_logs / "error.log"]
+    error_lines: list[str] | None = None
+    for path in error_paths:
+        if path.is_file():
+            error_lines = (error_lines or []) + ptr.read_lines(path)
+    run_log = args.run_log.expanduser() if args.run_log else (run_dir / "run.log" if run_dir is not None else None)
+    run_log_lines = ptr.read_lines(run_log) if run_log is not None and run_log.is_file() else None
+
+    kinds = ptr.building_kinds(repo, project, _project_mod_root(repo, project), vanilla_root(repo, project))
+    out = _repo_path(repo, args.out) if args.out else repo / "artifacts" / "plan_test" / date.today().isoformat() / "run_report"
+    page = prr.build_run_report(
+        plan, out, control_saves=control, country=args.country, debug_lines=debug_lines, debug_source=str(debug),
+        error_lines=error_lines, error_source=", ".join(str(p) for p in error_paths), run_log_lines=run_log_lines,
+        kinds=kinds, settings=ptr.settings_from_config(project),
+    )
+    print(f"open: {page}", flush=True)
     return 0
 
 
@@ -4456,6 +5059,7 @@ def _deploy_built_mod(repo: Path, project: Path, *, force: bool, while_running: 
 def _smart_sync(args: argparse.Namespace, repo: Path, project: Path, clock: "_StageClock") -> int:
     state = _load_sync_state(repo)
     ran_generator = False
+    clock.run("start building table", _refresh_start_building_table, repo, project)   # a World Builder input
     for stage in SYNC_STAGES:
         # Taken when the stage is reached: the World Builder stage patches blueprints the render stage reads.
         fingerprint = clock.run(f"{stage} fingerprint", _sync_stage_fingerprint, repo, project, stage)
@@ -4478,6 +5082,9 @@ def _smart_sync(args: argparse.Namespace, repo: Path, project: Path, clock: "_St
     validation_before = clock.run("validation fingerprint", _validation_fingerprint, repo, project)
     if ran_generator or args.force_build or state.get("validation") != validation_before:
         result = clock.run("validate", _run, ["eu5-orchestrator", "validate", "--project", project], repo)
+        if result != 0:
+            return result
+        result = clock.run("blank effect check", _check_blank_effects, repo)
         if result != 0:
             return result
         state["validation"] = clock.run("validation fingerprint", _validation_fingerprint, repo, project)

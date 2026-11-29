@@ -47,7 +47,7 @@ building:
     city = yes
     megalopolis = yes
     obsolete = sheep_farms
-    forbidden_for_estates = yes
+    forbidden_for_estates = no # every production building is open to estates (Jan 2026-11-22)
     # the AI answers a low province store (pp_food_urgency_weight, flat)
     ai_construct_weight = {
         value = 0
@@ -89,16 +89,16 @@ building:
         pp_hurdled_sheepcotes_provision = {
             wool = 0.048
             produced = local_food
-            output = 1.44
+            output = 1.296
             debug_max_profit = 0
             category = building_maintenance
         }
     }
     unique_production_methods = {
         pp_hurdled_sheepcotes_market_sales = {
-            offset = 0.01
+            offset = 0.019
             produced = wool
-            output = 0.004
+            output = 0.008
             category = building_maintenance
         }
     }
@@ -110,7 +110,9 @@ building:
     }
 
     modifier = {
-        local_monthly_food = 0.0
+        # 2026-11-28 (Jan, labour price): 0.0 -> 0.66, so a level makes at least 0.2 food more than its workers made
+        # as subsistence peasants (tests/test_land_farm_food.py)
+        local_monthly_food = 0.66
         local_wool_output_modifier = 0.001
         # folding: the flock manures the field crops of the same location (cattle farms give +1 %)
         local_wheat_output_modifier = 0.0075
@@ -131,7 +133,6 @@ localization:
     hurdled_sheepcotes_slot_0: Wool Pasture
     hurdled_sheepcotes_slot_1: Foldcourse Husbandry
     hurdled_sheepcotes_slot_2: Provisioning
-    hurdled_sheepcotes_slot_3: Market
     pp_hurdled_sheepcotes_provision: Provision with Mutton
     pp_hurdled_sheepcotes_provision_desc: The household buys its own sheep back and cooks for the province. The lower the province store is, the more food it makes of it.
     hurdled_sheepcotes: Hurdled Sheepcotes
@@ -139,10 +140,14 @@ localization:
     pp_foldcourse_husbandry: Foldcourse Husbandry
     pp_foldcourse_husbandry_desc: Portable hurdles, sheltered sheepcotes, and managed breeding let shepherds gather steadier wool clips before full enclosure.
     pp_hurdled_sheepcotes_base_wool: Wool Pasture
+    pp_hurdled_sheepcotes_base_wool_desc: "The flock itself: what the sheep give from open pasture before any improved husbandry."
     pp_hurdled_sheepcotes_foldcourse_husbandry: Foldcourse Husbandry
+    pp_hurdled_sheepcotes_foldcourse_husbandry_desc: "Shepherds pen the flock at night in movable hurdles on the fallow fields, so that the dung manures the land. The foldcourses of East Anglia rested on this, with stores laid in for lambing and winter."
     pp_hurdled_sheepcotes_no_primary: No Foldcourse Husbandry
+    pp_hurdled_sheepcotes_no_primary_desc: "No folding is done here; the flock grazes the open common at will."
     pp_hurdled_sheepcotes_market_sales: Market Sales
     pp_hurdled_sheepcotes_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
+    hurdled_sheepcotes_slot_3: Market
 icon:
   source_png: ../assets/icons/hurdled_sheepcotes.png
   output_dds: hurdled_sheepcotes.dds

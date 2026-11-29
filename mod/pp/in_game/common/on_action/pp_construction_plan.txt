@@ -1,0 +1,44 @@
+﻿# Prosper or Perish - Construction Plan (branch player-construction-manager, 2026-11-06, Jan).
+# Player-only construction rules: once a month every country with is_ai = no that switched the plan on in the
+# Construction Plan panel starts the constructions its rules call for (pp_cplan_run, pp_construction_plan.txt in
+# scripted_effects). AI countries never run it, so the AI's building is unchanged. A pulse by Jan's request (the plan is
+# a monthly automation by design); it touches one country per human player.
+
+monthly_country_pulse = {
+	on_actions = {
+		pp_construction_plan_monthly
+	}
+}
+
+# Country scope. A test run lets the plan run for an AI country too (pp_cplan_ai_test, set only by the console, e.g. in
+# the test world as observer: no event pop-ups; the AI's own building then plays the game's Buildings automation).
+pp_construction_plan_monthly = {
+	trigger = {
+		OR = {
+			is_ai = no
+			has_variable = pp_cplan_ai_test
+		}
+		has_variable = pp_cplan_on
+	}
+	effect = {
+		pp_cplan_run = yes
+	}
+}
+
+# A location that changes owner keeps no plan (2026-11-21: a plan is a marker on the location, town_plans.py; the game
+# calls this for every owner change: root = the location, scope:loser = the previous owner, scope:winner = the new one).
+# Only a location that holds a plan does anything.
+on_location_changed_owner = {
+	on_actions = {
+		pp_tplan_owner_changed
+	}
+}
+
+pp_tplan_owner_changed = {
+	trigger = {
+		has_variable = pp_tplan_any
+	}
+	effect = {
+		pp_tplan_owner_changed_effect = yes
+	}
+}

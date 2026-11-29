@@ -1,0 +1,36 @@
+﻿# Merchant houses (2026-11-24, Jan): where a Trade Office, Fondaco or Hanseatic Kontor may stand (their allow; the
+# rank rule sits on the buildings). A market centre, a megalopolis, or a port with a great natural harbour: 0.75 is
+# vanilla's "deep bay" step and admits about 170 ports of the 1337 map outside market centres (51 of them towns or
+# cities at the start). Owner-independent, but it sits in allow (never location_potential): market centres can move.
+# AGENTS.md "Merchant Houses".
+pp_merchant_house_site = {
+	OR = {
+		is_market_center = yes
+		location_rank = location_rank:megalopolis
+		AND = {
+			is_port = yes
+			modifier:natural_harbor_suitability >= 0.75
+		}
+	}
+}
+
+# A landless trade body (2026-11-24, Jan: the Hansa was a trading nation, never exclude it): a building country that is a
+# merchant federation (the Hansa's reform) or a trading company (subject type). Banks are building countries too and are
+# not trade bodies. Country scope; read by the trade reach points and the Trade Office's and Fondaco's allow.
+pp_landless_trade_body = {
+	country_type = building
+	OR = {
+		has_reform = government_reform:hanseatic_merchant_federation
+		is_subject_type = trade_company
+	}
+}
+
+# One merchant house per owner and market (2026-11-24, Jan): the location holds a Trade Office, Fondaco or Hanseatic
+# Kontor of scope:actor with at least one level. Location scope; read by the three houses' allow for a new house.
+pp_merchant_house_of_actor = {
+	OR = {
+		location_building_level = { building_type = building_type:trade_office owner = scope:actor value >= 1 }
+		location_building_level = { building_type = building_type:fondaco owner = scope:actor value >= 1 }
+		location_building_level = { building_type = building_type:hanseatic_kontor owner = scope:actor value >= 1 }
+	}
+}

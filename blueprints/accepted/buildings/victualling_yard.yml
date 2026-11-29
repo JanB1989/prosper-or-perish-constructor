@@ -53,6 +53,8 @@ building:
       OR = {
         pp_victualling_yard_site = yes
         is_market_center = yes
+        # great waterways (2026-11-26, Jan): the Grand Canal's locations on the water, three levels each
+        pp_victualling_yard_waterway = yes
       }
     }
 
@@ -60,8 +62,11 @@ building:
     # market and packs them into victuals. Since 2026-10-03 it takes no food from its own province (the great harbours
     # are short of food themselves, and a Yard draining a hungry port made no sense): the Provisions slot that shipped
     # 8 store food per level (River Barges, Merchantmen, Armed Convoy) is gone, so the Yard turns market staples into
-    # victuals and nothing else. Per level: 2.33 staples (12 food each in the farms' Provisioning) -> 0.932 victuals,
-    # which a Tavern turns back into 28 food: food-neutral, it only makes the food denser for trade. The raw_modifier's
+    # victuals and nothing else. Per level: 2.33 staples (10.8 food each in the farms' Provisioning) -> 0.75 victuals,
+    # which a Tavern turns back into about 22.5 food. 2026-11-28 (Jan's food set after run 2ae8dd7a: the Yard weaker,
+    # the victuals price tied to the food store): 0.932 -> 0.75 victuals per shipment, inputs unchanged, so the Yard
+    # breaks even at victuals 3.11 instead of 2.50 and packing costs about a tenth of the food (it was food-neutral
+    # at 0.932 and 12 food per gold). The raw_modifier's
     # +1 % victuals per level (2026-10-06, Jan; +3 % since 2026-10-04, -5 % before) makes a big harbour Yard pay better with every level.
     # slot 0: food shipments, the long-distance staples the harbour receives (already packed, so no packing slot): grain,
     # dried pulses (ship's pease), salt fish (market fish is already cured, the fisheries buy the salt) and, since
@@ -74,57 +79,57 @@ building:
       pp_victualling_yard_grain_shipment = {
         wheat = 2.332
         produced = victuals
-        output = 0.932
+        output = 0.75
         category = building_maintenance
       }
       pp_victualling_yard_rice_shipment = {
         rice = 2.332
         produced = victuals
-        output = 0.932
+        output = 0.75
         category = building_maintenance
       }
       pp_victualling_yard_millet_shipment = {
         millet = 2.332
         produced = victuals
-        output = 0.932
+        output = 0.75
         category = building_maintenance
       }
       pp_victualling_yard_maize_shipment = {
         maize = 2.332
         produced = victuals
-        output = 0.932
+        output = 0.75
         category = building_maintenance
       }
       pp_victualling_yard_legumes_shipment = {
         legumes = 2.332
         produced = victuals
-        output = 0.932
+        output = 0.75
         category = building_maintenance
       }
       pp_victualling_yard_fish_shipment = {
         fish = 2.332
         produced = victuals
-        output = 0.932
+        output = 0.75
         category = building_maintenance
       }
       pp_victualling_yard_salt_beef_shipment = {
         livestock = 1.555
         produced = victuals
-        output = 0.932
+        output = 0.75
         category = building_maintenance
       }
     }
     unique_production_methods = {
       pp_victualling_yard_market_sales = {
-        offset = 0.012
+        offset = 0.017
         produced = victuals
-        output = 0.004
+        output = 0.006
         category = building_maintenance
       }
     }
     # No storage leg (2026-09-26; no store food at all since 2026-10-03): the great harbours live on imported grain and
     # are short of food by nature, so the Yard's profit follows only the victuals price against the staple's. Per level
-    # at base prices (victuals 3, grain 1): about +0.3 gold at level 1, rising with the +1 % per level. The Market Sales
+    # at base prices (victuals 3, grain 1): about -0.08 gold at level 1 since 2026-11-28 (+0.46 at 0.932 victuals), rising with the +1 % per level. The Market Sales
     # gate opens only above victuals 3.15 (level 1), so the AI adds Yards when victuals are dear.
 
     # per Yard level, staffed or not: every level ships a little more (+1 % victuals; 2026-10-06, Jan: was +3 %, -5 % before 2026-10-04), the
@@ -178,9 +183,13 @@ localization:
     victualling_yard_slot_0: Food Shipments
     victuals_trade_construction: Victuals Trade Construction
     pp_victualling_yard_grain_shipment: Grain Shipment
+    pp_victualling_yard_grain_shipment_desc: "Merchants buy wheat in bulk, have it milled and baked into hard ship's biscuit, and pack it in sacks and casks. Biscuit was the bread of every navy and long voyage."
     pp_victualling_yard_rice_shipment: Rice Shipment
+    pp_victualling_yard_rice_shipment_desc: "Merchants buy husked rice and pack it in sacks and baskets for the holds. Dry rice keeps well at sea and fed sailors and soldiers all over Asia."
     pp_victualling_yard_millet_shipment: Millet Shipment
+    pp_victualling_yard_millet_shipment_desc: "Merchants buy millet and pack the small, hard grain for the road and the sea. It stores longer than most grains and fed caravans and armies across Africa and Asia."
     pp_victualling_yard_maize_shipment: Maize Shipment
+    pp_victualling_yard_maize_shipment_desc: "Merchants buy dried maize, shelled or ground into meal, and pack it in sacks and barrels for shipping. Maize meal fed crews and settlers all around the Atlantic."
     pp_victualling_yard_legumes_shipment: Pease Shipment
     pp_victualling_yard_legumes_shipment_desc: Dried peas and beans keep for years in the hold and were a fixed part of every ship's rations.
     pp_victualling_yard_fish_shipment: Salt Fish Shipment

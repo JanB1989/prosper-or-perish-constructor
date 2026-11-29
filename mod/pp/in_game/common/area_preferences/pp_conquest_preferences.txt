@@ -1,0 +1,279 @@
+﻿# PP conquest preferences (docs/country_finetunes.md).
+
+# Castile/Spain, once no Muslim country rules from Iberia (events/pp_reconquista_events.txt): on to the Maghreb.
+pp_castile_conquer_maghreb = {
+	preference_type = conquest
+	modifier = 10.0
+
+	region = maghreb_region
+}
+
+# Castile/Spain and Portugal never conquer each other (Jan, 2026-10-11), for the whole game. -1 does nothing: the engine
+# stores 1 + modifier and reads 0 as "no preference" (the conquest tooltip showed no preference line at -1, and Castile
+# took Portugal in run cf982ee6); -1000 makes the desire negative. Fixed area lists only: an `allow` with continents
+# put every listed area under the preference (in-game tooltip 1337), so `allow` does not filter areas.
+pp_portugal_no_castile_conquest = {
+	preference_type = conquest
+	modifier = -1000
+
+	area = galicia_area
+	area = leon_area
+	area = castile_area
+	area = extremadura_area
+	area = toledo_area
+	area = andalusia_area
+	area = murcia_area
+}
+
+# Muscovy: the Gathering of the Russian Lands (ai_scripted_expansion_score/target pp_gathering_russian_lands.txt);
+# given at start, as strong as vanilla's Ottoman Anatolia preference.
+pp_muscovy_gather_russian_lands = {
+	preference_type = conquest
+	modifier = 2
+
+	region = russian_region
+}
+
+# Ottomans, once their power base stands (events/pp_ottoman_events.txt): the Levant and Egypt.
+pp_ottoman_crush_mamluks = {
+	preference_type = conquest
+	modifier = 5
+
+	region = egypt_region
+	region = crescent_region
+}
+
+# Ottomans, once Egypt is theirs (events/pp_ottoman_events.txt): North Africa and Arabia.
+pp_ottoman_north_africa = {
+	preference_type = conquest
+	modifier = 3
+
+	region = maghreb_region
+	area = hedjaz_area
+	area = north_yemen_area
+	area = south_yemen_area
+}
+
+# Ottomans (docs/country_finetunes.md): vanilla's aims at vanilla's steps (ai_area_conqest_events). South first: the
+# Mamluks, North Africa, Arabia 1 -> 2 and Persia 1 -> 2; Hungary 1 -> 0.5; the Caucasus, the Pontic shore and the
+# Empire 1 -> 0.1. Re-check after a game update.
+REPLACE:ottoman_expansion_crescent_egypt = {
+	preference_type = conquest
+	modifier = 2
+
+	region = crescent_region
+	region = egypt_region
+}
+
+REPLACE:ottoman_expansion_maghreb = {
+	preference_type = conquest
+	modifier = 2
+
+	region = maghreb_region
+}
+
+REPLACE:ottoman_expansion_arabia = {
+	preference_type = conquest
+	modifier = 2
+
+	area = hedjaz_area
+	area = north_yemen_area
+	area = south_yemen_area
+}
+
+REPLACE:ottoman_expansion_caucasus = {
+	preference_type = conquest
+	modifier = 0.1
+
+	region = caucasus_region
+}
+
+REPLACE:ottoman_expansion_pontic = {
+	preference_type = conquest
+	modifier = 0.1
+
+	area = crimea_area
+	area = yedisan_area
+	area = pryazovia_area
+	area = azov_area
+	area = matrega_area
+}
+
+REPLACE:ottoman_expansion_carpathia = {
+	preference_type = conquest
+	modifier = 0.5
+
+	region = carpathia_region
+}
+
+REPLACE:ottoman_expansion_persia = {
+	preference_type = conquest
+	modifier = 2
+
+	area = azerbaijan_area
+	area = mazandaran_area
+	area = iraq_ajam_area
+	area = kordestan_area
+	area = khuzestan_area
+}
+
+REPLACE:ottoman_expansion_hre = {
+	preference_type = conquest
+	modifier = 0.1
+
+	area = styria_area
+	area = carinthia_area
+	area = austria_area
+	area = upper_austria_area
+	area = salzburg_area
+	area = tirol_area
+	area = veneto_area
+	area = lombardy_area
+	area = emilia_area
+}
+
+# Ottomans, from the start: less pull to the steppe and Russia, which have no vanilla aim to lower.
+pp_ottoman_less_northeast = {
+	preference_type = conquest
+	modifier = -0.5
+
+	region = steppes_region
+	region = russian_region
+	region = ruthenia_region
+	region = ural_region
+	region = west_siberia_region
+}
+
+# England: instead of vanilla's england_conquer_france (x15 on all of France, removed at start), only the old Angevin
+# lands, and only an area where England or its subjects still hold land (the Hundred Years' War front).
+pp_england_french_claims = {
+	preference_type = conquest
+	modifier = 4
+
+	area = gascony_area
+	area = guyenne_area
+	area = poitou_area
+	area = normandy_area
+	area = picardy_area
+	allow = {
+		country_exists = c:ENG
+		any_location_in_area = {
+			is_ownable = yes
+			owner ?= {
+				OR = {
+					this = c:ENG
+					is_subject_or_below_of = c:ENG
+				}
+			}
+		}
+	}
+}
+
+# Castile leaves France to the French (its land goes to Iberia and the Maghreb). The desire must go below zero: the
+# peace AI keeps every location that scores above zero (vanilla's -0.9 still let Castile take land), and -1 is read as
+# no preference (see pp_portugal_no_castile_conquest).
+pp_castile_no_france_conquest = {
+	preference_type = conquest
+	modifier = -2
+
+	region = france_region
+}
+
+# France takes no Iberian land before 1450 (France and Castile both thrive; France's land comes from its own realm);
+# removed in 1450 by events/pp_lucky_nations_events.txt. -2, not -1 (see pp_portugal_no_castile_conquest).
+pp_france_spare_iberia = {
+	preference_type = conquest
+	modifier = -2
+
+	region = iberia_region
+}
+
+# Castile/Spain takes no Portuguese land, ever (see pp_portugal_no_castile_conquest).
+pp_castile_spare_portugal = {
+	preference_type = conquest
+	modifier = -1000
+
+	area = north_portugal_area
+	area = south_portugal_area
+}
+
+# Vanilla's Rio Salado event (flavor_cas_rio_salado) gives Castile castile_no_portugal_conquest (-0.9, x0.1, still
+# taken by the peace AI); replaced so it can never weaken pp_castile_spare_portugal.
+REPLACE:castile_no_portugal_conquest = {
+	preference_type = conquest
+	modifier = -1000
+
+	area = north_portugal_area
+	area = south_portugal_area
+}
+
+# France: its own kingdom first (pp_lucky_nations.txt); vanilla's france_english_holdings (x100) stays on top.
+pp_france_consolidate_realm = {
+	preference_type = conquest
+	modifier = 2
+
+	region = france_region
+}
+
+# Portugal, from 1400 (events/pp_lucky_nations_events.txt): the Moroccan coast across the strait.
+pp_portugal_morocco = {
+	preference_type = conquest
+	modifier = 3
+
+	area = morocco_area
+}
+
+# Brandenburg: its own marches first (ai_scripted_expansion_score/target pp_lucky_nations.txt).
+pp_brandenburg_marches = {
+	preference_type = conquest
+	modifier = 3
+
+	area = brandenburg_area
+	area = pomerania_area
+	area = mecklenburg_area
+}
+
+# Brandenburg, beside its marches and as strong: the Prussian lands of the Teutonic Order and the Prussian bishoprics,
+# which forming Prussia needs (ai_scripted_expansion_score/target pp_lucky_nations.txt).
+pp_brandenburg_prussia = {
+	preference_type = conquest
+	modifier = 3
+
+	area = prussia_area
+}
+
+# Muscovy: the steppe and the Volga, the Golden Horde's lands (Kiev is held back from them, pp_kiev_hungary.txt).
+pp_muscovy_conquer_steppe = {
+	preference_type = conquest
+	modifier = 2
+
+	region = steppes_region
+	region = ural_region
+}
+
+# Kiev looks west to the Carpathians (Hungary's Ruthenia aim, pp_hungary_go_east, is gone since 2026-11-27: Lithuania
+# takes Ruthenia, below).
+pp_kiev_go_west = {
+	preference_type = conquest
+	modifier = 2
+
+	region = carpathia_region
+}
+
+# Serbia and Bulgaria look north to Hungary instead of south to the Ottomans (pp_balkans_north.txt).
+pp_balkans_go_north = {
+	preference_type = conquest
+	modifier = 2
+
+	region = carpathia_region
+}
+
+# Lithuania (docs/country_finetunes.md): vanilla's Ruthenia aim (setup 25_area_preferences.txt) 5 -> 10 and the
+# Smolensk area added (Lithuania took Kyiv in 1362 and Smolensk in 1404). Re-check after a game update.
+REPLACE:lithuania_conquer_ruthenia = {
+	preference_type = conquest
+	modifier = 10
+	region = ruthenia_region
+	area = zaporizhzhia_area
+	area = smolensk_area
+}

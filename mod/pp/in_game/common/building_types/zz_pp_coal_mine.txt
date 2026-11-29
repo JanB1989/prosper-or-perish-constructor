@@ -1,0 +1,107 @@
+﻿# >>> eu5-building-pipeline:coal_mine:building
+coal_mine = {
+is_foreign = no
+increase_per_level_cost = 0.18
+price = pp_coal_mine_price
+max_levels = rural_building_cap
+pop_type = laborers
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+category = rgo_building_category
+custom_tags = { pp_mine_building }
+icon = coal_mine
+rural_settlement = yes
+town = yes
+city = yes
+megalopolis = yes
+build_time = village_build_time
+
+location_potential = {
+    raw_material = goods:coal
+}
+construction_demand = mercury_patio_construction
+ai_forbid_shutdown = no
+forbidden_for_estates = no
+important_for_AI = no
+
+unique_production_methods = {
+    pp_coal_mine_base_coal = {
+        icon_type = building_type
+        icon = coal_mine
+        manual_labor = 0.048
+        produced = coal
+        output = 0.12
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_coal_mine_no_secondary = {
+        icon_type = building_type
+        icon = coal_mine
+        category = building_maintenance
+    }
+    pp_coal_mine_fireclay = {
+        icon_type = building_type
+        icon = coal_mine
+        lumber = 0.058 # props, weathering sheds
+        tools = 0.006 # picks, shovels
+        manual_labor = 0.045
+        produced = clay
+        output = 0.336
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_coal_mine_no_primary = {
+        icon_type = building_type
+        icon = coal_mine
+        category = building_maintenance
+    }
+    pp_coal_mine_bell_pits = {
+        icon_type = building_type
+        icon = coal_mine
+        lumber = 0.3
+        beeswax = 0.073
+        manual_labor = 0.55
+        produced = coal
+        output = 0.8
+        category = building_maintenance
+    }
+    pp_coal_mine_coal = {
+        icon_type = building_type
+        icon = coal_mine
+        lumber = 0.28 # pit props, headgear
+        tools = 0.057 # picks, wedges
+        beeswax = 0.053 # candles
+        fiber_crops = 0.13 # hemp winding ropes, wicker corves
+        manual_labor = 0.4
+        produced = coal
+        output = 1.0
+        debug_max_profit = 1
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_coal_mine_market_sales = {
+        icon_type = goods
+        icon = coal
+        offset = 0.017
+        produced = coal
+        output = 0.009
+        category = building_maintenance
+    }
+}
+
+
+modifier = {
+	local_laborers_desired_pop = 3.2 # job_room
+    local_population_growth = -0.00015
+    local_migration_attraction = 0.010
+    local_coal_output_modifier = 0.01125
+}
+	can_close = no # building_shutdown
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_coal
+}
+}
+# <<< eu5-building-pipeline:coal_mine:building

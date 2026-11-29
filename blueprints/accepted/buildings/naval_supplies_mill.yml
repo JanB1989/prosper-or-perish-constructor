@@ -34,11 +34,11 @@ building:
     obsolete = naval_supplies_manufactory
     unique_production_methods = {
         pp_naval_supplies_mill_naval_supplies_mill_maintenance = {
-            lumber = 4.38
-            fiber_crops = 3.28
-            tar = 3.28
-            cloth = 0.54
-            manual_labor = 1.02
+            lumber = 3.98
+            fiber_crops = 2.98
+            tar = 2.98
+            cloth = 0.49
+            manual_labor = 3.05
             produced = naval_supplies
             output = 8.937
             debug_max_profit = mills_profit_margin
@@ -47,9 +47,9 @@ building:
     }
     unique_production_methods = {
         pp_naval_supplies_mill_market_sales = {
-            offset = 0.012
+            offset = 0.017
             produced = naval_supplies
-            output = 0.004
+            output = 0.006
             category = building_maintenance
         }
     }
@@ -73,6 +73,7 @@ localization:
   entries:
     naval_supplies_mill_slot_0: "[ShowBuildingTypeName('naval_supplies_mill')|e] Work"
     pp_naval_supplies_mill_naval_supplies_mill_maintenance: Naval Supplies
+    pp_naval_supplies_mill_naval_supplies_mill_maintenance_desc: "Steam-driven machines lay rope and cable of even strength, power looms weave sailcloth, and tar is boiled in large coppers beside the yards. Everything is made to the standards the admiralty sets for its fleets."
     pp_naval_supplies_mill_market_sales: Market Sales
     pp_naval_supplies_mill_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
     naval_supplies_mill_slot_1: Market

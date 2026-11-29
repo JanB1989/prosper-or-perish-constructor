@@ -1,0 +1,70 @@
+﻿# Global base values applied automatically to all real countries
+TRY_INJECT:country_base_values = {
+	raw_material_in_province_impact = 0.075 # 0.1
+	# RGOs yield about a third (-0.5 from 2026-10-03, Jan: the starting RGOs were too strong; Mini World run 5 grew real output
+	# per head about 40 % in 1352-1522. -0.65 from 2026-11-03, Jan: raw goods too abundant at the start; run 16fe282a made 1.9x the
+	# raw goods it used at 1342, 62 % of them from RGOs. -0.75 from 2026-11-28, Jan: another 10 points; run bd7d9616 still used
+	# 63 % of the raw goods it made at 1342 and 86 % at 1402, with 84 and 74 months of stock). Additive: with serfdom's net +0.1
+	# the RGOs of the start yield about 0.30 of full (0.40 before, a quarter less). Raw Materials Output is the RGO's multiplier;
+	# per-good output modifiers are untouched.
+	global_raw_material_output = -0.75
+	# Trade range: vanilla's 300 + this = 1000 (2026-11-24, Jan: range should matter and be extended with merchant houses).
+	# With 300 no trader reached a historic first partner in range in 1342 (Venice-Alexandria, Lubeck-London); with 1000
+	# Venice reaches Constantinople, Alexandria, Damascus and Bruges, the Hansa London, Bruges, Bergen and Novgorod. The
+	# range advances stay vanilla; NCountry.MERCHANT_DISTANCE_COST_DIVISOR makes trade past the range dear (run 77768726,
+	# pp_workspace/trade_range_study/sim). Not tested in game.
+	# 2026-11-29 (Jan: land and sea range sensible): checked on run 0f0a5482 and kept; the 1342 ranges were about 1,000 as
+	# meant. The ocean routes got the change instead (Global Trade sea efficiency, advances/pp_institution_advances_adjustments.txt).
+	trade_range = 700
+	# Free building levels +100 % from day 0 (2026-11-24, Jan; the ages' +25/50/100 % are cancelled in age/pp_age_adjustments.txt):
+	# with building_levels -0.5 per staffed level the allowance is twice the free levels minus the staffed levels, so a
+	# staffed level over the limit counts twice at half the unsupported_building_levels penalty and a closed one once
+	global_free_building_levels_modifier = 1.0
+	# province store spoilage: vanilla's 0.005 + this = 0.004 a month (2026-10-04, Jan; was +0.01 = 0.015)
+	global_food_decay = -0.001
+	# unit experience decay: vanilla's 0.05 + this = 0.01 a month, a fifth (2026-11-10, Jan); the other sources are cut
+	# the same way in static_modifiers/pp_experience_decay.txt, advances/pp_experience_decay.txt and
+	# religious_aspects/pp_experience_decay.txt
+	experience_decay = -0.04
+	# Integration: location ranks no longer slow integration (vanilla town -25 %, city -50 %, megalopolis -100 %, cancelled in
+	# location_ranks/pp_location_rank_adjustments.txt; a megalopolis could never integrate). This takes about the same back from
+	# every province (2026-11-13, Jan): in his 1455 save 45 % of provinces hold a town or city, and with the highest rank setting
+	# when a province finishes, the ranks cost 12 % (provinces being integrated) to 18 % (all provinces) of province speed.
+	global_integration_speed_modifier = -0.15
+	# No base values for the province store: the store lever (Low Stores / Full Stores, static_modifiers/pp_stored_food.txt)
+	# is zero at 12 stored months, so the old constants (-100 % Surplus Sales, +1900 % offset)
+	# are gone since 2026-10-02.
+	# Tribesmen grow with free land only: the -100 % birth brake is on every topography class since 2026-09-26
+	# (topography/pp_wb_attribute_rows.txt, generated), because neither a country nor a rank modifier reaches
+	# unowned tribal land, where tribesmen grew ~1 %/yr (47M -> 186M in 1352-1482 in a test campaign).
+	food_purchase_efficiency = 10000 # markets hold no food, so the food slider only bills unmet demand; this makes that bill ~0
+	# Internal dummy goods are not traded between markets: their prices are local signals (storage legs, labour,
+	# logistics wage), so trade would only arbitrage them away. The engine checks these bans between different market
+	# owners; burghers' exports between two markets of one country skip them (rare, docs/market_rulebook.md 8d).
+	# local_food needs no ban: burghers ship no food good from a market without market food, and PP markets hold none.
+	ban_exports_of_logistics = yes
+	ban_imports_of_logistics = yes
+	ban_exports_of_manual_labor = yes
+	ban_imports_of_manual_labor = yes
+	ban_exports_of_offset = yes
+	ban_imports_of_offset = yes
+	ban_exports_of_province_food_sales = yes
+	ban_imports_of_province_food_sales = yes
+	# Exploration. Monthly progress = explorer speed x exploration_mission_speed_modifier, and vanilla's only source of that
+	# modifier is the exploration slider (exploration_maintenance_mod, +100 % x slider). AI saving mode cuts the slider to 0,
+	# which froze explorations for years (autosaves 1462-1482: +0.06 progress in 5 years). Half the speed is now a base
+	# value and half comes from the slider (pp_country_modifiers.txt), so full funding keeps vanilla speed and an unfunded
+	# exploration still moves at half speed.
+	exploration_mission_speed_modifier = 0.5
+	exploration_maintenance_efficiency = 0.25 # monthly gold cost -25 %
+	start_exploration_sea_cost_modifier = -0.25
+	start_exploration_land_cost_modifier = -0.25
+	recruit_explorer_cost_modifier = -0.25
+	# Crash guard (engine bug, vanilla too): the AI values maintenance efficiency through 1 / (1 + x) without the floor
+	# the real upkeep uses, so a country whose total is exactly -1.00000 crashes the game (integer divide by zero; Yuan
+	# 1348: factional strife -1.05 + quality vs quantity +0.05). Script contributions come in 0.001 steps, so this
+	# offset keeps every total off -1 without a visible effect.
+	army_maintenance_efficiency = 0.00001
+	navy_maintenance_efficiency = 0.00001
+	mercenary_maintenance_efficiency = 0.00001
+}

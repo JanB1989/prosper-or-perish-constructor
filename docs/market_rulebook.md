@@ -86,12 +86,22 @@ in locations.png:
   `config/start_markets.csv`) come from saves with base 1.0; re-run `tools/markets/save_inputs.py` on a save made with the
   new base before trusting `food-sim --markets` for high-access locations.
 - `unsupported_building_levels` (static modifier, scaled by the building levels above the supported ones) carries
-  `local_market_access = -0.01` per level and, since 2026-10-01, `local_logistics_output_modifier = 0.001` per level (a
-  nudge for the AI to build logistics where the location is overbuilt). The vanilla foreign buildings (trade office,
+  `local_market_access = -0.005` per count and, since 2026-10-01, `local_logistics_output_modifier = 0.0005` per count (a
+  nudge for the AI to build logistics where the location is overbuilt; -0.01 / 0.001 until 2026-11-24). The engine
+  applies it max(0, A - B) times: A = every non-foreign level + queued constructions (closed and employment-0 levels
+  included), B = max(0, local `free_building_levels` x (1 + owner `global_free_building_levels_modifier`)). Since
+  2026-11-24 (Jan) every country has +1.0 of that percent in its base values, the ages none (vanilla's +0.25 / +0.5 /
+  +1.0 are cancelled in `age/pp_age_adjustments.txt`), `building_levels` (applied at the staffed sum) gives -0.5 free
+  levels per staffed level and development 1 free level per point (was 0.5). So B = 2 x F0 - staffed levels (F0 = the
+  free levels from attributes, rank, development, buildings) and the count is A + staffed - 2 x F0: a fully staffed
+  level over the limit counts twice at half the penalty (0.01, as before), a closed or unstaffed level counts once
+  (half). The 0 floor on B binds once staffed levels pass 2 x F0; from there each further staffed level counts once.
+  The map modes' script values: `pp_supported_building_levels_map_value` = B, `pp_unsupported_building_levels_map_value`
+  = half the count (a staffed level over the limit as one, a closed one as half). The vanilla foreign buildings (trade office,
   embassy, missionary building, slave center, overseas trading post, colonial administration, merchant guild chapel,
   viceroyalty) carry `raw_modifier free_building_levels = 1`: foreign countries open them with 1 + 0.1 x development +
   0.05 x population levels each (Mantova: 267 foreign levels of 437), and each level now supports itself.
-- The logistics buildings add `local_market_access = +0.10` per level through `raw_modifier`, can be built only while
+- The logistics buildings add `local_market_access = +0.15` per level (+0.10 until 2026-11-24) through `raw_modifier`, can be built only while
   `market_access < 0.99` (0.85 until 2026-10-23) and `total_building_levels >= 15` (`allow`), one level at a time per
   location (`max_levels` = levels built + 1 while no other logistics construction runs there; the engine counts levels
   under construction against it), and produce the floor-pinned `logistics` good for
@@ -285,12 +295,17 @@ building supply and by trading from producers that can export.
 trade buildings, `global_merchant_capacity_modifier`). One traded unit of any good uses one unit of capacity, whatever the
 good's value, transport cost or the distance (the save's `merchant.used` equals the sum of the trade sizes). The world has
 ~2,800-3,000 capacity, 98 % of it in use, against ~50,000 units of raw output a month; capacity does not grow with the
-economy. Burghers trade on their own besides (burgher trading: the burghers of a town buy what their market lacks); in 1387
-they moved more raw goods than the countries (1,934 against 1,366 units a month).
+economy. Burghers trade on their own besides (burgher trading: the burghers of a town buy what their market lacks; its rules
+are in section 8d); in 1387 they moved more raw goods than the countries (1,934 against 1,366 units a month).
 
-**Profit per unit** = destination price x (1 + the trader's selling efficiency) - source price (divided by the market
-owner's modifier when the trader is not the owner, never below half) - a distance cost - `NCountry.MERCHANT_MAINTENANCE_COST`
-per unit (flat, 0.25). Trades below `AI_PERFORMANCE_TRADE_PROFIT_PER_WEIGHT_CUTOFF` profit per transport weight are skipped,
+**Profit of a trade** (engine-checked on 1.4.3) = S - B - C + max(0, S - B) x the trader's `selling_efficiency` - sound
+toll + tariff term (section 8c). S = the goods at the destination market's price. B = the goods at the source market's
+price, divided by max(0.5, 1 + the source market owner's `foreign_export_from_market_efficiency`) when the trader is not
+that owner, then x (1 - the trader's `export_efficiency`, or `import_efficiency` when the trade's capacity sits in the
+destination). C = Trade Route Maintenance = capacity used x `NCountry.MERCHANT_MAINTENANCE_COST` (0.25) / max(0.05, 1 + the
+trader's `merchant_maintenance_efficiency`); there is no separate distance cost. Selling efficiency is a share of the
+gross margin S - B, taken before maintenance, and adds nothing to a trade without a margin (tooltip "adds ... from the
+trade margin"); it never scales the sell price. Trades below `AI_PERFORMANCE_TRADE_PROFIT_PER_WEIGHT_CUTOFF` profit per transport weight are skipped,
 except imports that cover a pop shortage or a building input: they score a bonus per unit (`AI_IMPORT_POP_NEED_SCORE_BONUS`,
 `AI_IMPORT_INPUT_GOODS_SCORE_BONUS`) and may run at a loss of up to `AI_WELFARE_IMPORT_PROFIT_CUTOFF` (-1 gold) per unit.
 Exporting what local pops lack is penalised (`AI_EXPORT_POP_SHORTAGE_PENALTY`).
@@ -302,7 +317,7 @@ development point).
 **Price.** Target price = base price x (D + c S) / (S + c D), clamped to 0.2-3x, with c = 0.2 (fitted on 6,867 market-goods
 of a 1387 save) and S, D the supply and demand plus `SUPPLY_AND_DEMAND_STABILITY_OFFSET_CONSTANT`; the price moves
 `MONTHLY_PRICE_CHANGE` of the way to the target each month. Trade enters S and D only in part: imports count
-`TRADE_IMPACT_ON_SUPPLY_SCALE` (0.75) of country trades and `BURGHER_TRADE_IMPACT_ON_SUPPLY_SCALE` (0.1) of burgher trades;
+`TRADE_IMPACT_ON_SUPPLY_SCALE` (0.75) of country trades and `BURGHER_TRADE_IMPACT_ON_SUPPLY_SCALE` (0.25 since EU5 1.4, 0.1 before) of burgher trades;
 exports count `TRADE_IMPACT_ON_DEMAND_SCALE` and `BURGHER_TRADE_IMPACT_ON_DEMAND_SCALE` (vanilla 0.75 and 0.25; a country
 modifier `export_impact_on_demand` scales them, capped at 1). A stockpile drawn down for export does not count as supply
 (`STOCKPILE_TRADE_IMPACT_ON_SUPPLY_SCALE` 0). At vanilla values an exporter's price saw a quarter of its burgher exports, so a
@@ -339,7 +354,8 @@ production gate leg (section 2.4i of the AI building rulebook), profit and the s
   market food capacity; PP markets hold none, so the share is 0 everywhere and the thresholds are set so it never holds
   food trade back (`TRADE_ORDER_FOOD_GROWTH/MAINTAIN_STOCKPILE_FRACTION` 1.0, `TRADE_ORDER_FOOD_EXPORT_SELF_STOP/CANCEL_FRACTION`
   and `MARKET_MIN_FOOD_STOCKPILE_RATIO_FOR_BURGHER_TRADE` 0). Those rules only apply to goods with a food value, and PP
-  gives every good food = 0. The rest of the trade-order system, trade policies, tariffs and subsidies stay vanilla.
+  gives every traded good food = 0 (only `local_food` keeps a value, 1, and it never trades, section 8d). The rest of the
+  trade-order system, trade policies, tariffs and subsidies stay vanilla.
 
 Test runs (fresh game to 1387, then 10 years from the same save; v8 = the list above, continued to 1407; b0 = no change):
 
@@ -482,6 +498,210 @@ automation (and the player's "Tariffs" automation) is apparently not wired up ye
   goods have food 0.
 - Lowering `max_tariff` in `country_base_values` caps them, but advances and laws add their own `max_tariff`.
 - The price effect matters only for player-set import rates.
+
+## 8d. Burgher trade: what limits it (EU5 1.4.5, 2026-11-02, engine-confirmed, measured on nine saves of run ebdb631e)
+
+Burgher trade fills monthly deficits. It runs once a month after the country trades, one market at a time in a fixed order
+(the market list, never sorted), so a market early in the list gets first pick of the month's surplus. Saves keep only
+per-market totals (`supplied_BurgherTrades`, `demanded_BurgherTrades`), no routes.
+
+**Two steps, one capacity pool per market.**
+
+1. **Imports.** Need per good = demand - supply - the market's own country-trade exports, when above 0.01. The buyer's
+   stockpile and price are not read. Goods go by `priority`, highest first: a building input ranks by the value of what the
+   building makes, pops add nothing. Each need takes min(need left, capacity left, the source's surplus) from the sources
+   in range, in list order. The trade is booked before its profit is worked out, so a loss-making import still runs and
+   uses capacity; it just pays the burghers nothing.
+2. **Exports.** Leftover capacity ships the market's surplus to markets in range with demand above supply and a higher
+   price, largest relative price gap first: min(capacity left, surplus, the buyer's deficit), only at a profit.
+
+A source's surplus = min(supply - demand, stockpile), both above 0. A stockpile with no monthly surplus ships nothing.
+
+**Capacity** per location = burghers (thousands) x (1 + `local_trades_per_burgher` + `global_trades_per_burgher`), both
+shown in game as Burghers Trade Capacity. One traded unit of any good uses one unit. It is separate from merchant capacity.
+
+- Local: burgher literacy (+0.5 at full literacy); trade buildings per staffed level (Marketplace 0.7, Merchants' Quarters 0.8,
+  Grand Marketplace 0.9, Commerce Center 1, Port Authority 0.25; market warehouse, funduq, merchants guild 0.1); town rights
+  (royal market rights 0.4, market charter 0.25, Swedish and Norwegian city rights 1); salt RGO bonus 0.10 (PP).
+- Global: Trade Monopolies privilege +1, free-trade societal value up to +1, Act of Navigation +0.25, trading companies
+  parliament issue +1, some country advances 0.15-0.4. Societal values (PP), at full value: plutocracy +1 / aristocracy -0.4,
+  capital economy +1 / traditional economy -0.3, free subjects +0.5 / serfdom -0.1.
+- Until 2026-11-03 the trade buildings gave 1, 1.5, 2 and 4 and the societal values nothing; the table below measures that set.
+
+**Range.** `burgher_max_trade_range` per age in `common/age`; PP keeps vanilla and no modifier changes it. It is a hard limit
+between market centres: inside it every market counts the same, with no distance cost.
+
+| From | Range | On the map | Markets in reach (median of the 160 on the 1837 map) |
+| --- | --- | --- | --- |
+| 1337 | 600 | ~2,300 km | 19 |
+| 1342 | 700 | ~2,700 km | 24 |
+| 1437 | 800 | ~3,000 km | 30 |
+| 1537 | 900 | ~3,500 km | 34.5 |
+| 1637 | 1000 | ~3,900 km | 42 |
+| 1737 | 1100 | ~4,300 km | 47 |
+
+- On one land mass the distance is the straight line. Across land masses it is the smaller of 2 x straight line and 2 x land
+  legs to the ports + sea route; a centre with no port on another land mass is out of reach. Which locations the engine
+  groups into one land mass is not mapped.
+- The map scale is a fit, not read from the engine: one range unit is about 2 px of `locations.png`, about 3.9 km. At that
+  scale 99.84 %+ of burgher imports have an exporter within reach, and the replay fits best from 1.5 to 2.5 x the range in px
+  (error 0.09-0.26 at 2 x, 0.17-0.38 at 1 x, 0.13-0.39 with no limit). That the value read is this age key rests on the
+  order of the age fields and on this fit.
+- At that scale the Americas are out of reach of Europe, Africa and Asia at every age. Market pairs in reach from range 700 to
+  1100: inside Europe 66 -> 88 %, Europe-Africa 10 -> 31 %, Europe-Asia 4 -> 14 %. A few ports exceed the fit (Mogadishu,
+  Kilwa, Sofala, Tahiti, Tongatapu), in tiny volumes, probably by sea route.
+
+**Who.** No trade when the burghers' country is at war with the owner of the other market's centre, is embargoed by it, or it
+is in isolation and they have no exemption.
+
+**What.** Every good can trade unless something below blocks it, including gold, silver and slaves.
+
+| Goods | Block |
+| --- | --- |
+| `offset`, `logistics`, `manual_labor`, `province_food_sales` | PP bans export and import on every country (`pp_country_base_values.txt`) |
+| `local_food` | No ban. A good with a food value ships only from a market holding market food, and PP markets hold none. It is the only PP good with a food value |
+| Wine, beer, liquor | Import ban for Sunni, Shia and Ibadi countries; both ways under the `ban_on_alcohol` reform |
+| Slaves | Both ways under `slavery_outlawed`; exports under the `protecting_against_slave_trade` character modifier |
+| Gold, silver | Export ban under the `gold_export_ban` law |
+| Livestock | Import ban under the Cathar `pescatarianism` aspect |
+| Others by event | Static modifiers such as `foodstuffs_exports_banned` (Black Death), `cloth_exports_banned`, `tea_imports_banned` |
+
+In the import step the burghers' own country's import ban always counts, the source owner's export ban only when the two
+market owners differ. The export step tests bans only between different market owners, so a banned good can move between two
+markets of one country: seen once in nine saves, 71 `manual_labor` from Hangzhou to Wuning in 1717, both Wu. Harmless.
+
+**What does not limit it.** Merchant capacity, merchant power, trade efficiency, `transport_cost` and the merchants' trade
+range. Market access only decides which location's capacity is used first. Tariffs only enter the profit.
+
+**Profit** = `TRADE_BURGHER_PROFIT_SCALE` (0.1) x (destination price - source price) x units + tariff terms, paid only above 0;
+the location's control share goes to the burghers estate.
+
+**How much capacity is used.** Saves do not store capacity, so this rebuilds it from the sources above. The replay runs the
+monthly pass with that capacity; its market imports correlate 0.98-1.00 with the saves, and it moves 4-13 % too many units
+because it models no wars, embargoes or bans. Trade columns = units moved in the replay, against today.
+
+| Year | Capacity per 1,000 burghers | World use | Median market use | Full markets (95 %+) | Capacity x2 | Capacity x0.5 | Trade buildings x0.5 | Trade buildings x0 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1347 | 2.8 | 34 % | 47 % | 38 of 125 | +0.6 % | -7 % | -1.2 % | -7 % |
+| 1407 | 4.3 | 36 % | 56 % | 47 of 126 | +1.8 % | -10 % | -3.2 % | -29 % |
+| 1472 | 5.0 | 27 % | 43 % | 39 of 131 | +1.2 % | -4 % | -1.2 % | -19 % |
+| 1532 | 6.2 | 18 % | 27 % | 35 of 134 | +0.5 % | -3 % | -0.4 % | -11 % |
+| 1597 | 6.9 | 17 % | 25 % | 25 of 138 | +0.3 % | -1 % | -0.3 % | -5 % |
+| 1657 | 7.0 | 19 % | 24 % | 32 of 145 | +0.7 % | -3 % | -0.8 % | -9 % |
+| 1717 | 8.6 | 17 % | 24 % | 26 of 147 | +0.2 % | -2 % | -0.5 % | -7 % |
+| 1782 | 11.6 | 15 % | 26 % | 31 of 152 | +0.3 % | -2 % | -0.6 % | -10 % |
+| 1837 | 14.7 | 14 % | 29 % | 30 of 160 | +0.3 % | -2 % | -0.5 % | -15 % |
+
+- Capacity does not limit burgher trade. Full markets hold 26 % of burghers in 1347 but 2-6 % from 1532 on, and neighbours
+  with spare capacity ship to them. What stays unmet has no source in range: doubling capacity moves unmet need 0 to -5 %.
+- Cuts cost little until they are large. Unmet need changes +5 to +45 % at capacity x0.5, +1 to +13 % at trade buildings x0.5,
+  +15 to +156 % at trade buildings x0. The early game is tightest.
+- Trade buildings are most of the growth: 1.6 of the 2.8 in 1347, 12.6 of the 14.7 in 1837.
+- The fit worsens below capacity x0.75 and is flat above, so real capacity is not much below this rebuild but may be higher.
+  The console command `export_market_capacity` should write the real values; it has not been run.
+
+## 8e. Start market stock (2026-11-04)
+
+The target price falls as stock fills: S gains 6.7 x 5 % = 0.335 x stock (ramp full from 1 % of the market's largest stock). A new game starts with about 2 months of supply in stock and settles near 45-52 months by 1352-1362, so world price / default slid from 0.95 to 0.38 by 1348. Stock is what a script can move (`add_goods_supply`); no effect sets a price or a default price, and a price only moves `MONTHLY_PRICE_CHANGE` of its gap a month, so even a target at the 0.2 floor takes about 9 months at 0.15.
+
+At supply = demand = B the target is x when stock = B x months(x), months(x) = ((1 - 0.2 x) / (x - 0.2) - 1) / 0.335: 12.3 months at x 0.38, 5.1 at 0.6, 0 at 1. Prices above 1 get no stock.
+
+What repeats between runs (five full runs, 1362): settled price per good, range 0.21-1.39, run-to-run sd 0.011; stock per market and good, correlation of logs 0.98, about 18 % apart. The stock the formula gives from 1337 flows is about half of 1362's, because the start economy is smaller; it is the price that has to be right, not the stock.
+
+| Check on a day-0 save, target against the settled price, value-weighted | typical miss | mean |
+| --- | --- | --- |
+| No added stock | 157 % | +139 % |
+| True flows of the save | 22 % | +2 % |
+| Model flows, engine factors from this save | 30 % | +9 % |
+| Model flows, engine factors from a save of 2026-10-20 | 30 % | +4 % |
+| Model flows, engine factors from a save of 2026-09-20 | 31 % | +2 % |
+
+Stock is capped so a market stays at 85 % of its ceiling (275 + 100 x the centre's development): at 90 % `LOCAL_OVERSUPPLY_STOCKPILE_THRESHOLD` stops the AI building producers of the good there. The first version had no cap and left 190 rows above 90 %.
+
+In game, first version (median settled prices, no cap), full world, 13 monthly saves against the same build without the stock: stock 27 months of supply in the first month, 39 by month 10 (without 2 and 6); price / default 0.95, 0.67, 0.52, 0.46 at months 1, 6, 10, 13 (without 1.03, 0.87, 0.74 at 1, 6, 10; 0.42 in 1348). The target reached 0.38 at month 13, below that 0.42, so settled prices are now volume-weighted per good, not the median market. Unmet pop demand 12 against 27 % in month 1, 7 against 9.5 % at month 10. 92 % of the planned value landed; the rest hit ceilings. Building profit -26 % and tax paid -27 % at month 10, as intended; workers -6 %; constructions, food and people unchanged.
+
+Model flows alone, without the factors, miss by 53 %: pop demand is off by up to 100x per good (wealth rules, upper-class goods) and method choice is not modelled, but these errors are stable per good. A 30 % error in a flow moves the target by about 10 %. Replay with flows as they were, months until prices sit within 5 % of the 1348 level: 124 now, 23 with filled stocks at price speed 0.15, 35 at 0.10, 71 at 0.05; first-year moves 6.4, 4.9, 2.7 % a month (now 4-5).
+
+Only goods a market has (2026-11-08, Jan, after a player found chili in Old World markets and elephants, camels and lacquerware in European and American ones). The plan put stock wherever a market had a flow, and its pop demand is the goods files spread over every market. The engine gives pops demand only for goods a market has (day-0 save: chili pop demand in the 5 producing markets, none elsewhere), so the injection itself brought the goods in. Now a vanilla good gets stock only where the market produces it at game start, vanilla's `is_produced_in_market`; PP's own goods (victuals) go anywhere.
+
+Which goods a market produces comes from saves, `start_market_goods.csv`, written by `ppc start-stock presence` from a new game on day 0 and a month in (union). The model's own production is not good enough for this: against the day-0 save it lists 410 market goods the save does not make and misses 218 (averaged method slots, base production, and `config/start_markets.csv` holds the markets after the first monthly tick, 12 % of locations sit elsewhere on day 0). What is produced barely changes over the first months (4,353 market goods on day 0, 4,399 a month in, 4,202 in December). Goods only traded in on day 0 get no stock: the market does not produce them, trade brings them as in vanilla.
+
+Effect: 4,077 rows, 3.45 M gold (was 6,550, 3.81 M). Of the dropped rows 1,976 were goods absent on day 0 (245 k gold: elephants 106 markets, potato 109, maize 101, chili 90, olives 89, cocoa 84, saffron 79), 423 traded in on day 0 (100 k), 131 only in the engine's own stock (21 k). Engine factors not recalibrated: in producing markets the pop flow of goods whose demand the engine gates is still the world factor spread over all markets, so their stock there is on the low side.
+
+PP's start makes some goods vanilla's start does not (leather 67 markets, gold 26, millet 25, from PP's start buildings); those keep their stock. Old World crops in the Americas: PP's start wheat and millet farms make wheat in Azcapotzalco and Kuskatan and millet in Azcapotzalco on day 0 (vanilla's start makes neither in the Americas), so these keep wheat and millet stock; that is the start placement, not the stock.
+
+## 8f. How often the AI opens a trade (2026-11-04)
+
+`ADJUST_TRADE_ROUTE_CHANCE` 0.25 (vanilla 0.5). Each country goes through each market about once a month, closes trades that lose money (no roll), lists possible new trades best first and rolls this chance on each until its capacity is used. So it only slows opening, and a trader may skip the best deal for the next.
+
+Tested in game from one save of run 4fe06a72, two pairs of 30 months (start 1532 and 1535), one run per arm, 0.5 against 0.25. New bookers at the same price gap halve (0.26 to 0.12 of traders). New trades 503 to 390 a month, country trade flows change 12 instead of 15 % a month. Trade makes about a third of monthly price variance; the part credited to trade falls 16-20 %, total price variance about 7 %, value in months moving over 5 % 10-13 %. Trade value -2.4 %, unmet pop demand +0.1 points. Two 0.5 runs from one save differed by more than the 7 %, so the change in trader behaviour is clear and the price effect alone is within one run's noise. The Kyoto-Akita cannon loop died about a year sooner; from a calm start a new loop grew at Dadu-Kaifeng at 0.5, none at 0.25. Long-run AI reaction not measured.
+
+## 8g. Slaves goods and the people they carry (2026-11-27)
+
+A traded unit of `slaves_goods` is goods to the market and people only sometimes. People per unit = 1,000 x
+`TRADE_SLAVE_FACTOR` (0.2) x min(1, slaves standing at the selling market's slave market and slave centre sites, in
+thousands, / units that market ships that month), shared equally over the buying market's locations with open slave
+jobs (none: nobody moves, the goods still arrive). Making the good removes nobody; people become slaves by building
+enslavement (at most 1 % of the largest eligible pop of the location a month), raids and reproduction.
+
+Measured on runs b18a10d6, 5d232536 and defb89f2: the Americas bought most of their slaves goods from the Maghreb and
+Western Europe, whose sites hold almost no slaves, so 9-33 units a month landed 2-300 people; West Africa held 0.3-3.4 M
+slaves at its slave centres but sold 1-85 units a month, mostly to Europe. In the one save where it sold 58 units to
+Brazil, 4,462 people landed there that month (the formula gave 4,467).
+
+PP since 2026-11-27 (constructor AGENTS.md "Slave Trade"): slave markets make 0.5 a level (vanilla 2.0, margin kept),
+slave centres 2.0 (vanilla 1) and enslave 0.3 (0.2), the slave plantations ask 0.1 a worked level (0.3 before, the input
+cost kept). The trade engine and the AI's route choice are vanilla; the levers are what each building makes and asks.
+Expected: 25-35 West African units a month land 5-7,000 people while plantations open jobs. Not tested in game.
+
+## 8h. Cash crops across the Atlantic (2026-11-27)
+
+Sugar, cotton, tobacco and dyes sit in world balance at about 0.5-0.6 of default like most goods (runs b18a10d6,
+5d232536, defb89f2). Coffee and cocoa are the exception: Europe pays 1.3-1.8x default for coffee with about half its pop
+demand unmet, while American markets hold 50-150 months of both. The trade per unit of merchant capacity earns too
+little to carry them, as for sugar and tobacco (section on plantations in constructor AGENTS.md), so all five plantation
+crops ship at transport cost 0.5 (vanilla 1); dyes keep 1.
+
+Pop demand factors (`[stockpile_prices.pop_demand]`, 2026-11-01 from run 67859be2, where demand ran above supply):
+tobacco 0.5 -> 0.65 and sugar 0.7 -> 0.8. Tobacco carried 38 months of stock after its demand opened around 1640, so its
+reason was gone; both moved toward vanilla, the direction history gives (mass goods in Europe after 1650). At the same
+prices that is +30 % pop demand for tobacco and +14 % for sugar. Not tested in game.
+
+## 8i. Trade range by land and by sea (2026-11-29, run 0f0a5482)
+
+Engine (EU5 1.4.9): one trade range per country, R = trade_range x (1 + trade_range_modifier); a traded unit uses
+transport cost x (1 + max(0, 5 x C - R) / 300) capacity (`MERCHANT_ROUTE_COST_MULTIPLIER`, PP's
+`MERCHANT_DISTANCE_COST_DIVISOR`). C = port + sea / (1 + trade_sea_efficiency) + land / (1 + trade_land_efficiency) +
+mixed / (1 + mean), between the trade's two markets; sea steps count 0.3 of their length, each port 5, rivers less than
+land. `naval_range` is the navy's range; no trade rule reads it. On the 1337 map one raw cost point is about 15-30 km of
+sea (long ocean legs at the top) or 4-8 km of land (Alps 4, plains and steppe 6-8): land is 3-5x dearer per km.
+
+Measured (range implied from each surcharged trade, 5 x C - 300 x (factor - 1); C = `trades.path_cost` / 10):
+
+| | 1342 | 1452 | 1552 | 1652 | 1752 | 1837 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Venice / Genoa / Hansa | 1,100 | 1,400-1,600 | 1,300-1,900 | 2,300-2,700 | 2,700-3,000 | 2,700-3,000 |
+| France / Ottomans / Hungary | 1,000 | 900-1,350 | 1,350-1,600 | 900-2,000 | 1,850-2,300 | 1,850-2,250 |
+| Muscovy | 820 | 990 | 990 | 1,200 | 1,440 | 1,400 |
+| world median | 1,030 | 1,080 | 1,210 | 1,500 | 1,700 | 1,960 |
+| trade value paying a surcharge | 33 % | 25 % | 24 % | 26 % | 19 % | 18 % |
+| value on routes 5 x C > 2,000 | 1 % | 2 % | 3 % | 8 % | 18 % | 23 % |
+
+Judged against history: 1342 is right (Venice-Alexandria C 154, -Constantinople 154, -Caffa 188, -Bruges 166,
+Lubeck-London 80 are free; Genoa-Caffa 220 pays 1.0-1.3x; Venice-Nuremberg 119 free; Tabriz-Samarkand 252 1.9x,
+Cairo-Timbuktu 514 6x, the whole Silk Road 880 14x). The Atlantic opens in the 16th century (Seville-Havana 411, about
+1.2x for a trade nation in 1552). The ocean routes to Asia stayed dear: Lisbon-Calicut 600-630 about 5x for Portugal in
+1552 and 3.4x for a Global Trade land power in 1752, Lisbon-Canton 890 about 4.5x for a trade nation in 1752, and
+Europe-Asia trade was 0.4 % of world trade value then. Late land ranges reach 1,500-3,000 km overland, generous for bulk,
+but land trade is 20-25 % of trade value and long land routes carry high-value goods; tightening land would also cut
+Asia's inland trade, so land stays.
+
+Change (2026-11-29, Jan): Global Trade's `trade_sea_efficiency` 0.15 -> 0.50. Holders: 30 countries and 12 % of trade
+value in 1602, 59 % in 1752, 85 % in 1837. Lisbon-Canton about 1.5x, Lisbon-Calicut 1.0-1.4x in the 18th century; land
+and everything before about 1600 unchanged (merchant house sites of 1342 too). Static estimate on the run's trades:
+capacity for the same trades -4 to -6 % from 1652, surcharged value 18 % -> 6 % in 1837. Not tested in game; the AI's
+use of the spare capacity is not modelled. Named route costs from the matrices in
+`pp_workspace/trade_range_study/sim/data` (run 77768726).
 
 ## 7. Open
 

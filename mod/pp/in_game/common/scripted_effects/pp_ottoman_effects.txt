@@ -1,0 +1,37 @@
+﻿# Ottoman aim (docs/country_finetunes.md): the war for Egypt, declared by events/pp_ottoman_events.txt pp_ottoman.3-.8
+# on whoever holds Cairo (pp_ottoman_egypt_war_ready). Before it, the treaties with Cairo's owner end (a royal marriage
+# made the AI score the Mamluks at a tenth, run 2ae8dd7a 1490 and 1537) and both become rivals and historical rivals
+# (a rival blocks a new royal marriage in the AI's diplomatic chances). Take-capital war goal: conquered land costs
+# half in the peace. Scope: the Ottoman country.
+pp_ottoman_declare_egypt_war = {
+	location:cairo.owner = { save_scope_as = pp_ottoman_egypt_target }
+	annul_all_treaties_with = scope:pp_ottoman_egypt_target
+	if = {
+		limit = { NOT = { is_rival_of = scope:pp_ottoman_egypt_target } }
+		add_rival = scope:pp_ottoman_egypt_target
+	}
+	add_historical_rival = scope:pp_ottoman_egypt_target
+	scope:pp_ottoman_egypt_target = {
+		if = {
+			limit = { NOT = { is_rival_of = root } }
+			add_rival = root
+		}
+		add_historical_rival = root
+	}
+	add_casus_belli = {
+		target = scope:pp_ottoman_egypt_target
+		type = casus_belli:cb_annex
+	}
+	declare_war_with_cb = {
+		target = scope:pp_ottoman_egypt_target
+		type = casus_belli:cb_annex
+	}
+	# change_variable on an unset variable is a script error (1.4.9): set the first one.
+	if = {
+		limit = { has_variable = pp_ottoman_egypt_wars }
+		change_variable = { name = pp_ottoman_egypt_wars add = 1 }
+	}
+	else = {
+		set_variable = { name = pp_ottoman_egypt_wars value = 1 }
+	}
+}

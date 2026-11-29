@@ -33,30 +33,30 @@ building:
     graphical_tags = { factory_small }
     unique_production_methods = {
         pp_paper_guild_paper_guild_leather_maintenance = {
-            leather = 0.17
-            alum = 0.02
-            lumber = 0.136
-            manual_labor = 0.12
+            leather = 0.15
+            alum = 0.018
+            lumber = 0.12
+            manual_labor = 0.21
             produced = paper
             output = 0.5
             debug_max_profit = guild_profit_margin
             category = guild_input
         }
         pp_paper_guild_paper_guild_fiber_pulp_maintenance = {
-            fiber_crops = 0.64
-            alum = 0.025
-            lumber = 0.168
-            manual_labor = 0.28
+            fiber_crops = 0.58
+            alum = 0.023
+            lumber = 0.15
+            manual_labor = 0.44
             produced = paper
             output = 1.0
             debug_max_profit = guild_profit_margin
             category = guild_input
         }
         pp_paper_guild_paper_guild_cloth_maintenance = {
-            cloth = 0.5
-            alum = 0.012
-            lumber = 0.079
-            manual_labor = 0.26
+            cloth = 0.44
+            alum = 0.011
+            lumber = 0.07
+            manual_labor = 0.46
             produced = paper
             output = 1.0
             debug_max_profit = guild_profit_margin
@@ -65,9 +65,9 @@ building:
     }
     unique_production_methods = {
         pp_paper_guild_market_sales = {
-            offset = 0.01
+            offset = 0.017
             produced = paper
-            output = 0.005
+            output = 0.009
             category = building_maintenance
         }
     }
@@ -78,6 +78,9 @@ building:
     # Non-raw producer: double price and triple level cost (2026-09-30, urbanisation brake).
     increase_per_level_cost = 0.63
     price = pp_paper_guild_price
+    raw_modifier = {
+        local_pp_paper_line_levels = 1  # paper rights 2026-11-18: line levels for the town rights
+    }
 prices:
   - key: pp_paper_guild_price
     body: |2-
@@ -94,8 +97,11 @@ localization:
     pp_paper_guild_price: "[ShowBuildingTypeName('paper_guild')|e] Price"
     paper_guild_slot_0: "[ShowBuildingTypeName('paper_guild')|e] Work"
     pp_paper_guild_paper_guild_leather_maintenance: Animal Parchment
+    pp_paper_guild_paper_guild_leather_maintenance_desc: "Animal skins are soaked in lime, scraped and stretched on frames to dry into parchment and vellum. It was the writing material of medieval Europe before paper spread, and charters and fine books still use it."
     pp_paper_guild_paper_guild_fiber_pulp_maintenance: Fiber Pulp Paper
+    pp_paper_guild_paper_guild_fiber_pulp_maintenance_desc: "Bark and plant fibres are beaten to pulp, and the papermaker lifts a thin sheet on a screen. Paper was invented in China this way and reached the West through the Islamic world."
     pp_paper_guild_paper_guild_cloth_maintenance: Rag Paper
+    pp_paper_guild_paper_guild_cloth_maintenance_desc: "Old linen rags are rotted, beaten to pulp and formed into sheets on wire moulds, then sized with gelatine. Fabriano in Italy made the craft famous."
     pp_paper_guild_market_sales: Market Sales
     pp_paper_guild_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
     paper_guild_slot_1: Market

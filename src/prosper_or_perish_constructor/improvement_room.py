@@ -76,6 +76,9 @@ class RoomModel:
     # member may stand
     locations: pl.DataFrame
     restricted: frozenset[str] = field(default_factory=frozenset)  # members that count only where they stand
+    # cap factors ([worldbuilder.improvement_cap_factor], buildings.cap_factor_spec): member -> (base, {advance: step});
+    # the member's cap = (base + the owner's steps) x the unit's cap, before the other members' levels come off
+    factors: dict[str, tuple[float, dict[str, float]]] = field(default_factory=dict)
 
 
 def unlocking_files(roots: Iterable[Path], keys: Collection[str]) -> dict[str, set[str]]:
@@ -143,15 +146,16 @@ def gate_expr(rules: list[dict[str, list[str]]], columns: set[str]) -> pl.Expr:
     return pl.any_horizontal(ors)
 
 
-def levels_expr(equation: Mapping[str, Any], scale: float, columns: set[str]) -> pl.Expr:
-    """Base + the matching class terms (levels at development 0), rounded as the script writes them (two decimals)."""
+def levels_expr(equation: Mapping[str, Any], scale: float, columns: set[str], offset: float = 0.0) -> pl.Expr:
+    """Base (+ the merge offset, buildings.merge_rounding) + the matching class terms (levels at development 0), rounded
+    as the script writes them (two decimals)."""
     by_attribute: dict[str, dict[str, float]] = {}
     for term in equation["class_terms"]:
         levels = round(float(term["levels"]) * scale, 2)
         if levels:
             values = by_attribute.setdefault(str(term["attribute"]), {})
             values[str(term["value"]).lower()] = values.get(str(term["value"]).lower(), 0.0) + levels
-    expr = pl.lit(round(float(equation["base_levels"]) * scale, 2))
+    expr = pl.lit(round(float(equation["base_levels"]) * scale + offset, 2))
     for attribute, values in by_attribute.items():
         if attribute not in columns:
             raise ValueError(f"cap equation tests {attribute!r}, which the location attributes lack")
@@ -161,11 +165,14 @@ def levels_expr(equation: Mapping[str, Any], scale: float, columns: set[str]) ->
 
 def build_model(bar: arable_land_bar.Model, building_map: Mapping[str, str], niche: Mapping[str, Mapping[str, Any]],
                 building_types: pl.DataFrame, attributes: pl.DataFrame, *, level_scale: Mapping[str, float] | None = None,
-                level_limit: int = 15, restricted: Collection[str] = ()) -> RoomModel:
+                level_limit: int = 15, restricted: Collection[str] = (), raw: Mapping[str, Any] | None = None) -> RoomModel:
     """The caps per location: ``bar`` the improvement units, ``building_map`` World Builder class -> blueprint key,
     ``niche`` the niche members (family, structured gate), ``building_types`` the handover's (building, level_limit,
     gate_json, cap_equation_json), ``attributes`` one row per location (location_tag + attribute classes) and
-    ``restricted`` the members that give their land only where they stand (regional unlocks, culture locks)."""
+    ``restricted`` the members that give their land only where they stand (regional unlocks, culture locks); ``raw``
+    the ``[worldbuilder]`` section (its ``level_rounding`` for merged levels, buildings.merge_rounding)."""
+    from prosper_or_perish_constructor.worldbuilder.buildings import merge_rounding
+
     scale_of = dict(level_scale or {})
     kind_of = {key: kind for kind, key in building_map.items()}
     rows = {str(r["building"]): r for r in building_types.iter_rows(named=True)}
@@ -181,6 +188,7 @@ def build_model(bar: arable_land_bar.Model, building_map: Mapping[str, str], nic
         # a shared cap's equation is its first class's (buildings.write_caps writes the group's terms once)
         kind = kinds[0]
         scale = float(scale_of.get(building_map[kind], scale_of.get(kind, 1.0)))
+        offset, first_level = merge_rounding(raw, scale)
         equation = json.loads(str(rows[kind]["cap_equation_json"]))
         limit = int(round(int(rows[kind].get("level_limit") or level_limit) * scale))
         unit = Unit(bar_unit.equation, limit, tuple(keys))
@@ -198,7 +206,7 @@ def build_model(bar: arable_land_bar.Model, building_map: Mapping[str, str], nic
             gate_columns.append(gate.alias(building.key))
         frame = attributes.select(
             "location_tag",
-            levels_expr(equation, scale, columns).alias("base"),
+            levels_expr(equation, scale, columns, offset).alias("base"),
             pl.lit(round(float(equation["levels_per_development_point"]) * scale, 4)).alias("slope"),
             *gate_columns,
         )
@@ -214,12 +222,13 @@ def build_model(bar: arable_land_bar.Model, building_map: Mapping[str, str], nic
                          .join(passing.select("location_tag").unique(), on="location_tag", how="semi")
                          .join(best, on="location_tag", how="left")
                          .with_columns(pl.col("best_land").fill_null(0.0), pl.lit(unit.equation).alias("unit"),
-                                       pl.lit(float(limit)).alias("limit")))
+                                       pl.lit(float(limit)).alias("limit"),
+                                       pl.lit(first_level, dtype=pl.Float64).alias("first_level")))
     return RoomModel(
         units=units,
         members=pl.DataFrame(members, schema={"building_type": pl.String, "unit": pl.String, "land": pl.Float64}),
         member_gates=pl.concat(member_gates),
-        locations=pl.concat(locations).select("location_tag", "unit", "base", "slope", "limit", "best_land"),
+        locations=pl.concat(locations).select("location_tag", "unit", "base", "slope", "limit", "best_land", "first_level"),
         restricted=frozenset(restricted),
     )
 
@@ -249,10 +258,17 @@ def load_model(repo: Path, project: Path) -> RoomModel:
     coast = setup_sea_coast(mod_root)
     if coast is not None and "is_coastal" in attributes.columns:
         attributes = attributes.with_columns(pl.col("location_tag").is_in(sorted(coast)).cast(pl.String).alias("is_coastal"))
+    from prosper_or_perish_constructor.worldbuilder.buildings import cap_factor_spec
+
     keys = {b.key for unit in bar.units for b in unit.members}
     restricted = regional(unlocking_files([game, mod_root], keys)) | culture_locked(cfg.niche)
-    return build_model(bar, cfg.building_map, cfg.niche, contract.building_types, attributes,
-                       level_scale=cfg.level_scale, level_limit=cfg.level_limit, restricted=restricted & keys)
+    model = build_model(bar, cfg.building_map, cfg.niche, contract.building_types, attributes,
+                        level_scale=cfg.level_scale, level_limit=cfg.level_limit, restricted=restricted & keys, raw=cfg.raw)
+    for key in keys:
+        spec = cap_factor_spec(cfg, key)
+        if spec["base"] != 1 or spec["advances"]:
+            model.factors[key] = (float(spec["base"]), dict(spec["advances"]))
+    return model
 
 
 def location_caps(model: RoomModel, locations: pl.DataFrame, unit: str | None = None) -> pl.DataFrame:
@@ -262,42 +278,73 @@ def location_caps(model: RoomModel, locations: pl.DataFrame, unit: str | None = 
     return (
         locations.select("snapshot_id", "slug", "development")
         .join(static, left_on="slug", right_on="location_tag", how="inner")
+        .with_columns((pl.col("base") + pl.col("slope") * pl.col("development").fill_null(0.0)).alias("_sum"))
         .with_columns(
-            (pl.min_horizontal(pl.col("base") + pl.col("slope") * pl.col("development").fill_null(0.0), pl.col("limit"))
-             + EPSILON).floor().clip(lower_bound=0.0).alias("cap"))
+            (pl.min_horizontal(pl.col("_sum"), pl.col("limit")) + EPSILON).floor().clip(lower_bound=0.0).alias("cap"))
+        # merged levels keep one level where the unmerged cap held one (buildings.merge_rounding)
+        .with_columns(pl.when(pl.col("_sum") + EPSILON >= pl.col("first_level")).then(pl.max_horizontal("cap", pl.lit(1.0)))
+                      .otherwise(pl.col("cap")).alias("cap"))
         .select("snapshot_id", "slug", "unit", "cap", "best_land")
     )
 
 
-def room(model: RoomModel, locations: pl.DataFrame, buildings: pl.DataFrame) -> pl.DataFrame:
+def member_factors(model: RoomModel, owned: pl.DataFrame, advances: pl.DataFrame | None) -> pl.DataFrame:
+    """snapshot_id, slug, building_type, factor: the cap factor of each factor member in each owned location (its base
+    plus the steps of the owner's advances; ``advances``: snapshot_id, country_id, advance, or None for the base)."""
+    rows = []
+    for key, (base, steps) in model.factors.items():
+        frame = owned.select("snapshot_id", "slug", "owner").with_columns(pl.lit(key).alias("building_type"), pl.lit(float(base)).alias("factor"))
+        if steps and advances is not None and advances.height:
+            held = (advances.filter(pl.col("advance").is_in(list(steps)))
+                    .with_columns(pl.col("advance").replace_strict(steps, return_dtype=pl.Float64).alias("step"))
+                    .group_by("snapshot_id", pl.col("country_id").alias("owner")).agg(pl.col("step").sum()))
+            frame = (frame.join(held, on=["snapshot_id", "owner"], how="left")
+                     .with_columns((pl.col("factor") + pl.col("step").fill_null(0.0)).alias("factor")).drop("step"))
+        rows.append(frame.drop("owner"))
+    return pl.concat(rows) if rows else pl.DataFrame(schema={"snapshot_id": pl.String, "slug": pl.String, "building_type": pl.String, "factor": pl.Float64})
+
+
+def room(model: RoomModel, locations: pl.DataFrame, buildings: pl.DataFrame, advances: pl.DataFrame | None = None) -> pl.DataFrame:
     """Per save and unit: built, possible, total and over-cap levels, and built, possible and total land.
 
     ``locations``: snapshot_id, slug, owner, development (one row per location and save); ``buildings``: snapshot_id,
     location_slug, building_type, level. Only owned locations count. One unit at a time (a whole run at once is millions
-    of location rows)."""
-    owned = locations.filter(pl.col("owner").is_not_null() & (pl.col("owner") > 0)).select("snapshot_id", "slug", "development")
+    of location rows). A member with a cap factor (``model.factors``, polders since 2026-11-28) may stand at factor x the
+    unit's cap where it stands (``advances``: snapshot_id, country_id, advance, the owners' advances for the steps; the
+    base factor alone without them)."""
+    owned = locations.filter(pl.col("owner").is_not_null() & (pl.col("owner") > 0)).select("snapshot_id", "slug", "development", "owner")
+    factors = member_factors(model, owned, advances)
     standing = (
         buildings.select("snapshot_id", pl.col("location_slug").alias("slug"), "building_type", "level")
         .join(model.members, on="building_type", how="inner")
         .join(owned.select("snapshot_id", "slug"), on=["snapshot_id", "slug"], how="semi")
+        .join(factors, on=["snapshot_id", "slug", "building_type"], how="left")
+        .with_columns(pl.col("factor").fill_null(1.0))
         .group_by("snapshot_id", "slug", "unit")
         .agg(pl.col("level").sum().alias("built"), (pl.col("level") * pl.col("land")).sum().alias("built_land"),
-             pl.col("land").max().alias("standing_land"))
+             pl.col("land").max().alias("standing_land"), pl.col("factor").max().alias("standing_factor"),
+             (pl.col("land") * pl.col("factor")).max().alias("standing_factor_land"))
     )
+    owned = owned.drop("owner")
     keys = ["snapshot_id", "slug", "unit"]
     parts = []
     for unit in model.units:
         rows = (
             location_caps(model, owned, unit.equation)
             .join(standing.filter(pl.col("unit") == unit.equation), on=keys, how="full", coalesce=True)
-            .with_columns(pl.col(c).fill_null(0.0) for c in ("cap", "best_land", "built", "built_land", "standing_land"))
+            .with_columns(pl.col(c).fill_null(0.0) for c in ("cap", "best_land", "built", "built_land", "standing_land", "standing_factor_land"))
+            .with_columns(pl.col("standing_factor").fill_null(1.0))
+            # a factor member standing there may fill factor x the cap (the engine floors its max level)
+            .with_columns((pl.col("cap") * pl.col("standing_factor") + 1e-9).floor().alias("_room"))
             .with_columns(
-                pl.max_horizontal("cap", "built").alias("total"),
-                (pl.col("built") - pl.col("cap")).clip(lower_bound=0.0).alias("over_cap"),
+                pl.max_horizontal("_room", "built").alias("total"),
+                (pl.col("built") - pl.col("_room")).clip(lower_bound=0.0).alias("over_cap"),
                 # a member standing there gives its land: a regional or culture-locked one too (and one the gates say
-                # cannot stand there, a coast the setup moved)
-                pl.max_horizontal(pl.col("cap") * pl.max_horizontal("best_land", "standing_land"), "built_land").alias("total_land"),
+                # cannot stand there, a coast the setup moved); a factor member its land x its factor
+                pl.max_horizontal(pl.col("cap") * pl.max_horizontal("best_land", "standing_land", "standing_factor_land"),
+                                  "built_land").alias("total_land"),
             )
+            .drop("_room")
             .with_columns((pl.col("total") - pl.col("built")).alias("possible"),
                           (pl.col("total_land") - pl.col("built_land")).alias("possible_land"))
             .group_by("snapshot_id", "unit").agg(pl.col(c).sum() for c in SUMS)

@@ -17,15 +17,22 @@ from eu5gameparser.clausewitz.parser import parse_file
 from eu5gameparser.clausewitz.syntax import CList, Value
 from eu5gameparser.load_order import MergedEntry, load_merged_directory, load_profile
 from prosper_or_perish_constructor import yaml_io
+from prosper_or_perish_constructor.blank_effects import STRUCTURAL_KEYS, UNLOCK_COLLECTIONS
 
 
 ROOT = Path(__file__).resolve().parents[1]
 LOAD_ORDER = ROOT / "constructor.load_order.toml"
-MOD_ROOT = ROOT / "mod" / "Prosper or Perish (Population Growth & Food Rework)"
+MOD_ROOT = ROOT / "mod" / "pp"
 MOD_ADVANCES = MOD_ROOT / "in_game" / "common" / "advances"
 BLUEPRINT_ROOT = ROOT / "blueprints" / "accepted"
 MANIFEST_PATH = ROOT / "blueprints" / "buildings.manifest.yml"
 GENERATED_REDIRECTS = "pp_rgo_building_cost_redirects.txt"
+# The starting technology ladder (start_technology.py): its INJECTs set the level of vanilla and mod advances (an
+# INJECT of an existing starting_technology_level replaces it, tested in game 2026-11-25) and its REPLACE blocks are
+# checked against the effective advance by tests/test_start_technology.py.
+GENERATED_START_TECHNOLOGY = "zz_pp_start_technology.txt"
+# literacy_sources.py: the cut country-wide literacy bonuses, guarded by tests/test_literacy_sources.py
+GENERATED_LITERACY_SOURCES = "zz_pp_literacy_sources.txt"
 
 AGES = (
     "age_1_traditions",
@@ -35,12 +42,6 @@ AGES = (
     "age_5_absolutism",
     "age_6_revolutions",
 )
-# Keys of an advance that are not modifiers.
-STRUCTURAL_KEYS = {
-    "age", "icon", "requires", "for", "research_cost", "depth", "potential", "allow", "ai_weight",
-    "starting_technology_level", "in_tree_of", "government", "country_type", "content_priority",
-    "ai_preference_tags", "allow_children", "modifier_while_progressing", "pure_tooltip_entry",
-}
 # Keys an advance holds once; a second copy after an inject is a bug (modifier keys add up and may repeat).
 SINGLE_KEYS = {
     "age", "icon", "for", "research_cost", "depth", "potential", "allow", "ai_weight", "starting_technology_level",
@@ -50,24 +51,12 @@ SINGLE_KEYS = {
 # methods (paper guild, paper mill, Scottish whisky, Bavarian beer, Mesoamerican copper and obsidian). That vanilla
 # line no longer reaches anything, so the same advance must unlock the mod's copy (`pp_<building>_<vanilla method>`,
 # a TRY_INJECT advancement in the building's blueprint); otherwise the copy is available without the research.
-# unlock_* key -> collection holding its targets (checked for advances the mod touches).
-UNLOCK_COLLECTIONS = {
-    "unlock_building": "building_types",
-    "unlock_unit": "unit_types",
-    "unlock_government_reform": "government_reforms",
-    "unlock_cabinet_action": "cabinet_actions",
-    "unlock_estate_privilege": "estate_privileges",
-    "unlock_town_rights": "town_rights",
-    "unlock_levy": "levies",
-    "unlock_road_type": "road_types",
-    "unlock_subject_type": "subject_types",
-    "unlock_casus_belli": "casus_belli",
-    "unlock_law": "laws",
-}
 # Every difference between a mod REPLACE and the current vanilla advance, as (dropped vanilla lines, added mod lines).
 # A vanilla update that changes a replaced advance shows up here: merge the change into the REPLACE unless the mod
 # overrides that line on purpose, then update this table.
 DELIBERATE_REPLACE_DIFFERENCES: dict[str, tuple[set[str], set[str]]] = {
+    # 2026-11-25 (Jan): the Burgtor stands from the start; its advance gives a level instead of unlocking it
+    "hsa_hanseatic_fortifications": ({"unlock_building = hsa_burgtor"}, {"pp_hsa_burgtor_levels = 1"}),
     # Public Health (2026-10-05): growth comes only from food, so growth -> disease resistance; the population
     # capacity % that came with it became more resistance on 2026-10-27 (Jan: capacity is farmland)
     "sanitation_advance": (
@@ -79,16 +68,19 @@ DELIBERATE_REPLACE_DIFFERENCES: dict[str, tuple[set[str], set[str]]] = {
         {"global_disease_resistance = 0.13"},
     ),
     # trade (2026-10-07, Jan): a little cheaper merchants for the printing countries
+    # literacy (2026-11-26, Jan): the all-class cap goes to the three estates (literacy_sources.py checks these lines)
     "printing_press_advance": (
-        set(),
-        {"merchant_maintenance_efficiency = 0.1"}
+        {"global_max_literacy = 10"},
+        {"global_nobles_max_literacy = 10", "global_clergy_max_literacy = 10", "global_burghers_max_literacy = 10",
+         "merchant_maintenance_efficiency = 0.1"}
         # specialization rights (2026-10-07): unlocked here, so their charters can be granted before
         | {f"unlock_town_rights = pp_{good}_rights" for good in (
             "cloth", "fine_cloth", "leather", "pottery", "furniture", "glass", "jewelry", "porcelain", "lacquerware",
-            "beer", "liquor", "books", "tools", "weaponry", "firearms", "cannons", "naval_supplies")},
+            "beer", "liquor", "books", "paper", "tools", "weaponry", "firearms", "cannons", "naval_supplies")},
     ),
     # trade (2026-10-07, Jan): Global Trade countries' long sea hauls use a bit less merchant capacity
-    "global_trade_advance": (set(), {"trade_sea_efficiency = 0.15"}),
+    # (2026-11-29, Jan: 0.15 -> 0.50, the ocean routes of the 17th and 18th century in range; land unchanged)
+    "global_trade_advance": (set(), {"trade_sea_efficiency = 0.5"}),
     # food purchase efficiency does nothing in PP (2026-10-17, Jan): live food modifiers instead
     "peasant_connections_advance": ({"food_purchase_efficiency = 0.2"}, {"global_peasants_food_consumption = -0.03"}),
     "zan_food_imports": ({"food_purchase_efficiency = 0.1"}, {"global_victuals_output_modifier = 0.03"}),
@@ -115,9 +107,15 @@ DELIBERATE_REPLACE_DIFFERENCES: dict[str, tuple[set[str], set[str]]] = {
         {"global_iron_output_modifier = 0.1", "expand_rgo_mining_cost_modifier = -0.1"},
         {"global_rural_build_buildings_efficiency = 0.05"},
     ),
+    # copper and tin producers research it behind the common pike and shot (2026-11-02, Jan): the AI left it to small countries
     "new_currency_demands": (
-        {"global_copper_output_modifier = 0.25", "global_tin_output_modifier = 0.1"},
-        {"unlock_building = copper_mine_adit", "unlock_building = tin_stamping_mill"},
+        {"global_copper_output_modifier = 0.25", "global_tin_output_modifier = 0.1", "requires = blast_furnace"},
+        {
+            "requires = pike_and_shot_advance",
+            "unlock_building = copper_mine_adit",
+            "unlock_building = tin_stamping_mill",
+            "ai_weight = {if={limit={OR={produced_in_country:copper>0 produced_in_country:tin>0}} add=200}}",
+        },
     ),
     "green_vitriol": (set(), {"unlock_building = alum_works"}),
     "renaissance_sculptures": (
@@ -160,8 +158,12 @@ DELIBERATE_REPLACE_DIFFERENCES: dict[str, tuple[set[str], set[str]]] = {
         {"unlock_building = coal_mine_revolutions"},
     ),
     "saiger_process_discovery": (
-        {"global_lead_output_modifier = 0.2", "global_silver_output_modifier = 0.2"},
-        {"unlock_building = silver_mine_improved"},
+        {"global_lead_output_modifier = 0.2", "global_silver_output_modifier = 0.2", "requires = blast_furnace"},
+        {
+            "requires = pike_and_shot_advance",
+            "unlock_building = silver_mine_improved",
+            "ai_weight = {if={limit={produced_in_country:silver>0} add=200}}",
+        },
     ),
     "lead_ore_dressing": ({"global_lead_output_modifier = 1.0"}, {"global_lead_output_modifier = 0.25"}),
     "bole_smelting": ({"global_lead_output_modifier = 1.0"}, {"unlock_building = lead_mine_bole_smelting"}),
@@ -189,6 +191,14 @@ DELIBERATE_REPLACE_DIFFERENCES: dict[str, tuple[set[str], set[str]]] = {
     ),
     # fur (2026-10-14, Jan): no age-6 fur output, fur output per worker already rose 1.0 -> 1.73 (run a3bd6176)
     "long_rifle": ({"global_fur_output_modifier = 0.3"}, set()),
+    # Maghreb control gifts (2026-11-27, Jan: inland should be hard; tests/test_maghreb_control.py)
+    "mor_atlas_strongholds": (
+        {"hills_proximity_impact = -0.2", "mountains_proximity_impact = -0.33"},
+        {"hills_proximity_impact = -0.1", "mountains_proximity_impact = -0.165"},
+    ),
+    "moroccan_bay_a": ({"global_separatism = -0.05"}, {"global_separatism = -0.033"}),
+    "amazigh_group_agraw_council": ({"global_separatism = -0.05"}, {"global_separatism = -0.033"}),
+    "tun_caliphal_claim": ({"global_separatism = -0.05"}, {"global_separatism = -0.033"}),
 }
 # The mod keeps devastation recovery from these advances small (sticky devastation). EU5 1.4 halved the vanilla
 # bonus to +0.0025, so the injects were re-netted; the merged value must stay positive.
@@ -261,6 +271,8 @@ def test_mod_advance_patches_target_existing_vanilla_advances() -> None:
     for path in _mod_advance_files():
         for entry in parse_file(path).entries:
             mode, _, key = entry.key.rpartition(":")
+            if mode and path.name == GENERATED_START_TECHNOLOGY and key in created:
+                continue   # the ladder sets the level of the mod's own first-age advances too
             if mode and key not in vanilla:
                 offenders.append(f"{path.name}: {entry.key} patches an advance vanilla no longer has")
             elif not mode and key in vanilla:
@@ -380,16 +392,22 @@ def test_mod_touched_advances_hold_single_keys_once() -> None:
         for key, entry in _advances().items()
         if _mod_touched(entry)
         for name, count in Counter(item.key for item in entry.value.entries).items()
-        if name in SINGLE_KEYS and count > 1
+        if name in SINGLE_KEYS and count > 1 and not _ladder_level(entry, name)
     ]
     assert not offenders, "\n".join(offenders)
+
+
+def _ladder_level(entry: MergedEntry, name: str) -> bool:
+    """The ladder's INJECT of starting_technology_level, the last write to the advance (it replaces the old level)."""
+    return (name == "starting_technology_level" and Path(entry.source_history[-1].file).name == GENERATED_START_TECHNOLOGY
+            and sum(1 for item in entry.value.entries if item.key == name) == 2)
 
 
 def test_replaced_advances_differ_from_vanilla_only_where_the_mod_means_to() -> None:
     vanilla = _merged("advances", profile="vanilla")
     actual: dict[str, tuple[set[str], set[str]]] = {}
     for path in _mod_advance_files():
-        if path.name == GENERATED_REDIRECTS:
+        if path.name in (GENERATED_REDIRECTS, GENERATED_START_TECHNOLOGY, GENERATED_LITERACY_SOURCES):
             continue
         for entry in parse_file(path).entries:
             mode, _, key = entry.key.rpartition(":")

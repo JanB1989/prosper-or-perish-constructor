@@ -92,6 +92,59 @@ def test_save_flows_add_up_to_the_market_totals(tmp_path: Path) -> None:
     assert {k: len(v) for k, v in encoded.items()}["p"] == producers.height
 
 
+def test_labour_is_a_good_of_the_page_and_the_other_bookkeeping_goods_are_not(tmp_path: Path) -> None:
+    dataset = _dataset(tmp_path)
+    path = dataset / "tables" / "market_goods" / "playthrough_id=run" / "s1.parquet"
+    rows = pl.read_parquet(path)
+    extra = {c: [0.0, 0.0] for c in rows.columns}
+    # Paris: its 2k idle peasants make 2 labour, the weaver asks for 1; the offset good sits beside it
+    extra.update({"market_id": [1, 1], "good_id": ["manual_labor", "offset"], "price": [1.0, 1.0], "default_price": [5.0, 1.0],
+                  "supply": [4.0, 1.0], "demand": [1.0, 1.0], "supplied_Production": [2.0, 1.0],
+                  "demanded_Building": [1.0, 1.0], "taken_Building": [1.0, 1.0]})
+    pl.concat([rows, pl.DataFrame(extra, schema=rows.schema)]).write_parquet(path)
+    recipes = _recipes()
+    recipes.inputs = pl.concat([recipes.inputs, pl.DataFrame({"method": ["weave"], "good_id": ["manual_labor"], "per_level": [0.5]})])
+    recipes.base_production = {"wool": 0.5, "manual_labor": 1.0}
+    flows = rg.save_flows(dataset, "run", "s1", recipes)
+    listed = set(flows["market"]["good_id"].to_list())
+    assert "manual_labor" in listed and "offset" not in listed
+    bought = flows["consumers"].filter(pl.col("good_id") == "manual_labor")
+    assert bought["building_type"].to_list() == ["weaver"] and bought["wanted"].sum() == pytest.approx(1.0)
+    made = flows["producers"].filter(pl.col("good_id") == "manual_labor")
+    assert made["building_type"].to_list() == [rg.IDLE] and made["amount"].sum() == pytest.approx(2.0)
+
+
+def test_workforce_counts_every_employed_worker_once(tmp_path: Path) -> None:
+    """RGO workers make the raw material; a building's workers split over its goods by output value at the default price;
+    a building that makes only dummy goods or has no method is "no goods output" (good_id null); idle peasants never
+    count. The sum is every employed worker of the save."""
+    dataset = _dataset(tmp_path)
+    folder = dataset / "tables"
+    # the sheep farm runs a second slot that makes 1 cloth per level (value 3 vs 4 wool x 1): its 1k workers split 4:3;
+    # a tavern (Province Food only) and a manor (no method) employ 0.6k and 0.4k
+    pl.DataFrame({"building_id": [10, 11, 12, 12, 13], "production_method": ["weave", "weave", "graze", "shear", "serve"]}).write_parquet(
+        folder / "building_methods" / "playthrough_id=run" / "s1.parquet")
+    buildings = pl.read_parquet(folder / "buildings" / "playthrough_id=run" / "s1.parquet")
+    pl.concat([buildings, pl.DataFrame({"building_id": [13, 14], "building_type": ["tavern", "manor"], "location_id": [1, 2],
+                                        "market_id": [1, 2], "level": [1.0, 1.0], "employed": [0.6, 0.4]})]).write_parquet(
+        folder / "buildings" / "playthrough_id=run" / "s1.parquet")
+    recipes = _recipes()
+    recipes.outputs = pl.concat([recipes.outputs, pl.DataFrame({"method": ["shear", "serve"], "good_id": ["cloth", "local_food"], "per_level": [1.0, 5.0]})])
+    flows = rg.save_flows(dataset, "run", "s1", recipes)
+    work = flows["workforce"]
+    by_good = {g: w for g, w in work.group_by("good_id").agg(pl.col("workers").sum()).iter_rows()}
+    # weavers 1 + 0.25, the farm's cloth slot 3/7; wool: RGO 2 + farm 4/7; no goods output: tavern + manor
+    assert by_good["cloth"] == pytest.approx(1.25 + 3 / 7)
+    assert by_good["wool"] == pytest.approx(2.0 + 4 / 7)
+    assert by_good[None] == pytest.approx(1.0)
+    assert set(work.filter(pl.col("good_id").is_null())["building_type"]) == {"tavern", "manor"}
+    # every employed worker once: buildings 1 + 0.25 + 1 + 0.6 + 0.4, RGO 2 (the 2k idle peasants are not in it)
+    assert work["workers"].sum() == pytest.approx(5.25)
+    assert rg.IDLE not in set(work["building_type"])
+    f = rg.encode_save(flows, rg.Index())["f"]
+    assert len(f) == work.height and all(len(r) == 4 for r in f) and sum(r[0] == -1 for r in f) == 2
+
+
 def test_worker_processes_fill_the_same_flows_as_one_save_at_a_time(tmp_path: Path) -> None:
     import shutil
 
@@ -115,6 +168,75 @@ def test_goods_page_reads_its_data_files() -> None:
 
     page = goods_page_html("Run x", (1337, 1400))
     assert "goods/index.js" in page and "goods/summary.js" in page and "id=goodlist" in page and "type: 'sankey'" in page
+    assert "Price across markets" in page and "Months across markets" in page and "Fill across markets" in page and "&tv=${S.tv}" in page
+    assert "e.bands.months" in page and "e.bands.fill" in page
+    assert "<span class=l-months>months</span>" in page and "O.months[i]" in page and "monthsColor(mo)" in page
+    assert "priceColor(pr)" in page and "' hi'" not in page  # prices coloured around the normal price, no fixed thresholds
+    assert "<span class=l-work>work</span>" in page and "workforceShares(D)" in page and "No goods output" in page and "class=gwork" in page
+
+
+def test_consumption_splits_into_minting_slaves_and_orders(tmp_path: Path) -> None:
+    dataset = _dataset(tmp_path)
+    path = dataset / "tables" / "market_goods" / "playthrough_id=run" / "s1.parquet"
+    goods = pl.read_parquet(path)
+    extra = pl.concat([goods.head(1).with_columns(pl.lit(g).alias("good_id")) for g in ("goods_gold", "silver", "copper", "slaves_goods", "wine")])
+    both = pl.concat([goods, extra]).with_columns(
+        pl.when(pl.col("good_id").is_in(["cloth", "wool"])).then(0.0).otherwise(5.0).alias("demanded_Consumption"),
+        pl.when(pl.col("good_id").is_in(["cloth", "wool"])).then(0.0).otherwise(4.0).alias("taken_Consumption"))
+    both.write_parquet(path)
+    flows = rg.save_flows(dataset, "run", "s1", _recipes())
+    split = {g: b for g, b, w in flows["demand"].select("good_id", "bucket", "wanted").iter_rows()
+             if b in ("Minting", "SlaveRgos", "Consumption") and w == 5.0}
+    assert split == {"goods_gold": "Minting", "silver": "Minting", "copper": "Minting", "slaves_goods": "SlaveRgos", "wine": "Consumption"}
+    pops = flows["demand"].filter((pl.col("bucket") == "Pops") & (pl.col("good_id") == "silver"))
+    assert pops.height == 1  # only Consumption is split: a minted good's pop demand stays Pops
+    assert rg.encode_save(flows, rg.Index())["d"]  # every bucket has an index
+
+
+def test_market_figures_carry_the_months_stored(tmp_path: Path) -> None:
+    """Stock ÷ demand of the typical market per good, in each region and in the world: the median weighted by demand, so a
+    full market that hardly uses the good does not lift it, and a good nobody wants has none instead of reading empty."""
+    dataset = _dataset(tmp_path)
+    path = dataset / "tables" / "market_goods" / "playthrough_id=run" / "s1.parquet"
+    goods = pl.read_parquet(path)
+    # linen: Paris uses 10 and holds 20 (2 months), London uses 0.1 and sits on 500; hemp: nobody wants it
+    extra = pl.concat([
+        goods.filter(pl.col("good_id") == "cloth").with_columns(pl.lit("linen").alias("good_id"), pl.Series("demand", [10.0, 0.1]), pl.Series("stockpile", [20.0, 500.0])),
+        goods.head(1).with_columns(pl.lit("hemp").alias("good_id"), pl.lit(0.0).alias("demand"), pl.lit(9.0).alias("stockpile")),
+    ])
+    pl.concat([goods, extra]).write_parquet(path)
+    flows = rg.save_flows(dataset, "run", "s1", _recipes())
+    region = {(r["good_id"], r["region"]): r["months"] for r in flows["market"].iter_rows(named=True)}
+    assert region[("cloth", "western_europe")] == pytest.approx(2.5)  # Paris: 5 cloth, demand 2
+    assert region[("cloth", "british_isles")] == 0
+    assert region[("hemp", "western_europe")] is None
+    world = dict(flows["stock_months"].iter_rows())
+    assert world["linen"] == pytest.approx(2.0)  # world stock ÷ world demand would read 51
+    assert world["cloth"] == pytest.approx(2.5) and "hemp" not in world
+    encoded = rg.encode_save(flows, rg.Index())
+    assert all(len(row) == 11 for row in encoded["m"]) and len(encoded["w"]) == len(world)
+
+
+def test_market_bands_weight_markets_by_volume_and_read_the_stock_cap() -> None:
+    """Three markets trade cloth: the big one (volume 70) holds the median; fill = stock / cap, clipped; a market
+    without a cap counts for the price only, a market without volume not at all."""
+    mg = pl.DataFrame({
+        "snapshot_id": ["s1"] * 5 + ["s2"],
+        "good_id": ["cloth"] * 4 + ["wool", "cloth"],
+        "price": [1.0, 2.0, 4.0, 9.0, 1.0, 3.0],
+        "default_price": [2.0] * 6,
+        "supply": [5.0, 35.0, 10.0, 0.0, 1.0, 1.0],
+        "demand": [5.0, 35.0, 10.0, 0.0, 1.0, 1.0],
+        "stockpile": [0.0, 50.0, 300.0, 10.0, 5.0, 1.0],
+        "stock_cap": [100.0, 100.0, 200.0, 100.0, None, 100.0],
+    })
+    bands = rg.market_bands(mg, ["s1", "s2", "s3"])
+    assert bands["cloth"]["price"][0] == [0.5, 1, 1, 1, 2]  # 10 % / 70 % / 20 % of the volume at 0.5x / 1x / 2x
+    assert bands["cloth"]["fill"][0] == [0, 0.5, 0.5, 0.5, 1]  # 300 of a 200 cap counts as full
+    assert bands["cloth"]["months"][0] == [0, 1.43, 1.43, 1.43, 24]  # 50 of 35 demand; 30 months read as the chart's top
+    assert bands["cloth"]["price"][1] == [1.5] * 5 and bands["cloth"]["price"][2] is None
+    assert bands["wool"]["price"][0] == [0.5] * 5 and bands["wool"]["fill"][0] is None and bands["wool"]["months"][0] == [5] * 5
+    assert rg.market_bands(mg.drop("stock_cap"), ["s1"]) == {}
 
 
 def test_report_data_loads_from_disk_and_from_the_site() -> None:

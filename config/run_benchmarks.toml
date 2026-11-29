@@ -1,0 +1,150 @@
+# Benchmarks for observer runs (Jan, 2026-11-28): bands where we want the run's numbers to be, roughly.
+# Global only (the evidence for regions is slim; we want a plausible scenario, not a min-max fit), generous bands.
+# Read by src/prosper_or_perish_constructor/run_report_benchmarks.py: the run report draws the bands behind its charts
+# and lists every benchmark with the run's status in the Benchmarks panel of the main page and in report.json.
+#
+# Each benchmark:
+#   id, title, measure (what the report computes, see run_report_benchmarks.MEASURES), unit, note, sources (list)
+#   points = [[year, low, high], ...]   a band over time, years ascending, interpolated linearly between the points
+#   or low / high                        one value (a year, a share)
+# Shares are 0..1. Population in millions of people.
+
+[[benchmark]]
+id = "world_population"
+title = "World population"
+measure = "world_population"
+unit = "million people"
+note = "Published world estimates, widened a little. The game starts near 400 M in 1337 (the start setup), inside the band."
+points = [
+    [1337, 350, 480],   # ~1340: McEvedy & Jones 360 (1300), Biraben 432 (1300) / 443 (1340), Durand 360-432 (1300)
+    [1400, 320, 440],   # after the Black Death: McEvedy & Jones 350, Biraben 374, HYDE ~390
+    [1500, 400, 540],   # McEvedy & Jones 425, Maddison 438, Biraben 461, HYDE 461, Durand 440-540
+    [1600, 480, 600],   # McEvedy & Jones 545, Maddison 556, Biraben 579, Durand 498-579
+    [1700, 580, 700],   # McEvedy & Jones 610, Maddison 603, Biraben 679, Durand 641-679
+    [1800, 850, 1050],  # McEvedy & Jones 900, Biraben 954, Durand 890-980, HYDE ~990
+    [1837, 1030, 1280], # Maddison 1,042 (1820), HYDE ~1,260 (1850), McEvedy & Jones 1,200 (1850)
+]
+sources = [
+    "Klein Goldewijk et al., HYDE 3.2/3.3 (anthropogenic land-use and population database)",
+    "McEvedy & Jones, Atlas of World Population History (1978)",
+    "Maddison, The World Economy: Historical Statistics (2003) / Maddison Project",
+    "Biraben, Essai sur l'evolution du nombre des hommes, Population 34 (1979)",
+    "Durand, Historical estimates of world population, Population and Development Review 3 (1977)",
+    "US Census Bureau, Historical estimates of world population (summary table of the above)",
+]
+
+[[benchmark]]
+id = "world_literacy"
+title = "World literacy, all people"
+measure = "world_literacy"
+unit = "share of people"
+note = "Game literacy is each pop's literacy (the share of the pop that can read), weighted by pop size, so it reads as the share of all people who can read. Generous band: world-wide reconstructions are thin before 1800."
+points = [
+    [1337, 0.01, 0.08],
+    [1500, 0.02, 0.10],
+    [1600, 0.03, 0.11],
+    [1700, 0.05, 0.14],
+    [1800, 0.07, 0.17],
+    [1837, 0.08, 0.18],  # about 12 % of the world could read in 1820
+]
+sources = [
+    "Our World in Data, Literate and illiterate world population (van Zanden et al. 2014, OECD How Was Life?; world 12 % in 1820)",
+    "Buringh & van Zanden, Charting the rise of the West, Journal of Economic History 69 (2009) (book production and literacy, Europe)",
+    "Allen, Progress and poverty in early modern Europe, Economic History Review 56 (2003) (literacy of European cities)",
+    "UNESCO, Progress of literacy in various countries (1953) (19th-century reconstructions)",
+]
+
+[[benchmark]]
+id = "world_output"
+title = "World output, index"
+measure = "output_index"
+unit = "index, game start = 1"
+note = "Goods produced in every market at constant default prices (no gold amounts), the first save = 1. History: Maddison's world GDP on 1340 (about 230 bn 1990 $: Biraben's 443 M people at a per-head level between Maddison's 1000 and 1500). Floor about population growth, ceiling Maddison x 1.3; the take-off after 1780 is north-west Europe's."
+points = [
+    [1337, 0.90, 1.10],
+    [1400, 0.65, 1.05],  # the plague: fewer people, per-head output up
+    [1500, 0.90, 1.40],  # Maddison 248 bn: 1.08
+    [1600, 1.15, 1.90],  # 331 bn: 1.44
+    [1700, 1.30, 2.10],  # 371 bn: 1.61
+    [1800, 2.00, 3.60],  # between 371 (1700) and 694 (1820): about 2.7
+    [1837, 2.40, 4.60],  # 694 (1820) to 1,111 (1870), log-linear: about 815, 3.5
+]
+sources = [
+    "Maddison, The World Economy: Historical Statistics (OECD 2003) and Contours of the World Economy 1-2030 AD (2007): world GDP 1990 int. $ 248 / 331 / 371 / 694 / 1,111 bn in 1500 / 1600 / 1700 / 1820 / 1870",
+    "Maddison Project Database 2020/2023 (Bolt & van Zanden)",
+    "Biraben (1979) and McEvedy & Jones (1978) for the 1340 population behind the base year",
+]
+
+[[benchmark]]
+id = "world_output_per_head"
+title = "World output per head, index"
+measure = "output_per_head_index"
+unit = "index, game start = 1"
+note = "The same output over the people, the first save = 1. History: Maddison's world GDP per head (about 530 1990 $ in 1340 between his 453 in 1000 and 566 in 1500). Floor stagnation (0.9), ceiling Maddison x 1.3; per head rose after the plague in Europe."
+points = [
+    [1337, 0.90, 1.10],
+    [1400, 0.90, 1.35],
+    [1500, 0.90, 1.40],  # Maddison 566: 1.07
+    [1600, 0.90, 1.45],  # 596: 1.12
+    [1700, 0.90, 1.50],  # 615: 1.16
+    [1800, 0.95, 1.65],  # 667 (1820): 1.26
+    [1837, 1.00, 1.80],  # 667 (1820) to 870 (1870): about 730, 1.38
+]
+sources = [
+    "Maddison (2003, 2007): world GDP per head 1990 int. $ 453 / 566 / 596 / 615 / 667 / 870 in 1000 / 1500 / 1600 / 1700 / 1820 / 1870",
+    "Maddison Project Database 2020/2023 (Bolt & van Zanden)",
+    "Broadberry, Campbell et al. (2015) for the rise of English GDP per head after the Black Death",
+]
+
+[[benchmark]]
+id = "recovery_western_europe"
+title = "Western Europe back at its pre-plague population"
+measure = "recovery_year:macro_region:western_europe"
+unit = "year"
+low = 1450
+high = 1550
+note = "100 to 200 years after 1347; France and Italy regained their 1340 level in the 16th century, England took longer (about 1600-1650)."
+sources = [
+    "Livi Bacci, The Population of Europe (2000)",
+    "Herlihy, The Black Death and the Transformation of the West (1997)",
+    "Broadberry, Campbell et al., British Economic Growth 1270-1870 (2015) (England's 1348 level again only in the 17th century)",
+]
+
+[[benchmark]]
+id = "recovery_europe"
+title = "Europe back at its pre-plague population"
+measure = "recovery_year:super_region:europe"
+unit = "year"
+low = 1450
+high = 1550
+note = "Europe as a whole: back at its 1340 level around 1500 in the standard series (McEvedy & Jones, Biraben)."
+sources = [
+    "McEvedy & Jones, Atlas of World Population History (1978)",
+    "Livi Bacci, The Population of Europe (2000)",
+]
+
+[[benchmark]]
+id = "plague_depth_europe"
+title = "Black Death: share of Europe's people lost"
+measure = "plague_loss:super_region:europe"
+unit = "share"
+low = 0.30
+high = 0.50
+note = "From the last save before 1348 to the lowest save until 1362 (the first two waves)."
+sources = [
+    "Benedictow, The Black Death 1346-1353: The Complete History (2004) (about 50-60 %, the high end)",
+    "Herlihy (1997); Livi Bacci (2000); Gottfried, The Black Death (1983) (about a third)",
+]
+
+[[benchmark]]
+id = "plague_depth_world"
+title = "Black Death: share of the world's people lost"
+measure = "plague_loss:world"
+unit = "share"
+low = 0.10
+high = 0.30
+note = "World-wide the plague hit Europe, the Middle East and North Africa; East Asia's 14th-century losses are disputed. Same window as for Europe."
+sources = [
+    "Biraben (1979): world 443 M in 1340, 374 M in 1400 (-16 % over 60 years, the recovery between the waves included)",
+    "McEvedy & Jones (1978): world 360 M in 1300, 350 M in 1400",
+]

@@ -1,0 +1,81 @@
+﻿# >>> eu5-building-pipeline:sugarcane_farm:building
+sugarcane_farm = {
+is_foreign = no
+increase_per_level_cost = 0.11
+price = pp_sugarcane_farm_price
+max_levels = farm_capacity_max_sugarcane_farm
+pop_type = laborers
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+category = rgo_building_category
+custom_tags = { farming_capacity }
+icon = sugarcane_farm
+rural_settlement = yes
+town = yes
+city = yes
+megalopolis = yes
+build_time = village_build_time
+
+location_potential = {
+    raw_material = goods:sugar
+}
+
+construction_demand = basic_construction_needs
+ai_forbid_shutdown = no
+forbidden_for_estates = no
+important_for_AI = no
+
+unique_production_methods = {
+    pp_sugarcane_farm_base_sugar = {
+        icon_type = building_type
+        icon = sugarcane_farm
+        manual_labor = 0.096
+        produced = sugar
+        output = 0.16
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_sugarcane_farm_cane_fields = {
+        icon_type = building_type
+        icon = sugarcane_farm
+        category = building_maintenance
+    }
+    pp_sugarcane_farm_boiling_house = {
+        icon_type = building_type
+        icon = sugarcane_farm
+        lumber = 0.24 # cane press frames
+        pottery = 0.29 # sugar molds, syrup jars
+        tools = 0.029 # rollers and knives
+        manual_labor = 0.31
+        produced = sugar
+        output = 0.618
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_sugarcane_farm_market_sales = {
+        icon_type = goods
+        icon = sugar
+        offset = 0.017
+        produced = sugar
+        output = 0.006
+        category = building_maintenance
+    }
+}
+
+raw_modifier = {
+  pp_levels_sugarcane_farm = 1
+  local_population_capacity = -10
+}
+
+modifier = {
+	local_laborers_desired_pop = 3.2 # job_room
+    local_migration_attraction = 0.003
+}
+	can_close = no # building_shutdown
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_sugar
+}
+}
+# <<< eu5-building-pipeline:sugarcane_farm:building

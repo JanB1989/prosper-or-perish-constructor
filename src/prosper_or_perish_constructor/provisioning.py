@@ -154,10 +154,10 @@ _STEP = Decimal("0.001")
 @dataclass(frozen=True)
 class ProvisioningConfig:
     input_per_level: Decimal = Decimal("0.08")
-    food_per_gold: Decimal = Decimal("12")
+    food_per_gold: Decimal = Decimal("10.8")          # 12 until 2026-11-28 (Jan's food set, x0.9)
     reference_base_output: Decimal = Decimal("0.06")
     crop_input_gold: Decimal = Decimal("0.01")
-    crop_food_per_level: Decimal = Decimal("1.5")
+    crop_food_per_level: Decimal = Decimal("1.35")    # 1.5 until 2026-11-28 (Jan's food set, x0.9)
 
 
 @dataclass(frozen=True)
@@ -270,7 +270,8 @@ def crop_food_split(
 def crop_tier_flat_food(tier: int, project: Path = DEFAULT_PROJECT, raw: dict[str, Any] | None = None) -> Decimal:
     """The flat food per level of a crop farm tier before the split: the ``[age_food]`` flat food of the tier's age
     (the farm: age 1; a later tier: its tier advance's age), else the tier's own ``local_monthly_food``
-    (``[general.tier_modifier.<tier>]``), as ``crop_farms.render_blueprint`` takes it."""
+    (``[general.tier_modifier.<tier>]``), times the tier's ``tier_output_scale`` (farm tiers, 2026-11-28), as
+    ``crop_farms.render_blueprint`` takes it."""
     from prosper_or_perish_constructor import age_food   # age_food imports this module
 
     table = raw if raw is not None else _CROP_TABLE
@@ -278,9 +279,14 @@ def crop_tier_flat_food(tier: int, project: Path = DEFAULT_PROJECT, raw: dict[st
     age = "age_1_traditions" if tier == 0 else str(table["tier_advance"][general["tier_advances"][str(tier)]]["age"])
     ages = age_food.load_config(project).ages
     if age in ages:
-        return _decimal(ages[age].flat_food, f"[age_food] {age}.flat_food")
-    own = general.get("tier_modifier", {}).get(str(tier), {}).get("local_monthly_food", 0)
-    return _decimal(own, f"general.tier_modifier.{tier}.local_monthly_food")
+        flat = _decimal(ages[age].flat_food, f"[age_food] {age}.flat_food")
+    else:
+        own = general.get("tier_modifier", {}).get(str(tier), {}).get("local_monthly_food", 0)
+        flat = _decimal(own, f"general.tier_modifier.{tier}.local_monthly_food")
+    scale = float(dict(general.get("tier_output_scale", {})).get(str(tier), 1.0))
+    if scale == 1.0:
+        return flat
+    return _decimal(age_food.scaled(float(flat), scale), f"tier_output_scale.{tier} x flat food")
 
 
 def building_amounts(

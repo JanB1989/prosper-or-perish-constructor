@@ -1,0 +1,74 @@
+﻿# >>> eu5-building-pipeline:winery:building
+REPLACE:winery = {
+is_foreign = no
+pop_type = burghers
+max_levels = guild_max_level
+startup_ramp_target = guild_startup_ramp_target
+category = consumer_goods_category
+employment_size = 0.25   # [building_scaling.employment_cut] reference 0.3
+town = yes
+city = yes
+megalopolis = yes
+build_time = guild_build_time
+graphical_tags = { factory_small }
+unique_production_methods = {
+    pp_winery_honey_winery_maintenance = {
+        icon_type = goods
+        icon = beeswax
+        beeswax = 0.48
+        lumber = 0.21 # casks and vats
+        tools = 0.054 # tools cut to a running cost (~10 %)
+        manual_labor = 0.46
+        produced = wine
+        output = 0.97
+        category = guild_input
+        debug_max_profit = guild_profit_margin
+    }
+    pp_winery_fruit_winery_maintenance = {
+        icon_type = goods
+        icon = fruit
+        fruit = 1.01
+        lumber = 0.18 # casks, vats and press timber
+        tools = 0.054 # tools cut to a running cost (~10 %)
+        manual_labor = 0.44
+        produced = wine
+        output = 1.0
+        category = guild_input
+        debug_max_profit = guild_profit_margin
+    }
+    pp_winery_rice_winery_maintenance = {
+        icon_type = goods
+        icon = rice
+        rice = 1.01
+        lumber = 0.19 # casks, vats and steaming fuel
+        tools = 0.054 # tools cut to a running cost (~10 %)
+        manual_labor = 0.44
+        produced = wine
+        output = 1.0
+        category = guild_input
+        debug_max_profit = guild_profit_margin
+    }
+}
+unique_production_methods = {
+    pp_winery_market_sales = {
+        icon_type = goods
+        icon = wine
+        offset = 0.017
+        produced = wine
+        output = 0.009
+        category = building_maintenance
+    }
+}
+# Non-raw producer: double price and triple level cost (2026-09-30, urbanisation brake).
+increase_per_level_cost = 0.56
+price = pp_winery_price
+	can_close = no # building_shutdown
+	modifier = {
+		local_burghers_desired_pop = 1 # job_room
+	}
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_wine
+}
+}
+# <<< eu5-building-pipeline:winery:building

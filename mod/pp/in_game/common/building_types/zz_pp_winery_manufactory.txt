@@ -1,0 +1,102 @@
+﻿# >>> eu5-building-pipeline:winery_manufactory:building
+REPLACE:winery_manufactory = {
+audio_tier = 3
+is_foreign = no
+pop_type = burghers
+max_levels = manufactory_max_level
+startup_ramp_target = manufactory_startup_ramp_target
+category = consumer_goods_category
+employment_size = 0.25   # [building_scaling.employment_cut] reference 0.3
+town = yes
+city = yes
+megalopolis = yes
+build_time = manufactory_build_time
+graphical_tags = { factory_large }
+obsolete = winery
+unique_production_methods = {
+    pp_winery_manufactory_fruit_winery_manufactory_maintenance = {
+        icon_type = goods
+        icon = fruit
+        fruit = 1.86
+        lumber = 0.44 # casks, vats and press timber
+        tools = 0.1 # tools cut to a running cost (~10 %)
+        glass = 0.064 # glass bottles
+        manual_labor = 0.62
+        produced = wine
+        output = 2.0
+        category = guild_input
+        debug_max_profit = manufactory_profit_margin
+    }
+    pp_winery_manufactory_rice_winery_manufactory_maintenance = {
+        icon_type = goods
+        icon = rice
+        rice = 1.86
+        lumber = 0.44 # vats and steaming fuel
+        tools = 0.1 # tools cut to a running cost (~10 %)
+        pottery = 0.19 # stoneware storage jars
+        manual_labor = 0.63
+        produced = wine
+        output = 2.0
+        category = manufactory_input
+        debug_max_profit = manufactory_profit_margin
+    }
+    pp_winery_manufactory_honey_winery_manufactory_maintenance = {
+        icon_type = goods
+        icon = beeswax
+        beeswax = 0.94
+        lumber = 0.54 # casks, vats and fuel for the must
+        tools = 0.1 # tools cut to a running cost (~10 %)
+        manual_labor = 0.62
+        produced = wine
+        output = 2.0
+        category = manufactory_input
+        debug_max_profit = manufactory_profit_margin
+    }
+    pp_winery_manufactory_legacy_fruit_winery_maintenance = {
+        icon_type = goods
+        icon = fruit
+        fruit = 1.47
+        lumber = 0.26
+        tools = 0.079
+        manual_labor = 0.64
+        produced = wine
+        output = 1.5
+        debug_max_profit = manufactory_profit_margin
+        category = guild_input
+    }
+    pp_winery_manufactory_legacy_rice_winery_maintenance = {
+        icon_type = goods
+        icon = rice
+        rice = 1.46
+        lumber = 0.27
+        tools = 0.078
+        manual_labor = 0.63
+        produced = wine
+        output = 1.5
+        debug_max_profit = manufactory_profit_margin
+        category = guild_input
+    }
+}
+unique_production_methods = {
+    pp_winery_manufactory_market_sales = {
+        icon_type = goods
+        icon = wine
+        offset = 0.017
+        produced = wine
+        output = 0.009
+        category = building_maintenance
+    }
+}
+construction_demand = manufactory_construction
+increase_per_level_cost = 0.19
+price = pp_winery_manufactory_price
+	can_close = no # building_shutdown
+	modifier = {
+		local_burghers_desired_pop = 1 # job_room
+	}
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_wine
+}
+}
+# <<< eu5-building-pipeline:winery_manufactory:building

@@ -1,0 +1,17 @@
+﻿# Prosperity and merchant capacity from the country's burgher share. No development from it any more (2026-11-28, Jan):
+# development is the land's lasting adaptation to human life, and a country's burgher share does not adapt the land of
+# every one of its locations. The line (global_monthly_development 0.02, 0.01 for a few hours on 2026-11-28) fed itself
+# through the building caps that read development and made one-location states gain up to 73 points by 1837 (Erfurt;
+# Venice 39 -> 71); with the decay back at -0.0001 a point it would do so again.
+TRY_INJECT:burghers_percentage_in_country = {
+    global_monthly_prosperity = 0.002
+    global_merchant_capacity_modifier = 1.0
+}
+TRY_INJECT:peasants_percentage_in_country = {
+    global_institution_growth_modifier = -0.00350
+}
+# EU5 1.4 scales this modifier by 20 x the soldier share (capped at 1, reached at 5 % soldiers); 0.05 keeps the
+# 1.3 effect of +1.00 x the share up to that cap
+TRY_INJECT:soldier_percentage_in_country = {
+    global_max_control = 0.05
+}

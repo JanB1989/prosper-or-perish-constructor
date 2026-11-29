@@ -1,0 +1,58 @@
+﻿namespace = pp_disaster
+
+# PP (2026-11-27, Jan): long disasters, growing pain (AGENTS.md "Long Disasters: Growing Pain"). Notices only: the step
+# modifiers are swapped by pp_disaster_pain_effect (a disaster's on_monthly), which fires these; no pulse, no effect of
+# their own.
+
+# The first step (25 years)
+pp_disaster.1 = {
+	type = country_event
+	category = disaster_event
+	title = pp_disaster.1.title
+	desc = pp_disaster.1.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = exterior
+	}
+
+	option = {
+		name = pp_disaster.1.a
+		custom_tooltip = pp_disaster.1.a_tt
+	}
+}
+
+# Each later step (30, 35, 40, 45 years)
+pp_disaster.2 = {
+	type = country_event
+	category = disaster_event
+	title = pp_disaster.2.title
+	desc = pp_disaster.2.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = angry
+		10 = armed
+	}
+
+	option = {
+		name = pp_disaster.2.a
+		custom_tooltip = pp_disaster.2.a_tt
+	}
+}
+
+# The relaxed end is open (50 years)
+pp_disaster.3 = {
+	type = country_event
+	category = disaster_event
+	title = pp_disaster.3.title
+	desc = pp_disaster.3.desc
+	outcome = neutral
+	illustration_tags = {
+		10 = exterior
+	}
+
+	option = {
+		name = pp_disaster.3.a
+		custom_tooltip = pp_disaster.3.a_tt
+	}
+}

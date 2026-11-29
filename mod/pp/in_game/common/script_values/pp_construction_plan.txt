@@ -1,0 +1,517 @@
+﻿# Prosper or Perish - Construction Plan values (player-only construction rules). The settings with their defaults
+# (pp_cplan_reserve_gold, pp_cplan_access_pct, pp_cplan_improve_pct, pp_cplan_business_years), the food rule's numbers,
+# the farm and business profit estimates and the build cost price factors are generated from [construction_plan] into
+# pp_construction_plan_generated.txt. Variables carry + 100.
+
+# ---- The gold (country scope) ----
+
+# Gold above the reserve. The rule groups' budgets that save (their purses, pp_cplan_purse_n_<why>, and the sharing
+# of the gold in no purse) are generated: pp_construction_plan_generated.txt, "Budgets that save".
+pp_cplan_free_gold = {
+	value = gold
+	subtract = pp_cplan_reserve_gold
+}
+
+# Province scope: the food group's order, the hungriest province first: the store a year from now in a normal year,
+# lowest first (ordered_province takes the highest value first).
+pp_cplan_food_order = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_cplan_fy }
+		subtract = var:pp_cplan_fy
+	}
+}
+
+# Location scope: the owner's logistics line as a market access fraction.
+pp_cplan_access_line = {
+	value = 0
+	owner ?= { add = pp_cplan_access_pct }
+	divide = 100
+}
+
+# ---- Baseline rules: the food numbers as a normal year would have them (province scope; Jan 2026-11-08) ----
+# Nothing is remembered from pass to pass. Short-lived effects are taken out instead: this year's Variable Harvest
+# (its peasant food consumption, pp_cplan_harvest_rate) and spoilage. The rules read the store a year from now.
+
+# Peasants of the province (thousands, the unit of the pops' food consumption).
+pp_cplan_province_peasants = {
+	value = 0
+	every_location_in_province = {
+		add = num_pop_type:peasants
+	}
+}
+# Food the peasants eat more this month because of this year's harvest (less in a good year).
+pp_cplan_harvest_food = {
+	value = 0
+	province_capital ?= {
+		add = pp_cplan_harvest_rate
+	}
+	multiply = pp_cplan_province_peasants
+}
+# Food the province eats a month in a normal year.
+pp_cplan_normal_consumption = {
+	value = pp_stored_food_province_consumption
+	subtract = pp_cplan_harvest_food
+	min = 0.001
+}
+# Share of the store that spoils a month (EU5 1.4: the local and the owner's decay over 1 + the preservation of every
+# location of the province, at least 1).
+pp_cplan_spoil_divisor = {
+	value = 1
+	every_location_in_province = {
+		add = modifier:local_food_preservation_efficiency_modifier
+	}
+	min = 1
+}
+pp_cplan_spoil_rate = {
+	value = 0
+	province_capital ?= {
+		add = modifier:local_food_decay
+		owner ?= { add = modifier:global_food_decay }
+	}
+	divide = pp_cplan_spoil_divisor
+	min = 0
+}
+# Months of a normal year's consumption the store holds now (not capped).
+pp_cplan_store_months_now = {
+	value = province_food
+	divide = pp_cplan_normal_consumption
+}
+# What the store gains a month in a normal year, in months of consumption: the food made minus the food eaten
+# (pp_province_food_balance) with this year's harvest taken out, minus what spoils of the store it holds now.
+pp_cplan_normal_gain = {
+	value = pp_province_food_balance
+	add = pp_cplan_harvest_food
+	subtract = {
+		value = province_food
+		multiply = pp_cplan_spoil_rate
+	}
+	divide = pp_cplan_normal_consumption
+}
+# The store a year from now in a normal year, in months (the hunger, famine rules read it), never above what the store
+# can hold.
+pp_cplan_food_in_a_year = {
+	value = pp_cplan_normal_gain
+	multiply = 12
+	add = pp_cplan_store_months_now
+	if = {
+		limit = { pp_cplan_capacity_months > 0 }
+		max = pp_cplan_capacity_months
+	}
+}
+# Province scope: months of the province's consumption its store can hold (0 while nobody eats).
+pp_cplan_capacity_months = {
+	value = 0
+	if = {
+		limit = { pp_stored_food_province_consumption > 0 }
+		value = province_max_food
+		divide = pp_cplan_normal_consumption
+	}
+}
+# Province scope: how full the store is, in %.
+pp_cplan_fill_pct = {
+	value = province_food_percentage
+	multiply = 100
+}
+# Province scope: the normal month's gain in % of consumption (the Grange rule).
+pp_cplan_normal_gain_pct = {
+	value = pp_cplan_normal_gain
+	multiply = 100
+}
+# Location scope: victuals' price in this location's market over their default price (0 without a market).
+pp_cplan_victuals_price_ratio = {
+	value = 0
+	if = {
+		limit = { market ?= { always = yes } }
+		value = "market.market_price(goods:victuals)"
+		divide = "default_price(goods:victuals)"
+	}
+}
+
+# ---- Build cost and payback (location scope; scope:pp_cplan_btype = the building type, the temporary values
+# pp_cplan_ipl / pp_cplan_pf / pp_cplan_ef set by pp_cplan_btype_data or the generated pickers) ----
+# The engine's formula, calibrated in game on 158 constructions (2026-11-06, all within 1 %): base price
+# x (1 + increase_per_level_cost x standing levels) / max(0.5, 1 + build efficiency) x the construction goods' price
+# factor. Efficiency = the location's local term + the owner's global term + one category term (urban or rural by the
+# location's city status; forts, ports and foreign buildings their own; mills none) + the location's new-building term
+# for a building that does not stand yet.
+
+# 1 + the efficiency every building gets here.
+pp_cplan_eff_base = {
+	value = 1
+	add = modifier:local_build_buildings_efficiency
+	owner ?= { add = modifier:global_build_buildings_efficiency }
+	if = {
+		limit = {
+			exists = scope:pp_cplan_btype
+			NOT = { has_building = scope:pp_cplan_btype }
+		}
+		add = modifier:local_build_new_buildings_efficiency
+	}
+}
+pp_cplan_eff_std = {
+	value = pp_cplan_eff_base
+	if = {
+		limit = { is_city = yes }
+		owner ?= { add = modifier:global_urban_build_buildings_efficiency }
+	}
+	else = {
+		owner ?= { add = modifier:global_rural_build_buildings_efficiency }
+	}
+	min = 0.5
+}
+pp_cplan_eff_fort = {
+	value = pp_cplan_eff_base
+	owner ?= { add = modifier:global_fort_build_buildings_efficiency }
+	min = 0.5
+}
+pp_cplan_eff_port = {
+	value = pp_cplan_eff_base
+	add = modifier:local_port_build_buildings_efficiency
+	owner ?= { add = modifier:global_port_build_buildings_efficiency }
+	min = 0.5
+}
+pp_cplan_eff_foreign = {
+	value = pp_cplan_eff_base
+	owner ?= { add = modifier:global_foreign_build_buildings_efficiency }
+	min = 0.5
+}
+pp_cplan_eff_mill = {
+	value = pp_cplan_eff_base
+	min = 0.5
+}
+
+# Standing levels and levels under construction of scope:pp_cplan_btype here.
+pp_cplan_bt_levels = {
+	value = 0
+	every_buildings_in_location = {
+		limit = { building_type = scope:pp_cplan_btype }
+		add = building_level
+	}
+}
+pp_cplan_bt_queued = {
+	value = 0
+	every_buildings_in_location = {
+		limit = { building_type = scope:pp_cplan_btype }
+		add = building_levels_under_construction
+	}
+}
+
+# Monthly profit per level of the standing scope:pp_cplan_btype here.
+pp_cplan_bt_profit = {
+	value = 0
+	every_buildings_in_location = {
+		limit = {
+			building_type = scope:pp_cplan_btype
+			building_level > 0
+		}
+		add = {
+			value = building_profit
+			divide = building_level
+		}
+	}
+}
+
+# The gold the next level of scope:pp_cplan_btype costs here.
+pp_cplan_est_cost = {
+	value = scope:pp_cplan_btype.building_base_cost_in_gold
+	multiply = {
+		value = pp_cplan_bt_levels
+		multiply = scope:pp_cplan_ipl
+		add = 1
+	}
+	divide = scope:pp_cplan_ef
+	multiply = scope:pp_cplan_pf
+}
+
+# Years the next level of scope:pp_cplan_btype takes to pay back its cost from the profit per level standing here
+# (999 without profit; the Victualling Yard step and the location profiles read it).
+pp_cplan_est_payback_years = {
+	value = 999
+	if = {
+		limit = { pp_cplan_bt_profit > 0.001 }
+		value = pp_cplan_est_cost
+		divide = pp_cplan_bt_profit
+		divide = 12
+	}
+	max = 999
+}
+
+# Location scope: idle peasants left for a new building here, in thousands like the pops: the idle peasants minus the
+# open jobs of the open buildings here (workers they could still take; closed ones since 2026-11-20). Peasants are promoted into the other classes, so
+# they staff any building (Jan 2026-11-09); pp_cplan_staff reads it as scope:pp_cplan_free_peasants. The idle pops
+# of the other classes are generated (pp_cplan_idle_<pop type>, pp_construction_plan_generated.txt).
+pp_cplan_free_peasants_here = {
+	value = "unemployed_pops_of_pop_type_in_location(pop_type:peasants)"
+	every_buildings_in_location = {
+		# a closed building hires nobody but keeps its employment size (in game 2026-11-20): its jobs are not open
+		limit = { is_opened = yes }
+		subtract = {
+			value = building_employment_size_amount
+			subtract = building_employed_amount
+			min = 0
+		}
+	}
+	min = 0
+}
+
+# Location scope: the business picked here this pass, its yearly return in %.
+pp_cplan_bz_roi_n = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_cplan_bz_roi }
+		value = var:pp_cplan_bz_roi
+	}
+}
+
+# ---- The business group's order (location scope, a site with a pick; Jan 2026-11-10): payback INCLUDING the time to
+# save. The pick's payback in years (100 / its yearly return in %) plus the years the group needs to save what its
+# purse lacks for the pick's cost, at the gold it received for this pass a month. The soonest first. ----
+
+# The pick's payback in years.
+pp_cplan_bz_years = {
+	value = 999
+	if = {
+		limit = { pp_cplan_bz_roi_n > 0.01 }
+		value = 100
+		divide = pp_cplan_bz_roi_n
+	}
+}
+# The gold the business group's purse lacks for the pick's cost.
+pp_cplan_bz_short = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_cplan_bz_cost }
+		value = var:pp_cplan_bz_cost
+		subtract = scope:pp_cplan_country.pp_cplan_purse_n_103
+		min = 0
+	}
+}
+# The years to save that: nothing when the purse pays for it; with no gold coming in, so long that the pick ranks
+# behind every pick the purse can pay or save for.
+pp_cplan_bz_save_years = {
+	value = 0
+	if = {
+		limit = { pp_cplan_bz_short > 0 }
+		value = 10000
+		if = {
+			limit = { scope:pp_cplan_country.pp_cplan_in_n_103 > 0.01 }
+			value = pp_cplan_bz_short
+			divide = {
+				value = scope:pp_cplan_country.pp_cplan_in_n_103
+				multiply = 12
+			}
+		}
+	}
+}
+# The order: the soonest payback counting the time to save first (ordered_owned_location takes the highest value).
+pp_cplan_bz_order = {
+	value = 0
+	subtract = pp_cplan_bz_years
+	subtract = pp_cplan_bz_save_years
+}
+
+# ---- Window readouts ----
+
+# Country scope: 1 while the plan runs.
+pp_cplan_on_n = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_cplan_on }
+		value = 1
+	}
+}
+
+# Location scope: the order of the Locations group's look (pp_location_profiles.txt; the highest value goes first): the
+# locations take turns by their number (pp_lprof_seq, + 100), starting after the country's place in that order
+# (scope:pp_lprof_cur, saved by the look) and wrapping around: the numbers after the place first, lowest first, then the
+# numbers up to it.
+pp_lprof_turn = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_lprof_seq }
+		subtract = var:pp_lprof_seq
+		if = {
+			limit = { var:pp_lprof_seq <= scope:pp_lprof_cur }
+			subtract = 1000000
+		}
+	}
+}
+
+# Location scope: the order of a slice of the Locations look (pp_lprof_slice; the highest value goes first): the
+# location's place in the look (pp_lprof_pos, + 100, fixed when the look began), lowest place first.
+pp_lprof_pos_order = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_lprof_pos }
+		subtract = var:pp_lprof_pos
+	}
+}
+
+# Location scope: how full the location is (population over capacity), the improvement rule's order.
+pp_cplan_fill_here = {
+	value = location_population_percentage
+}
+
+# Country scope: constructions the plan started in its last pass, and the gold they took.
+pp_cplan_started_n = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_cplan_started }
+		value = var:pp_cplan_started
+		subtract = 100
+	}
+}
+pp_cplan_spent_n = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_cplan_spent }
+		value = var:pp_cplan_spent
+		subtract = 100
+	}
+}
+
+# Location scope, the window's lists of the last pass, per rule group <why> (101 food, 102 logistics, 103 business,
+# 105 a location profile or mark, 106 improvements, 107 towns and buildings): what the group's constructions here
+# cost, its reason value (the food store a year from now in months, market access %, population % of capacity,
+# payback years, maximum control %, people in thousands) and its step (the food rule's step, the profile rule it
+# came from, the kind of the Towns and Buildings group: 1 a building, 2 a town or city upgrade, 3 a building's
+# upgrade) (pp_cplan_construct_now).
+pp_cplan_log_cost_101_n = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_cplan_log_cost_101 }
+		value = var:pp_cplan_log_cost_101
+	}
+}
+pp_cplan_log_val_101_n = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_cplan_log_val_101 }
+		value = var:pp_cplan_log_val_101
+		subtract = 100
+	}
+}
+pp_cplan_log_step_101_n = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_cplan_log_step_101 }
+		value = var:pp_cplan_log_step_101
+	}
+}
+pp_cplan_log_cost_102_n = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_cplan_log_cost_102 }
+		value = var:pp_cplan_log_cost_102
+	}
+}
+pp_cplan_log_val_102_n = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_cplan_log_val_102 }
+		value = var:pp_cplan_log_val_102
+		subtract = 100
+	}
+}
+pp_cplan_log_step_102_n = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_cplan_log_step_102 }
+		value = var:pp_cplan_log_step_102
+	}
+}
+pp_cplan_log_cost_103_n = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_cplan_log_cost_103 }
+		value = var:pp_cplan_log_cost_103
+	}
+}
+pp_cplan_log_val_103_n = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_cplan_log_val_103 }
+		value = var:pp_cplan_log_val_103
+		subtract = 100
+	}
+}
+pp_cplan_log_step_103_n = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_cplan_log_step_103 }
+		value = var:pp_cplan_log_step_103
+	}
+}
+pp_cplan_log_cost_105_n = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_cplan_log_cost_105 }
+		value = var:pp_cplan_log_cost_105
+	}
+}
+pp_cplan_log_val_105_n = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_cplan_log_val_105 }
+		value = var:pp_cplan_log_val_105
+		subtract = 100
+	}
+}
+pp_cplan_log_step_105_n = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_cplan_log_step_105 }
+		value = var:pp_cplan_log_step_105
+	}
+}
+pp_cplan_log_cost_106_n = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_cplan_log_cost_106 }
+		value = var:pp_cplan_log_cost_106
+	}
+}
+pp_cplan_log_val_106_n = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_cplan_log_val_106 }
+		value = var:pp_cplan_log_val_106
+		subtract = 100
+	}
+}
+pp_cplan_log_step_106_n = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_cplan_log_step_106 }
+		value = var:pp_cplan_log_step_106
+	}
+}
+pp_cplan_log_cost_107_n = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_cplan_log_cost_107 }
+		value = var:pp_cplan_log_cost_107
+	}
+}
+pp_cplan_log_val_107_n = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_cplan_log_val_107 }
+		value = var:pp_cplan_log_val_107
+		subtract = 100
+	}
+}
+pp_cplan_log_step_107_n = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_cplan_log_step_107 }
+		value = var:pp_cplan_log_step_107
+	}
+}
+
+# Location scope: the constructions this location builds at the same time (pp_cplan_site_free).
+pp_cplan_site_slots = {
+	value = modifier:max_constructions_at_same_time
+	min = 1
+}

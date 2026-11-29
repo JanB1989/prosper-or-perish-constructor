@@ -23,16 +23,12 @@ building:
         - pp_iron_mine_deep_base_iron
     - name: slot_1
       methods:
-        - pp_iron_mine_deep_no_secondary
-        - pp_iron_mine_deep_ochre
-    - name: slot_2
-      methods:
         - pp_iron_mine_deep_no_primary
         - pp_iron_mine_deep_ore_dressing_floors
         - pp_iron_mine_deep_horse_whim_haulage
         - pp_iron_mine_deep_drainage_workings
         - pp_iron_mine_deep_slitting_ore
-    - name: slot_3
+    - name: slot_2
       methods:
         - pp_iron_mine_deep_market_sales
   possible_production_methods: []
@@ -70,57 +66,43 @@ building:
         }
     }
     unique_production_methods = {
-        pp_iron_mine_deep_no_secondary = {
-            category = building_maintenance
-        }
-        pp_iron_mine_deep_ochre = {
-            lumber = 0.048 # washing troughs, drying racks
-            tools = 0.006 # sieves, shovels
-            fiber_crops = 0.009 # sieve cloths, sacks
-            manual_labor = 0.014
-            produced = dyes
-            output = 0.04
-            category = building_maintenance
-        }
-    }
-    unique_production_methods = {
         pp_iron_mine_deep_no_primary = {
             category = building_maintenance
         }
         pp_iron_mine_deep_ore_dressing_floors = {
-            fiber_crops = 0.23 # sacks, screens (x1.15 tools-free fallback)
-            cloth = 0.11 # sorting cloths
-            beeswax = 0.061 # candles, seals
-            manual_labor = 0.13
+            fiber_crops = 0.21 # sacks, screens (x1.15 tools-free fallback)
+            cloth = 0.1 # sorting cloths
+            beeswax = 0.056 # candles, seals
+            manual_labor = 0.21
             produced = iron
             output = 0.414 # raised with its inputs: tools-free fallback, margin kept
             category = building_maintenance
         }
         pp_iron_mine_deep_horse_whim_haulage = {
-            horses = 0.2 # whim draft teams
-            leather = 0.089 # harness, buckets
-            beeswax = 0.053 # mine candles, seals
-            manual_labor = 0.11
+            horses = 0.18 # whim draft teams
+            leather = 0.079 # harness, buckets
+            beeswax = 0.047 # mine candles, seals
+            manual_labor = 0.21
             produced = iron
             output = 0.442
             category = building_maintenance
         }
         pp_iron_mine_deep_drainage_workings = {
-            lumber = 0.56 # shaft timbering, headframes, pump rods
-            tools = 0.095 # picks, pump fittings
-            beeswax = 0.09 # candles, pump seals
-            tar = 0.2 # tarred winding ropes, pitched pump barrels
-            manual_labor = 0.22
+            lumber = 0.5 # shaft timbering, headframes, pump rods
+            tools = 0.085 # picks, pump fittings
+            beeswax = 0.08 # candles, pump seals
+            tar = 0.18 # tarred winding ropes, pitched pump barrels
+            manual_labor = 0.42
             produced = iron
             output = 0.763
             category = building_maintenance
         }
         pp_iron_mine_deep_slitting_ore = {
-            lumber = 0.55 # galleries, bar racks
-            tools = 0.1 # rolls, stamps, pumps
-            beeswax = 0.12 # candles, pump seals
-            coal = 0.27 # ore roasting fuel
-            manual_labor = 0.27
+            lumber = 0.5 # galleries, bar racks
+            tools = 0.09 # rolls, stamps, pumps
+            beeswax = 0.11 # candles, pump seals
+            coal = 0.24 # ore roasting fuel
+            manual_labor = 0.47
             produced = iron
             output = 0.84
             category = building_maintenance
@@ -128,9 +110,9 @@ building:
     }
     unique_production_methods = {
         pp_iron_mine_deep_market_sales = {
-            offset = 0.014
+            offset = 0.01
             produced = iron
-            output = 0.004
+            output = 0.003
             category = building_maintenance
         }
     }
@@ -146,21 +128,24 @@ building:
 localization:
   entries:
     iron_mine_deep_slot_0: Iron Vein
-    iron_mine_deep_slot_1: Ochre Recovery
-    iron_mine_deep_slot_2: Deep Workings
+    iron_mine_deep_slot_1: Deep Workings
     iron_mine_deep: Deep Iron Mine
     iron_mine_deep_desc: Drained shafts, stronger timbering, and regular ore dressing let iron mines work deeper veins with larger crews.
     pp_iron_mine_deep_base_iron: Surveyed Deep Iron Vein
+    pp_iron_mine_deep_base_iron_desc: "The deep vein itself: what the ground gives before the drained shafts add to it."
     pp_iron_mine_deep_no_primary: No Deep Iron Mining
+    pp_iron_mine_deep_no_primary_desc: "No deep veins are worked here; the works give only what the vein yields on its own."
     pp_iron_mine_deep_drainage_workings: Drained Shaft Workings
+    pp_iron_mine_deep_drainage_workings_desc: "Rod pumps driven by water wheels keep the deep shafts dry, and tarred ropes haul the ore up. The miners follow the veins below the water level that stopped the older workings."
     pp_iron_mine_deep_slitting_ore: Slitting-Mill Ore Supply
+    pp_iron_mine_deep_slitting_ore_desc: "The deep mine roasts and stamps its ore for the ironworks that feed the slitting mills, whose rods go to nail makers and wire drawers. A steady supply of clean ore keeps those forges busy."
     pp_iron_mine_deep_horse_whim_haulage: Horse-Whim Haulage
+    pp_iron_mine_deep_horse_whim_haulage_desc: "Several horse whims stand over the deep shafts, winding ore from levels far below the first workings. Horses and harness do the lifting that engines would later take over."
     pp_iron_mine_deep_ore_dressing_floors: Ore Dressing Floors
-    pp_iron_mine_deep_no_secondary: No Ochre Recovery
-    pp_iron_mine_deep_ochre: Deep Ochre Washing
-    iron_mine_deep_slot_3: Market
+    pp_iron_mine_deep_ore_dressing_floors_desc: "Even at a deep mine the oldest way still works: crews crush, wash and sort the ore by hand on wide floors with screens and sacks. It needs few tools and keeps the furnaces fed when tools are scarce."
     pp_iron_mine_deep_market_sales: Market Sales
     pp_iron_mine_deep_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
+    iron_mine_deep_slot_2: Market
 icon:
   source_png: ../assets/icons/iron_mine_deep.png
   output_dds: iron_mine_deep.dds
@@ -200,13 +185,6 @@ evaluation:
         input_throughput: Ore dressing floors are a lower-throughput loop-breaking fallback that avoids lumber and tool inputs.
         output_throughput: Ore dressing floors are a lower-throughput loop-breaking fallback that avoids lumber and tool inputs.
         amortization_months: Ore dressing floors are a lower-throughput loop-breaking fallback that avoids lumber and tool inputs.
-    pp_iron_mine_deep_no_secondary:
-      production_efficiency: 1.00
-    pp_iron_mine_deep_ochre:
-      production_efficiency: 0.75
-      allow_rules:
-        input_throughput: Ochre washing is an ancillary iron ore byproduct, intentionally less profitable than primary iron extraction.
-        output_throughput: Ochre washing is an ancillary iron ore byproduct, intentionally less profitable than primary iron extraction.
     pp_iron_mine_deep_market_sales:
       allow_rules:
         profit_percent: The Market Sales gate leg is balanced at its gate margin, not at a profit band.

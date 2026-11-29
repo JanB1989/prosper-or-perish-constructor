@@ -71,21 +71,21 @@ building:
             category = building_maintenance
         }
         pp_lead_mine_bole_silver = {
-            lumber = 0.036 # props, cupellation hearths
-            tools = 0.006 # picks, tongs
-            lead = 0.018
-            coal = 0.012 # cupellation fuel
-            manual_labor = 0.016
+            lumber = 0.032 # props, cupellation hearths
+            tools = 0.005 # picks, tongs
+            lead = 0.016
+            coal = 0.011 # cupellation fuel
+            manual_labor = 0.032
             produced = silver
             output = 0.029
             category = building_maintenance
         }
         pp_lead_mine_bole_gold = {
-            lumber = 0.036 # props, parting hearths
-            tools = 0.006 # picks, tongs
-            lead = 0.018
-            coal = 0.012 # parting and cupellation fuel
-            manual_labor = 0.016
+            lumber = 0.032 # props, parting hearths
+            tools = 0.005 # picks, tongs
+            lead = 0.016
+            coal = 0.011 # parting and cupellation fuel
+            manual_labor = 0.032
             produced = goods_gold
             output = 0.026
             category = building_maintenance
@@ -96,11 +96,11 @@ building:
             category = building_maintenance
         }
         pp_lead_mine_bole_lead = {
-            lumber = 0.4 # props, kiln-dried bole wood
-            tools = 0.075 # picks, buckers, hammers
-            beeswax = 0.06 # mine candles
-            coal = 0.22 # charcoal for the bole hearths
-            manual_labor = 0.21
+            lumber = 0.36 # props, kiln-dried bole wood
+            tools = 0.068 # picks, buckers, hammers
+            beeswax = 0.055 # mine candles
+            coal = 0.2 # charcoal for the bole hearths
+            manual_labor = 0.35
             produced = lead
             output = 0.952
             category = building_maintenance
@@ -108,9 +108,9 @@ building:
     }
     unique_production_methods = {
         pp_lead_mine_bole_smelting_market_sales = {
-            offset = 0.01
+            offset = 0.017
             produced = lead
-            output = 0.005
+            output = 0.009
             category = building_maintenance
         }
     }
@@ -131,11 +131,17 @@ localization:
     lead_mine_bole_smelting: Bole Lead Mine
     lead_mine_bole_smelting_desc: Wind-fed bole hearths smelt dressed galena on exposed uplands. Better ore handling lets lead works process more mine output and sort minor precious-metal values.
     pp_lead_mine_bole_base_lead: Open Galena Vein
+    pp_lead_mine_bole_base_lead_desc: "The galena vein itself: what the open vein gives before any miner improves on it."
     pp_lead_mine_bole_no_primary: No Bole Smelting
+    pp_lead_mine_bole_no_primary_desc: "No bole hearths are fired; a few hands only smelt what galena they dig from the open vein."
     pp_lead_mine_bole_lead: Bole-Smelted Galena Workings
+    pp_lead_mine_bole_lead_desc: "Dressed galena is piled with wood on a hilltop hearth facing the prevailing wind, which blows the fire hot enough to run the lead out. Bole hills like these smelted the lead of the Peak District and the Pennines."
     pp_lead_mine_bole_no_secondary: No Precious Metal Recovery
+    pp_lead_mine_bole_no_secondary_desc: "No precious metal is recovered here; the lead goes to market as it is smelted."
     pp_lead_mine_bole_silver: Bole Silver Picking
+    pp_lead_mine_bole_silver_desc: "Silver hides in much galena. The refiners melt the lead on a bone-ash hearth and blow air over it until the lead turns to litharge and the bright silver remains."
     pp_lead_mine_bole_gold: Bole Gold Picking
+    pp_lead_mine_bole_gold_desc: "A little gold travels with some lead ores. After cupellation the refiners part it from the silver and keep the few grains apart. It is a rare and small extra for the works."
     bole_smelting: Bole Smelting
     bole_smelting_desc: Wind-fed upland hearths and better galena preparation improve lead smelting at organized lead mines.
     pp_lead_mine_bole_smelting_market_sales: Market Sales

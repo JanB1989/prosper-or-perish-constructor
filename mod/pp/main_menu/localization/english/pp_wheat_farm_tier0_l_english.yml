@@ -1,0 +1,21 @@
+﻿l_english:
+
+# >>> eu5-building-pipeline:wheat_farm:localization
+  wheat_farm: "Wheat Farm"
+  wheat_farm_desc: "Peasant households plough and sow wheat on the open village fields. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+  wheat_farm_slot_0: "Fields"
+  wheat_farm_slot_1: "Cultivation"
+  wheat_farm_slot_2: "Provisioning"
+  pp_wheat_farm_base: "Fields"
+  pp_wheat_farm_base_desc: "The fields themselves: what the sown land yields with plain work before any improved husbandry."
+  pp_wheat_farm_no_cultivation: "No Cultivation"
+  pp_wheat_farm_no_cultivation_desc: "No improved husbandry is practised here; the land gives what plain work takes from it."
+  pp_wheat_farm_ox_ard: "Ox-drawn Ard"
+  pp_wheat_farm_ox_ard_desc: "Oxen draw a light ard that scratches the soil open for sowing."
+  pp_wheat_farm_heavy_plough: "Heavy Plough Team"
+  pp_wheat_farm_heavy_plough_desc: "A horse team pulls a mouldboard plough through heavy soils."
+  pp_wheat_farm_provision: "Provision with Wheat"
+  pp_wheat_farm_provision_desc: "The household keeps back a little of its crop and cooks for the province. The lower the province store is, the more food it makes of it."
+  pp_heavy_plough: "Heavy Plough"
+  pp_heavy_plough_desc: "Mouldboard ploughs pulled by horse teams turn heavy soils."
+# <<< eu5-building-pipeline:wheat_farm:localization

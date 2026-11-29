@@ -34,7 +34,7 @@ VANILLA_LOCATIONS = (
 ADVANCES_PATH = (
     ROOT
     / "mod"
-    / "Prosper or Perish (Population Growth & Food Rework)"
+    / "pp"
     / "in_game"
     / "common"
     / "advances"
@@ -44,7 +44,7 @@ ADVANCE_ROOT = ADVANCES_PATH.parent
 FISHING_ADVANCES_PATH = (
     ROOT
     / "mod"
-    / "Prosper or Perish (Population Growth & Food Rework)"
+    / "pp"
     / "in_game"
     / "common"
     / "advances"
@@ -53,7 +53,7 @@ FISHING_ADVANCES_PATH = (
 DRIFT_NET_ADVANCES_PATH = (
     ROOT
     / "mod"
-    / "Prosper or Perish (Population Growth & Food Rework)"
+    / "pp"
     / "in_game"
     / "common"
     / "advances"
@@ -62,7 +62,7 @@ DRIFT_NET_ADVANCES_PATH = (
 GAME_START_PATH = (
     ROOT
     / "mod"
-    / "Prosper or Perish (Population Growth & Food Rework)"
+    / "pp"
     / "in_game"
     / "common"
     / "on_action"
@@ -71,7 +71,7 @@ GAME_START_PATH = (
 BUILDING_TYPES_ROOT = (
     ROOT
     / "mod"
-    / "Prosper or Perish (Population Growth & Food Rework)"
+    / "pp"
     / "in_game"
     / "common"
     / "building_types"
@@ -79,7 +79,7 @@ BUILDING_TYPES_ROOT = (
 LOCALIZATION_ROOT = (
     ROOT
     / "mod"
-    / "Prosper or Perish (Population Growth & Food Rework)"
+    / "pp"
     / "main_menu"
     / "localization"
     / "english"
@@ -87,7 +87,7 @@ LOCALIZATION_ROOT = (
 LOCATION_MODIFIER_ADJUSTMENTS_PATH = (
     ROOT
     / "mod"
-    / "Prosper or Perish (Population Growth & Food Rework)"
+    / "pp"
     / "main_menu"
     / "common"
     / "static_modifiers"
@@ -127,6 +127,7 @@ EXPECTED_CHAINS = {
     "copper_mine": [
         ("copper_mine", None),
         ("copper_mine_adit", "new_currency_demands"),
+        ("copper_mine_deep", "pp_reverberatory_copper"),
     ],
     "silver_mine": [
         ("silver_mine", None),
@@ -163,6 +164,10 @@ EXPECTED_CHAINS = {
         ("bog_iron_smelter_blast_furnace", "blast_furnace"),
         ("bog_iron_smelter_coke_blast_furnace", "coke_blast_furnace"),
     ],
+    "amber": [
+        ("amber_collector", None),
+        ("amber_diggings", "pp_amber_diggings"),
+    ],
     "cookshop": [
         ("cookshop", None),
         ("public_kitchen", "pp_public_kitchen"),
@@ -178,6 +183,7 @@ ADDED_MINE_BUILDING_GOODS = {
     "quicksilver_retort": "mercury",
     "copper_mine": "copper",
     "copper_mine_adit": "copper",
+    "copper_mine_deep": "copper",
     "gem_gravel_pit": "gems",
     "gem_sluice": "gems",
     "gold_diggings": "goods_gold",
@@ -242,10 +248,10 @@ NON_SLAVE_CROP_FARMS = {
         "worked_method": "pp_cotton_farm_gin_house",
         "worked_output": "0.619",  # breaks even at 0.6x base (2026-09-26)
         "inputs": {
-            "lumber": "0.304",
-            "fiber_crops": "0.132",
-            "tools": "0.036",
-            "manual_labor": "0.2",
+            "lumber": "0.27",
+            "fiber_crops": "0.12",
+            "tools": "0.032",
+            "manual_labor": "0.3",
         },
         "removed_inputs": {"leather", "slaves_goods"},
     },
@@ -255,10 +261,10 @@ NON_SLAVE_CROP_FARMS = {
         "worked_method": "pp_sugarcane_farm_boiling_house",
         "worked_output": "0.618",
         "inputs": {
-            "lumber": "0.272",
-            "pottery": "0.328",
-            "tools": "0.032",
-            "manual_labor": "0.204",
+            "lumber": "0.24",
+            "pottery": "0.29",
+            "tools": "0.029",
+            "manual_labor": "0.31",
         },
         "removed_inputs": {"coal", "slaves_goods"},
     },
@@ -268,10 +274,10 @@ NON_SLAVE_CROP_FARMS = {
         "worked_method": "pp_tobacco_farm_curing_barns",
         "worked_output": "0.641",
         "inputs": {
-            "lumber": "0.384",
-            "fiber_crops": "0.077",
-            "tools": "0.035",
-            "manual_labor": "0.212",
+            "lumber": "0.34",
+            "fiber_crops": "0.069",
+            "tools": "0.031",
+            "manual_labor": "0.32",
         },
         "removed_inputs": {"pottery", "slaves_goods"},
     },
@@ -842,10 +848,11 @@ def test_offshore_fishery_output_tuning_and_evaluation_bands_are_locked() -> Non
     raw = _load_blueprint("offshore_fishery")
     body = raw["building"]["body"]
     expected_outputs = {
-        # x1.35 since [age_food] (2026-10-03): was 1.185 / 1.55 / 1.80
-        "pp_offshore_fishery_herring_busses": "1.6",
-        "pp_offshore_fishery_distant_water_schooners": "2.09",
-        "pp_offshore_fishery_steam_trawlers": "2.43",
+        # x1.35 since [age_food] (2026-10-03): was 1.185 / 1.55 / 1.80; x1.3 since 2026-11-06 (it earned less per level
+        # than the drift net fishery it replaces, tests/test_upgrade_not_worse.py): was 1.6 / 2.09 / 2.43
+        "pp_offshore_fishery_herring_busses": "2.08",
+        "pp_offshore_fishery_distant_water_schooners": "2.717",
+        "pp_offshore_fishery_steam_trawlers": "3.159",
     }
 
     for method, output in expected_outputs.items():
@@ -862,7 +869,7 @@ def test_offshore_fishery_output_tuning_and_evaluation_bands_are_locked() -> Non
         flags=re.S,
     )
     assert raw["evaluation"]["bands"] == {
-        "output_gold_per_1k": {"max": 2.56},   # 1.90 x1.35 [age_food]
+        "output_gold_per_1k": {"max": 3.33},   # 1.90 x1.35 [age_food] x1.3 (upgrade not worse)
         "amortization_months": {"max": 900},
     }
 
@@ -1256,8 +1263,12 @@ def test_crop_farmsteads_keep_crop_specific_worked_methods() -> None:
             outputs[method] = float(re.search(r"(?m)^\s*output\s*=\s*(\d+(?:\.\d+)?)\b", blocks[method]).group(1))
 
     assert len(set(signatures.values())) == len(signatures)   # every crop works its fields differently
-    assert max(outputs.values()) < 0.70 * 1.15   # [age_food] age 3 throughput x1.15
-    assert min(outputs.values()) > 0.40
+    # [age_food] age 3 throughput x1.15; x the tier's tier_output_scale since 2026-11-28 (farm tiers, 0.64 at tier 1)
+    from prosper_or_perish_constructor.crop_farms import output_scale
+
+    scale = output_scale(table, 1)
+    assert max(outputs.values()) < 0.70 * 1.15 * scale
+    assert min(outputs.values()) > 0.40 * scale
 
 
 def test_blueprint_upgrade_successors_load_after_obsolete_predecessors() -> None:
@@ -1610,7 +1621,12 @@ def test_non_base_production_method_slots_have_inputs_or_outputs() -> None:
 
 
 def test_buildings_have_at_most_one_free_output_slot_except_provisioning_sales() -> None:
+    from prosper_or_perish_constructor import location_methods
+
     data = load_eu5_data(profile="constructor", load_order_path=ROOT / "constructor.load_order.toml")
+    # A location-gated method (location_allow) sits in a slot of its own on purpose and may pay in labour only
+    # (Sun Pans on the Coastal Saltern): it is an add-on where the land allows it, not a second free base slot.
+    gated = location_methods.gated_method_names("constructor", ROOT / "constructor.load_order.toml")
     slots_by_building: dict[str, dict[int, list[str]]] = {}
     for row in data.building_data.production_methods.select(
         [
@@ -1634,7 +1650,7 @@ def test_buildings_have_at_most_one_free_output_slot_except_provisioning_sales()
             continue
         if not _production_method_outputs_without_inputs(row):
             continue
-        if _is_provisioning_sale_method(row):
+        if _is_provisioning_sale_method(row) or row["name"] in gated:
             continue
 
         source_file = Path(str(row["source_file"]))
@@ -1677,19 +1693,36 @@ def test_target_raw_material_producers_have_no_input_base_methods() -> None:
         assert _material_inputs(row) == []
 
 
-def test_slave_plantation_replacements_keep_colonial_rgo_gate_and_farm_capacity() -> None:
+def test_slave_plantation_replacements_keep_site_trigger_owner_allow_and_farm_capacity() -> None:
+    # 2026-11-27 (Jan): the site is the crop's RGO or its climate gate (scripted trigger), the owner rule sits in allow
+    # (the engine re-checks location_potential on an owner change and would remove the plantation).
     for building, good in SLAVE_PLANTATION_REPLACEMENTS.items():
         blueprint = _load_blueprint(building)
         body = blueprint["building"]["body"]
 
         assert blueprint["building"]["mode"] == "REPLACE"
-        assert f"raw_material = goods:{good}" in body
-        assert "is_overseas_for_owner = yes" in body
-        assert "owner ?= { is_colonial_subject = yes }" in body
+        potential = body.split("location_potential = {", 1)[1].split("\n}", 1)[0]
+        allow = body.split("allow = {", 1)[1].split("\n}", 1)[0]
+        assert potential.strip() == f"pp_{good}_plantation_site = yes"
+        assert allow.strip() == "pp_plantation_owner_allowed = yes"
         assert "pop_type = slaves" in body
         assert "slaves_goods" in body
         assert f"max_levels = farm_capacity_max_{building}" in body
         assert "farm_capacity > 0" not in body
+
+
+def test_plantation_site_triggers_keep_the_rgo_and_carry_no_owner_term() -> None:
+    text = (ROOT / "mod" / "pp" / "in_game" / "common" / "scripted_triggers" / "pp_plantation_site_triggers.txt").read_text(
+        encoding="utf-8-sig"
+    )
+    text = re.sub(r"#[^\n]*", "", text)
+    owner_rule = text.split("pp_plantation_owner_allowed = {", 1)[1]
+    assert "is_overseas_for_owner = yes" in owner_rule and "is_colonial_subject = yes" in owner_rule
+    for good in SLAVE_PLANTATION_REPLACEMENTS.values():
+        site = text.split(f"pp_{good}_plantation_site = {{", 1)[1].split("\npp_", 1)[0]
+        assert f"raw_material = goods:{good}" in site  # every RGO site of the crop stays a site
+        for term in ("owner", "is_overseas_for_owner", "is_colonial_subject", "country", "is_capital"):
+            assert term not in site, (good, term)  # static location classes only
 
 
 def test_non_slave_crop_farms_are_default_rgo_laborer_buildings() -> None:
@@ -1948,7 +1981,7 @@ def test_tin_mine_tiers_are_tin_deposit_only_and_have_unique_icons() -> None:
 
 
 def test_copper_mine_tiers_are_copper_deposit_only() -> None:
-    for key in ("copper_mine", "copper_mine_adit"):
+    for key in ("copper_mine", "copper_mine_adit", "copper_mine_deep"):
         body = _load_blueprint(key)["building"]["body"]
         assert re.search(r"location_potential\s*=\s*\{\s*raw_material\s*=\s*goods:copper\s*\}", body)
 
@@ -1964,6 +1997,14 @@ def test_gem_mine_tiers_are_gem_deposit_only_and_have_unique_icons() -> None:
         raw = _load_blueprint(key)
         body = raw["building"]["body"]
         assert re.search(r"location_potential\s*=\s*\{\s*raw_material\s*=\s*goods:gems\s*\}", body)
+        assert raw["icon"]["output_dds"] == f"{key}.dds"
+
+
+def test_amber_tiers_are_amber_deposit_only_and_have_unique_icons() -> None:
+    for key in ("amber_collector", "amber_diggings"):
+        raw = _load_blueprint(key)
+        body = raw["building"]["body"]
+        assert re.search(r"location_potential\s*=\s*\{\s*raw_material\s*=\s*goods:amber\s*\}", body)
         assert raw["icon"]["output_dds"] == f"{key}.dds"
 
 

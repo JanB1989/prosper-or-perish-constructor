@@ -66,10 +66,10 @@ building:
             category = building_maintenance
         }
         pp_cotton_farm_gin_house = {
-            lumber = 0.304 # drying sheds
-            fiber_crops = 0.132 # picking sacks, bale cloth
-            tools = 0.036 # ginning rollers
-            manual_labor = 0.2
+            lumber = 0.27 # drying sheds
+            fiber_crops = 0.12 # picking sacks, bale cloth
+            tools = 0.032 # ginning rollers
+            manual_labor = 0.3
             produced = cotton
             output = 0.619
             category = building_maintenance
@@ -77,9 +77,9 @@ building:
     }
     unique_production_methods = {
         pp_cotton_farm_market_sales = {
-            offset = 0.012
+            offset = 0.017
             produced = cotton
-            output = 0.004
+            output = 0.006
             category = building_maintenance
         }
     }
@@ -99,8 +99,11 @@ localization:
     cotton_farm: Cotton Farm
     cotton_farm_desc: Cotton farms raise fiber crops in suitable fields and prepare picked bolls for market. Gin houses separate lint from seed with rollers, bags, and drying sheds.
     pp_cotton_farm_base_cotton: Cotton Fields
+    pp_cotton_farm_base_cotton_desc: "The fields themselves: what the cotton plants yield with plain picking before any ginning."
     pp_cotton_farm_field_picking: Field Picking
+    pp_cotton_farm_field_picking_desc: "No gin house stands here; the bolls go out with their seed still in them."
     pp_cotton_farm_gin_house: Gin House
+    pp_cotton_farm_gin_house_desc: "Workers dry the picked bolls in sheds and feed them through a pair of wooden rollers that hold back the seeds and let the lint pass. The roller gin is an old device of India that spread across the cotton lands of Asia."
     pp_cotton_farm_market_sales: Market Sales
     pp_cotton_farm_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
     cotton_farm_slot_2: Market

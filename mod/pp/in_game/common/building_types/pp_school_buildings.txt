@@ -1,0 +1,208 @@
+﻿# Prosper or Perish - schools (literacy rework 2026-11-25, Jan; hand-written like the Library and University in
+# pp_culture_building_adjustments.txt). Literacy is earned in the location: the Village School gives the lower classes
+# (peasants, laborers, soldiers) their literacy cap, the Trade School the burghers'. Both are open to the estates whose
+# people work in them (an estate pays for buildings of its own pop type: clergy for the Village School, burghers for the
+# Trade School; docs/mod_authoring_rules.md "Estates may build every production building").
+# The AI values class literacy caps at about zero (private notes literacy_ai_149.md), so each school carries a positive
+# ai_construct_weight (script_values/pp_school_values.txt): bigger places first, divided by the owner's income like the
+# Library's. Levels: script_values/pp_school_values.txt. Upkeep: production_methods/pp_culture_maintenance_adjustments.txt.
+# Icons are vanilla placeholders until the drawn ones are installed (icon = ... here and on the maintenance methods).
+
+pp_village_school = {
+	audio_tier = 1
+	is_foreign = no
+	pop_type = clergy
+	max_levels = pp_village_school_max_level
+
+	category = cultural_category
+	# Half steps 2026-11-29 (Jan, after run 0f0a5482; AGENTS.md "Education buildings in half steps"): half the price,
+	# effect, upkeep and workers per level, twice the levels, the full build-out unchanged (eight levels cost 900 gold
+	# as four did at 225).
+	employment_size = 0.025 # 2026-11-29 half steps (religious_building_employment 0.05 until then)
+	custom_tags = { pp_education_priority }
+
+	AI_ignore_available_worker_flag = yes
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	forbidden_for_estates = no
+
+	build_time = cultural_building_time
+
+	# 2026-11-29: its own price, 60 gold for the first level, +25 % of that (15) per level standing: 60, 75 ... 165
+	# (prices/pp_school_prices.txt; the age-2 price 225 for every level until then). Estates pay twice the base, 120.
+	price = pp_village_school_price
+	increase_per_level_cost = 0.25
+
+	ai_construct_weight = {
+		value = pp_village_school_ai_weight
+		divide = { value = scope:owner.monthly_income_total add = 10 }
+	}
+
+	modifier = {
+		local_peasants_max_literacy = 5 # 10 until 2026-11-29 (half steps); 5 until 2026-11-26
+		local_laborers_max_literacy = 5
+		local_soldiers_max_literacy = 5
+		local_monthly_literacy = 0.002 # 0.004 until 2026-11-29; 0.01 until 2026-11-27 (every literacy speed x0.4)
+		local_pop_promotion_speed = 0.001 # 0.002 until 2026-11-29; moved from the Library (2026-11-25)
+		# Spare room for laborers: 0.2 idle laborers per level (2026-11-28, Jan: "it's fine if it gives some
+		# laborers"; the line is x 5 because flat room counts a fifth under the job room rule). 0.8 per level and 0.1
+		# soldiers from 11-27 parked 11.9 M idle laborers and 1.5 M soldiers by 1837 (run bd7d9616, 14,875 school
+		# levels); at 0.2 that is about 3 M. No soldier room. The RGO's spare half place stays the main spare room.
+		# 2026-11-29 half steps: 0.1 idle laborers per level (twice the levels).
+		local_laborers_desired_pop = 0.5 # 0.1 x 5 (job room: flat room counts a fifth)
+	}
+
+	possible_production_methods = {
+		pp_village_school_maintenance
+	}
+
+	construction_demand = library_construction
+	can_close = no # building_shutdown
+	ai_forbid_shutdown = yes # building_shutdown
+}
+
+pp_trade_school = {
+	audio_tier = 1
+	is_foreign = no
+	pop_type = burghers
+	max_levels = pp_trade_school_max_level
+
+	category = cultural_category
+	employment_size = 0.025 # 2026-11-29 half steps (small_burgher_employment 0.05 until then)
+	custom_tags = { pp_education_priority }
+
+	AI_ignore_available_worker_flag = yes
+
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	forbidden_for_estates = no
+
+	build_time = cultural_building_time
+
+	# 2026-11-29 half steps: its own price, 60 gold for the first level, +25 % (15) per level standing (the age-2 price
+	# 225 for every level until then).
+	price = pp_trade_school_price
+	increase_per_level_cost = 0.25
+
+	# education pyramid 2026-11-27 (Jan): the burghers' school stands on the commoners' school.
+	allow = {
+		has_building = building_type:pp_village_school
+	}
+
+	ai_construct_weight = {
+		value = pp_trade_school_ai_weight
+		add = pp_spare_room_weight_burghers # spare room (2026-11-27): the town lacks idle burghers its buildings need
+		divide = { value = scope:owner.monthly_income_total add = 10 }
+	}
+
+	modifier = {
+		local_burghers_desired_pop = 1.35 # job_room base 1.25
+		local_burghers_max_literacy = 5 # 10 until 2026-11-29 (half steps)
+		local_monthly_literacy = 0.002 # 0.004 until 2026-11-29; 0.01 until 2026-11-27
+		# spare room (2026-11-27, Jan: at least a building): two guild levels (0.25 each) per school level; 0.3 since
+		# 2026-11-25, when it moved here from the Library. A typical town promotes about one burgher a month.
+		# 2026-11-29 half steps: one guild level per school level (base 1.25 = 0.25 x 5), twice the levels.
+	}
+
+	possible_production_methods = {
+		pp_trade_school_maintenance
+	}
+
+	construction_demand = library_construction
+	can_close = no # building_shutdown
+	ai_forbid_shutdown = yes # building_shutdown
+}
+
+# Academy of Sciences (education pyramid 2026-11-27, Jan): the top of the pyramid, in the capital. Shown to the player as the
+# "Society of Sciences" (Jan: vanilla has two event buildings named Academy of Sciences, Russia's and Bavaria's).
+# Each staffed level gives the whole country research speed and maximum literacy (capital_country_modifier: the engine
+# applies it only for the CURRENT capital's buildings, scaled by level, staffing and upkeep bought; private notes
+# education_pyramid_149.md 3). Unlocked by the advance pp_academy_of_sciences_advance (Scientific Revolution tree).
+# Rework 2026-11-28 (Jan: "If they are rich, they should be building it. It should be very expensive to build ... each
+# level costing more and more, so it's a good money sink, giving literacy for big empires ... they need to come in
+# slowly also"; run 2ae8dd7a: 6 of 23 countries that could built it, 14 of 50 levels):
+# Half steps 2026-11-29 (Jan, after run 0f0a5482: 5 levels in the world at 10,000 x n): every step half as large, the
+# end state kept: half the price and half the effect per level, twice the levels and what feeds the cap.
+# - levels: twice the old cap, 2 x floor(2 x University sites / 3), at most forty (pp_academy_of_sciences_max_level;
+#   floor(2 x sites / 3), at most twenty, until 2026-11-29), so the first step still needs two University sites; one
+#   level at a time (the cap is the levels built + 1; the engine counts a level under construction against max_levels);
+# - price: its own key, 2,500 gold for the first level, +20 % of that (500) per level standing (increase_per_level_cost
+#   0.2): level n costs 2,500 + 500 x (n - 1), level 16 10,000, level 40 22,000, all forty 490,000
+#   (prices/pp_school_prices.txt; the old twenty at 10,000 x n cost 2.1 M until 2026-11-29: the AI can only pay what
+#   it holds, about 3 x its tax base); a year and a half a level (548 days; three years until 2026-11-29);
+# - AI: a weight that builds it when the treasury covers the next level (pp_academy_ai_weight);
+# - no remove_if and no location_potential (2026-11-28): the levels survive when the capital location changes owner
+#   for a while or the capital moves. They work only while they stand in their owner's capital (the engine's rule for
+#   capital_country_modifier); new levels only in the capital (allow), one Society per country. Levels left in a former
+#   capital stand without effect until it is the capital again; a new owner whose capital it becomes uses them, if it
+#   has no Society of its own (one per country). Owner and capital gates go in allow, never in location_potential.
+# No pp_education_priority tag: staffed like any other building.
+pp_academy_of_sciences = {
+	audio_tier = 3
+	is_foreign = no
+	pop_type = clergy
+	max_levels = pp_academy_of_sciences_max_level
+
+	category = cultural_category
+	employment_size = religious_building_employment
+
+	AI_ignore_available_worker_flag = yes
+
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	# 2026-11-28 (Jan): its own price, rising with every level (was expensive = yes: the age's expensive price, 7,200 in
+	# age 5 and 11,250 in age 6, the same for every level)
+	price = pp_academy_of_sciences_price
+	increase_per_level_cost = 0.2 # 2026-11-29: level n costs 2,500 + 500 x (n - 1) (1.0 from the night of 2026-11-28, 10,000 x n; 0.5 before)
+
+	forbidden_for_estates = yes
+
+	build_time = 548 # 2026-11-29 (half steps): a year and a half a level (1095 from 2026-11-28, Jan: they come in slowly; was large_cultural_building_time, 730)
+
+	allow = {
+		is_capital = yes
+		country_has_no_other_copy_of_building = { type = pp_academy_of_sciences }
+	}
+
+	# AI-side weight (2026-11-28, Jan asked for it): the engine values the research speed at about +2.8 against a cost
+	# term of about -0.0055 x the price, so rich countries with the advance never built it. pp_academy_ai_weight is 0
+	# unless the owner's gold covers the next level; then 200 + 0.02 x the next price. Not divided by income: that
+	# buries it for the rich states it is meant for.
+	ai_construct_weight = {
+		value = pp_academy_ai_weight
+	}
+
+	modifier = {
+		local_cultural_influence = 0.125 # 2026-11-29 (half steps): half per level, the same at full build-out (0.25 until then)
+	}
+
+	capital_country_modifier = {
+		research_speed_modifier = 0.01 # per staffed level: +40 % at all forty (2026-11-28, Jan: fine next to the many other research speed sources, because the top levels are so expensive; 0.02 at twenty levels until 2026-11-29)
+		# 2026-11-28 (Jan: a small country-wide bonus, never the country's main source): a quarter point of maximum
+		# literacy for every class per staffed level since 2026-11-29 (half a point until then), ten points at the forty
+		# levels thirty Universities allow. Run bd7d9616: nine countries built it, six levels at most; run 0f0a5482: five
+		# levels in the world.
+		global_nobles_max_literacy = 0.25
+		global_clergy_max_literacy = 0.25
+		global_burghers_max_literacy = 0.25
+		global_peasants_max_literacy = 0.25
+		global_laborers_max_literacy = 0.25
+		global_soldiers_max_literacy = 0.25
+	}
+
+	possible_production_methods = {
+		pp_academy_of_sciences_maintenance
+	}
+
+	construction_demand = university_construction
+	can_close = no # building_shutdown
+	ai_forbid_shutdown = yes # building_shutdown
+}

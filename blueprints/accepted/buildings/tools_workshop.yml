@@ -35,8 +35,8 @@ building:
     graphical_tags = { factory_medium }
     unique_production_methods = {
         pp_tools_workshop_metalwork_workshop_maintenance = {
-            iron = 1.027
-            manual_labor = 0.403
+            iron = 0.93
+            manual_labor = 0.74
             produced = tools
             output = 1.492
             debug_max_profit = workshop_profit_margin
@@ -45,8 +45,8 @@ building:
         pp_tools_workshop_legacy_stone_tools_guild_maintenance = {
             icon_type = goods
             icon = stone
-            stone = 0.64
-            manual_labor = 0.11
+            stone = 0.58
+            manual_labor = 0.17
             produced = tools
             output = 0.28
             debug_max_profit = workshop_profit_margin
@@ -55,8 +55,8 @@ building:
         pp_tools_workshop_legacy_copper_tools_guild_maintenance = {
             icon_type = goods
             icon = copper
-            copper = 0.48
-            manual_labor = 0.24
+            copper = 0.42
+            manual_labor = 0.41
             produced = tools
             output = 0.63
             debug_max_profit = workshop_profit_margin
@@ -65,9 +65,9 @@ building:
         pp_tools_workshop_legacy_bronze_tools_guild_maintenance = {
             icon_type = goods
             icon = tin
-            copper = 0.49
-            tin = 0.04
-            manual_labor = 0.25
+            copper = 0.43
+            tin = 0.036
+            manual_labor = 0.43
             produced = tools
             output = 0.67
             debug_max_profit = workshop_profit_margin
@@ -76,9 +76,9 @@ building:
     }
     unique_production_methods = {
         pp_tools_workshop_market_sales = {
-            offset = 0.013
+            offset = 0.034
             produced = tools
-            output = 0.004
+            output = 0.011
             category = building_maintenance
         }
     }
@@ -106,6 +106,7 @@ localization:
   entries:
     tools_workshop_slot_0: "[ShowBuildingTypeName('tools_workshop')|e] Work"
     pp_tools_workshop_metalwork_workshop_maintenance: Iron Tools
+    pp_tools_workshop_metalwork_workshop_maintenance_desc: "Smiths in a workshop share forges and specialize, one making scythes, another files, locks or nails. Merchants carry their wares to fairs far beyond the town."
     pp_tools_workshop_market_sales: Market Sales
     pp_tools_workshop_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
     tools_workshop_slot_1: Market

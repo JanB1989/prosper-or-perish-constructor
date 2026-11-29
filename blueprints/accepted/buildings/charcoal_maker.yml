@@ -3,6 +3,8 @@ tag: charcoal_maker
 footprint: forestry
 labour:
   class: primary_medieval
+  methods:
+    pp_charcoal_maker_peat_cutting: base
 gate_method: pp_charcoal_maker_market_sales
 building:
   key: charcoal_maker
@@ -11,8 +13,12 @@ building:
   production_method_slots:
     - name: slot_0
       methods:
-        - pp_char_coal_maintenance
+        - pp_charcoal_maker_no_peat_cutting
+        - pp_charcoal_maker_peat_cutting
     - name: slot_1
+      methods:
+        - pp_char_coal_maintenance
+    - name: slot_2
       methods:
         - pp_charcoal_maker_market_sales
   possible_production_methods: []
@@ -41,6 +47,24 @@ building:
         }
         build_time = rural_build_time
 
+        # location-gated methods 2026-11-22 (Jan): peat soil gives fuel without wood. A slot of its own with an empty
+        # method first (location_methods.py); the soil never changes, so the gate cannot strand a running clamp.
+        unique_production_methods = {
+            pp_charcoal_maker_no_peat_cutting = {
+                category = building_maintenance
+            }
+            pp_charcoal_maker_peat_cutting = {
+                icon_type = goods
+                icon = coal
+                location_allow = {
+                    has_location_modifier = pp_wb_soil_peat
+                }
+                manual_labor = 0.04 # turf cut, stacked and dried by hand
+                produced = coal
+                output = 0.10 # add-on rule: about 16 % of the clamp's output (coal is tight)
+                category = building_maintenance
+            }
+        }
         unique_production_methods = {
             pp_char_coal_maintenance = {
                 produced = coal
@@ -48,18 +72,18 @@ building:
 
                 debug_max_profit = 0.1
 
-                lumber = 0.42 # coppice poles and cordwood
-                clay = 0.98 # earth, turf, and clay sealing
-                manual_labor = 0.27
+                lumber = 0.37 # coppice poles and cordwood
+                clay = 0.87 # earth, turf, and clay sealing
+                manual_labor = 0.41
                 category = guild_input
             }
 
         }
         unique_production_methods = {
             pp_charcoal_maker_market_sales = {
-                offset = 0.01
+                offset = 0.017
                 produced = coal
-                output = 0.005
+                output = 0.009
                 category = building_maintenance
             }
         }
@@ -73,10 +97,16 @@ localization:
     charcoal_maker: Charcoal Clamp
     charcoal_maker_desc: Earth-covered clamps turn coppice poles and cordwood into charcoal for hearths and forges. Colliers seal each burn with clay and turf while dedicated mines handle true coal seams.
     pp_char_coal_maintenance: Earth Clamp Burning
+    pp_char_coal_maintenance_desc: "Colliers stack coppice poles around a central flue, cover the pile with turf and earth, and let it smoulder for days. Watched day and night, the wood chars slowly into charcoal for smiths and furnaces."
     pp_charcoal_maker_market_sales: Market Sales
     pp_charcoal_maker_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    charcoal_maker_slot_0: Charcoal Burning
-    charcoal_maker_slot_1: Market
+    charcoal_maker_slot_0: Peat Bog
+    charcoal_maker_slot_1: Charcoal Burning
+    charcoal_maker_slot_2: Market
+    pp_charcoal_maker_no_peat_cutting: No Peat Cutting
+    pp_charcoal_maker_no_peat_cutting_desc: "No peat is cut here; the colliers burn wood alone."
+    pp_charcoal_maker_peat_cutting: Peat Cutting
+    pp_charcoal_maker_peat_cutting_desc: "Colliers cut turf from the bog, stack it to dry and burn it beside their clamps, a fuel won without felling a tree. Only where the [location|e] has [ShowModifier('pp_wb_soil_peat')]."
 
 evaluation:
   allow_rules:
@@ -86,6 +116,14 @@ evaluation:
   production_methods:
     pp_char_coal_maintenance:
       production_efficiency: 1.05
+    pp_charcoal_maker_no_peat_cutting:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Empty selector method intentionally leaves charcoal output unchanged off peat soil.
+    pp_charcoal_maker_peat_cutting:
+      production_efficiency: 1.0
+      allow_rules:
+        base_output_per_1k: Location-gated add-on, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
     pp_charcoal_maker_market_sales:
       allow_rules:
         profit_percent: The Market Sales gate leg is balanced at its gate margin, not at a profit band.

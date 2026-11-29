@@ -73,30 +73,30 @@ building:
             category = building_maintenance
         }
         pp_copper_mine_tin = {
-            lumber = 0.035 # props, washing troughs
-            tools = 0.005 # picks, sieves
-            coal = 0.009 # tin smelting fuel
-            manual_labor = 0.022
+            lumber = 0.031 # props, washing troughs
+            tools = 0.004 # picks, sieves
+            coal = 0.008 # tin smelting fuel
+            manual_labor = 0.034
             produced = tin
             output = 0.06
             category = building_maintenance
         }
         pp_copper_mine_silver = {
-            lumber = 0.035 # props, liquation hearths
-            tools = 0.008 # picks, tongs
-            lead = 0.016
-            coal = 0.019 # liquation and cupellation fuel
-            manual_labor = 0.033
+            lumber = 0.031 # props, liquation hearths
+            tools = 0.007 # picks, tongs
+            lead = 0.014
+            coal = 0.017 # liquation and cupellation fuel
+            manual_labor = 0.051
             produced = silver
             output = 0.033
             category = building_maintenance
         }
         pp_copper_mine_gold = {
-            lumber = 0.035 # props, parting hearths
-            tools = 0.008 # picks, tongs
-            lead = 0.016
-            coal = 0.019 # parting and cupellation fuel
-            manual_labor = 0.033
+            lumber = 0.031 # props, parting hearths
+            tools = 0.007 # picks, tongs
+            lead = 0.014
+            coal = 0.017 # parting and cupellation fuel
+            manual_labor = 0.051
             produced = goods_gold
             output = 0.026
             category = building_maintenance
@@ -115,11 +115,11 @@ building:
             category = building_maintenance
         }
         pp_copper_mine_copper = {
-            lumber = 0.33 # pit props, roast heap wood
-            tools = 0.07 # picks, wedges, hammers
-            beeswax = 0.074 # mine candles
-            coal = 0.2 # charcoal for ore roasting heaps
-            manual_labor = 0.31
+            lumber = 0.3 # pit props, roast heap wood
+            tools = 0.063 # picks, wedges, hammers
+            beeswax = 0.066 # mine candles
+            coal = 0.18 # charcoal for ore roasting heaps
+            manual_labor = 0.44
             produced = copper
             output = 0.6
             category = building_maintenance
@@ -127,9 +127,9 @@ building:
     }
     unique_production_methods = {
         pp_copper_mine_market_sales = {
-            offset = 0.012
+            offset = 0.017
             produced = copper
-            output = 0.004
+            output = 0.006
             category = building_maintenance
         }
     }
@@ -150,13 +150,21 @@ localization:
     copper_mine: Copper Mine
     copper_mine_desc: Shallow pits and short headings follow exposed copper lodes. Ore pickers separate copper stone from waste and recover small lots of silver, gold, or tin ore when present.
     pp_copper_mine_base_copper: Copper Outcrop
+    pp_copper_mine_base_copper_desc: "The copper outcrop itself: what the ground gives before any miner improves on it."
     pp_copper_mine_no_primary: No Copper Workings
+    pp_copper_mine_no_primary_desc: "No copper is cut here; the mine gives only what its outcrop yields on its own."
     pp_copper_mine_copper: Hand Copper Workings
+    pp_copper_mine_copper_desc: "Miners break the ore with picks, hammers and wedges by candlelight and carry it out of short headings. On the surface it is roasted in heaps over wood and charcoal to drive off sulphur before the copper is smelted."
     pp_copper_mine_fire_setting: Fire-Setting
+    pp_copper_mine_fire_setting_desc: "The miners stack wood against the rock face and burn it overnight. Heated and cooled, the hard rock cracks and can be broken out with little more than bars and hammers, an old and wood-hungry way to win copper ore."
     pp_copper_mine_no_secondary: No Secondary Output
+    pp_copper_mine_no_secondary_desc: "No other ores are picked from the copper stone here; the miners keep to the copper."
     pp_copper_mine_silver: Argentiferous Ore Picking
+    pp_copper_mine_silver_desc: "Grey copper ores often hold silver. The pickers sort out the richest stones, and the silver is drawn off by melting the ore with lead and then burning the lead away on a hearth."
     pp_copper_mine_gold: Auriferous Ore Picking
+    pp_copper_mine_gold_desc: "A few copper lodes carry traces of gold. The pickers set the promising stones aside, and the gold is gathered in molten lead and freed again when the lead is burnt off on a hearth."
     pp_copper_mine_tin: Cassiterite Lode Picking
+    pp_copper_mine_tin_desc: "Some copper lodes carry tin stone near the surface, the heavy black cassiterite. The pickers set it aside, wash it in troughs and smelt a little tin, a metal every bronze founder needs."
     pp_copper_mine_market_sales: Market Sales
     pp_copper_mine_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
     copper_mine_slot_3: Market

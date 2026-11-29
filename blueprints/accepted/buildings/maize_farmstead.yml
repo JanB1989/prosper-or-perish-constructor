@@ -35,7 +35,7 @@ building:
     increase_per_level_cost = 0.09
     max_levels = farm_capacity_max_maize_farmstead
     pop_type = peasants
-    employment_size = 1.25
+    employment_size = 1.5
     category = village_category
     custom_tags = { farming_capacity pp_food_security_priority pp_staple_food_priority }
     icon = maize_farmstead
@@ -66,6 +66,7 @@ building:
             add = {
                 value = "market.market_price(goods:maize)"
                 divide = "default_price(goods:maize)"
+                multiply = 1.55
                 multiply = { value = 1 add = modifier:local_maize_output_modifier subtract = pp_stored_food_staple_line }
                 subtract = 1
                 multiply = 400
@@ -85,9 +86,9 @@ building:
 
     unique_production_methods = {
         pp_maize_farmstead_base = {
-            manual_labor = 0.018
+            manual_labor = 0.012
             produced = maize
-            output = 0.092
+            output = 0.059
             category = building_maintenance
         }
     }
@@ -96,22 +97,22 @@ building:
             category = building_maintenance
         }
         pp_maize_farmstead_manured_cribs = {
-            livestock = 0.079
-            fiber_crops = 0.07
-            lumber = 0.045
-            tools = 0.012
-            manual_labor = 0.06
+            livestock = 0.051
+            fiber_crops = 0.045
+            lumber = 0.028
+            tools = 0.008
+            manual_labor = 0.038
             produced = maize
-            output = 0.678
+            output = 0.434
             debug_max_profit = 0
             category = building_maintenance
         }
     }
     unique_production_methods = {
         pp_maize_farmstead_provision = {
-            maize = 0.015
+            maize = 0.01
             produced = local_food
-            output = 2.3
+            output = 1.328
             debug_max_profit = 0
             category = building_maintenance
         }
@@ -120,11 +121,11 @@ building:
     raw_modifier = {
       pp_levels_maize_farmstead = 1
       local_pp_farm_levels = 1
-      local_population_capacity = -5
+      local_population_capacity = -4
     }
 
     modifier = {
-        local_monthly_food = 3.5
+        local_monthly_food = 2.02
         local_food_capacity = 50
         local_peasants_estate_power = 0.03
         local_peasant_enfranchisment = 0.002
@@ -138,7 +139,9 @@ localization:
     maize_farmstead_slot_1: Cultivation
     maize_farmstead_slot_2: Provisioning
     pp_maize_farmstead_base: Fields
+    pp_maize_farmstead_base_desc: 'The fields themselves: what the sown land yields with plain work before any improved husbandry.'
     pp_maize_farmstead_no_cultivation: No Cultivation
+    pp_maize_farmstead_no_cultivation_desc: No improved husbandry is practised here; the land gives what plain work takes from it.
     pp_maize_farmstead_manured_cribs: Manured Maize Cribs
     pp_maize_farmstead_manured_cribs_desc: Manure feeds the fields and slatted cribs dry the ears.
     pp_maize_farmstead_provision: Provision with Maize
@@ -151,11 +154,13 @@ evaluation:
   allow_rules:
     profit_percent: Passive selectors, no-output options, and household sidelines can sit outside the narrow margin band; worked farmstead methods carry the tier balance.
     base_output_per_1k: Early farmstead selectors keep passive food output small; worked crop methods carry the tier economy.
-    input_throughput: Food relief of age_3_discovery (age_food.py, throughput x1.15) raises output per worker on purpose.
-    output_throughput: Food relief of age_3_discovery (age_food.py, throughput x1.15) raises output per worker on purpose.
+    input_throughput: 'Food relief of age_3_discovery (age_food.py, throughput x1.15) raises output per worker on purpose; Farm tiers (crop_farms.toml tier_output_scale x0.64): the tier makes less per level on less land with more workers, so the same land holds more levels and more peasant jobs.'
+    output_throughput: 'Food relief of age_3_discovery (age_food.py, throughput x1.15) raises output per worker on purpose; Farm tiers (crop_farms.toml tier_output_scale x0.64): the tier makes less per level on less land with more workers, so the same land holds more levels and more peasant jobs.'
   production_methods:
     pp_maize_farmstead_base:
       production_efficiency: 1.0
+      allow_rules:
+        base_output_per_1k: 'Farm tiers (crop_farms.toml tier_output_scale x0.64): the passive baseline is smaller per level and the tier has more workers per level, on purpose.'
     pp_maize_farmstead_no_cultivation:
       production_efficiency: 1.0
     pp_maize_farmstead_manured_cribs:

@@ -1,0 +1,85 @@
+﻿# >>> eu5-building-pipeline:improved_charcoal_maker:building
+REPLACE:improved_charcoal_maker = {
+    audio_tier = 1
+    startup_ramp_target = rural_startup_ramp_target
+    is_foreign = no
+increase_per_level_cost = 0.18
+    pop_type = laborers
+    max_levels = rural_building_cap
+
+    employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+    obsolete = charcoal_maker
+
+    category = rgo_building_category
+
+    rural_settlement = yes
+    town = yes
+    city = yes
+    megalopolis = yes
+
+    location_potential = {
+        NOT = {
+            raw_material = goods:coal
+        }
+    }
+    build_time = rural_build_time
+
+    # location-gated methods 2026-11-22 (Jan): the Charcoal Clamp's peat cutting, a little more with drying sheds. A
+    # slot of its own with an empty method first (location_methods.py); the soil never changes.
+    unique_production_methods = {
+        pp_improved_charcoal_maker_no_peat_cutting = {
+            icon_type = building_type
+            icon = improved_charcoal_maker
+            category = building_maintenance
+        }
+        pp_improved_charcoal_maker_peat_cutting = {
+            icon_type = goods
+            icon = coal
+            location_allow = {
+                has_location_modifier = pp_wb_soil_peat
+            }
+            manual_labor = 0.056 # turf cut by hand, dried in sheds
+            produced = coal
+            output = 0.14 # add-on rule: about 15 % of the retort's output (coal is tight)
+            category = building_maintenance
+        }
+    }
+    unique_production_methods = {
+        pp_improved_char_coal_maintenance = {
+            icon_type = building_type
+            icon = improved_charcoal_maker
+            produced = coal
+            output = 0.9
+
+            debug_max_profit = 0.3
+
+            lumber = 0.52 # coppice poles and cordwood
+            clay = 1.23 # sealed kiln and retort lining
+            manual_labor = 0.32
+            category = guild_input
+        }
+
+    }
+    unique_production_methods = {
+        pp_improved_charcoal_maker_market_sales = {
+            icon_type = goods
+            icon = coal
+            offset = 0.017
+            produced = coal
+            output = 0.009
+            category = building_maintenance
+        }
+    }
+
+    construction_demand = guild_construction
+
+    can_close = no # building_shutdown
+    modifier = {
+      local_laborers_desired_pop = 3.2 # job_room
+    }
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_coal
+}
+}
+# <<< eu5-building-pipeline:improved_charcoal_maker:building

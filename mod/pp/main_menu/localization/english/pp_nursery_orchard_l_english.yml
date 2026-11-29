@@ -1,0 +1,27 @@
+﻿l_english:
+
+# >>> eu5-building-pipeline:nursery_orchard:localization
+  nursery_orchard: "Nursery Orchard"
+  nursery_orchard_desc: "Nursery orchards use young tree rows, waxed grafts, baskets, and storage crocks to replace poor trees and steady fruit harvests. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+  nursery_orchard_slot_0: "Fruit Trees"
+  nursery_orchard_slot_1: "Beekeeping"
+  nursery_orchard_slot_2: "Nursery Rows"
+  nursery_orchard_slot_3: "Provisioning"
+  pp_orchard_nurseries: "Orchard Nurseries"
+  pp_orchard_nurseries_desc: "Nursery rows, waxed grafts, and careful basket handling let village orchards replace poor trees and bring steadier fruit to market."
+  pp_nursery_orchard_base_fruit: "Fruit Trees"
+  pp_nursery_orchard_base_fruit_desc: "The trees themselves: what the orchard yields with plain picking before any orchard work."
+  pp_nursery_orchard_nursery_rows: "Nursery Rows"
+  pp_nursery_orchard_nursery_rows_desc: "Growers raise seedlings in pots and nursery rows, graft them with scions of good trees and plant them out where old trees have failed. The orchard renews itself and keeps its best kinds."
+  pp_nursery_orchard_no_primary: "No Nursery Rows"
+  pp_nursery_orchard_no_primary_desc: "No young trees are raised here; the old trees stand until they die."
+  pp_nursery_orchard_no_beekeeping: "No Beekeeping"
+  pp_nursery_orchard_no_beekeeping_desc: "No hives are kept here; the household leaves the bees to the wild."
+  pp_nursery_orchard_yard_hives: "Yard Hives"
+  pp_nursery_orchard_yard_hives_desc: "Rows of hives stand between the young trees, so the nursery blossom sets well and the wax comes in with the fruit."
+  pp_nursery_orchard_provision: "Provision with Fruit"
+  pp_nursery_orchard_provision_desc: "The household buys its own fruit back and cooks for the province. The lower the province store is, the more food it makes of it."
+  pp_nursery_orchard_market_sales: "Market Sales"
+  pp_nursery_orchard_market_sales_desc: "A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price."
+  nursery_orchard_slot_4: "Market"
+# <<< eu5-building-pipeline:nursery_orchard:localization

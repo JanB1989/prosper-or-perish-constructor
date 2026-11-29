@@ -1,0 +1,65 @@
+﻿# >>> eu5-building-pipeline:polders:building
+REPLACE:polders = {
+    audio_tier = 3
+    price = pp_polders_price
+  custom_tags = { pp_food_security_priority pp_water_control_priority }
+  is_special = yes
+  is_foreign = no
+  is_indestructible = yes
+  # Bankruptcy exemption (2026-11-27): the engine's bankruptcy skips building types with a non-empty country_potential;
+  # side effect: estates never pick this type for their own construction.
+  country_potential = { always = yes }
+  max_levels = pp_wb_cap_polders
+  increase_per_level_cost = 0.05
+  pop_type = laborers
+  category = infrastructure_category
+  employment_size = 0
+  build_time = infrastructure_build_time
+  rural_settlement = yes
+  town = yes
+  city = yes
+  megalopolis = yes
+
+  location_potential = {
+    OR = {
+      AND = {
+        has_location_modifier = pp_wb_coastal
+        OR = { topography = flatland topography = wetlands topography = ha1300_topo_deltas topography = ha1300_topo_floodplains topography = hills topography = ha1300_topo_valleys }
+      }
+      OR = { topography = wetlands topography = ha1300_topo_deltas }
+    }
+  }
+    raw_modifier = {
+      local_monthly_development_modifier = 0.025
+      local_road_building_time = -0.05
+      local_wheat_output_modifier = 0.025
+      local_livestock_output_modifier = 0.025
+      local_maize_output_modifier = 0.02
+      local_rice_output_modifier = 0.025
+      local_millet_output_modifier = 0.02
+      local_fiber_crops_output_modifier = 0.005
+      local_horses_output_modifier = 0.0035
+      local_population_capacity = 5
+      pp_wb_levels_polders = 1
+      free_building_levels = 0.5
+      local_monthly_development = 0.00015
+    }
+
+  unique_production_methods = {
+      pp_polders_upkeep = {
+          icon_type = building_type
+          icon = polders
+          category = building_maintenance
+      }
+  }
+
+  modifier = {
+  }
+
+  construction_demand = polders_construction
+
+  ai_forbid_shutdown = yes
+  forbidden_for_estates = no
+    can_close = no # building_shutdown
+}
+# <<< eu5-building-pipeline:polders:building

@@ -46,6 +46,8 @@ building:
                 has_river = yes
                 is_adjacent_to_lake = yes
                 raw_material = goods:clay
+                # 2026-11-22 (Jan): also on clay soil; soil never changes, so location_potential is safe here
+                has_location_modifier = pp_wb_soil_clay
             }
         }
         category = rgo_building_category
@@ -60,17 +62,17 @@ building:
             pp_clay_pit_maintenance = {
                 produced = clay
                 output = 1.44
-                lumber = 0.23
-                livestock = 0.098
-                manual_labor = 0.12
+                lumber = 0.2
+                livestock = 0.087
+                manual_labor = 0.19
                 category = building_maintenance
             }
         }
     unique_production_methods = {
         pp_clay_pit_market_sales = {
-            offset = 0.01
+            offset = 0.017
             produced = clay
-            output = 0.02
+            output = 0.036
             category = building_maintenance
         }
     }
@@ -83,10 +85,12 @@ localization:
   entries:
     clay_pit_slot_0: Pit Working
     pp_clay_pit_base_clay: Clay Deposit
+    pp_clay_pit_base_clay_desc: "The clay bed itself: what the ground gives before any digger improves on it."
     pp_clay_pit_maintenance: Clay Digging
-    clay_pit_slot_1: Market
+    pp_clay_pit_maintenance_desc: "Diggers cut clay from the open bed with spades, leave it to weather so frost and rain break it down, and cart it off with oxen. Brickmakers and potters across the countryside depend on such pits."
     pp_clay_pit_market_sales: Market Sales
     pp_clay_pit_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
+    clay_pit_slot_1: Market
 
 evaluation:
   allow_rules:

@@ -1,0 +1,116 @@
+﻿# >>> eu5-building-pipeline:gold_diggings:building
+gold_diggings = {
+is_foreign = no
+increase_per_level_cost = 0.21
+price = pp_gold_diggings_price
+max_levels = rural_building_cap
+pop_type = laborers
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+category = rgo_building_category
+custom_tags = { pp_mine_building }
+icon = gold_diggings
+rural_settlement = yes
+town = yes
+city = yes
+megalopolis = yes
+build_time = village_build_time
+
+location_potential = {
+    raw_material = goods:goods_gold
+}
+construction_demand = mercury_patio_construction
+ai_forbid_shutdown = no
+forbidden_for_estates = no
+important_for_AI = no
+
+unique_production_methods = {
+    pp_gold_diggings_base_gold = {
+        icon_type = building_type
+        icon = gold_diggings
+        manual_labor = 0.18
+        produced = goods_gold
+        output = 0.1
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_gold_diggings_no_secondary = {
+        icon_type = building_type
+        icon = gold_diggings
+        category = building_maintenance
+    }
+    pp_gold_diggings_copper = {
+        icon_type = building_type
+        icon = gold_diggings
+        lumber = 0.044 # props, washing troughs
+        tools = 0.006 # picks, sieves
+        coal = 0.012 # copper smelting fuel
+        manual_labor = 0.046
+        produced = copper
+        output = 0.056
+        category = building_maintenance
+    }
+    pp_gold_diggings_silver = {
+        icon_type = building_type
+        icon = gold_diggings
+        lumber = 0.056 # props, parting hearths
+        tools = 0.008 # picks, tongs
+        coal = 0.018 # parting and cupellation fuel
+        manual_labor = 0.059
+        produced = silver
+        output = 0.04
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_gold_diggings_no_primary = {
+        icon_type = building_type
+        icon = gold_diggings
+        category = building_maintenance
+    }
+    pp_gold_diggings_hand_panning = {
+        icon_type = building_type
+        icon = gold_diggings
+        lumber = 0.39
+        manual_labor = 0.57
+        produced = goods_gold
+        output = 0.16
+        category = building_maintenance
+    }
+    pp_gold_diggings_gold = {
+        icon_type = building_type
+        icon = gold_diggings
+        lumber = 0.41 # sluice boxes, cradles, leats
+        tools = 0.049 # picks, shovels, pans
+        wool = 0.089 # fleeces lining the sluices catch fine gold
+        manual_labor = 0.4
+        produced = goods_gold
+        output = 0.200
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_gold_diggings_market_sales = {
+        icon_type = goods
+        icon = goods_gold
+        offset = 0.017
+        produced = goods_gold
+        output = 0.002
+        category = building_maintenance
+    }
+}
+
+
+modifier = {
+	local_laborers_desired_pop = 3.2 # job_room
+    local_population_growth = -0.00015
+    local_migration_attraction = 0.010
+    local_goods_gold_output_modifier = 0.01125
+}
+	can_close = no # building_shutdown
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_goods_gold
+}
+}
+# <<< eu5-building-pipeline:gold_diggings:building

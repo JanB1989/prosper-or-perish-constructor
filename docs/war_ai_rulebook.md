@@ -70,6 +70,8 @@ Examples:
   since 1537. An active disaster fails the readiness check (the check's counter was 1 for England and Brandenburg,
   the two probed powers with an active disaster); this one ends only at stability > 30 plus religious unity
   > 0.9 (or extreme spiritualism/humanism), which England (stability ~4) never reaches. Brandenburg the same since 1544.
+  (Since 2026-11-27 such a disaster weakens the country from 25 years and can end with stability 0 from 50; see
+  "Open problems" below.)
 - **Castile**: CB on Girona, estimate 1.0, 662-804 gold against the 845 it needs (1.5 x tax base).
 - **Portugal** vs Morocco: estimate 0.57 (MOR + its ally TLE + TAT) against its threshold 0.6.
 
@@ -121,8 +123,18 @@ balance. Kit: private `~/pp_ai_run/warai`.
 
 ## Open problems no define reaches
 
-- **Stuck disasters**: `religious_turmoil` (England since 1537, Brandenburg since 1544) never ends at PP stability
-  levels and blocks every war declaration of the country. Fix belongs in the disaster's end trigger or in stability.
+- **Stuck disasters** (addressed 2026-11-27, Jan, not tested in game): `religious_turmoil` (England since 1537,
+  Brandenburg since 1544) never ended at PP stability levels and blocked every war declaration of the country; observer
+  runs had about 20 disasters running longer than 50 years; of 14 `religious_turmoil` cases stuck 50+ years, 13 met
+  every condition except stability. Now the eight general disasters (any country of a broad kind; the national ones stay
+  vanilla) weaken the country from 25 years in five steps to 45 (estates, crown power, government power, rebels,
+  subjects, levies, morale, discipline, a moderate tax loss; nothing the disaster's end asks for), which is what a
+  neighbour's war estimate reads (levies, morale, discipline), and from 50 years `can_end` also holds with vanilla's
+  conditions at stability 0 instead of vanilla's bar. With the bar at 0, about 15-16 of the 46 long-stuck instances
+  of all types in the three runs would end exactly at 50 years and 37 at some point after 25 (measured before the
+  country-specific ones were left out, so the covered share is smaller). No hard end: a country that
+  never qualifies keeps the last step. After a relieved ending the same disaster is blocked for 25 years. Constructor
+  AGENTS.md "Long Disasters: Growing Pain".
 - **Objective tied to the wrong CB**: an AI that plans against a subject gets its fabricated CB against the overlord
   and waits forever (Ottomans -> Muntenia / Hungary). It keeps re-scoring that one target.
 - **CB supply**: parliament agendas (every 59 months) are the main CB source; only ~50 spy networks exist worldwide.
@@ -342,3 +354,31 @@ A naval war for pirates and every country that may hire privateers. Files: `casu
   only), with peasants and not Recently Razed: its peasants -1 %, 0.4 % of them arrive as slaves in the raider's capital
   (vanilla wokou ratios), Recently Razed for a year. A navy that sits still raids nothing more (no periodic hook);
   naval morale -25 % while on; ends by itself at peace. AI weight 25; whether AI navies switch it on is unknown.
+
+# Alliance offer rule (PP, 2026-11-28, Jan; not tested in game)
+
+- REMOVED 2026-11-28 night, after observer run b46dfe26: with the REPLACE copy of vanilla's `alliance` relation in the
+  mod the world had 14 alliances at game start and none from 1542 to 1807 (342-573 in every save of the run before).
+  Even the alliances of the game start were gone, so the copy of the relation itself broke alliances, not only the
+  added offer line. The file, its test and its pin are deleted; alliances are pure vanilla again. It went into the run
+  without the in-game check that was planned for it. Do not copy or REPLACE a scripted relation again without a
+  test-mod check that the game's start alliances survive.
+
+
+- **Rule (AI only):** the alliance's `should_ai_offer_trigger` (the game's own condition for an AI offer, evaluated when
+  the AI considers one: about 13 calls a day in a 1617 profile, cost not measurable) gets one line: no offer to a
+  country whose land we want (`conquer_desire` > 20, vanilla's acceptance threshold) when it is far weaker
+  (`relative_strength` below 0.33, the ally search's too-weak value), unless we want to make it our subject peacefully
+  (`wants_to_subjugate`). A player decides for himself. Copy: `scripted_relations/pp_alliance_offer_rule.txt` (REPLACE,
+  vanilla pin), `tests/test_alliance_offer_rule.py`.
+- **Why the exception:** alliances are a real path to vassals. Run 2ae8dd7a: of 3,715 new overlord-subject pairs
+  between 5-year saves (2,115 vassals), 142 were allied in the save before (all vassals, 6.7 % of new vassals; 178
+  allied at some earlier save); the engine's peaceful subjugation scores an ally x1.25 (`ALLIANCE_SUBJUGATION_FACTOR`).
+- **Expected:** Muscovy (desire 100 on every Bryansk location, Bryansk with Yaroslavl and Smolensk under a third of its
+  strength) no longer offers to Bryansk; France-Brittany, Bohemia-Jawor and Naples-Papal States likewise when the bigger
+  side proposes. Offers from the weak side are judged by vanilla's acceptance, which already reads the receiver's desire
+  for the proposer's land. Standing alliances are not ended.
+- **Tried and dropped the same day:** a scripted bar in `alliance_can_exist` (and the guarantee's conditions) that also
+  ended standing alliances. It worked in game (Muscovy-Bryansk refused in 1617, Bohemia-Jawor ended), but the engine
+  evaluates a relation's `will_expire_trigger` every day for every alliance and the rule took about 8 % of all script
+  time (3 % after a rewrite). Jan: no daily or pulsing scripts for this. Do not put conditions there.

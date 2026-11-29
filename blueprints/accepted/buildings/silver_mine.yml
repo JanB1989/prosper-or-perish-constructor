@@ -72,19 +72,19 @@ building:
             category = building_maintenance
         }
         pp_silver_mine_lead = {
-            lumber = 0.053 # props, ore hearth wood
-            tools = 0.008 # picks, tongs
-            coal = 0.018 # lead smelting fuel
-            manual_labor = 0.032
+            lumber = 0.047 # props, ore hearth wood
+            tools = 0.007 # picks, tongs
+            coal = 0.016 # lead smelting fuel
+            manual_labor = 0.05
             produced = lead
             output = 0.100
             category = building_maintenance
         }
         pp_silver_mine_gold = {
-            lumber = 0.05 # props, parting hearths
-            tools = 0.007 # picks, tongs
-            coal = 0.014 # parting and cupellation fuel
-            manual_labor = 0.028
+            lumber = 0.044 # props, parting hearths
+            tools = 0.006 # picks, tongs
+            coal = 0.012 # parting and cupellation fuel
+            manual_labor = 0.046
             produced = goods_gold
             output = 0.026
             category = building_maintenance
@@ -103,11 +103,11 @@ building:
             category = building_maintenance
         }
         pp_silver_mine_silver = {
-            lumber = 0.25 # pit props, galleries
-            tools = 0.05 # picks, wedges, hammers
-            beeswax = 0.074
-            coal = 0.1 # smelting and cupellation fuel
-            manual_labor = 0.2
+            lumber = 0.22 # pit props, galleries
+            tools = 0.044 # picks, wedges, hammers
+            beeswax = 0.065
+            coal = 0.088 # smelting and cupellation fuel
+            manual_labor = 0.31
             produced = silver
             output = 0.21
             category = building_maintenance
@@ -115,9 +115,9 @@ building:
     }
     unique_production_methods = {
         pp_silver_mine_market_sales = {
-            offset = 0.012
+            offset = 0.017
             produced = silver
-            output = 0.002
+            output = 0.003
             category = building_maintenance
         }
     }
@@ -138,15 +138,22 @@ localization:
     silver_mine: Silver Mine
     silver_mine_desc: Shallow adits and hand-cut veins work silver-bearing stone from the hillside. Ore is broken, washed, and sorted by hand, with lead-bearing galena and auriferous pieces picked out when found.
     pp_silver_mine_base_silver: Exposed Silver Vein
+    pp_silver_mine_base_silver_desc: "The exposed silver vein itself: what the ground gives before any miner improves on it."
     pp_silver_mine_no_primary: No Silver Mining
+    pp_silver_mine_no_primary_desc: "No silver is mined here; the mine gives only what its vein yields on its own."
     pp_silver_mine_silver: Hand-Sorted Silver Veins
+    pp_silver_mine_silver_desc: "Miners follow the silver vein through short adits with picks and wedges, and every piece is broken and sorted by hand on the surface. The best ore is smelted with lead and the silver won on the cupel."
     pp_silver_mine_fire_setting: Fire-Setting
+    pp_silver_mine_fire_setting_desc: "Before gunpowder, miners build fires against the hard rock of the vein and let the heat crack it overnight. The smoke must clear before work goes on, so the method is slow, yet it opens the hardest silver ground."
     pp_silver_mine_no_secondary: No Associated Recovery
+    pp_silver_mine_no_secondary_desc: "No lead or gold ore is picked from the vein here; the miners keep to the silver."
     pp_silver_mine_lead: Argentiferous Galena Picking
+    pp_silver_mine_lead_desc: "Silver veins often run with galena, the heavy grey lead ore. The pickers sort it out and smelt it on simple hearths, and its lead is welcome at the refining hearth and in the market alike."
     pp_silver_mine_gold: Auriferous Ore Picking
-    silver_mine_slot_3: Market
+    pp_silver_mine_gold_desc: "Some silver veins carry a little gold. The richest stones are set aside, and the gold stays with the silver through smelting and refining on the cupel until it is parted at the end."
     pp_silver_mine_market_sales: Market Sales
     pp_silver_mine_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
+    silver_mine_slot_3: Market
 icon:
   source_png: ../assets/icons/silver_mine.png
   output_dds: silver_mine.dds

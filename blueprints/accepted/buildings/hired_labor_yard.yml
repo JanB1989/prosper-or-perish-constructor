@@ -34,10 +34,13 @@ building:
     build_time = workshop_build_time
     construction_demand = workshop_construction
 
+    # 2026-11-28 (Jan, Labour Yards in AGENTS.md): every crew breaks even at labour 1.5 gold (0.30 of its default
+    # price) with its inputs at their settled market prices (start_market_stock.csv); tests/test_labour_producers.py.
+    # Outputs were 2.85 / 4 / 4.1.
     unique_production_methods = {
       pp_hired_labor_yard_sack_porters = {
         produced = manual_labor
-        output = 2.85
+        output = 1.94
         fiber_crops = 1.0
         beer = 0.8
         leather = 0.3
@@ -45,7 +48,7 @@ building:
       }
       pp_hired_labor_yard_labour_exchange = {
         produced = manual_labor
-        output = 4
+        output = 3.37
         furniture = 0.8
         paper = 0.6
         liquor = 0.8
@@ -53,7 +56,7 @@ building:
       }
       pp_hired_labor_yard_carters = {
         produced = manual_labor
-        output = 4.1
+        output = 3.45
         horses = 1.2
         lumber = 1.6
         category = building_maintenance
@@ -61,7 +64,7 @@ building:
     }
     unique_production_methods = {
       pp_hired_labor_yard_market_sales = {
-        offset = 0.01
+        offset = 0.015
         produced = manual_labor
         output = 0.01
         category = building_maintenance
@@ -88,8 +91,11 @@ localization:
     pp_labour_exchange_desc: Printed bills and posted notices let a town's porters' hall match hired hands to employers well beyond the market square.
     hired_labor_yard_slot_0: Work Crews
     pp_hired_labor_yard_sack_porters: Sack-and-Basket Porters
+    pp_hired_labor_yard_sack_porters_desc: "Porters carry loads in sacks and baskets on their backs between ships, warehouses and stalls, with leather straps and pads. They are paid by the load, and partly in beer."
     pp_hired_labor_yard_carters: Carters' Yard
+    pp_hired_labor_yard_carters_desc: "Carters keep horses and carts at the yard and hire them out with a driver by the trip. One cart moves what a dozen porters would carry."
     pp_hired_labor_yard_labour_exchange: Labour Exchange
+    pp_hired_labor_yard_labour_exchange_desc: "Hiring masters keep lists of idle hands in a hall with benches and ledgers and send gangs wherever work is wanted that day. The workers wait for the call over a drink."
     pp_hired_labor_yard_price: "[ShowBuildingTypeName('hired_labor_yard')|e] Price"
     pp_hired_labor_yard_market_sales: Market Sales
     pp_hired_labor_yard_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
@@ -101,7 +107,7 @@ icon:
   prompt: 'Material-rich painterly historical EU5 building icon for Porters Hall: a large timber hiring hall, organized porter crews, handcarts and tools, elevated three-quarter view, isolated transparent cutout.'
 evaluation:
   allow_rules:
-    profit_percent: Manual labor sits at its 20% floor of 1 gold; every crew method loses money there and pays from a labour price of about 1.4-1.5.
+    profit_percent: Manual labor sits at its 20% floor of 1 gold; with inputs at their settled market prices every crew method loses money there and breaks even at a labour price of 1.5 (2026-11-28).
     input_throughput: Crews are paid in goods (sacks and ale, horses and carts, or benches, tallies and drink) rather than following ordinary trade-building throughput.
     output_throughput: The hall adds labour to the market only when labour is scarce enough to pay for its crews.
     amortization_months: Labour prices above the floor determine whether the hall earns enough to repay its cost.

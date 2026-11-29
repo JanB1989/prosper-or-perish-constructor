@@ -32,7 +32,7 @@ building:
     }
     startup_ramp_target = rural_startup_ramp_target
     pop_type = peasants
-    forbidden_for_estates = yes
+    forbidden_for_estates = no # every production building is open to estates (Jan 2026-11-22)
     category = government_category
     employment_size = 1.25
     # a staple food maker (2026-10-04): staffed with the farms and fisheries (pp_employment_priority.txt)
@@ -72,16 +72,16 @@ building:
         pp_eng_royal_forest_provision = {
             wild_game = 0.08
             produced = local_food
-            output = 0.96
+            output = 0.864
             debug_max_profit = 0
             category = building_maintenance
         }
     }
     unique_production_methods = {
         pp_eng_royal_forest_market_sales = {
-            offset = 0.01
+            offset = 0.017
             produced = wild_game
-            output = 0.01
+            output = 0.018
             category = building_maintenance
         }
     }
@@ -93,7 +93,7 @@ building:
     }
 
     modifier = {
-        local_monthly_food = 1.5
+        local_monthly_food = 1.35   # 2026-11-28 (Jan's food set): x0.9, was 1.5
         local_crown_estate_power = 0.5
         local_max_control = 0.05
         local_monthly_development_modifier = -0.1
@@ -105,12 +105,13 @@ localization:
     eng_royal_forest_desc: "The Charter of the Forest allows great hunting preserves to fall under the direct control of the Crown. A 'forest' in this sense is not necessarily heavily-wooded: just good for hunting. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
     eng_royal_forest_slot_0: '[ShowBuildingTypeName(''eng_royal_forest'')|e] Work'
     eng_royal_forest_slot_1: Provisioning
-    eng_royal_forest_slot_2: Market
     pp_eng_royal_forest_provision: Provision with Game
     pp_eng_royal_forest_provision_desc: The household buys its own game back and cooks for the province. The lower the province store is, the more food it makes of it.
     pp_eng_royal_forest_eng_royal_forest_maintenance: Royal Hunts
+    pp_eng_royal_forest_eng_royal_forest_maintenance_desc: "Foresters keep deer and boar for the Crown under forest law, and the court rides out with horses, hounds and wine. The venison of the hunts goes to the royal table and as gifts to favoured subjects."
     pp_eng_royal_forest_market_sales: Market Sales
     pp_eng_royal_forest_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
+    eng_royal_forest_slot_2: Market
 evaluation:
   allow_rules:
     profit_percent: Converted vanilla producer balanced by profit per building against the farming benchmark; throughput and margin bands are advisory here.

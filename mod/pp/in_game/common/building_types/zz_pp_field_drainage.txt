@@ -1,0 +1,57 @@
+﻿# >>> eu5-building-pipeline:field_drainage:building
+field_drainage = {
+is_foreign = no
+is_indestructible = yes
+# Bankruptcy exemption (2026-11-27): the engine's bankruptcy skips building types with a non-empty country_potential;
+# side effect: estates never pick this type for their own construction.
+country_potential = { always = yes }
+max_levels = pp_wb_cap_field_drainage
+increase_per_level_cost = 0.05
+pop_type = peasants
+employment_size = 0
+price = pp_field_drainage_price
+category = infrastructure_category
+custom_tags = { pp_food_security_priority pp_water_control_priority }
+icon = field_drainage
+rural_settlement = yes
+town = yes
+city = yes
+megalopolis = yes
+build_time = infrastructure_build_time
+
+location_potential = {
+  OR = {
+    OR = { topography = wetlands topography = ha1300_topo_floodplains topography = ha1300_topo_deltas }
+    OR = { vegetation = ha1300_veg_marsh vegetation = ha1300_veg_swamp }
+    AND = {
+      OR = { climate = continental climate = ha1300_climate_continental_monsoon climate = ha1300_climate_dry_summer_continental climate = oceanic climate = ha1300_climate_subpolar_oceanic climate = mediterranean climate = subtropical climate = ha1300_climate_subtropical_monsoon climate = tropical climate = ha1300_climate_tropical_monsoon climate = ha1300_climate_highland_monsoon climate = ha1300_climate_savanna climate = hot_semi_arid climate = cold_semi_arid }
+      OR = { topography = flatland topography = ha1300_topo_floodplains topography = wetlands topography = ha1300_topo_deltas topography = ha1300_topo_valleys topography = hills topography = ha1300_topo_rolling topography = plateau }
+    }
+  }
+}
+
+construction_demand = village_construction
+
+raw_modifier = {
+  local_population_capacity = 5
+  pp_wb_levels_field_drainage = 1
+  free_building_levels = 0.5
+  local_monthly_development = 0.00014
+}
+
+unique_production_methods = {
+    pp_field_drainage_upkeep = {
+        icon_type = building_type
+        icon = field_drainage
+        category = building_maintenance
+    }
+}
+
+modifier = {
+}
+
+forbidden_for_estates = no
+ai_forbid_shutdown = yes
+	can_close = no # building_shutdown
+}
+# <<< eu5-building-pipeline:field_drainage:building

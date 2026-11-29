@@ -51,7 +51,7 @@ building:
         town = yes
         city = yes
         megalopolis = yes
-        forbidden_for_estates = yes
+        forbidden_for_estates = no # every production building is open to estates (Jan 2026-11-22)
         # the AI answers a low province store (pp_food_urgency_weight, flat)
         ai_construct_weight = {
             value = 0
@@ -60,7 +60,12 @@ building:
         ai_forbid_shutdown = no
         location_potential = {
             OR = {
-                var:pp_fruit_orchard_eligible > 0
+                # has_variable first (2026-11-28): the setup checks this before on_game_start sets the variable,
+                # and reading an unset var logged three script errors per start orchard
+                AND = {
+                    has_variable = pp_fruit_orchard_eligible
+                    var:pp_fruit_orchard_eligible > 0
+                }
                 AND = {
                     NOT = { has_variable = pp_fruit_orchard_eligible }
                     pp_fruit_orchard_location_potential = yes
@@ -106,16 +111,16 @@ building:
             pp_fruit_orchard_provision = {
                 fruit = 0.08
                 produced = local_food
-                output = 0.96
+                output = 0.864
                 debug_max_profit = 0
                 category = building_maintenance
             }
         }
         unique_production_methods = {
             pp_fruit_orchard_market_sales = {
-                offset = 0.01
+                offset = 0.017
                 produced = fruit
-                output = 0.01
+                output = 0.018
                 category = building_maintenance
             }
         }
@@ -128,7 +133,7 @@ building:
         }
 
         modifier = {
-            local_monthly_food = 1.75
+            local_monthly_food = 1.575   # 2026-11-28 (Jan's food set): x0.9, was 1.75
             local_food_capacity = 50
         }
 localization:
@@ -138,17 +143,21 @@ localization:
     fruit_orchard_slot_1: Beekeeping
     fruit_orchard_slot_2: Orchard Work
     fruit_orchard_slot_3: Provisioning
-    fruit_orchard_slot_4: Market
     pp_fruit_orchard_base_fruit: Fruit Trees
+    pp_fruit_orchard_base_fruit_desc: "The trees themselves: what the orchard yields with plain picking before any orchard work."
     pp_fruit_orchard_maintenance: "[ShowBuildingTypeName('fruit_orchard')|e] Maintenance"
+    pp_fruit_orchard_maintenance_desc: "Orchard keepers prune the trees in winter, stake the young ones and pick the fruit into wooden crates. A tended orchard bears more evenly than trees left to themselves."
     pp_fruit_orchard_no_primary: No Orchard Work
+    pp_fruit_orchard_no_primary_desc: "No pruning or staking is done here; the trees bear as they grow."
     pp_fruit_orchard_no_beekeeping: No Beekeeping
+    pp_fruit_orchard_no_beekeeping_desc: "No hives are kept here; the household leaves the bees to the wild."
     pp_fruit_orchard_cottage_hives: Cottage Hives
     pp_fruit_orchard_cottage_hives_desc: A few skeps stand among the fruit trees. The bees work the blossom in spring and help it set, and the household takes the wax as a modest sideline.
     pp_fruit_orchard_provision: Provision with Fruit
     pp_fruit_orchard_provision_desc: The household buys its own fruit back and cooks for the province. The lower the province store is, the more food it makes of it.
     pp_fruit_orchard_market_sales: Market Sales
     pp_fruit_orchard_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
+    fruit_orchard_slot_4: Market
 evaluation:
   allow_rules:
     profit_percent: Existing accepted balance predates the global profit-margin band; revisit during the building-specific rebalance.

@@ -51,33 +51,33 @@ building:
         pp_market_village_rural_pottery_maker = {
             produced = pottery
             output = 0.14
-            clay = 0.175
-            manual_labor = 0.029
+            clay = 0.15
+            manual_labor = 0.041
             debug_max_profit = rural_profit_margin
             category = building_maintenance
         }
         pp_market_village_rural_jewelry_carver = {
             produced = jewelry
             output = 0.07
-            stone = 0.224
-            manual_labor = 0.077
+            stone = 0.2
+            manual_labor = 0.1
             debug_max_profit = rural_profit_margin
             category = building_maintenance
         }
         pp_market_village_rural_weaponmaker = {
             produced = weaponry
             output = 0.14
-            lumber = 0.175
-            manual_labor = 0.105
+            lumber = 0.16
+            manual_labor = 0.13
             debug_max_profit = rural_profit_margin
             category = building_maintenance
         }
         pp_market_village_rural_millet_brewery = {
-            millet = 0.273
-            lumber = 0.07 # firewood for boiling the mash (was 0.079)
-            tools = 0.014 # 2026-10-05: tools an accelerant, village brewing needs few, was 0.056
-            pottery = 0.056 # brewing and storage jars
-            manual_labor = 0.168
+            millet = 0.24
+            lumber = 0.062 # firewood for boiling the mash (was 0.079)
+            tools = 0.012 # 2026-10-05: tools an accelerant, village brewing needs few, was 0.056
+            pottery = 0.049 # brewing and storage jars
+            manual_labor = 0.23
             produced = beer
             output = 0.35
             debug_max_profit = rural_profit_margin
@@ -94,9 +94,9 @@ building:
     }
     unique_production_methods = {
         pp_market_village_market_sales = {
-            offset = 0.013
+            offset = 0.034
             produced = tools
-            output = 0.004
+            output = 0.011
             category = building_maintenance
         }
     }
@@ -104,10 +104,15 @@ localization:
   entries:
     market_village_slot_0: "[ShowBuildingTypeName('market_village')|e] Work"
     pp_market_village_rural_blacksmith: Rural Blacksmith
+    pp_market_village_rural_blacksmith_desc: "A village smith hammers bar iron into hoes, sickles, nails and knives, and mends the tools of the farmers around. Every farming district depended on such a forge."
     pp_market_village_rural_millet_brewery: Rural Millet Beer
+    pp_market_village_rural_millet_brewery_desc: "Villagers malt millet, mash it in large jars over a wood fire and let it ferment into a thick, sour beer. Millet and sorghum beers were brewed across Africa and Asia for daily drink and feasts."
     pp_market_village_rural_weaponmaker: Rural Weaponmaker
+    pp_market_village_rural_weaponmaker_desc: "Village craftsmen shape bows, spear shafts, clubs and shields from local wood. Such weapons armed hunters and local militias where smiths were few and iron was dear."
     pp_market_village_rural_jewelry_carver: Rural Jewelry Carver
+    pp_market_village_rural_jewelry_carver_desc: "Craftsmen carve and polish beads, amulets and ornaments from soft stone. Simple village jewellery was worn every day, traded at fairs and given at weddings and festivals."
     pp_market_village_rural_pottery_maker: Rural Pottery Maker
+    pp_market_village_rural_pottery_maker_desc: "A village potter shapes local clay into jars, bowls and cooking pots and fires them in a small kiln. Such everyday pottery filled kitchens and market stalls everywhere."
     pp_market_village_market_sales: Market Sales
     pp_market_village_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
     market_village_slot_1: Market

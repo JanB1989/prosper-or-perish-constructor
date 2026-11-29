@@ -15,6 +15,10 @@ building:
     price = pp_incamisana_price
     is_special = yes
     is_foreign = no
+    is_indestructible = yes
+    # Bankruptcy exemption (2026-11-27): the engine's bankruptcy skips building types with a non-empty country_potential;
+    # side effect: estates never pick this type for their own construction.
+    country_potential = { always = yes }
     max_levels = pp_wb_cap_incamisana
     increase_per_level_cost = 0.07
     pop_type = clergy
@@ -53,7 +57,8 @@ building:
       local_fiber_crops_output_modifier = 0.005
       local_population_capacity = 7.5
       pp_wb_levels_incamisana = 1
-      free_building_levels = 1
+      free_building_levels = 0.5
+      local_monthly_development = 0.00023
     }
 
     unique_production_methods = {
@@ -71,6 +76,7 @@ localization:
   entries:
     incamisana_slot_0: Upkeep
     pp_incamisana_upkeep: Village Upkeep
+    pp_incamisana_upkeep_desc: Village labour keeps the temple's channels and fountains running down to the terraces.
     incamisana_desc: The [ShowBuildingTypeName('incamisana')|e] is a temple in honor of water and its divine patrons. Its channels and fountains irrigate the terraces below, so Andean lands sustain more people per channel than ordinary [ShowBuildingTypeName('irrigation_systems')|e]. It shares its water with [ShowBuildingTypeName('irrigation_systems')|e], so their levels count against one cap.
     pp_incamisana_price: '[ShowBuildingTypeName(''incamisana'')|e] Price'
 prices:

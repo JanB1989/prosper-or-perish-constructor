@@ -68,6 +68,7 @@ building:
             add = {
                 value = "market.market_price(goods:olives)"
                 divide = "default_price(goods:olives)"
+                multiply = 1.55
                 multiply = { value = 1 add = modifier:local_olives_output_modifier subtract = pp_stored_food_staple_line }
                 subtract = 1
                 multiply = 400
@@ -117,7 +118,7 @@ building:
         pp_olive_farm_provision = {
             olives = 0.01
             produced = local_food
-            output = 1.5
+            output = 1.35
             debug_max_profit = 0
             category = building_maintenance
         }
@@ -130,7 +131,7 @@ building:
     }
 
     modifier = {
-        local_monthly_food = 1.75
+        local_monthly_food = 1.575
         local_food_capacity = 50
         local_peasants_estate_power = 0.04
         local_peasant_enfranchisment = 0.002
@@ -142,6 +143,8 @@ advancements:
   body: |-
     age = age_4_reformation
     requires = global_trade_advance
+    global_olives_output_modifier = 0.05
+    pure_tooltip_entry = pp_olives_farm_advance_general_tt
     ai_weight = { add = 50 }
     potential = {
         exists = capital
@@ -166,7 +169,9 @@ localization:
     olive_farm_slot_1: Cultivation
     olive_farm_slot_2: Provisioning
     pp_olive_farm_base: Groves
+    pp_olive_farm_base_desc: 'The groves themselves: what the olive trees yield with plain care before any improved husbandry.'
     pp_olive_farm_no_cultivation: No Cultivation
+    pp_olive_farm_no_cultivation_desc: No improved husbandry is practised here; the land gives what plain work takes from it.
     pp_olive_farm_pruned_grove: Pruned Grove
     pp_olive_farm_pruned_grove_desc: Old trees are pruned and harvested by hand.
     pp_olive_farm_terraced_grove: Terraced Grove
@@ -175,6 +180,7 @@ localization:
     pp_olive_farm_provision_desc: The household keeps back a little of its crop and cooks for the province. The lower the province store is, the more food it makes of it.
     pp_olives_farm_advance_general: Olive Cultivation
     pp_olives_farm_advance_general_desc: Adopt olive cultivation through trade and regional exchange.
+    pp_olives_farm_advance_general_tt: Unlocks [ShowBuildingTypeName('olive_farm')|e]
 icon:
   source_png: ../assets/icons/olive_farm.png
   output_dds: olive_farm.dds

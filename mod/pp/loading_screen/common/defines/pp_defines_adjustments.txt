@@ -1,0 +1,308 @@
+﻿# Prosper or Perish — overrides for vanilla define groups below.
+# Keys merge with loading_screen/common/defines/00_defines.txt (same names replace vanilla).
+# Numeric literals follow vanilla style: integers without a decimal (3, 10, 25); floats as in base game (0.2, 1.15, -0.33).
+
+NAI = {
+	# AI_UTILITY_PER_CAPITA_THRESHOLD = 0.15
+	# AI_UTILITY_PER_CAPITA_BASE_EMPLOYMENT = 0.7
+	# AI food building (tested 2026-09-24):
+	#   AI_MARKET_LOW_FOOD_THRESHOLD / AI_MARKET_CRITICAL_FOOD_THRESHOLD: the engine AI builds food buildings only while
+	#   its market's food stock (share of market food capacity) is below these thresholds. It does not react to province
+	#   shortages by itself. Below zero it never enters that mode. At vanilla values an empty market keeps every country
+	#   in it permanently, and the AI then keeps building food, about 40% of it where no province is short.
+	#   Our markets hold no food, so both sit below zero: market food never steers the AI.
+	AI_MARKET_LOW_FOOD_THRESHOLD = -0.5 # 0.5
+	AI_MARKET_CRITICAL_FOOD_THRESHOLD = -0.5 # 0.1
+	AI_PROVINCE_FOOD_STOCKPILE_UTILITY = 1.0 # 0.1; raised 2026-09-30 so large full provinces (Paris) value granaries: their capacity term was 0.06-0.09 against a 0.23-0.48 gold cost
+	# AI_MAXIMUM_EXPECT_TOWN_RATIO = 0.2
+	# AI_MIN_ALLOWED_URBANIZE_FOOD_LOCATION_RATIO = 0.15
+	# AI_MAX_ALLOWED_URBANIZE_FOOD_LOCATION_RATIO = 0.25
+	# AI_AVERAGE_MARKET_FOOD_FOR_MAX_FOOD_URBANIZATION = 20
+	# MARKET_ACCESS_IMPORTANCE = 0.99 # How much the AI values having high market access per raw tax base, measured in monthly ducats (assuming large markets)
+	# FOOD_NEGATIVE_IN_PROV_UTILITY: tested at 0.1, 1 and 10, no effect on what the AI builds.
+	# Also tested without effect on AI food building (not set here): AI_PERFORMANCE_EVALUATE_MARKET_RATIO_PER_BUILDING = 1,
+	# AI_ALLOWED_PARALLEL_SAME_TYPE_CONSTRUCTION_RATIO / _MINIMUM = 0.2 / 10, AI_GOLD_COST_UTIL_FROM_LOW_PROFIT_MARGIN = 0.
+	FOOD_NEGATIVE_IN_PROV_UTILITY = 0.5
+	PEASANT_BUILDING_IN_CITY_UTILITY_MULT = 0.9
+	# AI budget for buildings without goods output (libraries, temples, universities, marketplaces, ...), as a share of
+	# total monthly income: the AI builds them while their maintenance is below ALLOWED, closes them above ALLOWED x
+	# LEEWAY (cutting back down to ALLOWED) and reopens them below ALLOWED. Income swings of 25-45 % within a year
+	# (harvests) made 0.2 x 1.5 close and reopen ~10 % of them every 5 years; 0.15 x 2.5 keeps the same spending with
+	# ~75 % fewer closures (tools/ai_maintenance_sim.py, 2026-10-04).
+	AI_ALLOWED_BUILDING_MAINTENANCE = 0.15 # 0.25; build budget and reopen line
+	AI_BUILDING_MAINTENANCE_LEEWAY = 2.5 # 1.2; close line = 0.15 x 2.5 = 0.375 of income
+	AI_DEVELOPMENT_UTILITY = 0.2
+	AI_PROFIT_MARGIN_TARGET = 0.10
+	AI_BUILDING_PROFIT_MARGIN_THRESHOLD = 1.05 # 1.2; minimum revenue/input cost (the gate method's) for the AI to build a new producing building; many PP methods sit near break-even
+	# EU5 1.4: AI_BUILDING_PROFIT_THRESHOLD (vanilla 0.25) is a second gate, the summed monthly profit of one level (best
+	# method per slot x market access) in gold. PP pays labour in its methods and keeps per-level profits small (median
+	# ~0.27 gold at base prices, vanilla ~0.66): at 0.25 it would close about half of the mod's producing buildings at
+	# base prices, at 1.05 nearly all. Switched off so the margin and the gate legs steer alone, as in 1.3.
+	AI_BUILDING_PROFIT_THRESHOLD = -1000
+	# Construction queue: an entry keeps the score it got when it was queued, new candidates only enter when the queue is rebuilt.
+	AI_CONSTRUCTIONS_CLEAR_QUEUE_MONTHS = 12 # 60; the AI reacted to food and storage changes years late (taverns queued while starving, built after recovery); 18-24 if tick time suffers
+	AI_CONSTRUCTION_QUEUE_REPEAT_MULT = 0.99 # 0.9; next level re-queued at utility x this^level: more stacking, stacked levels gain production efficiency
+	AI_PROFITABILITY_THRESHOLD_FOR_MISSING_GOODS_UTIL = 1.01
+	# Shortage and export reaction (raw-material trade, 2026-10-01). In the building utility, "Missing pop need" (pops' missing
+	# amount, at most the building's output, x factor), "Producing input goods shortage" and "Export profit" (goods the country
+	# exports at a profit with no surplus left, x profit per unit) were 0.03-0.06 % of all utility terms (hook run h03):
+	# the AI reacted to a shortage only through the price inside the profit term.
+	POP_MISSING_GOODS_UTILITY_FACTOR = 0.25 # 0.02
+	INPUT_GOODS_SHORTAGE_UTILITY_FACTOR = 0.1 # 0.02
+	PROFITABLE_EXPORT_GOODS_UTILITY_FACTOR = 1.0 # 0.5
+	# EU5 1.4.1 "Local oversupply" (2026-10-13): -factor x min(month's supply - demand, output) per output good whose market
+	# stockpile is at 90 %+ of the cap; counts units, ignores price. PP's dummy goods (local_food, logistics, manual_labor,
+	# offset) always sit at the cap, so it hit every Tavern and Grange (run c0a4fea2: Taverns built ~0 from 1342, world
+	# 545 M by 1837); on real goods it is ~0 in PP. Off; gluts reach the AI through the price in the profit term.
+	LOCAL_OVERSUPPLY_UTILITY_FACTOR = 0 # 0.02
+	# Specialization (2026-10-08): keep the export bonus alive once a market already exports the good, so exporters deepen.
+	PROFITABLE_EXPORT_GOODS_REDUCE_PRICE_UTILITY_FACTOR = 0.1 # 0.05
+	AI_EXPORT_GOODS_SURPLUS_GRADIENT_CAP = 0.75 # 0.5; projected surplus at which the export bonus bottoms out
+	AI_TRADE_SURPLUS_CUSHION_PROFIT_UTILITY_FACTOR = 0.75 # 0.5; trade AI: extra utility for exporting from a market with surplus
+	AI_TRADE_SURPLUS_CUSHION_FULL_COVERAGE = 7.5 # 10; surplus/trade-size ratio for the full cushion (lower = reached sooner)
+	# Nudge so eligible AI colonizers start and maintain charters earlier (exploration gate: scripted_triggers/pp_colonization_triggers.txt).
+	# The mod's economy leaves countries with a smaller tax base than vanilla, so the AI reached vanilla's colonization gate
+	# decades late. EU5 1.4 moved that gate from the scripted ai_country_should_colonize and the create_colonial_charter
+	# action (both removed) into the engine: this define is the AI's tax-base threshold for paying for colonial charters.
+	AI_COLONIZE_TAX_BASE_THRESHOLD = 60 # 100
+	AI_BASE_COLONY_UTILITY = 6 # 3
+	AI_COLONIAL_RANGE_UTILITY = 0.00004
+	AI_GREAT_POWER_COLONIAL_RANGE_UTILITY = 0.0003
+	AI_SAVING_MODE_COLONIAL_MAINTENANCE = 0.65
+	AI_HEAVY_DEBT_THRESHOLD = 0.30		#if total debt is >% of max debt
+	AI_HIGH_DEBT_RATIO_TO_TAX_BASE = 3					# If debt is x times larger than the tax base of a country, high saving mode is enabled
+	MAX_ALLOWED_INFLATION = 0.02 
+	AI_SAVING_MODE_ALLOWED_INFLATION_MODIFIER_LOW = 2 # Mult max allowed inflation by this much when in low saving mode
+	AI_IMPORT_POP_NEED_SCORE_BONUS = 10 # 5; imports that cover a pop shortage win merchant capacity from luxury arbitrage
+	# EU5 1.4 split the import loss limit: AI_WELFARE_IMPORT_PROFIT_CUTOFF (-1) now covers building inputs and slaves only.
+	AI_POP_NEED_IMPORT_PROFIT_CUTOFF = -1.0 # -0.1; pop shortages are answered by imports from producers even at a loss, as in 1.3 and the raw-material trade runs
+	ADJUST_TRADE_ROUTE_CHANCE = 0.25 # 0.5; 2026-11-04, Jan: the AI rolls this on each possible new trade, best first. Fewer traders jump on one gap in one month: country trade flows change 12 instead of 15 % a month (docs/market_rulebook.md 8f)
+	AI_COUNTRY_POP_NEED_MODIFIER_UTILITY = 0.001 # 0.001; vanilla: value of modifiers that raise pop demand, no PP system leans on it
+	AI_RGO_PRODUCTION_BONUS_MODIFIER_UTIL = 0.25 # 0.25; vanilla: RGOs barely grow in PP, buildings answer shortages, so no extra weight on RGO output
+	AI_UNLOCK_BUILDING_ADVANCE_UTIL_PER_UPGRADE = 200 # 200 (1.3: 50); vanilla 1.4: advances that unlock supply buildings are researched sooner, which helps shortages
+	# EU5 1.4 food trade orders read the market food stock as a share of market food capacity. PP markets hold no food
+	# (NMarket.FOOD_CAPACITY_FACTOR 0), so the share is 0 in every market. These rules only touch goods with a food value
+	# and PP sets food = 0 on every traded good (only local_food keeps 1, it never trades), so the values only set the direction: food trade is never held back by a market stock.
+	TRADE_ORDER_FOOD_GROWTH_STOCKPILE_FRACTION = 1.0 # 0.4; below it a market may grow its food imports: always (at 0 never)
+	TRADE_ORDER_FOOD_MAINTAIN_STOCKPILE_FRACTION = 1.0 # 0.6; below it a market stays eligible to import food: always (at 0 never)
+	TRADE_ORDER_FOOD_EXPORT_SELF_STOP_FRACTION = 0 # 0.5; a market's own-food exports never stop for a low market stock
+	TRADE_ORDER_FOOD_EXPORT_SELF_CANCEL_FRACTION = 0 # 0.25; a market's own-food exports are never cancelled for a low market stock
+	AI_SAVING_MODE_ALLOWED_INFLATION_MODIFIER_HIGH = 7 # Mult max allowed inflation by this much when in high saving mode
+	# Town rights test (2026-10-06, branch town-rights): the AI only swaps a held town right for a better one in a full
+	# location when this roll passes. Vanilla does not set it (0), so the AI never switched a right in 445 years of
+	# saves. 1.0 = always try the swap when it scores (best - 2 x worst held + revoke and grant costs > 0.25).
+	AI_TOWN_RIGHTS_REPLACE_CHANCE = 1.0 # not in vanilla (0)
+	# Peace deals without border gore (2026-10-09, docs/peace_deal_rulebook.md): every location the AI may take scores
+	# x ADJECENT when it borders the taker's land or land already in the deal, else x 1/ADJECENT, and the deal keeps
+	# everything that scores above zero. Above 100000 the 1/ADJECENT step is exactly 0 (fixed point), so a deal only
+	# takes land connected to the taker; chains through the deal still count. FROM_WORTH_MULT scales every location:
+	# 0.00025 x 100001 = 25 = vanilla 5 x 5, so connected land keeps its value against gold, vassals and other terms.
+	# A test keeps the two coupled. ADJECENT 25 or 50 alone changed nothing (non-adjacent land still scored above 0).
+	# High aggression 1341-1357, 5 runs each: detached land gained 298 -> 102 locations (means), partial cessions
+	# 9.2 % -> 2.1 % detached; land exchange and wars within run noise; Japan's Nanbokucho ends ~4 years earlier.
+	AI_CONQUER_TREATY_DESIRE_ADJECENT = 100001 # 5
+	AI_CONQUER_TREATY_DESIRE_FROM_WORTH_MULT = 0.00025 # 5
+	# CONQUER_DESIRE_EXCLAVED_BONUS stays vanilla (50): at 300 (tested 2026-10-12, docs/peace_deal_rulebook.md
+	# "Enclaves") it removed no more splintered nations than 50 and neighbours took Austria's HRE enclaves in both
+	# 1537 test runs; the enclave release (generic_actions/create_province_subject.txt) does the work.
+	# War planning (2026-10-16, branch ai-war-willingness, docs/war_ai_rulebook.md). Each month an AI at peace rolls to
+	# plan a war: chance 0.30 x (1 + aggressiveness x SCALE), at most 1. At SCALE 10 any aggressiveness of -0.1 or less
+	# (most balanced AIs sit at -0.02..-0.18 from traits and societal values) never plans a war; at 5 they plan now and
+	# then, defensive and isolationist AIs still never do, aggressive and expansionist ones still roll almost every month.
+	CHANCE_OF_EXPANSION_AGGRESSIVENESS_SCALE = 5 # 10
+	# A planning AI war-games only its 20 most desired neighbours (big, allied ones first); at 1667 most of them fail the
+	# win estimate, so weaker, sensible targets further down the list were never looked at. No measurable tick cost.
+	AI_NUM_EXPANSION_TARGETS = 40 # 20
+	# The AI queues this many advances at once and does not look again until the queue is empty (vanilla 5, a
+	# performance setting). With 5 a country behind took Written Alphabet first and then four unrelated advances
+	# before it could look at the Scriptorium (observer run, September 1343: Oyo and Tonga). With 1 it picks the
+	# best advance each time one finishes, so the AI weights of the starting technology ladder decide the order
+	# (2026-11-25, Jan: the AI should research these first). The pick runs once per finished advance and country.
+	AI_PERFORMANCE_TECH_QUEUE_SIZE = 1 # 5
+	# AI strength estimate (war target win chance, peace demands, surrender, peace offers): army = whole levy pool x
+	# LEVIES + regulars x REGULARS 3, x (1 + land morale) x (1 + discipline); unit quality otherwise not counted. Levy-
+	# heavy realms looked as strong as professional armies they lose to (1807: France 99 %, Mamluks 86 % of counted
+	# army from levies, Ottomans 29 %). At 0.5 a regular counts as 6 levies. Not tested in game.
+	WAR_BALANCE_LEVIES_IMPORTANCE = 0.5 # 1
+}
+
+NEconomy = {
+	# Branch stockpile-prices (2026-11-01, Jan): minted metal follows income (about 0.2-0.3 x income x the coin slider at old
+	# prices in every run), so gold and silver stood at 3-4x their production by 1834 with two thirds unmet. With the lower
+	# default prices (income about -25 %) this makes about x0.33 in all; x0.25 would leave metals too cheap early.
+	INFLATION_MINTING_GOLD_DEMANDS_FACTOR = 0.45 # 1.0
+ 	SUPPLY_AND_DEMAND_STABILITY_OFFSET_CONSTANT = 0.5
+ 	PRODUCTION_EFFIENCY_BONUS_PER_LEVEL = 0.012
+ 	# Stored-food cap (EU5 1.4): the engine's storage term (off: NPop.FOOD_STORAGE_POP_GROWTH = 0) would be full at
+ 	# this many years of the province's consumption; the mod's stored-food months and tiers stop at the same cap
+ 	# (24 months; pp_province_food_storage.txt reads it, a test pins tiers x months = this x 12).
+ 	GROWTH_FROM_FOOD_MULTIPLIER_MAX = 2 # 2 (1.3.11: 10)
+ 	# Vanilla 1.4's food-surplus growth term is off: at 1 the surplus share never counts (vanilla 1.25: full at a
+ 	# monthly surplus of 25 % of consumption), and NPop.FOOD_SURPLUS_POP_GROWTH is 0 as well.
+ 	GROWTH_FROM_FOOD_SURPLUS_THRESHOLD = 1 # 1.25
+ 	ESTATE_MAX_PRICE_MULTIPLIER = 2.0 # 4; 1.2 until 2026-10-03 (Jan): a plain multiplier on what an estate pays for its own builds, not a cap
+ 	UNPROFITABLE_BUILDING_WORKERS_LAID_OFF_PERCENTAGE = 15 # 5; 15 settles Tavern and Victualling Yard staffing faster (food sim 2026-09-26)
+ 	PROFITABLE_BUILDING_WORKERS_REHIRED_PERCENTAGE = 15 # 5
+	BANKRUPTCY_INFLATION_CHANGE_PERCENT = -0.75
+	UPGRADE_PRICE_MODIFIER = -0.40 # -0.25; 2026-10-06 (Jan): upgrades returned about half of base buildings per gold (run 6449e7e2)
+	ESTABLISHMENT_SYSTEM_ENABLED = no # vanilla building establishment ramp (startup_ramp_target); off in the main mod: it crashed the game, tested in a separate mod
+}
+
+NLocation = {
+ 	SUBSISTENCE_AGRICULTURE = 1.30 # 2026-11-28 night (Jan, after observer run b46dfe26: at 1.40 South Asia reached 326 M in 1837 against 162-207 M in the two runs before, and the world left its population band upwards from 1492) 1.40 -> 1.30. Before: 2026-11-28 (Jan, food set after run 2ae8dd7a: subsistence a bit stronger, farm, kitchen and Yard food weaker, so the start planner balances the early game) 1.21 -> 1.40. History: 1.50 until 2026-10-14 (Jan: the start ran +29 % food surplus, 2/3 of it subsistence; vanilla 0.8); 1.20 until 2026-11-27, 1.21 for a day (the Tavern food the smaller victuals common good took away); 1.10 for run 2ae8dd7a on 2026-11-28 (Jan: growth after the Black Death too fast), back to 1.21 the same day: the cut slowed South and East Asia and left Western Europe's recovery where it was (half the people live on full stores, which subsistence does not reach)
+}
+
+
+NMarket = {
+	# Order: navigable river > coastal sea > open sea > small native river > land. Navigable rivers are sea zones,
+	# so their step is SEA x (1 + the pp_navigation road's market_access), set in config/river_navigation.json.
+	# Every location starts above full access; distance takes it down and the unsupported building levels
+	# (local_market_access per level over the supported ones) eat into it. Logistics buildings add it back.
+	MARKET_BASE_ACCESS = 1.3 # 1
+	MARKET_BASE_DISTANCE_FACTOR = 0.006 # 0.005; land carries market access poorly
+	MARKET_OPEN_SEA_DISTANCE_FACTOR = 0.5 # 1.5
+	MARKET_SEA_DISTANCE_FACTOR = 0.3 # 0.75; 0.2 until 2026-10-05 (the North Sea and the Channel tied Britain to Cologne)
+	MARKET_SEA_TO_LAND_DISTANCE_FACTOR = 0.3 # 0.5
+	# Native rivers left after the navigation export are small streams: a mild help only.
+	MARKET_DOWNSTREAM_FACTOR = 0.5 # 0.5
+	MARKET_UPSTREAM_FACTOR = 0.8 # 0.9
+	MARKET_NO_PORT_EXTRA_DISTANCE = 0.1 # 0.1; navigation banks carry river ports
+	MARKET_PORT_EXTRA_DISTANCE = 0.02 # 0.02, scaled by 1 - harbor suitability
+	# Prices count trade fully on both sides (vanilla: 75 % of trade and 25 % of burgher-trade exports and imports; imports 10 % before EU5 1.4).
+	# Exports: a neighbour's shortage bought from this market raises its price and reaches its producers.
+	# Imports: a market whose need is covered by imports sees it in its price and stops building its own copy of the
+	# supply, so production concentrates in the exporting markets (specialisation, long run 2026-10-01).
+	TRADE_IMPACT_ON_DEMAND_SCALE = 1.0 # 0.75
+	BURGHER_TRADE_IMPACT_ON_DEMAND_SCALE = 1.0 # 0.25
+	TRADE_IMPACT_ON_SUPPLY_SCALE = 1.0 # 0.75
+	BURGHER_TRADE_IMPACT_ON_SUPPLY_SCALE = 1.0 # 0.25 (0.1 before EU5 1.4)
+	MIN_PRICE_IMPACT = -0.5
+ 	MAX_PRICE_IMPACT = 1.5 # 6
+	# Pop demand price brake (2026-11-03, Jan): pop demand x clamp(1 - this x (price / default - 1), floor 0.35, 1). The exe fixes
+	# the start at 1x default. Stock keeps prices below default, so on this branch the brake acts only where a market is empty and
+	# short, and it can be steep: -50 % at 1.5x, the floor at 1.65x. Run ebdb631e, static: 2-4 % of pop demand value, three
+	# quarters of it tea, fur, cocoa and amber; common goods about 1 % or less.
+	DEMAND_ELASTICITY_COEFFICIENT = 1.0 # 0.40
+	# Stockpile prices (branch stockpile-prices, 2026-10-31, Jan): the stock bleed (5 % of the stock a month) runs from the
+	# first unit and counts 6.7x as supply in the price, so the price follows months of stock, the same for every good;
+	# with default prices x1.6 (goods/zz_pp_goods_stockpile_prices.txt) a market with supply = demand sits at the old price
+	# at 3.2 months of stock, at 1.6x it when empty, 0.5x at 24 months.
+	MARKET_MIN_STOCKPILE_TO_ALLOW_EXTRA_TRADE = 0 # 0.5
+	MARKET_STOCKPILE_FULL_EXTRA_TRADE_THRESHOLD = 0.01 # 0.75
+	MARKET_STOCKPILE_PERCENTAGE_FOR_EXTRA_TRADE = 0.05 # 0.05
+	STOCKPILE_TRADE_IMPACT_ON_SUPPLY_SCALE = 6.7 # 0
+	# Market food (tested 2026-09-24), each month:
+	#   FOOD_PROVINCE_LOCAL_RESERVE_RATIO: a province hands its stored food above ratio x its food capacity to the
+	#     market. 1000 = never.
+	#   FOOD_CAPACITY_FACTOR: scales market food capacity (factor x about the sum of its provinces' food capacity).
+	#     0 = markets hold nothing, so no province can buy market food and markets trade none between them.
+	#   Pass 1: provinces with a food shortage get their need from the market first. The two defines below never
+	#     affect pass 1.
+	#   Pass 2: other provinces refill their storage, but only from market stock above
+	#     FOOD_PROPORTION_TO_PRESERVE_IN_MARKET_IF_POSSIBLE x market food capacity (vanilla 0.25), and each province
+	#     takes at most FOOD_PASS2_MAX_MONTHS_OF_DEFICIT x its monthly deficit (vanilla 3). If that product is 0
+	#     (no deficit, or the define is 0) there is no cap.
+	#   FOOD_PRICE: an empty market's food price sits exactly at it. The food slider bills
+	#     needed food x FOOD_PRICE x slider, even when the market delivers nothing.
+	#   Goods with a food value carry market food when traded; from an empty market those trades never run.
+	#     All food goods here have food = 0 (goods/pp_goods_adjustments.txt), so they trade as normal goods.
+ 	FOOD_CAPACITY_FACTOR = 0 # 1.0; markets hold no food: no province buys it, markets trade none
+ 	FOOD_PROVINCE_LOCAL_RESERVE_RATIO = 1000 # 0.75; provinces never hand food to the market
+ 	MONTHLY_PRICE_CHANGE = 0.15 # 0.04
+ 	FOOD_PRICE = 0.10 # 0.001; empty markets sit at max(FOOD_PRICE, 0.01) (0.001 gave 0.0099 in every market, 1339):
+ 	# 0.10 = Province Food at its floor. The AI values location food at this price; the slider bill stays ~0
+ 	# (food_purchase_efficiency 10000 in auto_modifiers/pp_country_base_values.txt).
+ 	FOOD_PRICE_IMPACT_ON_PRICES = 0.00
+ 	MARKET_FOOD_STOCKPILE_TRESHOLD_MONTHS = 24.0
+	MARKET_MIN_FOOD_STOCKPILE_RATIO_FOR_BURGHER_TRADE = 0 # 0.25; EU5 1.4: burghers are never held back from food trade by the (always empty) market food stock
+}
+
+NPop = {
+	# Branch stockpile-prices (2026-11-01, Jan): pop demand per head = 1 + this x development, for every good: about -12 % late
+	# in run 67859be2's terms, and it grows slower with development. Staple foods have room to spare.
+	DEVELOPMENT_SCALE_ON_DEMAND = 0.04 # 0.05
+ 	# GOODS_PRICE_SATISFACTION_SCALE vanilla -0.05 since 2026-10-05 (was -0.10, then -0.06; French pops sat at 0.2-0.3)
+	POP_JOB_SURPLUS_SCALE_CAP = 1 # vanilla 5
+	# EU5 1.4 migration after conquest and under discrimination. Migration moves people, it is not growth; in PP it
+	# follows land and food (free land, overpopulation, starving provinces, jobs), so the new pushes and pulls stay small.
+	SETTLER_PULL_BASE = 1.0 # 2.0; peak 2x attraction after a culture-shifting conquest instead of 3x, so land and food attraction still decide
+	SETTLER_PULL_RAMP_YEARS = 25 # 25; vanilla: the pull fades over a generation
+	DISCRIMINATED_EMIGRATION_MONTHLY_RATE = 0.001 # 0.002; halved: 2.4 %/yr would outweigh PP's food growth (0.75 %/yr per stored year) in whole regions
+	POST_CONQUEST_EMIGRATION_FRACTION = 0.0025 # 0.0025; vanilla: a one-off 0.25 % flight over a year, small next to PP migration
+	POST_CONQUEST_EMIGRATION_MONTHS = 12 # 12; vanilla
+	DISCRIMINATION_PUSH_FACTOR = 2.0 # 2.0; vanilla: speeds the emigration of discriminated pops, the amount still follows PP's migration speeds
+	# Food growth (EU5 1.4 replaced the scaled static modifier positive_province_food_growth with these terms).
+	# Growth from stored food now comes from the province's Stored Food modifier (pp_stored_food, applied at size =
+	# stored years, local_population_growth from [stored_food.per_year] in constructor.toml: the PP law of
+	# +0.75 % a year per stored year up to 2 years), so the engine's own storage term is off; at 0.015 it gave the
+	# same law. The AI no longer sees storage growth through this define when it rates modifiers.
+	FOOD_STORAGE_POP_GROWTH = 0 # 0.001
+	FOOD_SURPLUS_POP_GROWTH = 0 # 0.0015; vanilla's monthly-surplus growth is off: growth comes from storage only
+	# Vanilla 1.4 damping: approaching_capacity (-0.5 % growth) scales in from this share of population capacity.
+	# At 1 it never applies (PP keeps capacity pressure in its own overpopulation modifiers).
+	GROWTH_DAMPING_START = 1 # 0.6
+	# >>> literacy_sources: culture status penalties (config/literacy_sources.toml [culture_status]; generated)
+	PRIMARY_CULTURE_MAX_LITERACY = 0 # vanilla 0
+	ACCEPTED_CULTURE_MAX_LITERACY = 0 # vanilla 0
+	TOLERATED_CULTURE_MAX_LITERACY = 0 # vanilla 0
+	IGNORED_CULTURE_MAX_LITERACY = -2 # vanilla -5
+	DISCRIMINATED_CULTURE_MAX_LITERACY = -6 # vanilla -15
+	# <<< literacy_sources
+}
+
+NEstate = {
+	# All vanilla since 2026-10-05 (Jan): COMPARATIVE_WEALTH_POWER_FACTOR (was 0.015) and _CAP (was 1.25, set 2026-10-03 so
+	# rich estates press the crown harder) and POWER_TO_SATISFACTION_PENALTY (was -0.6) left powerful nobles (France)
+	# taxable at only 4-5 %.
+}
+
+NCountry = {
+	# 2026-10-22 (Jan): institution spread and trade distance are vanilla again. EU5 1.4.3 prices trade distance
+	# itself (route cost x MERCHANT_ROUTE_COST_MULTIPLIER 5 against the trade range, MERCHANT_DISTANCE_COST_DIVISOR 800)
+	# and its institution trade spread uses the same x5 cost; PP's curb (minimum percent 0.4, halfcost 25, minimum
+	# volume 20, spread values 65 %, Print Culture halved) and its trade range cut (+50 per range advance) are gone.
+	# 2026-11-24 (Jan: everybody traded with everyone; range should matter): past its trade range a traded unit uses
+	# 1 + (5 x route cost - range) / divisor capacity. At vanilla's 800 a third of the 1342 world trade value ran far
+	# beyond the range (Chinese states into Europe at about 6x capacity). With 200 and the base range 1000
+	# (auto_modifiers/pp_country_base_values.txt) the normal routes of their time cost 1.0x (Venice-Alexandria,
+	# Genoa-Caffa, Lubeck-Novgorod; 1.6x before) and Beijing-Venice 20x (6.8x). Static estimate from run 77768726,
+	# not tested in game. The multiplier stays 5: the institution trade spread reads it too.
+	# 300 later on 2026-11-24 (Jan, the mellow trade reach: auto_modifiers/pp_trade_reach.txt cuts the range advances of
+	# countries that are not built for trade, so far trade gets a little cheaper again). Not tested in game.
+	MERCHANT_DISTANCE_COST_DIVISOR = 300 # 800 vanilla, 200 on 2026-11-24
+	# 2026-11-29 (Jan): run 0f0a5482, a trade counted 25 / (25 + 5 x route cost), about 2 % for Aden-Alexandria, so
+	# trade barely carried institutions (Scientific Revolution in 0 % of South and East Asia by 1837).
+	INSTITUTION_TRADE_SPREAD_RANGE_HALFCOST = 50 # 25
+}
+
+NUnit = {
+	# 2026-10-11 (Jan): ships sail 50 % faster. The AI needed 9-18 months from Europe round the Cape to India (about
+	# 6 historically), so troops ran out of food and wars were over before they landed (trade-expedition ferry tests).
+	# EU5 1.4.8 split the define by time step (game rule tick_rate): both get the same +50 %.
+	NAVY_MOVEMENT_SPEED_DAILY = 5.2875 # 3.525
+	NAVY_MOVEMENT_SPEED_HOURLY = 0.75 # 0.5
+}
+
+NDiplomacy = {
+	# 2026-10-13 (Jan, subjects): an independence movement lowers its members' loyalty a little more, so a movement of
+	# disloyal subjects holds together until it fights. Strong subject blocs break only through such a movement (a lone
+	# subject's AI counts every other subject of its overlord as a defender); docs/peace_deal_rulebook.md "Subjects".
+	LOYALTY_FROM_INDEPENDENCE_MOVEMENT_SCALE = 12.5 # 10
+	LOYALTY_FROM_INDEPENDENCE_MOVEMENT_MAX = 25 # 20
+	# 2026-10-16 (Jan's goal: a side that wins its battles should see the war as winnable; docs/war_ai_rulebook.md 8).
+	# AI peace acceptance weighs war enthusiasm; past 24 months it fell 0.01 a month and spent manpower took up to 0.2
+	# more, so a defender that wins its battles while the attacker sieges ceded land worth about twice the war score.
+	# Halved both: in 10-year observer runs from 1807 and 1667 (~45 fought wars each) battle winners ceded 73
+	# locations instead of 187 and ended net down in 4 wars instead of 9; same number of wars, some last longer.
+	WAR_ENTHUSIASM_TIME_LATE_FACTOR = 0.005 # 0.01
+	WAR_ENTHUSIASM_MILITARY_STRENGTH_FACTOR = 0.05 # 0.1
+}
+
+NCombat = {
+	# 2026-10-16 (Jan, docs/war_ai_rulebook.md 8): the war score of a war comes almost entirely from occupied land (a
+	# battle counts its losses against the whole side's army, about one point per war at PP army sizes), and AI defenders
+	# chase enemy stacks instead of besieging. Sieges of locations without a fort take as long per phase as fort sieges,
+	# so besiegers sit longer where the defender's field armies can break the siege, and land falls more slowly.
+	# Players too. Not tested in game.
+	DAYS_PER_SIEGE_PHASE_WITHOUT_FORT = 30 # 15
+}

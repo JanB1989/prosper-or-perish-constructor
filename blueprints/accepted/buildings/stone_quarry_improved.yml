@@ -76,9 +76,9 @@ building:
             category = building_maintenance
         }
         pp_stone_quarry_improved_rubble_breaking = {
-            lumber = 0.069 # sorting screens, bins, barrows
-            tools = 0.007 # hammers and sieves
-            manual_labor = 0.024
+            lumber = 0.062 # sorting screens, bins, barrows
+            tools = 0.006 # hammers and sieves
+            manual_labor = 0.04
             produced = sand
             output = 0.30
             category = building_maintenance
@@ -89,21 +89,21 @@ building:
             category = building_maintenance
         }
         pp_stone_quarry_improved_ox_haulage = {
-            lumber = 0.41 # skids, block sledges, rollers
-            tools = 0.065 # picks, wedges, dressing tools
-            leather = 0.034 # yokes and straps
-            livestock = 0.14 # ox haulage teams
-            manual_labor = 0.18
+            lumber = 0.36 # skids, block sledges, rollers
+            tools = 0.057 # picks, wedges, dressing tools
+            leather = 0.03 # yokes and straps
+            livestock = 0.12 # ox haulage teams
+            manual_labor = 0.34
             produced = stone
             output = 1.47
             category = building_maintenance
         }
         pp_stone_quarry_improved_crane_winch_quarrying = {
-            lumber = 0.44 # crane frame, skids
-            tools = 0.07 # chisels, wedges
-            leather = 0.08 # slings, straps, tackle
-            horses = 0.043 # hoist and cart teams
-            manual_labor = 0.24
+            lumber = 0.4 # crane frame, skids
+            tools = 0.063 # chisels, wedges
+            leather = 0.072 # slings, straps, tackle
+            horses = 0.039 # hoist and cart teams
+            manual_labor = 0.37
             produced = stone
             output = 1.66
             category = building_maintenance
@@ -111,9 +111,9 @@ building:
     }
     unique_production_methods = {
         pp_stone_quarry_improved_market_sales = {
-            offset = 0.01
+            offset = 0.017
             produced = stone
-            output = 0.01
+            output = 0.018
             category = building_maintenance
         }
     }
@@ -142,16 +142,22 @@ localization:
     stone_quarry_improved: Stone Dressing Yard
     stone_quarry_improved_desc: Dressing yards pair worked quarry faces with hoists, skids, and block benches so crews can square larger stones for transport. Waste rubble is broken and sorted for lesser construction uses.
     pp_stone_quarry_improved_base_stone: Surveyed Stone Face
+    pp_stone_quarry_improved_base_stone_desc: "The surveyed stone face: what the worked rock gives before the works improve on it."
     pp_stone_quarry_improved_no_primary: No Block Dressing
+    pp_stone_quarry_improved_no_primary_desc: "No blocks are dressed or hauled by teams; a few hands only break stone from the face."
     pp_stone_quarry_improved_crane_winch_quarrying: Crane-and-Winch Quarrying
+    pp_stone_quarry_improved_crane_winch_quarrying_desc: "Timber cranes with winches and pulleys lift heavy blocks from deep quarry faces onto carts. Treadwheel and winch cranes had served great cathedral and castle building since the Middle Ages."
     pp_stone_quarry_improved_ox_haulage: Ox-Drawn Block Haulage
+    pp_stone_quarry_improved_ox_haulage_desc: "Dressed blocks are loaded onto sledges and rollers and dragged by yoked oxen from the face to the road. Oxen move very heavy stone slowly but surely."
     pp_stone_quarry_improved_no_secondary: No Rubble Sorting
+    pp_stone_quarry_improved_no_secondary_desc: "No rubble is broken into sand here; the waste stone is tipped and the crews keep to the blocks."
     pp_stone_quarry_improved_rubble_breaking: Rubble Breaking
+    pp_stone_quarry_improved_rubble_breaking_desc: "Waste rubble from the face is broken with hammers and sieved into gravel and sand for mortar and roads. Little of the quarry is thrown away."
     pp_stone_quarry_improvements: Quarry Dressing
     pp_stone_quarry_improvements_desc: Better quarry logistics, block hoists, skids, and dressing benches let stone yards square larger blocks before transport.
-    stone_quarry_improved_slot_3: Market
     pp_stone_quarry_improved_market_sales: Market Sales
     pp_stone_quarry_improved_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
+    stone_quarry_improved_slot_3: Market
 icon:
   source_png: ../assets/icons/stone_quarry_improved.png
   output_dds: stone_quarry_improved.dds

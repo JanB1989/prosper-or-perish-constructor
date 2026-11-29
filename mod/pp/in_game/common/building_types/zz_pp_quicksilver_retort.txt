@@ -1,0 +1,97 @@
+﻿# >>> eu5-building-pipeline:quicksilver_retort:building
+quicksilver_retort = {
+is_foreign = no
+increase_per_level_cost = 0.14
+price = pp_quicksilver_retort_price
+max_levels = pp_rural_building_cap_tier_1
+pop_type = laborers
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+category = rgo_building_category
+custom_tags = { pp_mine_building }
+icon = quicksilver_retort
+rural_settlement = yes
+town = yes
+city = yes
+megalopolis = yes
+obsolete = cinnabar_pit
+build_time = workshop_build_time
+
+location_potential = {
+    raw_material = goods:mercury
+}
+construction_demand = workshop_construction
+ai_forbid_shutdown = no
+forbidden_for_estates = no
+important_for_AI = no
+
+unique_production_methods = {
+    pp_quicksilver_retort_base_mercury = {
+        icon_type = building_type
+        icon = quicksilver_retort
+        manual_labor = 0.054
+        produced = mercury
+        output = 0.09
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_quicksilver_retort_no_secondary = {
+        icon_type = building_type
+        icon = quicksilver_retort
+        category = building_maintenance
+    }
+    pp_quicksilver_retort_stone = {
+        icon_type = building_type
+        icon = quicksilver_retort
+        lumber = 0.046 # skids, barrows
+        tools = 0.004 # hammers
+        manual_labor = 0.024
+        produced = stone
+        output = 0.14
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_quicksilver_retort_no_primary = {
+        icon_type = building_type
+        icon = quicksilver_retort
+        category = building_maintenance
+    }
+    pp_quicksilver_retort_mercury = {
+        icon_type = building_type
+        icon = quicksilver_retort
+        lumber = 0.41 # retort fuel, timbering
+        tools = 0.067 # picks, furnace irons
+        beeswax = 0.083
+        pottery = 0.22 # clay aludels and condensing jars
+        manual_labor = 0.33
+        produced = mercury
+        output = 0.610
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_quicksilver_retort_market_sales = {
+        icon_type = goods
+        icon = mercury
+        offset = 0.017
+        produced = mercury
+        output = 0.006
+        category = building_maintenance
+    }
+}
+
+
+modifier = {
+	local_laborers_desired_pop = 3.2 # job_room
+    local_population_growth = -0.00015
+    local_migration_attraction = 0.010
+    local_mercury_output_modifier = 0.01875
+}
+	can_close = no # building_shutdown
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_mercury
+}
+}
+# <<< eu5-building-pipeline:quicksilver_retort:building

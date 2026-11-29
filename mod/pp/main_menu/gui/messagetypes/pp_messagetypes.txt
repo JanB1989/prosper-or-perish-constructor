@@ -1,0 +1,46 @@
+﻿# Prosper or Perish: message types of the mod's AI generic actions. The game looks up "PERFORM_" + action key +
+# "_ACTION" whenever an action runs (generic_actions/readme.txt) and logs "Failed to find message type" without it.
+# Both actions are AI housekeeping (market founding, enclave release), so nothing is shown.
+PERFORM_pp_found_market_ACTION={
+log=no
+onmap=no
+popup=no
+idle=no
+option=no
+pausepopup=no
+message_category = economy
+}
+
+PERFORM_pp_release_enclave_independence_ACTION={
+log=no
+onmap=no
+popup=no
+idle=no
+option=no
+pausepopup=no
+message_category = diplomacy
+}
+
+# Town rights granted / revoked: the game's own types with the pop-up off (2026-11-20). The Construction Plan grants a
+# plan's charter and swaps it for the rights by itself; the game's default opened a pop-up for every one of them. They
+# go to the message log instead; the player can change it in the game's message settings. (A plan itself is no town
+# right any more, 2026-11-21, and sends no message.)
+TOWN_RIGHTS_GRANTED={
+log=yes
+onmap=no
+popup=no
+idle=no
+option=no
+pausepopup=no
+message_category = economy
+}
+
+TOWN_RIGHTS_REVOKED={
+log=yes
+onmap=no
+popup=no
+idle=no
+option=no
+pausepopup=no
+message_category = economy
+}

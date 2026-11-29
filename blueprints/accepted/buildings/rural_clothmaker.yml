@@ -3,6 +3,8 @@ tag: rural_clothmaker
 footprint: mill_works
 labour:
   class: cottage
+  methods:
+    pp_rural_clothmaker_fulling_mill: craft_medieval  # a water mill, not a home craft: the wheel does the pounding
 gate_method: pp_rural_clothmaker_market_sales
 building:
   key: rural_clothmaker
@@ -11,10 +13,14 @@ building:
   production_method_slots:
   - name: slot_0
     methods:
+    - pp_rural_clothmaker_no_fulling_mill
+    - pp_rural_clothmaker_fulling_mill
+  - name: slot_1
+    methods:
     - pp_rural_clothmaker_rural_fiber_clothmaker
     - pp_rural_clothmaker_rural_wool_clothmaker
     - pp_rural_clothmaker_rural_cotton_clothmaker
-  - name: slot_1
+  - name: slot_2
     methods:
     - pp_rural_clothmaker_market_sales
   possible_production_methods: []
@@ -25,33 +31,58 @@ building:
     pop_type = laborers
     max_levels = guild_max_level
     startup_ramp_target = rural_startup_ramp_target
-    forbidden_for_estates = yes
+    forbidden_for_estates = no # every production building is open to estates (Jan 2026-11-22)
     category = consumer_goods_category
     employment_size = 1.0
     rural_settlement = yes
     town = no
     city = no
     build_time = rural_build_time
+    # location-gated methods 2026-11-22 (Jan): a water-driven fulling mill where a river falls through hills, mountains
+    # or valleys. A slot of its own with an empty method first (location_methods.py); river and topography never change.
+    unique_production_methods = {
+        pp_rural_clothmaker_no_fulling_mill = {
+            category = building_maintenance
+        }
+        pp_rural_clothmaker_fulling_mill = {
+            icon_type = goods
+            icon = cloth
+            location_allow = {
+                has_river = yes
+                OR = {
+                    topography = hills
+                    topography = mountains
+                    topography = ha1300_topo_valleys
+                }
+            }
+            wool = 0.021 # woven wool, fulled into dense cloth
+            lumber = 0.003 # wheel, shafts and fulling stocks
+            manual_labor = 0.017
+            produced = cloth
+            output = 0.036 # add-on rule: about 10 % of the clothmaker's output (cloth is balanced)
+            category = building_maintenance
+        }
+    }
     unique_production_methods = {
         pp_rural_clothmaker_rural_fiber_clothmaker = {
-            fiber_crops = 0.294
-            manual_labor = 0.203
+            fiber_crops = 0.26
+            manual_labor = 0.27
             produced = cloth
             output = 0.28
             debug_max_profit = rural_profit_margin
             category = guild_input
         }
         pp_rural_clothmaker_rural_wool_clothmaker = {
-            wool = 0.301
-            manual_labor = 0.245
+            wool = 0.26
+            manual_labor = 0.35
             produced = cloth
             output = 0.35
             debug_max_profit = rural_profit_margin
             category = guild_input
         }
         pp_rural_clothmaker_rural_cotton_clothmaker = {
-            cotton = 0.252
-            manual_labor = 0.245
+            cotton = 0.22
+            manual_labor = 0.34
             produced = cloth
             output = 0.35
             debug_max_profit = rural_profit_margin
@@ -60,9 +91,9 @@ building:
     }
     unique_production_methods = {
         pp_rural_clothmaker_market_sales = {
-            offset = 0.012
+            offset = 0.017
             produced = cloth
-            output = 0.004
+            output = 0.006
             category = building_maintenance
         }
     }
@@ -83,13 +114,21 @@ prices:
 localization:
   entries:
     pp_rural_clothmaker_price: "[ShowBuildingTypeName('rural_clothmaker')|e] Price"
-    rural_clothmaker_slot_0: "[ShowBuildingTypeName('rural_clothmaker')|e] Work"
+    rural_clothmaker_slot_0: Fulling
+    rural_clothmaker_slot_1: "[ShowBuildingTypeName('rural_clothmaker')|e] Work"
+    rural_clothmaker_slot_2: Market
     pp_rural_clothmaker_rural_wool_clothmaker: Wool Cloth
+    pp_rural_clothmaker_rural_wool_clothmaker_desc: "Farm families card and spin wool by the fire and weave coarse cloth. They make it both for themselves and for the clothiers who come round to buy it."
     pp_rural_clothmaker_rural_cotton_clothmaker: Cotton Cloth
+    pp_rural_clothmaker_rural_cotton_clothmaker_desc: "Cotton is cleaned, spun on the wheel and woven in the villages. This cottage industry clothed much of India and supplied its great cloth trade."
     pp_rural_clothmaker_rural_fiber_clothmaker: Linen Cloth
+    pp_rural_clothmaker_rural_fiber_clothmaker_desc: "Country households spin flax through the winter and weave linen at home. Travelling merchants put out the yarn in the villages and buy back the finished cloth."
     pp_rural_clothmaker_market_sales: Market Sales
     pp_rural_clothmaker_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    rural_clothmaker_slot_1: Market
+    pp_rural_clothmaker_no_fulling_mill: No Fulling Mill
+    pp_rural_clothmaker_no_fulling_mill_desc: "No fulling mill turns here; the cloth is pounded by hand and foot."
+    pp_rural_clothmaker_fulling_mill: Fulling Mill
+    pp_rural_clothmaker_fulling_mill_desc: "A water wheel drives heavy wooden hammers that pound woven wool into dense, felted cloth, work that once took many feet in a trough. Only where a [river|e] runs through a [location|e] of [ShowTopographyName('hills')], [ShowTopographyName('mountains')] or [ShowTopographyName('ha1300_topo_valleys')] [topography|e], where the water falls fast enough to turn the wheel."
 evaluation:
   allow_rules:
     amortization_months: Non-raw producer under the building price brake (double price, triple level cost, 2026-09-30); slow payback is the point.
@@ -97,6 +136,17 @@ evaluation:
     input_throughput: Converted vanilla producer preserves vanilla production shape while targeting profit per building, not throughput per worker.
     output_throughput: Converted vanilla producer preserves vanilla production shape while targeting profit per building, not throughput per worker.
   production_methods:
+    pp_rural_clothmaker_no_fulling_mill:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Empty selector method intentionally leaves cloth output unchanged away from fast rivers.
+    pp_rural_clothmaker_fulling_mill:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Location-gated add-on, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        input_throughput: Location-gated add-on, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        output_throughput: Location-gated add-on, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        amortization_months: Location-gated add-on, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
     pp_rural_clothmaker_market_sales:
       allow_rules:
         profit_percent: The Market Sales gate leg is balanced at its gate margin, not at a profit band.

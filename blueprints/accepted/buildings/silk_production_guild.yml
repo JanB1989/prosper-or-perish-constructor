@@ -40,8 +40,8 @@ building:
         pp_silk_production_guild_silk_production_guild_maintenance = {
             icon_type = building_type
             icon = silk_production_guild
-            fiber_crops = 0.86
-            manual_labor = 0.28
+            fiber_crops = 0.77
+            manual_labor = 0.46
             produced = silk
             output = 0.3 # 0.6 until 2026-10-14; silk comes from farms; fiber crops make silk only when it is dear
             category = guild_input
@@ -49,9 +49,9 @@ building:
     }
     unique_production_methods = {
         pp_silk_production_guild_market_sales = {
-            offset = 0.012
+            offset = 0.015
             produced = silk
-            output = 0.003
+            output = 0.004
             category = building_maintenance
         }
     }
@@ -67,9 +67,10 @@ localization:
     pp_silk_production_guild_price: "[ShowBuildingTypeName('silk_production_guild')|e] Price"
     silk_production_guild_slot_0: "[ShowBuildingTypeName('silk_production_guild')|e] Work"
     pp_silk_production_guild_silk_production_guild_maintenance: "[ShowBuildingTypeName('silk_production_guild')|e]"
-    silk_production_guild_slot_1: Market
+    pp_silk_production_guild_silk_production_guild_maintenance_desc: "Silkworms are raised on mulberry leaves in trays, and their cocoons are boiled and reeled into raw silk thread. China kept this craft to itself for centuries."
     pp_silk_production_guild_market_sales: Market Sales
     pp_silk_production_guild_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
+    silk_production_guild_slot_1: Market
 evaluation:
   allow_rules:
     amortization_months: Non-raw producer under the building price brake (double price, triple level cost, 2026-09-30); slow payback is the point.

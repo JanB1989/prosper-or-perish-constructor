@@ -1,0 +1,55 @@
+﻿# >>> eu5-building-pipeline:perfumery:building
+REPLACE:perfumery = {
+audio_tier = 3
+startup_ramp_target = manufactory_startup_ramp_target
+is_foreign = no
+increase_per_level_cost = 0.15
+pop_type = burghers
+max_levels = manufactory_max_level
+category = consumer_goods_category
+employment_size = 0.2
+town = yes
+city = yes
+megalopolis = yes
+
+location_potential = {
+    NOT = { raw_material = goods:incense }
+}
+build_time = manufactory_build_time
+graphical_tags = { factory_large }
+unique_production_methods = {
+    pp_perfumery_blended_incense = {
+        icon_type = building_type
+        icon = perfumery
+        liquor = 0.17
+        pepper = 0.21
+        manual_labor = 0.28
+        produced = incense
+        output = 1
+        debug_max_profit = 0.126
+        category = guild_input
+    }
+}
+unique_production_methods = {
+    pp_perfumery_market_sales = {
+        icon_type = goods
+        icon = incense
+        offset = 0.019
+        produced = incense
+        output = 0.008
+        category = building_maintenance
+    }
+}
+
+custom_tags = { midgame_manufactory }
+construction_demand = mill_construction
+	can_close = no # building_shutdown
+	modifier = {
+		local_burghers_desired_pop = 0.8 # job_room
+	}
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_incense
+}
+}
+# <<< eu5-building-pipeline:perfumery:building

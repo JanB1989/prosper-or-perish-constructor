@@ -13,6 +13,10 @@ building:
   body: |2-
       audio_tier = 1
       is_foreign = no
+      is_indestructible = yes
+      # Bankruptcy exemption (2026-11-27): the engine's bankruptcy skips building types with a non-empty country_potential;
+      # side effect: estates never pick this type for their own construction.
+      country_potential = { always = yes }
       max_levels = pp_wb_cap_irrigation_systems
       increase_per_level_cost = 0.07
       pop_type = peasants
@@ -40,7 +44,8 @@ building:
       raw_modifier = {
         local_population_capacity = 5
         pp_wb_levels_irrigation_systems = 1
-        free_building_levels = 1
+        free_building_levels = 0.5
+        local_monthly_development = 0.00013
       }
 
       unique_production_methods = {
@@ -58,6 +63,7 @@ localization:
   entries:
     irrigation_systems_slot_0: Upkeep
     pp_irrigation_systems_upkeep: Village Upkeep
+    pp_irrigation_systems_upkeep_desc: Village labour keeps the canals clear and the water flowing to the fields.
     pp_irrigation_systems_price: '[ShowBuildingTypeName(''irrigation_systems'')|e] Price'
 prices:
 - key: pp_irrigation_systems_price

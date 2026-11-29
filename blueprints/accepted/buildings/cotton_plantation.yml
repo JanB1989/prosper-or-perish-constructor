@@ -34,11 +34,10 @@ building:
 
     custom_tags = { farming_capacity }
     location_potential = {
-        raw_material = goods:cotton
-        OR = {
-            is_overseas_for_owner = yes
-            owner ?= { is_colonial_subject = yes }
-        }
+        pp_cotton_plantation_site = yes
+    }
+    allow = {
+        pp_plantation_owner_allowed = yes
     }
 
     rural_settlement = yes
@@ -61,10 +60,12 @@ building:
             category = building_maintenance
         }
         pp_cotton_plantation_gin_house = {
-            slaves_goods = 0.3 # plantation gangs
-            lumber = 0.27 # drying sheds
-            leather = 0.076 # picking bags
-            tools = 0.032 # ginning rollers
+            # 2026-11-27 (Jan): slaves_goods 0.3 -> 0.1 (demand the West African trade can meet); the other goods carry
+            # the cost (x1.75), so the input cost and the margin stay
+            slaves_goods = 0.1 # plantation gangs
+            lumber = 0.471 # drying sheds (0.27 until 2026-11-27)
+            leather = 0.133 # picking bags (0.076)
+            tools = 0.056 # ginning rollers (0.032)
             manual_labor = 0.096
             produced = cotton
             output = 0.667
@@ -73,9 +74,9 @@ building:
     }
     unique_production_methods = {
         pp_cotton_plantation_market_sales = {
-            offset = 0.012
+            offset = 0.017
             produced = cotton
-            output = 0.004
+            output = 0.006
             category = building_maintenance
         }
     }
@@ -95,8 +96,11 @@ localization:
     cotton_plantation_slot_0: Cotton Fields
     cotton_plantation_slot_1: Picking & Ginning
     pp_cotton_plantation_base_cotton: Cotton Fields
+    pp_cotton_plantation_base_cotton_desc: "The fields themselves: what the cotton plants yield with plain picking before any ginning."
     pp_cotton_plantation_field_picking: Field Picking
+    pp_cotton_plantation_field_picking_desc: "No gin house stands here; the bolls go out with their seed still in them."
     pp_cotton_plantation_gin_house: Gin House
+    pp_cotton_plantation_gin_house_desc: "Enslaved gangs pick the bolls and feed them through roller gins in the drying sheds, cleaning the lint of its seed. Plantation cotton was raised for distant mills, and the work was forced from the people held on the estate."
     pp_cotton_plantation_market_sales: Market Sales
     pp_cotton_plantation_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
     cotton_plantation_slot_2: Market

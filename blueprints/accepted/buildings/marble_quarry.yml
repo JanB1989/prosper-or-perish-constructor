@@ -70,17 +70,17 @@ building:
             category = building_maintenance
         }
         pp_marble_quarry_sand = {
-            lumber = 0.032 # screens, barrows
+            lumber = 0.028 # screens, barrows
             tools = 0.004 # shovels
-            manual_labor = 0.015
+            manual_labor = 0.022
             produced = sand
             output = 0.192
             category = building_maintenance
         }
         pp_marble_quarry_stone = {
-            lumber = 0.052 # skids, barrows
-            tools = 0.006 # hammers
-            manual_labor = 0.025
+            lumber = 0.047 # skids, barrows
+            tools = 0.005 # hammers
+            manual_labor = 0.037
             produced = stone
             output = 0.144
             category = building_maintenance
@@ -91,11 +91,11 @@ building:
             category = building_maintenance
         }
         pp_marble_quarry_marble = {
-            lumber = 0.33 # block sledges, rollers, wedges
-            tools = 0.06 # chisels, picks
-            leather = 0.074 # sledge ropes, straps
-            sand = 0.3 # sawing grit for block cutting
-            manual_labor = 0.23
+            lumber = 0.29 # block sledges, rollers, wedges
+            tools = 0.053 # chisels, picks
+            leather = 0.065 # sledge ropes, straps
+            sand = 0.26 # sawing grit for block cutting
+            manual_labor = 0.37
             produced = marble
             output = 0.301
             category = building_maintenance
@@ -103,9 +103,9 @@ building:
     }
     unique_production_methods = {
         pp_marble_quarry_market_sales = {
-            offset = 0.01
+            offset = 0.019
             produced = marble
-            output = 0.002
+            output = 0.004
             category = building_maintenance
         }
     }
@@ -126,11 +126,17 @@ localization:
     marble_quarry: Marble Quarry
     marble_quarry_desc: Quarrymen cut ornamental marble from exposed faces with drills, wedges, and skids. Rubble and fine stone waste are sorted for lesser uses.
     pp_marble_quarry_base_marble: Exposed Marble Face
+    pp_marble_quarry_base_marble_desc: "The marble face itself: what the exposed rock gives before any quarryman improves on it."
     pp_marble_quarry_no_primary: No Marble Quarrying
+    pp_marble_quarry_no_primary_desc: "No marble face is drilled and split; a few hands only take loose blocks from the outcrop."
     pp_marble_quarry_marble: Hand-Drilled Marble Face
+    pp_marble_quarry_marble_desc: "Quarrymen drill rows of holes along a line in the marble face and drive in wedges until the block splits free. Sledges then carry it down the slope on greased timbers, as at Carrara."
     pp_marble_quarry_no_secondary: No Secondary Output
+    pp_marble_quarry_no_secondary_desc: "No marble fines or rubble are sorted for sale; the quarrymen tip the waste and keep to the blocks."
     pp_marble_quarry_stone: Quarry Rubble Sorting
+    pp_marble_quarry_stone_desc: "Broken pieces and flawed blocks from the face are sorted from the waste and sold as rubble and rough stone for walls, foundations and lime kilns."
     pp_marble_quarry_sand: Marble Fines Washing
+    pp_marble_quarry_sand_desc: "Fine marble dust and chips from cutting are washed and screened into a white sand. It is sold for mortar, plaster and as a grit for polishing."
     pp_marble_quarry_market_sales: Market Sales
     pp_marble_quarry_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
     marble_quarry_slot_3: Market

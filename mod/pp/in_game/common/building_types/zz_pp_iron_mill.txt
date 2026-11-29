@@ -1,0 +1,111 @@
+﻿# >>> eu5-building-pipeline:iron_mill:building
+REPLACE:iron_mill = {
+# manufacturing tiers 2026-10-06: tier 4, own methods x2.0 goods in and out, margin +0.12
+audio_tier = 5
+is_foreign = no
+pop_type = laborers
+is_mill = yes
+max_levels = mills_max_level
+startup_ramp_target = mills_startup_ramp_target
+employment_size = 1.16   # manufacturing tiers 2026-10-06: 0.8 after the employment cut x1.45
+category = basic_industry_category
+town = yes
+city = yes
+megalopolis = yes
+build_time = mills_build_time
+graphical_tags = { factory_large }
+unique_production_methods = {
+    pp_iron_mill_steel_tools = {
+        icon_type = goods
+        icon = steel
+        steel = 4.08
+        manual_labor = 3
+        category = mills_input
+        produced = tools
+        output = 8.865
+        debug_max_profit = mills_profit_margin
+    }
+    pp_iron_mill_iron_mill_maintenance = {
+        icon_type = goods
+        icon = iron
+        iron = 5.1
+        coal = 1.27
+        manual_labor = 3.05
+        category = mills_input
+        produced = tools
+        output = 8.865
+        debug_max_profit = mills_profit_margin
+    }
+    pp_iron_mill_legacy_stone_tools_guild_maintenance = {
+        icon_type = goods
+        icon = stone
+        stone = 1.9
+        manual_labor = 0.57
+        produced = tools
+        output = 0.93
+        debug_max_profit = mills_profit_margin
+        category = mills_input
+    }
+    pp_iron_mill_legacy_copper_tools_guild_maintenance = {
+        icon_type = goods
+        icon = copper
+        copper = 1.39
+        manual_labor = 1.35
+        produced = tools
+        output = 2.09
+        debug_max_profit = mills_profit_margin
+        category = mills_input
+    }
+    pp_iron_mill_legacy_bronze_tools_guild_maintenance = {
+        icon_type = goods
+        icon = tin
+        copper = 1.42
+        tin = 0.12
+        manual_labor = 1.4
+        produced = tools
+        output = 2.24
+        debug_max_profit = mills_profit_margin
+        category = mills_input
+    }
+    pp_iron_mill_legacy_metalwork_workshop_maintenance = {
+        icon_type = building_type
+        icon = tools_workshop
+        iron = 3.06
+        manual_labor = 2.45
+        produced = tools
+        output = 4.99
+        debug_max_profit = mills_profit_margin
+        category = mills_input
+    }
+}
+unique_production_methods = {
+    pp_iron_mill_market_sales = {
+        icon_type = goods
+        icon = tools
+        offset = 0.034
+        produced = tools
+        output = 0.011
+        category = building_maintenance
+    }
+}
+obsolete = iron_foundry
+construction_demand = mill_construction
+raw_modifier = {
+    local_pp_tools_line_levels = 1  # manufacturing tiers 2026-10-06: line levels for the town rights
+    local_burghers_desired_pop = 0.05
+}
+increase_per_level_cost = 0.16
+# manufacturing tiers 2026-10-06: the engine scores a replacement with AI_UPGRADE_BUILDING_UTILITY 0.001, so the
+# AI barely upgraded; 200 / (income + 10) where the predecessor stands, like the farm upgrades
+ai_construct_weight = {
+    value = 0
+    if = { limit = { has_building = building_type:iron_foundry } add = 200 }
+    divide = { value = scope:owner.monthly_income_total add = 10 }
+    add = pp_market_short_tools
+}
+	can_close = no # building_shutdown
+	modifier = {
+		local_laborers_desired_pop = 4.64 # job_room
+	}
+}
+# <<< eu5-building-pipeline:iron_mill:building

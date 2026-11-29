@@ -1,0 +1,60 @@
+﻿# >>> eu5-building-pipeline:dyesworks:building
+REPLACE:dyesworks = {
+audio_tier = 3
+is_foreign = no
+pop_type = burghers
+max_levels = manufactory_max_level
+startup_ramp_target = manufactory_startup_ramp_target
+category = basic_industry_category
+employment_size = 0.25   # [building_scaling.employment_cut] reference 0.3
+town = yes
+city = yes
+megalopolis = yes
+build_time = manufactory_build_time
+graphical_tags = { factory_large }
+unique_production_methods = {
+    pp_dyesworks_dyesworks_maintenance = {
+        icon_type = building_type
+        icon = dyesworks
+        alum = 1.23
+        lumber = 1.59
+        manual_labor = 1.25
+        produced = dyes
+        output = 2.0
+        debug_max_profit = manufactory_profit_margin
+        category = workshop_input
+    }
+    pp_dyesworks_legacy_dyes_guild_maintenance = {
+        icon_type = goods
+        icon = dyes
+        lumber = 1.27
+        manual_labor = 0.67
+        produced = dyes
+        output = 0.75
+        debug_max_profit = manufactory_profit_margin
+        category = workshop_input
+    }
+}
+unique_production_methods = {
+    pp_dyesworks_market_sales = {
+        icon_type = goods
+        icon = dyes
+        offset = 0.015
+        produced = dyes
+        output = 0.004
+        category = building_maintenance
+    }
+}
+obsolete = dyes_workshop
+construction_demand = manufactory_construction
+increase_per_level_cost = 0.15
+	can_close = no # building_shutdown
+	modifier = {
+		local_burghers_desired_pop = 1 # job_room
+	}
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_dyes
+}
+}
+# <<< eu5-building-pipeline:dyesworks:building

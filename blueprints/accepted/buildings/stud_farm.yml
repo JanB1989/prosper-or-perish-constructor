@@ -43,7 +43,7 @@ building:
     city = yes
     megalopolis = yes
     obsolete = horse_breeders
-    forbidden_for_estates = yes
+    forbidden_for_estates = no # every production building is open to estates (Jan 2026-11-22)
     ai_forbid_shutdown = no
     can_close = yes
     build_time = workshop_build_time
@@ -66,22 +66,22 @@ building:
             category = building_maintenance
         }
         pp_stud_farm_approved_stallions = {
-            wheat = 0.493 # grain and stable feed
-            legumes = 0.264 # hay and fodder leys
-            leather = 0.146 # tack, harness, halters and breaking gear (more, for the young stock)
-            tools = 0.046 # farrier and stable tools (a small running cost)
-            manual_labor = 0.145
+            wheat = 0.44 # grain and stable feed
+            legumes = 0.23 # hay and fodder leys
+            leather = 0.13 # tack, harness, halters and breaking gear (more, for the young stock)
+            tools = 0.041 # farrier and stable tools (a small running cost)
+            manual_labor = 0.3
             produced = horses
             output = 0.527
             debug_max_profit = 0
             category = building_maintenance
         }
         pp_stud_farm_stud_books = {
-            wheat = 0.604 # grain and stable feed
-            legumes = 0.34 # hay and fodder leys
-            leather = 0.111 # tack and harness
-            paper = 0.094 # pedigrees and service records
-            manual_labor = 0.187
+            wheat = 0.54 # grain and stable feed
+            legumes = 0.31 # hay and fodder leys
+            leather = 0.1 # tack and harness
+            paper = 0.085 # pedigrees and service records
+            manual_labor = 0.33
             produced = horses
             output = 0.612
             debug_max_profit = 0
@@ -90,9 +90,9 @@ building:
     }
     unique_production_methods = {
         pp_stud_farm_market_sales = {
-            offset = 0.012
+            offset = 0.017
             produced = horses
-            output = 0.004
+            output = 0.006
             category = building_maintenance
         }
     }
@@ -130,10 +130,14 @@ localization:
     pp_stud_books_desc: Written pedigrees and service records help stud farms match stallions and mares more deliberately.
     pp_stud_farm: State Studs
     pp_stud_farm_approved_stallions: Approved Stallions
+    pp_stud_farm_approved_stallions_desc: "Officials of the stud let only approved stallions cover the mares, as the royal studs of France and Prussia did to raise cavalry remounts. The young stock is broken in with halters and harness."
     pp_stud_farm_base_horses: Horse Pastures
+    pp_stud_farm_base_horses_desc: "The herd itself: what the horses raise on open pasture before any extra feeding."
     pp_stud_farm_desc: Recognized stallions, supervised stable yards, fenced paddocks, fodder stores, and breeding records organize local horse herds into a state-backed stud.
     pp_stud_farm_no_primary: No Stud Work
+    pp_stud_farm_no_primary_desc: "No stud work is done here; the herd breeds as it grazes."
     pp_stud_farm_stud_books: Stud Books
+    pp_stud_farm_stud_books_desc: "Clerks record every foal with its sire and dam in a stud book, so that breeders can follow bloodlines over many generations. Written pedigrees, kept most famously for the English thoroughbred, made breeding a matter of record."
     pp_stud_farm_market_sales: Market Sales
     pp_stud_farm_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
     stud_farm_slot_2: Market

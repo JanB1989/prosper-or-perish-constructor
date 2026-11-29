@@ -1,0 +1,24 @@
+﻿l_english:
+
+# >>> eu5-building-pipeline:camel_stud:localization
+  camel_stud: "Camel Stud"
+  camel_stud_desc: "Walled breeding yards with picked sires, fodder stores and trained handlers raise strong baggage camels and swift riding camels for the caravans and the armies. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+  camel_stud_slot_0: "Desert Grazing"
+  camel_stud_slot_1: "Stud Work"
+  camel_stud_slot_2: "Provisioning"
+  pp_camel_stud_provision: "Provision with Camel"
+  pp_camel_stud_provision_desc: "The household buys its own camels back and cooks for the province. The lower the province store is, the more food it makes of it."
+  pp_camel_stud: "Camel Studs"
+  pp_camel_stud_desc: "Courts and great caravan houses keep picked sires in walled breeding yards, turning the herds of the desert into a steady supply of baggage and riding camels."
+  pp_camel_stud_base_camels: "Desert Grazing"
+  pp_camel_stud_base_camels_desc: "The herd itself: what the camels raise on desert browse and well water before any extra feeding."
+  pp_camel_stud_no_primary: "No Stud Work"
+  pp_camel_stud_no_primary_desc: "No stud work is done here; the herd breeds as it grazes."
+  pp_camel_stud_hybrid_crossing: "Hybrid Crossing"
+  pp_camel_stud_hybrid_crossing_desc: "Two-humped sires crossed with dromedary dams give big, hardy baggage camels that carry heavier loads through cold and heat alike."
+  pp_camel_stud_riding_strains: "Riding Strains"
+  pp_camel_stud_riding_strains_desc: "Picked bloodlines of light, swift dromedaries are raised and trained for couriers, raiders and the camel corps."
+  pp_camel_stud_market_sales: "Market Sales"
+  pp_camel_stud_market_sales_desc: "A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price."
+  camel_stud_slot_3: "Market"
+# <<< eu5-building-pipeline:camel_stud:localization

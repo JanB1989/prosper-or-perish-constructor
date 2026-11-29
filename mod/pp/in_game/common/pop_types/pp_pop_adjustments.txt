@@ -1,0 +1,287 @@
+﻿# Cranked up food consumption base by 50% across the board, except for peasants (10% up)
+# Institution spread on estate literacy (2026-11-27, Jan): nobles and burghers are full copies of vanilla too, and
+# each of the three estates writes two hidden location numbers: its literacy (literacy_impact, applied at the
+# type's literacy in the location, 0..1) and its share of the people (pop_percentage_impact). The spread values
+# read them (script_values/pp_institution_spread.txt). PP lines are marked "PP".
+REPLACE:nobles = {
+	color = pop_nobles
+	power_per_pop = 25
+
+	editor = 0.05
+	
+	assimilation_conversion_factor = 0.05
+
+	pop_food_consumption = 25 # PP (vanilla 20.0)
+
+	city_graphics = 1.0
+	grow = yes
+	
+	
+	dhimmi_estate = { is_dhimmi = yes }
+	tribes_estate = { is_gaelic_clans = yes }
+	cossacks_estate = { is_cossacks = yes }
+	nobles_estate = {}
+	
+	
+	promotion_factor = 0.3 # PP (vanilla 0.1)
+	
+	upper = yes
+	has_cap = yes
+	
+	literacy_impact = {
+		local_cultural_tradition = 0.2
+		local_monthly_control = 0.01
+		local_pp_nobles_literacy = 1 # PP: institution spread reads it
+	}
+
+	pop_percentage_impact = { # PP (vanilla has none)
+		local_pp_nobles_share = 1
+	}
+
+	#ai_local_pop_cap_desire = { value = 0 } #root = location
+
+}
+# Literacy rework (2026-11-25, Jan): clergy, laborers and peasants are full copies of vanilla (00_default.txt) with
+# PP's lines marked "PP", so their literacy_impact blocks are exactly what is written here. An injected literacy_impact
+# block could replace vanilla's block or add to it (not established: never tested in game), and the laborers' vanilla
+# production efficiency line can only go in a replace. The PP lines that the injects carried until then are kept as
+# written (the PP numbers were meant to replace vanilla's: peasant promotion 2.0 -> 1.0, laborer RGO size 0.1 -> 0.05).
+# Port vanilla changes into these copies (tests/vanilla_replace_pins.csv).
+REPLACE:clergy = {
+	color = pop_clergy
+	power_per_pop = 10
+
+	editor = 0.05
+
+	grow = yes
+
+	assimilation_conversion_factor = 0.05
+
+	city_graphics = 1.0
+
+	promotion_factor = 0.3 # PP (vanilla 0.1)
+
+	pop_food_consumption = 6.5 # PP (vanilla 5.0); 10 2026-10-05..14 (early-game nerf)
+
+	dhimmi_estate = { is_dhimmi = yes }
+	tribes_estate = { is_gaelic_clans = yes }
+	cossacks_estate = { is_cossacks = yes }
+	clergy_estate = {}
+
+	upper = yes
+	has_cap = yes
+
+	literacy_impact = {
+		local_pop_conversion_speed_modifier = 0.25
+		local_pop_assimilation_speed_modifier = 0.25
+		local_monthly_literacy = 0.008 # PP 2026-11-25: literate clergy teach (at full clergy literacy); 0.02 until 2026-11-27
+		local_pp_clergy_literacy = 1 # PP 2026-11-27: institution spread reads it
+	}
+
+	pop_percentage_impact = { # PP 2026-11-27 (vanilla has none)
+		local_pp_clergy_share = 1
+	}
+}
+REPLACE:burghers = {
+	color = pop_burghers
+	power_per_pop = 4
+
+	editor = 0.1
+	
+	grow = yes
+	
+	assimilation_conversion_factor = 0.1
+	
+	pop_food_consumption = 6.5 # PP (vanilla 4.0); 2026-10-14 (Jan: upper classes ate 31 % of the food by 1837)
+
+	city_graphics = 1.0
+	
+	dhimmi_estate = { is_dhimmi = yes }
+	tribes_estate = { is_gaelic_clans = yes }
+	cossacks_estate = { is_cossacks = yes }
+	burghers_estate = {}
+	
+	promotion_factor = 0.25 # PP (vanilla 0.5)
+	
+	migration_factor = 0.5
+	
+	upper = yes
+	has_cap = yes
+	counts_towards_market_language = yes
+	
+	literacy_impact = {
+		local_monthly_development_modifier = 0.25
+		local_trades_per_burgher = 0.5
+		local_building_establishment_speed = 0.25
+		local_pp_burghers_literacy = 1 # PP: institution spread reads it
+	}
+
+	pop_percentage_impact = { # PP (vanilla has none)
+		local_pop_promotion_speed = 0.001
+		local_pp_burghers_share = 1
+		# PP 2026-11-27 (Jan): every burgher takes 4 burgher room (share x the location's people = the number of
+		# burghers); a burgher building gives it back per filled job. [job_room] room_per_head, job_room.py.
+		local_burghers_desired_pop_scaled = -4
+	}
+
+}
+# Laborers and soldiers are lower class, as in vanilla (2026-11-03, Jan, players saw odd cultures). They carried upper = yes
+# from the first version of this file: every laborer the game creates at game start then took the owner's primary culture and
+# state religion (92 % of laborers, vanilla 51 %; 8 million Mongols in Yuan China, French across the Low Countries). What vanilla
+# multiplies for the upper class no longer reaches them (pop goods demand -4.8 % at game start; Jan: see a run before touching
+# demand). tests/test_pop_classes.py keeps the flag off.
+# Political power per pop (2026-10-11, Jan, after MEIOU and Taxes): the peasants estate's pops x6 (MEIOU raised the
+# whole estate 0.025 -> 0.15), tribesmen x50 (Jan: 0.01 -> 0.5, MEIOU x20; also the Cossacks, who are tribesmen). EU5 1.4 keeps
+# power on the pop type, so dhimmi pops follow their type.
+REPLACE:laborers = {
+	color = pop_laborers
+	power_per_pop = 0.225 # PP (vanilla 0.0375)
+
+	editor = 1.0
+
+	grow = yes
+
+	assimilation_conversion_factor = 0.5
+
+	pop_food_consumption = 1.5 # PP (vanilla 1.0); 1.75 2026-10-05..14 (early-game nerf)
+
+	city_graphics = 0.05
+
+	promote_to = soldiers
+	promote_to = burghers
+
+	has_cap = yes
+
+	promotion_factor = 4 # PP (vanilla 1.5)
+
+	migration_factor = 0.1
+
+	dhimmi_estate = { is_dhimmi = yes }
+	tribes_estate = { is_gaelic_clans = yes }
+	cossacks_estate = { is_cossacks = yes }
+	peasants_estate = {}
+
+	pop_percentage_impact = { # PP (vanilla has none)
+		local_monthly_development = 0.003
+		# PP 2026-11-27 (Jan): every laborer takes 4 laborer room; a laborer building gives it back per filled job, an
+		# RGO per level (rgo_level static modifier). [job_room] room_per_head, job_room.py.
+		local_laborers_desired_pop_scaled = -4
+	}
+
+	# PP: vanilla's local_production_efficiency (medium_production_efficiency_bonus) is gone (2026-11-25, Jan: nothing
+	# in its place for now); RGO size 0.05 (vanilla 0.1)
+	literacy_impact = {
+		local_max_rgo_size_modifier = 0.05
+		# 2026-11-25, Jan: literate laborers organise (they count toward the peasants' estate) and move up a little
+		# faster; vanilla's production efficiency line stays out. Values at full literacy.
+		local_peasants_estate_power = 0.25
+		local_pop_promotion_speed_modifier = 0.25
+		# local_raw_material_output = 0.05
+	}
+}
+TRY_INJECT:soldiers = {
+	power_per_pop = 0.375 # vanilla 0.0625
+	pop_food_consumption = 4.0
+	promotion_factor = 1
+	pop_percentage_impact = {
+		local_max_control = 1.0
+	}
+}
+REPLACE:peasants = {
+	color = pop_peasants
+	power_per_pop = 0.15 # PP (vanilla 0.025)
+
+	promote_to = burghers
+	promote_to = clergy
+	promote_to = nobles
+	promote_to = laborers
+	promote_to = soldiers
+
+	pop_food_consumption = 1.0
+
+	promotion_factor = 0.5
+
+	grow = yes
+
+	assimilation_conversion_factor = 1.0
+
+	migration_factor = 0.1
+
+	city_graphics = 0.01
+	dhimmi_estate = { is_dhimmi = yes }
+	tribes_estate = { is_gaelic_clans = yes }
+	cossacks_estate = { is_cossacks = yes }
+	peasants_estate = {}
+
+	pop_percentage_impact = { # PP (vanilla has none)
+		local_devastation_recovery = 0.002
+		local_construction_speed = 0.50
+		# local_build_buildings_efficiency = 0.20
+	}
+	# PP: promotion 1.0 (vanilla 2.0), the crop output lines; vanilla's levy recruitment line kept; estate power
+	# 2026-11-25 (Jan: literate peasants want a say)
+	literacy_impact = {
+		local_levy_recruitment_speed_modifier = 0.2
+		local_peasants_estate_power = 0.25
+		local_pop_promotion_speed_modifier = 1.0
+		local_wheat_output_modifier = 0.10
+		local_rice_output_modifier = 0.10
+		local_millet_output_modifier = 0.10
+		local_maize_output_modifier = 0.10
+		local_legumes_output_modifier = 0.10
+		local_fruit_output_modifier = 0.10
+		local_olives_output_modifier = 0.10
+		local_potato_output_modifier = 0.10
+		local_livestock_output_modifier = 0.10
+		local_beeswax_output_modifier = 0.10
+		local_wool_output_modifier = 0.10
+		local_cotton_output_modifier = 0.10
+		local_sugar_output_modifier = 0.10
+		local_tobacco_output_modifier = 0.10
+		local_horses_output_modifier = 0.0175
+		local_silk_output_modifier = 0.10
+		local_incense_output_modifier = 0.10
+		local_tea_output_modifier = 0.10
+		local_cocoa_output_modifier = 0.10
+		local_coffee_output_modifier = 0.10
+		local_fiber_crops_output_modifier = 0.025
+		local_saffron_output_modifier = 0.10
+		local_pepper_output_modifier = 0.10
+		local_cloves_output_modifier = 0.10
+		local_chili_output_modifier = 0.10
+		local_fish_output_modifier = 0.10
+		local_wild_game_output_modifier = 0.10
+		local_fur_output_modifier = 0.10
+		local_local_food_output_modifier = 0.10
+		# 2026-11-28 (Jan): literate peasants farm better, at full literacy (strength = the peasants' average literacy in
+		# the location, whatever its size): 10 (thousand people) of arable land, flat like every capacity source, and
+		# 30 % less peasant food. The marker carries the same land for the location view's land bars (arable_land_bar.py);
+		# keep the two equal (tests/test_literate_peasants.py).
+		local_population_capacity = 10
+		local_pp_literate_peasant_land = 10
+		local_peasants_food_consumption = -0.3
+	}
+}
+
+TRY_INJECT:slaves = {
+	pop_food_consumption = 0.5 # 1.0
+}
+
+# Tribesmen (2026-09-26) live off herds, hunting and tribute outside the province food store: they eat nothing and feed
+# nobody per head (pop_food_consumption -1.0, then -0.5 before: at -1.0 they covered 1.0x the settled demand in North
+# America and 1.8x in South America, and the settled pops among them grew ~+0.9 %/yr against a historical +0.1-0.2).
+# Their land trades a small flat amount of food to the settled instead, scaled by the tribal share of the location and
+# not by the size of the tribe. They have no growth of their own: the share-weighted +0.6 % that offset the ranks'
+# -0.4 % gate is gone (it pushed the settled pops of tribal land as well), so on owned land they follow the location's
+# law (rank gate, storage bonus where the province stores food) with births braked to the free land (topography -100 %,
+# free-land modifiers +75 % x the free share); on unowned land (no gate, no store) nothing moves.
+# Tribal land develops and takes up institutions slowly.
+TRY_INJECT:tribesmen = {
+	power_per_pop = 0.5 # vanilla 0.01 (Jan 2026-10-11: 50x)
+	pop_food_consumption = 0
+	pop_percentage_impact = {
+		local_monthly_food = 2
+		local_monthly_development_modifier = -0.75
+		local_institution_growth_modifier = -0.75
+	}
+}

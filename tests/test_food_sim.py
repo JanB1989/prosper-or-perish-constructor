@@ -120,17 +120,25 @@ def test_tavern_fills_a_low_store_and_the_grange_packs_a_full_one():
     assert rules.food_modifier(0, starving=True) == pytest.approx(1 / 0.65 + 1)   # starving people pay more
     # the Tavern pays at a low store only, the Grange at a full one only, never both at the same store
     assert rules.tavern_profit(3, False) > 0 > rules.tavern_profit(12, False)
-    # 2026-10-03: only a really full store, and only from about the default victuals price up (never below 2.86)
-    assert rules.yard_profit(24, False) < 0
-    base = fs.SimRules(victuals_price=3.0)
-    assert base.yard_profit(24, False) > 0 > base.yard_profit(12, False)
-    assert fs.SimRules(victuals_price=3.5).yard_profit(16, False) > 0
+    # 2026-11-27: the Grange packs down to 38.8 - 8 x the victuals price stored months (17.2 at the default 2.7),
+    # only a store at the cap below victuals 1.85, just under the pivot when victuals are dear
+    assert rules.yard_profit(18, False) > 0 > rules.yard_profit(16.5, False)
+    cheap = fs.SimRules(victuals_price=2.0)
+    assert cheap.yard_profit(24, False) > 0 > cheap.yard_profit(22, False)
+    assert fs.SimRules(victuals_price=1.8).yard_profit(24, False) < 0
+    dear_grange = fs.SimRules(victuals_price=3.5)
+    assert dear_grange.yard_profit(12.5, False) > 0 > dear_grange.yard_profit(11, False)
     for months in range(25):
         assert not (rules.tavern_profit(months, False) > 0 and rules.yard_profit(months, False) > 0), months
     # a staffed Tavern takes the Grange's Surplus Sales away, and a starving province packs no victuals
     assert rules.yard_profit(24, False, staffed_taverns=1.0) < 0
     assert rules.yard_profit(0, True) == -rules.yard_fixed
-    assert rules.harbor_yard_profit(False) > 0 > rules.harbor_yard_profit(True)
+    # 2026-11-28 (Jan: a weaker Yard, 0.932 -> 0.75 victuals a shipment): with the staples at their default price the
+    # Yard needs victuals above 3.11 (2.50 before), so at the validator's 2.7 it no longer pays; in the runs it works
+    # because the staples it buys stand at a quarter to a third of their default price
+    assert rules.harbor_yard_profit(False) < 0
+    paying = fs.SimRules(victuals_price=3.2)
+    assert paying.harbor_yard_profit(False) > 0 > paying.harbor_yard_profit(True)
     # a starving province still buys victuals at a price that stops the Tavern at a merely empty store
     dear = fs.SimRules(victuals_price=5.0)
     assert dear.tavern_profit(0, True) > 0 > dear.tavern_profit(0, False)
@@ -177,7 +185,7 @@ def test_winter_levels_match_the_mod_climates():
     import re
     from pathlib import Path
 
-    mod = Path(__file__).resolve().parents[1] / "mod" / "Prosper or Perish (Population Growth & Food Rework)"
+    mod = Path(__file__).resolve().parents[1] / "mod" / "pp"
     found = {}
     for f in (mod / "in_game/common/climates").glob("*.txt"):
         name = None
@@ -201,7 +209,7 @@ def test_regional_harvests_follow_the_mod_tables():
     import random
     from pathlib import Path
 
-    mod = Path(__file__).resolve().parents[1] / "mod" / "Prosper or Perish (Population Growth & Food Rework)"
+    mod = Path(__file__).resolve().parents[1] / "mod" / "pp"
     text = (mod / "in_game/common/static_modifiers/pp_variable_harvest_modifiers.txt").read_text(encoding="utf-8-sig")
     for severity, value in fs.HARVEST_SEVERITY.items():
         if value:
@@ -227,7 +235,7 @@ def test_tribal_values_match_the_mod():
 
     from prosper_or_perish_constructor.worldbuilder.start_food_model_v2 import FoodModelConfig
 
-    mod = Path(__file__).resolve().parents[1] / "mod" / "Prosper or Perish (Population Growth & Food Rework)"
+    mod = Path(__file__).resolve().parents[1] / "mod" / "pp"
     text = (mod / "in_game/common/pop_types/pp_pop_adjustments.txt").read_text(encoding="utf-8-sig")
     block = text.split("TRY_INJECT:tribesmen")[1]
     assert "pop_food_consumption = 0\n" in block and "local_population_growth" not in block
@@ -270,10 +278,11 @@ def test_free_land_cuts_peasant_food_by_the_engine_scales():
     p = tribal_pool(tribesmen=0.0, pop0=10.0, demand0=10.0, overpop=[(10.0, 0.2, 50.0), (5.0, 0.05, 100.0)])
     rules = fs.SimRules()
     cons, forage = fs.free_land(p, 1.0, rules)
-    # 10k peasants at 20 % of capacity: available land, -0.25 x 0.8; 5k at 5 % of 100k (pop 5k < 10k): abundant, -0.4 x 0.95
-    assert abs(cons - (10.0 * -0.25 * 0.8 + 5.0 * -0.4 * 0.95)) < 1e-9 and abs(forage - 0.95) < 1e-9
+    # 10k peasants at 20 % of capacity: available land, -0.175 x 0.8; 5k at 5 % of 100k (pop 5k < 10k): abundant, -0.3 x 0.95
+    # (-0.25 / -0.4 until the 2026-11-28 food set)
+    assert abs(cons - (10.0 * -0.175 * 0.8 + 5.0 * -0.3 * 0.95)) < 1e-9 and abs(forage - 0.95) < 1e-9
     cons5, forage5 = fs.free_land(p, 5.0, rules)                    # 5x the people: the first location is full,
-    assert abs(cons5 - 25.0 * -0.25 * 0.75) < 1e-9 and forage5 == 0.0  # the second at 25 % (25k): available, x 0.75
+    assert abs(cons5 - 25.0 * -0.175 * 0.75) < 1e-9 and forage5 == 0.0  # the second at 25 % (25k): available, x 0.75
     assert fs.free_land(replace_overpop(p, [(10.0, 0.2)]), 1.0, rules) == (0.0, 0.0)             # no capacity known: no effect
 
 
@@ -286,7 +295,7 @@ def replace_overpop(p, rows):
 def test_free_land_values_match_the_mod():
     from pathlib import Path
 
-    mod = Path(__file__).resolve().parents[1] / "mod" / "Prosper or Perish (Population Growth & Food Rework)"
+    mod = Path(__file__).resolve().parents[1] / "mod" / "pp"
     text = (mod / "main_menu/common/static_modifiers/pp_capacity_pressure_effects.txt").read_text(encoding="utf-8-sig")
     abundant = text.split("TRY_REPLACE:abundant_free_land")[1].split("TRY_REPLACE:")[0]
     available = text.split("TRY_REPLACE:available_free_land")[1].split("TRY_REPLACE:")[0]
@@ -301,7 +310,7 @@ def test_overpopulation_value_matches_the_mod():
     from pathlib import Path
 
     root = Path(__file__).resolve().parents[1]
-    mod = root / "mod" / "Prosper or Perish (Population Growth & Food Rework)"
+    mod = root / "mod" / "pp"
     text = (mod / "main_menu/common/static_modifiers/pp_capacity_pressure_effects.txt").read_text(encoding="utf-8-sig")
     over = text.split("TRY_REPLACE:overpopulation = {")[1].split("\n}")[0]
     cfg = tomllib.loads((root / "constructor.toml").read_text(encoding="utf-8"))
@@ -313,7 +322,7 @@ def test_overpopulation_value_matches_the_mod():
 def test_the_tribesmen_birth_brake_is_on_every_topography_not_a_rank_or_country():
     from pathlib import Path
 
-    mod = Path(__file__).resolve().parents[1] / "mod" / "Prosper or Perish (Population Growth & Food Rework)"
+    mod = Path(__file__).resolve().parents[1] / "mod" / "pp"
     ranks = (mod / "in_game/common/location_ranks/pp_location_rank_adjustments.txt").read_text(encoding="utf-8-sig")
     country = (mod / "in_game/common/auto_modifiers/pp_country_base_values.txt").read_text(encoding="utf-8-sig")
     land = (mod / "main_menu/common/static_modifiers/pp_capacity_pressure_effects.txt").read_text(encoding="utf-8-sig")

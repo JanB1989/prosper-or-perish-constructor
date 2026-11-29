@@ -38,27 +38,27 @@ building:
     graphical_tags = { factory_small }
     unique_production_methods = {
         pp_cannon_maker_cannon_maker_ammunition_stone_maintenance = {
-            stone = 0.062
-            saltpeter = 0.062
-            manual_labor = 0.032
+            stone = 0.056
+            saltpeter = 0.056
+            manual_labor = 0.05
             produced = cannons
             output = 0.061
             debug_max_profit = guild_profit_margin
             category = guild_input
         }
         pp_cannon_maker_cannon_maker_ammunition_lead_maintenance = {
-            lead = 0.067
-            saltpeter = 0.067
-            manual_labor = 0.045
+            lead = 0.06
+            saltpeter = 0.06
+            manual_labor = 0.073
             produced = cannons
             output = 0.084
             debug_max_profit = guild_profit_margin
             category = guild_input
         }
         pp_cannon_maker_cannon_maker_ammunition_iron_maintenance = {
-            iron = 0.067
-            saltpeter = 0.067
-            manual_labor = 0.058
+            iron = 0.06
+            saltpeter = 0.06
+            manual_labor = 0.097
             produced = cannons
             output = 0.112
             debug_max_profit = guild_profit_margin
@@ -67,32 +67,32 @@ building:
     }
     unique_production_methods = {
         pp_cannon_maker_cannon_maker_lumber_maintenance = {
-            lumber = 0.064
-            iron = 0.024
-            tools = 0.011
-            manual_labor = 0.038
+            lumber = 0.057
+            iron = 0.022
+            tools = 0.01
+            manual_labor = 0.061
             produced = cannons
             output = 0.07
             category = guild_input
             debug_max_profit = guild_profit_margin
         }
         pp_cannon_maker_cannon_maker_bronze_maintenance = {
-            copper = 0.371
-            tin = 0.077
-            tools = 0.133 # tools cut to a running cost (~15 %, arms making)
-            lumber = 0.441 # charcoal for the casting furnace, mould frames and carriages
-            manual_labor = 0.406
+            copper = 0.33
+            tin = 0.069
+            tools = 0.12 # tools cut to a running cost (~15 %, arms making)
+            lumber = 0.4 # charcoal for the casting furnace, mould frames and carriages
+            manual_labor = 0.66
             produced = cannons
             output = 0.7
             debug_max_profit = guild_profit_margin
             category = guild_input
         }
         pp_cannon_maker_cannon_maker_iron_maintenance = {
-            iron = 0.399
-            tools = 0.133 # tools cut to a running cost (~15 %, arms making)
-            coal = 0.21 # forge fuel for welding the hooped barrels
-            lumber = 0.126 # carriages and beds
-            manual_labor = 0.406
+            iron = 0.36
+            tools = 0.12 # tools cut to a running cost (~15 %, arms making)
+            coal = 0.19 # forge fuel for welding the hooped barrels
+            lumber = 0.11 # carriages and beds
+            manual_labor = 0.65
             produced = cannons
             output = 0.7
             debug_max_profit = guild_profit_margin
@@ -101,9 +101,9 @@ building:
     }
     unique_production_methods = {
         pp_cannon_maker_market_sales = {
-            offset = 0.012
+            offset = 0.015
             produced = cannons
-            output = 0.003
+            output = 0.004
             category = building_maintenance
         }
     }
@@ -127,11 +127,17 @@ localization:
     cannon_maker_slot_0: "[ShowBuildingTypeName('cannon_maker')|e] Work"
     cannon_maker_slot_1: "[ShowBuildingTypeName('cannon_maker')|e] Work"
     pp_cannon_maker_cannon_maker_lumber_maintenance: Wooden Barrels
+    pp_cannon_maker_cannon_maker_lumber_maintenance_desc: "Where metal is dear, gunmakers bore out hardwood logs and bind them with iron hoops. Such wooden guns burst after a few shots, but they were cheap and quick to make for a siege."
     pp_cannon_maker_cannon_maker_bronze_maintenance: Cast Bronze Barrels
+    pp_cannon_maker_cannon_maker_bronze_maintenance_desc: "Founders who learned their trade casting church bells pour bronze into clay moulds around a core. The cast barrel is heavy but tough and rarely bursts."
     pp_cannon_maker_cannon_maker_iron_maintenance: Wrought Iron Barrels
+    pp_cannon_maker_cannon_maker_iron_maintenance_desc: "Smiths forge long iron staves, lay them around a core and shrink red-hot hoops over them, like a barrel of wood. The great bombards of the fifteenth century were built this way."
     pp_cannon_maker_cannon_maker_ammunition_stone_maintenance: Stone Shot
+    pp_cannon_maker_cannon_maker_ammunition_stone_maintenance_desc: "Masons cut round shot from stone for the great bombards, slow work that made every ball precious. With the shot the makers mix powder from saltpeter, sulphur and charcoal."
     pp_cannon_maker_cannon_maker_ammunition_lead_maintenance: Lead Shot
+    pp_cannon_maker_cannon_maker_ammunition_lead_maintenance_desc: "Lead melts easily and is poured into moulds for the shot of small pieces. Packed into cases, the balls fly out in a spray at close range when the gun is fired."
     pp_cannon_maker_cannon_maker_ammunition_iron_maintenance: Iron Shot
+    pp_cannon_maker_cannon_maker_ammunition_iron_maintenance_desc: "Cast iron balls replace stone. They are smaller for the same weight, hit harder and fit lighter guns, a change that made the artillery of the later fifteenth century far more mobile."
     pp_cannon_maker_market_sales: Market Sales
     pp_cannon_maker_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
     cannon_maker_slot_2: Market

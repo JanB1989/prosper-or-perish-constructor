@@ -7,7 +7,7 @@ import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-BUILDING_TYPES = ROOT / "mod" / "Prosper or Perish (Population Growth & Food Rework)" / "in_game" / "common" / "building_types"
+BUILDING_TYPES = ROOT / "mod" / "pp" / "in_game" / "common" / "building_types"
 BLUEPRINTS = ROOT / "blueprints" / "accepted" / "buildings"
 MANPOWER_BUILDINGS = ("armory", "barracks", "training_fields", "regimental_camp", "conscription_center")
 

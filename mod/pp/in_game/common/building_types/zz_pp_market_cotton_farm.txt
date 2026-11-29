@@ -1,0 +1,98 @@
+﻿# >>> eu5-building-pipeline:market_cotton_farm:building
+market_cotton_farm = {
+is_foreign = no
+increase_per_level_cost = 0.08
+price = pp_market_cotton_farm_price
+max_levels = farm_capacity_max_market_cotton_farm
+pop_type = laborers
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+category = rgo_building_category
+custom_tags = { farming_capacity }
+icon = market_cotton_farm
+rural_settlement = yes
+town = yes
+city = yes
+megalopolis = yes
+obsolete = cotton_farm
+build_time = workshop_build_time
+construction_demand = workshop_construction
+ai_forbid_shutdown = no
+forbidden_for_estates = no
+important_for_AI = no
+
+location_potential = {
+    raw_material = goods:cotton
+}
+
+unique_production_methods = {
+    pp_market_cotton_farm_base_cotton = {
+        icon_type = building_type
+        icon = market_cotton_farm
+        manual_labor = 0.124
+        produced = cotton
+        output = 0.208
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_market_cotton_farm_loose_packing = {
+        icon_type = building_type
+        icon = market_cotton_farm
+        category = building_maintenance
+    }
+    pp_market_cotton_farm_bale_yard = {
+        icon_type = building_type
+        icon = market_cotton_farm
+        fiber_crops = 0.14 # picking bags and bale cloth
+        furniture = 0.078 # drying racks and bale press carpentry
+        tools = 0.011 # hand screw press hardware
+        manual_labor = 0.16
+        produced = cotton
+        output = 0.395
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_market_cotton_farm_hand_ginning = {
+        icon_type = building_type
+        icon = market_cotton_farm
+        category = building_maintenance
+    }
+    pp_market_cotton_farm_roller_gin_house = {
+        icon_type = building_type
+        icon = market_cotton_farm
+        furniture = 0.19 # carpentry for roller gin frames
+        tools = 0.018 # metal rollers and adjustment tools
+        manual_labor = 0.17
+        produced = cotton
+        output = 0.443
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_market_cotton_farm_market_sales = {
+        icon_type = goods
+        icon = cotton
+        offset = 0.017
+        produced = cotton
+        output = 0.006
+        category = building_maintenance
+    }
+}
+
+raw_modifier = {
+  pp_levels_market_cotton_farm = 1
+  local_population_capacity = -10
+}
+
+modifier = {
+	local_laborers_desired_pop = 3.2 # job_room
+    local_migration_attraction = 0.003
+}
+	can_close = no # building_shutdown
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_cotton
+}
+}
+# <<< eu5-building-pipeline:market_cotton_farm:building

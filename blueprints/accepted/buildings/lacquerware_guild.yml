@@ -31,10 +31,10 @@ building:
     graphical_tags = { factory_small }
     unique_production_methods = {
         pp_lacquerware_guild_lacquerware_shop_maintenance = {
-            lumber = 0.798
-            dyes = 0.329
-            tools = 0.077
-            manual_labor = 0.511
+            lumber = 0.72
+            dyes = 0.3
+            tools = 0.07
+            manual_labor = 0.79
             produced = lacquerware
             output = 0.7
             category = guild_input
@@ -43,9 +43,9 @@ building:
     }
     unique_production_methods = {
         pp_lacquerware_guild_market_sales = {
-            offset = 0.01
+            offset = 0.019
             produced = lacquerware
-            output = 0.002
+            output = 0.004
             category = building_maintenance
         }
     }
@@ -71,6 +71,7 @@ localization:
     pp_lacquerware_guild_price: "[ShowBuildingTypeName('lacquerware_guild')|e] Price"
     lacquerware_guild_slot_0: "[ShowBuildingTypeName('lacquerware_guild')|e] Work"
     pp_lacquerware_guild_lacquerware_shop_maintenance: Lacquerware
+    pp_lacquerware_guild_lacquerware_shop_maintenance_desc: "The sap of the lacquer tree is brushed onto wooden bowls, boxes and screens in many thin layers, each dried and polished. The piece is then carved or painted, a craft of China, Japan and the Ryukyus."
     pp_lacquerware_guild_market_sales: Market Sales
     pp_lacquerware_guild_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
     lacquerware_guild_slot_1: Market

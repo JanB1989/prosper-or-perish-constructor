@@ -38,78 +38,80 @@ building:
     obsolete = hand_cannon_guild
     build_time = guild_build_time
     graphical_tags = { factory_small }
+    # upgrade not worse 2026-11-06: own method outputs x1.05, inputs kept; it earned less per level than the
+    # Hand Cannon Guild it replaces (tests/test_upgrade_not_worse.py)
     unique_production_methods = {
         pp_gun_smith_guns_guild_ammunition_lead_maintenance = {
-            lead = 0.067
-            saltpeter = 0.067
-            manual_labor = 0.045
+            lead = 0.06
+            saltpeter = 0.06
+            manual_labor = 0.073
             produced = firearms
-            output = 0.112
+            output = 0.118
             debug_max_profit = guild_profit_margin
             category = guild_input
         }
         pp_gun_smith_guns_guild_ammunition_iron_maintenance = {
-            iron = 0.062
-            saltpeter = 0.062
-            manual_labor = 0.054
+            iron = 0.055
+            saltpeter = 0.055
+            manual_labor = 0.092
             produced = firearms
-            output = 0.14
+            output = 0.147
             debug_max_profit = guild_profit_margin
             category = guild_input
         }
     }
     unique_production_methods = {
         pp_gun_smith_guns_guild_lumber_maintenance = {
-            lumber = 0.084
-            iron = 0.024
-            tools = 0.011
-            manual_labor = 0.038
+            lumber = 0.074
+            iron = 0.021
+            tools = 0.01
+            manual_labor = 0.069
             produced = firearms
-            output = 0.105
+            output = 0.11
             category = guild_input
             debug_max_profit = guild_profit_margin
         }
         pp_gun_smith_guns_guild_bronze_maintenance = {
-            copper = 0.343
-            tin = 0.069
-            tools = 0.098 # tools cut to a running cost (~15 %, arms making)
-            lumber = 0.196 # charcoal for the casting furnace, wooden stocks
-            manual_labor = 0.308
+            copper = 0.31
+            tin = 0.062
+            tools = 0.088 # tools cut to a running cost (~15 %, arms making)
+            lumber = 0.18 # charcoal for the casting furnace, wooden stocks
+            manual_labor = 0.48
             produced = firearms
-            output = 0.7
+            output = 0.735
             debug_max_profit = guild_profit_margin
             category = guild_input
         }
         pp_gun_smith_guns_guild_iron_maintenance = {
-            iron = 0.336
-            tools = 0.098 # tools cut to a running cost (~15 %, arms making)
-            lumber = 0.105 # wooden stocks
-            coal = 0.077 # forge fuel for welding the barrels
-            manual_labor = 0.301
+            iron = 0.3
+            tools = 0.088 # tools cut to a running cost (~15 %, arms making)
+            lumber = 0.094 # wooden stocks
+            coal = 0.069 # forge fuel for welding the barrels
+            manual_labor = 0.49
             produced = firearms
-            output = 0.7
+            output = 0.735
             debug_max_profit = guild_profit_margin
             category = guild_input
         }
         pp_gun_smith_legacy_hand_cannon_guild_maintenance = {
             icon_type = building_type
             icon = hand_cannon_guild
-            tools = 0.074
-            saltpeter = 0.19
-            copper = 0.19
-            tin = 0.079
-            manual_labor = 0.25
+            tools = 0.069
+            saltpeter = 0.18
+            copper = 0.18
+            tin = 0.071
+            manual_labor = 0.36
             produced = firearms
-            output = 0.52
+            output = 0.55
             debug_max_profit = guild_profit_margin
             category = guild_input
         }
     }
     unique_production_methods = {
         pp_gun_smith_market_sales = {
-            offset = 0.012
+            offset = 0.017
             produced = firearms
-            output = 0.004
+            output = 0.006
             category = building_maintenance
         }
     }
@@ -133,10 +135,15 @@ localization:
     gun_smith_slot_0: "[ShowBuildingTypeName('gun_smith')|e] Work"
     gun_smith_slot_1: "[ShowBuildingTypeName('gun_smith')|e] Work"
     pp_gun_smith_guns_guild_lumber_maintenance: Wooden Barrels
+    pp_gun_smith_guns_guild_lumber_maintenance_desc: "The gun is a hardwood tube bound with iron bands, an expedient as old as the bamboo fire lances of China. It bursts easily and serves only at need."
     pp_gun_smith_guns_guild_bronze_maintenance: Cast Bronze Barrels
+    pp_gun_smith_guns_guild_bronze_maintenance_desc: "Small gun barrels are cast in bronze by the founders, then bored and fitted to wooden stocks. Bronze does not rust and rarely bursts, though it costs far more than iron."
     pp_gun_smith_guns_guild_iron_maintenance: Wrought Iron Barrels
+    pp_gun_smith_guns_guild_iron_maintenance_desc: "The gunsmith wraps a strip of iron around a mandrel and welds it in the forge into a barrel. He then bores it smooth and fits the lock and stock."
     pp_gun_smith_guns_guild_ammunition_lead_maintenance: Lead Shot
+    pp_gun_smith_guns_guild_ammunition_lead_maintenance_desc: "Gunsmiths melt lead and pour it into bullet moulds, and grind saltpeter, sulphur and charcoal into the powder that the hand guns fire. Both are sold to every buyer of a gun."
     pp_gun_smith_guns_guild_ammunition_iron_maintenance: Iron Shot
+    pp_gun_smith_guns_guild_ammunition_iron_maintenance_desc: "Where lead is scarce the smiths cut and hammer small iron shot and mix powder to go with it. Iron is harder than lead and wears the barrel more, but it serves."
     pp_gun_smith_market_sales: Market Sales
     pp_gun_smith_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
     gun_smith_slot_2: Market

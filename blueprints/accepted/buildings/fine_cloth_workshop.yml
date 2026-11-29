@@ -41,24 +41,24 @@ building:
     unique_production_methods = {
         pp_fine_cloth_workshop_standard_fine_cloth_workshop_maintenance = {
             produced = fine_cloth
-            dyes = 0.17
-            manual_labor = 0.09
+            dyes = 0.16
+            manual_labor = 0.13
             output = 0.162
             debug_max_profit = workshop_profit_margin
             category = workshop_input
         }
         pp_fine_cloth_workshop_alum_fine_cloth_workshop_maintenance = {
-            alum = 0.077
-            dyes = 0.338
-            manual_labor = 0.195
+            alum = 0.07
+            dyes = 0.31
+            manual_labor = 0.33
             produced = fine_cloth
             output = 0.34
             debug_max_profit = workshop_profit_margin
             category = workshop_input
         }
         pp_fine_cloth_workshop_fur_trim_workshop_maintenance = {
-            fur = 0.806
-            manual_labor = 0.169
+            fur = 0.72
+            manual_labor = 0.34
             produced = fine_cloth
             output = 0.34
             debug_max_profit = workshop_profit_margin
@@ -67,8 +67,8 @@ building:
     }
     unique_production_methods = {
         pp_fine_cloth_workshop_wool_weavers_workshop_maintenance = {
-            wool = 1.625
-            manual_labor = 0.442
+            wool = 1.46
+            manual_labor = 0.85
             produced = fine_cloth
             output = 0.818
             category = workshop_input
@@ -81,24 +81,24 @@ building:
                     has_variable = spanish_cloth_industry
                 }
             }
-            wool = 1.625
-            manual_labor = 0.442
+            wool = 1.46
+            manual_labor = 0.85
             produced = fine_cloth
             output = 0.818
             debug_max_profit = workshop_profit_margin
             category = workshop_input
         }
         pp_fine_cloth_workshop_fine_cloth_workshop_maintenance = {
-            cloth = 1.352
-            manual_labor = 0.455
+            cloth = 1.22
+            manual_labor = 0.85
             produced = fine_cloth
             output = 0.818
             category = workshop_input
             debug_max_profit = workshop_profit_margin
         }
         pp_fine_cloth_workshop_silk_weavers_workshop_maintenance = {
-            silk = 1.365
-            manual_labor = 0.611
+            silk = 1.23
+            manual_labor = 1.15
             produced = fine_cloth
             output = 1.091
             category = workshop_input
@@ -107,9 +107,9 @@ building:
     }
     unique_production_methods = {
         pp_fine_cloth_workshop_market_sales = {
-            offset = 0.012
+            offset = 0.017
             produced = fine_cloth
-            output = 0.002
+            output = 0.003
             category = building_maintenance
         }
     }
@@ -136,16 +136,23 @@ localization:
   entries:
     fine_cloth_workshop_slot_0: "[ShowBuildingTypeName('fine_cloth_workshop')|e] Work"
     fine_cloth_workshop_slot_1: "[ShowBuildingTypeName('fine_cloth_workshop')|e] Work"
-    fine_cloth_workshop_slot_2: Market
     pp_fine_cloth_workshop_fine_cloth_workshop_maintenance: Cloth Finishing
+    pp_fine_cloth_workshop_fine_cloth_workshop_maintenance_desc: "Bought cloth is fulled, raised, shorn and pressed until it has a fine finish. Much English cloth was sent abroad raw and finished like this in Flanders and Holland."
     pp_fine_cloth_workshop_wool_weavers_workshop_maintenance: Wool Weaving
+    pp_fine_cloth_workshop_wool_weavers_workshop_maintenance_desc: "The workshop weaves fine wool into broadcloth and the lighter new draperies, worsteds and serges. Flemish refugee weavers carried the new draperies to England in the sixteenth century."
     pp_fine_cloth_workshop_silk_weavers_workshop_maintenance: Silk Weaving
+    pp_fine_cloth_workshop_silk_weavers_workshop_maintenance_desc: "Silk weavers work patterned velvets and brocades on draw looms for court and church. Lyon, Bursa and Suzhou were famed across the world for this work."
     pp_fine_cloth_workshop_spanish_cloth_workshop_maintenance: Merino Wool
+    pp_fine_cloth_workshop_spanish_cloth_workshop_maintenance_desc: "Merino wool from Castile, the finest in Europe, is woven into soft, light woollens. Such cloth sold at the top of the market from Segovia to the Low Countries."
     pp_fine_cloth_workshop_standard_fine_cloth_workshop_maintenance: Standard Dyeing
+    pp_fine_cloth_workshop_standard_fine_cloth_workshop_maintenance_desc: "The workshop keeps its own dyehouse, where the cloth is steeped in madder, woad and weld. It dyes in larger lots than a single master could handle."
     pp_fine_cloth_workshop_alum_fine_cloth_workshop_maintenance: Dyes with Alum
+    pp_fine_cloth_workshop_alum_fine_cloth_workshop_maintenance_desc: "Cloth mordanted with alum takes fast scarlets and crimsons. These were the colours the buyers of fine cloth paid most for, and they marked the rich at a glance."
     pp_fine_cloth_workshop_fur_trim_workshop_maintenance: Fur Trims
+    pp_fine_cloth_workshop_fur_trim_workshop_maintenance_desc: "Furs from the northern forests are cut and sewn as linings and borders. The fur trade through Novgorod and later Archangel fed the workshops of Europe."
     pp_fine_cloth_workshop_market_sales: Market Sales
     pp_fine_cloth_workshop_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
+    fine_cloth_workshop_slot_2: Market
 evaluation:
   allow_rules:
     profit_percent: Converted vanilla producer balanced by profit per building against the farming benchmark; throughput and margin bands are advisory here.

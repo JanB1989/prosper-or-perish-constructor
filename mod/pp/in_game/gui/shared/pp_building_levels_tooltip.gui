@@ -1,0 +1,95 @@
+﻿# Tooltip of the building levels circle (location view, build menu, production view).
+# The limit counts every building level once and every staffed level once more against a doubled
+# allowance, so in level terms: counted = (levels + staffed) / 2, limit = (supported + staffed) / 2.
+# A fully staffed level counts as one, a closed, unstaffed or unfinished level as half.
+# Three rows (levels, limit, over); the buildings and what sets the limit sit behind their rows' own tooltips.
+template PPLocationBuildingLevels_tooltip {
+	ContextualTooltipType = {
+		blockoverride "title_icon" {
+			icon = {
+				using = tooltip_title_icon_size
+				texture = "[GetConceptTexture('supported_building_levels')]"
+			}
+		}
+
+		blockoverride "title_text" {
+			datacontext = "[Location]"
+			text = "BUILDING_LEVELS_LABEL"
+		}
+		blockoverride "concept_link" {
+			text = [supported_building_levels|E]
+		}
+		blockoverride "tooltip_content" {
+
+			# building levels counted; hover: the buildings
+			TooltipStringPairList = {
+				datacontext = "[Location]"
+				textcontext = "PP_BLD_LEVELS_COUNTED"
+
+				tooltipwidget = {
+					SimpleContextualStringPairTooltipType = {
+						blockoverride "title_icon" {
+							icon = {
+								using = tooltip_title_icon_size
+								texture = "gfx/interface/icons/outliner/categories/buildings.dds"
+							}
+						}
+						blockoverride "concept_link" {
+							text = "[buildings|e]"
+						}
+						lowpriotextcontext = "[Location.GetBuildingLevelInfo]"
+					}
+				}
+			}
+
+			# the limit; hover: what sets it
+			TooltipStringPairList = {
+				datacontext = "[Location]"
+				textcontext = "PP_BLD_LEVELS_LIMIT"
+
+				tooltipwidget = {
+					SimpleContextualStringPairTooltipType = {
+						blockoverride "title_icon" {
+							icon = {
+								using = tooltip_title_icon_size
+								texture = "[GetConceptTexture('supported_building_levels')]"
+							}
+						}
+						blockoverride "tooltip_title_text" {
+							text = "PP_BLD_LEVELS_LIMIT_TITLE"
+						}
+						blockoverride "concept_link" {
+							text = [supported_building_levels|E]
+						}
+						lowpriotextcontext = "[Location.GetDescriptionFor('free_building_levels')]"
+						blockoverride "tooltip_extra_content" {
+							TooltipTextBlock = {
+								textcontext = "PP_BLD_LEVELS_LIMIT_NOTE"
+							}
+						}
+					}
+				}
+			}
+
+			# over the limit: by how much, and what it costs
+			TooltipStringPairList = {
+				visible = "[Location.HasTooManyBuildingLevel]"
+				datacontext = "[Location]"
+				blockoverride "block_title" {
+					text = "PP_BLD_LEVELS_OVER_LABEL"
+				}
+				textcontext = "[Location.GetTooManyBuildingInfo]"
+			}
+
+			# where the location stands after everything else (logistics buildings, market centre, distance)
+			TooltipStringPairList = {
+				datacontext = "[Location]"
+				textcontext = "PP_BLD_LEVELS_ACCESS"
+			}
+
+			TooltipTextBlock = {
+				textcontext = "PP_BLD_LEVELS_RULE"
+			}
+		}
+	}
+}

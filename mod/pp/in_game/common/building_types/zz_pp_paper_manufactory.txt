@@ -1,0 +1,93 @@
+﻿# >>> eu5-building-pipeline:paper_manufactory:building
+REPLACE:paper_manufactory = {
+audio_tier = 3
+is_foreign = no
+pop_type = burghers
+max_levels = manufactory_max_level
+startup_ramp_target = manufactory_startup_ramp_target
+category = basic_industry_category
+employment_size = 0.25   # [building_scaling.employment_cut] reference 0.3
+town = yes
+city = yes
+megalopolis = yes
+build_time = manufactory_build_time
+graphical_tags = { factory_large }
+unique_production_methods = {
+    pp_paper_manufactory_paper_manufactory_maintenance = {
+        icon_type = building_type
+        icon = paper_manufactory
+        cloth = 0.24
+        fiber_crops = 0.98
+        alum = 0.029
+        lumber = 0.2
+        manual_labor = 0.6
+        produced = paper
+        output = 2.0
+        debug_max_profit = manufactory_profit_margin
+        category = manufactory_input
+    }
+    pp_paper_manufactory_legacy_paper_guild_leather_maintenance = {
+        icon_type = goods
+        icon = leather
+        leather = 0.17
+        alum = 0.02
+        lumber = 0.14
+        manual_labor = 0.24
+        produced = paper
+        output = 0.56
+        debug_max_profit = manufactory_profit_margin
+        category = manufactory_input
+    }
+    pp_paper_manufactory_legacy_paper_workshop_fiber_pulp_maintenance = {
+        icon_type = goods
+        icon = fiber_crops
+        fiber_crops = 1.01
+        manual_labor = 0.52
+        produced = paper
+        output = 1.36
+        debug_max_profit = manufactory_profit_margin
+        category = manufactory_input
+    }
+    pp_paper_manufactory_legacy_paper_workshop_cloth_maintenance = {
+        icon_type = goods
+        icon = cloth
+        cloth = 0.65
+        alum = 0.017
+        lumber = 0.11
+        manual_labor = 0.58
+        produced = paper
+        output = 1.5
+        debug_max_profit = manufactory_profit_margin
+        category = manufactory_input
+    }
+}
+unique_production_methods = {
+    pp_paper_manufactory_market_sales = {
+        icon_type = goods
+        icon = paper
+        offset = 0.017
+        produced = paper
+        output = 0.009
+        category = building_maintenance
+    }
+}
+obsolete = paper_workshop
+custom_tags = {
+    midgame_manufactory
+}
+construction_demand = manufactory_construction
+increase_per_level_cost = 0.16
+price = pp_paper_manufactory_price
+raw_modifier = {
+    local_pp_paper_line_levels = 1  # paper rights 2026-11-18: line levels for the town rights
+}
+	can_close = no # building_shutdown
+	modifier = {
+		local_burghers_desired_pop = 1 # job_room
+	}
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_paper
+}
+}
+# <<< eu5-building-pipeline:paper_manufactory:building

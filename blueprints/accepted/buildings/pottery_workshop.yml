@@ -33,10 +33,10 @@ building:
     obsolete = pottery_guild
     unique_production_methods = {
         pp_pottery_workshop_pottery_w_maintenance = {
-            clay = 1.287
-            lumber = 0.182 # kiln fuel
-            tools = 0.036 # tools cut to a running cost (~10 %)
-            manual_labor = 0.117
+            clay = 1.16
+            lumber = 0.16 # kiln fuel
+            tools = 0.032 # tools cut to a running cost (~10 %)
+            manual_labor = 0.23
             produced = pottery
             output = 1.49
             debug_max_profit = workshop_profit_margin
@@ -45,9 +45,9 @@ building:
     }
     unique_production_methods = {
         pp_pottery_workshop_market_sales = {
-            offset = 0.01
+            offset = 0.017
             produced = pottery
-            output = 0.01
+            output = 0.018
             category = building_maintenance
         }
     }
@@ -70,6 +70,7 @@ localization:
   entries:
     pottery_workshop_slot_0: "[ShowBuildingTypeName('pottery_workshop')|e] Work"
     pp_pottery_workshop_pottery_w_maintenance: Pottery
+    pp_pottery_workshop_pottery_w_maintenance_desc: "The workshop makes glazed earthenware in quantity for kitchens and tables. Its best pieces are tin-glazed and painted, like the maiolica of Italy and the blue and white ware of Delft."
     pp_pottery_workshop_market_sales: Market Sales
     pp_pottery_workshop_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
     pottery_workshop_slot_1: Market

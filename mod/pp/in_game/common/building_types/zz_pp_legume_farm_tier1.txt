@@ -1,0 +1,129 @@
+﻿# >>> eu5-building-pipeline:legume_farmstead:building
+legume_farmstead = {
+is_foreign = no
+increase_per_level_cost = 0.07
+max_levels = farm_capacity_max_legume_farmstead
+pop_type = peasants
+employment_size = 1.5
+category = village_category
+custom_tags = { farming_capacity pp_food_security_priority pp_staple_food_priority }
+icon = legume_farmstead
+rural_settlement = yes
+town = yes
+city = yes
+megalopolis = yes
+obsolete = legume_farm
+forbidden_for_estates = no
+ai_forbid_shutdown = no
+build_time = workshop_build_time
+construction_demand = workshop_construction
+
+location_potential = {
+    pp_legume_farm_location_potential = yes
+}
+ai_construct_weight = {
+    value = 0
+    if = {
+        limit = { exists = market }
+        add = {
+            value = "market.market_price(goods:legumes)"
+            divide = "default_price(goods:legumes)"
+            multiply = 1.55
+            multiply = { value = 1 add = modifier:local_legumes_output_modifier subtract = pp_stored_food_staple_line }
+            subtract = 1
+            multiply = 400
+        }
+    }
+    # a province short of food wants farms first
+    add = { value = 14 subtract = pp_location_stored_months divide = 14 min = 0 max = 1 multiply = 120 }
+    # spread out: every farm level already here makes the next one less wanted
+    subtract = { value = modifier:local_pp_farm_levels max = 30 multiply = 4 }
+    # upgrade where the previous tier stands ([age_food] upgrade_weight): the engine scores a replacement with a
+    # near-zero upgrade utility, so the weight carries it
+    if = { limit = { has_building = building_type:legume_farm } add = 200 }
+    divide = { value = scope:owner.monthly_income_total add = 10 }
+    # the AI answers a low province store (pp_food_urgency_weight, flat)
+    add = pp_food_urgency_weight
+    add = pp_market_short_legumes
+}
+
+unique_production_methods = {
+    pp_legume_farmstead_base = {
+        icon_type = building_type
+        icon = legume_farmstead
+        manual_labor = 0.012
+        produced = legumes
+        output = 0.059
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_legume_farmstead_no_beekeeping = {
+        icon_type = building_type
+        icon = legume_farmstead
+        category = building_maintenance
+    }
+    pp_legume_farmstead_yard_hives = {
+        icon_type = building_type
+        icon = legume_farmstead
+        fiber_crops = 0.014
+        pottery = 0.006
+        manual_labor = 0.005
+        produced = beeswax
+        output = 0.077
+        debug_max_profit = 1.580
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_legume_farmstead_no_cultivation = {
+        icon_type = building_type
+        icon = legume_farmstead
+        category = building_maintenance
+    }
+    pp_legume_farmstead_fodder_leys = {
+        icon_type = building_type
+        icon = legume_farmstead
+        horses = 0.022
+        livestock = 0.032
+        fiber_crops = 0.038
+        pottery = 0.038
+        manual_labor = 0.037
+        produced = legumes
+        output = 0.434
+        debug_max_profit = 0.236
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_legume_farmstead_provision = {
+        icon_type = goods
+        icon = legumes
+        legumes = 0.01
+        produced = local_food
+        output = 1.328
+        debug_max_profit = 41.839
+        category = building_maintenance
+    }
+}
+
+raw_modifier = {
+  pp_levels_legume_farmstead = 1
+  local_pp_farm_levels = 1
+  local_population_capacity = -4
+}
+
+modifier = {
+    local_monthly_food = 2.02
+    local_food_capacity = 50
+    local_peasants_estate_power = 0.03
+    local_peasant_enfranchisment = 0.002
+    local_laborers_desired_pop = 0
+    local_wheat_output_modifier = 0.02
+    local_millet_output_modifier = 0.02
+    local_maize_output_modifier = 0.02
+    local_livestock_output_modifier = 0.01
+}
+	can_close = no # building_shutdown
+}
+# <<< eu5-building-pipeline:legume_farmstead:building

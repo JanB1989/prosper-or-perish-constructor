@@ -72,19 +72,19 @@ building:
             category = building_maintenance
         }
         pp_tin_stamping_mill_lead = {
-            lumber = 0.063 # stamp frames, troughs
-            tools = 0.008 # stamp shoes, sieves
-            coal = 0.014 # lead smelting fuel
-            manual_labor = 0.025
+            lumber = 0.056 # stamp frames, troughs
+            tools = 0.007 # stamp shoes, sieves
+            coal = 0.012 # lead smelting fuel
+            manual_labor = 0.044
             produced = lead
             output = 0.102
             category = building_maintenance
         }
         pp_tin_stamping_mill_copper = {
-            lumber = 0.063 # stamp frames, troughs
-            tools = 0.008 # stamp shoes, sieves
-            coal = 0.014 # copper smelting fuel
-            manual_labor = 0.025
+            lumber = 0.056 # stamp frames, troughs
+            tools = 0.007 # stamp shoes, sieves
+            coal = 0.012 # copper smelting fuel
+            manual_labor = 0.044
             produced = copper
             output = 0.068
             category = building_maintenance
@@ -95,10 +95,10 @@ building:
             category = building_maintenance
         }
         pp_tin_stamping_mill_tin = {
-            lumber = 0.53 # stamp frames, water wheels, buddles
-            tools = 0.08 # stamp heads, picks
-            coal = 0.17 # blowing house fuel
-            manual_labor = 0.23
+            lumber = 0.47 # stamp frames, water wheels, buddles
+            tools = 0.071 # stamp heads, picks
+            coal = 0.15 # blowing house fuel
+            manual_labor = 0.4
             produced = tin
             output = 0.95
             category = building_maintenance
@@ -106,9 +106,9 @@ building:
     }
     unique_production_methods = {
         pp_tin_stamping_mill_market_sales = {
-            offset = 0.01
+            offset = 0.017
             produced = tin
-            output = 0.005
+            output = 0.009
             category = building_maintenance
         }
     }
@@ -129,11 +129,17 @@ localization:
     tin_stamping_mill: Tin Stamping Mill
     tin_stamping_mill_desc: Water-powered stamps crush lode tin for dressing floors and settling troughs. The mill concentrates cassiterite and sorts copper and lead ores from the waste.
     pp_tin_stamping_mill_base_tin: Surveyed Tin Lode
+    pp_tin_stamping_mill_base_tin_desc: "The surveyed tin lode: what the mapped vein gives before the works improve on it."
     pp_tin_stamping_mill_no_primary: No Tin Dressing
+    pp_tin_stamping_mill_no_primary_desc: "No stamps crush the lode; a few hands only pick tin stone from the weathered vein."
     pp_tin_stamping_mill_tin: Stamped Tin Dressing
+    pp_tin_stamping_mill_tin_desc: "Water wheels drive heavy stamps that crush the hard lode tin to sand. Buddles and settling troughs wash the light waste away, and the black tin goes to the blowing house to be smelted."
     pp_tin_stamping_mill_no_secondary: No Sulphide Sorting
+    pp_tin_stamping_mill_no_secondary_desc: "No sulphide ore is sorted out; the mill keeps to the tin."
     pp_tin_stamping_mill_copper: Copper Sulphide Sorting
+    pp_tin_stamping_mill_copper_desc: "Copper sulphides often lie in the same lodes as the tin. The dressers sort them out and sell them to the copper smelters, a trade that later grew larger than the tin in parts of Cornwall."
     pp_tin_stamping_mill_lead: Lead Ore Picking
+    pp_tin_stamping_mill_lead_desc: "Galena broken out with the tin lode is picked from the stamped ore at the dressing floors. It is smelted apart for its lead, a useful extra for the mill."
     pp_tin_stamping_mill_market_sales: Market Sales
     pp_tin_stamping_mill_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
     tin_stamping_mill_slot_3: Market

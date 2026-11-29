@@ -11,8 +11,12 @@ building:
   production_method_slots:
   - name: slot_0
     methods:
-    - pp_rural_glassmaker_rural_glassmaker_maintenance
+    - pp_rural_glassmaker_no_forest_glass
+    - pp_rural_glassmaker_forest_glass
   - name: slot_1
+    methods:
+    - pp_rural_glassmaker_rural_glassmaker_maintenance
+  - name: slot_2
     methods:
     - pp_rural_glassmaker_market_sales
   possible_production_methods: []
@@ -23,7 +27,7 @@ building:
     pop_type = laborers
     max_levels = guild_max_level
     startup_ramp_target = rural_startup_ramp_target
-    forbidden_for_estates = yes
+    forbidden_for_estates = no # every production building is open to estates (Jan 2026-11-22)
     category = basic_industry_category
     employment_size = 1.0
     rural_settlement = yes
@@ -33,10 +37,34 @@ building:
         is_produced_in_location_market = goods:sand
     }
     build_time = rural_build_time
+    # location-gated methods 2026-11-22 (Jan): forest glass, the furnace moved into broadleaf and mixed woods for their
+    # fuel and ash. A slot of its own with an empty method first (location_methods.py); the vegetation never changes.
+    unique_production_methods = {
+        pp_rural_glassmaker_no_forest_glass = {
+            category = building_maintenance
+        }
+        pp_rural_glassmaker_forest_glass = {
+            icon_type = goods
+            icon = glass
+            location_allow = {
+                OR = {
+                    vegetation = forest
+                    vegetation = ha1300_veg_mixed_forest
+                    vegetation = woods
+                }
+            }
+            sand = 0.018
+            lumber = 0.006 # furnace wood and potash from its ash
+            manual_labor = 0.01
+            produced = glass
+            output = 0.016 # add-on rule: about 11 % of the glassmaker's output (glass is balanced); 0.015 sat exactly at the 1.2 limit
+            category = building_maintenance
+        }
+    }
     unique_production_methods = {
         pp_rural_glassmaker_rural_glassmaker_maintenance = {
-            sand = 0.553
-            manual_labor = 0.091
+            sand = 0.49
+            manual_labor = 0.12
             produced = glass
             output = 0.14
             debug_max_profit = rural_profit_margin
@@ -45,9 +73,9 @@ building:
     }
     unique_production_methods = {
         pp_rural_glassmaker_market_sales = {
-            offset = 0.012
+            offset = 0.017
             produced = glass
-            output = 0.004
+            output = 0.006
             category = building_maintenance
         }
     }
@@ -68,11 +96,17 @@ prices:
 localization:
   entries:
     pp_rural_glassmaker_price: "[ShowBuildingTypeName('rural_glassmaker')|e] Price"
-    rural_glassmaker_slot_0: "[ShowBuildingTypeName('rural_glassmaker')|e] Work"
+    rural_glassmaker_slot_0: Forest Furnace
+    rural_glassmaker_slot_1: "[ShowBuildingTypeName('rural_glassmaker')|e] Work"
+    rural_glassmaker_slot_2: Market
     pp_rural_glassmaker_rural_glassmaker_maintenance: Glassblowing
+    pp_rural_glassmaker_rural_glassmaker_maintenance_desc: "A village glassmaker melts local sand with plant ash in a small furnace. He blows simple green bottles, beakers and beads for the country market and the nearby towns."
     pp_rural_glassmaker_market_sales: Market Sales
     pp_rural_glassmaker_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    rural_glassmaker_slot_1: Market
+    pp_rural_glassmaker_no_forest_glass: No Forest Glass
+    pp_rural_glassmaker_no_forest_glass_desc: "The glassmakers keep to their village furnace and do not move into the woods."
+    pp_rural_glassmaker_forest_glass: Forest Glass
+    pp_rural_glassmaker_forest_glass_desc: "The glassmakers move a furnace into the woods, burn the trees for heat and their ash for potash, and blow a green forest glass. Only in a [location|e] of [ShowVegetationName('forest')], [ShowVegetationName('ha1300_veg_mixed_forest')] or [ShowVegetationName('woods')] [vegetation|e]."
 evaluation:
   allow_rules:
     amortization_months: Non-raw producer under the building price brake (double price, triple level cost, 2026-09-30); slow payback is the point.
@@ -80,6 +114,17 @@ evaluation:
     input_throughput: Converted vanilla producer preserves vanilla production shape while targeting profit per building, not throughput per worker.
     output_throughput: Converted vanilla producer preserves vanilla production shape while targeting profit per building, not throughput per worker.
   production_methods:
+    pp_rural_glassmaker_no_forest_glass:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Empty selector method intentionally leaves glass output unchanged outside the broadleaf and mixed woods.
+    pp_rural_glassmaker_forest_glass:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Location-gated add-on, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        input_throughput: Location-gated add-on, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        output_throughput: Location-gated add-on, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        amortization_months: Location-gated add-on, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
     pp_rural_glassmaker_market_sales:
       allow_rules:
         profit_percent: The Market Sales gate leg is balanced at its gate margin, not at a profit band.

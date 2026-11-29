@@ -1,0 +1,22 @@
+﻿l_english:
+
+# >>> eu5-building-pipeline:maize_farm:localization
+  maize_farm: "Maize Field"
+  maize_farm_desc: "Households plant maize in hills worked with the hoe. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+  maize_farm_slot_0: "Fields"
+  maize_farm_slot_1: "Cultivation"
+  maize_farm_slot_2: "Provisioning"
+  pp_maize_farm_base: "Fields"
+  pp_maize_farm_base_desc: "The fields themselves: what the sown land yields with plain work before any improved husbandry."
+  pp_maize_farm_no_cultivation: "No Cultivation"
+  pp_maize_farm_no_cultivation_desc: "No improved husbandry is practised here; the land gives what plain work takes from it."
+  pp_maize_farm_hill_planting: "Hill Planting"
+  pp_maize_farm_hill_planting_desc: "Maize is planted by hand in hoed hills."
+  pp_maize_farm_milpa: "Milpa with Beans"
+  pp_maize_farm_milpa_desc: "Beans climb the maize stalks and feed the soil."
+  pp_maize_farm_provision: "Provision with Maize"
+  pp_maize_farm_provision_desc: "The household keeps back a little of its crop and cooks for the province. The lower the province store is, the more food it makes of it."
+  pp_maize_farm_advance_general: "Maize Cultivation"
+  pp_maize_farm_advance_general_desc: "Adopt maize cultivation through colonial and trade networks."
+  pp_maize_farm_advance_general_tt: "Unlocks [ShowBuildingTypeName('maize_farm')|e]"
+# <<< eu5-building-pipeline:maize_farm:localization

@@ -30,11 +30,11 @@ building:
     graphical_tags = { factory_small }
     unique_production_methods = {
         pp_hand_cannon_guild_hand_cannon_guild_maintenance = {
-            tools = 0.027 # tools cut to a running cost (~15 %, arms making)
-            saltpeter = 0.07
-            copper = 0.07
-            tin = 0.029 # more tin for a harder gunmetal bronze
-            manual_labor = 0.091
+            tools = 0.025 # tools cut to a running cost (~15 %, arms making)
+            saltpeter = 0.064
+            copper = 0.064
+            tin = 0.026 # more tin for a harder gunmetal bronze
+            manual_labor = 0.13
             produced = firearms
             output = 0.21
             debug_max_profit = guild_profit_margin
@@ -43,9 +43,9 @@ building:
     }
     unique_production_methods = {
         pp_hand_cannon_guild_market_sales = {
-            offset = 0.012
+            offset = 0.017
             produced = firearms
-            output = 0.004
+            output = 0.006
             category = building_maintenance
         }
     }
@@ -68,6 +68,7 @@ localization:
     pp_hand_cannon_guild_price: "[ShowBuildingTypeName('hand_cannon_guild')|e] Price"
     hand_cannon_guild_slot_0: "[ShowBuildingTypeName('hand_cannon_guild')|e] Work"
     pp_hand_cannon_guild_hand_cannon_guild_maintenance: Hand Cannons
+    pp_hand_cannon_guild_hand_cannon_guild_maintenance_desc: "Founders cast short bronze tubes and fix them to wooden poles. The hand cannon, fired by a slow match at the touch hole, was the first firearm a single soldier could carry."
     pp_hand_cannon_guild_market_sales: Market Sales
     pp_hand_cannon_guild_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
     hand_cannon_guild_slot_1: Market

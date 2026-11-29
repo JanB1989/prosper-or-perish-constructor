@@ -1,0 +1,143 @@
+﻿# >>> eu5-building-pipeline:engineered_brine_saltworks:building
+engineered_brine_saltworks = {
+is_foreign = no
+increase_per_level_cost = 0.16
+price = pp_engineered_brine_saltworks_price
+max_levels = pp_rural_building_cap_tier_1
+pop_type = laborers
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+category = rgo_building_category
+icon = engineered_brine_saltworks
+rural_settlement = yes
+town = yes
+city = yes
+megalopolis = yes
+obsolete = inland_saltworks
+build_time = workshop_build_time
+
+location_potential = {
+    raw_material = goods:salt
+    NOT = { pp_is_sea_coast = yes }
+    NOT = {
+        OR = {
+            has_location_modifier = sahara_salt_mines_base
+            has_location_modifier = turda_salt_mines_base
+            this = location:wieliczka
+            this = location:khewra
+            this = location:dina
+            this = location:khushab
+            this = location:dinkot
+            this = location:cardona
+            this = location:hallein
+            this = location:salzburg
+            this = location:chicaquicha
+            AND = {
+                OR = {
+                    topography = hills
+                    topography = mountains
+                    topography = plateau
+                }
+                OR = {
+                    OR = { climate = continental climate = ha1300_climate_dry_summer_continental climate = ha1300_climate_continental_monsoon climate = subpolar }
+                    OR = { climate = oceanic climate = ha1300_climate_highland_monsoon climate = ha1300_climate_subpolar_oceanic }
+                    climate = mediterranean
+                }
+                OR = {
+                    OR = { vegetation = forest vegetation = ha1300_veg_coniferous_forest vegetation = ha1300_veg_mixed_forest vegetation = ha1300_veg_swamp }
+                    OR = { vegetation = woods vegetation = ha1300_veg_thicket vegetation = ha1300_veg_dry_forest }
+                    OR = { vegetation = grasslands vegetation = ha1300_veg_savanna vegetation = ha1300_veg_marsh }
+                    vegetation = farmland
+                }
+                NOT = {
+                    OR = {
+                        this = location:salins_les_bains
+                        this = location:moutiers
+                        this = location:anana
+                        this = location:hall
+                        region = region:south_china_region
+                        region = region:west_china_region
+                        region = region:tibet_region
+                        region = region:xinjiang_region
+                    }
+                }
+            }
+        }
+    }
+}
+construction_demand = workshop_construction
+ai_forbid_shutdown = no
+forbidden_for_estates = no
+important_for_AI = no
+
+unique_production_methods = {
+    pp_engineered_brine_saltworks_base_salt = {
+        icon_type = building_type
+        icon = engineered_brine_saltworks
+        manual_labor = 0.07
+        produced = salt
+        output = 0.070
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_engineered_brine_saltworks_no_concentration = {
+        icon_type = building_type
+        icon = engineered_brine_saltworks
+        category = building_maintenance
+    }
+    pp_engineered_brine_saltworks_pumped_brine_channels = {
+        icon_type = building_type
+        icon = engineered_brine_saltworks
+        lumber = 0.5 # bored log brine pipes, pump rods
+        tools = 0.068 # pump valves, fittings
+        pottery = 0.21 # storage jars, pipe joints
+        clay = 0.18 # puddled channel linings
+        manual_labor = 0.27
+        produced = salt
+        output = 0.330
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_engineered_brine_saltworks_wood_fired_pans = {
+        icon_type = building_type
+        icon = engineered_brine_saltworks
+        category = building_maintenance
+    }
+    pp_engineered_brine_saltworks_mineral_fired_pans = {
+        icon_type = building_type
+        icon = engineered_brine_saltworks
+        coal = 0.37 # pan fuel
+        clay = 0.36 # furnace linings, pan seals
+        pottery = 0.2 # brine vessels
+        tools = 0.062 # iron pans
+        manual_labor = 0.29
+        produced = salt
+        output = 0.363
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_engineered_brine_saltworks_market_sales = {
+        icon_type = goods
+        icon = salt
+        offset = 0.019
+        produced = salt
+        output = 0.004
+        category = building_maintenance
+    }
+}
+
+
+modifier = {
+	local_laborers_desired_pop = 3.2 # job_room
+    local_population_growth = -0.00008
+    local_migration_attraction = 0.005
+}
+	can_close = no # building_shutdown
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_salt
+}
+}
+# <<< eu5-building-pipeline:engineered_brine_saltworks:building

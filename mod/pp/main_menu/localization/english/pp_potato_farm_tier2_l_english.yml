@@ -1,0 +1,19 @@
+﻿l_english:
+
+# >>> eu5-building-pipeline:potato_rotations:localization
+  potato_rotations: "Potato Ridge Farm"
+  potato_rotations_desc: "Potatoes take turns with grain and fodder on ridges that drain well. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+  potato_rotations_slot_0: "Fields"
+  potato_rotations_slot_1: "Cultivation"
+  potato_rotations_slot_2: "Provisioning"
+  pp_potato_rotations_base: "Fields"
+  pp_potato_rotations_base_desc: "The fields themselves: what the sown land yields with plain work before any improved husbandry."
+  pp_potato_rotations_no_cultivation: "No Cultivation"
+  pp_potato_rotations_no_cultivation_desc: "No improved husbandry is practised here; the land gives what plain work takes from it."
+  pp_potato_rotations_potato_rotation: "Potato Rotation"
+  pp_potato_rotations_potato_rotation_desc: "Potatoes take turns with grain on the same ground."
+  pp_potato_rotations_seed_selection: "Selected Seed Potatoes"
+  pp_potato_rotations_seed_selection_desc: "Sound seed tubers are picked out and stored apart."
+  pp_potato_rotations_provision: "Provision with Potatoes"
+  pp_potato_rotations_provision_desc: "The household keeps back a little of its crop and cooks for the province. The lower the province store is, the more food it makes of it."
+# <<< eu5-building-pipeline:potato_rotations:localization

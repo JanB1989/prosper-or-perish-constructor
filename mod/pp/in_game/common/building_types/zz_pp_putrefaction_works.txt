@@ -1,0 +1,56 @@
+﻿# >>> eu5-building-pipeline:putrefaction_works:building
+REPLACE:putrefaction_works = {
+audio_tier = 3
+startup_ramp_target = manufactory_startup_ramp_target
+is_foreign = no
+increase_per_level_cost = 0.14
+pop_type = burghers
+max_levels = manufactory_max_level
+category = basic_industry_category
+employment_size = 0.2
+town = yes
+city = yes
+megalopolis = yes
+build_time = manufactory_build_time
+graphical_tags = { factory_large }
+obsolete = saltpeter_workshop
+
+location_potential = {
+    NOT = { raw_material = goods:saltpeter }
+}
+unique_production_methods = {
+    pp_putrefaction_works_demands = {
+        icon_type = building_type
+        icon = putrefaction_works
+        pottery = 0.5
+        livestock = 1.01
+        manual_labor = 0.39
+        produced = saltpeter
+        output = 2.0
+        debug_max_profit = 0.083
+        category = manufactory_input
+    }
+}
+unique_production_methods = {
+    pp_putrefaction_works_market_sales = {
+        icon_type = goods
+        icon = saltpeter
+        offset = 0.017
+        produced = saltpeter
+        output = 0.009
+        category = building_maintenance
+    }
+}
+
+custom_tags = { midgame_manufactory }
+construction_demand = manufactory_construction
+	can_close = no # building_shutdown
+	modifier = {
+		local_burghers_desired_pop = 0.8 # job_room
+	}
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_saltpeter
+}
+}
+# <<< eu5-building-pipeline:putrefaction_works:building

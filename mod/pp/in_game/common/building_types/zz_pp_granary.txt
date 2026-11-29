@@ -1,0 +1,54 @@
+﻿# >>> eu5-building-pipeline:granary:building
+REPLACE:granary = {
+    audio_tier = 2
+    is_foreign = no
+    max_levels = pp_granary_cap
+    price = pp_granary_price
+    pop_type = laborers
+    employment_size = 0.25
+    category = infrastructure_category
+    custom_tags = { pp_food_security_priority pp_food_storage_priority }
+    rural_settlement = yes
+    town = yes
+    city = yes
+    megalopolis = yes
+    # 2026-10-06 (Jan): one Granary site per province (each owner of a split province has its own capital). In
+    # allow, not location_potential: the engine re-checks location_potential when a location changes owner and
+    # removes the building (run 31ef07ce: 91 % of conquered non-capital and 46 % of conquered capital Granaries
+    # gone, Cookshops with the same test in allow 1 %); allow only gates new levels.
+    allow = {
+        is_province_capital = yes
+    }
+    important_for_AI = yes
+    build_time = government_build_time
+    unique_production_methods = {
+        pp_granary_maintenance = {
+            icon_type = building_type
+            icon = granary
+            # masonry = 0.05
+            stone = 0.02
+            category = building_maintenance
+        }
+    }
+    construction_demand = granary_construction
+
+    modifier = {
+      local_laborers_desired_pop = 1 # job_room
+        local_food_preservation_efficiency_modifier = 0.03   # 2026-10-03: was 0.0002 (1:1 port slip; vanilla 0.05). Province decay = rate / (1 + summed preservation)
+        # 2026-10-06 (Jan): base capacity is ~12 months of consumption now; Granaries take a store to 24 months.
+        # The percentage scales the location's whole capacity, so later levels in big (city) locations add most.
+        # Was 500 / 0.10.
+        local_food_capacity = 600
+        local_food_capacity_modifier = 0.15
+    }
+    ai_forbid_shutdown = yes
+    forbidden_for_estates = no
+    # AI (2026-10-06, Jan): the engine scores a Granary at about 0.3 against a queue median of 20-30, so the AI
+    # built 56 levels in 20 years while 27 % of provinces sat full below 24 months (run 5c0e4d06). Flat, positive
+    # only, where a level would fill: store full and under 24 months; bigger locations first (pp_food_building_values.txt)
+    ai_construct_weight = {
+        value = pp_granary_ai_weight
+    }
+    can_close = no # building_shutdown
+}
+# <<< eu5-building-pipeline:granary:building

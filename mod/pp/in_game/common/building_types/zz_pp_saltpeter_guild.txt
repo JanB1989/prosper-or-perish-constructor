@@ -1,0 +1,59 @@
+﻿# >>> eu5-building-pipeline:saltpeter_guild:building
+REPLACE:saltpeter_guild = {
+startup_ramp_target = guild_startup_ramp_target
+is_foreign = no
+# Non-raw producer: double price and triple level cost (2026-09-30, urbanisation brake).
+increase_per_level_cost = 0.41
+price = pp_saltpeter_guild_price
+pop_type = burghers
+max_levels = guild_max_level
+category = basic_industry_category
+employment_size = 0.1
+town = yes
+city = yes
+megalopolis = yes
+build_time = guild_build_time
+graphical_tags = { factory_small }
+
+location_potential = {
+    NOT = { raw_material = goods:saltpeter }
+    market ?= {
+        is_produced_in_market = goods:livestock
+        is_produced_in_market = goods:clay
+    }
+}
+unique_production_methods = {
+    pp_saltpeter_guild_demands = {
+        icon_type = building_type
+        icon = saltpeter_guild
+        pottery = 0.15
+        livestock = 0.77
+        manual_labor = 0.4
+        produced = saltpeter
+        output = 1
+        category = guild_input
+    }
+}
+unique_production_methods = {
+    pp_saltpeter_guild_market_sales = {
+        icon_type = goods
+        icon = saltpeter
+        offset = 0.017
+        produced = saltpeter
+        output = 0.009
+        category = building_maintenance
+    }
+}
+
+custom_tags = { guild }
+construction_demand = guild_construction
+	can_close = no # building_shutdown
+	modifier = {
+		local_burghers_desired_pop = 0.4 # job_room
+	}
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_saltpeter
+}
+}
+# <<< eu5-building-pipeline:saltpeter_guild:building

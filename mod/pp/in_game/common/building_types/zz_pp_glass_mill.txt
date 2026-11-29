@@ -1,0 +1,91 @@
+﻿# >>> eu5-building-pipeline:glass_mill:building
+REPLACE:glass_mill = {
+# manufacturing tiers 2026-10-06: tier 4, own methods x2.0 goods in and out, margin +0.12
+audio_tier = 5
+is_foreign = no
+pop_type = laborers
+is_mill = yes
+max_levels = mills_max_level
+startup_ramp_target = mills_startup_ramp_target
+category = basic_industry_category
+employment_size = 1.16   # manufacturing tiers 2026-10-06: 0.8 after the employment cut x1.45
+town = yes
+city = yes
+megalopolis = yes
+build_time = mills_build_time
+graphical_tags = { factory_large }
+unique_production_methods = {
+    pp_glass_mill_glassmill_maintenance = {
+        icon_type = building_type
+        icon = glass_mill
+        lumber = 1.72 # packing crates and annealing lehr fuel
+        sand = 9.97 # larger batch, more cullet losses
+        tools = 0.67 # tools cut to a running cost (~10 %)
+        coal = 5.48 # coal-fired tank furnaces
+        manual_labor = 3.15
+        produced = glass
+        output = 8.972
+        debug_max_profit = mills_profit_margin
+        category = guild_input
+    }
+    pp_glass_mill_legacy_glass_guild_maintenance = {
+        icon_type = goods
+        icon = glass
+        lumber = 1.73
+        sand = 2.84
+        tools = 0.21
+        clay = 1.54
+        manual_labor = 1.8
+        produced = glass
+        output = 2.84
+        debug_max_profit = mills_profit_margin
+        category = guild_input
+    }
+    pp_glass_mill_legacy_metal_glass_workshop_maintenance = {
+        icon_type = building_type
+        icon = glass_workshop
+        lumber = 3.16
+        sand = 4.36
+        tools = 0.37
+        lead = 1.06
+        manual_labor = 2.65
+        produced = glass
+        output = 5.05
+        debug_max_profit = mills_profit_margin
+        category = guild_input
+    }
+}
+unique_production_methods = {
+    pp_glass_mill_market_sales = {
+        icon_type = goods
+        icon = glass
+        offset = 0.017
+        produced = glass
+        output = 0.006
+        category = building_maintenance
+    }
+}
+obsolete = glassworks
+custom_tags = {
+    lategame_manufactory
+}
+construction_demand = manufactory_construction
+raw_modifier = {
+    local_pp_glass_line_levels = 1  # manufacturing tiers 2026-10-06: line levels for the town rights
+    local_burghers_desired_pop = 0.05
+}
+increase_per_level_cost = 0.11
+# manufacturing tiers 2026-10-06: the engine scores a replacement with AI_UPGRADE_BUILDING_UTILITY 0.001, so the
+# AI barely upgraded; 200 / (income + 10) where the predecessor stands, like the farm upgrades
+ai_construct_weight = {
+    value = 0
+    if = { limit = { has_building = building_type:glassworks } add = 200 }
+    divide = { value = scope:owner.monthly_income_total add = 10 }
+    add = pp_market_short_glass
+}
+	can_close = no # building_shutdown
+	modifier = {
+		local_laborers_desired_pop = 4.64 # job_room
+	}
+}
+# <<< eu5-building-pipeline:glass_mill:building

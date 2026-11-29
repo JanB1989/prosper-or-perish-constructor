@@ -4,8 +4,8 @@ Concrete EU5 mod workspace for the Prosper or Perish population growth and food 
 
 This repo is the example project that wires together the reusable parser, building pipeline,
 and orchestrator packages. It keeps a local mod copy under
-`mod/Prosper or Perish (Population Growth & Food Rework)` and writes generated analysis output to
-ignored artifact folders.
+`mod/pp` (a short name so the repo fits Windows' path limits wherever it is cloned; the installed
+mod folder keeps its full name) and writes generated analysis output to ignored artifact folders.
 
 ## Published Examples
 
@@ -88,7 +88,7 @@ Use the [profile-analyzer skill](.agents/skills/profile-analyzer/SKILL.md) for c
 
 ## Mod Ownership
 
-The local `mod/Prosper or Perish (Population Growth & Food Rework)` folder is the source of truth
+The local `mod/pp` folder is the source of truth
 for hand-authored gameplay patches. Edit normal `TRY_INJECT` and `TRY_REPLACE` files there
 directly.
 
@@ -297,9 +297,9 @@ The export is generated from the mod's custom Europedia GUI, localization, and g
 definitions:
 
 ```text
-mod/Prosper or Perish (Population Growth & Food Rework)/in_game/gui/encyclopedia_lateralview.gui
-mod/Prosper or Perish (Population Growth & Food Rework)/main_menu/localization/english/pp_europedia_l_english.yml
-mod/Prosper or Perish (Population Growth & Food Rework)/main_menu/common/game_concepts/
+mod/pp/in_game/gui/encyclopedia_lateralview.gui
+mod/pp/main_menu/localization/english/pp_europedia_l_english.yml
+mod/pp/main_menu/common/game_concepts/
 ```
 
 ## Savegame Analysis
@@ -361,11 +361,48 @@ graphs/report/<playthrough>/charts/*.png    progression charts
 
 `uv run ppc report` rebuilds it on its own (`--playthrough` for another run, `--fps`, `--width`).
 
+The pages of a report (2026-11-28):
+
+- `index.html`, the overview: the summary tiles, links to every page, the **Benchmarks** panel (each benchmark of
+  `config/run_benchmarks.toml` with the run's value, its band and whether and where the run leaves it; the same rows in
+  `report.json` under `benchmarks`, computed by `run_report_benchmarks.evaluate_all`), world population and world
+  literacy against their target bands with the Black Death recovery marks, the game speed (game years per real minute
+  from the save file times the manifest keeps; pauses shaded; every run of the dataset compared) and the great powers
+  ledger (the game's great powers in rank order and, collapsed, the 40 largest countries: land, people by class,
+  literacy, tax, income, gold, building levels, technology tree; per save, sortable).
+- `maps.html`: the world map videos.
+- `society.html` (`run_report_society.py`): every societal value as the game's slider (-100 left pole .. +100 right
+  pole) over the run, the median with the 16-84 % and 2.5-97.5 % bands of the countries (weighted by people or each
+  once), per world, world region and country size class, a country's own line against the world; the same for the
+  state of the realms (stability, prestige, government power, influence a month, war exhaustion, control, treasury and
+  debt in months of income, deficits, literacy); a summary table and the distribution at the chosen save.
+- `goods.html` (+ the old Trade, Prices and Town rights & industry sections and their videos), `food.html`,
+  `budget.html` (+ Buildings, Countries), `knowledge.html` (+ Population, Institutions). A link to an old main-page
+  section (`index.html#trade`) goes on to its new place.
+
+Benchmarks are global and generous on purpose (Jan: a plausible scenario, not a regional fit); edit the bands and
+their sources in `config/run_benchmarks.toml`; `tests/test_run_report_benchmarks.py` checks the file.
+
 Institutions: the engine table `location_institutions` (spread 0..100 per location and institution, kept per snapshot)
 gives the institution map video (institutions at 100 % spread per location), the Institutions section (institutions
 per person, world and world regions, and the share of the world's people living where each institution is present)
 and the "Institutions per person" tile. Snapshots whose save was overwritten before the dataset kept the table have
 no institution data.
+
+Knowledge and work (`knowledge.html`, `src/prosper_or_perish_constructor/run_report_knowledge.py`, linked from the
+report's nav): per save for the world, each world region and the largest countries, (1) research points (the research
+cost of every advance held) and the share of the advance tree held, by points and by count and per age; the tree is
+every general advance of all ages (`start_technology.gate_classes`: free, institution or institution-or-geography),
+advances locked to countries, cultures, religions or governments are left out; world and regions are the mean over
+the owned land's people; plus how evenly the people share it and the leading countries; (2) literacy per pop type,
+size-weighted, and the share of people at 5 % or less; (3) Village School, Trade School, Library, University and
+Society of Sciences levels and the share of owned locations with a Village School; (4) per class its people, idle
+people, jobs (building level x employment size from the built mod, the RGOs' places as laborer jobs), jobs filled and
+unfilled (a closed building's jobs count as unfilled) and its share of all people, the surplus and shortage split by
+whether idle people and open jobs meet in the same location, and how fast a shortage or surplus closes (cohort curves,
+`run_report_knowledge_dynamics.py`); and how fast literacy follows a new school level (event study against comparable
+locations; the saves hold no literacy cap). Cached per save in
+`graphs/report/.knowledge_cache/<run>/`. The research map stays among the maps; the research charts moved here.
 
 Land improvements (`src/prosper_or_perish_constructor/improvement_room.py`): the Buildings section's chart "Land
 improvements: built and possible" and the "Land improvements built" tile show, world-wide per save, the levels of the
@@ -420,30 +457,37 @@ and each leading country's investment.
 ### Sharing a run and work-in-progress docs (preview site)
 
 The map videos can be dragged into Discord or a GitHub issue as they are (H.264 MP4 under 10 MB). Whole
-pages go to the preview site https://janb1989.github.io/prosper-or-perish-preview/, a separate public
-repository. The released docs (`main:/docs`, https://janb1989.github.io/prosper-or-perish-constructor/)
-change only when a version merges into main; the preview can be overwritten at will:
+pages go to two public sites, each its own repository:
 
-- site root: a work-in-progress copy of `docs/` from the current branch (uncommitted changes included),
-  with a banner naming branch and commit;
-- `runs/`: the observer-run reports, newest 5 kept, plus the pinned example games.
+- **Latest run**, https://janb1989.github.io/prosper-or-perish-latest-run/: the newest observer-run report and
+  nothing else. This is where `ppc report --publish` goes. It is quick because the site is one run: nothing is
+  cloned, one run is pushed, and GitHub Pages rebuilds about 200 MB. The run sits in a folder named after it; the
+  site root forwards to it. The run published before is gone from the site (its report stays in `graphs/report`).
+- **Preview**, https://janb1989.github.io/prosper-or-perish-preview/: the site root is a work-in-progress copy of
+  `docs/` from the current branch (uncommitted changes included) with a banner naming branch and commit; `runs/`
+  holds the example games of the releases (pinned runs). It is 1.1 GB, so a publish there downloads all of it and
+  Pages takes 3-6 minutes: only for a release example.
+
+The released docs (`main:/docs`, https://janb1989.github.io/prosper-or-perish-constructor/) change only when a
+version merges into main.
 
 ```bash
+uv run ppc report --no-build --publish --yes   # the newest run report to the latest-run site
+uv run ppc report --no-build --publish         # dry run: stages it, pushes nothing
 uv run ppc publish-wip                     # dry run: shows what would go online
 uv run ppc publish-wip --yes               # replace the WIP docs (runs/ stays)
-uv run ppc report --no-build --publish     # dry run for the newest run report
-uv run ppc report --no-build --publish --yes
-uv run ppc report --no-build --publish --playthrough <id> --pin 0.10 --yes   # pin as an example game
-uv run ppc report --no-build --publish --playthrough <id> --unpin --yes      # back to the newest-5 rule
+uv run ppc report --no-build --publish --playthrough <id> --pin 0.10 --yes   # preview site: pin as an example game
+uv run ppc report --no-build --publish --playthrough <id> --unpin --yes      # preview site: remove the pin
 ```
 
-A pinned run never drops off and does not count against `keep`; the runs page lists it first under
-"Example games (0.10)". Re-publishing it keeps the pin; publishing other runs never touches it.
+On the preview site a pinned run never drops off; the runs page lists it first under "Example games (0.10)" and
+links to the latest-run site. Re-publishing it keeps the pin. Unpinned runs are not kept there any more (`keep` 0;
+`--keep N` keeps the newest N).
 
-Each publish replaces only its own part and pushes one fresh commit, so the repository never grows. The
-pages carry `noindex`. `--create-site` (on either command) creates the repository once.
-`[report] site_repo` / `keep` in `constructor.toml` override the defaults
-(`JanB1989/prosper-or-perish-preview`, 5).
+Each publish pushes one fresh commit, so the repositories never grow. The pages carry `noindex`. `--create-site`
+creates the repository of the site the command would publish to. `[report] latest_site_repo`, `site_repo` and
+`keep` in `constructor.toml` override the defaults (`JanB1989/prosper-or-perish-latest-run`,
+`JanB1989/prosper-or-perish-preview`, 0).
 
 Useful options:
 

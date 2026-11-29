@@ -1,0 +1,98 @@
+﻿# >>> eu5-building-pipeline:market_village:building
+REPLACE:market_village = {
+# manufacturing tiers 2026-10-06: tier 1, own methods x0.7 goods in and out
+audio_tier = 1
+is_foreign = no
+max_levels = rural_building_cap
+startup_ramp_target = rural_startup_ramp_target
+pop_type = peasants
+is_village = yes
+employment_size = 1.0
+rural_settlement = yes
+category = village_category
+build_time = village_build_time
+construction_demand = village_construction
+modifier = {
+    local_merchant_capacity = 0.1
+    local_merchant_power = 0.1
+    local_peasants_estate_power = 0.25
+    local_peasant_enfranchisment = 0.01
+}
+raw_modifier = {
+    local_burghers_desired_pop = 0.01
+    local_laborers_desired_pop = 0.1
+    local_soldiers_desired_pop = 0.05
+}
+increase_per_level_cost = 0.16
+unique_production_methods = {
+    pp_market_village_rural_pottery_maker = {
+        icon_type = building_type
+        icon = market_village
+        produced = pottery
+        output = 0.14
+        clay = 0.15
+        manual_labor = 0.041
+        debug_max_profit = rural_profit_margin
+        category = building_maintenance
+    }
+    pp_market_village_rural_jewelry_carver = {
+        icon_type = building_type
+        icon = market_village
+        produced = jewelry
+        output = 0.07
+        stone = 0.2
+        manual_labor = 0.1
+        debug_max_profit = rural_profit_margin
+        category = building_maintenance
+    }
+    pp_market_village_rural_weaponmaker = {
+        icon_type = building_type
+        icon = market_village
+        produced = weaponry
+        output = 0.14
+        lumber = 0.16
+        manual_labor = 0.13
+        debug_max_profit = rural_profit_margin
+        category = building_maintenance
+    }
+    pp_market_village_rural_millet_brewery = {
+        icon_type = building_type
+        icon = market_village
+        millet = 0.24
+        lumber = 0.062 # firewood for boiling the mash (was 0.079)
+        tools = 0.012 # 2026-10-05: tools an accelerant, village brewing needs few, was 0.056
+        pottery = 0.049 # brewing and storage jars
+        manual_labor = 0.23
+        produced = beer
+        output = 0.35
+        debug_max_profit = rural_profit_margin
+        category = building_maintenance
+    }
+    pp_market_village_rural_blacksmith = {
+        icon_type = building_type
+        icon = market_village
+        produced = tools
+        output = 0.28
+        iron = 0.217
+        manual_labor = 0.35
+        debug_max_profit = rural_profit_margin
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_market_village_market_sales = {
+        icon_type = goods
+        icon = tools
+        offset = 0.034
+        produced = tools
+        output = 0.011
+        category = building_maintenance
+    }
+}
+	can_close = no # building_shutdown
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_tools
+}
+}
+# <<< eu5-building-pipeline:market_village:building

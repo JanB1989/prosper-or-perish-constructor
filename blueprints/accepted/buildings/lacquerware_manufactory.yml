@@ -33,10 +33,10 @@ building:
     graphical_tags = { factory_large }
     unique_production_methods = {
         pp_lacquerware_manufactory_lacquerware_manufactory_maintenance = {
-            lumber = 4.199
-            dyes = 1.683
-            tools = 0.425
-            manual_labor = 1.156
+            lumber = 3.79
+            dyes = 1.52
+            tools = 0.38
+            manual_labor = 2.65
             produced = lacquerware
             output = 3.732
             debug_max_profit = manufactory_profit_margin
@@ -45,9 +45,9 @@ building:
     }
     unique_production_methods = {
         pp_lacquerware_manufactory_market_sales = {
-            offset = 0.01
+            offset = 0.019
             produced = lacquerware
-            output = 0.002
+            output = 0.004
             category = building_maintenance
         }
     }
@@ -70,6 +70,7 @@ localization:
   entries:
     lacquerware_manufactory_slot_0: "[ShowBuildingTypeName('lacquerware_manufactory')|e] Work"
     pp_lacquerware_manufactory_lacquerware_manufactory_maintenance: Lacquerware
+    pp_lacquerware_manufactory_lacquerware_manufactory_maintenance_desc: "Craftsmen coat a wooden core with many thin layers of lacquer, each dried and polished before the next, then paint or carve it. Workshops in China, Japan and the Ryukyus sold their lacquer far abroad."
     pp_lacquerware_manufactory_market_sales: Market Sales
     pp_lacquerware_manufactory_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
     lacquerware_manufactory_slot_1: Market

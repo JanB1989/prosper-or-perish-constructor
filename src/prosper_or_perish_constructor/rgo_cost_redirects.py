@@ -46,6 +46,8 @@ NON_RGO_LABOUR_CLASS = re.compile(r"^labour:\s*\n\s+class:\s*(craft_\w+|cottage)
 
 
 def _non_rgo_priced_buildings(mod_root: Path) -> set[str]:
+    from prosper_or_perish_constructor.tier_lines import PRICES_OUTPUT
+
     blueprints = mod_root.parent.parent / "blueprints" / "accepted" / "buildings"
     tags: set[str] = set()
     if blueprints.is_dir():
@@ -54,6 +56,10 @@ def _non_rgo_priced_buildings(mod_root: Path) -> set[str]:
             tag = re.search(r"^tag:\s*(\S+)", text, re.M)
             if tag and NON_RGO_LABOUR_CLASS.search(text):
                 tags.add(tag.group(1))
+    # the tier lines' prices (tier_lines.py) change no cost modifier: they keep the rural fallback too
+    tier_prices = mod_root / PRICES_OUTPUT
+    if tier_prices.is_file():
+        tags.update(re.findall(r"(?m)^pp_(\w+)_price\s*=", tier_prices.read_text(encoding="utf-8-sig")))
     return tags
 RGO_COST_REDIRECT_COLLECTIONS: tuple[tuple[str, str], ...] = (
     ("in_game", "advances"),
@@ -278,6 +284,10 @@ def write_rgo_cost_redirect_files(
 
     collection_blocks: dict[tuple[str, str], list[str]] = defaultdict(list)
     patch_count = 0
+    # A block replaced here is its only replace, so it carries the country-wide literacy cut (literacy_sources.py).
+    from prosper_or_perish_constructor import literacy_sources
+
+    literacy = literacy_sources.try_load_rule(mod_root.parent.parent)
     mod_replaced: dict[tuple[str, str], set[str]] = {}
     for (scope, collection, top_key), patches_by_path in sorted(grouped.items()):
         if profile is not None and (scope, collection) not in mod_replaced:
@@ -305,6 +315,7 @@ def write_rgo_cost_redirect_files(
                     patches_by_path=patches_by_path,
                     modifiers_by_method=modifiers_by_method,
                     compensations=RGO_REDIRECT_COMPENSATIONS.get((scope, collection, top_key, ()), ()),
+                    literacy=literacy,
                 )
             )
             collection_blocks[(scope, collection)].append("")
@@ -396,6 +407,7 @@ def _render_source_replacement_block(
     patches_by_path: Mapping[tuple[str, ...], list[RgoCostAssignment]],
     modifiers_by_method: Mapping[str, tuple[str, ...]],
     compensations: Iterable[tuple[str, float]] = (),
+    literacy: object | None = None,
 ) -> list[str]:
     merged_entry = _merged_entry_for_key(profile, scope, collection, top_key)
     source = _replacement_source_record(merged_entry)
@@ -462,7 +474,12 @@ def _render_source_replacement_block(
             rendered.append(line)
     extra = [f"	{key} = {_format_number(value)}" for key, value in compensations]
     extra.extend(_dlc_inject_lines(profile, scope, collection, top_key))
-    return [*rendered[:-1], *extra, rendered[-1]] if extra else rendered
+    out = [*rendered[:-1], *extra, rendered[-1]] if extra else rendered
+    if literacy is not None:
+        from prosper_or_perish_constructor import literacy_sources
+
+        out = literacy_sources.cut_lines(literacy, collection, top_key, source_path.name, out)  # type: ignore[arg-type]
+    return out
 
 
 def _dlc_inject_lines(profile: DataProfile, scope: str, collection: str, top_key: str) -> list[str]:

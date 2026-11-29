@@ -32,18 +32,18 @@ building:
     graphical_tags = { factory_small }
     unique_production_methods = {
         pp_apothecary_natural_medicine_apotechary = {
-            wild_game = 0.04
-            fiber_crops = 0.16
-            manual_labor = 0.067
+            wild_game = 0.037
+            fiber_crops = 0.15
+            manual_labor = 0.09
             produced = medicaments
             output = 0.5
             debug_max_profit = guild_profit_margin
             category = guild_input
         }
         pp_apothecary_ancient_medicine_apotechary = {
-            mercury = 0.016
-            ivory = 0.08
-            manual_labor = 0.061
+            mercury = 0.014
+            ivory = 0.072
+            manual_labor = 0.099
             produced = medicaments
             output = 0.5
             debug_max_profit = guild_profit_margin
@@ -52,9 +52,9 @@ building:
     }
     unique_production_methods = {
         pp_apothecary_market_sales = {
-            offset = 0.01
+            offset = 0.017
             produced = medicaments
-            output = 0.01
+            output = 0.018
             category = building_maintenance
         }
     }
@@ -71,7 +71,9 @@ localization:
     pp_apothecary_price: "[ShowBuildingTypeName('apothecary')|e] Price"
     apothecary_slot_0: "[ShowBuildingTypeName('apothecary')|e] Work"
     pp_apothecary_natural_medicine_apotechary: Natural Medicines
+    pp_apothecary_natural_medicine_apotechary_desc: "The apothecary dries herbs, roots and animal parts and grinds them in the mortar. He mixes them into salves, syrups and powders, following herbals that collected the healing lore of field and forest."
     pp_apothecary_ancient_medicine_apotechary: Ancient Medicines
+    pp_apothecary_ancient_medicine_apotechary_desc: "The old pharmacopoeias of China, India and the Islamic world prized costly cures. The apothecary prepares powdered ivory and mercury compounds after their recipes, remedies whose fame outran their real effect."
     pp_apothecary_market_sales: Market Sales
     pp_apothecary_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
     apothecary_slot_1: Market

@@ -12,7 +12,7 @@ from prosper_or_perish_constructor.worldbuilder.start_food_model_v2 import FoodM
 from prosper_or_perish_constructor.worldbuilder.start_simulation import Simulation
 
 ROOT = Path(__file__).resolve().parents[1]
-MOD_ROOT = ROOT / "mod" / "Prosper or Perish (Population Growth & Food Rework)"
+MOD_ROOT = ROOT / "mod" / "pp"
 BLUEPRINTS = ROOT / "blueprints" / "accepted" / "buildings"
 
 
@@ -131,11 +131,13 @@ def test_the_harbour_yard_ships_grain_and_takes_no_store_food() -> None:
     assert "victualling_yard_armed_convoy_advance" not in text and "local_monthly_food" not in text
     shipments = [_method(text, f"pp_victualling_yard_{m}_shipment") for m in ("grain", "rice", "millet")]
     assert [next(g for g in ("wheat", "rice", "millet") if g in m) for m in shipments] == ["wheat", "rice", "millet"]
-    assert all(m["produced"] == "victuals" and m["output"] == 0.932 for m in shipments)
-    # 2.33 staples (12 food each in the farms' Provisioning) for 0.932 victuals, 30 food each at a Tavern; every
-    # further level ships 3 % more (2026-10-04, Jan; was -5 %)
+    # 0.932 until the 2026-11-28 food set (Jan: the Yard weaker, about 20 % fewer victuals from the same staples)
+    assert all(m["produced"] == "victuals" and m["output"] == 0.75 for m in shipments)
+    # 2.33 staples (10.8 food each in the farms' Provisioning since 2026-11-28, 12 before) for 0.75 victuals: 33.6
+    # staple food per victual (30 until 2026-11-28, food-neutral against the Tavern; now packing costs about a tenth);
+    # every further level ships 1 % more
     grain = shipments[0]["wheat"]
-    assert abs(grain * 12.0 / 0.932 - 30.0) < 0.05
+    assert abs(grain * 10.8 / 0.75 - 33.58) < 0.05
     assert "local_victuals_output_modifier = 0.01" in text and "local_victuals_output_modifier = -" not in text
     assert "employment_size = 0.2" in text and "pop_type = burghers" in text
     assert "local_food_capacity" not in text and "local_sailors = 0.002" in text
@@ -162,7 +164,15 @@ def test_the_logistics_caps_are_generated_under_the_new_names() -> None:
         assert re.search(rf"TRY_INJECT:{right} = \{{\s*location_modifier = \{{\s*{key} = {n}\s*\}}", rights)
     types = (MOD_ROOT / "main_menu/common/modifier_type_definitions/pp_building_cap_modifiers.txt").read_text(encoding="utf-8-sig")
     assert f"{key} = {{" in types
-    assert yard.count(staple) == 2
+    # three branches: harbour site, inland market centre, great waterway alone (2026-11-26, Jan: the Grand Canal)
+    assert yard.count(staple) == 3
+    waterway = "if = { limit = { pp_victualling_yard_waterway = yes } add = { desc = PP_VM_CAP_WATERWAY value = 3 } }"
+    assert yard.split("grange_max_level")[0].count(waterway) == 2   # on top in the harbour and the inland branch
+    assert "else_if = { limit = { pp_victualling_yard_waterway = yes } add = { desc = PP_VM_CAP_WATERWAY value = 3 }" in yard
+    sites = (MOD_ROOT / "in_game/common/scripted_triggers/pp_victuals_site_triggers.txt").read_text(encoding="utf-8-sig")
+    assert "is_in_scripted_geography = scripted_geography:chinese_canal_geography" in sites
+    building = (MOD_ROOT / "in_game/common/building_types/zz_pp_victualling_yard.txt").read_text(encoding="utf-8-sig")
+    assert "pp_victualling_yard_waterway = yes" in building
     # no upper limit (2026-10-04, Jan)
     assert "PP_VM_CAP_MAXIMUM" not in yard.split("grange_max_level")[0]
     assert f"min = {{ desc = PP_VM_CAP_MINIMUM value = 2 }} {staple}" in yard
@@ -230,6 +240,8 @@ def test_every_staple_food_maker_raises_the_cookshop_cap() -> None:
             if re.search(r"always\s*=\s*no", body) and "max_levels = 0" in body:
                 continue   # retired (farming_village)
             makes = set(re.findall(r"produced\s*=\s*(\w+)", body)) & STAPLE_FOODS
+            # one per standing level on every tier (2026-11-28, Jan: farms built count, not farm land)
+            assert not re.search(r"local_pp_(?:farm|staple)_levels = 0\.\d+", body), m.group(1)
             counted = "local_pp_farm_levels = 1" in body or "local_pp_staple_levels = 1" in body
             if counted:
                 marked.add(m.group(1))

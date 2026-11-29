@@ -66,10 +66,10 @@ building:
             category = building_maintenance
         }
         pp_sugarcane_farm_boiling_house = {
-            lumber = 0.272 # cane press frames
-            pottery = 0.328 # sugar molds, syrup jars
-            tools = 0.032 # rollers and knives
-            manual_labor = 0.204
+            lumber = 0.24 # cane press frames
+            pottery = 0.29 # sugar molds, syrup jars
+            tools = 0.029 # rollers and knives
+            manual_labor = 0.31
             produced = sugar
             output = 0.618
             category = building_maintenance
@@ -77,9 +77,9 @@ building:
     }
     unique_production_methods = {
         pp_sugarcane_farm_market_sales = {
-            offset = 0.012
+            offset = 0.017
             produced = sugar
-            output = 0.004
+            output = 0.006
             category = building_maintenance
         }
     }
@@ -99,8 +99,11 @@ localization:
     sugarcane_farm: Sugarcane Farm
     sugarcane_farm_desc: Cane farms grow sugarcane where the soil and climate suit it. Presses and boiling houses turn fresh cane juice into marketable sugar before it spoils.
     pp_sugarcane_farm_base_sugar: Cane Fields
+    pp_sugarcane_farm_base_sugar_desc: "The fields themselves: what the cane yields with plain cutting before any pressing."
     pp_sugarcane_farm_cane_fields: Unpressed Cane Fields
+    pp_sugarcane_farm_cane_fields_desc: "No boiling house stands here; the cane is chewed or sold fresh by the stalk."
     pp_sugarcane_farm_boiling_house: Boiling House
+    pp_sugarcane_farm_boiling_house_desc: "Rollers crush the cut cane and the juice is boiled down in a row of pans, then poured into clay molds where the sugar drains and hardens into loaves. The cane must be pressed within a day or two of cutting."
     pp_sugarcane_farm_market_sales: Market Sales
     pp_sugarcane_farm_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
     sugarcane_farm_slot_2: Market

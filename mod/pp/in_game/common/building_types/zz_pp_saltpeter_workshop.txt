@@ -1,0 +1,57 @@
+﻿# >>> eu5-building-pipeline:saltpeter_workshop:building
+REPLACE:saltpeter_workshop = {
+audio_tier = 2
+startup_ramp_target = workshop_startup_ramp_target
+is_foreign = no
+increase_per_level_cost = 0.14
+price = pp_saltpeter_workshop_price
+pop_type = burghers
+max_levels = workshop_max_level
+category = basic_industry_category
+employment_size = 0.1
+town = yes
+city = yes
+megalopolis = yes
+build_time = workshop_build_time
+graphical_tags = { factory_medium }
+
+location_potential = {
+    NOT = { raw_material = goods:saltpeter }
+}
+unique_production_methods = {
+    pp_saltpeter_workshop_demands = {
+        icon_type = building_type
+        icon = saltpeter_workshop
+        pottery = 0.13
+        livestock = 0.73
+        manual_labor = 0.28
+        produced = saltpeter
+        output = 1.1
+        debug_max_profit = 0.6
+        category = workshop_input
+    }
+}
+unique_production_methods = {
+    pp_saltpeter_workshop_market_sales = {
+        icon_type = goods
+        icon = saltpeter
+        offset = 0.017
+        produced = saltpeter
+        output = 0.009
+        category = building_maintenance
+    }
+}
+
+obsolete = saltpeter_guild
+custom_tags = { workshop }
+construction_demand = workshop_construction
+	can_close = no # building_shutdown
+	modifier = {
+		local_burghers_desired_pop = 0.4 # job_room
+	}
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_saltpeter
+}
+}
+# <<< eu5-building-pipeline:saltpeter_workshop:building

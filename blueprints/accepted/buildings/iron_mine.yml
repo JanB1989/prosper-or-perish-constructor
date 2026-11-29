@@ -22,15 +22,11 @@ building:
         - pp_iron_mine_base_iron
     - name: slot_1
       methods:
-        - pp_iron_mine_no_secondary
-        - pp_iron_mine_ochre
-    - name: slot_2
-      methods:
         - pp_iron_mine_no_primary
         - pp_iron_mine_ore_dressing_floors
         - pp_iron_mine_horse_whim_haulage
         - pp_iron_mine_iron
-    - name: slot_3
+    - name: slot_2
       methods:
         - pp_iron_mine_market_sales
   possible_production_methods: []
@@ -67,47 +63,33 @@ building:
         }
     }
     unique_production_methods = {
-        pp_iron_mine_no_secondary = {
-            category = building_maintenance
-        }
-        pp_iron_mine_ochre = {
-            lumber = 0.05 # washing troughs, drying racks
-            tools = 0.007 # sieves, shovels
-            fiber_crops = 0.014 # sieve cloths, sacks
-            manual_labor = 0.028
-            produced = dyes
-            output = 0.042
-            category = building_maintenance
-        }
-    }
-    unique_production_methods = {
         pp_iron_mine_no_primary = {
             category = building_maintenance
         }
         pp_iron_mine_ore_dressing_floors = {
-            fiber_crops = 0.13 # sacks, screens (x1.15 tools-free fallback)
-            cloth = 0.066 # sorting cloths
-            beeswax = 0.029 # candles, seals
-            manual_labor = 0.102
+            fiber_crops = 0.11 # sacks, screens (x1.15 tools-free fallback)
+            cloth = 0.058 # sorting cloths
+            beeswax = 0.025 # candles, seals
+            manual_labor = 0.17
             produced = iron
             output = 0.245 # raised with its inputs: tools-free fallback, margin kept
             category = building_maintenance
         }
         pp_iron_mine_horse_whim_haulage = {
-            horses = 0.11 # whim draft teams
-            leather = 0.048 # harness, buckets
-            beeswax = 0.024 # mine candles, seals
-            manual_labor = 0.1
+            horses = 0.096 # whim draft teams
+            leather = 0.042 # harness, buckets
+            beeswax = 0.021 # mine candles, seals
+            manual_labor = 0.17
             produced = iron
             output = 0.251
             category = building_maintenance
         }
         pp_iron_mine_iron = {
-            lumber = 0.25 # pit props, sorting sheds, roasting wood
-            tools = 0.05 # picks, wedges, hammers
-            beeswax = 0.05 # candles, sealants
-            coal = 0.12 # charcoal for ore roasting at the pit
-            manual_labor = 0.22
+            lumber = 0.23 # pit props, sorting sheds, roasting wood
+            tools = 0.045 # picks, wedges, hammers
+            beeswax = 0.045 # candles, sealants
+            coal = 0.11 # charcoal for ore roasting at the pit
+            manual_labor = 0.3
             produced = iron
             output = 0.424
             category = building_maintenance
@@ -115,9 +97,9 @@ building:
     }
     unique_production_methods = {
         pp_iron_mine_market_sales = {
-            offset = 0.014
+            offset = 0.01
             produced = iron
-            output = 0.004
+            output = 0.003
             category = building_maintenance
         }
     }
@@ -133,20 +115,22 @@ building:
 localization:
   entries:
     iron_mine_slot_0: Iron Deposit
-    iron_mine_slot_1: Ochre Recovery
-    iron_mine_slot_2: Ore Workings
+    iron_mine_slot_1: Ore Workings
     iron_mine: Iron Ore Pit
-    iron_mine_desc: Shallow pits and short adits work exposed iron ores. Ore is broken and washed by hand, with red and yellow ochre saved for pigments.
+    iron_mine_desc: Shallow pits and short adits work exposed iron ores. Ore is broken and washed by hand.
     pp_iron_mine_base_iron: Exposed Iron Ore
+    pp_iron_mine_base_iron_desc: "The exposed ore itself: what the ground gives before any miner improves on it."
     pp_iron_mine_no_primary: No Iron Mining
+    pp_iron_mine_no_primary_desc: "No ore is dug here; the pit gives only what its exposed ore yields on its own."
     pp_iron_mine_iron: Open Ore Workings
+    pp_iron_mine_iron_desc: "Pits and open cuts follow the iron ore near the surface, propped with timber where the sides slip. The ore is roasted at the pit over charcoal, which makes it crumble and leaves it lighter to carry to the bloomeries."
     pp_iron_mine_horse_whim_haulage: Horse-Whim Haulage
+    pp_iron_mine_horse_whim_haulage_desc: "A horse turning a whim winds the ore up from the pit in leather buckets, so few hands are needed at the rope. It is slow work, and it asks for horses and harness instead of tools."
     pp_iron_mine_ore_dressing_floors: Ore Dressing Floors
-    pp_iron_mine_no_secondary: No Ochre Recovery
-    pp_iron_mine_ochre: Ochre Washing
-    iron_mine_slot_3: Market
+    pp_iron_mine_ore_dressing_floors_desc: "With few iron tools to spare, the crew breaks and washes the ore by hand on open floors, sifting it through screens and sorting cloths. Clean ore wastes less charcoal in the bloomery."
     pp_iron_mine_market_sales: Market Sales
     pp_iron_mine_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
+    iron_mine_slot_2: Market
 icon:
   source_png: ../assets/icons/iron_mine.png
   output_dds: iron_mine.dds
@@ -181,13 +165,6 @@ evaluation:
         input_throughput: Ore dressing floors are a lower-throughput loop-breaking fallback that avoids lumber and tool inputs.
         output_throughput: Ore dressing floors are a lower-throughput loop-breaking fallback that avoids lumber and tool inputs.
         amortization_months: Method payback intentionally sits outside the global building-payback target after error-log profit tuning.
-    pp_iron_mine_no_secondary:
-      production_efficiency: 1.00
-    pp_iron_mine_ochre:
-      production_efficiency: 0.75
-      allow_rules:
-        input_throughput: Ochre washing is an ancillary iron ore byproduct, intentionally less profitable than primary iron extraction.
-        output_throughput: Ochre washing is an ancillary iron ore byproduct, intentionally less profitable than primary iron extraction.
     pp_iron_mine_market_sales:
       allow_rules:
         profit_percent: The Market Sales gate leg is balanced at its gate margin, not at a profit band.

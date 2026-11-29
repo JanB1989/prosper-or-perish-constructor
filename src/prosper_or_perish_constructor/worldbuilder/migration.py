@@ -141,7 +141,7 @@ DYNAMIC_TERMS = {
     "starving": -7.5,
     "abundant_free_land": 2.0,
     "available_free_land": 1.0,
-    "overpopulation": -0.25,
+    "overpopulation": -0.75,  # pp_capacity_pressure_effects.txt (2026-11-29, Jan: -0.25 -> -0.75, run 0f0a5482)
     "surplus_jobs": 2.0,
     "unemployed_peasants_k": -0.001,
     # stored years of province food, capped at 2: the Stored Food modifier (EU5 1.4, stored_food.py, the 1.3 value

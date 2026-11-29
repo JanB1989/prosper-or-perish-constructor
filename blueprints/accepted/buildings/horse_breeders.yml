@@ -63,34 +63,34 @@ building:
             category = building_maintenance
         }
         pp_horse_breeders_fodder_leys = {
-            legumes = 0.29 # clover, vetch and horse gram
-            leather = 0.025 # tack and harness
-            manual_labor = 0.08
+            legumes = 0.26 # clover, vetch and horse gram
+            leather = 0.022 # tack and harness
+            manual_labor = 0.12
             produced = horses
             output = 0.155
             category = building_maintenance
         }
         pp_horse_breeders_millet_fodder = {
-            millet = 0.26 # millet and sorghum feed
-            leather = 0.025 # tack and harness
-            manual_labor = 0.07
+            millet = 0.23 # millet and sorghum feed
+            leather = 0.022 # tack and harness
+            manual_labor = 0.11
             produced = horses
             output = 0.155
             category = building_maintenance
         }
         pp_horse_breeders_stud_yards = {
-            wheat = 0.306 # fodder grain
-            leather = 0.033 # tack and harness
-            manual_labor = 0.082
+            wheat = 0.27 # fodder grain
+            leather = 0.029 # tack and harness
+            manual_labor = 0.13
             produced = horses
             output = 0.189
             category = building_maintenance
         }
         pp_horse_breeders_selected_stallions = {
-            wheat = 0.349 # grain and stable feed
-            legumes = 0.136 # hay and fodder leys
-            leather = 0.048 # tack and harness
-            manual_labor = 0.145
+            wheat = 0.31 # grain and stable feed
+            legumes = 0.12 # hay and fodder leys
+            leather = 0.043 # tack and harness
+            manual_labor = 0.22
             produced = horses
             output = 0.289
             debug_max_profit = 0
@@ -99,9 +99,9 @@ building:
     }
     unique_production_methods = {
         pp_horse_breeders_market_sales = {
-            offset = 0.012
+            offset = 0.017
             produced = horses
-            output = 0.004
+            output = 0.006
             category = building_maintenance
         }
     }
@@ -117,13 +117,17 @@ localization:
     horse_breeders_slot_0: Horse Pastures
     horse_breeders_slot_1: Feeding and Breeding
     pp_horse_breeders_base_horses: Horse Pastures
+    pp_horse_breeders_base_horses_desc: "The herd itself: what the horses raise on open pasture before any extra feeding."
     pp_horse_breeders_pasture_herds: Pasture Herds
+    pp_horse_breeders_pasture_herds_desc: "No grain is fed here; the horses live on grass and breed as they run."
     pp_horse_breeders_millet_fodder: Millet and Sorghum Fodder
     pp_horse_breeders_millet_fodder_desc: Breeders on dry ground feed their mares and colts on millet and sorghum grown for the stable.
     pp_horse_breeders_fodder_leys: Fodder Leys
     pp_horse_breeders_fodder_leys_desc: Clover, vetch and horse gram grown on rested fields carry the herd through the lean months instead of bread grain.
     pp_horse_breeders_selected_stallions: Selected Stallions
+    pp_horse_breeders_selected_stallions_desc: "Breeders choose stallions for strength and pace, keep them in stables on grain and hay, and send their mares only to the best of them. Careful choice of sires slowly lifts the quality of the whole herd."
     pp_horse_breeders_stud_yards: Stud Yards
+    pp_horse_breeders_stud_yards_desc: "The best mares are brought into fenced yards and fed grain through the winter, and a good stallion covers them in season. The foals grow stronger than those raised on grass alone."
     pp_selected_stallions: Selected Stallions
     pp_selected_stallions_desc: Local breeders keep chosen stallions, fodder stores, and better tack to improve horse herds before formal state studs appear.
     pp_horse_breeders_market_sales: Market Sales

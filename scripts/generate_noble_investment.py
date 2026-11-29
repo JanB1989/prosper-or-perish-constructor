@@ -44,7 +44,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MOD_ROOT = ROOT / "mod" / "Prosper or Perish (Population Growth & Food Rework)"
+MOD_ROOT = ROOT / "mod" / "pp"
 BUILDING_TYPES = MOD_ROOT / "in_game" / "common" / "building_types"
 EFFECTS_PATH = MOD_ROOT / "in_game" / "common" / "scripted_effects" / "pp_noble_investment_effects.txt"
 VALUES_PATH = MOD_ROOT / "in_game" / "common" / "script_values" / "pp_noble_investment_values.txt"

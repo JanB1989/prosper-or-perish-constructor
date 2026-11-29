@@ -1,0 +1,104 @@
+﻿# >>> eu5-building-pipeline:drift_net_fishery:building
+drift_net_fishery = {
+is_foreign = no
+increase_per_level_cost = 0.18
+max_levels = fish_capacity_max_drift_net_fishery
+pop_type = laborers
+employment_size = 1.25
+category = rgo_building_category
+custom_tags = { pp_food_security_priority pp_staple_food_priority fishing_capacity }
+icon = drift_net_fishery
+rural_settlement = yes
+town = yes
+city = yes
+megalopolis = yes
+obsolete = ocean_fishery
+# AI (age_food.py): build the upgrade where its predecessor stands; the engine scores a replacement
+# with a near-zero upgrade utility, so the weight carries it
+ai_construct_weight = {
+    value = 0
+    if = { limit = { has_building = building_type:ocean_fishery } add = 200 }
+    divide = { value = scope:owner.monthly_income_total add = 10 }
+    # the AI answers a low province store (pp_food_urgency_weight, flat)
+    add = pp_food_urgency_weight
+    add = pp_market_short_fish
+}
+build_time = workshop_build_time
+
+location_potential = {
+    pp_is_sea_coast = yes
+}
+construction_demand = workshop_construction
+ai_forbid_shutdown = no
+forbidden_for_estates = no
+important_for_AI = no
+
+unique_production_methods = {
+    pp_drift_net_fishery_base_catch = {
+        icon_type = building_type
+        icon = drift_net_fishery
+        manual_labor = 0.021
+        produced = fish
+        output = 0.103
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_drift_net_fishery_no_coastal_gear = {
+        icon_type = building_type
+        icon = drift_net_fishery
+        category = building_maintenance
+    }
+    pp_drift_net_fishery_coastal_drift_nets = {
+        icon_type = building_type
+        icon = drift_net_fishery
+        fiber_crops = 0.172 # hemp and flax nets and cordage
+        cloth = 0.034 # small sails and net patches
+        salt = 0.049 # brine and shore curing
+        lumber = 0.054 # floats, cask staves, light repairs
+        manual_labor = 0.115
+        produced = fish
+        output = 1.24
+        debug_max_profit = 0.050
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_drift_net_fishery_provision = {
+        icon_type = goods
+        icon = fish
+        fish = 0.137
+        produced = local_food
+        output = 1.483
+        debug_max_profit = 2.492
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_drift_net_fishery_market_sales = {
+        icon_type = goods
+        icon = fish
+        offset = 0.017
+        produced = fish
+        output = 0.018
+        category = building_maintenance
+    }
+}
+
+raw_modifier = {
+local_pp_staple_levels = 1  # counts toward the province's Cookshop cap like a farm level (a staple food maker)
+}
+
+modifier = {
+	local_laborers_desired_pop = 5 # job_room
+    local_monthly_food = 3.15
+    local_food_capacity = 50
+    local_fish_output_modifier = -0.007
+    local_merchant_capacity = 0.045
+    local_maritime_presence = 0.006
+    harbor_suitability = 0.004
+    local_sailors = 0.0017
+}
+	can_close = no # building_shutdown
+}
+# <<< eu5-building-pipeline:drift_net_fishery:building

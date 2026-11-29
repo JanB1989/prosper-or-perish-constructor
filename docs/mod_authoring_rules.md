@@ -1,6 +1,6 @@
 # Mod authoring rules
 
-Rules for hand-authored files of the main mod (`mod/Prosper or Perish (Population Growth & Food Rework)`, called M
+Rules for hand-authored files of the main mod (`mod/pp`, called M
 below): map modes and their icons, farmed goods output modifiers, the Europedia (game concepts and their GUI). They
 used to ship inside the mod as `.cursorrules`, `.cursor/rules/*.mdc`,
 `in_game/gfx/map/map_modes/MAP_MODE_ICONS.md` and `main_menu/common/game_concepts/Ingame_Documentation_Rules.md`;
@@ -54,6 +54,86 @@ The local output modifier map modes (`M/in_game/gfx/map/map_modes/pp_local_outpu
 `scripts/generate_raw_material_local_map_modes.py` and cover every raw material (fish, wild_game and fur included);
 `tools/generate_pp_goods_output_map_modes.py` writes `pp_goods_output_map_modes_generated.txt`. Edit the generators,
 not the files.
+
+## Location-gated methods
+
+A production method can be tied to a location with `location_allow = { <trigger> }` (location scope, inside the
+method). The game reads it when a building is created, valued by the AI, switched by the AI or set by the player, and
+never again for a running building. Rules for a blueprint (`tests/test_location_gated_methods.py`):
+
+- Gate only on what never changes: `has_location_modifier = pp_wb_soil_<soil>`, `climate`, `vegetation`, `topography`
+  (World Builder classes by their own keys, e.g. `ha1300_topo_valleys`; vanilla keys such as `forest` mean only the
+  vanilla class), `has_river`, `is_coastal`.
+- Give the method a slot of its own: an empty method first (no goods, no output, `category = building_maintenance`,
+  named "No <method>"), the gated method second, nothing else. Never put a gated method beside other producers, alone in
+  a slot or in the Market leg; never let it gate.
+- Every tier that replaces the building (`obsolete`) gets its own copy with the same gate, so the site keeps it after the
+  upgrade (an upgrade picks every slot again).
+- Size and price it by the add-on rule in the constructor `AGENTS.md` ("Location-Gated Methods"; the test enforces
+  it). Tag it for the labour pass like any method.
+- Text: name the slot and both methods, and write the gated method's `_desc`: what it is, then where it works, with
+  links (`[location|e]`, `[river|e]`, `[ShowModifier('pp_wb_soil_peat')]`, `[ShowClimateName('arid')]` with
+  `[climate|e]`, `[ShowVegetationName('woods')]` with `[vegetation|e]`, `[ShowTopographyName('hills')]` with
+  `[topography|e]`) and no numbers. The game's tooltip names a single failed condition but says only that the
+  requirements are not met for an `OR`, so the description is where players learn where it works.
+- Slot names are positional (`<building>_slot_<n>`). Add the new slot and its name at the place you insert it, renumber
+  the ones after it, then run `ppc gate apply`, which orders the slots and renumbers the names with them.
+- Reuse a goods icon (`icon_type = goods`, `icon = <good>`), no new art.
+- No script may set a production method (`set_production_method` ignores the gate and the building stays there).
+
+A building's own gate (where it may stand) on soil or vegetation can sit in `location_potential`: those never change, so
+the engine's re-check on an owner change cannot remove the building. Owner and capital conditions stay in `allow`.
+
+## Pop types: the upper flag
+
+`upper = yes` on a pop type is more than a demand group. It also decides who a pop is when the game creates it at game
+start: an upper-class type takes the owner's primary culture and state religion, any other type the culture and
+religion of the pop it came from (exceptions in the engine: burghers keep the local culture and take only the religion;
+soldiers take both without the flag). It also feeds the goods' `upper` demand lines, `local_upper_class_capacity_modifier`,
+`is_upper_class` and the country's dominant upper class culture.
+
+Vanilla flags nobles, clergy and burghers. Never add the flag to give a pop type demand or capacity: laborers and
+soldiers carried it from the mod's first version until 2026-11-03, and that put about 16 million people into the ruling
+culture on day one (8 million Mongols in Yuan China, French across the Low Countries, Dehlavi across India), the odd
+cultures and religions players reported. If a pop type needs demand, give it its own lines in the goods.
+`tests/test_pop_classes.py` keeps the flag off.
+
+The goods' `upper` lines no longer reach laborers and soldiers (Jan, 2026-11-03: no copies, see what a run shows before touching
+demand). One month from game start: pop goods demand -4.8 % in units, -3.9 % in value at default prices; wheat -15 %, beer -14 %,
+fruit -10 %, legumes -10 %, furniture -9 %, millet -8 %, fur -4 %; lacquerware -58 %, paper -12 %, jewelry -6 % with no line of
+their own, cause not traced. Laborer satisfaction does not move. Not run past that month. Watch staple prices and farms: staples
+already sell at 0.27-0.51 of default in years 5-10, and a crop below default gives its farm a negative AI score.
+
+The flag was also the workers' way out of a famine. Starving lowers prosperity, negative prosperity is devastation, and
+devastation's `local_upper_class_capacity_modifier` cut their caps, so they demoted to peasants: 1.18 % of laborers a month in
+empty stores, 0.03-0.05 % after the flag went. Demotion itself is `has_cap`: a type over its cap demotes, flag or not. Peasants eat
+less and an idle one feeds himself, so this is the one thing that closes a gap: deaths alone barely do, an idle peasant makes more
+than he eats. No percentage modifier exists for one pop type, so `devastation` carries flat and per-people cap cuts instead
+(`local_<type>_desired_pop`, `local_<type>_desired_pop_scaled`). At full devastation the median location loses laborers 21 %,
+soldiers 39 %, burghers 50 % (the upper class modifier), clergy 50 %, nobles 59 %. Burghers and soldiers demote to laborers;
+laborers, clergy and nobles to peasants. `tools/devastation_cap_sim.py` chose the numbers from real locations in the saves:
+
+| In the simulation | No cut | Old flag | Now |
+|---|---|---|---|
+| Deaths, famines ending at the measured rate | 16.5 % | 16.2 % | 16.3 % |
+| Deaths, no outside help for 20 years | 42.0 % | 39.8 % | 40.5 % |
+| Famine over within 10 years, no outside help | 16.8 % | 21.6 % | 21.1 % |
+| Laborer job-years lost, two-year famine | 0.8 % | 13.6 % | 4.4 % |
+| Laborers lost when looted to -0.6, fed | 1.3 % | 22.0 % | 11.3 % |
+| Years until they are 90 % back | | 9.0 | 5.7 |
+
+The sim reproduces the measured demotion without tuning (0.03 % a month without a cut, 1.0 % with the old flag). It has no AI
+reaction and no new buildings, and the cuts are not tested in game. Where a type is very small the flat or per-people cut can
+empty it at full devastation: 2.9 % of locations for laborers, 0.2 % of the laborers. Promotion stays off during devastation:
+turning it on brought the workers back 2-4 years sooner but moved peasants off the land during the famine (famines over within
+10 years 16.8 -> 8.7 %). Burghers come back slowest, 23 years after a looting to -0.6, unchanged here: promotion into them is
+about 1 person a month per location.
+
+Measured from new games, 10 years, one run before and two after, with copies of the `upper` lines still holding demand level
+and no devastation cap cuts yet: world people, tax, building levels, gold, demand and
+prices stay within what two runs of the same mod differ by. One effect repeats in both runs after: laborer satisfaction
+0.52 -> 0.40 at year 1 (vanilla 0.39; they are Tolerated and Accepted pops now where they are not the ruling culture).
+Yuan China's tax base at 1347 is run noise, not the flag: 963 and 474 flag on, 513 and 464 flag off with the copied lines, 1,170 without them.
 
 ## Buttons that change the game, and observers
 
@@ -198,3 +278,31 @@ Linked support concepts without a card of their own:
 
 Map mode concepts are `*_map_mode.txt` (see Map modes above); the World Builder's soil and fertility concepts
 (`ha1300_*.txt`) come with the geography sync.
+
+## Production method descriptions
+
+Every production method has a description: the localization key `<method>_desc`, which the game shows as the flavour
+text at the bottom of the method's tooltip (2026-11-22, Jan). It lives in the blueprint's `localization.entries`
+right below the method's name; the crop farms take theirs from `config/crop_farms.toml` (`[loc]`, `[loc.base_desc]`,
+the practice tables), Market Sales, Old Ways and the logistics networks from their passes.
+
+- A real method (a technique, a product line, a regional practice): two or three sentences, 25 to 50 words, on what
+  the people do and the history behind it. An explanation, written plainly; a true general statement beats a doubtful
+  detail. The text fits the recipe the player sees next to it (name the grain the recipe uses, not another).
+- An accounting method (upkeep, a deposit or base method, an empty "No ..." choice): one short sentence in the game
+  world's terms on why it is there, with one wording per kind.
+- The usual rules for player text hold: no numbers of the balance, no developer words, buildings and concepts as
+  links (easiest: describe the work without typing a building's name), ASCII, no double quotes inside the text.
+- A method tied to a location (`location_allow`) also says where it works.
+
+`tests/test_method_descriptions.py` fails when a method has none or the text runs past 60 words.
+
+## Estates may build every production building
+
+An estate pays for buildings its own people work in (nobles: noble, laborer, soldier, peasant and slave buildings;
+burghers: burgher buildings; clergy: clergy buildings), unless the type carries `forbidden_for_estates = yes`. Since
+2026-11-22 (Jan) no building with a goods output carries that ban: fifteen had it (the sheep and orchard lines, Stud
+Farm, Camel Stud, the English royal forest, the fishing and forest villages with the Net Curing Yard, the Rural
+Clothmaker and the Rural Glassmaker), three from vanilla, twelve inherited from the old 0.8 mod file without a
+written reason. Military, naval and administration buildings keep theirs. A new production blueprint leaves the key
+out or sets `no`; `tests/test_estates_may_build_producers.py` fails on a ban.

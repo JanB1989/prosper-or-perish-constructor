@@ -71,21 +71,21 @@ building:
             category = building_maintenance
         }
         pp_gold_stamp_mill_silver = {
-            lumber = 0.06 # stamp frames, troughs
-            tools = 0.011 # stamp shoes, tongs
-            mercury = 0.009
-            coal = 0.028 # retorting and parting fuel
-            manual_labor = 0.025
+            lumber = 0.053 # stamp frames, troughs
+            tools = 0.01 # stamp shoes, tongs
+            mercury = 0.008
+            coal = 0.025 # retorting and parting fuel
+            manual_labor = 0.049
             produced = silver
             output = 0.047
             category = building_maintenance
         }
         pp_gold_stamp_mill_copper = {
-            lumber = 0.058 # stamp frames, troughs
-            tools = 0.009 # stamp shoes, tongs
-            mercury = 0.009
-            coal = 0.018 # copper smelting fuel
-            manual_labor = 0.022
+            lumber = 0.052 # stamp frames, troughs
+            tools = 0.008 # stamp shoes, tongs
+            mercury = 0.008
+            coal = 0.016 # copper smelting fuel
+            manual_labor = 0.043
             produced = copper
             output = 0.1
             category = building_maintenance
@@ -96,11 +96,11 @@ building:
             category = building_maintenance
         }
         pp_gold_stamp_mill_gold = {
-            lumber = 0.5 # stamp frames, water wheels, launders
-            tools = 0.08 # stamp shoes, picks
-            mercury = 0.08
-            cloth = 0.12 # blanket strakes catch fine gold
-            manual_labor = 0.19
+            lumber = 0.44 # stamp frames, water wheels, launders
+            tools = 0.071 # stamp shoes, picks
+            mercury = 0.071
+            cloth = 0.11 # blanket strakes catch fine gold
+            manual_labor = 0.38
             produced = goods_gold
             output = 0.26
             category = building_maintenance
@@ -108,7 +108,7 @@ building:
     }
     unique_production_methods = {
         pp_gold_stamp_mill_market_sales = {
-            offset = 0.018
+            offset = 0.017
             produced = goods_gold
             output = 0.002
             category = building_maintenance
@@ -131,14 +131,20 @@ localization:
     gold_stamp_mill: Gold Stamp Mill
     gold_stamp_mill_desc: Stamp mills crush quartz and lode ore so mercury can collect fine gold. Assayers test the remaining ore for silver and copper values.
     pp_gold_stamp_mill_base_gold: Surveyed Gold Deposit
+    pp_gold_stamp_mill_base_gold_desc: "The surveyed gold deposit: what the mapped lode gives before the works improve on it."
     pp_gold_stamp_mill_no_primary: No Stamp Milling
+    pp_gold_stamp_mill_no_primary_desc: "No stamps crush the lode and no mercury is used; a few hands only pick gold from the outcrop."
     pp_gold_stamp_mill_gold: Stamp-Mill Amalgamation
+    pp_gold_stamp_mill_gold_desc: "Water wheels lift heavy iron-shod stamps that crush the quartz to sand. The slurry runs over blanket strakes and through mercury, which binds the fine gold into an amalgam that is then heated to drive the mercury off."
     pp_gold_stamp_mill_no_secondary: No Assay Sorting
+    pp_gold_stamp_mill_no_secondary_desc: "No ore is assayed for other metals; the mill keeps to the gold."
     pp_gold_stamp_mill_silver: Assay Silver Recovery
+    pp_gold_stamp_mill_silver_desc: "Assayers test the crushed ore, and where it carries silver the amalgam is retorted and parted. The silver is sold apart from the gold, and on some lodes it is worth nearly as much."
     pp_gold_stamp_mill_copper: Copper Sulphide Sorting
-    gold_stamp_mill_slot_3: Market
+    pp_gold_stamp_mill_copper_desc: "Copper sulphide ore picked from the crushed lode is sorted at the troughs, roasted and smelted into copper beside the gold works. It is a modest trade next to the gold."
     pp_gold_stamp_mill_market_sales: Market Sales
     pp_gold_stamp_mill_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
+    gold_stamp_mill_slot_3: Market
 icon:
   source_png: ../assets/icons/gold_stamp_mill.png
   output_dds: gold_stamp_mill.dds

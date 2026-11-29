@@ -1,0 +1,96 @@
+﻿# >>> eu5-building-pipeline:cinnabar_pit:building
+cinnabar_pit = {
+is_foreign = no
+increase_per_level_cost = 0.14
+price = pp_cinnabar_pit_price
+max_levels = rural_building_cap
+pop_type = laborers
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+category = rgo_building_category
+custom_tags = { pp_mine_building }
+icon = cinnabar_pit
+rural_settlement = yes
+town = yes
+city = yes
+megalopolis = yes
+build_time = village_build_time
+
+location_potential = {
+    raw_material = goods:mercury
+}
+construction_demand = mercury_patio_construction
+ai_forbid_shutdown = no
+forbidden_for_estates = no
+important_for_AI = no
+
+unique_production_methods = {
+    pp_cinnabar_pit_base_mercury = {
+        icon_type = building_type
+        icon = cinnabar_pit
+        manual_labor = 0.054
+        produced = mercury
+        output = 0.09
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_cinnabar_pit_no_secondary = {
+        icon_type = building_type
+        icon = cinnabar_pit
+        category = building_maintenance
+    }
+    pp_cinnabar_pit_stone = {
+        icon_type = building_type
+        icon = cinnabar_pit
+        lumber = 0.041 # skids, barrows
+        tools = 0.004 # hammers
+        manual_labor = 0.032
+        produced = stone
+        output = 0.144
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_cinnabar_pit_no_primary = {
+        icon_type = building_type
+        icon = cinnabar_pit
+        category = building_maintenance
+    }
+    pp_cinnabar_pit_mercury = {
+        icon_type = building_type
+        icon = cinnabar_pit
+        lumber = 0.22 # pit props, galleries
+        tools = 0.044 # picks, wedges
+        beeswax = 0.065
+        coal = 0.088 # ore roasting furnace fuel
+        manual_labor = 0.31
+        produced = mercury
+        output = 0.423
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_cinnabar_pit_market_sales = {
+        icon_type = goods
+        icon = mercury
+        offset = 0.017
+        produced = mercury
+        output = 0.006
+        category = building_maintenance
+    }
+}
+
+
+modifier = {
+	local_laborers_desired_pop = 3.2 # job_room
+    local_population_growth = -0.00015
+    local_migration_attraction = 0.010
+    local_mercury_output_modifier = 0.01125
+}
+	can_close = no # building_shutdown
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_mercury
+}
+}
+# <<< eu5-building-pipeline:cinnabar_pit:building

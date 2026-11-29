@@ -1,0 +1,209 @@
+﻿# Prosper or Perish - cultural building promotion and maintenance adjustments.
+
+REPLACE:library = {
+	audio_tier = 2
+	is_foreign = no
+	pop_type = clergy
+	max_levels = pp_library_max_level # education pyramid 2026-11-27 (Jan): 1, town 2, city 3; two allow a University. 2026-11-29 half steps: 2 / 4 / 6, four allow a University
+
+	category = cultural_category
+	employment_size = religious_building_employment # 0.05 since 2026-11-29 half steps (cultural_employment 0.1 until then)
+	custom_tags = { pp_education_priority }
+
+	AI_ignore_available_worker_flag = yes
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	forbidden_for_estates = yes
+
+	graphical_tags = { medium_religious }
+
+	build_time = cultural_building_time
+
+	# 2026-11-29 half steps (AGENTS.md "Education buildings in half steps"): its own price, 35 gold for the first level,
+	# +25 % per level standing (the age-1 price 115 for every level until then; prices/pp_school_prices.txt).
+	price = pp_library_price
+	increase_per_level_cost = 0.25
+
+	# AI (literacy rework 2026-11-25): the literacy cap of nobles, burghers and clergy (pp_library_ai_weight, more of
+	# them weigh more), like the other PP weights divided by the owner's income. Until then the weight read open laborer
+	# jobs (pp_promotion_signal x 200): the promotion moved to the Village School.
+	ai_construct_weight = {
+		value = pp_library_ai_weight
+		add = { value = pp_spare_room_weight_burghers multiply = 0.5 } # spare room (2026-11-27): a small share of it here
+		divide = { value = scope:owner.monthly_income_total add = 10 }
+	}
+
+	# No allow: vanilla 1.4's only allow forbids a library in Cordoba next to library_cordoba, a building of the
+	# unreleased DLC d009_across_the_pillars. Without the DLC the building does not exist, the link fails at load
+	# ("Failed to find 'library_cordoba' ... for link 'building_type'") even inside the has_dlc limit, and the gate can
+	# never apply. tests/test_building_type_references.py keeps DLC-only links out of the mod.
+
+	# literacy rework 2026-11-25 (Jan): the cap only for the upper classes (vanilla local_max_literacy 5 for all), monthly
+	# literacy 0.1 -> 0.02; the promotion speed went to the Village School, the burghers' room to the Trade School, the
+	# laborers' 0.6 and clergy's 0.1 room were dropped.
+	# 2026-11-29 half steps: every line half per level, twice the levels.
+	modifier = {
+		local_cultural_influence = 0.05
+		local_nobles_max_literacy = 2.5
+		local_burghers_max_literacy = 2.5
+		local_clergy_max_literacy = 2.5
+		local_monthly_literacy = 0.004 # 0.008 until 2026-11-29; 0.02 until 2026-11-27 (every literacy speed x0.4)
+		local_institution_growth_modifier = 0.125
+		# Spare room (2026-11-27, Jan; see the Village School): for the classes the Library teaches, per level: one
+		# guild level for burghers, twice what a town's rank gives clergy and nobles (half that per level since 2026-11-29).
+		local_burghers_desired_pop = 0.625 # 0.125 x 5 (job room: flat room counts a fifth)
+		local_clergy_desired_pop = 0.05
+		local_nobles_desired_pop = 0.025
+	}
+
+	possible_production_methods = {
+		pp_library_maintenance
+	}
+
+	construction_demand = library_construction
+	can_close = no # building_shutdown
+	ai_forbid_shutdown = yes # building_shutdown
+}
+
+REPLACE:university = {
+	audio_tier = 3
+	is_foreign = no
+	pop_type = clergy
+	max_levels = 2 # 1 until 2026-11-29 (half steps); the Society of Sciences counts University sites, not levels
+
+	category = cultural_category
+	employment_size = 0.025 # 2026-11-29 half steps (religious_building_employment 0.05 until then)
+	custom_tags = { pp_education_priority }
+
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	AI_ignore_available_worker_flag = yes
+
+	# 2026-11-29 half steps: its own price, 450 gold a level, flat (expensive = yes until then: the expensive age-2
+	# price 900; prices/pp_school_prices.txt)
+	price = pp_university_price
+
+	build_time = large_cultural_building_time
+
+	# AI: pp_university_ai_weight (script_values/pp_school_values.txt): the promotion term, plus a push once the owner
+	# can build the Academy of Sciences.
+	ai_construct_weight = {
+		value = pp_university_ai_weight
+		add = pp_spare_room_weight_burghers # spare room (2026-11-27): the University gives the most of it
+		divide = { value = scope:owner.monthly_income_total add = 10 }
+	}
+
+	forbidden_for_estates = yes
+
+	allow = {
+		is_core_of = owner
+		owner = { modifier:university_construction_blocked = no }
+		# education pyramid 2026-11-27 (Jan): a University grows out of a place's Libraries. allow is read when it is
+		# built, never for a standing one, so the Universities of the game start stay.
+		pp_library_levels >= 4 # 2 until 2026-11-29 (half steps: twice the Library levels)
+	}
+
+	modifier = {
+		# 2026-11-27 (Jan): the Library sets how high the estates' literacy can go and helps institutions take hold; the
+		# University sets how fast literacy rises: its speed is about four Library levels' (the Library's is 0.008 a
+		# level), no institution growth (was 0.33), and half the cap it had (burghers and nobles 5, was 10; Jan the same
+		# night: it should still give some).
+		# 2026-11-29 half steps: every line half per level, two levels.
+		local_cultural_influence = 0.25
+		local_burghers_max_literacy = 2.5
+		local_nobles_max_literacy = 2.5
+		local_monthly_literacy = 0.015
+		local_migration_attraction = 0.025
+		local_pop_promotion_speed = 0.0025
+		# spare room (2026-11-27, Jan): the largest of the schooling buildings, more than two guild levels. No laborer
+		# room since 2026-11-28 (see the Village School): the RGO's spare half place is the laborers' spare room.
+		local_burghers_desired_pop = 1.5 # 0.3 x 5
+		local_clergy_desired_pop = 0.15
+		local_nobles_desired_pop = 0.1
+	}
+
+	unique_production_methods = {
+		pp_university_maintenance = {
+			icon_type = building_type
+			icon = university
+			paper = 0.5 # 2026-11-29 half steps: every good half per level (1.0, 0.5, 0.5, 0.1 until then)
+			books = 0.25
+			glass = 0.25
+			beeswax = 0.05
+
+			category = building_maintenance
+		}
+	}
+
+	construction_demand = university_construction
+	can_close = no # building_shutdown
+	ai_forbid_shutdown = yes # building_shutdown
+}
+
+REPLACE:gymnasium_building = {
+	audio_tier = 3
+	is_special = yes
+	is_foreign = no
+	pop_type = clergy
+	max_levels = 1
+
+	category = cultural_category
+	employment_size = huge_religious_building_employment
+
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	expensive = yes
+
+	country_potential = {
+		has_reform = government_reform:study_of_the_classics
+	}
+
+	build_time = large_cultural_building_time
+
+	forbidden_for_estates = yes
+
+	location_potential = {
+		counts_as_capital = yes
+	}
+
+	allow = {
+		is_capital = yes
+		country_has_no_other_copy_of_building = { type = gymnasium_building }
+	}
+
+	remove_if = {
+		location.owner ?= {
+			NOT = {
+				has_reform = government_reform:study_of_the_classics
+			}
+		}
+	}
+
+	modifier = {
+		local_cultural_tradition = 0.5
+		local_nobles_max_literacy = 10
+		local_monthly_literacy = 0.008 # vanilla 0.1; 2026-11-27 like the Library
+		local_institution_growth_modifier = 0.33
+	}
+
+	capital_country_modifier = {
+		research_speed_modifier = 0.05
+		global_max_literacy = 5
+	}
+
+	possible_production_methods = {
+		pp_university_maintenance
+	}
+
+	construction_demand = university_construction
+	can_close = no # building_shutdown
+	ai_forbid_shutdown = yes # building_shutdown
+}

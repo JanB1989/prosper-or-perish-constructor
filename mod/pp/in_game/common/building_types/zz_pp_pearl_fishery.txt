@@ -1,0 +1,73 @@
+﻿# >>> eu5-building-pipeline:pearl_fishery:building
+pearl_fishery = {
+is_foreign = no
+increase_per_level_cost = 0.18
+max_levels = rural_building_cap
+pop_type = laborers
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+category = rgo_building_category
+icon = pearl_fishery
+rural_settlement = yes
+town = yes
+city = yes
+megalopolis = yes
+build_time = village_build_time
+
+location_potential = {
+    raw_material = goods:pearls
+}
+construction_demand = basic_construction_needs
+ai_forbid_shutdown = no
+forbidden_for_estates = no
+important_for_AI = no
+
+unique_production_methods = {
+    pp_pearl_fishery_base_pearls = {
+        icon_type = building_type
+        icon = pearl_fishery
+        manual_labor = 0.08
+        produced = pearls
+        output = 0.1
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_pearl_fishery_no_diving = {
+        icon_type = building_type
+        icon = pearl_fishery
+        category = building_maintenance
+    }
+    pp_pearl_fishery_dhow_diving_crews = {
+        icon_type = building_type
+        icon = pearl_fishery
+        naval_supplies = 0.022
+        victuals = 0.044
+        manual_labor = 0.072
+        produced = pearls
+        output = 0.078
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_pearl_fishery_market_sales = {
+        icon_type = goods
+        icon = pearls
+        offset = 0.015
+        produced = pearls
+        output = 0.004
+        category = building_maintenance
+    }
+}
+
+
+modifier = {
+	local_laborers_desired_pop = 3.2 # job_room
+    local_migration_attraction = 0.003
+}
+	can_close = no # building_shutdown
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_pearls
+}
+}
+# <<< eu5-building-pipeline:pearl_fishery:building

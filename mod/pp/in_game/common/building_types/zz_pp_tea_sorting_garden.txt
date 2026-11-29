@@ -1,0 +1,100 @@
+﻿# >>> eu5-building-pipeline:tea_sorting_garden:building
+tea_sorting_garden = {
+is_foreign = no
+increase_per_level_cost = 0.11
+price = pp_tea_sorting_garden_price
+max_levels = farm_capacity_max_tea_sorting_garden
+pop_type = laborers
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+category = rgo_building_category
+custom_tags = { farming_capacity }
+icon = tea_sorting_garden
+rural_settlement = yes
+town = yes
+city = yes
+megalopolis = yes
+obsolete = tea_garden
+build_time = village_build_time
+
+location_potential = {
+    raw_material = goods:tea
+}
+
+construction_demand = basic_construction_needs
+ai_forbid_shutdown = no
+forbidden_for_estates = no
+important_for_AI = no
+
+unique_production_methods = {
+    pp_tea_sorting_garden_base_tea = {
+        icon_type = building_type
+        icon = tea_sorting_garden
+        manual_labor = 0.132
+        produced = tea
+        output = 0.22
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_tea_sorting_garden_no_sorting = {
+        icon_type = building_type
+        icon = tea_sorting_garden
+        category = building_maintenance
+    }
+    pp_tea_sorting_garden_paper_packing = {
+        icon_type = building_type
+        icon = tea_sorting_garden
+        furniture = 0.14 # sorting trays
+        fiber_crops = 0.11 # packing baskets and bale mats
+        paper = 0.17 # wrappers and packing slips
+        manual_labor = 0.28
+        produced = tea
+        output = 0.701
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_tea_sorting_garden_no_withering = {
+        icon_type = building_type
+        icon = tea_sorting_garden
+        category = building_maintenance
+    }
+    pp_tea_sorting_garden_rolling_hearths = {
+        icon_type = building_type
+        icon = tea_sorting_garden
+        furniture = 0.32 # light tray frames and rolling tables
+        fiber_crops = 0.25 # woven withering mats and baskets
+        pottery = 0.19 # firing hearth pans
+        manual_labor = 0.49
+        produced = tea
+        output = 1.189
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_tea_sorting_garden_market_sales = {
+        icon_type = goods
+        icon = tea
+        offset = 0.017
+        produced = tea
+        output = 0.006
+        category = building_maintenance
+    }
+}
+
+raw_modifier = {
+  pp_levels_tea_sorting_garden = 1
+  local_population_capacity = -10
+}
+
+modifier = {
+	local_laborers_desired_pop = 3.2 # job_room
+    local_migration_attraction = 0.003
+}
+	can_close = no # building_shutdown
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_tea
+}
+}
+# <<< eu5-building-pipeline:tea_sorting_garden:building

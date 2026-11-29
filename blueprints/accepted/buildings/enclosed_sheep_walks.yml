@@ -47,7 +47,7 @@ building:
     city = yes
     megalopolis = yes
     obsolete = hurdled_sheepcotes
-    forbidden_for_estates = yes
+    forbidden_for_estates = no # every production building is open to estates (Jan 2026-11-22)
     # the AI answers a low province store (pp_food_urgency_weight, flat)
     ai_construct_weight = {
         value = 0
@@ -90,16 +90,16 @@ building:
         pp_enclosed_sheep_walks_provision = {
             wool = 0.053
             produced = local_food
-            output = 1.6
+            output = 1.44
             debug_max_profit = 0
             category = building_maintenance
         }
     }
     unique_production_methods = {
         pp_enclosed_sheep_walks_market_sales = {
-            offset = 0.01
+            offset = 0.019
             produced = wool
-            output = 0.004
+            output = 0.008
             category = building_maintenance
         }
     }
@@ -132,18 +132,21 @@ localization:
     enclosed_sheep_walks_slot_0: Wool Pasture
     enclosed_sheep_walks_slot_1: Improved Flocks
     enclosed_sheep_walks_slot_2: Provisioning
-    enclosed_sheep_walks_slot_3: Market
     pp_enclosed_sheep_walks_provision: Provision with Mutton
     pp_enclosed_sheep_walks_provision_desc: The household buys its own sheep back and cooks for the province. The lower the province store is, the more food it makes of it.
     enclosed_sheep_walks: Enclosed Sheep Walks
     enclosed_sheep_walks_desc: "Enclosed sheep walks gather pasture, shearing sheds, wool sorting, and flock records into a larger pastoral estate. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
     pp_enclosed_sheep_walks: Sheep Enclosure
     pp_enclosed_sheep_walks_base_wool: Wool Pasture
+    pp_enclosed_sheep_walks_base_wool_desc: "The flock itself: what the sheep give from open pasture before any improved husbandry."
     pp_enclosed_sheep_walks_desc: Enclosure, flock records, shearing sheds, and improved husbandry move more wool through organized pasture.
     pp_enclosed_sheep_walks_improved_flocks: Improved Flocks
+    pp_enclosed_sheep_walks_improved_flocks_desc: "The walled sheep walks are grazed in turn, and breeders keep the best rams to raise heavier fleeces, as the English improvers of the eighteenth century did. The clip is sorted and packed in woolsacks at the shearing shed."
     pp_enclosed_sheep_walks_no_primary: No Improved Flocks
+    pp_enclosed_sheep_walks_no_primary_desc: "No improved breeding is done here; the flock grazes the walks as it always has."
     pp_enclosed_sheep_walks_market_sales: Market Sales
     pp_enclosed_sheep_walks_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
+    enclosed_sheep_walks_slot_3: Market
 icon:
   source_png: ../assets/icons/enclosed_sheep_walks.png
   output_dds: enclosed_sheep_walks.dds

@@ -7,7 +7,9 @@ file), for the build panel a layout that fits PP's many-slot, many-input buildin
 same for the location view's rows (``port_location_rows``, ``port_location_production``) and the building window's
 header (``port_building_view``), and
 for the market, the goods and markets ledgers and the trade-order goods picker the internal goods hidden
-(``port_internal_goods``), and in the market's goods rows a readable stockpile column (``port_market_stockpile``).
+(``port_internal_goods``), and in the market's goods rows a readable stockpile column (``port_market_stockpile``),
+and the Construction Plan's tab at the end of the top-left panel's tab row (``port_left_panel``), and in the advance
+tree a chip on every advance not yet researched that shows its research time in years (``port_technology_view``).
 Everything else is vanilla, so whatever the game adds to these windows stays visible.
 
 ``location_window.gui`` is not handled here: it is generated from the World Builder export by the finalize step of
@@ -27,7 +29,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-MOD_ROOT = REPO / "mod" / "Prosper or Perish (Population Growth & Food Rework)"
+MOD_ROOT = REPO / "mod" / "pp"
 GUI = Path("in_game/gui")
 MONTHS_VALUE = "pp_province_food_storage_months"   # script value, in_game/common/script_values/pp_province_food_storage.txt
 # divisor placeholder; compile_food_storage_gui writes the configured maximum
@@ -43,7 +45,9 @@ FOOD_GAUGE_FILES: dict[str, str] = {
     "town_rights.gui": "Province",   # 1.4 moved the province list here from the expansion view
 }
 # overrides the mod no longer needs (pure vanilla after the port)
-RETIRED = ("expansion_lateralview.gui",)
+# retired overrides: zz_pp_building_type_header.gui re-declared the Production window's rows only for the Construction
+# Plan's building marks (gone 2026-11-19, a plan is a town right now)
+RETIRED = ("expansion_lateralview.gui", "shared/zz_pp_building_type_header.gui")
 EUROPEDIA = "encyclopedia_lateralview.gui"
 # the build panel ("Building <type>"): width (vanilla left panel 570; a six-slot row with the value columns needs
 # ~920), row width (fixed: the rows sit in flowcontainers; panel minus list margins and scrollbar, 45 in vanilla, and
@@ -111,15 +115,23 @@ MARKET_GOODS = "panels/market/market_goods.gui"
 MARKET_VIEW = "selected_market_view.gui"
 # the market panel (port_market_view): wider than the vanilla left panel (570) for the stockpile column and the split
 # price cell below. A row's cells get the panel's width less MARKET_ROW_LOSS (measured in game 2026-11-01: 568 at
-# 650) and need 620: icon 30, stockpile 100, local balance/imports/exports 3 x 62, arrow 15, balance 62, price 44 + 52,
-# margin 2, actions 129
-MARKET_PANEL_WIDTH = 720
+# 650) and need 678: icon 30, stockpile 100, months stored 58, local balance/imports/exports 3 x 62, arrow 15, balance 62,
+# price 44 + 52, margin 2, actions 129
+MARKET_PANEL_WIDTH = 760
 MARKET_ROW_LOSS = 82
 # the market's stockpile column (port_market_stockpile): cell = bar + 4 spacing + amount + gap (vanilla: 15); the gap
 # keeps the amount off the next column's numbers, which fill their cells (Jan, 2026-11-01: "3-160.01")
 STOCKPILE_CELL_WIDTH = 100
 STOCKPILE_BAR_WIDTH = 46
 STOCKPILE_GAP = 8
+# the stock in months of the market's demand, the same figure as the run report's goods page (Jan, 2026-11-01: more
+# telling than the fill, every good shares one cap). Its bar is full at the report's cheap_months. The engine has no
+# sort key for it, so its header is an icon without a button.
+STOCK_MONTHS = "Divide_CFixedPoint(GoodsMarketEntry.GetStockpile, Market.GetDemand(GoodsMarketEntry.GetGoods))"
+STOCK_MONTHS_CELL_WIDTH = 58
+STOCK_MONTHS_BAR_WIDTH = STOCK_MONTHS_CELL_WIDTH - STOCKPILE_GAP
+STOCK_MONTHS_BAR_MAX = 12
+STOCK_MONTHS_HEADER = "pp_stock_months"
 MARKET_ACTIONS_WIDTH = 4 * 30 + 3 * 3   # the row's four action buttons (build, raw goods, import, export), spacing 3
 # the goods lists as columns (port_market_columns, Jan 2026-11-01: "the values I sort are the ones below"): the rows
 # lay their cells out side by side from the left, and each header button is exactly as wide as its cell. Vanilla
@@ -132,7 +144,7 @@ MARKET_PRICE_DIFF_WIDTH = 52            # wider than their numbers ("+200%") for
 PRICE_AGAINST_DEFAULT = ("Subtract_CFixedPoint(Divide_CFixedPoint(GoodsMarketEntry.GetPrice, "
                          "GoodsMarketEntry.GetGoods.GetDefaultMarketPrice), '(CFixedPoint)1')")
 # header buttons in row order; None = the rows' arrow between exports and balance (no sort key)
-MARKET_COLUMNS = ("stockpile", "goods_local_balance", "goods_imports", "goods_exports", None, "goods_balance",
+MARKET_COLUMNS = ("stockpile", STOCK_MONTHS_HEADER, "goods_local_balance", "goods_imports", "goods_exports", None, "goods_balance",
                   "market_price", "market_price_diff")
 IN_RANGE_COLUMNS = ("in_range_produced", "in_range_locally_demanded", "in_range_local_balance", "in_range_imports",
                     "in_range_exports", None, "in_range_balance")
@@ -156,6 +168,18 @@ INTERNAL_GOODS_TABLES: dict[str, tuple[str, ...]] = {
 # the goods table column the tables use instead of vanilla's TooltipTableColumn (main_menu_cooltip_types.gui)
 GOODS_TABLE_COLUMN = "pp_GoodsMarketTableColumn"
 COOLTIP_TYPES = Path("main_menu/gui/shared/main_menu_cooltip_types.gui")
+# the top-left panel's tab row (government ... decisions) gets the Construction Plan's tab (port_left_panel; Jan
+# 2026-11-20: one tab of the row, the game's mass-construction icon)
+LEFT_PANEL = "panels/left_panel/left_panel.gui"
+PLAN_TAB_MARKER = "### PP: Construction Plan tab (tools/port_vanilla_gui.py, port_left_panel)"
+PLAN_TAB_VISIBLE = "[And(GetPlayer.Exists, Not(IsObserving))]"
+PLAN_TAB_DOWN = "[GetVariableSystem.Exists('pp_cplan_open')]"
+PLAN_TAB_TOOLTIP = "PP_CPLAN_OPEN_TT"
+PLAN_TAB_CLICKS = ("[GetVariableSystem.Toggle('pp_cplan_open')]",
+                   # the Towns and Buildings tab's grids: place the tiles (the window may open on that tab)
+                   "[GetScriptedGui('pp_cplan_country_layout').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]")
+PLAN_TAB_ICON = "gfx/interface/icons/flat_icons/mass_construct.dds"
+PLAN_TAB_COLOR = "0.75 0.50 0.30 1.0"   # brick, beside the neighbours' saturated hues (production 0.85 0.40 0.10)
 TOP_GOODS = 5
 
 
@@ -759,6 +783,7 @@ def port_location_rows(production: str) -> str:
             + _values_template(unbuilt_only=True))
 
 
+
 def _mark_width(t: str, view: str, width: int, what: str) -> str:
     """After the panel's PP size line: a hidden widget that writes the panel's width into its own Vars once (its _show
     runs when the panel is created), so the shared search filter menu (select_search_filter.gui) opens beside it
@@ -832,7 +857,8 @@ def port_building_view(t: str) -> str:
             f"{ind}\t\tmargin_top = 2\n{ind}\t\tspacing = 6\n{ind}\t\texpand = {{}}\n"
             + _slot_columns(ind + "\t\t", "Building.GetProductionMethods", _item_body(methods), 6)
             + f"{ind}\t}}\n{ind}\texpand = {{}}\n{ind}}}")
-    return _mark_width(t[:start] + grid + t[end:], "BuildingView", BUILDING_VIEW_WIDTH, what)
+    t = t[:start] + grid + t[end:]
+    return _mark_width(t, "BuildingView", BUILDING_VIEW_WIDTH, what)
 
 
 def port_location_production(t: str) -> str:
@@ -1030,10 +1056,26 @@ def _hide_table(text: str, model: str, what: str) -> str:
     return text[:opener.start()] + table + text[end:]
 
 
+def _stock_months_cell() -> str:
+    demanded = "GreaterThan_CFixedPoint(Market.GetDemand(GoodsMarketEntry.GetGoods), '(CFixedPoint)0')"
+    return (f"widget = {{ # PP: the stock in months of the market's demand, the bar full at {STOCK_MONTHS_BAR_MAX} months\n"
+            f"\tsize = {{ {STOCK_MONTHS_CELL_WIDTH} 22 }}\n"
+            "\tdatacontext = \"[SelectedMarketLateralView.GetMarket]\"\n\n"
+            # the tooltip divides too: only in the widget that a market without demand hides
+            f"\twidget = {{\n\t\tvisible = \"[{demanded}]\"\n\t\ttooltip = \"PP_MARKET_STOCK_MONTHS_TT\"\n"
+            f"\t\tsize = {{ {STOCK_MONTHS_BAR_WIDTH} 20 }}\n\t\tparentanchor = vcenter\n\n"
+            "\t\tprogressbar_framed = {\n\t\t\tsize = { 100% 100% }\n\t\t\tusing = progress_bar_green_alt\n"
+            f"\t\t\tvalue = \"[FixedPointToFloat({STOCK_MONTHS})]\"\n\t\t\tmin = 0\n\t\t\tmax = {STOCK_MONTHS_BAR_MAX}\n\t\t}}\n\n"
+            "\t\ttext_single = {\n\t\t\tsize = { 100% 100% }\n\t\t\tautoresize = no\n"
+            "\t\t\talign = center|nobaseline\n\t\t\tusing = Font_Size_Small\n"
+            f"\t\t\traw_text = \"[{STOCK_MONTHS}|1]\"\n\t\t}}\n\t}}\n}}\n")
+
+
 def port_market_stockpile(text: str, what: str = f"vanilla {MARKET_GOODS}") -> str:
     """The market's goods rows: vanilla's 5 px vertical stockpile bar becomes a wide bar with the fill in whole percent
     on it and the stockpile amount beside it (Jan, 2026-11-01: the thin bar was unreadable; the panel is wider for it,
-    port_market_view), the header buttons follow the columns (MARKET_HEADER_WIDTHS), and the row's action buttons
+    port_market_view), then a bar with the months stored (_stock_months_cell), the header buttons follow the columns
+    (MARKET_HEADER_WIDTHS), and the row's action buttons
     are hidden in observer mode in a box that keeps their room: their checks (CanGoodGetProduced and the like) run
     the producing buildings' country_potential on the observer's empty country and logged about a thousand script
     errors a second while the panel was open. The header follows the columns (port_market_columns)."""
@@ -1065,7 +1107,7 @@ def port_market_stockpile(text: str, what: str = f"vanilla {MARKET_GOODS}") -> s
             f"\t\t\ttext = \"[{amount}|0]\"\n\t\t}}\n\n"
             f"\t\ttext_single = {{\n\t\t\tvisible = \"[Not({stocked})]\"\n\t\t\tlayoutpolicy_horizontal = expanding\n"
             "\t\t\tautoresize = no\n\t\t\tsize = { -1 20 }\n\t\t\talign = right|nobaseline\n\t\t\tusing = Font_Size_Small\n"
-            f"\t\t\ttext = \"[{amount}|0]\"\n\t\t\tdefault_format = \"#weak\"\n\t\t}}\n\t}}\n}}\n")
+            f"\t\t\ttext = \"[{amount}|0]\"\n\t\t\tdefault_format = \"#weak\"\n\t\t}}\n\t}}\n}}\n\n" + _stock_months_cell())
     text = text[:opener[0].start()] + _indent(cell, len(ind)).rstrip("\n") + text[end:]
     # the action buttons: in a box of their size, shown to a player only
     actions = list(re.finditer(r"(?m)^([ \t]*)hbox = \{\n[ \t]*spacing = 3\n[ \t]*header_button_left = \{\n", text))
@@ -1126,6 +1168,12 @@ def _sort_header(ind: str, columns: list[tuple[str | None, int]]) -> str:
     for name, width in columns:
         if name is None:
             out += f"{ind}\twidget = {{ # the rows' arrow between exports and balance\n{ind}\t\tsize = {{ {width} 1 }}\n{ind}\t}}\n\n"
+        elif name == STOCK_MONTHS_HEADER:
+            out += (f"{ind}\twidget = {{ # the months stored: no sort key in the engine, so an icon and not a button\n"
+                    f"{ind}\t\tlayoutpolicy_vertical = expanding\n{ind}\t\tsize = {{ {width} -1 }}\n"
+                    f'{ind}\t\ttooltip = "PP_MARKET_STOCK_MONTHS_HEADER_TT"\n\n'
+                    f"{ind}\t\ticon = {{\n{ind}\t\t\tparentanchor = center\n{ind}\t\t\tsize = {{ 24 24 }}\n"
+                    f'{ind}\t\t\ttexture = "gfx/interface/icons/sort/monthly_progress.dds"\n{ind}\t\t}}\n{ind}\t}}\n\n')
         else:
             out += (f'{ind}\tsort_by_key_button = {{\n{ind}\t\tname = "{name}"\n{ind}\t\tlayoutpolicy_vertical = expanding\n'
                     f"{ind}\t\tsize = {{ {width} -1 }}\n{ind}\t}}\n\n")
@@ -1164,12 +1212,13 @@ def port_market_columns(text: str, what: str = f"vanilla {MARKET_GOODS}") -> str
     headers = list(re.finditer(r'(?m)^([ \t]*)blockoverride "sort_buttons_filtered_list" \{\n', text))
     if len(headers) != 2:
         raise ValueError(f"{what}: expected 2 sort headers, found {len(headers)}")
-    specs = [list(zip(MARKET_COLUMNS, [STOCKPILE_CELL_WIDTH, *widths[0]])), list(zip(IN_RANGE_COLUMNS, widths[1]))]
+    specs = [list(zip(MARKET_COLUMNS, [STOCKPILE_CELL_WIDTH, STOCK_MONTHS_CELL_WIDTH, *widths[0]])),
+             list(zip(IN_RANGE_COLUMNS, widths[1]))]
     for i in (1, 0):
         m = headers[i]
         end = _block_end(text, text.index("{", m.start()))
         names = re.findall(r'name = "(\w+)"', text[m.start():end])
-        columns = [c for c, _ in specs[i] if c]
+        columns = [c for c, _ in specs[i] if c and c != STOCK_MONTHS_HEADER]
         if names != ["name", *columns]:
             raise ValueError(f"{what}: the sort header has {names}")
         text = text[:m.start()] + _sort_header(m.group(1), [("name", lead), *specs[i]]) + text[end:]
@@ -1192,6 +1241,271 @@ def port_internal_goods(vanilla: str, rel: str) -> str:
     return t
 
 
+def plan_tab(ind: str) -> str:
+    """The Construction Plan's tab in the top-left panel's tab row: a ``button_panel_tab_alt`` like its neighbours that
+    toggles the plan window (GUI variable ``pp_cplan_open``) and places the Towns and Buildings tab's tiles. Only for a
+    player who plays a country: an observer's scripted GUI commands are dropped."""
+    block = _block(f"button_panel_tab_alt = {{ {PLAN_TAB_MARKER}", [
+        f'visible = "{PLAN_TAB_VISIBLE}"',
+        f'down = "{PLAN_TAB_DOWN}"',
+        'onmousehierarchyenter = "[ResetHighlightedTab]"',
+        f'tooltip = "{PLAN_TAB_TOOLTIP}"',
+        *(f'onclick = "{click}"' for click in PLAN_TAB_CLICKS),
+        "",
+        "using = layoutpolicy_expanding",
+        "",
+        "button = {",
+        "\talwaystransparent = yes",
+        "\tsize = { 26 26 }",
+        "\tparentanchor = center",
+        f'\ttexture = "{PLAN_TAB_ICON}"',
+        "\ttexture_density = 2",
+        "",
+        "\tusing = button_panel_tab_icon_effect",
+        f'\tblockoverride "icon_effect_visible" {{ visible = "{PLAN_TAB_DOWN}" }}',
+        f'\tblockoverride "icon_effect_color"{{ color = {{ {PLAN_TAB_COLOR} }} }}',
+        "}",
+    ]).rstrip("\n")
+    return block.replace("\n", "\n" + ind).replace(ind + "\n", "\n")   # blank lines stay empty
+
+
+def port_left_panel(t: str) -> str:
+    """Vanilla's top-left panel with one more tab at the end of its tab row: the Construction Plan (Jan, 2026-11-20:
+    the opener docked under the row stuck out). Last, because an invisible child keeps its room in this hbox (vanilla
+    sets no ignoreinvisible): for an observer the hidden tab leaves its gap at the row's end, not between two tabs."""
+    what = f"vanilla {LEFT_PANEL}"
+    row = t.find('name = "tabs_buttons"')
+    if row < 0:
+        raise ValueError(f"{what}: no tabs_buttons widget")
+    found = list(re.finditer(r"(?m)^([ \t]*)button_panel_tab_alt = \{ ### decisions tab\n", t))
+    if len(found) != 1 or found[0].start() < row:
+        raise ValueError(f"{what}: expected 1 decisions tab in the tab row, found {len(found)}")
+    m = found[0]
+    end = _block_end(t, t.index("{", m.start()))
+    return t[:end] + "\n\n" + m.group(1) + plan_tab(m.group(1)) + t[end:]
+
+
+# the advance tree: research time at a glance (Jan, 2026-11-25). A line in the card of every advance the country has not
+# researched: years = the advance's research cost / (12 x the country's monthly research), green under FAST years (a plain 25-point advance at one research point a month takes 2.1),
+# yellow up to SLOW, red from SLOW. The cost comes from two global variable maps keyed by the advance that advance_research_cost.py
+# writes at game start (the GUI's own Advance.GetResearchCost is the cost factor cut to a whole number); the country's
+# research is engine data. A variable lookup and a few sums per node: nothing here runs script per frame.
+TECH_VIEW = "technology_lateralview.gui"
+ADVANCE_TIME_GUI = "shared/pp_advance_time.gui"
+ADVANCE_TIME_FAST_YEARS = 3
+ADVANCE_TIME_SLOW_YEARS = 6
+ADVANCE_TIME_MARK = "### PP: research time"
+# the card's badge: size, distance from the card button's right edge and from its top (the button is the 270 x 270 node)
+ADVANCE_TIME_BADGE = (64, 42)
+ADVANCE_TIME_BADGE_RIGHT = 14
+ADVANCE_TIME_BADGE_TOP = 62
+# the two node forms of a not-yet-researched advance: the round icon when zoomed out, the card when zoomed in
+_ADVANCE_NODE_FORMS = (
+    ('visible = "[And3(Not(AdvanceNode.GetItem.IsOwned), Not(AdvanceNode.GetItem.IsCurrentResearch), '
+     'AdvanceNode.ShowSimplifiedVersion(TechnologyLateralView.Self))]"', "pp_advance_time_chip_round"),
+    ('visible = "[And(Not(AdvanceNode.GetItem.IsOwned), Not(AdvanceNode.ShowSimplifiedVersion(TechnologyLateralView.Self)))]"',
+     "pp_advance_time_chip"),
+)
+
+
+def _advance_cost_variable(name: str, item: str) -> str:
+    return f"GetVariableFromGlobalVariableMap('{name}', {item}.GetDefinition.MakeScope)"
+
+
+def advance_cost_known(item: str = "AdvanceNode.GetItem") -> str:
+    """GUI condition: the advance's cost variable is set (a save older than the cost pass has none)."""
+    return f"{_advance_cost_variable('pp_advance_cost', item)}.IsSet"
+
+
+def advance_cost(item: str = "AdvanceNode.GetItem") -> str:
+    """GUI expression (float): the advance's research cost now (the past-age cost once the game discounts it)."""
+    current = f"FixedPointToFloat({_advance_cost_variable('pp_advance_cost', item)}.GetValue)"
+    past = f"FixedPointToFloat({_advance_cost_variable('pp_advance_cost_past', item)}.GetValue)"
+    return f"Select_float({item}.GetAdvance.HasResearchCostDiscount, {past}, {current})"
+
+
+def advance_years(item: str = "AdvanceNode.GetItem") -> str:
+    """GUI expression (float): years the player's country needs for the advance at its present research."""
+    monthly = ("Multiply_float(FixedPointToFloat(GetPlayer.GetModifier('research_speed')), "
+               "Add_float('(float)1', FixedPointToFloat(GetPlayer.GetModifier('research_speed_modifier'))))")
+    return f"Divide_float({advance_cost(item)}, Max_float('(float)0.12', Multiply_float('(float)12', {monthly})))"
+
+
+def advance_time_gui() -> str:
+    """The research-time badge's text formats and templates (shared/pp_advance_time.gui).
+
+    Inside the card, at its top (Jan, 2026-11-25: "it should be in the space of the advancement thing ... not dangling
+    around ... write years out ... classy as it did before", then "the years thing has to be somewhere at the top,
+    where it can't be hidden" by a card whose effect rows scroll): the number over the word "years" in the card's upper
+    right corner, beside the medallion, in the titles' own lettering (header font, italic) on a faint dark plate that
+    keeps it readable over the unlock artwork. The number's colour carries the length."""
+    years = advance_years()
+    fast = f"LessThan_float({years}, '(float){ADVANCE_TIME_FAST_YEARS}')"
+    slow = f"LessThan_float({years}, '(float){ADVANCE_TIME_SLOW_YEARS}')"
+    bands = (("fast", f"[{fast}]", "pp_advance_time_fast"),
+             ("middling", f"[And(Not({fast}), {slow})]", "pp_advance_time_middling"),
+             ("slow", f"[Not({slow})]", "pp_advance_time_slow"))
+    glow = "glow_color:{0.0,0.0,0.0,0.7};glow_offset:{1.0,2.0}"
+    lines = [
+        "# GENERATED by tools/port_vanilla_gui.py (advance_time_gui); do not edit.",
+        "# Research time of an advance in years at the country's present research, shown at the top of the advance card.",
+        "textformatting = {",
+    ]
+    for name, colour in (("fast", "0.52,0.84,0.45"), ("middling", "0.94,0.85,0.6"), ("slow", "0.93,0.50,0.42"),
+                         ("unit", "0.86,0.82,0.72")):
+        lines += [
+            "\tformat = {",
+            f"\t\tname = pp_advance_time_{name}",
+            f'\t\tformat = "font:HeadersFont;italic;color:{{{colour}}};{glow}"',
+            "\t}",
+        ]
+    lines += [
+        "}",
+        "",
+        "# the number, in the colour of its length",
+        "template pp_advance_time_number {",
+    ]
+    for name, visible, fmt in bands:
+        lines += [
+            f"\ttext_single = {{ # {name}",
+            f'\t\tvisible = "{visible}"',
+            "\t\tsize = { 100% 100% }",
+            "\t\tautoresize = no",
+            "\t\talign = center|nobaseline",
+            f'\t\traw_text = "[{years}|1]"',
+            "\t\tusing = Font_Size_Medium",
+            f'\t\tdefault_format = "#{fmt}"',
+            "\t}",
+        ]
+    lines += [
+        "}",
+        "",
+        "# the badge: number over the word, on a faint dark plate",
+        "template pp_advance_time_badge {",
+        "\tbackground = {",
+        '\t\ttexture = "gfx/interface/component_tiles/square_tile.dds"',
+        "\t\ttexture_density = 2",
+        "\t\talpha = 0.55",
+        "\t\tmodify_texture = {",
+        "\t\t\tusing = color_black_texture",
+        "\t\t\tblend_mode = multiply",
+        "\t\t}",
+        "\t}",
+        "\twidget = {",
+        "\t\tsize = { 100% 26 }",
+        "\t\tparentanchor = hcenter|top",
+        "\t\tposition = { 0 1 }",
+        "\t\talwaystransparent = yes",
+        "\t\tusing = pp_advance_time_number",
+        "\t}",
+        "\ttext_single = {",
+        "\t\tsize = { 100% 18 }",
+        "\t\tparentanchor = hcenter|bottom",
+        "\t\tposition = { 0 -2 }",
+        "\t\tautoresize = no",
+        "\t\talign = center|nobaseline",
+        "\t\traw_text = \"[Localize('PP_ADVANCE_YEARS_UNIT')]\"",
+        "\t\tusing = Font_Size_Small",
+        '\t\tdefault_format = "#pp_advance_time_unit"',
+        "\t}",
+        "}",
+        "",
+        "# on the card (zoomed in): the upper right corner, beside the medallion. In the card's button (270 x 270) ...",
+        "template pp_advance_time_chip {",
+        "\twidget = {",
+        '\t\tname = "pp_advance_time"',
+        f"\t\tsize = {{ {ADVANCE_TIME_BADGE[0]} {ADVANCE_TIME_BADGE[1]} }}",
+        "\t\tparentanchor = right|top",
+        f"\t\tposition = {{ -{ADVANCE_TIME_BADGE_RIGHT} {ADVANCE_TIME_BADGE_TOP} }}",
+        f'\t\tvisible = "[{advance_cost_known()}]"',
+        "\t\talwaystransparent = yes",
+        "\t\tusing = pp_advance_time_badge",
+        "\t}",
+        "}",
+        "",
+        "# ... and in every unlock artwork widget (305 x 102, 2 below the card's top), which is drawn over the button: the same spot",
+        "template pp_advance_time_chip_art {",
+        "\twidget = {",
+        '\t\tname = "pp_advance_time"',
+        f"\t\tsize = {{ {ADVANCE_TIME_BADGE[0]} {ADVANCE_TIME_BADGE[1]} }}",
+        "\t\tparentanchor = right|top",
+        f"\t\tposition = {{ -{ADVANCE_TIME_BADGE_RIGHT + (305 - 270) // 2} {ADVANCE_TIME_BADGE_TOP - 2} }}",
+        f'\t\tvisible = "[{advance_cost_known()}]"',
+        "\t\talwaystransparent = yes",
+        "\t\tusing = pp_advance_time_badge",
+        "\t}",
+        "}",
+        "",
+        "# on the round icon (far zoom): number and word on one line directly under the icon",
+        "template pp_advance_time_chip_round {",
+        "\tflowcontainer = {",
+        '\t\tname = "pp_advance_time"',
+        "\t\tparentanchor = hcenter|bottom",
+        "\t\tposition = { 0 8 }",
+        f'\t\tvisible = "[{advance_cost_known()}]"',
+        "\t\tallow_outside = yes",
+        "\t\talwaystransparent = yes",
+        "\t\tdirection = horizontal",
+        "\t\tspacing = 6",
+        "\t\twidget = {",
+        "\t\t\tsize = { 60 34 }",
+        "\t\t\talwaystransparent = yes",
+        "\t\t\tusing = pp_advance_time_number",
+        "\t\t}",
+        "\t\ttext_single = {",
+        "\t\t\tsize = { 70 34 }",
+        "\t\t\tautoresize = no",
+        "\t\t\talign = left|nobaseline",
+        "\t\t\traw_text = \"[Localize('PP_ADVANCE_YEARS_UNIT')]\"",
+        "\t\t\tusing = Font_Size_Medium",
+        '\t\t\tdefault_format = "#pp_advance_time_unit"',
+        "\t\t}",
+        "\t}",
+        "}",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def _append_using(t: str, opening: int, template: str) -> str:
+    """`using = <template>` as the last child of the block that opens at `opening` (last = drawn on top in it)."""
+    end = _block_end(t, opening)
+    close = t.rfind("}", 0, end)
+    close_line = t.rfind("\n", 0, close) + 1
+    ind = t[close_line:close] + "\t"
+    return t[:close_line] + f"\n{ind}using = {template} {ADVANCE_TIME_MARK}\n" + t[close_line:]
+
+
+def port_technology_view(t: str) -> str:
+    """Vanilla's advance tree with the research-time badge on every advance that is not researched.
+
+    The card (zoomed in) draws its button (the effect rows) above the card itself and the unlock artwork above the
+    button, and a widget added to the node itself ends up behind all of it (seen in game 2026-11-25). So the badge is
+    the last child of the card's button (`# button not in progress`) and of each of the six `#unlock` artwork widgets:
+    whichever of them is on top carries it, always at the same spot. The round icon (far zoom) gets it as the last
+    child of its button."""
+    what = f"vanilla {TECH_VIEW}"
+    for visible, template in _ADVANCE_NODE_FORMS:
+        if t.count(visible) != 1:
+            raise ValueError(f"{what}: expected 1 node with {visible}, found {t.count(visible)}")
+        at = t.index(visible)
+        node = t.rfind("{", 0, at)
+        if template != "pp_advance_time_chip":
+            t = _append_using(t, node, template)
+            continue
+        # back to front, so earlier insert positions stay valid
+        end = _block_end(t, node)
+        art = [m.start() for m in re.finditer(r"widget = \{\s*#unlock", t[at:end])]
+        if len(art) != 6:
+            raise ValueError(f"{what}: expected 6 unlock artwork widgets in the card node, found {len(art)}")
+        for start in reversed(art):
+            t = _append_using(t, t.index("{", at + start), "pp_advance_time_chip_art")
+        button = t.find("# button not in progress", at, _block_end(t, node))
+        if button < 0:
+            raise ValueError(f"{what}: the card node has no '# button not in progress' block")
+        t = _append_using(t, t.index("{", button), template)
+    return t
+
+
 def _read(path: Path) -> str:
     return path.read_text(encoding="utf-8-sig").replace("\r\n", "\n")
 
@@ -1211,6 +1525,9 @@ def ported(vanilla_game: Path, mod_root: Path) -> dict[str, str | None]:
     for rel in {**INTERNAL_GOODS_LISTS, **INTERNAL_GOODS_ICONS, **INTERNAL_GOODS_TABLES}:
         out[rel] = port_internal_goods(_read(vanilla_game / GUI / rel), rel)
     out[INTERNAL_GOODS_GUI] = internal_goods_gui(_read(vanilla_game / COOLTIP_TYPES))
+    out[LEFT_PANEL] = port_left_panel(_read(vanilla_game / GUI / LEFT_PANEL))
+    out[TECH_VIEW] = port_technology_view(_read(vanilla_game / GUI / TECH_VIEW))
+    out[ADVANCE_TIME_GUI] = advance_time_gui()
     for rel in RETIRED:
         out[rel] = None
     return out

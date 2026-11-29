@@ -1,0 +1,115 @@
+﻿# >>> eu5-building-pipeline:camel_herders:building
+camel_herders = {
+is_foreign = no
+increase_per_level_cost = 0.08
+pop_type = laborers
+max_levels = farm_capacity_max_camel_herders
+employment_size = 1.25
+category = rgo_building_category
+custom_tags = { pp_food_security_priority pp_staple_food_priority farming_capacity }
+# the AI answers a low province store (pp_food_urgency_weight, flat)
+ai_construct_weight = {
+    value = 0
+    add = pp_food_urgency_weight
+    add = pp_market_short_camels
+}
+icon = camel_herders
+rural_settlement = yes
+town = yes
+city = yes
+megalopolis = yes
+build_time = rural_build_time
+construction_demand = basic_construction_needs
+ai_forbid_shutdown = no
+forbidden_for_estates = no
+important_for_AI = no
+
+location_potential = {
+    raw_material = goods:camels
+}
+
+unique_production_methods = {
+    pp_camel_herders_base_camels = {
+        icon_type = building_type
+        icon = camel_herders
+        manual_labor = 0.051
+        produced = camels
+        output = 0.085
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_camel_herders_free_range = {
+        icon_type = building_type
+        icon = camel_herders
+        category = building_maintenance
+    }
+    pp_camel_herders_millet_fodder = {
+        icon_type = building_type
+        icon = camel_herders
+        millet = 0.26 # millet and sorghum feed
+        leather = 0.025 # saddles and girths
+        manual_labor = 0.07
+        produced = camels
+        output = 0.155
+        category = building_maintenance
+    }
+    pp_camel_herders_well_circuits = {
+        icon_type = building_type
+        icon = camel_herders
+        salt = 0.045 # salt licks on the well round
+        leather = 0.04 # water skins and well buckets
+        manual_labor = 0.08
+        produced = camels
+        output = 0.155
+        category = building_maintenance
+    }
+    pp_camel_herders_dates_and_fish = {
+        icon_type = building_type
+        icon = camel_herders
+        fruit = 0.17 # dates and date stones
+        fish = 0.12 # sun-dried sardines
+        leather = 0.025 # saddles and girths
+        manual_labor = 0.08
+        produced = camels
+        output = 0.155
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_camel_herders_provision = {
+        icon_type = goods
+        icon = camels
+        camels = 0.038
+        produced = local_food
+        output = 1.224
+        debug_max_profit = 2.149
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_camel_herders_market_sales = {
+        icon_type = goods
+        icon = camels
+        offset = 0.017
+        produced = camels
+        output = 0.006
+        category = building_maintenance
+    }
+}
+
+raw_modifier = {
+  pp_levels_camel_herders = 1
+  local_pp_staple_levels = 1  # counts toward the province's Cookshop cap like a farm level (a staple food maker)
+  local_population_capacity = -2
+}
+
+modifier = {
+	local_laborers_desired_pop = 5 # job_room
+    # 2026-11-28 (Jan's food set): x0.9, was 0.25. 2026-11-28 (Jan, labour price): 0.225 -> 0.73, so a level
+    # makes at least 0.2 food more than its workers made as subsistence peasants (tests/test_land_farm_food.py)
+    local_monthly_food = 0.73
+}
+	can_close = no # building_shutdown
+}
+# <<< eu5-building-pipeline:camel_herders:building

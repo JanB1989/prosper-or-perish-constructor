@@ -1,0 +1,23 @@
+﻿l_english:
+
+# >>> eu5-building-pipeline:fruit_orchard:localization
+  fruit_orchard_slot_0: "Fruit Trees"
+  fruit_orchard_slot_1: "Beekeeping"
+  fruit_orchard_slot_2: "Orchard Work"
+  fruit_orchard_slot_3: "Provisioning"
+  pp_fruit_orchard_base_fruit: "Fruit Trees"
+  pp_fruit_orchard_base_fruit_desc: "The trees themselves: what the orchard yields with plain picking before any orchard work."
+  pp_fruit_orchard_maintenance: "[ShowBuildingTypeName('fruit_orchard')|e] Maintenance"
+  pp_fruit_orchard_maintenance_desc: "Orchard keepers prune the trees in winter, stake the young ones and pick the fruit into wooden crates. A tended orchard bears more evenly than trees left to themselves."
+  pp_fruit_orchard_no_primary: "No Orchard Work"
+  pp_fruit_orchard_no_primary_desc: "No pruning or staking is done here; the trees bear as they grow."
+  pp_fruit_orchard_no_beekeeping: "No Beekeeping"
+  pp_fruit_orchard_no_beekeeping_desc: "No hives are kept here; the household leaves the bees to the wild."
+  pp_fruit_orchard_cottage_hives: "Cottage Hives"
+  pp_fruit_orchard_cottage_hives_desc: "A few skeps stand among the fruit trees. The bees work the blossom in spring and help it set, and the household takes the wax as a modest sideline."
+  pp_fruit_orchard_provision: "Provision with Fruit"
+  pp_fruit_orchard_provision_desc: "The household buys its own fruit back and cooks for the province. The lower the province store is, the more food it makes of it."
+  pp_fruit_orchard_market_sales: "Market Sales"
+  pp_fruit_orchard_market_sales_desc: "A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price."
+  fruit_orchard_slot_4: "Market"
+# <<< eu5-building-pipeline:fruit_orchard:localization

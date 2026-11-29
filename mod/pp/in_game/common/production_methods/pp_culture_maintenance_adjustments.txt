@@ -1,0 +1,43 @@
+﻿# Library upkeep per level (2026-11-29 half steps, AGENTS.md "Education buildings in half steps"): no paper (paper is
+# tight all game), books and glass cut so that the upkeep is about 1 % of the first level's price a month like the other
+# education buildings (it was 1.5 %; paper 0.2, books 0.5, glass 0.1 until then).
+pp_library_maintenance = {
+	icon_type = building_type
+	icon = library
+	books = 0.1
+	glass = 0.025
+	category = building_maintenance
+}
+
+# Schools (literacy rework 2026-11-25, Jan): upkeep per level. Provisional amounts, change them here only (Jan: watch
+# goods demand). No paper, no lumber. Icons are placeholders (the vanilla buildings below) until the schools' own are
+# installed. 2026-11-29 half steps: half per level (beeswax 0.03 / 0.05, clay 0.1, books 0.15, labour 0.5 until then).
+pp_village_school_maintenance = {
+	icon_type = building_type
+	icon = pp_village_school
+	beeswax = 0.015 # candles
+	clay = 0.05 # slates and writing tablets
+	manual_labor = 0.25
+	category = building_maintenance
+}
+
+pp_trade_school_maintenance = {
+	icon_type = building_type
+	icon = pp_trade_school
+	books = 0.075 # reckoning books and ledgers
+	beeswax = 0.025
+	manual_labor = 0.25
+	category = building_maintenance
+}
+
+# Academy of Sciences (education pyramid 2026-11-27): upkeep per level. Provisional. Halved 2026-11-29 with the half
+# steps (half the effect per level, twice the levels; was books, paper, glass 0.5 and tools 0.2).
+pp_academy_of_sciences_maintenance = {
+	icon_type = building_type
+	icon = pp_academy_of_sciences
+	books = 0.25
+	paper = 0.25
+	glass = 0.25 # lenses and vessels
+	tools = 0.1 # instruments
+	category = building_maintenance
+}

@@ -1,0 +1,105 @@
+﻿# >>> eu5-building-pipeline:alum_works:building
+alum_works = {
+is_foreign = no
+increase_per_level_cost = 0.14
+price = pp_alum_works_price
+max_levels = pp_rural_building_cap_tier_1
+pop_type = laborers
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+category = rgo_building_category
+icon = alum_works
+rural_settlement = yes
+town = yes
+city = yes
+megalopolis = yes
+obsolete = alum_quarry
+build_time = workshop_build_time
+
+location_potential = {
+    raw_material = goods:alum
+}
+construction_demand = workshop_construction
+ai_forbid_shutdown = no
+forbidden_for_estates = no
+important_for_AI = no
+
+unique_production_methods = {
+    pp_alum_works_base_alum = {
+        icon_type = building_type
+        icon = alum_works
+        manual_labor = 0.048
+        produced = alum
+        output = 0.08
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_alum_works_no_secondary = {
+        icon_type = building_type
+        icon = alum_works
+        category = building_maintenance
+    }
+    pp_alum_works_clay = {
+        icon_type = building_type
+        icon = alum_works
+        lumber = 0.043 # barrows, troughs
+        tools = 0.005 # spades
+        manual_labor = 0.026
+        produced = clay
+        output = 0.252
+        category = building_maintenance
+    }
+    pp_alum_works_stone = {
+        icon_type = building_type
+        icon = alum_works
+        lumber = 0.062 # skids, barrows
+        tools = 0.006 # hammers
+        manual_labor = 0.04
+        produced = stone
+        output = 0.16
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_alum_works_no_primary = {
+        icon_type = building_type
+        icon = alum_works
+        category = building_maintenance
+    }
+    pp_alum_works_alum = {
+        icon_type = building_type
+        icon = alum_works
+        lumber = 0.32 # leaching pits, cisterns
+        tools = 0.071 # picks, hammers
+        coal = 0.22 # calcining and boiling fuel
+        lead = 0.089 # lead boiling pans
+        manual_labor = 0.43
+        produced = alum
+        output = 0.672
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_alum_works_market_sales = {
+        icon_type = goods
+        icon = alum
+        offset = 0.017
+        produced = alum
+        output = 0.006
+        category = building_maintenance
+    }
+}
+
+
+modifier = {
+	local_laborers_desired_pop = 3.2 # job_room
+    local_population_growth = -0.00008
+    local_migration_attraction = 0.005
+}
+	can_close = no # building_shutdown
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_alum
+}
+}
+# <<< eu5-building-pipeline:alum_works:building

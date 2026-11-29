@@ -1,0 +1,21 @@
+﻿l_english:
+
+# >>> eu5-building-pipeline:cannon_foundry:localization
+  cannon_foundry_slot_0: "Ammunition"
+  pp_cannon_foundry_ammunition_maintenance: "Ammunition"
+  pp_cannon_foundry_ammunition_maintenance_desc: "The works cast lead balls for canister and mix saltpetre into gunpowder for the charges. A field battery needs a steady supply of both to stay in action."
+  cannon_foundry_slot_1: "[ShowBuildingTypeName('cannon_foundry')|e] Work"
+  pp_cannon_foundry_cannon_foundry_maintenance: "Bronze Cannons"
+  pp_cannon_foundry_cannon_foundry_maintenance_desc: "Founders melt copper and tin together in a reverberatory furnace and pour the bronze into a clay mould buried upright in a pit. The cooled gun is then bored, chased and proved."
+  pp_cannon_foundry_market_sales: "Market Sales"
+  pp_cannon_foundry_market_sales_desc: "A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price."
+  cannon_foundry_slot_2: "Market"
+  pp_cannon_foundry_legacy_cannon_workshop_ammunition_iron_maintenance: "$cannon_workshop_ammunition_iron_maintenance$ (Old Ways)"
+  pp_cannon_foundry_legacy_cannon_workshop_ammunition_iron_maintenance_desc: "An older way of working, kept from the [ShowBuildingTypeName('cannon_workshop')|e]. It still runs on its old materials, but turns out less per level than the methods of this age."
+  pp_cannon_foundry_legacy_cannon_workshop_ammunition_stone_maintenance: "$cannon_workshop_ammunition_stone_maintenance$ (Old Ways)"
+  pp_cannon_foundry_legacy_cannon_workshop_ammunition_stone_maintenance_desc: "An older way of working, kept from the [ShowBuildingTypeName('cannon_workshop')|e]. It still runs on its old materials, but turns out less per level than the methods of this age."
+  pp_cannon_foundry_legacy_cannon_workshop_bronze_maintenance: "$cannon_workshop_bronze_maintenance$ (Old Ways)"
+  pp_cannon_foundry_legacy_cannon_workshop_bronze_maintenance_desc: "An older way of working, kept from the [ShowBuildingTypeName('cannon_workshop')|e]. It still runs on its old materials, but turns out less per level than the methods of this age."
+  pp_cannon_foundry_legacy_cannon_workshop_iron_maintenance: "$cannon_workshop_iron_maintenance$ (Old Ways)"
+  pp_cannon_foundry_legacy_cannon_workshop_iron_maintenance_desc: "An older way of working, kept from the [ShowBuildingTypeName('cannon_workshop')|e]. It still runs on its old materials, but turns out less per level than the methods of this age."
+# <<< eu5-building-pipeline:cannon_foundry:localization

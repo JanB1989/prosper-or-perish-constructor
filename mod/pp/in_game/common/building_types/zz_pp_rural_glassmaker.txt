@@ -1,0 +1,84 @@
+﻿# >>> eu5-building-pipeline:rural_glassmaker:building
+REPLACE:rural_glassmaker = {
+# manufacturing tiers 2026-10-06: tier 1, own methods x0.7 goods in and out
+audio_tier = 1
+is_foreign = no
+pop_type = laborers
+max_levels = guild_max_level
+startup_ramp_target = rural_startup_ramp_target
+forbidden_for_estates = no # every production building is open to estates (Jan 2026-11-22)
+category = basic_industry_category
+employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+rural_settlement = yes
+town = no
+city = no
+location_potential = {
+    is_produced_in_location_market = goods:sand
+}
+build_time = rural_build_time
+# location-gated methods 2026-11-22 (Jan): forest glass, the furnace moved into broadleaf and mixed woods for their
+# fuel and ash. A slot of its own with an empty method first (location_methods.py); the vegetation never changes.
+unique_production_methods = {
+    pp_rural_glassmaker_no_forest_glass = {
+        icon_type = building_type
+        icon = rural_glassmaker
+        category = building_maintenance
+    }
+    pp_rural_glassmaker_forest_glass = {
+        icon_type = goods
+        icon = glass
+        location_allow = {
+            OR = {
+                vegetation = forest
+                vegetation = ha1300_veg_mixed_forest
+                vegetation = woods
+            }
+        }
+        sand = 0.018
+        lumber = 0.006 # furnace wood and potash from its ash
+        manual_labor = 0.01
+        produced = glass
+        output = 0.016 # add-on rule: about 11 % of the glassmaker's output (glass is balanced); 0.015 sat exactly at the 1.2 limit
+        category = building_maintenance
+    }
+}
+unique_production_methods = {
+    pp_rural_glassmaker_rural_glassmaker_maintenance = {
+        icon_type = building_type
+        icon = rural_glassmaker
+        sand = 0.49
+        manual_labor = 0.12
+        produced = glass
+        output = 0.14
+        debug_max_profit = rural_profit_margin
+        category = guild_input
+    }
+}
+unique_production_methods = {
+    pp_rural_glassmaker_market_sales = {
+        icon_type = goods
+        icon = glass
+        offset = 0.017
+        produced = glass
+        output = 0.006
+        category = building_maintenance
+    }
+}
+construction_demand = village_construction
+modifier = {
+	local_laborers_desired_pop = 3.2 # job_room
+    local_glass_output_modifier = -0.005  # manufacturing tiers 2026-10-06: stack malus per staffed level
+}
+# Non-raw producer: double price and triple level cost (2026-09-30, urbanisation brake).
+increase_per_level_cost = 0.34
+price = pp_rural_glassmaker_price
+raw_modifier = {
+    local_pp_glass_line_levels = 1  # manufacturing tiers 2026-10-06: line levels for the town rights
+}
+	can_close = no # building_shutdown
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_glass
+}
+}
+# <<< eu5-building-pipeline:rural_glassmaker:building

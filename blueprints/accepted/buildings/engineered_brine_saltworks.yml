@@ -116,11 +116,11 @@ building:
             category = building_maintenance
         }
         pp_engineered_brine_saltworks_pumped_brine_channels = {
-            lumber = 0.55 # bored log brine pipes, pump rods
-            tools = 0.075 # pump valves, fittings
-            pottery = 0.23 # storage jars, pipe joints
-            clay = 0.2 # puddled channel linings
-            manual_labor = 0.13
+            lumber = 0.5 # bored log brine pipes, pump rods
+            tools = 0.068 # pump valves, fittings
+            pottery = 0.21 # storage jars, pipe joints
+            clay = 0.18 # puddled channel linings
+            manual_labor = 0.27
             produced = salt
             output = 0.330
             category = building_maintenance
@@ -131,11 +131,11 @@ building:
             category = building_maintenance
         }
         pp_engineered_brine_saltworks_mineral_fired_pans = {
-            coal = 0.42 # pan fuel
-            clay = 0.4 # furnace linings, pan seals
-            pottery = 0.23 # brine vessels
-            tools = 0.07 # iron pans
-            manual_labor = 0.11
+            coal = 0.37 # pan fuel
+            clay = 0.36 # furnace linings, pan seals
+            pottery = 0.2 # brine vessels
+            tools = 0.062 # iron pans
+            manual_labor = 0.29
             produced = salt
             output = 0.363
             category = building_maintenance
@@ -143,9 +143,9 @@ building:
     }
     unique_production_methods = {
         pp_engineered_brine_saltworks_market_sales = {
-            offset = 0.01
+            offset = 0.019
             produced = salt
-            output = 0.002
+            output = 0.004
             category = building_maintenance
         }
     }
@@ -173,10 +173,15 @@ localization:
     engineered_brine_saltworks: Engineered Brine Saltworks
     engineered_brine_saltworks_desc: Pumped brine channels, concentration houses, and larger panhouses make inland brine sites more productive when late manufactories can organize the works.
     pp_engineered_brine_saltworks_base_salt: Surveyed Brine Works
+    pp_engineered_brine_saltworks_base_salt_desc: "The surveyed brine works: what the springs and wells give before the works improve on them."
     pp_engineered_brine_saltworks_no_concentration: No Brine Concentration
+    pp_engineered_brine_saltworks_no_concentration_desc: "The works go without this step and boil the brine as it comes from the spring."
     pp_engineered_brine_saltworks_pumped_brine_channels: Pumped Brine Channels
+    pp_engineered_brine_saltworks_pumped_brine_channels_desc: "Pumps lift the brine into pipes of bored logs and clay-lined channels that carry it to the boiling houses, even over long distances. In Bavaria a brine line of this kind reached the forests of Traunstein early in the seventeenth century."
     pp_engineered_brine_saltworks_wood_fired_pans: Wood-Fired Pans
+    pp_engineered_brine_saltworks_wood_fired_pans_desc: "The pans are fired with wood from the surrounding forests, as the saltworks have always done."
     pp_engineered_brine_saltworks_mineral_fired_pans: Mineral-Fired Pans
+    pp_engineered_brine_saltworks_mineral_fired_pans_desc: "Coal replaces wood under larger iron pans set on lined furnaces. Coal-fired salt pans grew up beside the coalfields of Scotland and northern England, and they let a saltworks grow beyond what its forests could feed."
     pp_engineered_brine_saltworks: Brine Engineering
     pp_engineered_brine_saltworks_desc: Manufactories and Enlightenment-era works organization support pumped brine channels, concentration houses, and larger panhouses for inland salt production.
     pp_engineered_brine_saltworks_market_sales: Market Sales

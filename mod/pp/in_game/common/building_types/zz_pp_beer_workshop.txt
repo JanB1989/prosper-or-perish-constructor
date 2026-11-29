@@ -1,0 +1,135 @@
+﻿# >>> eu5-building-pipeline:beer_workshop:building
+REPLACE:beer_workshop = {
+# manufacturing tiers 2026-10-06: tier 2, own methods x1.3 goods in and out, margin +0.05
+audio_tier = 2
+is_foreign = no
+pop_type = burghers
+max_levels = workshop_max_level
+startup_ramp_target = workshop_startup_ramp_target
+category = consumer_goods_category
+employment_size = 0.287   # manufacturing tiers 2026-10-06: 0.25 after the employment cut x1.15
+town = yes
+city = yes
+megalopolis = yes
+build_time = workshop_build_time
+graphical_tags = { factory_medium }
+unique_production_methods = {
+    pp_beer_workshop_maize_beer_workshop_maintenance = {
+        icon_type = goods
+        icon = maize
+        maize = 1.66
+        pottery = 0.39
+        manual_labor = 0.47
+        produced = beer
+        output = 1.493
+        debug_max_profit = workshop_profit_margin
+        category = workshop_input
+    }
+    pp_beer_workshop_fruit_beer_workshop_maintenance = {
+        icon_type = goods
+        icon = fruit
+        fruit = 1.23
+        lumber = 0.35 # casks, vats and press timber
+        tools = 0.07 # tools cut to a running cost (~10 %)
+        manual_labor = 0.48
+        produced = beer
+        output = 1.494
+        debug_max_profit = workshop_profit_margin
+        category = workshop_input
+    }
+    pp_beer_workshop_wheat_beer_workshop_maintenance = {
+        icon_type = goods
+        icon = wheat
+        wheat = 1.18
+        lumber = 0.38 # casks, mash tun and fuel for the boil
+        tools = 0.07 # tools cut to a running cost (~10 %)
+        manual_labor = 0.48
+        produced = beer
+        output = 1.494
+        debug_max_profit = workshop_profit_margin
+        category = workshop_input
+    }
+    pp_beer_workshop_millet_beer_workshop_maintenance = {
+        icon_type = goods
+        icon = millet
+        millet = 1.18
+        lumber = 0.38 # casks, mash tun and fuel for the boil
+        tools = 0.07 # tools cut to a running cost (~10 %)
+        manual_labor = 0.48
+        produced = beer
+        output = 1.494
+        debug_max_profit = workshop_profit_margin
+        category = workshop_input
+    }
+    pp_beer_workshop_rice_beer_workshop_maintenance = {
+        icon_type = goods
+        icon = rice
+        rice = 1.18
+        lumber = 0.38 # casks, steaming fuel and vats
+        tools = 0.07 # tools cut to a running cost (~10 %)
+        manual_labor = 0.48
+        produced = beer
+        output = 1.494
+        debug_max_profit = workshop_profit_margin
+        category = workshop_input
+    }
+    pp_beer_workshop_honey_beer_workshop_maintenance = {
+        icon_type = goods
+        icon = beeswax
+        beeswax = 0.3
+        millet = 0.62
+        lumber = 0.35 # casks, vats and fuel for the boil
+        tools = 0.07 # tools cut to a running cost (~10 %)
+        manual_labor = 0.5
+        produced = beer
+        output = 1.494
+        debug_max_profit = workshop_profit_margin
+        category = workshop_input
+    }
+    pp_beer_workshop_bavarian_beer_workshop_maintenance = {
+        icon_type = goods
+        icon = wheat
+        wheat = 1.55
+        lumber = 0.39 # casks, mash tun and fuel for the boil
+        tools = 0.085 # tools cut to a running cost (~10 %)
+        manual_labor = 0.58
+        produced = beer
+        output = 1.767
+        category = workshop_input
+        debug_max_profit = workshop_profit_margin
+    }
+}
+unique_production_methods = {
+    pp_beer_workshop_market_sales = {
+        icon_type = goods
+        icon = beer
+        offset = 0.017
+        produced = beer
+        output = 0.009
+        category = building_maintenance
+    }
+}
+obsolete = brewery
+custom_tags = {
+    workshop
+}
+construction_demand = workshop_construction
+increase_per_level_cost = 0.11
+modifier = {
+	local_burghers_desired_pop = 1.148 # job_room
+    local_beer_output_modifier = -0.0025  # manufacturing tiers 2026-10-06: stack malus per staffed level
+}
+raw_modifier = {
+    local_pp_beer_line_levels = 1  # manufacturing tiers 2026-10-06: line levels for the town rights
+}
+# manufacturing tiers 2026-10-06: the engine scores a replacement with AI_UPGRADE_BUILDING_UTILITY 0.001, so the
+# AI barely upgraded; 200 / (income + 10) where the predecessor stands, like the farm upgrades
+ai_construct_weight = {
+    value = 0
+    if = { limit = { has_building = building_type:brewery } add = 200 }
+    divide = { value = scope:owner.monthly_income_total add = 10 }
+    add = pp_market_short_beer
+}
+	can_close = no # building_shutdown
+}
+# <<< eu5-building-pipeline:beer_workshop:building

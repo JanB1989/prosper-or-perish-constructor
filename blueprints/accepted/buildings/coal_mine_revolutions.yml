@@ -70,9 +70,9 @@ building:
             category = building_maintenance
         }
         pp_coal_mine_revolutions_fireclay = {
-            lumber = 0.062 # props, weathering sheds
-            tools = 0.006 # picks, shovels
-            manual_labor = 0.007
+            lumber = 0.056 # props, weathering sheds
+            tools = 0.005 # picks, shovels
+            manual_labor = 0.021
             produced = clay
             output = 0.302
             category = building_maintenance
@@ -83,11 +83,11 @@ building:
             category = building_maintenance
         }
         pp_coal_mine_revolutions_coal = {
-            lumber = 0.75 # props, headframes, tubs
-            tools = 0.14 # picks, engine fittings
-            beeswax = 0.16 # candles, engine grease
-            tar = 0.45 # tarred winding ropes, pump packing (a pit does not buy its own coal)
-            manual_labor = 0.15
+            lumber = 0.68 # props, headframes, tubs
+            tools = 0.13 # picks, engine fittings
+            beeswax = 0.14 # candles, engine grease
+            tar = 0.41 # tarred winding ropes, pump packing (a pit does not buy its own coal)
+            manual_labor = 0.42
             produced = coal
             output = 2.25
             category = building_maintenance
@@ -95,9 +95,9 @@ building:
     }
     unique_production_methods = {
         pp_coal_mine_revolutions_market_sales = {
-            offset = 0.01
+            offset = 0.017
             produced = coal
-            output = 0.005
+            output = 0.009
             category = building_maintenance
         }
     }
@@ -118,10 +118,15 @@ localization:
     coal_mine_revolutions: Deep Colliery
     coal_mine_revolutions_desc: Deep shafts, stronger haulage, better drainage, and systematic sorting let large collieries work coal seams at industrial scale.
     pp_coal_mine_revolutions_base_coal: Deep Coal Seam
+    pp_coal_mine_revolutions_base_coal_desc: "The deep seam itself: what the ground gives before the shafts and engines add to it."
     pp_coal_mine_revolutions_no_primary: No Deep Workings
+    pp_coal_mine_revolutions_no_primary_desc: "No deep shafts are worked here; the pit gives only what its seam yields on its own."
     pp_coal_mine_revolutions_coal: Deep Workings
+    pp_coal_mine_revolutions_coal_desc: "Steam engines pump the water from shafts sunk far below the old drifts, and horses or engines wind the coal to the surface in tubs. Ventilation fires and careful timbering let crews work seams that earlier miners could never reach."
     pp_coal_mine_revolutions_no_secondary: No Clay Recovery
+    pp_coal_mine_revolutions_no_secondary_desc: "No fireclay is raised from the deep beds here; the colliers keep to the coal."
     pp_coal_mine_revolutions_fireclay: Deep Fireclay Sorting
+    pp_coal_mine_revolutions_fireclay_desc: "The deep shafts cut through thick fireclay beds, and the clay that comes up with the coal is graded on the bank. Brickworks, potteries and the new furnaces of the age take every load the pit can spare."
     coal_improvements_revolutions: Deep Coal Shafts
     coal_improvements_revolutions_desc: Late colliery drainage, haulage, and sorting improvements increase output from organized coal mines.
     pp_coal_mine_revolutions_market_sales: Market Sales

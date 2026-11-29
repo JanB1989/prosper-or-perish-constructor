@@ -34,9 +34,9 @@ building:
     graphical_tags = { factory_medium }
     unique_production_methods = {
         pp_dyes_workshop_dyes_workshop_maintenance = {
-            alum = 0.247
-            lumber = 0.33
-            manual_labor = 0.14
+            alum = 0.22
+            lumber = 0.3
+            manual_labor = 0.27
             produced = dyes
             output = 0.4
             debug_max_profit = workshop_profit_margin
@@ -45,8 +45,8 @@ building:
         pp_dyes_workshop_legacy_dyes_guild_maintenance = {
             icon_type = goods
             icon = dyes
-            lumber = 0.36
-            manual_labor = 0.1
+            lumber = 0.32
+            manual_labor = 0.17
             produced = dyes
             output = 0.2
             debug_max_profit = workshop_profit_margin
@@ -55,9 +55,9 @@ building:
     }
     unique_production_methods = {
         pp_dyes_workshop_market_sales = {
-            offset = 0.012
+            offset = 0.015
             produced = dyes
-            output = 0.003
+            output = 0.004
             category = building_maintenance
         }
     }
@@ -67,6 +67,7 @@ localization:
   entries:
     dyes_workshop_slot_0: "[ShowBuildingTypeName('dyes_workshop')|e] Work"
     pp_dyes_workshop_dyes_workshop_maintenance: Alum-Fixed Dyes
+    pp_dyes_workshop_dyes_workshop_maintenance_desc: "The workshop prepares dyestuffs on a larger scale, grinding woods and roots and setting them with alum. It sells the colours to the dyers of the town."
     pp_dyes_workshop_market_sales: Market Sales
     pp_dyes_workshop_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
     dyes_workshop_slot_1: Market

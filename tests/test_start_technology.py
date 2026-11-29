@@ -170,7 +170,10 @@ def test_generated_blocks_match_the_effective_advances(ladder: st.Ladder, advanc
 
 
 def test_advance_file_sorts_after_every_advance_file(vanilla: Path) -> None:
-    names = [p.name for p in st.layered_files(vanilla, MOD, st.ADVANCES_DIR) if p.name != st.ADVANCES_OUTPUT.name]
+    # institution_trees.py's file sorts last; it writes no first-age advance and none this file writes
+    # (tests/test_institution_trees.py)
+    names = [p.name for p in st.layered_files(vanilla, MOD, st.ADVANCES_DIR)
+             if p.name not in (st.ADVANCES_OUTPUT.name, "zzz_pp_institution_trees.txt")]
     assert all(name < st.ADVANCES_OUTPUT.name for name in names), max(names)
 
 

@@ -175,7 +175,7 @@ def test_written_blocks_are_the_effective_objects_with_only_literacy_numbers_cha
                 assert all(ls.output_name(mode) == file_name for mode, _b in here.values()), (name, file_name)
                 written |= here
         assert set(written) == set(blocks), name
-        effective = ls.effective_objects(vanilla, MOD, result.paths[name], skip=ls.OUTPUTS)
+        effective = ls.effective_objects(vanilla, MOD, result.paths[name], skip=ls.READ_SKIP)
         for key, (mode, body) in written.items():
             owner = result.owner[(name, key)]
             obj_rule = rule if owner == ls.GENERAL else rule.groups[owner].rule
@@ -205,7 +205,9 @@ def test_one_replace_per_object(rule: ls.Rule, result: ls.Result, vanilla: Path)
         for key, (mode, _body) in blocks.items():
             if mode in ("INJECT", "TRY_INJECT"):
                 continue   # an inject adds to whatever defines the object (the building pipeline injects too)
-            mod_files = {f for _m, layer, f in effective[key].history if layer == "mod"}
+            # institution_trees.py's file comes last and replaces an advance with the block this pass left, only its
+            # requires changed (tests/test_institution_trees.py)
+            mod_files = {f for _m, layer, f in effective[key].history if layer == "mod"} - {"zzz_pp_institution_trees.txt"}
             assert mod_files == {ls.OUTPUT_NAME}, f"{name}/{key}: also written by {mod_files - {ls.OUTPUT_NAME}}"
         names = [p.name for p in st.layered_files(vanilla, None, result.paths[name])]   # the definitions load first
         assert all(n < ls.INJECT_OUTPUT_NAME for n in names), (name, max(names))

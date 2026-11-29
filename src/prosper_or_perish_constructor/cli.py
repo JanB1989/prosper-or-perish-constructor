@@ -422,6 +422,19 @@ def _build_parser() -> argparse.ArgumentParser:
         help="apply writes the replace files (<folder>/zz_pp_literacy_sources.txt) and the reports; check reports whether they are current.",
     )
     literacy.add_argument("--verbose", action="store_true", help="also print every changed value.")
+    institution_trees = _add_command(
+        subcommands,
+        "institution-trees",
+        "No economy in the institution-free advance trees: from the second age on every advance that improves the economy "
+        "hangs under an institution (config/institution_trees.toml).",
+        _institution_trees,
+    )
+    institution_trees.add_argument(
+        "action",
+        choices=("apply", "check"),
+        help="apply writes in_game/common/advances/zzz_pp_institution_trees.txt; check reports whether it is current.",
+    )
+    institution_trees.add_argument("--verbose", action="store_true", help="also list every moved and re-attached advance.")
     disasters = _add_command(
         subcommands,
         "disasters",
@@ -1472,6 +1485,24 @@ def _literacy(args: argparse.Namespace, extra: Sequence[str], repo: Path, projec
     return 1 if check and result.changed else 0
 
 
+def _institution_trees(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
+    if extra:
+        raise SystemExit("institution-trees does not accept extra arguments.")
+    from prosper_or_perish_constructor import institution_trees
+
+    check = args.action == "check"
+    result = institution_trees.apply(repo, project, _project_mod_root(repo, project), write=not check)
+    if args.verbose:
+        for key, target in sorted(result.plan.moved.items(), key=lambda item: (item[1], item[0])):
+            print(f"moved: {key} -> {target}")
+        for key, parents in sorted(result.plan.reparented.items()):
+            print(f"re-attached: {key} -> {', '.join(parents)}")
+        for key, parent in result.plan.left_under:
+            print(f"left under {parent}: {key}")
+    print(institution_trees.summary(result, check=check))
+    return 1 if check and result.changed else 0
+
+
 def _disasters(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
     if extra:
         raise SystemExit("disasters does not accept extra arguments.")
@@ -2160,6 +2191,9 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
     from prosper_or_perish_constructor import literacy_sources  # after the ladder and the RGO redirects: it checks theirs
 
     print(literacy_sources.summary(literacy_sources.apply(repo, project, mod_root, vanilla_root(repo, project))), flush=True)
+    from prosper_or_perish_constructor import institution_trees  # after every pass that writes advances: it replaces last
+
+    print(institution_trees.summary(institution_trees.apply(repo, project, mod_root, vanilla_root(repo, project))), flush=True)
     from prosper_or_perish_constructor import disaster_growing_pain
 
     print(disaster_growing_pain.summary(

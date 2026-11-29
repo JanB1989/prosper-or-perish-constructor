@@ -1,0 +1,188 @@
+# No economy in the institution-free advance trees (Jan, 2026-11-29): src/prosper_or_perish_constructor/institution_trees.py,
+# `uv run ppc institution-trees apply|check`, AGENTS.md "No Economy in the Free Trees".
+#
+# From the second age on the institution-free part of each age's tree keeps only what a country pays for to be strong
+# (military, naval and fort advances, port and administration buildings, diplomacy, health). An advance that improves the
+# economy hangs under the root advance of an institution of its age. Every institution-free advance from the second age on
+# is in [move] or in [keep]; the pass fails on one that is in neither, on a kept one that carries something of [economy]
+# and on a moved one that carries nothing of it.
+
+[economy]
+# modifier keys that count as economy
+keys = [
+    "global_construction_speed", "global_monthly_food_modifier", "global_food_capacity_modifier", "global_food_capacity",
+    "global_food_decay", "global_peasants_food_consumption", "global_pop_promotion_speed_modifier", "tax_income_efficiency",
+    "max_bonds", "max_bonds_modifier", "bank_interest", "minting_income_factor",
+    "monthly_inflation", "minting_inflation_threshold", "global_merchant_power", "global_merchant_capacity_modifier",
+    "merchant_power_from_maritime", "merchant_power_from_maritime_modifier", "trade_land_efficiency", "trade_sea_efficiency",
+    "max_tariff", "merchant_maintenance_efficiency", "global_trade_center_power", "selling_efficiency",
+    "trade_range", "trade_range_modifier", "trade_company_headquarters_level", "global_max_rgo_size_modifier",
+    "global_max_rgo_size_modifier_in_rural", "global_max_rgo_size_modifier_in_non_rural", "global_rgo_build_time", "raw_material_in_province_impact",
+    "global_production_efficiency", "global_build_buildings_efficiency", "global_urban_build_buildings_efficiency", "global_rural_build_buildings_efficiency",
+    "megalopolis_upgrade_cost_modifier", "city_upgrade_cost_modifier", "town_upgrade_cost_modifier", "global_road_building_time",
+    "build_gravel_road_cost_modifier", "build_paved_road_cost_modifier", "build_modern_road_cost_modifier", "subject_income_modifier",
+    "global_bureaucracy_maintenance_efficiency", "global_distance_from_capital_speed_propagation", "global_monthly_control", "global_monthly_control_decline",
+    "road_cost_on_distance_from_capital", "sea_cost_on_distance_from_capital_when_maritime", "port_cost_distance_from_capital", "num_local_governors",
+    "global_monthly_development", "non_rural_migration_attraction", "capital_possible_town_rights",
+]
+# key patterns (goods output, literacy)
+patterns = ['^global_\w+_output_modifier$', '_max_literacy$', 'literacy_spread', '^global_\w*literacy']
+
+# unlocks that count as economy ("*": every one): production and trade buildings, production methods, town rights
+[economy.unlocks]
+unlock_building = ["rural_daywork_yard", "hired_labor_yard", "slave_labor_yard", "merchants_quarters", "construction_center", "stock_exchange", "clearing_house", "tax_assessor"]
+unlock_production_method = ["*"]
+unlock_town_rights = ["*"]
+unlock_law = ["economical_policies_law"]
+unlock_cabinet_action = ["increase_control_area"]
+
+# advance = the institution root advance it hangs under (same age)
+[move]
+# age_2_renaissance: banking_advance
+construction_speed_renaissance = "banking_advance"
+merchant_power_from_maritime_renaissance_advance = "banking_advance"
+pp_day_labour = "banking_advance"
+renaissance_city_rights = "banking_advance"
+renaissance_urbanisation = "banking_advance"
+rgo_build_time_advance = "banking_advance"
+rgo_construction_ren = "banking_advance"
+rgo_size_advance_renaissance = "banking_advance"
+tribute_system = "banking_advance"
+# age_2_renaissance: renaissance_advance
+food_advance_renaissance = "renaissance_advance"
+global_burghers_max_literacy_advance = "renaissance_advance"
+global_clergy_max_literacy_advance = "renaissance_advance"
+global_nobles_max_literacy_advance = "renaissance_advance"
+state_efficiency = "renaissance_advance"
+# age_3_discovery: new_world_advance
+additional_merchants = "new_world_advance"
+basic_financial_instruments = "new_world_advance"
+merchant_adventures = "new_world_advance"
+merchants_quarters_advance = "new_world_advance"
+new_world_crops = "new_world_advance"
+rural_rgo_disc_advance = "new_world_advance"
+trade_through_owned_disc_advance = "new_world_advance"
+# age_3_discovery: pike_and_shot_advance
+efficient_mining = "pike_and_shot_advance"
+# age_3_discovery: printing_press_advance
+construction_center_advance = "printing_press_advance"
+construction_speed_discovery = "printing_press_advance"
+efficient_construction_plans = "printing_press_advance"
+local_governor_advance = "printing_press_advance"
+organised_construction = "printing_press_advance"
+pop_promotion_speed_age_3 = "printing_press_advance"
+town_rights_aod_advance = "printing_press_advance"
+town_rights_enable = "printing_press_advance"
+# age_4_reformation: confessionalism_advance
+advanced_bureaucracy = "confessionalism_advance"
+audit_checks = "confessionalism_advance"
+food_advance_reformation = "confessionalism_advance"
+pop_promotion_speed_age_4 = "confessionalism_advance"
+town_rights_ref_advance = "confessionalism_advance"
+# age_4_reformation: global_trade_advance
+competetive_merchants = "global_trade_advance"
+construction_speed_reformation = "global_trade_advance"
+expanded_infrastructure_network = "global_trade_advance"
+fast_negotiations = "global_trade_advance"
+free_trade = "global_trade_advance"
+national_bank = "global_trade_advance"
+rgo_logistics_mil_choice = "global_trade_advance"
+road_advance_1 = "global_trade_advance"
+trade_manipulation = "global_trade_advance"
+# age_5_absolutism: manufactories_advance
+bookkeeping = "manufactories_advance"
+construction_speed_absolutism = "manufactories_advance"
+economical_policies_law_advance = "manufactories_advance"
+national_trade = "manufactories_advance"
+national_trade_policy = "manufactories_advance"
+pop_promotion_speed_age_5 = "manufactories_advance"
+stock_exchange_advance = "manufactories_advance"
+town_rights_abs_advance = "manufactories_advance"
+# age_5_absolutism: scientific_revolution_advance
+absolutism_control_decline_advance = "scientific_revolution_advance"
+centralized_government = "scientific_revolution_advance"
+civil_servants = "scientific_revolution_advance"
+economic_ideas = "scientific_revolution_advance"
+food_advance_absolutism = "scientific_revolution_advance"
+humanism = "scientific_revolution_advance"
+increase_control_area_advance = "scientific_revolution_advance"
+measuring_the_world = "scientific_revolution_advance"
+power_projection_advance_5 = "scientific_revolution_advance"
+# age_6_revolutions: enlightenment_advance
+enlightened_court = "enlightenment_advance"
+global_empire = "enlightenment_advance"
+insurance_companies = "enlightenment_advance"
+port_cost_distance_from_capital_choice_mil = "enlightenment_advance"
+postal_service = "enlightenment_advance"
+rotherham_plough = "enlightenment_advance"
+tax_assessor_advance = "enlightenment_advance"
+# age_6_revolutions: industrialization_advance
+clearing_house_advance = "industrialization_advance"
+construction_speed_revolutions = "industrialization_advance"
+joint_stock_companies = "industrialization_advance"
+merchant_power_from_maritime_rev_dip_choice = "industrialization_advance"
+overseas_merchants = "industrialization_advance"
+pop_promotion_speed_age_6 = "industrialization_advance"
+regulation_bureau = "industrialization_advance"
+road_advance_2 = "industrialization_advance"
+smithian_economics = "industrialization_advance"
+the_gold_standard = "industrialization_advance"
+town_rights_rev_advance = "industrialization_advance"
+urbanization = "industrialization_advance"
+
+# stay in the institution-free tree
+[keep]
+advances = [
+    # age_2_renaissance
+    "army_initiative_ren", "benign_diplomats", "blockade_tactics", "boarding_parties",
+    "church_attendance_duty", "deus_vult", "empiricism", "enforced_service",
+    "experienced_diplomats", "finest_of_horses", "fort_limit_2_advance", "global_supply_limit_modifier_advance_2",
+    "grant_privilege_cost_modifier_renaissance_advance", "improve_relation_impact_renaissance", "influence", "land_morale_recovery_renaissance_advance",
+    "late_feudal_relations", "law_making_renaissance", "marine_regiments", "medieval_military",
+    "national_assemblies_advance", "naval_glory", "naval_initiative_ren", "naval_morale_advance_1",
+    "naval_repair_ren", "open_levy_standards", "recovery_efforts", "renaissance_development",
+    "renaissance_subject_opinions_advance", "subject_integration", "tolerance_idea", "unlock_m_galley_advance",
+    "unlock_peasant_levy_advance", "war_no_cb_cost_modifier_renaissance_advance",
+    # age_3_discovery
+    "adaptability", "administrative_leadership", "arts_academy_advance", "council_hall_advance",
+    "crown_power_advance_discovery", "dry_dock_advance", "dynamic_court", "efficient_spies",
+    "expansionism", "exploration", "faster_colonists", "foreign_cultural_law_advance",
+    "foreign_embassies", "gov_reform_discovery_a", "government_size_discovery", "hire_artist_cost_modifier_advance_disc",
+    "house_of_parliament_advance", "improved_manuever", "improved_rams", "lazaretto_advance",
+    "military_drill", "missionary_schools", "naval_cadets", "naval_drill",
+    "naval_morale_advance_2", "oak_forests_for_ships", "organised_mercenary_payment", "paved_road_advance",
+    "power_projection_advance_4", "preaching_missions", "quality_education", "regulate_court_procedures",
+    "ships_penny", "surgery_advance", "the_old_and_infirm", "vetting",
+    # age_4_reformation
+    "cabinet", "camp_followers", "copper_bottoms", "counter_espionage_action_advance",
+    "crown_power_advance_reformation", "cultural_ties", "cultures_capacity_mil_choice", "defensive_army",
+    "defensive_mentality", "devoutness", "diplomatic_influence", "diplomatic_range_age_3",
+    "divine_supremacy", "early_modern_administation", "ecumenism", "engineer_corps",
+    "expanded_supply_trains", "free_colonies", "garrison_conscription", "gov_reform_reformation_a",
+    "grand_banquets", "grand_navy", "humanist_tolerance", "land_of_opportunity",
+    "military_administration", "naval_battery_advance", "naval_morale_advance_3", "pharmacology_advance",
+    "power_projection_advance_3", "recruitment_improvements_reformation", "reformation_subject_opinions_advance", "regiment_reinforcement_speed_reformation",
+    "religious_tradition", "shipyard_advance", "standardisation_of_calibre", "supply_trains",
+    "supreme_court_advance", "war_score_reformations_advance",
+    # age_5_absolutism
+    "absolute_rulership", "absolutist_court", "additional_colonists", "additional_diplomats",
+    "agent_training", "army_movement_speed_absolutism", "artists_advance_absolutism", "country_unification_advance",
+    "crown_rights_laws_advance", "dip_choice_subject_opinions", "diplomatic_corps", "diplomatic_range_age_5",
+    "discipline_drills", "escort_ships", "formal_diplomacy", "formalized_officer_corps",
+    "global_supply_limit_modifier_advance_5", "government_size_absolutism", "grand_army", "grand_shipyard_advance",
+    "improve_relation_impact_absolutism", "improved_foraging", "jesuits_bark", "local_traditions",
+    "modern_council_hall_advance", "national_sovereignty", "naval_fighting_instruction", "offensive_army",
+    "pacify_population_advance", "private_to_marshal", "regiment_reinforcement_speed_absolutism", "regimental_system",
+    "relations_absolutism_advance", "religious_unification", "repair_at_sea", "sanitation_advance",
+    "sheltered_ports", "state_propaganda", "subject_loyalty_absolutism", "superior_firepower",
+    "vice_roys",
+    # age_6_revolutions
+    "additional_loyalist_recruitment", "bayonet_leaders", "benevolence", "buffer_states",
+    "crown_power_advance_revolutions", "diplomatic_range_age_6", "flexible_negotiation", "formal_administration",
+    "fort_logistics", "global_supply_limit_modifier_advance_6", "government_size_revolutions", "improved_logistics",
+    "improved_shipyards", "indirect_rule", "land_morale_movement_cost_rev_choice_mil", "legislative_efficiency_idea",
+    "mass_army", "massed_battery", "merchant_marine", "modern_bureaucracy",
+    "morale_recovery_rev_dip_choice", "national_conscripts", "nationalistic_enthusiasm", "naval_base_advance",
+    "optimism", "peasants_rights_laws_advance", "press_gangs", "quinine",
+    "sea_hawks", "superior_seamanship", "the_young_can_serve", "vaccination_advance",
+]

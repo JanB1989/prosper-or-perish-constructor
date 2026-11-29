@@ -33,6 +33,9 @@ GENERATED_REDIRECTS = "pp_rgo_building_cost_redirects.txt"
 GENERATED_START_TECHNOLOGY = "zz_pp_start_technology.txt"
 # literacy_sources.py: the cut country-wide literacy bonuses, guarded by tests/test_literacy_sources.py
 GENERATED_LITERACY_SOURCES = "zz_pp_literacy_sources.txt"
+# institution_trees.py: the economy advances of the free trees under an institution, and what required them under a
+# kept ancestor; every block is the effective block with only its requires changed (tests/test_institution_trees.py)
+GENERATED_INSTITUTION_TREES = "zzz_pp_institution_trees.txt"
 
 AGES = (
     "age_1_traditions",
@@ -271,8 +274,8 @@ def test_mod_advance_patches_target_existing_vanilla_advances() -> None:
     for path in _mod_advance_files():
         for entry in parse_file(path).entries:
             mode, _, key = entry.key.rpartition(":")
-            if mode and path.name == GENERATED_START_TECHNOLOGY and key in created:
-                continue   # the ladder sets the level of the mod's own first-age advances too
+            if mode and path.name in (GENERATED_START_TECHNOLOGY, GENERATED_INSTITUTION_TREES) and key in created:
+                continue   # the ladder sets the level of the mod's own first-age advances too; the trees move them
             if mode and key not in vanilla:
                 offenders.append(f"{path.name}: {entry.key} patches an advance vanilla no longer has")
             elif not mode and key in vanilla:
@@ -407,7 +410,8 @@ def test_replaced_advances_differ_from_vanilla_only_where_the_mod_means_to() -> 
     vanilla = _merged("advances", profile="vanilla")
     actual: dict[str, tuple[set[str], set[str]]] = {}
     for path in _mod_advance_files():
-        if path.name in (GENERATED_REDIRECTS, GENERATED_START_TECHNOLOGY, GENERATED_LITERACY_SOURCES):
+        if path.name in (GENERATED_REDIRECTS, GENERATED_START_TECHNOLOGY, GENERATED_LITERACY_SOURCES,
+                         GENERATED_INSTITUTION_TREES):
             continue
         for entry in parse_file(path).entries:
             mode, _, key = entry.key.rpartition(":")

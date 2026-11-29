@@ -330,10 +330,20 @@ def _mode(raw_key: str) -> tuple[str, str]:
     return prefix.strip().upper(), key
 
 
-def effective_advances(vanilla_root: Path, mod_root: Path) -> dict[str, Advance]:
-    """Every advance as the game merges the advance folder (vanilla, DLC folders, the mod), without this pass's file."""
+def effective_advances(vanilla_root: Path, mod_root: Path, *, skip: tuple[str, ...] | None = None,
+                       mod_last: bool = False) -> dict[str, Advance]:
+    """Every advance as the game merges the advance folder (vanilla, DLC folders, the mod), without this pass's file
+    (``skip``: the files to leave out instead; institution_trees.py reads the folder without its own output).
+
+    ``mod_last``: the mod's files after every vanilla and DLC file whatever their names, as the game loads them (seen
+    on the saves). In plain name order a mod file whose name sorts before a vanilla file is read first, so its inject
+    into an advance of that vanilla file finds nothing and is lost (``pp_prosperity_advances_adjustments.txt`` into a
+    religion advance). institution_trees.py bakes whole blocks and needs the real order."""
     db: dict[str, Advance] = {}
-    for path in layered_files(vanilla_root, mod_root, ADVANCES_DIR, skip=(ADVANCES_OUTPUT.name,)):
+    paths = layered_files(vanilla_root, mod_root, ADVANCES_DIR, skip=(ADVANCES_OUTPUT.name,) if skip is None else skip)
+    if mod_last:
+        paths = sorted(paths, key=lambda p: (_layer_of(p, vanilla_root, mod_root) == "mod", p.name))
+    for path in paths:
         layer = _layer_of(path, vanilla_root, mod_root)
         for stmt in parse_statements(path.read_text(encoding="utf-8-sig")):
             if stmt.key is None or not stmt.is_block:

@@ -52,6 +52,9 @@ OUTPUT_NAME = "zz_pp_literacy_sources.txt"
 # each building's last inject (building_footprint.owner_blocks: the footprint, job room and shutdown lines go there)
 INJECT_OUTPUT_NAME = "zz_a_pp_literacy_sources.txt"
 OUTPUTS = (OUTPUT_NAME, INJECT_OUTPUT_NAME)
+# institution_trees.py's file replaces advances after this pass with the block this pass left (cut included): this
+# pass reads the folders without it, or its numbers would be cut a second time
+READ_SKIP = (*OUTPUTS, "zzz_pp_institution_trees.txt")
 REPORT_DIR = Path("artifacts/data/literacy_sources")
 CHANGES_CSV = REPORT_DIR / "changes.csv"
 LEFT_OUT_CSV = REPORT_DIR / "left_out.csv"
@@ -608,7 +611,7 @@ def plan(rule: Rule, vanilla_root: Path, mod_root: Path) -> Result:
     def databases(path: Path) -> tuple[dict[str, Obj], dict[str, Obj]]:
         if str(path) not in dbs:
             dbs[str(path)] = (effective_objects(vanilla_root, None, path),
-                              effective_objects(vanilla_root, mod_root, path, skip=OUTPUTS))
+                              effective_objects(vanilla_root, mod_root, path, skip=READ_SKIP))
         return dbs[str(path)]
 
     def folder_name(name: str, path: Path) -> None:

@@ -79,7 +79,8 @@ DELIBERATE_REPLACE_DIFFERENCES: dict[str, tuple[set[str], set[str]]] = {
             "beer", "liquor", "books", "paper", "tools", "weaponry", "firearms", "cannons", "naval_supplies")},
     ),
     # trade (2026-10-07, Jan): Global Trade countries' long sea hauls use a bit less merchant capacity
-    "global_trade_advance": (set(), {"trade_sea_efficiency = 0.15"}),
+    # (2026-11-29, Jan: 0.15 -> 0.50, the ocean routes of the 17th and 18th century in range; land unchanged)
+    "global_trade_advance": (set(), {"trade_sea_efficiency = 0.5"}),
     # food purchase efficiency does nothing in PP (2026-10-17, Jan): live food modifiers instead
     "peasant_connections_advance": ({"food_purchase_efficiency = 0.2"}, {"global_peasants_food_consumption = -0.03"}),
     "zan_food_imports": ({"food_purchase_efficiency = 0.1"}, {"global_victuals_output_modifier = 0.03"}),

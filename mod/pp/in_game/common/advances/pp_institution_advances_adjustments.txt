@@ -102,13 +102,20 @@ TRY_REPLACE:explorer_commisions_advance = {
 # subventions +10 %) plus sea efficiency, so the long sea hauls of the Global Trade countries use a bit less merchant
 # capacity (it changes the capacity a trade costs, never its margin). The +10 % trade range went 2026-10-22 (EU5 1.4.3
 # reworked trade distance itself).
+# 2026-11-29 (Jan: land and sea trade range sensible throughout the game): sea efficiency 0.15 -> 0.50. The game has one
+# trade range for land and sea; the sea part of a route counts / (1 + sea efficiency). In run 0f0a5482 the range kept the
+# 14th-century sea routes (Levant, Black Sea, Flanders) and the regional land trade right, but the ocean routes stayed
+# dear: a trade nation (range about 2,850 in 1752) paid about 4.5x capacity Lisbon-Canton and a Global Trade land power
+# (about 2,000) 3.4x Lisbon-Calicut. With 0.50: about 1.5x and 1.4x; land routes unchanged. Global Trade is born about
+# 1540 and holds 12 % of trade value in 1602, 59 % in 1752, so nothing changes before about 1600. Static estimate on that
+# run's trades: capacity of the same trades -4 to -6 % from 1652, not tested in game.
 TRY_REPLACE:global_trade_advance = {
 	age = age_4_reformation
 
 	merchant_maintenance_efficiency = 0.20
 	max_tariff = 0.1
 	max_trade_subventions = 0.1
-	trade_sea_efficiency = 0.15
+	trade_sea_efficiency = 0.50
 	depth = 0
 	allow = { has_embraced_institution = institution:global_trade }
 }

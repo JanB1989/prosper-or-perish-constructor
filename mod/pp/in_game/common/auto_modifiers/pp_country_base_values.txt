@@ -13,6 +13,8 @@ TRY_INJECT:country_base_values = {
 	# Venice reaches Constantinople, Alexandria, Damascus and Bruges, the Hansa London, Bruges, Bergen and Novgorod. The
 	# range advances stay vanilla; NCountry.MERCHANT_DISTANCE_COST_DIVISOR makes trade past the range dear (run 77768726,
 	# pp_workspace/trade_range_study/sim). Not tested in game.
+	# 2026-11-29 (Jan: land and sea range sensible): checked on run 0f0a5482 and kept; the 1342 ranges were about 1,000 as
+	# meant. The ocean routes got the change instead (Global Trade sea efficiency, advances/pp_institution_advances_adjustments.txt).
 	trade_range = 700
 	# Free building levels +100 % from day 0 (2026-11-24, Jan; the ages' +25/50/100 % are cancelled in age/pp_age_adjustments.txt):
 	# with building_levels -0.5 per staffed level the allowance is twice the free levels minus the staffed levels, so a

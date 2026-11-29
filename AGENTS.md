@@ -1781,6 +1781,17 @@
   88 / 0.59 / 6, Genoa 87 / 0.58 / 6, Aragon 82 / 0.54 / 5, Pisa 81 / 0.54 / 5, Granada 63 / 0.42 / 4, Yuan 61 / 0.41 / 4,
   the Mamluks 56 / 0.38 / 4, Novgorod 42 / 0.28 / 3; landless countries (the Hansa, the banks) 0 / 0 / 1.
 - `tests/test_trade_reach.py`. Not tested in game.
+- Land and sea (2026-11-29, Jan: "land trade range and naval trade range ... sensible throughout the game"): the game
+  has ONE trade range; `naval_range` is the navy's range and no trade rule reads it. Land and sea differ only in the
+  route cost (sea steps x `TRADE_SEA_MULTIPLIER` 0.3 + `TRADE_PORT_COST` 5 a port, rivers cheaper; about 15-30 km of sea
+  or 4-8 km of land per raw cost point, 5 points of range per raw point) and in the trader's `trade_sea_efficiency` /
+  `trade_land_efficiency`, which divide the sea and land parts. Measured in run 0f0a5482 (range implied from each
+  trade's capacity per unit): about 1,000 for everyone in 1342 (sea about 3,500 km free: Venice-Levant, Black Sea,
+  Flanders; land about 1,000 km: Venice-Nuremberg; caravans 2-6x), trade nations 1,800 / land powers 1,000-1,600 in
+  1552, 2,700-3,000 / 1,400-2,300 in 1752. The ocean routes stayed dear (Lisbon-Canton 4.5x for a trade nation in 1752),
+  so the Global Trade advance's sea efficiency went 0.15 -> 0.50 (`advances/pp_institution_advances_adjustments.txt`):
+  about 1.5x then, land unchanged, nothing before Global Trade (about 1600). Base range, divisor, reach rule unchanged.
+  Docs: `docs/market_rulebook.md` 8i.
 
 ## Location Plans (town-right plans until 2026-11-21)
 

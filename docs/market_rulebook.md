@@ -667,6 +667,42 @@ tobacco 0.5 -> 0.65 and sugar 0.7 -> 0.8. Tobacco carried 38 months of stock aft
 reason was gone; both moved toward vanilla, the direction history gives (mass goods in Europe after 1650). At the same
 prices that is +30 % pop demand for tobacco and +14 % for sugar. Not tested in game.
 
+## 8i. Trade range by land and by sea (2026-11-29, run 0f0a5482)
+
+Engine (EU5 1.4.9): one trade range per country, R = trade_range x (1 + trade_range_modifier); a traded unit uses
+transport cost x (1 + max(0, 5 x C - R) / 300) capacity (`MERCHANT_ROUTE_COST_MULTIPLIER`, PP's
+`MERCHANT_DISTANCE_COST_DIVISOR`). C = port + sea / (1 + trade_sea_efficiency) + land / (1 + trade_land_efficiency) +
+mixed / (1 + mean), between the trade's two markets; sea steps count 0.3 of their length, each port 5, rivers less than
+land. `naval_range` is the navy's range; no trade rule reads it. On the 1337 map one raw cost point is about 15-30 km of
+sea (long ocean legs at the top) or 4-8 km of land (Alps 4, plains and steppe 6-8): land is 3-5x dearer per km.
+
+Measured (range implied from each surcharged trade, 5 x C - 300 x (factor - 1); C = `trades.path_cost` / 10):
+
+| | 1342 | 1452 | 1552 | 1652 | 1752 | 1837 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Venice / Genoa / Hansa | 1,100 | 1,400-1,600 | 1,300-1,900 | 2,300-2,700 | 2,700-3,000 | 2,700-3,000 |
+| France / Ottomans / Hungary | 1,000 | 900-1,350 | 1,350-1,600 | 900-2,000 | 1,850-2,300 | 1,850-2,250 |
+| Muscovy | 820 | 990 | 990 | 1,200 | 1,440 | 1,400 |
+| world median | 1,030 | 1,080 | 1,210 | 1,500 | 1,700 | 1,960 |
+| trade value paying a surcharge | 33 % | 25 % | 24 % | 26 % | 19 % | 18 % |
+| value on routes 5 x C > 2,000 | 1 % | 2 % | 3 % | 8 % | 18 % | 23 % |
+
+Judged against history: 1342 is right (Venice-Alexandria C 154, -Constantinople 154, -Caffa 188, -Bruges 166,
+Lubeck-London 80 are free; Genoa-Caffa 220 pays 1.0-1.3x; Venice-Nuremberg 119 free; Tabriz-Samarkand 252 1.9x,
+Cairo-Timbuktu 514 6x, the whole Silk Road 880 14x). The Atlantic opens in the 16th century (Seville-Havana 411, about
+1.2x for a trade nation in 1552). The ocean routes to Asia stayed dear: Lisbon-Calicut 600-630 about 5x for Portugal in
+1552 and 3.4x for a Global Trade land power in 1752, Lisbon-Canton 890 about 4.5x for a trade nation in 1752, and
+Europe-Asia trade was 0.4 % of world trade value then. Late land ranges reach 1,500-3,000 km overland, generous for bulk,
+but land trade is 20-25 % of trade value and long land routes carry high-value goods; tightening land would also cut
+Asia's inland trade, so land stays.
+
+Change (2026-11-29, Jan): Global Trade's `trade_sea_efficiency` 0.15 -> 0.50. Holders: 30 countries and 12 % of trade
+value in 1602, 59 % in 1752, 85 % in 1837. Lisbon-Canton about 1.5x, Lisbon-Calicut 1.0-1.4x in the 18th century; land
+and everything before about 1600 unchanged (merchant house sites of 1342 too). Static estimate on the run's trades:
+capacity for the same trades -4 to -6 % from 1652, surcharged value 18 % -> 6 % in 1837. Not tested in game; the AI's
+use of the spare capacity is not modelled. Named route costs from the matrices in
+`pp_workspace/trade_range_study/sim/data` (run 77768726).
+
 ## 7. Open
 
 - Treaty flows (per country pair) and the Paris constant (+0.1) in the attraction.

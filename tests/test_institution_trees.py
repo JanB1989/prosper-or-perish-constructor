@@ -85,6 +85,30 @@ def test_only_the_requires_of_a_block_change(vanilla: Path, before: dict[str, st
         assert without_requires(after[key]) == without_requires(before[key]), key
 
 
+def test_the_file_defines_every_constant_its_blocks_use(vanilla: Path) -> None:
+    """An ``@name`` is a constant of the file that defines it. A block copied here must find it here: in game the
+    re-attached fort limit advance logged "Failed to find a valid event target link '@fort_limit_modifier_increase'"
+    and lost its value (2026-11-29)."""
+    import re
+
+    text = (MOD / it.OUTPUT).read_text(encoding="utf-8-sig")
+    code = "\n".join(line.split("#", 1)[0] for line in text.splitlines())
+    defined = dict(re.findall(r"(?m)^@(\w+)\s*=\s*(\S+)", code))
+    used = set(re.findall(r"=\s*@(\w+)", code))
+    assert used and used <= set(defined), used - set(defined)
+    origin, clash = it.file_variables(vanilla, MOD)
+    assert not clash & used
+    assert all(origin[name] == defined[name] for name in used)
+    # no other generated advance file copies a block with a constant it does not define
+    for name in ("zz_pp_start_technology.txt", "zz_pp_literacy_sources.txt", "zz_a_pp_literacy_sources.txt",
+                 "pp_rgo_building_cost_redirects.txt"):
+        path = MOD / st.ADVANCES_DIR / name
+        if path.is_file():
+            other = "\n".join(line.split("#", 1)[0] for line in path.read_text(encoding="utf-8-sig").splitlines())
+            missing = set(re.findall(r"=\s*@(\w+)", other)) - set(re.findall(r"(?m)^@(\w+)\s*=", other))
+            assert not missing, (name, missing)
+
+
 def test_every_other_advance_is_as_reachable_as_before(vanilla: Path, before: dict[str, st.Advance],
                                                         after: dict[str, st.Advance]) -> None:
     """An advance that required a moved one hangs under that advance's nearest kept ancestor: its gate (free, an

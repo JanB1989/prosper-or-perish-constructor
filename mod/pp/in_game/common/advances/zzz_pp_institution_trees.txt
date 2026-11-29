@@ -4,6 +4,9 @@
 # moved one requires that advance's nearest kept ancestor instead. Every block is the effective block (vanilla,
 # DLC folders, the mod's other files) with only its requires changed.
 
+# the constants the copied blocks use, with the value of the file that defines them
+@fort_limit_modifier_increase = 0.1
+
 # moved into an institution tree
 
 REPLACE:construction_speed_renaissance = {

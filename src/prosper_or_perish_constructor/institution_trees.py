@@ -98,6 +98,32 @@ class Plan:
     left_under: list[tuple[str, str]] = field(default_factory=list)  # (advance, moved parent) the redirects own
     problems: list[str] = field(default_factory=list)
     free: set[str] = field(default_factory=set)
+    variables: dict[str, str] = field(default_factory=dict)        # @name -> value, for the references in the blocks
+
+
+_VARIABLE = re.compile(r"(?m)^\s*@(\w+)\s*=\s*([^\s#]+)")
+
+
+def file_variables(vanilla_root: Path, mod_root: Path) -> tuple[dict[str, str], set[str]]:
+    """The ``@name = value`` definitions of the advance folder (a file's own scripted constants; vanilla's advance
+    files define a few and their advances use them) and the names defined with two different values."""
+    found: dict[str, str] = {}
+    clash: set[str] = set()
+    for path in st.layered_files(vanilla_root, mod_root, st.ADVANCES_DIR, skip=(OUTPUT_NAME,)):
+        for name, value in _VARIABLE.findall(path.read_text(encoding="utf-8-sig")):
+            if found.setdefault(name, value) != value:
+                clash.add(name)
+    return found, clash
+
+
+def _references(body: tuple[st.Stmt, ...]) -> set[str]:
+    out: set[str] = set()
+    for stmt in body:
+        if stmt.is_block:
+            out |= _references(stmt.value)  # type: ignore[arg-type]
+        elif isinstance(stmt.value, str) and stmt.value.startswith("@"):
+            out.add(stmt.value[1:])
+    return out
 
 
 def institution_roots(advances: dict[str, st.Advance]) -> dict[str, str]:
@@ -196,6 +222,16 @@ def plan(config: Config, vanilla_root: Path, mod_root: Path) -> Plan:
         out.blocks[key] = (mode_of(adv), st._replace_body(adv, level=adv.level, requires=new, research_cost=None,
                                                           ai_weight=None))
         out.reparented[key] = new
+    # a block copied here leaves the file that defined its @constants: this file defines the ones its blocks use
+    # (seen in game 2026-11-29: "Failed to find a valid event target link '@fort_limit_modifier_increase'")
+    defined, clash = file_variables(vanilla_root, mod_root)
+    for name in sorted({name for _mode, body in out.blocks.values() for name in _references(body)}):
+        if name not in defined:
+            out.problems.append(f"@{name} is used by a block but no advance file defines it")
+        elif name in clash:
+            out.problems.append(f"@{name} has different values in different advance files")
+        else:
+            out.variables[name] = defined[name]
     return out
 
 
@@ -207,8 +243,12 @@ def render(result: Plan) -> str:
         "# moved one requires that advance's nearest kept ancestor instead. Every block is the effective block (vanilla,",
         "# DLC folders, the mod's other files) with only its requires changed.",
         "",
-        "# moved into an institution tree",
     ]
+    if result.variables:
+        lines.append("# the constants the copied blocks use, with the value of the file that defines them")
+        lines += [f"@{name} = {value}" for name, value in sorted(result.variables.items())]
+        lines.append("")
+    lines.append("# moved into an institution tree")
     for key in sorted(result.moved, key=lambda k: (result.moved[k], k)):
         mode, body = result.blocks[key]
         lines += ["", f"{mode}:{key} = {{", *st.render_statements(body, 1), "}"]

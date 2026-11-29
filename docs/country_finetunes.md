@@ -98,7 +98,19 @@ Hand-tuned changes for single countries, one entry each: what and why.
   on 18 country, culture and religion advances (Tamed Steppes, Chinampas, Holy Rivers, Fertile Rivers ...). Why: the mod
   values their only line, vanilla's food modifier, 0. Same for the event modifiers of England (`invested_in_farming_output`),
   Russia (`unattended_crops`) and Tunis (`tun_control_over_countryside_restored`) in `static_modifiers/pp_empty_effects.txt`.
-- **Ottomans: the AI declares the war for Egypt itself, and plans no other war while Egypt stands** (2026-11-28, Jan:
+- **Ottomans: a claim on Egypt, no scripted war** (2026-11-29, Jan: "are you forcing a war ... via a script? That would
+  affect the player ... Much rather ... they have the conquer desire and maybe get claims"). The events `pp_ottoman.3`
+  to `.42` no longer declare anything: each gives the Ottomans the casus belli `cb_annex` on whoever holds Cairo
+  (`scripted_effects/pp_ottoman_effects.txt` `pp_ottoman_claim_egypt`) when Egypt stands, there is no war or truce
+  between them and no such casus belli is held already (`pp_ottoman_egypt_claim_ready`). No treaty is annulled, nobody
+  is made a rival, no war is declared; the rule is the same for the AI and a player (a player holding Cairo was
+  attacked by the scripted declaration before, with every treaty to the Ottomans annulled). The wish for Egypt stays:
+  while Egypt stands the war planner counts every target outside Egypt and the Levant a twentieth
+  (`pp_ottoman_egypt_first`). It was the only scripted declaration of war in the mod. Not known: how often the AI now
+  takes Cairo (a royal marriage still divides its wish by ten, and it needs its own war readiness); the two runs with
+  scripted wars took Cairo once (0f0a5482) and lost Constantinople to Hungary once (fda925aa). The paragraph below is
+  the history of the scripted version.
+- **(replaced 2026-11-29) Ottomans: the AI declares the war for Egypt itself, and plans no other war while Egypt stands** (2026-11-28, Jan:
   "100 % laser focused to go to Egypt"). Why, from run 2ae8dd7a (saves 1487-1547): the power base held from about 1497,
   the Ottomans did take about 90 Mamluk locations in a war that ended 1503.7 (Mamluks 258 -> 169), then a truce to
   1515.6; the Mamluks and the Ottomans had a royal marriage since 1490 (the AI target scorer multiplies a target with a

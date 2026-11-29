@@ -1,5 +1,5 @@
-﻿"""Ottoman aim at Egypt (docs/country_finetunes.md): the AI Ottomans declare the war for Egypt themselves once the power
-base stands, and every other planned target counts next to nothing while Egypt stands."""
+﻿"""Ottoman aim at Egypt (docs/country_finetunes.md): once the power base stands the Ottomans get a casus belli on Cairo's
+owner (no scripted war), and every other planned target counts next to nothing while Egypt stands."""
 
 import re
 from pathlib import Path
@@ -28,34 +28,44 @@ def _code(text: str) -> str:
 EFFECTS = GAME / "common" / "scripted_effects" / "pp_ottoman_effects.txt"
 
 
-def test_egypt_war_events_are_ai_only_and_chained():
-    # The engine logs an error for a dynamic historical event without fire_only_once, so one event per war.
-    # Forty of them: six ran out in 1642 in run 669f8e8e and Cairo stayed Mamluk. Wars come ten years apart at the
-    # closest (a war and its truce), so forty last from the earliest power base (1447) to the end of the game.
+def test_egypt_claim_events_give_a_casus_belli_and_declare_nothing():
+    # 2026-11-29 (Jan): a script must not declare a war, break treaties or make rivals. Until then these events did all
+    # three, also against a player holding Cairo. The engine logs an error for a dynamic historical event without
+    # fire_only_once, so one event per claim, forty of them.
     text = EVENTS.read_text(encoding="utf-8-sig")
     event_ids = re.findall(r"^(pp_ottoman\.\d+) = \{", text, re.M)
-    war_events = [i for i in event_ids if "pp_ottoman_declare_egypt_war" in _code(_block(text, i))]
-    assert war_events == [f"pp_ottoman.{i}" for i in range(3, 43)]
-    for n, event_id in enumerate(war_events):
+    claim_events = [i for i in event_ids if "pp_ottoman_claim_egypt" in _code(_block(text, i))]
+    assert claim_events == [f"pp_ottoman.{i}" for i in range(3, 43)]
+    for n, event_id in enumerate(claim_events):
         event = _code(_block(text, event_id))
         assert "fire_only_once = yes" in event and "dynamic_historical_event" in event
-        assert "is_ai = yes" in event, f"{event_id}: a player decides his own wars"
-        assert "pp_ottoman_egypt_war_ready = yes" in event
-        assert "pp_ottoman_declare_egypt_war = yes" in event
+        assert "is_ai" not in event, f"{event_id}: the same rule for the AI and a player"
+        assert "pp_ottoman_egypt_claim_ready = yes" in event
         if n:
-            assert re.search(rf"var:pp_ottoman_egypt_wars \?= {n}\n", event)
-    effect = _code(_block(EFFECTS.read_text(encoding="utf-8-sig"), "pp_ottoman_declare_egypt_war"))
-    assert "declare_war_with_cb" in effect and "location:cairo.owner" in effect
-    assert "change_variable = { name = pp_ottoman_egypt_wars add = 1 }" in effect
-    assert "set_variable = { name = pp_ottoman_egypt_wars value = 1 }" in effect, "change_variable fails on an unset variable"
-    assert "annul_all_treaties_with" in effect and "add_historical_rival" in effect
+            assert re.search(rf"var:pp_ottoman_egypt_claims \?= {n}\n", event)
+    effects = _code(EFFECTS.read_text(encoding="utf-8-sig"))
+    effect = _block(effects, "pp_ottoman_claim_egypt")
+    assert "add_casus_belli" in effect and "casus_belli:cb_annex" in effect and "location:cairo.owner" in effect
+    assert "change_variable = { name = pp_ottoman_egypt_claims add = 1 }" in effect
+    assert "set_variable = { name = pp_ottoman_egypt_claims value = 1 }" in effect, "change_variable fails on an unset variable"
+    for forbidden in ("declare_war", "annul_all_treaties_with", "annul_treaty", "add_rival", "add_historical_rival"):
+        assert forbidden not in effects, f"{forbidden}: no script forces a war, a treaty or a rivalry"
+        assert forbidden not in _code(text)
 
 
-def test_egypt_war_ready_needs_no_truce_no_lost_war_and_a_larger_army():
+def test_no_script_of_the_mod_declares_a_war():
+    # The mod's own files (pp_*): wars, broken treaties and rivalries are the countries' own decisions.
+    for path in sorted(GAME.rglob("pp_*.txt")):
+        code = _code(path.read_text(encoding="utf-8-sig", errors="ignore"))
+        for forbidden in ("declare_war_with_cb", "declare_war =", "annul_all_treaties_with", "add_rival =", "add_historical_rival"):
+            assert forbidden not in code, f"{path.name}: {forbidden}"
+
+
+def test_a_new_claim_needs_egypt_standing_no_war_no_truce_and_no_claim_held():
     triggers = _code(TRIGGERS.read_text(encoding="utf-8-sig"))
-    ready = _block(triggers, "pp_ottoman_egypt_war_ready")
-    for line in ("pp_ottoman_egypt_stands = yes", "is_in_losing_war = no", "is_at_war_with = root",
-                 "has_truce_with = root", "army_size >= pp_ottoman_egypt_army_needed"):
+    ready = _block(triggers, "pp_ottoman_egypt_claim_ready")
+    for line in ("pp_ottoman_egypt_stands = yes", "is_at_war_with = root", "has_truce_with = root",
+                 "has_casus_belli_of_type_on = { type = casus_belli:cb_annex target = scope:pp_ottoman_cairo_owner }"):
         assert line in ready, line
     stands = _block(triggers, "pp_ottoman_egypt_stands")
     assert "pp_ottoman_power_base = yes" in stands and "owns = location:cairo" in stands

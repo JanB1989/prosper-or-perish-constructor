@@ -28,411 +28,369 @@ pp_ottoman.2 = {
 }
 
 
-# The war for Egypt (Jan 2026-11-28: the AI Ottomans must go for the Mamluks once the power base stands). In run
-# 2ae8dd7a the AI planner never picked the Mamluks after the 1503 war: a royal marriage (x0.1 conquest factor) and
-# Hungary / Kiev wars came first, and the Mamluks won land back in 1534. So the AI Ottomans declare the war themselves
-# when they are free for it (scripted_triggers/pp_ottoman_triggers.txt, scripted_effects/pp_ottoman_effects.txt).
-# Egypt takes several wars: one historical event per war, each after the one before (the engine wants a dynamic
-# historical event to fire only once); monthly chance 100, so a war follows the month the truce ends. Forty of
-# them, .3 to .42: six ran out in 1642 in run 669f8e8e, before the Ottomans were strong enough, and Cairo stayed
-# Mamluk; wars come ten years apart at the closest, so forty last to the end of the game. AI only (is_ai in every
-# trigger): a player decides his own wars.
+# The claim on Egypt (2026-11-29, Jan; until then these events declared the war themselves, annulled every treaty
+# with Cairo's owner and made both rivals, which also hit a player holding Cairo). Each event gives the Ottomans a
+# casus belli on Cairo's owner and nothing else (scripted_effects/pp_ottoman_effects.txt); the war itself is left to
+# the war planner, which wants Egypt first while Egypt stands (ai_scripted_expansion_score/pp_ottoman_anatolia.txt),
+# or to the player. One historical event per claim, each after the one before (the engine wants a dynamic historical
+# event to fire only once); a new one comes only when the last was used or has run out
+# (scripted_triggers/pp_ottoman_triggers.txt). Forty of them, .3 to .42. The same for the AI and a player.
 pp_ottoman.3 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		pp_ottoman_egypt_war_ready = yes
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.4 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 1
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 1
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.5 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 2
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 2
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.6 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 3
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 3
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.7 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 4
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 4
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.8 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 5
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 5
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.9 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 6
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 6
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.10 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 7
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 7
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.11 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 8
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 8
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.12 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 9
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 9
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.13 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 10
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 10
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.14 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 11
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 11
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.15 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 12
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 12
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.16 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 13
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 13
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.17 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 14
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 14
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.18 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 15
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 15
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.19 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 16
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 16
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.20 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 17
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 17
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.21 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 18
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 18
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.22 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 19
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 19
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.23 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 20
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 20
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.24 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 21
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 21
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.25 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 22
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 22
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.26 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 23
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 23
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.27 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 24
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 24
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.28 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 25
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 25
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.29 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 26
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 26
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.30 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 27
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 27
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.31 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 28
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 28
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.32 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 29
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 29
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.33 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 30
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 30
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.34 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 31
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 31
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.35 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 32
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 32
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.36 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 33
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 33
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.37 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 34
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 34
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.38 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 35
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 35
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.39 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 36
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 36
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.40 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 37
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 37
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.41 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 38
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 38
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }
 pp_ottoman.42 = {
 	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
 	dynamic_historical_event = { tag = TUR from = 1337.4.2 to = 1836.12.31 monthly_chance = 100 }
 	trigger = {
-		is_ai = yes
-		var:pp_ottoman_egypt_wars ?= 39
-		pp_ottoman_egypt_war_ready = yes
+		var:pp_ottoman_egypt_claims ?= 39
+		pp_ottoman_egypt_claim_ready = yes
 	}
-	immediate = { pp_ottoman_declare_egypt_war = yes }
+	immediate = { pp_ottoman_claim_egypt = yes }
 }

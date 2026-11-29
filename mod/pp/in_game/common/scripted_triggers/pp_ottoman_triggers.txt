@@ -30,16 +30,15 @@ pp_ottoman_egypt_stands = {
 	}
 }
 
-# Free to declare the war for Egypt (events/pp_ottoman_events.txt pp_ottoman.3-.42): not already at war with Cairo's
-# owner, no truce with it, not losing any war we are in (wars declared on us do not block it: run 2ae8dd7a, Hungary's
-# coalition 1514), and an army at least twice as large as Cairo's owner's
-# (script_values/pp_ottoman_values.txt). Scope: the Ottoman country.
-pp_ottoman_egypt_war_ready = {
+# A new claim on Egypt is due (events/pp_ottoman_events.txt pp_ottoman.3-.42): Egypt stands, the Ottomans are not at
+# war with Cairo's owner, have no truce with it and hold no such casus belli already (so a claim that was not used
+# yet is not given twice). No army or war condition: the claim declares nothing. Scope: the Ottoman country.
+pp_ottoman_egypt_claim_ready = {
 	pp_ottoman_egypt_stands = yes
-	is_in_losing_war = no
-	army_size >= pp_ottoman_egypt_army_needed
 	location:cairo.owner = {
+		save_temporary_scope_as = pp_ottoman_cairo_owner
 		NOT = { is_at_war_with = root }
 		NOT = { has_truce_with = root }
 	}
+	NOT = { has_casus_belli_of_type_on = { type = casus_belli:cb_annex target = scope:pp_ottoman_cairo_owner } }
 }

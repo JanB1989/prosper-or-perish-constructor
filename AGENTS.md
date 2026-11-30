@@ -971,6 +971,36 @@
 - The goods market percentage and maintenance efficiency still apply on top. The AI spends a fixed share of income on
   its navy, so cheaper late ships mean larger AI navies. Not tested in game.
 
+## Classes, Labour Yards and Peasant Demand (2026-11-30, Jan)
+
+Jan's aim: an economy of many peasants is worth less, one with burghers, laborers, soldiers and clergy more. Measured
+on run 89baf926 (1602, share of all people): burghers Western Europe 3.5 % / East Asia 1.5 % / South Asia 1.2 %,
+laborers 29.6 / 14.0 / 11.3, soldiers 1.8 / 0.55 / 0.47, clergy 2.1 / 1.2 / 1.2, nobles 0.68 / 0.62 / 0.54 (no
+difference, so nobles are not touched), peasants 62 / 79 / 84.
+
+- **Class effects up** (`pop_types/pp_pop_adjustments.txt`, hand-authored; "double it, or even more"): soldiers'
+  maximum control by their share 1.0 -> 3.0; laborers' development by their share 0.003 -> 0.006; burghers'
+  development and building establishment speed by their literacy 0.25 -> 0.5 and promotion speed by their share 0.001
+  -> 0.002; clergy's conversion and assimilation speed by their literacy 0.25 -> 0.5. Not raised: burghers' trades per
+  burgher (trade capacity was tuned on its own) and the clergy's teaching (world literacy is above its band).
+- **Labour yards a little earlier and stronger** (`[production_labour.producers]`): every crew breaks even at 1.35
+  gold of labour (0.27 of the default; was 1.5), the AI's gate opens at 1.42 (`margin_by_good.manual_labor` 0.74, was
+  0.67), `open_share` 0.29. Outputs follow from the inputs' settled prices (about +11 %). Western Europe's labour price
+  was 1.37 in 1502 and 1.52 in 1552, East Asia's 1.30 in 1702.
+- **Carters off horses:** the Hired Labour Yard's carters take livestock 1.2 + legumes 1.2 + lumber 1.6 (horses 1.2 +
+  lumber 1.6). The yards took about 17 % of Western Europe's horse demand in 1702 with three months of stock and a
+  fifth of demand in short markets; livestock and legumes stand at a quarter of their default price.
+- **Peasants buy half** (`peasant_demand.py`, `uv run ppc peasant-demand apply|check`, `[peasant_demand] cut = 0.5`,
+  `goods/zzz_pp_peasant_demand.txt`): a negative `peasants` line of half the good's `all` demand for the 18 goods
+  peasants buy through `all` alone. NOT cut yet: cloth, fish, leather, masonry, weaponry, wheat, which have a
+  `peasants` line of their own; whether an injected line with the same key replaces the first or adds to it in the
+  game is not established (the parser replaces), and the two readings need opposite numbers. Nothing is shifted to
+  other classes (Jan: careful, a shift could come out better for Asia). The people's demand is 20 % of goods demand
+  in Western Europe and 32 % in Asia; peasants' part of it is small per head.
+- None of this is tested in game; no run yet. Watch: control and development in Western Europe against Asia, yard
+  levels and the labour price by region, the horse price, the prices of the basic goods, tax bases (lower peasant
+  demand lowers prices everywhere), Great Britain (84 % peasants, it loses like Asia).
+
 ## Schools Run on Books (2026-11-30, Jan)
 
 Jan: rather than capping school levels by technology, make what the schools use dear where the technology is missing.

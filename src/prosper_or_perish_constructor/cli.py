@@ -398,6 +398,13 @@ def _build_parser() -> argparse.ArgumentParser:
         help="apply writes the price file (and the new prices' modifier types, icons and names) from vanilla unit types, goods demands and default prices; check reports whether they are current.",
     )
     ship_upkeep.add_argument("--verbose", action="store_true", help="also print every ship with its old and new base upkeep.")
+    peasant_demand = _add_command(
+        subcommands,
+        "peasant-demand",
+        "Peasants buy less of every good: one negative peasants demand line per good (in_game/common/goods/zzz_pp_peasant_demand.txt).",
+        _peasant_demand,
+    )
+    peasant_demand.add_argument("action", choices=("apply", "check"), help="apply writes the file from the goods' demand and [peasant_demand] cut; check reports whether it is current.")
     ship_build = _add_command(
         subcommands,
         "ship-build",
@@ -1450,6 +1457,18 @@ def _ship_upkeep(args: argparse.Namespace, extra: Sequence[str], repo: Path, pro
             print(f"{ship.unit:40s} {ship.category:16s} age {ship.age_index + 1}: {ship.old_base:7.2f} -> {ship.new_base:6.2f}")
     state = ("written" if changed else "unchanged") if args.action == "apply" else ("OFF (run ppc ship-upkeep apply)" if changed else "current")
     print(f"ship upkeep: {len(ships)} navy unit types, {ship_upkeep.OUTPUT} (+ modifier types, icons, names) {state}.")
+    return 0 if args.action == "apply" or not changed else 1
+
+
+def _peasant_demand(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
+    if extra:
+        raise SystemExit("peasant-demand does not accept extra arguments.")
+    from prosper_or_perish_constructor import peasant_demand
+
+    goods, changed = peasant_demand.apply(repo, project, write=args.action == "apply")
+    state = ("written" if changed else "unchanged") if args.action == "apply" else ("OFF (run ppc peasant-demand apply)" if changed else "current")
+    print(f"peasant demand: {len(goods)} goods cut by {peasant_demand.load_cut(project):.0%}, {peasant_demand.OUTPUT} {state}.")
+    print("not cut (own peasants line):", ", ".join(peasant_demand.skipped(repo, project)))
     return 0 if args.action == "apply" or not changed else 1
 
 

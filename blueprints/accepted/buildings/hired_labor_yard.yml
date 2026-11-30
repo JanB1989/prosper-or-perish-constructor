@@ -9,9 +9,9 @@ building:
   production_method_slots:
     - name: slot_0
       methods:
+        - pp_hired_labor_yard_carters
         - pp_hired_labor_yard_sack_porters
         - pp_hired_labor_yard_labour_exchange
-        - pp_hired_labor_yard_carters
     - name: slot_1
       methods:
         - pp_hired_labor_yard_market_sales
@@ -34,13 +34,22 @@ building:
     build_time = workshop_build_time
     construction_demand = workshop_construction
 
-    # 2026-11-28 (Jan, Labour Yards in AGENTS.md): every crew breaks even at labour 1.5 gold (0.30 of its default
+    # 2026-11-28 (Jan, Labour Yards in AGENTS.md): every crew breaks even at labour 1.35 gold (0.27 of its default; 1.5 / 0.30 until 2026-11-30, Jan)
+    # (old wording:) every crew broke even at labour 1.5 gold (0.30 of its default
     # price) with its inputs at their settled market prices (start_market_stock.csv); tests/test_labour_producers.py.
     # Outputs were 2.85 / 4 / 4.1.
     unique_production_methods = {
+      pp_hired_labor_yard_carters = {
+        produced = manual_labor
+        output = 1.845
+        livestock = 1.2
+        legumes = 1.2
+        lumber = 1.6
+        category = building_maintenance
+      }
       pp_hired_labor_yard_sack_porters = {
         produced = manual_labor
-        output = 1.94
+        output = 2.155
         fiber_crops = 1.0
         beer = 0.8
         leather = 0.3
@@ -48,25 +57,18 @@ building:
       }
       pp_hired_labor_yard_labour_exchange = {
         produced = manual_labor
-        output = 3.37
+        output = 3.744
         furniture = 0.8
         paper = 0.6
         liquor = 0.8
         category = building_maintenance
       }
-      pp_hired_labor_yard_carters = {
-        produced = manual_labor
-        output = 3.45
-        horses = 1.2
-        lumber = 1.6
-        category = building_maintenance
-      }
     }
     unique_production_methods = {
       pp_hired_labor_yard_market_sales = {
-        offset = 0.015
+        offset = 0.027
         produced = manual_labor
-        output = 0.01
+        output = 0.02
         category = building_maintenance
       }
     }

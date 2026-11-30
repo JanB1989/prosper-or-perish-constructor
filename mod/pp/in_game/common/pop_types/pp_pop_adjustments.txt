@@ -72,8 +72,8 @@ REPLACE:clergy = {
 	has_cap = yes
 
 	literacy_impact = {
-		local_pop_conversion_speed_modifier = 0.25
-		local_pop_assimilation_speed_modifier = 0.25
+		local_pop_conversion_speed_modifier = 0.5 # 0.25 until 2026-11-30 (Jan: the classes' good effects doubled or more)
+		local_pop_assimilation_speed_modifier = 0.5 # 0.25
 		local_monthly_literacy = 0.008 # PP 2026-11-25: literate clergy teach (at full clergy literacy); 0.02 until 2026-11-27
 		local_pp_clergy_literacy = 1 # PP 2026-11-27: institution spread reads it
 	}
@@ -110,14 +110,14 @@ REPLACE:burghers = {
 	counts_towards_market_language = yes
 	
 	literacy_impact = {
-		local_monthly_development_modifier = 0.25
+		local_monthly_development_modifier = 0.5 # 0.25 until 2026-11-30 (Jan: the classes' good effects doubled or more)
 		local_trades_per_burgher = 0.5
-		local_building_establishment_speed = 0.25
+		local_building_establishment_speed = 0.5 # 0.25
 		local_pp_burghers_literacy = 1 # PP: institution spread reads it
 	}
 
 	pop_percentage_impact = { # PP (vanilla has none)
-		local_pop_promotion_speed = 0.001
+		local_pop_promotion_speed = 0.002 # 0.001 until 2026-11-30
 		local_pp_burghers_share = 1
 		# PP 2026-11-27 (Jan): every burgher takes 4 burgher room (share x the location's people = the number of
 		# burghers); a burgher building gives it back per filled job. [job_room] room_per_head, job_room.py.
@@ -162,7 +162,7 @@ REPLACE:laborers = {
 	peasants_estate = {}
 
 	pop_percentage_impact = { # PP (vanilla has none)
-		local_monthly_development = 0.003
+		local_monthly_development = 0.006 # 0.003 until 2026-11-30 (Jan: the classes' good effects doubled or more)
 		# PP 2026-11-27 (Jan): every laborer takes 4 laborer room; a laborer building gives it back per filled job, an
 		# RGO per level (rgo_level static modifier). [job_room] room_per_head, job_room.py.
 		local_laborers_desired_pop_scaled = -4
@@ -184,7 +184,7 @@ TRY_INJECT:soldiers = {
 	pop_food_consumption = 4.0
 	promotion_factor = 1
 	pop_percentage_impact = {
-		local_max_control = 1.0
+		local_max_control = 3.0 # 1.0 until 2026-11-30 (Jan): soldiers are 1.8 % of Western Europe's people, 0.5 % of Asia's
 	}
 }
 REPLACE:peasants = {

@@ -300,14 +300,14 @@ def test_pop_literacy_impact(vanilla) -> None:
     impact = {k.split(":", 1)[1]: {e.key: _num(e.value) for e in _values(v)["literacy_impact"].entries}
               for k, v in pops.items() if k.startswith("REPLACE:")}
     assert set(impact) == {"clergy", "laborers", "peasants", "nobles", "burghers"}
-    assert impact["clergy"] == {"local_pop_conversion_speed_modifier": 0.25,
-                                "local_pop_assimilation_speed_modifier": 0.25, "local_monthly_literacy": 0.008,
+    assert impact["clergy"] == {"local_pop_conversion_speed_modifier": 0.5,  # 0.25 until 2026-11-30
+                                "local_pop_assimilation_speed_modifier": 0.5, "local_monthly_literacy": 0.008,
                                 "local_pp_clergy_literacy": 1}
     # nobles and burghers keep vanilla's lines and add the number institution spread reads (2026-11-27)
     assert impact["nobles"] == {"local_cultural_tradition": 0.2, "local_monthly_control": 0.01,
                                 "local_pp_nobles_literacy": 1}
-    assert impact["burghers"] == {"local_monthly_development_modifier": 0.25, "local_trades_per_burgher": 0.5,
-                                  "local_building_establishment_speed": 0.25, "local_pp_burghers_literacy": 1}
+    assert impact["burghers"] == {"local_monthly_development_modifier": 0.5, "local_trades_per_burgher": 0.5,
+                                  "local_building_establishment_speed": 0.5, "local_pp_burghers_literacy": 1}
     for estate in ("nobles", "clergy", "burghers"):
         share = _values(_values(pops[f"REPLACE:{estate}"])["pop_percentage_impact"])
         assert _num(share[f"local_pp_{estate}_share"]) == 1

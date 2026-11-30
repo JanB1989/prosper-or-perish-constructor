@@ -1300,8 +1300,8 @@ extra_share_spare_buildings = ["cookshop", "public_kitchen"]                   #
 # the default price): in run 2ae8dd7a the yards' inputs stood at 0.3-0.5 of default, so a recipe balanced at default
 # prices (break-even 2.2-2.5) still paid at the floor. Pinned dummy goods ([production_gate] pinned_goods) sit at the
 # floor share. tests/test_labour_producers.py finds the methods in the compiled mod.
-break_even_share = 0.30
-open_share = 0.32
+break_even_share = 0.27
+open_share = 0.29
 
 [farm_level_cost]
 # Farms (footprint farm_land) repeat their levels cheaper: this factor x the goods-derived increase_per_level_cost
@@ -1376,7 +1376,8 @@ margin = 1.06
 # gold), so the 1.06 leg opened at the floor and the AI built 2,280 Daywork Yard levels by 1402 in run 2ae8dd7a with
 # labour never short. 0.67 opens at 1.05 / 0.67 = 1.57 gold (0.31 of the default; the 0.001 steps of the leg amounts
 # move it a little), just above the yards' break-even of 1.5 and below open_share ([production_labour.producers]).
-margin_by_good = { steel = 1.12, manual_labor = 0.67 }
+# 2026-11-30 (Jan: labour profitable a little earlier): break-even 1.35, the leg at 0.74 opens at 1.05 / 0.74 = 1.42 gold.
+margin_by_good = { steel = 1.12, manual_labor = 0.74 }
 value = 0.01          # gold of the main good per level at base prices; the cost x market access must stay above 0.001
 input = "offset"
 slot_label = "Market"
@@ -1879,3 +1880,8 @@ staple_per_province_food_by_good = { fish = -0.20, fruit = -0.21, wild_game = -0
 # Blockade capacity of every ship that is not a levy ship = vanilla x factor (2026-10-23, Jan). Written by
 # `uv run ppc blockade apply` into in_game/common/unit_types/pp_blockade_capacity.txt (blockade_capacity.py).
 factor = 10
+
+[peasant_demand]
+# Peasants buy this share less of every good (peasant_demand.py, `ppc peasant-demand apply|check`; 2026-11-30, Jan:
+# peasants are mostly subsistence, pull them out of the goods economy). Nothing is shifted to other classes.
+cut = 0.5

@@ -185,7 +185,7 @@ pp_academy_of_sciences = {
 	}
 
 	capital_country_modifier = {
-		research_speed_modifier = 0.01 # per staffed level: +40 % at all forty (2026-11-28, Jan: fine next to the many other research speed sources, because the top levels are so expensive; 0.02 at twenty levels until 2026-11-29)
+		research_speed_modifier = 0.02 # per staffed level: +80 % at all forty (2026-11-30, Jan: six levels gave Great Britain under 3 % more research in 1837, next to +90 % from institutions; 0.01 before)
 		# 2026-11-28 (Jan: a small country-wide bonus, never the country's main source): a quarter point of maximum
 		# literacy for every class per staffed level since 2026-11-29 (half a point until then), ten points at the forty
 		# levels thirty Universities allow. Run bd7d9616: nine countries built it, six levels at most; run 0f0a5482: five

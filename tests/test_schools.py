@@ -356,9 +356,9 @@ def test_education_pyramid(schools) -> None:
     academy = _values(schools["pp_academy_of_sciences"])
     assert academy["max_levels"] == "pp_academy_of_sciences_max_level"
     # 2026-11-28 (Jan): a small country-wide literacy bonus for every class; 2026-11-29 half steps: a quarter point and
-    # +1 % research per level, ten points and +40 % at all forty levels (half a point and +2 % at twenty before)
+    # +2 % research per level (2026-11-30, Jan: 1 % was too little), ten points and +80 % at all forty levels
     assert {k: _num(v) for k, v in _values(academy["capital_country_modifier"]).items()} == {
-        "research_speed_modifier": 0.01, **{f"global_{pop}_max_literacy": 0.25 for pop in
+        "research_speed_modifier": 0.02, **{f"global_{pop}_max_literacy": 0.25 for pop in
                                             ("nobles", "clergy", "burghers", "peasants", "laborers", "soldiers")}}
     assert {k: _num(v) for k, v in _values(academy["modifier"]).items()} == {"local_cultural_influence": 0.125}
     upkeep = _values(_blocks(METHODS)["pp_academy_of_sciences_maintenance"])

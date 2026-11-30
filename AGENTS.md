@@ -1198,7 +1198,7 @@ Jan: "we reduce ship prices. Make them fair, there should be upgrades ... in con
   - Price: 2,500 gold (`pp_academy_of_sciences_price`), `increase_per_level_cost = 0.2`: level n costs
     2,500 + 500 x (n - 1), level 16 10,000, level 40 22,000, all forty 490,000 (the old twenty cost 2.1 M). Why: the
     AI can only pay what it holds, about 3 x its tax base.
-  - Per staffed level: research speed +1 %, maximum literacy +0.25 for each of the six classes, local cultural
+  - Per staffed level: research speed +2 % (2026-11-30, Jan; +1 % before: six levels gave Great Britain under 3 % more research in 1837), maximum literacy +0.25 for each of the six classes, local cultural
     influence 0.125; upkeep books, paper, glass 0.25 and tools 0.1. Employment per level unchanged
     (`religious_building_employment`). At forty staffed levels: +40 % research, +10 literacy per class, as before.
   - AI weight: `pp_academy_gold_spare` = owner's gold - next price; the 1.5 x tax base reserve is gone (run 0f0a5482:

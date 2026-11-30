@@ -1,0 +1,28 @@
+"""The pushes between Traditional and Capital Economy (2026-11-30, Jan: slightly more countries on the capital side,
+never an overwhelming number)."""
+
+from pathlib import Path
+
+MOD = Path(__file__).resolve().parents[1] / "mod" / "pp" / "in_game" / "common"
+
+
+def _lines(path: Path, head: str, end: str) -> list[str]:
+    text = path.read_text(encoding="utf-8-sig")
+    block = text.split(head, 1)[1].split(end, 1)[0]
+    return [line.split("#", 1)[0].strip() for line in block.splitlines()]
+
+
+def test_default_employment_system_pushes_a_fifth_of_vanilla() -> None:
+    lines = _lines(
+        MOD / "employment_systems" / "pp_food_security_priorities.txt",
+        "TRY_REPLACE:first_come_first_serve = {",
+        "priority = {",
+    )
+    assert "monthly_towards_traditional_economy = 0.02" in lines
+
+
+def test_pop_share_pushes_shift_only_slightly() -> None:
+    path = MOD / "auto_modifiers" / "pp_pop_distribution_modifiers.txt"
+    # an inject adds to vanilla's line: burghers 0.5 + 0.1, peasants 0.1 - 0.01
+    assert "monthly_towards_capital_economy = 0.1" in _lines(path, "TRY_INJECT:burghers_percentage_in_country = {", "\n}")
+    assert "monthly_towards_traditional_economy = -0.01" in _lines(path, "TRY_INJECT:peasants_percentage_in_country = {", "\n}")

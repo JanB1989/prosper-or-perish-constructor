@@ -24,7 +24,10 @@
 
 TRY_REPLACE:first_come_first_serve = {
 	country_modifier = {
-		monthly_towards_traditional_economy = societal_value_monthly_move
+		# 2026-11-30, Jan: a fifth of vanilla (societal_value_monthly_move, 0.1). Every country starts on this system and the
+		# AI only leaves it once the value is already on the capital side, so 0.1 held almost every large country at
+		# Traditional Economy 65-100 all game (runs a76f6be2, 89baf926). A push carries the value only out to 100 x itself.
+		monthly_towards_traditional_economy = 0.02
 	}
 
 	priority = {

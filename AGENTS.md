@@ -971,6 +971,29 @@
 - The goods market percentage and maintenance efficiency still apply on top. The AI spends a fixed share of income on
   its navy, so cheaper late ships mean larger AI navies. Not tested in game.
 
+## Schools Run on Books (2026-11-30, Jan)
+
+Jan: rather than capping school levels by technology, make what the schools use dear where the technology is missing.
+
+- **The mechanism is the book price.** Run 89baf926, books in gold (default 5.1): Western Europe 5.2 in 1452, 3.1 in
+  1502, 2.4-2.7 from 1527 to 1727; East Asia 4.0-4.9 and South Asia 3.3-4.8 over the same years; equal everywhere from
+  about 1750. It is production, not demand: Western Europe wants and makes 4 to 6 times as many books per head as Asia
+  and still pays less, because from 1502 its books come from Printing Press Shops (0.5-0.9 books a level a month; 80 %
+  of its books in 1602) and Asia's from Scriptoria (0.19 a level; 97 %). Paper shows no regional gap (2.4-3.0 gold
+  everywhere).
+- **Changed** (`production_methods/pp_culture_maintenance_adjustments.txt`, hand-authored): Village School upkeep per
+  level books 0.06 (none), manual labour 0.1 (0.25), beeswax and clay kept; Trade School books 0.12 (0.075), labour
+  0.1 (0.25). About the same upkeep at default prices. The Library already runs on books (0.1 + glass), the Society of
+  Sciences too.
+- **Expected:** a Village School costs about a quarter more to keep without the Printing Press, a Trade School about
+  40 % more. World book demand rises by roughly a third (22,000 Village School levels x 0.06 on about 3,500 books a
+  month in run 669f8e8e's numbers), so books get dearer first where Scriptoria make them; a school short of books
+  works at a fraction (its literacy lines scale with the upkeep it gets). Not tested in game, no run yet.
+- **Watch in the next run:** the book price by region, unmet book demand, Village School and Library levels in Asia
+  against Europe, whether the AI answers with Scriptoria and Printing Press Shops, literacy by region.
+- **Seen on the way, not looked into:** 67-81 % of Western Europe's shop-made books come from the shop's Old Ways
+  Scriptorium recipe, not from the printing recipe.
+
 ## Ship Build Price (2026-11-30, Jan)
 
 Jan: "we reduce ship prices. Make them fair, there should be upgrades ... in consideration to what they do."

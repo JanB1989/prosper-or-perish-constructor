@@ -12,21 +12,27 @@ pp_library_maintenance = {
 # Schools (literacy rework 2026-11-25, Jan): upkeep per level. Provisional amounts, change them here only (Jan: watch
 # goods demand). No paper, no lumber. Icons are placeholders (the vanilla buildings below) until the schools' own are
 # installed. 2026-11-29 half steps: half per level (beeswax 0.03 / 0.05, clay 0.1, books 0.15, labour 0.5 until then).
+# 2026-11-30 (Jan): schools run on books, so that a school costs more where books are dear. A book costs 1.6 to 1.9
+# times as much without the Printing Press (run 89baf926, 1500-1725: Western Europe 2.4-3.1 gold, East Asia 4.0-4.9;
+# a Scriptorium level makes 0.19 books, a Printing Press Shop level 0.5-0.9). Labour moved into books at about the
+# same upkeep at default prices (Village School: no books and labour 0.25 until then; Trade School books 0.075,
+# labour 0.25).
 pp_village_school_maintenance = {
 	icon_type = building_type
 	icon = pp_village_school
+	books = 0.06 # primers and catechisms
 	beeswax = 0.015 # candles
 	clay = 0.05 # slates and writing tablets
-	manual_labor = 0.25
+	manual_labor = 0.1
 	category = building_maintenance
 }
 
 pp_trade_school_maintenance = {
 	icon_type = building_type
 	icon = pp_trade_school
-	books = 0.075 # reckoning books and ledgers
+	books = 0.12 # reckoning books and ledgers
 	beeswax = 0.025
-	manual_labor = 0.25
+	manual_labor = 0.1
 	category = building_maintenance
 }
 

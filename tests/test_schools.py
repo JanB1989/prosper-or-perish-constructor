@@ -80,7 +80,7 @@ SCHOOL_RULES = {
             "local_laborers_desired_pop": 0.5,  # spare room: 0.1 idle laborers x 5
         },
         "method": "pp_village_school_maintenance",
-        "upkeep": {"beeswax": 0.015, "clay": 0.05, "manual_labor": 0.25},
+        "upkeep": {"books": 0.06, "beeswax": 0.015, "clay": 0.05, "manual_labor": 0.1},
         "weight": "pp_village_school_ai_weight",
     },
     "pp_trade_school": {
@@ -92,7 +92,7 @@ SCHOOL_RULES = {
             "local_burghers_desired_pop": 1.35,  # spare room 0.25 x 5 + 4 x its 0.025 jobs given back (job_room.py)
         },
         "method": "pp_trade_school_maintenance",
-        "upkeep": {"books": 0.075, "beeswax": 0.025, "manual_labor": 0.25},
+        "upkeep": {"books": 0.12, "beeswax": 0.025, "manual_labor": 0.1},
         "weight": "pp_trade_school_ai_weight",
     },
 }

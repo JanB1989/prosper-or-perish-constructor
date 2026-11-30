@@ -2432,14 +2432,14 @@ not of its people, wealth, control, rank or literacy.
 
 Jan, after run a76f6be2 (same picture in 89baf926): almost every large country sat at Traditional Economy 65-100 all
 game (large Europe median 90 in 1342, 75 in 1837). Cause: every country starts on the employment system
-, which pushes 0.1 a month towards Traditional, and the AI only leaves it once the value is
+`first_come_first_serve`, which pushes 0.1 a month towards Traditional, and the AI only leaves it once the value is
 already on the capital side; the peasant share adds 0.1 x share. A push carries a value only out to 100 x the push.
 
--  pushes 0.02 (vanilla 0.1), .
+- `first_come_first_serve` pushes 0.02 (vanilla 0.1), `employment_systems/pp_food_security_priorities.txt`.
 - Burgher share towards Capital Economy 0.6 x share (vanilla 0.5), peasant share towards Traditional 0.09 x share
-  (vanilla 0.1): injects in  that add to vanilla's lines.
+  (vanilla 0.1): injects in `auto_modifiers/pp_pop_distribution_modifiers.txt` that add to vanilla's lines.
 - Kept small on purpose (Jan: never an overwhelming number of capital-economy countries; later states should drift
   there a little). Replay on the run's burgher and peasant shares from 1452, 107 large countries: below 50 by 1837
   4 -> 8, below 0 0 -> 3 (Portugal about 1680, Sweden about 1720, Milan). Agrarian realms stay Traditional. The AI's
   own choices (employment system, parliament agendas) are not in the replay. Not tested in game.
-- Test . Check in the next run: the report's societal values.
+- Test `tests/test_societal_value_pushes.py`. Check in the next run: the report's societal values.

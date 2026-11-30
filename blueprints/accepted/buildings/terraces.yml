@@ -60,7 +60,7 @@ building:
       forbidden_for_estates = no
 prices:
 - key: pp_terraces_price
-  body: '{gold = 100}'
+  body: '{gold = 445}'
 localization:
   entries:
     terraces_slot_0: Upkeep

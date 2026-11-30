@@ -2541,3 +2541,29 @@ script, `14_pp_start_buildings.txt`: raw-material buildings, farms, food chain, 
   (Scandinavia 49, Balkans 39, Hindustan 3.9, Western India 3.2). The best-served 10 % of people hold 35 % of it, the
   better half 92 %; Gini 0.59. All start gold per 1,000 people: Europe 155, China 110, India 57.
 - Test `tests/test_start_investment.py`.
+
+## Improvement Prices: Flat 1,000 Gold (2026-11-30)
+
+Jan: an early brake on land improvement building, "and then we see how it goes". Thirteen improvements cost 1,000 gold
+for the first level (blueprint price 445 x 1.5 x 1.5 in `zz_pp_building_price_stockpile.txt`, which is kept by hand):
+bund 325, terraces 225, field drainage 305, irrigation systems 360, polders 475, qanats 540, Khmer baray 540,
+Incamisana 540, field management 610, land clearance 675, paddy water control 730, irrigated fields 810, convertible
+field management 900 before. Level scaling unchanged (about 9 % a level). Improved Field Management (1,195) and the
+Jiangnan Hill Terraces (2,770) keep their price. Not tested in game.
+
+Why a flat price is fair: every improvement level is 10,000 people of land. Why it is only a small brake (study of
+four runs against HYDE 3.5 population and cropland summed per location, `pp_workspace/history_buildup/`):
+- The AI's building pace barely reacts to price: a country with room adds 2.3-2.6 farm levels and 0.5-0.76 improvement
+  levels per million people per five years whether its gold is a quarter of the level price or ten times it; the pace
+  drops only below a quarter. Being above the building line (gold at least 3 x tax base) matters, the price does not.
+- Level scaling does nothing for the AI: its cheapest next level is always in a location with few levels.
+- So a higher base slows the first age and poor or split-up realms (Holy Roman Empire, Persia, Arabia, Indonesia,
+  Sahel, Americas), not rich farm regions. Modelled for base x 1.5: improvements -6 to -24 % before 1450.
+- Against history the game is off in timing more than in place: farm land grows 0.3-1.7 % a year before 1600
+  (cropland in history -0.3 to +0.3) and 0.0-0.3 after 1700 (history 0.25-0.70 in Eastern Europe, China, India,
+  Southeast Asia). Improvements are too fast only in India 1450-1600, Japan and the late Sahel.
+- Levers that could shape timing, not used: the improvement cap equations (fewer base levels, more per development
+  point), the land a first-tier farm takes (5,000 people of land for 1,250 workers).
+
+The start investment report now values the start improvements at 35.1 M gold (22.3 M before); that is the price, the
+levels are the same.

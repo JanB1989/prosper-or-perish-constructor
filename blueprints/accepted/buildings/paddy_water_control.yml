@@ -65,7 +65,7 @@ localization:
     pp_paddy_water_control_price: '[ShowBuildingTypeName(''paddy_water_control'')|e] Price'
 prices:
 - key: pp_paddy_water_control_price
-  body: '{gold = 325}'
+  body: '{gold = 445}'
 icon:
   source_png: ../assets/icons/paddy_water_control.png
   output_dds: paddy_water_control.dds

@@ -71,7 +71,7 @@ localization:
     pp_field_drainage_price: '[ShowBuildingTypeName(''field_drainage'')|e] Price'
 prices:
 - key: pp_field_drainage_price
-  body: '{gold = 135}'
+  body: '{gold = 445}'
 icon:
   source_png: ../assets/icons/field_drainage.png
   output_dds: field_drainage.dds

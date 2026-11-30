@@ -90,7 +90,7 @@ building:
     ai_forbid_shutdown = yes
 prices:
 - key: pp_bund_price
-  body: '{gold = 145}'
+  body: '{gold = 445}'
 localization:
   entries:
     bund_slot_0: Upkeep

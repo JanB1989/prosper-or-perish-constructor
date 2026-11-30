@@ -71,7 +71,7 @@ localization:
     pp_field_management_price: '[ShowBuildingTypeName(''field_management'')|e] Price'
 prices:
 - key: pp_field_management_price
-  body: '{gold = 270}'
+  body: '{gold = 445}'
 icon:
   source_png: ../assets/icons/field_management.png
   output_dds: field_management.dds

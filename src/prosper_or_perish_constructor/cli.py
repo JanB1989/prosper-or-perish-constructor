@@ -52,6 +52,7 @@ WORLDBUILDER_CODE_AND_DATA = (
     "src/prosper_or_perish_constructor/worldbuilder",
     "src/prosper_or_perish_constructor/age_food.py",               # crop_farms renders the farm tiers from [age_food]
     "src/prosper_or_perish_constructor/building_footprint.py",
+    "src/prosper_or_perish_constructor/building_investment.py",    # worldbuilder/start_investment values the start buildings
     "src/prosper_or_perish_constructor/building_scaling.py",
     "src/prosper_or_perish_constructor/crop_farms.py",
     "src/prosper_or_perish_constructor/free_building_levels.py",

@@ -1604,22 +1604,24 @@ def test_water_control_capacity_buildings_use_scaled_gold_prices() -> None:
     data = load_eu5_data(profile="constructor", load_order_path=ROOT / "constructor.load_order.toml")
     buildings = {row["name"]: row for row in data.building_data.buildings.to_dicts()}
     expected_prices = {
+        # 2026-11-30 (Jan): every land improvement flat 1,000 gold (445 x 1.5 x 1.5), an early brake; only the improved
+        # field management tier keeps its higher price
         # 2026-10-05: one 5,000-people level each, 160 gold x a history-ordered cost factor x strength
-        "bund": ("pp_bund_price", 145.0),
-        "irrigation_systems": ("pp_irrigation_systems_price", 160.0),
-        "terraces": ("pp_terraces_price", 100.0),
-        "polders": ("pp_polders_price", 210.0),
-        "khmer_baray": ("pp_khmer_baray_price", 240.0),
-        "incamisana": ("pp_incamisana_price", 240.0),
+        "bund": ("pp_bund_price", 445.0),
+        "irrigation_systems": ("pp_irrigation_systems_price", 445.0),
+        "terraces": ("pp_terraces_price", 445.0),
+        "polders": ("pp_polders_price", 445.0),
+        "khmer_baray": ("pp_khmer_baray_price", 445.0),
+        "incamisana": ("pp_incamisana_price", 445.0),
         # 2026-11-27: the merged improvements (10,000 people a level) cost 2.05x, so a full build-out costs the same per person
-        "land_clearance": ("pp_land_clearance_price", 300.0),
-        "field_management": ("pp_field_management_price", 270.0),
-        "field_management_convertible": ("pp_field_management_convertible_price", 400.0),
+        "land_clearance": ("pp_land_clearance_price", 445.0),
+        "field_management": ("pp_field_management_price", 445.0),
+        "field_management_convertible": ("pp_field_management_convertible_price", 445.0),
         "field_management_improved": ("pp_field_management_improved_price", 530.0),
-        "field_drainage": ("pp_field_drainage_price", 135.0),
-        "irrigated_fields": ("pp_irrigated_fields_price", 360.0),
-        "paddy_water_control": ("pp_paddy_water_control_price", 325.0),
-        "qanats": ("pp_qanats_price", 240.0),
+        "field_drainage": ("pp_field_drainage_price", 445.0),
+        "irrigated_fields": ("pp_irrigated_fields_price", 445.0),
+        "paddy_water_control": ("pp_paddy_water_control_price", 445.0),
+        "qanats": ("pp_qanats_price", 445.0),
         "aqueduct_system": ("expand_aqueduct_system", 1000.0),
     }
 

@@ -1000,8 +1000,16 @@ Jan: "we reduce ship prices. Make them fair, there should be upgrades ... in con
 - **Not touched:** sailors, the repair price (`_reinforce`; whether it doubles was not measured), upkeep (already the
   goods' value), regiments (pay and price are linear in men and a man fights better from the fourth age on, so they
   are fair). The upgrade price is a share of the build price (`UPGRADE_COST_SCALE` 0.1), so it falls with it.
-- **Expected:** a colonial power's ship orders fall to about a third in gold; fleets do not grow from this (the upkeep
-  budget sizes them); late ships are much cheaper for players too; navies recover faster after a lost war.
+- **In game (2026-11-30, a copy of run 9c48e8ee's 1802 save, two months ticked, error log clean):** the AI's new
+  orders paid, median, heavy ship age 2 / 4 / 5 / 6 136 / 206 / 335 / 428 gold (orders standing from before the load:
+  231 / 928 / 1,769 / 4,152), light ship age 6 193 (2,005), transport age 5 161 (897), canoe 5 (51): the new price x
+  the same 0.55-0.63 of modifiers as before. So the per-unit build add is applied before the age doubling.
+- **Seen in that test, watch in the next run:** 133 new ship orders in two months against 216 standing ones. Where the
+  build price was what stopped a country, the fleet now grows until the upkeep budget or the sailors stop it, so navies
+  and navy pay will be larger for those countries. Whether the colonial powers then build more buildings is the thing
+  to measure (gold in ship orders against building orders, share of saves above the building line).
+- **Expected:** a colonial power's ship orders fall to about a third in gold; late ships are much cheaper for players
+  too; navies recover faster after a lost war.
 
 ## Starting Technology Ladder (2026-11-25, Jan)
 

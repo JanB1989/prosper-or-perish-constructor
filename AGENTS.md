@@ -971,6 +971,38 @@
 - The goods market percentage and maintenance efficiency still apply on top. The AI spends a fixed share of income on
   its navy, so cheaper late ships mean larger AI navies. Not tested in game.
 
+## Ship Build Price (2026-11-30, Jan)
+
+Jan: "we reduce ship prices. Make them fair, there should be upgrades ... in consideration to what they do."
+
+- **What was wrong:** the build price doubles every age like the upkeep did (category build gold x 2^(age index); the
+  older private notes said it does not). Measured on observer run 9c48e8ee, gold spent per running order: heavy ship
+  275 / 539 / 964 / 1,780 / 3,767 for ages 2 to 6, light ship 141 / 274 / 520 / 901 / 1,868 (nominal x about 0.6 from
+  modifiers). Hull and cannons grow by a quarter to two thirds an age (heavy 20 / 40 to 60 / 120), so a sixth-age ship
+  had three times the guns of a second-age one for fourteen times the gold.
+- **Why it mattered:** the AI orders the best type it has and pays it in full before any building. Orders 1752-1837:
+  colonial powers tier 4.7 on average at 1,322 gold a ship, Asia tier 2.8 at 451. Colonizers lose 30 % of the fleet per
+  five-year window with a naval war and buy it again, so they held as much gold in ship orders as in building orders
+  (2.8 against 3.4 months of income; other Europeans 0.8 / 6.4, Asia 0.8 / 16.7) and added building levels at a third
+  of the other Europeans' pace on the same surplus share.
+- **Rule:** a first-age ship keeps vanilla's price (heavy 200, galley, light ship and transport 100). Every other ship
+  costs its category's first-age price x (the value of its construction goods / the value of the first-age ship's),
+  at default market prices. Generic lines now: heavy 200 / 247 / 316 / 366 / 572 / 675, light 100 / 132 / 168 / 196 /
+  289 / 347, galley 100 / 111 / 133 / 161 / 236 / 286, transport 100 / 125 / 152 / 179 / 282 / 332. Unique ships
+  follow their own basket (canoe 8, fishing boat 29; the panokseon's vanilla surcharge is gone).
+- **Pass:** `ship_build_price.py`, `uv run ppc ship-build apply|check [--verbose]`. It writes
+  `in_game/common/prices/pp_ship_build.txt` (one `<unit_type>_build` add per navy unit type, so that (category gold +
+  add) x 2^(age index) = the target; vanilla prices the panokseon this way) and the new prices' modifier types, icons
+  and names (`pp_ship_build_modifier_types.txt`, `..._modifier_icons.txt`, `pp_ship_build_l_english.yml`). Rerun after
+  a game update or a goods price change; `tests/test_ship_build_price.py` (file current, first-age prices are
+  vanilla's, every ship costs its share, a newer generic ship still costs more than the one before but never more per
+  hull point, gun or transport room than the first-age ship).
+- **Not touched:** sailors, the repair price (`_reinforce`; whether it doubles was not measured), upkeep (already the
+  goods' value), regiments (pay and price are linear in men and a man fights better from the fourth age on, so they
+  are fair). The upgrade price is a share of the build price (`UPGRADE_COST_SCALE` 0.1), so it falls with it.
+- **Expected:** a colonial power's ship orders fall to about a third in gold; fleets do not grow from this (the upkeep
+  budget sizes them); late ships are much cheaper for players too; navies recover faster after a lost war.
+
 ## Starting Technology Ladder (2026-11-25, Jan)
 
 - What: every country of the 1337 setup starts in a group 1..9 and gets the general first-age advances whose level is

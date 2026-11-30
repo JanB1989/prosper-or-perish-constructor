@@ -398,6 +398,18 @@ def _build_parser() -> argparse.ArgumentParser:
         help="apply writes the price file (and the new prices' modifier types, icons and names) from vanilla unit types, goods demands and default prices; check reports whether they are current.",
     )
     ship_upkeep.add_argument("--verbose", action="store_true", help="also print every ship with its old and new base upkeep.")
+    ship_build = _add_command(
+        subcommands,
+        "ship-build",
+        "A ship's build price follows its construction goods: one price add per navy unit type (in_game/common/prices/pp_ship_build.txt).",
+        _ship_build,
+    )
+    ship_build.add_argument(
+        "action",
+        choices=("apply", "check"),
+        help="apply writes the price file (and the new prices' modifier types, icons and names) from vanilla unit types, goods demands and default prices; check reports whether they are current.",
+    )
+    ship_build.add_argument("--verbose", action="store_true", help="also print every ship with its old and new build price.")
     start_tech = _add_command(
         subcommands,
         "start-tech",
@@ -1438,6 +1450,20 @@ def _ship_upkeep(args: argparse.Namespace, extra: Sequence[str], repo: Path, pro
             print(f"{ship.unit:40s} {ship.category:16s} age {ship.age_index + 1}: {ship.old_base:7.2f} -> {ship.new_base:6.2f}")
     state = ("written" if changed else "unchanged") if args.action == "apply" else ("OFF (run ppc ship-upkeep apply)" if changed else "current")
     print(f"ship upkeep: {len(ships)} navy unit types, {ship_upkeep.OUTPUT} (+ modifier types, icons, names) {state}.")
+    return 0 if args.action == "apply" or not changed else 1
+
+
+def _ship_build(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
+    if extra:
+        raise SystemExit("ship-build does not accept extra arguments.")
+    from prosper_or_perish_constructor import ship_build_price
+
+    ships, changed = ship_build_price.apply(repo, project, write=args.action == "apply")
+    if args.verbose:
+        for ship in sorted(ships, key=lambda s: (s.category, s.age_index, s.unit)):
+            print(f"{ship.unit:40s} {ship.category:16s} age {ship.age_index + 1}: {ship.old_price:7.0f} -> {ship.new_price:6.0f}")
+    state = ("written" if changed else "unchanged") if args.action == "apply" else ("OFF (run ppc ship-build apply)" if changed else "current")
+    print(f"ship build price: {len(ships)} navy unit types, {ship_build_price.OUTPUT} (+ modifier types, icons, names) {state}.")
     return 0 if args.action == "apply" or not changed else 1
 
 

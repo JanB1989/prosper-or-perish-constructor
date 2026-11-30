@@ -997,6 +997,11 @@ difference, so nobles are not touched), peasants 62 / 79 / 84.
   game is not established (the parser replaces), and the two readings need opposite numbers. Nothing is shifted to
   other classes (Jan: careful, a shift could come out better for Asia). The people's demand is 20 % of goods demand
   in Western Europe and 32 % in Asia; peasants' part of it is small per head.
+- **Colonies** (same day, Jan: "give colonies even more raw material output, and a little bit more money to the
+  overlords"): a colonial nation's `global_raw_material_output` 0.5 -> 0.75 (four times a normal country's RGO at the
+  base of -0.75, was three times; `subject_types/pp_colonial_nation.txt`), and its payment to the overlord
+  `subject_pays_colonial` scaled gold 0.025 -> 0.05 (`prices/pp_colonial_tribute.txt`; a vassal pays 0.2; about 1-2 %
+  of a colonial power's income before, 2-4 % now).
 - None of this is tested in game; no run yet. Watch: control and development in Western Europe against Asia, yard
   levels and the labour price by region, the horse price, the prices of the basic goods, tax bases (lower peasant
   demand lowers prices everywhere), Great Britain (84 % peasants, it loses like Asia).

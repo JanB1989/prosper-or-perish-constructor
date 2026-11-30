@@ -1,0 +1,11 @@
+﻿# Prosper or Perish - what a colonial nation pays its overlord (2026-11-30, Jan: "give colonies a little bit more
+# money to the overlords"). Vanilla 0.025 scaled gold (a vassal pays 0.2); in the saves a colony paid about 2 % of its tax
+# base a month, 1.1-1.9 % of England's, Spain's and Portugal's income, about what their colonial budget cost (run
+# 9c48e8ee). The Age of Absolutism doubles it (subject_pays_colonial_cost_modifier). Sailors and manpower as in vanilla.
+# Port this file when a game update changes prices/03_diplomacy.txt.
+TRY_REPLACE:subject_pays_colonial = {
+	scaled_gold = 0.05 # 0.025
+	scaled_sailors = 0.1
+	scaled_manpower = 0.1
+	ignore_inflation = yes
+}

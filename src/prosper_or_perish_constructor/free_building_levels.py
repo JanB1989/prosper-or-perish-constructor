@@ -1803,7 +1803,7 @@ def _insertion_index_before_closing_brace(lines: list[str]) -> int:
 def _format_modifier_value(value: float) -> str:
     if float(value).is_integer():
         return str(int(value))
-    return f"{value:.6f}".rstrip("0").rstrip(".")
+    return f"{value:.5f}".rstrip("0").rstrip(".")
 
 
 def _read_compile_text(path: Path) -> str:

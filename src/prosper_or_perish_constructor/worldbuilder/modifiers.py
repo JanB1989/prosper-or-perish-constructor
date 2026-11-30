@@ -692,7 +692,7 @@ def river_level_lines(config: Mapping[str, object] | None) -> dict[int, list[str
         if not isinstance(values, list) or not values or not all(isinstance(v, int | float) for v in values):
             raise ValueError(f"[worldbuilder.river_levels].{key} must be a list of numbers, one per river level")
         for level, value in enumerate(values, start=1):
-            text = str(value) if isinstance(value, int) else f"{value:.6f}".rstrip("0").rstrip(".")
+            text = str(value) if isinstance(value, int) else f"{value:.5f}".rstrip("0").rstrip(".")
             out.setdefault(level, []).append(f"{key} = {text}")
     return out
 

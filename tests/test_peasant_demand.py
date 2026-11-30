@@ -14,7 +14,7 @@ from prosper_or_perish_constructor import peasant_demand
 REPO = Path(__file__).resolve().parents[1]
 PROJECT = REPO / "constructor.toml"
 MOD = REPO / "mod" / peasant_demand.MOD_FOLDER
-_LONG_NUMBER = re.compile(r"=\s*-?\d+\.\d{6,}")
+_LONG_NUMBER = re.compile(r"(?<![\w.])-?\d+\.\d{6,}(?![\w.])")
 
 
 @pytest.fixture(scope="module")
@@ -41,9 +41,12 @@ def test_the_compiled_mod_multiplies_every_good_peasants_buy(goods: list[peasant
 
 def test_no_script_number_has_more_than_five_decimals() -> None:
     """The game silently drops a number with more than five decimals (tested in game 2026-11-30: the first version of
-    the peasant demand file, seven decimals, did nothing and wrote no log line)."""
+    the peasant demand file, seven decimals, did nothing and wrote no log line). Any number anywhere on a line counts,
+    also inside a list."""
     bad = []
-    for path in sorted(MOD.rglob("*.txt")):
+    for path in sorted(p for suffix in ("*.txt", "*.gui") for p in MOD.rglob(suffix)):
+        if "gfx" in path.relative_to(MOD).parts:  # map object coordinates, another reader (vanilla writes six there)
+            continue
         for number, line in enumerate(path.read_text(encoding="utf-8-sig", errors="replace").splitlines(), 1):
             if _LONG_NUMBER.search(line.split("#", 1)[0]):
                 bad.append(f"{path.relative_to(REPO)}:{number}: {line.strip()[:80]}")

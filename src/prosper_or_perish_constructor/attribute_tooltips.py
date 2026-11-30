@@ -196,7 +196,7 @@ def _number(text: str) -> float | None:
 
 
 def _fmt(value: float) -> str:
-    text = f"{value:.6f}".rstrip("0").rstrip(".")
+    text = f"{value:.5f}".rstrip("0").rstrip(".")
     return text if text not in ("", "-0") else "0"
 
 

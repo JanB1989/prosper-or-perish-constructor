@@ -58,5 +58,6 @@ pp_location_farm_building_levels = {
 
 pp_location_victualling_yard_building_levels = {
 	value = 0
+	if = { limit = { has_building = building_type:purveyors_store } add = "location_building_level(building_type:purveyors_store)" }
 	if = { limit = { has_building = building_type:victualling_yard } add = "location_building_level(building_type:victualling_yard)" }
 }

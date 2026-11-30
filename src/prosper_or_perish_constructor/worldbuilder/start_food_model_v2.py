@@ -67,7 +67,7 @@ class FoodModelConfig:
     # placement v2
     tavern_victuals_per_level: float = 0.8           # victuals a staffed Tavern buys per month (24 food)
     yard_victuals_per_level: float = 0.6             # victuals a staffed Grange packs per month (24 food, loose)
-    harbor_yard_victuals_per_level: float = 0.932    # victuals a staffed harbour Victualling Yard makes (shipped grain)
+    harbor_yard_victuals_per_level: float = 0.375    # victuals a staffed harbour packer makes at the start (Purveyor's Store)
     grange_at_start: bool = True                     # place Granges at game start (off: the AI builds them later)
     # food deficits at game start (2026-10-03, Jan: farms almost always where they make sense, Taverns only rarely):
     # crop farm levels in short pools, one at a time, wherever a level adds at least this much food per month after

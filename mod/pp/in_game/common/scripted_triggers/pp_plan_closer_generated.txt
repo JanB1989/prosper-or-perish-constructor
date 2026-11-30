@@ -469,6 +469,7 @@ pp_pclose_planned = {
 			scope:pp_pclose_l = { has_variable = pp_tplan_p_victuals }
 			OR = {
 				building_type = building_type:grange
+				building_type = building_type:purveyors_store
 				building_type = building_type:victualling_yard
 			}
 		}
@@ -1210,6 +1211,7 @@ pp_pclose_never_type = {
 		building_type = building_type:printing_press_shop
 		building_type = building_type:protected_harbor
 		building_type = building_type:public_kitchen
+		building_type = building_type:purveyors_store
 		building_type = building_type:putrefaction_mill
 		building_type = building_type:putrefaction_works
 		building_type = building_type:qanats
@@ -1347,6 +1349,7 @@ pp_pclose_food_type = {
 		building_type = building_type:potato_model_farm
 		building_type = building_type:potato_rotations
 		building_type = building_type:public_kitchen
+		building_type = building_type:purveyors_store
 		building_type = building_type:rice_farm
 		building_type = building_type:rice_farmstead
 		building_type = building_type:rice_model_farm

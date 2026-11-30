@@ -616,7 +616,7 @@ def test_baseline_defaults() -> None:
     assert config.access_threshold == 97 and config.hungry_months == 6
     assert (config.granary_capacity_months, config.granary_fill_pct) == (24, 85)
     assert (config.grange_surplus_pct, config.famine_months, config.yard_payback_years) == (5, 3, 10)
-    assert config.granges == ("grange",) and config.yards == ("victualling_yard",)
+    assert config.granges == ("grange",) and config.yards == ("victualling_yard", "purveyors_store")
     assert config.access_blacklist == ("staple_port_commercial_stagnation_modifier",)
 
 

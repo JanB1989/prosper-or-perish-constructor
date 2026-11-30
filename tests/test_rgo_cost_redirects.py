@@ -76,6 +76,7 @@ def test_pop_rgo_building_cost_classification_uses_raw_material_methods() -> Non
         "polders": "pp_polders_price",
         "terraces": "pp_terraces_price",
         "victualling_yard": "pp_victualling_yard_price",
+        "purveyors_store": "pp_purveyors_store_price",
         "grange": "pp_grange_price",
         "tavern": "pp_tavern_price",
         "granary": "pp_granary_price",   # own price since 2026-10-06 (af413ddc: 75 gold, province capitals only)

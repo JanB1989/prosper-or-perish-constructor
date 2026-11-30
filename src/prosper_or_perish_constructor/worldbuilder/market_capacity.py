@@ -41,6 +41,8 @@ def write(repo, mod_root):
         "STAPLE_PORT": "Urban rights",
         "WATERWAY": "Great waterway",
         "SITE_GRANGE": f"Not a [province_capital|e], or a {YARD} site",
+        "YARD_LEVELS": f"Levels a {YARD} could have here",
+        "STORE_SHARE": "Smaller early stores",
     }
 
     def add(label, value):
@@ -154,6 +156,20 @@ def write(repo, mod_root):
         f"else = {{ {add('SITE_YARD', 0)} }}",
     ]
     lines.append("victualling_yard_max_level = {\n " + "\n ".join(body) + "\n}")
+    # The Purveyor's Store (2026-11-30, Jan), the Yard's early tier on the same sites: `yard_share` of the Yard's whole
+    # levels, at least 1 wherever the Yard holds one. The engine floors max_levels itself; the Yard's whole levels sit in
+    # a helper read through `this.` (a labelled floor breaks a cap, AGENTS.md "Max-Level Tooltips").
+    share = round(float(cfg["purveyors_store"]["yard_share"]), 5)
+    lines.append("pp_victualling_yard_whole_levels = {\n value = victualling_yard_max_level\n floor = yes\n}")
+    lines.append(
+        "purveyors_store_max_level = {\n "
+        + "\n ".join([
+            add("YARD_LEVELS", "this.pp_victualling_yard_whole_levels"),
+            clamp("multiply", "STORE_SHARE", share),
+            f"if = {{ limit = {{ pp_victualling_yard_whole_levels >= 1 }} {clamp('min', 'MINIMUM', 1)} }}",
+        ])
+        + "\n}"
+    )
     # The Grange, the Yard's overland twin at province capitals: base, roads, market centre, development.
     g = cfg["grange"]
     body = [add("BASE", g["base"])]

@@ -274,6 +274,14 @@ pp_start_topup_ocean_fishery_potential = {
 	pp_is_sea_coast = yes
 }
 
+pp_start_topup_purveyors_store_potential = {
+	OR = {
+		pp_victualling_yard_site = yes
+		is_market_center = yes
+		pp_victualling_yard_waterway = yes
+	}
+}
+
 pp_start_topup_rice_farm_potential = {
 	pp_rice_farm_location_potential = yes
 }
@@ -303,12 +311,4 @@ pp_start_topup_tar_kiln_potential = {
 
 pp_start_topup_tavern_potential = {
 	always = yes
-}
-
-pp_start_topup_victualling_yard_potential = {
-	OR = {
-		pp_victualling_yard_site = yes
-		is_market_center = yes
-		pp_victualling_yard_waterway = yes
-	}
 }

@@ -807,7 +807,7 @@ keep_pops_within_capacity = true
 fill_improvements_to_pops = true      # starting improvement levels rise to their caps where the 1337 pops need the room
 peasant_work_share = 0.6              # share of a location's peasants that may staff rural buildings at start
 max_farm_levels_per_location = 6
-food_target_ratio = 1.1               # province food supply aimed for, relative to what the pops eat
+food_target_ratio = 1.0               # province food supply aimed for, relative to what the pops eat (2026-11-30, Jan: 1.1 before; early stores too high)
 # Subsistence is read from NLocation.SUBSISTENCE_AGRICULTURE.
 subsistence_pop_types = ["peasants", "laborers", "slaves"]
 max_cookshop_levels_per_location = 6
@@ -967,7 +967,7 @@ pop_demand_scale = 0.305  # observed pop demand vs the goods file's demand_add x
 # victuals per building level as the market shows them (food-check refits). Cookshops make none since 2026-09-25 (Serve
 # only); the Grange packs 1.5 per level loose, the harbour Victualling Yard makes 3 (20 food + shipped grain) and the
 # Tavern buys 2 (the former 90-food Victualler's measured 1.8 x 2/3).
-producers = { victualling_yard = 0.75, grange = 0.6 }   # 2026-10-03: the Yard ships grain only; the Grange packs 24 food; Yard 0.932 -> 0.75 2026-11-28 (Jan's food set)
+producers = { victualling_yard = 0.75, purveyors_store = 0.375, grange = 0.6 }   # 2026-10-03: the Yard ships grain only; the Grange packs 24 food; Yard 0.932 -> 0.75 2026-11-28 (Jan's food set)
 consumers = { tavern = 1.2, lumber_mill = 0.3 }
 [worldbuilder.start.province_food]
 # Province Food (the local_food good, 1 food per unit) one staffed level makes on top of its local_monthly_food, as the
@@ -1005,8 +1005,9 @@ capacity = { per_development = 2.13, per_population_k = 11.64, per_location = 57
 # 2026-09-30: the three victuals buildings scaled x0.4 (inputs, outputs and food modifier together)
 tavern_victuals_per_level = 0.8    # victuals a staffed Tavern buys per month (24 food, 30 per victual)
 yard_victuals_per_level = 0.6      # victuals a staffed Grange packs per month (24 food, loose stores)
-harbor_yard_victuals_per_level = 0.75    # victuals a staffed harbour Victualling Yard makes (2.33 shipped grain, no store
-                                         # food since 2026-10-03); 0.932 until 2026-11-28 (Jan's food set: the Yard weaker)
+harbor_yard_victuals_per_level = 0.375   # victuals a staffed harbour packer makes at the start: the Purveyor's Store (1.4
+                                         # shipped grain, no store food; 2026-11-30, Jan: the setup places Stores, the
+                                         # Victualling Yard, 0.75, needs a second-age advance); 0.932 until 2026-11-28
 grange_at_start = false           # no Granges at game start (2026-10-03): every store starts far above its rest point;
                                   # the AI builds Granges where food really piles up (the Grange's ai_construct_weight)
 # Food deficits (2026-10-03, Jan: farms almost always where they make sense, Taverns only in rare cases): before any
@@ -1477,7 +1478,8 @@ taverns = ["tavern"]
 trade_plan = ["marketplace", "merchants_quarters", "grand_marketplace", "commerce_center", "port_authority", "clearing_house", "customs_house", "stock_exchange", "trading_hub", "entrepot", "market_warehouse"]
 granaries = ["granary"]
 granges = ["grange"]
-yards = ["victualling_yard"]
+# the Victualling Yard first: a Purveyor's Store cannot be built once the Yard is researched (2026-11-30)
+yards = ["victualling_yard", "purveyors_store"]
 # Logistics buildings, first that can be built wins (their zones never overlap; river and coast before roads).
 logistics_order = ["river_boatmen_yard", "coastal_shipping_office", "transport_office", "carrier_inn", "pp_caravanserai", "pp_oasis_caravan_station", "pp_yam_station", "pp_banjara_tanda", "pp_llama_caravan_post"]
 # Goods no business is built for (not traded, or another rule makes them).
@@ -1845,9 +1847,10 @@ local_defensive = -0.24    # defensiveness: -24 % at an empty store, 2 % per mon
 [stored_food.full]
 # Full Stores: per year above the pivot (size 1 at 24 months)
 local_province_food_sales_output_modifier = 0.225   # the Grange's Surplus Sales (2026-11-27, Jan: "Grange fix";
-# was 0.13 from 2026-10-03 evening, 0.34 before): with the Haulage offset 2.1 the Grange packs down to 38.8 - 8 x the
-# victuals price stored months (8 months per gold; was 63.53 - 13.85 x price, which paid only above victuals 2.86 and
-# left 14-18 months between the Tavern's fill point and the Grange). Now the gap is about 11 months at every price.
+# was 0.13 from 2026-10-03 evening, 0.34 before): with the Haulage offset 1.8 (2026-11-30; 2.1 before) the Grange packs
+# down to 34.8 - 8 x the victuals price stored months (8 months per gold; 38.8 - 8 x price from 2026-11-27; before that
+# 63.53 - 13.85 x price, which paid only above victuals 2.86 and left 14-18 months between the Tavern's fill point and
+# the Grange). The gap to the Tavern is about 7 months.
 # (Province Food output and the staples: the store curve below; was Province Food -0.75 per year, staples 0)
 local_defensive = 0.24     # defensiveness: +24 % at 24 months, 2 % per month above the pivot (2026-10-05, Jan)
 

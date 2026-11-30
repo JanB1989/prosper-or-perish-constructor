@@ -4991,6 +4991,8 @@ pp_advance_research_cost = {
 			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_terraced_coffee_grove value = 22.1 }
 			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_trapiche_sugarcane_farm value = 32.5 }
 			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_trapiche_sugarcane_farm value = 22.1 }
+			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_victualling_yard value = 28.75 }
+			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_victualling_yard value = 19.55 }
 			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_village_schools_advance value = 28.75 }
 			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_village_schools_advance value = 19.55 }
 			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_water_lifting value = 36.25 }

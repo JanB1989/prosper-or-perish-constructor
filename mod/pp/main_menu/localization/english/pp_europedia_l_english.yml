@@ -121,7 +121,7 @@ PP_EU_GOODS_VICTUALS_DESC: "[ShowGoodsName('local_food')|e] never leaves its pro
 PP_EU_GOODS_STEP_GRANGE: "From a Full Store"
 PP_EU_GOODS_STEP_GRANGE_DESC: "At the province capital the landowners pack what a full province store can spare. The dearer victuals are, the more of the store they pack."
 PP_EU_GOODS_STEP_YARD: "From the Market"
-PP_EU_GOODS_STEP_YARD_DESC: "In harbours and market centres merchants buy [pp_staple_foods|e] on the goods market and pack them. The province store is never touched."
+PP_EU_GOODS_STEP_YARD_DESC: "In harbours and market centres merchants buy [pp_staple_foods|e] on the goods market and pack them: early on in the small [ShowBuildingTypeName('purveyors_store')|e], later in the [ShowBuildingTypeName('victualling_yard')|e] that replaces it. The province store is never touched."
 PP_EU_GOODS_STEP_TRADED: "Traded"
 PP_EU_GOODS_STEP_TRADED_DESC: "Victuals keep and travel: they go to whichever market pays for them, like any other good."
 PP_EU_GOODS_STEP_FOOD: "Food Again"

@@ -67,7 +67,7 @@ CATEGORIES: tuple[tuple[str, str, str], ...] = (
 KITCHENS = frozenset({"cookshop", "public_kitchen"})
 TAVERNS = frozenset({"tavern", "pirate_tavern"})
 # food buildings that neither make nor take store food but belong in the food buildings table
-FOOD_BUILDINGS_EXTRA = frozenset({"victualling_yard", "granary", "village_granary", "fortress_granary", "grange"})
+FOOD_BUILDINGS_EXTRA = frozenset({"victualling_yard", "purveyors_store", "granary", "village_granary", "fortress_granary", "grange"})
 MONTH_BANDS = (0.0, 3.0, 6.0, 12.0, 18.0, 24.0)  # people by months stored: [0,3) [3,6) [6,12) [12,18) [18,24) [24,..)
 POOL_COLUMNS = ("province", "country", "region", "pop", "stock", "cap", "change", "structural", "base", "spoil", "sub",
                 "rgos", "farms_pf", "farms_flat", "kitchens", "taverns", "other", "taken", "unexplained", "factor", "growth_storage",

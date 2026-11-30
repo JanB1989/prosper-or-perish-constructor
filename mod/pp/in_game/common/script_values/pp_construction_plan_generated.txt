@@ -27621,6 +27621,10 @@ pp_cplan_room_pukara_building = {
 	value = 1
 	subtract = "location_building_level(building_type:pukara_building)"
 }
+pp_cplan_room_purveyors_store = {
+	value = purveyors_store_max_level
+	subtract = "location_building_level(building_type:purveyors_store)"
+}
 pp_cplan_room_putrefaction_mill = {
 	value = manufactory_max_level
 	subtract = "location_building_level(building_type:putrefaction_mill)"

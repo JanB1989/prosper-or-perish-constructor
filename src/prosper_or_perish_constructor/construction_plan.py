@@ -108,7 +108,7 @@ class Config:
     hidden_goods: frozenset[str]
     hungry_months: int = 6
     granges: tuple[str, ...] = ("grange",)
-    yards: tuple[str, ...] = ("victualling_yard",)
+    yards: tuple[str, ...] = ("victualling_yard", "purveyors_store")
     granary_capacity_months: int = 24
     granary_fill_pct: int = 85
     grange_surplus_pct: int = 5

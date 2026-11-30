@@ -318,7 +318,8 @@ building:
     		# the kitchen's food (2026-10-03: was 15 plus about 43 Province Food from the recipes), scaled by staffing
     		# and by the inputs the kitchen gets
     		# 2026-11-28 (Jan, food set after run 2ae8dd7a): halved, 18.0 -> 9.0
-    		local_monthly_food = 9.0
+    		# 2026-11-30 (Jan: a bit less flat food): 7.2, was 9.0 (18 before 2026-11-28)
+    		local_monthly_food = 7.2
     		# people eat the perishables: a little less food spoils in store, and the peasants eat a little less
     		local_food_preservation_efficiency_modifier = 0.05
     		local_peasants_food_consumption = -0.005 # 2026-11-28 night (Jan, after run b46dfe26): halved, was -0.01

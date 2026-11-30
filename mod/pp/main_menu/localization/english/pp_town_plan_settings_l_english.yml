@@ -535,7 +535,7 @@
   PP_TPLAN_SET_YEARS_VICTUALS: "[GetPlayer.MakeScope.ScriptValue('pp_tplan_pb_years_victuals')|0] years"
   PP_TPLAN_SET_PB_VICTUALS: "[SelectLocalization(EqualTo_CFixedPoint(GetPlayer.MakeScope.ScriptValue('pp_tplan_pb_years_victuals'), '(CFixedPoint)0'), 'PP_TPLAN_SET_ANY', 'PP_TPLAN_SET_YEARS_VICTUALS')]"
   PP_TPLAN_SET_PICK_VICTUALS: "#T [ShowGoodsName('victuals')|e]#!\nPayback limit: $PP_TPLAN_SET_PB_VICTUALS$[SelectLocalization(GreaterThan_CFixedPoint(GetPlayer.MakeScope.ScriptValue('pp_tplan_pb_own_victuals'), '(CFixedPoint)0.5'), 'PP_TPLAN_SET_OWN_MARK', 'PP_TPLAN_SET_EMPTY')]\n$PP_TPLAN_OPT_EFF$: $PP_TPLAN_OPT_EFF_V_VICTUALS$[SelectLocalization(GreaterThan_CFixedPoint(GetPlayer.MakeScope.ScriptValue('pp_tplan_eff_own_victuals'), '(CFixedPoint)0.5'), 'PP_TPLAN_SET_OWN_MARK', 'PP_TPLAN_SET_EMPTY')]\n#weak Click to see what it builds#!"
-  PP_TPLAN_SET_CARD_VICTUALS: "Builds [ShowBuildingTypeName('grange')|e] and [ShowBuildingTypeName('victualling_yard')|e], each newer kind once you have researched it."
+  PP_TPLAN_SET_CARD_VICTUALS: "Builds [ShowBuildingTypeName('grange')|e], [ShowBuildingTypeName('purveyors_store')|e] and [ShowBuildingTypeName('victualling_yard')|e], each newer kind once you have researched it."
   PP_TPLAN_SET_NAME_CLOTH: "[ShowGoodsName('cloth')|e]"
   PP_TPLAN_SET_YEARS_CLOTH: "[GetPlayer.MakeScope.ScriptValue('pp_tplan_pb_years_cloth')|0] years"
   PP_TPLAN_SET_PB_CLOTH: "[SelectLocalization(EqualTo_CFixedPoint(GetPlayer.MakeScope.ScriptValue('pp_tplan_pb_years_cloth'), '(CFixedPoint)0'), 'PP_TPLAN_SET_ANY', 'PP_TPLAN_SET_YEARS_CLOTH')]"

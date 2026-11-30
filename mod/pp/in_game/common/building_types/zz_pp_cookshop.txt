@@ -328,7 +328,9 @@ price = pp_cookshop_price
 		# the kitchen's food (2026-10-03: was 10 plus about 40 Province Food from the recipes): about five farm levels'
 		# food per level, scaled by staffing and by the inputs the kitchen gets
 		# 2026-11-28 (Jan, food set after run 2ae8dd7a): halved, 15.0 -> 7.5
-		local_monthly_food = 7.5
+		# 2026-11-30 (Jan: a bit less flat food; run a76f6be2: kitchens are 18 % of W Europe's food, 5 % of South
+		# Asia's): 6.0, was 7.5 (15 before 2026-11-28)
+		local_monthly_food = 6.0
 		# people eat the perishables: a little less food spoils in store, and the peasants eat a little less
 		local_food_preservation_efficiency_modifier = 0.04
 		local_peasants_food_consumption = -0.005 # 2026-11-28 night (Jan, after run b46dfe26): halved, was -0.01

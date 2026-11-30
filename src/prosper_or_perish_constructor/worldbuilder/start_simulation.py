@@ -1473,9 +1473,11 @@ class Simulation:
     # ------------------------------------------------------------------ food chain v2 (deficit and surplus pools)
     COOKSHOP = "cookshop"
     TAVERN = "tavern"
-    YARD = "victualling_yard"
+    # the harbour packer the setup places: the Purveyor's Store (2026-11-30, Jan), the Victualling Yard's early tier
+    # on the same sites. No country starts with the Yard's advance (second age), so the start has Stores only.
+    YARD = "purveyors_store"
     GRANGE = "grange"
-    # One producer role, two buildings: the harbour Victualling Yard (20 food + shipped grain -> 3 victuals, store band
+    # One producer role, two buildings: the harbour packer (Purveyor's Store at the start, Victualling Yard later) (20 food + shipped grain -> 3 victuals, store band
     # from about 12 months) on harbour sites, the Grange (60 food -> 1.5 victuals, band from 20 months) at the other
     # province capitals. Harbour Yard sites are filled first.
     YARDS = (YARD, GRANGE)

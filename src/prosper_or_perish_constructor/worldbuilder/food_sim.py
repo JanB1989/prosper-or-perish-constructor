@@ -228,11 +228,15 @@ class SimRules:
     harbor_yard_grain: float = 2.332
     grain_price: float = 1.0
     harbor_yard_labour: float = 0.0     # the grain shipment has no labour or shipping goods
+    # Purveyor's Store (per level; blueprints/accepted/buildings/purveyors_store.yml, 2026-11-30): the Yard's early tier,
+    # the only harbour packer of the setup; half the Yard's victuals for 0.6 x its grain
+    purveyor_victuals: float = 0.375
+    purveyor_grain: float = 1.399
     # Grange (per level; blueprints/accepted/buildings/grange.yml; the yard_* names predate the split)
     yard_victuals: float = 0.6          # Porters (loose stores)
     yard_packing_victuals: float = 0.0  # a Packing method's extra victuals (what-if; its goods cost is not modelled)
     yard_sales: float = 4.0             # province_food_sales (Surplus Sales, the Grange's leg alone)
-    yard_fixed: float = 6.01            # labour 0.08 + offset 2.1 (Haulage) + 3.83 (Surplus Sales), 2026-11-27
+    yard_fixed: float = 5.71            # labour 0.08 + offset 1.8 (Haulage) + 3.83 (Surplus Sales), 2026-11-30
 
     @classmethod
     def from_raw(cls, raw: Mapping[str, Any] | None) -> "SimRules":
@@ -305,6 +309,11 @@ class SimRules:
         return (self.harbor_yard_victuals * self.victuals_price * packed
                 - self.harbor_yard_labour - self.harbor_yard_grain * self.grain_price)
 
+    def purveyor_profit(self, starving: bool = False) -> float:
+        # the Yard's early tier: same rule, its own recipe
+        packed = max(0.0, 1.0 + (self.starving_victuals if starving else 0.0))
+        return self.purveyor_victuals * self.victuals_price * packed - self.purveyor_grain * self.grain_price
+
 
 @dataclass
 class Pool:
@@ -329,6 +338,7 @@ class Pool:
     victuals_other_supply: float = 0.0
     victuals_base_supply: float = 0.0  # the victuals common good at start (base_production x idle peasants k); scales with N
     harbor_yards: float = 0.0        # staffed harbour Victualling Yard levels (``yards`` counts the Granges)
+    purveyors: float = 0.0           # staffed Purveyor's Store levels (the Yard's early tier)
     overpop: list = field(default_factory=list)   # [(peasants k, pop / capacity)] per location
     overpop_consumption: float = 0.25
     peasant_share: float = 0.6         # share of the demand the peasants eat (the harvest roll moves it)
@@ -451,6 +461,7 @@ def simulate(pools: list[Pool], rules: SimRules) -> list[dict[str, Any]]:
     s_tav = [rules.start_staffed if p.taverns else 0.0 for p in pools]
     s_yard = [rules.start_staffed if p.yards else 0.0 for p in pools]
     s_harbor = [rules.start_staffed if p.harbor_yards else 0.0 for p in pools]
+    s_purv = [rules.start_staffed if p.purveyors else 0.0 for p in pools]
     s_cook = [1.0] * n                                    # Cookshops start serving; staffing follows their profit
     nobles = [1.0] * n
     starving = [False] * n
@@ -517,6 +528,7 @@ def simulate(pools: list[Pool], rules: SimRules) -> list[dict[str, Any]]:
                 p = pools[i]
                 f = N[i] / base[i]
                 supply += (p.yards * s_yard[i] * rules.yard_packed() + p.harbor_yards * s_harbor[i] * rules.harbor_yard_victuals
+                           + p.purveyors * s_purv[i] * rules.purveyor_victuals
                            + p.victuals_other_supply + p.victuals_base_supply * f)
                 demand += p.victuals_demand * f
                 buy += p.taverns * s_tav[i] * rules.tavern_victuals
@@ -575,6 +587,9 @@ def simulate(pools: list[Pool], rules: SimRules) -> list[dict[str, Any]]:
             if p.harbor_yards:
                 ph = rules.harbor_yard_profit(starving[i])
                 s_harbor[i] = min(1.0, max(0.0, s_harbor[i] + (rules.ramp if ph > 0 else -rules.ramp)))
+            if p.purveyors:
+                pv = rules.purveyor_profit(starving[i])
+                s_purv[i] = min(1.0, max(0.0, s_purv[i] + (rules.ramp if pv > 0 else -rules.ramp)))
             if p.serve_food:
                 pc = rules.cookshop_profit(months, starving[i])
                 s_cook[i] = min(1.0, max(0.0, s_cook[i] + (rules.ramp if pc > 0 else -rules.ramp)))
@@ -624,6 +639,7 @@ def simulate(pools: list[Pool], rules: SimRules) -> list[dict[str, Any]]:
             "taverns": p.taverns,
             "yards": p.yards,
             "harbor_yards": p.harbor_yards,
+            "purveyors": p.purveyors,
             "cookshop_levels": p.cookshop_levels,
             "start_months": round(p.start_food / cons0, 2) if cons0 > 1e-9 else None,
             "capacity_months": round(p.capacity / cons0, 2) if cons0 > 1e-9 else None,
@@ -637,6 +653,7 @@ def simulate(pools: list[Pool], rules: SimRules) -> list[dict[str, Any]]:
             "tavern_staffed_end": round(s_tav[i], 3),
             "yard_staffed_end": round(s_yard[i], 3),
             "harbor_yard_staffed_end": round(s_harbor[i], 3),
+            "purveyor_staffed_end": round(s_purv[i], 3),
             "cookshop_staffed_end": round(s_cook[i], 3) if p.serve_food else 0.0,
             "tavern_food": round(tavern_food[i], 1),
             "yard_food": round(yard_food[i], 1),
@@ -793,7 +810,7 @@ def pools_from_simulation(sim, budgets: Mapping[tuple, Mapping[str, Any]]) -> li
     for group, tags in sim.groups.items():
         b = budgets[group]
         tribesmen = flat = provision = serve = cookshop = victuals = other_supply = peasant_food = 0.0
-        taverns = yards = harbor_yards = 0.0
+        taverns = yards = harbor_yards = purveyors = 0.0
         pairs = []
         by_type = defaultdict(float)
         religions = defaultdict(float)
@@ -841,6 +858,9 @@ def pools_from_simulation(sim, budgets: Mapping[tuple, Mapping[str, Any]]) -> li
                 if key == "victualling_yard":
                     harbor_yards += n
                     continue
+                if key == "purveyors_store":
+                    purveyors += n
+                    continue
                 if key == "grange":
                     yards += n
                     continue
@@ -862,7 +882,7 @@ def pools_from_simulation(sim, budgets: Mapping[tuple, Mapping[str, Any]]) -> li
             yield_=yield_, flat_food=flat, provision_food=provision, serve_food=serve, cookshop_levels=cookshop,
             taverns=taverns, yards=yards, capacity=b["food_capacity"],
             start_food=model.start_food_share * b["food_capacity"], victuals_demand=victuals,
-            victuals_other_supply=other_supply, harbor_yards=harbor_yards, overpop=pairs,
+            victuals_other_supply=other_supply, harbor_yards=harbor_yards, purveyors=purveyors, overpop=pairs,
             victuals_base_supply=float(getattr(sim, "victuals_base", 0.0)) * float(b.get("idle_peasants_k", 0.0)),
             overpop_consumption=model.overpopulation_consumption,
             peasant_share=peasant_food / demand0 if demand0 > 1e-9 else 0.0,

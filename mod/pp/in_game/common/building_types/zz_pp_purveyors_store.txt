@@ -1,0 +1,127 @@
+﻿# >>> eu5-building-pipeline:purveyors_store:building
+purveyors_store = {
+is_foreign = no
+# Purveyor's Store (2026-11-30, Jan: fewer victuals enter the system early): the early tier of the Victualling Yard,
+# available from the start. The Yard (advance pp_victualling_yard, Banking tree) replaces it. Same sites, staff,
+# price and level cost as the Yard; three quarters of its levels (purveyors_store_max_level), half its victuals per
+# level, about 17 % less victuals per staple.
+increase_per_level_cost = 0.75
+max_levels = purveyors_store_max_level
+pop_type = burghers
+employment_size = 0.2
+price = pp_purveyors_store_price
+category = consumer_goods_category
+custom_tags = { pp_food_security_priority pp_food_distribution_priority }
+icon = purveyors_store
+rural_settlement = yes
+town = yes
+city = yes
+megalopolis = yes
+ai_forbid_shutdown = yes
+important_for_AI = yes
+forbidden_for_estates = no
+AI_ignore_available_worker_flag = yes
+build_time = 365
+construction_demand = victuals_trade_construction
+# the Yard's sites: both tiers must have the same location_potential (an upgrade is built where its predecessor stands)
+location_potential = {
+  OR = {
+    pp_victualling_yard_site = yes
+    is_market_center = yes
+    # great waterways (2026-11-26, Jan): the Grand Canal's locations on the water
+    pp_victualling_yard_waterway = yes
+  }
+}
+
+# slot 0: the Yard's seven shipments at 0.6 x its staples (2.332 -> 1.399; livestock 1.555 -> 0.933) for half its
+# victuals (0.75 -> 0.375). Rice and maize need the same advances as the Yard's.
+unique_production_methods = {
+  pp_purveyors_store_grain_shipment = {
+    icon_type = building_type
+    icon = purveyors_store
+    wheat = 1.399
+    produced = victuals
+    output = 0.375
+    category = building_maintenance
+  }
+  pp_purveyors_store_rice_shipment = {
+    icon_type = building_type
+    icon = purveyors_store
+    rice = 1.399
+    produced = victuals
+    output = 0.375
+    category = building_maintenance
+  }
+  pp_purveyors_store_millet_shipment = {
+    icon_type = building_type
+    icon = purveyors_store
+    millet = 1.399
+    produced = victuals
+    output = 0.375
+    category = building_maintenance
+  }
+  pp_purveyors_store_maize_shipment = {
+    icon_type = building_type
+    icon = purveyors_store
+    maize = 1.399
+    produced = victuals
+    output = 0.375
+    category = building_maintenance
+  }
+  pp_purveyors_store_legumes_shipment = {
+    icon_type = building_type
+    icon = purveyors_store
+    legumes = 1.399
+    produced = victuals
+    output = 0.375
+    category = building_maintenance
+  }
+  pp_purveyors_store_fish_shipment = {
+    icon_type = building_type
+    icon = purveyors_store
+    fish = 1.399
+    produced = victuals
+    output = 0.375
+    category = building_maintenance
+  }
+  pp_purveyors_store_salt_beef_shipment = {
+    icon_type = building_type
+    icon = purveyors_store
+    livestock = 0.933
+    produced = victuals
+    output = 0.375
+    category = building_maintenance
+  }
+}
+unique_production_methods = {
+  pp_purveyors_store_market_sales = {
+    icon_type = goods
+    icon = victuals
+    offset = 0.017
+    produced = victuals
+    output = 0.006
+    category = building_maintenance
+  }
+}
+
+# per Store level, staffed or not: +0.5 % victuals (half the Yard's +1 %), and the Cookshop cap counts a Store level
+# like a Yard level (local_pp_victualling_yard_levels, half a kitchen level each)
+raw_modifier = {
+  local_victuals_output_modifier = 0.005
+  local_pp_victualling_yard_levels = 1
+}
+
+modifier = {
+	local_burghers_desired_pop = 0.8 # job_room
+  local_burghers_estate_power = 0.025
+  # purveyors supplied the garrisons and the fleets
+  local_repair_speed = 0.005
+  local_sailors = 0.001   # engine cap: 0.0125 sailors per employed (0.2) = 0.0025, three decimals
+}
+	can_close = no # building_shutdown
+ai_construct_weight = {
+    value = 0
+    add = pp_market_short_victuals
+}
+}
+# <<< eu5-building-pipeline:purveyors_store:building

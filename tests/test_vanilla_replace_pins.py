@@ -27,6 +27,8 @@ DELIBERATE_SOCIETAL_VALUE_MOVES = {
     (PRIVILEGES, "building_roads_rights"),  # the burghers no longer drag coastal countries towards land
     (PRIVILEGES, "noble_sponsored_navy"),  # the naval push raised from minor to a full monthly move
     ("in_game/common/laws", "maritime_law"),  # impressment and trade-route protection also push towards naval
+    # 2026-11-30: the default employment system pushes a fifth of vanilla towards Traditional Economy
+    ("in_game/common/employment_systems", "first_come_first_serve"),
 }
 
 

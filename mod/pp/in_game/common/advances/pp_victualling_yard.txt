@@ -7,6 +7,7 @@ potential = {
   pp_rice_native_country = yes
 }
 unlock_production_method = pp_victualling_yard_rice_shipment
+unlock_production_method = pp_purveyors_store_rice_shipment
 ai_weight = { add = 50 }
 }
 
@@ -18,6 +19,15 @@ potential = {
   pp_maize_native_country = yes
 }
 unlock_production_method = pp_victualling_yard_maize_shipment
+unlock_production_method = pp_purveyors_store_maize_shipment
 ai_weight = { add = 50 }
+}
+
+pp_victualling_yard = {
+icon = pp_victualling_yard
+age = age_2_renaissance
+requires = banking_advance
+unlock_building = victualling_yard
+ai_weight = { add = 150 }
 }
 # <<< eu5-building-pipeline:victualling_yard:advancement

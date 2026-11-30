@@ -80,7 +80,7 @@ def test_capital_term_is_flat(tag: str) -> None:
 
 def test_food_movers_do_not_get_it() -> None:
     blueprints = _blueprints()
-    for tag in ("grange", "victualling_yard"):
+    for tag in ("grange", "victualling_yard", "purveyors_store"):
         assert TERM not in blueprints[tag]["building"]["body"]
 
 

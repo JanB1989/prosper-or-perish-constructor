@@ -4,6 +4,12 @@ footprint: trade
 labour:
   class: keep
 gate_method: pp_victualling_yard_market_sales
+upgrade_chain:
+  family: purveyors_store
+  tier: 1
+  previous: purveyors_store
+  next: null
+  unlock_advance: pp_victualling_yard
 building:
   key: victualling_yard
   mode: CREATE
@@ -34,6 +40,9 @@ building:
     category = consumer_goods_category
     custom_tags = { pp_food_security_priority pp_food_distribution_priority }
     icon = victualling_yard
+    # the upgrade of the Purveyor's Store (2026-11-30, Jan): unlocked by Victualling Yards (Banking tree); once a
+    # country has it, a Store level upgrades by building the Yard at its site and no new Store is built
+    obsolete = purveyors_store
     rural_settlement = yes
     town = yes
     city = yes
@@ -45,6 +54,14 @@ building:
     AI_ignore_available_worker_flag = yes
     build_time = 365
     construction_demand = victuals_trade_construction
+    # AI (2026-11-30): build the Yard where its predecessor stands, as the farming upgrades ([age_food] upgrade_weight,
+    # 200 / (income + 10)); the engine scores a replacement with a near-zero upgrade utility. Elsewhere the engine's own
+    # score decides, as before (the Yard is no Province Food maker, so no food urgency term).
+    ai_construct_weight = {
+      value = 0
+      if = { limit = { has_building = building_type:purveyors_store } add = 200 }
+      divide = { value = scope:owner.monthly_income_total add = 10 }
+    }
     # Harbour sites (pp_victuals_site_triggers.txt, generated from config/victuals_logistics.json) and, since
     # 2026-10-03, every market centre: an inland market had no buyer that turned its grain into victuals, so dear
     # victuals never reached its farms (Mini World run 5, Prague and Nuremberg). Inland the cap stays small: 2 levels
@@ -165,6 +182,7 @@ advancements:
         pp_rice_native_country = yes
       }
       unlock_production_method = pp_victualling_yard_rice_shipment
+      unlock_production_method = pp_purveyors_store_rice_shipment
       ai_weight = { add = 50 }
   - key: victualling_yard_maize_shipment_advance
     body: |2-
@@ -175,11 +193,21 @@ advancements:
         pp_maize_native_country = yes
       }
       unlock_production_method = pp_victualling_yard_maize_shipment
+      unlock_production_method = pp_purveyors_store_maize_shipment
       ai_weight = { add = 50 }
+  # Victualling Yards (2026-11-30, Jan): the Yard replaces the Purveyor's Store. Second age, under Banking (no economy
+  # in the institution-free trees), so fewer victuals enter the system early; weight like the school advances.
+  - key: pp_victualling_yard
+    body: |2-
+      icon = pp_victualling_yard
+      age = age_2_renaissance
+      requires = banking_advance
+      unlock_building = victualling_yard
+      ai_weight = { add = 150 }
 localization:
   entries:
     victualling_yard: Victualling Yard
-    victualling_yard_desc: "The best way to make [ShowGoodsName('victuals')|e]: merchants buy [Concept('pp_staple_foods', 'staple foods')|e] on the market and pack them into victuals for shipping, without touching the province's [Concept('provincial_food', 'food store')|e]. It can only be built in a good [Concept('natural_harbor_suitability', 'natural harbour')|e] or a [market_center|e], and harbours hold the most levels."
+    victualling_yard_desc: "The best way to make [ShowGoodsName('victuals')|e], and the successor of the [ShowBuildingTypeName('purveyors_store')|e]: merchants buy [Concept('pp_staple_foods', 'staple foods')|e] on the market and pack them into victuals for shipping, without touching the province's [Concept('provincial_food', 'food store')|e]. It can only be built in a good [Concept('natural_harbor_suitability', 'natural harbour')|e] or a [market_center|e], and harbours hold the most levels."
     victualling_yard_slot_0: Food Shipments
     victuals_trade_construction: Victuals Trade Construction
     pp_victualling_yard_grain_shipment: Grain Shipment
@@ -199,6 +227,8 @@ localization:
     victualling_yard_rice_shipment_advance: Rice Shipments
     victualling_yard_rice_shipment_advance_desc: The harbours of the rice lands ship husked rice along the coasts and rivers to the markets beyond.
     victualling_yard_maize_shipment_advance: Maize Shipments
+    pp_victualling_yard: Victualling Yards
+    pp_victualling_yard_desc: "Merchant houses and the crown's victuallers build great yards with their own bakehouses, cooperages and slaughterhouses. The [ShowBuildingTypeName('victualling_yard')|e] replaces the [ShowBuildingTypeName('purveyors_store')|e] and packs far more [ShowGoodsName('victuals')|e] per level."
     victualling_yard_maize_shipment_advance_desc: The harbours of the maize lands ship dried maize along the coasts and rivers to the markets beyond.
     pp_victualling_yard_price: "[ShowBuildingTypeName('victualling_yard')|e] Price"
     pp_victualling_yard_market_sales: Market Sales

@@ -109,8 +109,8 @@ def test_the_start_planner_gives_a_province_one_kitchen_budget() -> None:
     capital = {"location_rank": "town", "is_province_capital": True, "buildings": {"cookshop": 2},
                "modifiers": {}, "pp_location_province_farm_levels": 50, "pp_location_province_victualling_yard_levels": 0,
                "pp_location_province_kitchen_levels": 2 + 7}
-    # 50 farm levels / 5 = 10, less the 7 kitchen levels left in a former capital
-    assert rules.cap("cookshop", capital) == 3
+    # 50 farm levels / 6 = 8 (one per 5 until 2026-11-30), less the 7 kitchen levels left in a former capital
+    assert rules.cap("cookshop", capital) == 1
     town = {**capital, "is_province_capital": False}
     assert rules.cap("cookshop", town) == 0
 

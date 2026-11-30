@@ -2,7 +2,7 @@
 
 # >>> eu5-building-pipeline:victualling_yard:localization
   victualling_yard: "Victualling Yard"
-  victualling_yard_desc: "The best way to make [ShowGoodsName('victuals')|e]: merchants buy [Concept('pp_staple_foods', 'staple foods')|e] on the market and pack them into victuals for shipping, without touching the province's [Concept('provincial_food', 'food store')|e]. It can only be built in a good [Concept('natural_harbor_suitability', 'natural harbour')|e] or a [market_center|e], and harbours hold the most levels."
+  victualling_yard_desc: "The best way to make [ShowGoodsName('victuals')|e], and the successor of the [ShowBuildingTypeName('purveyors_store')|e]: merchants buy [Concept('pp_staple_foods', 'staple foods')|e] on the market and pack them into victuals for shipping, without touching the province's [Concept('provincial_food', 'food store')|e]. It can only be built in a good [Concept('natural_harbor_suitability', 'natural harbour')|e] or a [market_center|e], and harbours hold the most levels."
   victualling_yard_slot_0: "Food Shipments"
   victuals_trade_construction: "Victuals Trade Construction"
   pp_victualling_yard_grain_shipment: "Grain Shipment"
@@ -22,6 +22,8 @@
   victualling_yard_rice_shipment_advance: "Rice Shipments"
   victualling_yard_rice_shipment_advance_desc: "The harbours of the rice lands ship husked rice along the coasts and rivers to the markets beyond."
   victualling_yard_maize_shipment_advance: "Maize Shipments"
+  pp_victualling_yard: "Victualling Yards"
+  pp_victualling_yard_desc: "Merchant houses and the crown's victuallers build great yards with their own bakehouses, cooperages and slaughterhouses. The [ShowBuildingTypeName('victualling_yard')|e] replaces the [ShowBuildingTypeName('purveyors_store')|e] and packs far more [ShowGoodsName('victuals')|e] per level."
   victualling_yard_maize_shipment_advance_desc: "The harbours of the maize lands ship dried maize along the coasts and rivers to the markets beyond."
   pp_victualling_yard_price: "[ShowBuildingTypeName('victualling_yard')|e] Price"
   pp_victualling_yard_market_sales: "Market Sales"

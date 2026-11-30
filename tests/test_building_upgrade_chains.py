@@ -172,6 +172,10 @@ EXPECTED_CHAINS = {
         ("cookshop", None),
         ("public_kitchen", "pp_public_kitchen"),
     ],
+    "purveyors_store": [
+        ("purveyors_store", None),
+        ("victualling_yard", "pp_victualling_yard"),
+    ],
 }
 
 ADDED_MINE_BUILDING_GOODS = {

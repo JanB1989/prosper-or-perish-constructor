@@ -1,7 +1,7 @@
 ﻿l_english:
   pp_granary_maintenance: "[ShowBuildingTypeName('granary')|e] Maintenance"
   victuals: "Victuals"
-  victuals_desc: "Preserved rations and travel food: the [ShowBuildingTypeName('grange')|e] packs them from a full province store, the [ShowBuildingTypeName('victualling_yard')|e] from staple foods bought on the market. Victuals keep and travel, so they are traded through the goods market. The buildings of armies and fleets, carriers and work crews use them, and the [ShowBuildingTypeName('tavern')|e] turns them back into food."
+  victuals_desc: "Preserved rations and travel food: the [ShowBuildingTypeName('grange')|e] packs them from a full province store, the [ShowBuildingTypeName('purveyors_store')|e] and later the [ShowBuildingTypeName('victualling_yard')|e] from staple foods bought on the market. Victuals keep and travel, so they are traded through the goods market. The buildings of armies and fleets, carriers and work crews use them, and the [ShowBuildingTypeName('tavern')|e] turns them back into food."
   province_food_sales: "Surplus Sales"
   province_food_sales_desc: "What the [ShowBuildingTypeName('grange')|e] earns from a full province store: the fuller the store, the more it earns, and once the store runs low, nothing. A working [ShowBuildingTypeName('tavern')|e] in the same place takes it away, so a [ShowBuildingTypeName('grange')|e] packs only food its province can spare. You can otherwise ignore it."
   local_food: "Province Food"

@@ -364,6 +364,32 @@ pp_cplan_try_yard_here = {
 			}
 		}
 	}
+	else_if = {
+		limit = { location_and_owner_can_build = { building_type = purveyors_store } pp_cplan_room_purveyors_store >= 1 NOT = { any_buildings_in_location = { building_type = building_type:purveyors_store building_levels_under_construction > 0 } } }
+		building_type:purveyors_store = { save_scope_as = pp_cplan_btype }
+		pp_cplan_btype_data = yes
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						pp_cplan_bt_levels > 0.5
+						pp_cplan_est_payback_years <= pp_cplan_yard_payback
+					}
+					AND = {
+						pp_cplan_bt_levels < 0.5
+						pp_cplan_victuals_price_ratio >= 1
+					}
+				}
+			}
+			if = {
+				limit = { pp_cplan_goods_here_victuals_trade_construction = yes }
+				pp_cplan_construct_food = { type = purveyors_store ipl = 0.75 demand = victuals_trade_construction cat = std }
+			}
+			else = {
+				pp_cplan_note_goods = { why = 101 }
+			}
+		}
+	}
 }
 
 # Location scope (the province capital): a kitchen level (the province's Cookshop budget is its max level), first that can be built (one the market lacks
@@ -697,7 +723,7 @@ pp_cplan_btype_data = {
 		save_temporary_scope_value_as = { name = pp_cplan_ipl value = 0.59 }
 	}
 	else_if = {
-		limit = { OR = { scope:pp_cplan_btype = building_type:victualling_yard } }
+		limit = { OR = { scope:pp_cplan_btype = building_type:purveyors_store scope:pp_cplan_btype = building_type:victualling_yard } }
 		save_temporary_scope_value_as = { name = pp_cplan_ipl value = 0.75 }
 	}
 	else_if = {
@@ -1116,7 +1142,7 @@ pp_cplan_btype_data = {
 		save_temporary_scope_value_as = { name = pp_cplan_pf value = pp_cplan_cd_venetian_palaces_construction } save_temporary_scope_value_as = { name = pp_cplan_gok value = 1 } if = { limit = { NOT = { pp_cplan_goods_here_venetian_palaces_construction = yes } } save_temporary_scope_value_as = { name = pp_cplan_gok value = 0 } }
 	}
 	else_if = {
-		limit = { OR = { scope:pp_cplan_btype = building_type:grange scope:pp_cplan_btype = building_type:tavern scope:pp_cplan_btype = building_type:victualling_yard } }
+		limit = { OR = { scope:pp_cplan_btype = building_type:grange scope:pp_cplan_btype = building_type:purveyors_store scope:pp_cplan_btype = building_type:tavern scope:pp_cplan_btype = building_type:victualling_yard } }
 		save_temporary_scope_value_as = { name = pp_cplan_pf value = pp_cplan_cd_victuals_trade_construction } save_temporary_scope_value_as = { name = pp_cplan_gok value = 1 } if = { limit = { NOT = { pp_cplan_goods_here_victuals_trade_construction = yes } } save_temporary_scope_value_as = { name = pp_cplan_gok value = 0 } }
 	}
 	else_if = {

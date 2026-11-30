@@ -432,6 +432,7 @@ class Rules:
             result = self.value(value, ctx)
             if ctx.get("initializing") and key in (
                 "victualling_yard",
+                "purveyors_store",
                 "tavern",
             ):
                 # Navigation state variables are seeded by on_game_start, after

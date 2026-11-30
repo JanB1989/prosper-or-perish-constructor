@@ -165,7 +165,7 @@ def budget_simulation():
     sim = Simulation.__new__(Simulation)
     sim.rules = rules()
     sim.rules.subsistence = 1.5
-    for key in ("victualling_yard", "tavern"):
+    for key in ("purveyors_store", "tavern"):
         sim.rules.buildings[key] = block("town = yes max_levels = 10")
     sim.start = sp.StartConfig(processors={}, food_target_ratio=1.1)
     sim.cfg = SimpleNamespace(raw={})
@@ -192,7 +192,7 @@ def budget_simulation():
     sim.trimmed = []
     sim.audit = []
     sim.numbers = {
-        "victualling_yard": {
+        "purveyors_store": {
             "employment_size": 0.001,
             "pop_type": "nobles",
             "local_monthly_food": -60,
@@ -223,8 +223,8 @@ def budget_simulation():
 def test_trade_conserves_food_and_keeps_donor_reserve_and_catchment_boundary():
     sim = budget_simulation()
     # the store packer conserves province food; the harbour Yard ships in grain, so its food does not balance here
-    sim.rules.buildings["grange"] = sim.rules.buildings.pop("victualling_yard")
-    sim.numbers["grange"] = sim.numbers.pop("victualling_yard")
+    sim.rules.buildings["grange"] = sim.rules.buildings.pop("purveyors_store")
+    sim.numbers["grange"] = sim.numbers.pop("purveyors_store")
     before = sim.budgets()
     sim.place()
     after = sim.budgets()
@@ -253,11 +253,11 @@ def test_staffed_production_subtracts_lost_subsistence():
 
 def test_clamp_removes_levels_when_live_cap_falls():
     sim = budget_simulation()
-    sim.counts["donor"]["victualling_yard"] = 15
+    sim.counts["donor"]["purveyors_store"] = 15
     sim.clamp()
-    assert sim.counts["donor"]["victualling_yard"] == 10
+    assert sim.counts["donor"]["purveyors_store"] == 10
     assert sim.trimmed == [
-        {"location": "donor", "building": "victualling_yard", "before": 15, "after": 10}
+        {"location": "donor", "building": "purveyors_store", "before": 15, "after": 10}
     ]
 
 
@@ -423,7 +423,7 @@ def v2_simulation():
             "population": sum(p.size_k for p in pops), "modifiers": {"local_population_capacity": 1000}}
         for t, pops in sim.pops.items()
     }
-    for key in ("victualling_yard", "tavern"):
+    for key in ("purveyors_store", "tavern"):
         sim.rules.buildings[key] = block("town = yes rural_settlement = yes max_levels = 10")
     sim.numbers["brewery"] = {"employment_size": 0, "pop_type": "peasants", "local_monthly_food": 0}
     sim.counts["brewery"]["brewery"] = 1
@@ -442,7 +442,7 @@ def test_deficit_pool_gets_tavern_levels_sized_to_its_need_at_the_province_capit
     assert sim.counts["burgh"]["tavern"] == wanted       # the town is the province capital
     assert sim.counts["hamlet"]["tavern"] == 0
     assert sim.budgets()[("AAA", "deficit")]["coverage"] >= 1.1
-    assert sim.counts["farms"]["victualling_yard"] == 0                  # the brewery covers the victuals: no export
+    assert sim.counts["farms"]["purveyors_store"] == 0                  # the brewery covers the victuals: no export
 
 
 def test_market_short_of_victuals_gets_yards_in_its_surplus_pool_and_stays_balanced():
@@ -451,10 +451,10 @@ def test_market_short_of_victuals_gets_yards_in_its_surplus_pool_and_stays_balan
                                victuals={"producers": {"brewery": 1.0}, "consumers": {}, "pop_demand_scale": 0.0})
     sim.workers()
     sim.place()
-    assert sim.counts["farms"]["victualling_yard"] >= 1
+    assert sim.counts["farms"]["purveyors_store"] >= 1
     assert sim.counts["burgh"]["tavern"] >= 1
     report = sim.victuals["market"]
-    assert report["placed_yard_levels"] == sim.counts["farms"]["victualling_yard"]
+    assert report["placed_yard_levels"] == sim.counts["farms"]["purveyors_store"]
     assert report["covered"] >= sim.food_model.victuals_target - 1e-9       # per-market victuals balance
     # food is conserved: the Yards' food is what the Taverns move, and both sides keep their reserve
     b = sim.budgets()
@@ -470,10 +470,10 @@ def test_no_province_gets_both_a_tavern_and_a_yard():
     sim.workers()
     sim.place()
     for tags in sim.groups.values():
-        yards = sum(sim.counts[t]["victualling_yard"] for t in tags)
+        yards = sum(sim.counts[t]["purveyors_store"] for t in tags)
         taverns = sum(sim.counts[t]["tavern"] for t in tags)
         assert not (yards and taverns)
-    assert sim.counts["farms"]["victualling_yard"] == 0
+    assert sim.counts["farms"]["purveyors_store"] == 0
 
 
 def test_market_that_cannot_supply_taverns_places_serve_cookshops_instead():

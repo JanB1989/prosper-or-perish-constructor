@@ -10,7 +10,7 @@
 }
 
 # Staple Port +3, Grand Staple Port +8: the staple harbour's victualling houses (2026-10-04, Jan). Read by
-# victualling_yard_max_level.
+# victualling_yard_max_level (and through it purveyors_store_max_level, three quarters).
 TRY_INJECT:staple_port = {
 	location_modifier = {
 		local_victualling_yard_building_levels = 3

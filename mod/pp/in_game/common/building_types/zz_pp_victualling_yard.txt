@@ -11,6 +11,9 @@ price = pp_victualling_yard_price
 category = consumer_goods_category
 custom_tags = { pp_food_security_priority pp_food_distribution_priority }
 icon = victualling_yard
+# the upgrade of the Purveyor's Store (2026-11-30, Jan): unlocked by Victualling Yards (Banking tree); once a
+# country has it, a Store level upgrades by building the Yard at its site and no new Store is built
+obsolete = purveyors_store
 rural_settlement = yes
 town = yes
 city = yes
@@ -21,6 +24,15 @@ forbidden_for_estates = no
 AI_ignore_available_worker_flag = yes
 build_time = 365
 construction_demand = victuals_trade_construction
+# AI (2026-11-30): build the Yard where its predecessor stands, as the farming upgrades ([age_food] upgrade_weight,
+# 200 / (income + 10)); the engine scores a replacement with a near-zero upgrade utility. Elsewhere the engine's own
+# score decides, as before (the Yard is no Province Food maker, so no food urgency term).
+ai_construct_weight = {
+  value = 0
+  if = { limit = { has_building = building_type:purveyors_store } add = 200 }
+  divide = { value = scope:owner.monthly_income_total add = 10 }
+    add = pp_market_short_victuals
+}
 # Harbour sites (pp_victuals_site_triggers.txt, generated from config/victuals_logistics.json) and, since
 # 2026-10-03, every market centre: an inland market had no buyer that turned its grain into victuals, so dear
 # victuals never reached its farms (Mini World run 5, Prague and Nuremberg). Inland the cap stays small: 2 levels
@@ -142,9 +154,5 @@ modifier = {
   local_sailors = 0.002   # engine cap: 0.0125 sailors per employed (0.2) = 0.0025, three decimals
 }
 	can_close = no # building_shutdown
-ai_construct_weight = {
-    value = 0
-    add = pp_market_short_victuals
-}
 }
 # <<< eu5-building-pipeline:victualling_yard:building

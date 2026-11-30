@@ -34,7 +34,7 @@ import polars as pl
 TABLE = "building_investment"
 CATALOG_FILE = "catalog.json"
 
-FOOD_SERVICE_BUILDINGS = frozenset({"tavern", "grange", "victualling_yard", "cookshop", "public_kitchen", "granary"})
+FOOD_SERVICE_BUILDINGS = frozenset({"tavern", "grange", "victualling_yard", "purveyors_store", "cookshop", "public_kitchen", "granary"})
 
 # Investment categories in display order.
 CATEGORIES: tuple[tuple[str, str], ...] = (

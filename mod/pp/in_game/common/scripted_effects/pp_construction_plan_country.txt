@@ -761,6 +761,10 @@ pp_cplan_country_upgrade_building = {
 			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = trapiche_sugarcane_farm demand = workshop_construction ipl = 0.11 cat = std } }
 		}
 		else_if = {
+			limit = { building_type = building_type:purveyors_store scope:pp_cplan_country = { can_build_building = building_type:victualling_yard } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = victualling_yard demand = victuals_trade_construction ipl = 0.75 cat = std } }
+		}
+		else_if = {
 			limit = { building_type = building_type:wheat_farm scope:pp_cplan_country = { can_build_building = building_type:wheat_farmstead } }
 			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = wheat_farmstead demand = workshop_construction ipl = 0.07 cat = std } }
 		}

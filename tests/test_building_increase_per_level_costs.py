@@ -25,6 +25,7 @@ INTENTIONAL_SOURCE_COST_OVERRIDES = {
     "tavern": "hefty repeat cost: every Tavern level costs another full base price",
     "grange": "steep repeat cost so only market centres and developed capitals grow large Granges",
     "victualling_yard": "each harbour Yard level costs another full base price, so strong Yards stay rare",
+    "purveyors_store": "the Victualling Yard's early tier keeps the Yard's steep repeat cost",
 }
 
 

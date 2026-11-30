@@ -386,7 +386,7 @@
   slot and its gate). The Tavern must stay on the Province Food good: as flat food it would be a pure price switch.
   The Cookshop line is off the lever since 2026-10-03 (see Cookshop below).
 - The Grange packs a full store and follows the victuals price (2026-11-27, Jan's "Grange fix", not tested in game):
-  a working Grange breaks even at 38.8 - 8 x victuals price stored months (24 at 1.85, 22.8 at 2.0, 17.2 at 2.7, 14.8
+  a working Grange breaks even at 34.8 - 8 x victuals price stored months since 2026-11-30 (see Early food set; 38.8 before: 24 at 1.85, 22.8 at 2.0, 17.2 at 2.7, 14.8
   at 3.0, the pivot at 3.35, then just under it: 11.9 at 3.5, 11.6 at 4.0), about 11 months above the Tavern's fill
   point at every price. Full Stores gives Surplus Sales +0.225 per year, Surplus Sales offset 3.83 (gate opens at 12.3
   months), Haulage offset 2.1; packing alone pays only above victuals 10. Its `ai_construct_weight` vetoes (flat) a
@@ -399,7 +399,8 @@
   the store / victuals price correlation right-signed from the start). Earlier still: 37.88 - 5.29 x price (d3091976),
   which left Mini World run 5's dear-victuals markets at 14-19 months. No Granges at game start
   (`grange_at_start = false`).
-- The Victualling Yard takes no store food (2026-10-03): it turns 2.33 gold of market staples into 0.75 victuals
+- The Victualling Yard (since 2026-11-30 the upgrade of the Purveyor's Store, see that section) takes no store food
+  (2026-10-03): it turns 2.33 gold of market staples into 0.75 victuals
   (0.932 and food-neutral until 2026-11-28, see "Food Set 2026-11-28") and nothing else: grain, rice, millet, maize, pease, salt fish and, since 2026-10-04,
   salt beef (1.555 livestock; sheep walked to market and stay inland). Harbour sites (cap minimum 2) and, since the evening, every market centre:
   inland 2 levels with river or sea access (`is_coastal`), 1 without, + 0.025 x development, at most 4
@@ -942,6 +943,53 @@
   works' base is a requested low baseline). Planned Saw Works also got the Water Sawmill's Extra Rations (an upgrade never
   takes a recipe away). Evaluation bands crossed by the fix carry an allow rule naming it; the offshore output band is x1.3.
 - Not changed: tier-line prices (every fixed tier still takes the 1.5x step), employment, the predecessors.
+
+## Purveyor's Store (early Victualling Yard) (2026-11-30, Jan; not tested in game)
+
+- Rule (Jan: fewer victuals should enter the system early): the Victualling Yard is an upgrade. The early building is the
+  Purveyor's Store (`purveyors_store`, blueprint `purveyors_store.yml`), open from the game start with no advance: a bit
+  fewer levels, less throughput, a bit less efficient. All seven recipes stay. The Yard keeps its own numbers and
+  replaces the Store (`obsolete = purveyors_store`, upgrade family `purveyors_store`); once a country has the Yard's
+  advance, no new Store is built there and a Store level upgrades by building the Yard at its site.
+- Store: same sites (`location_potential` identical to the Yard's; `tests/test_building_upgrade_chains.py`), burghers
+  0.2, price 50 gold (own key `pp_purveyors_store_price`), level cost 1.0 like the Yard, labour class `keep`, footprint
+  trade, the Market Sales leg as the Yard's (0.017 offset -> 0.006 victuals). Shipments at 0.6 x the Yard's staples for
+  half its victuals: 1.399 wheat / rice / millet / maize / legumes / fish (livestock 0.933) -> 0.375 victuals (Yard 2.332
+  / 1.555 -> 0.75), so half the victuals per level and about 17 % less victuals per staple. Rice and maize need the same
+  advances as the Yard's (`victualling_yard_*_shipment_advance` and Rice / Maize Cultivation unlock both tiers).
+  `raw_modifier`: `local_victuals_output_modifier` 0.005 (Yard 0.01) and the Cookshop counter
+  `local_pp_victualling_yard_levels = 1` (a Store level counts like a Yard level, `food_level_counts.py` picks up both);
+  `modifier` at half the Yard's (burgher estate power 0.025, repair speed 0.005, sailors 0.001).
+- Cap: `purveyors_store_max_level` = `yard_share` (0.75, `config/victuals_logistics.json` `purveyors_store`) x the
+  Yard's whole levels on the site (helper `pp_victualling_yard_whole_levels`, read through `this.`), floored by the
+  engine, at least 1 wherever the Yard holds one (`worldbuilder/market_capacity.py`). The Staple Port's Yard levels
+  count through the Yard's cap. The over-cap cull (`pp_capacity_culling_effects.txt`) checks the Store too.
+- Advance Victualling Yards (`pp_victualling_yard`, in the Yard blueprint): second age, `requires = banking_advance`
+  (no economy in the institution-free trees), unlocks the Yard, `ai_weight` 150 like the school advances, icon the
+  Yard's art at 256 px (`main_menu/gfx/interface/advance/pp_victualling_yard.dds`). The Yard's `ai_construct_weight`:
+  200 / (owner income + 10) where a Store stands (the farming upgrades' rule), nothing else (no food urgency: the Yard
+  is no Province Food maker); the short market weight is added after it as before.
+- Everything that knew the Yard knows the pair: Construction Plan `yards = ["victualling_yard", "purveyors_store"]`
+  (newest first), plan closer and test report via that list, `FOOD_SERVICE_BUILDINGS`, the run report's food buildings,
+  start victuals `producers` (0.375), the start rules' initializing cap, the food validator (`food_sim.py`: Store
+  levels as `purveyors`, own profit and staffing), Europedia step text and the victuals description.
+- Game start: no country holds the advance, so the start planner places Stores where it placed Yards
+  (`Simulation.YARD = "purveyors_store"`, `harbor_yard_victuals_per_level` 0.375). Before / after on the same build:
+  harbour packer levels 122 Yards (101 + 21 river top-up) -> 90 Stores (74 + 16), so about 91 -> 34 victuals a month
+  from them; the planner's market victuals supply 270 -> 213 against demand 564 -> 541 (start Taverns placed 410 -> 316),
+  markets that meet `victuals_target` 55 -> 47 of 130 (target not retuned); provinces short of food 1,864 -> 1,917.
+  Validator (96 months): collapsing pools 13 -> 12, starving pools 908 -> 913, world population +2.16 % both.
+- Why: run a76f6be2: Yards made about 60 % of early victuals from glutted staples. Taverns fill their province to about
+  11.6 stored months at victuals 2.0 gold and about 7 months less per extra gold, so dearer early victuals lower early
+  stores. Modelled short-run effect of a half-output early tier: victuals price +0.3 to +0.6 gold, Tavern provinces
+  about -2 to -3 stored months, region-wide about -1 month in Western Europe. Banking is held by 71 % of Western
+  Europe's people in 1422 and by half of South and East Asia's only around 1550, so Asia keeps the Store about a
+  century longer.
+- Tests: `tests/test_purveyors_store.py` (half output and 0.6 inputs per shipment, both tiers carry the Cookshop counter
+  and share the sites, the Yard behind the Banking-tree advance and the Store behind none, rice / maize unlocks for both,
+  the Yard's upgrade weight, the Store cap against the Yard cap), plus the upgrade chain, upgrade-not-worse, start
+  simulation and construction plan tests. Icon: `assets/icon_drawings/purveyors_store/draw.py` (a plain timber
+  storehouse, sacks and one cask; helpers copied from the Yard's drawing).
 
 ## Start Market Stock (2026-11-04, Jan)
 
@@ -2443,3 +2491,30 @@ already on the capital side; the peasant share adds 0.1 x share. A push carries 
   4 -> 8, below 0 0 -> 3 (Portugal about 1680, Sweden about 1720, Milan). Agrarian realms stay Traditional. The AI's
   own choices (employment system, parliament agendas) are not in the replay. Not tested in game.
 - Test `tests/test_societal_value_pushes.py`. Check in the next run: the report's societal values.
+
+## Early food set: Grange line, kitchens, start planner (2026-11-30)
+
+Jan, after run a76f6be2: early stores are too high (world 17-19 stored months to 1450, Europe 21-25); the late game is
+fixed separately with building buffs. Together with the Purveyor's Store (section above). None of it tested in game.
+
+- **Grange line 34.8 - 8 x victuals price** stored months (38.8 - 8 x price before): Haulage offset 2.1 -> 1.8, the AI
+  weight vetoes below 35.8 - 8 x price, never below 13. 18.8 months at 2.0 gold, 14.8 at 2.5, pivot at 2.85. Why: at
+  the early prices (1.5-2.2) the old line stood at 21-27 months, above nearly every store, so Granges made 14 % of
+  victuals in 1342. The gap to the Tavern's fill point is about 7 months (11 before). Packing without Surplus Sales
+  pays above victuals 9.5 (10 before). This lowers the line's starting point on purpose (Jan), against the earlier
+  note never to do that.
+- **Kitchens**: flat food per staffed level Cookshop 6.0 (7.5), Public Kitchen 7.2 (9.0); one kitchen level per 6
+  farm levels of the province (5), `cookshop_max_level_pp_building_level_province_farms` 0.16667. No store curve on
+  kitchens (Jan: the building converts goods to food, that is all). Replay on the run: flat food -20 % lowers
+  W Europe's early stores about 1.0 month and South Asia's 0.4 (kitchens are 18 % of W Europe's food, 5 % of South
+  Asia's); the cap cut is of similar size.
+- **Start planner `food_target_ratio` 1.0** (1.1). Real planner run: start supply 104.5 % of demand world-wide (108);
+  people by 1352 against the old start: world -0.8 %, W Europe -0.8 %, South Asia -0.3 %, East Asia -1.6 %. At 0.9
+  East Asia loses 5.2 % by 1352, so 1.0.
+- Studied and NOT done: early farm tiers making less food (Asia stays on tier 0 all game: South Asia -18 % by 1837;
+  staples already sell at 0.3 of default), peasants eating more until an age-2 advance (lands on South Asia two to
+  three times as hard as on W Europe; food advances must sit under an institution), kitchens on the store curve
+  (Jan: no). Black Death, measured: subsistence peasants -48 % in W Europe, but the surplus share rises only about 2
+  points; Europe's stores rise 1.8 months because the same stock feeds fewer people.
+- Dataset trap found on the way: per-building goods flows are wrong for Taverns and Granges (staffed ones 1000x too
+  small); rebuilt from staffing, Taverns take 78-96 % of all victuals before 1500 and Yards make about 60 %.

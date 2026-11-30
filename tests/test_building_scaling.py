@@ -189,7 +189,7 @@ def test_provisioning_feeds_at_least_the_workers() -> None:
 
     cookshop = load_template(BUILDING_BLUEPRINT_ROOT / "cookshop.yml")
     # since 2026-10-03 (Jan): all of the kitchen's food is the flat modifier food, its dishes sell for offset
-    assert "local_monthly_food = 7.5" in cookshop.building_body   # 15.0 until the 2026-11-28 food set (Jan)
+    assert "local_monthly_food = 6.0" in cookshop.building_body   # 7.5 until 2026-11-30, 15.0 until the 2026-11-28 food set (Jan)
     assert "produced = victuals" not in cookshop.building_body
     assert "produced = local_food" not in cookshop.building_body
 

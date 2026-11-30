@@ -21,9 +21,10 @@
 }
 
 # Tooltip helpers of cookshop_max_level (cap_tooltips.py): each is one row of the cap, read through this.
+# 2026-11-30 (Jan: a bit fewer kitchen levels): one level per 6 farm levels (0.16667), was one per 5
 cookshop_max_level_pp_building_level_province_farms = {
 	value = pp_location_province_farm_levels
-	multiply = 0.2
+	multiply = 0.16667
 }
 
 cookshop_max_level_pp_building_level_province_victualling_yards = {

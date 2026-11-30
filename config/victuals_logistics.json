@@ -32,6 +32,9 @@
     "building_levels_modifier": "local_victualling_yard_building_levels",
     "waterway": 3
   },
+  "purveyors_store": {
+    "yard_share": 0.75
+  },
   "grange": {
     "base": 1,
     "per_road": 0.5,
@@ -79,6 +82,7 @@
     "The Grange is the overland twin: province capitals that are not Yard sites; its cap grows with roads, market centres and development, and its level cost is steep.",
     "Inland market centres (2026-10-03): a market centre that is not a Yard site may hold a small Yard too: inland_market_center.water levels with river or sea access (is_coastal: river and channel banks count), .land without, plus development x .development, at most .maximum. It ships market grain into victuals, so a dear victuals price reaches the farms of an inland market.",
     "Victualling Yard (2026-10-04, Jan): harbour capacity counts x8 (was x4). The Staple Port carries local_victualling_yard_building_levels = 3 and the Grand Staple Port 8 (in_game/common/town_rights/pp_town_rights.txt, shown on the town right like the marketplace levels); the cap adds that modifier on a Yard site and at a market centre alike. No upper limit since 2026-10-04 (Jan; was 10 on a Yard site, 4 at an inland market centre); an optional maximum key brings it back.",
+    "Purveyor's Store (2026-11-30, Jan): the early tier of the Victualling Yard holds purveyors_store.yard_share of the Yard's whole levels on the same site, rounded down, at least 1 wherever the Yard holds one.",
     "Great waterways (2026-11-26, Jan): a location on the water in one of yard_site.waterway_geographies (vanilla scripted geographies; the Grand Canal first) is a Yard site of its own (trigger pp_victualling_yard_waterway) and adds victualling_yard.waterway levels in every branch of the cap. Add a geography to the list to use it elsewhere."
   ]
 }

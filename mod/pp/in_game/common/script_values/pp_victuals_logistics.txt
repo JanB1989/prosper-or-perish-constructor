@@ -73,6 +73,17 @@ victualling_yard_max_level_pp_vm_cap_development_2 = {
 	value = development multiply = 0.025
 }
 
+pp_victualling_yard_whole_levels = {
+ value = victualling_yard_max_level
+ floor = yes
+}
+
+purveyors_store_max_level = {
+ add = { desc = PP_VM_CAP_YARD_LEVELS value = this.pp_victualling_yard_whole_levels }
+ multiply = { desc = PP_VM_CAP_STORE_SHARE value = 0.75 }
+ if = { limit = { pp_victualling_yard_whole_levels >= 1 } min = { desc = PP_VM_CAP_MINIMUM value = 1 } }
+}
+
 grange_max_level = {
  add = { desc = PP_VM_CAP_BASE value = 1 }
  if = { limit = { num_roads >= 1 } add = { desc = PP_VM_CAP_ROADS value = 0.5 } }

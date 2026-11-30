@@ -1,0 +1,25 @@
+﻿l_english:
+
+# >>> eu5-building-pipeline:purveyors_store:localization
+  purveyors_store: "Purveyor's Store"
+  purveyors_store_desc: "The early house of the provision buyers: purveyors buy [Concept('pp_staple_foods', 'staple foods')|e] on the market for garrisons, fleets and great households and pack them into [ShowGoodsName('victuals')|e], without touching the province's [Concept('provincial_food', 'food store')|e]. It packs less than a [ShowBuildingTypeName('victualling_yard')|e], which replaces it once researched. It can only be built in a good [Concept('natural_harbor_suitability', 'natural harbour')|e] or a [market_center|e], and harbours hold the most levels."
+  purveyors_store_slot_0: "Provision Purchases"
+  purveyors_store_slot_1: "Market"
+  pp_purveyors_store_grain_shipment: "Grain Purchase"
+  pp_purveyors_store_grain_shipment_desc: "The purveyor's men buy wheat off the market carts and send it to a hired bakehouse, where it is baked twice into hard biscuit and packed in sacks. Royal purveyors took up grain this way for the garrisons and the king's household."
+  pp_purveyors_store_rice_shipment: "Rice Purchase"
+  pp_purveyors_store_rice_shipment_desc: "Buyers take up husked rice by the basket and fill sacks for garrison and convoy contracts. Dry rice keeps for months and was the soldier's ration across much of Asia."
+  pp_purveyors_store_millet_shipment: "Millet Purchase"
+  pp_purveyors_store_millet_shipment_desc: "Buyers take up millet at the market and sack the small, hard grain for caravans and garrisons. It keeps longer than most grains and fed soldiers and travellers across Africa and Asia."
+  pp_purveyors_store_maize_shipment: "Maize Purchase"
+  pp_purveyors_store_maize_shipment_desc: "The purveyor buys dried maize, has part of it ground into meal and sacks it for outposts and convoys. Maize meal was cheap, kept well and fed garrisons and crews around the Atlantic."
+  pp_purveyors_store_legumes_shipment: "Pease Purchase"
+  pp_purveyors_store_legumes_shipment_desc: "Dried peas and beans are bought by the sack for garrison and ship's stores. Pease kept for years and went into the pottage of every soldier and sailor."
+  pp_purveyors_store_fish_shipment: "Salt Fish Purchase"
+  pp_purveyors_store_fish_shipment_desc: "The purveyor buys barrels of salted herring and stockfish at the fish market and repacks them under contract for the convoys. Salt fish fed armies and crews through Lent and on long voyages."
+  pp_purveyors_store_salt_beef_shipment: "Salt Beef Purchase"
+  pp_purveyors_store_salt_beef_shipment_desc: "Barrels of salted beef and pork and casks of butter are bought from the drovers and packers of the cattle country. Crown purveyors contracted for such stores long before navies built their own victualling yards."
+  pp_purveyors_store_price: "[ShowBuildingTypeName('purveyors_store')|e] Price"
+  pp_purveyors_store_market_sales: "Market Sales"
+  pp_purveyors_store_market_sales_desc: "A few hands sell a little of the stores at the market. It pays only while victuals fetch a good price."
+# <<< eu5-building-pipeline:purveyors_store:localization

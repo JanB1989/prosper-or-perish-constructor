@@ -2439,13 +2439,15 @@ pp_lprof_t_naval_supplies = {
 
 pp_lprof_t_victuals = {
 	if = {
-		limit = { any_buildings_in_location = { building_levels_under_construction > 0 OR = { building_type = building_type:grange building_type = building_type:victualling_yard } } }
+		limit = { any_buildings_in_location = { building_levels_under_construction > 0 OR = { building_type = building_type:victualling_yard building_type = building_type:grange building_type = building_type:purveyors_store } } }
 		set_variable = { name = pp_lprof_st value = 103 }
 	}
 	else_if = {
-		limit = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:grange building_type = building_type:victualling_yard } } }
-		pp_lprof_expand = { type = grange demand = victuals_trade_construction cat = std ipl = 0.26 pt = nobles sz = 0.001 lc = yes }
+		limit = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:victualling_yard building_type = building_type:grange building_type = building_type:purveyors_store } } }
+		pp_lprof_upgrade = { old = purveyors_store type = victualling_yard demand = victuals_trade_construction cat = std ipl = 0.75 est = 0 hasest = no }
 		pp_lprof_expand = { type = victualling_yard demand = victuals_trade_construction cat = std ipl = 0.75 pt = burghers sz = 0.2 lc = yes }
+		pp_lprof_expand = { type = grange demand = victuals_trade_construction cat = std ipl = 0.26 pt = nobles sz = 0.001 lc = yes }
+		pp_lprof_expand = { type = purveyors_store demand = victuals_trade_construction cat = std ipl = 0.75 pt = burghers sz = 0.2 lc = yes }
 		# every standing one at its highest level, nothing else stopped them: another one starts
 		if = {
 			limit = {
@@ -2456,20 +2458,25 @@ pp_lprof_t_victuals = {
 			}
 			pp_lprof_more = yes
 			if = {
+				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:victualling_yard } } } }
+				pp_lprof_start = { type = victualling_yard demand = victuals_trade_construction cat = std ipl = 0.75 pt = burghers sz = 0.2 est = 0 hasest = no how = cost }
+			}
+			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:grange } } } }
 				pp_lprof_start = { type = grange demand = victuals_trade_construction cat = std ipl = 0.26 pt = nobles sz = 0.001 est = 0 hasest = no how = cost }
 			}
 			if = {
-				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:victualling_yard } } } }
-				pp_lprof_start = { type = victualling_yard demand = victuals_trade_construction cat = std ipl = 0.75 pt = burghers sz = 0.2 est = 0 hasest = no how = cost }
+				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:purveyors_store building_type = building_type:victualling_yard } } } }
+				pp_lprof_start = { type = purveyors_store demand = victuals_trade_construction cat = std ipl = 0.75 pt = burghers sz = 0.2 est = 0 hasest = no how = cost }
 			}
 			pp_lprof_start_pick = yes
 			pp_lprof_more_end = yes
 		}
 	}
 	else = {
-		pp_lprof_start = { type = grange demand = victuals_trade_construction cat = std ipl = 0.26 pt = nobles sz = 0.001 est = 0 hasest = no how = cost }
 		pp_lprof_start = { type = victualling_yard demand = victuals_trade_construction cat = std ipl = 0.75 pt = burghers sz = 0.2 est = 0 hasest = no how = cost }
+		pp_lprof_start = { type = grange demand = victuals_trade_construction cat = std ipl = 0.26 pt = nobles sz = 0.001 est = 0 hasest = no how = cost }
+		pp_lprof_start = { type = purveyors_store demand = victuals_trade_construction cat = std ipl = 0.75 pt = burghers sz = 0.2 est = 0 hasest = no how = cost }
 		pp_lprof_start_pick = yes
 	}
 }

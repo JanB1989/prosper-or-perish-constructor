@@ -1017,7 +1017,7 @@ deficit_farm_min_net_food = 0.25
 # Start Granaries (2026-10-06, Jan): free food capacity is about a year of consumption, so a pool in deficit at game
 # start gets Granary levels (caps and workers respected, most people first) until its start store lasts this many months
 # at its start deficit: time for the AI's farms, Cookshops and Taverns. 0 = none.
-granary_store_months = 60.0
+granary_store_months = 36.0
 # Cookshops: every level runs a dish (no Preserve recipes since 2026-09-25); since 2026-10-03 dishes and drinks sell
 # for offset and the food is the flat local_monthly_food only
 cookshop_serve_share = 1.0

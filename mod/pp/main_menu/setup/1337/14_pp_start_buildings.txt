@@ -8616,717 +8616,225 @@ building_manager = {
 	gold_diggings = { tag = ZIE level = 1 location = ziebice }
 	gold_diggings = { tag = LGC level = 1 location = zlotoryja }
 	gold_diggings = { tag = ZAM level = 1 location = zuru }
-	granary = { tag = AAC level = 3 location = aachen }
-	granary = { tag = ACA level = 1 location = acatic }
-	granary = { tag = UMA level = 1 location = achacachi }
-	granary = { tag = ETH level = 1 location = adigrat }
+	granary = { tag = AAC level = 1 location = aachen }
 	granary = { tag = AFA level = 1 location = afrera }
 	granary = { tag = SBZ level = 1 location = agh_qala }
-	granary = { tag = BQL level = 1 location = agordat }
 	granary = { tag = KHU level = 1 location = ahel }
-	granary = { tag = AHU level = 1 location = ahuacatlan }
-	granary = { tag = KAR level = 1 location = aksaray }
-	granary = { tag = MNL level = 1 location = aksu }
-	granary = { tag = DWS level = 1 location = al_majazah }
 	granary = { tag = MDA level = 1 location = al_thamad }
-	granary = { tag = FDL level = 1 location = al_thulayma }
-	granary = { tag = KLB level = 1 location = al_yamamah }
-	granary = { tag = CAS level = 1 location = albacete }
-	granary = { tag = GOB level = 5 location = alkalawa }
-	granary = { tag = HNK level = 2 location = allpas }
+	granary = { tag = GOB level = 2 location = alkalawa }
+	granary = { tag = HNK level = 1 location = allpas }
 	granary = { tag = URI level = 1 location = altdorf }
-	granary = { tag = XAL level = 1 location = amaxacotlan }
-	granary = { tag = AML level = 1 location = amollan }
 	granary = { tag = ANR level = 1 location = andorra_la_vella }
-	granary = { tag = AHI level = 1 location = ankara }
-	granary = { tag = AHY level = 1 location = antsohihy }
-	granary = { tag = AOS level = 1 location = aosta }
-	granary = { tag = KHM level = 1 location = apui }
-	granary = { tag = HRB level = 1 location = ar_rayyan }
-	granary = { tag = AMA level = 1 location = armagh }
-	granary = { tag = ASC level = 1 location = ascolipiceno }
-	granary = { tag = ATP level = 1 location = atepec }
-	granary = { tag = HYM level = 1 location = athlone }
-	granary = { tag = AGC level = 3 location = augsburg }
-	granary = { tag = ATL level = 1 location = autlan }
-	granary = { tag = SWE level = 2 location = avesta }
-	granary = { tag = PAP level = 2 location = avignon }
-	granary = { tag = KNA level = 3 location = ayaviri }
-	granary = { tag = TEP level = 2 location = azcapotzalco }
-	granary = { tag = CHG level = 2 location = badam }
+	granary = { tag = AGC level = 1 location = augsburg }
+	granary = { tag = SWE level = 1 location = avesta }
+	granary = { tag = KNA level = 2 location = ayaviri }
+	granary = { tag = CHG level = 1 location = badam }
 	granary = { tag = MZF level = 1 location = bafq }
-	granary = { tag = KRM level = 1 location = baft }
 	granary = { tag = TKR level = 1 location = bakel }
-	granary = { tag = SWT level = 1 location = baligram }
-	granary = { tag = SLD level = 1 location = balkh }
 	granary = { tag = CHG level = 1 location = balykchy }
-	granary = { tag = BAM level = 1 location = bamberg }
-	granary = { tag = DFN level = 1 location = banamba }
 	granary = { tag = TSK level = 1 location = baoning_maozhou }
-	granary = { tag = UTB level = 1 location = barahrah }
 	granary = { tag = KRM level = 1 location = bardsir }
-	granary = { tag = SUT level = 1 location = bargiri }
-	granary = { tag = BLD level = 2 location = barlad }
-	granary = { tag = RRU level = 1 location = barru }
-	granary = { tag = KTW level = 1 location = barza }
+	granary = { tag = BLD level = 1 location = barlad }
 	granary = { tag = LST level = 1 location = bastak }
-	granary = { tag = GRG level = 2 location = bastam }
-	granary = { tag = BTG level = 1 location = batang }
-	granary = { tag = PGS level = 1 location = bayambang }
-	granary = { tag = BSK level = 1 location = beeskow }
-	granary = { tag = HZP level = 1 location = behbahan }
-	granary = { tag = BHL level = 1 location = beichlingen }
-	granary = { tag = GLH level = 1 location = belaya_kalitva }
-	granary = { tag = HUN level = 1 location = belgrad }
-	granary = { tag = BLO level = 1 location = beloozero }
-	granary = { tag = SMO level = 1 location = bely }
-	granary = { tag = BMK level = 1 location = bemanevika }
-	granary = { tag = BRN level = 1 location = bern }
-	granary = { tag = BSC level = 2 location = besancon }
-	granary = { tag = KAR level = 1 location = beysehir }
+	granary = { tag = GRG level = 1 location = bastam }
+	granary = { tag = BSC level = 1 location = besancon }
 	granary = { tag = SMO level = 1 location = bibirevo }
-	granary = { tag = NUP level = 2 location = bida }
-	granary = { tag = ENN level = 1 location = bilo }
-	granary = { tag = BIN level = 1 location = bingol }
-	granary = { tag = ZAM level = 3 location = birnin_kebbi }
-	granary = { tag = ZAM level = 4 location = birnin_zamfara }
-	granary = { tag = NBH level = 1 location = biru }
-	granary = { tag = ZAB level = 1 location = biskra }
-	granary = { tag = BIT level = 1 location = bitlis }
-	granary = { tag = MSP level = 1 location = bobbio }
+	granary = { tag = ZAM level = 1 location = birnin_zamfara }
 	granary = { tag = DRU level = 1 location = bobr }
-	granary = { tag = BZU level = 1 location = bochuan }
-	granary = { tag = GRG level = 1 location = bojnord }
-	granary = { tag = SHP level = 1 location = bolvadin }
-	granary = { tag = BON level = 1 location = bono_manso }
-	granary = { tag = LCK level = 1 location = borujerd }
 	granary = { tag = BLL level = 1 location = bouillon }
 	granary = { tag = TFK level = 1 location = bourem }
-	granary = { tag = BSM level = 3 location = boussouma }
 	granary = { tag = BRO level = 1 location = brecknock }
-	granary = { tag = NOV level = 2 location = bronnitsa }
-	granary = { tag = WAL level = 1 location = bucharest }
-	granary = { tag = TIB level = 1 location = buchu }
+	granary = { tag = NOV level = 1 location = bronnitsa }
 	granary = { tag = AQU level = 1 location = buzet }
-	granary = { tag = ARA level = 2 location = cagliari }
 	granary = { tag = BLD level = 1 location = cahul }
-	granary = { tag = CAV level = 2 location = calvas }
-	granary = { tag = GRR level = 2 location = cangochamba }
-	granary = { tag = CHI level = 1 location = cangxi }
-	granary = { tag = NTA level = 2 location = cantamarca }
-	granary = { tag = ARA level = 1 location = caspe }
+	granary = { tag = CAV level = 1 location = calvas }
+	granary = { tag = GRR level = 1 location = cangochamba }
+	granary = { tag = NTA level = 1 location = cantamarca }
 	granary = { tag = SPO level = 1 location = castellaun }
-	granary = { tag = SIG level = 1 location = cenrana }
-	granary = { tag = HTN level = 1 location = cetatea_tetina }
-	granary = { tag = CEV level = 1 location = ceva }
-	granary = { tag = VTN level = 1 location = chaiyaphum }
-	granary = { tag = KHM level = 1 location = champasak }
-	granary = { tag = CRA level = 3 location = charka }
-	granary = { tag = BLO level = 1 location = charonda }
-	granary = { tag = CHI level = 1 location = chengji }
-	granary = { tag = TLE level = 2 location = cherchell }
-	granary = { tag = PRM level = 1 location = cherdyn }
-	granary = { tag = BLO level = 2 location = cherepoves }
-	granary = { tag = CLP level = 1 location = chilapa }
-	granary = { tag = ZMW level = 1 location = chipukuswi }
+	granary = { tag = CRA level = 2 location = charka }
+	granary = { tag = BLO level = 1 location = cherepoves }
 	granary = { tag = HSC level = 1 location = chisinau }
-	granary = { tag = CTR level = 2 location = chitral }
-	granary = { tag = LUP level = 4 location = chucuito }
+	granary = { tag = CTR level = 1 location = chitral }
+	granary = { tag = LUP level = 2 location = chucuito }
 	granary = { tag = NOV level = 1 location = chudovo }
-	granary = { tag = BCH level = 1 location = chur }
-	granary = { tag = CAS level = 1 location = cieza }
-	granary = { tag = QIG level = 1 location = coatlan }
-	granary = { tag = CON level = 1 location = coinan }
-	granary = { tag = CFC level = 2 location = colmar }
+	granary = { tag = CFC level = 1 location = colmar }
 	granary = { tag = ERE level = 1 location = comana_cil }
-	granary = { tag = BIJ level = 2 location = constantine_ALG }
-	granary = { tag = ENG level = 1 location = coventry }
-	granary = { tag = GCH level = 1 location = cuauhchinanco }
-	granary = { tag = UAU level = 1 location = cuauhteopan }
-	granary = { tag = CAU level = 1 location = cuautla }
-	granary = { tag = CCN level = 1 location = cuicatlan }
 	granary = { tag = DHK level = 1 location = dahlak }
-	granary = { tag = FLY level = 1 location = daingean }
-	granary = { tag = CHA level = 1 location = dak_lak }
 	granary = { tag = SWE level = 1 location = dalaborg }
 	granary = { tag = LIV level = 1 location = daugavpils }
-	granary = { tag = DUN level = 1 location = daun }
-	granary = { tag = TGG level = 1 location = davos }
-	granary = { tag = MED level = 1 location = debre_bizen }
-	granary = { tag = BSD level = 1 location = deh_kundi }
 	granary = { tag = MZF level = 1 location = dehshir }
-	granary = { tag = HDN level = 1 location = delijan }
-	granary = { tag = GOB level = 1 location = deoule }
-	granary = { tag = ZGH level = 1 location = dia }
 	granary = { tag = DFN level = 1 location = diara }
-	granary = { tag = DFN level = 1 location = dioumara }
 	granary = { tag = DIS level = 1 location = disentis }
-	granary = { tag = LIV level = 1 location = dobele }
-	granary = { tag = DTM level = 1 location = dortmund }
-	granary = { tag = WAL level = 1 location = dragasani }
-	granary = { tag = DRU level = 1 location = drutsk }
-	granary = { tag = ZAQ level = 1 location = duitama }
-	granary = { tag = GYE level = 1 location = durgyeling }
-	granary = { tag = ALB level = 1 location = durres }
-	granary = { tag = BRG level = 2 location = dusseldorf }
-	granary = { tag = CKL level = 1 location = dzogon }
 	granary = { tag = MGG level = 1 location = dzongkar }
 	granary = { tag = EIC level = 1 location = eichstatt }
 	granary = { tag = ELL level = 1 location = ellwangen }
 	granary = { tag = INJ level = 1 location = eqlid }
 	granary = { tag = KIR level = 1 location = erbach_swabia }
-	granary = { tag = KAR level = 1 location = eregli_kar }
-	granary = { tag = CRS level = 1 location = eringiin }
 	granary = { tag = MZF level = 1 location = ernan }
-	granary = { tag = POR level = 2 location = evora }
 	granary = { tag = FAE level = 1 location = faenza }
-	granary = { tag = MIH level = 1 location = farah }
-	granary = { tag = GRG level = 1 location = faraveh }
 	granary = { tag = HZP level = 1 location = fereydunshahr }
-	granary = { tag = MOR level = 1 location = fez }
-	granary = { tag = INJ level = 1 location = firuzabad }
 	granary = { tag = FMB level = 1 location = fomin_gorodok }
-	granary = { tag = FRN level = 3 location = frankfurt }
-	granary = { tag = FBG level = 2 location = freiburg }
-	granary = { tag = SLZ level = 1 location = friesach }
-	granary = { tag = TRN level = 1 location = frutigen }
+	granary = { tag = FRN level = 1 location = frankfurt }
 	granary = { tag = FUR level = 1 location = furstenberg }
-	granary = { tag = MNZ level = 1 location = fuzhou_songpan }
-	granary = { tag = GFS level = 1 location = gafsa }
-	granary = { tag = CLR level = 1 location = galway }
-	granary = { tag = KCN level = 1 location = gandzasar }
-	granary = { tag = HOR level = 1 location = ganze }
-	granary = { tag = CHI level = 3 location = ganzhou }
-	granary = { tag = SON level = 1 location = gao }
-	granary = { tag = MAL level = 1 location = garalo }
-	granary = { tag = GNV level = 2 location = geneve }
+	granary = { tag = GNV level = 1 location = geneve }
 	granary = { tag = QCH level = 1 location = geziyandun }
-	granary = { tag = MZB level = 1 location = ghardaia }
-	granary = { tag = KRG level = 1 location = gharm }
-	granary = { tag = KLR level = 1 location = gilan_gharb }
-	granary = { tag = GLI level = 3 location = gilgit }
-	granary = { tag = HAB level = 1 location = glarus }
-	granary = { tag = KIE level = 1 location = glushkovo }
+	granary = { tag = GLI level = 1 location = gilgit }
 	granary = { tag = SWE level = 1 location = goksholm }
 	granary = { tag = KRM level = 1 location = golashkerd }
-	granary = { tag = NEY level = 1 location = golmin_salggiyan }
-	granary = { tag = KHT level = 1 location = gonabad }
-	granary = { tag = TIB level = 1 location = gonga_chode }
-	granary = { tag = RAW level = 1 location = goniadz }
 	granary = { tag = GNJ level = 1 location = gonjo }
 	granary = { tag = SCI level = 1 location = gora }
-	granary = { tag = GOR level = 1 location = gorizia }
-	granary = { tag = GRS level = 1 location = gorodets }
-	granary = { tag = GOS level = 1 location = goslar }
 	granary = { tag = TFK level = 1 location = gourma_rharous }
-	granary = { tag = HAB level = 3 location = graz }
-	granary = { tag = BIR level = 1 location = guide }
-	granary = { tag = SYN level = 1 location = gummersbach }
+	granary = { tag = HAB level = 1 location = graz }
 	granary = { tag = GUG level = 1 location = gyanema }
 	granary = { tag = TIB level = 1 location = gyantse }
 	granary = { tag = NSH level = 1 location = hadamar }
-	granary = { tag = SWH level = 1 location = hall }
-	granary = { tag = MAG level = 2 location = halle_an_der_saale }
-	granary = { tag = NOR level = 1 location = hamar }
-	granary = { tag = HNA level = 1 location = hanau }
 	granary = { tag = MZF level = 1 location = harat }
 	granary = { tag = SRB level = 1 location = haresabad }
-	granary = { tag = KLR level = 1 location = harunabad }
-	granary = { tag = HBN level = 1 location = hashtrud }
 	granary = { tag = QUL level = 3 location = hatunqulla }
-	granary = { tag = HEH level = 1 location = heidenheim }
 	granary = { tag = HLF level = 1 location = helfenstein }
-	granary = { tag = HQG level = 1 location = heqing }
-	granary = { tag = HSF level = 1 location = hersfeld }
-	granary = { tag = HEZ level = 2 location = hezhou }
-	granary = { tag = HZN level = 1 location = hizan }
-	granary = { tag = HHB level = 1 location = hohenberg }
 	granary = { tag = ICE level = 1 location = holar }
-	granary = { tag = SON level = 1 location = hombori }
-	granary = { tag = HOX level = 1 location = hoxter }
-	granary = { tag = URC level = 2 location = huaman_karpa }
-	granary = { tag = ARA level = 2 location = huesca }
-	granary = { tag = IAS level = 2 location = iasi }
-	granary = { tag = IFE level = 1 location = ife }
 	granary = { tag = HLG level = 1 location = ilam }
 	granary = { tag = BLM level = 1 location = ilanz }
 	granary = { tag = VBK level = 1 location = ilyino }
 	granary = { tag = NOV level = 1 location = ilyinsko_podomskoye }
-	granary = { tag = IMO level = 2 location = imola }
-	granary = { tag = IRD level = 1 location = irodo }
 	granary = { tag = ICE level = 1 location = isafjordur }
-	granary = { tag = INJ level = 3 location = isfahan }
-	granary = { tag = IXL level = 1 location = ixtlan }
-	granary = { tag = JMB level = 1 location = jambi }
-	granary = { tag = ARR level = 1 location = jekabpils }
-	granary = { tag = CHI level = 1 location = jiezhou }
-	granary = { tag = JIZ level = 1 location = jishi }
-	granary = { tag = ARA level = 1 location = jumilla }
-	granary = { tag = NCN level = 1 location = jyekundo }
-	granary = { tag = BMR level = 1 location = kabara }
-	granary = { tag = ACH level = 2 location = kalamata }
-	granary = { tag = JJK level = 1 location = kalinjar }
-	granary = { tag = POL level = 1 location = kalisz }
-	granary = { tag = MKR level = 1 location = kalmat }
-	granary = { tag = ARU level = 1 location = kampar }
-	granary = { tag = KEL level = 1 location = kamyaran }
-	granary = { tag = KAN level = 4 location = kano }
+	granary = { tag = KAN level = 1 location = kano }
 	granary = { tag = SYU level = 1 location = kapan_armenia }
-	granary = { tag = SHP level = 1 location = karahisar_i_sahib }
-	granary = { tag = KRK level = 1 location = karanka }
 	granary = { tag = NOV level = 1 location = kargopol }
 	granary = { tag = LST level = 1 location = kariyan }
 	granary = { tag = VEN level = 1 location = karpathos }
-	granary = { tag = KSA level = 1 location = kashan }
-	granary = { tag = KAS level = 1 location = kashin }
-	granary = { tag = KTS level = 3 location = katsina }
 	granary = { tag = INJ level = 1 location = kavar }
-	granary = { tag = BBK level = 1 location = kayes }
-	granary = { tag = KTS level = 1 location = kazaure }
-	granary = { tag = INJ level = 1 location = kazerun }
-	granary = { tag = CKL level = 1 location = kazhi }
-	granary = { tag = KMP level = 1 location = kempten }
 	granary = { tag = KRM level = 1 location = kerman }
-	granary = { tag = RKL level = 2 location = kermanshah }
 	granary = { tag = CHG level = 1 location = ketmen_tobe }
-	granary = { tag = GLH level = 2 location = khaiylmysh }
-	granary = { tag = KHN level = 1 location = kharan }
-	granary = { tag = KHF level = 1 location = khargerd }
+	granary = { tag = GLH level = 1 location = khaiylmysh }
 	granary = { tag = KRM level = 1 location = khatunabad }
-	granary = { tag = ATZ level = 1 location = khor_virap }
-	granary = { tag = KHM level = 1 location = khorat }
-	granary = { tag = LCK level = 1 location = khorramabad }
 	granary = { tag = GEO level = 1 location = khunani }
-	granary = { tag = KHU level = 1 location = khunj }
 	granary = { tag = HZP level = 1 location = khwansar }
-	granary = { tag = CRS level = 1 location = khyargas_nuur }
 	granary = { tag = LAN level = 1 location = kidwelly }
-	granary = { tag = PRM level = 1 location = kirs }
-	granary = { tag = DFN level = 1 location = kita }
-	granary = { tag = SSK level = 1 location = kletsk }
 	granary = { tag = LGC level = 1 location = kluczbork }
-	granary = { tag = LIT level = 1 location = kobryn }
-	granary = { tag = CHG level = 1 location = koktal }
 	granary = { tag = KIE level = 1 location = kolomak }
-	granary = { tag = HAL level = 1 location = kolomyia }
 	granary = { tag = KNG level = 1 location = kong }
 	granary = { tag = POL level = 1 location = konin }
-	granary = { tag = KNZ level = 3 location = konstanz }
-	granary = { tag = KAR level = 1 location = konya }
-	granary = { tag = NOV level = 1 location = koporye }
-	granary = { tag = BMR level = 2 location = korientze }
-	granary = { tag = SWE level = 1 location = korsholm }
-	granary = { tag = KIE level = 1 location = korsun }
-	granary = { tag = ALO level = 1 location = kosa }
+	granary = { tag = KNZ level = 1 location = konstanz }
+	granary = { tag = BMR level = 1 location = korientze }
 	granary = { tag = GHA level = 2 location = koumbi_saleh }
-	granary = { tag = PRM level = 1 location = koygorodok }
-	granary = { tag = CYA level = 1 location = kuelap }
-	granary = { tag = GLH level = 1 location = kumak }
-	granary = { tag = QUN level = 2 location = kunduz }
-	granary = { tag = QCH level = 1 location = kurla }
-	granary = { tag = VTN level = 1 location = kut_ling }
+	granary = { tag = QUN level = 1 location = kunduz }
 	granary = { tag = NOV level = 1 location = kuvshinovo }
 	granary = { tag = CHI level = 1 location = kuyu_shazhou }
-	granary = { tag = TLE level = 1 location = laghouat }
 	granary = { tag = TUV level = 1 location = lakhva }
-	granary = { tag = VYT level = 1 location = lalsk }
-	granary = { tag = LDA level = 1 location = landau_rhineland }
-	granary = { tag = LST level = 2 location = lar }
+	granary = { tag = LST level = 1 location = lar }
 	granary = { tag = WAR level = 1 location = las_khorey }
-	granary = { tag = PIN level = 1 location = laungshe }
-	granary = { tag = LSA level = 1 location = lausanne }
-	granary = { tag = INA level = 1 location = lazkiye }
-	granary = { tag = TIB level = 2 location = lhasa }
 	granary = { tag = TIB level = 1 location = lho_taklung }
-	granary = { tag = CHI level = 2 location = liangquan }
-	granary = { tag = CHI level = 1 location = lianping }
-	granary = { tag = VEL level = 1 location = lichtenberg_veldenz }
-	granary = { tag = LGE level = 1 location = linge }
-	granary = { tag = JOL level = 2 location = linguere }
-	granary = { tag = CHI level = 1 location = linjiang_jurchen }
+	granary = { tag = CHI level = 1 location = liangquan }
 	granary = { tag = VOL level = 1 location = liubeshiv }
-	granary = { tag = SWE level = 2 location = ljungby }
 	granary = { tag = AUD level = 1 location = llangollen }
-	granary = { tag = LGT level = 1 location = longtang }
-	granary = { tag = LUB level = 1 location = lubeck }
-	granary = { tag = NAP level = 2 location = lucera }
-	granary = { tag = GNG level = 1 location = luoji }
-	granary = { tag = MCI level = 1 location = lushan_yazhou }
 	granary = { tag = KIE level = 1 location = lutava }
-	granary = { tag = LUX level = 1 location = luxembourg }
-	granary = { tag = KOS level = 1 location = lyubim }
 	granary = { tag = POS level = 1 location = machynlleth }
-	granary = { tag = IFA level = 1 location = maduna }
-	granary = { tag = LNA level = 1 location = mae_hong_son }
-	granary = { tag = TSK level = 1 location = maerkang }
-	granary = { tag = SLI level = 1 location = mahabad }
-	granary = { tag = KHM level = 1 location = mahaxay }
-	granary = { tag = MTO level = 1 location = maintirano }
-	granary = { tag = ATZ level = 1 location = maku }
-	granary = { tag = HBN level = 1 location = malekan }
-	granary = { tag = DBE level = 1 location = manadeley }
 	granary = { tag = KRM level = 1 location = mardehek }
-	granary = { tag = HCH level = 2 location = markahuamachuco }
-	granary = { tag = JKR level = 1 location = mashhad }
-	granary = { tag = KHN level = 1 location = mastung }
-	granary = { tag = LIT level = 1 location = mazeikiai }
-	granary = { tag = KHT level = 1 location = mazhan }
+	granary = { tag = HCH level = 1 location = markahuamachuco }
 	granary = { tag = KIE level = 1 location = mazyr }
-	granary = { tag = VNA level = 1 location = mbanza_kongo }
 	granary = { tag = VYA level = 1 location = medyn }
-	granary = { tag = CHI level = 1 location = meizhou }
-	granary = { tag = MHC level = 1 location = melahuacan }
-	granary = { tag = BGT level = 1 location = menen }
-	granary = { tag = UTR level = 1 location = meppel }
-	granary = { tag = JKR level = 1 location = meshkan_khorasan }
-	granary = { tag = MSO level = 1 location = mesocco }
-	granary = { tag = MXT level = 1 location = mextiacan }
 	granary = { tag = SFR level = 1 location = meyami }
-	granary = { tag = HAL level = 1 location = mezhybozhe }
 	granary = { tag = CHI level = 1 location = miangu }
-	granary = { tag = CHI level = 1 location = mianzhou }
-	granary = { tag = NND level = 1 location = mictlan }
-	granary = { tag = GLH level = 1 location = milyutinskaya }
-	granary = { tag = MNZ level = 1 location = minzhou }
-	granary = { tag = MIT level = 1 location = mitic }
-	granary = { tag = MZT level = 1 location = mizantla }
-	granary = { tag = LNA level = 1 location = mong_hsat }
-	granary = { tag = HSE level = 1 location = mong_yai }
 	granary = { tag = VUD level = 1 location = monthey }
 	granary = { tag = CHN level = 1 location = montmedy }
-	granary = { tag = MLL level = 1 location = montpellier }
 	granary = { tag = MRS level = 1 location = mors }
-	granary = { tag = SUT level = 1 location = mosul }
-	granary = { tag = KEL level = 1 location = muchesh }
-	granary = { tag = MUL level = 3 location = mulhouse }
-	granary = { tag = MUS level = 1 location = mus }
-	granary = { tag = HIY level = 1 location = musan }
-	granary = { tag = PLB level = 1 location = musi }
+	granary = { tag = MUL level = 1 location = mulhouse }
 	granary = { tag = SAG level = 1 location = myedu }
-	granary = { tag = MZF level = 1 location = nain }
 	granary = { tag = MAR level = 1 location = nako }
-	granary = { tag = NOV level = 2 location = nalyuchi }
+	granary = { tag = NOV level = 1 location = nalyuchi }
 	granary = { tag = NMS level = 1 location = namyslow }
-	granary = { tag = NCN level = 1 location = nangchen }
-	granary = { tag = SWE level = 2 location = nas }
-	granary = { tag = NMB level = 1 location = naumburg }
-	granary = { tag = NAX level = 1 location = naxos }
+	granary = { tag = SWE level = 1 location = nas }
 	granary = { tag = MIH level = 1 location = nehbandan }
 	granary = { tag = LNK level = 1 location = ngabang }
 	granary = { tag = SAG level = 1 location = ngasingu }
-	granary = { tag = BMB level = 1 location = ngazidja }
-	granary = { tag = MAL level = 3 location = niani }
-	granary = { tag = BRZ level = 1 location = niemcza }
 	granary = { tag = NMD level = 1 location = niemodlin }
-	granary = { tag = VYT level = 1 location = nikolsk }
-	granary = { tag = TDJ level = 2 location = niksar }
-	granary = { tag = CHI level = 2 location = ningxia }
-	granary = { tag = JKR level = 3 location = nishapur }
-	granary = { tag = NZH level = 2 location = nizhny_novgorod }
-	granary = { tag = NOV level = 1 location = nizhnyaya_toyma }
+	granary = { tag = TDJ level = 1 location = niksar }
 	granary = { tag = OMA level = 1 location = nizwa }
-	granary = { tag = KBO level = 3 location = njimi }
-	granary = { tag = TZL level = 1 location = nochixtlan }
-	granary = { tag = NOV level = 3 location = novgorod }
-	granary = { tag = NRK level = 1 location = novogrudok }
-	granary = { tag = GOL level = 1 location = nubzur }
-	granary = { tag = NUR level = 3 location = nuremberg }
-	granary = { tag = NYA level = 1 location = nyarong }
+	granary = { tag = KBO level = 1 location = njimi }
+	granary = { tag = NUR level = 1 location = nuremberg }
 	granary = { tag = LIT level = 1 location = nyasvizh }
-	granary = { tag = GLH level = 1 location = nyzhnia_duvanka }
-	granary = { tag = OAP level = 1 location = oapan }
-	granary = { tag = CHK level = 1 location = ochechiton }
-	granary = { tag = OET level = 3 location = oettingen }
+	granary = { tag = OET level = 1 location = oettingen }
 	granary = { tag = GLN level = 1 location = ohrdruf }
-	granary = { tag = NOV level = 1 location = okhona }
-	granary = { tag = KIE level = 1 location = okhtyrka }
-	granary = { tag = GEO level = 1 location = omalo }
-	granary = { tag = VYT level = 1 location = omutninsk }
-	granary = { tag = PAL level = 1 location = oppenheim }
-	granary = { tag = VYA level = 1 location = orekhovna }
 	granary = { tag = GRG level = 1 location = orta_kuyu }
-	granary = { tag = OSN level = 1 location = osnabruck }
-	granary = { tag = MKW level = 1 location = osnavieh }
-	granary = { tag = NOV level = 1 location = ostashkov }
-	granary = { tag = TEU level = 1 location = ostroda }
-	granary = { tag = RAW level = 1 location = ostroleka }
-	granary = { tag = OTA level = 1 location = otatitlan }
-	granary = { tag = OUA level = 3 location = ouagadougou }
-	granary = { tag = POR level = 1 location = ourique }
-	granary = { tag = TTA level = 1 location = oxitlan }
-	granary = { tag = OTO level = 1 location = pachyohcan }
-	granary = { tag = SUR level = 1 location = paititi }
-	granary = { tag = PLB level = 2 location = palembang }
 	granary = { tag = KRT level = 1 location = pandjih }
-	granary = { tag = UBV level = 1 location = parsberg }
 	granary = { tag = GNJ level = 1 location = pasho }
-	granary = { tag = CHK level = 1 location = peewareewa }
-	granary = { tag = PER level = 1 location = perigueux }
-	granary = { tag = TIB level = 1 location = phari }
-	granary = { tag = MUA level = 1 location = phonsavan }
-	granary = { tag = PIG level = 1 location = pikillaqta }
-	granary = { tag = PNK level = 1 location = pinsk }
-	granary = { tag = SLI level = 1 location = piranshahr }
-	granary = { tag = AYA level = 1 location = pisaq }
 	granary = { tag = KCH level = 1 location = pogoreloye }
-	granary = { tag = KIE level = 1 location = poltava }
-	granary = { tag = POO level = 2 location = pome }
-	granary = { tag = NOV level = 2 location = porkhov }
-	granary = { tag = RSO level = 2 location = porog }
+	granary = { tag = POO level = 1 location = pome }
+	granary = { tag = NOV level = 1 location = porkhov }
+	granary = { tag = RSO level = 1 location = porog }
 	granary = { tag = BLO level = 1 location = poshekhonye }
-	granary = { tag = POL level = 1 location = poznan }
-	granary = { tag = KHM level = 1 location = prasat_thong_lang }
-	granary = { tag = PRA level = 3 location = prato }
-	granary = { tag = APR level = 1 location = prum }
+	granary = { tag = PRA level = 1 location = prato }
 	granary = { tag = PUR level = 1 location = purang }
 	granary = { tag = BYZ level = 1 location = pyli }
-	granary = { tag = KHT level = 1 location = qaen }
-	granary = { tag = INJ level = 1 location = qala_safid }
-	granary = { tag = BKH level = 1 location = qalai_khumb }
-	granary = { tag = KRI level = 1 location = qasr_shirin }
-	granary = { tag = UGH level = 1 location = qatruyeh }
 	granary = { tag = QCH level = 1 location = qocho }
-	granary = { tag = QOM level = 1 location = qom }
-	granary = { tag = QLL level = 1 location = quauhquechollan }
-	granary = { tag = JKR level = 1 location = quchan }
-	granary = { tag = CSU level = 2 location = qusqu }
+	granary = { tag = CSU level = 1 location = qusqu }
 	granary = { tag = MAC level = 1 location = radnor }
-	granary = { tag = UTB level = 1 location = raghdan }
 	granary = { tag = GUG level = 1 location = rala }
-	granary = { tag = BNL level = 1 location = ramah }
-	granary = { tag = RAN level = 3 location = rano }
+	granary = { tag = RAN level = 1 location = rano }
 	granary = { tag = TLE level = 1 location = ras_al_ain }
 	granary = { tag = RZB level = 1 location = ratzeburg }
-	granary = { tag = SWE level = 1 location = raumo }
-	granary = { tag = KRM level = 1 location = ravar }
-	granary = { tag = RVA level = 3 location = ravensburg }
-	granary = { tag = REG level = 3 location = regensburg }
-	granary = { tag = LIV level = 1 location = rezekne }
-	granary = { tag = KRM level = 2 location = rigan }
-	granary = { tag = AQU level = 1 location = rijeka }
+	granary = { tag = RVA level = 1 location = ravensburg }
+	granary = { tag = REG level = 1 location = regensburg }
+	granary = { tag = KRM level = 1 location = rigan }
 	granary = { tag = POO level = 1 location = rima }
-	granary = { tag = TIB level = 1 location = rongpo }
-	granary = { tag = CNN level = 1 location = roscommon }
-	granary = { tag = RSO level = 2 location = rostov }
-	granary = { tag = ROT level = 2 location = rothenburg }
-	granary = { tag = NOV level = 1 location = rovdino }
-	granary = { tag = GLH level = 1 location = rovenky }
-	granary = { tag = MAR level = 1 location = rutok }
 	granary = { tag = SBZ level = 1 location = sabzevar }
-	granary = { tag = CUT level = 1 location = sadiya }
 	granary = { tag = MZF level = 1 location = saghand }
-	granary = { tag = HNY level = 1 location = sahrazur }
-	granary = { tag = ARS level = 3 location = saint_omer }
-	granary = { tag = AAL level = 1 location = sakaka }
-	granary = { tag = TIB level = 2 location = sakya }
+	granary = { tag = TIB level = 1 location = sakya }
 	granary = { tag = KHF level = 1 location = salameh }
-	granary = { tag = QHT level = 1 location = samakh }
-	granary = { tag = CHA level = 1 location = samriddhipuri }
 	granary = { tag = TIB level = 1 location = samten }
 	granary = { tag = DFN level = 1 location = sandare }
-	granary = { tag = SGU level = 1 location = sanggau }
-	granary = { tag = BTG level = 1 location = sangme }
-	granary = { tag = GLH level = 1 location = sarai_al_jadid }
 	granary = { tag = KHT level = 1 location = sarayan }
 	granary = { tag = KHT level = 1 location = sarbisheh }
 	granary = { tag = JAL level = 1 location = sarcham }
-	granary = { tag = KTW level = 1 location = sardasht }
-	granary = { tag = OBW level = 1 location = sarnen }
-	granary = { tag = SAY level = 1 location = sayula }
-	granary = { tag = HAB level = 1 location = schaffhausen }
-	granary = { tag = MDS level = 1 location = schleiden }
-	granary = { tag = BMR level = 2 location = segou }
-	granary = { tag = CHI level = 1 location = selenge }
-	granary = { tag = SNT level = 1 location = sentispac }
-	granary = { tag = PRK level = 1 location = serebryanye_prudy }
 	granary = { tag = TIB level = 1 location = serzhik }
-	granary = { tag = INJ level = 2 location = shahr_meyan }
-	granary = { tag = NOV level = 1 location = shalakusha }
-	granary = { tag = ORM level = 1 location = shaqrud }
-	granary = { tag = HCN level = 1 location = sharga_uul }
-	granary = { tag = ORM level = 1 location = sharjah }
-	granary = { tag = SYG level = 3 location = shenyang }
-	granary = { tag = MAR level = 1 location = shey }
-	granary = { tag = TIB level = 2 location = shigatse }
-	granary = { tag = CHG level = 2 location = shilik }
-	granary = { tag = KRT level = 1 location = shindand }
-	granary = { tag = CHI level = 1 location = shiquan_maozhou }
-	granary = { tag = INJ level = 3 location = shiraz }
-	granary = { tag = CHI level = 1 location = shizhao }
-	granary = { tag = JAL level = 1 location = shusha }
+	granary = { tag = INJ level = 1 location = shahr_meyan }
+	granary = { tag = TIB level = 1 location = shigatse }
+	granary = { tag = CHG level = 1 location = shilik }
 	granary = { tag = RSO level = 1 location = shuyskoye }
-	granary = { tag = LIG level = 1 location = sichon }
-	granary = { tag = GLH level = 1 location = sighnaq }
-	granary = { tag = TKR level = 1 location = silla }
-	granary = { tag = PSZ level = 1 location = simmern }
-	granary = { tag = SIT level = 2 location = sion }
-	granary = { tag = KRM level = 2 location = sirjan }
-	granary = { tag = SWE level = 2 location = skara }
-	granary = { tag = NRK level = 1 location = slonim }
-	granary = { tag = SSK level = 1 location = slutsk }
-	granary = { tag = LIT level = 1 location = smalyavichy }
-	granary = { tag = ALO level = 1 location = soba }
-	granary = { tag = SWE level = 1 location = soderala }
-	granary = { tag = SWE level = 1 location = soderkoping }
-	granary = { tag = KOL level = 1 location = soest }
+	granary = { tag = SIT level = 1 location = sion }
+	granary = { tag = KRM level = 1 location = sirjan }
 	granary = { tag = GHA level = 1 location = sokolo }
-	granary = { tag = GRG level = 1 location = soltaniyeh }
-	granary = { tag = KHM level = 1 location = song_be }
-	granary = { tag = SNP level = 1 location = songzhou_songpan }
-	granary = { tag = GHA level = 1 location = sosso }
-	granary = { tag = VDZ level = 1 location = sotk }
-	granary = { tag = ORT level = 1 location = spittal }
-	granary = { tag = PAP level = 3 location = spoleto }
-	granary = { tag = SUK level = 1 location = sri_thep }
-	granary = { tag = KSH level = 1 location = srinagar }
 	granary = { tag = LUX level = 1 location = st_vith }
-	granary = { tag = NOV level = 2 location = staraya_russa }
+	granary = { tag = NOV level = 1 location = staraya_russa }
 	granary = { tag = HAB level = 1 location = steinfeld }
 	granary = { tag = NEL level = 1 location = stockach }
-	granary = { tag = PNK level = 1 location = stolin }
-	granary = { tag = SUR level = 1 location = sura }
-	granary = { tag = CHI level = 1 location = suriig }
-	granary = { tag = LIT level = 1 location = suwalki }
-	granary = { tag = KHM level = 1 location = suwannaphum }
-	granary = { tag = BRA level = 1 location = swidwin }
-	granary = { tag = KHT level = 1 location = tabas_al_tamr }
-	granary = { tag = JAL level = 1 location = tabriz }
-	granary = { tag = FDL level = 1 location = tadmur }
-	granary = { tag = GHA level = 1 location = taghaza }
-	granary = { tag = CDL level = 5 location = taihe_dali }
-	granary = { tag = SAG level = 1 location = takawng }
-	granary = { tag = JAL level = 1 location = takht_e_soleyman }
-	granary = { tag = ARU level = 1 location = tambusai }
-	granary = { tag = KRP level = 1 location = tanjungpuri }
-	granary = { tag = FRA level = 2 location = tarbes }
-	granary = { tag = WAL level = 2 location = targoviste }
-	granary = { tag = BID level = 1 location = tartu }
-	granary = { tag = QHT level = 1 location = tathlith }
-	granary = { tag = CHI level = 1 location = tavan_tolgoi }
-	granary = { tag = MOR level = 1 location = taza }
-	granary = { tag = JKR level = 1 location = tejend }
-	granary = { tag = JMB level = 2 location = tembesi }
-	granary = { tag = TNX level = 1 location = tenamaxtlan }
+	granary = { tag = CDL level = 1 location = taihe_dali }
+	granary = { tag = JMB level = 1 location = tembesi }
 	granary = { tag = BMR level = 2 location = tenenkou }
-	granary = { tag = TEN level = 3 location = tenkodogo }
-	granary = { tag = TEO level = 1 location = teotitlan }
-	granary = { tag = TZL level = 1 location = teozacualco }
-	granary = { tag = TPN level = 1 location = tepactitlan }
-	granary = { tag = HAL level = 1 location = ternopil }
-	granary = { tag = ARA level = 2 location = teruel }
-	granary = { tag = TEL level = 1 location = teulinchan }
-	granary = { tag = TTA level = 1 location = teutila }
-	granary = { tag = VTN level = 1 location = thakhek }
-	granary = { tag = DAI level = 4 location = thang_long }
-	granary = { tag = VTN level = 1 location = thoulakhom }
-	granary = { tag = KHM level = 2 location = thuan_binh }
 	granary = { tag = DFN level = 1 location = tidjikja }
 	granary = { tag = NOV level = 1 location = tikhvin }
-	granary = { tag = TEU level = 1 location = tilsit }
-	granary = { tag = GHA level = 1 location = timbuktu }
-	granary = { tag = TAT level = 1 location = timimoun }
-	granary = { tag = CWM level = 1 location = tipperary }
 	granary = { tag = POO level = 1 location = tirkong }
-	granary = { tag = TCQ level = 1 location = tlachquiauhco }
-	granary = { tag = TAA level = 1 location = tlalpan }
-	granary = { tag = TZM level = 1 location = tlamazolan }
-	granary = { tag = CLM level = 1 location = tlayolan }
-	granary = { tag = TLE level = 4 location = tlemcen }
-	granary = { tag = TGG level = 1 location = toggenburg }
-	granary = { tag = GUG level = 1 location = toling }
-	granary = { tag = CHI level = 2 location = tongjiang }
-	granary = { tag = KRT level = 1 location = torbat_e_jam }
-	granary = { tag = TEU level = 2 location = torun }
-	granary = { tag = MLO level = 1 location = tresivio }
-	granary = { tag = TRI level = 2 location = trier }
-	granary = { tag = TTE level = 1 location = trieste }
-	granary = { tag = BYZ level = 1 location = tripolitsa }
-	granary = { tag = BTG level = 1 location = tsakhalkho }
-	granary = { tag = TIB level = 1 location = tsherlung }
-	granary = { tag = BGT level = 1 location = tsokh }
+	granary = { tag = CHI level = 1 location = tongjiang }
 	granary = { tag = PCO level = 1 location = tucssa }
-	granary = { tag = HCN level = 1 location = tuliemao }
-	granary = { tag = BIA level = 1 location = tulnici }
 	granary = { tag = KRT level = 1 location = turaythith }
 	granary = { tag = MKR level = 1 location = turbat }
 	granary = { tag = TUV level = 1 location = turov }
-	granary = { tag = TUT level = 1 location = tutotepec }
-	granary = { tag = TUZ level = 1 location = tuzantla }
-	granary = { tag = TZZ level = 1 location = tzapotzingo }
-	granary = { tag = VTN level = 1 location = udon_thani }
-	granary = { tag = BGT level = 1 location = uguumur }
-	granary = { tag = HBN level = 1 location = ujan }
-	granary = { tag = CRS level = 1 location = ulaamgom }
-	granary = { tag = ULM level = 3 location = ulm }
-	granary = { tag = CHI level = 1 location = ung }
-	granary = { tag = URB level = 1 location = urbino }
-	granary = { tag = CRS level = 1 location = usun }
-	granary = { tag = JLM level = 2 location = van }
-	granary = { tag = INJ level = 1 location = vanak }
-	granary = { tag = MUA level = 1 location = vang_vieng }
-	granary = { tag = NOR level = 1 location = vardal }
+	granary = { tag = ULM level = 1 location = ulm }
 	granary = { tag = NRK level = 1 location = vawkavysk }
-	granary = { tag = GLH level = 1 location = veesky }
-	granary = { tag = NOV level = 2 location = velikiye_luki }
-	granary = { tag = NOV level = 2 location = velsk }
+	granary = { tag = NOV level = 1 location = velikiye_luki }
+	granary = { tag = NOV level = 1 location = velsk }
 	granary = { tag = GEL level = 1 location = venlo }
-	granary = { tag = NOV level = 1 location = ves_yogonskaya }
-	granary = { tag = VTN level = 1 location = vientiane }
-	granary = { tag = BAM level = 1 location = villach }
-	granary = { tag = LIT level = 3 location = vilnius }
-	granary = { tag = VLR level = 2 location = vladimir }
+	granary = { tag = LIT level = 1 location = vilnius }
 	granary = { tag = NOV level = 1 location = vologda }
-	granary = { tag = VLT level = 5 location = volterra }
-	granary = { tag = PSK level = 2 location = voronich }
-	granary = { tag = POK level = 1 location = vydritsa }
-	granary = { tag = NOV level = 2 location = vyshny_volochyok }
-	granary = { tag = BRA level = 1 location = walcz }
-	granary = { tag = HAB level = 1 location = waldsee }
-	granary = { tag = CNC level = 1 location = waqrapukara }
+	granary = { tag = VLT level = 2 location = volterra }
+	granary = { tag = PSK level = 1 location = voronich }
+	granary = { tag = NOV level = 1 location = vyshny_volochyok }
 	granary = { tag = HRN level = 1 location = weert }
-	granary = { tag = MCI level = 1 location = wenchuan }
-	granary = { tag = WMO level = 1 location = wenshan }
 	granary = { tag = WGO level = 1 location = wernigerode }
-	granary = { tag = WTZ level = 2 location = wetzlar }
-	granary = { tag = MAC level = 1 location = wigmore }
 	granary = { tag = ETH level = 1 location = worabe }
-	granary = { tag = WRM level = 2 location = worms }
+	granary = { tag = WRM level = 1 location = worms }
 	granary = { tag = GLO level = 1 location = wschowa }
-	granary = { tag = ANS level = 1 location = wunsiedel }
-	granary = { tag = BMS level = 1 location = wurzen }
-	granary = { tag = CHI level = 2 location = wushan }
-	granary = { tag = XAL level = 1 location = xalisco }
 	granary = { tag = OTO level = 1 location = xaltocan }
-	granary = { tag = CHI level = 1 location = xiaogan }
-	granary = { tag = TOH level = 1 location = xicaltepec }
-	granary = { tag = CHI level = 1 location = xingzhong }
-	granary = { tag = CHI level = 2 location = xinning_dazhou }
-	granary = { tag = XLL level = 1 location = xllang }
-	granary = { tag = XCT level = 1 location = xochitepec }
-	granary = { tag = YAH level = 1 location = yahualican }
-	granary = { tag = BGT level = 1 location = yakhi }
+	granary = { tag = CHI level = 1 location = xinning_dazhou }
 	granary = { tag = CHI level = 1 location = yandao }
-	granary = { tag = INJ level = 1 location = yangabad }
-	granary = { tag = YAR level = 2 location = yaroslavl }
-	granary = { tag = YAT level = 4 location = yatenga }
-	granary = { tag = MZF level = 3 location = yazd }
+	granary = { tag = YAT level = 1 location = yatenga }
 	granary = { tag = ETH level = 1 location = yeha }
-	granary = { tag = CDL level = 1 location = yongping_yongchang }
-	granary = { tag = ZAP level = 1 location = yucucui }
-	granary = { tag = TPL level = 1 location = yucundaa }
-	granary = { tag = HAL level = 1 location = zalishchyky }
 	granary = { tag = ZNK level = 1 location = zangla }
 	granary = { tag = KRT level = 1 location = zaveh }
-	granary = { tag = KHD level = 1 location = zavkhan }
-	granary = { tag = ZZZ level = 2 location = zazzau }
-	granary = { tag = ANH level = 1 location = zerbst }
-	granary = { tag = CKL level = 1 location = zhanggu }
-	granary = { tag = OTC level = 1 location = zhaozhou_jurchen }
-	granary = { tag = HAL level = 1 location = zhydachiv }
 	granary = { tag = TUV level = 1 location = zhytkavichy }
 	granary = { tag = JAW level = 1 location = zittau }
-	granary = { tag = ZUR level = 4 location = zurich }
-	granary = { tag = ZUT level = 1 location = zutphen }
+	granary = { tag = ZUR level = 1 location = zurich }
 	inland_saltworks = { tag = AFA level = 1 location = afrera }
 	inland_saltworks = { tag = CAS level = 2 location = anana }
 	inland_saltworks = { tag = BNL level = 1 location = at_tarfawi }
@@ -11449,7 +10957,7 @@ building_manager = {
 	lumber_mill = { tag = POR level = 2 location = braga }
 	lumber_mill = { tag = CHD level = 4 location = bramhapuri }
 	lumber_mill = { tag = HAL level = 2 location = buchach }
-	lumber_mill = { tag = TIB level = 2 location = buchu }
+	lumber_mill = { tag = TIB level = 3 location = buchu }
 	lumber_mill = { tag = IFA level = 2 location = buhoodle }
 	lumber_mill = { tag = BLA level = 1 location = buleda }
 	lumber_mill = { tag = VUN level = 2 location = bungu_kongo }
@@ -11588,7 +11096,6 @@ building_manager = {
 	lumber_mill = { tag = CHI level = 2 location = fuping }
 	lumber_mill = { tag = CHD level = 2 location = gadchiroli }
 	lumber_mill = { tag = KBD level = 2 location = gadegara }
-	lumber_mill = { tag = TIB level = 1 location = galo }
 	lumber_mill = { tag = GWL level = 2 location = gangadvara }
 	lumber_mill = { tag = CHI level = 2 location = gaoyang }
 	lumber_mill = { tag = KOR level = 2 location = gapyeong }
@@ -11737,7 +11244,7 @@ building_manager = {
 	lumber_mill = { tag = TUN level = 2 location = kasserine }
 	lumber_mill = { tag = DOG level = 2 location = kathua }
 	lumber_mill = { tag = TSM level = 2 location = kawthaung }
-	lumber_mill = { tag = KTS level = 1 location = kazaure }
+	lumber_mill = { tag = KTS level = 2 location = kazaure }
 	lumber_mill = { tag = CKL level = 2 location = kazhi }
 	lumber_mill = { tag = HSE level = 2 location = kehsi }
 	lumber_mill = { tag = PRM level = 1 location = kelich }
@@ -12980,7 +12487,6 @@ building_manager = {
 	mason = { tag = SLD level = 2 location = balkh }
 	mason = { tag = UJJ level = 2 location = ballia }
 	mason = { tag = BND level = 2 location = banda }
-	mason = { tag = TLM level = 1 location = bandar_e_anzali }
 	mason = { tag = BHP level = 2 location = barabhum }
 	mason = { tag = STN level = 2 location = baragram }
 	mason = { tag = DLH level = 2 location = baran }
@@ -13076,7 +12582,7 @@ building_manager = {
 	mason = { tag = JAP level = 1 location = kanra }
 	mason = { tag = LST level = 2 location = kariyan }
 	mason = { tag = GLH level = 1 location = kazan }
-	mason = { tag = RKL level = 1 location = kermanshah }
+	mason = { tag = RKL level = 2 location = kermanshah }
 	mason = { tag = CRS level = 1 location = khar_balgas }
 	mason = { tag = CHI level = 1 location = khobootsar }
 	mason = { tag = HOR level = 2 location = khordong }
@@ -13128,7 +12634,7 @@ building_manager = {
 	mason = { tag = JAP level = 2 location = niihari }
 	mason = { tag = CHI level = 2 location = ningguo }
 	mason = { tag = MAT level = 2 location = ninil }
-	mason = { tag = JKR level = 1 location = nishapur }
+	mason = { tag = JKR level = 2 location = nishapur }
 	mason = { tag = NZH level = 2 location = nizhny_novgorod }
 	mason = { tag = ENG level = 1 location = norwich }
 	mason = { tag = NOV level = 2 location = novgorod }
@@ -13146,7 +12652,7 @@ building_manager = {
 	mason = { tag = BOH level = 2 location = prague }
 	mason = { tag = PSK level = 1 location = pskov }
 	mason = { tag = NGD level = 2 location = qalat_ghilji }
-	mason = { tag = KRT level = 2 location = qasr_ahnaf }
+	mason = { tag = KRT level = 1 location = qasr_ahnaf }
 	mason = { tag = QOM level = 2 location = qom }
 	mason = { tag = TZE level = 2 location = quechula }
 	mason = { tag = RCB level = 2 location = raciborz }

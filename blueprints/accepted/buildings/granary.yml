@@ -62,7 +62,7 @@ building:
 prices:
   - key: pp_granary_price
     body: |2-
-      {gold = 75}
+      {gold = 100}
 localization:
   entries:
     pp_granary_price: "[ShowBuildingTypeName('granary')|e] Price"

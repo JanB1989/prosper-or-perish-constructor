@@ -2567,3 +2567,11 @@ four runs against HYDE 3.5 population and cropland summed per location, `pp_work
 
 The start investment report now values the start improvements at 35.1 M gold (22.3 M before); that is the price, the
 levels are the same.
+
+## Granary price and start Granaries (2026-11-30)
+
+Jan, after run a76f6be2: the Granary is what lets a store rise past its free capacity, and the AI builds it fast
+(2,589 levels in 1342, 5,551 in 1402, 7,213 in 1452; a third of the world store capacity by 1402). Price 75 -> 100
+(live 170 -> 225 through the stockpile price file). Start placement `granary_store_months` 60 -> 36: 228 start
+levels from the script instead of 897 (the 1,511 levels of the setup are untouched). Start validator: world +1.27 %
+in 96 months (+1.75 %), 22 pools lose a quarter (12). Not tested in game.

@@ -991,12 +991,13 @@ difference, so nobles are not touched), peasants 62 / 79 / 84.
   lumber 1.6). The yards took about 17 % of Western Europe's horse demand in 1702 with three months of stock and a
   fifth of demand in short markets; livestock and legumes stand at a quarter of their default price.
 - **Peasants buy half** (`peasant_demand.py`, `uv run ppc peasant-demand apply|check`, `[peasant_demand] cut = 0.5`,
-  `goods/zzz_pp_peasant_demand.txt`): a negative `peasants` line of half the good's `all` demand for the 18 goods
-  peasants buy through `all` alone. NOT cut yet: cloth, fish, leather, masonry, weaponry, wheat, which have a
-  `peasants` line of their own; whether an injected line with the same key replaces the first or adds to it in the
-  game is not established (the parser replaces), and the two readings need opposite numbers. Nothing is shifted to
-  other classes (Jan: careful, a shift could come out better for Asia). The people's demand is 20 % of goods demand
-  in Western Europe and 32 % in Asia; peasants' part of it is small per head.
+  `goods/zzz_pp_peasant_demand.txt`): one `demand_multiply = { peasants = 0.5 }` inject per good peasants buy (cloth,
+  fish, leather, masonry, weaponry and wheat included). The first version, a negative `peasants` add line with seven
+  decimals, did nothing in Jan's run a76f6be2: **the game silently drops a number with more than five decimals**
+  (four new-game starts, 2026-11-30: -0.0010000 and -0.000750 ignored, -0.00050 honoured, no log line; a test now
+  fails on any such number in the mod). Injected add and multiply lines both merge with the good's own. Peasants are
+  about two thirds of the demand for millet, fruit and olives and three quarters of wheat's at game start, so those
+  goods lose about a third of their pop demand.
 - **Colonies** (same day, Jan: "give colonies even more raw material output, and a little bit more money to the
   overlords"): a colonial nation's `global_raw_material_output` 0.5 -> 0.75 (four times a normal country's RGO at the
   base of -0.75, was three times; `subject_types/pp_colonial_nation.txt`), and its payment to the overlord

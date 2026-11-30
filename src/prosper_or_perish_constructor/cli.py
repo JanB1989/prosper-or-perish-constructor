@@ -401,7 +401,7 @@ def _build_parser() -> argparse.ArgumentParser:
     peasant_demand = _add_command(
         subcommands,
         "peasant-demand",
-        "Peasants buy less of every good: one negative peasants demand line per good (in_game/common/goods/zzz_pp_peasant_demand.txt).",
+        "Peasants buy less of every good: one peasants demand multiplier per good (in_game/common/goods/zzz_pp_peasant_demand.txt).",
         _peasant_demand,
     )
     peasant_demand.add_argument("action", choices=("apply", "check"), help="apply writes the file from the goods' demand and [peasant_demand] cut; check reports whether it is current.")
@@ -1468,7 +1468,6 @@ def _peasant_demand(args: argparse.Namespace, extra: Sequence[str], repo: Path, 
     goods, changed = peasant_demand.apply(repo, project, write=args.action == "apply")
     state = ("written" if changed else "unchanged") if args.action == "apply" else ("OFF (run ppc peasant-demand apply)" if changed else "current")
     print(f"peasant demand: {len(goods)} goods cut by {peasant_demand.load_cut(project):.0%}, {peasant_demand.OUTPUT} {state}.")
-    print("not cut (own peasants line):", ", ".join(peasant_demand.skipped(repo, project)))
     return 0 if args.action == "apply" or not changed else 1
 
 

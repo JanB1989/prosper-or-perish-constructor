@@ -2518,3 +2518,26 @@ fixed separately with building buffs. Together with the Purveyor's Store (sectio
   points; Europe's stores rise 1.8 months because the same stock feeds fewer people.
 - Dataset trap found on the way: per-building goods flows are wrong for Taverns and Granges (staffed ones 1000x too
   small); rebuilt from staffing, Taverns take 78-96 % of all victuals before 1500 and Yards make about 60 %.
+
+## Start Investment Report (2026-11-30)
+
+Jan: the start script hands out buildings nobody paid for; it must show how much gold that is and how unevenly it
+lands. `worldbuilder/start_investment.py` values every start building level at list price (`building_investment`:
+today's mod prices, level cost included, no location cost modifiers) and splits it by source: `script` (the start
+script, `14_pp_start_buildings.txt`: raw-material buildings, farms, food chain, construction-material makers),
+`improvements` (`14_pp_worldbuilder_buildings.txt`), `setup` (the cities setup, vanilla's start buildings).
+
+- Runs at the end of every start placement (`start_simulation.run`; a failure prints a line and does not stop the
+  stage), and alone with `uv run ppc worldbuilder start-investment` (about 4 s). `ppc build` prints its three lines
+  after the start food validator.
+- Output in `artifacts/data/worldbuilder/start_investment/` (not tracked): `summary.json` (world totals, gold by
+  source and category, regions, top countries and locations, concentration), `locations.csv`, `regions.csv`,
+  `countries.csv`, `buildings.csv`, `map.png` (two panels: the start script's gold and all start gold per 1,000
+  people, one dot per location).
+- Concentration: the share of the gold held by the best-served 1 / 10 / 50 % of people (locations ranked by gold per
+  head) and a Gini coefficient over people.
+- First reading (mod 18e9e805): 32.8 M gold of start buildings; improvements 22.3 M, start script 5.6 M (17 %; 4.7 M
+  of it food), cities setup 4.9 M. Start script gold per 1,000 people: world 15.8, Europe 31.7, China 13.7, India 4.3
+  (Scandinavia 49, Balkans 39, Hindustan 3.9, Western India 3.2). The best-served 10 % of people hold 35 % of it, the
+  better half 92 %; Gini 0.59. All start gold per 1,000 people: Europe 155, China 110, India 57.
+- Test `tests/test_start_investment.py`.

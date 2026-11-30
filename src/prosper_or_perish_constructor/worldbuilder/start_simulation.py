@@ -2630,4 +2630,12 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
     from .food_report import write as write_report
 
     write_report(folder, summary, list(budgets.values()), diagnostics)
+    # What the placed buildings are worth and where the gold lands (2026-11-30, Jan: the start script must show how
+    # much wealth it hands out and how unevenly). Prices are the current mod build's; a report, so never fatal.
+    from . import start_investment
+
+    try:
+        start_investment.write(repo=repo, project=project, mod_root=mod_root, vanilla_root=vanilla_root, contract=contract)
+    except Exception as error:  # noqa: BLE001 - the stage's outputs are written; only the report is missing
+        print(f"Start investment report failed: {error!r}", flush=True)
     return summary

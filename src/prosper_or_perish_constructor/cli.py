@@ -295,7 +295,7 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     worldbuilder.add_argument(
         "action",
-        choices=("apply", "export-development", "development-check", "check", "food-check", "food-sim"),
+        choices=("apply", "export-development", "development-check", "check", "food-check", "food-sim", "start-investment"),
         help="apply writes the mod inputs; export-development writes the game-start development table (vanilla's rules on the configured map) for the World Builder; development-check compares the evaluation of vanilla's development rules on the vanilla map with a vanilla start save and sizes the mod's change; check reports the fit of the written setup; food-check compares the start-food model with the exported save; food-sim reruns the start-food validator (population loop per province pool) on the last apply's input.",
     )
     worldbuilder.add_argument(
@@ -1358,6 +1358,18 @@ def _worldbuilder(args: argparse.Namespace, extra: Sequence[str], repo: Path, pr
 
         print(json.dumps(food_check.run(repo, project, _project_mod_root(repo, project)), indent=2, default=str))
         return 0
+    if args.action == "start-investment":
+        from prosper_or_perish_constructor.worldbuilder import start_investment
+        from prosper_or_perish_constructor.worldbuilder.contract import load_config, load_contract
+
+        summary = start_investment.write(
+            repo=repo, project=project, mod_root=_project_mod_root(repo, project),
+            vanilla_root=stage.vanilla_root(repo, project), contract=load_contract(load_config(repo, project).handover),
+        )
+        print(json.dumps({k: v for k, v in summary.items() if k != "lines"}, indent=2))
+        for line in summary["lines"]:
+            print(line)
+        return 0
     if args.action == "food-sim":
         from prosper_or_perish_constructor.worldbuilder import food_sim
         from prosper_or_perish_constructor.worldbuilder.contract import load_config
@@ -1986,6 +1998,7 @@ def _build_stages(clock: "_StageClock", extra: Sequence[str], repo: Path, projec
     ):
         clock.run(label, check, repo, project)
     _print_food_sim(repo)
+    _print_start_investment(repo)
     return 0
 
 
@@ -2024,6 +2037,18 @@ def _print_food_sim(repo: Path) -> None:
         f"report {OUTPUT_RELATIVE_PATH / 'pools.csv'}.",
         flush=True,
     )
+
+
+def _print_start_investment(repo: Path) -> None:
+    """Build-time lines of the start investment report (written by the World Builder stage); never fatal."""
+    from prosper_or_perish_constructor.worldbuilder.start_investment import FOLDER
+
+    path = repo / FOLDER / "summary.json"
+    if not path.is_file():
+        print("Start investment: no report (run ppc worldbuilder start-investment).", flush=True)
+        return
+    for line in json.loads(path.read_text(encoding="utf-8")).get("lines", []):
+        print(line, flush=True)
 
 
 def _has_crop_farm_table(repo: Path) -> bool:

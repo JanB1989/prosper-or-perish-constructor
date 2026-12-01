@@ -31,6 +31,8 @@ GREAT_POWER_ROWS = 20  # the dataset has the game's ranking but not its great po
 # old main page section -> (page, title, lead); the sections stay whole, anchors included
 MOVED: dict[str, tuple[str, str, str]] = {
     "population": ("knowledge.html", "Population", "Who lives where, and how many have work."),
+    "disease": ("knowledge.html", "Disease deaths", "How many people the game's diseases kill, where and when, from the "
+                                                  "save's outbreak records, against what history suggests."),
     "institutions": ("knowledge.html", "Institutions", "How far the institutions have spread: a location has an institution "
                                                          "once its spread reaches 100 %."),
     "trade": ("goods.html", "Trade", "What moved between markets and what did not: the routes and the trade balance of every "

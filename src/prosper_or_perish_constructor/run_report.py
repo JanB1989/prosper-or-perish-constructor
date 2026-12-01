@@ -178,6 +178,9 @@ class RunData:
     # config/run_benchmarks.toml (run_report_benchmarks.load_benchmarks) and their rows for this run (evaluate_all)
     benchmarks: list[Any] = field(default_factory=list)
     benchmark_rows: list[dict[str, Any]] = field(default_factory=list)
+    # disease deaths per window between saves and world region (run_report_disease.window_deaths): snapshot_id, disease,
+    # macro_region, super_region, deaths (k people); empty when no snapshot has the engine table disease_deaths
+    disease: pl.DataFrame = field(default_factory=pl.DataFrame)
 
     @property
     def investment_prices(self) -> str:
@@ -357,6 +360,9 @@ def load_run(dataset: Path, playthrough: str | None = None, labels: Labels | Non
         run.improvements = room(improvements, locations, standing.collect(), advances)
     _load_investment(run, dataset, wanted)
     _load_urban(run, dataset, wanted)
+    from prosper_or_perish_constructor.run_report_disease import load_disease
+
+    run.disease = load_disease(dataset, playthrough, wanted, locations)
     return run
 
 
@@ -1616,6 +1622,7 @@ PAGE_JS = r"""
     pct: v => v.toFixed(1) + '%',
     pct0: v => v.toFixed(0) + '%',
     pct2: v => (v > 0 ? '+' : '') + v.toFixed(2) + '%',
+    permille: v => v.toFixed(Math.abs(v) >= 10 ? 0 : Math.abs(v) >= 1 ? 1 : 2) + '‰',
     ratio: v => v.toFixed(2) + '×',
     index: v => v.toFixed(0),
     gold: v => compact(v),
@@ -1986,7 +1993,9 @@ def benchmark_rows(run: RunData, knowledge: Mapping[str, Any] | None = None) -> 
     if knowledge and knowledge.get("world"):
         literacy = list(zip(knowledge["years"], knowledge["world"].get("lit_all") or []))
     columns = [c for c in ("snapshot_id", "total_population", "macro_region", "super_region") if c in run.locations.columns]
-    return evaluate_all(run.benchmarks, run_measures(run.locations.select(columns), xs, literacy, economy_of(run, xs)))
+    measures = run_measures(run.locations.select(columns), xs, literacy, economy_of(run, xs),
+                            disease=getattr(run, "disease", None), specs=[b.measure for b in run.benchmarks])
+    return evaluate_all(run.benchmarks, measures)
 
 
 def economy_of(run: RunData, xs: Mapping[str, float] | None = None) -> dict[str, list[tuple[float, float]]]:
@@ -2017,13 +2026,23 @@ def overview(run: RunData, out: Path, maps: list[dict[str, str]], payload: dict[
 
 
 BENCHMARK_CHARTS = {"world_population": "world_population", "world_literacy": "world_literacy", "world_output": "economy",
-                    "world_output_per_head": "economy"}  # the rest: the plague chart
+                    "world_output_per_head": "economy",
+                    # charts on another page: the page and the chart
+                    "black_death_deaths_world": "knowledge.html#chart-disease_world",
+                    "black_death_deaths_europe": "knowledge.html#chart-disease_regions",
+                    "plague_europe_after_1722": "knowledge.html#chart-disease_regions",
+                    "americas_disease_1450_1650": "knowledge.html#chart-disease_regions"}  # the rest: the plague chart
 
 
 SPARK_W, SPARK_H = 300, 30  # the panel's picture, in its own units (it scales to the column)
 SPARK_YEARS = (1337.0, 1837.0)
 # the fixed scales of the single-number benchmarks: years, and shares lost
-BULLET_SCALES = {"year": (1350.0, 1650.0), "share": (0.0, 0.6)}
+BULLET_SCALES = {"year": (1350.0, 1650.0), "share": (0.0, 1.0), "million people": (0.0, 20.0)}
+
+
+def _benchmark_href(key: str) -> str:
+    target = BENCHMARK_CHARTS.get(key, "plague")
+    return target if ".html" in target else f"#chart-{target}"
 
 
 def _spark(row: dict[str, Any]) -> str:
@@ -2051,7 +2070,7 @@ def _spark(row: dict[str, Any]) -> str:
 def _bullet(row: dict[str, Any]) -> str:
     """The band as a shaded segment on a fixed scale, the run's value as a marker."""
     band, value = row.get("band_now") or [None, None], row.get("value")
-    scale = BULLET_SCALES["year" if row.get("unit") == "year" else "share"]
+    scale = BULLET_SCALES.get(str(row.get("unit")), BULLET_SCALES["share"])
     if band[0] is None or band[1] is None:
         return ""
     lo, hi = scale
@@ -2079,7 +2098,7 @@ def _benchmark_panel(rows: list[dict[str, Any]]) -> str:
         picture = (_spark(r) if r.get("track") else _bullet(r)) or (
             f"<svg class=bm-pic viewBox='0 0 {SPARK_W} {SPARK_H}' aria-hidden=true></svg>")  # no data: the row keeps its shape
         items.append(
-            f"<a class=bm-row href='#chart-{BENCHMARK_CHARTS.get(r['id'], 'plague')}' title='{esc(tip)}'>"
+            f"<a class=bm-row href='{_benchmark_href(r['id'])}' title='{esc(tip)}'>"
             f"<span class=bm-title>{esc(r['title'])}</span><span class=bm-picbox>{picture}</span>"
             f"<span class=bm-value>{esc(r.get('display_value') or '–')}</span><span class='bm-chip {chip}'>{esc(status)}</span></a>")
         notes.append(f"<li><b>{esc(r['title'])}</b>: {esc(r.get('summary') or '')}. Band {esc(r.get('band') or '')}. {esc(r['note'])} "

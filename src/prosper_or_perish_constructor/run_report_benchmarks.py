@@ -11,7 +11,11 @@ Measures:
 - recovery_year:<macro_region|super_region>:<key>: the first save after 1348 at which the area's people reach the last
   save before 1348 again (the area as the locations' region; colonised land counts as it fills);
 - plague_loss:world or plague_loss:<macro_region|super_region>:<key>: 1 - the lowest save from 1348 to PLAGUE_END over the
-  last save before 1348.
+  last save before 1348;
+- disease_deaths:<disease|all>:<area>:<from>:<to>: deaths from the disease in millions, summed over the windows between
+  saves that end after <from> and before <to> + 1 (the save's outbreak records, run_report_disease); <area> is world or
+  <macro_region|super_region>:<key>, a country's deaths going to the regions by where its people live;
+- disease_share:<disease|all>:<area>:<from>:<to>: the same deaths over the area's people at the last save at or before <from>.
 """
 
 from __future__ import annotations
@@ -27,7 +31,8 @@ BENCHMARKS = Path("config/run_benchmarks.toml")
 PLAGUE_START = 1348.0  # the last save before this year is the pre-plague level
 PLAGUE_END = 1362.0  # the trough is looked for until here (the first two waves)
 MEASURES = ("world_population", "world_literacy", "recovery_year", "plague_loss", "output_index", "output_per_head_index",
-            "tax_index", "tax_per_head_index")
+            "tax_index", "tax_per_head_index", "disease_deaths", "disease_share")
+DISEASE_MEASURES = ("disease_deaths", "disease_share")
 ECONOMY = ("output_index", "output_per_head_index", "tax_index", "tax_per_head_index")
 
 
@@ -173,10 +178,35 @@ def economy_series(market_goods: pl.DataFrame, locations: pl.DataFrame, xs: dict
     }
 
 
+def disease_measure(spec: str, disease: pl.DataFrame | None, locations: pl.DataFrame, xs: dict[str, float]) -> float | None:
+    """One disease_deaths / disease_share measure (see the module doc); None without deaths records in the window."""
+    parts = spec.split(":")
+    if len(parts) < 5 or disease is None or disease.is_empty():
+        return None
+    kind, which = parts[0], parts[1]
+    area, rest = (["world"], parts[3:]) if parts[2] == "world" else (parts[2:4], parts[4:])
+    if len(rest) != 2:
+        return None
+    start, end = float(rest[0]), float(rest[1])
+    saves = {s for s, x in xs.items() if start < x < end + 1}
+    rows = disease.filter(pl.col("snapshot_id").is_in(sorted(saves)))
+    if rows.is_empty():
+        return None
+    if which != "all":
+        rows = rows.filter(pl.col("disease") == which)
+    deaths = float(_area(rows, area)["deaths"].sum())  # k people
+    if kind == "disease_deaths":
+        return deaths / 1000
+    before = [(x, v) for x, v in area_population(locations, xs, area) if x <= start]
+    return deaths / before[-1][1] if before and before[-1][1] else None
+
+
 def run_measures(locations: pl.DataFrame, xs: dict[str, float], literacy: list[tuple[float, float | None]] | None,
-                 economy: dict[str, list[tuple[float, float]]] | None = None) -> dict[str, Any]:
+                 economy: dict[str, list[tuple[float, float]]] | None = None, *, disease: pl.DataFrame | None = None,
+                 specs: list[str] | None = None) -> dict[str, Any]:
     """measure -> {"series": [(year, value)]} or {"value": v, "last": last year of the run}. locations: snapshot_id,
-    total_population (thousands), macro_region, super_region; literacy: (year, all people's literacy 0..100)."""
+    total_population (thousands), macro_region, super_region; literacy: (year, all people's literacy 0..100);
+    disease: run_report_disease.window_deaths; specs: the benchmarks' measures (the disease ones are computed per spec)."""
     out: dict[str, Any] = {}
     world = area_population(locations, xs, ["world"])
     out["world_population"] = {"series": [(x, v / 1000) for x, v in world]}
@@ -192,6 +222,9 @@ def run_measures(locations: pl.DataFrame, xs: dict[str, float], literacy: list[t
     out["plague_loss:world"] = {"value": plague_loss(world), "last": last}
     for key, series in (economy or {}).items():
         out[key] = {"series": series}
+    for spec in specs or []:
+        if spec.split(":")[0] in DISEASE_MEASURES:
+            out[spec] = {"value": disease_measure(spec, disease, locations, xs), "last": last}
     return out
 
 
@@ -206,6 +239,8 @@ def _fmt(value: float | None, unit: str) -> str:
         return f"{value:.0f}"
     if "share" in unit:
         return f"{value * 100:.1f} %"
+    if unit == "million people":
+        return f"{value:.1f} M"
     if unit.startswith("index"):
         return f"{value:.2f}×"
     return f"{value:,.0f}"

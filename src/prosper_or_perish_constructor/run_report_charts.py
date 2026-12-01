@@ -1287,7 +1287,9 @@ def speed_charts(run: RunData, x: pl.DataFrame) -> list[dict[str, Any]]:
 def build_payload(run: RunData) -> dict[str, Any]:
     """Every chart and table of the page, in section order."""
     x = xaxis(run)
-    charts = population_charts(run, x) + institution_charts(run, x)  # research: the knowledge page (run_report_knowledge)
+    from prosper_or_perish_constructor.run_report_disease import disease_charts  # it imports this module
+
+    charts = population_charts(run, x) + disease_charts(run, x) + institution_charts(run, x)  # research: the knowledge page
     tables: list[dict[str, Any]] = []
     goods: dict[str, dict[str, Any]] = {}
     if not run.market_goods.is_empty():

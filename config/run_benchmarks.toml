@@ -148,3 +148,61 @@ sources = [
     "Biraben (1979): world 443 M in 1340, 374 M in 1400 (-16 % over 60 years, the recovery between the waves included)",
     "McEvedy & Jones (1978): world 360 M in 1300, 350 M in 1400",
 ]
+
+# Disease deaths (2026-12-01, Jan: is disease a major issue, and roughly historical?), from the save's outbreak records
+# (run_report_disease). A country's deaths go to the regions by where its people live, so regional figures are approximate.
+
+[[benchmark]]
+id = "black_death_deaths_world"
+title = "Black Death: plague deaths, share of the world's people"
+measure = "disease_share:bubonic_plague:world:1346:1362"
+unit = "share"
+low = 0.15
+high = 0.40
+note = "Plague deaths of the first two waves (saves 1347-1362) over the world's people before them. Estimates of the pandemic's deaths run from about 75 to 200 M of roughly 440 M people."
+sources = [
+    "Benedictow, The Black Death 1346-1353: The Complete History (2004)",
+    "Biraben, Les hommes et la peste en France et dans les pays europeens et mediterraneens (1975)",
+    "Aberth, The Black Death: The Great Mortality of 1348-1350 (2005) (75-200 M, the usual range)",
+]
+
+[[benchmark]]
+id = "black_death_deaths_europe"
+title = "Black Death: plague deaths, share of Europe's people"
+measure = "disease_share:bubonic_plague:super_region:europe:1346:1362"
+unit = "share"
+low = 0.30
+high = 0.60
+note = "Deaths, not the net loss (births between the waves are not netted out), so a little above the population loss benchmark."
+sources = [
+    "Benedictow, The Black Death 1346-1353: The Complete History (2004) (about 50-60 %)",
+    "Herlihy (1997); Livi Bacci, The Population of Europe (2000) (about a third to a half)",
+]
+
+[[benchmark]]
+id = "plague_europe_after_1722"
+title = "Plague deaths in Europe after 1722"
+measure = "disease_deaths:bubonic_plague:super_region:europe:1722:1837"
+unit = "million people"
+low = 0.0
+high = 2.0
+note = "Plague left western Europe after Marseille (1720-1722); what followed were the Balkan and Hungarian outbreaks of 1738-1743, Moscow 1771 and the Balkans 1813-1815, well under a million together. Generous band."
+sources = [
+    "Alexander, Bubonic Plague in Early Modern Russia (1980) (Moscow 1770-1772)",
+    "Panzac, La peste dans l'Empire ottoman 1700-1850 (1985)",
+    "Biraben (1975) (the last western outbreaks)",
+]
+
+[[benchmark]]
+id = "americas_disease_1450_1650"
+title = "Americas: disease deaths 1450-1650, share of the people of 1450"
+measure = "disease_share:all:super_region:america:1450:1650"
+unit = "share"
+low = 0.50
+high = 0.90
+note = "The Old World's diseases took most of the Americas' people from the 1520s to about 1650 (from some 40-60 M to about 10 M); against the game's own 1450 population."
+sources = [
+    "Denevan, The Native Population of the Americas in 1492 (1992)",
+    "Cook, Born to Die: Disease and New World Conquest 1492-1650 (1998)",
+    "Koch et al., Earth system impacts of the European arrival and Great Dying in the Americas after 1492, Quaternary Science Reviews 207 (2019)",
+]

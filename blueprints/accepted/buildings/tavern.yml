@@ -22,8 +22,7 @@ building:
     increase_per_level_cost = 0
     max_levels = tavern_max_level
     pop_type = nobles
-    # no workers (2026-12-01, Jan, in-game check): a province capital without nobles still serves food; 0.001 nobles before
-    employment_size = 0
+    employment_size = 0.001
     price = pp_tavern_price
     category = consumer_goods_category
     custom_tags = { pp_food_security_priority pp_food_distribution_priority }

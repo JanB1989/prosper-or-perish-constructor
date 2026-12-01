@@ -3745,7 +3745,7 @@ pp_lprof_t_food_kitchens_taverns = {
 		pp_lprof_upgrade = { old = cookshop type = public_kitchen demand = workshop_construction cat = std ipl = 0.1 est = 0 hasest = no }
 		pp_lprof_expand = { type = public_kitchen demand = workshop_construction cat = std ipl = 0.1 pt = laborers sz = 0.8 lc = yes }
 		pp_lprof_expand = { type = cookshop demand = workshop_construction cat = std ipl = 0.1 pt = laborers sz = 0.8 lc = yes }
-		pp_lprof_expand = { type = tavern demand = victuals_trade_construction cat = std ipl = 0 pt = peasants sz = 0 lc = yes }
+		pp_lprof_expand = { type = tavern demand = victuals_trade_construction cat = std ipl = 0 pt = nobles sz = 0.001 lc = yes }
 		# every standing one at its highest level, nothing else stopped them: another one starts
 		if = {
 			limit = {
@@ -3765,7 +3765,7 @@ pp_lprof_t_food_kitchens_taverns = {
 			}
 			if = {
 				limit = { NOT = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:tavern } } } }
-				pp_lprof_start = { type = tavern demand = victuals_trade_construction cat = std ipl = 0 pt = peasants sz = 0 est = 0 hasest = no how = cost }
+				pp_lprof_start = { type = tavern demand = victuals_trade_construction cat = std ipl = 0 pt = nobles sz = 0.001 est = 0 hasest = no how = cost }
 			}
 			pp_lprof_start_pick = yes
 			pp_lprof_more_end = yes
@@ -3774,7 +3774,7 @@ pp_lprof_t_food_kitchens_taverns = {
 	else = {
 		pp_lprof_start = { type = public_kitchen demand = workshop_construction cat = std ipl = 0.1 pt = laborers sz = 0.8 est = 0 hasest = no how = cost }
 		pp_lprof_start = { type = cookshop demand = workshop_construction cat = std ipl = 0.1 pt = laborers sz = 0.8 est = 0 hasest = no how = cost }
-		pp_lprof_start = { type = tavern demand = victuals_trade_construction cat = std ipl = 0 pt = peasants sz = 0 est = 0 hasest = no how = cost }
+		pp_lprof_start = { type = tavern demand = victuals_trade_construction cat = std ipl = 0 pt = nobles sz = 0.001 est = 0 hasest = no how = cost }
 		pp_lprof_start_pick = yes
 	}
 }
@@ -3786,10 +3786,10 @@ pp_lprof_t_food_taverns = {
 	}
 	else_if = {
 		limit = { any_buildings_in_location = { building_level > 0 OR = { building_type = building_type:tavern } } }
-		pp_lprof_expand = { type = tavern demand = victuals_trade_construction cat = std ipl = 0 pt = peasants sz = 0 lc = yes }
+		pp_lprof_expand = { type = tavern demand = victuals_trade_construction cat = std ipl = 0 pt = nobles sz = 0.001 lc = yes }
 	}
 	else = {
-		pp_lprof_start = { type = tavern demand = victuals_trade_construction cat = std ipl = 0 pt = peasants sz = 0 est = 0 hasest = no how = cost }
+		pp_lprof_start = { type = tavern demand = victuals_trade_construction cat = std ipl = 0 pt = nobles sz = 0.001 est = 0 hasest = no how = cost }
 		pp_lprof_start_pick = yes
 	}
 }

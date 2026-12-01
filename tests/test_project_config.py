@@ -358,7 +358,7 @@ EMPLOYMENT_SYSTEMS_WITH_FOOD_SECURITY_PRIORITY = (
 FOOD_SECURITY_WORKER_BUILDINGS = {
     "cookshop": ("laborers", 1),
     "public_kitchen": ("laborers", 1),
-    "tavern": ("nobles", 0),
+    "tavern": ("nobles", 0.001),
     "granary": ("laborers", 0.25),
 }
 NORMALIZED_PRODUCTION_SITE_CATEGORIES = {
@@ -2401,9 +2401,9 @@ def test_normalized_production_sites_use_unit_employment_and_baseline_prices() -
             assert buildings[building]["price"] is None, building
             assert buildings[building]["price_kind"] == "baseline_age", building
 
-    # the Tavern has no workers (2026-12-01; a one-pop market before); the harbour Yard employs about 200 burghers per level (test value 2026-09-26)
+    # the Tavern stays a one-pop market; the harbour Yard employs about 200 burghers per level (test value 2026-09-26)
     for building, price, employment in (
-        ("tavern", "pp_tavern_price", 0),
+        ("tavern", "pp_tavern_price", 0.001),
         ("victualling_yard", "pp_victualling_yard_price", 0.2),
     ):
         victualling_yard = buildings[building]

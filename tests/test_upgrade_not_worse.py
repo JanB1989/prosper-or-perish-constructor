@@ -31,12 +31,14 @@ import pytest
 from eu5gameparser.domain.availability import AGE_ORDER, annotate_building_data_availability
 from eu5gameparser.domain.eu5 import load_eu5_data
 
+from prosper_or_perish_constructor import labour_threshold as lt
 from prosper_or_perish_constructor import location_methods as lm
 from prosper_or_perish_constructor import production_gate as pg
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT / "constructor.toml"
 TOLERANCE = 0.0005
+HIRED_HANDS = "_" + lt.load_config(PROJECT).method
 
 
 @dataclass(frozen=True)
@@ -85,7 +87,10 @@ class World:
         return sum(max(self.value(m) - self.cost(m) for m in slot) for slot in self.known(building, age, gate) if slot)
 
     def makes(self, building: str, age: int, gate: str | None = None) -> float:
-        return sum(max(self.value(m) for m in slot) for slot in self.known(building, age, gate) if slot)
+        # the Hired Hands slot (labour_threshold.py) pays a wage offset in the dummy good, no product: it counts in
+        # earns, where its labour is charged, and not in what a building makes
+        slots = [[m for m in slot if not m["name"].endswith(HIRED_HANDS)] for slot in self.known(building, age, gate)]
+        return sum(max(self.value(m) for m in slot) for slot in slots if slot)
 
     def pairs(self) -> list[tuple[str, str]]:
         """(upgrade, the producing building it replaces), every `obsolete` line of the compiled mod."""

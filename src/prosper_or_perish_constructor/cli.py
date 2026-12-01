@@ -1948,6 +1948,16 @@ def _apply_job_room(repo: Path, project: Path, mod_root: Path) -> None:
     print(job_room.summary(job_room.apply(repo, mod_root, project, vanilla_root(repo, project))), flush=True)
 
 
+def _apply_labour_threshold(repo: Path, project: Path, mod_root: Path) -> None:
+    from prosper_or_perish_constructor import labour_threshold
+    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
+
+    result = labour_threshold.apply(repo, mod_root, project, vanilla_root(repo, project))
+    missing = f"; not in the mod: {', '.join(result.not_in_mod)}" if result.not_in_mod else ""
+    print(f"Labour thresholds ([labour_threshold]): Hired Hands slot in {len(result.written)} peasant buildings, "
+          f"{result.files_changed} files changed{missing}.", flush=True)
+
+
 def _apply_tier_lines(repo: Path, project: Path, mod_root: Path) -> None:
     from prosper_or_perish_constructor import tier_lines
     from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
@@ -2087,6 +2097,7 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
     _apply_employment_cut(repo, project, mod_root)
     _apply_job_room(repo, project, mod_root)  # after the cut: it reads the final employment_size
     _apply_tier_lines(repo, project, mod_root)
+    _apply_labour_threshold(repo, project, mod_root)  # after the tier prices: they are worked out from the real methods
     if local_free_building_levels_sheet_csv_path(repo).is_file():
         compile_free_building_level_modifiers(repo, mod_root)
     _ensure_farming_capacity_raw_modifier_bridges(repo, mod_root)

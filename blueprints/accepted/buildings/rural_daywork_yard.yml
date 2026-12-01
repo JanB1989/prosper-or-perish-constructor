@@ -21,7 +21,7 @@ building:
     max_levels = 6
     increase_per_level_cost = 0.18
     pop_type = peasants
-    employment_size = 0.75
+    employment_size = 0.25
     price = pp_rural_daywork_yard_price
     category = village_category
     icon = rural_daywork_yard

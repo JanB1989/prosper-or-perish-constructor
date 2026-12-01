@@ -1648,6 +1648,9 @@ def test_buildings_have_at_most_one_free_output_slot_except_provisioning_sales()
     # A location-gated method (location_allow) sits in a slot of its own on purpose and may pay in labour only
     # (Sun Pans on the Coastal Saltern): it is an add-on where the land allows it, not a second free base slot.
     gated = location_methods.gated_method_names("constructor", ROOT / "constructor.load_order.toml")
+    from prosper_or_perish_constructor import labour_threshold
+
+    hired_hands = labour_threshold.load_config(ROOT / "constructor.toml").method
     slots_by_building: dict[str, dict[int, list[str]]] = {}
     for row in data.building_data.production_methods.select(
         [
@@ -1672,6 +1675,10 @@ def test_buildings_have_at_most_one_free_output_slot_except_provisioning_sales()
         if not _production_method_outputs_without_inputs(row):
             continue
         if _is_provisioning_sale_method(row) or row["name"] in gated:
+            continue
+        # The Hired Hands slot of the peasant buildings (labour_threshold.py) buys labour and is paid in the dummy
+        # good: a wage that follows the labour price, no second free base slot.
+        if row["name"].endswith("_" + hired_hands):
             continue
 
         source_file = Path(str(row["source_file"]))

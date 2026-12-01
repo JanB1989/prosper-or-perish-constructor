@@ -374,8 +374,9 @@ def _parser_confirmed_farmed_goods() -> set[str]:
         methods.filter(
             pl.col("building").is_in(LAND_FARM_BUILDINGS)
             & pl.col("produced").is_not_null()
-            # prepared food and the Provisioning slot's province food are not harvested goods
-            & ~pl.col("produced").is_in(["victuals", "local_food", "province_food_sales"])
+            # prepared food, the Provisioning slot's province food and the Hired Hands slot's dummy good (the wage
+            # offset of labour_threshold.py) are not harvested goods
+            & ~pl.col("produced").is_in(["victuals", "local_food", "province_food_sales", "offset"])
         )["produced"].unique()
     )
 

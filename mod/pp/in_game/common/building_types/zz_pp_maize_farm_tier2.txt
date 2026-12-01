@@ -96,6 +96,18 @@ unique_production_methods = {
         category = building_maintenance
     }
 }
+# >>> labour_threshold
+unique_production_methods = {
+    pp_maize_rotations_hired_hands = {
+        icon_type = goods
+        icon = manual_labor
+        manual_labor = 0.259
+        produced = offset
+        output = 0.298
+        category = building_maintenance
+    }
+}
+# <<< labour_threshold
 unique_production_methods = {
     pp_maize_rotations_provision = {
         icon_type = goods

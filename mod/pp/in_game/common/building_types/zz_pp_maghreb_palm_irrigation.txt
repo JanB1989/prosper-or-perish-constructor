@@ -80,6 +80,18 @@ unique_production_methods = {
         category = building_maintenance
     }
 }
+# >>> labour_threshold
+unique_production_methods = {
+    pp_maghreb_palm_irrigation_hired_hands = {
+        icon_type = goods
+        icon = manual_labor
+        manual_labor = 0.187
+        produced = offset
+        output = 0.215
+        category = building_maintenance
+    }
+}
+# <<< labour_threshold
 unique_production_methods = {
     pp_maghreb_palm_irrigation_market_sales = {
         icon_type = goods

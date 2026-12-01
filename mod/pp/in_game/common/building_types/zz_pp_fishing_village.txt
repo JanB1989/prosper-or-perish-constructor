@@ -132,6 +132,18 @@ REPLACE:fishing_village = {
             category = building_maintenance
         }
     }
+    # >>> labour_threshold
+    unique_production_methods = {
+        pp_fishing_village_hired_hands = {
+            icon_type = goods
+            icon = manual_labor
+            manual_labor = 0.08
+            produced = offset
+            output = 0.092
+            category = building_maintenance
+        }
+    }
+    # <<< labour_threshold
     unique_production_methods = {
         pp_fishing_village_market_sales = {
             icon_type = goods

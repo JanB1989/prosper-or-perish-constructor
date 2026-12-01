@@ -86,6 +86,18 @@ unique_production_methods = {
         category = building_maintenance
     }
 }
+# >>> labour_threshold
+unique_production_methods = {
+    pp_olive_farmstead_hired_hands = {
+        icon_type = goods
+        icon = manual_labor
+        manual_labor = 0.179
+        produced = offset
+        output = 0.206
+        category = building_maintenance
+    }
+}
+# <<< labour_threshold
 unique_production_methods = {
     pp_olive_farmstead_provision = {
         icon_type = goods

@@ -5974,17 +5974,26 @@ pp_cplan_bs_cattle_farm_2 = {
 }
 pp_cplan_bm_cattle_farm_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.35 }
-	subtract = { value = "market.market_price(goods:livestock)" multiply = 0.007 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.407 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.354 }
 }
 pp_cplan_bs_cattle_farm_3 = {
 	value = pp_cplan_bm_cattle_farm_3_1
+}
+pp_cplan_bm_cattle_farm_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.35 }
+	subtract = { value = "market.market_price(goods:livestock)" multiply = 0.007 }
+}
+pp_cplan_bs_cattle_farm_4 = {
+	value = pp_cplan_bm_cattle_farm_4_1
 }
 pp_cplan_bz_est_cattle_farm = {
 	value = 0
 	add = pp_cplan_bs_cattle_farm_1
 	add = pp_cplan_bs_cattle_farm_2
 	add = pp_cplan_bs_cattle_farm_3
+	add = pp_cplan_bs_cattle_farm_4
 }
 pp_cplan_bz_roi_cattle_farm = {
 	value = pp_cplan_bz_est_cattle_farm
@@ -6015,17 +6024,26 @@ pp_cplan_bs_cattle_farmstead_2 = {
 }
 pp_cplan_bm_cattle_farmstead_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.328 }
-	subtract = { value = "market.market_price(goods:livestock)" multiply = 0.007 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.447 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.389 }
 }
 pp_cplan_bs_cattle_farmstead_3 = {
 	value = pp_cplan_bm_cattle_farmstead_3_1
+}
+pp_cplan_bm_cattle_farmstead_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.328 }
+	subtract = { value = "market.market_price(goods:livestock)" multiply = 0.007 }
+}
+pp_cplan_bs_cattle_farmstead_4 = {
+	value = pp_cplan_bm_cattle_farmstead_4_1
 }
 pp_cplan_bz_est_cattle_farmstead = {
 	value = 0
 	add = pp_cplan_bs_cattle_farmstead_1
 	add = pp_cplan_bs_cattle_farmstead_2
 	add = pp_cplan_bs_cattle_farmstead_3
+	add = pp_cplan_bs_cattle_farmstead_4
 }
 pp_cplan_bz_roi_cattle_farmstead = {
 	value = pp_cplan_bz_est_cattle_farmstead
@@ -6056,17 +6074,26 @@ pp_cplan_bs_cattle_model_farm_2 = {
 }
 pp_cplan_bm_cattle_model_farm_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 3.788 }
-	subtract = { value = "market.market_price(goods:livestock)" multiply = 0.008 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.286 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.249 }
 }
 pp_cplan_bs_cattle_model_farm_3 = {
 	value = pp_cplan_bm_cattle_model_farm_3_1
+}
+pp_cplan_bm_cattle_model_farm_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 3.788 }
+	subtract = { value = "market.market_price(goods:livestock)" multiply = 0.008 }
+}
+pp_cplan_bs_cattle_model_farm_4 = {
+	value = pp_cplan_bm_cattle_model_farm_4_1
 }
 pp_cplan_bz_est_cattle_model_farm = {
 	value = 0
 	add = pp_cplan_bs_cattle_model_farm_1
 	add = pp_cplan_bs_cattle_model_farm_2
 	add = pp_cplan_bs_cattle_model_farm_3
+	add = pp_cplan_bs_cattle_model_farm_4
 }
 pp_cplan_bz_roi_cattle_model_farm = {
 	value = pp_cplan_bz_est_cattle_model_farm
@@ -6107,17 +6134,26 @@ pp_cplan_bs_cattle_rotations_2 = {
 }
 pp_cplan_bm_cattle_rotations_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 2.809 }
-	subtract = { value = "market.market_price(goods:livestock)" multiply = 0.005 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.375 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.326 }
 }
 pp_cplan_bs_cattle_rotations_3 = {
 	value = pp_cplan_bm_cattle_rotations_3_1
+}
+pp_cplan_bm_cattle_rotations_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 2.809 }
+	subtract = { value = "market.market_price(goods:livestock)" multiply = 0.005 }
+}
+pp_cplan_bs_cattle_rotations_4 = {
+	value = pp_cplan_bm_cattle_rotations_4_1
 }
 pp_cplan_bz_est_cattle_rotations = {
 	value = 0
 	add = pp_cplan_bs_cattle_rotations_1
 	add = pp_cplan_bs_cattle_rotations_2
 	add = pp_cplan_bs_cattle_rotations_3
+	add = pp_cplan_bs_cattle_rotations_4
 }
 pp_cplan_bz_roi_cattle_rotations = {
 	value = pp_cplan_bz_est_cattle_rotations
@@ -7660,16 +7696,25 @@ pp_cplan_bs_elephant_hunting_grounds_1 = {
 }
 pp_cplan_bm_elephant_hunting_grounds_2_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:ivory)" multiply = { value = modifier:local_ivory_output_modifier add = 1 subtract = scope:pp_cplan_hv_ivory min = 0 } multiply = 0.004 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.015 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.215 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.187 }
 }
 pp_cplan_bs_elephant_hunting_grounds_2 = {
 	value = pp_cplan_bm_elephant_hunting_grounds_2_1
+}
+pp_cplan_bm_elephant_hunting_grounds_3_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:ivory)" multiply = { value = modifier:local_ivory_output_modifier add = 1 subtract = scope:pp_cplan_hv_ivory min = 0 } multiply = 0.004 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.015 }
+}
+pp_cplan_bs_elephant_hunting_grounds_3 = {
+	value = pp_cplan_bm_elephant_hunting_grounds_3_1
 }
 pp_cplan_bz_est_elephant_hunting_grounds = {
 	value = 0
 	add = pp_cplan_bs_elephant_hunting_grounds_1
 	add = pp_cplan_bs_elephant_hunting_grounds_2
+	add = pp_cplan_bs_elephant_hunting_grounds_3
 }
 pp_cplan_bz_roi_elephant_hunting_grounds = {
 	value = pp_cplan_bz_est_elephant_hunting_grounds
@@ -7787,17 +7832,26 @@ pp_cplan_bs_eng_royal_forest_2 = {
 }
 pp_cplan_bm_eng_royal_forest_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:wild_game)" multiply = { value = modifier:local_wild_game_output_modifier add = 1 min = 0 } multiply = 0.018 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.215 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.187 }
 }
 pp_cplan_bs_eng_royal_forest_3 = {
 	value = pp_cplan_bm_eng_royal_forest_3_1
+}
+pp_cplan_bm_eng_royal_forest_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:wild_game)" multiply = { value = modifier:local_wild_game_output_modifier add = 1 min = 0 } multiply = 0.018 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+}
+pp_cplan_bs_eng_royal_forest_4 = {
+	value = pp_cplan_bm_eng_royal_forest_4_1
 }
 pp_cplan_bz_est_eng_royal_forest = {
 	value = 0
 	add = pp_cplan_bs_eng_royal_forest_1
 	add = pp_cplan_bs_eng_royal_forest_2
 	add = pp_cplan_bs_eng_royal_forest_3
+	add = pp_cplan_bs_eng_royal_forest_4
 }
 pp_cplan_bz_roi_eng_royal_forest = {
 	value = pp_cplan_bz_est_eng_royal_forest
@@ -8447,11 +8501,19 @@ pp_cplan_bs_fishing_village_5 = {
 }
 pp_cplan_bm_fishing_village_6_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.018 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.092 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.08 }
 }
 pp_cplan_bs_fishing_village_6 = {
 	value = pp_cplan_bm_fishing_village_6_1
+}
+pp_cplan_bm_fishing_village_7_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.018 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+}
+pp_cplan_bs_fishing_village_7 = {
+	value = pp_cplan_bm_fishing_village_7_1
 }
 pp_cplan_bz_est_fishing_village = {
 	value = 0
@@ -8461,6 +8523,7 @@ pp_cplan_bz_est_fishing_village = {
 	add = pp_cplan_bs_fishing_village_4
 	add = pp_cplan_bs_fishing_village_5
 	add = pp_cplan_bs_fishing_village_6
+	add = pp_cplan_bs_fishing_village_7
 }
 pp_cplan_bz_roi_fishing_village = {
 	value = pp_cplan_bz_est_fishing_village
@@ -8539,11 +8602,19 @@ pp_cplan_bs_forest_village_3 = {
 }
 pp_cplan_bm_forest_village_4_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:beeswax)" multiply = { value = modifier:local_beeswax_output_modifier add = 1 subtract = scope:pp_cplan_hv_beeswax min = 0 } multiply = 0.009 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.215 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.187 }
 }
 pp_cplan_bs_forest_village_4 = {
 	value = pp_cplan_bm_forest_village_4_1
+}
+pp_cplan_bm_forest_village_5_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:beeswax)" multiply = { value = modifier:local_beeswax_output_modifier add = 1 subtract = scope:pp_cplan_hv_beeswax min = 0 } multiply = 0.009 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+}
+pp_cplan_bs_forest_village_5 = {
+	value = pp_cplan_bm_forest_village_5_1
 }
 pp_cplan_bz_est_forest_village = {
 	value = 0
@@ -8551,6 +8622,7 @@ pp_cplan_bz_est_forest_village = {
 	add = pp_cplan_bs_forest_village_2
 	add = pp_cplan_bs_forest_village_3
 	add = pp_cplan_bs_forest_village_4
+	add = pp_cplan_bs_forest_village_5
 }
 pp_cplan_bz_roi_forest_village = {
 	value = pp_cplan_bz_est_forest_village
@@ -8597,11 +8669,19 @@ pp_cplan_bs_fruit_orchard_4 = {
 }
 pp_cplan_bm_fruit_orchard_5_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:fruit)" multiply = { value = modifier:local_fruit_output_modifier add = 1 subtract = scope:pp_cplan_hv_fruit min = 0 } multiply = 0.018 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.215 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.187 }
 }
 pp_cplan_bs_fruit_orchard_5 = {
 	value = pp_cplan_bm_fruit_orchard_5_1
+}
+pp_cplan_bm_fruit_orchard_6_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:fruit)" multiply = { value = modifier:local_fruit_output_modifier add = 1 subtract = scope:pp_cplan_hv_fruit min = 0 } multiply = 0.018 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+}
+pp_cplan_bs_fruit_orchard_6 = {
+	value = pp_cplan_bm_fruit_orchard_6_1
 }
 pp_cplan_bz_est_fruit_orchard = {
 	value = 0
@@ -8610,6 +8690,7 @@ pp_cplan_bz_est_fruit_orchard = {
 	add = pp_cplan_bs_fruit_orchard_3
 	add = pp_cplan_bs_fruit_orchard_4
 	add = pp_cplan_bs_fruit_orchard_5
+	add = pp_cplan_bs_fruit_orchard_6
 }
 pp_cplan_bz_roi_fruit_orchard = {
 	value = pp_cplan_bz_est_fruit_orchard
@@ -9461,11 +9542,19 @@ pp_cplan_bs_hurdled_sheepcotes_3 = {
 }
 pp_cplan_bm_hurdled_sheepcotes_4_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:wool)" multiply = { value = modifier:local_wool_output_modifier add = 1 min = 0 } multiply = 0.008 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.019 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.3 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.261 }
 }
 pp_cplan_bs_hurdled_sheepcotes_4 = {
 	value = pp_cplan_bm_hurdled_sheepcotes_4_1
+}
+pp_cplan_bm_hurdled_sheepcotes_5_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:wool)" multiply = { value = modifier:local_wool_output_modifier add = 1 min = 0 } multiply = 0.008 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.019 }
+}
+pp_cplan_bs_hurdled_sheepcotes_5 = {
+	value = pp_cplan_bm_hurdled_sheepcotes_5_1
 }
 pp_cplan_bz_est_hurdled_sheepcotes = {
 	value = 0
@@ -9473,6 +9562,7 @@ pp_cplan_bz_est_hurdled_sheepcotes = {
 	add = pp_cplan_bs_hurdled_sheepcotes_2
 	add = pp_cplan_bs_hurdled_sheepcotes_3
 	add = pp_cplan_bs_hurdled_sheepcotes_4
+	add = pp_cplan_bs_hurdled_sheepcotes_5
 }
 pp_cplan_bz_roi_hurdled_sheepcotes = {
 	value = pp_cplan_bz_est_hurdled_sheepcotes
@@ -10347,11 +10437,19 @@ pp_cplan_bs_legume_farm_3 = {
 }
 pp_cplan_bm_legume_farm_4_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.35 }
-	subtract = { value = "market.market_price(goods:legumes)" multiply = 0.01 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.371 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.323 }
 }
 pp_cplan_bs_legume_farm_4 = {
 	value = pp_cplan_bm_legume_farm_4_1
+}
+pp_cplan_bm_legume_farm_5_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.35 }
+	subtract = { value = "market.market_price(goods:legumes)" multiply = 0.01 }
+}
+pp_cplan_bs_legume_farm_5 = {
+	value = pp_cplan_bm_legume_farm_5_1
 }
 pp_cplan_bz_est_legume_farm = {
 	value = 0
@@ -10359,6 +10457,7 @@ pp_cplan_bz_est_legume_farm = {
 	add = pp_cplan_bs_legume_farm_2
 	add = pp_cplan_bs_legume_farm_3
 	add = pp_cplan_bs_legume_farm_4
+	add = pp_cplan_bs_legume_farm_5
 }
 pp_cplan_bz_roi_legume_farm = {
 	value = pp_cplan_bz_est_legume_farm
@@ -10400,11 +10499,19 @@ pp_cplan_bs_legume_farmstead_3 = {
 }
 pp_cplan_bm_legume_farmstead_4_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.328 }
-	subtract = { value = "market.market_price(goods:legumes)" multiply = 0.01 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.327 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.284 }
 }
 pp_cplan_bs_legume_farmstead_4 = {
 	value = pp_cplan_bm_legume_farmstead_4_1
+}
+pp_cplan_bm_legume_farmstead_5_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.328 }
+	subtract = { value = "market.market_price(goods:legumes)" multiply = 0.01 }
+}
+pp_cplan_bs_legume_farmstead_5 = {
+	value = pp_cplan_bm_legume_farmstead_5_1
 }
 pp_cplan_bz_est_legume_farmstead = {
 	value = 0
@@ -10412,6 +10519,7 @@ pp_cplan_bz_est_legume_farmstead = {
 	add = pp_cplan_bs_legume_farmstead_2
 	add = pp_cplan_bs_legume_farmstead_3
 	add = pp_cplan_bs_legume_farmstead_4
+	add = pp_cplan_bs_legume_farmstead_5
 }
 pp_cplan_bz_roi_legume_farmstead = {
 	value = pp_cplan_bz_est_legume_farmstead
@@ -10442,17 +10550,26 @@ pp_cplan_bs_legume_model_farm_2 = {
 }
 pp_cplan_bm_legume_model_farm_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 3.788 }
-	subtract = { value = "market.market_price(goods:legumes)" multiply = 0.012 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.236 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.205 }
 }
 pp_cplan_bs_legume_model_farm_3 = {
 	value = pp_cplan_bm_legume_model_farm_3_1
+}
+pp_cplan_bm_legume_model_farm_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 3.788 }
+	subtract = { value = "market.market_price(goods:legumes)" multiply = 0.012 }
+}
+pp_cplan_bs_legume_model_farm_4 = {
+	value = pp_cplan_bm_legume_model_farm_4_1
 }
 pp_cplan_bz_est_legume_model_farm = {
 	value = 0
 	add = pp_cplan_bs_legume_model_farm_1
 	add = pp_cplan_bs_legume_model_farm_2
 	add = pp_cplan_bs_legume_model_farm_3
+	add = pp_cplan_bs_legume_model_farm_4
 }
 pp_cplan_bz_roi_legume_model_farm = {
 	value = pp_cplan_bz_est_legume_model_farm
@@ -10506,11 +10623,19 @@ pp_cplan_bs_legume_rotations_3 = {
 }
 pp_cplan_bm_legume_rotations_4_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 2.809 }
-	subtract = { value = "market.market_price(goods:legumes)" multiply = 0.008 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.307 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.267 }
 }
 pp_cplan_bs_legume_rotations_4 = {
 	value = pp_cplan_bm_legume_rotations_4_1
+}
+pp_cplan_bm_legume_rotations_5_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 2.809 }
+	subtract = { value = "market.market_price(goods:legumes)" multiply = 0.008 }
+}
+pp_cplan_bs_legume_rotations_5 = {
+	value = pp_cplan_bm_legume_rotations_5_1
 }
 pp_cplan_bz_est_legume_rotations = {
 	value = 0
@@ -10518,6 +10643,7 @@ pp_cplan_bz_est_legume_rotations = {
 	add = pp_cplan_bs_legume_rotations_2
 	add = pp_cplan_bs_legume_rotations_3
 	add = pp_cplan_bs_legume_rotations_4
+	add = pp_cplan_bs_legume_rotations_5
 }
 pp_cplan_bz_roi_legume_rotations = {
 	value = pp_cplan_bz_est_legume_rotations
@@ -10745,17 +10871,26 @@ pp_cplan_bs_maghreb_palm_irrigation_2 = {
 }
 pp_cplan_bm_maghreb_palm_irrigation_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:fruit)" multiply = { value = modifier:local_fruit_output_modifier add = 1 subtract = scope:pp_cplan_hv_fruit min = 0 } multiply = 0.018 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.215 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.187 }
 }
 pp_cplan_bs_maghreb_palm_irrigation_3 = {
 	value = pp_cplan_bm_maghreb_palm_irrigation_3_1
+}
+pp_cplan_bm_maghreb_palm_irrigation_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:fruit)" multiply = { value = modifier:local_fruit_output_modifier add = 1 subtract = scope:pp_cplan_hv_fruit min = 0 } multiply = 0.018 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+}
+pp_cplan_bs_maghreb_palm_irrigation_4 = {
+	value = pp_cplan_bm_maghreb_palm_irrigation_4_1
 }
 pp_cplan_bz_est_maghreb_palm_irrigation = {
 	value = 0
 	add = pp_cplan_bs_maghreb_palm_irrigation_1
 	add = pp_cplan_bs_maghreb_palm_irrigation_2
 	add = pp_cplan_bs_maghreb_palm_irrigation_3
+	add = pp_cplan_bs_maghreb_palm_irrigation_4
 }
 pp_cplan_bz_roi_maghreb_palm_irrigation = {
 	value = pp_cplan_bz_est_maghreb_palm_irrigation
@@ -10792,17 +10927,26 @@ pp_cplan_bs_maize_farm_2 = {
 }
 pp_cplan_bm_maize_farm_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.35 }
-	subtract = { value = "market.market_price(goods:maize)" multiply = 0.01 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.443 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.385 }
 }
 pp_cplan_bs_maize_farm_3 = {
 	value = pp_cplan_bm_maize_farm_3_1
+}
+pp_cplan_bm_maize_farm_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.35 }
+	subtract = { value = "market.market_price(goods:maize)" multiply = 0.01 }
+}
+pp_cplan_bs_maize_farm_4 = {
+	value = pp_cplan_bm_maize_farm_4_1
 }
 pp_cplan_bz_est_maize_farm = {
 	value = 0
 	add = pp_cplan_bs_maize_farm_1
 	add = pp_cplan_bs_maize_farm_2
 	add = pp_cplan_bs_maize_farm_3
+	add = pp_cplan_bs_maize_farm_4
 }
 pp_cplan_bz_roi_maize_farm = {
 	value = pp_cplan_bz_est_maize_farm
@@ -10833,17 +10977,26 @@ pp_cplan_bs_maize_farmstead_2 = {
 }
 pp_cplan_bm_maize_farmstead_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.328 }
-	subtract = { value = "market.market_price(goods:maize)" multiply = 0.01 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.327 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.284 }
 }
 pp_cplan_bs_maize_farmstead_3 = {
 	value = pp_cplan_bm_maize_farmstead_3_1
+}
+pp_cplan_bm_maize_farmstead_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.328 }
+	subtract = { value = "market.market_price(goods:maize)" multiply = 0.01 }
+}
+pp_cplan_bs_maize_farmstead_4 = {
+	value = pp_cplan_bm_maize_farmstead_4_1
 }
 pp_cplan_bz_est_maize_farmstead = {
 	value = 0
 	add = pp_cplan_bs_maize_farmstead_1
 	add = pp_cplan_bs_maize_farmstead_2
 	add = pp_cplan_bs_maize_farmstead_3
+	add = pp_cplan_bs_maize_farmstead_4
 }
 pp_cplan_bz_roi_maize_farmstead = {
 	value = pp_cplan_bz_est_maize_farmstead
@@ -10874,17 +11027,26 @@ pp_cplan_bs_maize_model_farm_2 = {
 }
 pp_cplan_bm_maize_model_farm_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 3.788 }
-	subtract = { value = "market.market_price(goods:maize)" multiply = 0.012 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.248 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.216 }
 }
 pp_cplan_bs_maize_model_farm_3 = {
 	value = pp_cplan_bm_maize_model_farm_3_1
+}
+pp_cplan_bm_maize_model_farm_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 3.788 }
+	subtract = { value = "market.market_price(goods:maize)" multiply = 0.012 }
+}
+pp_cplan_bs_maize_model_farm_4 = {
+	value = pp_cplan_bm_maize_model_farm_4_1
 }
 pp_cplan_bz_est_maize_model_farm = {
 	value = 0
 	add = pp_cplan_bs_maize_model_farm_1
 	add = pp_cplan_bs_maize_model_farm_2
 	add = pp_cplan_bs_maize_model_farm_3
+	add = pp_cplan_bs_maize_model_farm_4
 }
 pp_cplan_bz_roi_maize_model_farm = {
 	value = pp_cplan_bz_est_maize_model_farm
@@ -10925,17 +11087,26 @@ pp_cplan_bs_maize_rotations_2 = {
 }
 pp_cplan_bm_maize_rotations_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 2.809 }
-	subtract = { value = "market.market_price(goods:maize)" multiply = 0.008 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.298 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.259 }
 }
 pp_cplan_bs_maize_rotations_3 = {
 	value = pp_cplan_bm_maize_rotations_3_1
+}
+pp_cplan_bm_maize_rotations_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 2.809 }
+	subtract = { value = "market.market_price(goods:maize)" multiply = 0.008 }
+}
+pp_cplan_bs_maize_rotations_4 = {
+	value = pp_cplan_bm_maize_rotations_4_1
 }
 pp_cplan_bz_est_maize_rotations = {
 	value = 0
 	add = pp_cplan_bs_maize_rotations_1
 	add = pp_cplan_bs_maize_rotations_2
 	add = pp_cplan_bs_maize_rotations_3
+	add = pp_cplan_bs_maize_rotations_4
 }
 pp_cplan_bz_roi_maize_rotations = {
 	value = pp_cplan_bz_est_maize_rotations
@@ -11411,16 +11582,25 @@ pp_cplan_bs_market_village_1 = {
 }
 pp_cplan_bm_market_village_2_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:tools)" multiply = { value = modifier:local_tools_output_modifier add = 1 min = 0 } multiply = 0.011 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.034 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.092 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.08 }
 }
 pp_cplan_bs_market_village_2 = {
 	value = pp_cplan_bm_market_village_2_1
+}
+pp_cplan_bm_market_village_3_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:tools)" multiply = { value = modifier:local_tools_output_modifier add = 1 min = 0 } multiply = 0.011 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.034 }
+}
+pp_cplan_bs_market_village_3 = {
+	value = pp_cplan_bm_market_village_3_1
 }
 pp_cplan_bz_est_market_village = {
 	value = 0
 	add = pp_cplan_bs_market_village_1
 	add = pp_cplan_bs_market_village_2
+	add = pp_cplan_bs_market_village_3
 }
 pp_cplan_bz_roi_market_village = {
 	value = pp_cplan_bz_est_market_village
@@ -11494,17 +11674,26 @@ pp_cplan_bs_millet_farm_2 = {
 }
 pp_cplan_bm_millet_farm_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.35 }
-	subtract = { value = "market.market_price(goods:millet)" multiply = 0.01 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.354 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.308 }
 }
 pp_cplan_bs_millet_farm_3 = {
 	value = pp_cplan_bm_millet_farm_3_1
+}
+pp_cplan_bm_millet_farm_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.35 }
+	subtract = { value = "market.market_price(goods:millet)" multiply = 0.01 }
+}
+pp_cplan_bs_millet_farm_4 = {
+	value = pp_cplan_bm_millet_farm_4_1
 }
 pp_cplan_bz_est_millet_farm = {
 	value = 0
 	add = pp_cplan_bs_millet_farm_1
 	add = pp_cplan_bs_millet_farm_2
 	add = pp_cplan_bs_millet_farm_3
+	add = pp_cplan_bs_millet_farm_4
 }
 pp_cplan_bz_roi_millet_farm = {
 	value = pp_cplan_bz_est_millet_farm
@@ -11535,17 +11724,26 @@ pp_cplan_bs_millet_farmstead_2 = {
 }
 pp_cplan_bm_millet_farmstead_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.328 }
-	subtract = { value = "market.market_price(goods:millet)" multiply = 0.01 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.267 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.232 }
 }
 pp_cplan_bs_millet_farmstead_3 = {
 	value = pp_cplan_bm_millet_farmstead_3_1
+}
+pp_cplan_bm_millet_farmstead_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.328 }
+	subtract = { value = "market.market_price(goods:millet)" multiply = 0.01 }
+}
+pp_cplan_bs_millet_farmstead_4 = {
+	value = pp_cplan_bm_millet_farmstead_4_1
 }
 pp_cplan_bz_est_millet_farmstead = {
 	value = 0
 	add = pp_cplan_bs_millet_farmstead_1
 	add = pp_cplan_bs_millet_farmstead_2
 	add = pp_cplan_bs_millet_farmstead_3
+	add = pp_cplan_bs_millet_farmstead_4
 }
 pp_cplan_bz_roi_millet_farmstead = {
 	value = pp_cplan_bz_est_millet_farmstead
@@ -11576,17 +11774,26 @@ pp_cplan_bs_millet_model_farm_2 = {
 }
 pp_cplan_bm_millet_model_farm_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 3.788 }
-	subtract = { value = "market.market_price(goods:millet)" multiply = 0.012 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.248 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.216 }
 }
 pp_cplan_bs_millet_model_farm_3 = {
 	value = pp_cplan_bm_millet_model_farm_3_1
+}
+pp_cplan_bm_millet_model_farm_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 3.788 }
+	subtract = { value = "market.market_price(goods:millet)" multiply = 0.012 }
+}
+pp_cplan_bs_millet_model_farm_4 = {
+	value = pp_cplan_bm_millet_model_farm_4_1
 }
 pp_cplan_bz_est_millet_model_farm = {
 	value = 0
 	add = pp_cplan_bs_millet_model_farm_1
 	add = pp_cplan_bs_millet_model_farm_2
 	add = pp_cplan_bs_millet_model_farm_3
+	add = pp_cplan_bs_millet_model_farm_4
 }
 pp_cplan_bz_roi_millet_model_farm = {
 	value = pp_cplan_bz_est_millet_model_farm
@@ -11627,17 +11834,26 @@ pp_cplan_bs_millet_rotations_2 = {
 }
 pp_cplan_bm_millet_rotations_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 2.809 }
-	subtract = { value = "market.market_price(goods:millet)" multiply = 0.008 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.29 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.252 }
 }
 pp_cplan_bs_millet_rotations_3 = {
 	value = pp_cplan_bm_millet_rotations_3_1
+}
+pp_cplan_bm_millet_rotations_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 2.809 }
+	subtract = { value = "market.market_price(goods:millet)" multiply = 0.008 }
+}
+pp_cplan_bs_millet_rotations_4 = {
+	value = pp_cplan_bm_millet_rotations_4_1
 }
 pp_cplan_bz_est_millet_rotations = {
 	value = 0
 	add = pp_cplan_bs_millet_rotations_1
 	add = pp_cplan_bs_millet_rotations_2
 	add = pp_cplan_bs_millet_rotations_3
+	add = pp_cplan_bs_millet_rotations_4
 }
 pp_cplan_bz_roi_millet_rotations = {
 	value = pp_cplan_bz_est_millet_rotations
@@ -11840,11 +12056,19 @@ pp_cplan_bs_net_curing_yard_5 = {
 }
 pp_cplan_bm_net_curing_yard_6_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.018 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.1 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.087 }
 }
 pp_cplan_bs_net_curing_yard_6 = {
 	value = pp_cplan_bm_net_curing_yard_6_1
+}
+pp_cplan_bm_net_curing_yard_7_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.018 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+}
+pp_cplan_bs_net_curing_yard_7 = {
+	value = pp_cplan_bm_net_curing_yard_7_1
 }
 pp_cplan_bz_est_net_curing_yard = {
 	value = 0
@@ -11854,6 +12078,7 @@ pp_cplan_bz_est_net_curing_yard = {
 	add = pp_cplan_bs_net_curing_yard_4
 	add = pp_cplan_bs_net_curing_yard_5
 	add = pp_cplan_bs_net_curing_yard_6
+	add = pp_cplan_bs_net_curing_yard_7
 }
 pp_cplan_bz_roi_net_curing_yard = {
 	value = pp_cplan_bz_est_net_curing_yard
@@ -11903,11 +12128,19 @@ pp_cplan_bs_nursery_orchard_4 = {
 }
 pp_cplan_bm_nursery_orchard_5_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:fruit)" multiply = { value = modifier:local_fruit_output_modifier add = 1 subtract = scope:pp_cplan_hv_fruit min = 0 } multiply = 0.018 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.21 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.183 }
 }
 pp_cplan_bs_nursery_orchard_5 = {
 	value = pp_cplan_bm_nursery_orchard_5_1
+}
+pp_cplan_bm_nursery_orchard_6_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:fruit)" multiply = { value = modifier:local_fruit_output_modifier add = 1 subtract = scope:pp_cplan_hv_fruit min = 0 } multiply = 0.018 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+}
+pp_cplan_bs_nursery_orchard_6 = {
+	value = pp_cplan_bm_nursery_orchard_6_1
 }
 pp_cplan_bz_est_nursery_orchard = {
 	value = 0
@@ -11916,6 +12149,7 @@ pp_cplan_bz_est_nursery_orchard = {
 	add = pp_cplan_bs_nursery_orchard_3
 	add = pp_cplan_bs_nursery_orchard_4
 	add = pp_cplan_bs_nursery_orchard_5
+	add = pp_cplan_bs_nursery_orchard_6
 }
 pp_cplan_bz_roi_nursery_orchard = {
 	value = pp_cplan_bz_est_nursery_orchard
@@ -12067,17 +12301,26 @@ pp_cplan_bs_olive_farm_2 = {
 }
 pp_cplan_bm_olive_farm_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.35 }
-	subtract = { value = "market.market_price(goods:olives)" multiply = 0.01 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.354 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.308 }
 }
 pp_cplan_bs_olive_farm_3 = {
 	value = pp_cplan_bm_olive_farm_3_1
+}
+pp_cplan_bm_olive_farm_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.35 }
+	subtract = { value = "market.market_price(goods:olives)" multiply = 0.01 }
+}
+pp_cplan_bs_olive_farm_4 = {
+	value = pp_cplan_bm_olive_farm_4_1
 }
 pp_cplan_bz_est_olive_farm = {
 	value = 0
 	add = pp_cplan_bs_olive_farm_1
 	add = pp_cplan_bs_olive_farm_2
 	add = pp_cplan_bs_olive_farm_3
+	add = pp_cplan_bs_olive_farm_4
 }
 pp_cplan_bz_roi_olive_farm = {
 	value = pp_cplan_bz_est_olive_farm
@@ -12108,17 +12351,26 @@ pp_cplan_bs_olive_farmstead_2 = {
 }
 pp_cplan_bm_olive_farmstead_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.328 }
-	subtract = { value = "market.market_price(goods:olives)" multiply = 0.01 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.206 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.179 }
 }
 pp_cplan_bs_olive_farmstead_3 = {
 	value = pp_cplan_bm_olive_farmstead_3_1
+}
+pp_cplan_bm_olive_farmstead_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.328 }
+	subtract = { value = "market.market_price(goods:olives)" multiply = 0.01 }
+}
+pp_cplan_bs_olive_farmstead_4 = {
+	value = pp_cplan_bm_olive_farmstead_4_1
 }
 pp_cplan_bz_est_olive_farmstead = {
 	value = 0
 	add = pp_cplan_bs_olive_farmstead_1
 	add = pp_cplan_bs_olive_farmstead_2
 	add = pp_cplan_bs_olive_farmstead_3
+	add = pp_cplan_bs_olive_farmstead_4
 }
 pp_cplan_bz_roi_olive_farmstead = {
 	value = pp_cplan_bz_est_olive_farmstead
@@ -12149,17 +12401,26 @@ pp_cplan_bs_olive_model_farm_2 = {
 }
 pp_cplan_bm_olive_model_farm_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 3.788 }
-	subtract = { value = "market.market_price(goods:olives)" multiply = 0.012 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.261 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.227 }
 }
 pp_cplan_bs_olive_model_farm_3 = {
 	value = pp_cplan_bm_olive_model_farm_3_1
+}
+pp_cplan_bm_olive_model_farm_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 3.788 }
+	subtract = { value = "market.market_price(goods:olives)" multiply = 0.012 }
+}
+pp_cplan_bs_olive_model_farm_4 = {
+	value = pp_cplan_bm_olive_model_farm_4_1
 }
 pp_cplan_bz_est_olive_model_farm = {
 	value = 0
 	add = pp_cplan_bs_olive_model_farm_1
 	add = pp_cplan_bs_olive_model_farm_2
 	add = pp_cplan_bs_olive_model_farm_3
+	add = pp_cplan_bs_olive_model_farm_4
 }
 pp_cplan_bz_roi_olive_model_farm = {
 	value = pp_cplan_bz_est_olive_model_farm
@@ -12200,17 +12461,26 @@ pp_cplan_bs_olive_rotations_2 = {
 }
 pp_cplan_bm_olive_rotations_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 2.809 }
-	subtract = { value = "market.market_price(goods:olives)" multiply = 0.008 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.273 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.237 }
 }
 pp_cplan_bs_olive_rotations_3 = {
 	value = pp_cplan_bm_olive_rotations_3_1
+}
+pp_cplan_bm_olive_rotations_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 2.809 }
+	subtract = { value = "market.market_price(goods:olives)" multiply = 0.008 }
+}
+pp_cplan_bs_olive_rotations_4 = {
+	value = pp_cplan_bm_olive_rotations_4_1
 }
 pp_cplan_bz_est_olive_rotations = {
 	value = 0
 	add = pp_cplan_bs_olive_rotations_1
 	add = pp_cplan_bs_olive_rotations_2
 	add = pp_cplan_bs_olive_rotations_3
+	add = pp_cplan_bs_olive_rotations_4
 }
 pp_cplan_bz_roi_olive_rotations = {
 	value = pp_cplan_bz_est_olive_rotations
@@ -12689,17 +12959,26 @@ pp_cplan_bs_potato_farm_2 = {
 }
 pp_cplan_bm_potato_farm_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.35 }
-	subtract = { value = "market.market_price(goods:potato)" multiply = 0.01 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.513 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.446 }
 }
 pp_cplan_bs_potato_farm_3 = {
 	value = pp_cplan_bm_potato_farm_3_1
+}
+pp_cplan_bm_potato_farm_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.35 }
+	subtract = { value = "market.market_price(goods:potato)" multiply = 0.01 }
+}
+pp_cplan_bs_potato_farm_4 = {
+	value = pp_cplan_bm_potato_farm_4_1
 }
 pp_cplan_bz_est_potato_farm = {
 	value = 0
 	add = pp_cplan_bs_potato_farm_1
 	add = pp_cplan_bs_potato_farm_2
 	add = pp_cplan_bs_potato_farm_3
+	add = pp_cplan_bs_potato_farm_4
 }
 pp_cplan_bz_roi_potato_farm = {
 	value = pp_cplan_bz_est_potato_farm
@@ -12730,17 +13009,26 @@ pp_cplan_bs_potato_farmstead_2 = {
 }
 pp_cplan_bm_potato_farmstead_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.328 }
-	subtract = { value = "market.market_price(goods:potato)" multiply = 0.01 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.339 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.295 }
 }
 pp_cplan_bs_potato_farmstead_3 = {
 	value = pp_cplan_bm_potato_farmstead_3_1
+}
+pp_cplan_bm_potato_farmstead_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.328 }
+	subtract = { value = "market.market_price(goods:potato)" multiply = 0.01 }
+}
+pp_cplan_bs_potato_farmstead_4 = {
+	value = pp_cplan_bm_potato_farmstead_4_1
 }
 pp_cplan_bz_est_potato_farmstead = {
 	value = 0
 	add = pp_cplan_bs_potato_farmstead_1
 	add = pp_cplan_bs_potato_farmstead_2
 	add = pp_cplan_bs_potato_farmstead_3
+	add = pp_cplan_bs_potato_farmstead_4
 }
 pp_cplan_bz_roi_potato_farmstead = {
 	value = pp_cplan_bz_est_potato_farmstead
@@ -12771,17 +13059,26 @@ pp_cplan_bs_potato_model_farm_2 = {
 }
 pp_cplan_bm_potato_model_farm_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 3.788 }
-	subtract = { value = "market.market_price(goods:potato)" multiply = 0.012 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.261 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.227 }
 }
 pp_cplan_bs_potato_model_farm_3 = {
 	value = pp_cplan_bm_potato_model_farm_3_1
+}
+pp_cplan_bm_potato_model_farm_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 3.788 }
+	subtract = { value = "market.market_price(goods:potato)" multiply = 0.012 }
+}
+pp_cplan_bs_potato_model_farm_4 = {
+	value = pp_cplan_bm_potato_model_farm_4_1
 }
 pp_cplan_bz_est_potato_model_farm = {
 	value = 0
 	add = pp_cplan_bs_potato_model_farm_1
 	add = pp_cplan_bs_potato_model_farm_2
 	add = pp_cplan_bs_potato_model_farm_3
+	add = pp_cplan_bs_potato_model_farm_4
 }
 pp_cplan_bz_roi_potato_model_farm = {
 	value = pp_cplan_bz_est_potato_model_farm
@@ -12822,17 +13119,26 @@ pp_cplan_bs_potato_rotations_2 = {
 }
 pp_cplan_bm_potato_rotations_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 2.809 }
-	subtract = { value = "market.market_price(goods:potato)" multiply = 0.008 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.332 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.289 }
 }
 pp_cplan_bs_potato_rotations_3 = {
 	value = pp_cplan_bm_potato_rotations_3_1
+}
+pp_cplan_bm_potato_rotations_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 2.809 }
+	subtract = { value = "market.market_price(goods:potato)" multiply = 0.008 }
+}
+pp_cplan_bs_potato_rotations_4 = {
+	value = pp_cplan_bm_potato_rotations_4_1
 }
 pp_cplan_bz_est_potato_rotations = {
 	value = 0
 	add = pp_cplan_bs_potato_rotations_1
 	add = pp_cplan_bs_potato_rotations_2
 	add = pp_cplan_bs_potato_rotations_3
+	add = pp_cplan_bs_potato_rotations_4
 }
 pp_cplan_bz_roi_potato_rotations = {
 	value = pp_cplan_bz_est_potato_rotations
@@ -13372,17 +13678,26 @@ pp_cplan_bs_rice_farm_2 = {
 }
 pp_cplan_bm_rice_farm_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.35 }
-	subtract = { value = "market.market_price(goods:rice)" multiply = 0.01 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.46 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.4 }
 }
 pp_cplan_bs_rice_farm_3 = {
 	value = pp_cplan_bm_rice_farm_3_1
+}
+pp_cplan_bm_rice_farm_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.35 }
+	subtract = { value = "market.market_price(goods:rice)" multiply = 0.01 }
+}
+pp_cplan_bs_rice_farm_4 = {
+	value = pp_cplan_bm_rice_farm_4_1
 }
 pp_cplan_bz_est_rice_farm = {
 	value = 0
 	add = pp_cplan_bs_rice_farm_1
 	add = pp_cplan_bs_rice_farm_2
 	add = pp_cplan_bs_rice_farm_3
+	add = pp_cplan_bs_rice_farm_4
 }
 pp_cplan_bz_roi_rice_farm = {
 	value = pp_cplan_bz_est_rice_farm
@@ -13413,17 +13728,26 @@ pp_cplan_bs_rice_farmstead_2 = {
 }
 pp_cplan_bm_rice_farmstead_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.328 }
-	subtract = { value = "market.market_price(goods:rice)" multiply = 0.01 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.291 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.253 }
 }
 pp_cplan_bs_rice_farmstead_3 = {
 	value = pp_cplan_bm_rice_farmstead_3_1
+}
+pp_cplan_bm_rice_farmstead_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.328 }
+	subtract = { value = "market.market_price(goods:rice)" multiply = 0.01 }
+}
+pp_cplan_bs_rice_farmstead_4 = {
+	value = pp_cplan_bm_rice_farmstead_4_1
 }
 pp_cplan_bz_est_rice_farmstead = {
 	value = 0
 	add = pp_cplan_bs_rice_farmstead_1
 	add = pp_cplan_bs_rice_farmstead_2
 	add = pp_cplan_bs_rice_farmstead_3
+	add = pp_cplan_bs_rice_farmstead_4
 }
 pp_cplan_bz_roi_rice_farmstead = {
 	value = pp_cplan_bz_est_rice_farmstead
@@ -13454,17 +13778,26 @@ pp_cplan_bs_rice_model_farm_2 = {
 }
 pp_cplan_bm_rice_model_farm_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 3.788 }
-	subtract = { value = "market.market_price(goods:rice)" multiply = 0.012 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.279 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.243 }
 }
 pp_cplan_bs_rice_model_farm_3 = {
 	value = pp_cplan_bm_rice_model_farm_3_1
+}
+pp_cplan_bm_rice_model_farm_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 3.788 }
+	subtract = { value = "market.market_price(goods:rice)" multiply = 0.012 }
+}
+pp_cplan_bs_rice_model_farm_4 = {
+	value = pp_cplan_bm_rice_model_farm_4_1
 }
 pp_cplan_bz_est_rice_model_farm = {
 	value = 0
 	add = pp_cplan_bs_rice_model_farm_1
 	add = pp_cplan_bs_rice_model_farm_2
 	add = pp_cplan_bs_rice_model_farm_3
+	add = pp_cplan_bs_rice_model_farm_4
 }
 pp_cplan_bz_roi_rice_model_farm = {
 	value = pp_cplan_bz_est_rice_model_farm
@@ -13505,17 +13838,26 @@ pp_cplan_bs_rice_rotations_2 = {
 }
 pp_cplan_bm_rice_rotations_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 2.809 }
-	subtract = { value = "market.market_price(goods:rice)" multiply = 0.008 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.34 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.296 }
 }
 pp_cplan_bs_rice_rotations_3 = {
 	value = pp_cplan_bm_rice_rotations_3_1
+}
+pp_cplan_bm_rice_rotations_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 2.809 }
+	subtract = { value = "market.market_price(goods:rice)" multiply = 0.008 }
+}
+pp_cplan_bs_rice_rotations_4 = {
+	value = pp_cplan_bm_rice_rotations_4_1
 }
 pp_cplan_bz_est_rice_rotations = {
 	value = 0
 	add = pp_cplan_bs_rice_rotations_1
 	add = pp_cplan_bs_rice_rotations_2
 	add = pp_cplan_bs_rice_rotations_3
+	add = pp_cplan_bs_rice_rotations_4
 }
 pp_cplan_bz_roi_rice_rotations = {
 	value = pp_cplan_bz_est_rice_rotations
@@ -14175,11 +14517,19 @@ pp_cplan_bs_sheep_farms_3 = {
 }
 pp_cplan_bm_sheep_farms_4_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:wool)" multiply = { value = modifier:local_wool_output_modifier add = 1 min = 0 } multiply = 0.008 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.019 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.215 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.187 }
 }
 pp_cplan_bs_sheep_farms_4 = {
 	value = pp_cplan_bm_sheep_farms_4_1
+}
+pp_cplan_bm_sheep_farms_5_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:wool)" multiply = { value = modifier:local_wool_output_modifier add = 1 min = 0 } multiply = 0.008 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.019 }
+}
+pp_cplan_bs_sheep_farms_5 = {
+	value = pp_cplan_bm_sheep_farms_5_1
 }
 pp_cplan_bz_est_sheep_farms = {
 	value = 0
@@ -14187,6 +14537,7 @@ pp_cplan_bz_est_sheep_farms = {
 	add = pp_cplan_bs_sheep_farms_2
 	add = pp_cplan_bs_sheep_farms_3
 	add = pp_cplan_bs_sheep_farms_4
+	add = pp_cplan_bs_sheep_farms_5
 }
 pp_cplan_bz_roi_sheep_farms = {
 	value = pp_cplan_bz_est_sheep_farms
@@ -14244,16 +14595,25 @@ pp_cplan_bs_shoen_1 = {
 }
 pp_cplan_bm_shoen_2_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:lumber)" multiply = { value = modifier:local_lumber_output_modifier add = 1 min = 0 } multiply = 0.011 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.018 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.215 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.187 }
 }
 pp_cplan_bs_shoen_2 = {
 	value = pp_cplan_bm_shoen_2_1
+}
+pp_cplan_bm_shoen_3_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:lumber)" multiply = { value = modifier:local_lumber_output_modifier add = 1 min = 0 } multiply = 0.011 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.018 }
+}
+pp_cplan_bs_shoen_3 = {
+	value = pp_cplan_bm_shoen_3_1
 }
 pp_cplan_bz_est_shoen = {
 	value = 0
 	add = pp_cplan_bs_shoen_1
 	add = pp_cplan_bs_shoen_2
+	add = pp_cplan_bs_shoen_3
 }
 pp_cplan_bz_roi_shoen = {
 	value = pp_cplan_bz_est_shoen
@@ -14998,16 +15358,25 @@ pp_cplan_bs_tatara_1 = {
 }
 pp_cplan_bm_tatara_2_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:tools)" multiply = { value = modifier:local_tools_output_modifier add = 1 min = 0 } multiply = 0.011 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.034 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.215 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.187 }
 }
 pp_cplan_bs_tatara_2 = {
 	value = pp_cplan_bm_tatara_2_1
+}
+pp_cplan_bm_tatara_3_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:tools)" multiply = { value = modifier:local_tools_output_modifier add = 1 min = 0 } multiply = 0.011 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.034 }
+}
+pp_cplan_bs_tatara_3 = {
+	value = pp_cplan_bm_tatara_3_1
 }
 pp_cplan_bz_est_tatara = {
 	value = 0
 	add = pp_cplan_bs_tatara_1
 	add = pp_cplan_bs_tatara_2
+	add = pp_cplan_bs_tatara_3
 }
 pp_cplan_bz_roi_tatara = {
 	value = pp_cplan_bz_est_tatara
@@ -15961,17 +16330,26 @@ pp_cplan_bs_wheat_farm_2 = {
 }
 pp_cplan_bm_wheat_farm_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.35 }
-	subtract = { value = "market.market_price(goods:wheat)" multiply = 0.01 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.389 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.338 }
 }
 pp_cplan_bs_wheat_farm_3 = {
 	value = pp_cplan_bm_wheat_farm_3_1
+}
+pp_cplan_bm_wheat_farm_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.35 }
+	subtract = { value = "market.market_price(goods:wheat)" multiply = 0.01 }
+}
+pp_cplan_bs_wheat_farm_4 = {
+	value = pp_cplan_bm_wheat_farm_4_1
 }
 pp_cplan_bz_est_wheat_farm = {
 	value = 0
 	add = pp_cplan_bs_wheat_farm_1
 	add = pp_cplan_bs_wheat_farm_2
 	add = pp_cplan_bs_wheat_farm_3
+	add = pp_cplan_bs_wheat_farm_4
 }
 pp_cplan_bz_roi_wheat_farm = {
 	value = pp_cplan_bz_est_wheat_farm
@@ -16002,17 +16380,26 @@ pp_cplan_bs_wheat_farmstead_2 = {
 }
 pp_cplan_bm_wheat_farmstead_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.328 }
-	subtract = { value = "market.market_price(goods:wheat)" multiply = 0.01 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.351 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.305 }
 }
 pp_cplan_bs_wheat_farmstead_3 = {
 	value = pp_cplan_bm_wheat_farmstead_3_1
+}
+pp_cplan_bm_wheat_farmstead_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.328 }
+	subtract = { value = "market.market_price(goods:wheat)" multiply = 0.01 }
+}
+pp_cplan_bs_wheat_farmstead_4 = {
+	value = pp_cplan_bm_wheat_farmstead_4_1
 }
 pp_cplan_bz_est_wheat_farmstead = {
 	value = 0
 	add = pp_cplan_bs_wheat_farmstead_1
 	add = pp_cplan_bs_wheat_farmstead_2
 	add = pp_cplan_bs_wheat_farmstead_3
+	add = pp_cplan_bs_wheat_farmstead_4
 }
 pp_cplan_bz_roi_wheat_farmstead = {
 	value = pp_cplan_bz_est_wheat_farmstead
@@ -16043,17 +16430,26 @@ pp_cplan_bs_wheat_model_farm_2 = {
 }
 pp_cplan_bm_wheat_model_farm_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 3.788 }
-	subtract = { value = "market.market_price(goods:wheat)" multiply = 0.012 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.292 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.254 }
 }
 pp_cplan_bs_wheat_model_farm_3 = {
 	value = pp_cplan_bm_wheat_model_farm_3_1
+}
+pp_cplan_bm_wheat_model_farm_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 3.788 }
+	subtract = { value = "market.market_price(goods:wheat)" multiply = 0.012 }
+}
+pp_cplan_bs_wheat_model_farm_4 = {
+	value = pp_cplan_bm_wheat_model_farm_4_1
 }
 pp_cplan_bz_est_wheat_model_farm = {
 	value = 0
 	add = pp_cplan_bs_wheat_model_farm_1
 	add = pp_cplan_bs_wheat_model_farm_2
 	add = pp_cplan_bs_wheat_model_farm_3
+	add = pp_cplan_bs_wheat_model_farm_4
 }
 pp_cplan_bz_roi_wheat_model_farm = {
 	value = pp_cplan_bz_est_wheat_model_farm
@@ -16094,17 +16490,26 @@ pp_cplan_bs_wheat_rotations_2 = {
 }
 pp_cplan_bm_wheat_rotations_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 2.809 }
-	subtract = { value = "market.market_price(goods:wheat)" multiply = 0.008 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.35 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.304 }
 }
 pp_cplan_bs_wheat_rotations_3 = {
 	value = pp_cplan_bm_wheat_rotations_3_1
+}
+pp_cplan_bm_wheat_rotations_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 2.809 }
+	subtract = { value = "market.market_price(goods:wheat)" multiply = 0.008 }
+}
+pp_cplan_bs_wheat_rotations_4 = {
+	value = pp_cplan_bm_wheat_rotations_4_1
 }
 pp_cplan_bz_est_wheat_rotations = {
 	value = 0
 	add = pp_cplan_bs_wheat_rotations_1
 	add = pp_cplan_bs_wheat_rotations_2
 	add = pp_cplan_bs_wheat_rotations_3
+	add = pp_cplan_bs_wheat_rotations_4
 }
 pp_cplan_bz_roi_wheat_rotations = {
 	value = pp_cplan_bz_est_wheat_rotations

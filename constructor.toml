@@ -1304,6 +1304,80 @@ extra_share_spare_buildings = ["cookshop", "public_kitchen"]                   #
 break_even_share = 0.27
 open_share = 0.29
 
+[labour_threshold]
+# Peasant buildings let their people go when labour gets dear (2026-12-01, Jan; labour_threshold.py). Every peasant
+# building with a goods output gets a slot "Hired Hands": labour in, the floor-pinned dummy good out. At neutral_price
+# the slot nets nothing; above it the building loses labour x the difference, and it turns unprofitable (lays workers
+# off, who then make the common good as idle peasants) at its group's leave price when it earns the median profit of
+# its kind: labour per level = profit / (leave price - neutral_price). Better land and higher production efficiency
+# leave later, poorer ones earlier. Prices in gold (labour's floor is 1, its default 5).
+# Sized on run 884e49e6 (pp_workspace/labour_study/threshold_model.py, static): with the common good at 2.0 the world's
+# labour price goes 1.05 -> 1.19 in 1342 and 1.29 -> 1.44 in 1837; 3.5 % of peasant building levels are out in 1342,
+# 4-5 % later, most of them in the tight markets (Cologne 1502: 749 of 2,122). Lower leave prices or a smaller common
+# good put more out everywhere (leave prices 0.3 lower at 3.0: 9 %; these at 1.0: 11 %).
+good = "manual_labor"
+paid_in = "offset"
+neutral_price = 1.15
+method = "hired_hands"
+
+[labour_threshold.groups]
+# leave price of the median building of the group; farm tiers leave later the higher they are
+tier0 = 1.8       # crop and cattle farms
+tier1 = 2.1       # farmsteads
+tier2 = 2.5       # rotations
+tier3 = 3.0       # model farms
+base = 1.9        # villages, orchards, sheep farms and the other first-tier peasant buildings
+upgrade = 2.3     # their upgrades that still employ peasants
+
+[labour_threshold.buildings]
+# profit = median profit per level a month of staffed buildings in run 884e49e6 (seven dates 1342-1837); "group
+# median" where the run has under 500 levels. pp_workspace/labour_study/emit_threshold_config.py prints this table.
+cattle_farm = { group = "tier0", profit = 0.23 }
+cattle_farmstead = { group = "tier1", profit = 0.37 }
+cattle_model_farm = { group = "tier3", profit = 0.46 }
+cattle_rotations = { group = "tier2", profit = 0.44 }
+elephant_hunting_grounds = { group = "base", profit = 0.14 }  # group median
+eng_royal_forest = { group = "base", profit = 0.14 }          # group median
+fishing_village = { group = "base", profit = 0.06 }
+forest_village = { group = "base", profit = 0.14 }
+fruit_orchard = { group = "base", profit = 0.14 }
+hurdled_sheepcotes = { group = "upgrade", profit = 0.30 }
+legume_farm = { group = "tier0", profit = 0.21 }
+legume_farmstead = { group = "tier1", profit = 0.27 }
+legume_model_farm = { group = "tier3", profit = 0.38 }
+legume_rotations = { group = "tier2", profit = 0.36 }
+maghreb_palm_irrigation = { group = "base", profit = 0.14 }   # group median
+maize_farm = { group = "tier0", profit = 0.25 }
+maize_farmstead = { group = "tier1", profit = 0.27 }          # group median
+maize_model_farm = { group = "tier3", profit = 0.40 }
+maize_rotations = { group = "tier2", profit = 0.35 }
+market_village = { group = "base", profit = 0.06 }
+millet_farm = { group = "tier0", profit = 0.20 }
+millet_farmstead = { group = "tier1", profit = 0.22 }
+millet_model_farm = { group = "tier3", profit = 0.40 }
+millet_rotations = { group = "tier2", profit = 0.34 }
+net_curing_yard = { group = "upgrade", profit = 0.10 }
+nursery_orchard = { group = "upgrade", profit = 0.21 }
+olive_farm = { group = "tier0", profit = 0.20 }
+olive_farmstead = { group = "tier1", profit = 0.17 }
+olive_model_farm = { group = "tier3", profit = 0.42 }         # group median
+olive_rotations = { group = "tier2", profit = 0.32 }
+potato_farm = { group = "tier0", profit = 0.29 }
+potato_farmstead = { group = "tier1", profit = 0.28 }
+potato_model_farm = { group = "tier3", profit = 0.42 }
+potato_rotations = { group = "tier2", profit = 0.39 }
+rice_farm = { group = "tier0", profit = 0.26 }
+rice_farmstead = { group = "tier1", profit = 0.24 }
+rice_model_farm = { group = "tier3", profit = 0.45 }
+rice_rotations = { group = "tier2", profit = 0.40 }
+sheep_farms = { group = "base", profit = 0.14 }
+shoen = { group = "base", profit = 0.14 }                     # group median
+tatara = { group = "base", profit = 0.14 }                    # group median
+wheat_farm = { group = "tier0", profit = 0.22 }
+wheat_farmstead = { group = "tier1", profit = 0.29 }
+wheat_model_farm = { group = "tier3", profit = 0.47 }
+wheat_rotations = { group = "tier2", profit = 0.41 }
+
 [farm_level_cost]
 # Farms (footprint farm_land) repeat their levels cheaper: this factor x the goods-derived increase_per_level_cost
 # (2026-09-30, reduce farm scaling). The increase-cost rule and the crop farm generator apply it.

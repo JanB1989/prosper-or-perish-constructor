@@ -108,6 +108,39 @@
   `location_and_owner_can_build`, which reads the unlock.
   Icon: the Hiring Fair art at 256 px (`main_menu/gfx/interface/advance/pp_day_labour.dds`). Not tested in game.
 
+## Labour Thresholds 2026-12-01
+
+Jan: peasant buildings carry labour sized to a threshold, so they turn unprofitable and let their people go at
+set labour prices, step by step; a market where labour got dear recovers because its farms fire people. First
+shot, not tested in game, no run.
+
+- **Hired Hands slot** (`labour_threshold.py`, `[labour_threshold]`, finalize step of `ppc build` / `ppc sync`,
+  `tests/test_labour_threshold.py`): every peasant building with a goods output (45: the 32 crop and cattle farm
+  tiers, villages, orchards, sheep farms, ...) gets one more one-method slot `pp_<building>_hired_hands`: labour
+  in, `offset` out (labour x the neutral price 1.15). At 1.15 the slot nets nothing; above it the building loses
+  labour x the difference. Labour per level = the building's median profit per level in run 884e49e6 / (its
+  group's leave price - 1.15): groups tier0 1.8, tier1 2.1, tier2 2.5, tier3 3.0, base 1.9, upgrade 2.3. Wheat
+  farm 0.338 labour, model farm 0.254. A building above the median profit leaves later, one below it earlier. The
+  slot is written before the last slot, so the AI's margin gate still reads the gate method.
+- **Why `offset` pays:** labour and `offset` both start a game at 5 and fall to their floor 1 at the same monthly
+  rate, so the slot is neutral through the start (a test keeps their default prices equal).
+- **Common good** `base_production` 3.0 -> 2.0 (`pp_goods_manual_labor.txt`). Labour's default price stays 5: it
+  sets the floor every recipe is balanced on.
+- **Hiring Fair** employs 250 peasants a level (750): a level took 750 idle peasants and their common labour out
+  of the market, more than it made.
+- **Engine facts behind the sizing** (private `market_allocation_141.md`; behaviour only here): the common good is
+  `base_production` x the market's idle peasants and no modifier scales it; a market's stock has one ceiling for
+  every good, set by the market centre, does not decay, and counts a third of itself as supply in the price, so
+  in a busy market the labour price mostly reads that stock against labour use; the AI stops building producers of
+  a good at 90 % of the ceiling, so labour yards are only built where the stock is drawn down.
+- **Model** (`pp_workspace/labour_study/threshold_model.py`, static, run 884e49e6, no AI response): world labour
+  price 1.05 -> 1.19 in 1342, 1.29 -> 1.44 in 1837; labour used 5.1k -> 13.0k and 50k -> 69k units; peasant
+  building levels out 3.5 % in 1342, 4-5 % later, concentrated (Cologne 1502: 749 of 2,122 levels, price 1.85);
+  other buildings' labour out about 2 %; yards needed in 4-6 markets from 1702 (about 200 units). Lower leave
+  prices (1.5 for tier0) at 3.0 put 9 % out; these leave prices at 1.0 put 11 % out and yards in 13 markets.
+- **Watch:** farms laid off in the first years of a new game; food in the tight markets (a laid-off farm makes
+  no Province Food); the AI still builds farms where labour is dear (the gate does not read the slot).
+
 ## Farm Tiers 2026-11-28
 
 - What (Jan, 2026-11-28; not tested in game): the crop farm tiers 0-3 (all eight chains, cattle included) take more

@@ -62,6 +62,18 @@ REPLACE:sheep_farms = {
             category = building_maintenance
         }
     }
+    # >>> labour_threshold
+    unique_production_methods = {
+        pp_sheep_farms_hired_hands = {
+            icon_type = goods
+            icon = manual_labor
+            manual_labor = 0.187
+            produced = offset
+            output = 0.215
+            category = building_maintenance
+        }
+    }
+    # <<< labour_threshold
     unique_production_methods = {
         pp_sheep_farms_market_sales = {
             icon_type = goods

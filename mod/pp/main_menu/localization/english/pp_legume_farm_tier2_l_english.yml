@@ -2,7 +2,7 @@
 
 # >>> eu5-building-pipeline:legume_rotations:localization
   legume_rotations: "Pulse Rotation Farm"
-  legume_rotations_desc: "Pulses move through the rotation and leave the soil richer for the grain that follows. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+  legume_rotations_desc: "Pulses move through the rotation and leave the soil richer for the grain that follows. It can also be built in the [ShowClimateName('oceanic')] [climate|e], on flood plains, deltas and valleys, and on [ShowModifier('pp_wb_soil_clay')] or [ShowModifier('pp_wb_soil_silt')] soil, outside the cold north and the rainforest. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
   legume_rotations_slot_0: "Fields"
   legume_rotations_slot_1: "Beekeeping"
   legume_rotations_slot_2: "Cultivation"

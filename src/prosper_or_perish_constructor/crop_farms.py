@@ -43,6 +43,15 @@ the native trigger lists the sub-continents and regions where the good is an est
 general advance is rendered in the crop's tier-0 blueprint. ``country_potential`` is not evaluated by the offline start
 placement (``worldbuilder/start_rules.py`` tests ``location_potential`` and ``allow`` only), so a gated crop's
 location gate alone decides where it may be placed at game start.
+
+Staple sites (2026-12-01, Jan): an upgrade tier may stand on more locations than the tier below it, never on fewer
+("the same set of locations plus more"). ``[[crops.sites]]`` gives a tier the sites it adds (a location rule on what
+never changes: climate, vegetation, topography, soil, river, coast, lake, raw material, geography) and the sentence its
+description gets; it is rendered as the trigger ``pp_<building>_new_sites``, and the tier's ``location_potential`` is
+an OR of the first tier's trigger and the new-sites triggers of every tier up to it. The first tier keeps its rule, so
+the start placement (first tiers only) does not move. ``[[site_lines]]`` renders the same kind of trigger for the
+hand-kept orchard and sheep tiers, whose blueprints name it. ``tests/test_staple_sites.py`` proves every tier a
+superset of the one below it.
 """
 
 from __future__ import annotations
@@ -111,9 +120,21 @@ class Crop:
     location_rule_standalone: bool
     base_labour: dict[int, float] | None
     methods: tuple[CropMethod, ...]
+    # staple sites (2026-12-01, Jan): tier -> the sites that tier adds to the ones below it ([[crops.sites]])
+    sites: dict[int, "SiteStage"] = field(default_factory=dict)
 
     def tier_methods(self, tier: int) -> tuple[CropMethod, ...]:
         return tuple(method for method in self.methods if method.tier == tier)
+
+
+@dataclass(frozen=True)
+class SiteStage:
+    """Sites one upgrade tier adds to its line: a location rule (only what never changes for a location) and the
+    sentence the building's description gets."""
+
+    building: str
+    rule: str
+    text: str
 
 
 @dataclass(frozen=True)
@@ -191,6 +212,14 @@ def load_crop_table(repo: Path) -> CropTable:
                 if base_labour is None
                 else {k: float(v) for k, v in _tiered(base_labour, f"{name}.base_labour").items()},
                 methods=methods,
+                sites={
+                    int(site["tier"]): SiteStage(
+                        building=f"{item['stem']}_{_tiered(raw['general']['tier_suffix'], 'general.tier_suffix')[int(site['tier'])]}",
+                        rule=str(site["rule"]).strip("\n"),
+                        text=str(site["text"]),
+                    )
+                    for site in item.get("sites", [])
+                },
             )
         )
     table = CropTable(raw=raw, crops=tuple(crops))
@@ -225,6 +254,14 @@ def _validate_table(table: CropTable) -> None:
                 raise ValueError(f"{TABLE_RELATIVE_PATH}: {crop.stem}.{method.key} names unknown advance {method.advance}")
         if crop.gated and crop.good not in table.gated_goods:
             raise ValueError(f"{TABLE_RELATIVE_PATH}: gated crop {crop.stem} is missing from [unlocks].goods")
+        for tier in crop.sites:
+            if tier not in TIERS or tier == 0:
+                raise ValueError(f"{TABLE_RELATIVE_PATH}: crop {crop.stem} sites name tier {tier}; the first tier keeps its rule")
+        if len(crop.sites) != len(table.raw["crops"][stems.index(crop.stem)].get("sites", [])):
+            raise ValueError(f"{TABLE_RELATIVE_PATH}: crop {crop.stem} lists a tier's sites twice")
+    lines = [str(line["building"]) for line in table.raw.get("site_lines", [])]
+    if len(set(lines)) != len(lines):
+        raise ValueError(f"{TABLE_RELATIVE_PATH}: [[site_lines]] lists a building twice")
     for good in table.gated_goods:
         if not any(crop.good == good and crop.gated for crop in table.crops):
             raise ValueError(f"{TABLE_RELATIVE_PATH}: [unlocks].goods names {good}, which is not a gated crop")
@@ -335,6 +372,24 @@ def native_trigger(crop: Crop) -> str:
 
 def location_trigger(crop: Crop) -> str:
     return f"pp_{crop.stem}_farm_location_potential"
+
+
+def site_trigger(building: str) -> str:
+    """The scripted trigger with the sites an upgrade tier adds to its line (staple sites, 2026-12-01)."""
+    return f"pp_{building}_new_sites"
+
+
+def location_potential_entries(table: CropTable, crop: Crop, tier: int) -> list[str]:
+    """The tier's location rule as an OR of triggers: the first tier's rule, then the sites every tier up to this one
+    adds. Each tier repeats the entries of the tier below it, so its sites are always a superset of them: an
+    ``obsolete`` successor is refused nowhere its predecessor could stand."""
+    return [location_trigger(crop)] + [site_trigger(crop.sites[t].building) for t in TIERS if 0 < t <= tier and t in crop.sites]
+
+
+def site_lines(table: CropTable) -> list[SiteStage]:
+    """The sites the hand-kept orchard and sheep tiers add ([[site_lines]]; their blueprints name the triggers)."""
+    return [SiteStage(building=str(item["building"]), rule=str(item["rule"]).strip("\n"), text=str(item.get("text", "")))
+            for item in table.raw.get("site_lines", [])]
 
 
 # ---------------------------------------------------------------------------------------------------------- context
@@ -636,7 +691,11 @@ def render_blueprint(table: CropTable, crop: Crop, tier: int, context: RenderCon
     body.append(f"build_time = {table.tier_value('tier_build_time', tier)}")
     body.append(f"construction_demand = {table.tier_value('tier_construction_demand', tier)}")
     body.append("")
-    body.extend(["location_potential = {", f"    {location_trigger(crop)} = yes", "}"])
+    potential = location_potential_entries(table, crop, tier)
+    if len(potential) == 1:
+        body.extend(["location_potential = {", f"    {potential[0]} = yes", "}"])
+    else:
+        body.extend(["location_potential = {", "    OR = {", *(f"        {entry} = yes" for entry in potential), "    }", "}"])
     if crop.gated:
         body.extend(
             [
@@ -693,8 +752,9 @@ def render_blueprint(table: CropTable, crop: Crop, tier: int, context: RenderCon
     labour_methods[provision] = "keep"
 
     # ---- localization
+    site_text = f"{crop.sites[tier].text} " if tier in crop.sites else ""
     entries: dict[str, str] = {building: crop.names[tier],
-                               f"{building}_desc": f"{crop.descs[tier]} {provisioning.STORE_DESC}"}
+                               f"{building}_desc": f"{crop.descs[tier]} {site_text}{provisioning.STORE_DESC}"}
     slot_labels = {
         "base": crop.slot0_name,
         "cultivation": str(loc.get("slot_cultivation", "Cultivation")),
@@ -1006,6 +1066,14 @@ def render_triggers(table: CropTable, gates: Mapping[str, RgoUnlockGate]) -> str
         if not crop.location_rule_standalone:
             lines.append(f"\t{base} = yes")
         lines.extend(f"\t{line}" if line.strip() else "" for line in crop.location_rule.splitlines())
+        lines.append("}")
+        lines.append("")
+    # staple sites (2026-12-01, Jan): what each upgrade tier adds to the sites of the tier below it
+    stages = [crop.sites[tier] for crop in table.crops for tier in TIERS if tier in crop.sites] + site_lines(table)
+    for stage in stages:
+        lines.append(f"{site_trigger(stage.building)} = {{")
+        lines.append("\tis_ownable = yes")
+        lines.extend(f"\t{line}" if line.strip() else "" for line in stage.rule.splitlines())
         lines.append("}")
         lines.append("")
     for crop in table.crops:

@@ -1889,7 +1889,7 @@
 
 # >>> eu5-building-pipeline:cattle_farmstead:localization
   cattle_farmstead: "Cattle Farmstead"
-  cattle_farmstead_desc: "Stall feeding and manure yards carry the herd through the lean months. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+  cattle_farmstead_desc: "Stall feeding and manure yards carry the herd through the lean months. It can also be built on grassland, savanna and scrub outside the subpolar and arctic lands. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
   cattle_farmstead_slot_0: "Pastures"
   cattle_farmstead_slot_1: "Cultivation"
   cattle_farmstead_slot_2: "Provisioning"
@@ -1906,7 +1906,7 @@
 
 # >>> eu5-building-pipeline:cattle_rotations:localization
   cattle_rotations: "Cattle Ley Farm"
-  cattle_rotations_desc: "Sown leys and fodder crops let the herd graze fields that rest from grain. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+  cattle_rotations_desc: "Sown leys and fodder crops let the herd graze fields that rest from grain. It can also be built on marsh, swamp and flood plains and in broadleaf and mixed woods, outside the tropics and the far north. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
   cattle_rotations_slot_0: "Pastures"
   cattle_rotations_slot_1: "Cultivation"
   cattle_rotations_slot_2: "Provisioning"
@@ -1925,7 +1925,7 @@
 
 # >>> eu5-building-pipeline:cattle_model_farm:localization
   cattle_model_farm: "Cattle Model Farm"
-  cattle_model_farm_desc: "Selected breeding stock, dairies and fodder leys raise cattle on a larger managed farm. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+  cattle_model_farm_desc: "Selected breeding stock, dairies and fodder leys raise cattle on a larger managed farm. It can also be built everywhere else, except in jungle, swamp, desert and tundra and in the [ShowClimateName('arctic')] [climate|e]. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
   cattle_model_farm_slot_0: "Pastures"
   cattle_model_farm_slot_1: "Cultivation"
   cattle_model_farm_slot_2: "Provisioning"
@@ -5757,7 +5757,7 @@ PP_BUILDING_MAINTENANCE_RULE_ACTIVE: ""
 
 # >>> eu5-building-pipeline:legume_farmstead:localization
   legume_farmstead: "Legume Farmstead"
-  legume_farmstead_desc: "Fodder leys and sealed seed jars tie pulse growing to the village livestock. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+  legume_farmstead_desc: "Fodder leys and sealed seed jars tie pulse growing to the village livestock. It can also be built in the [ShowClimateName('mediterranean')] [climate|e], and on [ShowModifier('pp_wb_soil_sand')] soil in the warm [climate|e]. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
   legume_farmstead_slot_0: "Fields"
   legume_farmstead_slot_1: "Beekeeping"
   legume_farmstead_slot_2: "Cultivation"
@@ -5779,7 +5779,7 @@ PP_BUILDING_MAINTENANCE_RULE_ACTIVE: ""
 
 # >>> eu5-building-pipeline:legume_rotations:localization
   legume_rotations: "Pulse Rotation Farm"
-  legume_rotations_desc: "Pulses move through the rotation and leave the soil richer for the grain that follows. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+  legume_rotations_desc: "Pulses move through the rotation and leave the soil richer for the grain that follows. It can also be built in the [ShowClimateName('oceanic')] [climate|e], on flood plains, deltas and valleys, and on [ShowModifier('pp_wb_soil_clay')] or [ShowModifier('pp_wb_soil_silt')] soil, outside the cold north and the rainforest. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
   legume_rotations_slot_0: "Fields"
   legume_rotations_slot_1: "Beekeeping"
   legume_rotations_slot_2: "Cultivation"
@@ -5803,7 +5803,7 @@ PP_BUILDING_MAINTENANCE_RULE_ACTIVE: ""
 
 # >>> eu5-building-pipeline:legume_model_farm:localization
   legume_model_farm: "Legume Model Farm"
-  legume_model_farm_desc: "Drilled pulse rows and seed ledgers raise legumes on a larger managed farm. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+  legume_model_farm_desc: "Drilled pulse rows and seed ledgers raise legumes on a larger managed farm. It can also be built on flat and rolling land, [ShowTopographyName('hills')] and [ShowTopographyName('plateau')] in the continental and cold steppe [climate|e]. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
   legume_model_farm_slot_0: "Fields"
   legume_model_farm_slot_1: "Cultivation"
   legume_model_farm_slot_2: "Provisioning"
@@ -7225,7 +7225,7 @@ PP_BUILDING_MAINTENANCE_RULE_ACTIVE: ""
 
 # >>> eu5-building-pipeline:millet_farmstead:localization
   millet_farmstead: "Millet Farmstead"
-  millet_farmstead_desc: "Manured plots and sealed seed stores steady the millet harvest. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+  millet_farmstead_desc: "Manured plots and sealed seed stores steady the millet harvest. It can also be built on open land, grassland, savanna, scrub, thicket and dry forest, in the [ShowClimateName('ha1300_climate_savanna')] and [ShowClimateName('hot_semi_arid')] [climate|e] of Africa and Asia. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
   millet_farmstead_slot_0: "Fields"
   millet_farmstead_slot_1: "Cultivation"
   millet_farmstead_slot_2: "Provisioning"
@@ -7242,7 +7242,7 @@ PP_BUILDING_MAINTENANCE_RULE_ACTIVE: ""
 
 # >>> eu5-building-pipeline:millet_rotations:localization
   millet_rotations: "Millet Rotation Farm"
-  millet_rotations_desc: "Millet takes turns with fallow and pulses to keep thin soils working. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+  millet_rotations_desc: "Millet takes turns with fallow and pulses to keep thin soils working. It can also be built on open land in the steppe, continental and Mediterranean [climate|e] of Europe, Asia and Africa. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
   millet_rotations_slot_0: "Fields"
   millet_rotations_slot_1: "Cultivation"
   millet_rotations_slot_2: "Provisioning"
@@ -7261,7 +7261,7 @@ PP_BUILDING_MAINTENANCE_RULE_ACTIVE: ""
 
 # >>> eu5-building-pipeline:millet_model_farm:localization
   millet_model_farm: "Millet Model Farm"
-  millet_model_farm_desc: "Drilled rows, horse teams and field accounts raise millet on a larger managed farm. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+  millet_model_farm_desc: "Drilled rows, horse teams and field accounts raise millet on a larger managed farm. It can also be built on open land in every warm [climate|e], the Americas and Australia included. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
   millet_model_farm_slot_0: "Fields"
   millet_model_farm_slot_1: "Cultivation"
   millet_model_farm_slot_2: "Provisioning"
@@ -8684,7 +8684,7 @@ PP_TRADE_REACH_MERCHANT_BODY: "Merchant federation or trading company"
 
 # >>> eu5-building-pipeline:nursery_orchard:localization
   nursery_orchard: "Nursery Orchard"
-  nursery_orchard_desc: "Nursery orchards use young tree rows, waxed grafts, baskets, and storage crocks to replace poor trees and steady fruit harvests. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+  nursery_orchard_desc: "Nursery orchards use young tree rows, waxed grafts, baskets, and storage crocks to replace poor trees and steady fruit harvests. It can also be built in the Mediterranean, subtropical, tropical, savanna and monsoon [climate|e] away from [ShowTopographyName('mountains')], wetlands, marsh and swamp, and in hot dry lands along a [river|e]. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
   nursery_orchard_slot_0: "Fruit Trees"
   nursery_orchard_slot_1: "Beekeeping"
   nursery_orchard_slot_2: "Nursery Rows"
@@ -8822,7 +8822,7 @@ PP_TRADE_REACH_MERCHANT_BODY: "Merchant federation or trading company"
 
 # >>> eu5-building-pipeline:olive_farmstead:localization
   olive_farmstead: "Olive Farmstead"
-  olive_farmstead_desc: "Manured groves and a small press turn the harvest into stored oil. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+  olive_farmstead_desc: "Manured groves and a small press turn the harvest into stored oil. It can also be built in the semi-arid [climate|e] of Iberia, the Maghreb, the Fertile Crescent and Egypt, on land with a farming or herding [raw_material|e] or on farmland. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
   olive_farmstead_slot_0: "Groves"
   olive_farmstead_slot_1: "Cultivation"
   olive_farmstead_slot_2: "Provisioning"
@@ -8839,7 +8839,7 @@ PP_TRADE_REACH_MERCHANT_BODY: "Merchant federation or trading company"
 
 # >>> eu5-building-pipeline:olive_rotations:localization
   olive_rotations: "Olive Estate"
-  olive_rotations_desc: "Grafted trees and tended terraces make the groves bear more evenly. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+  olive_rotations_desc: "Grafted trees and tended terraces make the groves bear more evenly. It can also be built in the arid and semi-arid [climate|e] of Mexico and South America, except on [ShowTopographyName('mountains')], on land with a farming or herding [raw_material|e] or on farmland. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
   olive_rotations_slot_0: "Groves"
   olive_rotations_slot_1: "Cultivation"
   olive_rotations_slot_2: "Provisioning"
@@ -8858,7 +8858,7 @@ PP_TRADE_REACH_MERCHANT_BODY: "Merchant federation or trading company"
 
 # >>> eu5-building-pipeline:olive_model_farm:localization
   olive_model_farm: "Olive Model Estate"
-  olive_model_farm_desc: "Beam presses, oil stores and hired hands work the groves as one managed estate. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+  olive_model_farm_desc: "Beam presses, oil stores and hired hands work the groves as one managed estate. It can also be built on [ShowTopographyName('hills')], rolling land and valleys with [ShowClimateName('oceanic')] or [ShowClimateName('subtropical')] [climate|e] in Italy, Iberia and the Balkans, on land with a farming or herding [raw_material|e] or on farmland. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
   olive_model_farm_slot_0: "Groves"
   olive_model_farm_slot_1: "Cultivation"
   olive_model_farm_slot_2: "Provisioning"
@@ -9024,7 +9024,7 @@ PP_TRADE_REACH_MERCHANT_BODY: "Merchant federation or trading company"
 
 # >>> eu5-building-pipeline:pomological_orchard:localization
   pomological_orchard: "Grafted Orchard"
-  pomological_orchard_desc: "Grafted orchards use nursery stock, pruning, trellises, and cultivar records to raise more reliable fruit crops. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+  pomological_orchard_desc: "Grafted orchards use nursery stock, pruning, trellises, and cultivar records to raise more reliable fruit crops. It can also be built in the oceanic and continental [climate|e], except on [ShowTopographyName('mountains')] and in swamp, and in the cold steppe along a [river|e]. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
   pomological_orchard_slot_0: "Fruit Trees"
   pomological_orchard_slot_1: "Beekeeping"
   pomological_orchard_slot_2: "Grafted Rows"
@@ -9094,7 +9094,7 @@ PP_TRADE_REACH_MERCHANT_BODY: "Merchant federation or trading company"
 
 # >>> eu5-building-pipeline:potato_farmstead:localization
   potato_farmstead: "Potato Farmstead"
-  potato_farmstead_desc: "Manured ridges grow the crop and earth clamps keep the seed potatoes through winter. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+  potato_farmstead_desc: "Manured ridges grow the crop and earth clamps keep the seed potatoes through winter. It can also be built on the cold high plains of the Andes, where the potato was first grown. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
   potato_farmstead_slot_0: "Fields"
   potato_farmstead_slot_1: "Cultivation"
   potato_farmstead_slot_2: "Provisioning"
@@ -9130,7 +9130,7 @@ PP_TRADE_REACH_MERCHANT_BODY: "Merchant federation or trading company"
 
 # >>> eu5-building-pipeline:potato_model_farm:localization
   potato_model_farm: "Potato Model Farm"
-  potato_model_farm_desc: "Drilled ridges, planned clamps and field accounts raise potatoes on a larger managed farm. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+  potato_model_farm_desc: "Drilled ridges, planned clamps and field accounts raise potatoes on a larger managed farm. It can also be built in the [ShowClimateName('subpolar')] [climate|e], except on tundra. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
   potato_model_farm_slot_0: "Fields"
   potato_model_farm_slot_1: "Cultivation"
   potato_model_farm_slot_2: "Provisioning"
@@ -9526,7 +9526,7 @@ PP_RGO_CHIP_HELP: "The raw material this [location|e] produces. Its natural [rgo
 
 # >>> eu5-building-pipeline:rice_farmstead:localization
   rice_farmstead: "Rice Farmstead"
-  rice_farmstead_desc: "Earth bunds and wooden sluices hold water on the paddies through the season. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+  rice_farmstead_desc: "Earth bunds and wooden sluices hold water on the paddies through the season. It can also be built in the [ShowClimateName('arid')] and [ShowClimateName('hot_semi_arid')] [climate|e] where a [river|e], a [lake|e], marsh or a flood plain waters the fields, on land with a farming or herding [raw_material|e] or on farmland. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
   rice_farmstead_slot_0: "Paddies"
   rice_farmstead_slot_1: "Cultivation"
   rice_farmstead_slot_2: "Provisioning"
@@ -9543,7 +9543,7 @@ PP_RGO_CHIP_HELP: "The raw material this [location|e] produces. Its natural [rgo
 
 # >>> eu5-building-pipeline:rice_rotations:localization
   rice_rotations: "Rice Paddy Estate"
-  rice_rotations_desc: "Bunded paddies carry more than one crop of rice in a year. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+  rice_rotations_desc: "Bunded paddies carry more than one crop of rice in a year. It can also be built on dry ground in the tropical and subtropical [climate|e], their monsoon kinds and the [ShowClimateName('ha1300_climate_highland_monsoon')], on land with a farming or herding [raw_material|e] or on farmland. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
   rice_rotations_slot_0: "Paddies"
   rice_rotations_slot_1: "Cultivation"
   rice_rotations_slot_2: "Provisioning"
@@ -9562,7 +9562,7 @@ PP_RGO_CHIP_HELP: "The raw material this [location|e] produces. Its natural [rgo
 
 # >>> eu5-building-pipeline:rice_model_farm:localization
   rice_model_farm: "Rice Model Farm"
-  rice_model_farm_desc: "Levelled paddies, planned channels and hired hands raise rice on a large managed estate. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+  rice_model_farm_desc: "Levelled paddies, planned channels and hired hands raise rice on a large managed estate. It can also be built in the [ShowClimateName('cold_arid')], [ShowClimateName('cold_semi_arid')] and [ShowClimateName('ha1300_climate_dry_summer_continental')] [climate|e] where a [river|e], a [lake|e], marsh or a flood plain waters the fields, but not on [ShowTopographyName('mountains')] or [ShowTopographyName('plateau')], on land with a farming or herding [raw_material|e] or on farmland. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
   rice_model_farm_slot_0: "Paddies"
   rice_model_farm_slot_1: "Cultivation"
   rice_model_farm_slot_2: "Provisioning"
@@ -9981,7 +9981,7 @@ PP_RGO_CHIP_HELP: "The raw material this [location|e] produces. Its natural [rgo
   pp_hurdled_sheepcotes_provision: "Provision with Mutton"
   pp_hurdled_sheepcotes_provision_desc: "The household buys its own sheep back and cooks for the province. The lower the province store is, the more food it makes of it."
   hurdled_sheepcotes: "Hurdled Sheepcotes"
-  hurdled_sheepcotes_desc: "Hurdled sheepcotes use portable pens, shelter, and managed folding to keep flocks closer to useful pasture and fallow fields. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+  hurdled_sheepcotes_desc: "Hurdled sheepcotes use portable pens, shelter, and managed folding to keep flocks closer to useful pasture and fallow fields. It can also be built on farmland in the temperate and Mediterranean [climate|e], and on grassland in the [ShowClimateName('oceanic')] and [ShowClimateName('mediterranean')] [climate|e]. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
   pp_foldcourse_husbandry: "Foldcourse Husbandry"
   pp_foldcourse_husbandry_desc: "Portable hurdles, sheltered sheepcotes, and managed breeding let shepherds gather steadier wool clips before full enclosure."
   pp_hurdled_sheepcotes_base_wool: "Wool Pasture"
@@ -10003,7 +10003,7 @@ PP_RGO_CHIP_HELP: "The raw material this [location|e] produces. Its natural [rgo
   pp_enclosed_sheep_walks_provision: "Provision with Mutton"
   pp_enclosed_sheep_walks_provision_desc: "The household buys its own sheep back and cooks for the province. The lower the province store is, the more food it makes of it."
   enclosed_sheep_walks: "Enclosed Sheep Walks"
-  enclosed_sheep_walks_desc: "Enclosed sheep walks gather pasture, shearing sheds, wool sorting, and flock records into a larger pastoral estate. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+  enclosed_sheep_walks_desc: "Enclosed sheep walks gather pasture, shearing sheds, wool sorting, and flock records into a larger pastoral estate. It can also be built on [ShowTopographyName('hills')] and [ShowTopographyName('plateau')] outside the wet tropics and the cold north, on grassland and scrub in the dry summer and hot semi-arid [climate|e], and on marsh in the [ShowClimateName('oceanic')] [climate|e]. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
   pp_enclosed_sheep_walks: "Sheep Enclosure"
   pp_enclosed_sheep_walks_base_wool: "Wool Pasture"
   pp_enclosed_sheep_walks_base_wool_desc: "The flock itself: what the sheep give from open pasture before any improved husbandry."
@@ -12644,7 +12644,7 @@ PP_RGO_CHIP_HELP: "The raw material this [location|e] produces. Its natural [rgo
 
 # >>> eu5-building-pipeline:wheat_farmstead:localization
   wheat_farmstead: "Wheat Farmstead"
-  wheat_farmstead_desc: "Manure yards, seed stores and granaries keep the wheat fields in good heart. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+  wheat_farmstead_desc: "Manure yards, seed stores and granaries keep the wheat fields in good heart. It can also be built on forest land in the temperate and Mediterranean [climate|e] of Europe, Asia and Africa. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
   wheat_farmstead_slot_0: "Fields"
   wheat_farmstead_slot_1: "Cultivation"
   wheat_farmstead_slot_2: "Provisioning"
@@ -12663,7 +12663,7 @@ PP_RGO_CHIP_HELP: "The raw material this [location|e] produces. Its natural [rgo
 
 # >>> eu5-building-pipeline:wheat_rotations:localization
   wheat_rotations: "Wheat Rotation Farm"
-  wheat_rotations_desc: "Clover and pulse leys take turns with the wheat so the fields rest without lying bare. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+  wheat_rotations_desc: "Clover and pulse leys take turns with the wheat so the fields rest without lying bare. It can also be built on drained marsh and swamp in the temperate, Mediterranean and subtropical [climate|e] of Europe, Asia and Africa, and in the [ShowClimateName('ha1300_climate_highland_monsoon')] [climate|e] outside jungle, savanna and dry forest. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
   wheat_rotations_slot_0: "Fields"
   wheat_rotations_slot_1: "Cultivation"
   wheat_rotations_slot_2: "Provisioning"
@@ -12688,7 +12688,7 @@ PP_RGO_CHIP_HELP: "The raw material this [location|e] produces. Its natural [rgo
 
 # >>> eu5-building-pipeline:wheat_model_farm:localization
   wheat_model_farm: "Wheat Model Farm"
-  wheat_model_farm_desc: "Surveyed fields, seed drills and hired hands raise wheat on a larger managed farm. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+  wheat_model_farm_desc: "Surveyed fields, seed drills and hired hands raise wheat on a larger managed farm. It can also be built on forest land in the temperate and Mediterranean [climate|e] of every continent, and on grassland, scrub and savanna in the continental [climate|e] of Europe and Asia. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
   wheat_model_farm_slot_0: "Fields"
   wheat_model_farm_slot_1: "Cultivation"
   wheat_model_farm_slot_2: "Provisioning"

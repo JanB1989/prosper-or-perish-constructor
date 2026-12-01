@@ -51,7 +51,10 @@ building:
     construction_demand = workshop_construction
 
     location_potential = {
-        pp_wheat_farm_location_potential = yes
+        OR = {
+            pp_wheat_farm_location_potential = yes
+            pp_wheat_farmstead_new_sites = yes
+        }
     }
     ai_construct_weight = {
         value = 0
@@ -143,7 +146,7 @@ advancements:
 localization:
   entries:
     wheat_farmstead: Wheat Farmstead
-    wheat_farmstead_desc: Manure yards, seed stores and granaries keep the wheat fields in good heart. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market.
+    wheat_farmstead_desc: Manure yards, seed stores and granaries keep the wheat fields in good heart. It can also be built on forest land in the temperate and Mediterranean [climate|e] of Europe, Asia and Africa. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market.
     wheat_farmstead_slot_0: Fields
     wheat_farmstead_slot_1: Cultivation
     wheat_farmstead_slot_2: Provisioning

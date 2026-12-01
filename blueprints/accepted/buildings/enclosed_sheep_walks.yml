@@ -59,7 +59,12 @@ building:
     construction_demand = workshop_construction
 
     location_potential = {
-        pp_pasture_friendly_location_potential = yes
+        # staple sites (2026-12-01): every tier keeps the sites of the tier below it and adds its own
+        OR = {
+            pp_pasture_friendly_location_potential = yes
+            pp_hurdled_sheepcotes_new_sites = yes
+            pp_enclosed_sheep_walks_new_sites = yes
+        }
     }
 
     unique_production_methods = {
@@ -135,7 +140,7 @@ localization:
     pp_enclosed_sheep_walks_provision: Provision with Mutton
     pp_enclosed_sheep_walks_provision_desc: The household buys its own sheep back and cooks for the province. The lower the province store is, the more food it makes of it.
     enclosed_sheep_walks: Enclosed Sheep Walks
-    enclosed_sheep_walks_desc: "Enclosed sheep walks gather pasture, shearing sheds, wool sorting, and flock records into a larger pastoral estate. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+    enclosed_sheep_walks_desc: "Enclosed sheep walks gather pasture, shearing sheds, wool sorting, and flock records into a larger pastoral estate. It can also be built on [ShowTopographyName('hills')] and [ShowTopographyName('plateau')] outside the wet tropics and the cold north, on grassland and scrub in the dry summer and hot semi-arid [climate|e], and on marsh in the [ShowClimateName('oceanic')] [climate|e]. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
     pp_enclosed_sheep_walks: Sheep Enclosure
     pp_enclosed_sheep_walks_base_wool: Wool Pasture
     pp_enclosed_sheep_walks_base_wool_desc: "The flock itself: what the sheep give from open pasture before any improved husbandry."

@@ -116,6 +116,256 @@ pp_cattle_farm_location_potential = {
 	}
 }
 
+pp_wheat_farmstead_new_sites = {
+	is_ownable = yes
+	OR = { climate = continental climate = oceanic climate = mediterranean climate = ha1300_climate_dry_summer_continental }
+	OR = { vegetation = forest vegetation = ha1300_veg_mixed_forest vegetation = woods }
+	OR = { continent = continent:europe continent = continent:asia continent = continent:africa }
+}
+
+pp_wheat_rotations_new_sites = {
+	is_ownable = yes
+	OR = {
+		AND = {
+			OR = { vegetation = ha1300_veg_marsh vegetation = ha1300_veg_swamp }
+			OR = { climate = continental climate = oceanic climate = mediterranean climate = ha1300_climate_dry_summer_continental climate = subtropical }
+			OR = { continent = continent:europe continent = continent:asia continent = continent:africa }
+		}
+		AND = {
+			climate = ha1300_climate_highland_monsoon
+			NOT = { OR = { vegetation = jungle vegetation = ha1300_veg_savanna vegetation = ha1300_veg_dry_forest } }
+		}
+	}
+}
+
+pp_wheat_model_farm_new_sites = {
+	is_ownable = yes
+	OR = {
+		AND = {
+			OR = { climate = continental climate = oceanic climate = mediterranean climate = ha1300_climate_dry_summer_continental }
+			OR = { vegetation = forest vegetation = ha1300_veg_mixed_forest vegetation = woods }
+		}
+		AND = {
+			OR = { climate = continental climate = ha1300_climate_dry_summer_continental }
+			OR = { vegetation = grasslands vegetation = ha1300_veg_scrubland vegetation = ha1300_veg_savanna }
+			OR = { continent = continent:europe continent = continent:asia }
+		}
+	}
+}
+
+pp_rice_farmstead_new_sites = {
+	is_ownable = yes
+	pp_general_farmable_food_location_potential = yes
+	OR = {
+		has_river = yes
+		is_adjacent_to_lake = yes
+		topography = wetlands
+		topography = ha1300_topo_floodplains
+		topography = ha1300_topo_deltas
+		vegetation = ha1300_veg_marsh
+		vegetation = ha1300_veg_swamp
+	}
+	OR = { climate = arid climate = hot_semi_arid }
+}
+
+pp_rice_rotations_new_sites = {
+	is_ownable = yes
+	pp_general_farmable_food_location_potential = yes
+	OR = { climate = tropical climate = ha1300_climate_tropical_monsoon climate = subtropical climate = ha1300_climate_subtropical_monsoon climate = ha1300_climate_highland_monsoon }
+}
+
+pp_rice_model_farm_new_sites = {
+	is_ownable = yes
+	pp_general_farmable_food_location_potential = yes
+	OR = {
+		has_river = yes
+		is_adjacent_to_lake = yes
+		topography = wetlands
+		topography = ha1300_topo_floodplains
+		topography = ha1300_topo_deltas
+		vegetation = ha1300_veg_marsh
+		vegetation = ha1300_veg_swamp
+	}
+	OR = { climate = cold_arid climate = cold_semi_arid climate = ha1300_climate_dry_summer_continental }
+	NOT = { OR = { topography = mountains topography = plateau } }
+}
+
+pp_millet_farmstead_new_sites = {
+	is_ownable = yes
+	OR = { climate = ha1300_climate_savanna climate = hot_semi_arid }
+	OR = { vegetation = grasslands vegetation = ha1300_veg_savanna vegetation = ha1300_veg_scrubland vegetation = ha1300_veg_thicket vegetation = ha1300_veg_dry_forest }
+	OR = { continent = continent:africa continent = continent:asia }
+}
+
+pp_millet_rotations_new_sites = {
+	is_ownable = yes
+	OR = { climate = cold_semi_arid climate = ha1300_climate_dry_summer_continental climate = continental climate = ha1300_climate_continental_monsoon climate = mediterranean }
+	OR = { vegetation = grasslands vegetation = ha1300_veg_savanna vegetation = ha1300_veg_scrubland vegetation = ha1300_veg_thicket vegetation = ha1300_veg_dry_forest }
+	OR = { continent = continent:europe continent = continent:asia continent = continent:africa }
+}
+
+pp_millet_model_farm_new_sites = {
+	is_ownable = yes
+	OR = { climate = ha1300_climate_savanna climate = hot_semi_arid climate = tropical climate = ha1300_climate_tropical_monsoon climate = subtropical climate = ha1300_climate_subtropical_monsoon climate = ha1300_climate_highland_monsoon climate = mediterranean }
+	OR = { vegetation = grasslands vegetation = ha1300_veg_savanna vegetation = ha1300_veg_scrubland vegetation = ha1300_veg_thicket vegetation = ha1300_veg_dry_forest }
+}
+
+pp_legume_farmstead_new_sites = {
+	is_ownable = yes
+	OR = {
+		climate = mediterranean
+		AND = {
+			has_location_modifier = pp_wb_soil_sand
+			OR = { climate = tropical climate = ha1300_climate_tropical_monsoon climate = ha1300_climate_savanna climate = subtropical climate = ha1300_climate_subtropical_monsoon climate = hot_semi_arid }
+		}
+	}
+}
+
+pp_legume_rotations_new_sites = {
+	is_ownable = yes
+	NOT = { OR = { climate = arctic climate = subpolar climate = ha1300_climate_subpolar_oceanic climate = tropical } }
+	OR = {
+		climate = oceanic
+		topography = ha1300_topo_floodplains
+		topography = ha1300_topo_deltas
+		topography = ha1300_topo_valleys
+		has_location_modifier = pp_wb_soil_clay
+		has_location_modifier = pp_wb_soil_silt
+	}
+}
+
+pp_legume_model_farm_new_sites = {
+	is_ownable = yes
+	OR = { climate = continental climate = ha1300_climate_continental_monsoon climate = ha1300_climate_dry_summer_continental climate = cold_semi_arid }
+	OR = { topography = flatland topography = ha1300_topo_rolling topography = hills topography = plateau }
+}
+
+pp_potato_farmstead_new_sites = {
+	is_ownable = yes
+	region = region:andes_region
+	climate = arctic
+	NOT = { vegetation = ha1300_veg_tundra }
+}
+
+pp_potato_model_farm_new_sites = {
+	is_ownable = yes
+	climate = subpolar
+	NOT = { vegetation = ha1300_veg_tundra }
+}
+
+pp_olive_farmstead_new_sites = {
+	is_ownable = yes
+	pp_general_farmable_food_location_potential = yes
+	OR = { climate = cold_semi_arid climate = hot_semi_arid }
+	OR = { region = region:iberia_region region = region:maghreb_region region = region:crescent_region region = region:egypt_region }
+}
+
+pp_olive_rotations_new_sites = {
+	is_ownable = yes
+	pp_general_farmable_food_location_potential = yes
+	OR = { climate = arid climate = cold_semi_arid climate = hot_semi_arid }
+	OR = { region = region:aridoamerica_region region = region:mesoamerica_region region = region:andes_region region = region:la_plata_region region = region:chaco_region }
+	NOT = { topography = mountains }
+}
+
+pp_olive_model_farm_new_sites = {
+	is_ownable = yes
+	pp_general_farmable_food_location_potential = yes
+	OR = { climate = oceanic climate = subtropical }
+	OR = { topography = hills topography = ha1300_topo_valleys topography = ha1300_topo_rolling }
+	OR = { region = region:italy_region region = region:iberia_region region = region:balkan_region }
+}
+
+pp_cattle_farmstead_new_sites = {
+	is_ownable = yes
+	OR = { vegetation = grasslands vegetation = ha1300_veg_savanna vegetation = ha1300_veg_scrubland }
+	NOT = { OR = { climate = arctic climate = subpolar } }
+}
+
+pp_cattle_rotations_new_sites = {
+	is_ownable = yes
+	OR = {
+		vegetation = ha1300_veg_marsh
+		vegetation = ha1300_veg_swamp
+		vegetation = forest
+		vegetation = ha1300_veg_mixed_forest
+		vegetation = woods
+		vegetation = ha1300_veg_thicket
+		topography = wetlands
+		topography = ha1300_topo_floodplains
+		topography = ha1300_topo_deltas
+	}
+	NOT = { OR = { climate = arctic climate = subpolar climate = tropical climate = ha1300_climate_tropical_monsoon climate = ha1300_climate_savanna } }
+}
+
+pp_cattle_model_farm_new_sites = {
+	is_ownable = yes
+	NOT = { OR = { vegetation = jungle vegetation = ha1300_veg_swamp vegetation = desert vegetation = ha1300_veg_tundra } }
+	NOT = { climate = arctic }
+}
+
+pp_nursery_orchard_new_sites = {
+	is_ownable = yes
+	OR = {
+		AND = {
+			OR = { climate = mediterranean climate = subtropical climate = ha1300_climate_subtropical_monsoon climate = tropical climate = ha1300_climate_tropical_monsoon climate = ha1300_climate_savanna climate = ha1300_climate_highland_monsoon }
+			NOT = { OR = { topography = mountains topography = mountain_wasteland topography = atoll topography = wetlands } }
+			NOT = { OR = { vegetation = ha1300_veg_marsh vegetation = ha1300_veg_swamp } }
+		}
+		AND = {
+			OR = { climate = arid climate = hot_semi_arid }
+			has_river = yes
+		}
+	}
+}
+
+pp_pomological_orchard_new_sites = {
+	is_ownable = yes
+	OR = {
+		AND = {
+			OR = { climate = oceanic climate = continental climate = ha1300_climate_dry_summer_continental climate = ha1300_climate_continental_monsoon climate = ha1300_climate_subpolar_oceanic }
+			NOT = { OR = { topography = mountains topography = mountain_wasteland topography = atoll } }
+			NOT = { vegetation = ha1300_veg_swamp }
+		}
+		AND = {
+			OR = { climate = cold_semi_arid climate = cold_arid }
+			has_river = yes
+		}
+	}
+}
+
+pp_hurdled_sheepcotes_new_sites = {
+	is_ownable = yes
+	OR = {
+		AND = {
+			OR = { climate = oceanic climate = continental climate = mediterranean climate = ha1300_climate_dry_summer_continental }
+			vegetation = farmland
+		}
+		AND = {
+			OR = { climate = oceanic climate = mediterranean }
+			vegetation = grasslands
+		}
+	}
+}
+
+pp_enclosed_sheep_walks_new_sites = {
+	is_ownable = yes
+	OR = {
+		AND = {
+			OR = { topography = hills topography = plateau }
+			OR = { climate = oceanic climate = continental climate = mediterranean climate = ha1300_climate_dry_summer_continental climate = ha1300_climate_subpolar_oceanic climate = cold_semi_arid climate = hot_semi_arid climate = ha1300_climate_highland_monsoon }
+		}
+		AND = {
+			OR = { climate = hot_semi_arid climate = ha1300_climate_dry_summer_continental climate = mediterranean }
+			OR = { vegetation = grasslands vegetation = ha1300_veg_scrubland }
+		}
+		AND = {
+			climate = oceanic
+			vegetation = ha1300_veg_marsh
+		}
+	}
+}
+
 pp_rice_native_country = {
 	original_capital ?= {
 		OR = {

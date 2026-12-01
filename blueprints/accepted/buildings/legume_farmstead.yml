@@ -55,7 +55,10 @@ building:
     construction_demand = workshop_construction
 
     location_potential = {
-        pp_legume_farm_location_potential = yes
+        OR = {
+            pp_legume_farm_location_potential = yes
+            pp_legume_farmstead_new_sites = yes
+        }
     }
     ai_construct_weight = {
         value = 0
@@ -150,7 +153,7 @@ building:
 localization:
   entries:
     legume_farmstead: Legume Farmstead
-    legume_farmstead_desc: Fodder leys and sealed seed jars tie pulse growing to the village livestock. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market.
+    legume_farmstead_desc: Fodder leys and sealed seed jars tie pulse growing to the village livestock. It can also be built in the [ShowClimateName('mediterranean')] [climate|e], and on [ShowModifier('pp_wb_soil_sand')] soil in the warm [climate|e]. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market.
     legume_farmstead_slot_0: Fields
     legume_farmstead_slot_1: Beekeeping
     legume_farmstead_slot_2: Cultivation

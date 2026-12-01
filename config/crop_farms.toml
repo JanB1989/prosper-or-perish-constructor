@@ -409,6 +409,49 @@ output = 2.12
 labour_class = ""
 advance = ""
 
+[[crops.sites]]
+tier = 1
+text = "It can also be built on forest land in the temperate and Mediterranean [climate|e] of Europe, Asia and Africa."
+rule = '''
+OR = { climate = continental climate = oceanic climate = mediterranean climate = ha1300_climate_dry_summer_continental }
+OR = { vegetation = forest vegetation = ha1300_veg_mixed_forest vegetation = woods }
+OR = { continent = continent:europe continent = continent:asia continent = continent:africa }
+'''
+
+[[crops.sites]]
+tier = 2
+text = "It can also be built on drained marsh and swamp in the temperate, Mediterranean and subtropical [climate|e] of Europe, Asia and Africa, and in the [ShowClimateName('ha1300_climate_highland_monsoon')] [climate|e] outside jungle, savanna and dry forest."
+rule = '''
+OR = {
+	AND = {
+		OR = { vegetation = ha1300_veg_marsh vegetation = ha1300_veg_swamp }
+		OR = { climate = continental climate = oceanic climate = mediterranean climate = ha1300_climate_dry_summer_continental climate = subtropical }
+		OR = { continent = continent:europe continent = continent:asia continent = continent:africa }
+	}
+	AND = {
+		climate = ha1300_climate_highland_monsoon
+		NOT = { OR = { vegetation = jungle vegetation = ha1300_veg_savanna vegetation = ha1300_veg_dry_forest } }
+	}
+}
+'''
+
+[[crops.sites]]
+tier = 3
+text = "It can also be built on forest land in the temperate and Mediterranean [climate|e] of every continent, and on grassland, scrub and savanna in the continental [climate|e] of Europe and Asia."
+rule = '''
+OR = {
+	AND = {
+		OR = { climate = continental climate = oceanic climate = mediterranean climate = ha1300_climate_dry_summer_continental }
+		OR = { vegetation = forest vegetation = ha1300_veg_mixed_forest vegetation = woods }
+	}
+	AND = {
+		OR = { climate = continental climate = ha1300_climate_dry_summer_continental }
+		OR = { vegetation = grasslands vegetation = ha1300_veg_scrubland vegetation = ha1300_veg_savanna }
+		OR = { continent = continent:europe continent = continent:asia }
+	}
+}
+'''
+
 [[crops]]
 stem = "rice"
 good = "rice"
@@ -508,6 +551,49 @@ output = 2.13
 labour_class = ""
 advance = ""
 
+[[crops.sites]]
+tier = 1
+text = "It can also be built in the [ShowClimateName('arid')] and [ShowClimateName('hot_semi_arid')] [climate|e] where a [river|e], a [lake|e], marsh or a flood plain waters the fields, on land with a farming or herding [raw_material|e] or on farmland."
+rule = '''
+pp_general_farmable_food_location_potential = yes
+OR = {
+	has_river = yes
+	is_adjacent_to_lake = yes
+	topography = wetlands
+	topography = ha1300_topo_floodplains
+	topography = ha1300_topo_deltas
+	vegetation = ha1300_veg_marsh
+	vegetation = ha1300_veg_swamp
+}
+OR = { climate = arid climate = hot_semi_arid }
+'''
+
+[[crops.sites]]
+tier = 2
+text = "It can also be built on dry ground in the tropical and subtropical [climate|e], their monsoon kinds and the [ShowClimateName('ha1300_climate_highland_monsoon')], on land with a farming or herding [raw_material|e] or on farmland."
+rule = '''
+pp_general_farmable_food_location_potential = yes
+OR = { climate = tropical climate = ha1300_climate_tropical_monsoon climate = subtropical climate = ha1300_climate_subtropical_monsoon climate = ha1300_climate_highland_monsoon }
+'''
+
+[[crops.sites]]
+tier = 3
+text = "It can also be built in the [ShowClimateName('cold_arid')], [ShowClimateName('cold_semi_arid')] and [ShowClimateName('ha1300_climate_dry_summer_continental')] [climate|e] where a [river|e], a [lake|e], marsh or a flood plain waters the fields, but not on [ShowTopographyName('mountains')] or [ShowTopographyName('plateau')], on land with a farming or herding [raw_material|e] or on farmland."
+rule = '''
+pp_general_farmable_food_location_potential = yes
+OR = {
+	has_river = yes
+	is_adjacent_to_lake = yes
+	topography = wetlands
+	topography = ha1300_topo_floodplains
+	topography = ha1300_topo_deltas
+	vegetation = ha1300_veg_marsh
+	vegetation = ha1300_veg_swamp
+}
+OR = { climate = cold_arid climate = cold_semi_arid climate = ha1300_climate_dry_summer_continental }
+NOT = { OR = { topography = mountains topography = plateau } }
+'''
+
 [[crops]]
 stem = "millet"
 good = "millet"
@@ -589,6 +675,32 @@ inputs = { tools = 0.09, horses = 0.18, livestock = 0.37, paper = 0.25 }  # tool
 output = 2.10
 labour_class = ""
 advance = ""
+
+[[crops.sites]]
+tier = 1
+text = "It can also be built on open land, grassland, savanna, scrub, thicket and dry forest, in the [ShowClimateName('ha1300_climate_savanna')] and [ShowClimateName('hot_semi_arid')] [climate|e] of Africa and Asia."
+rule = '''
+OR = { climate = ha1300_climate_savanna climate = hot_semi_arid }
+OR = { vegetation = grasslands vegetation = ha1300_veg_savanna vegetation = ha1300_veg_scrubland vegetation = ha1300_veg_thicket vegetation = ha1300_veg_dry_forest }
+OR = { continent = continent:africa continent = continent:asia }
+'''
+
+[[crops.sites]]
+tier = 2
+text = "It can also be built on open land in the steppe, continental and Mediterranean [climate|e] of Europe, Asia and Africa."
+rule = '''
+OR = { climate = cold_semi_arid climate = ha1300_climate_dry_summer_continental climate = continental climate = ha1300_climate_continental_monsoon climate = mediterranean }
+OR = { vegetation = grasslands vegetation = ha1300_veg_savanna vegetation = ha1300_veg_scrubland vegetation = ha1300_veg_thicket vegetation = ha1300_veg_dry_forest }
+OR = { continent = continent:europe continent = continent:asia continent = continent:africa }
+'''
+
+[[crops.sites]]
+tier = 3
+text = "It can also be built on open land in every warm [climate|e], the Americas and Australia included."
+rule = '''
+OR = { climate = ha1300_climate_savanna climate = hot_semi_arid climate = tropical climate = ha1300_climate_tropical_monsoon climate = subtropical climate = ha1300_climate_subtropical_monsoon climate = ha1300_climate_highland_monsoon climate = mediterranean }
+OR = { vegetation = grasslands vegetation = ha1300_veg_savanna vegetation = ha1300_veg_scrubland vegetation = ha1300_veg_thicket vegetation = ha1300_veg_dry_forest }
+'''
 
 [[crops]]
 stem = "maize"
@@ -755,6 +867,42 @@ output = 2.08
 labour_class = ""
 advance = ""
 
+[[crops.sites]]
+tier = 1
+text = "It can also be built in the [ShowClimateName('mediterranean')] [climate|e], and on [ShowModifier('pp_wb_soil_sand')] soil in the warm [climate|e]."
+rule = '''
+OR = {
+	climate = mediterranean
+	AND = {
+		has_location_modifier = pp_wb_soil_sand
+		OR = { climate = tropical climate = ha1300_climate_tropical_monsoon climate = ha1300_climate_savanna climate = subtropical climate = ha1300_climate_subtropical_monsoon climate = hot_semi_arid }
+	}
+}
+'''
+
+[[crops.sites]]
+tier = 2
+text = "It can also be built in the [ShowClimateName('oceanic')] [climate|e], on flood plains, deltas and valleys, and on [ShowModifier('pp_wb_soil_clay')] or [ShowModifier('pp_wb_soil_silt')] soil, outside the cold north and the rainforest."
+rule = '''
+NOT = { OR = { climate = arctic climate = subpolar climate = ha1300_climate_subpolar_oceanic climate = tropical } }
+OR = {
+	climate = oceanic
+	topography = ha1300_topo_floodplains
+	topography = ha1300_topo_deltas
+	topography = ha1300_topo_valleys
+	has_location_modifier = pp_wb_soil_clay
+	has_location_modifier = pp_wb_soil_silt
+}
+'''
+
+[[crops.sites]]
+tier = 3
+text = "It can also be built on flat and rolling land, [ShowTopographyName('hills')] and [ShowTopographyName('plateau')] in the continental and cold steppe [climate|e]."
+rule = '''
+OR = { climate = continental climate = ha1300_climate_continental_monsoon climate = ha1300_climate_dry_summer_continental climate = cold_semi_arid }
+OR = { topography = flatland topography = ha1300_topo_rolling topography = hills topography = plateau }
+'''
+
 [[crops]]
 stem = "potato"
 good = "potato"
@@ -842,6 +990,23 @@ output = 2.14
 labour_class = ""
 advance = ""
 
+[[crops.sites]]
+tier = 1
+text = "It can also be built on the cold high plains of the Andes, where the potato was first grown."
+rule = '''
+region = region:andes_region
+climate = arctic
+NOT = { vegetation = ha1300_veg_tundra }
+'''
+
+[[crops.sites]]
+tier = 3
+text = "It can also be built in the [ShowClimateName('subpolar')] [climate|e], except on tundra."
+rule = '''
+climate = subpolar
+NOT = { vegetation = ha1300_veg_tundra }
+'''
+
 [[crops]]
 stem = "olive"
 good = "olives"
@@ -920,6 +1085,35 @@ inputs = { tools = 0.09, livestock = 0.26, lumber = 0.34, pottery = 0.63 }  # to
 output = 2.09
 labour_class = ""
 advance = ""
+
+[[crops.sites]]
+tier = 1
+text = "It can also be built in the semi-arid [climate|e] of Iberia, the Maghreb, the Fertile Crescent and Egypt, on land with a farming or herding [raw_material|e] or on farmland."
+rule = '''
+pp_general_farmable_food_location_potential = yes
+OR = { climate = cold_semi_arid climate = hot_semi_arid }
+OR = { region = region:iberia_region region = region:maghreb_region region = region:crescent_region region = region:egypt_region }
+'''
+
+[[crops.sites]]
+tier = 2
+text = "It can also be built in the arid and semi-arid [climate|e] of Mexico and South America, except on [ShowTopographyName('mountains')], on land with a farming or herding [raw_material|e] or on farmland."
+rule = '''
+pp_general_farmable_food_location_potential = yes
+OR = { climate = arid climate = cold_semi_arid climate = hot_semi_arid }
+OR = { region = region:aridoamerica_region region = region:mesoamerica_region region = region:andes_region region = region:la_plata_region region = region:chaco_region }
+NOT = { topography = mountains }
+'''
+
+[[crops.sites]]
+tier = 3
+text = "It can also be built on [ShowTopographyName('hills')], rolling land and valleys with [ShowClimateName('oceanic')] or [ShowClimateName('subtropical')] [climate|e] in Italy, Iberia and the Balkans, on land with a farming or herding [raw_material|e] or on farmland."
+rule = '''
+pp_general_farmable_food_location_potential = yes
+OR = { climate = oceanic climate = subtropical }
+OR = { topography = hills topography = ha1300_topo_valleys topography = ha1300_topo_rolling }
+OR = { region = region:italy_region region = region:iberia_region region = region:balkan_region }
+'''
 
 [[crops]]
 stem = "cattle"
@@ -1009,3 +1203,110 @@ inputs = { tools = 0.09, horses = 0.18, legumes = 0.35, pottery = 0.60 }  # tool
 output = 1.40
 labour_class = ""
 advance = ""
+
+[[crops.sites]]
+tier = 1
+text = "It can also be built on grassland, savanna and scrub outside the subpolar and arctic lands."
+rule = '''
+OR = { vegetation = grasslands vegetation = ha1300_veg_savanna vegetation = ha1300_veg_scrubland }
+NOT = { OR = { climate = arctic climate = subpolar } }
+'''
+
+[[crops.sites]]
+tier = 2
+text = "It can also be built on marsh, swamp and flood plains and in broadleaf and mixed woods, outside the tropics and the far north."
+rule = '''
+OR = {
+	vegetation = ha1300_veg_marsh
+	vegetation = ha1300_veg_swamp
+	vegetation = forest
+	vegetation = ha1300_veg_mixed_forest
+	vegetation = woods
+	vegetation = ha1300_veg_thicket
+	topography = wetlands
+	topography = ha1300_topo_floodplains
+	topography = ha1300_topo_deltas
+}
+NOT = { OR = { climate = arctic climate = subpolar climate = tropical climate = ha1300_climate_tropical_monsoon climate = ha1300_climate_savanna } }
+'''
+
+[[crops.sites]]
+tier = 3
+text = "It can also be built everywhere else, except in jungle, swamp, desert and tundra and in the [ShowClimateName('arctic')] [climate|e]."
+rule = '''
+NOT = { OR = { vegetation = jungle vegetation = ha1300_veg_swamp vegetation = desert vegetation = ha1300_veg_tundra } }
+NOT = { climate = arctic }
+'''
+
+# Staple sites of the hand-kept orchard and sheep tiers (2026-12-01, Jan): what the tier adds to the sites of the
+# tier below it, rendered as pp_<building>_new_sites; the blueprint's location_potential ORs it with the lower
+# tiers' rules (tests/test_staple_sites.py). The description sentence sits in the blueprint.
+[[site_lines]]
+line = "fruit"
+building = "nursery_orchard"
+rule = '''
+OR = {
+	AND = {
+		OR = { climate = mediterranean climate = subtropical climate = ha1300_climate_subtropical_monsoon climate = tropical climate = ha1300_climate_tropical_monsoon climate = ha1300_climate_savanna climate = ha1300_climate_highland_monsoon }
+		NOT = { OR = { topography = mountains topography = mountain_wasteland topography = atoll topography = wetlands } }
+		NOT = { OR = { vegetation = ha1300_veg_marsh vegetation = ha1300_veg_swamp } }
+	}
+	AND = {
+		OR = { climate = arid climate = hot_semi_arid }
+		has_river = yes
+	}
+}
+'''
+
+[[site_lines]]
+line = "fruit"
+building = "pomological_orchard"
+rule = '''
+OR = {
+	AND = {
+		OR = { climate = oceanic climate = continental climate = ha1300_climate_dry_summer_continental climate = ha1300_climate_continental_monsoon climate = ha1300_climate_subpolar_oceanic }
+		NOT = { OR = { topography = mountains topography = mountain_wasteland topography = atoll } }
+		NOT = { vegetation = ha1300_veg_swamp }
+	}
+	AND = {
+		OR = { climate = cold_semi_arid climate = cold_arid }
+		has_river = yes
+	}
+}
+'''
+
+[[site_lines]]
+line = "wool"
+building = "hurdled_sheepcotes"
+rule = '''
+OR = {
+	AND = {
+		OR = { climate = oceanic climate = continental climate = mediterranean climate = ha1300_climate_dry_summer_continental }
+		vegetation = farmland
+	}
+	AND = {
+		OR = { climate = oceanic climate = mediterranean }
+		vegetation = grasslands
+	}
+}
+'''
+
+[[site_lines]]
+line = "wool"
+building = "enclosed_sheep_walks"
+rule = '''
+OR = {
+	AND = {
+		OR = { topography = hills topography = plateau }
+		OR = { climate = oceanic climate = continental climate = mediterranean climate = ha1300_climate_dry_summer_continental climate = ha1300_climate_subpolar_oceanic climate = cold_semi_arid climate = hot_semi_arid climate = ha1300_climate_highland_monsoon }
+	}
+	AND = {
+		OR = { climate = hot_semi_arid climate = ha1300_climate_dry_summer_continental climate = mediterranean }
+		OR = { vegetation = grasslands vegetation = ha1300_veg_scrubland }
+	}
+	AND = {
+		climate = oceanic
+		vegetation = ha1300_veg_marsh
+	}
+}
+'''

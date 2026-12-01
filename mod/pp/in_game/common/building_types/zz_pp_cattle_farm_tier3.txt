@@ -19,7 +19,12 @@ build_time = workshop_build_time
 construction_demand = workshop_construction
 
 location_potential = {
-    pp_cattle_farm_location_potential = yes
+    OR = {
+        pp_cattle_farm_location_potential = yes
+        pp_cattle_farmstead_new_sites = yes
+        pp_cattle_rotations_new_sites = yes
+        pp_cattle_model_farm_new_sites = yes
+    }
 }
 ai_construct_weight = {
     value = 0

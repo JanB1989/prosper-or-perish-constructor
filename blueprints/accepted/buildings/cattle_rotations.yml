@@ -52,7 +52,11 @@ building:
     construction_demand = workshop_construction
 
     location_potential = {
-        pp_cattle_farm_location_potential = yes
+        OR = {
+            pp_cattle_farm_location_potential = yes
+            pp_cattle_farmstead_new_sites = yes
+            pp_cattle_rotations_new_sites = yes
+        }
     }
     ai_construct_weight = {
         value = 0
@@ -144,7 +148,7 @@ building:
 localization:
   entries:
     cattle_rotations: Cattle Ley Farm
-    cattle_rotations_desc: Sown leys and fodder crops let the herd graze fields that rest from grain. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market.
+    cattle_rotations_desc: Sown leys and fodder crops let the herd graze fields that rest from grain. It can also be built on marsh, swamp and flood plains and in broadleaf and mixed woods, outside the tropics and the far north. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market.
     cattle_rotations_slot_0: Pastures
     cattle_rotations_slot_1: Cultivation
     cattle_rotations_slot_2: Provisioning

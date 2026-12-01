@@ -162,6 +162,38 @@
   check a new method's good first. `tests/test_rural_town_goods.py` fails on a pair not listed in
   `[rural_town_goods.allowed]` (`constructor.toml`) and on a listed pair that no longer holds.
 
+## Staple Sites by Tier (2026-12-01, Jan; not tested in game)
+
+- What: the staple food lines may be built on more locations as they are upgraded. Every tier keeps the sites of the
+  tier below it and adds more ("the same set of locations plus more"); the first tier of every line keeps its rule, so
+  the start placement (first tiers only) does not move. No new buildings or advances: each stage opens with the tier's
+  existing advance. Lines: wheat, rice, millet, legumes, olives, cattle, potato (crop farm tiers), fruit (orchards),
+  wool (sheep). Maize has no stage (its first-tier rule already covers every staged site; the study's staging was a
+  country gate, which would narrow Old World maize). Fish, wild game and camels are out of scope.
+- Sites per stage: the study `pp_workspace/staple_sites/` (map page; specs per good). Crop tiers: `[[crops.sites]]`
+  in `config/crop_farms.toml` (tier, rule, description sentence); orchard and sheep tiers: `[[site_lines]]` there,
+  their blueprints OR the triggers by hand and carry the sentence. Each stage renders `pp_<building>_new_sites`
+  (`pp_crop_farm_triggers.txt`); a tier's `location_potential` is an OR of the first tier's rule and the new-sites
+  triggers of every tier up to it. Later stages may stand on non-farm raw materials (lumber, fur, fish ...) where the
+  spec says so (Jan: "yeah"); rice and olive stages keep the farmable raw-material gate, as their specs do.
+- Rules: an `obsolete` successor is checked against its own rule and the old tier is refused country-wide once the
+  successor is researched, so a tier may be wider, never narrower. Site rules name only what never changes (climate,
+  vegetation, topography, soil modifier, river, coast, lake, raw material, region / continent); owner conditions go in
+  `allow`. `tests/test_staple_sites.py` proves every tier a superset of the one below it (structurally: the OR keeps
+  every disjunct of the lower tier), checks the keys a site rule may test, that the first tiers did not move and that a
+  wider tier's description says where it can now be built; `tests/test_building_upgrade_chains.py` accepts a chain
+  whose upgrade only adds `pp_*_new_sites` to the first rule.
+- Consumers: the Construction Plan builds through `location_and_owner_can_build` (engine), the farm caps read only
+  land and levels, the start planner and simulation read the first tiers' rules; none needed a change.
+- Locations each tier adds (locations table of the study, 1342 people): wheat +747 / +824 / +887; rice +451 / +269 /
+  +308; millet +786 / +1,121 / +1,221; legumes +1,575 / +2,399 / +2,240; olives +83 / +84 / +49; cattle +2,917 /
+  +3,787 / +3,249; potato +68 (Andean puna, farmstead) and +1,926 (subpolar, model farm); orchards +4,002 / +3,458;
+  sheep +875 / +2,645.
+- Skipped or simplified: wool's Merino stage (it needed a second gate the line does not have); potato's regional
+  stages for non-natives (they relax the country gate, `country_potential` stays as it was) and its "everywhere it
+  grows" stage on Potato Cultivation (only its new part, subpolar land outside tundra, went to the model farm, same
+  age).
+
 ## Legacy Methods
 
 - An upgrade never takes a recipe away (2026-10-04, Jan). Vanilla's manufacturing lines (guild -> workshop ->

@@ -684,6 +684,21 @@ def _normalized_first_script_block(text: str, name: str) -> str:
     return "\n".join(lines)
 
 
+_NEW_SITES_LINE = re.compile(r"pp_\w+_new_sites = yes")
+
+
+def _widened_by_new_sites(requirement: str, initial: str) -> bool:
+    """Staple sites (2026-12-01, Jan): an upgrade of a staple food line may add sites to its line's first rule, as an
+    OR of that rule and ``pp_<building>_new_sites`` triggers (tests/test_staple_sites.py proves the superset)."""
+    lines = requirement.splitlines()[1:-1]   # inside `location_potential = { ... }`
+    kept = [line for line in lines if not _NEW_SITES_LINE.fullmatch(line)]
+    if len(kept) == len(lines):
+        return False
+    base = initial.splitlines()[1:-1]
+    inner = base[1:-1] if base and base[0] == "OR = {" and base[-1] == "}" else base
+    return kept == ["OR = {", *inner, "}"]
+
+
 def _inline_production_method_blocks(body: str) -> dict[str, str]:
     blocks: dict[str, str] = {}
     pattern = re.compile(r"(?m)^[ \t]*(pp_[A-Za-z0-9_]+)\s*=\s*\{")
@@ -1396,7 +1411,7 @@ def test_enabled_upgrade_chain_location_requirements_match_initial_building() ->
         for tier, key in members[1:]:
             body = blueprints[key]["building"]["body"]
             requirement = _normalized_first_script_block(body, "location_potential")
-            if requirement != initial_requirement:
+            if requirement != initial_requirement and not _widened_by_new_sites(requirement, initial_requirement):
                 offenders.append(
                     f"{family}: {key} tier {tier} location_potential differs from initial {initial_key}"
                 )
@@ -1409,7 +1424,9 @@ def test_enabled_upgrade_chain_location_requirements_match_initial_building() ->
                 generated_path.read_text(encoding="utf-8-sig"),
                 "location_potential",
             )
-            if generated_requirement != initial_generated_requirement:
+            if generated_requirement != initial_generated_requirement and not _widened_by_new_sites(
+                generated_requirement, initial_generated_requirement
+            ):
                 offenders.append(
                     f"{family}: generated {building_key} tier {tier} location_potential "
                     f"differs from initial {initial_building_key}"

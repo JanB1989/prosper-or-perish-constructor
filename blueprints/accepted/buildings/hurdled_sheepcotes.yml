@@ -59,7 +59,11 @@ building:
     construction_demand = workshop_construction
 
     location_potential = {
-        pp_pasture_friendly_location_potential = yes
+        # staple sites (2026-12-01): every tier keeps the sites of the tier below it and adds its own
+        OR = {
+            pp_pasture_friendly_location_potential = yes
+            pp_hurdled_sheepcotes_new_sites = yes
+        }
     }
 
     unique_production_methods = {
@@ -136,7 +140,7 @@ localization:
     pp_hurdled_sheepcotes_provision: Provision with Mutton
     pp_hurdled_sheepcotes_provision_desc: The household buys its own sheep back and cooks for the province. The lower the province store is, the more food it makes of it.
     hurdled_sheepcotes: Hurdled Sheepcotes
-    hurdled_sheepcotes_desc: "Hurdled sheepcotes use portable pens, shelter, and managed folding to keep flocks closer to useful pasture and fallow fields. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+    hurdled_sheepcotes_desc: "Hurdled sheepcotes use portable pens, shelter, and managed folding to keep flocks closer to useful pasture and fallow fields. It can also be built on farmland in the temperate and Mediterranean [climate|e], and on grassland in the [ShowClimateName('oceanic')] and [ShowClimateName('mediterranean')] [climate|e]. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
     pp_foldcourse_husbandry: Foldcourse Husbandry
     pp_foldcourse_husbandry_desc: Portable hurdles, sheltered sheepcotes, and managed breeding let shepherds gather steadier wool clips before full enclosure.
     pp_hurdled_sheepcotes_base_wool: Wool Pasture

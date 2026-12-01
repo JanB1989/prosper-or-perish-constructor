@@ -179,10 +179,14 @@ def test_retired_farm_blueprints_are_gone_and_farming_village_is_deleted() -> No
 def test_gated_chains_share_their_gates_on_every_tier(table: crop_farms.CropTable) -> None:
     for crop in table.crops:
         bodies = [_blueprint(table.building(crop, tier))["building"]["body"] for tier in crop_farms.TIERS]
-        potentials = {_block(body, "location_potential") for body in bodies}
         countries = {_block(body, "country_potential") for body in bodies}
 
-        assert potentials == {f"location_potential = {{\n    pp_{crop.stem}_farm_location_potential = yes\n}}"}
+        # the first tier keeps the crop's rule; the upgrades add their own sites to it (tests/test_staple_sites.py)
+        assert _block(bodies[0], "location_potential") == f"location_potential = {{\n    pp_{crop.stem}_farm_location_potential = yes\n}}"
+        for tier, body in zip(crop_farms.TIERS, bodies):
+            potential = _block(body, "location_potential")
+            for entry in crop_farms.location_potential_entries(table, crop, tier):
+                assert f"{entry} = yes" in potential, (crop.stem, tier, entry)
         if crop.gated:
             assert len(countries) == 1
             country = countries.pop()

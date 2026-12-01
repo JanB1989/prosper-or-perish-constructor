@@ -19,7 +19,10 @@ build_time = workshop_build_time
 construction_demand = workshop_construction
 
 location_potential = {
-    pp_olive_farm_location_potential = yes
+    OR = {
+        pp_olive_farm_location_potential = yes
+        pp_olive_farmstead_new_sites = yes
+    }
 }
 country_potential = {
     OR = {

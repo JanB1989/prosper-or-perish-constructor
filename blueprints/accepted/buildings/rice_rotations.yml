@@ -52,7 +52,11 @@ building:
     construction_demand = workshop_construction
 
     location_potential = {
-        pp_rice_farm_location_potential = yes
+        OR = {
+            pp_rice_farm_location_potential = yes
+            pp_rice_farmstead_new_sites = yes
+            pp_rice_rotations_new_sites = yes
+        }
     }
     country_potential = {
         OR = {
@@ -146,7 +150,7 @@ building:
 localization:
   entries:
     rice_rotations: Rice Paddy Estate
-    rice_rotations_desc: Bunded paddies carry more than one crop of rice in a year. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market.
+    rice_rotations_desc: Bunded paddies carry more than one crop of rice in a year. It can also be built on dry ground in the tropical and subtropical [climate|e], their monsoon kinds and the [ShowClimateName('ha1300_climate_highland_monsoon')], on land with a farming or herding [raw_material|e] or on farmland. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market.
     rice_rotations_slot_0: Paddies
     rice_rotations_slot_1: Cultivation
     rice_rotations_slot_2: Provisioning

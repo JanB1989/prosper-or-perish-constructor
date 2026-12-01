@@ -52,7 +52,11 @@ building:
     construction_demand = workshop_construction
 
     location_potential = {
-        pp_millet_farm_location_potential = yes
+        OR = {
+            pp_millet_farm_location_potential = yes
+            pp_millet_farmstead_new_sites = yes
+            pp_millet_rotations_new_sites = yes
+        }
     }
     ai_construct_weight = {
         value = 0
@@ -140,7 +144,7 @@ building:
 localization:
   entries:
     millet_rotations: Millet Rotation Farm
-    millet_rotations_desc: Millet takes turns with fallow and pulses to keep thin soils working. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market.
+    millet_rotations_desc: Millet takes turns with fallow and pulses to keep thin soils working. It can also be built on open land in the steppe, continental and Mediterranean [climate|e] of Europe, Asia and Africa. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market.
     millet_rotations_slot_0: Fields
     millet_rotations_slot_1: Cultivation
     millet_rotations_slot_2: Provisioning

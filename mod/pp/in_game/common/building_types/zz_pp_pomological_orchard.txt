@@ -40,6 +40,9 @@ location_potential = {
             NOT = { has_variable = pp_fruit_orchard_eligible }
             pp_fruit_orchard_location_potential = yes
         }
+        # staple sites (2026-12-01): every tier keeps the sites of the tier below it and adds its own
+        pp_nursery_orchard_new_sites = yes
+        pp_pomological_orchard_new_sites = yes
     }
 }
 

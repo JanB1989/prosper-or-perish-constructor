@@ -79,6 +79,9 @@ building:
                 NOT = { has_variable = pp_fruit_orchard_eligible }
                 pp_fruit_orchard_location_potential = yes
             }
+            # staple sites (2026-12-01): every tier keeps the sites of the tier below it and adds its own
+            pp_nursery_orchard_new_sites = yes
+            pp_pomological_orchard_new_sites = yes
         }
     }
 
@@ -163,7 +166,7 @@ advancements:
 localization:
   entries:
     pomological_orchard: Grafted Orchard
-    pomological_orchard_desc: "Grafted orchards use nursery stock, pruning, trellises, and cultivar records to raise more reliable fruit crops. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
+    pomological_orchard_desc: "Grafted orchards use nursery stock, pruning, trellises, and cultivar records to raise more reliable fruit crops. It can also be built in the oceanic and continental [climate|e], except on [ShowTopographyName('mountains')] and in swamp, and in the cold steppe along a [river|e]. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
     pomological_orchard_slot_0: Fruit Trees
     pomological_orchard_slot_1: Beekeeping
     pomological_orchard_slot_2: Grafted Rows

@@ -51,7 +51,10 @@ building:
     construction_demand = workshop_construction
 
     location_potential = {
-        pp_cattle_farm_location_potential = yes
+        OR = {
+            pp_cattle_farm_location_potential = yes
+            pp_cattle_farmstead_new_sites = yes
+        }
     }
     ai_construct_weight = {
         value = 0
@@ -132,7 +135,7 @@ building:
 localization:
   entries:
     cattle_farmstead: Cattle Farmstead
-    cattle_farmstead_desc: Stall feeding and manure yards carry the herd through the lean months. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market.
+    cattle_farmstead_desc: Stall feeding and manure yards carry the herd through the lean months. It can also be built on grassland, savanna and scrub outside the subpolar and arctic lands. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market.
     cattle_farmstead_slot_0: Pastures
     cattle_farmstead_slot_1: Cultivation
     cattle_farmstead_slot_2: Provisioning

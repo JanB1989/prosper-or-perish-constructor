@@ -19,6 +19,8 @@ writes `graphs/report/<run>/`:
   money comes from (down to goods), who gets it (estates, state) and where it goes, as a flow chart, tables and over time;
 - `food.html` + `food/` - the food page (`run_report_food`): how food reaches the province stores (subsistence, RGOs,
   farms, Cookshops by recipe, Taverns) and where it goes (pops, spoilage, Granges), months stored, every province;
+- the budget page's section "Jobs left unfilled" (`run_report_jobs`): building jobs nobody fills per save, building type,
+  class and world region, whether idle people of the job's class live there, and its map video;
 - `knowledge.html` + `knowledge/` - the knowledge and work page (`run_report_knowledge`): per world region and large
   country over the run, research points and the share of the advance tree held, literacy by pop type, school levels,
   and each class's people, idle people, jobs filled and unfilled. The research points map stays among the maps.
@@ -68,6 +70,7 @@ from prosper_or_perish_constructor.run_report_charts import (
     world_trade_share,
     xaxis,
 )
+from prosper_or_perish_constructor.run_report_jobs import VIDEO_KEY as JOBS_VIDEO
 from prosper_or_perish_constructor.run_report_urban import UrbanCatalog, industry_colours, industry_label, load_urban_catalog
 
 if TYPE_CHECKING:
@@ -1547,7 +1550,7 @@ MAIN_SECTIONS = (
     ("speed", "Game speed", "How fast the run ran, from the times the saves were written."),
     ("powers", "Great powers", "The great powers and the largest countries at the chosen save: land, people, literacy, money, buildings, technology."),
 )
-SECTION_VIDEOS = {"trade": TRADE_VIDEOS, "towns": PROMOTION_VIDEOS}
+SECTION_VIDEOS = {"trade": TRADE_VIDEOS, "towns": PROMOTION_VIDEOS, "jobs": (JOBS_VIDEO,)}
 
 ECHARTS_URL = "https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"
 
@@ -1862,9 +1865,9 @@ def _table_card(t: dict[str, Any]) -> str:
 
 
 def write_page(run: RunData, out: Path, maps: list[dict[str, str]], payload: dict[str, Any],
-               placed: Mapping[str, str] | None = None) -> Path:
+               placed: Mapping[str, str] | None = None, intros: Mapping[str, str] | None = None) -> Path:
     """The main page: overview, benchmarks, game speed, great powers. `placed`: old sections already drawn on a sub page
-    (run_report_overview.move_sections); the others stay here. The world maps go to maps.html."""
+    (run_report_overview.move_sections); the others stay here (with their `intros`). The world maps go to maps.html."""
     start, end = run.years
     summary = _summary(run)
     first, last = summary["first"], summary["last"]  # type: ignore[assignment]
@@ -1907,7 +1910,7 @@ def write_page(run: RunData, out: Path, maps: list[dict[str, str]], payload: dic
                           f"{float(summary['improvements_first']) * 100:.0f}% in {start}"))  # type: ignore[arg-type]
     tile_html = "".join(f"<div class=tile><div class=label>{esc(a)}</div><div class=value>{esc(b)}</div><div class=sub>{esc(c)}</div></div>"
                         for a, b, c in tiles)
-    from prosper_or_perish_constructor.run_report_overview import MAPS_PAGE, MOVED, maps_page, redirect_js
+    from prosper_or_perish_constructor.run_report_overview import MAPS_PAGE, SECTIONS, maps_page, redirect_js
 
     placed = dict(placed or {})
     in_sections = {key for keys in SECTION_VIDEOS.values() for key in keys}
@@ -1916,13 +1919,13 @@ def write_page(run: RunData, out: Path, maps: list[dict[str, str]], payload: dic
     if world_maps:
         (out / MAPS_PAGE).write_text(maps_page(run.name, run.years, world_maps), encoding="utf-8")
     pages = [("goods.html", "Goods: what makes and uses them, trade, prices, towns"), ("food.html", "Food: stores, sources and eaters"),
-             ("budget.html", "Budget: money, buildings, countries"), ("knowledge.html", "Knowledge and work: population, technology, literacy, jobs"),
+             ("budget.html", "Budget: money, buildings, jobs, countries"), ("knowledge.html", "Knowledge and work: population, technology, literacy, jobs"),
              ("society.html", "Societal values and the state of the realms"),
              ("disease.html", "Disease: deaths by disease, place and time"),
              (MAPS_PAGE, "Maps: the run as videos")]
     goods_link = "".join(f"<a href='{p}' class=goodslink>{esc(label)} →</a>" for p, label in pages if (out / p).is_file())
     # the main page: the overview sections, then any old section whose page is missing
-    main_sections = [*MAIN_SECTIONS, *[(k, title, lead) for k, (_, title, lead) in MOVED.items() if k not in placed]]
+    main_sections = [*MAIN_SECTIONS, *[(k, title, lead) for k, (_, title, lead) in SECTIONS.items() if k not in placed]]
     keys = {k for k, _, _ in main_sections}
     shown = {**payload, "charts": [c for c in payload["charts"] if c["section"] in keys],
              "tables": [t for t in payload["tables"] if t["section"] in keys]}
@@ -1936,7 +1939,7 @@ def write_page(run: RunData, out: Path, maps: list[dict[str, str]], payload: dic
         cards = "".join(f"<details><summary>{esc(t['title'])}</summary>{_table_card(t)}</details>" if t.get("collapsed") else _table_card(t)
                         for t in tables)
         body = (f"<div class=grid>{videos}</div>" if videos else "") + "".join(_chart_card(c, shown) for c in charts) + cards
-        sections.append(f"<h2 id={key}>{esc(title)}</h2><p class=lead>{esc(lead)}</p>{body}")
+        sections.append(f"<h2 id={key}>{esc(title)}</h2><p class=lead>{esc(lead)}</p>{(intros or {}).get(key, '')}{body}")
     if world_maps and not (out / MAPS_PAGE).is_file():
         sections.append(f"<h2 id=maps>Maps</h2><p class=lead>One frame per save.</p><div class=grid>{world_maps}</div>")
     payload = shown
@@ -2026,9 +2029,9 @@ def economy_of(run: RunData, xs: Mapping[str, float] | None = None) -> dict[str,
 
 
 def overview(run: RunData, out: Path, maps: list[dict[str, str]], payload: dict[str, Any], knowledge: Mapping[str, Any],
-             dataset: Path | None, log: Callable[[str], None] = print) -> dict[str, str]:
-    """The main page's headline charts and ledger into the payload, then the old sections onto their sub pages; returns
-    section -> page (run_report_overview)."""
+             dataset: Path | None, log: Callable[[str], None] = print, intros: Mapping[str, str] | None = None) -> dict[str, str]:
+    """The main page's headline charts and ledger into the payload, then the old sections and the sub pages' own ones
+    (with their `intros`) onto their sub pages; returns section -> page (run_report_overview)."""
     from prosper_or_perish_constructor import run_report_overview as ov
 
     charts = payload["charts"]
@@ -2036,7 +2039,7 @@ def overview(run: RunData, out: Path, maps: list[dict[str, str]], payload: dict[
     headline = [c for c in (ov.literacy_chart(run, knowledge), ov.economy_chart(run), ov.plague_chart(run)) if c is not None]
     charts[(0 if at is None else at + 1):(0 if at is None else at + 1)] = headline
     payload["tables"] += ov.ledger_tables(run, knowledge)
-    placed = ov.move_sections(out, payload, maps, SECTION_VIDEOS)
+    placed = ov.move_sections(out, payload, maps, SECTION_VIDEOS, intros)
     log(f"overview: sections moved {placed}")
     return placed
 
@@ -2179,6 +2182,8 @@ def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, pl
     # promotion maps, and the charts here
     from prosper_or_perish_constructor.run_report_benchmarks import load_benchmarks
     from prosper_or_perish_constructor.run_report_disease import render_disease_map, write_disease_page
+    from prosper_or_perish_constructor.run_report_jobs import SECTION as JOBS_SECTION
+    from prosper_or_perish_constructor.run_report_jobs import build_jobs_section
     from prosper_or_perish_constructor.run_report_knowledge import write_knowledge_page
     from prosper_or_perish_constructor.run_report_society import write_society_page
 
@@ -2195,6 +2200,8 @@ def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, pl
         trade_maps = pool.submit(render_trade_maps, run, canvas, out / "maps", fps=fps, log=log)
         promotion_map = pool.submit(render_promotion_map, run, canvas, out / "maps", fps=fps, log=log)
         disease_map = pool.submit(render_disease_map, run, canvas, out / "maps", fps=fps, log=log)
+        jobs_part = pool.submit(build_jobs_section, run, canvas, out / "maps", dataset=dataset, repo=repo, project=project,
+                                fps=fps, log=log)
         payload = build_payload(run)
         log(f"charts: {len(payload['charts'])}, tables: {len(payload['tables'])}")
         maps = location_maps.result() + trade_maps.result() + promotion_map.result()
@@ -2202,10 +2209,17 @@ def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, pl
         budget_page.result()
         knowledge_page.result()
         society_page.result()
+        jobs = jobs_part.result()
+    intros: dict[str, str] = {}
+    if jobs is not None:  # the budget page's section on unfilled building jobs (run_report_jobs)
+        payload["charts"] += jobs.charts
+        payload["tables"] += jobs.tables
+        intros[JOBS_SECTION] = jobs.intro
+        maps += jobs.videos
     run.benchmark_rows = benchmark_rows(run, knowledge)
     write_disease_page(run, out, disease_map.result(), log)
-    placed = overview(run, out, maps, payload, knowledge, dataset, log)
-    page = write_page(run, out, maps, payload, placed)
+    placed = overview(run, out, maps, payload, knowledge, dataset, log, intros)
+    page = write_page(run, out, maps, payload, placed, intros)
     (out / "report.json").write_text(json.dumps({
         "playthrough_id": run.playthrough_id, "name": run.name, "years": run.years, "saves": run.snapshots.height,
         "maps": maps, "charts": [{"key": c["key"], "section": c["section"], "title": c["title"]} for c in payload["charts"]],

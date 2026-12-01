@@ -1,6 +1,7 @@
 """The run report's main page as an overview (Jan, 2026-11-28): the benchmarks and their headline charts, the game's
 speed, the great powers ledger; every other section of the old main page is drawn on the sub page it belongs to
-(`MOVED`, `move_sections`), with the old anchors forwarded there.
+(`MOVED`, `move_sections`), with the old anchors forwarded there. Sections the main build draws for a sub page from the
+start (`OWN`: the budget page's unfilled jobs) go the same way, before the moved ones.
 
 - `literacy_chart`: the world's literacy (all people, from the knowledge page's tables) against its target band;
 - `ledger_tables`: the great powers in the game's rank order and the largest countries by people, per save, from the
@@ -42,6 +43,14 @@ MOVED: dict[str, tuple[str, str, str]] = {
                                               "improvement stands."),
     "countries": ("budget.html", "Countries", "The largest countries by population and by income."),
 }
+# sections drawn by the main build that belong to a sub page from the start (never on the old main page): they go
+# before the moved ones, without the "moved here" line; a page that is missing leaves them on the main page
+OWN: dict[str, tuple[str, str, str]] = {
+    "jobs": ("budget.html", "Jobs left unfilled", "Building jobs nobody fills, save by save: production buildings and the "
+                                                  "others, by class, world region and building type, and whether idle people "
+                                                  "of the job's class live where the job is."),
+}
+SECTIONS = {**OWN, **MOVED}
 MAPS_PAGE = "maps.html"
 MOVED_MARK = "<!--pp-moved-sections-->"
 
@@ -254,13 +263,15 @@ def ledger_tables(run: RunData, knowledge: Mapping[str, Any]) -> list[dict[str, 
 # moving the old main page sections to their sub pages
 
 
-def sections_html(payload: dict[str, Any], keys: list[str], maps: list[dict[str, str]], section_videos: Mapping[str, tuple[str, ...]]) -> str:
+def sections_html(payload: dict[str, Any], keys: list[str], maps: list[dict[str, str]], section_videos: Mapping[str, tuple[str, ...]],
+                  intros: Mapping[str, str] | None = None) -> str:
+    """intros: HTML a section opens with after its lead (tiles, how it counts)."""
     from prosper_or_perish_constructor.run_report import _chart_card, _table_card, _video_card
 
     esc = html.escape
     parts = []
     for key in keys:
-        _, title, lead = MOVED[key]
+        _, title, lead = SECTIONS[key]
         charts = [c for c in payload["charts"] if c["section"] == key]
         tables = [t for t in payload["tables"] if t["section"] == key]
         videos = "".join(_video_card(m) for m in maps if m["key"] in section_videos.get(key, ()))
@@ -268,21 +279,23 @@ def sections_html(payload: dict[str, Any], keys: list[str], maps: list[dict[str,
             continue
         body = (f"<div class=grid>{videos}</div>" if videos else "") + "".join(_chart_card(c, payload) for c in charts) + "".join(
             _table_card(t) for t in tables)
-        parts.append(f"<h2 id={key}>{esc(title)}</h2><p class=lead>{esc(lead)}</p>{body}")
+        parts.append(f"<h2 id={key}>{esc(title)}</h2><p class=lead>{esc(lead)}</p>{(intros or {}).get(key, '')}{body}")
     return "".join(parts)
 
 
-def append_to_page(path: Path, block: str, payload: dict[str, Any]) -> bool:
-    """Put the moved sections at the end of a sub page's main column, with their data and the main page's chart script."""
+def append_to_page(path: Path, block: str, payload: dict[str, Any], own: str = "") -> bool:
+    """Put the page's own sections (`own`) and the moved sections (`block`) at the end of a sub page's main column, with
+    their data and the main page's chart script."""
     from prosper_or_perish_constructor.run_report import PAGE_JS
 
-    if not block or not path.is_file():
+    if not (block or own) or not path.is_file():
         return False
     text = path.read_text(encoding="utf-8")
     if MOVED_MARK not in text:
         return False
     data = json.dumps(payload, separators=(",", ":"), allow_nan=False).replace("</", "<\\/")
-    text = text.replace(MOVED_MARK, f"<div class=moved><p class=lead style='margin-top:40px'>From the run report's overview, moved here:</p>{block}</div>")
+    moved = f"<div class=moved><p class=lead style='margin-top:40px'>From the run report's overview, moved here:</p>{block}</div>" if block else ""
+    text = text.replace(MOVED_MARK, f"{own}{moved}")
     text = text.replace("</body>", f"<script id=report-data type=\"application/json\">{data}</script>\n<script>{PAGE_JS}</script>\n</body>", 1)
     path.write_text(text, encoding="utf-8")
     return True
@@ -293,16 +306,19 @@ def page_payload(payload: dict[str, Any], keys: list[str]) -> dict[str, Any]:
             "tables": [t for t in payload["tables"] if t["section"] in keys]}
 
 
-def move_sections(out: Path, payload: dict[str, Any], maps: list[dict[str, str]], section_videos: Mapping[str, tuple[str, ...]]) -> dict[str, str]:
-    """Every MOVED section onto its page (or, when that page is missing, onto maps.html's sibling: it stays on the main
-    page); returns section -> the page it went to."""
+def move_sections(out: Path, payload: dict[str, Any], maps: list[dict[str, str]], section_videos: Mapping[str, tuple[str, ...]],
+                  intros: Mapping[str, str] | None = None) -> dict[str, str]:
+    """Every OWN and MOVED section onto its page (when that page is missing it stays on the main page); returns
+    section -> the page it went to."""
     by_page: dict[str, list[str]] = {}
-    for key, (page, _, _) in MOVED.items():
+    for key, (page, _, _) in SECTIONS.items():
         by_page.setdefault(page, []).append(key)
     placed: dict[str, str] = {}
     for page, keys in by_page.items():
         have = [k for k in keys if sections_html(payload, [k], maps, section_videos)]
-        if append_to_page(out / page, sections_html(payload, have, maps, section_videos), page_payload(payload, have)):
+        own = sections_html(payload, [k for k in have if k in OWN], maps, section_videos, intros)
+        moved = sections_html(payload, [k for k in have if k not in OWN], maps, section_videos, intros)
+        if append_to_page(out / page, moved, page_payload(payload, have), own=own):
             placed.update({k: page for k in have})
     return placed
 

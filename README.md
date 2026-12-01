@@ -377,7 +377,7 @@ The pages of a report (2026-11-28):
   state of the realms (stability, prestige, government power, influence a month, war exhaustion, control, treasury and
   debt in months of income, deficits, literacy); a summary table and the distribution at the chosen save.
 - `goods.html` (+ the old Trade, Prices and Town rights & industry sections and their videos), `food.html`,
-  `budget.html` (+ Buildings, Countries), `knowledge.html` (+ Population, Institutions). A link to an old main-page
+  `budget.html` (+ Jobs left unfilled, Buildings, Countries), `knowledge.html` (+ Population, Institutions). A link to an old main-page
   section (`index.html#trade`) goes on to its new place.
 
 Benchmarks are global and generous on purpose (Jan: a plausible scenario, not a regional fit); edit the bands and
@@ -403,6 +403,16 @@ whether idle people and open jobs meet in the same location, and how fast a shor
 `run_report_knowledge_dynamics.py`); and how fast literacy follows a new school level (event study against comparable
 locations; the saves hold no literacy cap). Cached per save in
 `graphs/report/.knowledge_cache/<run>/`. The research map stays among the maps; the research charts moved here.
+
+Jobs left unfilled (`src/prosper_or_perish_constructor/run_report_jobs.py`, the budget page's first section after its own
+cards): per save, every building's jobs = level x the workers one level employs (today's built mod, as the knowledge
+page counts them), filled = its workers (`buildings.employed`), unfilled = the rest; a closed building fills none.
+Buildings without jobs (most land improvements) and the RGOs never count. Shown: tiles of the last save, unfilled jobs
+over the run (production buildings, i.e. those with a goods output by `building_shutdown.has_output`, against the
+others; by the class the building employs), whether idle people of that class live in the same location (they cover
+its unfilled jobs up to their number) or nobody of it is idle there, buildings with nobody at work, a world region heat
+map, the building types table per save and the map video `maps/unfilled_jobs.mp4` (share of a location's jobs
+unfilled; green: idle people of the class there, orange: none). No building type is left out; the page says why.
 
 Land improvements (`src/prosper_or_perish_constructor/improvement_room.py`): the Buildings section's chart "Land
 improvements: built and possible" and the "Land improvements built" tile show, world-wide per save, the levels of the

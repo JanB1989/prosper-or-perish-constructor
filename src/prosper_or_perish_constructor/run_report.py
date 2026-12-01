@@ -178,9 +178,11 @@ class RunData:
     # config/run_benchmarks.toml (run_report_benchmarks.load_benchmarks) and their rows for this run (evaluate_all)
     benchmarks: list[Any] = field(default_factory=list)
     benchmark_rows: list[dict[str, Any]] = field(default_factory=list)
-    # disease deaths per window between saves and world region (run_report_disease.window_deaths): snapshot_id, disease,
-    # macro_region, super_region, deaths (k people); empty when no snapshot has the engine table disease_deaths
+    # disease deaths per window between saves (run_report_disease.load_disease): per world region (snapshot_id, disease,
+    # macro_region, super_region, deaths in k people) and per location (snapshot_id, location_id, disease, deaths);
+    # empty when no snapshot has the engine tables disease_deaths / disease_outbreak_locations
     disease: pl.DataFrame = field(default_factory=pl.DataFrame)
+    disease_locations: pl.DataFrame = field(default_factory=pl.DataFrame)
 
     @property
     def investment_prices(self) -> str:
@@ -362,7 +364,7 @@ def load_run(dataset: Path, playthrough: str | None = None, labels: Labels | Non
     _load_urban(run, dataset, wanted)
     from prosper_or_perish_constructor.run_report_disease import load_disease
 
-    run.disease = load_disease(dataset, playthrough, wanted, locations)
+    run.disease_locations, run.disease = load_disease(dataset, playthrough, wanted, locations)
     return run
 
 
@@ -1631,7 +1633,8 @@ PAGE_JS = r"""
     count: v => String(Math.round(v)),
     sec: v => v.toFixed(1) + ' s',
   };
-  const fmt = (v, unit) => (v == null || !isFinite(v)) ? '–' : (UNITS[unit] || compact)(v);
+  const fmt = (v, unit) => unit === 'text' ? (v == null ? '–' : esc(String(v)))
+    : (v == null || !isFinite(v)) ? '–' : (UNITS[unit] || compact)(v);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 
   // goods by id: icon where the game has one, the name in tooltips (and in place of a missing icon)
@@ -1669,6 +1672,17 @@ PAGE_JS = r"""
     return `<div style="font-weight:600;margin-bottom:2px">${year}</div>` + rows.map(p =>
       `<div style="display:flex;justify-content:space-between;gap:18px"><span>${p.marker}${esc(p.seriesName)}</span><b>${fmt(p.value[1], unit)}</b></div>`).join('');
   };
+  // stacked bars on a category axis: the window's label (view.labels), every part, the sum
+  const catTip = (unit, labels) => params => {
+    if (!params || !params.length) return '';
+    const head = (labels && labels[params[0].dataIndex]) || params[0].axisValueLabel;
+    const rows = params.filter(p => p.value != null && p.value > 0).sort((a, b) => b.value - a.value);
+    const line = (a, b) => `<div style="display:flex;justify-content:space-between;gap:18px">${a}<b>${b}</b></div>`;
+    const total = rows.reduce((s, p) => s + p.value, 0);
+    return `<div style="font-weight:600;margin-bottom:2px">${esc(head)}</div>` +
+      rows.map(p => line(`<span>${p.marker}${esc(p.seriesName)}</span>`, fmt(p.value, unit))).join('') +
+      (rows.length > 1 ? line('<span>All</span>', fmt(total, unit)) : '');
+  };
   const heatTip = (view, option) => p => {
     const v = p.value;
     const y = option.yAxis.data[v[1]];
@@ -1685,6 +1699,7 @@ PAGE_JS = r"""
       const [, name, arg] = obj.split(':');
       if (name === 'axis') return axisTip(arg || view.unit);
       if (name === 'heat') return heatTip(view, root);
+      if (name === 'cat') return catTip(arg || view.unit, view.labels);
       if (name === 'year') return v => String(new Date(v).getUTCFullYear());
       if (name === 'unit') return v => fmt(v, arg || view.unit);
       if (name === 'pow2') return v => (Math.pow(2, v) * Number(arg || 1)).toFixed(Math.abs(v) > 1.5 ? 1 : 2) + '×';
@@ -1903,6 +1918,7 @@ def write_page(run: RunData, out: Path, maps: list[dict[str, str]], payload: dic
     pages = [("goods.html", "Goods: what makes and uses them, trade, prices, towns"), ("food.html", "Food: stores, sources and eaters"),
              ("budget.html", "Budget: money, buildings, countries"), ("knowledge.html", "Knowledge and work: population, technology, literacy, jobs"),
              ("society.html", "Societal values and the state of the realms"),
+             ("disease.html", "Disease: deaths by disease, place and time"),
              (MAPS_PAGE, "Maps: the run as videos")]
     goods_link = "".join(f"<a href='{p}' class=goodslink>{esc(label)} →</a>" for p, label in pages if (out / p).is_file())
     # the main page: the overview sections, then any old section whose page is missing
@@ -2028,10 +2044,10 @@ def overview(run: RunData, out: Path, maps: list[dict[str, str]], payload: dict[
 BENCHMARK_CHARTS = {"world_population": "world_population", "world_literacy": "world_literacy", "world_output": "economy",
                     "world_output_per_head": "economy",
                     # charts on another page: the page and the chart
-                    "black_death_deaths_world": "knowledge.html#chart-disease_world",
-                    "black_death_deaths_europe": "knowledge.html#chart-disease_regions",
-                    "plague_europe_after_1722": "knowledge.html#chart-disease_regions",
-                    "americas_disease_1450_1650": "knowledge.html#chart-disease_regions"}  # the rest: the plague chart
+                    "black_death_deaths_world": "disease.html#chart-disease_waves",
+                    "black_death_deaths_europe": "disease.html#chart-disease_regions",
+                    "plague_europe_after_1722": "disease.html#chart-disease_regions",
+                    "americas_disease_1450_1650": "disease.html#chart-disease_regions"}  # the rest: the plague chart
 
 
 SPARK_W, SPARK_H = 300, 30  # the panel's picture, in its own units (it scales to the column)
@@ -2162,6 +2178,7 @@ def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, pl
     # independent steps side by side: the goods and food pages (from the flows above), the map videos, the trade and
     # promotion maps, and the charts here
     from prosper_or_perish_constructor.run_report_benchmarks import load_benchmarks
+    from prosper_or_perish_constructor.run_report_disease import render_disease_map, write_disease_page
     from prosper_or_perish_constructor.run_report_knowledge import write_knowledge_page
     from prosper_or_perish_constructor.run_report_society import write_society_page
 
@@ -2177,6 +2194,7 @@ def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, pl
         location_maps = pool.submit(render_maps, run, canvas, out / "maps", repo=repo, project=project, fps=fps, log=log)
         trade_maps = pool.submit(render_trade_maps, run, canvas, out / "maps", fps=fps, log=log)
         promotion_map = pool.submit(render_promotion_map, run, canvas, out / "maps", fps=fps, log=log)
+        disease_map = pool.submit(render_disease_map, run, canvas, out / "maps", fps=fps, log=log)
         payload = build_payload(run)
         log(f"charts: {len(payload['charts'])}, tables: {len(payload['tables'])}")
         maps = location_maps.result() + trade_maps.result() + promotion_map.result()
@@ -2185,6 +2203,7 @@ def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, pl
         knowledge_page.result()
         society_page.result()
     run.benchmark_rows = benchmark_rows(run, knowledge)
+    write_disease_page(run, out, disease_map.result(), log)
     placed = overview(run, out, maps, payload, knowledge, dataset, log)
     page = write_page(run, out, maps, payload, placed)
     (out / "report.json").write_text(json.dumps({
@@ -2196,6 +2215,7 @@ def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, pl
         "budget_page": (out / "budget.html").is_file(),
         "knowledge_page": (out / "knowledge.html").is_file(),
         "society_page": (out / "society.html").is_file(),
+        "disease_page": (out / "disease.html").is_file(),
         "benchmarks": run.benchmark_rows,
         "moved_sections": placed,
         "maps_page": (out / "maps.html").is_file(),

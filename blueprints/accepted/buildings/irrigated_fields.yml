@@ -64,7 +64,7 @@ localization:
     pp_irrigated_fields_price: '[ShowBuildingTypeName(''irrigated_fields'')|e] Price'
 prices:
 - key: pp_irrigated_fields_price
-  body: '{gold = 445}'
+  body: '{gold = 700}'
 icon:
   source_png: ../assets/icons/irrigated_fields.png
   output_dds: irrigated_fields.dds

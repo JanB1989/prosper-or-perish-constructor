@@ -2607,3 +2607,48 @@ Jan, after run a76f6be2: the Granary is what lets a store rise past its free cap
 (live 170 -> 225 through the stockpile price file). Start placement `granary_store_months` 60 -> 36: 228 start
 levels from the script instead of 897 (the 1,511 levels of the setup are untouched). Start validator: world +1.27 %
 in 96 months (+1.75 %), 22 pools lose a quarter (12). Not tested in game.
+
+## Improvement Prices by Real Cost (2026-12-01, replaces the flat 1,000 of the section above)
+
+Jan: an improvement's price follows what the work cost in real life, then a balance layer. The flat 1,000 was wrong on
+its own terms: levels do not give the same land (5,000 people: field drainage, bund, polders, irrigation systems,
+qanats; 7,500: Khmer baray, Incamisana; 10,000: land clearance, field management, irrigated fields, paddy water
+control; 15,000 / 20,000: convertible / improved field management; 25,000 / 30,000: Jiangnan canal network / hill
+terraces).
+
+Rule: real cost per person the new land feeds (land clearance = 1.0), square root (so terraces are not ten times
+clearance), land clearance = 1,000 gold per 10,000 people of land, x the land a level gives; an upgrade tier = the tier
+below + its step. Final gold (blueprint gold x 1.5 x 1.5 in `zz_pp_building_price_stockpile.txt`, kept by hand):
+
+| Improvement | Real cost per person fed | Gold | Before 2026-11-30 |
+| --- | --- | --- | --- |
+| Field drainage | 1.3 | 575 | 305 |
+| Bund | 1.7 | 650 | 325 |
+| Qanats | 1.7 (heaviest upkeep) | 650 | 540 |
+| Irrigation systems | 2.0 | 725 | 360 |
+| Polders | 2.9 | 850 | 475 |
+| Land clearance | 1.0 | 1,000 | 675 |
+| Field management | 2.5 | 1,575 | 610 |
+| Irrigated fields | 2.5 | 1,575 | 810 |
+| Paddy water control | 2.5 | 1,575 | 730 |
+| Convertible field management | step 2.9 | 1,800 (history 2,425) | 900 |
+| Incamisana | 9.4 | 2,300 | 540 |
+| Khmer baray | 12 | 2,600 | 540 |
+| Improved field management | step 6.4 | 2,600 (history 3,700) | 1,195 |
+| Jiangnan hill terraces | 9 | 4,000 (history 9,000) | 2,770 |
+
+Balance layer: the two later field management tiers and the hill terraces are held below the historical number (Europe
+is too slow late; 9,000 would never be built). Not changed: Jiangnan canal network (1,845), and the vanilla terraces
+building (225 again; it gives no land). Level scaling unchanged. Not tested in game.
+
+Evidence (labour per hectare, converted through contemporary wages; confidence in brackets): land clearance about 100
+person-days (frontier clearing rates, medium); field management 20-200 (medieval marling accounts, medium), cheap per
+hectare but dear per person because it raises yields by a fifth to a third; drainage 40-150 (low-medium); polders
+150-600 (Beemster and North Holland accounts, medium); irrigation 60-500 (Indian wells and tanks, low-medium); paddy
+works 150-500 (inference, no Chinese cost per mu found); qanats 100-700 plus constant upkeep (Wulff 1968, medium);
+terraces 300-2,000 (terrace labour studies, medium); enclosure at least 12 pounds an acre (Turner 1984, medium).
+Sources and the ladder script: `pp_workspace/history_buildup/` (`ladder.py`, `improvement_costs.md`).
+
+Expected (from the buildup study: the AI reacts weakly to price): the brake falls on India 1450-1600 and Japan through
+paddies and irrigated fields (about double their old price), on Europe early through field management, and on poor
+realms; wet-ground and dry-land works stay cheap per level because a level gives half the land.

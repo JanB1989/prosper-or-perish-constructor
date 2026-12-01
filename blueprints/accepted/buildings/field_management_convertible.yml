@@ -82,7 +82,7 @@ localization:
     pp_field_management_convertible_desc: Alternating arable and ley pasture on the same fields keeps the soil in heart and lets more people live from the land already under the plough.
 prices:
 - key: pp_field_management_convertible_price
-  body: '{gold = 445}'
+  body: '{gold = 800}'
 icon:
   source_png: ../assets/icons/field_management_convertible.png
   output_dds: field_management_convertible.dds

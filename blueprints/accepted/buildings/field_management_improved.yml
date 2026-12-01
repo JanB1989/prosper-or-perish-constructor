@@ -83,7 +83,7 @@ localization:
     pp_field_management_improved_desc: Fodder crops in place of fallow, drilled seed and planned rotations let the same fields feed far more people than the old open-field routine.
 prices:
 - key: pp_field_management_improved_price
-  body: '{gold = 530}'
+  body: '{gold = 1156}'
 icon:
   source_png: ../assets/icons/field_management_improved.png
   output_dds: field_management_improved.dds

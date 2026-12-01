@@ -76,7 +76,7 @@ localization:
     pp_qanats_price: '[ShowBuildingTypeName(''qanats'')|e] Price'
 prices:
 - key: pp_qanats_price
-  body: '{gold = 445}'
+  body: '{gold = 289}'
 icon:
   source_png: ../assets/icons/qanats.png
   output_dds: qanats.dds

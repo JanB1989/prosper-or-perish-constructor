@@ -253,6 +253,9 @@ TRY_REPLACE:development = {
 	free_building_levels = 1
 
 	local_max_rgo_size = 0.15
+	# 2026-12-02 (Jan): developed land yields more from its RGO, +25 % of the RGO's base at 100 development. Run 294cb0f1:
+	# the average RGO worker sits at 19 development in 1342 and 28 in 1672 (Cologne 21 -> 45), about +6 % RGO output world-wide.
+	local_raw_material_output = 0.0025
 
 	local_life_expectancy = 0.1
 

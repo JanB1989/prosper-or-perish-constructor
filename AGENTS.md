@@ -170,6 +170,10 @@ the ones for the same things elsewhere in this file.
   maize -1.35, rice -1.60. These replace the first-step values above. Staple RGOs then make about 0.35 / 0.10 /
   0.52 / 0.30 / 0.46 / 0.10 of what they made in that run. An RGO whose own modifiers sum below zero makes
   nothing, so the real total will sit a little above the straight-line estimate.
+- **Development gives raw material output** (same day, Jan): `development` static modifier
+  `local_raw_material_output = 0.0025` per point (+0.25 at 100). The average RGO worker sits at 19 development in
+  1342 and 28 in 1672 (Cologne 21 -> 45): about +6 % RGO output world-wide, +8 % in Cologne late. It gives back
+  part of the staple cut in developed places (+0.05 to +0.11 on a wheat RGO left at about 0.21 per 1,000 workers).
 - **Purveyor's Store levels** = the Yard's whole levels on the same site (`yard_share` 1.0, was 0.75), so every Store
   level has a Yard level to become.
 - **Start stock by hand until a calibration:** `start_market_stock.csv` settled prices of the six cut staples

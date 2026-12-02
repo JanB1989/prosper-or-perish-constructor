@@ -1232,6 +1232,12 @@ Jan: "we reduce ship prices. Make them fair, there should be upgrades ... in con
 
 ## Starting Technology Ladder (2026-11-25, Jan)
 
+- Peasant food on the top groups (2026-12-03, Jan: the advanced start societies should stall a little):
+  `advances/pp_start_tech_peasant_food.txt` gives one advance of each of the levels 7, 8 and 9
+  (`government_sanctioned_celebrations`, `talented_traders`, `more_merchants_age_of_trad`) +5 % peasant food
+  consumption, so groups 7 / 8 / 9 start at +5 / +10 / +15 % (76 / 59 / 36 % of the world's people; China and Delhi are
+  group 9). Any country that researches one later takes it on. `ppc start-tech apply` copies the line into the advances
+  it rewrites (more_merchants). The start food validator does not read advance food modifiers. Not tested in game.
 - What: every country of the 1337 setup starts in a group 1..9 and gets the general first-age advances whose level is
   at most its group; group 9 = what a vanilla level-3 country held. Design: `config/starting_technology.toml` (levels,
   `[requires]`, `[research_cost]`, `[ai_weight]`, `[specific_remap]`, `[floors]`, `[caps]`: societies of pops are written at level 1 and hold nothing, as in vanilla). Groups:

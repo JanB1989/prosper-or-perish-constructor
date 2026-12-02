@@ -336,6 +336,7 @@ REPLACE:more_merchants_age_of_trad = {
 	requires = trade_advance_age_of_trad
 	global_merchant_capacity_modifier = 0.05
 	starting_technology_level = 9
+	global_peasants_food_consumption = 0.05
 }
 
 REPLACE:guilds = {

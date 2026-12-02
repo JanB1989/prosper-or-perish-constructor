@@ -967,7 +967,7 @@ pop_demand_scale = 0.305  # observed pop demand vs the goods file's demand_add x
 # victuals per building level as the market shows them (food-check refits). Cookshops make none since 2026-09-25 (Serve
 # only); the Grange packs 1.5 per level loose, the harbour Victualling Yard makes 3 (20 food + shipped grain) and the
 # Tavern buys 2 (the former 90-food Victualler's measured 1.8 x 2/3).
-producers = { victualling_yard = 0.75, purveyors_store = 0.375, grange = 0.6 }   # 2026-10-03: the Yard ships grain only; the Grange packs 24 food; Yard 0.932 -> 0.75 2026-11-28 (Jan's food set)
+producers = { victualling_yard = 0.75, purveyors_store = 0.45, grange = 0.6 }   # 2026-10-03: the Yard ships grain only; the Grange packs 24 food; Yard 0.932 -> 0.75 2026-11-28 (Jan's food set)
 consumers = { tavern = 1.2, lumber_mill = 0.3 }
 [worldbuilder.start.province_food]
 # Province Food (the local_food good, 1 food per unit) one staffed level makes on top of its local_monthly_food, as the
@@ -1005,7 +1005,7 @@ capacity = { per_development = 2.13, per_population_k = 11.64, per_location = 57
 # 2026-09-30: the three victuals buildings scaled x0.4 (inputs, outputs and food modifier together)
 tavern_victuals_per_level = 0.8    # victuals a staffed Tavern buys per month (24 food, 30 per victual)
 yard_victuals_per_level = 0.6      # victuals a staffed Grange packs per month (24 food, loose stores)
-harbor_yard_victuals_per_level = 0.375   # victuals a staffed harbour packer makes at the start: the Purveyor's Store (1.4
+harbor_yard_victuals_per_level = 0.45    # victuals a staffed harbour packer makes at the start: the Purveyor's Store (1.4
                                          # shipped grain, no store food; 2026-11-30, Jan: the setup places Stores, the
                                          # Victualling Yard, 0.75, needs a second-age advance); 0.932 until 2026-11-28
 grange_at_start = false           # no Granges at game start (2026-10-03): every store starts far above its rest point;

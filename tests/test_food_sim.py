@@ -280,7 +280,7 @@ def test_free_land_cuts_peasant_food_by_the_engine_scales():
     cons, forage = fs.free_land(p, 1.0, rules)
     # 10k peasants at 20 % of capacity: available land, -0.175 x 0.8; 5k at 5 % of 100k (pop 5k < 10k): abundant, -0.3 x 0.95
     # (-0.25 / -0.4 until the 2026-11-28 food set)
-    assert abs(cons - (10.0 * -0.175 * 0.8 + 5.0 * -0.3 * 0.95)) < 1e-9 and abs(forage - 0.95) < 1e-9
+    assert abs(cons - (10.0 * -0.175 * 0.8 + 5.0 * -0.3 * 0.95)) < 1e-9 and abs(forage - rules.abundant_food * 0.95) < 1e-9
     cons5, forage5 = fs.free_land(p, 5.0, rules)                    # 5x the people: the first location is full,
     assert abs(cons5 - 25.0 * -0.175 * 0.75) < 1e-9 and forage5 == 0.0  # the second at 25 % (25k): available, x 0.75
     assert fs.free_land(replace_overpop(p, [(10.0, 0.2)]), 1.0, rules) == (0.0, 0.0)             # no capacity known: no effect

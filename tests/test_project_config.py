@@ -1958,7 +1958,7 @@ def test_only_abundant_free_land_gives_foraging_food() -> None:
     def block(name: str) -> str:
         return text.split(f"TRY_REPLACE:{name} = {{", maxsplit=1)[1].split("\n}", maxsplit=1)[0]
 
-    assert "\tlocal_monthly_food = 1\n" in block("abundant_free_land")
+    assert "\tlocal_monthly_food = 1.5\n" in block("abundant_free_land")  # 1 until 2026-12-02
     assert "\tlocal_monthly_food = 0\n" in block("available_free_land")
 
 

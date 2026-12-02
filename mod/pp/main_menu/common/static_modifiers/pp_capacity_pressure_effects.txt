@@ -13,7 +13,7 @@
 	local_population_growth = 0
 	local_monthly_food_modifier = 0
 	# foraging on empty land: full value far below capacity, fading out as the engine scales the modifier down
-	local_monthly_food = 1
+	local_monthly_food = 1.5
 	# peasants eat less while land is free (x 1 - pop / capacity); -0.5 until 2026-10-28 (Jan: a slower recovery after
 	# the Black Death; run 3f8fec0a reached 1.39 bn by 1837, target about 1 bn); -0.4 until 2026-11-28 (Jan's food set
 	# after run 2ae8dd7a: Europe's recovery after the Black Death slower)

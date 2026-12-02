@@ -154,7 +154,7 @@ class SimRules:
     # free-land modifiers (pp_capacity_pressure_effects.txt), engine-scaled per location (migration.free_land_scales)
     abundant_peasant_food: float = -0.3     # abundant_free_land local_peasants_food_consumption (-0.5 until 2026-10-28, -0.4 until 2026-11-28)
     available_peasant_food: float = -0.175  # available_free_land local_peasants_food_consumption (-0.32 until 2026-10-28, -0.25 until 2026-11-28)
-    abundant_food: float = 1.0              # abundant_free_land local_monthly_food (foraging)
+    abundant_food: float = 1.5              # abundant_free_land local_monthly_food (foraging; 1.0 until 2026-12-02, Jan: a little more as a safety net)
     # prosperity (0..1 per location; the mod's prosperity inject: every settled pop type +40 % food at 100 %), dynamics
     # fitted on the 100-year run 1342-1437 (saves r7bee, 249k location pairs): dP/yr = +0.0181 x stored years
     # - 0.0025 starving - 0.0747 x P, so ~0.24 at one stored year and ~0.49 at two. EU5 1.3 fit; in 1.4 the
@@ -229,9 +229,10 @@ class SimRules:
     grain_price: float = 1.0
     harbor_yard_labour: float = 0.0     # the grain shipment has no labour or shipping goods
     # Purveyor's Store (per level; blueprints/accepted/buildings/purveyors_store.yml, 2026-11-30): the Yard's early tier,
-    # the only harbour packer of the setup; half the Yard's victuals for 0.6 x its grain
-    purveyor_victuals: float = 0.375
-    purveyor_grain: float = 1.399
+    # the only harbour packer of the setup; 0.6 x the Yard's victuals for 0.72 x its grain (half and 0.6 x until
+    # 2026-12-02, Jan: a little more throughput, same grain per victual)
+    purveyor_victuals: float = 0.45
+    purveyor_grain: float = 1.679
     # Grange (per level; blueprints/accepted/buildings/grange.yml; the yard_* names predate the split)
     yard_victuals: float = 0.6          # Porters (loose stores)
     yard_packing_victuals: float = 0.0  # a Packing method's extra victuals (what-if; its goods cost is not modelled)

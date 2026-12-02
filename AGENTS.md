@@ -141,6 +141,23 @@ shot, not tested in game, no run.
 - **Watch:** farms laid off in the first years of a new game; food in the tight markets (a laid-off farm makes
   no Province Food); the AI still builds farms where labour is dear (the gate does not read the slot).
 
+## Small Food Steps 2026-12-02
+
+Jan, after run 294cb0f1 (victuals supply about 85 % of demand from the first year, stocks cover it for decades,
+then markets like Cologne run dry): several very small steps. Not tested in game, no run. These numbers replace
+the ones for the same things elsewhere in this file.
+
+- **Abundant land** (`abundant_free_land`, under 10 % of capacity and under 10,000 people) gives 1.5 food a month
+  at full strength (1.0); the peasant food relief stays -30 %.
+- **Purveyor's Store** makes 0.45 victuals a level (0.375) from 1.679 staples (1.399; salt beef 1.12 livestock):
+  0.6 x the Yard's victuals at the Yard's staples per victual. Its levels stay three quarters of the Yard's.
+- Measured in that run: victuals come 51 % from idle peasants, 23 % from Stores and 25 % from Granges in 1342;
+  Yards make 52 % and Granges 38 % by 1672. A working Grange turns 24 Province Food into 0.7 victuals; only about
+  30 % of Grange levels work, because provinces sit on the packing line (stores 22 / 18 / 13 / 10 months at
+  victuals under 2.0 / 2.0-2.5 / 2.5-3.0 / above 3.0). Food per person rises 38 % from 1342 to 1672 (Cologne 57 %)
+  as peasants promote. Scripts: `pp_workspace/labour_study/` (`victuals_sources.py`, `grange_effect.py`,
+  `food_by_class.py`).
+
 ## Farm Tiers 2026-11-28
 
 - What (Jan, 2026-11-28; not tested in game): the crop farm tiers 0-3 (all eight chains, cattle included) take more

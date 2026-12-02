@@ -217,6 +217,11 @@ pp_country_finetune_area_preferences = {
 		c:TUR ?= {
 			add_area_preference = pp_ottoman_less_northeast
 		}
+		# Mamluks: nothing to the north or east; the Maghreb, Arabia and Nubia (pp_mamluk_aims.txt).
+		c:MAM ?= {
+			add_area_preference = pp_mamluk_no_north
+			add_area_preference = pp_mamluk_west_south
+		}
 	}
 }
 

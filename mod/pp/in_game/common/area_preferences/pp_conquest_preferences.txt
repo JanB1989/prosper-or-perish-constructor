@@ -144,6 +144,31 @@ pp_ottoman_less_northeast = {
 	region = west_siberia_region
 }
 
+# Mamluks (docs/country_finetunes.md, Jan 2026-12-02): no land to the north or the east, ever. Anatolia, the Caucasus,
+# the Balkans, Persia and lower Iraq; the Levant and the Jazira stay neutral (their own Syrian frontier). -1000: the
+# desire must go below zero (see pp_portugal_no_castile_conquest). ai_scripted_expansion_score/pp_mamluk_aims.txt
+# keeps the war planner off rulers seated there.
+pp_mamluk_no_north = {
+	preference_type = conquest
+	modifier = -1000
+
+	region = anatolia_region
+	region = caucasus_region
+	region = balkan_region
+	region = persia_region
+	area = iraq_arabi_area
+}
+
+# Mamluks: west along the coast to the Maghreb, Arabia, and up the Nile into Nubia.
+pp_mamluk_west_south = {
+	preference_type = conquest
+	modifier = 2
+
+	region = maghreb_region
+	region = arabia_region
+	region = nubia_region
+}
+
 # England: instead of vanilla's england_conquer_france (x15 on all of France, removed at start), only the old Angevin
 # lands, and only an area where England or its subjects still hold land (the Hundred Years' War front).
 pp_england_french_claims = {

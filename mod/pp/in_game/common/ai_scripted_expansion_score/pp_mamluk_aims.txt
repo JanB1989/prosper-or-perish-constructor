@@ -1,0 +1,43 @@
+# Mamluk aims (docs/country_finetunes.md, Jan 2026-12-02). The attacker is whoever holds the Mamluk preference (given to
+# MAM at start, on_action/pp_country_finetunes.txt), so the rule survives a tag change.
+
+# Never plan a war on a ruler seated to the north or the east: Anatolia (the Ottomans and the beyliks), the Caucasus,
+# the Balkans (Constantinople), Persia and lower Iraq. Wars declared on the Mamluks are untouched.
+pp_mamluk_no_north = {
+	attacker_potential = {
+		has_area_preference = pp_mamluk_no_north
+	}
+	target_trigger = {
+		capital ?= {
+			OR = {
+				region = region:anatolia_region
+				region = region:caucasus_region
+				region = region:balkan_region
+				region = region:persia_region
+				area = area:iraq_arabi_area
+			}
+		}
+	}
+	never_attack = {
+		always = yes
+	}
+}
+
+# Prefer rulers seated in the Maghreb, Arabia or Nubia.
+pp_mamluk_west_south_focus = {
+	attacker_potential = {
+		has_area_preference = pp_mamluk_west_south
+	}
+	target_trigger = {
+		capital ?= {
+			OR = {
+				region = region:maghreb_region
+				region = region:arabia_region
+				region = region:nubia_region
+			}
+		}
+	}
+	score = {
+		add = 30
+	}
+}

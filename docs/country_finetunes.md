@@ -2,6 +2,17 @@
 
 Hand-tuned changes for single countries, one entry each: what and why.
 
+- **Mamluks: never north or east; west, Arabia and up the Nile** (2026-12-02, Jan: "Definitely not going north ...
+  restricted to the west or towards Arabia", not tested in game). Vanilla gives the Mamluks no conquest aim (only the
+  defensive personality), so they took whatever neighbour scored best: 54 locations in Anatolia by 1511 in a load of
+  run 2ae8dd7a, land from the Ottomans in 5 of 9 runs, an attack on the tied-up Ottomans in 1534. Now, given to MAM at
+  start (`on_action/pp_country_finetunes.txt`): `pp_mamluk_no_north` (-1000 on Anatolia, the Caucasus, the Balkans,
+  Persia and lower Iraq: no location there is kept in a peace) and `pp_mamluk_west_south` (modifier 2 on the Maghreb, Arabia
+  and Nubia); `ai_scripted_expansion_score/pp_mamluk_aims.txt`: the planner never declares on a ruler seated in the
+  blocked lands and scores rulers seated in the three aim regions +30. The Levant and the Jazira are neutral, so lost
+  Syrian land can come back in a war someone else starts. Wars declared on the Mamluks are untouched. Costs: they no
+  longer take Cilician Armenia (1375 in history) or the beyliks on the Syrian border, and they never start a war to
+  win the Levant back from the Ottomans. `tests/test_mamluk_aims.py`.
 - **Russia and Lithuania: Russia can form, Vladimir joins Muscovy, Lithuania takes Ruthenia** (2026-11-27, Jan, not
   tested in game). Why: in 13 full runs Russia never formed; Muscovy reached the 50 % in 6 and was stopped in 5 by the
   city of Vladimir alone. Vladimir (VLR) starts with Muscovy's ruler (Ivan Kalita rules MOS, VLR, NOV, NZH, KOS, UGL and GRS

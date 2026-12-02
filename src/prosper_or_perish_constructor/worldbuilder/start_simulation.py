@@ -1472,12 +1472,16 @@ class Simulation:
         report gives the pools and the share of the people below the line before and after this rule, and why the
         pools still below stopped (cap or gate, workers, shared cap or land, no capital)."""
         months = float(getattr(self.food_model, "granary_capacity_months", 0.0) or 0.0)
+        # 2026-12-02 (Jan: sparsely settled regions start without Granaries): only pools whose province capital holds
+        # at least this many thousand people; the others count as below and are left to the AI
+        min_people = float(getattr(self.food_model, "granary_capacity_min_people", 0.0) or 0.0)
         key = self.GRANARY
         per_level = self.food_capacity_per_level().get(key, 0.0)
         report.update({
-            "capacity_months": months, "capacity_pools_below_before": 0, "capacity_pop_share_below_before": 0.0,
-            "capacity_levels": 0, "capacity_pools_given": 0, "capacity_pools_below_after": 0,
-            "capacity_pop_share_below_after": 0.0, "capacity_still_below_reasons": {},
+            "capacity_months": months, "capacity_min_people": min_people, "capacity_pools_below_before": 0,
+            "capacity_pop_share_below_before": 0.0, "capacity_levels": 0, "capacity_pools_given": 0,
+            "capacity_pools_below_after": 0, "capacity_pop_share_below_after": 0.0, "capacity_still_below_reasons": {},
+            "capacity_pools_small_capital": 0,
         })
         if months <= 0 or key not in self.numbers or per_level <= 0:
             return
@@ -1495,7 +1499,13 @@ class Simulation:
             pop_before += pop
             placed = 0
             reason = "no capital"
-            for tag in sorted(t for t in self.groups[group] if self.base[t].get("is_province_capital")):
+            capitals = sorted(t for t in self.groups[group] if self.base[t].get("is_province_capital"))
+            if min_people > 0 and capitals and max(float(self.base[t].get("population", 0.0)) for t in capitals) < min_people:
+                report["capacity_pools_small_capital"] += 1
+                report["capacity_pools_below_after"] += 1
+                pop_after += pop
+                continue
+            for tag in capitals:
                 while missing > 0:
                     seen = Counter(getattr(self, "rejections", None) or {})
                     if not self.add(tag, key, 1):

@@ -1037,6 +1037,11 @@ granary_store_months = 36.0
 # province capital until its food capacity holds this many months of its consumption (caps and workers respected).
 # New rule (before: none; 48 % of the world lived in a province whose store was full below 24 months). 0 = none.
 granary_capacity_months = 24.0
+# Same day (Jan: sparsely settled regions do not have Granaries yet, the AI finds them later; the big places start with
+# them): the rule above serves only pools whose province capital holds at least this many thousand people. Run 472e9516,
+# 1342: capitals of 30k+ are 1,282 of 4,096 provinces with 77 % of the people (205 of 244 cities, 713 of about 3,000
+# rural settlements). 0 = every capital.
+granary_capacity_min_people = 30.0
 # Cookshops: every level runs a dish (no Preserve recipes since 2026-09-25); since 2026-10-03 dishes and drinks sell
 # for offset and the food is the flat local_monthly_food only
 cookshop_serve_share = 1.0

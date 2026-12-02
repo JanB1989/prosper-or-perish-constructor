@@ -2738,6 +2738,13 @@ start placement: after the deficit rule every pool gets Granary levels at its ca
 (setup 1,736 -> 4,495 levels, 434k -> 225k Granary jobs), pools below 24 months 1,174 -> 162, people 59 -> 29 % (the
 15 % capacity modifier not counted; 120 pools stopped by the cap, 32 shared caps, 10 workers); start validator world
 +1.29 % -> +2.67 % in 96 months, 22 -> 9 pools lose a quarter. Not tested in game.
+Same day, later (Jan: sparsely settled regions do not have Granaries yet and find them later; the cap always as high as
+24 months need; Granaries dearer): the capacity rule serves only pools whose capital holds `granary_capacity_min_people`
+(30) thousand people or more; the cap's population slope 0.025 -> 0.2 (one level per 5,000 people in the capital; with
+0.025 the cap stopped provinces with 8-22 % of the people short of 24 months in run 472e9516, with 0.2 almost none);
+AI weight 3 per 1,000 people, no flat part, at most 300 (the flat 100 gave every village 110); price 100 -> 200 (live
+225 -> 450). Start on `0.11`: capacity rule 3,054 levels in 649 pools, 505 pools left to the AI, people below 24 months
+59 % -> 14 %; start validator world +2.83 % in 96 months, 15 pools lose a quarter. Not tested in game.
 
 ## Improvement Prices by Real Cost (2026-12-01, replaces the flat 1,000 of the section above)
 

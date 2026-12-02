@@ -76,6 +76,9 @@ class FoodModelConfig:
     # start Granaries (2026-10-06, Jan): a pool in deficit at game start gets Granary levels until its start store
     # lasts this many months at its start deficit (0 = none); free capacity is about a year of consumption
     granary_store_months: float = 60.0
+    # 2026-12-02 (Jan): then every pool, in deficit or not, gets Granary levels until its food capacity holds this many
+    # months of its consumption (0 = none; new rule, before only the deficit pools got Granaries)
+    granary_capacity_months: float = 24.0
     cookshop_serve_share: float = 1.0                # share of cookshop levels whose dish slot runs Serve (all: no Preserve)
     cookshop_drink_food: float = 12.0                # Province Food of the drink slot per level (estimate: ~0.4 of the
                                                      # 0.67 victuals drinks + packing made per level on nb.eu5, x30)
@@ -110,7 +113,7 @@ class FoodModelConfig:
         for name in ("overpopulation_consumption", "start_food_share", "tribal_share_food", "tavern_victuals_per_level", "yard_victuals_per_level",
                      "harbor_yard_victuals_per_level", "cookshop_serve_share", "cookshop_drink_food",
                      "victuals_target", "yard_surplus_share", "yard_min_capacity_months", "harbor_yard_min_capacity_months",
-                     "yard_min_level_share", "serve_raw_goods_share", "deficit_farm_min_net_food", "granary_store_months",
+                     "yard_min_level_share", "serve_raw_goods_share", "deficit_farm_min_net_food", "granary_store_months", "granary_capacity_months",
                      "raw_goods_per_rgo_k", "serve_fallback_raw_goods_share", "import_priority_coverage"):
             if name in raw:
                 kwargs[name] = float(raw[name])

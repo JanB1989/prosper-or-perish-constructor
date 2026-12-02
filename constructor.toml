@@ -1033,6 +1033,10 @@ deficit_farm_min_net_food = 0.25
 # start gets Granary levels (caps and workers respected, most people first) until its start store lasts this many months
 # at its start deficit: time for the AI's farms, Cookshops and Taverns. 0 = none.
 granary_store_months = 36.0
+# 2026-12-02 (Jan: underbuilding must be resolved): after that, every pool, in deficit or not, gets Granary levels at its
+# province capital until its food capacity holds this many months of its consumption (caps and workers respected).
+# New rule (before: none; 48 % of the world lived in a province whose store was full below 24 months). 0 = none.
+granary_capacity_months = 24.0
 # Cookshops: every level runs a dish (no Preserve recipes since 2026-09-25); since 2026-10-03 dishes and drinks sell
 # for offset and the food is the flat local_monthly_food only
 cookshop_serve_share = 1.0

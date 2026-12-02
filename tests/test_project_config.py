@@ -251,7 +251,7 @@ EXCLUDED_FARM_CAP_BUILDINGS = (
 
 FOOD_SECURITY_PRIORITY_GROUPS = {
     "food_storage": (
-        85000,
+        125000,  # 2026-12-02 (Jan): above every other food tag (was 85000)
         "Food storage remains a high priority to limit food fluctuations for AI.",
         ("granary",),
     ),
@@ -359,7 +359,7 @@ FOOD_SECURITY_WORKER_BUILDINGS = {
     "cookshop": ("laborers", 1),
     "public_kitchen": ("laborers", 1),
     "tavern": ("nobles", 0.001),
-    "granary": ("laborers", 0.25),
+    "granary": ("laborers", 0.05),  # 2026-12-02 (Jan): 50 laborers a level (was 0.25)
 }
 NORMALIZED_PRODUCTION_SITE_CATEGORIES = {
     "rgo_building_category",

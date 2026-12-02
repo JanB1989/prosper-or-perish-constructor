@@ -2729,6 +2729,16 @@ Jan, after run a76f6be2: the Granary is what lets a store rise past its free cap
 levels from the script instead of 897 (the 1,511 levels of the setup are untouched). Start validator: world +1.27 %
 in 96 months (+1.75 %), 22 pools lose a quarter (12). Not tested in game.
 
+2026-12-02 (Jan: "Underbuilding must be resolved"; two observer runs: 48 % of people in a province whose store is full
+below 24 months at the start, 3-14 % of Granary levels unstaffed): workers 0.25 -> 0.05 per level (job room line 1 ->
+0.2); employment priority `pp_food_storage_priority` 85000 -> 125000, above every other food tag; AI weight
+`pp_granary_ai_weight` 100 + 2 per 1,000 people, at most 300 (20 + 0.4, at most 60; the two fill factors unchanged);
+start placement: after the deficit rule every pool gets Granary levels at its capital until its capacity holds
+`granary_capacity_months` (24, 0 = off) of its consumption (`place_capacity_granaries`). Start: 2,752 levels more
+(setup 1,736 -> 4,495 levels, 434k -> 225k Granary jobs), pools below 24 months 1,174 -> 162, people 59 -> 29 % (the
+15 % capacity modifier not counted; 120 pools stopped by the cap, 32 shared caps, 10 workers); start validator world
++1.29 % -> +2.67 % in 96 months, 22 -> 9 pools lose a quarter. Not tested in game.
+
 ## Improvement Prices by Real Cost (2026-12-01, replaces the flat 1,000 of the section above)
 
 Jan: an improvement's price follows what the work cost in real life, then a balance layer. The flat 1,000 was wrong on

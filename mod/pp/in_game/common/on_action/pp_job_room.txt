@@ -12439,8 +12439,9 @@ pp_job_room_start = {
 		# Zero RGO Output experiment, tiny_rgo mode: every RGO to one worker (its laborers go back: pp_tiny_rgo_trim)
 		set_global_variable = { name = pp_tiny_rgo value = yes }
 		every_location_in_the_world = {
-			limit = { exists = raw_material max_rgo_workers > 0.001 }
-			change_max_raw_material_workers = { value = max_rgo_workers multiply = -1 add = 0.001 }
+			limit = { exists = raw_material }
+			change_max_raw_material_workers = -100
+			change_max_raw_material_workers = 0.001
 		}
 		# where the setup gives a class several groups in a location: each back to its setup size, the largest first
 		location:afso = {

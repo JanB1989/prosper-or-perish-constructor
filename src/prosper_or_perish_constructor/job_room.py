@@ -364,8 +364,11 @@ def tiny_rgo_shrink() -> str:
         "\t\t# Zero RGO Output experiment, tiny_rgo mode: every RGO to one worker (its laborers go back: pp_tiny_rgo_trim)\n"
         "\t\tset_global_variable = { name = pp_tiny_rgo value = yes }\n"
         "\t\tevery_location_in_the_world = {\n"
-        f"\t\t\tlimit = {{ exists = raw_material max_rgo_workers > {TINY_RGO_SIZE} }}\n"
-        f"\t\t\tchange_max_raw_material_workers = {{ value = max_rgo_workers multiply = -1 add = {TINY_RGO_SIZE} }}\n"
+        # max_rgo_workers is the RGO's MAXIMUM size, not its size (Jan's save of 2 Sep 1337: every RGO ended at 0,
+        # London "0/9"): take the size to the engine's floor of 0 first, then add the one worker.
+        "\t\t\tlimit = { exists = raw_material }\n"
+        "\t\t\tchange_max_raw_material_workers = -100\n"
+        f"\t\t\tchange_max_raw_material_workers = {TINY_RGO_SIZE}\n"
         "\t\t}\n"
     )
 

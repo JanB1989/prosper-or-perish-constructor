@@ -2009,6 +2009,7 @@ def _build_stages(clock: "_StageClock", extra: Sequence[str], repo: Path, projec
     ):
         clock.run(label, check, repo, project)
     _print_food_sim(repo)
+    _print_start_granaries(repo)
     _print_start_investment(repo)
     return 0
 
@@ -2048,6 +2049,32 @@ def _print_food_sim(repo: Path) -> None:
         f"report {OUTPUT_RELATIVE_PATH / 'pools.csv'}.",
         flush=True,
     )
+
+
+def _print_start_granaries(repo: Path) -> None:
+    """Build-time line of the start Granaries (both rules of ``place_granaries``, 2026-12-02); never fatal."""
+    from prosper_or_perish_constructor.worldbuilder.start_placement import REPORT_RELATIVE_PATH
+
+    path = repo / REPORT_RELATIVE_PATH
+    if not path.is_file():
+        return
+    g = json.loads(path.read_text(encoding="utf-8")).get("granary_start") or {}
+    if not g:
+        return
+    line = (
+        f"Start Granaries: deficit rule {g.get('levels', 0)} levels in {g.get('pools_given', 0)} of "
+        f"{g.get('pools_short', 0)} short pools ({g.get('store_months')} months, {g.get('pools_still_short', 0)} still short)"
+    )
+    if g.get("capacity_months"):
+        reasons = ", ".join(f"{k} {n}" for k, n in (g.get("capacity_still_below_reasons") or {}).items()) or "none"
+        line += (
+            f"; capacity rule ({g.get('capacity_months')} months) {g.get('capacity_levels', 0)} levels in "
+            f"{g.get('capacity_pools_given', 0)} pools: pools below {g.get('capacity_pools_below_before', 0)} -> "
+            f"{g.get('capacity_pools_below_after', 0)}, people below "
+            f"{100 * (g.get('capacity_pop_share_below_before') or 0):.1f} % -> "
+            f"{100 * (g.get('capacity_pop_share_below_after') or 0):.1f} % (stopped by: {reasons})"
+        )
+    print(line + ".", flush=True)
 
 
 def _print_start_investment(repo: Path) -> None:

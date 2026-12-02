@@ -1438,9 +1438,7 @@ class Simulation:
         per_level = self.food_capacity_per_level().get(key, 0.0)
         report = {"store_months": months, "pools_short": 0, "pools_given": 0, "levels": 0, "pools_still_short": 0}
         self.granary_start = report
-        if months <= 0 or key not in self.numbers or per_level <= 0:
-            return
-        b = self.budgets()
+        b = self.budgets() if months > 0 and key in self.numbers and per_level > 0 else {}
         for group in sorted(b, key=lambda g: (b[g]["balance"], g)):
             deficit = -b[group]["balance"]
             missing = deficit * months - b[group]["food_capacity"]
@@ -1455,6 +1453,59 @@ class Simulation:
             report["levels"] += placed
             report["pools_given"] += bool(placed)
             report["pools_still_short"] += missing > 0
+        self.place_capacity_granaries(report)
+
+    def place_capacity_granaries(self, report):
+        """Second start Granary rule (2026-12-02, Jan: underbuilding must be resolved; before it only the deficit pools
+        got Granaries). Every pool, in deficit or not, whose food capacity holds fewer than ``granary_capacity_months``
+        of its monthly consumption gets Granary levels at its province capital through ``add`` (caps, workers and every
+        other start rule apply), most people first, until it does or no further level is accepted. Counts the
+        Granary's flat capacity per level as the deficit rule does (its capacity percentage is not modelled). The
+        report gives the pools and the share of the people below the line before and after this rule, and why the
+        pools still below stopped (cap or gate, workers, shared cap or land, no capital)."""
+        months = float(getattr(self.food_model, "granary_capacity_months", 0.0) or 0.0)
+        key = self.GRANARY
+        per_level = self.food_capacity_per_level().get(key, 0.0)
+        report.update({
+            "capacity_months": months, "capacity_pools_below_before": 0, "capacity_pop_share_below_before": 0.0,
+            "capacity_levels": 0, "capacity_pools_given": 0, "capacity_pools_below_after": 0,
+            "capacity_pop_share_below_after": 0.0, "capacity_still_below_reasons": {},
+        })
+        if months <= 0 or key not in self.numbers or per_level <= 0:
+            return
+        b = self.budgets()
+        world_pop = sum(float(v.get("pop_k", 0.0)) for v in b.values())
+        reasons = Counter()
+        pop_before = pop_after = 0.0
+        for group in sorted(b, key=lambda g: (-float(b[g].get("pop_k", 0.0)), g)):
+            consumption = float(b[group].get("demand", 0.0))
+            missing = consumption * months - float(b[group]["food_capacity"])
+            if consumption <= 1e-6 or missing <= 0:
+                continue
+            pop = float(b[group].get("pop_k", 0.0))
+            report["capacity_pools_below_before"] += 1
+            pop_before += pop
+            placed = 0
+            reason = "no capital"
+            for tag in sorted(t for t in self.groups[group] if self.base[t].get("is_province_capital")):
+                while missing > 0:
+                    seen = Counter(getattr(self, "rejections", None) or {})
+                    if not self.add(tag, key, 1):
+                        grown = [k for k, n in (getattr(self, "rejections", None) or {}).items() if n > seen.get(k, 0)]
+                        reason = grown[0].split(": ", 1)[-1] if grown else "rejected"
+                        break
+                    placed += 1
+                    missing -= per_level
+            report["capacity_levels"] += placed
+            report["capacity_pools_given"] += bool(placed)
+            if missing > 0:
+                report["capacity_pools_below_after"] += 1
+                pop_after += pop
+                reasons[reason] += 1
+        if world_pop > 0:
+            report["capacity_pop_share_below_before"] = round(pop_before / world_pop, 4)
+            report["capacity_pop_share_below_after"] = round(pop_after / world_pop, 4)
+        report["capacity_still_below_reasons"] = dict(sorted(reasons.items()))
 
     def cookshop_net_food(self, tag):
         """Food one Cookshop level adds to its province: its local food plus the Serve method's Province Food on the

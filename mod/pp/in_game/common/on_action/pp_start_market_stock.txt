@@ -106,7 +106,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:pottery amount = 17.9 }
 			add_goods_supply = { goods = goods:rice amount = 6.3 }
 			add_goods_supply = { goods = goods:sand amount = 142.1 }
-			add_goods_supply = { goods = goods:stone amount = 46.2 }
+			add_goods_supply = { goods = goods:stone amount = 53.3 }
 			add_goods_supply = { goods = goods:tools amount = 12.1 }
 			add_goods_supply = { goods = goods:victuals amount = 9.4 }
 			add_goods_supply = { goods = goods:wheat amount = 5.2 }
@@ -128,7 +128,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:pottery amount = 9.6 }
 			add_goods_supply = { goods = goods:salt amount = 43.7 }
 			add_goods_supply = { goods = goods:sand amount = 142.1 }
-			add_goods_supply = { goods = goods:stone amount = 15 }
+			add_goods_supply = { goods = goods:stone amount = 18.6 }
 			add_goods_supply = { goods = goods:tools amount = 7.5 }
 			add_goods_supply = { goods = goods:victuals amount = 34 }
 			add_goods_supply = { goods = goods:weaponry amount = 5.8 }
@@ -189,7 +189,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:dyes amount = 206.3 }
 			add_goods_supply = { goods = goods:fiber_crops amount = 58.6 }
 			add_goods_supply = { goods = goods:fine_cloth amount = 80.8 }
-			add_goods_supply = { goods = goods:fish amount = 692.2 }
+			add_goods_supply = { goods = goods:fish amount = 705 }
 			add_goods_supply = { goods = goods:fruit amount = 4.2 }
 			add_goods_supply = { goods = goods:furniture amount = 10.2 }
 			add_goods_supply = { goods = goods:horses amount = 1.5 }
@@ -197,26 +197,26 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:jewelry amount = 65.8 }
 			add_goods_supply = { goods = goods:lead amount = 8.2 }
 			add_goods_supply = { goods = goods:leather amount = 33.4 }
-			add_goods_supply = { goods = goods:legumes amount = 15.7 }
-			add_goods_supply = { goods = goods:livestock amount = 97 }
-			add_goods_supply = { goods = goods:lumber amount = 457.3 }
+			add_goods_supply = { goods = goods:legumes amount = 16 }
+			add_goods_supply = { goods = goods:livestock amount = 97.5 }
+			add_goods_supply = { goods = goods:lumber amount = 461.2 }
 			add_goods_supply = { goods = goods:marble amount = 31.5 }
 			add_goods_supply = { goods = goods:masonry amount = 20.5 }
-			add_goods_supply = { goods = goods:millet amount = 18.5 }
+			add_goods_supply = { goods = goods:millet amount = 18.7 }
 			add_goods_supply = { goods = goods:olives amount = 386.6 }
 			add_goods_supply = { goods = goods:paper amount = 8.2 }
 			add_goods_supply = { goods = goods:pottery amount = 125.1 }
 			add_goods_supply = { goods = goods:saffron amount = 172.5 }
-			add_goods_supply = { goods = goods:salt amount = 139.5 }
+			add_goods_supply = { goods = goods:salt amount = 140 }
 			add_goods_supply = { goods = goods:sand amount = 130.3 }
-			add_goods_supply = { goods = goods:stone amount = 444.7 }
+			add_goods_supply = { goods = goods:stone amount = 448.3 }
 			add_goods_supply = { goods = goods:sugar amount = 66.5 }
 			add_goods_supply = { goods = goods:tools amount = 96.4 }
 			add_goods_supply = { goods = goods:victuals amount = 29.4 }
 			add_goods_supply = { goods = goods:weaponry amount = 30.3 }
 			add_goods_supply = { goods = goods:wheat amount = 31.9 }
-			add_goods_supply = { goods = goods:wild_game amount = 169.8 }
-			add_goods_supply = { goods = goods:wool amount = 629.4 }
+			add_goods_supply = { goods = goods:wild_game amount = 170.3 }
+			add_goods_supply = { goods = goods:wool amount = 630 }
 		}
 		location:almaty.market = {
 			add_goods_supply = { goods = goods:beeswax amount = 357.3 }
@@ -282,7 +282,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:salt amount = 39.7 }
 			add_goods_supply = { goods = goods:sand amount = 227.3 }
 			add_goods_supply = { goods = goods:silk amount = 80.1 }
-			add_goods_supply = { goods = goods:stone amount = 250.6 }
+			add_goods_supply = { goods = goods:stone amount = 272.5 }
 			add_goods_supply = { goods = goods:sugar amount = 31 }
 			add_goods_supply = { goods = goods:tar amount = 58.9 }
 			add_goods_supply = { goods = goods:tools amount = 65 }
@@ -373,7 +373,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:leather amount = 19.7 }
 			add_goods_supply = { goods = goods:legumes amount = 34.9 }
 			add_goods_supply = { goods = goods:livestock amount = 115 }
-			add_goods_supply = { goods = goods:lumber amount = 978.9 }
+			add_goods_supply = { goods = goods:lumber amount = 979.2 }
 			add_goods_supply = { goods = goods:maize amount = 200.5 }
 			add_goods_supply = { goods = goods:masonry amount = 63.1 }
 			add_goods_supply = { goods = goods:medicaments amount = 149.1 }
@@ -384,7 +384,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:salt amount = 67.5 }
 			add_goods_supply = { goods = goods:sand amount = 308.3 }
 			add_goods_supply = { goods = goods:silver amount = 40.5 }
-			add_goods_supply = { goods = goods:stone amount = 553.4 }
+			add_goods_supply = { goods = goods:stone amount = 554.7 }
 			add_goods_supply = { goods = goods:tobacco amount = 398.5 }
 			add_goods_supply = { goods = goods:tools amount = 103.1 }
 			add_goods_supply = { goods = goods:victuals amount = 144.1 }
@@ -422,7 +422,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:saffron amount = 76 }
 			add_goods_supply = { goods = goods:sand amount = 183.8 }
 			add_goods_supply = { goods = goods:silk amount = 90.9 }
-			add_goods_supply = { goods = goods:stone amount = 312.8 }
+			add_goods_supply = { goods = goods:stone amount = 324.7 }
 			add_goods_supply = { goods = goods:sugar amount = 64.9 }
 			add_goods_supply = { goods = goods:tar amount = 10.1 }
 			add_goods_supply = { goods = goods:tools amount = 56 }
@@ -455,30 +455,30 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:jewelry amount = 93.9 }
 			add_goods_supply = { goods = goods:lead amount = 10.6 }
 			add_goods_supply = { goods = goods:leather amount = 61 }
-			add_goods_supply = { goods = goods:legumes amount = 44.6 }
-			add_goods_supply = { goods = goods:livestock amount = 177.6 }
+			add_goods_supply = { goods = goods:legumes amount = 44.9 }
+			add_goods_supply = { goods = goods:livestock amount = 178.1 }
 			add_goods_supply = { goods = goods:lumber amount = 937.7 }
 			add_goods_supply = { goods = goods:marble amount = 72.3 }
 			add_goods_supply = { goods = goods:masonry amount = 49.5 }
 			add_goods_supply = { goods = goods:medicaments amount = 41 }
-			add_goods_supply = { goods = goods:millet amount = 67.8 }
+			add_goods_supply = { goods = goods:millet amount = 68 }
 			add_goods_supply = { goods = goods:olives amount = 724.4 }
 			add_goods_supply = { goods = goods:paper amount = 21.1 }
 			add_goods_supply = { goods = goods:pottery amount = 259.2 }
-			add_goods_supply = { goods = goods:rice amount = 117.5 }
+			add_goods_supply = { goods = goods:rice amount = 118.6 }
 			add_goods_supply = { goods = goods:saffron amount = 406.8 }
-			add_goods_supply = { goods = goods:salt amount = 215.2 }
+			add_goods_supply = { goods = goods:salt amount = 215.4 }
 			add_goods_supply = { goods = goods:saltpeter amount = 115.7 }
 			add_goods_supply = { goods = goods:sand amount = 214.7 }
 			add_goods_supply = { goods = goods:silk amount = 226.1 }
-			add_goods_supply = { goods = goods:stone amount = 1028.4 }
+			add_goods_supply = { goods = goods:stone amount = 1039.1 }
 			add_goods_supply = { goods = goods:sugar amount = 33.5 }
 			add_goods_supply = { goods = goods:tin amount = 75.8 }
 			add_goods_supply = { goods = goods:tools amount = 119.3 }
 			add_goods_supply = { goods = goods:victuals amount = 39.6 }
 			add_goods_supply = { goods = goods:weaponry amount = 81.8 }
 			add_goods_supply = { goods = goods:wheat amount = 139.1 }
-			add_goods_supply = { goods = goods:wild_game amount = 338.2 }
+			add_goods_supply = { goods = goods:wild_game amount = 338.8 }
 			add_goods_supply = { goods = goods:wine amount = 389.8 }
 			add_goods_supply = { goods = goods:wool amount = 676.9 }
 		}
@@ -603,7 +603,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:salt amount = 110.5 }
 			add_goods_supply = { goods = goods:sand amount = 277.7 }
 			add_goods_supply = { goods = goods:silver amount = 30.4 }
-			add_goods_supply = { goods = goods:stone amount = 515.2 }
+			add_goods_supply = { goods = goods:stone amount = 540.1 }
 			add_goods_supply = { goods = goods:tar amount = 19.6 }
 			add_goods_supply = { goods = goods:tin amount = 13.5 }
 			add_goods_supply = { goods = goods:tools amount = 71.1 }
@@ -639,7 +639,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:pottery amount = 170.9 }
 			add_goods_supply = { goods = goods:salt amount = 186.7 }
 			add_goods_supply = { goods = goods:sand amount = 451.1 }
-			add_goods_supply = { goods = goods:stone amount = 715 }
+			add_goods_supply = { goods = goods:stone amount = 724.6 }
 			add_goods_supply = { goods = goods:tools amount = 85.2 }
 			add_goods_supply = { goods = goods:victuals amount = 36.6 }
 			add_goods_supply = { goods = goods:weaponry amount = 61.2 }
@@ -757,7 +757,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:rice amount = 2.6 }
 			add_goods_supply = { goods = goods:salt amount = 86.4 }
 			add_goods_supply = { goods = goods:sand amount = 19.8 }
-			add_goods_supply = { goods = goods:stone amount = 132.3 }
+			add_goods_supply = { goods = goods:stone amount = 137 }
 			add_goods_supply = { goods = goods:tin amount = 75.8 }
 			add_goods_supply = { goods = goods:tools amount = 19.2 }
 			add_goods_supply = { goods = goods:victuals amount = 23.9 }
@@ -844,7 +844,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:goods_gold amount = 21.1 }
 			add_goods_supply = { goods = goods:jewelry amount = 62.5 }
 			add_goods_supply = { goods = goods:leather amount = 4.9 }
-			add_goods_supply = { goods = goods:livestock amount = 30.3 }
+			add_goods_supply = { goods = goods:livestock amount = 30.8 }
 			add_goods_supply = { goods = goods:lumber amount = 240.1 }
 			add_goods_supply = { goods = goods:maize amount = 26.3 }
 			add_goods_supply = { goods = goods:masonry amount = 20.5 }
@@ -852,10 +852,10 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:mercury amount = 133.9 }
 			add_goods_supply = { goods = goods:potato amount = 721.6 }
 			add_goods_supply = { goods = goods:pottery amount = 33.8 }
-			add_goods_supply = { goods = goods:salt amount = 115.7 }
+			add_goods_supply = { goods = goods:salt amount = 115.8 }
 			add_goods_supply = { goods = goods:sand amount = 136.5 }
 			add_goods_supply = { goods = goods:silver amount = 40.2 }
-			add_goods_supply = { goods = goods:stone amount = 205.7 }
+			add_goods_supply = { goods = goods:stone amount = 209.2 }
 			add_goods_supply = { goods = goods:tin amount = 76.2 }
 			add_goods_supply = { goods = goods:tools amount = 44.6 }
 			add_goods_supply = { goods = goods:victuals amount = 44.1 }
@@ -890,7 +890,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:rice amount = 94.5 }
 			add_goods_supply = { goods = goods:sand amount = 112.8 }
 			add_goods_supply = { goods = goods:silk amount = 94.1 }
-			add_goods_supply = { goods = goods:stone amount = 153.4 }
+			add_goods_supply = { goods = goods:stone amount = 183.1 }
 			add_goods_supply = { goods = goods:sugar amount = 37.1 }
 			add_goods_supply = { goods = goods:tools amount = 48.6 }
 			add_goods_supply = { goods = goods:victuals amount = 24.4 }
@@ -958,7 +958,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:salt amount = 226.6 }
 			add_goods_supply = { goods = goods:sand amount = 605.4 }
 			add_goods_supply = { goods = goods:silver amount = 98.6 }
-			add_goods_supply = { goods = goods:stone amount = 1696.4 }
+			add_goods_supply = { goods = goods:stone amount = 1791.5 }
 			add_goods_supply = { goods = goods:tar amount = 34 }
 			add_goods_supply = { goods = goods:tin amount = 98.2 }
 			add_goods_supply = { goods = goods:tools amount = 283.8 }
@@ -1009,7 +1009,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:sand amount = 298.2 }
 			add_goods_supply = { goods = goods:silk amount = 327.3 }
 			add_goods_supply = { goods = goods:silver amount = 60 }
-			add_goods_supply = { goods = goods:stone amount = 955 }
+			add_goods_supply = { goods = goods:stone amount = 983.5 }
 			add_goods_supply = { goods = goods:tar amount = 68.8 }
 			add_goods_supply = { goods = goods:tin amount = 76.2 }
 			add_goods_supply = { goods = goods:tools amount = 144.2 }
@@ -1044,7 +1044,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:lacquerware amount = 63.8 }
 			add_goods_supply = { goods = goods:lead amount = 8.7 }
 			add_goods_supply = { goods = goods:leather amount = 155.1 }
-			add_goods_supply = { goods = goods:legumes amount = 251.8 }
+			add_goods_supply = { goods = goods:legumes amount = 252.1 }
 			add_goods_supply = { goods = goods:livestock amount = 699.1 }
 			add_goods_supply = { goods = goods:lumber amount = 3483.6 }
 			add_goods_supply = { goods = goods:marble amount = 142.7 }
@@ -1054,18 +1054,18 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:paper amount = 60.8 }
 			add_goods_supply = { goods = goods:porcelain amount = 24.9 }
 			add_goods_supply = { goods = goods:pottery amount = 970.3 }
-			add_goods_supply = { goods = goods:rice amount = 849.9 }
-			add_goods_supply = { goods = goods:salt amount = 349.5 }
+			add_goods_supply = { goods = goods:rice amount = 851 }
+			add_goods_supply = { goods = goods:salt amount = 349.6 }
 			add_goods_supply = { goods = goods:sand amount = 483.7 }
 			add_goods_supply = { goods = goods:silk amount = 754.8 }
 			add_goods_supply = { goods = goods:silver amount = 44.9 }
-			add_goods_supply = { goods = goods:stone amount = 2542.7 }
+			add_goods_supply = { goods = goods:stone amount = 2603.3 }
 			add_goods_supply = { goods = goods:tin amount = 226.2 }
 			add_goods_supply = { goods = goods:tools amount = 523.3 }
 			add_goods_supply = { goods = goods:victuals amount = 107.2 }
 			add_goods_supply = { goods = goods:weaponry amount = 187.6 }
 			add_goods_supply = { goods = goods:wheat amount = 821.9 }
-			add_goods_supply = { goods = goods:wild_game amount = 1028.8 }
+			add_goods_supply = { goods = goods:wild_game amount = 1029.4 }
 			add_goods_supply = { goods = goods:wine amount = 945.8 }
 			add_goods_supply = { goods = goods:wool amount = 3733.1 }
 		}
@@ -1096,7 +1096,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:sand amount = 142.1 }
 			add_goods_supply = { goods = goods:silk amount = 91.1 }
 			add_goods_supply = { goods = goods:silver amount = 22.6 }
-			add_goods_supply = { goods = goods:stone amount = 162.7 }
+			add_goods_supply = { goods = goods:stone amount = 192.4 }
 			add_goods_supply = { goods = goods:sugar amount = 16.8 }
 			add_goods_supply = { goods = goods:tin amount = 6.2 }
 			add_goods_supply = { goods = goods:tools amount = 28.7 }
@@ -1109,43 +1109,43 @@ pp_start_market_stock = {
 		}
 		location:delhi.market = {
 			add_goods_supply = { goods = goods:alum amount = 33.2 }
-			add_goods_supply = { goods = goods:beer amount = 113.1 }
+			add_goods_supply = { goods = goods:beer amount = 112.5 }
 			add_goods_supply = { goods = goods:beeswax amount = 841.7 }
-			add_goods_supply = { goods = goods:clay amount = 1167.6 }
+			add_goods_supply = { goods = goods:clay amount = 1166 }
 			add_goods_supply = { goods = goods:cloth amount = 4.3 }
 			add_goods_supply = { goods = goods:copper amount = 543.3 }
 			add_goods_supply = { goods = goods:cotton amount = 1149.2 }
 			add_goods_supply = { goods = goods:dyes amount = 365.4 }
 			add_goods_supply = { goods = goods:elephants amount = 581.2 }
-			add_goods_supply = { goods = goods:fiber_crops amount = 72.1 }
+			add_goods_supply = { goods = goods:fiber_crops amount = 71.9 }
 			add_goods_supply = { goods = goods:fine_cloth amount = 74.3 }
 			add_goods_supply = { goods = goods:fish amount = 882.3 }
 			add_goods_supply = { goods = goods:fruit amount = 28.2 }
 			add_goods_supply = { goods = goods:horses amount = 3.1 }
 			add_goods_supply = { goods = goods:iron amount = 585.5 }
 			add_goods_supply = { goods = goods:ivory amount = 575.9 }
-			add_goods_supply = { goods = goods:jewelry amount = 107.7 }
-			add_goods_supply = { goods = goods:leather amount = 61.8 }
+			add_goods_supply = { goods = goods:jewelry amount = 107.6 }
+			add_goods_supply = { goods = goods:leather amount = 61.6 }
 			add_goods_supply = { goods = goods:legumes amount = 107.1 }
-			add_goods_supply = { goods = goods:livestock amount = 226 }
-			add_goods_supply = { goods = goods:lumber amount = 993 }
+			add_goods_supply = { goods = goods:livestock amount = 223 }
+			add_goods_supply = { goods = goods:lumber amount = 969.8 }
 			add_goods_supply = { goods = goods:marble amount = 90.9 }
 			add_goods_supply = { goods = goods:masonry amount = 102.4 }
-			add_goods_supply = { goods = goods:medicaments amount = 169.9 }
-			add_goods_supply = { goods = goods:millet amount = 145.3 }
+			add_goods_supply = { goods = goods:medicaments amount = 162.6 }
+			add_goods_supply = { goods = goods:millet amount = 144.7 }
 			add_goods_supply = { goods = goods:paper amount = 8.7 }
-			add_goods_supply = { goods = goods:pottery amount = 156.9 }
+			add_goods_supply = { goods = goods:pottery amount = 156.7 }
 			add_goods_supply = { goods = goods:rice amount = 131.8 }
 			add_goods_supply = { goods = goods:salt amount = 128.7 }
 			add_goods_supply = { goods = goods:saltpeter amount = 115.7 }
 			add_goods_supply = { goods = goods:sand amount = 359.1 }
 			add_goods_supply = { goods = goods:silk amount = 234.6 }
 			add_goods_supply = { goods = goods:silver amount = 99.4 }
-			add_goods_supply = { goods = goods:stone amount = 1185.7 }
+			add_goods_supply = { goods = goods:stone amount = 1449.6 }
 			add_goods_supply = { goods = goods:sugar amount = 181.2 }
 			add_goods_supply = { goods = goods:tin amount = 76.2 }
-			add_goods_supply = { goods = goods:tools amount = 139.7 }
-			add_goods_supply = { goods = goods:victuals amount = 44.7 }
+			add_goods_supply = { goods = goods:tools amount = 139.1 }
+			add_goods_supply = { goods = goods:victuals amount = 45.9 }
 			add_goods_supply = { goods = goods:weaponry amount = 117.1 }
 			add_goods_supply = { goods = goods:wheat amount = 155.3 }
 			add_goods_supply = { goods = goods:wild_game amount = 663.2 }
@@ -1169,7 +1169,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:millet amount = 19.2 }
 			add_goods_supply = { goods = goods:pottery amount = 27.9 }
 			add_goods_supply = { goods = goods:sand amount = 789.5 }
-			add_goods_supply = { goods = goods:stone amount = 147.9 }
+			add_goods_supply = { goods = goods:stone amount = 188.3 }
 			add_goods_supply = { goods = goods:tools amount = 30 }
 			add_goods_supply = { goods = goods:victuals amount = 17.7 }
 			add_goods_supply = { goods = goods:weaponry amount = 12 }
@@ -1203,7 +1203,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:salt amount = 70.7 }
 			add_goods_supply = { goods = goods:sand amount = 71.1 }
 			add_goods_supply = { goods = goods:silver amount = 13.9 }
-			add_goods_supply = { goods = goods:stone amount = 329.7 }
+			add_goods_supply = { goods = goods:stone amount = 330.4 }
 			add_goods_supply = { goods = goods:tin amount = 152 }
 			add_goods_supply = { goods = goods:tools amount = 52.1 }
 			add_goods_supply = { goods = goods:victuals amount = 88.4 }
@@ -1280,7 +1280,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:wool amount = 647.1 }
 		}
 		location:fez.market = {
-			add_goods_supply = { goods = goods:alum amount = 100.1 }
+			add_goods_supply = { goods = goods:alum amount = 110.4 }
 			add_goods_supply = { goods = goods:beeswax amount = 406 }
 			add_goods_supply = { goods = goods:camels amount = 1.9 }
 			add_goods_supply = { goods = goods:clay amount = 795 }
@@ -1299,7 +1299,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:leather amount = 41.2 }
 			add_goods_supply = { goods = goods:legumes amount = 17.8 }
 			add_goods_supply = { goods = goods:livestock amount = 115.5 }
-			add_goods_supply = { goods = goods:lumber amount = 482.5 }
+			add_goods_supply = { goods = goods:lumber amount = 486.1 }
 			add_goods_supply = { goods = goods:masonry amount = 25.6 }
 			add_goods_supply = { goods = goods:mercury amount = 133.9 }
 			add_goods_supply = { goods = goods:millet amount = 26.6 }
@@ -1308,7 +1308,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:pottery amount = 134.8 }
 			add_goods_supply = { goods = goods:salt amount = 134.1 }
 			add_goods_supply = { goods = goods:sand amount = 111.1 }
-			add_goods_supply = { goods = goods:stone amount = 560.6 }
+			add_goods_supply = { goods = goods:stone amount = 563.5 }
 			add_goods_supply = { goods = goods:sugar amount = 75.8 }
 			add_goods_supply = { goods = goods:tools amount = 85.6 }
 			add_goods_supply = { goods = goods:victuals amount = 32.2 }
@@ -1392,7 +1392,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:sand amount = 316.6 }
 			add_goods_supply = { goods = goods:silk amount = 319.5 }
 			add_goods_supply = { goods = goods:silver amount = 49.3 }
-			add_goods_supply = { goods = goods:stone amount = 736.8 }
+			add_goods_supply = { goods = goods:stone amount = 771.3 }
 			add_goods_supply = { goods = goods:tar amount = 19.6 }
 			add_goods_supply = { goods = goods:tin amount = 23.9 }
 			add_goods_supply = { goods = goods:tools amount = 92.4 }
@@ -1469,7 +1469,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:salt amount = 137.6 }
 			add_goods_supply = { goods = goods:sand amount = 174.2 }
 			add_goods_supply = { goods = goods:silk amount = 318.3 }
-			add_goods_supply = { goods = goods:stone amount = 1044.5 }
+			add_goods_supply = { goods = goods:stone amount = 1080.2 }
 			add_goods_supply = { goods = goods:sugar amount = 127.7 }
 			add_goods_supply = { goods = goods:tin amount = 75.4 }
 			add_goods_supply = { goods = goods:tools amount = 223.2 }
@@ -1482,9 +1482,9 @@ pp_start_market_stock = {
 		}
 		location:hangzhou.market = {
 			add_goods_supply = { goods = goods:alum amount = 180.5 }
-			add_goods_supply = { goods = goods:beer amount = 89 }
+			add_goods_supply = { goods = goods:beer amount = 89.7 }
 			add_goods_supply = { goods = goods:beeswax amount = 1105.1 }
-			add_goods_supply = { goods = goods:clay amount = 2752 }
+			add_goods_supply = { goods = goods:clay amount = 2768.3 }
 			add_goods_supply = { goods = goods:cloth amount = 4.7 }
 			add_goods_supply = { goods = goods:dyes amount = 799.3 }
 			add_goods_supply = { goods = goods:fine_cloth amount = 74 }
@@ -1501,19 +1501,19 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:leather amount = 41.6 }
 			add_goods_supply = { goods = goods:legumes amount = 83.7 }
 			add_goods_supply = { goods = goods:livestock amount = 167.2 }
-			add_goods_supply = { goods = goods:lumber amount = 1274.6 }
-			add_goods_supply = { goods = goods:masonry amount = 64.8 }
-			add_goods_supply = { goods = goods:millet amount = 111.7 }
+			add_goods_supply = { goods = goods:lumber amount = 1275.6 }
+			add_goods_supply = { goods = goods:masonry amount = 66.5 }
+			add_goods_supply = { goods = goods:millet amount = 112.3 }
 			add_goods_supply = { goods = goods:paper amount = 15.2 }
 			add_goods_supply = { goods = goods:porcelain amount = 6 }
-			add_goods_supply = { goods = goods:pottery amount = 235.9 }
+			add_goods_supply = { goods = goods:pottery amount = 236.3 }
 			add_goods_supply = { goods = goods:rice amount = 262.1 }
 			add_goods_supply = { goods = goods:salt amount = 110.5 }
 			add_goods_supply = { goods = goods:sand amount = 119.9 }
 			add_goods_supply = { goods = goods:silk amount = 197.3 }
 			add_goods_supply = { goods = goods:silver amount = 30.9 }
-			add_goods_supply = { goods = goods:stone amount = 731.7 }
-			add_goods_supply = { goods = goods:tools amount = 141.6 }
+			add_goods_supply = { goods = goods:stone amount = 899.8 }
+			add_goods_supply = { goods = goods:tools amount = 141.7 }
 			add_goods_supply = { goods = goods:victuals amount = 31.1 }
 			add_goods_supply = { goods = goods:weaponry amount = 76 }
 			add_goods_supply = { goods = goods:wheat amount = 151.2 }
@@ -1655,7 +1655,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:sand amount = 121.9 }
 			add_goods_supply = { goods = goods:silk amount = 122.6 }
 			add_goods_supply = { goods = goods:silver amount = 34.2 }
-			add_goods_supply = { goods = goods:stone amount = 378.1 }
+			add_goods_supply = { goods = goods:stone amount = 392.3 }
 			add_goods_supply = { goods = goods:tar amount = 14.7 }
 			add_goods_supply = { goods = goods:tin amount = 75.8 }
 			add_goods_supply = { goods = goods:tools amount = 70.5 }
@@ -1701,7 +1701,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:saltpeter amount = 115.7 }
 			add_goods_supply = { goods = goods:sand amount = 168 }
 			add_goods_supply = { goods = goods:silk amount = 306.2 }
-			add_goods_supply = { goods = goods:stone amount = 1007.3 }
+			add_goods_supply = { goods = goods:stone amount = 1022.8 }
 			add_goods_supply = { goods = goods:tin amount = 76.2 }
 			add_goods_supply = { goods = goods:tools amount = 215.1 }
 			add_goods_supply = { goods = goods:victuals amount = 32.1 }
@@ -1744,7 +1744,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:salt amount = 82.8 }
 			add_goods_supply = { goods = goods:sand amount = 112.8 }
 			add_goods_supply = { goods = goods:silver amount = 6.2 }
-			add_goods_supply = { goods = goods:stone amount = 430.6 }
+			add_goods_supply = { goods = goods:stone amount = 484.1 }
 			add_goods_supply = { goods = goods:sugar amount = 45.1 }
 			add_goods_supply = { goods = goods:tin amount = 11.4 }
 			add_goods_supply = { goods = goods:tools amount = 101.5 }
@@ -1786,7 +1786,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:salt amount = 81.3 }
 			add_goods_supply = { goods = goods:sand amount = 68.6 }
 			add_goods_supply = { goods = goods:silver amount = 25.6 }
-			add_goods_supply = { goods = goods:stone amount = 294.8 }
+			add_goods_supply = { goods = goods:stone amount = 342.3 }
 			add_goods_supply = { goods = goods:tin amount = 152 }
 			add_goods_supply = { goods = goods:tools amount = 42.4 }
 			add_goods_supply = { goods = goods:victuals amount = 22.7 }
@@ -1798,9 +1798,9 @@ pp_start_market_stock = {
 		location:kaesong.market = {
 			add_goods_supply = { goods = goods:alum amount = 72.9 }
 			add_goods_supply = { goods = goods:amber amount = 27 }
-			add_goods_supply = { goods = goods:beer amount = 89.9 }
+			add_goods_supply = { goods = goods:beer amount = 90.5 }
 			add_goods_supply = { goods = goods:beeswax amount = 990.2 }
-			add_goods_supply = { goods = goods:clay amount = 2094.1 }
+			add_goods_supply = { goods = goods:clay amount = 2095.6 }
 			add_goods_supply = { goods = goods:cloth amount = 1.1 }
 			add_goods_supply = { goods = goods:coal amount = 209.5 }
 			add_goods_supply = { goods = goods:copper amount = 325.8 }
@@ -1808,7 +1808,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:dyes amount = 78.5 }
 			add_goods_supply = { goods = goods:fine_cloth amount = 63.4 }
 			add_goods_supply = { goods = goods:fish amount = 1672.5 }
-			add_goods_supply = { goods = goods:fruit amount = 8.5 }
+			add_goods_supply = { goods = goods:fruit amount = 8.6 }
 			add_goods_supply = { goods = goods:fur amount = 9 }
 			add_goods_supply = { goods = goods:furniture amount = 15.3 }
 			add_goods_supply = { goods = goods:gems amount = 67.5 }
@@ -1820,28 +1820,28 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:lead amount = 8.6 }
 			add_goods_supply = { goods = goods:leather amount = 24.2 }
 			add_goods_supply = { goods = goods:legumes amount = 74.5 }
-			add_goods_supply = { goods = goods:livestock amount = 101.2 }
-			add_goods_supply = { goods = goods:lumber amount = 901 }
+			add_goods_supply = { goods = goods:livestock amount = 101.7 }
+			add_goods_supply = { goods = goods:lumber amount = 901.9 }
 			add_goods_supply = { goods = goods:masonry amount = 23.9 }
 			add_goods_supply = { goods = goods:medicaments amount = 208.3 }
 			add_goods_supply = { goods = goods:millet amount = 130.1 }
 			add_goods_supply = { goods = goods:paper amount = 6.7 }
 			add_goods_supply = { goods = goods:pearls amount = 69.3 }
 			add_goods_supply = { goods = goods:porcelain amount = 6.4 }
-			add_goods_supply = { goods = goods:pottery amount = 125.5 }
+			add_goods_supply = { goods = goods:pottery amount = 125.8 }
 			add_goods_supply = { goods = goods:rice amount = 178.6 }
-			add_goods_supply = { goods = goods:salt amount = 138.8 }
+			add_goods_supply = { goods = goods:salt amount = 138.9 }
 			add_goods_supply = { goods = goods:sand amount = 246.3 }
 			add_goods_supply = { goods = goods:silk amount = 133.5 }
 			add_goods_supply = { goods = goods:silver amount = 67.5 }
-			add_goods_supply = { goods = goods:stone amount = 499.3 }
-			add_goods_supply = { goods = goods:tools amount = 86.3 }
+			add_goods_supply = { goods = goods:stone amount = 514 }
+			add_goods_supply = { goods = goods:tools amount = 86.4 }
 			add_goods_supply = { goods = goods:victuals amount = 31.5 }
-			add_goods_supply = { goods = goods:weaponry amount = 42.6 }
+			add_goods_supply = { goods = goods:weaponry amount = 42.8 }
 			add_goods_supply = { goods = goods:wheat amount = 42.9 }
-			add_goods_supply = { goods = goods:wild_game amount = 238.1 }
-			add_goods_supply = { goods = goods:wine amount = 109.1 }
-			add_goods_supply = { goods = goods:wool amount = 305.1 }
+			add_goods_supply = { goods = goods:wild_game amount = 238.6 }
+			add_goods_supply = { goods = goods:wine amount = 110.5 }
+			add_goods_supply = { goods = goods:wool amount = 305.7 }
 		}
 		location:kaffa.market = {
 			add_goods_supply = { goods = goods:beer amount = 31.9 }
@@ -1907,7 +1907,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:saltpeter amount = 178.2 }
 			add_goods_supply = { goods = goods:sand amount = 287 }
 			add_goods_supply = { goods = goods:silk amount = 385.8 }
-			add_goods_supply = { goods = goods:stone amount = 1162.7 }
+			add_goods_supply = { goods = goods:stone amount = 1186.5 }
 			add_goods_supply = { goods = goods:tools amount = 241.3 }
 			add_goods_supply = { goods = goods:victuals amount = 19.9 }
 			add_goods_supply = { goods = goods:weaponry amount = 93.9 }
@@ -2007,7 +2007,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:rice amount = 10.1 }
 			add_goods_supply = { goods = goods:sand amount = 71.1 }
 			add_goods_supply = { goods = goods:silk amount = 61.2 }
-			add_goods_supply = { goods = goods:stone amount = 140.4 }
+			add_goods_supply = { goods = goods:stone amount = 145.2 }
 			add_goods_supply = { goods = goods:tools amount = 26.3 }
 			add_goods_supply = { goods = goods:victuals amount = 10 }
 			add_goods_supply = { goods = goods:weaponry amount = 9.8 }
@@ -2047,7 +2047,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:saltpeter amount = 115.7 }
 			add_goods_supply = { goods = goods:sand amount = 90.4 }
 			add_goods_supply = { goods = goods:silk amount = 267.1 }
-			add_goods_supply = { goods = goods:stone amount = 391.1 }
+			add_goods_supply = { goods = goods:stone amount = 470.8 }
 			add_goods_supply = { goods = goods:sugar amount = 62.3 }
 			add_goods_supply = { goods = goods:tar amount = 19.6 }
 			add_goods_supply = { goods = goods:tools amount = 61.1 }
@@ -2098,7 +2098,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:elephants amount = 335.9 }
 			add_goods_supply = { goods = goods:fiber_crops amount = 263.3 }
 			add_goods_supply = { goods = goods:fine_cloth amount = 268.8 }
-			add_goods_supply = { goods = goods:fish amount = 1308.5 }
+			add_goods_supply = { goods = goods:fish amount = 1310.4 }
 			add_goods_supply = { goods = goods:fruit amount = 55.6 }
 			add_goods_supply = { goods = goods:horses amount = 4 }
 			add_goods_supply = { goods = goods:incense amount = 16.4 }
@@ -2106,29 +2106,29 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:jewelry amount = 395.9 }
 			add_goods_supply = { goods = goods:lead amount = 15.3 }
 			add_goods_supply = { goods = goods:leather amount = 149.7 }
-			add_goods_supply = { goods = goods:legumes amount = 206.1 }
-			add_goods_supply = { goods = goods:livestock amount = 394.3 }
+			add_goods_supply = { goods = goods:legumes amount = 206.4 }
+			add_goods_supply = { goods = goods:livestock amount = 394.8 }
 			add_goods_supply = { goods = goods:lumber amount = 1095.7 }
 			add_goods_supply = { goods = goods:marble amount = 94.4 }
 			add_goods_supply = { goods = goods:masonry amount = 139.9 }
 			add_goods_supply = { goods = goods:medicaments amount = 238.9 }
-			add_goods_supply = { goods = goods:millet amount = 284.3 }
+			add_goods_supply = { goods = goods:millet amount = 284.5 }
 			add_goods_supply = { goods = goods:paper amount = 28.8 }
 			add_goods_supply = { goods = goods:pearls amount = 108 }
 			add_goods_supply = { goods = goods:pottery amount = 186.1 }
-			add_goods_supply = { goods = goods:rice amount = 309.7 }
-			add_goods_supply = { goods = goods:salt amount = 474.1 }
+			add_goods_supply = { goods = goods:rice amount = 310.8 }
+			add_goods_supply = { goods = goods:salt amount = 474.3 }
 			add_goods_supply = { goods = goods:saltpeter amount = 115.7 }
 			add_goods_supply = { goods = goods:sand amount = 891.6 }
 			add_goods_supply = { goods = goods:silk amount = 823.5 }
 			add_goods_supply = { goods = goods:silver amount = 329 }
-			add_goods_supply = { goods = goods:stone amount = 2543 }
+			add_goods_supply = { goods = goods:stone amount = 2530.9 }
 			add_goods_supply = { goods = goods:sugar amount = 91.9 }
 			add_goods_supply = { goods = goods:tools amount = 293.2 }
-			add_goods_supply = { goods = goods:victuals amount = 51.2 }
+			add_goods_supply = { goods = goods:victuals amount = 45.5 }
 			add_goods_supply = { goods = goods:weaponry amount = 284.7 }
 			add_goods_supply = { goods = goods:wheat amount = 180.6 }
-			add_goods_supply = { goods = goods:wild_game amount = 747.1 }
+			add_goods_supply = { goods = goods:wild_game amount = 747.6 }
 			add_goods_supply = { goods = goods:wool amount = 2586.9 }
 		}
 		location:kilwa_kisiwani.market = {
@@ -2157,7 +2157,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:salt amount = 21.9 }
 			add_goods_supply = { goods = goods:sand amount = 112.8 }
 			add_goods_supply = { goods = goods:silver amount = 13.3 }
-			add_goods_supply = { goods = goods:stone amount = 80 }
+			add_goods_supply = { goods = goods:stone amount = 89.5 }
 			add_goods_supply = { goods = goods:tools amount = 13 }
 			add_goods_supply = { goods = goods:victuals amount = 15.7 }
 			add_goods_supply = { goods = goods:weaponry amount = 2.4 }
@@ -2196,7 +2196,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:salt amount = 187.7 }
 			add_goods_supply = { goods = goods:sand amount = 308.2 }
 			add_goods_supply = { goods = goods:silk amount = 318.1 }
-			add_goods_supply = { goods = goods:stone amount = 1327.6 }
+			add_goods_supply = { goods = goods:stone amount = 1404.8 }
 			add_goods_supply = { goods = goods:sugar amount = 33.6 }
 			add_goods_supply = { goods = goods:tools amount = 128.5 }
 			add_goods_supply = { goods = goods:victuals amount = 25.3 }
@@ -2236,7 +2236,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:salt amount = 223.2 }
 			add_goods_supply = { goods = goods:sand amount = 461.5 }
 			add_goods_supply = { goods = goods:silver amount = 40.6 }
-			add_goods_supply = { goods = goods:stone amount = 690.1 }
+			add_goods_supply = { goods = goods:stone amount = 729.4 }
 			add_goods_supply = { goods = goods:tar amount = 58.9 }
 			add_goods_supply = { goods = goods:tin amount = 20.7 }
 			add_goods_supply = { goods = goods:tools amount = 123.4 }
@@ -2305,9 +2305,9 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:pottery amount = 11 }
 			add_goods_supply = { goods = goods:salt amount = 21.9 }
 			add_goods_supply = { goods = goods:sand amount = 51.9 }
-			add_goods_supply = { goods = goods:stone amount = 79.2 }
+			add_goods_supply = { goods = goods:stone amount = 80.4 }
 			add_goods_supply = { goods = goods:tools amount = 7.7 }
-			add_goods_supply = { goods = goods:victuals amount = 12 }
+			add_goods_supply = { goods = goods:victuals amount = 10.1 }
 			add_goods_supply = { goods = goods:weaponry amount = 2 }
 			add_goods_supply = { goods = goods:wheat amount = 3.4 }
 			add_goods_supply = { goods = goods:wild_game amount = 24.6 }
@@ -2335,7 +2335,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:pottery amount = 43.1 }
 			add_goods_supply = { goods = goods:saltpeter amount = 219.8 }
 			add_goods_supply = { goods = goods:sand amount = 225.6 }
-			add_goods_supply = { goods = goods:stone amount = 293.8 }
+			add_goods_supply = { goods = goods:stone amount = 304.5 }
 			add_goods_supply = { goods = goods:tools amount = 37.7 }
 			add_goods_supply = { goods = goods:victuals amount = 64.4 }
 			add_goods_supply = { goods = goods:weaponry amount = 16.9 }
@@ -2433,23 +2433,23 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:clay amount = 271.6 }
 			add_goods_supply = { goods = goods:cloth amount = 1.3 }
 			add_goods_supply = { goods = goods:fine_cloth amount = 26.3 }
-			add_goods_supply = { goods = goods:fish amount = 36.7 }
+			add_goods_supply = { goods = goods:fish amount = 40.5 }
 			add_goods_supply = { goods = goods:fruit amount = 1.3 }
 			add_goods_supply = { goods = goods:fur amount = 4.1 }
 			add_goods_supply = { goods = goods:furniture amount = 2.5 }
 			add_goods_supply = { goods = goods:goods_gold amount = 30.2 }
 			add_goods_supply = { goods = goods:jewelry amount = 33 }
 			add_goods_supply = { goods = goods:leather amount = 11.8 }
-			add_goods_supply = { goods = goods:legumes amount = 5.5 }
+			add_goods_supply = { goods = goods:legumes amount = 6.1 }
 			add_goods_supply = { goods = goods:livestock amount = 71.7 }
 			add_goods_supply = { goods = goods:lumber amount = 110.6 }
 			add_goods_supply = { goods = goods:masonry amount = 15.4 }
 			add_goods_supply = { goods = goods:millet amount = 18 }
 			add_goods_supply = { goods = goods:pottery amount = 26.8 }
-			add_goods_supply = { goods = goods:salt amount = 40.7 }
+			add_goods_supply = { goods = goods:salt amount = 41 }
 			add_goods_supply = { goods = goods:sand amount = 71.9 }
 			add_goods_supply = { goods = goods:silk amount = 84.1 }
-			add_goods_supply = { goods = goods:stone amount = 242.5 }
+			add_goods_supply = { goods = goods:stone amount = 252 }
 			add_goods_supply = { goods = goods:tools amount = 32.1 }
 			add_goods_supply = { goods = goods:victuals amount = 21.3 }
 			add_goods_supply = { goods = goods:weaponry amount = 18.2 }
@@ -2481,7 +2481,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:salt amount = 21.8 }
 			add_goods_supply = { goods = goods:sand amount = 112.8 }
 			add_goods_supply = { goods = goods:silver amount = 13.5 }
-			add_goods_supply = { goods = goods:stone amount = 101.6 }
+			add_goods_supply = { goods = goods:stone amount = 102.8 }
 			add_goods_supply = { goods = goods:tools amount = 21 }
 			add_goods_supply = { goods = goods:victuals amount = 26.6 }
 			add_goods_supply = { goods = goods:wheat amount = 25.8 }
@@ -2519,7 +2519,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:salt amount = 24.8 }
 			add_goods_supply = { goods = goods:sand amount = 28.9 }
 			add_goods_supply = { goods = goods:silver amount = 13.3 }
-			add_goods_supply = { goods = goods:stone amount = 99.4 }
+			add_goods_supply = { goods = goods:stone amount = 101.7 }
 			add_goods_supply = { goods = goods:tools amount = 18.8 }
 			add_goods_supply = { goods = goods:victuals amount = 13.4 }
 			add_goods_supply = { goods = goods:weaponry amount = 8.8 }
@@ -2555,7 +2555,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:pottery amount = 71.5 }
 			add_goods_supply = { goods = goods:salt amount = 92.4 }
 			add_goods_supply = { goods = goods:sand amount = 246.3 }
-			add_goods_supply = { goods = goods:stone amount = 326.1 }
+			add_goods_supply = { goods = goods:stone amount = 336.8 }
 			add_goods_supply = { goods = goods:tin amount = 151.2 }
 			add_goods_supply = { goods = goods:tools amount = 46.8 }
 			add_goods_supply = { goods = goods:victuals amount = 43.6 }
@@ -2615,7 +2615,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:dyes amount = 99.6 }
 			add_goods_supply = { goods = goods:fiber_crops amount = 97.3 }
 			add_goods_supply = { goods = goods:fine_cloth amount = 87.2 }
-			add_goods_supply = { goods = goods:fish amount = 2248.8 }
+			add_goods_supply = { goods = goods:fish amount = 2261.5 }
 			add_goods_supply = { goods = goods:fruit amount = 16.7 }
 			add_goods_supply = { goods = goods:fur amount = 11.3 }
 			add_goods_supply = { goods = goods:furniture amount = 7.6 }
@@ -2626,7 +2626,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:leather amount = 65.3 }
 			add_goods_supply = { goods = goods:legumes amount = 241.6 }
 			add_goods_supply = { goods = goods:livestock amount = 363.4 }
-			add_goods_supply = { goods = goods:lumber amount = 1534.9 }
+			add_goods_supply = { goods = goods:lumber amount = 1538.8 }
 			add_goods_supply = { goods = goods:masonry amount = 51.2 }
 			add_goods_supply = { goods = goods:medicaments amount = 190.6 }
 			add_goods_supply = { goods = goods:millet amount = 276.5 }
@@ -2635,7 +2635,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:salt amount = 285.5 }
 			add_goods_supply = { goods = goods:sand amount = 1240.6 }
 			add_goods_supply = { goods = goods:silver amount = 72.2 }
-			add_goods_supply = { goods = goods:stone amount = 1164.6 }
+			add_goods_supply = { goods = goods:stone amount = 1218.1 }
 			add_goods_supply = { goods = goods:tar amount = 62.3 }
 			add_goods_supply = { goods = goods:tools amount = 179.1 }
 			add_goods_supply = { goods = goods:victuals amount = 90.3 }
@@ -2670,7 +2670,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:rice amount = 289.7 }
 			add_goods_supply = { goods = goods:salt amount = 62.2 }
 			add_goods_supply = { goods = goods:sand amount = 235.9 }
-			add_goods_supply = { goods = goods:stone amount = 160.9 }
+			add_goods_supply = { goods = goods:stone amount = 178.7 }
 			add_goods_supply = { goods = goods:sugar amount = 15.4 }
 			add_goods_supply = { goods = goods:tar amount = 15.5 }
 			add_goods_supply = { goods = goods:tin amount = 62.4 }
@@ -2772,7 +2772,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:saffron amount = 48.3 }
 			add_goods_supply = { goods = goods:salt amount = 34.4 }
 			add_goods_supply = { goods = goods:sand amount = 223.5 }
-			add_goods_supply = { goods = goods:stone amount = 154.8 }
+			add_goods_supply = { goods = goods:stone amount = 164.3 }
 			add_goods_supply = { goods = goods:sugar amount = 10.9 }
 			add_goods_supply = { goods = goods:tin amount = 3.1 }
 			add_goods_supply = { goods = goods:tools amount = 22.6 }
@@ -2873,7 +2873,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:sand amount = 164.5 }
 			add_goods_supply = { goods = goods:silk amount = 247.2 }
 			add_goods_supply = { goods = goods:silver amount = 40.3 }
-			add_goods_supply = { goods = goods:stone amount = 776.1 }
+			add_goods_supply = { goods = goods:stone amount = 884.3 }
 			add_goods_supply = { goods = goods:tin amount = 20.7 }
 			add_goods_supply = { goods = goods:tools amount = 162.2 }
 			add_goods_supply = { goods = goods:victuals amount = 14.8 }
@@ -2893,7 +2893,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:dyes amount = 84.7 }
 			add_goods_supply = { goods = goods:fiber_crops amount = 100.1 }
 			add_goods_supply = { goods = goods:fine_cloth amount = 183.2 }
-			add_goods_supply = { goods = goods:fish amount = 2576.1 }
+			add_goods_supply = { goods = goods:fish amount = 2588.8 }
 			add_goods_supply = { goods = goods:fruit amount = 12.3 }
 			add_goods_supply = { goods = goods:fur amount = 25.1 }
 			add_goods_supply = { goods = goods:furniture amount = 8.1 }
@@ -2904,7 +2904,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:leather amount = 22.5 }
 			add_goods_supply = { goods = goods:legumes amount = 140.6 }
 			add_goods_supply = { goods = goods:livestock amount = 150 }
-			add_goods_supply = { goods = goods:lumber amount = 1430.2 }
+			add_goods_supply = { goods = goods:lumber amount = 1434.1 }
 			add_goods_supply = { goods = goods:marble amount = 72.3 }
 			add_goods_supply = { goods = goods:masonry amount = 63.1 }
 			add_goods_supply = { goods = goods:medicaments amount = 56.2 }
@@ -2914,10 +2914,10 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:pottery amount = 330.8 }
 			add_goods_supply = { goods = goods:rice amount = 263.6 }
 			add_goods_supply = { goods = goods:saffron amount = 203.9 }
-			add_goods_supply = { goods = goods:salt amount = 353.8 }
+			add_goods_supply = { goods = goods:salt amount = 354.1 }
 			add_goods_supply = { goods = goods:sand amount = 175.9 }
 			add_goods_supply = { goods = goods:silk amount = 317.7 }
-			add_goods_supply = { goods = goods:stone amount = 1131.1 }
+			add_goods_supply = { goods = goods:stone amount = 1172.7 }
 			add_goods_supply = { goods = goods:sugar amount = 55.3 }
 			add_goods_supply = { goods = goods:tin amount = 75.4 }
 			add_goods_supply = { goods = goods:tools amount = 156.7 }
@@ -2957,7 +2957,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:rice amount = 113.9 }
 			add_goods_supply = { goods = goods:salt amount = 200 }
 			add_goods_supply = { goods = goods:sand amount = 563.9 }
-			add_goods_supply = { goods = goods:stone amount = 376.3 }
+			add_goods_supply = { goods = goods:stone amount = 389.3 }
 			add_goods_supply = { goods = goods:tools amount = 119.9 }
 			add_goods_supply = { goods = goods:victuals amount = 92.6 }
 			add_goods_supply = { goods = goods:weaponry amount = 26 }
@@ -2993,7 +2993,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:salt amount = 38.1 }
 			add_goods_supply = { goods = goods:sand amount = 162.9 }
 			add_goods_supply = { goods = goods:silk amount = 93.4 }
-			add_goods_supply = { goods = goods:stone amount = 167 }
+			add_goods_supply = { goods = goods:stone amount = 171.7 }
 			add_goods_supply = { goods = goods:sugar amount = 14.3 }
 			add_goods_supply = { goods = goods:tools amount = 26.3 }
 			add_goods_supply = { goods = goods:victuals amount = 53.8 }
@@ -3020,7 +3020,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:rice amount = 8.6 }
 			add_goods_supply = { goods = goods:salt amount = 82.3 }
 			add_goods_supply = { goods = goods:sand amount = 225.6 }
-			add_goods_supply = { goods = goods:stone amount = 45 }
+			add_goods_supply = { goods = goods:stone amount = 47.4 }
 			add_goods_supply = { goods = goods:tools amount = 12.1 }
 			add_goods_supply = { goods = goods:victuals amount = 9.8 }
 			add_goods_supply = { goods = goods:weaponry amount = 5.1 }
@@ -3076,7 +3076,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:pottery amount = 56.4 }
 			add_goods_supply = { goods = goods:salt amount = 32.8 }
 			add_goods_supply = { goods = goods:sand amount = 296.6 }
-			add_goods_supply = { goods = goods:stone amount = 262.5 }
+			add_goods_supply = { goods = goods:stone amount = 264.9 }
 			add_goods_supply = { goods = goods:tar amount = 24.6 }
 			add_goods_supply = { goods = goods:tin amount = 62.8 }
 			add_goods_supply = { goods = goods:tools amount = 42.6 }
@@ -3207,7 +3207,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:sand amount = 957.1 }
 			add_goods_supply = { goods = goods:silk amount = 322.6 }
 			add_goods_supply = { goods = goods:silver amount = 126.7 }
-			add_goods_supply = { goods = goods:stone amount = 1482.4 }
+			add_goods_supply = { goods = goods:stone amount = 1626.2 }
 			add_goods_supply = { goods = goods:tar amount = 30.9 }
 			add_goods_supply = { goods = goods:tin amount = 151.6 }
 			add_goods_supply = { goods = goods:tools amount = 218.5 }
@@ -3253,7 +3253,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:saltpeter amount = 347.1 }
 			add_goods_supply = { goods = goods:sand amount = 263.7 }
 			add_goods_supply = { goods = goods:silk amount = 201.9 }
-			add_goods_supply = { goods = goods:stone amount = 1151.3 }
+			add_goods_supply = { goods = goods:stone amount = 1280.9 }
 			add_goods_supply = { goods = goods:tin amount = 31.1 }
 			add_goods_supply = { goods = goods:tools amount = 129.2 }
 			add_goods_supply = { goods = goods:victuals amount = 19.3 }
@@ -3414,7 +3414,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:pottery amount = 94.6 }
 			add_goods_supply = { goods = goods:salt amount = 41.4 }
 			add_goods_supply = { goods = goods:sand amount = 112.8 }
-			add_goods_supply = { goods = goods:stone amount = 332.9 }
+			add_goods_supply = { goods = goods:stone amount = 341.2 }
 			add_goods_supply = { goods = goods:tar amount = 29.5 }
 			add_goods_supply = { goods = goods:tools amount = 57.6 }
 			add_goods_supply = { goods = goods:victuals amount = 83.9 }
@@ -3456,7 +3456,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:sand amount = 296.6 }
 			add_goods_supply = { goods = goods:silk amount = 126.8 }
 			add_goods_supply = { goods = goods:silver amount = 26.2 }
-			add_goods_supply = { goods = goods:stone amount = 253.5 }
+			add_goods_supply = { goods = goods:stone amount = 280.9 }
 			add_goods_supply = { goods = goods:tin amount = 76.2 }
 			add_goods_supply = { goods = goods:tools amount = 44.5 }
 			add_goods_supply = { goods = goods:victuals amount = 34 }
@@ -3550,7 +3550,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:sand amount = 164.5 }
 			add_goods_supply = { goods = goods:silk amount = 147.3 }
 			add_goods_supply = { goods = goods:silver amount = 23.4 }
-			add_goods_supply = { goods = goods:stone amount = 570.2 }
+			add_goods_supply = { goods = goods:stone amount = 574.9 }
 			add_goods_supply = { goods = goods:sugar amount = 19.4 }
 			add_goods_supply = { goods = goods:tar amount = 22.1 }
 			add_goods_supply = { goods = goods:tin amount = 151.2 }
@@ -3566,7 +3566,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:alum amount = 1022.7 }
 			add_goods_supply = { goods = goods:beer amount = 495.4 }
 			add_goods_supply = { goods = goods:beeswax amount = 3747.1 }
-			add_goods_supply = { goods = goods:clay amount = 2951.4 }
+			add_goods_supply = { goods = goods:clay amount = 2952.2 }
 			add_goods_supply = { goods = goods:cloth amount = 27.7 }
 			add_goods_supply = { goods = goods:coal amount = 1012.8 }
 			add_goods_supply = { goods = goods:copper amount = 973 }
@@ -3588,7 +3588,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:livestock amount = 770.7 }
 			add_goods_supply = { goods = goods:lumber amount = 3254.9 }
 			add_goods_supply = { goods = goods:marble amount = 172.6 }
-			add_goods_supply = { goods = goods:masonry amount = 281.5 }
+			add_goods_supply = { goods = goods:masonry amount = 279.8 }
 			add_goods_supply = { goods = goods:medicaments amount = 318.8 }
 			add_goods_supply = { goods = goods:millet amount = 327 }
 			add_goods_supply = { goods = goods:paper amount = 86.1 }
@@ -3599,7 +3599,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:sand amount = 665.4 }
 			add_goods_supply = { goods = goods:silk amount = 1063.2 }
 			add_goods_supply = { goods = goods:silver amount = 53.4 }
-			add_goods_supply = { goods = goods:stone amount = 3415.6 }
+			add_goods_supply = { goods = goods:stone amount = 3600.9 }
 			add_goods_supply = { goods = goods:sugar amount = 34.4 }
 			add_goods_supply = { goods = goods:tools amount = 715 }
 			add_goods_supply = { goods = goods:victuals amount = 125.5 }
@@ -3615,14 +3615,14 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:fish amount = 139.7 }
 			add_goods_supply = { goods = goods:ivory amount = 131.1 }
 			add_goods_supply = { goods = goods:leather amount = 2.2 }
-			add_goods_supply = { goods = goods:livestock amount = 7.5 }
-			add_goods_supply = { goods = goods:lumber amount = 29.9 }
+			add_goods_supply = { goods = goods:livestock amount = 8.1 }
+			add_goods_supply = { goods = goods:lumber amount = 34.8 }
 			add_goods_supply = { goods = goods:masonry amount = 3.4 }
 			add_goods_supply = { goods = goods:pottery amount = 9.6 }
 			add_goods_supply = { goods = goods:sand amount = 6.2 }
 			add_goods_supply = { goods = goods:stone amount = 389.2 }
 			add_goods_supply = { goods = goods:tools amount = 5.3 }
-			add_goods_supply = { goods = goods:victuals amount = 4.1 }
+			add_goods_supply = { goods = goods:victuals amount = 4.5 }
 			add_goods_supply = { goods = goods:wool amount = 152.6 }
 		}
 		location:sofala.market = {
@@ -3716,7 +3716,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:salt amount = 70.7 }
 			add_goods_supply = { goods = goods:saltpeter amount = 231.4 }
 			add_goods_supply = { goods = goods:sand amount = 235.9 }
-			add_goods_supply = { goods = goods:stone amount = 326.9 }
+			add_goods_supply = { goods = goods:stone amount = 406.5 }
 			add_goods_supply = { goods = goods:sugar amount = 39 }
 			add_goods_supply = { goods = goods:tools amount = 61.5 }
 			add_goods_supply = { goods = goods:victuals amount = 28.4 }
@@ -3794,7 +3794,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:salt amount = 87.1 }
 			add_goods_supply = { goods = goods:sand amount = 225.6 }
 			add_goods_supply = { goods = goods:silver amount = 10.1 }
-			add_goods_supply = { goods = goods:stone amount = 569.8 }
+			add_goods_supply = { goods = goods:stone amount = 579.3 }
 			add_goods_supply = { goods = goods:tar amount = 19.6 }
 			add_goods_supply = { goods = goods:tools amount = 68.3 }
 			add_goods_supply = { goods = goods:victuals amount = 44.7 }
@@ -3852,7 +3852,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:elephants amount = 387.5 }
 			add_goods_supply = { goods = goods:fiber_crops amount = 26.7 }
 			add_goods_supply = { goods = goods:fine_cloth amount = 6 }
-			add_goods_supply = { goods = goods:fish amount = 1752.1 }
+			add_goods_supply = { goods = goods:fish amount = 1764.8 }
 			add_goods_supply = { goods = goods:fruit amount = 6.9 }
 			add_goods_supply = { goods = goods:furniture amount = 5.1 }
 			add_goods_supply = { goods = goods:goods_gold amount = 126.8 }
@@ -3870,7 +3870,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:pearls amount = 23.1 }
 			add_goods_supply = { goods = goods:pottery amount = 19.6 }
 			add_goods_supply = { goods = goods:rice amount = 37.4 }
-			add_goods_supply = { goods = goods:salt amount = 53.6 }
+			add_goods_supply = { goods = goods:salt amount = 54 }
 			add_goods_supply = { goods = goods:sand amount = 225.6 }
 			add_goods_supply = { goods = goods:silver amount = 14 }
 			add_goods_supply = { goods = goods:stone amount = 320.1 }
@@ -3887,7 +3887,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:beeswax amount = 231 }
 			add_goods_supply = { goods = goods:clay amount = 59.4 }
 			add_goods_supply = { goods = goods:fine_cloth amount = 2.6 }
-			add_goods_supply = { goods = goods:fish amount = 159.2 }
+			add_goods_supply = { goods = goods:fish amount = 172 }
 			add_goods_supply = { goods = goods:fruit amount = 1.1 }
 			add_goods_supply = { goods = goods:furniture amount = 2.5 }
 			add_goods_supply = { goods = goods:goods_gold amount = 17.5 }
@@ -3955,7 +3955,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:rice amount = 126.5 }
 			add_goods_supply = { goods = goods:salt amount = 72.1 }
 			add_goods_supply = { goods = goods:sand amount = 250.3 }
-			add_goods_supply = { goods = goods:stone amount = 513.9 }
+			add_goods_supply = { goods = goods:stone amount = 528.1 }
 			add_goods_supply = { goods = goods:sugar amount = 65.1 }
 			add_goods_supply = { goods = goods:tar amount = 19.6 }
 			add_goods_supply = { goods = goods:tools amount = 76.4 }
@@ -4048,7 +4048,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:sand amount = 102.2 }
 			add_goods_supply = { goods = goods:silk amount = 125.6 }
 			add_goods_supply = { goods = goods:silver amount = 17.3 }
-			add_goods_supply = { goods = goods:stone amount = 372.7 }
+			add_goods_supply = { goods = goods:stone amount = 378.7 }
 			add_goods_supply = { goods = goods:sugar amount = 51 }
 			add_goods_supply = { goods = goods:tin amount = 75.4 }
 			add_goods_supply = { goods = goods:tools amount = 50.4 }
@@ -4084,7 +4084,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:saltpeter amount = 115.7 }
 			add_goods_supply = { goods = goods:sand amount = 367.7 }
 			add_goods_supply = { goods = goods:silver amount = 6.3 }
-			add_goods_supply = { goods = goods:stone amount = 124.9 }
+			add_goods_supply = { goods = goods:stone amount = 127.3 }
 			add_goods_supply = { goods = goods:tin amount = 7.3 }
 			add_goods_supply = { goods = goods:tools amount = 29.4 }
 			add_goods_supply = { goods = goods:victuals amount = 18.9 }
@@ -4110,7 +4110,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:millet amount = 6.3 }
 			add_goods_supply = { goods = goods:pottery amount = 20.3 }
 			add_goods_supply = { goods = goods:sand amount = 112.8 }
-			add_goods_supply = { goods = goods:stone amount = 86.7 }
+			add_goods_supply = { goods = goods:stone amount = 90.3 }
 			add_goods_supply = { goods = goods:tools amount = 12.4 }
 			add_goods_supply = { goods = goods:victuals amount = 7.6 }
 			add_goods_supply = { goods = goods:weaponry amount = 4.4 }
@@ -4150,11 +4150,11 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:saltpeter amount = 347.1 }
 			add_goods_supply = { goods = goods:sand amount = 524.9 }
 			add_goods_supply = { goods = goods:silk amount = 514.9 }
-			add_goods_supply = { goods = goods:stone amount = 2159.8 }
+			add_goods_supply = { goods = goods:stone amount = 2418.9 }
 			add_goods_supply = { goods = goods:sugar amount = 216.4 }
 			add_goods_supply = { goods = goods:tar amount = 40.1 }
 			add_goods_supply = { goods = goods:tools amount = 237 }
-			add_goods_supply = { goods = goods:victuals amount = 31.3 }
+			add_goods_supply = { goods = goods:victuals amount = 35.1 }
 			add_goods_supply = { goods = goods:weaponry amount = 198.3 }
 			add_goods_supply = { goods = goods:wheat amount = 206 }
 			add_goods_supply = { goods = goods:wild_game amount = 783.4 }
@@ -4196,7 +4196,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:sand amount = 499.4 }
 			add_goods_supply = { goods = goods:silk amount = 425.5 }
 			add_goods_supply = { goods = goods:silver amount = 43.3 }
-			add_goods_supply = { goods = goods:stone amount = 1304.4 }
+			add_goods_supply = { goods = goods:stone amount = 1343.6 }
 			add_goods_supply = { goods = goods:tar amount = 26.8 }
 			add_goods_supply = { goods = goods:tin amount = 76.2 }
 			add_goods_supply = { goods = goods:tools amount = 157.9 }
@@ -4228,7 +4228,7 @@ pp_start_market_stock = {
 			add_goods_supply = { goods = goods:rice amount = 39 }
 			add_goods_supply = { goods = goods:salt amount = 36.9 }
 			add_goods_supply = { goods = goods:sand amount = 83.4 }
-			add_goods_supply = { goods = goods:stone amount = 179.8 }
+			add_goods_supply = { goods = goods:stone amount = 182.2 }
 			add_goods_supply = { goods = goods:tools amount = 18.9 }
 			add_goods_supply = { goods = goods:victuals amount = 14.4 }
 			add_goods_supply = { goods = goods:weaponry amount = 4.5 }

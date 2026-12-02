@@ -5,7 +5,9 @@ REPLACE:granary = {
     max_levels = pp_granary_cap
     price = pp_granary_price
     pop_type = laborers
-    employment_size = 0.25
+    # 2026-12-02 (Jan): 50 laborers a level (was 0.25): 3-14 % of Granary levels stood unstaffed where no laborer was
+    # idle, and an unstaffed Granary gives no capacity (its capacity sits in modifier, scaled by staffing)
+    employment_size = 0.05
     category = infrastructure_category
     custom_tags = { pp_food_security_priority pp_food_storage_priority }
     rural_settlement = yes
@@ -33,7 +35,7 @@ REPLACE:granary = {
     construction_demand = granary_construction
 
     modifier = {
-      local_laborers_desired_pop = 1 # job_room
+      local_laborers_desired_pop = 0.2 # job_room
         local_food_preservation_efficiency_modifier = 0.03   # 2026-10-03: was 0.0002 (1:1 port slip; vanilla 0.05). Province decay = rate / (1 + summed preservation)
         # 2026-10-06 (Jan): base capacity is ~12 months of consumption now; Granaries take a store to 24 months.
         # The percentage scales the location's whole capacity, so later levels in big (city) locations add most.

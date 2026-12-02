@@ -16,7 +16,9 @@ building:
         max_levels = pp_granary_cap
         price = pp_granary_price
         pop_type = laborers
-        employment_size = 0.25
+        # 2026-12-02 (Jan): 50 laborers a level (was 0.25): 3-14 % of Granary levels stood unstaffed where no laborer was
+        # idle, and an unstaffed Granary gives no capacity (its capacity sits in modifier, scaled by staffing)
+        employment_size = 0.05
         category = infrastructure_category
         custom_tags = { pp_food_security_priority pp_food_storage_priority }
         rural_settlement = yes

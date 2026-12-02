@@ -43,9 +43,10 @@ pp_employment_priority_bonus = {
 			add = 95000
 		}
 		# Food storage remains a high priority to limit food fluctuations for AI.
+		# 2026-12-02 (Jan): above every other food tag (was 85000): an unstaffed Granary gives no capacity.
 		else_if = {
 			limit = { has_tag = pp_food_storage_priority }
-			add = 85000
+			add = 125000
 		}
 		# Direct food production needs second highest priority so we do not enter starvation loops.
 		else_if = {

@@ -579,9 +579,72 @@ def test_start_granaries_fill_short_pools_until_the_store_lasts_the_configured_m
     sim.place_granaries()
     # Granaries stand only at the province capital: the town takes all 3, the village none; the hill stops at its cap
     assert placed == Counter({"town": 3, "hill": 1})
-    assert sim.granary_start == {"store_months": 48.0, "pools_short": 3, "pools_given": 2, "levels": 4, "pools_still_short": 2}
+    deficit_rule = {k: sim.granary_start[k] for k in ("store_months", "pools_short", "pools_given", "levels", "pools_still_short")}
+    assert deficit_rule == {"store_months": 48.0, "pools_short": 3, "pools_given": 2, "levels": 4, "pools_still_short": 2}
     # off at 0 months
-    sim.food_model = fm.FoodModelConfig(granary_store_months=0.0)
+    sim.food_model = fm.FoodModelConfig(granary_store_months=0.0, granary_capacity_months=0.0)
     placed.clear()
     sim.place_granaries()
     assert not placed and sim.granary_start["levels"] == 0
+
+
+def _capacity_granary_sim(budgets, capacity_months, caps=None):
+    """A bare Simulation for the second start Granary rule (2026-12-02): the deficit rule off, one capital per pool."""
+    from prosper_or_perish_constructor.worldbuilder import start_food_model_v2 as fm
+    from prosper_or_perish_constructor.worldbuilder.start_simulation import Simulation
+
+    sim = Simulation.__new__(Simulation)
+    sim.food_model = fm.FoodModelConfig(granary_store_months=0.0, granary_capacity_months=capacity_months)
+    sim.numbers = {"granary": {"employment_size": 0.05, "pop_type": "laborers"}}
+    sim._food_capacity_per_level = {"granary": 600.0}
+    sim.groups = {group: [group[1]] for group in budgets}
+    sim.base = {group[1]: {"is_province_capital": True} for group in budgets}
+    sim.budgets = lambda groups=None: budgets
+    sim.rejections = Counter()
+    caps = caps or {}
+    placed = Counter()
+
+    def add(tag, key, wanted=1):
+        if placed[tag] >= caps.get(tag, 99):
+            sim.rejections[key + ": cap or gate"] += 1
+            return 0
+        placed[tag] += 1
+        return 1
+
+    sim.add = add
+    return sim, placed
+
+
+def test_start_granaries_fill_every_pool_up_to_the_capacity_months():
+    budgets = {
+        # a surplus pool: 100 a month, 24 months = 2,400 against 1,000: 3 levels (1,600, 2,200, 2,800)
+        ("AAA", "surplus"): {"balance": 30.0, "food_capacity": 1000.0, "demand": 100.0, "pop_k": 60.0},
+        # already at 24 months: nothing
+        ("AAA", "full"): {"balance": 5.0, "food_capacity": 2400.0, "demand": 100.0, "pop_k": 30.0},
+        # needs 2 levels, its capital takes 1: still below, stopped by the cap
+        ("BBB", "capped"): {"balance": 0.0, "food_capacity": 0.0, "demand": 50.0, "pop_k": 10.0},
+    }
+    sim, placed = _capacity_granary_sim(budgets, 24.0, caps={"capped": 1})
+    sim.place_granaries()
+    assert placed == Counter({"surplus": 3, "capped": 1})
+    g = sim.granary_start
+    assert g["levels"] == 0                                   # the deficit rule is off
+    assert g["capacity_levels"] == 4 and g["capacity_pools_given"] == 2
+    assert g["capacity_pools_below_before"] == 2 and g["capacity_pools_below_after"] == 1
+    assert g["capacity_pop_share_below_before"] == 0.7 and g["capacity_pop_share_below_after"] == 0.1
+    assert g["capacity_still_below_reasons"] == {"cap or gate": 1}
+
+
+def test_start_granaries_skip_a_pool_already_at_the_capacity_months():
+    budgets = {("AAA", "full"): {"balance": -5.0, "food_capacity": 2500.0, "demand": 100.0, "pop_k": 30.0}}
+    sim, placed = _capacity_granary_sim(budgets, 24.0)
+    sim.place_granaries()
+    assert not placed and sim.granary_start["capacity_levels"] == 0
+    assert sim.granary_start["capacity_pools_below_before"] == 0
+
+
+def test_start_granaries_capacity_rule_off_at_zero_months():
+    budgets = {("AAA", "surplus"): {"balance": 30.0, "food_capacity": 0.0, "demand": 100.0, "pop_k": 60.0}}
+    sim, placed = _capacity_granary_sim(budgets, 0.0)
+    sim.place_granaries()
+    assert not placed and sim.granary_start["capacity_levels"] == 0

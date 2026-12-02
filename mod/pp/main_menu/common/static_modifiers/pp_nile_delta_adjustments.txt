@@ -1,0 +1,52 @@
+﻿# 2026-12-03 (Jan: reduce the Nile bonuses a little): vanilla's historical base values of the Nile delta give the
+# location's good +25 % output (17 locations in in_game/map_data/location_templates.txt: wheat in Cairo, Damanhur and
+# Samanoud, rice, sugar, fruit, cotton, fiber crops, legumes). An output modifier counts for every producer of the good
+# in the location, the start farms included. +15 % each.
+TRY_REPLACE:nile_delta_rice_base = {
+	game_data = {
+		category = location
+	}
+	local_rice_output_modifier = 0.15
+}
+
+TRY_REPLACE:nile_delta_wheat_base = {
+	game_data = {
+		category = location
+	}
+	local_wheat_output_modifier = 0.15
+}
+
+TRY_REPLACE:nile_delta_sugar_base = {
+	game_data = {
+		category = location
+	}
+	local_sugar_output_modifier = 0.15
+}
+
+TRY_REPLACE:nile_delta_cotton_base = {
+	game_data = {
+		category = location
+	}
+	local_cotton_output_modifier = 0.15
+}
+
+TRY_REPLACE:nile_delta_legumes_base = {
+	game_data = {
+		category = location
+	}
+	local_legumes_output_modifier = 0.15
+}
+
+TRY_REPLACE:nile_delta_fiber_crops_base = {
+	game_data = {
+		category = location
+	}
+	local_fiber_crops_output_modifier = 0.15
+}
+
+TRY_REPLACE:nile_delta_fruit_base = {
+	game_data = {
+		category = location
+	}
+	local_fruit_output_modifier = 0.15
+}

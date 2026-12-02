@@ -2,6 +2,11 @@
 
 Hand-tuned changes for single countries, one entry each: what and why.
 
+- **Nile delta: +15 % instead of +25 %** (2026-12-03, Jan: reduce the Nile bonuses a little). Vanilla's historical base
+  values `nile_delta_<good>_base` give the location's good +25 % output in 17 delta locations (wheat in Cairo, Damanhur
+  and Samanoud; rice, sugar, fruit, cotton, fiber crops, legumes); `main_menu/common/static_modifiers/
+  pp_nile_delta_adjustments.txt` replaces the seven modifiers with +15 %. An output modifier counts for every producer
+  of the good in the location. Vanilla's Mamluk advance `masters_of_the_nile` (age 3, extreme food bonus) is untouched.
 - **Mamluks: never north or east; west, Arabia and up the Nile** (2026-12-02, Jan: "Definitely not going north ...
   restricted to the west or towards Arabia", not tested in game). Vanilla gives the Mamluks no conquest aim (only the
   defensive personality), so they took whatever neighbour scored best: 54 locations in Anatolia by 1511 in a load of

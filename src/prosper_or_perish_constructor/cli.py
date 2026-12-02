@@ -2068,7 +2068,8 @@ def _print_start_granaries(repo: Path) -> None:
     if g.get("capacity_months"):
         reasons = ", ".join(f"{k} {n}" for k, n in (g.get("capacity_still_below_reasons") or {}).items()) or "none"
         line += (
-            f"; capacity rule ({g.get('capacity_months')} months) {g.get('capacity_levels', 0)} levels in "
+            f"; capacity rule ({g.get('capacity_months')} months, capitals of {g.get('capacity_min_people') or 0:g}k+ "
+            f"people; {g.get('capacity_pools_small_capital', 0)} pools left to the AI) {g.get('capacity_levels', 0)} levels in "
             f"{g.get('capacity_pools_given', 0)} pools: pools below {g.get('capacity_pools_below_before', 0)} -> "
             f"{g.get('capacity_pools_below_after', 0)}, people below "
             f"{100 * (g.get('capacity_pop_share_below_before') or 0):.1f} % -> "

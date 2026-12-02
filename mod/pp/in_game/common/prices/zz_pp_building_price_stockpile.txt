@@ -47,7 +47,7 @@ TRY_INJECT:pp_fine_cloth_guild_price = { gold = 225 } # 100 (pp_fine_cloth_guild
 TRY_INJECT:pp_fondaco_price = { gold = 1845 } # 820 (pp_fondaco.txt)
 TRY_INJECT:pp_furniture_guild_price = { gold = 225 } # 100 (pp_furniture_guild.txt)
 TRY_INJECT:pp_glass_guild_price = { gold = 225 } # 100 (pp_glass_guild.txt)
-TRY_INJECT:pp_granary_price = { gold = 225 } # 100 (pp_granary.txt)
+TRY_INJECT:pp_granary_price = { gold = 450 } # 200 (pp_granary.txt); 225 from 100 until 2026-12-02 (Jan: Granaries dearer, sparse regions later)
 TRY_INJECT:pp_grange_price = { gold = 80 } # 35 (pp_grange.txt)
 TRY_INJECT:pp_gun_smith_price = { gold = 450 } # 200 (pp_gun_smith.txt)
 TRY_INJECT:pp_hand_cannon_guild_price = { gold = 225 } # 100 (pp_hand_cannon_guild.txt)

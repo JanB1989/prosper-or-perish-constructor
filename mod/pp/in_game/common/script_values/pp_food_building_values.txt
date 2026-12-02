@@ -117,14 +117,14 @@ pp_food_urgency_weight = {
 # Location scope (a province capital): the Granary's AI weight (2026-10-06, Jan). The engine values food capacity at
 # about 0.3 against a queue median of 20-30, so without this the AI builds almost no Granaries. Flat (no income
 # divide, so rich countries build too) and positive only (a negative weight drops the whole market from the queue
-# pre-screen). Size: 100 + 2 per 1,000 people in the location, at most 300 (rural ~130, town ~180, city 300; farms
-# score 22-34, Taverns in hungry provinces ~72); 2026-12-02 (Jan: underbuilding must be resolved, cities and important
-# places must build Granaries): five times the old 20 + 0.4 per 1,000 people, at most 60. Only where a level would
+# pre-screen). Size (farms score 22-34, Taverns in hungry provinces ~72): 2026-12-02 (Jan: underbuilding must be resolved, cities and important
+# places must build Granaries): five times the old 20 + 0.4 per 1,000 people, at most 60. Same day, later (Jan: by the
+# location's people, so sparsely settled capitals find it later): 3 per 1,000 people, no flat part, at most 300 (a
+# 10k capital 30, 30k 90, 100k and more 300; the flat 100 before gave every village 110). Only where a level would
 # fill: the store is full (fading in from 85 to 90 % of capacity) and holds under 24 months (fading out from 23 to 24).
 pp_granary_ai_weight = {
 	value = population
-	multiply = 2
-	add = 100
+	multiply = 3
 	max = 300
 	multiply = {
 		value = province.province_food_percentage

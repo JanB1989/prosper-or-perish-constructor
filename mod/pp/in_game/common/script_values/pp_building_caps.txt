@@ -61,6 +61,10 @@ pp_granary_cap_building_level_development = {
 }
 
 pp_granary_cap_building_level_population = {
+	# 2026-12-02 (Jan: the cap must always be as high as 24 months need): one level per 5,000 people in the capital
+	# (0.025 before). Run 472e9516: with 0.025 the cap stopped provinces holding 22 % of the people in 1342, 18 % in
+	# 1482, 8 % in 1812 short of 24 months; with 0.2 none, 0.2 % in 1812 (the AI weight still asks only where a store
+	# is full and under 24 months, so a high cap builds nothing by itself).
 	value = population
-	multiply = 0.0250
+	multiply = 0.2
 }

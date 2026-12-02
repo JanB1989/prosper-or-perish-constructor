@@ -588,17 +588,20 @@ def test_start_granaries_fill_short_pools_until_the_store_lasts_the_configured_m
     assert not placed and sim.granary_start["levels"] == 0
 
 
-def _capacity_granary_sim(budgets, capacity_months, caps=None):
-    """A bare Simulation for the second start Granary rule (2026-12-02): the deficit rule off, one capital per pool."""
+def _capacity_granary_sim(budgets, capacity_months, caps=None, min_people=0.0, capital_people=None):
+    """A bare Simulation for the second start Granary rule (2026-12-02): the deficit rule off, one capital per pool
+    (``capital_people``: thousand people of each pool's capital, default 50)."""
     from prosper_or_perish_constructor.worldbuilder import start_food_model_v2 as fm
     from prosper_or_perish_constructor.worldbuilder.start_simulation import Simulation
 
     sim = Simulation.__new__(Simulation)
-    sim.food_model = fm.FoodModelConfig(granary_store_months=0.0, granary_capacity_months=capacity_months)
+    sim.food_model = fm.FoodModelConfig(granary_store_months=0.0, granary_capacity_months=capacity_months,
+                                        granary_capacity_min_people=min_people)
     sim.numbers = {"granary": {"employment_size": 0.05, "pop_type": "laborers"}}
     sim._food_capacity_per_level = {"granary": 600.0}
     sim.groups = {group: [group[1]] for group in budgets}
-    sim.base = {group[1]: {"is_province_capital": True} for group in budgets}
+    people = capital_people or {}
+    sim.base = {group[1]: {"is_province_capital": True, "population": people.get(group[1], 50.0)} for group in budgets}
     sim.budgets = lambda groups=None: budgets
     sim.rejections = Counter()
     caps = caps or {}
@@ -641,6 +644,20 @@ def test_start_granaries_skip_a_pool_already_at_the_capacity_months():
     sim.place_granaries()
     assert not placed and sim.granary_start["capacity_levels"] == 0
     assert sim.granary_start["capacity_pools_below_before"] == 0
+
+
+def test_start_granaries_capacity_rule_leaves_small_capitals_to_the_ai():
+    # Jan 2026-12-02: sparsely settled regions start without Granaries; only capitals of min_people thousand or more
+    budgets = {
+        ("AAA", "city"): {"balance": 30.0, "food_capacity": 1000.0, "demand": 100.0, "pop_k": 60.0},
+        ("AAA", "village"): {"balance": 30.0, "food_capacity": 1000.0, "demand": 100.0, "pop_k": 40.0},
+    }
+    sim, placed = _capacity_granary_sim(budgets, 24.0, min_people=30.0, capital_people={"city": 45.0, "village": 12.0})
+    sim.place_granaries()
+    assert placed == Counter({"city": 3})
+    g = sim.granary_start
+    assert g["capacity_pools_small_capital"] == 1 and g["capacity_pools_below_after"] == 1
+    assert g["capacity_pop_share_below_after"] == 0.4
 
 
 def test_start_granaries_capacity_rule_off_at_zero_months():

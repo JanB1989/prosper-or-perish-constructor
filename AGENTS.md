@@ -162,6 +162,14 @@ the ones for the same things elsewhere in this file.
   staple output -36 / -45 / -55 % where serfdom gives its +0.10, spare at the start about 22-40 % by good (a 10-15 %
   spare would need about twice the cut, which puts RGOs at zero in countries without the serfdom bonus). Fish is
   untouched (90 % used).
+- **Second step, sized on run e547a156** (the first cuts took only a quarter off: RGO output is the RGO's workers
+  x 1 x (1 + the modifiers), so a cut of 0.20 takes 0.20 units per 1,000 workers; measured wheat 0.86 -> 0.61,
+  millet 0.93 -> 0.73, livestock 0.72 -> 0.52, legumes 0.82 -> 0.57, rice 0.87 -> 0.61 units per 1,000 workers,
+  `pp_workspace/labour_study/rgo_multiplier.py`). For a spare of 12-15 % of what is made at 1342 (use by pops and
+  buildings and the farms' output from that run): wheat -1.35, millet -1.60, livestock -1.20, legumes -1.40,
+  maize -1.35, rice -1.60. These replace the first-step values above. Staple RGOs then make about 0.35 / 0.10 /
+  0.52 / 0.30 / 0.46 / 0.10 of what they made in that run. An RGO whose own modifiers sum below zero makes
+  nothing, so the real total will sit a little above the straight-line estimate.
 - **Purveyor's Store levels** = the Yard's whole levels on the same site (`yard_share` 1.0, was 0.75), so every Store
   level has a Yard level to become.
 - **Start stock by hand until a calibration:** `start_market_stock.csv` settled prices of the six cut staples

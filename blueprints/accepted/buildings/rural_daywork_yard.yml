@@ -9,9 +9,9 @@ building:
   production_method_slots:
     - name: slot_0
       methods:
-        - pp_rural_daywork_yard_ox_teams
         - pp_rural_daywork_yard_ditch_gangs
         - pp_rural_daywork_yard_harvest_gangs
+        - pp_rural_daywork_yard_ox_teams
     - name: slot_1
       methods:
         - pp_rural_daywork_yard_market_sales
@@ -39,13 +39,6 @@ building:
     # price) with its inputs at their settled market prices (start_market_stock.csv), so a fair loses money at the 1.0
     # floor and pays once labour is short; tests/test_labour_producers.py. Outputs were 1.45 / 1.45 / 1.5.
     unique_production_methods = {
-      pp_rural_daywork_yard_ox_teams = {
-        produced = manual_labor
-        output = 0.867
-        livestock = 1.0
-        leather = 0.25
-        category = building_maintenance
-      }
       pp_rural_daywork_yard_ditch_gangs = {
         produced = manual_labor
         output = 0.894
@@ -59,6 +52,13 @@ building:
         output = 1.031
         beer = 0.6
         fiber_crops = 0.5
+        category = building_maintenance
+      }
+      pp_rural_daywork_yard_ox_teams = {
+        produced = manual_labor
+        output = 1.097
+        livestock = 1.0
+        leather = 0.25
         category = building_maintenance
       }
     }
@@ -100,6 +100,7 @@ localization:
     rural_daywork_yard: Hiring Fair
     rural_daywork_yard_desc: Peasant households come to a village hiring fair to take paid work in the fields, with their oxen, and at ditches and dykes nearby.
     rural_daywork_yard_slot_0: Day Workers
+    rural_daywork_yard_slot_1: Market
     pp_rural_daywork_yard_harvest_gangs: Harvest Gangs
     pp_rural_daywork_yard_harvest_gangs_desc: "At harvest time peasants hire out in gangs to reap and bind the grain on larger farms. They are paid partly in harvest beer, an old custom on farms across Europe."
     pp_rural_daywork_yard_ox_teams: Ox-Team Hire
@@ -109,7 +110,6 @@ localization:
     pp_rural_daywork_yard_price: "[ShowBuildingTypeName('rural_daywork_yard')|e] Price"
     pp_rural_daywork_yard_market_sales: Market Sales
     pp_rural_daywork_yard_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    rural_daywork_yard_slot_1: Market
 icon:
   source_png: ../assets/icons/rural_daywork_yard.png
   output_dds: rural_daywork_yard.dds

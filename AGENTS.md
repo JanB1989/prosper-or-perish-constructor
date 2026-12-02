@@ -151,6 +151,23 @@ the ones for the same things elsewhere in this file.
   at full strength (1.0); the peasant food relief stays -30 %.
 - **Purveyor's Store** makes 0.45 victuals a level (0.375) from 1.679 staples (1.399; salt beef 1.12 livestock):
   0.6 x the Yard's victuals at the Yard's staples per victual. Its levels stay three quarters of the Yard's.
+- **RGO base cut on the location** (same day): `global_raw_material_output = -0.75` left the country base values;
+  every `pp_rgo_bonus_<good>` (hand-authored `pp_rgo_static_bonuses.txt`, 53 goods, every raw material covered)
+  carries `local_raw_material_output = -0.75` instead. The engine adds country and location values and the good's
+  output modifier in one sum, so nothing changes for the other goods and the location shows one line. Colonial
+  nations' +0.75 stays on the subject type.
+- **Glutted staples cut at the RGO:** wheat, millet, livestock -0.95, legumes, maize -1.00, rice -1.05 (0.20 / 0.25 /
+  0.30 more). Run 294cb0f1, 1342: the seven shipped staples are made 11.7k a month, 58 % by RGOs, used 6.3k; the
+  spare (47 %) is about 80 % of the RGOs' output; it falls to 5 % by 1502 by itself. Expected with these cuts: RGO
+  staple output -36 / -45 / -55 % where serfdom gives its +0.10, spare at the start about 22-40 % by good (a 10-15 %
+  spare would need about twice the cut, which puts RGOs at zero in countries without the serfdom bonus). Fish is
+  untouched (90 % used).
+- **Purveyor's Store levels** = the Yard's whole levels on the same site (`yard_share` 1.0, was 0.75), so every Store
+  level has a Yard level to become.
+- **Start stock by hand until a calibration:** `start_market_stock.csv` settled prices of the six cut staples
+  0.35-0.45 (0.23-0.36) and their RGO factors scaled; `ppc start-stock calibrate` needs a day-0 save and a run.
+- **Labour yards:** three recipes buy the cut staples, so their outputs moved to keep the 1.35 break-even (Carters
+  2.338, Ox Teams 1.097, Grain Rations 3.091).
 - Measured in that run: victuals come 51 % from idle peasants, 23 % from Stores and 25 % from Granges in 1342;
   Yards make 52 % and Granges 38 % by 1672. A working Grange turns 24 Province Food into 0.7 victuals; only about
   30 % of Grange levels work, because provinces sit on the packing line (stores 22 / 18 / 13 / 10 months at

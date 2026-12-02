@@ -9,8 +9,8 @@ building:
   production_method_slots:
     - name: slot_0
       methods:
-        - pp_hired_labor_yard_carters
         - pp_hired_labor_yard_sack_porters
+        - pp_hired_labor_yard_carters
         - pp_hired_labor_yard_labour_exchange
     - name: slot_1
       methods:
@@ -39,20 +39,20 @@ building:
     # price) with its inputs at their settled market prices (start_market_stock.csv); tests/test_labour_producers.py.
     # Outputs were 2.85 / 4 / 4.1.
     unique_production_methods = {
-      pp_hired_labor_yard_carters = {
-        produced = manual_labor
-        output = 1.845
-        livestock = 1.2
-        legumes = 1.2
-        lumber = 1.6
-        category = building_maintenance
-      }
       pp_hired_labor_yard_sack_porters = {
         produced = manual_labor
         output = 2.155
         fiber_crops = 1.0
         beer = 0.8
         leather = 0.3
+        category = building_maintenance
+      }
+      pp_hired_labor_yard_carters = {
+        produced = manual_labor
+        output = 2.338
+        livestock = 1.2
+        legumes = 1.2
+        lumber = 1.6
         category = building_maintenance
       }
       pp_hired_labor_yard_labour_exchange = {
@@ -92,6 +92,7 @@ localization:
     pp_labour_exchange: Labour Exchanges
     pp_labour_exchange_desc: Printed bills and posted notices let a town's porters' hall match hired hands to employers well beyond the market square.
     hired_labor_yard_slot_0: Work Crews
+    hired_labor_yard_slot_1: Market
     pp_hired_labor_yard_sack_porters: Sack-and-Basket Porters
     pp_hired_labor_yard_sack_porters_desc: "Porters carry loads in sacks and baskets on their backs between ships, warehouses and stalls, with leather straps and pads. They are paid by the load, and partly in beer."
     pp_hired_labor_yard_carters: Carters' Yard
@@ -101,7 +102,6 @@ localization:
     pp_hired_labor_yard_price: "[ShowBuildingTypeName('hired_labor_yard')|e] Price"
     pp_hired_labor_yard_market_sales: Market Sales
     pp_hired_labor_yard_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    hired_labor_yard_slot_1: Market
 icon:
   source_png: ../assets/icons/hired_labor_yard.png
   output_dds: hired_labor_yard.dds

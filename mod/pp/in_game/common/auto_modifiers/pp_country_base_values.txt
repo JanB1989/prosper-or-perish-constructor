@@ -7,7 +7,9 @@ TRY_INJECT:country_base_values = {
 	# 63 % of the raw goods it made at 1342 and 86 % at 1402, with 84 and 74 months of stock). Additive: with serfdom's net +0.1
 	# the RGOs of the start yield about 0.30 of full (0.40 before, a quarter less). Raw Materials Output is the RGO's multiplier;
 	# per-good output modifiers are untouched.
-	global_raw_material_output = -0.75
+	# 2026-12-02 (Jan): the base cut moved to the location's RGO modifier (pp_rgo_bonus_<good>, local_raw_material_output
+	# -0.75 there; the engine adds country and location values in one sum), so the location shows one line. The glutted
+	# staples carry more there (wheat, millet, livestock -0.95, legumes, maize -1.00, rice -1.05).
 	# Trade range: vanilla's 300 + this = 1000 (2026-11-24, Jan: range should matter and be extended with merchant houses).
 	# With 300 no trader reached a historic first partner in range in 1342 (Venice-Alexandria, Lubeck-London); with 1000
 	# Venice reaches Constantinople, Alexandria, Damascus and Bruges, the Hansa London, Bruges, Bergen and Novgorod. The

@@ -94,9 +94,9 @@ def _rules_with_yard_cap(value: float) -> Rules:
 
 
 @pytest.mark.parametrize("yard", [0.0, 0.4, 1.0, 1.3, 2.0, 2.9, 3.0, 4.0, 5.5, 8.0, 11.2, 17.0])
-def test_store_cap_is_three_quarters_of_the_yards_whole_levels(yard: float) -> None:
+def test_store_cap_is_the_yards_whole_levels(yard: float) -> None:
     r = _rules_with_yard_cap(yard)
     store = math.floor(r.value(r.values["purveyors_store_max_level"], {}) + 1e-8)
     whole = math.floor(yard)
     assert store <= whole
-    assert store == (max(1, math.floor(0.75 * whole)) if whole >= 1 else 0)
+    assert store == (max(1, math.floor(1.0 * whole)) if whole >= 1 else 0)

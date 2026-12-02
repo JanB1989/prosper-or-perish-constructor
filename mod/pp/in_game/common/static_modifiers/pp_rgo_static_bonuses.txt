@@ -5,6 +5,7 @@
 
 pp_rgo_bonus_beeswax = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Candles for the altar and honey for the table: churches buy the wax and keep the hives.
 	local_beeswax_output_modifier = 0.20
 	local_peasants_food_consumption = -0.03
@@ -14,6 +15,7 @@ pp_rgo_bonus_beeswax = {
 
 pp_rgo_bonus_camels = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Caravan herds carry the desert trade, their milk feeds the herders, and the tribes that own them grow strong.
 	local_camels_output_modifier = 0.20
 	local_market_access = 0.10
@@ -23,6 +25,7 @@ pp_rgo_bonus_camels = {
 
 pp_rgo_bonus_chili = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# A cheap, fast-spreading garden crop that draws settlers and brightens a poor diet.
 	local_chili_output_modifier = 0.20
 	local_migration_attraction = 0.05
@@ -32,6 +35,7 @@ pp_rgo_bonus_chili = {
 
 pp_rgo_bonus_cloves = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Spice monopolies draw foreign traders, who enforce them with extirpation and forced delivery.
 	local_cloves_output_modifier = 0.20
 	local_merchant_power = 0.25
@@ -41,6 +45,7 @@ pp_rgo_bonus_cloves = {
 
 pp_rgo_bonus_cocoa = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Cacao is an elite drink and a currency, held by the lords who own the groves.
 	local_cocoa_output_modifier = 0.20
 	local_nobles_estate_power = 0.10
@@ -50,6 +55,7 @@ pp_rgo_bonus_cocoa = {
 
 pp_rgo_bonus_coffee = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Coffee houses spread news and new ideas, while humid estates remain unhealthy.
 	local_coffee_output_modifier = 0.20
 	local_institution_growth_modifier = 0.10
@@ -59,6 +65,7 @@ pp_rgo_bonus_coffee = {
 
 pp_rgo_bonus_cotton = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Household spinning gives peasant families their own cash income, and their own grievances.
 	local_cotton_output_modifier = 0.20
 	local_peasants_estate_power = 0.10
@@ -68,6 +75,7 @@ pp_rgo_bonus_cotton = {
 
 pp_rgo_bonus_dyes = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Dye crops and vats improve workshop efficiency, but the vats are foul and the work is hard.
 	local_dyes_output_modifier = 0.20
 	local_production_efficiency = 0.02
@@ -77,6 +85,7 @@ pp_rgo_bonus_dyes = {
 
 pp_rgo_bonus_elephants = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Elephant stables are a royal monopoly; the animals haul timber and stone, and eat the fields bare.
 	local_elephants_output_modifier = 0.20
 	local_manpower = 0.001
@@ -87,6 +96,7 @@ pp_rgo_bonus_elephants = {
 
 pp_rgo_bonus_fiber_crops = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Flax and hemp make rope, sailcloth and sacking for fleets and armies.
 	local_fiber_crops_output_modifier = 0.20
 	local_supply_limit_modifier = 0.04
@@ -96,6 +106,7 @@ pp_rgo_bonus_fiber_crops = {
 
 pp_rgo_bonus_fruit = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Orchards add variety to the diet and slowly make a district comfortable.
 	local_fruit_output_modifier = 0.20
 	local_peasants_food_consumption = -0.03
@@ -105,6 +116,7 @@ pp_rgo_bonus_fruit = {
 
 pp_rgo_bonus_horses = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Horse country raises riders for the levy and remounts for the army, and horses eat grain too.
 	local_horses_output_modifier = 0.20
 	local_manpower = 0.001
@@ -115,6 +127,7 @@ pp_rgo_bonus_horses = {
 
 pp_rgo_bonus_incense = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Incense caravans carry faith as well as resin, under the eye of the powers that tax them.
 	local_incense_output_modifier = 0.20
 	local_pop_conversion_speed_modifier = 0.10
@@ -124,6 +137,7 @@ pp_rgo_bonus_incense = {
 
 pp_rgo_bonus_legumes = {
 	game_data = { category = location }
+	local_raw_material_output = -1.00
 	# Beans and peas restore the soil for more fields and give peasants protein.
 	local_legumes_output_modifier = 0.20
 	local_peasants_food_consumption = -0.05
@@ -133,6 +147,7 @@ pp_rgo_bonus_legumes = {
 
 pp_rgo_bonus_livestock = {
 	game_data = { category = location }
+	local_raw_material_output = -0.95
 	# Herds feed the district and the passing army, but people and cattle share their diseases.
 	local_livestock_output_modifier = 0.20
 	local_peasants_food_consumption = -0.04
@@ -142,6 +157,7 @@ pp_rgo_bonus_livestock = {
 
 pp_rgo_bonus_maize = {
 	game_data = { category = location }
+	local_raw_material_output = -1.00
 	# Maize grows almost anywhere and feeds many, but a maize-only diet brings deficiency diseases.
 	local_maize_output_modifier = 0.20
 	local_peasants_food_consumption = -0.08
@@ -152,6 +168,7 @@ pp_rgo_bonus_maize = {
 
 pp_rgo_bonus_millet = {
 	game_data = { category = location }
+	local_raw_material_output = -0.95
 	# Millet keeps in the granary for years and stocks the marching stores of dry lands.
 	local_millet_output_modifier = 0.20
 	local_peasants_food_consumption = -0.06
@@ -161,6 +178,7 @@ pp_rgo_bonus_millet = {
 
 pp_rgo_bonus_olives = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Oil travels well and draws traders, but a burned grove takes a generation to regrow.
 	local_olives_output_modifier = 0.20
 	local_peasants_food_consumption = -0.02
@@ -170,6 +188,7 @@ pp_rgo_bonus_olives = {
 
 pp_rgo_bonus_pepper = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Pepper ports make merchant princes, while the humid vine gardens breed fever.
 	local_pepper_output_modifier = 0.20
 	local_burghers_estate_power = 0.10
@@ -179,6 +198,7 @@ pp_rgo_bonus_pepper = {
 
 pp_rgo_bonus_potato = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Potatoes feed many from little land and stay safe in the ground when armies pass.
 	local_potato_output_modifier = 0.20
 	local_peasants_food_consumption = -0.08
@@ -188,6 +208,7 @@ pp_rgo_bonus_potato = {
 
 pp_rgo_bonus_rice = {
 	game_data = { category = location }
+	local_raw_material_output = -1.05
 	# Wet rice feeds dense populations, and the standing water of the paddies breeds malaria.
 	local_rice_output_modifier = 0.20
 	local_peasants_food_consumption = -0.10
@@ -197,6 +218,7 @@ pp_rgo_bonus_rice = {
 
 pp_rgo_bonus_saffron = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Each autumn the crocus harvest needs many pickers for a few weeks, and brings good money.
 	local_saffron_output_modifier = 0.20
 	local_migration_attraction = 0.05
@@ -206,6 +228,7 @@ pp_rgo_bonus_saffron = {
 
 pp_rgo_bonus_silk = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Sericulture trains skilled hands who move up into the crafts, while mulberries take food land.
 	local_silk_output_modifier = 0.20
 	local_pop_promotion_speed_modifier = 0.10
@@ -215,6 +238,7 @@ pp_rgo_bonus_silk = {
 
 pp_rgo_bonus_sugar = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Sugar plantations generate export wealth under coercion, fever, and planters answerable to no one.
 	local_sugar_output_modifier = 0.20
 	local_malaria_impact_modifier = 0.15
@@ -225,6 +249,7 @@ pp_rgo_bonus_sugar = {
 
 pp_rgo_bonus_tea = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Tea gardens are orderly upland estates, planted on land that once grew food.
 	local_tea_output_modifier = 0.20
 	local_max_control = 0.03
@@ -234,6 +259,7 @@ pp_rgo_bonus_tea = {
 
 pp_rgo_bonus_tobacco = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Tobacco pulls settlers onto new land and exhausts it within a few seasons.
 	local_tobacco_output_modifier = 0.20
 	local_migration_attraction = 0.05
@@ -243,6 +269,7 @@ pp_rgo_bonus_tobacco = {
 
 pp_rgo_bonus_wheat = {
 	game_data = { category = location }
+	local_raw_material_output = -0.95
 	# Wheat fields fill the granaries, and full granaries feed the rats that carry the plague.
 	local_wheat_output_modifier = 0.20
 	local_peasants_food_consumption = -0.11
@@ -252,6 +279,7 @@ pp_rgo_bonus_wheat = {
 
 pp_rgo_bonus_wine = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Monastic vineyards supply the altar and the cellar, on land that could grow grain.
 	local_wine_output_modifier = 0.20
 	local_clergy_estate_power = 0.10
@@ -261,6 +289,7 @@ pp_rgo_bonus_wine = {
 
 pp_rgo_bonus_wool = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Wool makes cloth merchants rich, and enclosed pasture drives peasants off the land.
 	local_wool_output_modifier = 0.20
 	local_peasants_food_consumption = -0.03
@@ -270,6 +299,7 @@ pp_rgo_bonus_wool = {
 
 pp_rgo_bonus_lumber = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Timber lowers building costs, speeds worksites, and draws frontier labor.
 	local_lumber_output_modifier = 0.20
 	local_construction_speed = 0.05
@@ -279,6 +309,7 @@ pp_rgo_bonus_lumber = {
 
 pp_rgo_bonus_amber = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Amber shores are a jealously kept state monopoly, and the beads travel far.
 	local_amber_output_modifier = 0.20
 	local_crown_estate_power = 0.10
@@ -288,6 +319,7 @@ pp_rgo_bonus_amber = {
 
 pp_rgo_bonus_clay = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Clay pits feed ceramics and brickmaking, sharply improving local construction work.
 	local_clay_output_modifier = 0.20
 	local_construction_speed = 0.10
@@ -297,6 +329,7 @@ pp_rgo_bonus_clay = {
 
 pp_rgo_bonus_fish = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Fishing villages feed the coast and train the sailors who crew the fleets.
 	local_fish_output_modifier = 0.20
 	local_peasants_food_consumption = -0.05
@@ -306,6 +339,7 @@ pp_rgo_bonus_fish = {
 
 pp_rgo_bonus_medicaments = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Herb gardens and apothecaries keep people healthier and let them live a little longer.
 	local_medicaments_output_modifier = 0.20
 	local_disease_resistance = 0.05
@@ -315,6 +349,7 @@ pp_rgo_bonus_medicaments = {
 
 pp_rgo_bonus_pearls = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Pearl diving makes hardy seamen, and the dives are dangerous and the collection coercive.
 	local_pearls_output_modifier = 0.20
 	local_sailors_modifier = 0.05
@@ -324,6 +359,7 @@ pp_rgo_bonus_pearls = {
 
 pp_rgo_bonus_salt = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Salt preserves food and feeds burgher trade, and the crown keeps the salt tax for itself.
 	local_salt_output_modifier = 0.20
 	local_food_preservation_efficiency_modifier = 0.0007
@@ -334,6 +370,7 @@ pp_rgo_bonus_salt = {
 
 pp_rgo_bonus_sand = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Sand feeds glassworks and building sites, and the dust damages the lungs.
 	local_sand_output_modifier = 0.20
 	local_construction_speed = 0.05
@@ -343,6 +380,7 @@ pp_rgo_bonus_sand = {
 
 pp_rgo_bonus_fur = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Fur trapping runs through tribal hunters over wide, thinly settled land beyond any governor's reach.
 	local_fur_output_modifier = 0.20
 	local_peasants_food_consumption = -0.02
@@ -353,6 +391,7 @@ pp_rgo_bonus_fur = {
 
 pp_rgo_bonus_ivory = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Ivory caravans connect the interior to distant markets, but the hunt and the porters' coercion empty the land.
 	local_ivory_output_modifier = 0.20
 	local_market_access = 0.03
@@ -362,6 +401,7 @@ pp_rgo_bonus_ivory = {
 
 pp_rgo_bonus_wild_game = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Hunting grounds are a noble privilege, and poached meat still fills the pot and the baggage train.
 	local_wild_game_output_modifier = 0.20
 	local_peasants_food_consumption = -0.035
@@ -371,6 +411,7 @@ pp_rgo_bonus_wild_game = {
 
 pp_rgo_bonus_coal = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Coal fires kilns and hearths and draws miners, and the pits ruin their lungs.
 	local_coal_output_modifier = 0.20
 	local_migration_attraction = 0.05
@@ -380,6 +421,7 @@ pp_rgo_bonus_coal = {
 
 pp_rgo_bonus_iron = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Iron districts forge tools and arms, and their smiths turn out for the levy.
 	local_iron_output_modifier = 0.20
 	local_levy_size_modifier = 0.05
@@ -389,6 +431,7 @@ pp_rgo_bonus_iron = {
 
 pp_rgo_bonus_copper = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Copper mines are financed by merchant houses, whose smelters poison the valley.
 	local_copper_output_modifier = 0.20
 	local_burghers_estate_power = 0.10
@@ -398,6 +441,7 @@ pp_rgo_bonus_copper = {
 
 pp_rgo_bonus_goods_gold = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# A gold rush fills the valley with diggers and dealers, and with brawls, claim jumping and fever.
 	local_goods_gold_output_modifier = 0.20
 	local_migration_attraction = 0.10
@@ -408,6 +452,7 @@ pp_rgo_bonus_goods_gold = {
 
 pp_rgo_bonus_silver = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Silver mines are the crown's own, worked by forced labor drafts that fill the camps and empty the villages.
 	local_silver_output_modifier = 0.20
 	local_migration_attraction = 0.08
@@ -418,6 +463,7 @@ pp_rgo_bonus_silver = {
 
 pp_rgo_bonus_stone = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Local stone cuts the cost of masonry and keeps walls in repair.
 	local_stone_output_modifier = 0.20
 	local_build_buildings_efficiency = 0.03
@@ -427,6 +473,7 @@ pp_rgo_bonus_stone = {
 
 pp_rgo_bonus_tin = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Tin miners hold ancient privileges and their own courts, and the ore washing fouls the streams.
 	local_tin_output_modifier = 0.20
 	local_max_control = -0.03
@@ -436,6 +483,7 @@ pp_rgo_bonus_tin = {
 
 pp_rgo_bonus_lead = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Lead makes shot, roofs and pipes, and slowly poisons the people who work it.
 	local_lead_output_modifier = 0.20
 	local_manpower_modifier = 0.001
@@ -445,6 +493,7 @@ pp_rgo_bonus_lead = {
 
 pp_rgo_bonus_gems = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Gem fields belong to the great lords, and every find draws a rush of diggers and thieves.
 	local_gems_output_modifier = 0.20
 	local_nobles_estate_power = 0.10
@@ -454,6 +503,7 @@ pp_rgo_bonus_gems = {
 
 pp_rgo_bonus_saltpeter = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Crown saltpeter men dig up barns and cellars for gunpowder, and are hated for it.
 	local_saltpeter_output_modifier = 0.20
 	local_manpower_modifier = 0.002
@@ -464,6 +514,7 @@ pp_rgo_bonus_saltpeter = {
 
 pp_rgo_bonus_alum = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Alum fixes dyes and was once a papal monopoly; the leaching pits damage health.
 	local_alum_output_modifier = 0.20
 	local_production_efficiency = 0.02
@@ -473,6 +524,7 @@ pp_rgo_bonus_alum = {
 
 pp_rgo_bonus_marble = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Marble builds monuments whose fame spreads far beyond the quarry.
 	local_marble_output_modifier = 0.20
 	local_build_buildings_efficiency = 0.03
@@ -482,6 +534,7 @@ pp_rgo_bonus_marble = {
 
 pp_rgo_bonus_mercury = {
 	game_data = { category = location }
+	local_raw_material_output = -0.75
 	# Mercury enables specialized processing, but cinnabar mining and roasting are severely toxic.
 	local_mercury_output_modifier = 0.20
 	local_production_efficiency = 0.02

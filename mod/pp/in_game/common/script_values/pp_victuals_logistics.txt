@@ -80,7 +80,7 @@ pp_victualling_yard_whole_levels = {
 
 purveyors_store_max_level = {
  add = { desc = PP_VM_CAP_YARD_LEVELS value = this.pp_victualling_yard_whole_levels }
- multiply = { desc = PP_VM_CAP_STORE_SHARE value = 0.75 }
+ multiply = { desc = PP_VM_CAP_STORE_SHARE value = 1.0 }
  if = { limit = { pp_victualling_yard_whole_levels >= 1 } min = { desc = PP_VM_CAP_MINIMUM value = 1 } }
 }
 

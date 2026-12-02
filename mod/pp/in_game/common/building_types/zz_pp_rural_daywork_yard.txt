@@ -21,15 +21,6 @@ construction_demand = village_construction
 # price) with its inputs at their settled market prices (start_market_stock.csv), so a fair loses money at the 1.0
 # floor and pays once labour is short; tests/test_labour_producers.py. Outputs were 1.45 / 1.45 / 1.5.
 unique_production_methods = {
-  pp_rural_daywork_yard_ox_teams = {
-    icon_type = building_type
-    icon = rural_daywork_yard
-    produced = manual_labor
-    output = 0.867
-    livestock = 1.0
-    leather = 0.25
-    category = building_maintenance
-  }
   pp_rural_daywork_yard_ditch_gangs = {
     icon_type = building_type
     icon = rural_daywork_yard
@@ -47,6 +38,15 @@ unique_production_methods = {
     output = 1.031
     beer = 0.6
     fiber_crops = 0.5
+    category = building_maintenance
+  }
+  pp_rural_daywork_yard_ox_teams = {
+    icon_type = building_type
+    icon = rural_daywork_yard
+    produced = manual_labor
+    output = 1.097
+    livestock = 1.0
+    leather = 0.25
     category = building_maintenance
   }
 }

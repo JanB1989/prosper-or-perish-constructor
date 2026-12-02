@@ -967,3 +967,65 @@ def test_built_mod_carries_and_shows_the_attribute_effects():
                 assert (good[1], pytest.approx(number)) in view.goods, (attribute, value, name)
             else:
                 assert float(view.effects[name]) == pytest.approx(float(own.get(name, 0)) + number), (attribute, value, name)
+
+
+def _cap_types(gates: dict[str, str], terms: list[dict], group: str = "") -> pl.DataFrame:
+    equation = json.dumps({"base_levels": 2, "levels_per_development_point": 0.0, "class_terms": terms})
+    return pl.DataFrame({"building": list(gates), "gate_json": list(gates.values()), "cap_group": [group] * len(gates),
+                         "cap_equation_json": [equation] * len(gates)})
+
+
+def test_cap_terms_no_buildable_location_meets_are_dropped():
+    """A class the building's gate rules out, or that no location passing the gate has, adds nothing to any cap: its
+    term goes (Steam, 2026-12-02: mediterranean climate listed levels of irrigated fields nobody can build there)."""
+    from prosper_or_perish_constructor.worldbuilder import contract as wb_contract
+
+    terms = [{"attribute": "climate", "value": "tropical", "levels": 1}, {"attribute": "climate", "value": "mediterranean", "levels": 3},
+             {"attribute": "vegetation", "value": "jungle", "levels": 4}, {"attribute": "vegetation", "value": "tundra", "levels": 4},
+             {"attribute": "is_coastal", "value": "True", "levels": 1}]
+    locations = pl.DataFrame({"location_tag": ["a", "b"], "climate": ["tropical", "mediterranean"], "vegetation": ["jungle", "tundra"],
+                              "is_coastal": ["true", "false"]})
+    types = _cap_types({"paddy": '[{"climate": ["tropical"]}]'}, terms)
+    dead = wb_contract.unreachable_cap_terms(types, locations)["paddy"]
+    assert [(t["attribute"], t["value"]) for t in dead] == [("climate", "mediterranean"), ("vegetation", "tundra")]
+    kept = json.loads(wb_contract.drop_unreachable_cap_terms(types, locations)["cap_equation_json"][0])
+    assert [t["value"] for t in kept["class_terms"]] == ["tropical", "jungle", "True"] and kept["base_levels"] == 2
+    # buildings sharing a cap share its rows: a class one of them can meet stays for all of them
+    group = _cap_types({"paddy": '[{"climate": ["tropical"]}]', "oasis": '[{"climate": ["mediterranean"]}]'}, terms, group="water")
+    assert wb_contract.unreachable_cap_terms(group, locations) == {"paddy": [], "oasis": []}
+    # no gate: every class a location has stays
+    assert wb_contract.unreachable_cap_terms(_cap_types({"management": "[]"}, terms), locations) == {"management": []}
+
+
+def test_handover_caps_carry_only_reachable_terms_and_keep_every_cap():
+    """The loaded handover has no unreachable cap term left, dropping them changed no cap at any location that can
+    hold the building, and the built mod's cap equations name none of them (so no tooltip shows one)."""
+    from prosper_or_perish_constructor.worldbuilder import contract as wb_contract
+
+    repo, _, contract = _game_and_handover()
+    raw = pl.read_csv(contract.root / "building_types.csv", infer_schema_length=100000)
+    dead = wb_contract.unreachable_cap_terms(raw, contract.location_attributes)
+    assert not any(wb_contract.unreachable_cap_terms(contract.building_types, contract.location_attributes).values())
+    locations = list(contract.location_attributes.iter_rows(named=True))
+    after = {str(r["building"]): json.loads(str(r["cap_equation_json"])) for r in contract.building_types.iter_rows(named=True)}
+    for row in raw.iter_rows(named=True):
+        kind, gate, before = str(row["building"]), json.loads(str(row["gate_json"])), json.loads(str(row["cap_equation_json"]))
+        assert len(before["class_terms"]) - len(after[kind]["class_terms"]) == len(dead[kind])
+        for location in locations:
+            if wb_contract.gate_matches(gate, location):
+                assert wb_buildings.cap_levels(before, location, 1.0, 99) == wb_buildings.cap_levels(after[kind], location, 1.0, 99), (kind, location["location_tag"])
+    caps = repo / "mod/pp" / wb_buildings.CAPS_PATH
+    if not caps.is_file():
+        pytest.skip(f"built mod not available at {caps}")
+    text = caps.read_text(encoding="utf-8-sig")
+    cfg = wb_contract.load_config(repo, repo / "constructor.toml")
+    for row in raw.iter_rows(named=True):
+        kind, group = str(row["building"]), str(row.get("cap_group") or "")
+        key = cfg.building_map[kind]
+        names = [n for n in (f"pp_wb_cap_{key}_terms", f"pp_wb_cap_{group or key}_shared") if f"\n{n} = {{" in text]
+        assert names, kind
+        for name in names:
+            block = _block(text, "\n" + name)
+            for term in dead[kind]:
+                label = f'BUILDING_LEVEL_WB_{str(term["attribute"]).upper()}_{str(term["value"]).upper()}"'
+                assert label not in block, (name, term)

@@ -37,7 +37,7 @@ from pathlib import Path
 import polars as pl
 import yaml
 
-from prosper_or_perish_constructor.worldbuilder.contract import Contract, WorldBuilderConfig, units
+from prosper_or_perish_constructor.worldbuilder.contract import Contract, WorldBuilderConfig, gate_matches, units
 from prosper_or_perish_constructor import yaml_io
 from prosper_or_perish_constructor.setup_layout import LEGACY_SETUP_DIR, SETUP_DIR
 
@@ -879,12 +879,6 @@ def cap_levels(equation: Mapping[str, object], attributes: Mapping[str, object],
     if first_level is not None and cap + 1e-9 >= first_level:
         levels = max(levels, 1)
     return min(max(levels, 0), int(limit))
-
-
-def gate_matches(rules: list[dict[str, list[str]]], attributes: Mapping[str, object]) -> bool:
-    """Evaluate the same OR-of-ANDs gate used in location_potential (CSV booleans are lowercase)."""
-    return not rules or any(all(str(attributes.get(key, "")).lower() in {str(v).lower() for v in values}
-                               for key, values in rule.items()) for rule in rules)
 
 
 def write_setup(contract: Contract, cfg: WorldBuilderConfig, caps: Mapping[str, Mapping[str, float]], owners: Mapping[str, str], mod_root: Path,

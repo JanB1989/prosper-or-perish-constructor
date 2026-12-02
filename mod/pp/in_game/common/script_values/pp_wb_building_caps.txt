@@ -83,13 +83,6 @@ pp_wb_cap_land_clearance_terms = {
 		}
 	}
 	if = {
-		limit = { vegetation = desert }
-		add = {
-			desc = "BUILDING_LEVEL_WB_VEGETATION_DESERT"
-			value = 1
-		}
-	}
-	else_if = {
 		limit = { vegetation = ha1300_veg_dry_forest }
 		add = {
 			desc = "BUILDING_LEVEL_WB_VEGETATION_DRY_FOREST"
@@ -101,20 +94,6 @@ pp_wb_cap_land_clearance_terms = {
 		add = {
 			desc = "BUILDING_LEVEL_WB_VEGETATION_MARSH"
 			value = 0.5
-		}
-	}
-	else_if = {
-		limit = { vegetation = sparse }
-		add = {
-			desc = "BUILDING_LEVEL_WB_VEGETATION_SPARSE"
-			value = 1
-		}
-	}
-	else_if = {
-		limit = { vegetation = ha1300_veg_tundra }
-		add = {
-			desc = "BUILDING_LEVEL_WB_VEGETATION_TUNDRA"
-			value = 1
 		}
 	}
 	if = {
@@ -1299,80 +1278,10 @@ pp_wb_cap_irrigated_fields_terms = {
 		value = 2.8
 	}
 	if = {
-		limit = { climate = arctic }
-		add = {
-			desc = "BUILDING_LEVEL_WB_CLIMATE_ARCTIC"
-			value = 1.5
-		}
-	}
-	else_if = {
-		limit = { climate = arid }
-		add = {
-			desc = "BUILDING_LEVEL_WB_CLIMATE_ARID"
-			value = 1.5
-		}
-	}
-	else_if = {
-		limit = { climate = cold_arid }
-		add = {
-			desc = "BUILDING_LEVEL_WB_CLIMATE_COLD_ARID"
-			value = 1.5
-		}
-	}
-	else_if = {
-		limit = { climate = cold_semi_arid }
-		add = {
-			desc = "BUILDING_LEVEL_WB_CLIMATE_COLD_SEMI_ARID"
-			value = 1.5
-		}
-	}
-	else_if = {
-		limit = { climate = ha1300_climate_dry_summer_continental }
-		add = {
-			desc = "BUILDING_LEVEL_WB_CLIMATE_DRY_SUMMER_CONTINENTAL"
-			value = 1.5
-		}
-	}
-	else_if = {
-		limit = { climate = hot_semi_arid }
-		add = {
-			desc = "BUILDING_LEVEL_WB_CLIMATE_HOT_SEMI_ARID"
-			value = 1.5
-		}
-	}
-	else_if = {
-		limit = { climate = mediterranean }
-		add = {
-			desc = "BUILDING_LEVEL_WB_CLIMATE_MEDITERRANEAN"
-			value = 1.5
-		}
-	}
-	else_if = {
-		limit = { climate = oceanic }
-		add = {
-			desc = "BUILDING_LEVEL_WB_CLIMATE_OCEANIC"
-			value = 1.5
-		}
-	}
-	else_if = {
 		limit = { climate = ha1300_climate_savanna }
 		add = {
 			desc = "BUILDING_LEVEL_WB_CLIMATE_SAVANNA"
 			value = 0.5
-		}
-	}
-	else_if = {
-		limit = { climate = subpolar }
-		add = {
-			desc = "BUILDING_LEVEL_WB_CLIMATE_SUBPOLAR"
-			value = 1.5
-		}
-	}
-	else_if = {
-		limit = { climate = ha1300_climate_subpolar_oceanic }
-		add = {
-			desc = "BUILDING_LEVEL_WB_CLIMATE_SUBPOLAR_OCEANIC"
-			value = 1.5
 		}
 	}
 	else_if = {
@@ -1404,13 +1313,6 @@ pp_wb_cap_irrigated_fields_terms = {
 		}
 	}
 	if = {
-		limit = { topography = atoll }
-		add = {
-			desc = "BUILDING_LEVEL_WB_TOPOGRAPHY_ATOLL"
-			value = 1
-		}
-	}
-	else_if = {
 		limit = { topography = ha1300_topo_deltas }
 		add = {
 			desc = "BUILDING_LEVEL_WB_TOPOGRAPHY_DELTAS"
@@ -1432,31 +1334,10 @@ pp_wb_cap_irrigated_fields_terms = {
 		}
 	}
 	else_if = {
-		limit = { topography = mountain_wasteland }
-		add = {
-			desc = "BUILDING_LEVEL_WB_TOPOGRAPHY_MOUNTAIN_WASTELAND"
-			value = 1
-		}
-	}
-	else_if = {
-		limit = { topography = mountains }
-		add = {
-			desc = "BUILDING_LEVEL_WB_TOPOGRAPHY_MOUNTAINS"
-			value = 1
-		}
-	}
-	else_if = {
 		limit = { topography = plateau }
 		add = {
 			desc = "BUILDING_LEVEL_WB_TOPOGRAPHY_PLATEAU"
 			value = -1
-		}
-	}
-	else_if = {
-		limit = { topography = ha1300_topo_rolling }
-		add = {
-			desc = "BUILDING_LEVEL_WB_TOPOGRAPHY_ROLLING"
-			value = 1
 		}
 	}
 	else_if = {
@@ -1617,80 +1498,10 @@ pp_wb_cap_paddy_water_control_shared = {
 		value = 2.8
 	}
 	if = {
-		limit = { climate = arctic }
-		add = {
-			desc = "BUILDING_LEVEL_WB_CLIMATE_ARCTIC"
-			value = 1.5
-		}
-	}
-	else_if = {
-		limit = { climate = arid }
-		add = {
-			desc = "BUILDING_LEVEL_WB_CLIMATE_ARID"
-			value = 1.5
-		}
-	}
-	else_if = {
-		limit = { climate = cold_arid }
-		add = {
-			desc = "BUILDING_LEVEL_WB_CLIMATE_COLD_ARID"
-			value = 1.5
-		}
-	}
-	else_if = {
-		limit = { climate = cold_semi_arid }
-		add = {
-			desc = "BUILDING_LEVEL_WB_CLIMATE_COLD_SEMI_ARID"
-			value = 1.5
-		}
-	}
-	else_if = {
-		limit = { climate = ha1300_climate_dry_summer_continental }
-		add = {
-			desc = "BUILDING_LEVEL_WB_CLIMATE_DRY_SUMMER_CONTINENTAL"
-			value = 1.5
-		}
-	}
-	else_if = {
-		limit = { climate = hot_semi_arid }
-		add = {
-			desc = "BUILDING_LEVEL_WB_CLIMATE_HOT_SEMI_ARID"
-			value = 1.5
-		}
-	}
-	else_if = {
-		limit = { climate = mediterranean }
-		add = {
-			desc = "BUILDING_LEVEL_WB_CLIMATE_MEDITERRANEAN"
-			value = 1.5
-		}
-	}
-	else_if = {
-		limit = { climate = oceanic }
-		add = {
-			desc = "BUILDING_LEVEL_WB_CLIMATE_OCEANIC"
-			value = 1.5
-		}
-	}
-	else_if = {
 		limit = { climate = ha1300_climate_savanna }
 		add = {
 			desc = "BUILDING_LEVEL_WB_CLIMATE_SAVANNA"
 			value = 0.5
-		}
-	}
-	else_if = {
-		limit = { climate = subpolar }
-		add = {
-			desc = "BUILDING_LEVEL_WB_CLIMATE_SUBPOLAR"
-			value = 1.5
-		}
-	}
-	else_if = {
-		limit = { climate = ha1300_climate_subpolar_oceanic }
-		add = {
-			desc = "BUILDING_LEVEL_WB_CLIMATE_SUBPOLAR_OCEANIC"
-			value = 1.5
 		}
 	}
 	else_if = {
@@ -1722,13 +1533,6 @@ pp_wb_cap_paddy_water_control_shared = {
 		}
 	}
 	if = {
-		limit = { topography = atoll }
-		add = {
-			desc = "BUILDING_LEVEL_WB_TOPOGRAPHY_ATOLL"
-			value = 1
-		}
-	}
-	else_if = {
 		limit = { topography = ha1300_topo_deltas }
 		add = {
 			desc = "BUILDING_LEVEL_WB_TOPOGRAPHY_DELTAS"
@@ -1750,31 +1554,10 @@ pp_wb_cap_paddy_water_control_shared = {
 		}
 	}
 	else_if = {
-		limit = { topography = mountain_wasteland }
-		add = {
-			desc = "BUILDING_LEVEL_WB_TOPOGRAPHY_MOUNTAIN_WASTELAND"
-			value = 1
-		}
-	}
-	else_if = {
-		limit = { topography = mountains }
-		add = {
-			desc = "BUILDING_LEVEL_WB_TOPOGRAPHY_MOUNTAINS"
-			value = 1
-		}
-	}
-	else_if = {
 		limit = { topography = plateau }
 		add = {
 			desc = "BUILDING_LEVEL_WB_TOPOGRAPHY_PLATEAU"
 			value = -1
-		}
-	}
-	else_if = {
-		limit = { topography = ha1300_topo_rolling }
-		add = {
-			desc = "BUILDING_LEVEL_WB_TOPOGRAPHY_ROLLING"
-			value = 1
 		}
 	}
 	else_if = {

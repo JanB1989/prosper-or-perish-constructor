@@ -9,7 +9,7 @@ import json
 import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, Mapping
 
 import polars as pl
 
@@ -117,6 +117,52 @@ class Contract:
         return float(self.meta.get("attributes", {}).get("capacity_people_per_development_point", 0.0))
 
 
+def gate_matches(rules: list[dict[str, list[str]]], attributes: Mapping[str, object]) -> bool:
+    """Evaluate the OR-of-ANDs gate written into location_potential (CSV booleans are lowercase)."""
+    return not rules or any(all(str(attributes.get(key, "")).lower() in {str(v).lower() for v in values}
+                               for key, values in rule.items()) for rule in rules)
+
+
+def unreachable_cap_terms(building_types: pl.DataFrame, attributes: pl.DataFrame) -> dict[str, list[dict[str, Any]]]:
+    """Building -> the class terms of its cap equation that no location can ever meet.
+
+    The World Builder fit writes a term for every attribute class, also for classes the building's own gate rules
+    out (irrigated fields in a mediterranean climate): nothing pins those numbers and no cap ever reads them, but
+    the attribute tooltips listed them. A term is reachable when at least one location that passes the gate of the
+    building, or of any building sharing its cap group, has the class. Niche members only narrow their family's gate,
+    so they add no locations."""
+    rows = list(building_types.iter_rows(named=True))
+    locations = list(attributes.iter_rows(named=True))
+    grouped = "cap_group" in building_types.columns
+    present: dict[str, dict[str, set[str]]] = {}
+    for row in rows:
+        gate = json.loads(str(row["gate_json"])) if row.get("gate_json") else []
+        pool = present.setdefault(str((grouped and row.get("cap_group")) or row["building"]), {})
+        for location in locations:
+            if gate_matches(gate, location):
+                for attribute, value in location.items():
+                    pool.setdefault(attribute, set()).add(str(value).lower())
+    dead: dict[str, list[dict[str, Any]]] = {}
+    for row in rows:
+        pool = present[str((grouped and row.get("cap_group")) or row["building"])]
+        terms = json.loads(str(row["cap_equation_json"]))["class_terms"]
+        dead[str(row["building"])] = [t for t in terms if str(t["value"]).lower() not in pool.get(str(t["attribute"]), set())]
+    return dead
+
+
+def drop_unreachable_cap_terms(building_types: pl.DataFrame, attributes: pl.DataFrame) -> pl.DataFrame:
+    """``building_types`` with every unreachable class term (``unreachable_cap_terms``) taken out of its cap equation.
+    Computed from the handover on every load, so a changed gate or geography moves the rows with it."""
+    dead = unreachable_cap_terms(building_types, attributes)
+    equations = []
+    for row in building_types.iter_rows(named=True):
+        equation = json.loads(str(row["cap_equation_json"]))
+        gone = {(str(t["attribute"]), str(t["value"])) for t in dead[str(row["building"])]}
+        equation["class_terms"] = [t for t in equation["class_terms"] if (str(t["attribute"]), str(t["value"])) not in gone]
+        equations.append(json.dumps(equation))
+    return building_types.with_columns(pl.Series("cap_equation_json", equations, dtype=pl.String))
+
+
 def load_contract(root: Path) -> Contract:
     root = Path(root)
     missing = [name for name in REQUIRED_FILES if not (root / name).is_file()]
@@ -132,7 +178,7 @@ def load_contract(root: Path) -> Contract:
         root=root,
         meta=meta,
         attribute_rows=rows,
-        building_types=read("building_types.csv"),
+        building_types=drop_unreachable_cap_terms(read("building_types.csv"), attrs),
         location_buildings=read("location_buildings.csv"),
         location_targets=read("location_targets.csv"),
         location_attributes=attrs,

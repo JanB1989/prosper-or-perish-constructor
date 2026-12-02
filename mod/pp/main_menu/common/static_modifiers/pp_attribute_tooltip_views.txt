@@ -28,8 +28,6 @@ pp_tt_climate_arid = {
 	local_build_buildings_efficiency = -0.06
 	local_construction_speed = -0.06
 	pp_wb_capacity_field_management = -3
-	pp_wb_capacity_irrigated_fields = 1.5
-	pp_wb_capacity_paddy_water_control = 1.5
 }
 
 pp_tt_climate_cold_arid = {
@@ -41,8 +39,6 @@ pp_tt_climate_cold_arid = {
 	local_build_buildings_efficiency = -0.08
 	local_construction_speed = -0.08
 	pp_wb_capacity_field_management = -3
-	pp_wb_capacity_irrigated_fields = 1.5
-	pp_wb_capacity_paddy_water_control = 1.5
 }
 
 pp_tt_climate_hot_semi_arid = {
@@ -56,8 +52,6 @@ pp_tt_climate_hot_semi_arid = {
 	local_construction_speed = -0.06
 	pp_wb_capacity_land_clearance = 1
 	pp_wb_capacity_field_management = -2.5
-	pp_wb_capacity_irrigated_fields = 1.5
-	pp_wb_capacity_paddy_water_control = 1.5
 }
 
 pp_tt_climate_cold_semi_arid = {
@@ -70,8 +64,6 @@ pp_tt_climate_cold_semi_arid = {
 	local_construction_speed = -0.08
 	pp_wb_capacity_land_clearance = 0.5
 	pp_wb_capacity_field_management = -3
-	pp_wb_capacity_irrigated_fields = 1.5
-	pp_wb_capacity_paddy_water_control = 1.5
 }
 
 pp_tt_climate_mediterranean = {
@@ -84,8 +76,6 @@ pp_tt_climate_mediterranean = {
 	local_construction_speed = 0.03
 	pp_wb_capacity_field_management = -1.5
 	pp_wb_capacity_water_control = -1
-	pp_wb_capacity_irrigated_fields = 1.5
-	pp_wb_capacity_paddy_water_control = 1.5
 }
 
 pp_tt_climate_subtropical = {
@@ -109,8 +99,6 @@ pp_tt_climate_oceanic = {
 	local_build_buildings_efficiency = 0.02
 	local_construction_speed = 0.02
 	pp_wb_capacity_field_management = 0.5
-	pp_wb_capacity_irrigated_fields = 1.5
-	pp_wb_capacity_paddy_water_control = 1.5
 }
 
 pp_tt_climate_continental = {
@@ -132,8 +120,6 @@ pp_tt_climate_subpolar = {
 	local_build_buildings_efficiency = -0.1
 	local_construction_speed = -0.1
 	pp_wb_capacity_field_management = -2.5
-	pp_wb_capacity_irrigated_fields = 1.5
-	pp_wb_capacity_paddy_water_control = 1.5
 }
 
 pp_tt_climate_arctic = {
@@ -147,8 +133,6 @@ pp_tt_climate_arctic = {
 	local_build_buildings_efficiency = -0.1
 	local_construction_speed = -0.1
 	pp_wb_capacity_field_management = -3
-	pp_wb_capacity_irrigated_fields = 1.5
-	pp_wb_capacity_paddy_water_control = 1.5
 }
 
 pp_tt_climate_ha1300_climate_tropical_monsoon = {
@@ -214,8 +198,6 @@ pp_tt_climate_ha1300_climate_subpolar_oceanic = {
 	local_build_buildings_efficiency = 0.02
 	local_construction_speed = 0.02
 	pp_wb_capacity_field_management = -2.5
-	pp_wb_capacity_irrigated_fields = 1.5
-	pp_wb_capacity_paddy_water_control = 1.5
 }
 
 pp_tt_climate_ha1300_climate_dry_summer_continental = {
@@ -226,8 +208,6 @@ pp_tt_climate_ha1300_climate_dry_summer_continental = {
 	local_build_buildings_efficiency = -0.08
 	local_construction_speed = -0.08
 	pp_wb_capacity_field_management = -1.5
-	pp_wb_capacity_irrigated_fields = 1.5
-	pp_wb_capacity_paddy_water_control = 1.5
 }
 
 pp_tt_climate_ha1300_climate_continental_monsoon = {
@@ -252,7 +232,6 @@ pp_tt_vegetation_desert = {
 	local_build_buildings_efficiency = -0.2
 	local_construction_speed = -0.2
 	hostile_movement_cost = 0.15
-	pp_wb_capacity_land_clearance = 1
 	pp_wb_capacity_irrigated_fields = 2
 	pp_wb_capacity_paddy_water_control = 2
 }
@@ -263,7 +242,6 @@ pp_tt_vegetation_sparse = {
 	free_building_levels = -4
 	local_build_buildings_efficiency = -0.12
 	local_construction_speed = -0.12
-	pp_wb_capacity_land_clearance = 1
 	pp_wb_capacity_irrigated_fields = 2
 	pp_wb_capacity_paddy_water_control = 2
 }
@@ -377,7 +355,6 @@ pp_tt_vegetation_ha1300_veg_tundra = {
 	free_building_levels = -4
 	local_build_buildings_efficiency = -0.12
 	local_construction_speed = -0.12
-	pp_wb_capacity_land_clearance = 1
 	pp_wb_capacity_irrigated_fields = 2
 	pp_wb_capacity_paddy_water_control = 2
 }
@@ -488,8 +465,6 @@ pp_tt_topography_mountains = {
 	local_construction_speed = -0.35
 	local_tribesmen_pop_growth = -1
 	hostile_movement_cost = 0.45
-	pp_wb_capacity_irrigated_fields = 1
-	pp_wb_capacity_paddy_water_control = 1
 }
 
 pp_tt_topography_hills = {
@@ -601,8 +576,6 @@ pp_tt_topography_atoll = {
 	local_construction_speed = -0.25
 	local_tribesmen_pop_growth = -1
 	pp_wb_capacity_water_control = 2
-	pp_wb_capacity_irrigated_fields = 1
-	pp_wb_capacity_paddy_water_control = 1
 }
 
 pp_tt_topography_flatland_wasteland = {
@@ -659,8 +632,6 @@ pp_tt_topography_mountain_wasteland = {
 	hostile_movement_cost = 0.45
 	pp_wb_capacity_field_management = 0.5
 	pp_wb_capacity_water_control = 2
-	pp_wb_capacity_irrigated_fields = 1
-	pp_wb_capacity_paddy_water_control = 1
 }
 
 pp_tt_topography_ocean_wasteland = {
@@ -674,8 +645,6 @@ pp_tt_topography_ha1300_topo_rolling = {
 	game_data = { category = location }
 	local_population_capacity = 0.1
 	local_tribesmen_pop_growth = -1
-	pp_wb_capacity_irrigated_fields = 1
-	pp_wb_capacity_paddy_water_control = 1
 }
 
 pp_tt_topography_ha1300_topo_valleys = {

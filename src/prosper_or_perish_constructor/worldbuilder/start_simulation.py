@@ -504,6 +504,8 @@ class Simulation:
     food_model = fm.FoodModelConfig()
     yield_k: dict = {}         # location -> food per 1,000 jobless peasants/slaves (start_food_model_v2)
     tech_gate = None           # start_technology.StartBuildingGate; None keeps every building (no ladder)
+    rgo_plan = None            # rgo_buildings.Plan (Zero RGO Output experiment); None places no RGO buildings
+    rgo_report = None          # what rgo_buildings.place placed and refused
 
     def __init__(
         self,
@@ -1418,6 +1420,12 @@ class Simulation:
                 self.place_crops(tag)
             for key in ("fishing_village", "forest_village"):
                 self.add(tag, key, max(0, 2 - self.counts[tag][key]))
+        # Zero RGO Output experiment (2026-12-02): the RGO's levels of its raw material's main building, on top of the
+        # rural start buildings above and before the food chain, so the food chain and the validator see them
+        if self.rgo_plan is not None:
+            from . import rgo_buildings
+
+            self.rgo_report = rgo_buildings.place(self, self.rgo_plan)
         self.place_food_chain()
         self.place_granaries()
         self.place_construction_materials()
@@ -2340,6 +2348,15 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
 
     if (Path(repo) / start_technology.CONFIG).is_file():
         sim.tech_gate = start_technology.StartBuildingGate.load(repo, vanilla_root, mod_root)
+    from . import rgo_buildings
+
+    rgo_cfg = rgo_buildings.RgoBuildingsConfig.from_raw((cfg.raw.get("start") or {}).get("rgo_buildings"))
+    rgo_buildings.write_country_value(mod_root, rgo_cfg)   # zero_output mode; tiny_rgo's shrink is job_room.py's
+    if rgo_cfg.enabled:
+        sim.rgo_plan = rgo_buildings.prepare(repo=repo, known=set(sim.numbers))
+    if rgo_cfg.active("tiny_rgo"):
+        # the RGOs keep one worker from a day in (job_room.tiny_rgo_shrink): their people staff buildings or farm
+        sim.rgo_k = {tag: 0.0 for tag in sim.rgo_k}
     sim.lay_foundations((cfg.raw.get("start") or {}).get("foundations"))
     sim.drop_invalid()
     sim.drop_locked()
@@ -2438,6 +2455,10 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
         folder / "provinces.csv"
     )
     pl.DataFrame(sim.audit).write_csv(folder / "building_caps.csv")
+    if sim.rgo_report is not None:
+        rgo_buildings.write_report(sim.rgo_report, folder / rgo_buildings.REPORT_NAME)
+    elif (folder / rgo_buildings.REPORT_NAME).is_file():
+        (folder / rgo_buildings.REPORT_NAME).unlink()
     pl.DataFrame(
         sim.trimmed,
         schema={
@@ -2592,6 +2613,8 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
             "placements_skipped": sum(r["source"] == "placement" for r in tech_rows),
             "table": str(start_technology.REMOVED_REPORT),
         },
+        "rgo_buildings": ({k: v for k, v in sim.rgo_report.items() if k != "goods"}
+                          | {"table": str(folder / rgo_buildings.REPORT_NAME)} if sim.rgo_report is not None else None),
         "merchant_houses": {"rows": len(merchant_houses), "kept": sum(r["after"] > 0 for r in merchant_houses),
                             "levels_before": sum(r["before"] for r in merchant_houses),
                             "levels_after": sum(r["after"] for r in merchant_houses)},

@@ -38,6 +38,10 @@ pp_start_topup_bund_potential = {
 	}
 }
 
+pp_start_topup_cinnabar_pit_potential = {
+	raw_material = goods:mercury
+}
+
 pp_start_topup_clay_pit_potential = {
 	OR = {
 		is_coastal = yes
@@ -48,8 +52,12 @@ pp_start_topup_clay_pit_potential = {
 	}
 }
 
-pp_start_topup_cookshop_potential = {
-	always = yes
+pp_start_topup_coal_mine_potential = {
+	raw_material = goods:coal
+}
+
+pp_start_topup_copper_mine_potential = {
+	raw_material = goods:copper
 }
 
 pp_start_topup_fishing_village_potential = {
@@ -60,6 +68,14 @@ pp_start_topup_fishing_village_potential = {
 		is_coastal = yes
 		raw_material = goods:fish
 	}
+}
+
+pp_start_topup_gem_gravel_pit_potential = {
+	raw_material = goods:gems
+}
+
+pp_start_topup_gold_diggings_potential = {
+	raw_material = goods:goods_gold
 }
 
 pp_start_topup_inland_saltworks_potential = {
@@ -157,6 +173,10 @@ pp_start_topup_irrigation_systems_potential = {
 			}
 		}
 	}
+}
+
+pp_start_topup_ivory_hunting_camp_potential = {
+	raw_material = goods:ivory
 }
 
 pp_start_topup_jiangnan_canal_network_potential = {
@@ -266,12 +286,20 @@ pp_start_topup_jiangnan_canal_network_potential = {
 	}
 }
 
+pp_start_topup_marble_quarry_potential = {
+	raw_material = goods:marble
+}
+
 pp_start_topup_market_village_potential = {
 	always = yes
 }
 
 pp_start_topup_ocean_fishery_potential = {
 	pp_is_sea_coast = yes
+}
+
+pp_start_topup_pearl_fishery_potential = {
+	raw_material = goods:pearls
 }
 
 pp_start_topup_purveyors_store_potential = {
@@ -289,6 +317,95 @@ pp_start_topup_rice_farm_potential = {
 pp_start_topup_salt_collector_potential = {
 	raw_material = goods:salt
 	pp_is_sea_coast = yes
+}
+
+pp_start_topup_salt_mine_potential = {
+	raw_material = goods:salt
+	NOT = {
+		pp_is_sea_coast = yes
+	}
+	OR = {
+		has_location_modifier = sahara_salt_mines_base
+		has_location_modifier = turda_salt_mines_base
+		this = location:wieliczka
+		this = location:khewra
+		this = location:dina
+		this = location:khushab
+		this = location:dinkot
+		this = location:cardona
+		this = location:hallein
+		this = location:salzburg
+		this = location:chicaquicha
+		AND = {
+			OR = {
+				topography = hills
+				topography = mountains
+				topography = plateau
+			}
+			OR = {
+				OR = {
+					climate = continental
+					climate = ha1300_climate_dry_summer_continental
+					climate = ha1300_climate_continental_monsoon
+					climate = subpolar
+				}
+				OR = {
+					climate = oceanic
+					climate = ha1300_climate_highland_monsoon
+					climate = ha1300_climate_subpolar_oceanic
+				}
+				climate = mediterranean
+			}
+			OR = {
+				OR = {
+					vegetation = forest
+					vegetation = ha1300_veg_coniferous_forest
+					vegetation = ha1300_veg_mixed_forest
+					vegetation = ha1300_veg_swamp
+				}
+				OR = {
+					vegetation = woods
+					vegetation = ha1300_veg_thicket
+					vegetation = ha1300_veg_dry_forest
+				}
+				OR = {
+					vegetation = grasslands
+					vegetation = ha1300_veg_savanna
+					vegetation = ha1300_veg_marsh
+				}
+				vegetation = farmland
+			}
+			NOT = {
+				OR = {
+					this = location:salins_les_bains
+					this = location:moutiers
+					this = location:anana
+					this = location:hall
+					region = region:south_china_region
+					region = region:west_china_region
+					region = region:tibet_region
+					region = region:xinjiang_region
+				}
+			}
+		}
+	}
+}
+
+pp_start_topup_sand_pit_potential = {
+	always = yes
+}
+
+pp_start_topup_silver_mine_potential = {
+	raw_material = goods:silver
+}
+
+pp_start_topup_stone_quarry_potential = {
+	OR = {
+		raw_material = goods:stone
+		topography = mountains
+		topography = plateau
+		topography = hills
+	}
 }
 
 pp_start_topup_tar_kiln_potential = {
@@ -311,4 +428,8 @@ pp_start_topup_tar_kiln_potential = {
 
 pp_start_topup_tavern_potential = {
 	always = yes
+}
+
+pp_start_topup_tin_streamworks_potential = {
+	raw_material = goods:tin
 }

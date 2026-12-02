@@ -233,7 +233,8 @@ def test_the_start_step_fills_the_jobs_the_games_own_start_left_empty(vanilla) -
     assert {"nobles", "clergy", "burghers"} <= upper and not {"laborers", "soldiers", "peasants"} & upper
     groups = jr.setup_groups(MOD, pops)
     setup, trims = jr.start_laborer_plan(ROOT, PROJECT, vanilla, MOD)
-    files = jr.start_files(config, vanilla, MOD, trims)
+    files = jr.start_files(config, vanilla, MOD, trims, jr.tiny_rgo_shrink() if jr.tiny_rgo(PROJECT) else "",
+                           jr.tiny_rgo_trims(ROOT, PROJECT, vanilla, MOD))  # Zero RGO Output experiment
     assert set(files) == {jr.VALUES, jr.EFFECTS, jr.ON_ACTION}
     for relative, text in files.items():
         assert (MOD / relative).read_text(encoding="utf-8") == text, f"{relative}: run ppc build (job_room)"
@@ -336,7 +337,8 @@ def test_the_setup_holds_the_laborers_outside_the_buildings(vanilla) -> None:
         assert keep == pytest.approx(want, abs=0.002), location  # the laborers outside buildings it was meant to hold
     assert 800 < len(trims) < 1500 and targets["thisted"] < 1.0 and trims["thisted"][0] > 9
     on_action = (MOD / jr.ON_ACTION).read_text(encoding="utf-8")
-    assert on_action.count("pp_job_room_trim = { size = ") == len(trims), "run ppc build (job_room)"
+    late = jr.tiny_rgo_trims(ROOT, PROJECT, vanilla, MOD)  # Zero RGO Output experiment, tiny_rgo mode
+    assert on_action.count("pp_job_room_trim = { size = ") == len(trims) + len(late), "run ppc build (job_room)"
     effects = " ".join((MOD / jr.EFFECTS).read_text(encoding="utf-8").split())
     assert ('pp_job_room_trim = { save_temporary_scope_value_as = { name = pp_job_room_spare value = { value = num_pop_type:laborers '
             'subtract = pp_job_room_at_work_laborers subtract = $keep$ min = 0 } } '

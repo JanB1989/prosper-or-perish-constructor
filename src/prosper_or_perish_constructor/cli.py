@@ -1312,6 +1312,11 @@ def _refresh_start_building_table(repo: Path, project: Path) -> None:
 
     if (repo / start_technology.CONFIG).is_file() and start_technology.refresh_building_table(repo, project):
         print(f"Starting technology: {start_technology.BUILDINGS_CSV} rewritten from the advances.", flush=True)
+    # Zero RGO Output experiment: the RGO buildings' candidate table, from the buildings, methods and advances
+    from prosper_or_perish_constructor import rgo_building_candidates
+
+    if rgo_building_candidates.refresh_candidates(repo, project):
+        print(f"RGO buildings: {rgo_building_candidates.CANDIDATES_CSV} rewritten.", flush=True)
 
 
 def _worldbuilder_apply(repo: Path, project: Path) -> dict[str, object]:

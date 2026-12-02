@@ -2,6 +2,9 @@
 	effect = {
 		every_owned_location = {
 			limit = {
+				# Zero RGO Output experiment, tiny_rgo mode (2026-12-02): the RGOs stay at one worker (the job room's
+				# start step sets the flag when it shrinks them, pp_job_room.txt), so nothing raises them back
+				NOT = { has_global_variable = pp_tiny_rgo }
 				exists = raw_material
 				rgo_level >= 0
 				NOT = { rgo_level >= 1 }

@@ -2631,6 +2631,47 @@ fixed separately with building buffs. Together with the Purveyor's Store (sectio
 - Dataset trap found on the way: per-building goods flows are wrong for Taverns and Granges (staffed ones 1000x too
   small); rebuilt from staffing, Taverns take 78-96 % of all victuals before 1500 and Yards make about 60 %.
 
+## Zero RGO Output experiment, 2026-12-02
+
+- Branch `zero-rgo-output` only (Jan: "switch RGO output off ... add starting buildings of that RGO type, main type, at
+  the level that the RGO had. And we just see where we land"). The location keeps its RGO type; the goods come from
+  buildings. Switch: `[worldbuilder.start.rgo_buildings] enabled` in constructor.toml (false = the start as before).
+  Not built in game, no run.
+- `mode` (same table) is how the RGOs stop producing:
+  - `tiny_rgo` (default): a day into a new game (`pp_job_room_start`, job_room.py `tiny_rgo_shrink`) every RGO the
+    engine's start pass sized goes to size 0.001 = one worker (`change_max_raw_material_workers`, by
+    `max_rgo_workers`; the max size is never touched, RGOs at 0 stay 0). The output multiplier stays positive, so the
+    RGO still marks its good for the raw material in province bonus (the engine counts a good while an RGO of the
+    province has workers and a multiplier above 0; private `rgo_province_bonus_size_149.md`). Global flag `pp_tiny_rgo`
+    keeps the four-yearly `pp_raise_owned_zero_rgo_max_workers` off.
+  - `zero_output`: the generated country base value `global_raw_material_output = -10`
+    (`auto_modifiers/pp_zero_rgo_output.txt`, written by the stage only in this mode): RGOs keep size and workers and
+    make nothing; the province bonus is gone everywhere.
+- Start buildings (`worldbuilder/rgo_buildings.py`, called in `Simulation.place` after the rural start buildings and
+  before the food chain, through `Simulation.add`, so every start rule holds: ladder advance, rank, potential, allow,
+  max levels, land and capacity, workers; later-age-only unlocks count as not held). Levels = the RGO's start size
+  from `config/start_laborers.csv` (`rgo_level`, a month-1 save: the engine's real sizes, can_extract zeros included),
+  on top of what the start placement already puts there. Building per raw material: the overrides
+  (`[worldbuilder.start.rgo_buildings.buildings]`), the start processor (fur, wild game -> forest village; salt ->
+  saltworks / salt collector), the tier-0 crop farm, then tier-0 player-buildable primary-labour buildings whose main
+  good (`market_short_weight.main_good`) it is. That list is the table `config/rgo_building_candidates.csv`, written
+  before the stage (`rgo_building_candidates.py`, beside the starting technology table) so the stage reads no advance
+  or method file and an edit there does not rerun the start setup. Report `artifacts/data/worldbuilder/food_simulation/rgo_buildings.csv`
+  and `start_placement.json` `rgo_buildings`. In tiny_rgo mode the planner's RGO workers (`rgo_k`) are 0.
+- First build (tiny_rgo): 13,588 owned RGO locations, 23,244 RGO levels, 10,499 building levels placed (45 %); not
+  placed: workers 7,705 (the planner's peasant work share 0.6 / laborer conversion share 0.5), land / capacity 4,103,
+  max levels 921, gate 16 (wine). Every RGO good has a building; 7,215 unowned RGO locations get none. Start building
+  levels 41,626 -> 49,169 (the food chain places fewer). New jobs 7.37 M laborers, 4.02 M peasants. Start food
+  validator: food pools losing >= 25 % 22 -> 11, world +1.29 % -> +1.85 % in 96 months, provinces short of food 2,028
+  -> 1,896 (the RGO's people farm or work buildings). Start market stock: no RGO flows when the switch is on.
+- Laborers (tiny_rgo): the pops setup is unchanged (28.8 M laborers; the game's start must see the setup it was sized
+  for, the RGO still has its full room then), the start promotes the workers of the new buildings itself; 31 days in
+  (`pp_tiny_rgo_trim`, after the first monthly pass, when the RGO's employment follows its size) the setup's laborers
+  beyond the rank's flat room go back to the peasants, never more than are idle: 28.5 M in 12,413 locations.
+- Open: RGO expansion. `block_rgo_upgrade` (every raw good in `pp_goods_adjustments.txt`) blocks only at size 1+, so a
+  0.001 RGO can be expanded once to 1.0 at the expand_rgo prices (`prices/pp_rgo_adjustments.txt`: 1,950-4,950 gold);
+  a max size below 1 would block it but the monthly pass then wipes the 0.001. Slaves who worked an RGO stay slaves.
+
 ## Start Investment Report (2026-11-30)
 
 Jan: the start script hands out buildings nobody paid for; it must show how much gold that is and how unevenly it

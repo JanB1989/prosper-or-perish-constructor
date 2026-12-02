@@ -311,6 +311,65 @@ def start_laborer_plan(repo: Path, project: Path, vanilla_root: Path, mod_root: 
     return setup, trim
 
 
+def tiny_rgo(project: Path) -> bool:
+    """Whether the Zero RGO Output experiment runs in its tiny_rgo mode ([worldbuilder.start.rgo_buildings])."""
+    from prosper_or_perish_constructor.worldbuilder.rgo_buildings import RgoBuildingsConfig
+
+    return RgoBuildingsConfig.from_project(project).active("tiny_rgo")
+
+
+TINY_RGO_TRIM_DAYS = 31  # after the first monthly pass: the RGO's employment follows its new size only then
+
+
+def tiny_rgo_trims(repo: Path, project: Path, vanilla_root: Path, mod_root: Path) -> dict[str, tuple[float, float]]:
+    """Location -> (laborers, thousands, back to the peasants; laborers outside the buildings to keep) in tiny_rgo mode,
+    else {}.
+
+    The pops setup stays as ``start_laborer_plan`` writes it, so the game's start sizes the classes as before (the RGO
+    still has its full size and room then) and adds the workers of every start building itself, the ones that replace
+    the RGO included. A day in the RGO shrinks to one worker (``tiny_rgo_shrink``); after the first monthly pass its
+    laborers are idle and its laborer room (``rgo_level``, applied at the RGO's size) is gone, so the laborers the setup
+    held for the RGO go back to the peasants, down to the rank's flat room outside the buildings: where a start building
+    replaced the RGO its workers are the laborers the start promoted for it, where none did the RGO's people are
+    peasants again (``pp_job_room_trim``: never more than the laborers idle then)."""
+    if not tiny_rgo(project):
+        return {}
+    config = load_config(project)
+    k = config.room_per_head.get("laborers")
+    if k is None:
+        return {}
+    from prosper_or_perish_constructor.worldbuilder import start_placement as sp
+
+    files = list(bf.vanilla_files(vanilla_root, LOCATION_RANKS)) + sorted((mod_root / LOCATION_RANKS).glob("*.txt"))
+    rank_texts = [bf._read(file) for file in files]
+    rank_room = {rank: float(_flat_room(rank_texts, rank, "local_laborers_desired_pop") / (1 + k))
+                 for rank in ("rural_settlement", "town", "city", "megalopolis")}
+    ranks = sp.load_ranks(vanilla_root, mod_root)
+    out: dict[str, tuple[float, float]] = {}
+    for location, setup in start_laborer_plan(repo, project, vanilla_root, mod_root)[0].items():
+        flat = min(setup, rank_room.get(ranks.get(location, "rural_settlement"), 0.0))
+        if setup - flat >= 0.0005:
+            out[location] = (round(setup - flat, 3), round(flat, 3))
+    return out
+
+
+def tiny_rgo_shrink() -> str:
+    """The start step's first lines in tiny_rgo mode: every RGO the engine's start pass sized goes to one worker
+    (size 0.001; the engine adds any value to the size and clamps it to [0, floor(max size)]). The max size is never
+    touched: below 1 the monthly pass would wipe the 0.001, at -1 or below it writes a negative size. RGOs at 0 (an
+    owner without can_extract_<good>) stay at 0. The global flag keeps pp_raise_owned_zero_rgo_max_workers off."""
+    from prosper_or_perish_constructor.worldbuilder.rgo_buildings import TINY_RGO_SIZE
+
+    return (
+        "\t\t# Zero RGO Output experiment, tiny_rgo mode: every RGO to one worker (its laborers go back: pp_tiny_rgo_trim)\n"
+        "\t\tset_global_variable = { name = pp_tiny_rgo value = yes }\n"
+        "\t\tevery_location_in_the_world = {\n"
+        f"\t\t\tlimit = {{ exists = raw_material max_rgo_workers > {TINY_RGO_SIZE} }}\n"
+        f"\t\t\tchange_max_raw_material_workers = {{ value = max_rgo_workers multiply = -1 add = {TINY_RGO_SIZE} }}\n"
+        "\t\t}\n"
+    )
+
+
 def start_laborer_targets(repo: Path, project: Path, vanilla_root: Path, mod_root: Path, ranks: dict[str, str] | None = None) -> dict[str, float]:
     """Location -> the laborers (thousands) the pops setup has to hold (``start_laborer_plan``)."""
     return start_laborer_plan(repo, project, vanilla_root, mod_root)[0]
@@ -343,11 +402,13 @@ def setup_groups(mod_root: Path, pop_types: list[str]) -> list[SetupGroup]:
 
 
 def support_files(pop_types: list[str], upper: frozenset[str], groups: list[SetupGroup] = (),
-                  trims: dict[str, tuple[float, float]] | None = None) -> dict[Path, str]:
+                  trims: dict[str, tuple[float, float]] | None = None, shrink: str = "",
+                  late_trims: dict[str, tuple[float, float]] | None = None) -> dict[Path, str]:
     """The one-off start step for the listed classes: script values, effects and on_action. ``trims``: location ->
     (laborers, in thousands, the game's start promotes too many; the laborers outside buildings to keep)
     (``start_laborer_plan``): the surplus goes back to the peasants."""
     trims = trims or {}
+    late_trims = late_trims or {}
     values = HEADER + (
         "# Location scope. pp_job_room_open_<class>: the jobs for the class in the open buildings here that nobody fills,\n"
         "# in thousands. pp_job_room_left_<class>: those the start step has not filled yet (the setup's groups come\n"
@@ -418,7 +479,7 @@ def support_files(pop_types: list[str], upper: frozenset[str], groups: list[Setu
         "\t\t\telse = {\n\t\t\t\tset_variable = { name = pp_job_room_done_$pop$ value = scope:pp_job_room_move }\n\t\t\t}\n"
         "\t\t}\n\t}\n}\n"
     )
-    if trims:
+    if trims or late_trims:
         values += (
             "# Location scope: the laborers at work in the buildings here, in thousands (pp_job_room_trim).\n"
             "pp_job_room_at_work_laborers = {\n\tvalue = 0\n\tevery_buildings_in_location = {\n"
@@ -441,9 +502,12 @@ def support_files(pop_types: list[str], upper: frozenset[str], groups: list[Setu
             "\t\tevery_pop = {\n\t\t\tlimit = { pop_type = pop_type:laborers }\n"
             "\t\t\tsplit_pop = { fraction = scope:pp_job_room_share type = pop_type:peasants }\n\t\t}\n\t}\n}\n"
         )
-    trim_rows = "".join(
-        f"\t\tlocation:{location} = {{ pp_job_room_trim = {{ size = {fmt(Decimal(str(size)))} keep = {fmt(Decimal(str(keep)))} }} }}\n"
-        for location, (size, keep) in sorted(trims.items()))
+    def trim_lines(items: dict[str, tuple[float, float]]) -> str:
+        return "".join(
+            f"\t\tlocation:{location} = {{ pp_job_room_trim = {{ size = {fmt(Decimal(str(size)))} keep = {fmt(Decimal(str(keep)))} }} }}\n"
+            for location, (size, keep) in sorted(items.items()))
+
+    trim_rows = trim_lines(trims)
     rows = ""
     by_location: dict[str, list[SetupGroup]] = {}
     for group in groups:
@@ -456,7 +520,12 @@ def support_files(pop_types: list[str], upper: frozenset[str], groups: list[Setu
         f"# Once, {START_DELAY_DAYS} day into a new game: after the game's own fill of the classes, before the first monthly tick.\n"
         "on_game_start = {\n\ton_actions = {\n"
         f"\t\tdelay = {{ days = {START_DELAY_DAYS} }}\n\t\tpp_job_room_start\n\t}}\n}}\n\n"
-        "pp_job_room_start = {\n\teffect = {\n"
+        + (f"# Zero RGO Output experiment, tiny_rgo mode: once, {TINY_RGO_TRIM_DAYS} days in (after the first monthly pass), the\n"
+           "# laborers the setup held for the RGOs go back to the peasants (job_room.tiny_rgo_trims).\n"
+           "on_game_start = {\n\ton_actions = {\n"
+           f"\t\tdelay = {{ days = {TINY_RGO_TRIM_DAYS} }}\n\t\tpp_tiny_rgo_trim\n\t}}\n}}\n\n"
+           "pp_tiny_rgo_trim = {\n\teffect = {\n" + trim_lines(late_trims) + "\t}\n}\n\n" if late_trims else "")
+        + "pp_job_room_start = {\n\teffect = {\n" + shrink +
         "\t\t# where the setup gives a class several groups in a location: each back to its setup size, the largest first\n" + rows +
         "\t\t# then the open jobs left, into the class's largest group\n"
         "\t\tevery_country = {\n\t\t\tevery_owned_location = {\n"
@@ -471,14 +540,17 @@ def support_files(pop_types: list[str], upper: frozenset[str], groups: list[Setu
 SETUP_SIZED = frozenset({"laborers"})  # sized by the game's own start from the pops setup: no start fill
 
 
-def start_files(config: Config, vanilla_root: Path, mod_root: Path, trims: dict[str, tuple[float, float]] | None = None) -> dict[Path, str]:
+def start_files(config: Config, vanilla_root: Path, mod_root: Path, trims: dict[str, tuple[float, float]] | None = None,
+                shrink: str = "", late_trims: dict[str, tuple[float, float]] | None = None) -> dict[Path, str]:
     """The generated files of the start step, for the classes of the config that need it (none: no files). Laborers
     need no fill: the pops setup holds their people outside the buildings (``start_laborer_plan``), so the game's own
     start adds the building workers; only its ``trims`` ride along."""
     pops = sorted(set(config.room_per_head) - SETUP_SIZED)
     if not pops:
+        if shrink or late_trims:
+            raise ValueError("job room: the tiny_rgo shrink rides on the start step, which needs a listed class besides laborers")
         return {}
-    return support_files(pops, upper_pop_types(vanilla_root, mod_root), setup_groups(mod_root, pops), trims)
+    return support_files(pops, upper_pop_types(vanilla_root, mod_root), setup_groups(mod_root, pops), trims, shrink, late_trims)
 
 
 def targets(repo: Path, mod_root: Path, project: Path, vanilla_root: Path) -> tuple[dict[str, tuple[str, Decimal]], Result]:
@@ -542,7 +614,8 @@ def apply(repo: Path, mod_root: Path, project: Path, vanilla_root: Path) -> Resu
         if text != original:
             path.write_text(text, encoding="utf-8-sig", newline="\n")
             result.files_changed += 1
-    files = start_files(load_config(project), vanilla_root, mod_root, start_laborer_plan(repo, project, vanilla_root, mod_root)[1])
+    files = start_files(load_config(project), vanilla_root, mod_root, start_laborer_plan(repo, project, vanilla_root, mod_root)[1],
+                        tiny_rgo_shrink() if tiny_rgo(project) else "", tiny_rgo_trims(repo, project, vanilla_root, mod_root))
     for relative in (VALUES, EFFECTS, ON_ACTION):
         path = mod_root / relative
         text = files.get(relative)
@@ -571,7 +644,8 @@ def check(repo: Path, mod_root: Path, project: Path, vanilla_root: Path) -> list
         target = wanted.get(key)
         if set_room(body, *(target if target else (None, None))) != body:
             problems.append(f"{key}: job room line not written (run ppc build)")
-    files = start_files(load_config(project), vanilla_root, mod_root, start_laborer_plan(repo, project, vanilla_root, mod_root)[1])
+    files = start_files(load_config(project), vanilla_root, mod_root, start_laborer_plan(repo, project, vanilla_root, mod_root)[1],
+                        tiny_rgo_shrink() if tiny_rgo(project) else "", tiny_rgo_trims(repo, project, vanilla_root, mod_root))
     for relative in (VALUES, EFFECTS, ON_ACTION):
         path = mod_root / relative
         if (path.read_text(encoding="utf-8") if path.exists() else None) != files.get(relative):

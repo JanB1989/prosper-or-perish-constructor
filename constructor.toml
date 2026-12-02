@@ -899,6 +899,21 @@ silver = { building = "silver_mine", levels = 1 }
 stone = { building = "stone_quarry", levels = 1 }
 tin = { building = "tin_streamworks", levels = 1 }
 wild_game = { building = "forest_village", levels = 2 }
+[worldbuilder.start.rgo_buildings]
+# Zero RGO Output experiment (2026-12-02, Jan; branch zero-rgo-output; AGENTS.md "Zero RGO Output experiment"): RGOs
+# make (almost) nothing, so every owned location with an RGO gets its RGO's starting level (config/start_laborers.csv)
+# of its raw material's main building, on top of the start placement above, under every start rule (advance, rank,
+# potential, allow, max levels, land, workers). Off = the start as before.
+# mode: "tiny_rgo" = every RGO to one worker (size 0.001) a day into the game, its laborers back to the peasants a month
+# in (job_room.py); the raw material in province bonus stays. "zero_output" = country base value
+# global_raw_material_output -10 (auto_modifiers/pp_zero_rgo_output.txt, generated); RGOs keep their workers, the
+# province bonus is gone (the engine counts a good only while an RGO has workers and an output multiplier above 0).
+# worldbuilder/rgo_buildings.py; report artifacts/data/worldbuilder/food_simulation/rgo_buildings.csv.
+enabled = true
+mode = "tiny_rgo"
+[worldbuilder.start.rgo_buildings.buildings]
+# raw material -> buildings tried before the start processor, the crop farm and the main-good producers
+ivory = ["ivory_hunting_camp", "elephant_hunting_grounds"]   # the camp is the hunters' building; the grounds are a land farm
 [worldbuilder.start.rank_capacity_people]
 # flat housing of the location ranks, must match pp_location_rank_adjustments.txt (net of vanilla)
 town = 10000

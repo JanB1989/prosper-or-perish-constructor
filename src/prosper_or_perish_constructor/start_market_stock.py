@@ -323,7 +323,12 @@ def model_flows(repo: Path, project: Path, mod_root: Path, vanilla_root: Path) -
             for good, amount in building_outputs.items():
                 flows.outputs[(market, good)] += level * amount * max(0.05, 1 + land_output(tag, good))
 
-    start = sp.StartConfig.from_raw(tomllib.loads(project.read_text(encoding="utf-8"))["worldbuilder"]["start"])
+    start_raw = tomllib.loads(project.read_text(encoding="utf-8"))["worldbuilder"]["start"]
+    start = sp.StartConfig.from_raw(start_raw)
+    # Zero RGO Output experiment (2026-12-02): with the RGO buildings switched on the RGOs make nothing
+    # (global_raw_material_output -10); their levels are the setup buildings counted above
+    if (start_raw.get("rgo_buildings") or {}).get("enabled"):
+        return flows
     ranks = sp.load_ranks(vanilla_root, mod_root)
     for tag, raw_material in locations.select("location_tag", "raw_material").iter_rows():
         market = market_of.get(tag)

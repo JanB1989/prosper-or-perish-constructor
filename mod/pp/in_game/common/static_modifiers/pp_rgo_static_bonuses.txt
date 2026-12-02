@@ -137,7 +137,7 @@ pp_rgo_bonus_incense = {
 
 pp_rgo_bonus_legumes = {
 	game_data = { category = location }
-	local_raw_material_output = -1.40
+	local_raw_material_output = -1.00
 	# Beans and peas restore the soil for more fields and give peasants protein.
 	local_legumes_output_modifier = 0.20
 	local_peasants_food_consumption = -0.05
@@ -147,7 +147,7 @@ pp_rgo_bonus_legumes = {
 
 pp_rgo_bonus_livestock = {
 	game_data = { category = location }
-	local_raw_material_output = -1.20
+	local_raw_material_output = -0.95
 	# Herds feed the district and the passing army, but people and cattle share their diseases.
 	local_livestock_output_modifier = 0.20
 	local_peasants_food_consumption = -0.04
@@ -157,7 +157,7 @@ pp_rgo_bonus_livestock = {
 
 pp_rgo_bonus_maize = {
 	game_data = { category = location }
-	local_raw_material_output = -1.35
+	local_raw_material_output = -1.00
 	# Maize grows almost anywhere and feeds many, but a maize-only diet brings deficiency diseases.
 	local_maize_output_modifier = 0.20
 	local_peasants_food_consumption = -0.08
@@ -168,7 +168,7 @@ pp_rgo_bonus_maize = {
 
 pp_rgo_bonus_millet = {
 	game_data = { category = location }
-	local_raw_material_output = -1.60
+	local_raw_material_output = -0.95
 	# Millet keeps in the granary for years and stocks the marching stores of dry lands.
 	local_millet_output_modifier = 0.20
 	local_peasants_food_consumption = -0.06
@@ -208,7 +208,7 @@ pp_rgo_bonus_potato = {
 
 pp_rgo_bonus_rice = {
 	game_data = { category = location }
-	local_raw_material_output = -1.60
+	local_raw_material_output = -1.05
 	# Wet rice feeds dense populations, and the standing water of the paddies breeds malaria.
 	local_rice_output_modifier = 0.20
 	local_peasants_food_consumption = -0.10
@@ -269,7 +269,7 @@ pp_rgo_bonus_tobacco = {
 
 pp_rgo_bonus_wheat = {
 	game_data = { category = location }
-	local_raw_material_output = -1.35
+	local_raw_material_output = -0.95
 	# Wheat fields fill the granaries, and full granaries feed the rats that carry the plague.
 	local_wheat_output_modifier = 0.20
 	local_peasants_food_consumption = -0.11

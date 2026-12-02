@@ -162,14 +162,15 @@ the ones for the same things elsewhere in this file.
   staple output -36 / -45 / -55 % where serfdom gives its +0.10, spare at the start about 22-40 % by good (a 10-15 %
   spare would need about twice the cut, which puts RGOs at zero in countries without the serfdom bonus). Fish is
   untouched (90 % used).
-- **Second step, sized on run e547a156** (the first cuts took only a quarter off: RGO output is the RGO's workers
-  x 1 x (1 + the modifiers), so a cut of 0.20 takes 0.20 units per 1,000 workers; measured wheat 0.86 -> 0.61,
-  millet 0.93 -> 0.73, livestock 0.72 -> 0.52, legumes 0.82 -> 0.57, rice 0.87 -> 0.61 units per 1,000 workers,
-  `pp_workspace/labour_study/rgo_multiplier.py`). For a spare of 12-15 % of what is made at 1342 (use by pops and
-  buildings and the farms' output from that run): wheat -1.35, millet -1.60, livestock -1.20, legumes -1.40,
-  maize -1.35, rice -1.60. These replace the first-step values above. Staple RGOs then make about 0.35 / 0.10 /
-  0.52 / 0.30 / 0.46 / 0.10 of what they made in that run. An RGO whose own modifiers sum below zero makes
-  nothing, so the real total will sit a little above the straight-line estimate.
+- **A second, deeper step was taken back the same day** (wheat -1.35, millet -1.60, livestock -1.20, legumes -1.40,
+  maize -1.35, rice -1.60, sized for 12-15 % spare; Jan: no RGO may stand at zero). RGO output is the RGO's
+  workers x 1 x (1 + the modifiers), so a cut takes its own size off every RGO, and the RGOs differ: in run
+  e547a156 after the first cut the markets' staple RGOs make 0.07-0.12 per 1,000 workers at the low end (5 % of
+  workers), 0.5-0.7 in the middle and up to 1.7. The deeper cuts would have put 21 % of wheat RGO workers at
+  zero, 45 % of millet, 30 % of legumes, 26 % of rice, 35 % of maize, 6 % of livestock
+  (`pp_workspace/labour_study/rgo_floor.py`). An additive cut cannot remove the glut without switching RGOs off;
+  the first-step values stand. Measured effect of the first step: staple RGO output about -25 %, spare 50 %
+  (was 57 %), prices still on the floor.
 - **Development gives raw material output** (same day, Jan): `development` static modifier
   `local_raw_material_output = 0.0025` per point (+0.25 at 100). The average RGO worker sits at 19 development in
   1342 and 28 in 1672 (Cologne 21 -> 45): about +6 % RGO output world-wide, +8 % in Cologne late. It gives back

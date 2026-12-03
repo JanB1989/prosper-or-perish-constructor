@@ -19,6 +19,10 @@ from eu5gameparser.load_order import LoadOrderConfig
 ROOT = Path(__file__).resolve().parents[1]
 COMMON = ROOT / "mod" / "pp" / "in_game" / "common"
 SPREAD = COMMON / "script_values" / "pp_institution_spread.txt"
+# Channel coefficients PP sets apart from vanilla's (old text -> new text inside the block).
+# Late trade x1.5 (2026-12-03, Jan): later institutions jump between market centres a bit faster.
+TUNED = {"institution_trade_spread_value_late": [("multiply = 0.004", "multiply = 0.006"),
+                                                 ("multiply = 0.01 }", "multiply = 0.015 }")]}
 OLD = "spread_scale_on_control_if_owner_embraced = 2"
 NEW = "spread_scale_on_control_if_owner_embraced = pp_institution_control_spread # PP (vanilla 2)"
 
@@ -60,8 +64,13 @@ def test_every_vanilla_channel_value_is_replaced(vanilla) -> None:
         copy = _text(SPREAD, f"REPLACE:{key}")
         assert "average_location_literacy" not in copy, key
         reads = "pp_institution_reading" if key.startswith("institution_trade_spread_value") else "pp_institution_literacy"
-        # vanilla's value with only the literacy read exchanged: the coefficients are vanilla's
-        assert copy == block.replace("average_location_literacy", reads), key
+        # vanilla's value with only the literacy read exchanged: the coefficients are vanilla's, except the coefficients
+        # PP scales on purpose (TUNED)
+        expected = block.replace("average_location_literacy", reads)
+        for old, new in TUNED.get(key, []):
+            assert old in expected, (key, old)   # vanilla changed this value: look at the tuning again
+            expected = expected.replace(old, new)
+        assert copy == expected, key
 
 
 def test_reading_and_rank_factor() -> None:

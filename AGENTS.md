@@ -1780,9 +1780,10 @@ the economy", and roads go too. Everything that does hangs in an institution tre
   as a replace of its effective block with `requires = <institution root>`; each advance that required a moved one
   with that requirement replaced by the moved advance's nearest kept ancestor, so it is exactly as reachable as
   before; the `@constants` those blocks use. Only `requires` changes in a block.
-- **State:** ages 2 to 6. General: 81 of 261 institution-free advances moved (age 2: Banking 9, Renaissance 5; age 3:
+- **State:** ages 2 to 6. General: 80 of 261 institution-free advances moved (age 2: Banking 9, Renaissance 5; age 3:
   New World 7, Printing Press 9 with the paved road, Pike and Shot 1; age 4: Global Trade 9, Confessionalism 5; age 5:
-  Manufactories 8, Scientific Revolution 9; age 6: Industrialization 12, Enlightenment 7), 180 kept (military, navy,
+  Manufactories 8, Scientific Revolution 9; age 6: Industrialization 12, Enlightenment 6), the plough kept with its
+  economy (below), 180 kept (military, navy,
   forts, levies and units, diplomacy, subjects, government size and reform slots, crown power, court, laws that are
   not economic, religion and culture, health, colonization, the port line, council halls, the lazaretto). Specific:
   298 of 900 moved. 153 advances that required a moved one re-attached.
@@ -1791,6 +1792,19 @@ the economy", and roads go too. Everything that does hangs in an institution tre
   those are never replaced: 11 with economy take the institution's `allow` by an inject and stay where they stand
   (Folwark System, Mining Tradition, Canal de Castilla, the Po agriculture and others), 7 that only required a moved
   advance stay under it.
+- **Economy kept in the free tree on purpose (`[free_economy]`, 2026-12-03, Jan):** the Rotherham plough (peasant food
+  -15 %, food capacity +12 %) hangs under Crown Power, four steps into the age 6 free tree, not under the
+  Enlightenment. Why: behind the Enlightenment it never reached Asia (runs c6ce6766, 884e49e6, 472e9516: the
+  Enlightenment never got to Asia, Asian towns held the Scientific Revolution only 1782-1832, the countryside never;
+  world 813-823 M in 1837 against a band of 1,030-1,280). Asia's late delay of the European institutions is about
+  right historically; its 18th-century growth came from New World crops and land, so the late food relief should not
+  wait for them. In the free tree before 2026-11-29 every region held the plough by 1747-1762 (runs 669f8e8e,
+  9c48e8ee); the AI takes it within 5 years (median) once allowed; Crown Power reached half of every region 1747-1772.
+  Replay on run c6ce6766 (`pp_workspace/growth_replay/model5_plough.py`, change against the run, no AI building
+  response): half of every region by 1752-1762, world 977 M in 1837 (813), growth 1767-1802 0.50 %/yr (0.25), South
+  Asia 183 M (137), East Asia 233 M (197), Western Europe 180 M (160). Its AI weight stays 15: the timing comes
+  without more. A `[free_economy]` entry names the kept advance of its age it hangs under; the pass checks the parent
+  and keeps the entry out of the reparenting; `test_free_economy_exceptions_hang_under_their_parent` pins the list.
 - **Kept on purpose, to name when the rule is discussed:** crown power, court spending efficiency, the colonial
   advances, life expectancy and disease resistance, research speed and institution growth bonuses in national trees,
   devastation recovery, maritime presence.

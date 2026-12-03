@@ -13,6 +13,8 @@ under the root advance of an institution of its age, which carries the gate
 - ``[economy]``: the rule, as modifier keys, key patterns and unlocks that count as economy;
 - ``[move]``: general advance = the institution root advance it goes under;
 - ``[keep] advances``: every other institution-free general advance from the second age on;
+- ``[free_economy]``: Jan's exceptions (2026-12-03), general advances that keep their economy in the free tree on
+  purpose, each = the kept advance of its age it hangs under (the Rotherham plough, Asia's late food relief);
 - ``[targets]``: where a country, culture, religion or government advance with economy goes (by age and theme),
   ``[targets.override]`` for single ones.
 
@@ -106,6 +108,7 @@ class Config:
     targets: dict[str, tuple[str, str]]      # age -> (production root, knowledge root) for the specific advances
     knowledge: re.Pattern[str]               # economy that goes under the knowledge root
     override: dict[str, str]                 # specific advance -> institution root advance
+    free_economy: dict[str, str] = field(default_factory=dict)  # general advance kept with its economy -> its parent
 
     def economy_of(self, advance: st.Advance, info: Buildings | None = None) -> list[str]:
         """What the rule calls economy in one advance, as ``key`` or ``key = value``."""
@@ -154,7 +157,8 @@ def load_config(repo: Path) -> Config:
         targets={str(age): (str(v["production"]), str(v["knowledge"])) for age, v in targets.items()
                  if isinstance(v, dict) and "production" in v},
         knowledge=re.compile(str(targets.get("knowledge_pattern", "$^"))),
-        override={str(k): str(v) for k, v in targets.get("override", {}).items()})
+        override={str(k): str(v) for k, v in targets.get("override", {}).items()},
+        free_economy={str(k): str(v) for k, v in raw.get("free_economy", {}).items()})
 
 
 @dataclass
@@ -165,6 +169,7 @@ class Plan:
     reparented: dict[str, list[str]] = field(default_factory=dict)  # advance -> its new requires
     gated: dict[str, tuple[str, str]] = field(default_factory=dict)  # advance -> (inject mode, institution): allow injected
     left_under: list[tuple[str, str]] = field(default_factory=list)  # (advance, moved parent) the redirects inject into
+    free_economy: dict[str, str] = field(default_factory=dict)      # advance kept with its economy -> its new parent
     problems: list[str] = field(default_factory=list)
     free: set[str] = field(default_factory=set)                     # general, no institution, second age on
     specific: set[str] = field(default_factory=set)                 # country / culture / religion / government, same
@@ -242,16 +247,28 @@ def plan(config: Config, vanilla_root: Path, mod_root: Path) -> Plan:
     out = Plan()
     out.free, out.specific = outside_institutions(advances)
     roots = institution_roots(advances)
-    both = sorted(set(config.moves) & config.keep)
-    if both:
-        out.problems.append(f"in [move] and in [keep]: {', '.join(both)}")
-    unknown = sorted(out.free - set(config.moves) - config.keep)
+    lists = {"[move]": set(config.moves), "[keep]": set(config.keep), "[free_economy]": set(config.free_economy)}
+    names = list(lists)
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            both = sorted(lists[a] & lists[b])
+            if both:
+                out.problems.append(f"in {a} and in {b}: {', '.join(both)}")
+    listed = set().union(*lists.values())
+    unknown = sorted(out.free - listed)
     if unknown:
         out.problems.append("institution-free general advances from the second age on that the config does not list "
                             f"(put each in [move] or [keep]): {', '.join(unknown)}")
-    gone = sorted((set(config.moves) | config.keep) - out.free)
+    gone = sorted(listed - out.free)
     if gone:
         out.problems.append(f"listed, but no institution-free general advance from the second age on: {', '.join(gone)}")
+    for key, parent in sorted(config.free_economy.items()):
+        if key not in out.free:
+            continue
+        if parent not in out.free or parent in config.moves or parent in config.free_economy:
+            out.problems.append(f"[free_economy] {key}: {parent} is no kept advance of the free tree")
+        elif advances[parent].age != advances[key].age:
+            out.problems.append(f"[free_economy] {key} ({advances[key].age}) cannot hang under {parent} ({advances[parent].age})")
     for key in sorted(config.keep & out.free):
         economy = config.economy_of(advances[key], info)
         if economy:
@@ -327,8 +344,15 @@ def plan(config: Config, vanilla_root: Path, mod_root: Path) -> Plan:
         out.blocks[key] = (mode_of(adv), st._replace_body(adv, level=adv.level, requires=[target], research_cost=None,
                                                           ai_weight=None))
         out.moved[key] = target
+    for key, parent in sorted(config.free_economy.items()):
+        if key not in out.free:
+            continue
+        adv = advances[key]
+        out.blocks[key] = (mode_of(adv), st._replace_body(adv, level=adv.level, requires=[parent], research_cost=None,
+                                                          ai_weight=None))
+        out.free_economy[key] = parent
     for key, adv in sorted(advances.items()):
-        if key in moved or not any(parent in moved for parent in adv.requires):
+        if key in moved or key in out.free_economy or not any(parent in moved for parent in adv.requires):
             continue
         if redirect_owned(adv):
             out.left_under += [(key, parent) for parent in adv.requires if parent in moved]
@@ -374,6 +398,8 @@ def render(result: Plan) -> str:
     specific = sorted(result.moved_specific, key=lambda k: (result.moved[k], k))
     for title, keys in (("# general advances moved into an institution tree", general),
                         ("# country, culture, religion and government advances moved into an institution tree", specific),
+                        ("# economy kept in the free tree on purpose ([free_economy]): under the advance named there",
+                         sorted(result.free_economy)),
                         ("# required a moved advance: now under its nearest kept ancestor", sorted(result.reparented))):
         lines.append(title)
         for key in keys:
@@ -420,6 +446,8 @@ def summary(result: Result, *, check: bool = False) -> str:
     if plan_.gated or plan_.left_under:
         extra = (f", {len(plan_.gated)} gated where they stand and {len(plan_.left_under)} left under a moved advance "
                  "(RGO cost redirects)")
+    if plan_.free_economy:
+        extra += ", kept with economy on purpose: " + ", ".join(f"{k} under {v}" for k, v in sorted(plan_.free_economy.items()))
     return (f"Institution trees: from the second age on {general} of {len(plan_.free)} institution-free general advances and "
             f"{len(plan_.moved_specific)} of {len(plan_.specific)} country, culture, religion and government advances "
             f"moved under an institution, {len(plan_.reparented)} that required one re-attached to a kept ancestor{extra}; "

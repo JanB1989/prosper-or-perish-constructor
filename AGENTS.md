@@ -1398,6 +1398,20 @@ Jan: "we reduce ship prices. Make them fair, there should be upgrades ... in con
   Europe's), small rural realms without a town may never reach the embrace threshold, and if the estate modifiers read
   nothing in game the rule falls back to all people x the rank factor (rural then far slower than before). Check a
   location's modifiers ("Literacy of the Nobles") in game.
+- **Late trade x1.5 (2026-12-03, Jan: the later institutions should jump from trade centre to trade centre a bit
+  faster; not tested in game).** `institution_trade_spread_value_late` (ages 5-6: Manufactories, Scientific Revolution,
+  Military Revolution, Enlightenment, Industrialization, Levee en Masse) = development x 0.006 + reading x 0.015
+  (vanilla 0.004 / 0.01; early 0.03 / 0.1, mid 0.01 / 0.025; the neighbour channels only halve from early to late).
+  Only market centres read trade. Sized with `pp_workspace/institution_trade_sim` (monthly spread on run 879afa56's own
+  5-year snapshots, calibrated to the run: late institutions x3.3 for the growth modifiers it does not model, error 3-5
+  points of share): Scientific Revolution in half of the market centres' people S Asia 1772 (base 1822, run 1832),
+  SE Asia 1787 and E Asia 1797 (never), Middle East 1757 (1807), W Europe 1692 (1702); Enlightenment still nowhere in
+  Asia, Middle East centres 1827. Over the calibration range (x3.0-3.6) S Asia 1762-1787, E Asia 1787-1812. x2 put
+  E Asia at 1767 and the Enlightenment in South Asia's centres by 1817. The trade term is threshold-like (one centre
+  with the institution pulls its partners), so x1.5 already moves Asia from never to the late 18th century. Food side
+  effect (food_advance_absolutism -3 % peasant food and -0.0015 decay comes with the Scientific Revolution): replay
+  world 1,046 -> 1,056-1,060 M in 1837, S Asia +2-5 M. `TUNED` in `tests/test_institution_spread.py` holds the
+  coefficients that differ from vanilla.
 
 ### Literacy speed x0.4, Library against University, Trade School levels (2026-11-27, Jan; not tested in game)
 

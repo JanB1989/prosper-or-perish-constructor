@@ -15,7 +15,8 @@
 # Numbers (rank factors 0.1 / 0.6 / 1.5, the control channel) from the forward simulation on run b18a10d6, set R5
 # (pp_workspace/literacy/rank_spread_sim): market centres and towns and cities about twice as fast as before, rural
 # land as slow or slower. Not tested in game.
-# The channel coefficients below are vanilla's. Tests: tests/test_institution_spread.py.
+# The channel coefficients below are vanilla's, except the late trade value (x1.5, 2026-12-03). Tests:
+# tests/test_institution_spread.py.
 
 # Location scope. Share of the people who are nobles, clergy or burghers, 0..1.
 pp_upper_class_share = {
@@ -201,12 +202,16 @@ REPLACE:institution_spread_to_market_member_mid = {
 #########################################
 # Late factors
 #########################################
+# Trade between market centres x1.5 of vanilla's (2026-12-03, Jan: the later institutions should jump from trade centre
+# to trade centre a bit faster; vanilla cuts this channel to a tenth of its early value, every other channel to a half
+# or less). Sized on run 879afa56 (pp_workspace/institution_trade_sim): Scientific Revolution in half of South Asia's
+# market centres about 1772 instead of 1822, East Asia's about 1797 instead of never; the Enlightenment still not in Asia.
 REPLACE:institution_trade_spread_value_late = {
 	value = development
-	multiply = 0.004
+	multiply = 0.006
 	add = {
 		value = pp_institution_reading
-		multiply = 0.01
+		multiply = 0.015
 	}
 }
 

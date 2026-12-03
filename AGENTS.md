@@ -2203,6 +2203,24 @@ no AI condition.
 - Tests: `tests/test_slave_trade.py` (new values against vanilla, margins and input costs kept, the define untouched).
   Docs: `docs/market_rulebook.md` 8g.
 
+## Harbour Merchant Capacity (2026-12-03, Jan; not tested in game)
+
+- Rule (Jan: weaken the trade capacity buildings and give the capacity to geography): the Good Natural Harbor static
+  modifier (`location_template_natural_harbor_suitability_good`, scaled by natural harbor suitability 0..1, inject in
+  `pp_location_modifier_adjustments.txt`) gives `local_merchant_capacity = 1`: a perfect harbour = one Marketplace level,
+  75 % = 0.75, flat coast nothing. The Marketplace line's merchant capacity per level x0.8: Marketplace 1 -> 0.8,
+  Merchants' Quarters 1.8 -> 1.44, Grand Marketplace 3 -> 2.4, Commerce Center 7.2 -> 5.76; their burgher trade capacity
+  and the port buildings' own capacity (1 / 2 / 4 / 7.5 / 10) unchanged.
+- Why natural and not Harbor Capacity (`harbor`): harbor capacity is natural suitability plus port buildings, so it would
+  count the coast twice and let capacity be bought again; natural suitability never changes, so the AI never values the
+  line (local_merchant_capacity on the development modifier crashed the AI's development valuation in 1.3.11, private
+  `notes/trade_engine.md`).
+- Size on run 879afa56 (local capacity before country multipliers; world capacity 2,190 in 1342, 18,725 in 1837): owned
+  ports with positive suitability ~990 (1342) -> 1,240 (1837), 386 -> 500 points, so +386 -> +500; the cut -401 (1342),
+  -501 (1452), -641 (1602), -756 (1702). By super-region in 1452, against its own trade-building capacity: Europe +5 %,
+  Africa +5 %, Asia -11 % (-14 % in 1702); gainers Norway, England, Castile, Portugal, Brittany, Denmark, losers the
+  inland Chinese and Indian realms. Capacity is ~98 % used, so trade moves with it.
+
 ## Trade Reach (2026-11-24, Jan)
 
 - Rule (Jan: nations that invest in trade and are built for it get better at it over time; a nation that is not trade

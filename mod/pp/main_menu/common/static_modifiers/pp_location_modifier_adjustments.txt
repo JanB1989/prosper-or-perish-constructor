@@ -304,6 +304,11 @@ TRY_INJECT:location_template_natural_harbor_suitability_poor = {
 TRY_INJECT:location_template_natural_harbor_suitability_good = {
 	pp_coastal_shipping_office_cap_modifier = 10
 	local_trade_center_power = -0.01   # vanilla 0.01: the harbour already counts through market access
+	# 2026-12-03 (Jan): merchant capacity from geography. Scaled by natural harbor suitability (0..1), so a perfect
+	# harbour gives one Marketplace level's worth, 75 % gives 0.75. The Marketplace line's capacity went to x0.8 the
+	# same day (world: -401 / +386 in 1342, run 879afa56). Natural suitability never changes, so the AI never values
+	# this line (local_merchant_capacity on the development modifier crashed the AI's development valuation, 1.3.11).
+	local_merchant_capacity = 1
 }
 
 # River effects (river_flowing_through_<n>): constructor.toml [worldbuilder.river_levels], written into the World

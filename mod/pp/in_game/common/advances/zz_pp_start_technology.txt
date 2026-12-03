@@ -285,6 +285,7 @@ REPLACE:windmills_advance = {
 	research_cost = 1.0
 	unlock_building = windmill
 	requires = agriculture_advance
+	global_peasants_food_consumption = -0.05
 	starting_technology_level = 7
 }
 
@@ -336,7 +337,7 @@ REPLACE:more_merchants_age_of_trad = {
 	requires = trade_advance_age_of_trad
 	global_merchant_capacity_modifier = 0.05
 	starting_technology_level = 9
-	global_peasants_food_consumption = 0.05
+	global_peasants_food_consumption = -0.05
 }
 
 REPLACE:guilds = {

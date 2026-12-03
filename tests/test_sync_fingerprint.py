@@ -241,6 +241,24 @@ def test_institution_values_do_not_rerun_the_start_setup() -> None:
         assert (reach.view(path, _edited(data, name)) != reach.view(path, data)) is counts, name
 
 
+def test_decisions_count_by_override_name() -> None:
+    """compat.mod_overrides reads every mod decisions file for its REPLACE/INJECT names (2026-12-03: pp_russia_decisions.txt
+    was read but in no input). The files the stage names (navigation and compat copies) count whole, a decision's body
+    elsewhere never."""
+    from prosper_or_perish_constructor.cli import _DefinitionReach, _worldbuilder_parts, _worldbuilder_view
+
+    repo = Path(__file__).resolve().parents[1]
+    reach = _DefinitionReach()
+    _worldbuilder_parts(repo, repo / "constructor.toml", reach)
+    decisions = _mod_root() / "in_game/common/decisions"
+    russia = decisions / "pp_russia_decisions.txt"
+    data = russia.read_bytes()
+    assert reach.view(russia, data) == b"TRY_REPLACE:rus_proclaim_tsardom_decision"
+    assert reach.view(russia, _edited(data, "rus_proclaim_tsardom_decision")) == reach.view(russia, data)
+    named = decisions / "generic_age_decisions.txt"
+    assert reach.view(named, named.read_bytes()) == _worldbuilder_view(named, named.read_bytes())
+
+
 def test_mod_definition_views() -> None:
     """On the mod: the enclave scripts never count, and every definition a building or blueprint names (outside its AI
     weights, which the stage never reads) does."""
@@ -274,10 +292,11 @@ FOLDER_READERS = {
 
 
 def test_stage_code_reads_definition_folders_only_by_name() -> None:
-    from prosper_or_perish_constructor.cli import WORLDBUILDER_CODE_AND_DATA
+    from prosper_or_perish_constructor.cli import WB_DEFINITION_FOLDERS, WORLDBUILDER_CODE_AND_DATA
 
     repo = Path(__file__).resolve().parents[1]
-    mention = re.compile(r"[\"'/](?:scripted_triggers|script_values|generic_actions)(?!/[\w.-]+\.txt)[\"'/]")
+    names = "|".join(sorted({Path(folder).name for folder in WB_DEFINITION_FOLDERS}))
+    mention = re.compile(rf"[\"'/](?:{names})(?!/[\w.-]+\.txt)[\"'/]")
     found = {}
     for rel in WORLDBUILDER_CODE_AND_DATA:
         root = repo / rel

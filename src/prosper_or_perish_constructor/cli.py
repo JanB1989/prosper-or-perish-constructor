@@ -105,8 +105,7 @@ WORLDBUILDER_MOD_INPUTS = (
     "in_game/common/customizable_localization/ha1300_fertility.txt",
     "in_game/common/customizable_localization/ha1300_global_soils.txt",
     "in_game/common/customizable_localization/ha1300_native_geography.txt",
-    "in_game/common/decisions/generic_age_decisions.txt",
-    "in_game/common/decisions/manila_galleon_charter.txt",
+    "in_game/common/decisions",   # compat reads every file's override names (WB_DEFINITION_FOLDERS)
     "in_game/common/expedition_types/circumnavigation_expedition.txt",
     "in_game/common/expedition_types/pacific_crossing.txt",
     "in_game/common/expedition_types/treasure_fleet.txt",
@@ -4773,7 +4772,8 @@ def _vanilla_game_root(load_order: Path) -> Path | None:
 # Folders of named definitions (2026-10-15, Jan: a one-line edit to the enclave triggers reran the start setup, 73 s).
 # The stage loads them whole but reads a definition only by name: start_rules.Rules evaluates the scripted triggers and
 # script values the buildings, static modifiers, ranks, goods and classes reach, and compat.mod_overrides reads only the
-# REPLACE/INJECT names of a folder it patches (the stage never evaluates a generic action). So a file here counts whole
+# REPLACE/INJECT names of a folder it patches (the stage never evaluates a generic action or a decision; 2026-12-03: it
+# read pp_russia_decisions.txt, which no input listed, for its TRY_REPLACE). So a file here counts whole
 # only when the stage names it (stage code, config, geography export) or it replaces the vanilla file of that name;
 # elsewhere only the definitions an input reaches by name count (True below), and of the rest only their override names.
 # tests/test_sync_fingerprint.py checks the stage reads these folders no other way.
@@ -4782,6 +4782,7 @@ WB_DEFINITION_FOLDERS = {
     "in_game/common/script_values": True,
     "main_menu/common/script_values": True,
     "in_game/common/generic_actions": False,
+    "in_game/common/decisions": False,
 }
 # The vanilla folders whose definitions the stage evaluates, so what they name is reached like what a mod input names
 # (2026-12-03, Jan: an edit to the mod's REPLACE of an institution spread value reran the start setup, 119 s, because

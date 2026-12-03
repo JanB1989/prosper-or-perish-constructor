@@ -1,4 +1,6 @@
 ﻿# Ottoman aim (docs/country_finetunes.md): Anatolia before the Balkans, Constantinople excepted. No single target country.
+# The engine ADDS the multiplier entries of every rule that matches a target (these and pp_lucky_nations.txt), then
+# multiplies by 1 + their sum: +1 and -0.75 give x1.25, not x0.5; a sum below -1 drops the target.
 
 # The Ottomans prefer every country that rules from Anatolia (not their own subjects).
 pp_ottoman_anatolia_first = {

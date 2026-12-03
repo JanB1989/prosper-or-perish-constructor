@@ -56,7 +56,9 @@ pp_ottoman_north_africa = {
 
 # Ottomans (docs/country_finetunes.md): vanilla's aims at vanilla's steps (ai_area_conqest_events). South first: the
 # Mamluks, North Africa, Arabia 1 -> 2 and Persia 1 -> 2; Hungary 1 -> 0.5; the Caucasus, the Pontic shore and the
-# Empire 1 -> 0.1. Re-check after a game update.
+# Empire 1 -> -0.9. Re-check after a game update.
+# The engine multiplies conquer desire by 1 + modifier: 0.1 is x1.1, a tenth is -0.9. Any positive aim also lets land
+# beyond the AI's normal reach count; a negative one does not.
 REPLACE:ottoman_expansion_crescent_egypt = {
 	preference_type = conquest
 	modifier = 2
@@ -83,14 +85,14 @@ REPLACE:ottoman_expansion_arabia = {
 
 REPLACE:ottoman_expansion_caucasus = {
 	preference_type = conquest
-	modifier = 0.1
+	modifier = -0.9
 
 	region = caucasus_region
 }
 
 REPLACE:ottoman_expansion_pontic = {
 	preference_type = conquest
-	modifier = 0.1
+	modifier = -0.9
 
 	area = crimea_area
 	area = yedisan_area
@@ -119,7 +121,7 @@ REPLACE:ottoman_expansion_persia = {
 
 REPLACE:ottoman_expansion_hre = {
 	preference_type = conquest
-	modifier = 0.1
+	modifier = -0.9
 
 	area = styria_area
 	area = carinthia_area

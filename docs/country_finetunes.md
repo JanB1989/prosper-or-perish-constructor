@@ -2,6 +2,17 @@
 
 Hand-tuned changes for single countries, one entry each: what and why.
 
+- **Ottomans: the Caucasus, Pontic and Empire aims at a tenth for real; what conquer desire does** (2026-12-03, Jan, not
+  tested in game). The three vanilla aims were `modifier = 0.1`, meant as a tenth: the game multiplies conquer desire by
+  1 + modifier, so 0.1 was x1.1, and any positive aim also lets land beyond the AI's normal reach count. Now -0.9 (x0.1).
+  What a conquest aim can and cannot do (EU5 1.4.9, checked in four runs): desire per location is capped at 100, and
+  with the Egypt aim 92 % of Egypt and the Levant sit at the cap, so a stronger aim there changes nothing; peace deals
+  in PP do not read desire at all (the border gore defines put every location at the same value, so the winner takes
+  bordering land by cost); the war planner uses desire to make a country a candidate and as the base of its score,
+  which a casus belli (x25), bordering (x5), a royal marriage (x0.1) and the chance to win then dominate. The Mamluks
+  are the Ottomans' top desire target in every save after the aim, yet one of 70 Ottoman wars went against them. In
+  `ai_scripted_expansion_score` the `multiplier` entries of all matching rules add up (+1 and -0.75 give x1.25), and
+  +60 is a few percent of a score without a casus belli. More desire tuning will not move the Ottomans.
 - **Nile delta: +15 % instead of +25 %** (2026-12-03, Jan: reduce the Nile bonuses a little). Vanilla's historical base
   values `nile_delta_<good>_base` give the location's good +25 % output in 17 delta locations (wheat in Cairo, Damanhur
   and Samanoud; rice, sugar, fruit, cotton, fiber crops, legumes); `main_menu/common/static_modifiers/
@@ -158,7 +169,8 @@ Hand-tuned changes for single countries, one entry each: what and why.
   `pp_ottoman_holds_egypt` (power base + Cairo): every ruler in the Maghreb, the Hejaz or Yemen scores +40 and x1.5 and
   is a war target across the sea (`pp_ottoman_north_africa` score, `pp_ottoman_north_africa_targets`), and
   `pp_ottoman.2` adds the preference `pp_ottoman_north_africa` (x3). Vanilla aims: Persia 1 -> 2, Hungary 1 -> 0.5,
-  Caucasus, Pontic shore and the Empire 0.1 (Caucasus and Pontic were 0.5), `pp_ottoman_less_northeast` -0.25 -> -0.5.
+  Caucasus, Pontic shore and the Empire -0.9 (Caucasus and Pontic were 0.5; set to 0.1 here, which is x1.1, fixed to
+  -0.9 on 2026-12-03), `pp_ottoman_less_northeast` -0.25 -> -0.5.
   Why: in the nine runs since 2026-11-01 the north-east share of Ottoman land did not move (24-33 %), the Levant fell
   before 1650 in 3, Egypt once (1777), the Maghreb never; the Ottoman tax base was 1.3-4x the Mamluks' by 1492, and
   where the old gate held by 1490 the Levant fell 1517-1607. Preferences alone moved nothing; the gate and the war

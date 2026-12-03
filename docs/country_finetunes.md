@@ -13,6 +13,14 @@ Hand-tuned changes for single countries, one entry each: what and why.
   are the Ottomans' top desire target in every save after the aim, yet one of 70 Ottoman wars went against them. In
   `ai_scripted_expansion_score` the `multiplier` entries of all matching rules add up (+1 and -0.75 give x1.25), and
   +60 is a few percent of a score without a casus belli. More desire tuning will not move the Ottomans.
+- **Mamluks: the Nile flood bites** (2026-12-03, Jan: only this event). Vanilla's "Flooding of the Nile"
+  (`flavor_mam.45`, four-yearly pulse, needs all three delta provinces) as a same-path copy of
+  `in_game/events/DHE/flavor_MAM.txt`, only this event changed: at most every 30 years (50); relief costs vanilla's scaled
+  gold at scale 24 instead of 8 (`script_values/pp_nile_flood_values.txt`, roughly 3x) and needs the gold in hand, the
+  AI takes it whenever it can pay; without relief the flood also takes buildings in the three flooded locations: the
+  largest, one plus one per five buildings standing there, each a quarter of its levels and at least one
+  (`scripted_effects/pp_nile_flood_effects.txt`, the pattern of vanilla's earthquakes). Prosperity and the 10 % of the
+  people as in vanilla. Port the file on game updates. Not tested in game.
 - **Nile delta: +15 % instead of +25 %** (2026-12-03, Jan: reduce the Nile bonuses a little). Vanilla's historical base
   values `nile_delta_<good>_base` give the location's good +25 % output in 17 delta locations (wheat in Cairo, Damanhur
   and Samanoud; rice, sugar, fruit, cotton, fiber crops, legumes); `main_menu/common/static_modifiers/

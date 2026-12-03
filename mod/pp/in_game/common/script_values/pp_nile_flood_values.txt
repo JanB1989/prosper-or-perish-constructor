@@ -1,0 +1,16 @@
+﻿# Country scope: the gold the Mamluks pay for flood relief in "Flooding of the Nile" (flavor_mam.45, events/DHE/flavor_MAM.txt).
+# 2026-12-03 (Jan: avoiding the flood's damage should be very expensive): vanilla's scaled gold at scale 24 instead of 8,
+# written out so the option can check the gold in hand (vanilla scaled_gold_for_effect: scale x (1 + 0.2 x capital wealth
+# + 0.05 x economic base)).
+pp_nile_flood_relief_cost = {
+	value = 24
+	add = {
+		value = capital_wealth
+		multiply = 4.8
+	}
+	add = {
+		value = country_economical_base
+		multiply = 1.2
+	}
+	min = 24
+}

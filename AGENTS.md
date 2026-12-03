@@ -14,6 +14,11 @@
   traced list `WORLDBUILDER_MOD_INPUTS` in `cli.py` (folders it lists, files it opens by name); edits elsewhere in the
   mod (advances, on_actions, area preferences, AI scripts, localization) skip it. When the stage starts reading another
   mod file, add it there; `uv run python tools/trace_worldbuilder_inputs.py` measures the reads and exits 1 on a miss.
+  In the trigger and script value folders a definition counts only when the stage can evaluate it (`_DefinitionReach`):
+  a name its inputs, the vanilla folders it evaluates (`WB_VANILLA_EVALUATED_FOLDERS`: buildings, static modifiers,
+  ranks, goods, pop types, location classes, prices ...) or a definition they reach mention. An override of any other
+  vanilla name (institution spread, AI, events) counts by its name only, so editing its body skips the start setup
+  (2026-12-03: an institution spread edit reran it, 119 s). A stage that starts evaluating another vanilla folder adds it there.
 - Machine-local paths and deploy targets belong in ignored `constructor.local.toml`.
 - Keep game-install paths in tracked config/examples, not in conversation memory. `constructor.load_order.toml` accepts Windows paths such as `C:\Games\steamapps\common\Europa Universalis V`; parser tooling resolves those to `/mnt/c/...` under WSL/Linux.
 - Keep constructor mod roots relative to the repo where possible so the checkout can live on another native WSL/Linux path.

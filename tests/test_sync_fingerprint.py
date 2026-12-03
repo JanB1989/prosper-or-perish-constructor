@@ -179,6 +179,68 @@ def test_named_files_count_whole_and_generic_actions_only_by_override_name(tmp_p
     assert reach.view(plain, plain.read_bytes()) is None
 
 
+def test_vanilla_names_count_only_when_an_evaluated_definition_reaches_them(tmp_path: Path) -> None:
+    """2026-12-03: an edit to the mod's REPLACE of an institution spread value reran the start setup (119 s), because
+    every vanilla name counted. A vanilla name counts when a building, static modifier (WB_VANILLA_EVALUATED_FOLDERS),
+    mod input or a definition one of them reaches names it; any other override counts by its name only."""
+    from prosper_or_perish_constructor.cli import _DefinitionReach
+
+    game = tmp_path / "game"
+    for rel, text in {
+        "in_game/common/building_types/rural.txt": b"farm = { max_levels = farm_cap }\n",
+        "main_menu/common/static_modifiers/locations.txt": b"town = { local_food = { value = town_food } }\n",
+        "in_game/common/script_values/caps.txt": b"farm_cap = { value = farm_inner }\nfarm_inner = 3\ntown_food = 2\n",
+        "in_game/common/script_values/institution_spread.txt": b"spread_late = { value = spread_helper }\n"
+                                                                b"spread_helper = 1\n",
+        "in_game/common/institution/age_6.txt": b"enlightenment = { spread = spread_late }\n",
+    }.items():
+        (game / rel).parent.mkdir(parents=True, exist_ok=True)
+        (game / rel).write_bytes(text)
+    values = tmp_path / "mod/in_game/common/script_values"
+    values.mkdir(parents=True)
+    path = values / "pp_overrides.txt"
+    data = (b"REPLACE:farm_inner = { value = 4 }\nREPLACE:town_food = { value = 3 }\n"
+            b"REPLACE:spread_late = { value = pp_reading }\nREPLACE:spread_helper = { value = 2 }\npp_reading = 0.5\n")
+    path.write_bytes(data)
+    reach = _DefinitionReach()
+    reach.add_vanilla(game)
+    reach.index({values: "in_game/common/script_values"})
+    out = reach.view(path, data)
+    assert b"REPLACE:farm_inner = { value = 4 }" in out and b"REPLACE:town_food = { value = 3 }" in out
+    assert b"REPLACE:spread_late\n" in out + b"\n" and b"REPLACE:spread_helper\n" in out + b"\n"
+    assert b"pp_reading" not in out and b"value = 2" not in out
+    assert reach.view(path, data.replace(b"pp_reading }", b"pp_reading multiply = 2 }")) == out
+    assert reach.view(path, data.replace(b"value = 4", b"value = 5")) != out
+
+
+def _edited(data: bytes, name: str) -> bytes:
+    """``data`` with ``add = 0.123`` written into the block of the top-level entry ``name``."""
+    edited, n = re.subn(rb"(\b" + name.encode() + rb"\s*=\s*\{)", rb"\1 add = 0.123", data, count=1)
+    assert n == 1, name
+    return edited
+
+
+def test_institution_values_do_not_rerun_the_start_setup() -> None:
+    """On the mod: an edit to the institution trade spread no longer moves the World Builder inputs (2026-12-03: 140 s
+    sync, 119 s of it the start setup, for one deployed file); an edit to a cap a building reaches still does, also
+    when only a vanilla building names it (venetian_palaces_max_level: vanilla unique_buildings.txt)."""
+    from prosper_or_perish_constructor.cli import _DefinitionReach, _worldbuilder_parts
+
+    repo = Path(__file__).resolve().parents[1]
+    reach = _DefinitionReach()
+    _worldbuilder_parts(repo, repo / "constructor.toml", reach)
+    values = _mod_root() / "in_game/common/script_values"
+    for file, name, counts in (
+        ("pp_institution_spread.txt", "institution_trade_spread_value_late", False),
+        ("pp_institution_spread.txt", "institution_trade_spread_value_early", False),
+        ("pp_building_cap_adjustments.txt", "rural_building_cap", True),
+        ("zz_pp_cap_tooltips_vanilla.txt", "venetian_palaces_max_level", True),
+    ):
+        path = values / file
+        data = path.read_bytes()
+        assert (reach.view(path, _edited(data, name)) != reach.view(path, data)) is counts, name
+
+
 def test_mod_definition_views() -> None:
     """On the mod: the enclave scripts never count, and every definition a building or blueprint names (outside its AI
     weights, which the stage never reads) does."""

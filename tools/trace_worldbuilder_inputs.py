@@ -31,6 +31,15 @@ ROOTS = ("in_game/common", "in_game/map_data", "main_menu/common", "main_menu/se
 # plain-number script values, compat's override names); cli._DefinitionReach narrows the fingerprint to what they reach.
 BY_NAME_READERS = {("load_order.py", "load_merged_directory"), ("vanilla_food_productivity.py", "script_values"),
                    ("compat.py", "mod_overrides")}
+# Vanilla folders those readers load whose definitions name no trigger or value the stage evaluates (the parser's
+# advance, age and category tables). Any other vanilla folder they load must be in cli.WB_VANILLA_EVALUATED_FOLDERS
+# (what its definitions name reaches the triggers and values) or cli.WB_DEFINITION_FOLDERS (traced 2026-12-03).
+VANILLA_LOADED_NOT_EVALUATED = {"in_game/common/advances", "in_game/common/age", "in_game/common/building_categories"}
+
+
+def _common_folder(rel: str) -> str | None:
+    parts = rel.split("/")
+    return "/".join(parts[:3]) if len(parts) > 3 and parts[1] == "common" else None
 
 
 def _by_name(stack: traceback.StackSummary) -> bool:
@@ -52,6 +61,9 @@ def main() -> int:
     lists: set[str] = set()
     other_reads: set[str] = set()   # definition-folder files read by something other than a by-name reader
     definition_folders = tuple(f + "/" for f in cli.WB_DEFINITION_FOLDERS)
+    game = cli._vanilla_game_root(REPO / cli.CONSTRUCTOR_LOAD_ORDER)
+    vanilla_prefix = os.path.realpath(game) + os.sep if game is not None else None
+    vanilla_by_name: set[str] = set()   # vanilla common folders a by-name reader loads
 
     tracing = [True]
 
@@ -64,6 +76,11 @@ def main() -> int:
         if not isinstance(path, str):
             return
         path = os.path.abspath(path)
+        if vanilla_prefix and event == "open" and path.startswith(vanilla_prefix):
+            folder = _common_folder(path[len(vanilla_prefix):])
+            if folder and folder not in vanilla_by_name and _by_name(traceback.extract_stack()):
+                vanilla_by_name.add(folder)
+            return
         if not path.startswith(prefix):
             return
         rel = path[len(prefix):]
@@ -112,7 +129,14 @@ def main() -> int:
         print(f"no longer read (could drop): {rel}")
     for rel in narrowed:
         print(f"READ WHOLE but narrowed to reached definitions (name it in stage code or config): {rel}")
-    return 1 if missing or narrowed else 0
+    known = {*cli.WB_DEFINITION_FOLDERS, *cli.WB_VANILLA_EVALUATED_FOLDERS, *VANILLA_LOADED_NOT_EVALUATED}
+    unrooted = sorted(vanilla_by_name - known)
+    for folder in unrooted:
+        print(f"VANILLA folder loaded by name, not a reach root: {folder} (cli.WB_VANILLA_EVALUATED_FOLDERS if the stage "
+              "evaluates what its definitions name, else VANILLA_LOADED_NOT_EVALUATED here)")
+    if game is None:
+        print("no vanilla root in the load order: vanilla reads not checked")
+    return 1 if missing or narrowed or unrooted else 0
 
 
 if __name__ == "__main__":

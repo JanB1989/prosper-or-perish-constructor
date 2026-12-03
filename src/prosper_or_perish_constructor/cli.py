@@ -4775,14 +4775,36 @@ def _vanilla_game_root(load_order: Path) -> Path | None:
 # script values the buildings, static modifiers, ranks, goods and classes reach, and compat.mod_overrides reads only the
 # REPLACE/INJECT names of a folder it patches (the stage never evaluates a generic action). So a file here counts whole
 # only when the stage names it (stage code, config, geography export) or it replaces the vanilla file of that name;
-# elsewhere only the definitions an input reaches by name count (vanilla names always; True below), and of the rest only
-# their override names. tests/test_sync_fingerprint.py checks the stage reads these folders no other way.
+# elsewhere only the definitions an input reaches by name count (True below), and of the rest only their override names.
+# tests/test_sync_fingerprint.py checks the stage reads these folders no other way.
 WB_DEFINITION_FOLDERS = {
     "in_game/common/scripted_triggers": True,
     "in_game/common/script_values": True,
     "main_menu/common/script_values": True,
     "in_game/common/generic_actions": False,
 }
+# The vanilla folders whose definitions the stage evaluates, so what they name is reached like what a mod input names
+# (2026-12-03, Jan: an edit to the mod's REPLACE of an institution spread value reran the start setup, 119 s, because
+# every vanilla name counted): start_rules.Rules (buildings, static modifiers, town setups, cultures, ranks, goods,
+# location classes), the plain-number script values of the class modifiers (worldbuilder/modifiers.py), the parser's
+# building prices and employment sizes (eu5gameparser domain/buildings.py, food_economics.py), pop types (start
+# placement). Vanilla triggers and values count only as far as these, the mod inputs, the stage code and config reach
+# them; a mod override of any other vanilla name (institutions, AI, events) counts by its name only.
+WB_VANILLA_EVALUATED_FOLDERS = (
+    "in_game/common/building_types",
+    "in_game/common/static_modifiers",
+    "main_menu/common/static_modifiers",
+    "in_game/common/town_setups",
+    "in_game/common/cultures",
+    "in_game/common/location_ranks",
+    "in_game/common/goods",
+    "in_game/common/pop_types",
+    "in_game/common/climates",
+    "in_game/common/vegetation",
+    "in_game/common/topography",
+    "in_game/common/prices",
+    "in_game/common/production_methods",
+)
 _ROOT_SUFFIXES = {".txt", ".yml", ".yaml", ".toml", ".py", ".json", ".csv"}
 _WORD_BYTES = frozenset(b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_$")
 _WORDS = bytes(c if c in _WORD_BYTES else 0x20 for c in range(256))
@@ -4831,15 +4853,16 @@ def _top_level_entries(raw: bytes) -> list[tuple[bytes | None, bytes, bytes]] | 
 
 class _DefinitionReach:
     """Which definitions of WB_DEFINITION_FOLDERS the World Builder stage can read: the closure of the names its other
-    inputs, the stage-named and vanilla-replacing files and vanilla's own triggers and values mention."""
+    inputs, the stage-named and vanilla-replacing files and the vanilla definitions it evaluates
+    (WB_VANILLA_EVALUATED_FOLDERS) mention, over the mod's and vanilla's triggers and values."""
 
     def __init__(self) -> None:
         self.words: set[bytes] = set()
         self.patterns: list[re.Pattern[bytes]] = []
         self.whole_names: set[str] = set()        # file names the stage reads by name
         self.vanilla_files: set[tuple[str, str]] = set()   # (folder, file) a mod copy of which replaces vanilla's file
-        self.vanilla: set[bytes] = set()          # names vanilla defines (a mod override of one always counts)
-        self.kept: set[bytes] = set()
+        self.vanilla: dict[bytes, list[bytes]] = {}   # vanilla trigger / value name -> its definitions' text
+        self.kept: set[bytes] = set()             # reached names (mod and vanilla)
         self.folders: dict[Path, str] = {}        # mod folder -> its WB_DEFINITION_FOLDERS key
 
     def add_root(self, path: Path, data: bytes) -> None:
@@ -4866,15 +4889,22 @@ class _DefinitionReach:
             self.whole_names.update(Path(rel).name for rel in files if rel.endswith(".txt"))
 
     def add_vanilla(self, game: Path | None) -> None:
-        """Vanilla's evaluated definitions: their names, what they mention, and their file names."""
+        """Vanilla: what the definitions the stage evaluates mention (WB_VANILLA_EVALUATED_FOLDERS), the triggers and
+        values by name (reached ones add what they mention, ``index``), and their file names."""
         if game is None:
             return
+        for folder in WB_VANILLA_EVALUATED_FOLDERS:
+            for path in sorted((game / folder).rglob("*.txt")):
+                self._add_words(_worldbuilder_view(path, path.read_bytes()))
         for folder, bodies in WB_DEFINITION_FOLDERS.items():
             for path in sorted((game / folder).glob("*.txt")) if bodies else ():
                 data = path.read_bytes()
                 self.vanilla_files.add((folder, path.name))
-                self._add_words(_worldbuilder_view(path, data))
-                self.vanilla.update(name for _, name, _ in _top_level_entries(data) or ())
+                entries = _top_level_entries(data)
+                if entries is None:   # unreadable: everything it mentions counts
+                    self._add_words(_worldbuilder_view(path, data))
+                for _, name, text in entries or ():
+                    self.vanilla.setdefault(name, []).append(text)
 
     def _entries(self, path: Path, data: bytes) -> list[tuple[bytes | None, bytes, bytes]] | None:
         folder = self.folders.get(path.parent)
@@ -4887,7 +4917,7 @@ class _DefinitionReach:
     def index(self, roots: Mapping[Path, str]) -> None:
         """Read the mod's definition folders (``roots``: mod folder -> WB_DEFINITION_FOLDERS key) and close the kept
         names over what kept definitions mention."""
-        pending: dict[bytes, list[bytes]] = {}
+        pending: dict[bytes, list[bytes]] = {name: list(texts) for name, texts in self.vanilla.items()}
         for root, folder in roots.items():
             for path in sorted(root.rglob("*")) if root.is_dir() else ():
                 if not path.is_file():
@@ -4900,16 +4930,20 @@ class _DefinitionReach:
                 elif WB_DEFINITION_FOLDERS[folder]:
                     for _, name, text in entries:
                         pending.setdefault(name, []).append(text)
-        changed = True
-        while changed:
-            changed = False
-            for name in [n for n in pending if n not in self.kept]:
-                if name in self.vanilla or name in self.words or name.startswith(b"@") or any(
-                        p.fullmatch(name) for p in self.patterns):
-                    self.kept.add(name)
-                    for text in pending[name]:
-                        self._add_words(text)
-                    changed = True
+        open_names = [n for n in pending if n not in self.kept]
+        checked = 0   # patterns only grow: each name meets each pattern once
+        while open_names:
+            fresh = self.patterns[checked:]
+            checked = len(self.patterns)
+            reached = [n for n in open_names if n in self.words or n.startswith(b"@") or any(
+                p.fullmatch(n) for p in fresh)]
+            if not reached:   # nothing new was mentioned
+                break
+            for name in reached:
+                self.kept.add(name)
+                for text in pending[name]:
+                    self._add_words(text)
+            open_names = [n for n in open_names if n not in self.kept]
 
     def view(self, path: Path, data: bytes) -> bytes | None:
         """A definition file as the stage can read it; None (left out) when nothing in it can be read."""

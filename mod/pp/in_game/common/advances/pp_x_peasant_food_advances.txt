@@ -1,0 +1,13 @@
+﻿# 2026-12-03 (Jan): peasants everywhere eat a little more (country base value global_peasants_food_consumption +10 %,
+# auto_modifiers/pp_country_base_values.txt), and three fitting first-age advances take some of it back, one at each of
+# the top starting technology levels (config/starting_technology.toml: 7, 8, 9): windmills (milled grain keeps),
+# efficient logistics (grain moves where it is short) and merchant guilds (a steady grain trade). So at the start
+# groups 9 / 8 / 7 / below eat -5 / 0 / +5 / +10 % (36 / 23 / 17 / 24 % of the world's people in run 668b1a92:
+# China and Delhi group 9; the French and English core and Japan group 8; most of the rest of Europe and India group 7),
+# and the less advanced realms get less from their land until they research these. The later food advances cut peasant
+# food further (-1 % on five of them, absolutism -3 %, the Rotherham plough -15 %).
+# The starting technology pass (`ppc start-tech apply`) copies these lines into the advances it rewrites (windmills,
+# merchant guilds).
+INJECT:windmills_advance = { global_peasants_food_consumption = -0.05 }
+INJECT:efficient_logistics = { global_peasants_food_consumption = -0.05 }
+INJECT:more_merchants_age_of_trad = { global_peasants_food_consumption = -0.05 }

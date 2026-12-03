@@ -69,4 +69,7 @@ TRY_INJECT:country_base_values = {
 	army_maintenance_efficiency = 0.00001
 	navy_maintenance_efficiency = 0.00001
 	mercenary_maintenance_efficiency = 0.00001
+	# 2026-12-03 (Jan): peasants eat 10 % more everywhere; three first-age advances held by the advanced realms at the start
+	# take 5 % each back (advances/pp_x_peasant_food_advances.txt), so the less advanced get less from their land.
+	global_peasants_food_consumption = 0.10
 }

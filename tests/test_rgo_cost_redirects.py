@@ -114,13 +114,15 @@ def test_active_rgo_cost_assignments_are_generated_redirect_dependencies() -> No
     # EU5 1.4 added 15 country/culture advances and two static modifiers that cut RGO expansion cost.
     # Pasture Access is redirected by hand since 2026-10-11 (pp_estate_privilege_adjustments.txt), Efficient Mining
     # since 2026-10-24 (pp_local_resource_productivity_advances.txt): blocks the mod replaces keep one owner.
-    assert len(assignments) == 73
+    # Zero RGO branch (2026-12-03): the five expand-operations parliament issues are replaced (chance 0) and carry their
+    # redirect by hand (pp_expand_operations_off.txt), one per method.
+    assert len(assignments) == 68
     assert Counter(assignment.method for assignment in assignments) == {
-        "farming": 35,
-        "mining": 23,
-        "forestry": 6,
-        "hunting": 5,
-        "gathering": 4,
+        "farming": 34,
+        "mining": 22,
+        "forestry": 5,
+        "hunting": 4,
+        "gathering": 3,
     }
 
     # The engine ignores an inject into a block the mod replaces; those entries are rewritten whole (TRY_REPLACE).

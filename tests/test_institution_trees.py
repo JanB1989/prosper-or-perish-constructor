@@ -63,7 +63,8 @@ def test_the_file_touches_no_first_age_advance(result: it.Plan, before: dict[str
 def test_every_free_general_advance_from_the_second_age_is_listed_once(config: it.Config, before: dict[str, st.Advance]) -> None:
     free = it.free_advances(before)
     assert not set(config.moves) & config.keep
-    assert free == set(config.moves) | config.keep
+    assert not set(config.free_economy) & (set(config.moves) | config.keep)
+    assert free == set(config.moves) | config.keep | set(config.free_economy)
 
 
 def test_no_advance_outside_an_institution_carries_economy(config: it.Config, info: it.Buildings,
@@ -72,10 +73,26 @@ def test_no_advance_outside_an_institution_carries_economy(config: it.Config, in
     output, trade, tax, money, building, food, people, control, literacy, town right or road. The general advances
     and the country, culture, religion and government advances alike."""
     free, specific = it.outside_institutions(after)
-    assert free == config.keep
-    offenders = {key: config.economy_of(after[key], info) for key in sorted(free | specific)
+    assert free == config.keep | set(config.free_economy)
+    offenders = {key: config.economy_of(after[key], info) for key in sorted((free | specific) - set(config.free_economy))
                  if config.economy_of(after[key], info)}
     assert not offenders, dict(list(offenders.items())[:10])
+
+
+def test_free_economy_exceptions_hang_under_their_parent(config: it.Config, result: it.Plan,
+                                                        after: dict[str, st.Advance]) -> None:
+    """Jan's exceptions (2026-12-03): the Rotherham plough keeps its food relief in the free tree, four steps down under
+    Crown Power, so every region gets it about 1750-1765 (behind the Enlightenment it never reached Asia). Each stays
+    outside every institution, hangs under exactly its named parent and keeps its economy."""
+    assert config.free_economy == {"rotherham_plough": "crown_power_advance_revolutions"}
+    inside = it.inside_institutions(after)
+    for key, parent in config.free_economy.items():
+        assert result.free_economy[key] == parent
+        assert after[key].requires == [parent], key
+        assert key not in inside and parent not in inside, key
+        assert after[key].age == after[parent].age, key
+    plough = " ".join(st._flat(s) for s in after["rotherham_plough"].body)
+    assert "global_peasants_food_consumption" in plough
 
 
 def test_the_rule_names_what_it_must(config: it.Config, info: it.Buildings, before: dict[str, st.Advance]) -> None:

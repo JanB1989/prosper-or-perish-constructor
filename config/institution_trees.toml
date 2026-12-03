@@ -148,7 +148,6 @@ global_empire = "enlightenment_advance"
 insurance_companies = "enlightenment_advance"
 port_cost_distance_from_capital_choice_mil = "enlightenment_advance"
 postal_service = "enlightenment_advance"
-rotherham_plough = "enlightenment_advance"
 tax_assessor_advance = "enlightenment_advance"
 # age_6_revolutions: industrialization_advance
 clearing_house_advance = "industrialization_advance"
@@ -163,6 +162,15 @@ smithian_economics = "industrialization_advance"
 the_gold_standard = "industrialization_advance"
 town_rights_rev_advance = "industrialization_advance"
 urbanization = "industrialization_advance"
+
+# Jan's exceptions (2026-12-03): general advances that keep their economy in the free tree on purpose, each = the kept
+# advance of its age it hangs under. The Rotherham plough is Asia's late food relief: behind the Enlightenment it never
+# reached Asia (runs c6ce6766, 884e49e6, 472e9516: the Enlightenment never got there, Asian towns had the Scientific
+# Revolution only 1782-1832); in the free tree before 2026-11-29 every region held it by 1747-1762 (runs 669f8e8e,
+# 9c48e8ee). Four steps down, under Crown Power (every region 1747-1772), the replay gives half of every region the
+# plough by 1752-1762 and the world 977 M in 1837 instead of 813 (pp_workspace/growth_replay/model5_plough.py).
+[free_economy]
+rotherham_plough = "crown_power_advance_revolutions"
 
 # general advances that stay in the institution-free tree
 [keep]

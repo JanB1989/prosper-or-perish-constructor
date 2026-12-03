@@ -1,0 +1,28 @@
+﻿# Location scope: what an unrelieved Nile flood breaks (flavor_mam.45, events/DHE/flavor_MAM.txt; 2026-12-03, Jan).
+# The largest buildings of the location, one plus one for every five buildings standing there, each lose a quarter of
+# their levels and at least one (vanilla's earthquake effects take a quarter rounded down, which spares buildings of up
+# to three levels). The same pattern as vanilla's earthquakes: ordered_buildings_in_location, then the location effect
+# with prev = the building.
+pp_nile_flood_destroy_buildings = {
+	ordered_buildings_in_location = {
+		order_by = building_level
+		max = {
+			value = 1
+			add = {
+				value = location.num_buildings
+				divide = 5
+			}
+		}
+		location = {
+			change_building_level_in_location = {
+				building = prev.building_type
+				value = {
+					add = prev.building_level
+					multiply = -0.25
+					floor = yes
+					max = -1
+				}
+			}
+		}
+	}
+}

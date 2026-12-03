@@ -159,16 +159,6 @@ REPLACE:postal_service = {
 	sea_cost_on_distance_from_capital_when_maritime = -1
 }
 
-REPLACE:rotherham_plough = {
-	age = age_6_revolutions
-	icon = expanded_supply_trains
-	global_monthly_food_modifier = monthly_food_productivity_ultimate_bonus
-	requires = enlightenment_advance
-	global_food_capacity_modifier = 0.12
-	ai_weight = { add = 15 }
-	global_peasants_food_consumption = -0.15
-}
-
 REPLACE:tax_assessor_advance = {
 	age = age_6_revolutions
 	requires = enlightenment_advance
@@ -3688,6 +3678,18 @@ REPLACE:zab_biskra_fair = {
 	merchant_maintenance_efficiency = 0.1
 	tax_income_efficiency = small_tax_income_efficiency_bonus
 	requires = scientific_revolution_advance
+}
+
+# economy kept in the free tree on purpose ([free_economy]): under the advance named there
+
+REPLACE:rotherham_plough = {
+	age = age_6_revolutions
+	icon = expanded_supply_trains
+	global_monthly_food_modifier = monthly_food_productivity_ultimate_bonus
+	requires = crown_power_advance_revolutions
+	global_food_capacity_modifier = 0.12
+	ai_weight = { add = 15 }
+	global_peasants_food_consumption = -0.15
 }
 
 # required a moved advance: now under its nearest kept ancestor

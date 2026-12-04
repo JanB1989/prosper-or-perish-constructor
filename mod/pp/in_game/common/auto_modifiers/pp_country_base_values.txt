@@ -74,5 +74,7 @@ TRY_INJECT:country_base_values = {
 	# 2026-12-04 (Jan, Early food set 2: food tighter at the start, easing over the ages): 25 % more; four new advances,
 	# one at the start of the free tree of each of the ages 3-6, take 5 / 5 / 6 / 6 % back
 	# (advances/pp_age_farming_advances.txt); the seven together give back 37 %, 12 points more than this.
-	global_peasants_food_consumption = 0.25
+	# 2026-12-04 (Jan, Start food set 3): 35 %; the four age advances take 8 % each back, meritocracy 5 % (eight
+	# give-backs, 52 % together, 17 points more than this).
+	global_peasants_food_consumption = 0.35
 }

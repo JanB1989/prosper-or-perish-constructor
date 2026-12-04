@@ -153,7 +153,7 @@ class SimRules:
     free_land: float = 0.0              # fitted stand-in (0.4 x the drop below the start size) before the free-land modifiers below
     # free-land modifiers (pp_capacity_pressure_effects.txt), engine-scaled per location (migration.free_land_scales)
     abundant_peasant_food: float = -0.3     # abundant_free_land local_peasants_food_consumption (-0.5 until 2026-10-28, -0.4 until 2026-11-28)
-    available_peasant_food: float = -0.175  # available_free_land local_peasants_food_consumption (-0.32 until 2026-10-28, -0.25 until 2026-11-28)
+    available_peasant_food: float = -0.05   # available_free_land local_peasants_food_consumption (-0.32 until 2026-10-28, -0.25 until 2026-11-28, -0.175 until 2026-12-04)
     abundant_food: float = 1.5              # abundant_free_land local_monthly_food (foraging; 1.0 until 2026-12-02, Jan: a little more as a safety net)
     # prosperity (0..1 per location; the mod's prosperity inject: every settled pop type +40 % food at 100 %), dynamics
     # fitted on the 100-year run 1342-1437 (saves r7bee, 249k location pairs): dP/yr = +0.0181 x stored years

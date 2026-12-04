@@ -97,8 +97,23 @@ def test_victuals_start_stock_follows_the_injection() -> None:
     assert abs(got - (228.0 + 40.0)) < 1e-9
     sim.base["centre"]["development"] = 0.0          # ceiling 275 x 0.85 = 233.75 caps the total
     assert abs(Simulation.victuals_start_stock(sim, "centre", 100.0, 0.0, 5.0, 20.0) - (233.75 - 160.0 + 40.0)) < 1e-9
+    sim.stock_rule = dict(rule, inject=False)        # victuals in [start_market_stock] not_goods: the engine's own only
+    assert abs(Simulation.victuals_start_stock(sim, "centre", 100.0, 0.0, 5.0, 20.0) - 40.0) < 1e-9
     sim.stock_rule = None
     assert Simulation.victuals_start_stock(sim, "centre", 100.0, 0.0, 5.0, 20.0) == 0.0
+
+
+def test_victuals_get_no_start_stock() -> None:
+    """Start food set 3 (2026-12-04, Jan): the start market stock pass leaves victuals out (``[start_market_stock]
+    not_goods``), the generated on_action adds none, and the start food model reads the same list."""
+    from prosper_or_perish_constructor import start_market_stock as sms
+    from prosper_or_perish_constructor.worldbuilder.start_simulation import victuals_stock_rule
+
+    project = REPO / "constructor.toml"
+    assert "victuals" in sms.load_project_config(project).not_goods
+    rule = victuals_stock_rule(REPO, project)
+    assert rule is not None and rule["inject"] is False
+    assert "goods:victuals" not in (REPO / "mod" / "pp" / sms.OUTPUT).read_text(encoding="utf-8-sig")
 
 
 def test_settled_class_size_is_flat_room_plus_jobs_and_give_back() -> None:
@@ -189,7 +204,7 @@ def test_model_terms_follow_the_game_per_person() -> None:
     world = _comparison()["World"]
     assert abs(_f(world, "model_subsistence_per_idle") / _f(world, "game_subsistence_per_idle") - 1) < 0.02
     for term, tolerance in (("free_land", 0.35), ("rgo_statics", 0.35), ("serfdom", 0.8)):
-        model, game = _f(world, f"model_{term}_pct"), _f(world, f"game_{term}_pct")
+        model, game = _f(world, f"model_{term}_pct"), _f(world, f"game_{term}_pct") * SET3_FREE_LAND_RATIO.get(term, 1.0)
         assert abs(model / game - 1) < tolerance, (term, model, game)
     literacy = _f(world, "model_literacy_pct") / _f(world, "game_literacy_pct")
     assert 0.25 <= literacy <= 1.05, literacy
@@ -204,6 +219,19 @@ def test_model_terms_follow_the_game_per_person() -> None:
 # On the zero-RGO line (the live build, and the build the reference save came from) the model sits further below the
 # game: W Europe -14.5, E Europe -23.0, MENA -9.9, South Asia -3.0, East Asia -10.7, SE Asia -9.8, Other -19.0, world
 # -10.6 (2026-12-04). That gap is OPEN, not accepted: the bounds cover both lines so a drift beyond today's state fails.
+# Start food set 3 (2026-12-04, Jan: base value +35 %, meritocracy and the age advances give back more, available free
+# land -0.175 -> -0.05, no victuals start stock) changed the mod's numbers AFTER both reference saves were played, so the
+# game side of a term the set moved is no longer the game at today's numbers. The reference is not rebuilt from those
+# saves as if nothing changed; instead the game side is moved by the model's own response to the set, measured on 0.11
+# with the same build before and after (the model reproduces those terms per person, so the game at today's numbers
+# would move about as much): the settled balance at the game's mix (SET3_BALANCE_SHIFT, points of base consumption,
+# model after - before), the day-0 country peasant modifier (SET3_DAY0_SHIFT) and the free-land term (world ratio
+# after / before). Everything else compares as before. Rebuild the references from saves of a set-3 build to drop these.
+SET3_BALANCE_SHIFT = {"W Europe": -3.5, "E Europe": -5.7, "MENA": -4.6, "South Asia": -5.7, "East Asia": -3.2,
+                      "SE Asia": -2.3, "Other": -5.1, "World": -4.2}
+SET3_DAY0_SHIFT = {"country_modifier": {"W Europe": 6.30, "E Europe": 5.57, "MENA": 5.76, "South Asia": 6.97,
+                                        "East Asia": 3.68, "SE Asia": 6.47, "Other": 5.44, "World": 5.52}}
+SET3_FREE_LAND_RATIO = {"free_land": round(-1.27 / -4.24, 4)}   # model world free-land term after / before the set
 SETTLED_BOUNDS = {"W Europe": (-16.0, 0.0), "E Europe": (-25.0, -14.0), "MENA": (-11.0, 0.0), "South Asia": (-4.0, 4.0),
                   "East Asia": (-12.0, -1.0), "SE Asia": (-11.0, 1.0), "Other": (-22.0, -12.0), "World": (-12.0, -2.0)}
 # Day 0 against the month-1 save, per term (points of base consumption, model - game). The start privileges match
@@ -215,10 +243,10 @@ DAY0_TERM_EXCEPTIONS = {("East Asia", "privileges"): 8.0, ("World", "privileges"
 
 def test_model_balance_at_the_games_class_mix_stays_near_the_game() -> None:
     """The settled budget at the game's share of jobless workers against the game's rebuilt 1342 balance, per region
-    within ``SETTLED_BOUNDS``."""
+    within ``SETTLED_BOUNDS`` (the game side moved by ``SET3_BALANCE_SHIFT``)."""
     rows = _comparison()
     for region, (low, high) in SETTLED_BOUNDS.items():
-        value = _f(rows[region], "at_game_mix_minus_game_pct")
+        value = _f(rows[region], "at_game_mix_minus_game_pct") - SET3_BALANCE_SHIFT[region]
         assert low <= value <= high, (region, value)
 
 
@@ -230,7 +258,7 @@ def test_day0_terms_follow_the_month1_save() -> None:
         pytest.skip("no day-0 reference in the last build's comparison")
     for region in (*sft.REGIONS, "World"):
         for term, bound in DAY0_TERM_BOUNDS.items():
-            value = _f(rows[region], f"day0_{term}_minus_game0_pct")
+            value = _f(rows[region], f"day0_{term}_minus_game0_pct") - SET3_DAY0_SHIFT.get(term, {}).get(region, 0.0)
             assert abs(value) <= DAY0_TERM_EXCEPTIONS.get((region, term), bound), (region, term, value)
 
 

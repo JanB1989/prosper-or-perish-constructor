@@ -1247,7 +1247,9 @@ Jan: "we reduce ship prices. Make them fair, there should be upgrades ... in con
   At the start groups 9 / 8 / 7 / below eat -5 / 0 / +5 / +10 % (36 / 23 / 17 / 24 % of the world's people; China and
   Delhi group 9). `ppc start-tech apply` copies the lines into the advances it rewrites (windmills, merchant guilds);
   only the generated files may patch mod-created advances (tests/test_advance_tree.py), so the heavy plough was not used.
-  The start food validator does not read advance food modifiers. Not tested in game.
+  Not tested in game. Since 2026-12-04 (Early food set 2, its own section) the base value is +25 %, so groups 9 / 8 /
+  7 / below eat +10 / +15 / +20 / +25 % at the start, and the start food model reads the base value and these three
+  give-backs by group.
 - What: every country of the 1337 setup starts in a group 1..9 and gets the general first-age advances whose level is
   at most its group; group 9 = what a vanilla level-3 country held. Design: `config/starting_technology.toml` (levels,
   `[requires]`, `[research_cost]`, `[ai_weight]`, `[specific_remap]`, `[floors]`, `[caps]`: societies of pops are written at level 1 and hold nothing, as in vanilla). Groups:
@@ -1824,7 +1826,9 @@ the economy", and roads go too. Everything that does hangs in an institution tre
   Replay on run c6ce6766 (`pp_workspace/growth_replay/model5_plough.py`, change against the run, no AI building
   response): half of every region by 1752-1762, world 977 M in 1837 (813), growth 1767-1802 0.50 %/yr (0.25), South
   Asia 183 M (137), East Asia 233 M (197), Western Europe 180 M (160). Its AI weight stays 15: the timing comes
-  without more. A `[free_economy]` entry names the kept advance of its age it hangs under; the pass checks the parent
+  without more. Since 2026-12-04 the four farming advances of Early food set 2 (one per age 3-6, directly under the
+  age's free root, peasant food -5 / -5 / -6 / -6 %, AI weight 300) are entries too (section "Early food set 2").
+  A `[free_economy]` entry names the kept advance of its age it hangs under; the pass checks the parent
   and keeps the entry out of the reparenting; `test_free_economy_exceptions_hang_under_their_parent` pins the list.
 - **Kept on purpose, to name when the rule is discussed:** crown power, court spending efficiency, the colonial
   advances, life expectancy and disease resistance, research speed and institution growth bonuses in national trees,
@@ -2775,6 +2779,39 @@ fixed separately with building buffs. Together with the Purveyor's Store (sectio
   points; Europe's stores rise 1.8 months because the same stock feeds fewer people.
 - Dataset trap found on the way: per-building goods flows are wrong for Taverns and Granges (staffed ones 1000x too
   small); rebuilt from staffing, Taverns take 78-96 % of all victuals before 1500 and Yards make about 60 %.
+
+## Early food set 2 (2026-12-04, Jan; not tested in game)
+
+Goal: food is tighter at the start of a game and eases over the ages; moving people into work costs less food. Sized
+in the growth replay (`pp_workspace/growth_replay/model6_prosperity.py`, mode `fit`, set A).
+
+- **Peasants eat more at the base:** country base value `global_peasants_food_consumption` 0.10 -> 0.25
+  (`auto_modifiers/pp_country_base_values.txt`, hand-written). The three first-age advances that give 5 % each back
+  (`advances/pp_x_peasant_food_advances.txt`, levels 7 / 8 / 9 of the starting technology ladder) stay, so at the
+  start groups 9 / 8 / 7 / below eat +10 / +15 / +20 / +25 %.
+- **Four new advances give it back, one per age 3-6** (`advances/pp_age_farming_advances.txt`, text
+  `localization/english/pp_age_farming_advances_l_english.yml`): Double Cropping (`pp_double_cropping_advance`, -5 %),
+  Green Manuring (`pp_green_manuring_advance`, -5 %), Agricultural Manuals (`pp_agricultural_manuals_advance`, -6 %),
+  Selective Breeding (`pp_selective_breeding_advance`, -6 %). Each hangs directly under its age's free root (the
+  Public Health advance with depth 0: `surgery_advance`, `pharmacology_advance`, `sanitation_advance`,
+  `vaccination_advance`), needs no institution, has no potential, the age's normal research cost and `ai_weight = {
+  add = 300 }` (the top plain weight of the mod, Written Alphabet's; the AI ignores research cost and values peasant
+  food little, so without it the advances would lie). They are `[free_economy]` entries in
+  `config/institution_trees.toml` like the Rotherham plough. Icons: vanilla country advance icons about farming
+  (`ayu_floating_rice`, `fla_prospering_agriculture`, `dan_danish_agriculture`, `zmw_experienced_cattle_herder`). All
+  seven together give back 37 %, 12 points more than the base takes (before the other food advances).
+- **Upper classes eat less** (`pop_types/pp_pop_adjustments.txt`): `pop_food_consumption` nobles 25 -> 20, clergy
+  6.5 -> 5, burghers 6.5 -> 5, laborers 1.5 -> 1.25, soldiers 4 -> 3.5; peasants 1.0, slaves 0.5, tribesmen 0 stay.
+- **Literate peasants:** the peasants' `literacy_impact` `local_peasants_food_consumption` -0.3 -> -0.35.
+- **Start model:** the start budget, planner and validator read the class rates from the pop types file as before,
+  and now multiply the peasants' rate by (1 + the owner's country-wide peasant food modifier at the start) = the base
+  value + the first-age give-backs its ladder group holds (`start_placement.country_peasant_food`,
+  `Simulation.pop_food_rate`; report `start_placement.json` `peasant_food_modifier`). Before this the start model read
+  neither the base value nor the advances (the 12-03 +10 % was left out). Unowned land carries none of it; laws
+  (serfdom and the like) and the harvest roll's base stay as they were. Both mod files are World Builder stage inputs
+  (`cli.WORLDBUILDER_MOD_INPUTS`).
+- Tests: `tests/test_institution_trees.py` (the four advances, their place, weight and food line, and the sum with the
+  base value), `tests/test_start_food_model.py` (the start modifier per group), `tests/test_literate_peasants.py`.
 
 ## Start Investment Report (2026-11-30)
 

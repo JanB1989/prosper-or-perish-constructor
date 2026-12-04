@@ -34,7 +34,7 @@ def test_peasants_literacy_impact_carries_land_and_food() -> None:
     peasants = _blocks(POPS)["REPLACE:peasants"]
     impact = _impact(peasants, "literacy_impact")
     assert impact["local_population_capacity"] == 10
-    assert impact["local_peasants_food_consumption"] == -0.3
+    assert impact["local_peasants_food_consumption"] == -0.35
     # the land bars' marker is the same land (the bars cannot read a pop type's share of the capacity)
     assert impact["local_pp_literate_peasant_land"] == impact["local_population_capacity"]
     # no percentage capacity: it would multiply negative sums and break the land bars

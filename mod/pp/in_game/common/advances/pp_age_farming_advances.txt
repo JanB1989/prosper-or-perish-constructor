@@ -1,0 +1,47 @@
+﻿# Early food set 2 (2026-12-04, Jan): food is tighter at the start of a game and eases over the ages. Peasants eat 25 %
+# more by the country base value (auto_modifiers/pp_country_base_values.txt; the three first-age advances of
+# advances/pp_x_peasant_food_advances.txt give 5 % each back), and one farming advance per age from the third on gives
+# 5 / 5 / 6 / 6 % back. Sized in the growth replay (pp_workspace/growth_replay/model6_prosperity.py, mode fit, set A).
+#
+# Each hangs directly under its age's free root (the Public Health advance with depth 0), in the institution-free part of
+# the general tree: every country may research it, institutions or not. That is an exception to the rule that the free
+# trees hold no economy, listed in [free_economy] of config/institution_trees.toml (tests/test_institution_trees.py).
+# The AI picker ignores research cost and values peasant food little, so each carries the top weight the mod uses for a
+# plain advance (Written Alphabet, config/starting_technology.toml [ai_weight]): every AI takes it early in its age.
+# Research cost: the age's normal one. Icons: vanilla country advances about farming.
+
+# Age of Discovery: two harvests a year from the same field (early-ripening rice, winter grain after the summer crop).
+pp_double_cropping_advance = {
+	age = age_3_discovery
+	icon = ayu_floating_rice
+	requires = surgery_advance
+	global_peasants_food_consumption = -0.05
+	ai_weight = { add = 300 }
+}
+
+# Age of Reformation: legumes and green crops ploughed back into the soil instead of bare fallow.
+pp_green_manuring_advance = {
+	age = age_4_reformation
+	icon = fla_prospering_agriculture
+	requires = pharmacology_advance
+	global_peasants_food_consumption = -0.05
+	ai_weight = { add = 300 }
+}
+
+# Age of Absolutism: printed farming handbooks and almanacs carry the best practice of each region to its villages.
+pp_agricultural_manuals_advance = {
+	age = age_5_absolutism
+	icon = dan_danish_agriculture
+	requires = sanitation_advance
+	global_peasants_food_consumption = -0.06
+	ai_weight = { add = 300 }
+}
+
+# Age of Revolutions: herds and seed bred from the best animals and plants.
+pp_selective_breeding_advance = {
+	age = age_6_revolutions
+	icon = zmw_experienced_cattle_herder
+	requires = vaccination_advance
+	global_peasants_food_consumption = -0.06
+	ai_weight = { add = 300 }
+}

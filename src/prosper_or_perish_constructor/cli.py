@@ -91,6 +91,8 @@ WORLDBUILDER_CODE_AND_DATA = (
 WORLDBUILDER_MOD_INPUTS = (
     "in_game/map_data",
     "main_menu/setup",
+    "in_game/common/advances/pp_x_peasant_food_advances.txt",        # start food: peasant food give-backs by group
+    "in_game/common/auto_modifiers/pp_country_base_values.txt",      # start food: peasant food base value
     "in_game/common/building_types",
     "in_game/common/climates",
     "in_game/common/diseases",

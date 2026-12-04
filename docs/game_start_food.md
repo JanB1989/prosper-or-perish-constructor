@@ -17,7 +17,7 @@ budget models that state rather than the files:
 
 - **Setup promotion.** The vanilla pops file is almost all peasants; at tick 0
   the game promotes millions of them into nobles, clergy, burghers, laborers and
-  soldiers (nobles eat 25 food per 1,000, peasants 1). Per location the promoted
+  soldiers (nobles eat 20 food per 1,000, peasants 1). Per location the promoted
   amount is `const + per 1,000 pops x pop + per development point x development`
   (`[worldbuilder.start.engine_promotion_linear]`, fitted on the day-0 save
   `nb.eu5`); the per-1,000 shares in `[worldbuilder.start.engine_promotion]` are
@@ -121,6 +121,12 @@ pools; production = `base_food_consumption + cached_structural_food_change`):
   Victualling Yards -60 per staffed level.
 - **Day 0**: no farm runs Provisioning and no cookshop Serve yet (see *Day-0
   stores*), so `day0_production` leaves the Province Food out.
+
+Peasants eat their rate times (1 + the owner's country-wide peasant food modifier at
+the start): the country base value plus the first-age give-backs its starting
+technology group holds (`start_placement.country_peasant_food`; Early food set 2,
+2026-12-04: +25 %, groups 9 / 8 / 7 / below +10 / +15 / +20 / +25 %). Unowned land
+carries none of it; laws are not read.
 
 Per pool the budget reports `demand` (pops' food plus overpopulation), `R` =
 (subsistence + building food) / demand without trade, `structural_balance`,

@@ -504,6 +504,22 @@ class Simulation:
     food_model = fm.FoodModelConfig()
     yield_k: dict = {}         # location -> food per 1,000 jobless peasants/slaves (start_food_model_v2)
     tech_gate = None           # start_technology.StartBuildingGate; None keeps every building (no ladder)
+    # country-wide global_peasants_food_consumption at game start (start_placement.country_peasant_food): the base value
+    # for every owner, plus the first-age give-backs its starting technology group holds; unowned land carries none
+    peasant_food_base: float = 0.0
+    peasant_food_by_owner: dict = {}
+    owners: dict = {}          # location -> owning country (set in __init__)
+
+    def peasant_food_modifier(self, owner) -> float:
+        if not owner:
+            return 0.0
+        return float(self.peasant_food_by_owner.get(owner, self.peasant_food_base))
+
+    def pop_food_rate(self, owner, kind) -> float:
+        """Food a 1,000 pops of ``kind`` eat a month under ``owner``: the pop type's rate, peasants times (1 + the
+        country's peasant food modifier). Location modifiers (overpopulation, free land, harvests) add on top elsewhere."""
+        rate = float(self.food.get(kind, 0.0))
+        return rate * (1.0 + self.peasant_food_modifier(owner)) if kind == "peasants" else rate
 
     def __init__(
         self,
@@ -1302,7 +1318,7 @@ class Simulation:
             cap_rows = []
             for tag in tags:
                 types = self.location_pops(tag, converted[tag])
-                demand += sum(n * self.food.get(kind, 0) for kind, n in types.items())
+                demand += sum(n * self.pop_food_rate(group[0], kind) for kind, n in types.items())
                 here = sum(max(0.0, n) for n in types.values())
                 pop += here
                 if here > 0:                              # the tribal share's flat food (tribesmen pop_percentage_impact)
@@ -1528,7 +1544,8 @@ class Simulation:
             + float(self.food_model.cookshop_serve_share) * float(self.province_food.get(self.COOKSHOP, 0.0))
             + float(self.food_model.cookshop_drink_food)
             - num["employment_size"] * self.location_yield(tag)
-            - num["employment_size"] * max(0, self.food.get(num["pop_type"], 0) - self.food.get("peasants", 0))
+            - num["employment_size"] * max(0, self.pop_food_rate(self.owners.get(tag), num["pop_type"])
+                                           - self.pop_food_rate(self.owners.get(tag), "peasants"))
         )
 
     # ------------------------------------------------------------------ food chain v2 (deficit and surplus pools)
@@ -2401,6 +2418,11 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
 
     if (Path(repo) / start_technology.CONFIG).is_file():
         sim.tech_gate = start_technology.StartBuildingGate.load(repo, vanilla_root, mod_root)
+    sim.peasant_food_base = sp.load_peasant_food_base(mod_root)
+    if sim.tech_gate is not None:
+        sim.peasant_food_by_owner = sp.country_peasant_food(
+            sim.peasant_food_base, sp.load_peasant_food_advances(mod_root),
+            start_technology.load_ladder(repo).levels, sim.tech_gate.groups)
     sim.lay_foundations((cfg.raw.get("start") or {}).get("foundations"))
     sim.drop_invalid()
     sim.drop_locked()
@@ -2652,6 +2674,10 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
             "removed_levels": sum(int(r["levels"]) for r in tech_rows if r["source"] == "setup"),
             "placements_skipped": sum(r["source"] == "placement" for r in tech_rows),
             "table": str(start_technology.REMOVED_REPORT),
+        },
+        "peasant_food_modifier": {   # country-wide global_peasants_food_consumption at the start -> countries
+            "base": sim.peasant_food_base,
+            "countries": dict(sorted(Counter(sim.peasant_food_by_owner.values()).items())),
         },
         "merchant_houses": {"rows": len(merchant_houses), "kept": sum(r["after"] > 0 for r in merchant_houses),
                             "levels_before": sum(r["before"] for r in merchant_houses),

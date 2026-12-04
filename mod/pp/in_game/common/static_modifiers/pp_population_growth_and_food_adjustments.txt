@@ -2,17 +2,19 @@
 # Generally the idea is to disentangle pop growth from everything that has nothing to do with food growth (mostly)
 # If you provide a lot of food in the province, growth is massively increased, if not provinces grow very little
 # This modifier is population growth impact at 100 prosperity (linearly scaled down if lower)
+# 2026-12-04 (Jan): every class eats 20 % more at full prosperity (40 % before; halved to try it: prosperity rises to
+# about 0.45 within the first decades and stays there, so the line was a flat extra, not a slope).
 TRY_INJECT:prosperity = {
 	local_population_growth = -0.002
 	local_prosperity_decay = 0.005
 	local_monthly_development = 0.001
 	local_monthly_development_modifier = 0.25
-	local_nobles_food_consumption = 0.40
-	local_clergy_food_consumption = 0.40
-	local_burghers_food_consumption = 0.40
-	local_laborers_food_consumption = 0.40
-	local_soldiers_food_consumption = 0.40
-	local_peasants_food_consumption = 0.40
+	local_nobles_food_consumption = 0.20
+	local_clergy_food_consumption = 0.20
+	local_burghers_food_consumption = 0.20
+	local_laborers_food_consumption = 0.20
+	local_soldiers_food_consumption = 0.20
+	local_peasants_food_consumption = 0.20
 	local_unrest = -0.03
 }
 # I think it makes some sense for people to die when looting

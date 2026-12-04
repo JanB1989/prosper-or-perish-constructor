@@ -2931,3 +2931,16 @@ Sources and the ladder script: `pp_workspace/history_buildup/` (`ladder.py`, `im
 Expected (from the buildup study: the AI reacts weakly to price): the brake falls on India 1450-1600 and Japan through
 paddies and irrigated fields (about double their old price), on Europe early through field management, and on poor
 realms; wet-ground and dry-land works stay cheap per level because a level gives half the land.
+
+## Prosperity eats half, goods demand by age works (2026-12-04, Jan; not tested in game)
+
+- **Prosperity**: every class eats 20 % more at full prosperity (40 % before; `prosperity` inject in
+  `static_modifiers/pp_population_growth_and_food_adjustments.txt`; the start food simulation's
+  `prosperity_consumption` follows). Jan: "half the prosperity impact on food consumption. We'll try that".
+- **Goods demand by age**: EU5 1.4.9 reads an age's `goods_demand` block only for the age tooltip; pop demand never
+  sees it. The same keys work in the age's `modifier` block (country modifiers). `age/pp_age_adjustments.txt` repeats
+  vanilla's per-age values there (liquor, tobacco, coffee, sugar, tea: e.g. sugar -25 % in the first age, +175 % in the
+  sixth; tobacco -75 % to +150 %) and carries the mod's medieval fur fashion there too.
+  `tests/test_age_goods_demand.py` keeps the values equal to vanilla's block. If a game patch makes `goods_demand`
+  work, the values would count twice: remove the lines then. The age tooltip shows the values twice (the dead block
+  and the modifier). Tea's and coffee's event demand (`prices.7`, `coffee_boom_happened`) adds on top.

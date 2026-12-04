@@ -5150,7 +5150,8 @@ WB_BLIND_STATIC_KEYS = (
     "local_merchant_capacity",
     "local_merchant_power",
     "local_institution_growth_modifier",
-    "maximum_stockpile_capacity",
+    # maximum_stockpile_capacity left this list 2026-12-04: the start food model reads the start market stock, which
+    # is capped by the markets' stock ceilings (start_market_stock.py), so a change of it must rerun the stage
     "local_trade_center_power",
 )
 _WB_BLIND_STATIC_LINE = re.compile(rb"\s*(?:" + "|".join(WB_BLIND_STATIC_KEYS).encode() + rb")\s*=\s*[-+]?[0-9.]+")

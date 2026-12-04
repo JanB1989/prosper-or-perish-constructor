@@ -119,6 +119,11 @@ class FoodTerms:
     winter: dict[str, dict[str, float]] = field(default_factory=dict)       # winter level -> pop type -> consumption
     winter_by_climate: dict[str, str] = field(default_factory=dict)         # climate -> its winter level
     winter_share: float = 0.0          # share of the year the winter lines apply (months / 12 x scale)
+    # the food privileges and law policies the AI enacts in its first years (third round, 2026-12-04;
+    # config/start_food_ai_adoptions.csv, ``ai_adoptions``): the settled budget counts all of them, the day-0 budget
+    # those enacted in the first month
+    adopted_lines: dict[str, dict[str, float]] = field(default_factory=dict)        # country -> pop type -> consumption
+    adopted_lines_day0: dict[str, dict[str, float]] = field(default_factory=dict)
 
     def winter_level(self, climate: str | None) -> str:
         key = str(climate or "")
@@ -132,9 +137,11 @@ class FoodTerms:
 
     def location(self, types: Mapping[str, float], rates: Mapping[str, float], *, pop_k: float, capacity_k: float,
                  raw_material: str | None, owner: str | None, staffed: Mapping[str, float] = (),
-                 prosperity: float = 0.0, climate: str | None = None) -> dict[str, float]:
+                 prosperity: float = 0.0, climate: str | None = None, settled: bool = False) -> dict[str, float]:
         """Consumption change (food a month, + eats more) of one location by term, and its foraging food. ``types``
-        are the pops (thousands), ``rates`` the pop types' own food per 1,000 (the modifiers multiply the base rate)."""
+        are the pops (thousands), ``rates`` the pop types' own food per 1,000 (the modifiers multiply the base rate).
+        ``settled``: the privileges include all the AI enacts in its first years (``adopted_lines``), else those of
+        the first month (``adopted_lines_day0``)."""
 
         def eat(lines: Mapping[str, float]) -> float:
             return sum(max(0.0, types.get(t, 0.0)) * float(rates.get(t, 0.0)) * v for t, v in lines.items())
@@ -155,7 +162,8 @@ class FoodTerms:
             "serfdom": self.serfdom_by_owner.get(owner, 0.0) * eat(self.serfdom),
             "kitchens": eat(kitchens),
             "prosperity": max(0.0, prosperity) * eat(self.prosperity),
-            "privileges": eat(self.country_lines.get(owner, {})),
+            "privileges": eat(self.country_lines.get(owner, {}))
+            + eat((self.adopted_lines if settled else self.adopted_lines_day0).get(owner, {})),
             "winter": self.winter_share * eat(self.winter.get(self.winter_level(climate), {})) if self.winter_share else 0.0,
         }
 
@@ -483,3 +491,94 @@ def country_food(rules, vanilla_root: Path, mod_root: Path, countries=None) -> C
             out.societal_output[c.tag] = sv_output
     out.sources = dict(sorted(used.items(), key=lambda kv: -kv[1]))
     return out
+
+
+# --------------------------------------------------------------------------------------------- the first five years
+# Measured from the game's own saves (third round, 2026-12-04; tools/start_food_game_rates.py,
+# pp_workspace/demand_study/start_food_europe_gap.md): what the AI enacts and researches in its first years, and the
+# peasants' start literacy.
+AI_ADOPTIONS = Path("config/start_food_ai_adoptions.csv")
+AI_ADVANCES = Path("config/start_food_ai_advances.csv")
+PEASANT_LITERACY = Path("config/start_peasant_literacy.csv")
+DAY0_ADOPTION_DATE = 13370501      # enacted in the first month (China's noble_serfdom_rights of 1337.5.1): day 0
+
+
+def _rows(path: Path) -> list[dict[str, str]]:
+    import csv
+
+    if not Path(path).is_file():
+        return []
+    with Path(path).open(encoding="utf-8") as handle:
+        return list(csv.DictReader(line for line in handle if not line.startswith("#")))
+
+
+def _date_number(text: str) -> int:
+    parts = [int(v) for v in str(text).split(".")[:3]]
+    return parts[0] * 10000 + parts[1] * 100 + parts[2]
+
+
+def policy_laws(vanilla_root: Path, mod_root: Path) -> dict[str, str]:
+    """law policy -> the law it belongs to (the law blocks of the game's and the mod's files, as ``object_lines``)."""
+    from prosper_or_perish_constructor import start_technology as st
+
+    folder, _ = COUNTRY_OBJECTS["policy"]
+    out = {}
+    for law, body in st._definitions(Path(vanilla_root), Path(mod_root), folder).items():
+        for stmt in body:
+            if stmt.is_block and stmt.key and st._is_policy(stmt):
+                out[str(stmt.key)] = str(law)
+    return out
+
+
+def ai_adoptions(repo: Path, objects: Mapping[str, Mapping[str, Mapping[str, float]]], countries=(),
+                 laws: Mapping[str, str] | None = None) -> tuple[dict[str, dict[str, float]], dict[str, dict[str, float]]]:
+    """(settled lines, day-0 lines) per country: the consumption lines of the food privileges and
+    law policies the AI enacted after the start in every reference run (``AI_ADOPTIONS``). The rule: the two food
+    privileges (noble_serfdom_rights, partial_yield) have empty ``potential`` and ``allow`` blocks, so any country can
+    enact them at once; which countries the AI makes enact them is its choice, the same in both runs for the large
+    ones (Castile, England, Naples, Bohemia, China yes; France, the Mamluks, the Hafsids no), so the model takes what
+    every run did. An object the country's setup already holds is not counted twice (``countries``:
+    start_technology.country_blocks); a new policy replaces its law's setup policy (``laws``: ``policy_laws``), whose
+    lines then go. None of the enacted objects carries a Province Food output line (checked in the tests)."""
+    setup = {c.tag: c for c in countries}
+    laws = dict(laws or {})
+    lines: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
+    lines0: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
+    for row in _rows(Path(repo) / AI_ADOPTIONS):
+        tag, kind, obj = row["tag"], row["kind"], row["object"]
+        c = setup.get(tag)
+        if c is not None and (obj in c.privileges or obj in {pol for _, pol in c.laws}):
+            continue
+        eat, _ = food_lines_of(objects.get(kind, {}).get(obj, {}))
+        eat = dict(eat)
+        if kind == "policy" and c is not None and obj in laws:
+            for law, old in c.laws:
+                if laws.get(old) == laws[obj] or law == laws[obj]:
+                    old_eat, _ = food_lines_of(objects.get("policy", {}).get(old, {}))
+                    for t, v in old_eat.items():
+                        eat[t] = eat.get(t, 0.0) - v
+        day0 = _date_number(row["date"]) <= DAY0_ADOPTION_DATE
+        for t, v in eat.items():
+            lines[tag][t] += v
+            if day0:
+                lines0[tag][t] += v
+
+    def clean(d):
+        return {k: {t: v for t, v in x.items() if abs(v) > 1e-12} for k, x in d.items()
+                if any(abs(v) > 1e-12 for v in x.values())}
+
+    return clean(lines), clean(lines0)
+
+
+def ai_advances(repo: Path) -> dict[str, set[str]]:
+    """country -> the peasant food advances it held in every reference run five years in (``AI_ADVANCES``)."""
+    out: dict[str, set[str]] = defaultdict(set)
+    for row in _rows(Path(repo) / AI_ADVANCES):
+        out[row["tag"]].add(row["advance"])
+    return dict(out)
+
+
+def peasant_literacy_from_game(repo: Path) -> dict[str, float]:
+    """country -> the peasants' literacy (0..1) in the month-1 reference save (``PEASANT_LITERACY``): the game's own
+    start literacy, cultural and religious sources included, which ``peasant_literacy_by_owner`` leaves out."""
+    return {row["tag"]: float(row["literacy"]) for row in _rows(Path(repo) / PEASANT_LITERACY)}

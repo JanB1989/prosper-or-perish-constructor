@@ -126,9 +126,10 @@ pools; production = `base_food_consumption + cached_structural_food_change`):
 Peasants eat their rate times (1 + the owner's country-wide peasant food modifier at
 the start): the country base value plus the first-age give-backs its starting
 technology group holds (`start_placement.country_peasant_food`; Early food set 2,
-2026-12-04: +25 %, groups 9 / 8 / 7 / below +10 / +15 / +20 / +25 %; Start food set 3, same day: +35 %, and
-`meritocracy_advance` gives 5 % back too, see "Start food set 3" below). Unowned land carries none of it; laws are not
-read.
+2026-12-04: +25 %, groups 9 / 8 / 7 / below +10 / +15 / +20 / +25 %; Start food set 3, same day: +35 % for a few
+hours, back to +25 % that night, and `meritocracy_advance` gives 5 % back too, see "Start food set 3" below). The
+settled budget adds the peasant food advances the AI researched by 1342 in both reference runs (third round,
+`config/start_food_ai_advances.csv`). Unowned land carries none of it.
 
 Per pool the budget reports `demand` (pops' food plus overpopulation), `R` =
 (subsistence + building food) / demand without trade, `structural_balance`,
@@ -310,6 +311,47 @@ still the old numbers' game); the day-0 country modifier against the month-1 sav
 3,298; farms and other staple buildings 33,029 -> 35,689 levels. Validator: food pools losing >= 25 % 7 -> 12, world
 population +3.95 % -> +3.53 %. The comparison tests move the game side by the model's own before / after change
 (`tests/test_start_food_reference.py`, `SET3_*`) until the references are rebuilt from a set-3 build.
+
+### Third round (2026-12-04 night, Jan: "fix the simulation so that you get it actually right")
+
+The term-by-term closure for Europe (`pp_workspace/demand_study/start_food_europe_gap.md`) named what the model left
+out; this round takes it from the game's own saves (`tools/start_food_game_rates.py`, runs bb34ce62 and 14f33d06):
+
+- **Taverns run as far as they are staffed.** `tavern_staffed_share_settled` 0.27 (1342: W Europe 0.29, E Europe 0.28,
+  world 0.27) and `tavern_staffed_share_day0` 0.38 (month 1, with the start victuals stock the mod no longer gives, so an
+  upper bound) in `[worldbuilder.start.food_model]`; the staffed levels serve, limited by the victuals their market makes
+  (day 0 plus the engine's own two months). The victuals limit stays in the settled budget too: in 1342 E Europe made 28
+  victuals a month and bought 54-56 (MENA 38-40 / 42-48, Other 26-27 / 40-45), the rest came from the start stock and
+  trade, and that stock is gone. Without the limit the model matched the game's Tavern term (W 5.5 / 5.3, E 12.1 / 10.8
+  points of base) but put Taverns where no victuals are made, and the validator lost 173 pools.
+- **Privileges the AI enacts.** `noble_serfdom_rights` and `partial_yield` have empty `potential` and `allow`, so every
+  country can enact them at once; whether the AI does is its choice, the same in both runs for the large countries
+  (Castile, England, Naples, Bohemia, China yes; France, the Mamluks, the Hafsids, Majapahit no). Rule: the settled budget
+  counts every food privilege or policy the AI enacted in both runs (`config/start_food_ai_adoptions.csv`: 231 + 70
+  privileges, 85 policies), the day-0 budget those of the first month (China's of 1337.5.1); a new policy replaces its
+  law's setup policy (`start_food_terms.ai_adoptions`).
+- **Jobs the game does not fill.** Buildings without food fill the share of their jobs the game filled
+  (`config/start_job_fill.csv`, day 0 / settled: market villages 0.45 / 0.21, masons 0.09 / 0.10, sand pits 0.39 / 0.03,
+  breweries 0.36 / 0.00); the rest are jobless and farm. The same workers feed the job room's settled class size.
+- **The store five years in.** The settled budget reads the store curve at the store the validator's own rule reaches
+  60 months in (`settled_refill_months`): the start store cut to 8 months for gaining pools, then the monthly refill.
+  Result by region: W Europe 18.5 (game 18.7-20.5), E Europe 16.5 (17.0-17.9), MENA 17.1 (16.3-17.4), South Asia 17.5
+  (16.5-17.5); East Asia 15.9 against 21.0-21.6 (the model gives it less surplus).
+- **Advances and literacy.** The settled country peasant modifier adds the peasant food advances held in both 1342
+  saves; both budgets read the peasants' start literacy from the month-1 save (`config/start_peasant_literacy.csv`).
+- Not done: the Cookshops and Granges the AI builds in the first five years (validator only, W +0.8, E +1.2 points), and
+  the province-level pattern of the game's residual (flat food 1.1-1.45 x, Provisioning 0.45-0.75 x its rebuilt value).
+
+Same night (Jan): base value back to +25 %, the age advances to 5 / 5 / 6 / 6 %, `food_target_ratio` 1.0 again.
+
+Model against the game on 0.11, before (set 3, ratio 0.85) -> after: settled balance W Europe -7.2 -> +13.0 (game
++26.8), E Europe -5.9 -> +11.4 (+46.2), MENA -11.1 -> +3.8 (+25.1), South Asia +19.6 -> +30.2 (+31.4), East Asia -2.2 ->
++18.0 (+25.3), world +0.5 -> +17.1 (+28.5). At the game's class mix and with the game moved to today's free-land line:
+W Europe +0.7, E Europe -12.6, MENA -1.2, South Asia +0.4, East Asia -0.4, SE Asia -1.9, Other -12.9, world -1.7 (E
+Europe and Other: the Taverns the start stock fed). On 0.11 the raw settled balance stays below the game because the
+RGOs keep their laborers (9.3 M in W Europe against the zero-RGO game's 4.0 M). Planner, start script food gold per
+1,000 people: W Europe 32.1 -> 29.5, E Europe 24.4 -> 24.2, MENA 16.0 -> 15.5, South Asia 10.7 -> 9.7, East Asia 17.2
+-> 13.7. Validator: food pools losing >= 25 % 13 -> 8, starving pools 611 -> 331, world +3.6 % -> +3.9 %.
 
 ## Placement v2
 

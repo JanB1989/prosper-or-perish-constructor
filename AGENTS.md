@@ -2147,6 +2147,30 @@ no AI condition.
 - Tests: `test_building_upgrade_chains.py` (site trigger, owner in allow), `test_project_config.py` (transport costs,
   colonial nation caps and focus), `test_stockpile_prices.py` (tobacco and sugar demand).
 
+## Atlantic Supply: Plantation Edge and Wide Sugar and Cotton Farms (2026-12-04, Jan; not tested in game)
+
+- Why (study `pp_workspace/trade_benchmark/atlantic_supply_design.md`, run 28166d52): the slave plantation netted
+  0.91-0.93 a level at base prices against 1.13-1.54 for the free-labour farms of its crop, so few were built; the Old
+  World met its own sugar and cotton demand with land to spare. Jan: "Yes, 1 and 2 sound fine. Do that."
+- **Plantation edge:** the sugar, cotton and tobacco plantations' crop outputs x1.4 (base method 0.300 -> 0.420,
+  worked method 0.667 -> 0.934), goods inputs kept. The labour pass then set the base method's labour 0.18 -> 0.25
+  (its `base` class is a share of output). Net per level at base prices: sugar 2.02 (best free tier 1.26, 1.61x),
+  cotton 2.01 (1.51, 1.34x), tobacco 2.00 (1.54, 1.30x). The worked methods carry a `profit_percent` allow rule.
+  Plantations keep 10 land a level and their level-scaling scores.
+- **Wide sugar and cotton farms:** `sugarcane_farm`, `trapiche_sugarcane_farm`, `cotton_farm`, `market_cotton_farm`
+  are the farm-land class `wide_cash_crop` (20 land a level, was `plantation`, 10); everything else follows the class
+  (blueprint `local_population_capacity`, farm max levels, `pp_farm_land_class_20`, land bars, start placement).
+  Europedia Rural Capacities has a row of its own for them. Tobacco farms and the plantations stay at 10. On `0.11` the
+  start places none of these farms (RGOs make the crops), so the start does not move; on the zero-RGO line the
+  RGO-building step (sugar 111 / cotton 325 levels at 10 land, 139 / 430 refused for land) will place fewer: measure
+  in its build before relying on the study's "start fits" (that was a regional ceiling, not the per-location step).
+- **Columbian exchange: not changed.** The transfer costs 100 gold + 5 prestige (vanilla `move_good_to_new_location`,
+  no cooldown); the AI ticks every 60 months, up to 20 targets a tick, and its `ai_will_do` ignores the price. Run
+  28166d52: 384 Old World transfers 1637-1737 (tobacco 275, potato 91, cocoa 15), 120 in the first window; the median
+  actor held 1,150 gold. Lever sizes in the study folder (`columbian_transfers*.py`); Jan decides.
+- Tests: `tests/test_atlantic_supply.py`, `tests/test_slave_trade.py` (worked output), `tests/test_europedia_style.py`
+  (land rows).
+
 ## Slave Trade (2026-11-27, Jan; not tested in game)
 
 - How the game moves people (behaviour, checked against three runs' saves): a traded unit of `slaves_goods` moves people

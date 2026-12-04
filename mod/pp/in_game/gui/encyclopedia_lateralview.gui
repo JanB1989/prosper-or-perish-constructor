@@ -2147,9 +2147,7 @@
                                                                     spacing = 4
                                                                     layoutpolicy_horizontal = expanding
                                                                     pp_eu_item = { blockoverride "item_icon" { texture = "gfx/interface/icons/buildings/sugar_plantation.dds" } blockoverride "item_link" { raw_text = "[ShowBuildingTypeName('sugar_plantation')|e]" } }
-                                                                    pp_eu_item = { blockoverride "item_icon" { texture = "gfx/interface/icons/buildings/sugarcane_farm.dds" } blockoverride "item_link" { raw_text = "[ShowBuildingTypeName('sugarcane_farm')|e]" } }
                                                                     pp_eu_item = { blockoverride "item_icon" { texture = "gfx/interface/icons/buildings/cotton_plantation.dds" } blockoverride "item_link" { raw_text = "[ShowBuildingTypeName('cotton_plantation')|e]" } }
-                                                                    pp_eu_item = { blockoverride "item_icon" { texture = "gfx/interface/icons/buildings/cotton_farm.dds" } blockoverride "item_link" { raw_text = "[ShowBuildingTypeName('cotton_farm')|e]" } }
                                                                     pp_eu_item = { blockoverride "item_icon" { texture = "gfx/interface/icons/buildings/tobacco_plantation.dds" } blockoverride "item_link" { raw_text = "[ShowBuildingTypeName('tobacco_plantation')|e]" } }
                                                                     pp_eu_item = { blockoverride "item_icon" { texture = "gfx/interface/icons/buildings/tobacco_farm.dds" } blockoverride "item_link" { raw_text = "[ShowBuildingTypeName('tobacco_farm')|e]" } }
                                                                     pp_eu_item = { blockoverride "item_icon" { texture = "gfx/interface/icons/buildings/dye_plantation.dds" } blockoverride "item_link" { raw_text = "[ShowBuildingTypeName('dye_plantation')|e]" } }
@@ -2168,6 +2166,13 @@
                                                                     expand = {}
                                                                 }
                                                             }
+                                                        }
+                                                    }
+                                                    pp_eu_goods_row = {
+                                                        blockoverride "row_label" { text = "PP_EU_RURAL_WIDE_CROPS_ROW" }
+                                                        blockoverride "row_goods" {
+                                                            pp_eu_item = { blockoverride "item_icon" { texture = "gfx/interface/icons/buildings/sugarcane_farm.dds" } blockoverride "item_link" { raw_text = "[ShowBuildingTypeName('sugarcane_farm')|e]" } }
+                                                            pp_eu_item = { blockoverride "item_icon" { texture = "gfx/interface/icons/buildings/cotton_farm.dds" } blockoverride "item_link" { raw_text = "[ShowBuildingTypeName('cotton_farm')|e]" } }
                                                         }
                                                     }
                                                 }

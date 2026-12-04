@@ -1146,6 +1146,10 @@ first_level = true
 # +1, unemployed_peasants -1), so farms can take all the arable land without capacity ever reaching zero (was 5 / 5 / 1).
 arable = { land = 5, reserve = 0 }
 plantation = { land = 10, reserve = 0 }
+# 2026-12-04 (Jan): the free-labour sugar and cotton farms take twice the plantation land, so crowded Europe and
+# MENA hold fewer of them while South Asia keeps room; the slave plantations and the other cash crops stay at 10
+# (pp_workspace/trade_benchmark/atlantic_supply_design.md)
+wide_cash_crop = { land = 20, reserve = 0 }
 herd = { land = 2, reserve = 0 }
 # 2026-11-28 (Jan, farm tiers): the later crop farm tiers take less land per level (were arable, 5): an upgrade frees
 # land for more levels, which employ more peasants (config/crop_farms.toml tier_output_scale, tier_employment_size)
@@ -1158,9 +1162,11 @@ arable_tier3 = { land = 2, reserve = 0 }
 plantation = [
     "cotton_plantation", "sugar_plantation", "tobacco_plantation", "dye_plantation", "chili_plantation",
     "tobacco_farm", "market_tobacco_farm", "coffee_grove", "terraced_coffee_grove", "cocoa_grove", "managed_cocoa_grove",
-    "tea_garden", "tea_sorting_garden", "sugarcane_farm", "trapiche_sugarcane_farm", "cotton_farm", "market_cotton_farm",
+    "tea_garden", "tea_sorting_garden",
     "clove_grove", "pepper_garden", "managed_pepper_garden", "saffron_croft", "saffron_kiln_croft",
 ]
+# 2026-12-04 (Jan): sugar and cotton farms, every tier (were plantation, 10)
+wide_cash_crop = ["sugarcane_farm", "trapiche_sugarcane_farm", "cotton_farm", "market_cotton_farm"]
 # the English royal forest and the elephant hunting grounds produce on the land too (2026-10-27, Jan; were the
 # land_reserve footprint class)
 herd = ["sheep_farms", "hurdled_sheepcotes", "enclosed_sheep_walks", "horse_breeders", "stud_farm", "elephant_kraal", "camel_herders", "camel_stud", "cattle_farm", "cattle_farmstead", "cattle_rotations", "cattle_model_farm", "eng_royal_forest", "elephant_hunting_grounds"]

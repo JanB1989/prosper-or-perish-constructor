@@ -518,16 +518,18 @@ def _rural_script_value(path: Path, name: str) -> str:
 def test_rural_capacities_farm_rows_take_arable_land():
     """The Rural Capacities farm rows show the first tier of every farm that takes arable land
     (rural_capacity.LAND_FARM_BUILDINGS), each in the row of the land one level takes ([worldbuilder.farm_land] in
-    constructor.toml: fields, herds the least, plantations the most); its blueprint caps it by the farm capacity and
-    records that land."""
+    constructor.toml: fields, herds the least, plantations more, sugar and cotton farms the most); its blueprint caps
+    it by the farm capacity and records that land."""
     from prosper_or_perish_constructor.rural_capacity import LAND_FARM_BUILDINGS, capacity_max_omitted_buildings_by_building
 
     blueprints = ROOT / "blueprints/accepted/buildings"
     farm_land = tomllib.loads((ROOT / "constructor.toml").read_text(encoding="utf-8"))["worldbuilder"]["farm_land"]
     land_of = {b: farm_land[cls]["land"] for cls, members in farm_land["classes"].items() for b in members}
     land = {"PP_EU_RURAL_FIELDS_ROW": farm_land["arable"]["land"], "PP_EU_RURAL_HERDS_ROW": farm_land["herd"]["land"],
-            "PP_EU_RURAL_PLANTATIONS_ROW": farm_land["plantation"]["land"]}
-    assert land["PP_EU_RURAL_HERDS_ROW"] < land["PP_EU_RURAL_FIELDS_ROW"] < land["PP_EU_RURAL_PLANTATIONS_ROW"]
+            "PP_EU_RURAL_PLANTATIONS_ROW": farm_land["plantation"]["land"],
+            "PP_EU_RURAL_WIDE_CROPS_ROW": farm_land["wide_cash_crop"]["land"]}
+    assert (land["PP_EU_RURAL_HERDS_ROW"] < land["PP_EU_RURAL_FIELDS_ROW"] < land["PP_EU_RURAL_PLANTATIONS_ROW"]
+            < land["PP_EU_RURAL_WIDE_CROPS_ROW"])
     rows = _rows("rural_capacities")
     omitted = capacity_max_omitted_buildings_by_building(blueprint_root=blueprints, capacity_buildings=LAND_FARM_BUILDINGS)
     assert sorted(b for row in land for b in rows[row]) == sorted(b for b in LAND_FARM_BUILDINGS if omitted[b] == (b,))

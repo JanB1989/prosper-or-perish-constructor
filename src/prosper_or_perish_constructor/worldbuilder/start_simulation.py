@@ -1514,6 +1514,11 @@ class Simulation:
         b = self.budgets() if months > 0 and key in self.numbers and per_level > 0 else {}
         for group in sorted(b, key=lambda g: (b[g]["balance"], g)):
             deficit = -b[group]["balance"]
+            # the start store cut leaves at most start_store_months of consumption in the store: where that is below
+            # the capacity, more capacity adds no start food and a Granary cannot help
+            cut = self.food_model.start_store(b[group]["food_capacity"], float(b[group].get("demand", 0.0)), b[group]["balance"])
+            if cut < b[group]["food_capacity"] - 1e-9:
+                continue
             missing = deficit * months - b[group]["food_capacity"]
             if deficit <= 1e-6 or missing <= 0:
                 continue
@@ -2489,6 +2494,10 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
     if rgo_cfg.active("tiny_rgo"):
         # the RGOs keep one worker from a day in (job_room.tiny_rgo_shrink): their people staff buildings or farm
         sim.rgo_k = {tag: 0.0 for tag in sim.rgo_k}
+    from .. import stored_food
+
+    # the validator and the start Granaries start from the store the game starts with (the start store cut)
+    sim.food_model = replace(sim.food_model, start_store_months=stored_food.load_config(Path(repo) / "constructor.toml").start_store_months)
     sim.peasant_food_base = sp.load_peasant_food_base(mod_root)
     if sim.tech_gate is not None:
         sim.peasant_food_by_owner = sp.country_peasant_food(

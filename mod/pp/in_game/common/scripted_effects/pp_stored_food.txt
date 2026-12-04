@@ -504,14 +504,14 @@ pp_refresh_stored_food = {
 	}
 }
 
-# Province scope, once a day into a new game (in_game/common/on_action/pp_start_food_store.txt): a store holding more than 8.0 months
+# Province scope, once 32 days into a new game (in_game/common/on_action/pp_start_food_store.txt): a store holding more than 8.0 months
 # of the province's own consumption is cut down to that many months (start_store_months in [stored_food]); a store
 # below it and a province nobody eats in stay as they are. The Stored Food step is re-picked at once.
 # pp_start_store_excess = food above the target + 100.
 pp_cut_start_food_store = {
 	set_local_variable = { name = pp_start_store_consumption value = { value = pp_stored_food_province_consumption add = 100 } }
 	if = {
-		limit = { local_var:pp_start_store_consumption > 100 }
+		limit = { local_var:pp_start_store_consumption > 100 pp_province_food_balance > 0 }
 		set_local_variable = {
 			name = pp_start_store_excess
 			value = {

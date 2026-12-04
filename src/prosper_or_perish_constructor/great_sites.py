@@ -24,21 +24,28 @@ Finalize pass (``apply``). From the table (great_sites_data.py) it writes, all g
 - ``in_game/common/customizable_localization/pp_great_sites_generated.txt``: ``pp_great_site_name`` /
   ``pp_great_site_text`` (title / text of the strongest known site on a location);
 - ``in_game/gfx/map/map_modes/pp_great_sites_map_mode.txt`` + ``main_menu/common/game_concepts/pp_great_sites_map_mode.txt``
-  + the icon ``main_menu/gfx/interface/icons/map_modes/pp_great_sites.dds`` (a copy of vanilla's raw_material icon,
-  written once): the map mode "Great Sites", every known site coloured by its strongest tier, hidden sites not shown.
-  No per-location good icons: the engine draws per-location icons only with ``color_mode = raw_material``, which ignores
-  ``map_color``, so icons and tier colours exclude each other (pp_location_plan_map_mode.txt);
-- the location window's Great Site chip in the geography row after the RGO chip (``add_location_chip``, idempotent; a
+  + the icon ``main_menu/gfx/interface/icons/map_modes/pp_great_sites.dds`` (vanilla's Mining Charter town right
+  picture, ICON_SOURCE, in the interface DDS form; the gems goods icon is the gems output map mode's): the map mode "Resource Sites" (2026-12-04, Jan: the player name of the feature; keys, files
+  and variables keep ``great_sites``). Over every site the icon of its good on a tile of its tier's colour, drawn by
+  vanilla's raw goods marker (``marker_widget``, placed into gui/map_markers.gui by location_plan.render_markers). The
+  engine creates raw goods markers only with ``color_mode = raw_material`` (tested in game 2026-11-07 for the Location
+  Plan mode: ``map_markers = { raw_goods_marker = yes }`` with a map_color shows none, also not in vanilla's
+  market_food_balance), and a color_mode ignores ``map_color``, ``tooltip_key`` and the legend; so the map under the
+  icons is the raw material colouring faded almost out, the tier colour sits on the icon's tile, and the site's text
+  and its modifier are in the icon's tooltip (the modifier's own effect lines: ``GetModifier('<key>').GetDesc`` in a
+  row list, and its name as a link to the game's modifier tooltip). Sites not found yet are drawn faded while
+  ``[map_mode] shows_hidden`` (config/great_sites.toml) is true; their display markers ``pp_hsite_<good>`` change
+  nothing else;
+- the location window's site chip in the geography row after the RGO chip (``add_location_chip``, idempotent; a
   window without it is patched in place, so the pass may run after location_view or be wired into its build_window).
 
 Script names of the spec (pp_workspace/deposits/BUILD_SPEC.md) plus one of the core's own: ``pp_site_top_tier`` = the
-strongest tier known on the location (the map mode's colour).
+strongest tier known on the location (the map mode's colour until 2026-12-04; still set, the map icons read the per-good markers).
 """
 
 from __future__ import annotations
 
 import re
-import shutil
 from collections import defaultdict
 from dataclasses import dataclass, field
 from decimal import Decimal
@@ -61,7 +68,11 @@ CUSTOM_LOC = Path("in_game/common/customizable_localization/pp_great_sites_gener
 MAP_MODE = Path("in_game/gfx/map/map_modes/pp_great_sites_map_mode.txt")
 CONCEPT = Path("main_menu/common/game_concepts/pp_great_sites_map_mode.txt")
 ICON = Path("main_menu/gfx/interface/icons/map_modes/pp_great_sites.dds")
-ICON_SOURCE = Path("main_menu/gfx/interface/icons/map_modes/raw_material.dds")  # vanilla
+ICON_SOURCE = Path("main_menu/gfx/interface/icons/town_rights/mining_charter.dds")  # vanilla; no map mode uses it
+# the mod's own drawing of the map mode icon (2026-12-04, Jan: its own icon, drawn for it); the vanilla picture above is
+# the fallback while the drawing is missing. Other drawn options: pp_workspace/deposits/map_mode_icon_candidates/custom.
+ICON_ASSET = Path("assets/icons/map_modes/pp_great_sites.png")
+BUILDINGS = Path("in_game/common/building_types")
 WINDOW = Path("in_game/gui/location_window.gui")
 DEFINITIONS = Path("in_game/map_data/definitions.txt")
 TYPE_DEFINITIONS = Path("main_menu/common/modifier_type_definitions")
@@ -76,12 +87,19 @@ NAME_CUSTOM = "pp_great_site_name"
 TEXT_CUSTOM = "pp_great_site_text"
 SURVEYOR = "pp_surveyor"
 SURVEY_FINDS = "pp_survey_finds"
-# map colour by the strongest known tier, and no site (the fertility mode's dark slate)
+# the tile under a site's good icon on the map, by tier; a site not found yet gets the same colour faded
 TIER_COLOURS = {3: (214, 160, 40), 2: (176, 92, 160), 1: (86, 140, 196)}
-NO_SITE_COLOUR = (45, 60, 72)
+KNOWN_ALPHA, HIDDEN_ALPHA, HIDDEN_ICON_ALPHA = "0.95", "0.4", "0.5"
+TILE = "gfx/interface/component_tiles/square_tile.dds"
+GOODS_ICON = "gfx/interface/icons/trade_goods/icon_goods_{good}.dds"
+# one icon's size on the map, scaled with the zoom like vanilla's raw goods marker (location_plan's map icons)
+ICON_SIZE = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+MARKER_NAME = "pp_gs_marker"
+MARKER_MODE = f"GetMapMode('{MAP_MODE_KEY}').IsSet"
+TIER_LABEL = {3: "Legendary Resource Site", 2: "Major Resource Site", 1: "Notable Resource Site"}
 
 CHIP_NAME = "pp_great_site_chip"
-CHIP_MARK = "# PP: Great Site chip (great_sites.py)"
+CHIP_MARK = "# PP: Great Site chip (great_sites.py)"  # the mark only: the player sees "Resource Site"
 _RGO_ANCHOR = "### IS BLOCKADED by ice\n"
 _LOC = "LocationView.GetLocation"
 NEUTRAL_FRAME = "gfx/interface/icons/pp_harvest/frame_neutral.dds"
@@ -103,6 +121,30 @@ def summary(result: Result) -> str:
     text = (f"great sites: {result.sites} sites ({result.known} known, {result.hidden} hidden at start), "
             f"{result.files_changed} files changed, {len(result.problems)} problems")
     return text + ("" if not result.problems else ": " + "; ".join(result.problems[:5]))
+
+
+def icon_bytes(repo: Path, vanilla_root: Path) -> bytes | None:
+    """The map mode icon as the game's interface DDS: the mod's drawing, else vanilla's picture; None when neither is there."""
+    from prosper_or_perish_constructor import interface_dds
+
+    asset = Path(repo) / ICON_ASSET
+    if asset.is_file():
+        import tempfile
+
+        from PIL import Image
+
+        from eu5_building_pipeline.dds import write_game_dds
+
+        with Image.open(asset) as source:
+            image = source.convert("RGBA")
+        if image.size != (128, 128):
+            image = image.resize((128, 128), Image.Resampling.LANCZOS)
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / ICON.name
+            write_game_dds(image, target)
+            return interface_dds.normalized(target.read_bytes(), ICON)
+    source = _game(vanilla_root) / ICON_SOURCE
+    return interface_dds.normalized(source.read_bytes(), ICON) if source.is_file() else None
 
 
 def _game(vanilla_root: Path) -> Path:
@@ -222,33 +264,74 @@ def vanilla_loc_texts(vanilla_root: Path) -> dict[str, str]:
     return loc_replace.read_entries(path)
 
 
-def render_localization(sites: list[gsd.Site]) -> str:
+def _goods_with_sites(sites: list[gsd.Site]) -> list[str]:
+    return sorted({s.good for s in sites})
+
+
+def title_key(modifier: str) -> str:
+    return f"PP_GS_T_{modifier}"
+
+
+def effects_key(modifier: str) -> str:
+    return f"PP_GS_FX_{modifier}"
+
+
+def info_key(site: gsd.Site, hidden: bool) -> str:
+    return f"PP_GS_{'H' if hidden else 'K'}_{site.id}"
+
+
+def levels_key(good: str, hidden: bool) -> str:
+    return f"PP_GS_LEVELS_{'H' if hidden else 'K'}_{good.upper()}"
+
+
+def _method_line(site: gsd.Site, methods: dict[str, list[str]]) -> str:
+    if site.tier != 3 or not methods.get(site.good):
+        return ""
+    names = ", ".join(f"${m}$" for m in methods[site.good])
+    return f"\\nIts works can run a method of their own here: {names}."
+
+
+def render_localization(sites: list[gsd.Site], levels: dict[str, int] | None = None,
+                        methods: dict[str, list[str]] | None = None, shows_hidden: bool = False) -> str:
+    levels, methods = levels or {}, methods or {}
     lines = ["l_english:", "  # " + HEADER.lstrip("# ")]
     for site in sites:
         if site.vanilla:  # its name and text live under vanilla's keys (render_vanilla_localization)
             continue
         lines.append(f'  {name_key(site)}: "{_yml(site.title)}"')
         lines.append(f'  {desc_key(site)}: "{_yml(site.desc)}"')
+    # the map icon's tooltip: the modifier itself (its name as a link to the game's modifier tooltip, its effect lines)
+    for modifier in sorted({s.modifier for s in sites}):
+        lines.append(f"  {title_key(modifier)}: \"[GetModifier('{modifier}').GetNameWithTooltip]\"")
+        lines.append(f"  {effects_key(modifier)}: \"[GetModifier('{modifier}').GetDesc]\"")
+    for site in sites:
+        what = f"$PP_GS_TIER_{site.tier}$ of [ShowGoodsName('{site.good}')|e]"
+        lines.append(f'  {info_key(site, False)}: "{what}.{_method_line(site, methods)}"')
+        if not site.known:
+            lines.append(f'  {info_key(site, True)}: "{what}, not found yet.\\n$PP_GS_HIDDEN_NOTE${_method_line(site, methods)}"')
+    for good in _goods_with_sites([s for s in sites if levels.get(s.id, 0) > 0]):
+        for hidden, variable in ((False, gsd.levels_variable(good)), (True, gsd.hidden_levels_variable(good))):
+            lines.append(f"  {levels_key(good, hidden)}: \"More levels for its works here: "
+                         f"[Location.MakeScope.Var('{variable}').GetValue|0]\"")
+    hidden_text = (" Sites not found yet show faded: they give nothing until an expedition finds them."
+                   if shows_hidden else " Sites that are still hidden do not show.")
     lines += [
-        '  PP_GREAT_SITE_NONE: "No Great Site"',
-        '  PP_GREAT_SITE_NONE_TEXT: "No great site is known here."',
-        f'  game_concept_{MAP_MODE_KEY}: "Great Sites"',
+        '  PP_GREAT_SITE_NONE: "No Resource Site"',
+        '  PP_GREAT_SITE_NONE_TEXT: "No resource site is known here."',
+        *(f'  PP_GS_TIER_{tier}: "{label}"' for tier, label in sorted(TIER_LABEL.items())),
+        '  PP_GS_HIDDEN_NOTE: "It gives nothing until an expedition surveys this land and finds it. Once found, it gives '
+        'what follows."',
+        f'  game_concept_{MAP_MODE_KEY}: "Resource Sites"',
         f'  game_concept_{MAP_MODE_KEY}_desc: "The historically outstanding mines, fishing grounds, forests and growing '
-        'districts of the world. A known site makes its good worth producing there in depth: it raises the output of '
-        'that good in its [location|e], and the greatest ones allow more levels of the good\'s buildings. Some sites are '
-        'worked from the start, others are found only by surveying the land. The map mode shows every known site."',
-        f'  mapmode_{MAP_MODE_KEY}_name: "Great Sites"',
-        f'  mapmode_{MAP_MODE_KEY}_description: "The known great sites of the world, by their renown."',
-        f'  MAPMODE_{MAP_MODE_KEY.upper()}: "#T $mapmode_{MAP_MODE_KEY}_name$#!\\nThe known [{MAP_MODE_KEY}|e] of the world, '
-        'coloured by their renown: legendary, major or notable. Sites that are still hidden do not show."',
-        '  PP_GREAT_SITES_LEGEND_LEGENDARY: "Legendary Site"',
-        '  PP_GREAT_SITES_LEGEND_MAJOR: "Major Site"',
-        '  PP_GREAT_SITES_LEGEND_NOTABLE: "Notable Site"',
-        '  PP_GREAT_SITES_LEGEND_NONE: "No known site"',
-        f'  PP_GREAT_SITES_MAP_SITE: "[ROOT.GetLocation.GetName]\\n#T [ROOT.GetLocation.Custom(\'{NAME_CUSTOM}\')]#!\\n'
-        f'[ROOT.GetLocation.Custom(\'{TEXT_CUSTOM}\')]"',
-        '  PP_GREAT_SITES_MAP_NONE: "[ROOT.GetLocation.GetName]\\nNo known great site."',
-        '  PP_GREAT_SITES_MAP_WATER: "[ROOT.GetLocation.GetName]"',
+        'districts of the world. A known resource site makes its good worth producing there in depth: it raises the '
+        'output of that good in its [location|e], and the greatest ones allow more levels of the good\'s buildings. Some '
+        'sites are worked from the start, others are found only by surveying the land. The map mode shows each site '
+        'with the icon of its good."',
+        f'  mapmode_{MAP_MODE_KEY}_name: "Resource Sites"',
+        f'  mapmode_{MAP_MODE_KEY}_description: "The resource sites of the world, with their goods and renown."',
+        f'  MAPMODE_{MAP_MODE_KEY.upper()}: "#T $mapmode_{MAP_MODE_KEY}_name$#!\\nThe [{MAP_MODE_KEY}|e] of the world: over '
+        'each site the icon of its good, on a gold tile for a legendary site, purple for a major one and blue for a '
+        f'notable one.{hidden_text}"',
     ]
     return "\n".join(lines) + "\n"
 
@@ -270,10 +353,19 @@ def _known_lines(site: gsd.Site, levels: int, indent: str) -> list[str]:
     return [indent + line for line in lines]
 
 
+def _hidden_display_lines(site: gsd.Site, levels: int) -> list[str]:
+    """A hidden site's display markers (the map mode draws it from them; nothing else reads them)."""
+    lines = [f"set_variable = {{ name = {gsd.hidden_display_variable(site.good)} value = {site.tier} }}"]
+    if levels > 0:
+        lines.append(f"set_variable = {{ name = {gsd.hidden_levels_variable(site.good)} value = {levels} }}")
+    return lines
+
+
 def render_effects(sites: list[gsd.Site], levels: dict[str, int]) -> str:
     lines = [HEADER, "",
              "# Once at game start (pp_great_sites_generated on_action): every site on its location. A known site gets its",
-             "# modifier for good and the known markers; a hidden one its hidden marker and the family count.",
+             "# modifier for good and the known markers; a hidden one its hidden marker, the family count and the map mode's",
+             "# display markers (pp_hsite_<good>, read by nothing but the map icons).",
              f"{SETUP_EFFECT} = {{"]
     for index, (location, here) in enumerate(_by_location(sites).items()):
         lines.append(f"\tlocation:{location} = {{")
@@ -289,6 +381,7 @@ def render_effects(sites: list[gsd.Site], levels: dict[str, int]) -> str:
         for site in here:
             if not site.known:
                 lines.append(f"\t\tset_variable = {{ name = {site.hidden_variable} value = 1 }}")
+                lines += [f"\t\t{line}" for line in _hidden_display_lines(site, levels[site.id])]
                 families[site.family] += 1
         for family, count in sorted(families.items()):
             lines.append(f"\t\tset_variable = {{ name = {gsd.hidden_family_variable(family)} value = {count} }}")
@@ -304,7 +397,10 @@ def render_effects(sites: list[gsd.Site], levels: dict[str, int]) -> str:
         for site in hidden:
             lines += ["\t\tif = {",
                       f"\t\t\tlimit = {{ has_variable = {site.hidden_variable} }}",
-                      f"\t\t\tremove_variable = {site.hidden_variable}"]
+                      f"\t\t\tremove_variable = {site.hidden_variable}",
+                      f"\t\t\tremove_variable = {gsd.hidden_display_variable(site.good)}"]
+            if levels[site.id] > 0:
+                lines.append(f"\t\t\tremove_variable = {gsd.hidden_levels_variable(site.good)}")
             lines += _known_lines(site, levels[site.id], "\t\t\t")
             lines += ["\t\t\tif = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }",
                       "\t\t\telse = { set_variable = { name = pp_site_known value = 1 } }",
@@ -326,8 +422,8 @@ def render_on_action() -> str:
 
 
 def marker_names(effects: str) -> list[str]:
-    """Every per-good marker the effects set (tier, age, levels)."""
-    return sorted(set(re.findall(r"name = (pp_site_(?!hidden_|known\b|top_tier\b)[a-z0-9_]+) value", effects)))
+    """Every per-good marker the effects set (tier, age, levels; the hidden sites' display markers)."""
+    return sorted(set(re.findall(r"name = ((?:pp_site_(?!hidden_|known\b|top_tier\b)|pp_hsite_)[a-z0-9_]+) value", effects)))
 
 
 def render_triggers(goods: list[str], markers: list[str]) -> str:
@@ -361,57 +457,55 @@ def render_custom_localization(sites: list[gsd.Site]) -> str:
         lines += [f"{key} = {{", "\ttype = location"]
         lines += [f"\ttext = {{ localization_key = {loc(s)} trigger = {{ has_location_modifier = {s.modifier} }} }}" for s in ordered]
         lines += [f"\ttext = {{ localization_key = {fallback} fallback = yes }}", "}", ""]
+    lines += ["# Location: the site of one good here, for its map icon's tooltip (one site per good and location, so the",
+              "# location names the site; a hidden site's own text first).", ""]
+    for good in _goods_with_sites(sites):
+        here = sorted((s for s in sites if s.good == good), key=lambda s: s.location)
+        for key, entries in (
+            (f"pp_gs_title_{good}", [(title_key(s.modifier), f"this = location:{s.location}") for s in here]),
+            (f"pp_gs_fx_{good}", [(effects_key(s.modifier), f"this = location:{s.location}") for s in here]),
+            (f"pp_gs_info_{good}", [(info_key(s, True), f"this = location:{s.location} has_variable = {s.hidden_variable}")
+                                    for s in here if not s.known]
+                                   + [(info_key(s, False), f"this = location:{s.location}") for s in here]),
+            (f"pp_gs_text_{good}", [(desc_key(s), f"this = location:{s.location}") for s in here]),
+        ):
+            lines += [f"{key} = {{", "\ttype = location"]
+            lines += [f"\ttext = {{ localization_key = {loc} trigger = {{ {trigger} }} }}" for loc, trigger in entries]
+            lines += ["\ttext = { localization_key = PP_GREAT_SITE_NONE fallback = yes }", "}", ""]
     return "\n".join(lines)
 
 
-def _rgb(colour: tuple[int, int, int]) -> str:
-    return "rgb { %d %d %d }" % colour
-
-
 def render_map_mode() -> str:
-    tiers = sorted(TIER_COLOURS, reverse=True)
-    names = {3: "LEGENDARY", 2: "MAJOR", 1: "NOTABLE"}
-    colour = []
-    for index, tier in enumerate(tiers):
-        head = "if" if index == 0 else "else_if"
-        colour.append(f"\t\t{head} = {{ limit = {{ has_variable = {TOP_TIER} var:{TOP_TIER} >= {tier} }} value = {_rgb(TIER_COLOURS[tier])} }}")
-    colour.append(f"\t\telse = {{ value = {_rgb(NO_SITE_COLOUR)} }}")
-    legend = [f'\tlegend_key = {{ desc = "PP_GREAT_SITES_LEGEND_{names[t]}" color = {_rgb(TIER_COLOURS[t])} }}' for t in tiers]
-    legend.append(f'\tlegend_key = {{ desc = "PP_GREAT_SITES_LEGEND_NONE" color = {_rgb(NO_SITE_COLOUR)} }}')
-    nl = "\n"
     return f"""{HEADER}
-# Every known great site, coloured by the strongest tier known on its location (var:{TOP_TIER}); hidden sites carry no
-# known marker and do not show. No per-location icons: the engine draws them only with color_mode = raw_material,
-# which ignores map_color (pp_location_plan_map_mode.txt).
+# Resource Sites: over every site the icon of its good on a tile of its tier's colour (gold legendary, purple major, blue
+# notable; faded while not found, if config/great_sites.toml [map_mode] shows_hidden). The icons are vanilla's raw goods
+# marker (gui/map_markers.gui, great_sites.marker_widget). The engine creates raw goods markers only with the raw_material
+# color mode (tested 2026-11-07, pp_location_plan_map_mode.txt), which ignores map_color, tooltip_key and legend_key, so
+# the raw material colours are faded almost out under the icons and each icon carries its own tooltip.
 {MAP_MODE_KEY} = {{
-	map_color = {{
-{nl.join(colour)}
-	}}
-	tooltip_key = {{
-		if = {{ limit = {{ has_variable = pp_site_known }} value = PP_GREAT_SITES_MAP_SITE }}
-		else_if = {{ limit = {{ is_land = no }} value = PP_GREAT_SITES_MAP_WATER }}
-		else = {{ value = PP_GREAT_SITES_MAP_NONE }}
-	}}
-{nl.join(legend)}
+	color_mode = raw_material
 	small_map_names = location
 	medium_map_names = location
-	large_map_names = none
+	large_map_names = location
 	small_tooltip_context = location
 	medium_tooltip_context = location
 	large_tooltip_context = location
-	fill_in_impassable = yes
+	fill_in_impassable = no
 	enable_snow = no
 	enable_rivers = yes
-	flatmap_behaviour = always
+	flatmap_behaviour = Always
 	use_fow = no
 	category = economy
 	index = 1	# beside the raw materials mode
 	allow_allocate_hotkey = yes
-	map_markers = {{ all = no }}
+	map_markers = {{
+		all = no
+		raw_goods_marker = yes
+	}}
 	gradient_parameters = {{
 		zoom_step = 2
-		gradient_alpha_inside = 1
-		gradient_alpha_outside = 1
+		gradient_alpha_inside = 0.12	# the raw material colours faded almost out
+		gradient_alpha_outside = 0.12
 		gradient_width = 0.25
 		gradient_color_mult = 0.9
 		edge_width = 0
@@ -421,13 +515,123 @@ def render_map_mode() -> str:
 		before_lighting_blend = 0.5
 		after_lighting_blend = 0.5
 	}}
-	color_refresh_counters = {{ Month }}
+	refresh_colors_on_selection_change = yes
+	color_and_names_refresh_counters = {{ LocationOwnerChanged CountryStatus }}
 }}
 """
 
 
+def _colour(tier: int, alpha: str) -> str:
+    r, g, b = TIER_COLOURS[tier]
+    return f"{r / 255:.3f} {g / 255:.3f} {b / 255:.3f} {alpha}"
+
+
+def _tier_is(variable: str, tier: int, tiers: list[int]) -> str:
+    """GUI test: the variable (a tier 1..3) equals tier, written only as far as the tiers present need it."""
+    value = f"Location.MakeScope.Var('{variable}').GetValue"
+    tests = []
+    if tier > min(tiers):
+        tests.append(f"GreaterThan_CFixedPoint({value}, '(CFixedPoint){tier - 0.5}')")
+    if tier < max(tiers):
+        tests.append(f"Not(GreaterThan_CFixedPoint({value}, '(CFixedPoint){tier + 0.5}'))")
+    if not tests:
+        return "yes"
+    return tests[0] if len(tests) == 1 else f"And({tests[0]}, {tests[1]})"
+
+
+def _icon_widget(good: str, variable: str, tiers: list[int], hidden: bool, levels: bool) -> str:
+    tab = "\t\t\t"  # inside the marker's flowcontainer
+    alpha = HIDDEN_ALPHA if hidden else KNOWN_ALPHA
+    tiles = "".join(
+        f"{tab}\ticon = {{ visible = \"[{_tier_is(variable, tier, tiers)}]\" size = {{ 100% 100% }} texture = \"{TILE}\" "
+        f"color = {{ {_colour(tier, alpha)} }} }}\n".replace('visible = "[yes]" ', "")
+        for tier in tiers)
+    fade = f" alpha = {HIDDEN_ICON_ALPHA}" if hidden else ""
+    lvl = (f"{tab}\t\t\t\tTooltipTextBlock = {{ visible = \"[Location.MakeScope.Var('"
+           f"{gsd.hidden_levels_variable(good) if hidden else gsd.levels_variable(good)}').IsSet]\" "
+           f"blockoverride \"text\" {{ text = \"{levels_key(good, hidden)}\" }} }}\n") if levels else ""
+    return (
+        f"{tab}widget = {{ # {good}{' (not found yet)' if hidden else ''}\n"
+        f"{tab}\tvisible = \"[Location.MakeScope.Var('{variable}').IsSet]\"\n"
+        f"{tab}\tsize = \"{ICON_SIZE}\"\n"
+        + tiles +
+        f"{tab}\ticon = {{ size = {{ 84% 84% }} parentanchor = center texture = \"{GOODS_ICON.format(good=good)}\"{fade} }}\n"
+        f"{tab}\ttooltipwidget = {{\n"
+        f"{tab}\t\tContextualTooltipType = {{\n"
+        f"{tab}\t\t\tblockoverride \"title_text\" {{ text = \"[Location.Custom('pp_gs_title_{good}')]\" }}\n"
+        f"{tab}\t\t\tblockoverride \"concept_link\" {{ visible = yes text = \"[{MAP_MODE_KEY}|E]\" }}\n"
+        f"{tab}\t\t\tblockoverride \"title_icon\" {{ icon = {{ using = tooltip_title_icon_size texture = \"{GOODS_ICON.format(good=good)}\" }} }}\n"
+        f"{tab}\t\t\tblockoverride \"tooltip_content\" {{\n"
+        f"{tab}\t\t\t\tTooltipTextBlock = {{ blockoverride \"text\" {{ text = \"[Location.Custom('pp_gs_info_{good}')]\" }} }}\n"
+        f"{tab}\t\t\t\tTooltipRowList = {{ textcontext = \"[Location.Custom('pp_gs_fx_{good}')]\" }}\n"
+        + lvl +
+        f"{tab}\t\t\t\tTooltipFlavorTextBlock = {{ blockoverride \"text\" {{ text = \"[Location.Custom('pp_gs_text_{good}')]\" }} }}\n"
+        f"{tab}\t\t\t}}\n"
+        f"{tab}\t\t}}\n"
+        f"{tab}\t}}\n"
+        f"{tab}}}\n"
+    )
+
+
+def marker_widget(sites: list[gsd.Site], levels: dict[str, int], shows_hidden: bool) -> str:
+    """The Resource Sites part of vanilla's raw goods marker (gui/map_markers.gui, placed by location_plan.render_markers):
+    in the map mode, one icon per site on the location, the good's icon on its tier's tile; a known site behind its
+    known marker ``pp_site_<good>``, a site not found yet (``shows_hidden``) faded behind its display marker
+    ``pp_hsite_<good>``. Every test reads a variable (GUI values run every frame); a location without a site stops at the
+    first test. The tooltip is evaluated only while open: the site's name as a link to the game's modifier tooltip, its
+    tier and state, the modifier's own effect lines, its extra levels, its historical text."""
+    known_any = "Location.MakeScope.Var('pp_site_known').IsSet"
+    families = [f"Location.MakeScope.Var('{gsd.hidden_family_variable(f)}').IsSet" for f in gsd.FAMILIES]
+    gate = known_any
+    if shows_hidden:
+        for test in reversed(families):
+            gate = f"Or({test}, {gate})"
+    icons = ""
+    for good in _goods_with_sites(sites):
+        mine = [s for s in sites if s.good == good]
+        has_levels = any(levels.get(s.id, 0) > 0 for s in mine)
+        icons += _icon_widget(good, gsd.known_variable(good), sorted({s.tier for s in mine}), False, has_levels)
+        hidden = [s for s in mine if not s.known]
+        if shows_hidden and hidden:
+            icons += _icon_widget(good, gsd.hidden_display_variable(good), sorted({s.tier for s in hidden}), True,
+                                  any(levels.get(s.id, 0) > 0 for s in hidden))
+    return (
+        f"\t# PP Resource Sites (great_sites.py): in its map mode, the icon of each site's good on its tier's tile\n"
+        f"\twidget = {{\n\t\tname = \"{MARKER_NAME}\"\n"
+        f"\t\tvisible = \"[And({MARKER_MODE}, {gate})]\"\n"
+        "\t\tsize = { 100% 100% }\n\t\tallow_outside = yes\n"
+        "\t\tflowcontainer = {\n\t\t\tparentanchor = center\n\t\t\twidgetanchor = center\n\t\t\tdirection = horizontal\n"
+        "\t\t\tignoreinvisible = yes\n\t\t\tallow_outside = yes\n\t\t\tspacing = 2\n"
+        + icons
+        + "\t\t}\n\t}\n"
+    )
+
+
+def site_methods(mod_root: Path) -> dict[str, list[str]]:
+    """good -> the legendary site methods of its buildings (``pp_<building>_great_site``, read from the mod's building
+    files by their location_allow gate, location_methods.site_gate), in name order."""
+    from prosper_or_perish_constructor import location_methods
+
+    found: dict[str, set[str]] = defaultdict(set)
+    folder = Path(mod_root) / BUILDINGS
+    for path in sorted(folder.glob("*.txt")) if folder.is_dir() else ():
+        for method, gate in location_methods.gates_in_text(_read(path)).items():
+            site = location_methods.site_gate(gate)
+            if site and method.endswith("_great_site"):
+                found[site[0]].add(method)
+    return {good: sorted(names) for good, names in sorted(found.items())}
+
+
+def site_marker(repo: Path, mod_root: Path, vanilla_root: Path) -> str:
+    """marker_widget for the table as the build has it (location_plan.render_markers places it)."""
+    sites = gsd.load_sites(repo)
+    usable, _ = check_sites(sites, location_names(mod_root, vanilla_root), modifier_types(mod_root, vanilla_root))
+    config, stacks = gsd.load_config(repo), gsd.deep_stacks(repo)
+    return marker_widget(usable, {s.id: gsd.extra_levels(s, config, stacks) for s in usable}, config.map_shows_hidden)
+
+
 def render_concept() -> str:
-    return f'{HEADER}\n# The Great Sites map mode (in_game/gfx/map/map_modes/pp_great_sites_map_mode.txt): its picker entry.\n' \
+    return f'{HEADER}\n# The Resource Sites map mode (in_game/gfx/map/map_modes/pp_great_sites_map_mode.txt): its picker entry.\n' \
            f'{MAP_MODE_KEY} = {{\n\ttexture = "map_modes/{MAP_MODE_KEY}"\n}}\n'
 
 
@@ -537,7 +741,8 @@ def apply(repo: Path, project: Path, mod_root: Path, vanilla_root: Path, write: 
     levels = {s.id: gsd.extra_levels(s, config, stacks) for s in usable}
     goods = sorted({s.good for s in sites})  # every good of the table gets its allows-triggers
     _put(mod_root, MODIFIERS, render_modifiers(usable, config), result, write)
-    _put(mod_root, LOCALIZATION, render_localization(usable), result, write)
+    _put(mod_root, LOCALIZATION, render_localization(usable, levels, site_methods(mod_root), config.map_shows_hidden),
+         result, write)
     _put(mod_root, VANILLA_MODIFIERS, render_vanilla_modifiers(usable, config), result, write)
     _put(mod_root, VANILLA_LOC, render_vanilla_localization(usable, vanilla_loc_texts(vanilla_root)), result, write)
     effects = render_effects(usable, levels)
@@ -549,16 +754,16 @@ def apply(repo: Path, project: Path, mod_root: Path, vanilla_root: Path, write: 
     _put(mod_root, MAP_MODE, render_map_mode(), result, write)
     _put(mod_root, CONCEPT, render_concept(), result, write)
     icon = Path(mod_root) / ICON
-    if not icon.is_file():  # written once: the interface DDS pass may convert it afterwards
-        source = _game(vanilla_root) / ICON_SOURCE
-        if not source.is_file():
-            result.problems.append(f"vanilla map mode icon {ICON_SOURCE} not found")
-        else:
+    data = icon_bytes(repo, vanilla_root)
+    if data is None:
+        result.problems.append(f"no map mode icon: neither {ICON_ASSET} nor vanilla's {ICON_SOURCE}")
+    else:  # in the form the interface DDS pass leaves alone, so a second run changes nothing
+        if not icon.is_file() or icon.read_bytes() != data:
             result.files_changed += 1
             result.changed.append(str(ICON))
             if write:
                 icon.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(source, icon)
+                icon.write_bytes(data)
     window = Path(mod_root) / WINDOW
     if window.is_file():
         before = window.read_text(encoding="utf-8-sig")

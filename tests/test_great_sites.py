@@ -179,14 +179,119 @@ def test_the_map_mode_has_its_concept_texts_and_icon() -> None:
     key = gs.MAP_MODE_KEY
     assert re.search(rf"(?m)^{key} = \{{", mode) and "category = economy" in mode
     assert re.search(r"index = [0-3]\b", mode), "economy rows 0-3 only show"
-    # hidden sites carry no known marker: colour and tooltip read only the known markers
-    assert "pp_hs_" not in mode and "pp_site_hidden" not in mode
+    # the goods icons are vanilla's raw goods marker, which the engine creates only with the raw_material colour mode
+    # (in game 2026-11-07); that mode ignores map_color, tooltip_key and legend_key, so the mode carries none of them
+    assert "color_mode = raw_material" in mode and "raw_goods_marker = yes" in mode
+    code = re.sub(r"#[^\n]*", "", mode)
+    assert "map_color" not in code and "tooltip_key" not in code and "legend_key" not in code
     assert f'texture = "map_modes/{key}"' in _read(gs.CONCEPT)
-    assert (MOD / "main_menu/gfx/interface/icons/map_modes" / f"{key}.dds").is_file()
     loc = _read(gs.LOCALIZATION)
-    for needed in (f"mapmode_{key}_name", f"MAPMODE_{key.upper()}", f"game_concept_{key}", f"game_concept_{key}_desc",
-                   *re.findall(r'desc = "(\w+)"', mode), *re.findall(r"value = (PP_\w+)", mode)):
+    for needed in (f"mapmode_{key}_name", f"mapmode_{key}_description", f"MAPMODE_{key.upper()}", f"game_concept_{key}",
+                   f"game_concept_{key}_desc"):
         assert f"  {needed}: " in loc, needed
+
+
+def test_the_map_mode_icon_is_its_own_not_the_raw_material_one() -> None:
+    from prosper_or_perish_constructor import interface_dds
+
+    game = gs._game(vanilla_root(ROOT, PROJECT))
+    icon = MOD / gs.ICON
+    assert icon.is_file()
+    assert (ROOT / gs.ICON_ASSET).is_file()   # the mod's own drawing (2026-12-04, Jan)
+    assert icon.read_bytes() == gs.icon_bytes(ROOT, vanilla_root(ROOT, PROJECT))
+    # no vanilla map mode shows this picture (the picker icons all live in icons/map_modes)
+    picker = game / "main_menu/gfx/interface/icons/map_modes"
+    assert all(path.read_bytes() != icon.read_bytes() for path in picker.glob("*.dds"))
+    # nor does another of the mod's map modes
+    others = [p for p in (MOD / "main_menu/gfx/interface/icons/map_modes").glob("*.dds") if p.name != icon.name]
+    assert all(p.read_bytes() != icon.read_bytes() for p in others)
+    assert interface_dds.is_compliant(icon, gs.ICON)
+
+
+def _marker(text: str) -> str:
+    start = text.index(f'name = "{gs.MARKER_NAME}"')
+    return text[start:text.index("# PP Location Plan: in its map mode", start)]
+
+
+def test_the_map_markers_draw_every_sites_good_on_its_tier_tile() -> None:
+    from prosper_or_perish_constructor import location_plan as lp
+
+    marker = _marker(_read(lp.MARKERS))
+    sites = _sites()
+    config = gsd.load_config(ROOT)
+    assert f"visible = \"[And({gs.MARKER_MODE}, " in marker
+    for good in sorted({s.good for s in sites}):
+        known = f"visible = \"[Location.MakeScope.Var('{gsd.known_variable(good)}').IsSet]\""
+        hidden = f"visible = \"[Location.MakeScope.Var('{gsd.hidden_display_variable(good)}').IsSet]\""
+        assert marker.count(known) == 1, good
+        has_hidden = any(not s.known for s in sites if s.good == good)
+        assert marker.count(hidden) == (1 if config.map_shows_hidden and has_hidden else 0), good
+        assert gs.GOODS_ICON.format(good=good) in marker, good
+        for part in ("title", "info", "fx", "text"):
+            assert f"Location.Custom('pp_gs_{part}_{good}')" in marker, (good, part)
+    # tooltips read the game's modifier itself, never a number written into the text
+    custom = _read(gs.CUSTOM_LOC)
+    loc = _read(gs.LOCALIZATION)
+    for site in sites:
+        assert f"localization_key = {gs.effects_key(site.modifier)} trigger = {{ this = location:{site.location} }}" in custom
+        assert f"  {gs.effects_key(site.modifier)}: \"[GetModifier('{site.modifier}').GetDesc]\"" in loc, site.id
+        assert f"  {gs.title_key(site.modifier)}: \"[GetModifier('{site.modifier}').GetNameWithTooltip]\"" in loc
+        if not site.known:
+            assert (f"localization_key = {gs.info_key(site, True)} trigger = {{ this = location:{site.location} "
+                    f"has_variable = {site.hidden_variable} }}") in custom, site.id
+
+
+def test_the_hidden_switch_draws_or_leaves_out_the_sites_not_found() -> None:
+    sites = _sites()
+    config, stacks = gsd.load_config(ROOT), gsd.deep_stacks(ROOT)
+    levels = {s.id: gsd.extra_levels(s, config, stacks) for s in sites}
+    shown, hidden_off = gs.marker_widget(sites, levels, True), gs.marker_widget(sites, levels, False)
+    assert "pp_hsite_" in shown and "pp_site_hidden_" in shown
+    assert "pp_hsite_" not in hidden_off and "pp_site_hidden_" not in hidden_off
+    assert f"alpha = {gs.HIDDEN_ICON_ALPHA}" in shown and f"alpha = {gs.HIDDEN_ICON_ALPHA}" not in hidden_off
+    # the map mode's own text follows the switch
+    assert "not found yet show faded" in gs.render_localization(sites, levels, {}, True)
+    assert "still hidden do not show" in gs.render_localization(sites, levels, {}, False)
+
+
+def test_hidden_display_markers_are_set_at_start_removed_when_found_and_read_by_nothing_else() -> None:
+    effects = _read(gs.EFFECTS)
+    blocks = _locations(_block(effects, gs.SETUP_EFFECT))
+    reveal = {family: _block(effects, gsd.reveal_effect(family)) for family in gsd.FAMILIES}
+    for site in _sites():
+        marker = f"name = {gsd.hidden_display_variable(site.good)} value = {site.tier} "
+        assert (marker in blocks[site.location]) == (not site.known), site.id
+        if not site.known:
+            branch = reveal[site.family]
+            branch = branch[branch.index(f"limit = {{ has_variable = {site.hidden_variable} }}"):]
+            branch = branch[:branch.index("\t\t}\n")]
+            assert f"remove_variable = {gsd.hidden_display_variable(site.good)}" in branch, site.id
+    # nothing in the game's script reads them: no gate, no bonus, no expedition trigger (only the never-true list that
+    # names every marker once, and the map icons in the GUI)
+    readers = []
+    for path in (MOD / "in_game").rglob("*.txt"):
+        text = path.read_text(encoding="utf-8-sig", errors="replace")
+        if "pp_hsite_" in text and path.name not in ("pp_great_sites_generated.txt",):
+            readers.append(path.name)
+    assert readers == []
+    triggers = _read(gs.TRIGGERS)
+    outside_names = triggers.replace(_block(triggers, gs.MARKER_NAMES), "")
+    assert "pp_hsite_" not in outside_names
+    assert "pp_hsite_" not in _read(gs.VALUES) and "pp_hsite_" not in _read(gs.CUSTOM_LOC)
+
+
+def test_no_player_text_says_great_site() -> None:
+    """2026-12-04, Jan: the player name is "Resource Sites"; keys, files and variables keep great_sites."""
+    found = []
+    for path in sorted((MOD / "main_menu" / "localization").rglob("*.yml")):
+        for number, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
+            body = line.strip()
+            if body.startswith("#") or ":" not in body:
+                continue
+            value = body.split(":", 1)[1]
+            if re.search(r"great[ -]sites?\b", value, re.I):
+                found.append(f"{path.relative_to(MOD)}:{number}")
+    assert found == [], found[:10]
 
 
 def test_the_location_window_carries_the_chip_once() -> None:

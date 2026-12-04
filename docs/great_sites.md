@@ -1,4 +1,8 @@
-# Great Sites
+# Great Sites (player name: Resource Sites)
+
+Players see the feature as **Resource Sites** (singular Resource Site; tiers legendary / major / notable) since
+2026-12-04 (Jan: "great sites" could be read as wonders). Keys, files, variables and config keep `great_sites`, so
+saves and tests keep working; `test_no_player_text_says_great_site` guards the player text.
 
 Since 2026-12-04 (Jan) the historically outstanding mines, fishing grounds, forests and growing districts of
 1337-1837 are named sites on their locations. A site raises the output of its good there, lets the good's buildings
@@ -45,9 +49,22 @@ Numbers are in `config/great_sites.toml`.
   of the good once the building's age reaches the site's `min_age` (117 producers of 49 goods). Capped lines read the
   site's extra levels as a "Great Site" row in the maximum-level tooltip (36 buildings). Legendary sites open a
   site-only method in a slot of its own (38 buildings).
-- **Map mode** `pp_great_sites` (economy group): every known site, coloured by the strongest tier on the location
-  (gold legendary, purple major, blue notable). The tooltip names the site and gives its text.
-- **Location window:** a Great Site chip in the chip row, with the same name and text.
+- **Map mode** `pp_great_sites` "Resource Sites" (economy group; own icon, vanilla's Mining Charter town right picture (the gems goods icon is taken by the gems output map mode)): over every
+  site the icon of its good on a tile of its tier's colour (gold legendary, purple major, blue notable). The icons are
+  vanilla's raw goods marker (`gui/map_markers.gui`, `great_sites.marker_widget`, placed by
+  `location_plan.render_markers`). The engine creates that marker only with `color_mode = raw_material` (tested in game
+  2026-11-07 for the Location Plan mode; `map_markers = { raw_goods_marker = yes }` with a `map_color` shows none, also
+  not in vanilla's market_food_balance), and a colour mode ignores `map_color`, `tooltip_key` and `legend_key`. So the map
+  under the icons is the raw material colouring faded almost out, the tier colour sits on the icon's tile, and each icon
+  has its own tooltip: the site's name as a link to the game's modifier tooltip, tier and state, the modifier's own
+  effect lines (`GetModifier('<key>').GetDesc` in a row list, vanilla's situation-panel pattern), the extra levels read
+  from the location's variable, the legendary method's name, the historical text.
+- **Sites not found yet on the map:** while `[map_mode] shows_hidden` (config/great_sites.toml) is true they are drawn
+  too, faded, with "not found yet" in the tooltip and the modifier they would give. They are drawn from display markers
+  `pp_hsite_<good>` (tier) and `pp_hsite_levels_<good>`, set at game start and removed when the site is found; nothing in
+  the script reads them (a test scans the mod), so a hidden site still gives nothing, opens no gate and stays hidden for
+  the expeditions. A save started before 2026-12-04 has no display markers: its hidden sites do not show.
+- **Location window:** a Resource Site chip in the chip row, with the same name and text.
 
 ## Expeditions
 
@@ -144,7 +161,10 @@ Against run 879afa56 (same line without level scaling, harbour capacity and site
   and script cannot take them off.
 - The purse's cost of the next area is not shown in the option's tooltip.
 - The find texts are the historical record, so a find in 1351 may speak of the 17th century.
-- Per-location icons in the map mode are not possible (the engine draws them only with the raw-material colouring).
+- The map mode cannot fill locations by tier and show icons at once (the icons need the raw-material colour mode,
+  which ignores `map_color`): the tier colour is on the icon's tile.
+- The location chip's text uses `has_location_modifier`, which does not see vanilla's 46 map-attached modifiers, so
+  on those locations the chip shows the fallback text (the map icon's tooltip names them by location).
 
 ## Files
 

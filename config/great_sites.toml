@@ -26,6 +26,11 @@
 # location-gated methods, docs/mod_authoring_rules.md)
 add_on = 0.16
 
+[map_mode]
+# true: the Resource Sites map mode also draws the sites not found yet (faded tile, "not found yet" in the tooltip; Jan
+# 2026-12-04: "out of interest. We can decide later to hide it"). false: only the known sites. Display only either way.
+shows_hidden = true
+
 [expedition]
 # gold paid up front = years_of_income x the country's yearly income, at least min_gold (AI treasuries hold 0.2-0.5 years)
 years_of_income = 0.25

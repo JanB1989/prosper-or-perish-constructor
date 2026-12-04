@@ -89,7 +89,7 @@ unique_production_methods = {
 
 modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
-	local_amber_output_modifier = -0.01556 # level scaling (config/level_scaling.toml)
+	local_amber_output_modifier = -0.01362 # level scaling (config/level_scaling.toml)
     local_migration_attraction = 0.003
 }
 ai_construct_weight = {

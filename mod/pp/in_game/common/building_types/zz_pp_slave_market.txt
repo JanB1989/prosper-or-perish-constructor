@@ -57,7 +57,7 @@ unique_production_methods = {
 }
 modifier = {
 	local_burghers_desired_pop = 1 # job_room
-	local_slaves_goods_output_modifier = -0.00556 # level scaling (config/level_scaling.toml)
+	local_slaves_goods_output_modifier = -0.00487 # level scaling (config/level_scaling.toml)
     building_enslavement_power = 0.1
     local_slave_pop_satisfaction = -0.025
 }

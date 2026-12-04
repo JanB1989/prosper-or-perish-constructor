@@ -67,7 +67,7 @@ unique_production_methods = {
 construction_demand = village_construction
 modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
-	local_glass_output_modifier = -0.00888 # level scaling (config/level_scaling.toml)
+	local_glass_output_modifier = -0.0111 # level scaling (config/level_scaling.toml)
 }
 # Non-raw producer: double price and triple level cost (2026-09-30, urbanisation brake).
 increase_per_level_cost = 0.34

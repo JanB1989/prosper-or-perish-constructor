@@ -80,7 +80,7 @@ unique_production_methods = {
 construction_demand = manufactory_construction
 	modifier = {
 		local_laborers_desired_pop = 3.2 # job_room
-		local_iron_output_modifier = -0.01112 # level scaling (config/level_scaling.toml)
+		local_iron_output_modifier = -0.00667 # level scaling (config/level_scaling.toml)
 	}
 ai_construct_weight = {
     value = 0

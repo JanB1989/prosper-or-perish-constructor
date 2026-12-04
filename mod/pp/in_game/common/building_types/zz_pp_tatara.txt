@@ -89,7 +89,7 @@ construction_demand = japanese_clan_building_construction
 increase_per_level_cost = 0.47
 price = pp_tatara_price
 	modifier = {
-		local_tools_output_modifier = 0.0024 # level scaling (config/level_scaling.toml)
+		local_tools_output_modifier = 0.006 # level scaling (config/level_scaling.toml)
 	}
 ai_construct_weight = {
     value = 0

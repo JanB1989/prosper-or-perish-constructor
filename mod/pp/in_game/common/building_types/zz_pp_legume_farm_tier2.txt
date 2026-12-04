@@ -145,7 +145,7 @@ raw_modifier = {
 }
 
 modifier = {
-    local_legumes_output_modifier = -0.00444 # level scaling (config/level_scaling.toml)
+    local_legumes_output_modifier = -0.00289 # level scaling (config/level_scaling.toml)
     local_monthly_food = 2.299
     local_food_capacity = 50
     local_peasants_estate_power = 0.021

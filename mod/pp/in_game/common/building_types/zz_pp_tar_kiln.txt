@@ -46,7 +46,7 @@ construction_demand = guild_construction
 increase_per_level_cost = 0.17
 	modifier = {
 		local_laborers_desired_pop = 3.2 # job_room
-		local_tar_output_modifier = -0.01 # level scaling (config/level_scaling.toml)
+		local_tar_output_modifier = -0.012 # level scaling (config/level_scaling.toml)
 	}
 ai_construct_weight = {
     value = 0

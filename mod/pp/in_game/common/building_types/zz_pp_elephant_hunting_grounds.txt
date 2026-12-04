@@ -75,7 +75,7 @@ raw_modifier = {
 construction_demand = village_construction
 increase_per_level_cost = 0.12
 	modifier = {
-		local_ivory_output_modifier = -0.01112 # level scaling (config/level_scaling.toml)
+		local_ivory_output_modifier = -0.00973 # level scaling (config/level_scaling.toml)
 	}
 ai_construct_weight = {
     value = 0

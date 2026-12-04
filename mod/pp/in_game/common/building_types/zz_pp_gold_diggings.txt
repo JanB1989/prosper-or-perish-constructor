@@ -103,7 +103,7 @@ unique_production_methods = {
 
 modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
-	local_goods_gold_output_modifier = -0.02 # level scaling (config/level_scaling.toml)
+	local_goods_gold_output_modifier = -0.012 # level scaling (config/level_scaling.toml)
     local_population_growth = -0.00015
     local_migration_attraction = 0.010
 }

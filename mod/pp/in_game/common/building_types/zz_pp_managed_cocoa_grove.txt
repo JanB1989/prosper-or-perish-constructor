@@ -87,7 +87,7 @@ raw_modifier = {
 
 modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
-	local_cocoa_output_modifier = -0.00444 # level scaling (config/level_scaling.toml)
+	local_cocoa_output_modifier = -0.00344 # level scaling (config/level_scaling.toml)
     local_migration_attraction = 0.003
 }
 ai_construct_weight = {

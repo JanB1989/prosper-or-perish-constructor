@@ -46,7 +46,7 @@ custom_tags = { lategame_manufactory }
 construction_demand = mill_construction
 	modifier = {
 		local_laborers_desired_pop = 2 # job_room
-		local_saltpeter_output_modifier = 0.0012 # level scaling (config/level_scaling.toml)
+		local_saltpeter_output_modifier = 0.003 # level scaling (config/level_scaling.toml)
 	}
 ai_construct_weight = {
     value = 0

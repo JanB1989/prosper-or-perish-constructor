@@ -1,15 +1,81 @@
 # Level scaling (2026-12-04, Jan): what stacking levels of one producer in one location does to its own good.
 # level_scaling.py (finalize, `ppc level-scaling apply|check`) writes, for every producer below, one line into its
-# staffed `modifier`: local_<good>_output_modifier = score x scale per staffed level. It hits every maker of that good in
-# the location, the location's RGO of it included. NEconomy.PRODUCTION_EFFIENCY_BONUS_PER_LEVEL is 0 (was 0.012).
+# staffed `modifier`: local_<good>_output_modifier = score x its good's group scale per staffed level. It hits every
+# maker of that good in the location, the location's RGO of it included, so what counts is the stack of all producers
+# of a good in one location. NEconomy.PRODUCTION_EFFIENCY_BONUS_PER_LEVEL is 0 (was 0.012).
 #
 # score: normalised -1..+1 across all goods (+1 = the strongest agglomeration found, -1 = the strongest depletion);
 # raw: the research score on the shared anchors (normalised by +1 and -0.9). One research note per good:
-# pp_workspace/level_scaling/research/<good>.md. Tune with the two scales; change single buildings by their score.
+# pp_workspace/level_scaling/research/<good>.md. Change single buildings by their score, a group by its scales.
+#
+# Groups (2026-12-04, Jan: scale by group, by how deep the stacks get): deep_stack / max_stack = the 90th / 99th
+# percentile of a good's levels per location in the group, run 879afa56, 1837. Scales: about -12 % output at the deep
+# stack for score -1, but never more than 0.3 / max_stack per level, so the last level of a 99th-percentile stack
+# still adds a quarter of a fresh level with other output modifiers at -20 % (tests/test_level_scaling.py); positive
+# about +12 % at the deep stack, 0.03 per level at most.
 
-[scale]
-positive = 0.012   # per staffed level at score +1 (the old flat bonus per level)
-negative = 0.02    # per staffed level at score -1
+[groups.ore_mines]  # deposits: deeper shafts, drainage, poorer ore
+negative = 0.012   # per staffed level at score -1
+positive = 0.013   # per staffed level at score +1
+deep_stack = 9
+max_stack = 25
+goods = ["iron", "copper", "lead", "tin", "silver", "goods_gold", "mercury", "gems", "coal", "alum", "salt"]
+
+[groups.quarries]  # pits and quarries: overburden, longer hauls
+negative = 0.03   # per staffed level at score -1
+positive = 0.03   # per staffed level at score +1
+deep_stack = 4
+max_stack = 10
+goods = ["stone", "marble", "clay", "sand"]
+
+[groups.wild]  # wild stocks and groves: beds and herds thinned, gatherers share a fixed flow
+negative = 0.0175   # per staffed level at score -1
+positive = 0.03   # per staffed level at score +1
+deep_stack = 4
+max_stack = 14
+goods = ["ivory", "pearls", "amber", "wild_game", "incense", "medicaments", "saltpeter", "slaves_goods"]
+
+[groups.forestry]  # forest cut back, longer hauls
+negative = 0.024   # per staffed level at score -1
+positive = 0.024   # per staffed level at score +1
+deep_stack = 5
+max_stack = 12
+goods = ["lumber", "tar", "beeswax"]
+
+[groups.crops]  # fixed land: poorer fields taken in
+negative = 0.013   # per staffed level at score -1
+positive = 0.015   # per staffed level at score +1
+deep_stack = 8
+max_stack = 21
+goods = ["wheat", "rice", "millet", "maize", "potato", "legumes", "olives", "fruit", "fiber_crops"]
+
+[groups.cash_crops]  # plantations and gardens on fixed land, soil exhaustion
+negative = 0.0155   # per staffed level at score -1
+positive = 0.024   # per staffed level at score +1
+deep_stack = 5
+max_stack = 17
+goods = ["cotton", "sugar", "tobacco", "tea", "coffee", "cocoa", "pepper", "cloves", "chili", "saffron", "dyes", "silk", "wine"]
+
+[groups.herds]  # fixed pasture, overgrazing
+negative = 0.01   # per staffed level at score -1
+positive = 0.012   # per staffed level at score +1
+deep_stack = 10
+max_stack = 27
+goods = ["livestock", "wool", "horses", "camels", "elephants"]
+
+[groups.fish]  # inshore stocks thinned
+negative = 0.02   # per staffed level at score -1
+positive = 0.02   # per staffed level at score +1
+deep_stack = 6
+max_stack = 12
+goods = ["fish"]
+
+[groups.crafts]  # skills, suppliers and specialised labour cluster
+negative = 0.025   # per staffed level at score -1
+positive = 0.03   # per staffed level at score +1
+deep_stack = 4
+max_stack = 12
+goods = ["beer", "books", "cannons", "cloth", "fine_cloth", "firearms", "furniture", "glass", "jewelry", "lacquerware", "leather", "liquor", "masonry", "naval_supplies", "paper", "porcelain", "pottery", "steel", "tools", "weaponry", "victuals"]
 
 [keep]
 # one-level specials whose own-good line is a flat bonus, not a stacking effect
@@ -17,303 +83,303 @@ buildings = ["schwaz_mine"]
 
 [buildings]
 # alum
-alum_quarry = { good = "alum", score = -0.333, raw = -0.3, confidence = "medium" }  # -0.00666/level
-alum_works = { good = "alum", score = -0.111, raw = -0.1, confidence = "low" }  # -0.00222/level
+alum_quarry = { good = "alum", score = -0.333, raw = -0.3, confidence = "medium" }  # -0.00400/level
+alum_works = { good = "alum", score = -0.111, raw = -0.1, confidence = "low" }  # -0.00133/level
 # amber
-amber_collector = { good = "amber", score = -0.778, raw = -0.7, confidence = "medium" }  # -0.01556/level
-amber_diggings = { good = "amber", score = -0.5, raw = -0.45, confidence = "medium" }  # -0.01000/level
+amber_collector = { good = "amber", score = -0.778, raw = -0.7, confidence = "medium" }  # -0.01362/level
+amber_diggings = { good = "amber", score = -0.5, raw = -0.45, confidence = "medium" }  # -0.00875/level
 # beer
-beer_workshop = { good = "beer", score = 0.3, raw = 0.3, confidence = "medium" }  # +0.00360/level
-brewery = { good = "beer", score = 0.2, raw = 0.2, confidence = "medium" }  # +0.00240/level
-brewery_manufactory = { good = "beer", score = 0.45, raw = 0.45, confidence = "medium" }  # +0.00540/level
-brewery_mill = { good = "beer", score = 0.55, raw = 0.55, confidence = "medium" }  # +0.00660/level
+beer_workshop = { good = "beer", score = 0.3, raw = 0.3, confidence = "medium" }  # +0.00900/level
+brewery = { good = "beer", score = 0.2, raw = 0.2, confidence = "medium" }  # +0.00600/level
+brewery_manufactory = { good = "beer", score = 0.45, raw = 0.45, confidence = "medium" }  # +0.01350/level
+brewery_mill = { good = "beer", score = 0.55, raw = 0.55, confidence = "medium" }  # +0.01650/level
 # beeswax
-forest_village = { good = "beeswax", score = -0.389, raw = -0.35, confidence = "medium" }  # -0.00778/level
+forest_village = { good = "beeswax", score = -0.389, raw = -0.35, confidence = "medium" }  # -0.00934/level
 # books
-printing_manufactory = { good = "books", score = 0.6, raw = 0.6, confidence = "medium" }  # +0.00720/level
-printing_mill = { good = "books", score = 0.7, raw = 0.7, confidence = "medium" }  # +0.00840/level
-printing_press_shop = { good = "books", score = 0.5, raw = 0.5, confidence = "medium" }  # +0.00600/level
-scriptorium = { good = "books", score = 0.25, raw = 0.25, confidence = "medium" }  # +0.00300/level
+printing_manufactory = { good = "books", score = 0.6, raw = 0.6, confidence = "medium" }  # +0.01800/level
+printing_mill = { good = "books", score = 0.7, raw = 0.7, confidence = "medium" }  # +0.02100/level
+printing_press_shop = { good = "books", score = 0.5, raw = 0.5, confidence = "medium" }  # +0.01500/level
+scriptorium = { good = "books", score = 0.25, raw = 0.25, confidence = "medium" }  # +0.00750/level
 # camels
-camel_herders = { good = "camels", score = -0.389, raw = -0.35, confidence = "medium" }  # -0.00778/level
-camel_stud = { good = "camels", score = -0.111, raw = -0.1, confidence = "low" }  # -0.00222/level
+camel_herders = { good = "camels", score = -0.389, raw = -0.35, confidence = "medium" }  # -0.00389/level
+camel_stud = { good = "camels", score = -0.111, raw = -0.1, confidence = "low" }  # -0.00111/level
 # cannons
-cannon_foundry = { good = "cannons", score = 0.5, raw = 0.5, confidence = "medium" }  # +0.00600/level
-cannon_maker = { good = "cannons", score = 0.3, raw = 0.3, confidence = "medium" }  # +0.00360/level
-cannon_workshop = { good = "cannons", score = 0.4, raw = 0.4, confidence = "medium" }  # +0.00480/level
-cannons_factory = { good = "cannons", score = 0.6, raw = 0.6, confidence = "medium" }  # +0.00720/level
+cannon_foundry = { good = "cannons", score = 0.5, raw = 0.5, confidence = "medium" }  # +0.01500/level
+cannon_maker = { good = "cannons", score = 0.3, raw = 0.3, confidence = "medium" }  # +0.00900/level
+cannon_workshop = { good = "cannons", score = 0.4, raw = 0.4, confidence = "medium" }  # +0.01200/level
+cannons_factory = { good = "cannons", score = 0.6, raw = 0.6, confidence = "medium" }  # +0.01800/level
 # chili
-chili_plantation = { good = "chili", score = -0.278, raw = -0.25, confidence = "medium" }  # -0.00556/level
+chili_plantation = { good = "chili", score = -0.278, raw = -0.25, confidence = "medium" }  # -0.00431/level
 # clay
-clay_pit = { good = "clay", score = -0.278, raw = -0.25, confidence = "medium" }  # -0.00556/level
+clay_pit = { good = "clay", score = -0.278, raw = -0.25, confidence = "medium" }  # -0.00834/level
 clay_washmill = { good = "clay", score = 0, raw = 0, confidence = "low" }  # +0.00000/level
 # cloth
-cloth_guild = { good = "cloth", score = 0.4, raw = 0.4, confidence = "medium" }  # +0.00480/level
-cloth_manufactory = { good = "cloth", score = 0.6, raw = 0.6, confidence = "medium" }  # +0.00720/level
-cloth_workshop = { good = "cloth", score = 0.5, raw = 0.5, confidence = "medium" }  # +0.00600/level
-rural_clothmaker = { good = "cloth", score = 0.2, raw = 0.2, confidence = "low" }  # +0.00240/level
-textile_mill = { good = "cloth", score = 0.9, raw = 0.9, confidence = "high" }  # +0.01080/level
+cloth_guild = { good = "cloth", score = 0.4, raw = 0.4, confidence = "medium" }  # +0.01200/level
+cloth_manufactory = { good = "cloth", score = 0.6, raw = 0.6, confidence = "medium" }  # +0.01800/level
+cloth_workshop = { good = "cloth", score = 0.5, raw = 0.5, confidence = "medium" }  # +0.01500/level
+rural_clothmaker = { good = "cloth", score = 0.2, raw = 0.2, confidence = "low" }  # +0.00600/level
+textile_mill = { good = "cloth", score = 0.9, raw = 0.9, confidence = "high" }  # +0.02700/level
 # cloves
-clove_grove = { good = "cloves", score = -0.333, raw = -0.3, confidence = "medium" }  # -0.00666/level
+clove_grove = { good = "cloves", score = -0.333, raw = -0.3, confidence = "medium" }  # -0.00516/level
 # coal
-charcoal_maker = { good = "coal", score = -0.5, raw = -0.45, confidence = "medium" }  # -0.01000/level
-coal_mine = { good = "coal", score = -0.556, raw = -0.5, confidence = "medium" }  # -0.01112/level
-coal_mine_improved = { good = "coal", score = -0.333, raw = -0.3, confidence = "medium" }  # -0.00666/level
-coal_mine_revolutions = { good = "coal", score = -0.111, raw = -0.1, confidence = "medium" }  # -0.00222/level
-improved_charcoal_maker = { good = "coal", score = -0.333, raw = -0.3, confidence = "medium" }  # -0.00666/level
+charcoal_maker = { good = "coal", score = -0.5, raw = -0.45, confidence = "medium" }  # -0.00600/level
+coal_mine = { good = "coal", score = -0.556, raw = -0.5, confidence = "medium" }  # -0.00667/level
+coal_mine_improved = { good = "coal", score = -0.333, raw = -0.3, confidence = "medium" }  # -0.00400/level
+coal_mine_revolutions = { good = "coal", score = -0.111, raw = -0.1, confidence = "medium" }  # -0.00133/level
+improved_charcoal_maker = { good = "coal", score = -0.333, raw = -0.3, confidence = "medium" }  # -0.00400/level
 # cocoa
-cocoa_grove = { good = "cocoa", score = -0.444, raw = -0.4, confidence = "medium" }  # -0.00888/level
-managed_cocoa_grove = { good = "cocoa", score = -0.222, raw = -0.2, confidence = "low" }  # -0.00444/level
+cocoa_grove = { good = "cocoa", score = -0.444, raw = -0.4, confidence = "medium" }  # -0.00688/level
+managed_cocoa_grove = { good = "cocoa", score = -0.222, raw = -0.2, confidence = "low" }  # -0.00344/level
 # coffee
-coffee_grove = { good = "coffee", score = -0.5, raw = -0.45, confidence = "medium" }  # -0.01000/level
-terraced_coffee_grove = { good = "coffee", score = -0.167, raw = -0.15, confidence = "low" }  # -0.00334/level
+coffee_grove = { good = "coffee", score = -0.5, raw = -0.45, confidence = "medium" }  # -0.00775/level
+terraced_coffee_grove = { good = "coffee", score = -0.167, raw = -0.15, confidence = "low" }  # -0.00259/level
 # copper
-copper_mine = { good = "copper", score = -0.778, raw = -0.7, confidence = "medium" }  # -0.01556/level
-copper_mine_adit = { good = "copper", score = -0.556, raw = -0.5, confidence = "medium" }  # -0.01112/level
-copper_mine_deep = { good = "copper", score = -0.389, raw = -0.35, confidence = "medium" }  # -0.00778/level
+copper_mine = { good = "copper", score = -0.778, raw = -0.7, confidence = "medium" }  # -0.00934/level
+copper_mine_adit = { good = "copper", score = -0.556, raw = -0.5, confidence = "medium" }  # -0.00667/level
+copper_mine_deep = { good = "copper", score = -0.389, raw = -0.35, confidence = "medium" }  # -0.00467/level
 # cotton
-cotton_farm = { good = "cotton", score = -0.333, raw = -0.3, confidence = "medium" }  # -0.00666/level
-cotton_plantation = { good = "cotton", score = -0.556, raw = -0.5, confidence = "medium" }  # -0.01112/level
-market_cotton_farm = { good = "cotton", score = -0.167, raw = -0.15, confidence = "low" }  # -0.00334/level
+cotton_farm = { good = "cotton", score = -0.333, raw = -0.3, confidence = "medium" }  # -0.00516/level
+cotton_plantation = { good = "cotton", score = -0.556, raw = -0.5, confidence = "medium" }  # -0.00862/level
+market_cotton_farm = { good = "cotton", score = -0.167, raw = -0.15, confidence = "low" }  # -0.00259/level
 # dyes
-dye_plantation = { good = "dyes", score = -0.444, raw = -0.4, confidence = "medium" }  # -0.00888/level
-dyes_guild = { good = "dyes", score = 0.3, raw = 0.3, confidence = "medium" }  # +0.00360/level
-dyes_mill = { good = "dyes", score = 0.6, raw = 0.6, confidence = "medium" }  # +0.00720/level
-dyes_workshop = { good = "dyes", score = 0.4, raw = 0.4, confidence = "low" }  # +0.00480/level
-dyesworks = { good = "dyes", score = 0.45, raw = 0.45, confidence = "low" }  # +0.00540/level
+dye_plantation = { good = "dyes", score = -0.444, raw = -0.4, confidence = "medium" }  # -0.00688/level
+dyes_guild = { good = "dyes", score = 0.3, raw = 0.3, confidence = "medium" }  # +0.00720/level
+dyes_mill = { good = "dyes", score = 0.6, raw = 0.6, confidence = "medium" }  # +0.01440/level
+dyes_workshop = { good = "dyes", score = 0.4, raw = 0.4, confidence = "low" }  # +0.00960/level
+dyesworks = { good = "dyes", score = 0.45, raw = 0.45, confidence = "low" }  # +0.01080/level
 # elephants
-elephant_kraal = { good = "elephants", score = -0.778, raw = -0.7, confidence = "medium" }  # -0.01556/level
+elephant_kraal = { good = "elephants", score = -0.778, raw = -0.7, confidence = "medium" }  # -0.00778/level
 # fiber_crops
-fiber_crops_farm = { good = "fiber_crops", score = -0.389, raw = -0.35, confidence = "medium" }  # -0.00778/level
-fiber_dressing_yard = { good = "fiber_crops", score = 0.1, raw = 0.1, confidence = "low" }  # +0.00120/level
+fiber_crops_farm = { good = "fiber_crops", score = -0.389, raw = -0.35, confidence = "medium" }  # -0.00506/level
+fiber_dressing_yard = { good = "fiber_crops", score = 0.1, raw = 0.1, confidence = "low" }  # +0.00150/level
 # fine_cloth
-fine_cloth_guild = { good = "fine_cloth", score = 0.4, raw = 0.4, confidence = "medium" }  # +0.00480/level
-fine_cloth_manufactory = { good = "fine_cloth", score = 0.6, raw = 0.6, confidence = "medium" }  # +0.00720/level
-fine_cloth_mill = { good = "fine_cloth", score = 0.7, raw = 0.7, confidence = "medium" }  # +0.00840/level
-fine_cloth_workshop = { good = "fine_cloth", score = 0.5, raw = 0.5, confidence = "medium" }  # +0.00600/level
+fine_cloth_guild = { good = "fine_cloth", score = 0.4, raw = 0.4, confidence = "medium" }  # +0.01200/level
+fine_cloth_manufactory = { good = "fine_cloth", score = 0.6, raw = 0.6, confidence = "medium" }  # +0.01800/level
+fine_cloth_mill = { good = "fine_cloth", score = 0.7, raw = 0.7, confidence = "medium" }  # +0.02100/level
+fine_cloth_workshop = { good = "fine_cloth", score = 0.5, raw = 0.5, confidence = "medium" }  # +0.01500/level
 # firearms
-firearms_factory = { good = "firearms", score = 0.7, raw = 0.7, confidence = "medium" }  # +0.00840/level
-firearms_manufactory = { good = "firearms", score = 0.6, raw = 0.6, confidence = "medium" }  # +0.00720/level
-gun_smith = { good = "firearms", score = 0.4, raw = 0.4, confidence = "medium" }  # +0.00480/level
-guns_workshop = { good = "firearms", score = 0.5, raw = 0.5, confidence = "medium" }  # +0.00600/level
-hand_cannon_guild = { good = "firearms", score = 0.2, raw = 0.2, confidence = "low" }  # +0.00240/level
+firearms_factory = { good = "firearms", score = 0.7, raw = 0.7, confidence = "medium" }  # +0.02100/level
+firearms_manufactory = { good = "firearms", score = 0.6, raw = 0.6, confidence = "medium" }  # +0.01800/level
+gun_smith = { good = "firearms", score = 0.4, raw = 0.4, confidence = "medium" }  # +0.01200/level
+guns_workshop = { good = "firearms", score = 0.5, raw = 0.5, confidence = "medium" }  # +0.01500/level
+hand_cannon_guild = { good = "firearms", score = 0.2, raw = 0.2, confidence = "low" }  # +0.00600/level
 # fish
 drift_net_fishery = { good = "fish", score = -0.111, raw = -0.1, confidence = "medium" }  # -0.00222/level
 fishing_village = { good = "fish", score = -0.5, raw = -0.45, confidence = "medium" }  # -0.01000/level
 net_curing_yard = { good = "fish", score = -0.333, raw = -0.3, confidence = "medium" }  # -0.00666/level
 ocean_fishery = { good = "fish", score = -0.444, raw = -0.4, confidence = "medium" }  # -0.00888/level
-offshore_fishery = { good = "fish", score = 0.15, raw = 0.15, confidence = "low" }  # +0.00180/level
+offshore_fishery = { good = "fish", score = 0.15, raw = 0.15, confidence = "low" }  # +0.00300/level
 # fruit
-fruit_orchard = { good = "fruit", score = -0.222, raw = -0.2, confidence = "medium" }  # -0.00444/level
-maghreb_palm_irrigation = { good = "fruit", score = -0.5, raw = -0.45, confidence = "medium" }  # -0.01000/level
-nursery_orchard = { good = "fruit", score = 0.05, raw = 0.05, confidence = "medium" }  # +0.00060/level
-pomological_orchard = { good = "fruit", score = 0.2, raw = 0.2, confidence = "medium" }  # +0.00240/level
+fruit_orchard = { good = "fruit", score = -0.222, raw = -0.2, confidence = "medium" }  # -0.00289/level
+maghreb_palm_irrigation = { good = "fruit", score = -0.5, raw = -0.45, confidence = "medium" }  # -0.00650/level
+nursery_orchard = { good = "fruit", score = 0.05, raw = 0.05, confidence = "medium" }  # +0.00075/level
+pomological_orchard = { good = "fruit", score = 0.2, raw = 0.2, confidence = "medium" }  # +0.00300/level
 # furniture
-furniture_guild = { good = "furniture", score = 0.3, raw = 0.3, confidence = "high" }  # +0.00360/level
-furniture_manufactory = { good = "furniture", score = 0.55, raw = 0.55, confidence = "medium" }  # +0.00660/level
-furniture_mill = { good = "furniture", score = 0.6, raw = 0.6, confidence = "medium" }  # +0.00720/level
-furniture_workshop = { good = "furniture", score = 0.45, raw = 0.45, confidence = "medium" }  # +0.00540/level
+furniture_guild = { good = "furniture", score = 0.3, raw = 0.3, confidence = "high" }  # +0.00900/level
+furniture_manufactory = { good = "furniture", score = 0.55, raw = 0.55, confidence = "medium" }  # +0.01650/level
+furniture_mill = { good = "furniture", score = 0.6, raw = 0.6, confidence = "medium" }  # +0.01800/level
+furniture_workshop = { good = "furniture", score = 0.45, raw = 0.45, confidence = "medium" }  # +0.01350/level
 # gems
-gem_gravel_pit = { good = "gems", score = -0.778, raw = -0.7, confidence = "medium" }  # -0.01556/level
-gem_sluice = { good = "gems", score = -0.556, raw = -0.5, confidence = "medium" }  # -0.01112/level
+gem_gravel_pit = { good = "gems", score = -0.778, raw = -0.7, confidence = "medium" }  # -0.00934/level
+gem_sluice = { good = "gems", score = -0.556, raw = -0.5, confidence = "medium" }  # -0.00667/level
 # glass
-glass_guild = { good = "glass", score = 0.35, raw = 0.35, confidence = "medium" }  # +0.00420/level
-glass_mill = { good = "glass", score = 0.7, raw = 0.7, confidence = "medium" }  # +0.00840/level
-glass_workshop = { good = "glass", score = 0.4, raw = 0.4, confidence = "medium" }  # +0.00480/level
-glassworks = { good = "glass", score = 0.6, raw = 0.6, confidence = "medium" }  # +0.00720/level
-rural_glassmaker = { good = "glass", score = -0.444, raw = -0.4, confidence = "medium" }  # -0.00888/level
+glass_guild = { good = "glass", score = 0.35, raw = 0.35, confidence = "medium" }  # +0.01050/level
+glass_mill = { good = "glass", score = 0.7, raw = 0.7, confidence = "medium" }  # +0.02100/level
+glass_workshop = { good = "glass", score = 0.4, raw = 0.4, confidence = "medium" }  # +0.01200/level
+glassworks = { good = "glass", score = 0.6, raw = 0.6, confidence = "medium" }  # +0.01800/level
+rural_glassmaker = { good = "glass", score = -0.444, raw = -0.4, confidence = "medium" }  # -0.01110/level
 # goods_gold
-gold_diggings = { good = "goods_gold", score = -1, raw = -0.9, confidence = "high" }  # -0.02000/level
-gold_stamp_mill = { good = "goods_gold", score = -0.556, raw = -0.5, confidence = "medium" }  # -0.01112/level
+gold_diggings = { good = "goods_gold", score = -1, raw = -0.9, confidence = "high" }  # -0.01200/level
+gold_stamp_mill = { good = "goods_gold", score = -0.556, raw = -0.5, confidence = "medium" }  # -0.00667/level
 # horses
-horse_breeders = { good = "horses", score = -0.278, raw = -0.25, confidence = "medium" }  # -0.00556/level
+horse_breeders = { good = "horses", score = -0.278, raw = -0.25, confidence = "medium" }  # -0.00278/level
 stud_farm = { good = "horses", score = 0.1, raw = 0.1, confidence = "low" }  # +0.00120/level
 # incense
-incense_grove = { good = "incense", score = -0.556, raw = -0.5, confidence = "medium" }  # -0.01112/level
-perfumery = { good = "incense", score = 0.4, raw = 0.4, confidence = "medium" }  # +0.00480/level
+incense_grove = { good = "incense", score = -0.556, raw = -0.5, confidence = "medium" }  # -0.00973/level
+perfumery = { good = "incense", score = 0.4, raw = 0.4, confidence = "medium" }  # +0.01200/level
 # iron
-bog_iron_smelter = { good = "iron", score = -0.833, raw = -0.75, confidence = "medium" }  # -0.01666/level
-bog_iron_smelter_blast_furnace = { good = "iron", score = -0.722, raw = -0.65, confidence = "medium" }  # -0.01444/level
-bog_iron_smelter_coke_blast_furnace = { good = "iron", score = -0.556, raw = -0.5, confidence = "low" }  # -0.01112/level
-iron_mine = { good = "iron", score = -0.444, raw = -0.4, confidence = "medium" }  # -0.00888/level
-iron_mine_deep = { good = "iron", score = -0.222, raw = -0.2, confidence = "medium" }  # -0.00444/level
-iron_mine_improved = { good = "iron", score = -0.333, raw = -0.3, confidence = "medium" }  # -0.00666/level
+bog_iron_smelter = { good = "iron", score = -0.833, raw = -0.75, confidence = "medium" }  # -0.01000/level
+bog_iron_smelter_blast_furnace = { good = "iron", score = -0.722, raw = -0.65, confidence = "medium" }  # -0.00866/level
+bog_iron_smelter_coke_blast_furnace = { good = "iron", score = -0.556, raw = -0.5, confidence = "low" }  # -0.00667/level
+iron_mine = { good = "iron", score = -0.444, raw = -0.4, confidence = "medium" }  # -0.00533/level
+iron_mine_deep = { good = "iron", score = -0.222, raw = -0.2, confidence = "medium" }  # -0.00266/level
+iron_mine_improved = { good = "iron", score = -0.333, raw = -0.3, confidence = "medium" }  # -0.00400/level
 # ivory
-elephant_hunting_grounds = { good = "ivory", score = -0.556, raw = -0.5, confidence = "medium" }  # -0.01112/level
-ivory_hunting_camp = { good = "ivory", score = -0.944, raw = -0.85, confidence = "high" }  # -0.01888/level
+elephant_hunting_grounds = { good = "ivory", score = -0.556, raw = -0.5, confidence = "medium" }  # -0.00973/level
+ivory_hunting_camp = { good = "ivory", score = -0.944, raw = -0.85, confidence = "high" }  # -0.01652/level
 # jewelry
-jewelry_guild = { good = "jewelry", score = 0.5, raw = 0.5, confidence = "medium" }  # +0.00600/level
-pounamou_carver = { good = "jewelry", score = 0.2, raw = 0.2, confidence = "low" }  # +0.00240/level
+jewelry_guild = { good = "jewelry", score = 0.5, raw = 0.5, confidence = "medium" }  # +0.01500/level
+pounamou_carver = { good = "jewelry", score = 0.2, raw = 0.2, confidence = "low" }  # +0.00600/level
 # lacquerware
-lacquerware_guild = { good = "lacquerware", score = 0.4, raw = 0.4, confidence = "medium" }  # +0.00480/level
-lacquerware_manufactory = { good = "lacquerware", score = 0.55, raw = 0.55, confidence = "medium" }  # +0.00660/level
+lacquerware_guild = { good = "lacquerware", score = 0.4, raw = 0.4, confidence = "medium" }  # +0.01200/level
+lacquerware_manufactory = { good = "lacquerware", score = 0.55, raw = 0.55, confidence = "medium" }  # +0.01650/level
 # lead
-lead_mine = { good = "lead", score = -0.722, raw = -0.65, confidence = "high" }  # -0.01444/level
-lead_mine_bole_smelting = { good = "lead", score = -0.556, raw = -0.5, confidence = "medium" }  # -0.01112/level
-lead_mine_cupola_smelting = { good = "lead", score = -0.333, raw = -0.3, confidence = "medium" }  # -0.00666/level
+lead_mine = { good = "lead", score = -0.722, raw = -0.65, confidence = "high" }  # -0.00866/level
+lead_mine_bole_smelting = { good = "lead", score = -0.556, raw = -0.5, confidence = "medium" }  # -0.00667/level
+lead_mine_cupola_smelting = { good = "lead", score = -0.333, raw = -0.3, confidence = "medium" }  # -0.00400/level
 # leather
-managed_forest_village = { good = "leather", score = -0.389, raw = -0.35, confidence = "medium" }  # -0.00778/level
-tannery = { good = "leather", score = 0.1, raw = 0.1, confidence = "medium" }  # +0.00120/level
-tannery_manufactory = { good = "leather", score = 0.2, raw = 0.2, confidence = "medium" }  # +0.00240/level
-tannery_mill = { good = "leather", score = 0.3, raw = 0.3, confidence = "low" }  # +0.00360/level
-tanning_workshop = { good = "leather", score = 0.15, raw = 0.15, confidence = "low" }  # +0.00180/level
+managed_forest_village = { good = "leather", score = -0.389, raw = -0.35, confidence = "medium" }  # -0.00973/level
+tannery = { good = "leather", score = 0.1, raw = 0.1, confidence = "medium" }  # +0.00300/level
+tannery_manufactory = { good = "leather", score = 0.2, raw = 0.2, confidence = "medium" }  # +0.00600/level
+tannery_mill = { good = "leather", score = 0.3, raw = 0.3, confidence = "low" }  # +0.00900/level
+tanning_workshop = { good = "leather", score = 0.15, raw = 0.15, confidence = "low" }  # +0.00450/level
 # legumes
-legume_farm = { good = "legumes", score = -0.389, raw = -0.35, confidence = "medium" }  # -0.00778/level
-legume_farmstead = { good = "legumes", score = -0.278, raw = -0.25, confidence = "medium" }  # -0.00556/level
-legume_model_farm = { good = "legumes", score = -0.111, raw = -0.1, confidence = "low" }  # -0.00222/level
-legume_rotations = { good = "legumes", score = -0.222, raw = -0.2, confidence = "medium" }  # -0.00444/level
+legume_farm = { good = "legumes", score = -0.389, raw = -0.35, confidence = "medium" }  # -0.00506/level
+legume_farmstead = { good = "legumes", score = -0.278, raw = -0.25, confidence = "medium" }  # -0.00361/level
+legume_model_farm = { good = "legumes", score = -0.111, raw = -0.1, confidence = "low" }  # -0.00144/level
+legume_rotations = { good = "legumes", score = -0.222, raw = -0.2, confidence = "medium" }  # -0.00289/level
 # liquor
-distiller_manufactory = { good = "liquor", score = 0.55, raw = 0.55, confidence = "medium" }  # +0.00660/level
-distiller_mill = { good = "liquor", score = 0.6, raw = 0.6, confidence = "medium" }  # +0.00720/level
-distillers_guild = { good = "liquor", score = 0.2, raw = 0.2, confidence = "low" }  # +0.00240/level
-distillers_workshop = { good = "liquor", score = 0.4, raw = 0.4, confidence = "medium" }  # +0.00480/level
+distiller_manufactory = { good = "liquor", score = 0.55, raw = 0.55, confidence = "medium" }  # +0.01650/level
+distiller_mill = { good = "liquor", score = 0.6, raw = 0.6, confidence = "medium" }  # +0.01800/level
+distillers_guild = { good = "liquor", score = 0.2, raw = 0.2, confidence = "low" }  # +0.00600/level
+distillers_workshop = { good = "liquor", score = 0.4, raw = 0.4, confidence = "medium" }  # +0.01200/level
 # livestock
-cattle_farm = { good = "livestock", score = -0.389, raw = -0.35, confidence = "medium" }  # -0.00778/level
-cattle_farmstead = { good = "livestock", score = -0.222, raw = -0.2, confidence = "medium" }  # -0.00444/level
+cattle_farm = { good = "livestock", score = -0.389, raw = -0.35, confidence = "medium" }  # -0.00389/level
+cattle_farmstead = { good = "livestock", score = -0.222, raw = -0.2, confidence = "medium" }  # -0.00222/level
 cattle_model_farm = { good = "livestock", score = 0.1, raw = 0.1, confidence = "low" }  # +0.00120/level
-cattle_rotations = { good = "livestock", score = -0.111, raw = -0.1, confidence = "medium" }  # -0.00222/level
+cattle_rotations = { good = "livestock", score = -0.111, raw = -0.1, confidence = "medium" }  # -0.00111/level
 # lumber
-lumber_mill = { good = "lumber", score = -0.611, raw = -0.55, confidence = "medium" }  # -0.01222/level
-lumber_mill_improved = { good = "lumber", score = -0.167, raw = -0.15, confidence = "low" }  # -0.00334/level
-shoen = { good = "lumber", score = -0.556, raw = -0.5, confidence = "medium" }  # -0.01112/level
-water_sawmill = { good = "lumber", score = -0.389, raw = -0.35, confidence = "medium" }  # -0.00778/level
+lumber_mill = { good = "lumber", score = -0.611, raw = -0.55, confidence = "medium" }  # -0.01466/level
+lumber_mill_improved = { good = "lumber", score = -0.167, raw = -0.15, confidence = "low" }  # -0.00401/level
+shoen = { good = "lumber", score = -0.556, raw = -0.5, confidence = "medium" }  # -0.01334/level
+water_sawmill = { good = "lumber", score = -0.389, raw = -0.35, confidence = "medium" }  # -0.00934/level
 # maize
-maize_farm = { good = "maize", score = -0.444, raw = -0.4, confidence = "medium" }  # -0.00888/level
-maize_farmstead = { good = "maize", score = -0.389, raw = -0.35, confidence = "low" }  # -0.00778/level
-maize_model_farm = { good = "maize", score = -0.167, raw = -0.15, confidence = "low" }  # -0.00334/level
-maize_rotations = { good = "maize", score = -0.278, raw = -0.25, confidence = "low" }  # -0.00556/level
+maize_farm = { good = "maize", score = -0.444, raw = -0.4, confidence = "medium" }  # -0.00577/level
+maize_farmstead = { good = "maize", score = -0.389, raw = -0.35, confidence = "low" }  # -0.00506/level
+maize_model_farm = { good = "maize", score = -0.167, raw = -0.15, confidence = "low" }  # -0.00217/level
+maize_rotations = { good = "maize", score = -0.278, raw = -0.25, confidence = "low" }  # -0.00361/level
 # marble
-marble_quarry = { good = "marble", score = -0.222, raw = -0.2, confidence = "medium" }  # -0.00444/level
-marble_saw_yard = { good = "marble", score = 0.15, raw = 0.15, confidence = "low" }  # +0.00180/level
+marble_quarry = { good = "marble", score = -0.222, raw = -0.2, confidence = "medium" }  # -0.00666/level
+marble_saw_yard = { good = "marble", score = 0.15, raw = 0.15, confidence = "low" }  # +0.00450/level
 # masonry
-mason = { good = "masonry", score = 0.25, raw = 0.25, confidence = "medium" }  # +0.00300/level
+mason = { good = "masonry", score = 0.25, raw = 0.25, confidence = "medium" }  # +0.00750/level
 # medicaments
-apothecary = { good = "medicaments", score = 0.35, raw = 0.35, confidence = "medium" }  # +0.00420/level
-simplers_grove = { good = "medicaments", score = -0.556, raw = -0.5, confidence = "medium" }  # -0.01112/level
+apothecary = { good = "medicaments", score = 0.35, raw = 0.35, confidence = "medium" }  # +0.01050/level
+simplers_grove = { good = "medicaments", score = -0.556, raw = -0.5, confidence = "medium" }  # -0.00973/level
 # mercury
-cinnabar_pit = { good = "mercury", score = -0.667, raw = -0.6, confidence = "medium" }  # -0.01334/level
-quicksilver_retort = { good = "mercury", score = -0.444, raw = -0.4, confidence = "low" }  # -0.00888/level
+cinnabar_pit = { good = "mercury", score = -0.667, raw = -0.6, confidence = "medium" }  # -0.00800/level
+quicksilver_retort = { good = "mercury", score = -0.444, raw = -0.4, confidence = "low" }  # -0.00533/level
 # millet
-millet_farm = { good = "millet", score = -0.389, raw = -0.35, confidence = "medium" }  # -0.00778/level
-millet_farmstead = { good = "millet", score = -0.278, raw = -0.25, confidence = "medium" }  # -0.00556/level
-millet_model_farm = { good = "millet", score = -0.111, raw = -0.1, confidence = "low" }  # -0.00222/level
-millet_rotations = { good = "millet", score = -0.222, raw = -0.2, confidence = "medium" }  # -0.00444/level
+millet_farm = { good = "millet", score = -0.389, raw = -0.35, confidence = "medium" }  # -0.00506/level
+millet_farmstead = { good = "millet", score = -0.278, raw = -0.25, confidence = "medium" }  # -0.00361/level
+millet_model_farm = { good = "millet", score = -0.111, raw = -0.1, confidence = "low" }  # -0.00144/level
+millet_rotations = { good = "millet", score = -0.222, raw = -0.2, confidence = "medium" }  # -0.00289/level
 # naval_supplies
-naval_supplies_guild = { good = "naval_supplies", score = 0.3, raw = 0.3, confidence = "medium" }  # +0.00360/level
-naval_supplies_manufactory = { good = "naval_supplies", score = 0.5, raw = 0.5, confidence = "medium" }  # +0.00600/level
-naval_supplies_mill = { good = "naval_supplies", score = 0.6, raw = 0.6, confidence = "medium" }  # +0.00720/level
-naval_supplies_workshop = { good = "naval_supplies", score = 0.4, raw = 0.4, confidence = "medium" }  # +0.00480/level
+naval_supplies_guild = { good = "naval_supplies", score = 0.3, raw = 0.3, confidence = "medium" }  # +0.00900/level
+naval_supplies_manufactory = { good = "naval_supplies", score = 0.5, raw = 0.5, confidence = "medium" }  # +0.01500/level
+naval_supplies_mill = { good = "naval_supplies", score = 0.6, raw = 0.6, confidence = "medium" }  # +0.01800/level
+naval_supplies_workshop = { good = "naval_supplies", score = 0.4, raw = 0.4, confidence = "medium" }  # +0.01200/level
 # olives
-olive_farm = { good = "olives", score = -0.333, raw = -0.3, confidence = "medium" }  # -0.00666/level
-olive_farmstead = { good = "olives", score = -0.222, raw = -0.2, confidence = "medium" }  # -0.00444/level
-olive_model_farm = { good = "olives", score = -0.056, raw = -0.05, confidence = "low" }  # -0.00112/level
-olive_rotations = { good = "olives", score = -0.167, raw = -0.15, confidence = "low" }  # -0.00334/level
+olive_farm = { good = "olives", score = -0.333, raw = -0.3, confidence = "medium" }  # -0.00433/level
+olive_farmstead = { good = "olives", score = -0.222, raw = -0.2, confidence = "medium" }  # -0.00289/level
+olive_model_farm = { good = "olives", score = -0.056, raw = -0.05, confidence = "low" }  # -0.00073/level
+olive_rotations = { good = "olives", score = -0.167, raw = -0.15, confidence = "low" }  # -0.00217/level
 # paper
-paper_guild = { good = "paper", score = 0.3, raw = 0.3, confidence = "medium" }  # +0.00360/level
-paper_manufactory = { good = "paper", score = 0.5, raw = 0.5, confidence = "medium" }  # +0.00600/level
-paper_mill = { good = "paper", score = 0.45, raw = 0.45, confidence = "low" }  # +0.00540/level
-paper_workshop = { good = "paper", score = 0.4, raw = 0.4, confidence = "medium" }  # +0.00480/level
+paper_guild = { good = "paper", score = 0.3, raw = 0.3, confidence = "medium" }  # +0.00900/level
+paper_manufactory = { good = "paper", score = 0.5, raw = 0.5, confidence = "medium" }  # +0.01500/level
+paper_mill = { good = "paper", score = 0.45, raw = 0.45, confidence = "low" }  # +0.01350/level
+paper_workshop = { good = "paper", score = 0.4, raw = 0.4, confidence = "medium" }  # +0.01200/level
 # pearls
-pearl_fishery = { good = "pearls", score = -1, raw = -0.9, confidence = "high" }  # -0.02000/level
+pearl_fishery = { good = "pearls", score = -1, raw = -0.9, confidence = "high" }  # -0.01750/level
 # pepper
-managed_pepper_garden = { good = "pepper", score = -0.333, raw = -0.3, confidence = "medium" }  # -0.00666/level
-pepper_garden = { good = "pepper", score = -0.444, raw = -0.4, confidence = "medium" }  # -0.00888/level
+managed_pepper_garden = { good = "pepper", score = -0.333, raw = -0.3, confidence = "medium" }  # -0.00516/level
+pepper_garden = { good = "pepper", score = -0.444, raw = -0.4, confidence = "medium" }  # -0.00688/level
 # porcelain
-porcelain_guild = { good = "porcelain", score = 1, raw = 1, confidence = "high" }  # +0.01200/level
-porcelain_manufactory = { good = "porcelain", score = 0.8, raw = 0.8, confidence = "medium" }  # +0.00960/level
+porcelain_guild = { good = "porcelain", score = 1, raw = 1, confidence = "high" }  # +0.03000/level
+porcelain_manufactory = { good = "porcelain", score = 0.8, raw = 0.8, confidence = "medium" }  # +0.02400/level
 # potato
-potato_farm = { good = "potato", score = -0.444, raw = -0.4, confidence = "medium" }  # -0.00888/level
-potato_farmstead = { good = "potato", score = -0.389, raw = -0.35, confidence = "medium" }  # -0.00778/level
-potato_model_farm = { good = "potato", score = -0.167, raw = -0.15, confidence = "low" }  # -0.00334/level
-potato_rotations = { good = "potato", score = -0.278, raw = -0.25, confidence = "medium" }  # -0.00556/level
+potato_farm = { good = "potato", score = -0.444, raw = -0.4, confidence = "medium" }  # -0.00577/level
+potato_farmstead = { good = "potato", score = -0.389, raw = -0.35, confidence = "medium" }  # -0.00506/level
+potato_model_farm = { good = "potato", score = -0.167, raw = -0.15, confidence = "low" }  # -0.00217/level
+potato_rotations = { good = "potato", score = -0.278, raw = -0.25, confidence = "medium" }  # -0.00361/level
 # pottery
-pottery_guild = { good = "pottery", score = 0.25, raw = 0.25, confidence = "medium" }  # +0.00300/level
-pottery_manufactory = { good = "pottery", score = 0.6, raw = 0.6, confidence = "medium" }  # +0.00720/level
-pottery_mill = { good = "pottery", score = 0.8, raw = 0.8, confidence = "medium" }  # +0.00960/level
-pottery_workshop = { good = "pottery", score = 0.4, raw = 0.4, confidence = "medium" }  # +0.00480/level
+pottery_guild = { good = "pottery", score = 0.25, raw = 0.25, confidence = "medium" }  # +0.00750/level
+pottery_manufactory = { good = "pottery", score = 0.6, raw = 0.6, confidence = "medium" }  # +0.01800/level
+pottery_mill = { good = "pottery", score = 0.8, raw = 0.8, confidence = "medium" }  # +0.02400/level
+pottery_workshop = { good = "pottery", score = 0.4, raw = 0.4, confidence = "medium" }  # +0.01200/level
 # rice
-rice_farm = { good = "rice", score = -0.389, raw = -0.35, confidence = "medium" }  # -0.00778/level
-rice_farmstead = { good = "rice", score = -0.222, raw = -0.2, confidence = "medium" }  # -0.00444/level
-rice_model_farm = { good = "rice", score = -0.056, raw = -0.05, confidence = "low" }  # -0.00112/level
-rice_rotations = { good = "rice", score = -0.222, raw = -0.2, confidence = "low" }  # -0.00444/level
+rice_farm = { good = "rice", score = -0.389, raw = -0.35, confidence = "medium" }  # -0.00506/level
+rice_farmstead = { good = "rice", score = -0.222, raw = -0.2, confidence = "medium" }  # -0.00289/level
+rice_model_farm = { good = "rice", score = -0.056, raw = -0.05, confidence = "low" }  # -0.00073/level
+rice_rotations = { good = "rice", score = -0.222, raw = -0.2, confidence = "low" }  # -0.00289/level
 # saffron
-saffron_croft = { good = "saffron", score = -0.444, raw = -0.4, confidence = "medium" }  # -0.00888/level
-saffron_kiln_croft = { good = "saffron", score = -0.278, raw = -0.25, confidence = "low" }  # -0.00556/level
+saffron_croft = { good = "saffron", score = -0.444, raw = -0.4, confidence = "medium" }  # -0.00688/level
+saffron_kiln_croft = { good = "saffron", score = -0.278, raw = -0.25, confidence = "low" }  # -0.00431/level
 # salt
-engineered_brine_saltworks = { good = "salt", score = 0.1, raw = 0.1, confidence = "low" }  # +0.00120/level
-inland_saltworks = { good = "salt", score = -0.5, raw = -0.45, confidence = "medium" }  # -0.01000/level
-salt_collector = { good = "salt", score = -0.278, raw = -0.25, confidence = "medium" }  # -0.00556/level
-salt_mine = { good = "salt", score = -0.389, raw = -0.35, confidence = "medium" }  # -0.00778/level
-salt_mine_improved = { good = "salt", score = -0.167, raw = -0.15, confidence = "medium" }  # -0.00334/level
+engineered_brine_saltworks = { good = "salt", score = 0.1, raw = 0.1, confidence = "low" }  # +0.00130/level
+inland_saltworks = { good = "salt", score = -0.5, raw = -0.45, confidence = "medium" }  # -0.00600/level
+salt_collector = { good = "salt", score = -0.278, raw = -0.25, confidence = "medium" }  # -0.00334/level
+salt_mine = { good = "salt", score = -0.389, raw = -0.35, confidence = "medium" }  # -0.00467/level
+salt_mine_improved = { good = "salt", score = -0.167, raw = -0.15, confidence = "medium" }  # -0.00200/level
 # saltpeter
-putrefaction_mill = { good = "saltpeter", score = 0.1, raw = 0.1, confidence = "low" }  # +0.00120/level
-putrefaction_works = { good = "saltpeter", score = -0.111, raw = -0.1, confidence = "low" }  # -0.00222/level
-saltpeter_beds = { good = "saltpeter", score = -0.444, raw = -0.4, confidence = "medium" }  # -0.00888/level
-saltpeter_guild = { good = "saltpeter", score = -0.5, raw = -0.45, confidence = "medium" }  # -0.01000/level
-saltpeter_workshop = { good = "saltpeter", score = -0.278, raw = -0.25, confidence = "low" }  # -0.00556/level
+putrefaction_mill = { good = "saltpeter", score = 0.1, raw = 0.1, confidence = "low" }  # +0.00300/level
+putrefaction_works = { good = "saltpeter", score = -0.111, raw = -0.1, confidence = "low" }  # -0.00194/level
+saltpeter_beds = { good = "saltpeter", score = -0.444, raw = -0.4, confidence = "medium" }  # -0.00777/level
+saltpeter_guild = { good = "saltpeter", score = -0.5, raw = -0.45, confidence = "medium" }  # -0.00875/level
+saltpeter_workshop = { good = "saltpeter", score = -0.278, raw = -0.25, confidence = "low" }  # -0.00487/level
 # sand
-sand_pit = { good = "sand", score = -0.167, raw = -0.15, confidence = "medium" }  # -0.00334/level
-sand_washery = { good = "sand", score = 0.1, raw = 0.1, confidence = "low" }  # +0.00120/level
+sand_pit = { good = "sand", score = -0.167, raw = -0.15, confidence = "medium" }  # -0.00501/level
+sand_washery = { good = "sand", score = 0.1, raw = 0.1, confidence = "low" }  # +0.00300/level
 # silk
-ablaq_palace = { good = "silk", score = 0.2, raw = 0.2, confidence = "low" }  # +0.00240/level
-regulated_sericulture_farm = { good = "silk", score = 0.1, raw = 0.1, confidence = "low" }  # +0.00120/level
-sericulture_farm = { good = "silk", score = -0.111, raw = -0.1, confidence = "medium" }  # -0.00222/level
-silk_production_guild = { good = "silk", score = 0.4, raw = 0.4, confidence = "medium" }  # +0.00480/level
+ablaq_palace = { good = "silk", score = 0.2, raw = 0.2, confidence = "low" }  # +0.00480/level
+regulated_sericulture_farm = { good = "silk", score = 0.1, raw = 0.1, confidence = "low" }  # +0.00240/level
+sericulture_farm = { good = "silk", score = -0.111, raw = -0.1, confidence = "medium" }  # -0.00172/level
+silk_production_guild = { good = "silk", score = 0.4, raw = 0.4, confidence = "medium" }  # +0.00960/level
 # silver
-silver_mine = { good = "silver", score = -0.889, raw = -0.8, confidence = "high" }  # -0.01778/level
-silver_mine_improved = { good = "silver", score = -0.556, raw = -0.5, confidence = "medium" }  # -0.01112/level
+silver_mine = { good = "silver", score = -0.889, raw = -0.8, confidence = "high" }  # -0.01067/level
+silver_mine_improved = { good = "silver", score = -0.556, raw = -0.5, confidence = "medium" }  # -0.00667/level
 # slaves_goods
-slave_center = { good = "slaves_goods", score = -0.556, raw = -0.5, confidence = "medium" }  # -0.01112/level
-slave_market = { good = "slaves_goods", score = -0.278, raw = -0.25, confidence = "low" }  # -0.00556/level
+slave_center = { good = "slaves_goods", score = -0.556, raw = -0.5, confidence = "medium" }  # -0.00973/level
+slave_market = { good = "slaves_goods", score = -0.278, raw = -0.25, confidence = "low" }  # -0.00487/level
 # steel
-steel_mill = { good = "steel", score = 0.6, raw = 0.6, confidence = "medium" }  # +0.00720/level
+steel_mill = { good = "steel", score = 0.6, raw = 0.6, confidence = "medium" }  # +0.01800/level
 # stone
-stone_quarry = { good = "stone", score = -0.278, raw = -0.25, confidence = "medium" }  # -0.00556/level
-stone_quarry_improved = { good = "stone", score = 0.05, raw = 0.05, confidence = "low" }  # +0.00060/level
+stone_quarry = { good = "stone", score = -0.278, raw = -0.25, confidence = "medium" }  # -0.00834/level
+stone_quarry_improved = { good = "stone", score = 0.05, raw = 0.05, confidence = "low" }  # +0.00150/level
 # sugar
-sugar_plantation = { good = "sugar", score = -0.611, raw = -0.55, confidence = "medium" }  # -0.01222/level
-sugarcane_farm = { good = "sugar", score = -0.389, raw = -0.35, confidence = "medium" }  # -0.00778/level
-trapiche_sugarcane_farm = { good = "sugar", score = -0.222, raw = -0.2, confidence = "medium" }  # -0.00444/level
+sugar_plantation = { good = "sugar", score = -0.611, raw = -0.55, confidence = "medium" }  # -0.00947/level
+sugarcane_farm = { good = "sugar", score = -0.389, raw = -0.35, confidence = "medium" }  # -0.00603/level
+trapiche_sugarcane_farm = { good = "sugar", score = -0.222, raw = -0.2, confidence = "medium" }  # -0.00344/level
 # tar
-tar_kiln = { good = "tar", score = -0.5, raw = -0.45, confidence = "medium" }  # -0.01000/level
+tar_kiln = { good = "tar", score = -0.5, raw = -0.45, confidence = "medium" }  # -0.01200/level
 # tea
-tea_garden = { good = "tea", score = -0.167, raw = -0.15, confidence = "medium" }  # -0.00334/level
-tea_sorting_garden = { good = "tea", score = 0.1, raw = 0.1, confidence = "low" }  # +0.00120/level
+tea_garden = { good = "tea", score = -0.167, raw = -0.15, confidence = "medium" }  # -0.00259/level
+tea_sorting_garden = { good = "tea", score = 0.1, raw = 0.1, confidence = "low" }  # +0.00240/level
 # tin
-tin_stamping_mill = { good = "tin", score = -0.444, raw = -0.4, confidence = "medium" }  # -0.00888/level
-tin_streamworks = { good = "tin", score = -0.833, raw = -0.75, confidence = "high" }  # -0.01666/level
+tin_stamping_mill = { good = "tin", score = -0.444, raw = -0.4, confidence = "medium" }  # -0.00533/level
+tin_streamworks = { good = "tin", score = -0.833, raw = -0.75, confidence = "high" }  # -0.01000/level
 # tobacco
-market_tobacco_farm = { good = "tobacco", score = -0.222, raw = -0.2, confidence = "low" }  # -0.00444/level
-tobacco_farm = { good = "tobacco", score = -0.389, raw = -0.35, confidence = "medium" }  # -0.00778/level
-tobacco_plantation = { good = "tobacco", score = -0.611, raw = -0.55, confidence = "medium" }  # -0.01222/level
+market_tobacco_farm = { good = "tobacco", score = -0.222, raw = -0.2, confidence = "low" }  # -0.00344/level
+tobacco_farm = { good = "tobacco", score = -0.389, raw = -0.35, confidence = "medium" }  # -0.00603/level
+tobacco_plantation = { good = "tobacco", score = -0.611, raw = -0.55, confidence = "medium" }  # -0.00947/level
 # tools
-iron_foundry = { good = "tools", score = 0.55, raw = 0.55, confidence = "medium" }  # +0.00660/level
-iron_mill = { good = "tools", score = 0.7, raw = 0.7, confidence = "medium" }  # +0.00840/level
-market_village = { good = "tools", score = 0.1, raw = 0.1, confidence = "low" }  # +0.00120/level
-tatara = { good = "tools", score = 0.2, raw = 0.2, confidence = "low" }  # +0.00240/level
-tools_guild = { good = "tools", score = 0.3, raw = 0.3, confidence = "medium" }  # +0.00360/level
-tools_workshop = { good = "tools", score = 0.5, raw = 0.5, confidence = "medium" }  # +0.00600/level
+iron_foundry = { good = "tools", score = 0.55, raw = 0.55, confidence = "medium" }  # +0.01650/level
+iron_mill = { good = "tools", score = 0.7, raw = 0.7, confidence = "medium" }  # +0.02100/level
+market_village = { good = "tools", score = 0.1, raw = 0.1, confidence = "low" }  # +0.00300/level
+tatara = { good = "tools", score = 0.2, raw = 0.2, confidence = "low" }  # +0.00600/level
+tools_guild = { good = "tools", score = 0.3, raw = 0.3, confidence = "medium" }  # +0.00900/level
+tools_workshop = { good = "tools", score = 0.5, raw = 0.5, confidence = "medium" }  # +0.01500/level
 # victuals
-grange = { good = "victuals", score = -0.222, raw = -0.2, confidence = "low" }  # -0.00444/level
-purveyors_store = { good = "victuals", score = 0.2, raw = 0.2, confidence = "low" }  # +0.00240/level
-victualling_yard = { good = "victuals", score = 0.5, raw = 0.5, confidence = "medium" }  # +0.00600/level
+grange = { good = "victuals", score = -0.222, raw = -0.2, confidence = "low" }  # -0.00555/level
+purveyors_store = { good = "victuals", score = 0.2, raw = 0.2, confidence = "low" }  # +0.00600/level
+victualling_yard = { good = "victuals", score = 0.5, raw = 0.5, confidence = "medium" }  # +0.01500/level
 # weaponry
-weapon_factory = { good = "weaponry", score = 0.6, raw = 0.6, confidence = "medium" }  # +0.00720/level
-weapon_guild = { good = "weaponry", score = 0.35, raw = 0.35, confidence = "medium" }  # +0.00420/level
-weapon_manufactory = { good = "weaponry", score = 0.6, raw = 0.6, confidence = "medium" }  # +0.00720/level
-weapon_workshop = { good = "weaponry", score = 0.5, raw = 0.5, confidence = "medium" }  # +0.00600/level
+weapon_factory = { good = "weaponry", score = 0.6, raw = 0.6, confidence = "medium" }  # +0.01800/level
+weapon_guild = { good = "weaponry", score = 0.35, raw = 0.35, confidence = "medium" }  # +0.01050/level
+weapon_manufactory = { good = "weaponry", score = 0.6, raw = 0.6, confidence = "medium" }  # +0.01800/level
+weapon_workshop = { good = "weaponry", score = 0.5, raw = 0.5, confidence = "medium" }  # +0.01500/level
 # wheat
-wheat_farm = { good = "wheat", score = -0.389, raw = -0.35, confidence = "medium" }  # -0.00778/level
-wheat_farmstead = { good = "wheat", score = -0.278, raw = -0.25, confidence = "medium" }  # -0.00556/level
-wheat_model_farm = { good = "wheat", score = -0.111, raw = -0.1, confidence = "low" }  # -0.00222/level
-wheat_rotations = { good = "wheat", score = -0.222, raw = -0.2, confidence = "medium" }  # -0.00444/level
+wheat_farm = { good = "wheat", score = -0.389, raw = -0.35, confidence = "medium" }  # -0.00506/level
+wheat_farmstead = { good = "wheat", score = -0.278, raw = -0.25, confidence = "medium" }  # -0.00361/level
+wheat_model_farm = { good = "wheat", score = -0.111, raw = -0.1, confidence = "low" }  # -0.00144/level
+wheat_rotations = { good = "wheat", score = -0.222, raw = -0.2, confidence = "medium" }  # -0.00289/level
 # wild_game
-eng_royal_forest = { good = "wild_game", score = -0.5, raw = -0.45, confidence = "medium" }  # -0.01000/level
+eng_royal_forest = { good = "wild_game", score = -0.5, raw = -0.45, confidence = "medium" }  # -0.00875/level
 # wine
-vineyard_estate = { good = "wine", score = -0.167, raw = -0.15, confidence = "medium" }  # -0.00334/level
-winery = { good = "wine", score = 0.2, raw = 0.2, confidence = "medium" }  # +0.00240/level
-winery_manufactory = { good = "wine", score = 0.45, raw = 0.45, confidence = "medium" }  # +0.00540/level
+vineyard_estate = { good = "wine", score = -0.167, raw = -0.15, confidence = "medium" }  # -0.00259/level
+winery = { good = "wine", score = 0.2, raw = 0.2, confidence = "medium" }  # +0.00480/level
+winery_manufactory = { good = "wine", score = 0.45, raw = 0.45, confidence = "medium" }  # +0.01080/level
 # wool
-enclosed_sheep_walks = { good = "wool", score = -0.111, raw = -0.1, confidence = "medium" }  # -0.00222/level
-hurdled_sheepcotes = { good = "wool", score = -0.278, raw = -0.25, confidence = "medium" }  # -0.00556/level
-sheep_farms = { good = "wool", score = -0.389, raw = -0.35, confidence = "medium" }  # -0.00778/level
+enclosed_sheep_walks = { good = "wool", score = -0.111, raw = -0.1, confidence = "medium" }  # -0.00111/level
+hurdled_sheepcotes = { good = "wool", score = -0.278, raw = -0.25, confidence = "medium" }  # -0.00278/level
+sheep_farms = { good = "wool", score = -0.389, raw = -0.35, confidence = "medium" }  # -0.00389/level

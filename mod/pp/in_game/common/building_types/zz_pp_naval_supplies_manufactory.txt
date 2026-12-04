@@ -57,7 +57,7 @@ ai_construct_weight = {
 }
 	modifier = {
 		local_burghers_desired_pop = 1.3 # job_room
-		local_naval_supplies_output_modifier = 0.006 # level scaling (config/level_scaling.toml)
+		local_naval_supplies_output_modifier = 0.015 # level scaling (config/level_scaling.toml)
 	}
 	can_close = no # building_shutdown
 }

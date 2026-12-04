@@ -50,7 +50,7 @@ increase_per_level_cost = 0.45
 price = pp_dyes_guild_price
 	modifier = {
 		local_burghers_desired_pop = 1 # job_room
-		local_dyes_output_modifier = 0.0036 # level scaling (config/level_scaling.toml)
+		local_dyes_output_modifier = 0.0072 # level scaling (config/level_scaling.toml)
 	}
 ai_construct_weight = {
     value = 0

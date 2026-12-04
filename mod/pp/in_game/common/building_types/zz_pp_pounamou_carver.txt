@@ -51,7 +51,7 @@ increase_per_level_cost = 0.56
 price = pp_pounamou_carver_price
 	modifier = {
 		local_burghers_desired_pop = 1 # job_room
-		local_jewelry_output_modifier = 0.0024 # level scaling (config/level_scaling.toml)
+		local_jewelry_output_modifier = 0.006 # level scaling (config/level_scaling.toml)
 	}
 ai_construct_weight = {
     value = 0

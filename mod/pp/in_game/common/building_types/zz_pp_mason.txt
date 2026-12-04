@@ -48,7 +48,7 @@ construction_demand = basic_construction_needs
 increase_per_level_cost = 0.11
 	modifier = {
 		local_laborers_desired_pop = 3.2 # job_room
-		local_masonry_output_modifier = 0.003 # level scaling (config/level_scaling.toml)
+		local_masonry_output_modifier = 0.0075 # level scaling (config/level_scaling.toml)
 	}
 ai_construct_weight = {
     value = 0

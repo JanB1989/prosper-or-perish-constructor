@@ -70,7 +70,7 @@ construction_demand = workshop_construction
 increase_per_level_cost = 0.19
 modifier = {
 	local_burghers_desired_pop = 1.148 # job_room
-	local_weaponry_output_modifier = 0.006 # level scaling (config/level_scaling.toml)
+	local_weaponry_output_modifier = 0.015 # level scaling (config/level_scaling.toml)
 }
 raw_modifier = {
     local_pp_weaponry_line_levels = 1  # manufacturing tiers 2026-10-06: line levels for the town rights

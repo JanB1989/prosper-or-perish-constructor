@@ -45,7 +45,7 @@ increase_per_level_cost = 0.41
 price = pp_silk_production_guild_price
 	modifier = {
 		local_burghers_desired_pop = 1 # job_room
-		local_silk_output_modifier = 0.0048 # level scaling (config/level_scaling.toml)
+		local_silk_output_modifier = 0.0096 # level scaling (config/level_scaling.toml)
 	}
 ai_construct_weight = {
     value = 0

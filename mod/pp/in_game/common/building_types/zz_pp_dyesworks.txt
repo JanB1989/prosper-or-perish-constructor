@@ -50,7 +50,7 @@ construction_demand = manufactory_construction
 increase_per_level_cost = 0.15
 	modifier = {
 		local_burghers_desired_pop = 1 # job_room
-		local_dyes_output_modifier = 0.0054 # level scaling (config/level_scaling.toml)
+		local_dyes_output_modifier = 0.0108 # level scaling (config/level_scaling.toml)
 	}
 ai_construct_weight = {
     value = 0

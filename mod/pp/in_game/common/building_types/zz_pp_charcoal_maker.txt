@@ -75,7 +75,7 @@ increase_per_level_cost = 0.18
 
     modifier = {
       local_laborers_desired_pop = 3.2 # job_room
-      local_coal_output_modifier = -0.01 # level scaling (config/level_scaling.toml)
+      local_coal_output_modifier = -0.006 # level scaling (config/level_scaling.toml)
     }
 ai_construct_weight = {
     value = 0

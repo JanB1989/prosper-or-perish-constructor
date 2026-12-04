@@ -43,7 +43,7 @@ construction_demand = mill_construction
 increase_per_level_cost = 0.16
 	modifier = {
 		local_laborers_desired_pop = 4.64 # job_room
-		local_steel_output_modifier = 0.0072 # level scaling (config/level_scaling.toml)
+		local_steel_output_modifier = 0.018 # level scaling (config/level_scaling.toml)
 	}
 ai_construct_weight = {
     value = 0

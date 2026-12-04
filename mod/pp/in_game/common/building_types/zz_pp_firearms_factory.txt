@@ -130,7 +130,7 @@ ai_construct_weight = {
 }
 	modifier = {
 		local_laborers_desired_pop = 4.64 # job_room
-		local_firearms_output_modifier = 0.0084 # level scaling (config/level_scaling.toml)
+		local_firearms_output_modifier = 0.021 # level scaling (config/level_scaling.toml)
 	}
 	can_close = no # building_shutdown
 }

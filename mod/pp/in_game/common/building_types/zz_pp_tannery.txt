@@ -59,7 +59,7 @@ increase_per_level_cost = 0.43
 price = pp_tannery_price
 modifier = {
 	local_burghers_desired_pop = 1 # job_room
-	local_leather_output_modifier = 0.0012 # level scaling (config/level_scaling.toml)
+	local_leather_output_modifier = 0.003 # level scaling (config/level_scaling.toml)
 }
 raw_modifier = {
     local_pp_leather_line_levels = 1  # manufacturing tiers 2026-10-06: line levels for the town rights

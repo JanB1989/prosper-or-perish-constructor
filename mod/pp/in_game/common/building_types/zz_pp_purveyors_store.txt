@@ -112,7 +112,7 @@ raw_modifier = {
 
 modifier = {
 	local_burghers_desired_pop = 0.8 # job_room
-	local_victuals_output_modifier = 0.0024 # level scaling (config/level_scaling.toml)
+	local_victuals_output_modifier = 0.006 # level scaling (config/level_scaling.toml)
   local_burghers_estate_power = 0.025
   # purveyors supplied the garrisons and the fleets
   local_repair_speed = 0.005

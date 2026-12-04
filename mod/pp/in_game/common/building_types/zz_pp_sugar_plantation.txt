@@ -72,7 +72,7 @@ raw_modifier = {
 }
 
 modifier = {
-    local_sugar_output_modifier = -0.01222 # level scaling (config/level_scaling.toml)
+    local_sugar_output_modifier = -0.00947 # level scaling (config/level_scaling.toml)
     local_slave_pop_satisfaction = -0.005
 }
 construction_demand = plantation_construction

@@ -49,7 +49,7 @@ raw_modifier = {
 }
 
 modifier = {
-    local_fruit_output_modifier = -0.01 # level scaling (config/level_scaling.toml)
+    local_fruit_output_modifier = -0.0065 # level scaling (config/level_scaling.toml)
     local_monthly_development_modifier = 0.2
     local_life_expectancy = 2
     supply_limit = 2.5

@@ -168,7 +168,7 @@ build_time = rural_build_time
 
     modifier = {
       local_laborers_desired_pop = 3.2 # job_room
-      local_lumber_output_modifier = -0.01222 # level scaling (config/level_scaling.toml)
+      local_lumber_output_modifier = -0.01466 # level scaling (config/level_scaling.toml)
     }
     construction_demand = basic_construction_needs
 ai_construct_weight = {

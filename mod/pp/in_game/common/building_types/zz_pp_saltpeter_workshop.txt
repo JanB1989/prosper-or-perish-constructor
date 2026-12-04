@@ -47,7 +47,7 @@ custom_tags = { workshop }
 construction_demand = workshop_construction
 	modifier = {
 		local_burghers_desired_pop = 0.4 # job_room
-		local_saltpeter_output_modifier = -0.00556 # level scaling (config/level_scaling.toml)
+		local_saltpeter_output_modifier = -0.00487 # level scaling (config/level_scaling.toml)
 	}
 ai_construct_weight = {
     value = 0

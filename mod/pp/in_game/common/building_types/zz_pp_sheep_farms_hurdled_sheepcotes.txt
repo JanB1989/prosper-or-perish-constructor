@@ -102,7 +102,7 @@ raw_modifier = {
 }
 
 modifier = {
-    local_wool_output_modifier = -0.00556 # level scaling (config/level_scaling.toml)
+    local_wool_output_modifier = -0.00278 # level scaling (config/level_scaling.toml)
     # 2026-11-28 (Jan, labour price): 0.0 -> 0.66, so a level makes at least 0.2 food more than its workers made
     # as subsistence peasants (tests/test_land_farm_food.py)
     local_monthly_food = 0.66

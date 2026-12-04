@@ -106,7 +106,7 @@ raw_modifier = {
 
 modifier = {
 	local_laborers_desired_pop = 5 # job_room
-	local_camels_output_modifier = -0.00778 # level scaling (config/level_scaling.toml)
+	local_camels_output_modifier = -0.00389 # level scaling (config/level_scaling.toml)
     # 2026-11-28 (Jan's food set): x0.9, was 0.25. 2026-11-28 (Jan, labour price): 0.225 -> 0.73, so a level
     # makes at least 0.2 food more than its workers made as subsistence peasants (tests/test_land_farm_food.py)
     local_monthly_food = 0.73

@@ -49,7 +49,7 @@ custom_tags = { guild }
 construction_demand = guild_construction
 	modifier = {
 		local_burghers_desired_pop = 0.4 # job_room
-		local_saltpeter_output_modifier = -0.01 # level scaling (config/level_scaling.toml)
+		local_saltpeter_output_modifier = -0.00875 # level scaling (config/level_scaling.toml)
 	}
 ai_construct_weight = {
     value = 0

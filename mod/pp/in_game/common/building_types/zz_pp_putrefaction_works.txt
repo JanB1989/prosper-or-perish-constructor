@@ -46,7 +46,7 @@ custom_tags = { midgame_manufactory }
 construction_demand = manufactory_construction
 	modifier = {
 		local_burghers_desired_pop = 0.8 # job_room
-		local_saltpeter_output_modifier = -0.00222 # level scaling (config/level_scaling.toml)
+		local_saltpeter_output_modifier = -0.00194 # level scaling (config/level_scaling.toml)
 	}
 ai_construct_weight = {
     value = 0

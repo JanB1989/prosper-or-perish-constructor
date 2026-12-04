@@ -64,7 +64,7 @@ unique_production_methods = {
 construction_demand = simple_colony_construction
 modifier = {
 	local_burghers_desired_pop = 1 # job_room
-	local_slaves_goods_output_modifier = -0.01112 # level scaling (config/level_scaling.toml)
+	local_slaves_goods_output_modifier = -0.00973 # level scaling (config/level_scaling.toml)
     building_enslavement_power = 0.3 # vanilla 0.20; 2026-11-27 (Jan): the refill keeps up with the larger trade
     local_slave_pop_satisfaction = -0.05
 }

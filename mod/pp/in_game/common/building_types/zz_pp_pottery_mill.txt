@@ -68,7 +68,7 @@ ai_construct_weight = {
 }
 	modifier = {
 		local_laborers_desired_pop = 4.64 # job_room
-		local_pottery_output_modifier = 0.0096 # level scaling (config/level_scaling.toml)
+		local_pottery_output_modifier = 0.024 # level scaling (config/level_scaling.toml)
 	}
 	can_close = no # building_shutdown
 }

@@ -61,7 +61,7 @@ allow = {
     }
 }
 modifier = {
-    local_lumber_output_modifier = -0.01112 # level scaling (config/level_scaling.toml)
+    local_lumber_output_modifier = -0.01334 # level scaling (config/level_scaling.toml)
     gold_to_building_owner = 0.1
     merchant_power_from_building = 0.1
     merchant_capacity_from_building = 0.1

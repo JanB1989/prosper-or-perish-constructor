@@ -97,7 +97,7 @@ raw_modifier = {
 }
 	modifier = {
 		local_laborers_desired_pop = 3.2 # job_room
-		local_horses_output_modifier = -0.00556 # level scaling (config/level_scaling.toml)
+		local_horses_output_modifier = -0.00278 # level scaling (config/level_scaling.toml)
 	}
 ai_construct_weight = {
     value = 0

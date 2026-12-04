@@ -2214,17 +2214,29 @@ no AI condition.
   market_short_weight.main_good) a score -1..+1, and `level_scaling.py` (finalize, after the tier lines; `ppc level-scaling
   apply|check`) writes `local_<good>_output_modifier = score x scale` per staffed level at the end of the owning block's top-level
   `modifier` (kept in place on reruns, so the job room line stays first), after removing every own-good line of its
-  `modifier` and `raw_modifier`. Scales: positive 0.012 (the old bonus),
-  negative 0.02. The line hits every maker of the good in the location and its RGO (no modifier type scales one building).
+  `modifier` and `raw_modifier`. The line hits every maker of the good in the location and its RGO (no modifier type
+  scales one building), so what counts is the stack of all producers of one good in one location.
+- Group scales (same day, Jan: stacks differ in depth, an extra level must never lower the stack's output, scale by group):
+  `[groups.<name>]` per good group with `negative` / `positive` per staffed level at score -1 / +1 and `deep_stack` /
+  `max_stack` (90th / 99th percentile of a good's levels per location in the group, run 879afa56, 1837). Negative: about
+  -12 % at the deep stack, capped at `MAX_LAST_LEVEL_LOSS` 0.3 / max_stack (the last level of a 99th-percentile stack keeps a
+  quarter of a fresh level with the other output modifiers at -20 %; a test enforces it); positive about +12 % at the deep
+  stack, 0.03 at most. Values (neg / pos, deep / max): ore mines 1.2 / 1.3 % (9 / 25), quarries 3 / 3 % (4 / 10), wild
+  1.75 / 3 % (4 / 14), forestry 2.4 / 2.4 % (5 / 12), fish 2 / 2 % (6 / 12), crops 1.3 / 1.5 % (8 / 21), cash crops 1.55 /
+  2.4 % (5 / 17), herds 1 / 1.2 % (10 / 27), crafts 2.5 / 3 % (4 / 12). The RGO next to deep stacks has almost no workers in
+  the run, so it does not change the limit. On the run's 1837 stacks: level-weighted output wild -5.1 %, ore -4.8 %,
+  forestry -4.6 %, fish -2.9 %, herds -2.8 %, crops -2.7 %, quarries -1.2 %, cash crops -0.7 %, crafts +4.2 % (the flat
+  scales gave -6..-10 % on extraction and +1.6 % on crafts); 99.7 % of stacks keep a last level worth a fifth or more.
 - It replaces the own-good lines that did the same job: the tier lines' level bonus (mines and quarries +1.5 / 2.5 / 3.5 % x
   0.75; `level_bonus_factor` removed), the manufacturing tiers' stack malus, the fisheries' -0.4..-1 %, the sheep, the Yard's
   raw +1 % / Purveyor's +0.5 % and vanilla's +10 % per level on the three plantations (now -1.1 to -1.2 %). Kept: the Schwaz
   mine (one level, flat +200 %). Blueprints carry no own-good line any more (74 removed).
 - Scores: one Opus research agent per good on shared anchors (-1 placer gold / pearl beds, -0.6 hard rock before pumps, -0.3
   fixed land, +0.3 guild towns, +0.6 industrial districts, +1 Jingdezhen / Lancashire), normalised by the extremes (raw -0.9
-  and +1). Notes and the table: `pp_workspace/level_scaling/research/<good>.md`, `scores.csv`, `manifest.json`. Ends: gold
-  diggings and pearl fisheries -1 (-2 %/level), silver mine -0.89, iron mine -0.44, wheat farm -0.39 and its later tiers
-  milder, lumber mill -0.61; guild crafts +0.25..+0.5, manufactories and mills +0.55..+0.9, Jingdezhen porcelain +1 (+1.2 %).
+  and +1). Notes and the table: `pp_workspace/level_scaling/research/<good>.md`, `scores.csv`, `manifest.json`. Per level
+  with the group scales: gold diggings -1.2 %, silver mine -1.07 %, bog iron -1.0 %, iron mine -0.53 %, lumber mill -1.47 %,
+  amber collector -1.36 %, sugar plantation -0.95 %, wheat farm -0.51 %, cattle farm -0.39 %; cloth guild +1.2 %, tools
+  guild +0.9 %, textile mill +2.7 %, Jingdezhen porcelain +3 %.
 - AI (1.4.9 code, private `notes/level_scaling_ai_149.md`): `local_<good>_output_modifier` has its own AI currency; a new
   level's score carries today's per-level profit (k already applied to the stack) minus k x the location's whole output of
   the good, so the AI stops near the real peak; the Market leg's margin reads the modifier too, so the gate shuts the good in

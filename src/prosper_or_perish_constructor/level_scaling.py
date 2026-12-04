@@ -2,11 +2,13 @@
 
 The game's flat stacking bonus (``NEconomy.PRODUCTION_EFFIENCY_BONUS_PER_LEVEL``, +1.2 % production efficiency per level of
 every building) is 0. Instead every producer gets its own effect from ``config/level_scaling.toml``: each staffed level adds
-``local_<main good>_output_modifier = score x scale`` to its location, ``scale.positive`` for a positive score (a place gets
-better at the good the more it makes there: skills, suppliers, specialised labour), ``scale.negative`` for a negative one
-(depletion, deeper shafts, forest cut back, poorer land, thinned stocks). The scores are normalised to -1..+1 across all
-goods (+1 = the strongest agglomeration of the period, -1 = the strongest depletion) from one research note per good in
-``pp_workspace/level_scaling/research``.
+``local_<main good>_output_modifier = score x scale`` to its location, the scale of the good's group (``[groups.<name>]``):
+``positive`` for a positive score (a place gets better at the good the more it makes there: skills, suppliers, specialised
+labour), ``negative`` for a negative one (depletion, deeper shafts, forest cut back, poorer land, thinned stocks). The
+groups are sized by how deep the stacks of their goods get (``deep_stack`` / ``max_stack``, the 90th / 99th percentile of
+levels per location in a run), and ``negative`` stays at or below ``MAX_LAST_LEVEL_LOSS / max_stack`` so an extra level never
+lowers what the stack makes. The scores are normalised to -1..+1 across all goods (+1 = the strongest agglomeration of the
+period, -1 = the strongest depletion) from one research note per good in ``pp_workspace/level_scaling/research``.
 
 Finalize pass over the compiled buildings: in the block that owns the building (building_footprint.owner_blocks) every
 ``local_<main good>_output_modifier`` line of the top-level ``modifier`` and ``raw_modifier`` blocks goes, and the scaled
@@ -31,6 +33,10 @@ from prosper_or_perish_constructor import market_short_weight
 CONFIG = Path("config/level_scaling.toml")
 MARK = "# level scaling (config/level_scaling.toml)"
 STEP = Decimal("0.00001")  # five decimals at most
+# a stack's last level adds (b + 2 k L) of a fresh level (b = the other output modifiers): with b down to 0.8 and the last
+# level still adding a quarter, |k| x max_stack may be at most (0.8 - 0.25) / 2
+MAX_LAST_LEVEL_LOSS = Decimal("0.3")
+MAX_GAIN_PER_LEVEL = Decimal("0.03")
 
 
 @dataclass(frozen=True)
@@ -42,11 +48,23 @@ class Entry:
 
 
 @dataclass(frozen=True)
+class Group:
+    negative: Decimal  # per staffed level at score -1
+    positive: Decimal  # per staffed level at score +1
+    deep_stack: int  # 90th percentile of a good's levels per location in the group (run)
+    max_stack: int  # 99th percentile
+    goods: tuple[str, ...]
+
+
+@dataclass(frozen=True)
 class Config:
-    positive: Decimal
-    negative: Decimal
+    groups: dict[str, Group]
     keep: frozenset[str]
     buildings: dict[str, Entry]
+
+    @property
+    def group_of(self) -> dict[str, str]:
+        return {good: name for name, group in self.groups.items() for good in group.goods}
 
 
 @dataclass
@@ -68,7 +86,8 @@ class Result:
 
 def load_config(repo: Path) -> Config:
     raw = tomllib.loads((Path(repo) / CONFIG).read_text(encoding="utf-8-sig"))
-    scale = raw["scale"]
+    groups = {name: Group(Decimal(str(g["negative"])), Decimal(str(g["positive"])), int(g["deep_stack"]), int(g["max_stack"]),
+                          tuple(g["goods"])) for name, g in raw["groups"].items()}
     buildings = {}
     for name, entry in raw.get("buildings", {}).items():
         score = Decimal(str(entry["score"]))
@@ -76,13 +95,13 @@ def load_config(repo: Path) -> Config:
             raise ValueError(f"{CONFIG}: {name} score {score} outside -1..1")
         buildings[name] = Entry(str(entry["good"]), score, Decimal(str(entry.get("raw", entry["score"]))),
                                 str(entry.get("confidence", "")))
-    return Config(Decimal(str(scale["positive"])), Decimal(str(scale["negative"])),
-                  frozenset(raw.get("keep", {}).get("buildings", [])), buildings)
+    return Config(groups, frozenset(raw.get("keep", {}).get("buildings", [])), buildings)
 
 
 def value(entry: Entry, config: Config) -> Decimal:
     """The per-staffed-level output modifier for this entry, five decimals."""
-    factor = config.positive if entry.score > 0 else config.negative
+    group = config.groups[config.group_of[entry.good]]
+    factor = group.positive if entry.score > 0 else group.negative
     return (entry.score * factor).quantize(STEP, rounding=ROUND_HALF_UP)
 
 
@@ -153,6 +172,9 @@ def apply(repo: Path, project: Path, mod_root: Path, vanilla_root: Path, write: 
             continue
         if entry.good != good:
             result.wrong_good.append(f"{name}: config good {entry.good}, main good {good}")
+            continue
+        if good not in config.group_of:
+            result.wrong_good.append(f"{name}: good {good} is in no group")
             continue
         block = owners.get(name)
         if block is None:

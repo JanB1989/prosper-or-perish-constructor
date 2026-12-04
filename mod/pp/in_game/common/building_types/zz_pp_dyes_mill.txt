@@ -54,7 +54,7 @@ raw_modifier = {
 increase_per_level_cost = 0.15
 	modifier = {
 		local_laborers_desired_pop = 3.2 # job_room
-		local_dyes_output_modifier = 0.0072 # level scaling (config/level_scaling.toml)
+		local_dyes_output_modifier = 0.0144 # level scaling (config/level_scaling.toml)
 	}
 ai_construct_weight = {
     value = 0

@@ -155,7 +155,7 @@ unique_production_methods = {
 
 
 modifier = {
-  local_victuals_output_modifier = -0.00444 # level scaling (config/level_scaling.toml)
+  local_victuals_output_modifier = -0.00555 # level scaling (config/level_scaling.toml)
   local_monthly_food = -24.0
   local_nobles_estate_power = 0.05
   local_peasant_enfranchisment = -0.01

@@ -152,7 +152,7 @@ localization:
     pp_marble_saw_yard_no_great_site: No Resource Site
     pp_marble_saw_yard_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
     pp_marble_saw_yard_great_site: Famed Marble Faces
-    pp_marble_saw_yard_great_site_desc: "Quarrymen cut blocks from faces of a stone that sculptors and builders ask for by name, flawless and of an even colour. The blocks are lowered down the slopes on sledges and shipped to the great building works of the age. Only at a known legendary site of [ShowGoodsName('marble')|e], and only for works advanced enough for that site."
+    pp_marble_saw_yard_great_site_desc: "Quarrymen cut blocks from faces of a stone that sculptors and builders ask for by name, flawless and of an even colour. The blocks are lowered down the slopes on sledges and shipped to the great building works of the age. It can run only where a legendary site of [ShowGoodsName('marble')|e] is known ([pp_great_sites|e])."
     marble_saw_yard: Marble Saw Yard
     marble_saw_yard_desc: Marble yards saw and square larger blocks for transport to builders and sculptors. Rubble and fine stone waste remain useful secondary products.
     pp_marble_saw_yard_base_marble: Surveyed Marble Face

@@ -63,6 +63,7 @@ WORLDBUILDER_CODE_AND_DATA = (
     "src/prosper_or_perish_constructor/location_baseline.py",
     "src/prosper_or_perish_constructor/location_methods.py",     # production_gate reads the methods' location gates
     "src/prosper_or_perish_constructor/great_sites_data.py",     # location_methods reads the site gate from the table
+    "src/prosper_or_perish_constructor/start_market_stock.py",   # the start food model: Taverns buy from the start victuals stock
     "src/prosper_or_perish_constructor/logistics.py",            # production_labour skips its network methods
     "src/prosper_or_perish_constructor/production_gate.py",
     "src/prosper_or_perish_constructor/production_labour.py",

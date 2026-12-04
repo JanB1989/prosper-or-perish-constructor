@@ -126,7 +126,7 @@ localization:
     pp_cocoa_grove_no_great_site: No Resource Site
     pp_cocoa_grove_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
     pp_cocoa_grove_great_site: Famed Cacao Orchards
-    pp_cocoa_grove_great_site_desc: "Under the shade trees of this district grow cacao pods of a quality the old lords prized above all others. The beans are fermented, dried and packed with a care learned over generations. Only at a known legendary site of [ShowGoodsName('cocoa')|e], and only for works advanced enough for that site."
+    pp_cocoa_grove_great_site_desc: "Under the shade trees of this district grow cacao pods of a quality the old lords prized above all others. The beans are fermented, dried and packed with a care learned over generations. It can run only where a legendary site of [ShowGoodsName('cocoa')|e] is known ([pp_great_sites|e])."
     cocoa_grove: Cocoa Grove
     cocoa_grove_desc: Humid groves grow cacao trees for their pods and beans. Fermentation houses cure and dry the harvest before it spoils.
     pp_cocoa_grove_base_cocoa: Cocoa Trees

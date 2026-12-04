@@ -250,7 +250,7 @@ localization:
     pp_fishing_village_no_great_site: No Resource Site
     pp_fishing_village_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
     pp_fishing_village_great_site: Famed Fishing Grounds
-    pp_fishing_village_great_site_desc: "Each season the boats crowd onto banks where the shoals run so thick that nets fill in an hour. Salters and coopers wait on the shore, and the catch is packed in barrels for markets far inland. Only at a known legendary site of [ShowGoodsName('fish')|e], and only for works advanced enough for that site."
+    pp_fishing_village_great_site_desc: "Each season the boats crowd onto banks where the shoals run so thick that nets fill in an hour. Salters and coopers wait on the shore, and the catch is packed in barrels for markets far inland. It can run only where a legendary site of [ShowGoodsName('fish')|e] is known ([pp_great_sites|e])."
     fishing_village_desc: "Water is the source of life, and thus it is full of life. It is not uncommon for whole villages to be able to develop on any shore by taking advantage of such plentiful environment, and for people there to make their living out of any water creature they can capture. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
     pp_arctic_fishing_village_maintenance: Arctic Fishing
     pp_arctic_fishing_village_maintenance_desc: "In the far north fishers work the icy waters with lines and hooks of bone or ivory. The catch dries on racks in the cold wind and keeps with very little salt."

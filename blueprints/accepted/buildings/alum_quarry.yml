@@ -150,7 +150,7 @@ localization:
     pp_alum_quarry_no_great_site: No Resource Site
     pp_alum_quarry_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
     pp_alum_quarry_great_site: Famed Alum Beds
-    pp_alum_quarry_great_site_desc: "The crews work alum stone of a richness known to every dyers' guild, beds that once supplied whole kingdoms. Merchants contract the yield years ahead, and the works never lack for buyers. Only at a known legendary site of [ShowGoodsName('alum')|e], and only for works advanced enough for that site."
+    pp_alum_quarry_great_site_desc: "The crews work alum stone of a richness known to every dyers' guild, beds that once supplied whole kingdoms. Merchants contract the yield years ahead, and the works never lack for buyers. It can run only where a legendary site of [ShowGoodsName('alum')|e] is known ([pp_great_sites|e])."
     alum_quarry: Alum Quarry
     alum_quarry_desc: Open quarries strip alum shale and alum stone from exposed beds. Workers remove sandstone cover and sort useful shale for burning and leaching at alum works.
     pp_alum_quarry_base_alum: Exposed Alum Shale

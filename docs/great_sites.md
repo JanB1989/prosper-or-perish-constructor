@@ -22,7 +22,7 @@ Design and decisions: `pp_workspace/deposits/PLAN.md`. Research: one note per go
 | --- | --- |
 | `tier` | 3 legendary (20 %+ of world output at its peak; 95 sites), 2 major (5-20 %; 229), 1 notable (1-5 % or among the good's ten strongest; 806) |
 | `state` | `known` (565) or `hidden` (565) at game start |
-| `min_age` | the age of the technology that opened the site; buildings unlocked earlier cannot work it |
+| `min_age` | the age the place first produced the good at a notable scale by any technique (age review 2026-12-04, `pp_workspace/deposits/age_review`); buildings unlocked earlier cannot work it; the site's text names the age when it is later than the first |
 | `family` | `minerals`, `coastal` or `land`: which expedition finds it |
 | `modifier` | set where the site is one of vanilla's 46 historical base modifiers (106 rows). The map attaches those, so they are always known. Their values are replaced by our tier values |
 | `keep` | the Nile delta's seven rows keep the value in `pp_nile_delta_adjustments.txt` |

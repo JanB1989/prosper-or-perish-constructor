@@ -151,7 +151,7 @@ localization:
     pp_alum_works_no_great_site: No Resource Site
     pp_alum_works_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
     pp_alum_works_great_site: Famed Alum Beds
-    pp_alum_works_great_site_desc: "The crews work alum stone of a richness known to every dyers' guild, beds that once supplied whole kingdoms. Merchants contract the yield years ahead, and the works never lack for buyers. Only at a known legendary site of [ShowGoodsName('alum')|e], and only for works advanced enough for that site."
+    pp_alum_works_great_site_desc: "The crews work alum stone of a richness known to every dyers' guild, beds that once supplied whole kingdoms. Merchants contract the yield years ahead, and the works never lack for buyers. It can run only where a legendary site of [ShowGoodsName('alum')|e] is known ([pp_great_sites|e])."
     alum_works: Alum Works
     alum_works_desc: Alum works burn shale in clamps, steep the ash, and boil the liquor into alum crystals. The same yards sort stone and clay waste from the quarry.
     pp_alum_works_base_alum: Surveyed Alum Shale

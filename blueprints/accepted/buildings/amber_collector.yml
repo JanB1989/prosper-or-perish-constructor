@@ -146,7 +146,7 @@ localization:
     pp_amber_collector_no_great_site: No Resource Site
     pp_amber_collector_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
     pp_amber_collector_great_site: Famed Amber Grounds
-    pp_amber_collector_great_site_desc: "Storms and diggers alike bring up amber here in pieces larger and clearer than anywhere else on the coast. Rulers have long kept a jealous hold on this shore and all it yields. Only at a known legendary site of [ShowGoodsName('amber')|e], and only for works advanced enough for that site."
+    pp_amber_collector_great_site_desc: "Storms and diggers alike bring up amber here in pieces larger and clearer than anywhere else on the coast. Rulers have long kept a jealous hold on this shore and all it yields. It can run only where a legendary site of [ShowGoodsName('amber')|e] is known ([pp_great_sites|e])."
     amber_collector: Amber Gatherers
     amber_collector_desc: Coastal crews search beaches and shallow pits for amber washed from older deposits. Baskets and cart teams help sort the amber and carry usable sand from the shore.
     pp_amber_collector_base_amber: Shore Amber

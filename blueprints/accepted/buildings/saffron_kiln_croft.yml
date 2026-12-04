@@ -150,7 +150,7 @@ localization:
     pp_saffron_kiln_croft_no_great_site: No Resource Site
     pp_saffron_kiln_croft_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
     pp_saffron_kiln_croft_great_site: Famed Saffron Fields
-    pp_saffron_kiln_croft_great_site_desc: "Every autumn the fields turn purple with crocus, and whole families pick the flowers at dawn and pluck the red threads by hand. The saffron of this place is known in distant markets by its name alone. Only at a known legendary site of [ShowGoodsName('saffron')|e], and only for works advanced enough for that site."
+    pp_saffron_kiln_croft_great_site_desc: "Every autumn the fields turn purple with crocus, and whole families pick the flowers at dawn and pluck the red threads by hand. The saffron of this place is known in distant markets by its name alone. It can run only where a legendary site of [ShowGoodsName('saffron')|e] is known ([pp_great_sites|e])."
     saffron_kiln_croft: Saffron Kiln Croft
     saffron_kiln_croft_desc: Saffron kiln crofts keep crocus beds under closer care, enrich the soil with manure, and dry hand-separated stigmas on pottery trays over small braziers.
     pp_saffron_kiln_croft: Saffron Kiln Crofts

@@ -419,7 +419,7 @@ def test_start_store_cut_runs_once_in_a_new_game() -> None:
     assert set(entries) == {"on_game_start", stored_food.START_ACTION}
     text = "\n" + _read(path)
     start = _block(text, "on_game_start")
-    assert re.search(rf"on_actions = \{{\s*delay = \{{ days = 1 \}}\s*{stored_food.START_ACTION}\s*\}}", start)
+    assert re.search(rf"on_actions = \{{\s*delay = \{{ days = 32 \}}\s*{stored_food.START_ACTION}\s*\}}", start)
     assert "effect" not in start
     action = _block(text, stored_food.START_ACTION)
     assert re.search(rf"every_country = \{{\s*every_province = \{{\s*{stored_food.START_EFFECT} = yes\s*\}}\s*\}}", action)
@@ -451,7 +451,7 @@ def test_start_store_cut_lowers_only_stores_above_the_target() -> None:
         r"limit = \{ local_var:pp_start_store_excess > 100 \}\s*"
         r"change_province_food = \{ value = local_var:pp_start_store_excess subtract = 100 multiply = -1 \}\s*"
         r"pp_refresh_stored_food = yes", effect)
-    assert "limit = { local_var:pp_start_store_consumption > 100 }" in effect
+    assert "limit = { local_var:pp_start_store_consumption > 100 pp_province_food_balance > 0 }" in effect
     assert "set_variable" not in effect   # nothing kept on the province
     assert _start_cut(2400, 100) == pytest.approx(800)    # 24 months -> 8
     assert _start_cut(900, 100) == pytest.approx(800)

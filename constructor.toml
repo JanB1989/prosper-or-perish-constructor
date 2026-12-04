@@ -1907,7 +1907,8 @@ deadband_months = 0.05
 pivot_months = 12
 # Start store cut (2026-12-04, Jan: "reduce the starting stock to some sensible number, like 8 months stored, and not
 # the full 24 months"; a new game had 31 stored months on average at the first save, 35 % of people at their cap).
-# Once, a day into a new game, every province store above this many months of its own consumption is cut to it
+# Once, 32 days into a new game, every province store above this many months of its own consumption is cut to it,
+# only in provinces that gain food each month (a province in deficit keeps its store)
 # (change_province_food; on_action/pp_start_food_store.txt, generated); lower stores stay. 0 = off. Never repeats.
 start_store_months = 8
 # Stored Food growth by stored month (2026-10-06, Jan): each step's local_population_growth, linear between the knots.

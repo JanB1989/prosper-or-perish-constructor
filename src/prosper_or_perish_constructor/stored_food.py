@@ -37,11 +37,13 @@ The refresh runs from ``in_game/common/on_action/pp_stored_food.txt`` (monthly c
 and once at game start (pp_game_start.txt).
 
 Start store cut (2026-12-04, Jan: a new game starts with stores near full, world 31 stored months at the first save):
-``start_store_months`` in ``[stored_food]``. Once, a day into a new game (``on_game_start`` with a delay, generated
+``start_store_months`` in ``[stored_food]``. Once, 32 days into a new game (after the first monthly pass) (``on_game_start`` with a delay, generated
 ``in_game/common/on_action/pp_start_food_store.txt``; never on a pulse, a loaded save never runs it), every province
 store (per province and owner) above that many months of its own consumption is cut to it with the vanilla effect
 ``change_province_food`` (negative amounts are vanilla's own use: black_death.txt, little_ice_age_actions.txt), and the
-province's Stored Food step is refreshed at once. Stores below it and provinces nobody eats in stay as they are; the
+province's Stored Food step is refreshed at once. Only provinces that gain food each month are cut (a province in
+deficit lives off its store: the start validator lost a fifth of its food pools when every store was cut). Stores
+below it and provinces nobody eats in stay as they are; the
 same for player and AI. 0 switches the cut off (no on_action is written). ``ppc build`` / ``ppc sync`` write the generated files in their finalize
 step; ``check`` reports files that differ from the configuration.
 """
@@ -86,7 +88,8 @@ START_ON_ACTION = Path("in_game/common/on_action/pp_start_food_store.txt")
 GENERATED_FILES = (STATIC_MODIFIERS, SCRIPT_VALUES, SCRIPTED_EFFECTS, LOCALIZATION, START_ON_ACTION)
 START_EFFECT = "pp_cut_start_food_store"        # province scope: cut the store to start_store_months
 START_ACTION = "pp_start_food_store"            # the on_action run once, START_DELAY_DAYS into a new game
-START_DELAY_DAYS = 1                            # after the game's own day-0 setup (as pp_job_room_start)
+START_DELAY_DAYS = 32                           # after the first monthly pass: the food balance is the game's own then
+BALANCE_VALUE = "pp_province_food_balance"      # province scope, food gained a month (pp_food_building_values.txt)
 START_CONSUMPTION_LOCAL = "pp_start_store_consumption"
 START_EXCESS_LOCAL = "pp_start_store_excess"
 # The engine draws a static modifier with gfx/interface/icons/modifiers/<key>.dds (vanilla: overpopulation, looted) and
@@ -600,14 +603,14 @@ def render_start_cut_effect(config: StoredFoodConfig) -> list[str]:
     months = format_value(config.start_store_months)
     return [
         "",
-        f"# Province scope, once a day into a new game ({START_ON_ACTION.as_posix()}): a store holding more than {months} months",
+        f"# Province scope, once 32 days into a new game ({START_ON_ACTION.as_posix()}): a store holding more than {months} months",
         "# of the province's own consumption is cut down to that many months (start_store_months in [stored_food]); a store",
         "# below it and a province nobody eats in stay as they are. The Stored Food step is re-picked at once.",
         f"# {START_EXCESS_LOCAL} = food above the target + {offset}.",
         f"{START_EFFECT} = {{",
         f"\tset_local_variable = {{ name = {START_CONSUMPTION_LOCAL} value = {{ value = {CONSUMPTION_VALUE} add = {offset} }} }}",
         "\tif = {",
-        f"\t\tlimit = {{ local_var:{START_CONSUMPTION_LOCAL} > {offset} }}",
+        f"\t\tlimit = {{ local_var:{START_CONSUMPTION_LOCAL} > {offset} {BALANCE_VALUE} > 0 }}",
         "\t\tset_local_variable = {",
         f"\t\t\tname = {START_EXCESS_LOCAL}",
         "\t\t\tvalue = {",
@@ -631,7 +634,7 @@ def render_start_cut_effect(config: StoredFoodConfig) -> list[str]:
 def render_start_on_action(config: StoredFoodConfig) -> str:
     lines = [
         HEADER.rstrip("\n"),
-        "# Start store cut: once, a day into a new game (after the game's own day-0 setup and the day-0 Stored Food",
+        "# Start store cut: once, 32 days into a new game, in provinces that gain food (after the first monthly pass and the Stored Food",
         "# refresh in pp_game_start.txt), every province store above start_store_months of its own consumption is cut to",
         f"# it ({START_EFFECT}, scripted_effects/pp_stored_food.txt). on_game_start fires only for a new game, never for a",
         "# loaded save, and nothing repeats it.",

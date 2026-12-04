@@ -61,7 +61,18 @@ class FoodModelConfig:
     overpopulation_consumption: float = 0.25         # local_peasants_food_consumption per unit of pop / capacity - 1
     overpopulation_pop_types: tuple[str, ...] = ("peasants",)
     capacity: Mapping[str, Any] = field(default_factory=lambda: {k: (dict(v) if isinstance(v, dict) else v) for k, v in DEFAULT_CAPACITY.items()})
-    start_food_share: float = 1.0                    # engine fills every province store at setup; the mod leaves it
+    start_food_share: float = 1.0                    # engine fills every province store at setup
+    # the start store cut ([stored_food] start_store_months, stored_food.py): a day into a new game every store above
+    # this many months of its consumption is cut to it; 0 = no cut. Set by the stage from that section, not from here.
+    start_store_months: float = 0.0
+
+    def start_store(self, capacity: float, consumption: float, balance: float = 0.0) -> float:
+        """The province store a new game starts with: the engine's fill, then the start store cut, which only
+        touches provinces that gain food each month (``balance`` > 0)."""
+        store = self.start_food_share * capacity
+        if self.start_store_months > 0 and consumption > 0 and balance > 0:
+            store = min(store, self.start_store_months * consumption)
+        return store
     tribal_share_food: float = 2.0                   # tribesmen pop_percentage_impact local_monthly_food: food of a fully
                                                      # tribal location, scaled by the tribal share (pp_pop_adjustments.txt)
     # placement v2

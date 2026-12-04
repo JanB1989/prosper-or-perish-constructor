@@ -887,7 +887,7 @@ def pools_from_simulation(sim, budgets: Mapping[tuple, Mapping[str, Any]]) -> li
             pop0=b["pop_k"], tribesmen=tribesmen, demand0=demand0, workers0=b["workers_k"], jobs0=b["jobs_k"],
             yield_=yield_, flat_food=flat, provision_food=provision, serve_food=serve, cookshop_levels=cookshop,
             taverns=taverns, yards=yards, capacity=b["food_capacity"],
-            start_food=model.start_food_share * b["food_capacity"], victuals_demand=victuals,
+            start_food=model.start_store(b["food_capacity"], b["demand"], b["balance"]), victuals_demand=victuals,
             victuals_other_supply=other_supply, harbor_yards=harbor_yards, purveyors=purveyors, overpop=pairs,
             victuals_base_supply=float(getattr(sim, "victuals_base", 0.0)) * float(b.get("idle_peasants_k", 0.0)),
             overpop_consumption=model.overpopulation_consumption,
@@ -941,7 +941,7 @@ def unowned_pools(sim) -> list[Pool]:
             owner=UNOWNED, province=province, catchment=UNOWNED, pop0=pop0, tribesmen=tribesmen, demand0=settled,
             workers0=workers, jobs0=0.0, yield_=float(sim.rules.subsistence), flat_food=0.0, provision_food=0.0,
             serve_food=0.0, cookshop_levels=0.0, taverns=0.0, yards=0.0, capacity=food_cap,
-            start_food=sim.food_model.start_food_share * food_cap, victuals_demand=0.0,
+            start_food=sim.food_model.start_store(food_cap, settled), victuals_demand=0.0,
             peasant_share=peasant_food / settled if settled > 1e-9 else 0.0, tribesmen_food=tribesmen_food,
             n_locations=float(len(tags)), pop_capacity=capacity_k,
         ))

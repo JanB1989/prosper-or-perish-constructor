@@ -324,3 +324,17 @@ def test_peasants_eat_their_rate_times_the_owners_modifier_and_unowned_land_none
     assert abs(sim.pop_food_rate("XYZ", "peasants") - 1.25) < 1e-9     # an owner without a ladder group: the base
     assert sim.pop_food_rate(None, "peasants") == 1.0                    # unowned land: no country modifiers
     assert sim.pop_food_rate("CHI", "nobles") == 20.0                    # other classes eat their own rate
+
+
+def test_start_store_follows_the_start_store_cut() -> None:
+    # Jan 2026-12-04: the validator starts from the store the game starts with, not from a full one
+    import pytest
+
+    from prosper_or_perish_constructor.worldbuilder import start_food_model_v2 as fm
+
+    model = fm.FoodModelConfig(start_store_months=8.0)
+    assert model.start_store(2400.0, 100.0, 5.0) == pytest.approx(800.0)     # 24 months of capacity -> 8 months
+    assert model.start_store(500.0, 100.0, 5.0) == pytest.approx(500.0)      # a small store stays at its capacity
+    assert model.start_store(2400.0, 100.0, -5.0) == pytest.approx(2400.0)   # a province in deficit keeps its store
+    assert model.start_store(2400.0, 0.0, 5.0) == pytest.approx(2400.0)      # nobody eats: no cut
+    assert fm.FoodModelConfig().start_store(2400.0, 100.0, 5.0) == pytest.approx(2400.0)   # cut off

@@ -330,6 +330,18 @@ def topup_potential_trigger(key):
     return f"pp_start_topup_{key}_potential"
 
 
+def topup_site_trigger(key, good):
+    """The guard of a topup row on a known Great Site of ``good``: ``key``'s location_potential with the site as the
+    alternative to the raw material, as the finalize pass writes the compiled gate (great_site_buildings.py)."""
+    return f"pp_start_topup_site_{good}__{key}_potential"
+
+
+def topup_guard_building(name):
+    """The building a topup guard trigger stands for (``topup_potential_trigger`` or ``topup_site_trigger``)."""
+    key = name.removeprefix("pp_start_topup_").removesuffix("_potential")
+    return key.split("__", 1)[1] if key.startswith("site_") and "__" in key else key
+
+
 def _render_scalar(value):
     if value is True:
         return "yes"
@@ -359,7 +371,7 @@ def render_trigger(node, depth=1):
     return "\n".join(lines)
 
 
-def write_topup(topup, owners, mod_root, *, base=None, potentials=None, first_keys=frozenset()):
+def write_topup(topup, owners, mod_root, *, base=None, potentials=None, first_keys=frozenset(), site_gates=None):
     """``pp_start_river_topup``: the river share of the starting buildings (called by pp_navigation_start).
 
     Whether the engine traces a location's river, and at which size, cannot be told offline: it keeps stray river
@@ -370,12 +382,29 @@ def write_topup(topup, owners, mod_root, *, base=None, potentials=None, first_ke
     live max level (``building_type_max_level`` at least the level the step reaches). ``base``: (location, building)
     -> levels the setup already places; ``potentials``: building -> its location_potential block (None: no gate);
     ``first_keys``: buildings whose levels raise other caps (farms, fisheries, Victualling Yards: the Cookshop cap),
-    written before the rest so the live max-level checks after them see their levels."""
+    written before the rest so the live max-level checks after them see their levels. ``site_gates``: (location,
+    building) -> the good of a known Great Site that opens the building's gate there (rgo_buildings.mark_sites): such
+    a row is guarded by the potential with the site beside the raw material (``topup_site_trigger``), as the compiled
+    gate reads; a potential that asks for the raw material only through a scripted trigger keeps the plain copy."""
     from eu5gameparser.clausewitz.parser import parse_text
     from eu5gameparser.clausewitz.serializer import normalized_value
 
+    from prosper_or_perish_constructor import great_sites_data as gsd
+
     base = base or {}
     potentials = potentials or {}
+    site_gates = site_gates or {}
+    site_bodies = {}   # (building, good) -> the site guard's body, None where the potential does not name the raw material
+
+    def site_body(key, good):
+        if (key, good) not in site_bodies:
+            potential = potentials.get(key)
+            body = render_trigger(potential) if isinstance(potential, CList) else ""
+            needle = f"raw_material = goods:{good}"
+            site_bodies[(key, good)] = (body.replace(needle, f"OR = {{ {needle} {gsd.allows_trigger(good, 1)} = yes }}")
+                                        if needle in body else None)
+        return site_bodies[(key, good)]
+
     lines = [SETUP_MARKER.replace("cap-checked starting buildings", "river share of the starting buildings (start_simulation.river_topup)"),
              "# Each level only where the engine allows it: the building's location_potential and its live max level.",
              "pp_start_river_topup = {"]
@@ -389,8 +418,13 @@ def write_topup(topup, owners, mod_root, *, base=None, potentials=None, first_ke
             f"change_building_level_in_location = {{ building = building_type:{key} value = 1 }} }}"
             for k in range(1, n + 1)
         )
-        guarded.add(key)
-        lines.append(f" location:{tag} = {{ if = {{ limit = {{ {topup_potential_trigger(key)} = yes }} {steps} }} }}")
+        good = site_gates.get((tag, key))
+        if good and site_body(key, good) is not None:
+            guard = topup_site_trigger(key, good)
+        else:
+            guard = topup_potential_trigger(key)
+            guarded.add(key)
+        lines.append(f" location:{tag} = {{ if = {{ limit = {{ {guard} = yes }} {steps} }} }}")
     lines.append("}")
     path = mod_root / TOPUP_PATH
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -407,6 +441,9 @@ def write_topup(topup, owners, mod_root, *, base=None, potentials=None, first_ke
         if normalized_value(again) != normalized_value(potential):
             raise ValueError(f"location_potential of {key} does not render back identically for the river topup guard")
         triggers.append(f"{topup_potential_trigger(key)} = {{\n{body}\n}}")
+    for (key, good), body in sorted(site_bodies.items()):
+        if body is not None:
+            triggers.append(f"{topup_site_trigger(key, good)} = {{\n{body}\n}}")
     target = mod_root / TOPUP_POTENTIALS_PATH
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text("﻿" + "\n\n".join(triggers) + "\n", encoding="utf-8", newline="\n")
@@ -506,6 +543,7 @@ class Simulation:
     tech_gate = None           # start_technology.StartBuildingGate; None keeps every building (no ladder)
     rgo_plan = None            # rgo_buildings.Plan (Zero RGO Output experiment); None places no RGO buildings
     rgo_report = None          # what rgo_buildings.place placed and refused
+    site_gates: dict = {}      # (location, building) -> good of a known Great Site that opens the gate (rgo_buildings.mark_sites)
 
     def __init__(
         self,
@@ -989,7 +1027,16 @@ class Simulation:
         cache = self.__dict__.setdefault("_caps", {})
         cached = cache.get(state)
         if cached is None:
-            cached = cache[state] = self.rules.cap(key, self.ctx(tag), gates=gates)
+            ctx = self.ctx(tag)
+            good = self.site_gates.get((tag, key)) if gates else None
+            if good is None:
+                cached = self.rules.cap(key, ctx, gates=gates)
+            else:
+                # a known Great Site of the building's good: its gate holds as if the RGO were that good (the finalize
+                # pass writes that alternative into the compiled gate); the level cap stays the location's own
+                opened = self.rules.cap(key, {**ctx, "raw_material": good}, gates=True) > 0
+                cached = self.rules.cap(key, ctx, gates=False) if opened else 0
+            cache[state] = cached
         return cached
 
     def merchant_house_site(self, tag, key):
@@ -1426,6 +1473,8 @@ class Simulation:
             from . import rgo_buildings
 
             self.rgo_report = rgo_buildings.place(self, self.rgo_plan)
+            # known Great Sites on another RGO: the site good's building, as many levels as the RGO (2026-12-04, Jan)
+            self.rgo_report["sites"] = rgo_buildings.place_sites(self, self.rgo_plan)
         self.place_food_chain()
         self.place_granaries()
         self.place_construction_materials()
@@ -2248,9 +2297,13 @@ def audit_setup(sim, levels, cultures=None):
                 unresolved = []
                 if not rank_allowed(body, rank):
                     problem = "invalid building (rank)"
+                gate_ctx = {**ctx, "placement": True}
+                site_good = getattr(sim, "site_gates", {}).get((tag, key))
+                if site_good:   # a known Great Site opens this gate in game (rgo_buildings.mark_sites)
+                    gate_ctx["raw_material"] = site_good
                 for gate, node in placement_gates(body):
                     try:
-                        if not problem and not sim.rules.test(node, {**ctx, "placement": True}):
+                        if not problem and not sim.rules.test(node, gate_ctx):
                             problem = f"invalid building ({gate})"
                     except Unresolved as exc:
                         unresolved.append(f"{gate}: {exc}")
@@ -2290,7 +2343,7 @@ def unguarded_topup_rows(path):
                     if k == "building_type_max_level" and isinstance(v, CList):
                         here_max.add(str(first(v, "building_type", "")).split(":")[-1])
                     elif k.startswith("pp_start_topup_") and k.endswith("_potential") and v is True:
-                        here_potential.add(k.removeprefix("pp_start_topup_").removesuffix("_potential"))
+                        here_potential.add(topup_guard_building(k))
                 walk(value, tag, here_potential, here_max)
             else:
                 walk(value, entry.key.split(":")[-1] if entry.key.startswith("location:") else tag, potential, maxed)
@@ -2415,6 +2468,7 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
     rgo_buildings.write_country_value(mod_root, rgo_cfg)   # zero_output mode; tiny_rgo's shrink is job_room.py's
     if rgo_cfg.enabled:
         sim.rgo_plan = rgo_buildings.prepare(repo=repo, known=set(sim.numbers))
+        rgo_buildings.mark_sites(sim, sim.rgo_plan)   # the known Great Sites' markers: their gates and cap rows read as in game
     if rgo_cfg.active("tiny_rgo"):
         # the RGOs keep one worker from a day in (job_room.tiny_rgo_shrink): their people staff buildings or farm
         sim.rgo_k = {tag: 0.0 for tag in sim.rgo_k}
@@ -2458,6 +2512,7 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
         base={(tag, key): counts[tag][key] + kept_vanilla[tag][key] + kept_improvements[tag][key] for tag, key in topup},
         potentials={key: first(rules.buildings.get(key), "location_potential") for _, key in topup},
         first_keys=frozenset({*getattr(sim, "kitchen_counters", {}), *getattr(sim, "yard_counters", {}), *caps}),
+        site_gates=sim.site_gates,
     )
     for name, (extra_doc, counts_extra) in extra.items():
         kept = defaultdict(Counter)
@@ -2674,8 +2729,11 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
             "placements_skipped": sum(r["source"] == "placement" for r in tech_rows),
             "table": str(start_technology.REMOVED_REPORT),
         },
-        "rgo_buildings": ({k: v for k, v in sim.rgo_report.items() if k != "goods"}
+        "rgo_buildings": ({k: v for k, v in sim.rgo_report.items() if k not in ("goods", "sites")}
                           | {"table": str(folder / rgo_buildings.REPORT_NAME)} if sim.rgo_report is not None else None),
+        "great_site_buildings": ({k: v for k, v in sim.rgo_report["sites"].items() if k != "goods"}
+                                 | {"table": str(folder / rgo_buildings.SITES_REPORT_NAME)}
+                                 if sim.rgo_report is not None and sim.rgo_report.get("sites") else None),
         "merchant_houses": {"rows": len(merchant_houses), "kept": sum(r["after"] > 0 for r in merchant_houses),
                             "levels_before": sum(r["before"] for r in merchant_houses),
                             "levels_after": sum(r["after"] for r in merchant_houses)},

@@ -61,9 +61,21 @@ def later_age_only(mod_root: Path, vanilla_root: Path) -> frozenset[str]:
     return frozenset(b for b, found in ages.items() if st.AGE1 not in found)
 
 
+def site_gated(repo: Path, project: Path, mod_root: Path, vanilla_root: Path) -> dict[str, str]:
+    """building -> the good whose known first-age Great Site opens its gate off the RGO (great_site_buildings.py: the
+    producers bound to their raw material, of the first age). Empty without the sites table."""
+    from prosper_or_perish_constructor import great_site_buildings
+    from prosper_or_perish_constructor import great_sites_data as gsd
+
+    if not (Path(repo) / gsd.TABLE).is_file():
+        return {}
+    bound = great_site_buildings.bound_buildings(Path(repo), Path(project), Path(mod_root), Path(vanilla_root))
+    return {building: good for building, (good, age) in bound.items() if age <= 1}
+
+
 def render_candidates(repo: Path, project: Path) -> str:
-    """The candidate table: per raw material the buildings in the order the start step tries them, and whether only
-    later-age advances unlock the building. Built from the building, method and advance files, so the World Builder
+    """The candidate table: per raw material the buildings in the order the start step tries them, whether only
+    later-age advances unlock the building, and whether a known first-age Great Site of the good opens its gate. Built from the building, method and advance files, so the World Builder
     stage reads this table instead (an advance or method edit does not rerun the start setup)."""
     import tomllib
 
@@ -81,6 +93,7 @@ def render_candidates(repo: Path, project: Path) -> str:
     mod_root, vanilla = Path(repo) / "mod" / MOD_FOLDER, find_vanilla(Path(repo), Path(project))
     producers = main_good_producers(repo, project, mod_root, vanilla)
     later = later_age_only(mod_root, vanilla)
+    site_bound = site_gated(repo, project, mod_root, vanilla)
     rows = []
     for good in sorted(set(producers) | set(start.processors) | set(crop_buildings) | set(config.buildings)):
         names: list[str] = list(config.buildings.get(good, ()))
@@ -89,7 +102,8 @@ def render_candidates(repo: Path, project: Path) -> str:
         if good in crop_buildings:
             names.append(str(crop_buildings[good]))
         names += producers.get(good, [])
-        rows += [(good, name, "yes" if name in later else "no") for name in dict.fromkeys(names)]
+        rows += [(good, name, "yes" if name in later else "no", "yes" if site_bound.get(name) == good else "no")
+                 for name in dict.fromkeys(names)]
     return "".join(",".join(row) + "\n" for row in [_CANDIDATES_HEADER, *rows])
 
 

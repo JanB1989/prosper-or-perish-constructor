@@ -433,3 +433,115 @@ pp_start_topup_tavern_potential = {
 pp_start_topup_tin_streamworks_potential = {
 	raw_material = goods:tin
 }
+
+pp_start_topup_site_amber__amber_collector_potential = {
+	OR = { raw_material = goods:amber pp_great_site_allows_amber_age_1 = yes }
+}
+
+pp_start_topup_site_camels__camel_herders_potential = {
+	OR = { raw_material = goods:camels pp_great_site_allows_camels_age_1 = yes }
+}
+
+pp_start_topup_site_mercury__cinnabar_pit_potential = {
+	OR = { raw_material = goods:mercury pp_great_site_allows_mercury_age_1 = yes }
+}
+
+pp_start_topup_site_clay__clay_pit_potential = {
+	OR = {
+		is_coastal = yes
+		has_river = yes
+		is_adjacent_to_lake = yes
+		OR = { raw_material = goods:clay pp_great_site_allows_clay_age_1 = yes }
+		has_location_modifier = pp_wb_soil_clay
+	}
+}
+
+pp_start_topup_site_cocoa__cocoa_grove_potential = {
+	OR = { raw_material = goods:cocoa pp_great_site_allows_cocoa_age_1 = yes }
+}
+
+pp_start_topup_site_copper__copper_mine_potential = {
+	OR = { raw_material = goods:copper pp_great_site_allows_copper_age_1 = yes }
+}
+
+pp_start_topup_site_cotton__cotton_farm_potential = {
+	OR = { raw_material = goods:cotton pp_great_site_allows_cotton_age_1 = yes }
+}
+
+pp_start_topup_site_dyes__dye_plantation_potential = {
+	OR = { raw_material = goods:dyes pp_great_site_allows_dyes_age_1 = yes }
+}
+
+pp_start_topup_site_elephants__elephant_kraal_potential = {
+	OR = { raw_material = goods:elephants pp_great_site_allows_elephants_age_1 = yes }
+}
+
+pp_start_topup_site_gems__gem_gravel_pit_potential = {
+	OR = { raw_material = goods:gems pp_great_site_allows_gems_age_1 = yes }
+}
+
+pp_start_topup_site_goods_gold__gold_diggings_potential = {
+	OR = { raw_material = goods:goods_gold pp_great_site_allows_goods_gold_age_1 = yes }
+}
+
+pp_start_topup_site_incense__incense_grove_potential = {
+	OR = { raw_material = goods:incense pp_great_site_allows_incense_age_1 = yes }
+	NOT = {
+		has_building = building_type:perfumery
+	}
+}
+
+pp_start_topup_site_marble__marble_quarry_potential = {
+	OR = { raw_material = goods:marble pp_great_site_allows_marble_age_1 = yes }
+}
+
+pp_start_topup_site_pearls__pearl_fishery_potential = {
+	OR = { raw_material = goods:pearls pp_great_site_allows_pearls_age_1 = yes }
+}
+
+pp_start_topup_site_saffron__saffron_croft_potential = {
+	OR = { raw_material = goods:saffron pp_great_site_allows_saffron_age_1 = yes }
+}
+
+pp_start_topup_site_silk__sericulture_farm_potential = {
+	OR = { raw_material = goods:silk pp_great_site_allows_silk_age_1 = yes }
+}
+
+pp_start_topup_site_silver__silver_mine_potential = {
+	OR = { raw_material = goods:silver pp_great_site_allows_silver_age_1 = yes }
+}
+
+pp_start_topup_site_medicaments__simplers_grove_potential = {
+	OR = { raw_material = goods:medicaments pp_great_site_allows_medicaments_age_1 = yes }
+}
+
+pp_start_topup_site_stone__stone_quarry_potential = {
+	OR = {
+		OR = { raw_material = goods:stone pp_great_site_allows_stone_age_1 = yes }
+		topography = mountains
+		topography = plateau
+		topography = hills
+	}
+}
+
+pp_start_topup_site_sugar__sugarcane_farm_potential = {
+	OR = { raw_material = goods:sugar pp_great_site_allows_sugar_age_1 = yes }
+}
+
+pp_start_topup_site_tea__tea_garden_potential = {
+	OR = { raw_material = goods:tea pp_great_site_allows_tea_age_1 = yes }
+}
+
+pp_start_topup_site_tin__tin_streamworks_potential = {
+	OR = { raw_material = goods:tin pp_great_site_allows_tin_age_1 = yes }
+}
+
+pp_start_topup_site_wine__vineyard_estate_potential = {
+	OR = { raw_material = goods:wine pp_great_site_allows_wine_age_1 = yes }
+	NOT = {
+		has_building = building_type:winery
+	}
+	NOT = {
+		has_building = building_type:winery_manufactory
+	}
+}

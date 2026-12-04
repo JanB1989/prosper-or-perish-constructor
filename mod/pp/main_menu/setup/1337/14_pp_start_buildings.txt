@@ -70,6 +70,7 @@ building_manager = {
 	amber_collector = { tag = TEU level = 1 location = elblag }
 	amber_collector = { tag = CHI level = 3 location = fuxin }
 	amber_collector = { tag = SKE level = 2 location = gladsax }
+	amber_collector = { tag = SLV level = 2 location = husum }
 	amber_collector = { tag = MAB level = 4 location = jayankondam }
 	amber_collector = { tag = KIE level = 1 location = kaharlyk }
 	amber_collector = { tag = TUV level = 1 location = lelchytsy }
@@ -103,6 +104,7 @@ building_manager = {
 	camel_herders = { tag = JLR level = 3 location = jalor }
 	camel_herders = { tag = SHM level = 1 location = jubbah }
 	camel_herders = { tag = LST level = 1 location = kariyan }
+	camel_herders = { tag = KHN level = 1 location = kharan }
 	camel_herders = { tag = SRB level = 2 location = kharturan }
 	camel_herders = { tag = SLD level = 1 location = khulm }
 	camel_herders = { tag = QCH level = 2 location = kuerchu }
@@ -1354,6 +1356,7 @@ building_manager = {
 	cattle_farm = { tag = NAP level = 2 location = lecce }
 	cattle_farm = { tag = AMG level = 2 location = lectoure }
 	cattle_farm = { tag = LCZ level = 2 location = leczyca }
+	cattle_farm = { tag = FRI level = 1 location = leeuwarden }
 	cattle_farm = { tag = VER level = 1 location = legnago }
 	cattle_farm = { tag = MLO level = 1 location = legnano }
 	cattle_farm = { tag = LGC level = 2 location = legnica }
@@ -3148,6 +3151,7 @@ building_manager = {
 	copper_mine = { tag = HZR level = 1 location = kulp }
 	copper_mine = { tag = CND level = 2 location = kure_i_mamure }
 	copper_mine = { tag = SWE level = 1 location = linde }
+	copper_mine = { tag = SWE level = 1 location = linkoping }
 	copper_mine = { tag = AAI level = 2 location = lori }
 	copper_mine = { tag = PRM level = 1 location = lysva }
 	copper_mine = { tag = MDY level = 1 location = malandog }
@@ -3469,6 +3473,7 @@ building_manager = {
 	dye_plantation = { tag = TUN level = 2 location = tunis }
 	dye_plantation = { tag = WAL level = 1 location = turnu_magurele }
 	dye_plantation = { tag = TAR level = 1 location = tzintzuntzan }
+	dye_plantation = { tag = ARA level = 3 location = valencia }
 	dye_plantation = { tag = TOH level = 1 location = xicaltepec }
 	dye_plantation = { tag = XIH level = 1 location = xihutla }
 	dye_plantation = { tag = CHI level = 2 location = yanling }
@@ -3526,6 +3531,7 @@ building_manager = {
 	elephant_kraal = { tag = VIJ level = 3 location = sonda_karnataka }
 	elephant_kraal = { tag = KMA level = 4 location = tezpur }
 	elephant_kraal = { tag = ALU level = 3 location = uppinangady }
+	elephant_kraal = { tag = JFN level = 1 location = vavuniya }
 	elephant_kraal = { tag = MAB level = 4 location = virudhunagar }
 	elephant_kraal = { tag = WRG level = 2 location = wairagarh }
 	elephant_kraal = { tag = LIG level = 1 location = wiang_sa }
@@ -3684,6 +3690,7 @@ building_manager = {
 	fiber_crops_farm = { tag = TYR level = 1 location = magherafelt }
 	fiber_crops_farm = { tag = MPE level = 1 location = maguela }
 	fiber_crops_farm = { tag = HSL level = 3 location = mankunda }
+	fiber_crops_farm = { tag = BLG level = 4 location = medicina }
 	fiber_crops_farm = { tag = NOV level = 1 location = megrino }
 	fiber_crops_farm = { tag = PLB level = 1 location = mesuji }
 	fiber_crops_farm = { tag = SHB level = 1 location = meymand }
@@ -5909,7 +5916,7 @@ building_manager = {
 	forest_village = { tag = DTI level = 3 location = bajhang }
 	forest_village = { tag = MAJ level = 2 location = bajrajinaparamitapura }
 	forest_village = { tag = KHS level = 3 location = bajura }
-	forest_village = { tag = CHR level = 2 location = bakhmach }
+	forest_village = { tag = CHR level = 3 location = bakhmach }
 	forest_village = { tag = WRG level = 2 location = balaghat }
 	forest_village = { tag = GEO level = 5 location = balakan }
 	forest_village = { tag = MAJ level = 2 location = balambangan }
@@ -7590,7 +7597,7 @@ building_manager = {
 	forest_village = { tag = PAP level = 5 location = palestrina }
 	forest_village = { tag = PLT level = 2 location = palitana }
 	forest_village = { tag = CAS level = 3 location = palma_del_rio }
-	forest_village = { tag = NAP level = 6 location = palmi }
+	forest_village = { tag = NAP level = 2 location = palmi }
 	forest_village = { tag = NAV level = 2 location = pamplona }
 	forest_village = { tag = GEO level = 2 location = panaskerti }
 	forest_village = { tag = VND level = 2 location = pandalam }
@@ -7651,7 +7658,7 @@ building_manager = {
 	forest_village = { tag = DLH level = 1 location = pilibhit }
 	forest_village = { tag = DLH level = 3 location = pindi_bhattian }
 	forest_village = { tag = PIE level = 1 location = pinerolo }
-	forest_village = { tag = CHI level = 6 location = pingding }
+	forest_village = { tag = CHI level = 5 location = pingding }
 	forest_village = { tag = CHI level = 1 location = pinggu }
 	forest_village = { tag = CHI level = 2 location = pinghe }
 	forest_village = { tag = CHI level = 3 location = pingji }
@@ -8993,7 +9000,7 @@ building_manager = {
 	fruit_orchard = { tag = VLN level = 5 location = privas }
 	fruit_orchard = { tag = HAL level = 5 location = przemysl }
 	fruit_orchard = { tag = SLZ level = 7 location = ptuj }
-	fruit_orchard = { tag = KSH level = 8 location = pulawama }
+	fruit_orchard = { tag = KSH level = 2 location = pulawama }
 	fruit_orchard = { tag = CHI level = 12 location = puqi }
 	fruit_orchard = { tag = BPR level = 8 location = pyay }
 	fruit_orchard = { tag = FDL level = 1 location = qaryatayn }
@@ -9096,9 +9103,10 @@ building_manager = {
 	fruit_orchard = { tag = GLH level = 1 location = urgench }
 	fruit_orchard = { tag = VBK level = 3 location = usvyaty }
 	fruit_orchard = { tag = BNL level = 1 location = uyun_al_jiwa }
-	fruit_orchard = { tag = ARA level = 9 location = valencia }
+	fruit_orchard = { tag = ARA level = 3 location = valencia }
 	fruit_orchard = { tag = CAS level = 10 location = valladolid }
 	fruit_orchard = { tag = MLO level = 3 location = varese }
+	fruit_orchard = { tag = GRA level = 1 location = velez_malaga }
 	fruit_orchard = { tag = GRA level = 4 location = velez_rubio }
 	fruit_orchard = { tag = BUL level = 2 location = veliki_preslav }
 	fruit_orchard = { tag = DAU level = 5 location = villars }
@@ -9126,6 +9134,7 @@ building_manager = {
 	fruit_orchard = { tag = CHI level = 2 location = zhouzhi }
 	fruit_orchard = { tag = SYG level = 6 location = zhuanghe }
 	fruit_orchard = { tag = CHI level = 4 location = zouping }
+	gem_gravel_pit = { tag = GEN level = 1 location = alghero }
 	gem_gravel_pit = { tag = AML level = 2 location = amollan }
 	gem_gravel_pit = { tag = SWT level = 2 location = baligram }
 	gem_gravel_pit = { tag = PTN level = 5 location = bargarh }
@@ -9494,7 +9503,7 @@ building_manager = {
 	granary = { tag = FOI level = 1 location = foix }
 	granary = { tag = MSP level = 1 location = fosdinovo }
 	granary = { tag = PRO level = 2 location = frejus }
-	granary = { tag = CHI level = 16 location = fuliang }
+	granary = { tag = CHI level = 13 location = fuliang }
 	granary = { tag = CHI level = 5 location = funing_huaian }
 	granary = { tag = CHI level = 1 location = fushun }
 	granary = { tag = CHI level = 1 location = fuxin }
@@ -10021,6 +10030,7 @@ building_manager = {
 	horse_breeders = { tag = CHI level = 1 location = avraga }
 	horse_breeders = { tag = BUL level = 1 location = babadag }
 	horse_breeders = { tag = GLH level = 1 location = balakovo }
+	horse_breeders = { tag = SLD level = 3 location = balkh }
 	horse_breeders = { tag = SRC level = 1 location = balti }
 	horse_breeders = { tag = OUA level = 1 location = bankuy }
 	horse_breeders = { tag = GLH level = 1 location = bannoye }
@@ -10064,6 +10074,7 @@ building_manager = {
 	horse_breeders = { tag = BUL level = 1 location = elhovo }
 	horse_breeders = { tag = FRA level = 2 location = entraigues }
 	horse_breeders = { tag = SGN level = 4 location = fathabad }
+	horse_breeders = { tag = CHI level = 1 location = fengzhou }
 	horse_breeders = { tag = FRA level = 4 location = figeac }
 	horse_breeders = { tag = HAB level = 2 location = freistadt }
 	horse_breeders = { tag = SYG level = 4 location = fuzhou_liaoyang }
@@ -10197,6 +10208,7 @@ building_manager = {
 	horse_breeders = { tag = ENG level = 1 location = selby }
 	horse_breeders = { tag = ICE level = 1 location = selfoss }
 	horse_breeders = { tag = CHI level = 1 location = shangcai }
+	horse_breeders = { tag = CHI level = 1 location = shangdu }
 	horse_breeders = { tag = GLH level = 1 location = shemysheyka }
 	horse_breeders = { tag = GLH level = 1 location = shoptikol }
 	horse_breeders = { tag = MAM level = 1 location = shoubak }
@@ -10475,6 +10487,7 @@ building_manager = {
 	iron_mine = { tag = CHI level = 1 location = eroo }
 	iron_mine = { tag = POR level = 3 location = feira }
 	iron_mine = { tag = FOI level = 4 location = foix }
+	iron_mine = { tag = SLZ level = 1 location = friesach }
 	iron_mine = { tag = BOH level = 5 location = frydlant }
 	iron_mine = { tag = CHI level = 4 location = fuyang }
 	iron_mine = { tag = JAL level = 2 location = gardman }
@@ -10595,6 +10608,7 @@ building_manager = {
 	iron_mine = { tag = PTN level = 6 location = paikmal }
 	iron_mine = { tag = RKS level = 6 location = palamau }
 	iron_mine = { tag = ARA level = 3 location = peniscola }
+	iron_mine = { tag = CHI level = 3 location = pingding }
 	iron_mine = { tag = KAR level = 1 location = pirloganda }
 	iron_mine = { tag = HAL level = 3 location = piskorowice }
 	iron_mine = { tag = HUN level = 3 location = podmuran }
@@ -10749,6 +10763,7 @@ building_manager = {
 	lead_mine = { tag = CHI level = 2 location = pingquan }
 	lead_mine = { tag = PIS level = 2 location = piombino }
 	lead_mine = { tag = SER level = 2 location = pljevlja }
+	lead_mine = { tag = ENG level = 2 location = plymouth }
 	lead_mine = { tag = POL level = 2 location = przedborz }
 	lead_mine = { tag = GEO level = 2 location = qakh }
 	lead_mine = { tag = ENG level = 2 location = richmond }
@@ -11677,7 +11692,7 @@ building_manager = {
 	legume_farm = { tag = SIC level = 1 location = mazara }
 	legume_farm = { tag = FRA level = 1 location = meaux }
 	legume_farm = { tag = DBD level = 1 location = medawachchiya }
-	legume_farm = { tag = BLG level = 9 location = medicina }
+	legume_farm = { tag = BLG level = 5 location = medicina }
 	legume_farm = { tag = CAS level = 1 location = medina_de_rioseco }
 	legume_farm = { tag = LIT level = 1 location = medininkai_vilna }
 	legume_farm = { tag = MEI level = 1 location = meissen }
@@ -13649,7 +13664,7 @@ building_manager = {
 	market_village = { tag = AXO level = 2 location = axocopan }
 	market_village = { tag = CHI level = 1 location = baganuur }
 	market_village = { tag = MDY level = 1 location = bago_negros }
-	market_village = { tag = CHR level = 2 location = bakhmach }
+	market_village = { tag = CHR level = 1 location = bakhmach }
 	market_village = { tag = SRV level = 1 location = baku }
 	market_village = { tag = PKR level = 1 location = balanipa }
 	market_village = { tag = BGT level = 1 location = baldan_bereeven }
@@ -13833,6 +13848,7 @@ building_manager = {
 	market_village = { tag = MOS level = 1 location = koshira }
 	market_village = { tag = KZK level = 1 location = kozelsk }
 	market_village = { tag = BYM level = 2 location = kozle }
+	market_village = { tag = LIV level = 1 location = kraslava }
 	market_village = { tag = SMO level = 1 location = krasny }
 	market_village = { tag = VOL level = 2 location = kremenets }
 	market_village = { tag = YAR level = 1 location = kurba }
@@ -13846,6 +13862,7 @@ building_manager = {
 	market_village = { tag = LGT level = 1 location = longtang }
 	market_village = { tag = ZUB level = 1 location = lotoshino }
 	market_village = { tag = CHI level = 2 location = lutang }
+	market_village = { tag = VOL level = 1 location = lutsk }
 	market_village = { tag = QUL level = 1 location = macaya }
 	market_village = { tag = PCJ level = 2 location = machaqa }
 	market_village = { tag = CHI level = 2 location = macheng_luanzhou }
@@ -15523,7 +15540,7 @@ building_manager = {
 	millet_farm = { tag = CHI level = 1 location = qingyang_luan }
 	millet_farm = { tag = CHI level = 2 location = qingyun }
 	millet_farm = { tag = HCN level = 1 location = qingzhou_mongol }
-	millet_farm = { tag = CHI level = 4 location = qinyuan }
+	millet_farm = { tag = CHI level = 3 location = qinyuan }
 	millet_farm = { tag = CHI level = 1 location = qishan }
 	millet_farm = { tag = CHI level = 2 location = qixian }
 	millet_farm = { tag = CHI level = 1 location = qixian_tongchuan }
@@ -15843,7 +15860,7 @@ building_manager = {
 	millet_farm = { tag = HUN level = 1 location = titel }
 	millet_farm = { tag = PAP level = 1 location = todi }
 	millet_farm = { tag = MAT level = 1 location = tollohcan }
-	millet_farm = { tag = CHI level = 3 location = tongdi }
+	millet_farm = { tag = CHI level = 4 location = tongdi }
 	millet_farm = { tag = CHI level = 2 location = tongguan_tongchuan }
 	millet_farm = { tag = TON level = 1 location = tonnerre }
 	millet_farm = { tag = SWB level = 3 location = torgau }
@@ -16133,7 +16150,7 @@ building_manager = {
 	ocean_fishery = { tag = GEN level = 1 location = aleria }
 	ocean_fishery = { tag = MAM level = 5 location = alexandria }
 	ocean_fishery = { tag = MOR level = 2 location = algeciras }
-	ocean_fishery = { tag = GEN level = 3 location = alghero }
+	ocean_fishery = { tag = GEN level = 2 location = alghero }
 	ocean_fishery = { tag = TLE level = 2 location = algiers }
 	ocean_fishery = { tag = ARA level = 4 location = alicante }
 	ocean_fishery = { tag = HOL level = 3 location = alkmaar }
@@ -16404,7 +16421,7 @@ building_manager = {
 	ocean_fishery = { tag = PLE level = 4 location = fingal }
 	ocean_fishery = { tag = TEK level = 2 location = finike }
 	ocean_fishery = { tag = CAS level = 3 location = finisterre }
-	ocean_fishery = { tag = SMD level = 2 location = fischhausen }
+	ocean_fishery = { tag = SMD level = 1 location = fischhausen }
 	ocean_fishery = { tag = CMS level = 1 location = fishguard }
 	ocean_fishery = { tag = NOR level = 2 location = flekkefjord }
 	ocean_fishery = { tag = SLV level = 1 location = flensburg }
@@ -16788,7 +16805,7 @@ building_manager = {
 	ocean_fishery = { tag = SWE level = 4 location = norrkoping }
 	ocean_fishery = { tag = SWE level = 3 location = norrtalje }
 	ocean_fishery = { tag = SIC level = 2 location = noto }
-	ocean_fishery = { tag = MOR level = 3 location = noul_lamta }
+	ocean_fishery = { tag = MOR level = 2 location = noul_lamta }
 	ocean_fishery = { tag = CRO level = 3 location = novigrad }
 	ocean_fishery = { tag = CAS level = 3 location = noya }
 	ocean_fishery = { tag = SWE level = 1 location = nykoping }
@@ -17316,6 +17333,7 @@ building_manager = {
 	olive_farm = { tag = CAS level = 1 location = palencia }
 	olive_farm = { tag = CAS level = 1 location = palenzuela }
 	olive_farm = { tag = SIC level = 1 location = palermo }
+	olive_farm = { tag = NAP level = 5 location = palmi }
 	olive_farm = { tag = GOR level = 2 location = pazin }
 	olive_farm = { tag = VER level = 4 location = peschiera }
 	olive_farm = { tag = LUC level = 1 location = pescia }
@@ -17440,6 +17458,7 @@ building_manager = {
 	pearl_fishery = { tag = JAP level = 4 location = taki }
 	pearl_fishery = { tag = TPT level = 1 location = tecpan }
 	pearl_fishery = { tag = TSM level = 1 location = thayetchaung }
+	pearl_fishery = { tag = TNK level = 4 location = thoothukudi }
 	pearl_fishery = { tag = YPZ level = 1 location = yopitzinco }
 	pearl_fishery = { tag = QTA level = 1 location = zula }
 	pepper_garden = { tag = VIJ level = 3 location = bankapura }
@@ -17709,7 +17728,7 @@ building_manager = {
 	rice_farm = { tag = ORI level = 7 location = jalesar }
 	rice_farm = { tag = KOR level = 2 location = jeongju_jeongju }
 	rice_farm = { tag = ONW level = 8 location = jhanjharpur }
-	rice_farm = { tag = CHI level = 9 location = jiading }
+	rice_farm = { tag = CHI level = 3 location = jiading }
 	rice_farm = { tag = CHI level = 7 location = jianchang }
 	rice_farm = { tag = CHI level = 30 location = jiangdu }
 	rice_farm = { tag = CHI level = 2 location = jiangling }
@@ -18211,6 +18230,7 @@ building_manager = {
 	salt_collector = { tag = MOR level = 3 location = la_mamora }
 	salt_collector = { tag = KUT level = 5 location = lakhpat }
 	salt_collector = { tag = NAP level = 5 location = lanciano }
+	salt_collector = { tag = CYP level = 2 location = larnaca }
 	salt_collector = { tag = PLB level = 2 location = lebonghitam }
 	salt_collector = { tag = CHI level = 5 location = lianjiang }
 	salt_collector = { tag = CHI level = 6 location = lijin }
@@ -18426,6 +18446,7 @@ building_manager = {
 	sand_pit = { tag = KBO level = 2 location = mondo }
 	sand_pit = { tag = BUR level = 4 location = montcenis }
 	sand_pit = { tag = SSG level = 3 location = munju }
+	sand_pit = { tag = NAP level = 4 location = naples }
 	sand_pit = { tag = DLH level = 5 location = nawakot }
 	sand_pit = { tag = QCH level = 1 location = nazhi }
 	sand_pit = { tag = GHA level = 2 location = nema }
@@ -18482,6 +18503,7 @@ building_manager = {
 	sand_pit = { tag = CHI level = 4 location = xiliang }
 	sand_pit = { tag = CHI level = 3 location = xingzi }
 	sand_pit = { tag = CHI level = 1 location = yangguan }
+	sand_pit = { tag = CHI level = 4 location = yanshen }
 	sand_pit = { tag = BOH level = 4 location = zatec }
 	sand_pit = { tag = NVS level = 2 location = znobov }
 	sericulture_farm = { tag = DLH level = 1 location = agra }
@@ -18537,6 +18559,7 @@ building_manager = {
 	sericulture_farm = { tag = MAB level = 1 location = madurai }
 	sericulture_farm = { tag = CHG level = 1 location = marghinan }
 	sericulture_farm = { tag = MRV level = 1 location = merv }
+	sericulture_farm = { tag = SIC level = 3 location = messina }
 	sericulture_farm = { tag = JAP level = 2 location = minokamo }
 	sericulture_farm = { tag = SIC level = 3 location = modica }
 	sericulture_farm = { tag = CAS level = 2 location = murcia }
@@ -19273,6 +19296,7 @@ building_manager = {
 	simplers_grove = { tag = LIV level = 1 location = viljandi }
 	simplers_grove = { tag = NSI level = 1 location = wiesbaden }
 	simplers_grove = { tag = CHI level = 4 location = wuzhi }
+	simplers_grove = { tag = CHI level = 1 location = xining }
 	simplers_grove = { tag = YAH level = 1 location = yahualican }
 	simplers_grove = { tag = KOR level = 1 location = yeongcheon }
 	simplers_grove = { tag = CHI level = 1 location = zhangming }
@@ -19441,6 +19465,7 @@ building_manager = {
 	stone_quarry = { tag = HUN level = 3 location = petrinja }
 	stone_quarry = { tag = BIA level = 2 location = piatra_lui_craciun }
 	stone_quarry = { tag = CAS level = 2 location = piedrahita }
+	stone_quarry = { tag = MEI level = 3 location = pirna }
 	stone_quarry = { tag = AHI level = 2 location = polatli }
 	stone_quarry = { tag = CAS level = 3 location = ponferrada }
 	stone_quarry = { tag = NRM level = 5 location = pont_audemer }
@@ -19457,6 +19482,7 @@ building_manager = {
 	stone_quarry = { tag = BST level = 4 location = rekapalle }
 	stone_quarry = { tag = TIR level = 2 location = reutte }
 	stone_quarry = { tag = LDB level = 4 location = rochlitz }
+	stone_quarry = { tag = VEN level = 1 location = rovinj }
 	stone_quarry = { tag = HUN level = 2 location = roznava }
 	stone_quarry = { tag = DLH level = 5 location = sabalgarh }
 	stone_quarry = { tag = YEM level = 2 location = sabt_bani_bishr }
@@ -20082,6 +20108,7 @@ building_manager = {
 	tavern = { tag = TUN level = 1 location = feriana }
 	tavern = { tag = MOR level = 1 location = fez }
 	tavern = { tag = INJ level = 1 location = firuzabad }
+	tavern = { tag = SMD level = 1 location = fischhausen }
 	tavern = { tag = FLO level = 1 location = florence }
 	tavern = { tag = FMB level = 1 location = fomin_gorodok }
 	tavern = { tag = KCH level = 1 location = fominichi }
@@ -21633,6 +21660,7 @@ building_manager = {
 	tin_streamworks = { tag = FRA level = 2 location = vodable }
 	tin_streamworks = { tag = CHI level = 6 location = yidu_qingzhou }
 	tin_streamworks = { tag = CHI level = 3 location = yizhang }
+	tin_streamworks = { tag = LDB level = 3 location = zwickau }
 	tobacco_farm = { tag = OZU level = 1 location = ozumacin }
 	tobacco_farm = { tag = TAR level = 1 location = puruaran }
 	tobacco_farm = { tag = SAY level = 1 location = sayula }

@@ -228,7 +228,7 @@ localization:
     pp_net_curing_yard_no_great_site: No Resource Site
     pp_net_curing_yard_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
     pp_net_curing_yard_great_site: Famed Fishing Grounds
-    pp_net_curing_yard_great_site_desc: "Each season the boats crowd onto banks where the shoals run so thick that nets fill in an hour. Salters and coopers wait on the shore, and the catch is packed in barrels for markets far inland. Only at a known legendary site of [ShowGoodsName('fish')|e], and only for works advanced enough for that site."
+    pp_net_curing_yard_great_site_desc: "Each season the boats crowd onto banks where the shoals run so thick that nets fill in an hour. Salters and coopers wait on the shore, and the catch is packed in barrels for markets far inland. It can run only where a legendary site of [ShowGoodsName('fish')|e] is known ([pp_great_sites|e])."
     net_curing_yard: Net and Curing Yard
     net_curing_yard_desc: "Net and curing yards gather hemp nets, salting tables, drying racks, and small stores so village fishers can preserve more catch. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
     pp_net_curing_yards: Net and Curing Yards

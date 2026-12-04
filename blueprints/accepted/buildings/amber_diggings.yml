@@ -160,7 +160,7 @@ localization:
     pp_amber_diggings_no_great_site: No Resource Site
     pp_amber_diggings_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
     pp_amber_diggings_great_site: Famed Amber Grounds
-    pp_amber_diggings_great_site_desc: "Storms and diggers alike bring up amber here in pieces larger and clearer than anywhere else on the coast. Rulers have long kept a jealous hold on this shore and all it yields. Only at a known legendary site of [ShowGoodsName('amber')|e], and only for works advanced enough for that site."
+    pp_amber_diggings_great_site_desc: "Storms and diggers alike bring up amber here in pieces larger and clearer than anywhere else on the coast. Rulers have long kept a jealous hold on this shore and all it yields. It can run only where a legendary site of [ShowGoodsName('amber')|e] is known ([pp_great_sites|e])."
     amber_diggings: Amber Diggings
     amber_diggings_desc: "Where the [ShowBuildingTypeName('amber_collector')|e] searched the shore, these crews go after the source: timber-shored pits cut down to the dark blue earth that holds the amber, a windlass to bring it up, and sorting tables beside the spoil. Far more comes out of the ground than the sea ever gave up."
     pp_amber_diggings: Amber Regale

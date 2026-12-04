@@ -142,7 +142,7 @@ localization:
     pp_cinnabar_pit_no_great_site: No Resource Site
     pp_cinnabar_pit_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
     pp_cinnabar_pit_great_site: Great Cinnabar Lode
-    pp_cinnabar_pit_great_site_desc: "The miners cut into a cinnabar lode of a richness known across the world, red ore that sweats quicksilver at a touch of heat. Its flasks travel wherever silver is refined or mirrors are made. Only at a known legendary site of [ShowGoodsName('mercury')|e], and only for works advanced enough for that site."
+    pp_cinnabar_pit_great_site_desc: "The miners cut into a cinnabar lode of a richness known across the world, red ore that sweats quicksilver at a touch of heat. Its flasks travel wherever silver is refined or mirrors are made. It can run only where a legendary site of [ShowGoodsName('mercury')|e] is known ([pp_great_sites|e])."
     cinnabar_pit: Cinnabar Pit
     cinnabar_pit_desc: Shallow pits and galleries follow red cinnabar seams for quicksilver ore. Workers sort waste stone by hand and send the richest ore for roasting.
     pp_cinnabar_pit_base_mercury: Exposed Cinnabar Seam

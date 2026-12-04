@@ -284,15 +284,48 @@ def levels_key(good: str, hidden: bool) -> str:
     return f"PP_GS_LEVELS_{'H' if hidden else 'K'}_{good.upper()}"
 
 
-def _method_line(site: gsd.Site, methods: dict[str, list[str]]) -> str:
+AGE_NAME = {2: "Age of Renaissance", 3: "Age of Discovery", 4: "Age of Reformation", 5: "Age of Absolutism", 6: "Age of Revolutions"}
+
+
+def method_building(method: str) -> str:
+    """The building a legendary site method belongs to (``pp_<building>_great_site``)."""
+    return method.removeprefix("pp_").removesuffix("_great_site")
+
+
+def method_names(mod_root: Path, methods: dict[str, list[str]]) -> dict[str, str]:
+    """method -> its English name, read from the mod's localization (the blueprints write it); a method without a name
+    keeps its key, so it never merges with another."""
+    wanted = {m for names in methods.values() for m in names}
+    found: dict[str, str] = {}
+    folder = Path(mod_root) / "main_menu/localization/english"
+    for path in sorted(folder.glob("*.yml")) if folder.is_dir() else []:
+        for line in _read(path).splitlines():
+            key, sep, value = line.strip().partition(":")
+            if sep and key in wanted:
+                found[key] = value.strip().strip('"')
+    return {m: found.get(m, m) for m in wanted}
+
+
+def _method_line(site: gsd.Site, methods: dict[str, list[str]], names: dict[str, str] | None = None) -> str:
+    """One sentence on the legendary site's own method: each method name once (two tiers of a line share one name:
+    a player saw "Legendary Gem Gravels, Legendary Gem Gravels", Discord 2026-12-04), with links to the buildings
+    that run it."""
     if site.tier != 3 or not methods.get(site.good):
         return ""
-    names = ", ".join(f"${m}$" for m in methods[site.good])
-    return f"\\nIts works can run a method of their own here: {names}."
+    names = names or {}
+    groups: dict[str, list[str]] = {}
+    for method in methods[site.good]:
+        groups.setdefault(names.get(method, method), []).append(method)
+    parts = []
+    for members in groups.values():
+        links = ", ".join(f"[ShowBuildingTypeName('{method_building(m)}')|e]" for m in members)
+        parts.append(f"${members[0]}$ ({links})")
+    return f"\\nOn this site its works can run a method of their own: {'; '.join(parts)}."
 
 
 def render_localization(sites: list[gsd.Site], levels: dict[str, int] | None = None,
-                        methods: dict[str, list[str]] | None = None, shows_hidden: bool = False) -> str:
+                        methods: dict[str, list[str]] | None = None, shows_hidden: bool = False,
+                        names: dict[str, str] | None = None) -> str:
     levels, methods = levels or {}, methods or {}
     lines = ["l_english:", "  # " + HEADER.lstrip("# ")]
     for site in sites:
@@ -306,9 +339,11 @@ def render_localization(sites: list[gsd.Site], levels: dict[str, int] | None = N
         lines.append(f"  {effects_key(modifier)}: \"[GetModifier('{modifier}').GetDesc]\"")
     for site in sites:
         what = f"$PP_GS_TIER_{site.tier}$ of [ShowGoodsName('{site.good}')|e]"
-        lines.append(f'  {info_key(site, False)}: "{what}.{_method_line(site, methods)}"')
+        if site.min_age > 1:   # a later-age site must say so, or it reads as broken (Jan, 2026-12-04, the Cornish tin)
+            what += f". Its works can stand here from the {AGE_NAME[site.min_age]} on"
+        lines.append(f'  {info_key(site, False)}: "{what}.{_method_line(site, methods, names)}"')
         if not site.known:
-            lines.append(f'  {info_key(site, True)}: "{what}, not found yet.\\n$PP_GS_HIDDEN_NOTE${_method_line(site, methods)}"')
+            lines.append(f'  {info_key(site, True)}: "{what}, not found yet.\\n$PP_GS_HIDDEN_NOTE${_method_line(site, methods, names)}"')
     for good in _goods_with_sites([s for s in sites if levels.get(s.id, 0) > 0]):
         for hidden, variable in ((False, gsd.levels_variable(good)), (True, gsd.hidden_levels_variable(good))):
             lines.append(f"  {levels_key(good, hidden)}: \"More levels for its works here: "
@@ -741,7 +776,8 @@ def apply(repo: Path, project: Path, mod_root: Path, vanilla_root: Path, write: 
     levels = {s.id: gsd.extra_levels(s, config, stacks) for s in usable}
     goods = sorted({s.good for s in sites})  # every good of the table gets its allows-triggers
     _put(mod_root, MODIFIERS, render_modifiers(usable, config), result, write)
-    _put(mod_root, LOCALIZATION, render_localization(usable, levels, site_methods(mod_root), config.map_shows_hidden),
+    methods_by_good = site_methods(mod_root)
+    _put(mod_root, LOCALIZATION, render_localization(usable, levels, methods_by_good, config.map_shows_hidden, method_names(mod_root, methods_by_good)),
          result, write)
     _put(mod_root, VANILLA_MODIFIERS, render_vanilla_modifiers(usable, config), result, write)
     _put(mod_root, VANILLA_LOC, render_vanilla_localization(usable, vanilla_loc_texts(vanilla_root)), result, write)

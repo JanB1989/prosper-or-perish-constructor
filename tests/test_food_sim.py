@@ -332,3 +332,19 @@ def test_the_tribesmen_birth_brake_is_on_every_topography_not_a_rank_or_country(
     assert "local_tribesmen_pop_growth" not in ranks                     # unowned land gets no rank modifiers
     assert not any(l.strip().startswith("global_tribesmen_pop_growth") for l in country.splitlines())
     assert land.count("local_tribesmen_pop_growth = 0.75") == 2
+
+
+def test_taverns_buy_the_start_stock_until_it_runs_out():
+    """The market start stock (engine stock + the mod's start market stock, 2026-12-04) covers the Taverns' victuals
+    beyond the month's supply until it is gone; then the Taverns get only what the market makes."""
+    rules = fs.SimRules(harvest=False, months=24)
+    ps = pools()
+    ps[0].taverns = 2.0                                          # buys 2 x 0.8 = 1.6 victuals a month while staffed
+    for p in ps:
+        p.market_victuals_stock = 4.0                           # about two and a half months of buying
+    row = {r["province"]: r for r in fs.simulate(ps, rules)}["short"]
+    assert row["tavern_food"] > 0 and row["market_stock_empty_month"] is not None
+    assert 1 <= row["market_stock_empty_month"] <= 4
+    for p in ps:
+        p.market_victuals_stock = 0.0
+    assert {r["province"]: r for r in fs.simulate(ps, rules)}["short"]["tavern_food"] == 0

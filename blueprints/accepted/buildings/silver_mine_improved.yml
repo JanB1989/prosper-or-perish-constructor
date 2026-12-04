@@ -154,7 +154,7 @@ localization:
     pp_silver_mine_improved_no_great_site: No Resource Site
     pp_silver_mine_improved_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
     pp_silver_mine_improved_great_site: Great Silver Lode
-    pp_silver_mine_improved_great_site_desc: "The miners follow silver veins of a richness that draws fortune-seekers from across the world. Mule trains carry the ore down to the refineries day and night, and its silver moves the prices of distant markets. Only at a known legendary site of [ShowGoodsName('silver')|e], and only for works advanced enough for that site."
+    pp_silver_mine_improved_great_site_desc: "The miners follow silver veins of a richness that draws fortune-seekers from across the world. Mule trains carry the ore down to the refineries day and night, and its silver moves the prices of distant markets. It can run only where a legendary site of [ShowGoodsName('silver')|e] is known ([pp_great_sites|e])."
     silver_mine_improved: Saiger Silver Mine
     silver_mine_improved_desc: Better timbering and ore dressing prepare silver-lead ores for saiger and cupellation work. Dressed galena and auriferous pieces remain useful secondary recoveries.
     pp_silver_mine_improved_base_silver: Surveyed Silver Vein

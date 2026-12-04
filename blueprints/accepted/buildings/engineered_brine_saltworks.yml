@@ -199,7 +199,7 @@ localization:
     pp_engineered_brine_saltworks_no_great_site: No Resource Site
     pp_engineered_brine_saltworks_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
     pp_engineered_brine_saltworks_great_site: Famed Salt Works
-    pp_engineered_brine_saltworks_great_site_desc: "The salt of this place is cut, boiled or raked in quantities that once fed the trade of whole regions. Caravans and boats come from far away to load it, and its owners grow rich on every block. Only at a known legendary site of [ShowGoodsName('salt')|e], and only for works advanced enough for that site."
+    pp_engineered_brine_saltworks_great_site_desc: "The salt of this place is cut, boiled or raked in quantities that once fed the trade of whole regions. Caravans and boats come from far away to load it, and its owners grow rich on every block. It can run only where a legendary site of [ShowGoodsName('salt')|e] is known ([pp_great_sites|e])."
     engineered_brine_saltworks: Engineered Brine Saltworks
     engineered_brine_saltworks_desc: Pumped brine channels, concentration houses, and larger panhouses make inland brine sites more productive when late manufactories can organize the works.
     pp_engineered_brine_saltworks_base_salt: Surveyed Brine Works

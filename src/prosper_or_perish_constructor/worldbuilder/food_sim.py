@@ -69,7 +69,7 @@ import csv
 import json
 import math
 import random
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass, field, fields
 from pathlib import Path
 from typing import Any, Mapping
@@ -355,6 +355,11 @@ class Pool:
     religion: str = ""                 # dominant pop religion
     growth_offset: float = 0.0         # location growth of the pool's class rows (death sources, e.g. disease burden)
     winter_cons: float = 0.0           # settled-demand-weighted winter consumption share at the climates' maximum levels
+    food_output: float = 0.0           # the owner's Province Food output modifier (start objects, societal values)
+    # the market's victuals at the start (engine stock + the mod's start market stock, start_simulation
+    # victuals_start_stock), the same on every pool of the market; Taverns buy from it until it runs out
+    market_victuals_stock: float = 0.0
+    market_victuals_ceiling: float = 0.0   # the stock the market can hold (0 = no cap)
     region: str = ""                   # the harvest rolls per region and sub-continent (variable_harvests.toml)
     subcontinent: str = ""
 
@@ -478,6 +483,12 @@ def simulate(pools: list[Pool], rules: SimRules) -> list[dict[str, Any]]:
     for i, p in enumerate(pools):
         by_market[p.catchment].append(i)
     fill_log: dict[str, list[float]] = defaultdict(list)
+    market_stock: dict[str, float] = {}
+    market_ceiling: dict[str, float] = {}
+    for p in pools:
+        market_stock.setdefault(p.catchment, max(0.0, p.market_victuals_stock))
+        market_ceiling.setdefault(p.catchment, max(0.0, p.market_victuals_ceiling))
+    stock_log: dict[str, list[float]] = defaultdict(list)
     cons = [p.demand0 + overpopulation(p, 1.0) for p in pools]
     rng = random.Random(rules.seed)
     harvest = [0.0] * n
@@ -534,7 +545,13 @@ def simulate(pools: list[Pool], rules: SimRules) -> list[dict[str, Any]]:
                 demand += p.victuals_demand * f
                 buy += p.taverns * s_tav[i] * rules.tavern_victuals
             total = demand + buy
-            share = min(1.0, supply / total) if total > 1e-9 else 1.0
+            # the market's stock (the start stock first) covers what the month's supply does not; a surplus fills it
+            stock = market_stock.get(market, 0.0)
+            share = min(1.0, (supply + stock) / total) if total > 1e-9 else 1.0
+            stock += supply - share * total
+            cap = market_ceiling.get(market, 0.0)
+            market_stock[market] = max(0.0, min(stock, cap) if cap > 0 else stock)
+            stock_log[market].append(market_stock[market])
             fill_log[market].append(share)
             for i in members:
                 fill[i] = share
@@ -561,9 +578,9 @@ def simulate(pools: list[Pool], rules: SimRules) -> list[dict[str, Any]]:
             L = p.taverns * s_tav[i]
             E = p.yards * s_yard[i]
             H = p.harbor_yards * s_harbor[i]
-            inflow = rules.tavern_food * food_mod * L * fill[i]
+            inflow = rules.tavern_food * (food_mod + p.food_output) * L * fill[i]
             outflow = rules.yard_food * E + rules.harbor_yard_food * H
-            prod = (p.yield_ * jobless + p.flat_food + (p.provision_food * food_mod if prov else 0.0)
+            prod = (p.yield_ * jobless + p.flat_food + (p.provision_food * (food_mod + p.food_output) if prov else 0.0)
                     + (p.serve_food * s_cook[i] * food_mod if serving else 0.0) + forage[i] + inflow - outflow)
             if rules.tribal_flat_food and N[i] + T[i] > 0:
                 prod += rules.tribal_flat_food * p.n_locations * T[i] / (N[i] + T[i])   # production, not negative consumption
@@ -666,6 +683,9 @@ def simulate(pools: list[Pool], rules: SimRules) -> list[dict[str, Any]]:
     for row, market in zip(out, (p.catchment for p in pools)):
         log = fill_log.get(market) or [1.0]
         row["market_victuals_fill"] = round(sum(log) / len(log), 3)
+        stocks = stock_log.get(market) or [0.0]
+        # the month the start stock ran out (None: never in the run)
+        row["market_stock_empty_month"] = next((t for t, x in enumerate(stocks) if x <= 1e-6), None)
     return out
 
 
@@ -698,6 +718,10 @@ def summarize(rows: list[dict[str, Any]], rules: SimRules) -> dict[str, Any]:
         "unowned_tribesmen_change": round(sum(r["tribesmen_end_k"] for r in rows if r["owner"] == UNOWNED) / ut - 1.0, 4) if ut else None,
         "owned_tribesmen_change": round(sum(r["tribesmen_end_k"] for r in rows if r["owner"] != UNOWNED)
                                         / max(1e-9, sum(r["tribesmen_start_k"] for r in rows if r["owner"] != UNOWNED)) - 1.0, 4),
+        # the month each market's victuals stock (the start stock first) ran out, over the markets with Taverns
+        "markets_stock_empty_by_month": dict(sorted(Counter(
+            "never" if m is None else ("0-2" if m <= 2 else "3-5" if m <= 5 else "6-11" if m <= 11 else "12+")
+            for m in {r["catchment"]: r.get("market_stock_empty_month") for r in rows if r.get("taverns")}.values()).items())),
         "migration": bool(rules.migration),
         "market_assignment": bool(rules.market_assignment),
         "migrated_k": round(sum(r.get("migrated_out_k", 0.0) for r in rows), 1),
@@ -850,7 +874,14 @@ def pools_from_simulation(sim, budgets: Mapping[tuple, Mapping[str, Any]]) -> li
             settled = sum(n * rate(group[0], kind) for kind, n in types.items() if kind != "tribesmen" and n > 0)
             fed_num += settled * (max(0.0, types.get("tribesmen", 0.0)) / here if here > 0 else 0.0)
             fed_den += settled
-            winter_num += settled * winter_consumption(a.get("climate"))
+            terms = getattr(sim, "terms", None)
+            if terms is not None and terms.winter:
+                # the winter_<level> statics' lines at the climate's level (start_food_terms), per pop type
+                lines = terms.winter.get(terms.winter_level(a.get("climate")), {})
+                winter_num += sum(n * rate(group[0], kind) * lines.get(kind, 0.0) for kind, n in types.items()
+                                  if kind != "tribesmen" and n > 0)
+            else:
+                winter_num += settled * winter_consumption(a.get("climate"))
             # the engine's capacity (land + everyone but the subsistence peasants; start_food_terms.engine_capacity)
             # where the budget computed it, else the land
             cap = float((getattr(sim, "location_budget", {}) or {}).get(tag, {}).get("capacity_k", sim.capacity_k(tag)))
@@ -889,7 +920,7 @@ def pools_from_simulation(sim, budgets: Mapping[tuple, Mapping[str, Any]]) -> li
         # the start demand counts the tribesmen at their rate; the static consumption modifiers (RGO statics, literacy,
         # serfdom, kitchens) scale with the pops, free land and overpopulation follow the pool below
         demand0 = (b["demand_base"] - tribesmen_food * tribesmen + sum(float(b.get(term, 0.0)) for term in
-                   ("rgo_statics", "literacy", "serfdom", "kitchens")))
+                   ("rgo_statics", "literacy", "serfdom", "kitchens", "privileges")))
         jobless = b["subsistence_workers_k"]
         yield_ = b["subsistence"] / jobless if jobless > 1e-9 else sum(sim.location_yield(t) for t in tags) / len(tags)
         out.append(Pool(
@@ -904,6 +935,9 @@ def pools_from_simulation(sim, budgets: Mapping[tuple, Mapping[str, Any]]) -> li
             peasant_share=peasant_food / demand0 if demand0 > 1e-9 else 0.0,
             tribesmen_food=tribesmen_food, tribal_fed_share=fed_num / fed_den if fed_den > 1e-9 else 0.0,
             winter_cons=winter_num / fed_den if fed_den > 1e-9 else 0.0,
+            food_output=float(b.get("food_output_modifier", 0.0)),
+            market_victuals_stock=float((getattr(sim, "victuals_day0_stock", {}) or {}).get(sim.catchments[group], 0.0)),
+            market_victuals_ceiling=market_ceiling(sim, sim.catchments[group]),
             region=str(sim.base[tags[0]].get("region") or ""),
             subcontinent=str(sim.base[tags[0]].get("sub_continent") or ""),
             n_locations=float(len(tags)), lat=lat / weight if weight else 0.0, lon=lon / weight if weight else 0.0,
@@ -913,6 +947,15 @@ def pools_from_simulation(sim, budgets: Mapping[tuple, Mapping[str, Any]]) -> li
         ))
     out.extend(unowned_pools(sim))
     return out
+
+
+def market_ceiling(sim, catchment: str) -> float:
+    """The stock a market can hold (the start market stock's ceiling from the centre's development; 0 = no cap)."""
+    rule = getattr(sim, "stock_rule", None)
+    centre = getattr(sim, "base", {}).get(catchment) if rule else None
+    if not rule or not centre:
+        return 0.0
+    return rule["ceiling_base"] + rule["ceiling_per_development"] * float(centre.get("development") or 0.0)
 
 
 def overpop_line(sim, model) -> float:

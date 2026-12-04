@@ -2952,6 +2952,33 @@ Other -9.8 the farthest); the rest is the RGO mode's class mix and the Taverns' 
 game's surplus stay unexplained (the game eats less than its files say); docs/game_start_food.md names the tooltip
 that settles it. New stage inputs: `zz_pp_start_technology.txt`, `zz_pp_literacy_sources.txt`, `societal_values`.
 
+## Start Food Model, Second Round (2026-12-04 evening; build and full suite pass, not run in game)
+
+From `pp_workspace/demand_study/start_food_residual.md`. The budget adds (`start_food_terms.py`, all read from files):
+the start privileges, law policies, reforms and government type (`country_food`, term `privileges`: `partial_yield`
+863 countries, `noble_serfdom_rights` 531, `tribe` 706), every societal value's and object's Province Food output line
+(`food_output_modifier`, added to the store step for Provisioning and Taverns, validator too), winter as a yearly
+average (`winter_<level>` statics at the climate's level x `winter_months` / 12 x `winter_scale` of the validator: an
+assumption, the season length is in no file), the full store on day 0, and on day 0 the Taverns buying from the market
+start stock (`Simulation.victuals_start_stock`, the victuals row of `start_market_stock.csv`; the validator runs it down
+per market). The country peasant modifier and start literacy count the advances a country really holds
+(`start_technology.start_holdings`: level, requires chain, institution `allow`, institutions present in the capital;
+matches the month-1 save exactly for the chain). **Possible bug for Jan:** `efficient_logistics` (level 8) requires
+`efficient_bureaucracy` <- `educated_bureaucrats` <- `meritocracy_advance`, whose vanilla `allow` asks for the embraced
+meritocracy institution, present at the start only in East Asian capitals: 168 countries hold it (6 with land), and no
+group 8 European country (FRA, CAS, ENG hold windmills only), so the design of 2026-12-03 (groups 9 / 8 / 7 hold three /
+two / one give-back) is not what the game does. Not changed. Reference: two tables, `config/start_food_reference.csv`
+(1342) and `config/start_food_reference_day0.csv` (month-1 save of run 14f33d06, `--day0`); the rebuild reads the save
+engine's `country_government` and `location_state.winter` (eu5-game-parser, same day). On 0.11 the settled model at
+the game's jobless share minus the game's 1342 balance: world -5.4, W Europe -5.0, E Europe -20.8, MENA -4.5, South
+Asia +0.2, East Asia -5.7, SE Asia -3.7, Other -17.2 (privileges the AI adopted by 1342 and the rebuild's Taverns);
+1342 closure residual -1.1 % world (7.8 % before). Planner: Taverns 2,390 -> 2,240, Cookshops 2,734 -> 2,479, food
+service gold 2.10 M -> 1.99 M; validator collapsing food pools 12 -> 7. Details: docs/game_start_food.md "Second round".
+`start_market_stock.csv` and `start_market_stock.py` stay out of the stage inputs on purpose (a recalibration reaches
+the budget at the next stage run). New stage inputs: `estate_privileges`, `laws`, `government_reforms` and the nine
+advance files in `cli.START_HOLDINGS_ADVANCE_FILES` (those that write a level, requires, allow, age or a peasant food /
+literacy line into a first-age advance; a test keeps the list complete, the rest of the folder stays out).
+
 ## Start Investment Report (2026-11-30)
 
 Jan: the start script hands out buildings nobody paid for; it must show how much gold that is and how unevenly it

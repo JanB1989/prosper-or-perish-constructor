@@ -475,6 +475,75 @@ def granted(keys: set[str] | dict, parents: dict[str, list[str]], level: dict[st
     return {k for k in keys if held(k)}
 
 
+INSTITUTIONS_FILE = "08_institutions.txt"
+
+
+def starting_institutions(vanilla_root: Path, mod_root: Path | None) -> dict[str, set[str]]:
+    """location -> the institutions the effective setup's ``08_institutions.txt`` marks present there at game start."""
+    from eu5gameparser.clausewitz.syntax import CList
+
+    files = {p.name: p for p in layered_files(vanilla_root, mod_root, SETUP_DIR)}
+    out: dict[str, set[str]] = defaultdict(set)
+    if INSTITUTIONS_FILE not in files:
+        return out
+    for block in _setup_parse(files[INSTITUTIONS_FILE]).values("locations"):
+        for entry in block.entries if isinstance(block, CList) else []:
+            if isinstance(entry.value, CList):
+                out[entry.key].update(e.key for e in entry.value.entries if e.value in (True, "yes"))
+    return out
+
+
+def advance_institutions(advances: dict[str, Advance]) -> dict[str, set[str]]:
+    """advance -> the institutions its own ``allow`` asks to have embraced (``has_embraced_institution``; an
+    institution inside an OR with other conditions is not counted)."""
+    out: dict[str, set[str]] = {}
+    for key, adv in advances.items():
+        insts: set[str] = set()
+        for allow in _values(adv.body, "allow"):
+            if isinstance(allow, tuple):
+                insts |= _classify_allow(allow)[0]
+        if insts:
+            out[key] = insts
+    return out
+
+
+def held_at_start(keys: set[str] | dict, parents: dict[str, list[str]], level: dict[str, int], group: int,
+                  embraced: set[str], needs: dict[str, set[str]]) -> set[str]:
+    """The advances of ``keys`` a country of ``group`` holds at game start, as the game hands them out (seen on the
+    month-1 save of run 14f33d06, 2026-12-04): its level <= group, one parent held (a root needs none) and every
+    institution its ``allow`` names embraced. ``embraced``: the country's institutions at the start (the game embraces
+    those present in its capital: all 59 land countries holding ``meritocracy_advance`` have it there, and every
+    country of group 6+ with it in its capital holds the advance)."""
+    memo: dict[str, bool] = {}
+
+    def held(key: str, stack: tuple[str, ...] = ()) -> bool:
+        if key in memo:
+            return memo[key]
+        if key not in keys or key in stack or level.get(key, 0) > group or not needs.get(key, set()) <= embraced:
+            memo[key] = False
+            return False
+        ps = parents.get(key, [])
+        result = not ps or any(held(p, (*stack, key)) for p in ps)
+        memo[key] = result
+        return result
+
+    return {k for k in keys if held(k)}
+
+
+def start_holdings(repo: Path, vanilla_root: Path, mod_root: Path, groups: dict[str, int],
+                   capitals: dict[str, str]) -> dict[str, set[str]]:
+    """country -> the ladder advances it holds at game start (``held_at_start``): the ladder's levels and requires,
+    the advances' institution gates, the institutions present in its capital."""
+    ladder = load_ladder(repo)
+    advances = effective_advances(vanilla_root, mod_root)
+    parents = parents_after(ladder, advances)
+    needs = advance_institutions(advances)
+    present = starting_institutions(vanilla_root, mod_root)
+    keys = set(ladder.levels)
+    return {tag: held_at_start(keys, parents, ladder.levels, group, present.get(capitals.get(tag, ""), set()), needs)
+            for tag, group in groups.items()}
+
+
 @dataclass
 class AdvancePlan:
     general: set[str]
@@ -755,6 +824,11 @@ class Country:
     parliament_type: str | None = None
     owns_land: bool = False
     country_type: str | None = None   # the block's `type` (pop, building, army; none = a country with land)
+    # read for the start food model (2026-12-04, start_food_terms.py): the government type, the country's religion and
+    # its societal values (``<left>_vs_<right>`` = -100..100), each the last in reading order
+    government_type: str | None = None
+    religion: str | None = None
+    societal_values: tuple[tuple[str, float], ...] = ()
 
 
 def _setup_parse(path: Path):
@@ -808,11 +882,15 @@ def country_blocks(vanilla_root: Path, mod_root: Path | None) -> list[Country]:
                 parliament = None
                 owns = False
                 kind = None
+                gov_type = religion = None
+                societal: dict[str, float] = {}
                 for entry, src in expand(block.value.entries, "own"):
                     if entry.key == LEVEL_KEY:
                         level, source = int(entry.value), src  # type: ignore[arg-type]
                     elif entry.key == "type" and isinstance(entry.value, str):
                         kind = entry.value
+                    elif entry.key == "religion" and isinstance(entry.value, str):
+                        religion = entry.value
                     elif entry.key.startswith("own_") and isinstance(entry.value, CList) and entry.value.items:
                         owns = True
                     elif entry.key == "government" and isinstance(entry.value, CList):
@@ -825,8 +903,13 @@ def country_blocks(vanilla_root: Path, mod_root: Path | None) -> list[Country]:
                                 laws.update({law.key: str(law.value) for law in g.value.entries})
                             elif g.key == "parliament" and isinstance(g.value, CList):
                                 parliament = str(g.value.first("parliament_type") or parliament or "") or None
+                            elif g.key == "type" and isinstance(g.value, str):
+                                gov_type = g.value
+                            elif "_vs_" in g.key and isinstance(g.value, (int, float)) and not isinstance(g.value, bool):
+                                societal[g.key] = float(g.value)
                 out.append(Country(block.key, level, source, tuple(dict.fromkeys(reforms)),
-                                   tuple(dict.fromkeys(privileges)), tuple(sorted(laws.items())), parliament, owns, kind))
+                                   tuple(dict.fromkeys(privileges)), tuple(sorted(laws.items())), parliament, owns, kind,
+                                   gov_type, religion, tuple(sorted(societal.items()))))
     return out
 
 

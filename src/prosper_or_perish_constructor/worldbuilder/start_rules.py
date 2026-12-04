@@ -123,6 +123,10 @@ class Rules:
         self.cultures = merged("cultures")
         self.ranks = merged("location_ranks")
         self.goods = merged("goods")
+        # the start food model's modifier terms (start_food_terms.py): the pop types' literacy_impact food lines and
+        # the serfdom societal value's pop food lines
+        self.pop_types = merged("pop_types")
+        self.societal_values = merged("societal_values")
         # Location classes carry local_monthly_food_modifier rows (vanilla plus the mod's cancelling injects).
         self.classes = {
             "climate": merged("climates"),

@@ -271,7 +271,9 @@ def test_budget_v2_jobless_laborers_do_not_farm_and_cookshops_serve_their_share(
     assert abs(b["overpopulation"] - 0.25 * 100 * (120 / 60 - 1)) < 1e-9    # twice the capacity
     assert abs(b["serve_food"] - 2 * (0.5 * 27.57 + 12.0)) < 1e-9          # Serve share + the drink slot
     assert abs(b["building_food"] - 3 * (1.5 + 0.96)) < 1e-9
-    assert abs(b["day0_production"] - (1.4 * jobless + 3 * 1.5 - b["overpopulation"])) < 1e-9   # no Provisioning, no Serve yet
+    # 2026-12-04: production less the consumption modifiers, as the save's base + structural change (Provisioning
+    # runs from the first day since the store lever: one always-on method)
+    assert abs(b["day0_production"] - (b["supply"] - b["overpopulation"])) < 1e-9
     assert abs(b["R"] - (b["subsistence"] + b["building_food"] + b["serve_food"]) / b["demand"]) < 1e-9
     # 2026-11-27: the victuals common good (base_production x idle peasants k) counts in the market's victuals supply
     assert b["idle_peasants_k"] == jobless

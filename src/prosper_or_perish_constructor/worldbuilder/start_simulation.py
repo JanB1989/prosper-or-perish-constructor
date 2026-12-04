@@ -22,6 +22,7 @@ from . import start_food_model_v2 as fm
 from . import start_placement as sp
 from .market_capacity import write as write_market_caps
 from .modifiers import setup_modifier_keys
+from .start_food_terms import engine_capacity, region6
 from .start_rules import Rules, Unresolved, entries, first, load_scripted_geographies
 from ..setup_layout import SETUP_DIR
 
@@ -509,6 +510,12 @@ class Simulation:
     peasant_food_base: float = 0.0
     peasant_food_by_owner: dict = {}
     owners: dict = {}          # location -> owning country (set in __init__)
+    # The start food model's game terms (2026-12-04, Jan; start_food_terms.py): None leaves a term out (test fixtures).
+    terms = None               # start_food_terms.FoodTerms: the consumption modifiers of the first day
+    settle = None              # job_room.SettledRoom: where the classes under the job room rule settle
+    settle_budget = False      # budgets() count the settled class mix by default (run() sets it with ``settle``)
+    store_rules = None         # food_sim.SimRules: the store curve, the prosperity dynamics
+    game_taverns = False       # every standing Tavern level runs, limited by its market's victuals
 
     def peasant_food_modifier(self, owner) -> float:
         if not owner:
@@ -1294,103 +1301,255 @@ class Simulation:
     def serve_keys(self):
         return set((self.start.province_food.get("serve") or {}))
 
-    def budgets(self, subsistence=None, groups=None):
-        """Food budget per province/owner pool (start_food_model_v2).
+    # ------------------------------------------------------------------ the start food budget
+    def class_jobs(self, tag):
+        """pop type -> jobs (thousands) of the location's standing building levels: the game staffs them (the job
+        room start step fills the open burgher jobs from the peasants, the game's own start adds the laborers)."""
+        jobs = Counter()
+        for k, n in self.counts[tag].items():
+            num = self.numbers.get(k)
+            if num and n:
+                jobs[num["pop_type"]] += n * num["employment_size"]
+        return jobs
 
-        demand = the pops' food plus the overpopulation consumption; subsistence = jobless peasants and slaves x the
-        location's yield (pops in jobs and the RGO's workers do not farm; laborers never do); building food = staffed
-        levels' local food (scaled) plus the Province Food of their Provisioning method; Cookshops count their Serve
-        food on ``cookshop_serve_share`` of the levels (1: they have no victuals recipes); Taverns add and Victualling
-        Yards take their ``local_monthly_food`` (60) per staffed level. ``day0_production`` is what the engine shows on the first day (no
-        Provisioning or Serve yet, overpopulation netted out as the save's production does)."""
+    def budget_pops(self, tag, converted=None, settled=None):
+        """Pops by type the food budget counts. Day 0 (``settled`` false): ``location_pops``. Settled (2026-12-04,
+        Jan; job_room.SettledRoom): the classes under the job room rule at the size the rule settles them to (flat room
+        / (1 + k) + (jobs + k x the planner's staffed workers) / (1 + k)); the difference goes back to (or comes from)
+        the peasants. In the
+        reconciled run (bb34ce62) laborers fell from 35 M (model day 0) to 14 M and burghers from 4.3 M to 1.8 M within
+        five years and became idle peasants who farm."""
+        types = self.location_pops(tag, converted)
+        room = self.settle
+        if settled is None:
+            settled = self.settle_budget
+        if not settled or room is None:
+            return types
+        rank = self.base.get(tag, {}).get("location_rank", "rural_settlement")
+        jobs = self.class_jobs(tag)
+        at_work = Counter()
+        for k, n in self.staffed[tag].items():
+            num = self.numbers.get(k)
+            if num and n:
+                at_work[num["pop_type"]] += n * num["employment_size"]
+        for pop in room.room_per_head:
+            have = max(0.0, types.get(pop, 0.0))
+            move = room.target(pop, rank, tag, jobs.get(pop, 0.0), at_work.get(pop, 0.0)) - have
+            if move > 0:
+                move = min(move, max(0.0, types.get("peasants", 0.0)) * 0.98)
+            types[pop] = have + move
+            types["peasants"] = types.get("peasants", 0.0) - move
+        return types
+
+    def store_months_for(self, capacity, eats, balance, settled):
+        """Months of stored food the store curve reads: day 0 the store the game starts with (the engine fills it,
+        the start store cut trims the gaining pools); settled the full store a fed pool keeps (capped at 24 months, the
+        lever's last step)."""
+        if eats <= 1e-9:
+            return 24.0
+        store = capacity if settled else self.food_model.start_store(capacity, eats, balance)
+        return min(24.0, store / eats)
+
+    def budgets(self, subsistence=None, groups=None, settled=None):
+        """Food budget per province/owner pool (start_food_model_v2, reconciled with run bb34ce62 on 2026-12-04).
+
+        Consumption: the pops' food at their rates (peasants x (1 + the owner's peasant food modifier)) plus the
+        modifiers the game applies from the first day (start_food_terms: overpopulation and free land on the engine's
+        capacity, the RGO bonus statics, literate peasants, serfdom for slaves, the kitchens' line) and, settled,
+        the prosperity the pool keeps at its full store. Production: subsistence = the define per 1,000 jobless
+        peasants and slaves (x the static food modifier stack; no fitted factors), the staffed levels' flat food, the
+        Provisioning Province Food x the store curve at the pool's store, the Cookshops' Serve food, foraging on
+        abundant land, the tribal share's flat food, and the Taverns: with ``game_taverns`` every standing level runs
+        and serves its Province Food x the store curve, limited by its market's victuals (supply / wanted), else
+        (fixtures) only staffed levels count. Packers take their ``local_monthly_food``.
+
+        ``settled`` (default ``settle_budget``): the class mix the job room rule settles to (``budget_pops``), the
+        RGO worked by slaves first and laborers, never peasants; false: the day-0 mix with the RGO's peasant workers.
+        ``day0_production`` is production less the consumption modifiers, as the save's base + structural change."""
         model = self.food_model
+        terms = self.terms
+        curve = self.store_rules
+        if settled is None:
+            settled = self.settle_budget
+        settle = self.settle if settled else None
         share = float(model.cookshop_serve_share)
         scale = 1.0 if subsistence is None else float(subsistence) / float(self.rules.subsistence)
         converted = sim_converted(self)
         serve_keys = self.serve_keys()
-        result = {}
-        for group, tags in (
-            (g, self.groups[g]) for g in (groups if groups is not None else self.groups)
-        ):
-            demand = overpop = jobless = idle_peasants = workers = subs = own_food = day0_flat = serve_food = market_food = pop = store = 0.0
-            cookshop = taverns = yards = 0
+        v = self.start.victuals
+        producers = dict(v.get("producers") or {})
+        pop_scale = float(v.get("pop_demand_scale", 0.0) or 0.0)
+        names = ("free_land", "forage", "overpopulation", "rgo_statics", "literacy", "serfdom", "kitchens", "prosperity")
+        rows = {}
+        market = defaultdict(lambda: [0.0, 0.0])    # catchment -> [victuals supply, victuals the pops and Taverns want]
+        locations = self.__dict__.setdefault("location_budget", {})
+        for group, tags in ((g, self.groups[g]) for g in (groups if groups is not None else self.groups)):
+            acc = defaultdict(float)
+            cookshop = taverns = standing = yards = 0
             packers = Counter()
+            classes = Counter()
             cap_rows = []
+            catchment = self.catchments[group]
             for tag in tags:
-                types = self.location_pops(tag, converted[tag])
-                demand += sum(n * self.pop_food_rate(group[0], kind) for kind, n in types.items())
+                staffed = self.staffed[tag]
+                types = self.budget_pops(tag, converted[tag], settled)
+                owner = group[0]
+                acc["demand"] += sum(n * self.pop_food_rate(owner, kind) for kind, n in types.items())
+                acc["demand_raw"] += sum(n * float(self.food.get(kind, 0.0)) for kind, n in types.items())
                 here = sum(max(0.0, n) for n in types.values())
-                pop += here
+                acc["pop"] += here
+                for kind, n in types.items():
+                    classes[kind] += max(0.0, n)
                 if here > 0:                              # the tribal share's flat food (tribesmen pop_percentage_impact)
-                    tribal = float(model.tribal_share_food) * max(0.0, types.get("tribesmen", 0.0)) / here
-                    own_food += tribal
-                    day0_flat += tribal
-                overpop += fm.overpopulation_food(
-                    sum(types.get(t, 0.0) for t in model.overpopulation_pop_types), here, self.capacity_k(tag), model
-                )
+                    acc["own_food"] += float(model.tribal_share_food) * max(0.0, types.get("tribesmen", 0.0)) / here
                 employed = Counter()
-                for k, n in self.staffed[tag].items():
+                for k, n in staffed.items():
                     num = self.numbers.get(k)
                     if num and n:
                         employed[num["pop_type"]] += n * num["employment_size"]
-                employed["peasants"] += self.rgo_k.get(tag, 0.0)
+                if settle is not None:
+                    # only slaves and laborers work an RGO (slaves first; engine, AGENTS.md "Job Room")
+                    rgo = self.rgo_k.get(tag, 0.0) if settle.rgo_room else 0.0
+                    employed["slaves"] += min(rgo, max(0.0, types.get("slaves", 0.0)))
+                else:
+                    employed["peasants"] += self.rgo_k.get(tag, 0.0)
                 y = self.location_yield(tag) * scale
+                idle_here = 0.0
                 for kind in model.subsistence_pop_types:
                     have = max(0.0, types.get(kind, 0.0))
                     idle = max(0.0, have - employed.get(kind, 0.0))
-                    jobless += idle
+                    acc["jobless"] += idle
                     if kind == "peasants":
-                        idle_peasants += idle
-                    workers += have
-                    subs += idle * y
+                        acc["idle_peasants"] += idle
+                        idle_here = idle
+                    acc["workers"] += have
+                    acc["subs"] += idle * y
+                land = self.capacity_k(tag)
+                if terms is not None:
+                    capacity = engine_capacity(land, here, idle_here)
+                    parts = terms.location(types, self.food, pop_k=here, capacity_k=capacity,
+                                           raw_material=self.locations.get(tag, {}).get("raw_material"), owner=owner,
+                                           staffed=staffed, prosperity=1.0 if settled else 0.0)
+                    for name in names:
+                        acc[name] += parts[name]
+                else:
+                    capacity = land
+                    acc["overpopulation"] += fm.overpopulation_food(
+                        sum(types.get(t, 0.0) for t in model.overpopulation_pop_types), here, land, model)
+                locations[tag] = {"types": dict(types), "capacity_k": capacity, "idle_peasants_k": idle_here}
                 mult = self.food_mult.get(tag, 1.0)
-                for k, n in self.staffed[tag].items():
+                market[catchment][0] += self.victuals_base * idle_here
+                market[catchment][1] += pop_scale * sum(n * self.victuals_pop_factors.get(kind, 0.0) for kind, n in types.items())
+                for k, n in staffed.items():
                     if not n:
                         continue
                     flat = n * mult * self.numbers.get(k, {}).get("local_monthly_food", 0)
                     if k == self.TAVERN:
                         taverns += n
-                        market_food += flat + n * float(self.province_food.get(k, 0.0))
+                        acc["tavern_staffed_food"] += flat + n * float(self.province_food.get(k, 0.0))
                     elif k in self.YARDS:
                         yards += n
                         packers[k] += n
-                        market_food += flat
+                        acc["market_flat"] += flat
                     elif k in serve_keys:
                         cookshop += n
-                        serve_food += n * (share * float(self.province_food.get(k, 0.0)) + float(model.cookshop_drink_food))
-                        own_food += flat
-                        day0_flat += flat
+                        acc["serve_food"] += n * (share * float(self.province_food.get(k, 0.0)) + float(model.cookshop_drink_food))
+                        acc["own_food"] += flat
                     else:
-                        own_food += flat + n * float(self.province_food.get(k, 0.0))
-                        day0_flat += flat
+                        acc["own_food"] += flat
+                        acc["provision_raw"] += n * float(self.province_food.get(k, 0.0))
+                        # other buyers (the lumber mills' Extra Rations) buy only in a glut: the Taverns come first
+                        market[catchment][0] += n * float(producers.get(k, 0.0))
+                if self.game_taverns and self.counts[tag][self.TAVERN]:
+                    standing += self.counts[tag][self.TAVERN]
+                    acc["tavern_flat"] += self.counts[tag][self.TAVERN] * mult * self.numbers.get(self.TAVERN, {}).get("local_monthly_food", 0)
                 base = self.base.get(tag, {})
                 cap_rows.append((base.get("development", 0.0), here, base.get("location_rank", "rural_settlement")))
                 per_level = self.food_capacity_per_level()
-                store += sum(n * per_level.get(k, 0.0) for k, n in self.staffed[tag].items() if n)
-            eats = demand + overpop
-            fed = subs + own_food + serve_food
+                acc["store"] += sum(n * per_level.get(k, 0.0) for k, n in staffed.items() if n)
+            capacity = fm.food_capacity(cap_rows, model) + acc["store"]
+            eats = (acc["demand"] + acc["overpopulation"] + acc["free_land"] + acc["rgo_statics"] + acc["literacy"]
+                    + acc["serfdom"] + acc["kitchens"])
+            fed = acc["subs"] + acc["own_food"] + acc["provision_raw"] + acc["serve_food"] + acc["forage"]
+            months = self.store_months_for(capacity, eats, fed - eats, settled)
+            food_mod = curve.food_modifier(months) if curve is not None else 1.0
+            prosperity = 0.0
+            if settled and curve is not None and terms is not None:
+                # the prosperity a fed pool keeps (the validator's fitted dynamics: dP/yr = per_year x stored years -
+                # decay x P), on the prosperity static's food lines; the game starts at 0 and nears it in ~20 years
+                level = curve.prosperity_per_year * min(2.0, months / 12.0) / curve.prosperity_decay
+                prosperity = min(1.0, level) * acc["prosperity"]
+            eats += prosperity
+            provision = acc["provision_raw"] * food_mod
+            fed = acc["subs"] + acc["own_food"] + provision + acc["serve_food"] + acc["forage"]
+            # the pool's packers make victuals from its surplus (as market_victuals_use)
+            surplus = max(0.0, fed - eats)
+            made = 0.0
+            for key in self.YARDS:
+                n = packers.get(key, 0)
+                if not n:
+                    continue
+                food, victuals, _ = self.packer(key)
+                running = min(float(n), surplus / food) if food > 0 else float(n)
+                surplus -= running * food
+                made += running * victuals
+            market[catchment][0] += made
+            market[catchment][1] += standing * float(model.tavern_victuals_per_level)
+            rows[group] = (tags, acc, cookshop, taverns, standing, yards, packers, classes, capacity, eats, fed, months,
+                           food_mod, prosperity, provision)
+        result = {}
+        for group, (tags, acc, cookshop, taverns, standing, yards, packers, classes, capacity, eats, fed, months,
+                    food_mod, prosperity, provision) in rows.items():
+            supply_v, wanted_v = market[self.catchments[group]]
+            fill = min(1.0, supply_v / wanted_v) if wanted_v > 1e-9 else 1.0
+            if self.game_taverns:
+                tavern_food = acc["tavern_flat"] + standing * float(self.province_food.get(self.TAVERN, 0.0)) * food_mod * fill
+                tavern_levels = standing
+            else:
+                tavern_food = acc["tavern_staffed_food"]
+                tavern_levels = taverns
+            market_food = tavern_food + acc["market_flat"]
             supply = fed + market_food
-            capacity = fm.food_capacity(cap_rows, model) + store
+            modifiers = eats - acc["demand_raw"]
             result[group] = {
                 "owner": group[0],
                 "province": group[1],
                 "catchment": self.catchments[group],
                 "region": self.locations[tags[0]].get("region", ""),
+                "region6": region6(self.locations[tags[0]].get("macro_region")),
                 "longitude": sum(float(self.attrs.get(t, {}).get("calibrated_lon") or 0) for t in tags) / len(tags),
                 "latitude": sum(float(self.attrs.get(t, {}).get("calibrated_lat") or 0) for t in tags) / len(tags),
-                "pop_k": pop,
+                "settled": bool(settled and self.settle is not None),
+                "pop_k": acc["pop"],
+                **{f"{kind}_k": classes.get(kind, 0.0) for kind in ("peasants", "laborers", "burghers", "slaves")},
                 "demand": eats,
-                "demand_base": demand,
-                "overpopulation": overpop,
-                "subsistence": subs,
-                "subsistence_workers_k": jobless,
-                "idle_peasants_k": idle_peasants,
-                "workers_k": workers,
-                "jobs_k": workers - jobless,
-                "building_food": own_food,
+                "demand_base": acc["demand"],
+                "demand_raw": acc["demand_raw"],
+                "country_modifier": acc["demand"] - acc["demand_raw"],
+                "overpopulation": acc["overpopulation"],
+                "free_land": acc["free_land"],
+                "rgo_statics": acc["rgo_statics"],
+                "literacy": acc["literacy"],
+                "serfdom": acc["serfdom"],
+                "kitchens": acc["kitchens"],
+                "prosperity": prosperity,
+                "subsistence": acc["subs"],
+                "subsistence_workers_k": acc["jobless"],
+                "idle_peasants_k": acc["idle_peasants"],
+                "workers_k": acc["workers"],
+                "jobs_k": acc["workers"] - acc["jobless"],
+                "building_food": acc["own_food"] + provision + acc["forage"],
+                "flat_food": acc["own_food"],
+                "provision_food": provision,
+                "provision_raw": acc["provision_raw"],
+                "forage": acc["forage"],
+                "store_months": months,
+                "store_curve": food_mod,
                 "cookshop_levels": cookshop,
-                "serve_food": serve_food,
-                "tavern_levels": taverns,
+                "serve_food": acc["serve_food"],
+                "tavern_levels": tavern_levels,
+                "tavern_food": tavern_food,
+                "victuals_fill": fill,
                 "yard_levels": yards,
                 "harbor_yard_levels": packers[self.YARD],
                 "grange_levels": packers[self.GRANGE],
@@ -1401,7 +1560,7 @@ class Simulation:
                 "shortfall": max(0, eats - supply),
                 "structural_balance": fed - eats,
                 "R": fed / eats if eats else None,
-                "day0_production": subs + day0_flat + market_food - overpop,
+                "day0_production": supply - modifiers,
                 "food_capacity": capacity,
                 "capacity_months": capacity / eats if eats else None,
             }
@@ -2432,6 +2591,22 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
         sim.peasant_food_by_owner = sp.country_peasant_food(
             sim.peasant_food_base, sp.load_peasant_food_advances(mod_root),
             start_technology.load_ladder(repo).levels, sim.tech_gate.groups)
+    # The game's food terms of the first days (2026-12-04, Jan: the start food model reconciled with run bb34ce62;
+    # start_food_terms.py, docs/game_start_food.md): the consumption modifiers, the store curve and the prosperity
+    # dynamics, every standing Tavern, and the class mix the job room rule settles to.
+    from . import food_sim as _food_sim
+    from . import start_food_terms as sft
+    from .. import job_room
+
+    sim.terms = sft.load_terms(rules, buildings=rules.buildings, mod_root=mod_root)
+    if sim.tech_gate is not None:
+        sim.terms.literacy_by_owner = sft.peasant_literacy_by_owner(
+            mod_root, start_technology.load_ladder(repo).levels, sim.tech_gate.groups)
+    sim.terms.serfdom_by_owner = sft.setup_serfdom(vanilla_root, mod_root)
+    sim.store_rules = _food_sim.SimRules.from_project(Path(repo), (cfg.raw.get("start") or {}).get("food_sim"))
+    sim.game_taverns = True
+    sim.settle = job_room.settled_room(Path(repo), Path(project), Path(vanilla_root), Path(mod_root))
+    sim.settle_budget = sim.settle is not None
     sim.lay_foundations((cfg.raw.get("start") or {}).get("foundations"))
     sim.drop_invalid()
     sim.drop_locked()
@@ -2529,6 +2704,14 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
     pl.DataFrame(list(budgets.values())).sort("shortfall", descending=True).write_csv(
         folder / "provinces.csv"
     )
+    # the same plan with the day-0 class mix (the setup's laborers and burghers, the RGO's peasant workers, no
+    # prosperity yet), and both against the game's first save (start_food_reference.py, config/start_food_reference.csv)
+    from . import start_food_reference as sfr
+
+    day0 = sim.budgets(settled=False)
+    pl.DataFrame(list(day0.values())).sort("shortfall", descending=True).write_csv(folder / "provinces_day0.csv")
+    sim.budgets()   # leaves the settled per-location state for the validator
+    versus_game = sfr.compare(repo, budgets, day0, sim.store_rules)
     pl.DataFrame(sim.audit).write_csv(folder / "building_caps.csv")
     pl.DataFrame(
         sim.trimmed,
@@ -2671,6 +2854,13 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
             "serve_food": round(sum(b["serve_food"] for b in budgets.values())),
             "market_food": round(sum(b["market_food"] for b in budgets.values())),
             "day0_production": round(sum(b["day0_production"] for b in budgets.values())),
+            "settled": bool(sim.settle_budget),
+            **{term: round(sum(b.get(term, 0.0) for b in budgets.values())) for term in
+               ("free_land", "rgo_statics", "literacy", "serfdom", "kitchens", "prosperity", "forage", "provision_food",
+                "tavern_food", "country_modifier")},
+            "day0": {key: round(sum(b.get(key, 0.0) for b in day0.values())) for key in
+                     ("demand", "supply", "balance", "subsistence", "laborers_k", "burghers_k", "peasants_k", "slaves_k")},
+            "day0_provinces_short": sum(b["shortfall"] > 1e-6 for b in day0.values()),
         },
         "tavern_food": sim.food_per_level(sim.TAVERN),
         "yard_food": sim.numbers[sim.YARD].get("local_monthly_food", 0.0),
@@ -2701,6 +2891,7 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
         ),
         "food_shortfall": sum(b["shortfall"] for b in budgets.values()),
         "food_demand": sum(b["demand"] for b in budgets.values()),
+        "versus_game": versus_game,
         "subsistence_sensitivity": sensitivity,
         "unallocated_yard_levels": sim.unallocated_yards,
         "city_tavern_minimum": sim.city_tavern_minimum,
@@ -2713,9 +2904,11 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
             "Nearest starting market centre within the same game region is an offline catchment proxy, not engine market access.",
             "RGO size and market access use zero lower bounds for cap safety; unsupported rules fail closed.",
             "Budget excludes seasonal harvests, prices, trade competition, armies and engine-only country modifiers.",
-            "Subsistence (start_food_model_v2): jobless peasants and slaves x the location's fitted yield; the RGO's workers and pops in jobs do not farm, laborers never do.",
-            "Overpopulation adds +0.5 peasant consumption per unit of pop / capacity - 1 (the mod's overpopulation modifier).",
-            "Province Food (local_food) of the Provisioning methods counts per staffed level, unscaled; the Cookshops' Serve food counts on every staffed level (they have no victuals recipes).",
+            "Subsistence (start_food_model_v2): the define per 1,000 jobless peasants and slaves (x the static food modifier stack, no fitted factors); pops in jobs do not farm, laborers never do; settled, only slaves and laborers work the RGO.",
+            "Consumption adds the modifiers of the first day (start_food_terms): overpopulation and free land on the engine capacity (land + everyone but the subsistence peasants), the RGO bonus statics, literate peasants, serfdom for slaves, the kitchens' peasant line; settled also the prosperity a fed pool keeps.",
+            "Province Food of the Provisioning methods and of the Taverns is x the store curve at the pool's store (day 0: the start store; settled: the full store, up to 24 months); every standing Tavern runs, limited by its market's victuals; the Cookshops' Serve food counts on every staffed level.",
+            "The planner reads the settled budget: laborers and burghers at their jobs plus the job room's flat room / (1 + k) (job_room.SettledRoom); provinces_day0.csv holds the day-0 mix.",
+            "Not modelled (versus the game's 1342 save: report versus_game): the harvest rolls (expected value 0), wars, and a residual of about 7.8 points of the game's base consumption that the game eats less than its files add up to (start_food_reconciliation.md section 6).",
         ],
     }
     from . import food_sim

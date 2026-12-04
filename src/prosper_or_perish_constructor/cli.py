@@ -93,6 +93,9 @@ WORLDBUILDER_MOD_INPUTS = (
     "main_menu/setup",
     "in_game/common/advances/pp_x_peasant_food_advances.txt",        # start food: peasant food give-backs by group
     "in_game/common/auto_modifiers/pp_country_base_values.txt",      # start food: peasant food base value
+    "in_game/common/advances/zz_pp_start_technology.txt",            # start food: peasant literacy by group (2026-12-04)
+    "in_game/common/advances/zz_pp_literacy_sources.txt",            # start food: peasant literacy by group (2026-12-04)
+    "in_game/common/societal_values",                                # start food: serfdom's slave food line (2026-12-04)
     "in_game/common/building_types",
     "in_game/common/climates",
     "in_game/common/diseases",

@@ -822,7 +822,9 @@ def pools_from_simulation(sim, budgets: Mapping[tuple, Mapping[str, Any]]) -> li
         capacity = lat = lon = weight = fixed = fed_num = fed_den = winter_num = 0.0
         capital = sim.province_capital(group)
         for tag in tags:
-            types = sim.location_pops(tag, converted[tag])
+            # the class mix the budget counts (settled under the job room rule, start_simulation.budget_pops)
+            pops_of = getattr(sim, "budget_pops", None)
+            types = pops_of(tag, converted[tag]) if pops_of is not None else sim.location_pops(tag, converted[tag])
             for kind, k in types.items():
                 if kind != "tribesmen" and k > 0:
                     by_type[kind] += k
@@ -849,17 +851,22 @@ def pools_from_simulation(sim, budgets: Mapping[tuple, Mapping[str, Any]]) -> li
             fed_num += settled * (max(0.0, types.get("tribesmen", 0.0)) / here if here > 0 else 0.0)
             fed_den += settled
             winter_num += settled * winter_consumption(a.get("climate"))
-            cap = sim.capacity_k(tag)
+            # the engine's capacity (land + everyone but the subsistence peasants; start_food_terms.engine_capacity)
+            # where the budget computed it, else the land
+            cap = float((getattr(sim, "location_budget", {}) or {}).get(tag, {}).get("capacity_k", sim.capacity_k(tag)))
             peasants = sum(types.get(t, 0.0) for t in model.overpopulation_pop_types)
             if cap > 0 and peasants > 0:
                 pairs.append((peasants, here / cap, cap))
             victuals += float(v["pop_demand_scale"]) * sum(n * sim.victuals_pop_factors.get(k, 0.0) for k, n in types.items())
             mult = sim.food_mult.get(tag, 1.0)
+            if getattr(sim, "game_taverns", False):
+                taverns += sim.counts[tag].get("tavern", 0)   # every standing level; the loop ramps its staffing
             for key, n in sim.staffed[tag].items():
                 if not n:
                     continue
                 if key == "tavern":
-                    taverns += n
+                    if not getattr(sim, "game_taverns", False):
+                        taverns += n
                     continue
                 if key == "victualling_yard":
                     harbor_yards += n
@@ -879,7 +886,10 @@ def pools_from_simulation(sim, budgets: Mapping[tuple, Mapping[str, Any]]) -> li
                     other_supply += n * float(v["producers"].get(key, 0.0))
                     victuals += n * float(v["consumers"].get(key, 0.0))
         tribesmen_food = float(sim.food.get("tribesmen", 0.0))
-        demand0 = b["demand_base"] - tribesmen_food * tribesmen   # the start demand counts the tribesmen at their rate
+        # the start demand counts the tribesmen at their rate; the static consumption modifiers (RGO statics, literacy,
+        # serfdom, kitchens) scale with the pops, free land and overpopulation follow the pool below
+        demand0 = (b["demand_base"] - tribesmen_food * tribesmen + sum(float(b.get(term, 0.0)) for term in
+                   ("rgo_statics", "literacy", "serfdom", "kitchens")))
         jobless = b["subsistence_workers_k"]
         yield_ = b["subsistence"] / jobless if jobless > 1e-9 else sum(sim.location_yield(t) for t in tags) / len(tags)
         out.append(Pool(
@@ -890,7 +900,7 @@ def pools_from_simulation(sim, budgets: Mapping[tuple, Mapping[str, Any]]) -> li
             start_food=model.start_store(b["food_capacity"], b["demand"], b["balance"]), victuals_demand=victuals,
             victuals_other_supply=other_supply, harbor_yards=harbor_yards, purveyors=purveyors, overpop=pairs,
             victuals_base_supply=float(getattr(sim, "victuals_base", 0.0)) * float(b.get("idle_peasants_k", 0.0)),
-            overpop_consumption=model.overpopulation_consumption,
+            overpop_consumption=overpop_line(sim, model),
             peasant_share=peasant_food / demand0 if demand0 > 1e-9 else 0.0,
             tribesmen_food=tribesmen_food, tribal_fed_share=fed_num / fed_den if fed_den > 1e-9 else 0.0,
             winter_cons=winter_num / fed_den if fed_den > 1e-9 else 0.0,
@@ -903,6 +913,34 @@ def pools_from_simulation(sim, budgets: Mapping[tuple, Mapping[str, Any]]) -> li
         ))
     out.extend(unowned_pools(sim))
     return out
+
+
+def overpop_line(sim, model) -> float:
+    """The overpopulation modifier's peasant food line: the mod's static (start_food_terms) where loaded, else the
+    food model config."""
+    terms = getattr(sim, "terms", None)
+    value = (terms.overpopulation or {}).get("peasants") if terms is not None else None
+    return float(model.overpopulation_consumption if value is None else value)
+
+
+def rules_from_terms(rules: SimRules, terms) -> SimRules:
+    """The free-land and prosperity lines of the rules from the mod's statics (start_food_terms.FoodTerms)."""
+    if terms is None:
+        return rules
+    from dataclasses import replace
+
+    values: dict[str, float] = {}
+    abundant = (terms.free_land or {}).get("abundant_free_land", {})
+    available = (terms.free_land or {}).get("available_free_land", {})
+    if "peasants" in abundant:
+        values["abundant_peasant_food"] = abundant["peasants"]
+    if "peasants" in available:
+        values["available_peasant_food"] = available["peasants"]
+    if "abundant_free_land" in (terms.forage or {}):
+        values["abundant_food"] = terms.forage["abundant_free_land"]
+    if "peasants" in (terms.prosperity or {}):
+        values["prosperity_consumption"] = terms.prosperity["peasants"]
+    return replace(rules, **values)
 
 
 def unowned_pools(sim) -> list[Pool]:
@@ -952,7 +990,7 @@ def write_inputs_and_run(repo: Path, sim, budgets, cfg) -> dict[str, Any]:
     folder = repo / OUTPUT_RELATIVE_PATH
     pools = pools_from_simulation(sim, budgets)
     write_inputs(folder / "input.csv", pools)
-    rules = SimRules.from_project(repo, (cfg.raw.get("start") or {}).get("food_sim"))
+    rules = rules_from_terms(SimRules.from_project(repo, (cfg.raw.get("start") or {}).get("food_sim")), getattr(sim, "terms", None))
     if rules.market_assignment:
         engine_markets(repo, pools)
     rows = simulate(pools, rules)

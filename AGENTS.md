@@ -2879,6 +2879,26 @@ in the growth replay (`pp_workspace/growth_replay/model6_prosperity.py`, mode `f
 - Tests: `tests/test_institution_trees.py` (the four advances, their place, weight and food line, and the sum with the
   base value), `tests/test_start_food_model.py` (the start modifier per group), `tests/test_literate_peasants.py`.
 
+## Start Food Model Reconciled with the Game (2026-12-04, Jan; build and full suite pass, not run in game)
+
+Jan: the start food model must reproduce the game. Reconciled term by term with run bb34ce62's 1342 save (zero-RGO
+build; `pp_workspace/demand_study/start_food_reconciliation.md`): the model had the world balanced, the game made about
+28 % more food than it ate. `start_simulation.budgets` now counts, read from the mod's files
+(`worldbuilder/start_food_terms.py`): subsistence at the flat define (yield_rank / yield_climate removed; they had
+absorbed the modifiers), the first day's consumption modifiers (free land and overpopulation on the engine capacity
+land + pop - idle peasants, RGO bonus statics, literate peasants, serfdom slaves, building lines), Province Food x the
+store curve, every standing Tavern limited by its market's victuals, and, settled, the prosperity a fed pool keeps.
+The planner reads the settled class mix (`budget_pops`, `job_room.SettledRoom`: flat room / (1 + k) + (jobs + k x
+staffed) / (1 + k); checked on the save: laborers 13.6 M vs 14.2 M, burghers 1.94 M vs 1.80 M with the game's own
+workers); `provinces_day0.csv` keeps day 0. Planner target and balance numbers unchanged. Reference:
+`tools/start_food_reference.py` -> `config/start_food_reference.csv`; each build writes
+`food_simulation/start_food_vs_game.csv` and the report's `versus_game`; `tests/test_start_food_reference.py`. On 0.11
+world balance +1.1 % before, now +8.5 % day 0 and +5.9 % settled without prosperity (-2.6 % with), game +17.7 % (no
+harvest, no prosperity); at the game's share of jobless workers the model is +1.6 points off world-wide (E Europe -12.3,
+Other -9.8 the farthest); the rest is the RGO mode's class mix and the Taverns' start stock. About 7.8 points of the
+game's surplus stay unexplained (the game eats less than its files say); docs/game_start_food.md names the tooltip
+that settles it. New stage inputs: `zz_pp_start_technology.txt`, `zz_pp_literacy_sources.txt`, `societal_values`.
+
 ## Start Investment Report (2026-11-30)
 
 Jan: the start script hands out buildings nobody paid for; it must show how much gold that is and how unevenly it

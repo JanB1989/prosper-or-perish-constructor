@@ -311,6 +311,67 @@ def start_laborer_plan(repo: Path, project: Path, vanilla_root: Path, mod_root: 
     return setup, trim
 
 
+@dataclass(frozen=True)
+class SettledRoom:
+    """Where the classes under the rule settle (the start food model, 2026-12-04). The class's desired size is its flat
+    room + its jobs (the engine counts every job, filled or not) + k x the people at work (the give-back) - k x its
+    people, so it rests at people = flat room / (1 + k) + (jobs + k x at work) / (1 + k): jobs + flat / (1 + k) when
+    every job is filled. Checked on run bb34ce62's saves (zero-RGO build) with the game's own jobs and workers: laborers
+    13.6 M against 14.2 M in the game in 1342, burghers 1.94 M against 1.80 M; the game filled only about two thirds
+    of the laborer jobs and a quarter of the burgher jobs then (layoffs, the swing the AGENTS.md "Job Room" names).
+    ``rank_room``: class -> rank -> flat room / (1 + k) of the location ranks; ``rgo_room_per_level``: class -> the
+    ``rgo_level`` static's room / (1 + k) per RGO level; ``rgo_levels``: location -> RGO level at game start
+    (config/start_laborers.csv); ``rgo_room``: whether the RGO keeps its size (False in the Zero RGO experiment's
+    tiny_rgo mode, where the RGO is cut to one worker and its room goes)."""
+
+    room_per_head: dict[str, float]
+    rank_room: dict[str, dict[str, float]]
+    rgo_room_per_level: dict[str, float]
+    rgo_levels: dict[str, float]
+    rgo_room: bool = True
+
+    def target(self, pop: str, rank: str, location: str, jobs_k: float, at_work_k: float | None = None) -> float:
+        """The class's settled size in a location (thousands): flat room / (1 + k) + (jobs + k x at work) / (1 + k)
+        (``at_work_k`` None: every job filled)."""
+        flat = self.rank_room.get(pop, {}).get(rank, 0.0)
+        if self.rgo_room:
+            flat += self.rgo_room_per_level.get(pop, 0.0) * self.rgo_levels.get(location, 0.0)
+        k = float(self.room_per_head.get(pop, 0.0))
+        jobs = max(0.0, jobs_k)
+        at_work = jobs if at_work_k is None else min(jobs, max(0.0, at_work_k))
+        return flat + (jobs + k * at_work) / (1.0 + k)
+
+
+def settled_room(repo: Path, project: Path, vanilla_root: Path, mod_root: Path) -> SettledRoom | None:
+    """The rule's settled class sizes (``SettledRoom``), or None when no class is under the rule."""
+    config = load_config(project)
+    if not config.room_per_head:
+        return None
+
+    def texts(relative: Path) -> list[str]:
+        files = list(bf.vanilla_files(vanilla_root, relative)) + sorted((mod_root / relative).glob("*.txt"))
+        return [bf._read(file) for file in files]
+
+    rank_texts, static_texts = texts(LOCATION_RANKS), texts(STATIC_MODIFIERS)
+    rank_room: dict[str, dict[str, float]] = {}
+    per_level: dict[str, float] = {}
+    for pop, k in config.room_per_head.items():
+        key = f"local_{pop}_desired_pop"
+        rank_room[pop] = {rank: float(_flat_room(rank_texts, rank, key) / (1 + k))
+                          for rank in ("rural_settlement", "town", "city", "megalopolis")}
+        per_level[pop] = float(_flat_room(static_texts, "rgo_level", key) / (1 + k))
+    levels: dict[str, float] = {}
+    path = repo / START_LABORERS
+    if path.is_file():
+        import csv
+
+        with path.open(encoding="utf-8", newline="") as handle:
+            levels = {row["location"]: float(row["rgo_level"]) for row in csv.DictReader(handle)}
+    tiny = globals().get("tiny_rgo")   # the Zero RGO experiment's branch defines it
+    rgo_room = not (callable(tiny) and tiny(project))
+    return SettledRoom({p: float(k) for p, k in config.room_per_head.items()}, rank_room, per_level, levels, rgo_room)
+
+
 def start_laborer_targets(repo: Path, project: Path, vanilla_root: Path, mod_root: Path, ranks: dict[str, str] | None = None) -> dict[str, float]:
     """Location -> the laborers (thousands) the pops setup has to hold (``start_laborer_plan``)."""
     return start_laborer_plan(repo, project, vanilla_root, mod_root)[0]

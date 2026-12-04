@@ -395,6 +395,45 @@ def load_pop_food_consumption(vanilla_root: Path, mod_root: Path) -> dict[str, f
     return values
 
 
+# Country-wide peasant food at game start (Early food set 2, 2026-12-04, Jan): the country base value and the first-age
+# advances that give some of it back, held by the starting technology groups (config/starting_technology.toml levels).
+COUNTRY_BASE_VALUES_PATH = Path("in_game/common/auto_modifiers/pp_country_base_values.txt")
+PEASANT_FOOD_ADVANCES_PATH = Path("in_game/common/advances/pp_x_peasant_food_advances.txt")
+_PEASANT_FOOD_LINE = re.compile(r"\bglobal_peasants_food_consumption\s*=\s*(-?\d+(?:\.\d+)?)")
+
+
+def _uncommented(path: Path) -> str:
+    return "\n".join(line.split("#", 1)[0] for line in path.read_text(encoding="utf-8-sig").splitlines()) if path.is_file() else ""
+
+
+def load_peasant_food_base(mod_root: Path) -> float:
+    """The mod's country base value ``global_peasants_food_consumption`` (every country carries it)."""
+    return sum(float(v) for v in _PEASANT_FOOD_LINE.findall(_uncommented(Path(mod_root) / COUNTRY_BASE_VALUES_PATH)))
+
+
+def load_peasant_food_advances(mod_root: Path) -> dict[str, float]:
+    """advance -> its ``global_peasants_food_consumption`` from the mod's peasant food injects (first age)."""
+    out: dict[str, float] = {}
+    for m in re.finditer(r"(?m)^\s*(?:INJECT:|TRY_INJECT:)?([a-z0-9_]+)\s*=\s*\{([^{}]*)\}",
+                         _uncommented(Path(mod_root) / PEASANT_FOOD_ADVANCES_PATH)):
+        values = [float(v) for v in _PEASANT_FOOD_LINE.findall(m.group(2))]
+        if values:
+            out[m.group(1)] = out.get(m.group(1), 0.0) + sum(values)
+    return out
+
+
+def country_peasant_food(base: float, advances: Mapping[str, float], levels: Mapping[str, int],
+                         groups: Mapping[str, int]) -> dict[str, float]:
+    """country tag -> summed ``global_peasants_food_consumption`` at game start: the base value plus each peasant food
+    advance whose ladder level is at most the country's starting technology group. A tag missing here (no country,
+    unowned land) carries none of it."""
+    out = {}
+    for tag, group in groups.items():
+        held = sum(v for adv, v in advances.items() if adv in levels and levels[adv] <= group)
+        out[tag] = round(base + held, 6)
+    return out
+
+
 def blueprint_numbers(repo: Path, key: str) -> dict[str, Any]:
     """employment_size, local_monthly_food and pop_type of a blueprint (vanilla-only buildings: laborers, 1.0)."""
     out: dict[str, Any] = {"employment_size": 1.0, "local_monthly_food": 0.0, "pop_type": "laborers"}

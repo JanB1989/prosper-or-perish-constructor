@@ -169,8 +169,16 @@ urbanization = "industrialization_advance"
 # Revolution only 1782-1832); in the free tree before 2026-11-29 every region held it by 1747-1762 (runs 669f8e8e,
 # 9c48e8ee). Four steps down, under Crown Power (every region 1747-1772), the replay gives half of every region the
 # plough by 1752-1762 and the world 977 M in 1837 instead of 813 (pp_workspace/growth_replay/model5_plough.py).
+# Early food set 2 (2026-12-04, Jan): peasants eat 25 % more by the country base value, and one farming advance of the
+# mod at the start of each free tree from the third age on gives 5 / 5 / 6 / 6 % back, so food eases over the ages for
+# every country, institutions or not (advances/pp_age_farming_advances.txt). Each hangs directly under its age's free
+# root, the Public Health advance.
 [free_economy]
 rotherham_plough = "crown_power_advance_revolutions"
+pp_double_cropping_advance = "surgery_advance"
+pp_green_manuring_advance = "pharmacology_advance"
+pp_agricultural_manuals_advance = "sanitation_advance"
+pp_selective_breeding_advance = "vaccination_advance"
 
 # general advances that stay in the institution-free tree
 [keep]

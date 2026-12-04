@@ -544,6 +544,22 @@ class Simulation:
     rgo_plan = None            # rgo_buildings.Plan (Zero RGO Output experiment); None places no RGO buildings
     rgo_report = None          # what rgo_buildings.place placed and refused
     site_gates: dict = {}      # (location, building) -> good of a known Great Site that opens the gate (rgo_buildings.mark_sites)
+    # country-wide global_peasants_food_consumption at game start (start_placement.country_peasant_food): the base value
+    # for every owner, plus the first-age give-backs its starting technology group holds; unowned land carries none
+    peasant_food_base: float = 0.0
+    peasant_food_by_owner: dict = {}
+    owners: dict = {}          # location -> owning country (set in __init__)
+
+    def peasant_food_modifier(self, owner) -> float:
+        if not owner:
+            return 0.0
+        return float(self.peasant_food_by_owner.get(owner, self.peasant_food_base))
+
+    def pop_food_rate(self, owner, kind) -> float:
+        """Food a 1,000 pops of ``kind`` eat a month under ``owner``: the pop type's rate, peasants times (1 + the
+        country's peasant food modifier). Location modifiers (overpopulation, free land, harvests) add on top elsewhere."""
+        rate = float(self.food.get(kind, 0.0))
+        return rate * (1.0 + self.peasant_food_modifier(owner)) if kind == "peasants" else rate
 
     def __init__(
         self,
@@ -1351,7 +1367,7 @@ class Simulation:
             cap_rows = []
             for tag in tags:
                 types = self.location_pops(tag, converted[tag])
-                demand += sum(n * self.food.get(kind, 0) for kind, n in types.items())
+                demand += sum(n * self.pop_food_rate(group[0], kind) for kind, n in types.items())
                 here = sum(max(0.0, n) for n in types.values())
                 pop += here
                 if here > 0:                              # the tribal share's flat food (tribesmen pop_percentage_impact)
@@ -1585,7 +1601,8 @@ class Simulation:
             + float(self.food_model.cookshop_serve_share) * float(self.province_food.get(self.COOKSHOP, 0.0))
             + float(self.food_model.cookshop_drink_food)
             - num["employment_size"] * self.location_yield(tag)
-            - num["employment_size"] * max(0, self.food.get(num["pop_type"], 0) - self.food.get("peasants", 0))
+            - num["employment_size"] * max(0, self.pop_food_rate(self.owners.get(tag), num["pop_type"])
+                                           - self.pop_food_rate(self.owners.get(tag), "peasants"))
         )
 
     # ------------------------------------------------------------------ food chain v2 (deficit and surplus pools)
@@ -2472,6 +2489,11 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
     if rgo_cfg.active("tiny_rgo"):
         # the RGOs keep one worker from a day in (job_room.tiny_rgo_shrink): their people staff buildings or farm
         sim.rgo_k = {tag: 0.0 for tag in sim.rgo_k}
+    sim.peasant_food_base = sp.load_peasant_food_base(mod_root)
+    if sim.tech_gate is not None:
+        sim.peasant_food_by_owner = sp.country_peasant_food(
+            sim.peasant_food_base, sp.load_peasant_food_advances(mod_root),
+            start_technology.load_ladder(repo).levels, sim.tech_gate.groups)
     sim.lay_foundations((cfg.raw.get("start") or {}).get("foundations"))
     sim.drop_invalid()
     sim.drop_locked()
@@ -2734,6 +2756,10 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
         "great_site_buildings": ({k: v for k, v in sim.rgo_report["sites"].items() if k != "goods"}
                                  | {"table": str(folder / rgo_buildings.SITES_REPORT_NAME)}
                                  if sim.rgo_report is not None and sim.rgo_report.get("sites") else None),
+        "peasant_food_modifier": {   # country-wide global_peasants_food_consumption at the start -> countries
+            "base": sim.peasant_food_base,
+            "countries": dict(sorted(Counter(sim.peasant_food_by_owner.values()).items())),
+        },
         "merchant_houses": {"rows": len(merchant_houses), "kept": sum(r["after"] > 0 for r in merchant_houses),
                             "levels_before": sum(r["before"] for r in merchant_houses),
                             "levels_after": sum(r["after"] for r in merchant_houses)},

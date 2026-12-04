@@ -808,6 +808,10 @@ def pools_from_simulation(sim, budgets: Mapping[tuple, Mapping[str, Any]]) -> li
         body = sim.rules.statics.get(f"pp_rgo_bonus_{good}") if good else None
         return summed(body).get("local_migration_attraction", 0.0) if body is not None else 0.0
 
+    def rate(owner, kind):   # the pop type's rate; peasants with the owner's country-wide peasant food modifier
+        own = getattr(sim, "pop_food_rate", None)
+        return float(own(owner, kind)) if own is not None else float(sim.food.get(kind, 0.0))
+
     for group, tags in sim.groups.items():
         b = budgets[group]
         tribesmen = flat = provision = serve = cookshop = victuals = other_supply = peasant_food = 0.0
@@ -838,9 +842,10 @@ def pools_from_simulation(sim, budgets: Mapping[tuple, Mapping[str, Any]]) -> li
                 static_modifiers=ctx["modifiers"].get("local_migration_attraction", 0.0) + rgo_attraction(tag),
                 buildings=buildings)
             tribesmen += max(0.0, types.get("tribesmen", 0.0))
+            # at the pop type's own rate: the harvest roll is an additive local modifier on it (peasant_share x roll)
             peasant_food += max(0.0, types.get("peasants", 0.0)) * float(sim.food.get("peasants", 0.0))
             here = sum(max(0.0, x) for x in types.values())
-            settled = sum(n * float(sim.food.get(kind, 0.0)) for kind, n in types.items() if kind != "tribesmen" and n > 0)
+            settled = sum(n * rate(group[0], kind) for kind, n in types.items() if kind != "tribesmen" and n > 0)
             fed_num += settled * (max(0.0, types.get("tribesmen", 0.0)) / here if here > 0 else 0.0)
             fed_den += settled
             winter_num += settled * winter_consumption(a.get("climate"))

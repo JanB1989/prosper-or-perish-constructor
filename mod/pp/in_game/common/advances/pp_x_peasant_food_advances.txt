@@ -6,6 +6,9 @@
 # China and Delhi group 9; the French and English core and Japan group 8; most of the rest of Europe and India group 7),
 # and the less advanced realms get less from their land until they research these. The later food advances cut peasant
 # food further (-1 % on five of them, absolutism -3 %, the Rotherham plough -15 %).
+# 2026-12-04 (Jan, Early food set 2): the base value is +25 % (groups 9 / 8 / 7 / below eat +10 / +15 / +20 / +25 % at
+# the start), and four new advances at the start of the free trees of the ages 3-6 take 5 / 5 / 6 / 6 % back
+# (advances/pp_age_farming_advances.txt). These three stay as they are.
 # The starting technology pass (`ppc start-tech apply`) copies these lines into the advances it rewrites (windmills,
 # merchant guilds).
 INJECT:windmills_advance = { global_peasants_food_consumption = -0.05 }

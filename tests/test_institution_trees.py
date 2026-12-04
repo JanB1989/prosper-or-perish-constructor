@@ -84,7 +84,7 @@ def test_free_economy_exceptions_hang_under_their_parent(config: it.Config, resu
     """Jan's exceptions (2026-12-03): the Rotherham plough keeps its food relief in the free tree, four steps down under
     Crown Power, so every region gets it about 1750-1765 (behind the Enlightenment it never reached Asia). Each stays
     outside every institution, hangs under exactly its named parent and keeps its economy."""
-    assert config.free_economy == {"rotherham_plough": "crown_power_advance_revolutions"}
+    assert config.free_economy == {"rotherham_plough": "crown_power_advance_revolutions", **AGE_FARMING_ROOTS}
     inside = it.inside_institutions(after)
     for key, parent in config.free_economy.items():
         assert result.free_economy[key] == parent
@@ -93,6 +93,66 @@ def test_free_economy_exceptions_hang_under_their_parent(config: it.Config, resu
         assert after[key].age == after[parent].age, key
     plough = " ".join(st._flat(s) for s in after["rotherham_plough"].body)
     assert "global_peasants_food_consumption" in plough
+
+
+# Early food set 2 (2026-12-04, Jan): one farming advance per age from the third on, at the start of the free tree
+# (directly under the age's free root, the Public Health advance), with the top plain AI weight of the mod.
+AGE_FARMING_ROOTS = {
+    "pp_double_cropping_advance": "surgery_advance",
+    "pp_green_manuring_advance": "pharmacology_advance",
+    "pp_agricultural_manuals_advance": "sanitation_advance",
+    "pp_selective_breeding_advance": "vaccination_advance",
+}
+AGE_FARMING = {   # advance -> (age, global_peasants_food_consumption)
+    "pp_double_cropping_advance": ("age_3_discovery", -0.05),
+    "pp_green_manuring_advance": ("age_4_reformation", -0.05),
+    "pp_agricultural_manuals_advance": ("age_5_absolutism", -0.06),
+    "pp_selective_breeding_advance": ("age_6_revolutions", -0.06),
+}
+FIRST_AGE_PEASANT_FOOD = ("windmills_advance", "efficient_logistics", "more_merchants_age_of_trad")
+
+
+def _scalars(adv: st.Advance, key: str) -> list[float]:
+    return [float(s.value) for s in adv.body if s.key == key and not s.is_block]
+
+
+def _peasant_food(adv: st.Advance) -> float:
+    return round(sum(_scalars(adv, "global_peasants_food_consumption")), 5)
+
+
+def test_age_farming_advances_open_each_free_tree_and_give_peasant_food_back(after: dict[str, st.Advance]) -> None:
+    """Each of the four sits in its age, directly under that age's free root (vanilla's depth 0 advance outside every
+    institution), needs no institution, has no potential or allow (every country may take it), keeps the age's normal
+    research cost and carries the AI weight and its peasant food line."""
+    inside = it.inside_institutions(after)
+    free = it.free_advances(after)
+    for key, (age, food) in AGE_FARMING.items():
+        adv, root = after[key], after[AGE_FARMING_ROOTS[key]]
+        assert adv.age == age, key
+        assert adv.requires == [AGE_FARMING_ROOTS[key]], key
+        assert root.age == age and not root.requires and st._last_scalar(root.body, "depth") == "0", key
+        assert key in free and key not in inside and AGE_FARMING_ROOTS[key] not in inside, key
+        assert not {"potential", "allow", "research_cost"} & {s.key for s in adv.body}, key
+        weights = [s for s in adv.body if s.key == "ai_weight"]
+        assert len(weights) == 1 and st._flat(weights[0]) == "ai_weight = { add = 300 }", key
+        assert _peasant_food(adv) == food, key
+
+
+def test_peasant_food_base_value_and_its_give_backs_add_up() -> None:
+    """The country base value (+25 %) against what the advances give back: the three first-age ones 5 % each (held at
+    the start by starting technology groups 7, 8, 9), the four age advances 5 / 5 / 6 / 6 %. A country holding all
+    seven eats 12 % less than the base before every other food advance."""
+    base = MOD / "in_game/common/auto_modifiers/pp_country_base_values.txt"
+    text = re.sub(r"#[^\n]*", "", base.read_text(encoding="utf-8-sig"))
+    found = re.findall(r"\bglobal_peasants_food_consumption\s*=\s*(-?[\d.]+)", text)
+    assert found == ["0.25"]
+    first = (MOD / "in_game/common/advances/pp_x_peasant_food_advances.txt").read_text(encoding="utf-8-sig")
+    back_first = [float(re.search(rf"(?m)^INJECT:{key} = \{{ global_peasants_food_consumption = (-[\d.]+) \}}", first).group(1))
+                  for key in FIRST_AGE_PEASANT_FOOD]
+    assert back_first == [-0.05] * 3
+    back_ages = sum(food for _, food in AGE_FARMING.values())
+    assert round(back_ages, 5) == -0.22
+    assert round(float(found[0]) + sum(back_first) + back_ages, 5) == -0.12
 
 
 def test_the_rule_names_what_it_must(config: it.Config, info: it.Buildings, before: dict[str, st.Advance]) -> None:

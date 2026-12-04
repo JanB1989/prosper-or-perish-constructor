@@ -291,3 +291,36 @@ def test_linear_engine_promotion_follows_the_rgo_not_the_population():
     assert abs(est["nobles"] - 0.6) < 1e-9                                   # per-1,000 share where no linear term
     raw = sp.StartConfig.from_raw({"engine_promotion_linear": {"town": {"laborers": [1, "0.02", 0]}}})
     assert raw.engine_promotion_linear == {"town": {"laborers": (1.0, 0.02, 0.0)}}
+
+
+# ------------------------------------------------------------------ country-wide peasant food (Early food set 2)
+def test_country_peasant_food_adds_the_give_backs_a_group_holds():
+    advances = {"windmills_advance": -0.05, "efficient_logistics": -0.05, "more_merchants_age_of_trad": -0.05}
+    levels = {"windmills_advance": 7, "efficient_logistics": 8, "more_merchants_age_of_trad": 9}
+    got = sp.country_peasant_food(0.25, advances, levels, {"CHI": 9, "FRA": 8, "CAS": 7, "MAL": 5})
+    assert got == {"CHI": 0.1, "FRA": 0.15, "CAS": 0.2, "MAL": 0.25}
+
+
+def test_the_mod_files_give_the_configured_base_and_give_backs():
+    from pathlib import Path
+
+    from prosper_or_perish_constructor import start_technology
+
+    repo = Path(__file__).resolve().parents[1]
+    mod = repo / "mod" / "pp"
+    assert sp.load_peasant_food_base(mod) == 0.25
+    advances = sp.load_peasant_food_advances(mod)
+    assert advances == {"windmills_advance": -0.05, "efficient_logistics": -0.05, "more_merchants_age_of_trad": -0.05}
+    levels = start_technology.load_ladder(repo).levels
+    assert [levels[a] for a in advances] == [7, 8, 9]
+
+
+def test_peasants_eat_their_rate_times_the_owners_modifier_and_unowned_land_none():
+    sim = Simulation.__new__(Simulation)
+    sim.food = {"peasants": 1.0, "laborers": 1.25, "nobles": 20.0}
+    sim.peasant_food_base = 0.25
+    sim.peasant_food_by_owner = {"CHI": 0.1}
+    assert abs(sim.pop_food_rate("CHI", "peasants") - 1.1) < 1e-9
+    assert abs(sim.pop_food_rate("XYZ", "peasants") - 1.25) < 1e-9     # an owner without a ladder group: the base
+    assert sim.pop_food_rate(None, "peasants") == 1.0                    # unowned land: no country modifiers
+    assert sim.pop_food_rate("CHI", "nobles") == 20.0                    # other classes eat their own rate

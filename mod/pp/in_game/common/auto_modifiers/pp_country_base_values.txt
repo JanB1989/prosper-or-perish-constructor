@@ -71,5 +71,8 @@ TRY_INJECT:country_base_values = {
 	mercenary_maintenance_efficiency = 0.00001
 	# 2026-12-03 (Jan): peasants eat 10 % more everywhere; three first-age advances held by the advanced realms at the start
 	# take 5 % each back (advances/pp_x_peasant_food_advances.txt), so the less advanced get less from their land.
-	global_peasants_food_consumption = 0.10
+	# 2026-12-04 (Jan, Early food set 2: food tighter at the start, easing over the ages): 25 % more; four new advances,
+	# one at the start of the free tree of each of the ages 3-6, take 5 / 5 / 6 / 6 % back
+	# (advances/pp_age_farming_advances.txt); the seven together give back 37 %, 12 points more than this.
+	global_peasants_food_consumption = 0.25
 }

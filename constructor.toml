@@ -920,7 +920,7 @@ town = 10000
 city = 25000
 megalopolis = 40000
 # Pops the engine promotes out of the peasants when a campaign starts (per 1,000 pops of the location, by rank),
-# beyond what the pops setup file defines. Nobles eat 25x a peasant, so this is most of a town's food demand.
+# beyond what the pops setup file defines. Nobles eat 20x a peasant (25x until 2026-12-04), so this is most of a town's food demand.
 # Fitted to a one-month reference save on 2026-09-22; `uv run ppc worldbuilder food-check --save <file>` refits it.
 [worldbuilder.start.engine_promotion.rural_settlement]
 nobles = 2.7

@@ -2976,6 +2976,25 @@ Jan: "fix the simulation so that you get it actually right. And then adjust." De
 - `tests/test_start_food_reference.py`: the game side moves only by its own free-land relief at today's line; the
   references are to be rebuilt from a new game (TODO in the test).
 
+## Start food buildings obey the pool balance (2026-12-05, Jan; build and full suite pass, not tested in game)
+
+A start building whose purpose is food stands only where its pool's settled balance is below `food_target_ratio`
+(`Simulation.food_need`). Details and numbers: `docs/game_start_food.md` "Food buildings obey the balance".
+
+- Food-only: the generic fishing / forest villages (`place_rural_villages`, up to 2 each per location; before, every
+  location), the city Tavern minimum (`ensure_city_taverns`, list `fed`), the short-capital Tavern (now below the
+  target, not plain demand), and the food chain (deficit farms, Cookshops, Taverns, already sized to the need).
+  Purveyor's Stores stand in surplus pools by design; they follow the market's Tavern demand.
+- Kept: processors (a fish / game RGO's villages), orchards and sheep on fruit / wool RGOs, the crop farms of the crop
+  allocation (goods), improvements, the setup's buildings, both Granary rules (report only: a Granary lowers the
+  settled balance, the larger store reads a lower step of the store curve).
+- Report `food_stages` (per region after setup, goods, villages, deficit, city_taverns, short_taverns, granaries) and
+  `artifacts/data/worldbuilder/food_simulation/food_stages.csv` (per pool). Tests in `tests/test_start_simulation.py`.
+- Effect is small (W Europe settled +13.1 -> +12.8 %, world +17.4 -> +16.6): the fixed rules added little net food.
+  The surplus left is the target's own basis (prosperity and winter, about 10 points in Europe), whole levels in short
+  pools (W Europe +4.3 points over the target), the goods farms and subsistence (South Asia +25 % before any start
+  building).
+
 ## Start Investment Report (2026-11-30)
 
 Jan: the start script hands out buildings nobody paid for; it must show how much gold that is and how unevenly it

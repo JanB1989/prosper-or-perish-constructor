@@ -1682,26 +1682,127 @@ class Simulation:
             ),
         )
 
+    # start buildings that make or store food, for the per-stage report (food_stage)
+    FOOD_STAGE_BUILDINGS = (*sp.FARMS, "fishing_village", "ocean_fishery", "forest_village", "camel_herders",
+                            "cookshop", "tavern", "purveyors_store", "grange", "granary")
+
+    def food_stage(self, label):
+        """Record the settled food balance per region and the food building levels at this point of the placement
+        (2026-12-05, Jan: the start food buildings obey the pool balance; report ``food_stages``). ``balance_pct`` is
+        the planner's view (supply - demand with prosperity and winter, in % of the pops' base consumption),
+        ``balance_ex_pct`` the comparison's (prosperity 0, no winter: start_food_reference.balance_share)."""
+        if not getattr(self, "record_food_stages", True):
+            return
+        from .start_food_reference import balance_share, model_regions
+
+        b = self.budgets()
+        target = float(self.start.food_target_ratio)
+        regions = model_regions(b)
+        out = defaultdict(lambda: defaultdict(float))
+        for r in b.values():
+            for reg in (r.get("region6") or "Other", "World"):
+                a = out[reg]
+                a["pools"] += 1
+                a["pools_below_target"] += r["supply"] + 1e-6 < r["demand"] * target
+                a["pools_short"] += r["supply"] + 1e-6 < r["demand"]
+                a["demand"] += r["demand"]
+                a["supply"] += r["supply"]
+                a["base"] += r["demand_raw"]
+                a["over_target"] += max(0.0, r["supply"] - r["demand"] * target)
+                a["under_target"] += max(0.0, r["demand"] * target - r["supply"])
+        group_of = {t: g for g, tags in self.groups.items() for t in tags}
+        levels = defaultdict(Counter)
+        for tag, counts in self.counts.items():
+            g = group_of.get(tag)
+            if g is None or g not in b:
+                continue
+            reg = b[g].get("region6") or "Other"
+            for key in self.FOOD_STAGE_BUILDINGS:
+                if counts[key]:
+                    levels[reg][key] += counts[key]
+                    levels["World"][key] += counts[key]
+        stage = {}
+        for reg, a in sorted(out.items()):
+            base = a["base"] or 1.0
+            stage[reg] = {
+                "pools": int(a["pools"]),
+                "pools_below_target": int(a["pools_below_target"]),
+                "pools_short": int(a["pools_short"]),
+                "balance_pct": round(100.0 * (a["supply"] - a["demand"]) / base, 1),
+                "balance_ex_pct": balance_share(regions[reg], game=False),
+                "over_target_pct": round(100.0 * a["over_target"] / base, 1),
+                "under_target_pct": round(100.0 * a["under_target"] / base, 1),
+                "levels": dict(sorted(levels[reg].items())),
+            }
+        self.__dict__.setdefault("food_stages", {})[label] = stage
+        pools = self.__dict__.setdefault("food_stage_pools", {})
+        for g, r in b.items():
+            row = pools.setdefault(g, {"owner": g[0], "province": g[1], "region6": r.get("region6") or "Other",
+                                       "demand_base": r["demand_raw"]})
+            row[f"{label}_supply"] = r["supply"]
+            row[f"{label}_demand"] = r["demand"]
+            for kind, keys in (("farms", sp.FARMS), ("villages", ("fishing_village", "ocean_fishery", "forest_village",
+                                                                  "camel_herders")),
+                               ("cookshops", ("cookshop",)), ("taverns", ("tavern",)),
+                               ("packers", ("purveyors_store", "grange")), ("granaries", ("granary",))):
+                row[f"{label}_{kind}"] = sum(self.counts[t][k] for t in self.groups[g] for k in keys)
+
     def place(self):
+        self.food_stage("setup")
         for tag in sorted(self.locations):
             loc = self.locations[tag]
             proc = sp.processor_for(loc, self.start.processors)
             if proc:
                 self.add(tag, proc[0], max(0, proc[1] - self.counts[tag][proc[0]]))
-            # A small starting rural economy wherever the actual gates permit it (not only on matching resource
-            # deposits). Food-neutral (a farm level yields what its peasants gave in subsistence) but the villages'
-            # worker provisions are the baseline victuals supply, so they come before the food chain. They draw on
-            # the peasant work share only; the Cookshops' conversion share stays available.
             farm = sp.farm_for(loc)
             if farm:
                 self.add(tag, farm, self.start.max_farm_levels_per_location)
             elif self.crop_cfg is not None and sp.crop_location(loc):
                 self.place_crops(tag)
-            for key in ("fishing_village", "forest_village"):
-                self.add(tag, key, max(0, 2 - self.counts[tag][key]))
+        self.food_stage("goods")
+        self.place_rural_villages()
+        self.food_stage("villages")
         self.place_food_chain()
+        self.food_stage("short_taverns")
         self.place_granaries()
+        self.food_stage("granaries")
         self.place_construction_materials()
+
+    def food_need(self, budgets=None):
+        """Food per month each pool lacks to reach the planner's target: max(0, demand x ``food_target_ratio`` -
+        supply) on the settled budget. The one test every food-only start building passes (2026-12-05, Jan: a start
+        building whose purpose is food stands only where its pool is below the target)."""
+        b = self.budgets() if budgets is None else budgets
+        target = float(self.start.food_target_ratio)
+        return {g: max(0.0, r["demand"] * target - r["supply"]) for g, r in b.items()}
+
+    def place_rural_villages(self):
+        """Up to two fishing and two forest village levels per location: a small rural economy wherever the gates
+        permit it, not only on a fish or game RGO (those get theirs from the processors). Since 2026-12-05 (Jan) a
+        food-only placement: only in pools below the food target, one level at a time over the pool's locations (most
+        people first) while the pool's remaining need lasts, each level only where it adds at least
+        ``deficit_farm_min_net_food`` (its flat and Province Food less its peasants' subsistence). Before, every
+        location got them, also in pools that already fed themselves."""
+        keys = [k for k in ("fishing_village", "forest_village") if k in self.numbers]
+        floor = float(self.food_model.deficit_farm_min_net_food)
+        need = self.food_need()
+        report = {"pools_at_target": sum(1 for n in need.values() if n <= 1e-6), "pools_below_target": 0, "levels": 0}
+        self.rural_villages = report
+        for group in sorted((g for g, n in need.items() if n > 1e-6), key=lambda g: (-need[g], g)):
+            report["pools_below_target"] += 1
+            remaining = need[group]
+            open_ = sorted(self.groups[group], key=lambda t: (-self.base[t]["population"], t))
+            while remaining > 1e-6 and open_:
+                for tag in list(open_):
+                    key = next((k for k in keys if self.counts[tag][k] < 2 and self.farm_net_food(tag, k) >= floor
+                                and self.add(tag, k, 1)), None)
+                    if key is None:
+                        open_.remove(tag)
+                        continue
+                    remaining -= self.farm_net_food(tag, key)
+                    report["levels"] += 1
+                    if remaining <= 1e-6:
+                        break
 
     # ------------------------------------------------------------------ start Granaries (2026-10-06, Jan)
     GRANARY = "granary"
@@ -2240,7 +2341,9 @@ class Simulation:
                 "victuals_demand": round(demand_after, 1),
                 "covered": round(supply_after / demand_after, 3) if demand_after else None,
             }
+        self.food_stage("deficit")
         self.ensure_city_taverns(self.market_slack)
+        self.food_stage("city_taverns")
         self.ensure_short_capital_taverns(self.market_slack)
         self.unallocated_yards = dict(self.market_slack)
 
@@ -2364,12 +2467,15 @@ class Simulation:
         """Every city that is a province capital gets a Tavern, even if it initially lies idle (Taverns stand only in
         towns and larger that are province capitals since 2026-10-01; other cities are listed under not_capital).
 
-        This minimum is independent of deficit and the ordinary one-direction
-        trade policy. Do not count extra food without both workers and Victualling Yards.
+        Since 2026-12-05 (Jan) a food-only placement like every other start Tavern: only where the city's pool is
+        below the food target (``food_need``); cities whose pool already meets it are listed under ``fed``. A Tavern
+        that stands counts its food (the budget runs every standing level at the staffed share), so before this the
+        minimum added food to pools that fed themselves.
         """
-        self.city_tavern_minimum = {"cities": 0, "added": 0, "idle": [], "packing": [], "not_capital": []}
+        self.city_tavern_minimum = {"cities": 0, "added": 0, "idle": [], "packing": [], "not_capital": [], "fed": []}
         key = self.TAVERN
         group_for = {tag: group for group, tags in self.groups.items() for tag in tags}
+        need = self.food_need()
         for tag in sorted(self.locations):
             if self.base[tag].get("location_rank") not in ("city", "megalopolis"):
                 continue
@@ -2378,6 +2484,9 @@ class Simulation:
                 self.city_tavern_minimum["not_capital"].append(tag)
                 continue
             if self.counts[tag][key] >= 1:
+                continue
+            if need.get(group_for[tag], 0.0) <= 1e-6:
+                self.city_tavern_minimum["fed"].append(tag)
                 continue
             if self.yard_levels(self.groups[group_for[tag]]):
                 self.city_tavern_minimum["packing"].append(tag)   # never both directions in one province
@@ -2405,8 +2514,9 @@ class Simulation:
                 self.city_tavern_minimum["idle"].append(tag)
 
     def ensure_short_capital_taverns(self, units):
-        """Last step of the food chain (2026-10-07, Jan): every pool still short of food after farms, Cookshops and
-        Taverns gets one Tavern level at its province capital, also where the market has no victuals for it yet (trade
+        """Last step of the food chain (2026-10-07, Jan): every pool still below the food target (``food_need``; plain
+        demand until 2026-12-05) after farms, Cookshops and Taverns gets one Tavern level at its province capital, also
+        where the market has no victuals for it yet (trade
         is expected to bring them). Like the city minimum: it is staffed and its food counted only while the market's
         spare victuals (``units``) last, otherwise it stands idle; never in a province that packs victuals."""
         key = self.TAVERN
@@ -2415,9 +2525,11 @@ class Simulation:
         if key not in self.numbers:
             return
         budgets = self.budgets()
+        # short = below the planner's food target (2026-12-05: the target, not plain demand, as every food-only rule)
+        need = self.food_need(budgets)
         num = self.numbers[key]
-        for group in sorted(budgets, key=lambda g: (-budgets[g]["shortfall"], g)):
-            if budgets[group]["shortfall"] <= 1e-6:
+        for group in sorted(budgets, key=lambda g: (-need[g], g)):
+            if need[group] <= 1e-6:
                 continue
             report["pools_short"] += 1
             tags = self.groups[group]
@@ -2888,6 +3000,9 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
     sim.budgets()   # leaves the settled per-location state for the validator
     versus_game = sfr.compare(repo, budgets, day0, sim.store_rules)
     pl.DataFrame(sim.audit).write_csv(folder / "building_caps.csv")
+    if getattr(sim, "food_stage_pools", None):
+        stage_rows = list(sim.food_stage_pools.values())
+        pl.DataFrame(stage_rows, infer_schema_length=None).write_csv(folder / "food_stages.csv")
     pl.DataFrame(
         sim.trimmed,
         schema={
@@ -3018,6 +3133,9 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
             "catchments": sim.victuals,
         },
         "granary_start": getattr(sim, "granary_start", {}),
+        # settled food balance and food building levels per region after each placement stage (2026-12-05)
+        "food_stages": getattr(sim, "food_stages", {}),
+        "rural_villages": getattr(sim, "rural_villages", {}),
         "construction_materials": getattr(sim, "construction", {}),
         "food_model": {
             "structural_short_pools": sum(1 for b in sim.before_trade.values() if b["structural_balance"] < 0),

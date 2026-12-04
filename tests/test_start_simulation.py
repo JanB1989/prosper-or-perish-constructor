@@ -305,6 +305,70 @@ def test_every_city_gets_a_tavern_even_without_workers_or_yards():
     assert sim.verify() == 2
 
 
+def test_city_tavern_minimum_skips_a_city_whose_pool_meets_the_food_target():
+    """2026-12-05 (Jan): the city minimum is a food-only Tavern; a city whose pool already feeds itself to the target
+    gets none (listed under ``fed``), a city whose pool is below it still does."""
+    sim = budget_simulation()
+    for tag in ("donor", "town"):
+        sim.base[tag]["location_rank"] = "city"
+        sim.base[tag]["is_province_capital"] = True
+    sim.rules.buildings["tavern"] = block("city = yes megalopolis = yes max_levels = 10")
+    need = sim.food_need()
+    assert need[("AAA", "donor")] == 0 < need[("AAA", "town")]
+    sim.ensure_city_taverns({})
+    assert sim.counts["donor"]["tavern"] == 0 and sim.city_tavern_minimum["fed"] == ["donor"]
+    assert sim.counts["town"]["tavern"] == 1
+
+
+def village_simulation():
+    """budget_simulation with fishing and forest villages (2.5 net food a level after the peasant's 1.5 subsistence)
+    and a small pool just below the target."""
+    sim = budget_simulation()
+    for key in ("fishing_village", "forest_village"):
+        sim.rules.buildings[key] = block("town = yes rural_settlement = yes max_levels = 10")
+        sim.numbers[key] = {"employment_size": 1, "pop_type": "peasants", "local_monthly_food": 4.0}
+    # 10k peasants (15 food) and 5k clergy: eats 15, target 16.5 -> one village level (2.5) meets it
+    sim.pops["village"] = [sp.Pop("peasants", 10, "a", "r"), sp.Pop("clergy", 5, "a", "r")]
+    sim.owners["village"] = "AAA"
+    sim.locations["village"] = {"region": "test"}
+    sim.groups[("AAA", "village")] = ["village"]
+    sim.catchments[("AAA", "village")] = "shared"
+    sim.base["village"] = {"location_rank": "town", "population": 15, "modifiers": {"local_population_capacity": 1000}}
+    sim.workers()
+    return sim
+
+
+def test_rural_villages_only_in_pools_below_the_food_target_and_only_until_they_meet_it():
+    sim = village_simulation()
+    before = sim.food_need()
+    assert before[("AAA", "donor")] == 0 and 0 < before[("AAA", "village")] < 2.5
+    sim.place_rural_villages()
+    villages = ("fishing_village", "forest_village")
+    # the donor feeds itself far beyond the target: no food-only level, though it has the peasants and the room
+    assert sum(sim.counts["donor"][k] for k in villages) == 0
+    # the short pool gets exactly the one level that brings it to the target
+    assert sum(sim.counts["village"][k] for k in villages) == 1
+    assert sim.food_need()[("AAA", "village")] == 0
+    assert sim.rural_villages["levels"] == 1
+
+
+def test_no_food_only_start_building_lands_in_a_pool_at_the_food_target():
+    """The whole placement (villages, food chain, city and short-capital Taverns): a pool that meets the target
+    before the food rules gets none of their buildings; the pools below it are brought to it where the rules can."""
+    sim = village_simulation()
+    sim.base["donor"]["location_rank"] = "city"
+    sim.base["donor"]["is_province_capital"] = True
+    sim.rules.buildings["tavern"] = block("town = yes city = yes rural_settlement = yes max_levels = 10")
+    sim.rules.buildings["cookshop"] = block("town = yes city = yes rural_settlement = yes max_levels = 10")
+    sim.place()
+    food_only = ("fishing_village", "forest_village", "cookshop", "tavern")
+    assert sum(sim.counts["donor"][k] for k in food_only) == 0
+    assert sim.food_need()[("AAA", "village")] == 0
+    stages = sim.food_stages
+    assert list(stages) == ["setup", "goods", "villages", "deficit", "city_taverns", "short_taverns", "granaries"]
+    assert stages["setup"]["World"]["pools_below_target"] >= stages["granaries"]["World"]["pools_below_target"]
+
+
 def test_budget_counts_province_food_of_staffed_levels_unscaled():
     sim = budget_simulation()
     sim.numbers["farm"] = {"employment_size": 1, "pop_type": "peasants", "local_monthly_food": 1.5}

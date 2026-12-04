@@ -8,7 +8,8 @@
 # trees hold no economy, listed in [free_economy] of config/institution_trees.toml (tests/test_institution_trees.py).
 # The AI picker ignores research cost and values peasant food little, so each carries the top weight the mod uses for a
 # plain advance (Written Alphabet, config/starting_technology.toml [ai_weight]): every AI takes it early in its age.
-# Start food set 3 (2026-12-04, Jan): base value +35 %, each of the four gives 8 % back (were 5 / 5 / 6 / 6).
+# Start food set 3 (2026-12-04, Jan): base value +35 %, each of the four gave 8 % back; the same night back to the base
+# value +25 % and 5 / 5 / 6 / 6 % (Jan, after the test game: the +10 % hit South Asia, not Europe).
 # Research cost: the age's normal one. Icons: vanilla country advances about farming.
 
 # Age of Discovery: two harvests a year from the same field (early-ripening rice, winter grain after the summer crop).
@@ -16,7 +17,7 @@ pp_double_cropping_advance = {
 	age = age_3_discovery
 	icon = ayu_floating_rice
 	requires = surgery_advance
-	global_peasants_food_consumption = -0.08
+	global_peasants_food_consumption = -0.05
 	ai_weight = { add = 300 }
 }
 
@@ -25,7 +26,7 @@ pp_green_manuring_advance = {
 	age = age_4_reformation
 	icon = fla_prospering_agriculture
 	requires = pharmacology_advance
-	global_peasants_food_consumption = -0.08
+	global_peasants_food_consumption = -0.05
 	ai_weight = { add = 300 }
 }
 
@@ -34,7 +35,7 @@ pp_agricultural_manuals_advance = {
 	age = age_5_absolutism
 	icon = dan_danish_agriculture
 	requires = sanitation_advance
-	global_peasants_food_consumption = -0.08
+	global_peasants_food_consumption = -0.06
 	ai_weight = { add = 300 }
 }
 
@@ -43,6 +44,6 @@ pp_selective_breeding_advance = {
 	age = age_6_revolutions
 	icon = zmw_experienced_cattle_herder
 	requires = vaccination_advance
-	global_peasants_food_consumption = -0.08
+	global_peasants_food_consumption = -0.06
 	ai_weight = { add = 300 }
 }

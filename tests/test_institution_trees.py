@@ -104,10 +104,10 @@ AGE_FARMING_ROOTS = {
     "pp_selective_breeding_advance": "vaccination_advance",
 }
 AGE_FARMING = {   # advance -> (age, global_peasants_food_consumption)
-    "pp_double_cropping_advance": ("age_3_discovery", -0.08),
-    "pp_green_manuring_advance": ("age_4_reformation", -0.08),
-    "pp_agricultural_manuals_advance": ("age_5_absolutism", -0.08),
-    "pp_selective_breeding_advance": ("age_6_revolutions", -0.08),
+    "pp_double_cropping_advance": ("age_3_discovery", -0.05),
+    "pp_green_manuring_advance": ("age_4_reformation", -0.05),
+    "pp_agricultural_manuals_advance": ("age_5_absolutism", -0.06),
+    "pp_selective_breeding_advance": ("age_6_revolutions", -0.06),
 }
 FIRST_AGE_PEASANT_FOOD = ("windmills_advance", "efficient_logistics", "more_merchants_age_of_trad", "meritocracy_advance")
 
@@ -139,19 +139,20 @@ def test_age_farming_advances_open_each_free_tree_and_give_peasant_food_back(aft
 
 
 def test_peasant_food_base_value_and_its_give_backs_add_up() -> None:
-    """The country base value (+35 %, Start food set 3) against what the advances give back: the four first-age ones
-    5 % each (windmills, efficient logistics, merchant guilds, meritocracy), the four age advances 8 % each. A country
-    holding all eight eats 20 % less than the base before every other food advance."""
+    """The country base value (+25 %; +35 % for a few hours of 2026-12-04, Start food set 3) against what the advances
+    give back: the four first-age ones 5 % each (windmills, efficient logistics, merchant guilds, meritocracy), the four
+    age advances 5 / 5 / 6 / 6 %. A country holding all eight eats 17 % less than the base before every other food
+    advance."""
     base = MOD / "in_game/common/auto_modifiers/pp_country_base_values.txt"
     text = re.sub(r"#[^\n]*", "", base.read_text(encoding="utf-8-sig"))
     found = re.findall(r"\bglobal_peasants_food_consumption\s*=\s*(-?[\d.]+)", text)
-    assert found == ["0.35"]
+    assert found == ["0.25"]
     first = (MOD / "in_game/common/advances/pp_x_peasant_food_advances.txt").read_text(encoding="utf-8-sig")
     back_first = [float(re.search(rf"(?m)^INJECT:{key} = \{{ global_peasants_food_consumption = (-[\d.]+) \}}", first).group(1))
                   for key in FIRST_AGE_PEASANT_FOOD]
     assert back_first == [-0.05] * 4
     back_ages = sum(food for _, food in AGE_FARMING.values())
-    assert round(back_ages, 5) == -0.32
+    assert round(back_ages, 5) == -0.22
     assert round(float(found[0]) + sum(back_first) + back_ages, 5) == -0.17
 
 

@@ -833,8 +833,8 @@ def pools_from_simulation(sim, budgets: Mapping[tuple, Mapping[str, Any]]) -> li
         return summed(body).get("local_migration_attraction", 0.0) if body is not None else 0.0
 
     def rate(owner, kind):   # the pop type's rate; peasants with the owner's country-wide peasant food modifier
-        own = getattr(sim, "pop_food_rate", None)
-        return float(own(owner, kind)) if own is not None else float(sim.food.get(kind, 0.0))
+        own = getattr(sim, "pop_food_rate", None)   # (the settled one: the advances of the first five years)
+        return float(own(owner, kind, True)) if own is not None else float(sim.food.get(kind, 0.0))
 
     for group, tags in sim.groups.items():
         b = budgets[group]

@@ -74,6 +74,13 @@ class FoodModelConfig:
         if self.start_store_months > 0 and consumption > 0 and balance > 0:
             store = min(store, self.start_store_months * consumption)
         return store
+    # Taverns run as far as the game staffs them (third round, 2026-12-04, start_food_europe_gap.md section 4.1):
+    # staffed levels / standing levels; 1.0 = every standing level (test fixtures)
+    tavern_staffed_share_settled: float = 1.0
+    tavern_staffed_share_day0: float = 1.0
+    # the settled store: the start store (after the start store cut) refilled month by month at the pool's settled
+    # balance for this many months (the validator's own store rule, food_sim: no decay); 0 = the full store
+    settled_refill_months: float = 0.0
     tribal_share_food: float = 2.0                   # tribesmen pop_percentage_impact local_monthly_food: food of a fully
                                                      # tribal location, scaled by the tribal share (pp_pop_adjustments.txt)
     # placement v2
@@ -129,7 +136,8 @@ class FoodModelConfig:
                      "harbor_yard_victuals_per_level", "cookshop_serve_share", "cookshop_drink_food",
                      "victuals_target", "yard_surplus_share", "yard_min_capacity_months", "harbor_yard_min_capacity_months",
                      "yard_min_level_share", "serve_raw_goods_share", "deficit_farm_min_net_food", "granary_store_months", "granary_capacity_months", "granary_capacity_min_people",
-                     "raw_goods_per_rgo_k", "serve_fallback_raw_goods_share", "import_priority_coverage"):
+                     "raw_goods_per_rgo_k", "serve_fallback_raw_goods_share", "import_priority_coverage",
+                     "tavern_staffed_share_settled", "tavern_staffed_share_day0", "settled_refill_months"):
             if name in raw:
                 kwargs[name] = float(raw[name])
         return cls(**kwargs)

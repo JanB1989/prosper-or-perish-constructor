@@ -2989,8 +2989,9 @@ Sized in a replay of Jan's test game; these numbers replace the ones for the sam
   give-backs; neither the starting technology pass nor the institution trees pass rewrites it, so the plain inject
   stands in the compiled mod). The start model reads it like the others (`start_placement.load_peasant_food_advances`,
   held by `start_technology.start_holdings`).
-- **Peasants eat more at the base:** country base value `global_peasants_food_consumption` 0.25 -> 0.35.
-- **The four age farming advances** give 8 % back each (were 5 / 5 / 6 / 6). All eight give-backs together: 52 %, 17
+- **Peasants eat more at the base:** country base value `global_peasants_food_consumption` 0.25 -> 0.35 (back to 0.25
+  the same night, see "Start food model, third round").
+- **The four age farming advances** give 8 % back each (were 5 / 5 / 6 / 6; back to those the same night). All eight give-backs together: 52 %, 17
   points more than the base takes. Start modifiers: 1,429 countries +35 %, 737 +30 %, 17 +25 %, 152 +20 %, 16 +15 %.
 - **Available free land reined in, abundant kept:** `available_free_land` `local_peasants_food_consumption` -0.175 ->
   -0.05 (`static_modifiers/pp_capacity_pressure_effects.txt`); `abundant_free_land` stays -0.3. The start model reads it
@@ -3008,6 +3009,44 @@ Sized in a replay of Jan's test game; these numbers replace the ones for the sam
   played on the old numbers, so the comparison tests move the game side of the terms the set changed by the model's own
   response measured before / after on 0.11 (`SET3_BALANCE_SHIFT`, `SET3_DAY0_SHIFT`, `SET3_FREE_LAND_RATIO`); the
   references were not rebuilt. Rebuild them from saves of a set-3 build to drop the shifts.
+
+## Start food model, third round, 2026-12-04 night, Jan (build and full suite pass, not tested in game)
+
+Jan: "fix the simulation so that you get it actually right. And then adjust." Details and numbers: `docs/game_start_food.md`
+"Third round"; source `pp_workspace/demand_study/start_food_europe_gap.md`.
+
+- What the game does in its first five years comes from its own saves (`tools/start_food_game_rates.py` writes
+  `config/start_food_ai_adoptions.csv`, `start_food_ai_advances.csv`, `start_job_fill.csv`, `start_peasant_literacy.csv`;
+  rebuild them with the references from a new game): the food privileges and policies the AI enacted in both runs
+  (settled budget; day 0 only the first month's), the peasant food advances it held in 1342 (settled), the jobs it fills
+  in buildings without food, the peasants' start literacy.
+- Taverns run at the game's staffed share (`[worldbuilder.start.food_model] tavern_staffed_share_settled` 0.27,
+  `_day0` 0.38), limited by the victuals their market makes (no start victuals stock since set 3).
+- The settled store: the start store cut, then 60 months of the validator's refill (`settled_refill_months`).
+- Mod: base value `global_peasants_food_consumption` 0.35 -> 0.25 and the four age farming advances -0.08 -> -0.05 /
+  -0.05 / -0.06 / -0.06 (Jan, after the test game: the +10 % hit South Asia, not Europe); meritocracy -0.05, available
+  free land -0.05 and no start victuals stock stay. `food_target_ratio` 0.85 -> 1.0.
+- `tests/test_start_food_reference.py`: the game side moves only by its own free-land relief at today's line; the
+  references are to be rebuilt from a new game (TODO in the test).
+
+## Start food buildings obey the pool balance (2026-12-05, Jan; build and full suite pass, not tested in game)
+
+A start building whose purpose is food stands only where its pool's settled balance is below `food_target_ratio`
+(`Simulation.food_need`). Details and numbers: `docs/game_start_food.md` "Food buildings obey the balance".
+
+- Food-only: the generic fishing / forest villages (`place_rural_villages`, up to 2 each per location; before, every
+  location), the city Tavern minimum (`ensure_city_taverns`, list `fed`), the short-capital Tavern (now below the
+  target, not plain demand), and the food chain (deficit farms, Cookshops, Taverns, already sized to the need).
+  Purveyor's Stores stand in surplus pools by design; they follow the market's Tavern demand.
+- Kept: processors (a fish / game RGO's villages), orchards and sheep on fruit / wool RGOs, the crop farms of the crop
+  allocation (goods), improvements, the setup's buildings, both Granary rules (report only: a Granary lowers the
+  settled balance, the larger store reads a lower step of the store curve).
+- Report `food_stages` (per region after setup, goods, villages, deficit, city_taverns, short_taverns, granaries) and
+  `artifacts/data/worldbuilder/food_simulation/food_stages.csv` (per pool). Tests in `tests/test_start_simulation.py`.
+- Effect is small (W Europe settled +13.1 -> +12.8 %, world +17.4 -> +16.6): the fixed rules added little net food.
+  The surplus left is the target's own basis (prosperity and winter, about 10 points in Europe), whole levels in short
+  pools (W Europe +4.3 points over the target), the goods farms and subsistence (South Asia +25 % before any start
+  building).
 
 ## Start Investment Report (2026-11-30)
 

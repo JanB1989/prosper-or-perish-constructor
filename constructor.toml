@@ -807,7 +807,7 @@ keep_pops_within_capacity = true
 fill_improvements_to_pops = true      # starting improvement levels rise to their caps where the 1337 pops need the room
 peasant_work_share = 0.6              # share of a location's peasants that may staff rural buildings at start
 max_farm_levels_per_location = 6
-food_target_ratio = 0.85              # province food supply aimed for, relative to what the pops eat. 1.0 until 2026-12-04 (Jan: the start is too rich): the start model still reads the game's surplus about 11 points low, and at 1.0 the planner put back the food the start food set 3 took out (food buildings 6.25 -> 6.92 M gold); 0.85 places what it placed before (6.24 M). 1.1 before 2026-11-30
+food_target_ratio = 1.0               # province food supply aimed for, relative to what the pops eat. 0.85 for a few hours on 2026-12-04 while the start model read the game's surplus about 11 points low (it put the food Start food set 3 took out back at 1.0); 1.0 again since the third correction round of the model (start_food_europe_gap.md). 1.1 before 2026-11-30
 # Subsistence is read from NLocation.SUBSISTENCE_AGRICULTURE.
 subsistence_pop_types = ["peasants", "laborers", "slaves"]
 max_cookshop_levels_per_location = 6
@@ -1054,6 +1054,20 @@ yard_min_level_share = 0.3         # a Yard level once the spare food fills 30 %
 raw_goods_per_rgo_k = 1.5          # raw food goods per 1,000 RGO workers (nb.eu5 median 1.50; Jan 2026-10-03: stays)
 serve_raw_goods_share = 0.2        # share of the market's raw food output new Serve Cookshops may use (nb.eu5: 21 % spare)
 serve_fallback_raw_goods_share = 0.5   # when the market cannot supply the Taverns' victuals
+# Third correction round (2026-12-04, Jan: "fix the simulation so that you get it actually right"; measured in runs
+# bb34ce62 and 14f33d06 by tools/start_food_game_rates.py, pp_workspace/demand_study/start_food_europe_gap.md):
+# a Tavern runs as far as its profit staffs it, not as far as victuals reach. Share of the standing levels staffed:
+# five years in (1342) 0.27 world (W Europe 0.29, E Europe 0.28, MENA 0.21, East Asia 0.25, South Asia 0.42); in the
+# first month 0.38 world (W 0.24, E 0.49), with the start victuals stock that the mod no longer gives (since Start
+# food set 3), so the day-0 value is an upper bound. Both budgets also limit the staffed levels by the victuals their
+# market makes (day 0 plus the engine's own two months of stock): the reference runs fed E Europe's, MENA's and the
+# rest of the world's Taverns partly from that start stock (1342: E Europe made 28 victuals a month, bought 54-56).
+tavern_staffed_share_settled = 0.27
+tavern_staffed_share_day0 = 0.38
+# The settled store: the start store cut ([stored_food] start_store_months) takes every gaining province to that many
+# months on day 32, the stores refill from there (1342: W Europe 18.7-20.5, E Europe 17.0-17.9 months, not 24); the
+# settled budget reads the store curve at the store the validator's rule reaches after this many months of refill.
+settled_refill_months = 60
 
 [worldbuilder.start.construction_materials]
 # Every market gets a minimum monthly supply of lumber, masonry and tools from its starting buildings: AI-queued

@@ -39,18 +39,20 @@ budget models that state rather than the files:
    Re-evaluate shared capacity after each placement. Unknown cap or gate syntax
    stops generation instead of silently granting space.
 3. Reserve available workers for existing buildings. Place configured resource
-   processors, appropriate farms, fishing villages and forest villages where
-   their live gates, caps, available workers and land permit them. Fruit and
-   wool RGOs get an orchard or sheep farm; every other farmable location
-   (farmable RGO or farmland) spreads its farm levels over the crop farms
-   (see *Crop farms at game start*).
+   processors and appropriate farms where their live gates, caps, available
+   workers and land permit them. Fruit and wool RGOs get an orchard or sheep
+   farm; every other farmable location (farmable RGO or farmland) spreads its
+   farm levels over the crop farms (see *Crop farms at game start*). Then up to
+   two fishing and two forest village levels per location, only in pools below
+   the food target (see *Food buildings obey the balance*).
 4. Per market (the nearest starting market centre within the region), run the
    food chain v2 (see *Placement v2*): Cookshops where the market's raw goods
    allow, Taverns sized to each deficit pool's remaining need at its province
    capital, Victualling Yards in surplus pools (well-connected first) until the
    market's victuals cover the Taverns, and further Cookshops where the market
-   cannot. Every city and megalopolis additionally receives at least one Tavern
-   (not in a province with a Victualling Yard). Only the permitted share of local
+   cannot. Every city and megalopolis that is the province capital of a pool below
+   the food target additionally receives at least one Tavern (not in a province
+   with a Victualling Yard). Only the permitted share of local
    peasants becomes laborers, preserving culture, religion and total population.
    Nobles are never fabricated for Taverns or Yards: the engine's setup promotion
    supplies them.
@@ -126,9 +128,10 @@ pools; production = `base_food_consumption + cached_structural_food_change`):
 Peasants eat their rate times (1 + the owner's country-wide peasant food modifier at
 the start): the country base value plus the first-age give-backs its starting
 technology group holds (`start_placement.country_peasant_food`; Early food set 2,
-2026-12-04: +25 %, groups 9 / 8 / 7 / below +10 / +15 / +20 / +25 %; Start food set 3, same day: +35 %, and
-`meritocracy_advance` gives 5 % back too, see "Start food set 3" below). Unowned land carries none of it; laws are not
-read.
+2026-12-04: +25 %, groups 9 / 8 / 7 / below +10 / +15 / +20 / +25 %; Start food set 3, same day: +35 % for a few
+hours, back to +25 % that night, and `meritocracy_advance` gives 5 % back too, see "Start food set 3" below). The
+settled budget adds the peasant food advances the AI researched by 1342 in both reference runs (third round,
+`config/start_food_ai_advances.csv`). Unowned land carries none of it.
 
 Per pool the budget reports `demand` (pops' food plus overpopulation), `R` =
 (subsistence + building food) / demand without trade, `structural_balance`,
@@ -310,6 +313,128 @@ still the old numbers' game); the day-0 country modifier against the month-1 sav
 3,298; farms and other staple buildings 33,029 -> 35,689 levels. Validator: food pools losing >= 25 % 7 -> 12, world
 population +3.95 % -> +3.53 %. The comparison tests move the game side by the model's own before / after change
 (`tests/test_start_food_reference.py`, `SET3_*`) until the references are rebuilt from a set-3 build.
+
+### Third round (2026-12-04 night, Jan: "fix the simulation so that you get it actually right")
+
+The term-by-term closure for Europe (`pp_workspace/demand_study/start_food_europe_gap.md`) named what the model left
+out; this round takes it from the game's own saves (`tools/start_food_game_rates.py`, runs bb34ce62 and 14f33d06):
+
+- **Taverns run as far as they are staffed.** `tavern_staffed_share_settled` 0.27 (1342: W Europe 0.29, E Europe 0.28,
+  world 0.27) and `tavern_staffed_share_day0` 0.38 (month 1, with the start victuals stock the mod no longer gives, so an
+  upper bound) in `[worldbuilder.start.food_model]`; the staffed levels serve, limited by the victuals their market makes
+  (day 0 plus the engine's own two months). The victuals limit stays in the settled budget too: in 1342 E Europe made 28
+  victuals a month and bought 54-56 (MENA 38-40 / 42-48, Other 26-27 / 40-45), the rest came from the start stock and
+  trade, and that stock is gone. Without the limit the model matched the game's Tavern term (W 5.5 / 5.3, E 12.1 / 10.8
+  points of base) but put Taverns where no victuals are made, and the validator lost 173 pools.
+- **Privileges the AI enacts.** `noble_serfdom_rights` and `partial_yield` have empty `potential` and `allow`, so every
+  country can enact them at once; whether the AI does is its choice, the same in both runs for the large countries
+  (Castile, England, Naples, Bohemia, China yes; France, the Mamluks, the Hafsids, Majapahit no). Rule: the settled budget
+  counts every food privilege or policy the AI enacted in both runs (`config/start_food_ai_adoptions.csv`: 231 + 70
+  privileges, 85 policies), the day-0 budget those of the first month (China's of 1337.5.1); a new policy replaces its
+  law's setup policy (`start_food_terms.ai_adoptions`).
+- **Jobs the game does not fill.** Buildings without food fill the share of their jobs the game filled
+  (`config/start_job_fill.csv`, day 0 / settled: market villages 0.45 / 0.21, masons 0.09 / 0.10, sand pits 0.39 / 0.03,
+  breweries 0.36 / 0.00); the rest are jobless and farm. The same workers feed the job room's settled class size.
+- **The store five years in.** The settled budget reads the store curve at the store the validator's own rule reaches
+  60 months in (`settled_refill_months`): the start store cut to 8 months for gaining pools, then the monthly refill.
+  Result by region: W Europe 18.5 (game 18.7-20.5), E Europe 16.5 (17.0-17.9), MENA 17.1 (16.3-17.4), South Asia 17.5
+  (16.5-17.5); East Asia 15.9 against 21.0-21.6 (the model gives it less surplus).
+- **Advances and literacy.** The settled country peasant modifier adds the peasant food advances held in both 1342
+  saves; both budgets read the peasants' start literacy from the month-1 save (`config/start_peasant_literacy.csv`).
+- Not done: the Cookshops and Granges the AI builds in the first five years (validator only, W +0.8, E +1.2 points), and
+  the province-level pattern of the game's residual (flat food 1.1-1.45 x, Provisioning 0.45-0.75 x its rebuilt value).
+
+Same night (Jan): base value back to +25 %, the age advances to 5 / 5 / 6 / 6 %, `food_target_ratio` 1.0 again.
+
+Model against the game on 0.11, before (set 3, ratio 0.85) -> after: settled balance W Europe -7.2 -> +13.0 (game
++26.8), E Europe -5.9 -> +11.4 (+46.2), MENA -11.1 -> +3.8 (+25.1), South Asia +19.6 -> +30.2 (+31.4), East Asia -2.2 ->
++18.0 (+25.3), world +0.5 -> +17.1 (+28.5). At the game's class mix and with the game moved to today's free-land line:
+W Europe +0.7, E Europe -12.6, MENA -1.2, South Asia +0.4, East Asia -0.4, SE Asia -1.9, Other -12.9, world -1.7 (E
+Europe and Other: the Taverns the start stock fed). On 0.11 the raw settled balance stays below the game because the
+RGOs keep their laborers (9.3 M in W Europe against the zero-RGO game's 4.0 M). Planner, start script food gold per
+1,000 people: W Europe 32.1 -> 29.5, E Europe 24.4 -> 24.2, MENA 16.0 -> 15.5, South Asia 10.7 -> 9.7, East Asia 17.2
+-> 13.7. Validator: food pools losing >= 25 % 13 -> 8, starving pools 611 -> 331, world +3.6 % -> +3.9 %.
+
+### Food buildings obey the balance (2026-12-05, Jan)
+
+Jan's goal for the start: food scarce enough that stores sit well below their cap in the first century, recovery slow.
+A start building whose purpose is food now stands only where its pool's settled balance (the budget the planner reads:
+settled class mix, prosperity and winter included) is below `demand x food_target_ratio` (`Simulation.food_need`).
+
+Every rule that places a start building that makes or stores food:
+
+| rule | trigger | since 2026-12-05 |
+| --- | --- | --- |
+| processors: fishing village on a fish RGO (3), forest village on fur / wild game (2) | the RGO | kept (goods) |
+| orchard on fruit, sheep farm on wool (`farm_for`) | the RGO | kept (goods) |
+| crop farms, 6 levels per farmable location (`place_crops`, crop allocation) | farmable RGO or farmland | kept (goods) |
+| generic fishing / forest villages, up to 2 each per location (`place_rural_villages`) | every location the gates allow | food-only: pools below the target, while the need lasts |
+| deficit farms: crop farms, fisheries, orchards, forest villages, flocks (`_feed_with_farms`) | pool below the target | unchanged (already) |
+| Cookshops, Taverns, fallback Cookshops (`place_food_chain`) | pool below the target | unchanged (already) |
+| Purveyor's Stores (`_place_yards`) | the market's Taverns want victuals; stands in a surplus pool | unchanged: it takes food out of its pool |
+| city Tavern minimum (`ensure_city_taverns`) | city or megalopolis province capital | food-only: pools below the target (`fed` lists the rest) |
+| short-capital Tavern (`ensure_short_capital_taverns`) | pool short of plain demand | pool below the target |
+| Granaries, deficit rule and capacity rule | store months, capacity months | kept (they store, they make no food) |
+| improvements, the setup's own buildings, the zero-RGO line's RGO buildings (that branch's code) | - | not touched |
+
+The staple crop farms make goods and Province Food; they keep their rule because the crop allocation exists for the goods
+(wheat, wine, rice ... in every farmable location). The split is the simplest honest one: after the goods farms, a pool
+that meets the target gets no food-only building.
+
+The report's `food_stages` gives the settled balance per region after each step (setup, goods, villages, deficit,
+city_taverns, short_taverns, granaries; `food_stages.csv` per pool). Before the change, in points of the pops' base
+consumption, the planner's balance (prosperity and winter in) moved like this:
+
+| region | setup only | + goods farms | + villages | + deficit rules | + city Taverns | + short-capital Taverns | + Granaries |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| W Europe | -16.9 | -9.9 | -8.8 | +2.8 | +3.1 | +4.3 | +2.7 |
+| E Europe | -17.0 | -12.6 | -10.5 | -0.8 | -0.5 | +0.6 | +0.2 |
+| MENA | -15.5 | -12.9 | -11.4 | -3.6 | -2.9 | -2.5 | -4.0 |
+| South Asia | +20.4 | +21.5 | +22.7 | +25.0 | +25.1 | +25.4 | +23.2 |
+| East Asia | +2.3 | +4.9 | +6.2 | +9.5 | +9.7 | +9.9 | +9.5 |
+| World | -1.1 | +1.9 | +3.3 | +9.1 | +9.4 | +10.0 | +8.7 |
+
+The comparison's balance (prosperity 0, no winter, as `start_food_vs_game.csv`) is 8-10 points higher in every column
+(W Europe +13.1 at the end, -11.4 with the setup's buildings only). The fixed rules added little net food: the villages
+are close to food-neutral (a level gives about what its peasants farmed before), the city minimum about 0.3 points.
+
+Result on 0.11, before -> after (target 1.0; settled balance planner / comparison, %; start script food gold per
+1,000 people):
+
+| region | balance before | balance after | gold / 1,000 before | after |
+| --- | ---: | ---: | ---: | ---: |
+| W Europe | +2.7 / +13.1 | +2.3 / +12.8 | 29.5 | 29.2 |
+| E Europe | +0.2 / +11.8 | -0.1 / +11.6 | 24.2 | 23.8 |
+| MENA | -4.0 / +4.2 | -4.3 / +3.9 | 15.5 | 15.3 |
+| South Asia | +23.2 / +30.3 | +22.5 / +29.6 | 9.7 | 9.7 |
+| East Asia | +9.5 / +18.1 | +8.1 / +16.8 | 13.7 | 12.6 |
+| World | +8.7 / +17.4 | +7.9 / +16.6 | 15.8 | 15.3 |
+
+Levels: generic fishing villages 3,461 -> 2,650, forest villages 6,771 -> 5,238, city minimum Taverns 183 -> 126 (76
+cities fed), Granaries 2,940 -> 3,211 (the capacity rule finds more pools below 24 months). Validator: food pools losing
+>= 25 % 8 -> 8 (all pools 14 -> 14), pinned 1,458 -> 1,456, starving 331 -> 330, world population +3.85 % -> +3.87 %.
+
+What the planner leaves and cannot remove by this rule (W Europe, points of base consumption, after placement):
+
+- **The target's own basis**: the planner aims at demand with the settled prosperity (about 0.48 at a fed store) and
+  winter; that is the 10.5 points between +2.3 and +12.8.
+- **Whole levels in short pools**: pools short before the deficit rules end 11 % above the target (median); 4.3 points
+  in W Europe, 3.9 in E Europe, 2.3 world. A trial that places a level only while the remaining need is at least half of
+  it (not adopted: it conflicts with "until the pool meets the target") took W Europe to -1.8 / +9.1 and E Europe to
+  -3.9 / +8.4, but the validator grew faster (+4.15 %) with more pools pinned (1,805) and starving (391).
+- **Goods farms and the setup**: pools above the target before any food-only rule, 1.7 points in W Europe (0.4 from the
+  setup's buildings alone), 4.4 E Europe, 24.8 South Asia, 8.4 East Asia, 10.0 world; South Asia's surplus is its
+  subsistence (+25 % with the setup's buildings only).
+- **Granaries** lower the balance 1.0-2.2 points: a larger store reads a lower step of the store curve. They keep their
+  rule; with stores meant to sit below the cap, the capacity rule (24 months of consumption) adds room the stores are
+  not meant to fill.
+
+`food_target_ratio` 0.9 (trial, not adopted): balance W Europe -6.5 / +3.3, E Europe -6.3 / +4.8, MENA -9.3 / -1.5,
+South Asia +20.3 / +27.1, East Asia +4.9 / +14.0, world +3.4 / +11.9; pools below demand 1,916 -> 2,731 (below 0.9:
+1,100); food gold per 1,000 W Europe 22.3, E Europe 17.7, world 12.6. Validator: food pools losing >= 25 % 10 (all 20),
+pinned 1,669, starving 323, world population +4.15 % (W Europe +5.28 % against +4.67 %). It grows faster with less food
+because of the start store cut: a pool just above its balance is cut to 8 months on day 32, a pool just below keeps its
+full store (25 months in the validator) and grows on it for years (pools that gained: start store 19.9 -> 30.4 months).
 
 ## Placement v2
 
@@ -512,8 +637,9 @@ The startup planner uses the lower cap from before/after navigation variables
 are initialized, so it cannot spend an `on_game_start` bonus prematurely.
 Forest capacity also has a geography fallback before its cache is initialized.
 
-Every city gets one Tavern; additional levels depend on deficits, logistics and
-staffing. A self-sufficient city's minimum Tavern can remain idle. Placement policy
+Every city that is the province capital of a pool below the food target gets one
+Tavern (since 2026-12-05; before, every such city); additional levels depend on
+deficits, logistics and staffing. Placement policy
 limits and staffing shares live in `[worldbuilder.start]` in `constructor.toml`.
 
 ## Limits of the estimate

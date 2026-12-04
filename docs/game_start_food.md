@@ -96,9 +96,10 @@ crop location and good the availability, weight, planned and placed levels.
 on the day-0 save of a fresh campaign (`nb.eu5`, 1337.4.1, 4,018 province/owner
 pools; production = `base_food_consumption + cached_structural_food_change`):
 
-- **Subsistence** = define `NLocation.SUBSISTENCE_AGRICULTURE` (1.5 in the fit below; 1.40 since 2026-11-28) x (1 + the
+- **Subsistence** = define `NLocation.SUBSISTENCE_AGRICULTURE` (1.5 in the fit below; 1.30 now) x (1 + the
   location's static `local_monthly_food_modifier` stack) x `yield_rank` x
-  `yield_climate`, per 1,000 jobless **peasants and slaves**. The stack is read
+  `yield_climate` (no factors since 2026-12-04: see *Reconciled with the game* below), per 1,000 jobless **peasants
+  and slaves**. The stack is read
   from the files the game uses (rank, climate/vegetation/topography classes,
   the setup's fertility/soil/coast/lake/river modifiers); in the mod it nets to
   zero almost everywhere, because the World Builder class rows cancel the vanilla
@@ -119,8 +120,8 @@ pools; production = `base_food_consumption + cached_structural_food_change`):
   victuals the old drink and packing slots made per level on `nb.eu5`, x30) from
   the drink slot, on top of their flat `local_monthly_food`. Taverns add +60,
   Victualling Yards -60 per staffed level.
-- **Day 0**: no farm runs Provisioning and no cookshop Serve yet (see *Day-0
-  stores*), so `day0_production` leaves the Province Food out.
+- **Day 0**: `day0_production` is production less the consumption modifiers, as the save's base + structural change
+  (2026-12-04; Provisioning has run from the first day since the store lever made it one always-on method).
 
 Peasants eat their rate times (1 + the owner's country-wide peasant food modifier at
 the start): the country base value plus the first-age give-backs its starting
@@ -152,6 +153,77 @@ April winter consumption of the reference save). The province food capacity is
 fitted as 32 per development point + 3.65 per 1,000 pops + 100 per location +
 rank (town 521, city 815, megalopolis 1,241), R² 0.968; buildings add their
 `local_food_capacity` (a Granary level 300).
+
+### Reconciled with the game (2026-12-04, Jan)
+
+Jan: "your initial game calculations are off ... They need to be adjusted until you get the numbers right." The model
+was compared term by term with the first save of run bb34ce62 (zero-RGO build, 1342.4.1;
+`pp_workspace/demand_study/start_food_reconciliation.md`). The model had the world balanced; the game made about 28 %
+more food than it ate. Two of the save's numbers are not what they look like: `base_food_consumption` is pops x
+rates with no modifier at all, and `base + cached_structural_food_change` is production less every consumption
+modifier, not production. The yield factors fitted on `nb.eu5` against it had absorbed the modifiers.
+
+What the budget (`start_simulation.budgets`, `start_food_terms.py`) counts now, every term read from the mod's files:
+
+- **Subsistence** = the define per 1,000 jobless peasants and slaves x (1 + the static food modifier stack); no
+  `yield_rank` / `yield_climate` (removed from `constructor.toml`; the save shows the flat define, Delhi's all-slave
+  provinces close to 0.05 %).
+- **Consumption modifiers of the first day**, per location on the base rate of each pop type: overpopulation and the
+  free-land modifiers (`abundant_free_land`, `available_free_land`; foraging too) scaled on the engine capacity =
+  arable land + everyone but the subsistence peasants (`pp_subsistence_land`); the RGO bonus statics
+  (`pp_rgo_bonus_<raw material>`); literate peasants (the pop type's `literacy_impact` line x the start literacy: the
+  country base value and the general first-age advances the starting technology group holds, read from
+  `zz_pp_start_technology.txt` / `zz_pp_literacy_sources.txt`); serfdom's slave line at the setup's
+  `serfdom_vs_free_subjects` (country block or its templates); the staffed buildings' own pop food lines (Cookshops,
+  monasteries ...). Settled, also the `prosperity` static's lines at the prosperity a fed pool keeps (the validator's
+  fitted dynamics at the pool's store: about 0.48 at 24 months; the game starts at 0, was 0.14 in 1342 and 0.40-0.46
+  from about 1360).
+- **Province Food x the store curve** (`[stored_food.curve]` through `food_sim.SimRules`): Provisioning and the
+  Taverns' Serve Victuals at the pool's store (day 0: the start store after the start store cut; settled: the full
+  store up to 24 months). The game's average factor in 1342 was 0.76.
+- **Every standing Tavern runs** (the engine staffs its 0.001 nobles), limited by its market's victuals: supply (idle
+  peasants' common good, producers, the packers' surplus) over what the Taverns want (other buyers such as the lumber
+  mills buy only in a glut). Before only levels with planned victuals counted (284 of 2,206).
+- **Settled class mix** (`budget_pops`, `job_room.SettledRoom`): laborers and burghers at flat room / (1 + k) +
+  (jobs + k x the staffed workers) / (1 + k) (the rule's resting point; flat room = rank, and on normal RGOs the
+  `rgo_level` room x the RGO level from `config/start_laborers.csv`; the Zero RGO experiment's tiny_rgo mode drops the
+  RGO room); the rest are peasants; settled, only slaves and laborers work the RGO (slaves first). Checked on the
+  save with the game's own jobs and workers: laborers 13.6 M against 14.2 M, burghers 1.94 M against 1.80 M (the game
+  filled about two thirds of the laborer jobs and a quarter of the burgher jobs, which no offline rule gives; the
+  model staffs what it places, so on the zero-RGO line it would count more laborers than the game keeps). On 0.11
+  the settled mix is 45.6 M laborers (the 0.11 game had 45.4 M a month in), more than the day-0 35.2 M.
+
+The planner reads the settled budget (`provinces.csv`); `provinces_day0.csv` holds the day-0 mix. The report's
+`food_model` block lists every term, `versus_game` the comparison.
+
+**The game as reference.** `tools/start_food_reference.py --save <save>` rebuilds the game's budget term by term
+(`worldbuilder/start_food_reference.py`) into `config/start_food_reference.csv` (from bb34ce62's 1342 save; the save is
+not committed); each build writes `artifacts/data/worldbuilder/food_simulation/start_food_vs_game.csv`, and
+`tests/test_start_food_reference.py` holds the model to it: subsistence per jobless worker, the modifiers per unit of
+base consumption, and the balance at the game's share of jobless workers. On 0.11 the class rows are indicative only
+(normal RGOs keep their laborers).
+
+Result on 0.11 (2026-12-04; balance in % of consumption, game without its harvest roll and prosperity):
+
+| | before | day 0 | settled (with prosperity / without) | game rebuilt | game structural |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| World | +1.1 | +8.5 | -2.6 / +5.9 | +17.7 | +26.2 |
+
+Per region, settled model at the game's share of jobless workers minus the game's rebuilt balance (points of base
+consumption): W Europe +0.8, E Europe -12.3, MENA +0.1, South Asia +5.6, East Asia +3.2, SE Asia +2.0, Other -9.8,
+world +1.6. The rest of the gap to the game is the class mix of the RGO mode (on 0.11 about 38 M fewer jobless
+workers than the zero-RGO game) and the game's Taverns (13.1k Province Food in 1342 against 4.6k in the model: the
+game's Taverns also draw the start market stock of victuals, which no steady state holds).
+
+**Unexplained.** The game eats about 7.8 % of its base consumption less than its files add up to (12.7 % in 1347),
+about -0.11 food per 1,000 peasants, largest in Bengal, Braj and Kyoto, near zero in Delhi's slave provinces, Cairo,
+the Yuan capital and Moscow. The model leaves it out (the report names it). To settle it, read in game (a save near
+1342 of a build with the same food files) the food consumption tooltip of the location **Pandua** (Bengal,
+`pandua_province`, owner STN), and as a control **Bettiah** (Delhi, all slaves): the peasants' consumption rows (base,
+the country's peasant food modifier, prosperity, available or abundant free land, the harvest, the RGO bonus, literate
+peasants). If the tooltip's total is about 0.11 per 1,000 peasants below the rows' sum, a hidden relief applies; if the
+prosperity row is missing, prosperity does not reach food; if free land is about three times the size here, the
+engine reads another capacity; if every row is about 0.87 of its file value, the modifiers are damped.
 
 ## Placement v2
 

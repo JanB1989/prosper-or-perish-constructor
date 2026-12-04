@@ -998,15 +998,15 @@ serve = { cookshop = "pp_cookshop_livestock_pottage_serve" }   # its staples cou
 unpack = { tavern = "pp_tavern_serve_victuals" }
 per_level = {}
 [worldbuilder.start.food_model]
-# Food model v2 (worldbuilder/start_food_model_v2.py), fitted 2026-09-25 on the day-0 save nb.eu5 (1337.4.1, 4,018
-# province/owner pools, production = base_food_consumption + cached_structural_food_change): R2 0.989 per pool,
-# aggregate +0.9 %. Subsistence = define (NLocation.SUBSISTENCE_AGRICULTURE) x (1 + static local_monthly_food_modifier
-# stack) x yield_rank x yield_climate per 1,000 jobless peasants and slaves (jobless laborers produce nothing: fitted
-# -0.03). `uv run ppc worldbuilder food-check --save <file>` refits yield_rank / yield_climate (model_v2.refit).
+# Food model v2 (worldbuilder/start_food_model_v2.py, start_food_terms.py). Subsistence = define
+# (NLocation.SUBSISTENCE_AGRICULTURE) x (1 + static local_monthly_food_modifier stack) per 1,000 jobless peasants and
+# slaves (jobless laborers produce nothing). 2026-12-04 (Jan; reconciled with run bb34ce62's first save,
+# pp_workspace/demand_study/start_food_reconciliation.md): no fitted rank or climate factor any more. The factors
+# fitted on nb.eu5 (2026-09-25) against base + structural change absorbed the consumption modifiers the game applies
+# from the first day (free land, RGO statics, literacy, serfdom), which the budget now reads from the mod's files; the
+# save shows the flat define (Delhi's all-slave provinces close to 0.05 %). yield_rank / yield_climate (factor 1 when
+# absent) stay readable for experiments; `ppc worldbuilder food-check` reports a refit against the rebuilt production.
 subsistence_pop_types = ["peasants", "slaves"]
-yield_rank = { rural_settlement = 1.04, town = 1.019, city = 0.972, megalopolis = 0.924 }
-# climates with >= 500k jobless workers; the cold ones carry the April winter consumption of the reference save
-yield_climate = { arctic = 0.428, arid = 1.013, cold_arid = 0.95, cold_semi_arid = 0.839, continental = 1.035, continental_monsoon = 0.889, dry_summer_continental = 1.069, highland_monsoon = 0.641, hot_semi_arid = 1.048, mediterranean = 0.98, oceanic = 1.001, savanna = 1.023, subtropical = 0.964, subtropical_monsoon = 1.082, tropical = 1.056, tropical_monsoon = 1.044 }
 # the overpopulation modifier: local_peasants_food_consumption +0.25 per unit of pop / capacity - 1 (pp_capacity_pressure_effects.txt;
 # 0.5 until 2026-10-01, fitted in game -0.47..-0.51 at that value)
 overpopulation_consumption = 0.25

@@ -7,6 +7,14 @@ evaluated on the engine's own pops and buildings. Food decay is ignored on purpo
 
 It also refits the engine's setup promotion and RGO hiring by rank, so ``[worldbuilder.start]`` can be updated from
 any fresh save without touching code.
+
+What the save's numbers are (2026-12-04, reconciled with run bb34ce62, pp_workspace/demand_study/
+start_food_reconciliation.md): ``base_food_consumption`` is the pops times their rates without any modifier, and
+``base + cached_structural_food_change`` is production LESS every consumption modifier (country, free land, RGO
+statics, literacy, serfdom, prosperity, harvests), not production. ``engine_production`` below keeps that meaning
+(``engine_net`` in the notes). A yield refit against it absorbs the modifiers into the yields, which is how the
+2026-09-25 factors went wrong, so the refit is reported only. The term-by-term comparison of the model with a save is
+``tools/start_food_reference.py`` (config/start_food_reference.csv, worldbuilder/start_food_reference.py).
 """
 
 from __future__ import annotations
@@ -377,14 +385,17 @@ def model_v2_on_engine_state(repo: Path, rules, cfg, locations: pl.DataFrame, bu
         pl.Series("v2_production", predicted),
     )
     result: dict[str, Any] = {
-        "note": "production = base_food_consumption + cached_structural_food_change; model = subsistence (jobless peasants and "
-                "slaves x yield) + building food of the running methods - overpopulation consumption",
+        "note": "engine_production = base_food_consumption + cached_structural_food_change = production less every "
+                "consumption modifier; model = subsistence (jobless peasants and slaves x yield) + building food of the "
+                "running methods - overpopulation consumption (the other modifiers are not counted here: see "
+                "tools/start_food_reference.py)",
         "configured": {"r2_production": fm.r2(production, predicted), "aggregate_model": round(float(predicted.sum())),
                        "aggregate_engine": round(float(production.sum())),
                        "aggregate_error": round(float(predicted.sum() / production.sum() - 1.0), 4) if production.sum() else None,
                        "subsistence": round(float(subsistence.sum())), "building_food": round(float(fixed_pool.sum())),
                        "overpopulation": round(float(overpop_pool.sum()))},
-        "refit": {**fit, "note": "paste yield_rank and yield_climate into [worldbuilder.start.food_model] when they drift"},
+        "refit": {**fit, "note": "for information only: the target leaves out the consumption modifiers, so the factors "
+                          "absorb them (2026-12-04: the food model has no yield factors; do not paste these)"},
         "pools": frame,
     }
     # the last build's plan against the engine at day 0 (no farm on Provisioning, no cookshop on Serve yet)
@@ -397,7 +408,8 @@ def model_v2_on_engine_state(repo: Path, rules, cfg, locations: pl.DataFrame, bu
                 on=["owner", "province_slug"], how="inner")
             if plan.height:
                 result["last_build_day0"] = {
-                    "note": "the last build's plan with day-0 methods (no Provisioning, no Serve) against the engine",
+                    "note": "the last build's plan (day0_production = production less its consumption modifiers) "
+                            "against the engine's base + structural change",
                     "groups_compared": plan.height,
                     "r2_production": fm.r2(plan["engine_production"].to_numpy(), plan["day0_production"].to_numpy()),
                     "aggregate_model": round(float(plan["day0_production"].sum())),

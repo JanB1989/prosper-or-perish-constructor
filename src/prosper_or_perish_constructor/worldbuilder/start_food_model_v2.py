@@ -6,7 +6,8 @@ Fitted 2026-09-25 on the day-0 save of a fresh campaign (nb.eu5, 1337.4.1, 4,018
 * **Subsistence** is the define ``NLocation.SUBSISTENCE_AGRICULTURE`` per 1,000 jobless **peasants and slaves**,
   scaled by the location's static ``local_monthly_food_modifier`` stack (rank, climate/vegetation/topography classes,
   setup modifiers: all read from the game files; the World Builder class rows cancel the vanilla ones, so the stack is
-  near zero) and by a fitted factor per rank and per climate (``yield_rank`` / ``yield_climate``). Jobless laborers
+  near zero). The fitted factors per rank and climate (``yield_rank`` / ``yield_climate``) are 1 since 2026-12-04:
+  they had absorbed the consumption modifiers the budget now counts (start_food_terms.py). Jobless laborers
   produce nothing (their fitted coefficient is -0.03), so the engine's ~40 M setup laborers eat without farming.
 * **Overpopulation** (the mod's ``overpopulation`` static modifier, scaled by pop / capacity - 1) adds
   ``local_peasants_food_consumption = +0.5`` per unit: a location at twice its capacity eats 50 % more peasant food.
@@ -37,9 +38,9 @@ import numpy as np
 RANKS = ("rural_settlement", "town", "city", "megalopolis")
 RANK_ORDER = {"megalopolis": 0, "city": 1, "town": 2, "rural_settlement": 3}
 
-# fitted on nb.eu5 (1337.4.1) with the overpopulation term fixed at 0.5: food per 1,000 jobless peasants/slaves
-# = define 1.5 x (1 + static stack) x rank factor x climate factor
-DEFAULT_YIELD_RANK = {"rural_settlement": 1.037, "town": 1.016, "city": 0.972, "megalopolis": 0.911}
+# food per 1,000 jobless peasants/slaves = define x (1 + static stack) x rank factor x climate factor; no factor since
+# 2026-12-04 (the save shows the flat define once the consumption modifiers are counted, start_food_terms.py)
+DEFAULT_YIELD_RANK: dict[str, float] = {}
 DEFAULT_YIELD_CLIMATE: dict[str, float] = {}
 DEFAULT_CAPACITY = {
     # province food capacity (max_food_value) per pool, fitted on nb.eu5: R2 0.968; moved with the 2026-10-06 capacity

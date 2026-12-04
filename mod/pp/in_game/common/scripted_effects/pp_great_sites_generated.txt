@@ -4,6 +4,7 @@
 # modifier for good and the known markers; a hidden one its hidden marker and the family count.
 pp_great_sites_setup = {
 	location:aaboukingon = {
+		if = { limit = { pp_great_site_marker_names = yes } remove_variable = pp_site_known }
 		set_variable = { name = pp_hs_tobacco_kentucky_green_river_and_bluegrass value = 1 }
 		set_variable = { name = pp_site_hidden_land value = 1 }
 	}

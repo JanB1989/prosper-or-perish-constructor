@@ -73,10 +73,10 @@ modifier = {
     local_migration_attraction = 0.003
 	local_cotton_output_modifier = -0.00516 # level scaling (config/level_scaling.toml)
 }
-	can_close = no # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_cotton
 }
+	can_close = no # building_shutdown
 }
 # <<< eu5-building-pipeline:cotton_farm:building

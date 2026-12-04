@@ -2235,11 +2235,15 @@ no AI condition.
   gate from the table; `start_market_stock.py` counts the method at known legendary sites.
 - Expeditions (hand-authored: `expedition_types/pp_great_site_expeditions.txt`, events `pp_great_site_expedition_events`,
   their effects, triggers, values and text): Prospecting Expedition (minerals), Coastal Survey, Botanical Expedition
-  (land) replace vanilla's two surveys (`pp_vanilla_surveys_off.txt`, pinned). Gold up front becomes a purse; a start
-  event offers three areas; each area is worked (a construction that takes goods), every location there of ours or a
-  subject's gets `pp_surveyed_<family>` and the reveal effect, finds are told one by one; then press on or go home.
-  Vanilla's temporary survey bonuses are the result where nothing is hidden. The AI may start one only while it has
-  unsurveyed land of the family.
+  (land) replace vanilla's two surveys (`pp_vanilla_surveys_off.txt`, pinned). Gold up front becomes a purse; the
+  capital's own area is surveyed at once where it still waits (`pp_exp_survey_home_<family>`, so a one-location country
+  can survey its land), otherwise a start event offers three areas; each area is worked (a construction that takes
+  goods), every location there of ours or a subject's gets `pp_surveyed_<family>` and the reveal effect, finds are told
+  one by one; then press on or go home. Vanilla's temporary survey bonuses are the result where nothing is hidden. The
+  AI may start one only while it has unsurveyed land of the family, is at peace and holds 99 political influence
+  (the game's own gate); in a 14-year observer test it started about 25 a year from the fifth year on.
+- `pp_great_site_marker_names` (generated, never true) names every per-good marker once, so the game does not log the
+  markers no building reads as "set but never used".
 - Tracking: the save engine writes `expeditions` (completed and running, per country) and the dataset keeps
   `great_site_markers`; the run report has the page `sites.html` (`run_report_sites.py`).
 - Tests: `test_great_sites.py`, `test_great_site_buildings.py`, `test_great_site_expeditions.py`,

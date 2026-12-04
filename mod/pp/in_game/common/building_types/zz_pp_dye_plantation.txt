@@ -72,10 +72,10 @@ modifier = {
     local_migration_attraction = 0.003
 	local_dyes_output_modifier = -0.00688 # level scaling (config/level_scaling.toml)
 }
-	can_close = no # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_dyes
 }
+	can_close = no # building_shutdown
 }
 # <<< eu5-building-pipeline:dye_plantation:building

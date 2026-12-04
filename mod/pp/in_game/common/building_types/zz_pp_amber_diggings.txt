@@ -114,10 +114,10 @@ modifier = {
     local_migration_attraction = 0.005
 	local_amber_output_modifier = -0.00875 # level scaling (config/level_scaling.toml)
 }
-	can_close = no # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_amber
 }
+	can_close = no # building_shutdown
 }
 # <<< eu5-building-pipeline:amber_diggings:building

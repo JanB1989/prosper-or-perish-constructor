@@ -19,12 +19,11 @@ pp_exp_unsurveyed_minerals = {
 	NOT = { has_variable = pp_surveyed_minerals }
 }
 
-# Country scope: a location of ours or of a subject still waits for a minerals survey (not counting the capital, where the
-# expedition sets out; the capital is surveyed with its area).
+# Country scope: a location of ours or of a subject still waits for a minerals survey (the capital too: its area is
+# surveyed first, at the start).
 pp_exp_has_unsurveyed_minerals = {
 	OR = {
 		any_owned_location = {
-			NOT = { this = root.capital }
 			pp_exp_unsurveyed_minerals = yes
 		}
 		any_subject = {
@@ -41,12 +40,11 @@ pp_exp_unsurveyed_coastal = {
 	NOT = { has_variable = pp_surveyed_coastal }
 }
 
-# Country scope: a location of ours or of a subject still waits for a coastal survey (not counting the capital, where the
-# expedition sets out; the capital is surveyed with its area).
+# Country scope: a location of ours or of a subject still waits for a coastal survey (the capital too: its area is
+# surveyed first, at the start).
 pp_exp_has_unsurveyed_coastal = {
 	OR = {
 		any_owned_location = {
-			NOT = { this = root.capital }
 			pp_exp_unsurveyed_coastal = yes
 		}
 		any_subject = {
@@ -62,12 +60,11 @@ pp_exp_unsurveyed_land = {
 	NOT = { has_variable = pp_surveyed_land }
 }
 
-# Country scope: a location of ours or of a subject still waits for a land survey (not counting the capital, where the
-# expedition sets out; the capital is surveyed with its area).
+# Country scope: a location of ours or of a subject still waits for a land survey (the capital too: its area is
+# surveyed first, at the start).
 pp_exp_has_unsurveyed_land = {
 	OR = {
 		any_owned_location = {
-			NOT = { this = root.capital }
 			pp_exp_unsurveyed_land = yes
 		}
 		any_subject = {

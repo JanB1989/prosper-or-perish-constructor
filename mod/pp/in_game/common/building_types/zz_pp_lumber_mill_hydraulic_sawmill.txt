@@ -170,10 +170,10 @@ modifier = {
     local_population_growth = -0.00001
 	local_lumber_output_modifier = -0.00934 # level scaling (config/level_scaling.toml)
 }
-	can_close = no # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_lumber
 }
+	can_close = no # building_shutdown
 }
 # <<< eu5-building-pipeline:water_sawmill:building

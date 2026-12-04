@@ -66,10 +66,10 @@ modifier = {
     local_migration_attraction = 0.003
 	local_ivory_output_modifier = -0.01652 # level scaling (config/level_scaling.toml)
 }
-	can_close = no # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_ivory
 }
+	can_close = no # building_shutdown
 }
 # <<< eu5-building-pipeline:ivory_hunting_camp:building

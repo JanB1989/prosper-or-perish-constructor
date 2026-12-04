@@ -141,6 +141,16 @@ pp_exp_clear_country = {
 	}
 }
 
+# on_start, the capital's own area still waits for a minerals survey: it is surveyed at once (the court's own district needs
+# no journey and no camp) for one near area's share of the purse, and the area event asks where to go from there.
+pp_exp_survey_home_minerals = {
+	scope:expedition = {
+		change_variable = { name = pp_exp_purse subtract = var:pp_exp_area_base }
+		set_variable = { name = pp_exp_target value = root.capital }
+	}
+	pp_exp_survey_area_minerals = yes
+}
+
 # Country scope: every location of ours or of a subject that still waits for a minerals survey, except where the expedition
 # stands (scope:pp_exp_from), into the temporary list pp_exp_candidates.
 pp_exp_candidates_minerals = {
@@ -266,6 +276,16 @@ pp_exp_end_minerals = {
 	pp_exp_clear_country = yes
 }
 
+# on_start, the capital's own area still waits for a coastal survey: it is surveyed at once (the court's own district needs
+# no journey and no camp) for one near area's share of the purse, and the area event asks where to go from there.
+pp_exp_survey_home_coastal = {
+	scope:expedition = {
+		change_variable = { name = pp_exp_purse subtract = var:pp_exp_area_base }
+		set_variable = { name = pp_exp_target value = root.capital }
+	}
+	pp_exp_survey_area_coastal = yes
+}
+
 # Country scope: every location of ours or of a subject that still waits for a coastal survey, except where the expedition
 # stands (scope:pp_exp_from), into the temporary list pp_exp_candidates.
 pp_exp_candidates_coastal = {
@@ -389,6 +409,16 @@ pp_exp_end_coastal = {
 	}
 	pp_exp_prestige = yes
 	pp_exp_clear_country = yes
+}
+
+# on_start, the capital's own area still waits for a land survey: it is surveyed at once (the court's own district needs
+# no journey and no camp) for one near area's share of the purse, and the area event asks where to go from there.
+pp_exp_survey_home_land = {
+	scope:expedition = {
+		change_variable = { name = pp_exp_purse subtract = var:pp_exp_area_base }
+		set_variable = { name = pp_exp_target value = root.capital }
+	}
+	pp_exp_survey_area_land = yes
 }
 
 # Country scope: every location of ours or of a subject that still waits for a land survey, except where the expedition

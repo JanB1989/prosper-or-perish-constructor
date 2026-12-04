@@ -135,10 +135,10 @@ modifier = {
     local_migration_attraction = 0.003
 	local_salt_output_modifier = -0.006 # level scaling (config/level_scaling.toml)
 }
-	can_close = no # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_salt
 }
+	can_close = no # building_shutdown
 }
 # <<< eu5-building-pipeline:inland_saltworks:building

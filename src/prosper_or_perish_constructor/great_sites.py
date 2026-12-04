@@ -71,6 +71,7 @@ SETUP_EFFECT = "pp_great_sites_setup"
 START_ON_ACTION = "pp_great_sites_start"
 TOP_TIER = "pp_site_top_tier"
 KNOWN_COUNT_VALUE = "pp_great_site_known_count"
+MARKER_NAMES = "pp_great_site_marker_names"
 NAME_CUSTOM = "pp_great_site_name"
 TEXT_CUSTOM = "pp_great_site_text"
 SURVEYOR = "pp_surveyor"
@@ -274,8 +275,10 @@ def render_effects(sites: list[gsd.Site], levels: dict[str, int]) -> str:
              "# Once at game start (pp_great_sites_generated on_action): every site on its location. A known site gets its",
              "# modifier for good and the known markers; a hidden one its hidden marker and the family count.",
              f"{SETUP_EFFECT} = {{"]
-    for location, here in _by_location(sites).items():
+    for index, (location, here) in enumerate(_by_location(sites).items()):
         lines.append(f"\tlocation:{location} = {{")
+        if index == 0:  # never true: it only names the markers (see the trigger)
+            lines.append(f"\t\tif = {{ limit = {{ {MARKER_NAMES} = yes }} remove_variable = pp_site_known }}")
         known = [s for s in here if s.known]
         for site in known:
             lines += _known_lines(site, levels[site.id], "\t\t")
@@ -322,7 +325,12 @@ def render_on_action() -> str:
             f"{START_ON_ACTION} = {{\n\teffect = {{\n\t\t{SETUP_EFFECT} = yes\n\t}}\n}}\n")
 
 
-def render_triggers(goods: list[str]) -> str:
+def marker_names(effects: str) -> list[str]:
+    """Every per-good marker the effects set (tier, age, levels)."""
+    return sorted(set(re.findall(r"name = (pp_site_(?!hidden_|known\b|top_tier\b)[a-z0-9_]+) value", effects)))
+
+
+def render_triggers(goods: list[str], markers: list[str]) -> str:
     lines = [HEADER, "", "# Location scope: a hidden great site of the family is here."]
     for family in gsd.FAMILIES:
         lines.append(f"{gsd.hidden_trigger(family)} = {{ has_variable = {gsd.hidden_family_variable(family)} }}")
@@ -331,6 +339,11 @@ def render_triggers(goods: list[str]) -> str:
         for age in gsd.AGES:
             lines.append(f"{gsd.allows_trigger(good, age)} = {{ has_variable = {gsd.known_variable(good)} "
                          f"has_variable = {gsd.age_variable(good)} var:{gsd.age_variable(good)} <= {age} }}")
+    lines += ["", "# Location scope, never true. A good's markers are read by its gated producers and cap lines where it has any, and",
+              "# by the save reader for every good; this names them all once, so the game does not log the others as typos.",
+              f"{MARKER_NAMES} = {{", "\talways = no"]
+    lines += [f"\thas_variable = {name}" for name in markers]
+    lines += ["}"]
     return "\n".join(lines) + "\n"
 
 
@@ -527,9 +540,10 @@ def apply(repo: Path, project: Path, mod_root: Path, vanilla_root: Path, write: 
     _put(mod_root, LOCALIZATION, render_localization(usable), result, write)
     _put(mod_root, VANILLA_MODIFIERS, render_vanilla_modifiers(usable, config), result, write)
     _put(mod_root, VANILLA_LOC, render_vanilla_localization(usable, vanilla_loc_texts(vanilla_root)), result, write)
-    _put(mod_root, EFFECTS, render_effects(usable, levels), result, write)
+    effects = render_effects(usable, levels)
+    _put(mod_root, EFFECTS, effects, result, write)
     _put(mod_root, ON_ACTION, render_on_action(), result, write)
-    _put(mod_root, TRIGGERS, render_triggers(goods), result, write)
+    _put(mod_root, TRIGGERS, render_triggers(goods, marker_names(effects)), result, write)
     _put(mod_root, VALUES, render_values(), result, write)
     _put(mod_root, CUSTOM_LOC, render_custom_localization(usable), result, write)
     _put(mod_root, MAP_MODE, render_map_mode(), result, write)

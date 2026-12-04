@@ -87,10 +87,10 @@ modifier = {
     local_monthly_food = 0.0
 	local_horses_output_modifier = 0.0012 # level scaling (config/level_scaling.toml)
 }
-	can_close = no # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_horses
 }
+	can_close = no # building_shutdown
 }
 # <<< eu5-building-pipeline:stud_farm:building

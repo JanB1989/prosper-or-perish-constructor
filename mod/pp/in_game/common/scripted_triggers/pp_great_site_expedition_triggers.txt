@@ -77,5 +77,5 @@ pp_exp_has_unsurveyed_land = {
 
 # Location scope: an RGO vanilla's Highland Prospecting Survey could strike a rich seam in.
 pp_exp_mining_rgo = {
-	OR = { raw_material = goods:iron raw_material = goods:copper raw_material = goods:tin raw_material = goods:lead raw_material = goods:silver raw_material = goods:goods_gold raw_material = goods:coal raw_material = goods:stone raw_material = goods:marble raw_material = goods:gems raw_material = goods:mercury raw_material = goods:salt raw_material = goods:alum raw_material = goods:saltpeter }
+	OR = { raw_material ?= goods:iron raw_material ?= goods:copper raw_material ?= goods:tin raw_material ?= goods:lead raw_material ?= goods:silver raw_material ?= goods:goods_gold raw_material ?= goods:coal raw_material ?= goods:stone raw_material ?= goods:marble raw_material ?= goods:gems raw_material ?= goods:mercury raw_material ?= goods:salt raw_material ?= goods:alum raw_material ?= goods:saltpeter }
 }

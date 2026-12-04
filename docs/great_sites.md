@@ -81,8 +81,34 @@ Behaviour only; the engine side is in the private notes.
   AI had started 121 botanical, 100 prospecting and 33 coastal expeditions in about 250 countries, none failed, and
   26 of about 290 locations with a hidden site on owned land had theirs found (839 locations surveyed for minerals,
   941 for land, 374 for coast). In 1341 68 of 1,684 countries held 99 political influence, in 1351 672 of 1,506.
-- Pace to expect: a purse covers about four areas and the type rests five years, so a large realm needs decades and
-  an empire of a hundred areas more than a century. Knobs: `areas_per_purse`, `cooldown_years`, `ai_chance_to_check`.
+- Pace to expect: a purse covers about four areas and the type rests five years. In the first full run the Old
+  World's owned land was surveyed within about a century; after that expeditions follow new land (colonies, conquest).
+  Knobs: `areas_per_purse`, `cooldown_years`, `ai_chance_to_check`.
+
+## First full run (28166d52, 2026-12-04, zero-RGO build d11324ff, 1337-1837, one game)
+
+Against run 879afa56 (same line without level scaling, harbour capacity and sites). Scripts in
+`pp_workspace/deposits`: `run_summary.py`, `site_use.py`, `site_unworked.py`, `scaling_size.py`.
+
+- Expeditions: 4,128 of ours from 1,183 countries, none failed. 450-650 per 25 years until 1411, 380 to 1436, down
+  to about 90 around 1600, 120-170 again from 1712.
+- Finds: 524 of the 565 hidden sites (167 by 1411, 208 by 1436, then 8-30 per 25 years as land gets owned), 42 of
+  the 46 hidden legendary ones. 41 still hidden in 1837, 5 of them on owned land. Surveyed in 1837: 17,217 (minerals)
+  and 17,238 (land) of 18,089 owned locations, 10,694 coastal. The finds run ahead of history (Tolfa 1352, Dongchuan
+  1362, Zanzibar cloves 1457, Diamantina 1577); what a site gives still waits for its `min_age`.
+- Worked in 1837 (a producer of the site's good stands there): 561 of the 1,085 known sites on owned land. Where the
+  RGO is the site's good 359 of 473 (76 %, the reference run 340); where it is another good 202 of 612 (33 %, the
+  reference 45, from buildings that need no RGO). Legendary sites: 38 of 89. Site-only methods run in 36 buildings
+  (162 levels).
+- Levels on sites: 2,799 (the same places in the reference run 2,272); 813 of them in 195 locations whose RGO is
+  another good (210). On the RGO the sites did not draw more levels than without them (1,986 against 2,062).
+- Size: the sites' output bonus is worth about 370 producer levels, 0.16 % of the world's 230,824. Level scaling took
+  away an engine bonus that was worth about 6 % (1602) to 8 % (1837) of output in the reference run, so the two do not
+  balance: goods made -10 % and location tax -12 % in 1837 against the reference.
+- Least worked: sites of goods without a building line of their own (fur 0 of 18, wild game 0 of 8, sand 0 of 10,
+  beeswax 1 of 10), medicaments (6 of 33, 24 of them legendary), pepper (4 of 26), sites of age 5 and 6 off the RGO
+  (10 of 89), colonial and native owners with low control (Potosi stood unworked in 1837 at control 0.02).
+- One script error, fixed afterwards: the area bonus compared the raw material of a location that has none.
 
 ## Tracking
 
@@ -111,6 +137,9 @@ Behaviour only; the engine side is in the private notes.
 
 ## Known limits
 
+- A site of a good without a building line of its own (fur, wild game, beeswax, sand, and the herds and crops whose
+  buildings need no site) only lifts what stands there anyway. On the zero-RGO line that is next to nothing for fur:
+  no building makes fur as its main good.
 - Vanilla's New World sites (Potosi and others) are known from 1337, as in vanilla: the map attaches their modifiers
   and script cannot take them off.
 - The purse's cost of the next area is not shown in the option's tooltip.

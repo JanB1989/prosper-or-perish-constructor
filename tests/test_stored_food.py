@@ -411,6 +411,62 @@ def test_game_start_sets_the_modifier() -> None:
     assert re.search(r"every_country = \{\s*every_province = \{\s*pp_refresh_stored_food = yes\s*\}\s*\}", init)
 
 
+def test_start_store_cut_runs_once_in_a_new_game() -> None:
+    # Jan 2026-12-04: a new game's stores cut to 8 months, once; no pulse, a loaded save never runs it
+    assert _config().start_store_months == 8
+    path = MOD_ROOT / stored_food.START_ON_ACTION
+    entries = {entry.key: entry.value for entry in parse_file(path).entries}
+    assert set(entries) == {"on_game_start", stored_food.START_ACTION}
+    text = "\n" + _read(path)
+    start = _block(text, "on_game_start")
+    assert re.search(rf"on_actions = \{{\s*delay = \{{ days = 1 \}}\s*{stored_food.START_ACTION}\s*\}}", start)
+    assert "effect" not in start
+    action = _block(text, stored_food.START_ACTION)
+    assert re.search(rf"every_country = \{{\s*every_province = \{{\s*{stored_food.START_EFFECT} = yes\s*\}}\s*\}}", action)
+    assert "pulse" not in _read(path)
+    for other in (MOD_ROOT / "in_game/common/on_action").glob("*.txt"):
+        if other.name != path.name:
+            assert stored_food.START_ACTION not in _read(other), other.name
+
+
+def _start_cut(food: float, consumption: float, months: float = 8.0) -> float:
+    """The store after the generated start cut, by the steps the effect takes (locals + 100)."""
+    effect = _block("\n" + _read(MOD_ROOT / stored_food.SCRIPTED_EFFECTS), stored_food.START_EFFECT)
+    assert f"multiply = -{stored_food.format_value(months)}" in effect
+    assert "value = pp_stored_food_province_consumption add = 100" in effect
+    consumption_local = consumption + 100
+    if not consumption_local > 100:
+        return food
+    excess = (consumption_local - 100) * -months + food + 100
+    if not excess > 100:
+        return food
+    return food + (excess - 100) * -1
+
+
+def test_start_store_cut_lowers_only_stores_above_the_target() -> None:
+    effect = _block("\n" + _read(MOD_ROOT / stored_food.SCRIPTED_EFFECTS), stored_food.START_EFFECT)
+    parse_file(MOD_ROOT / stored_food.SCRIPTED_EFFECTS)
+    # the vanilla effect, a negative amount, then the step follows at once
+    assert re.search(
+        r"limit = \{ local_var:pp_start_store_excess > 100 \}\s*"
+        r"change_province_food = \{ value = local_var:pp_start_store_excess subtract = 100 multiply = -1 \}\s*"
+        r"pp_refresh_stored_food = yes", effect)
+    assert "limit = { local_var:pp_start_store_consumption > 100 }" in effect
+    assert "set_variable" not in effect   # nothing kept on the province
+    assert _start_cut(2400, 100) == pytest.approx(800)    # 24 months -> 8
+    assert _start_cut(900, 100) == pytest.approx(800)
+    assert _start_cut(500, 100) == 500                     # below the target: untouched
+    assert _start_cut(800, 100) == 800
+    assert _start_cut(5000, 0) == 5000                     # nobody eats here: untouched
+    assert _start_cut(5000, -50) == 5000                   # tribesmen feed the balance: untouched
+
+
+def test_start_store_cut_switches_off_at_zero() -> None:
+    config = stored_food.StoredFoodConfig(deadband_months=0.05, per_year=(("local_monthly_prosperity", 0.0025),))
+    text = stored_food.render_start_on_action(config)
+    assert "on_game_start = {" not in text and "switched off" in text
+
+
 def test_tooling_reads_the_payload() -> None:
     # the legacy Surplus Sales check reads the leg where it lives now: Full Stores, per year above the pivot
     assert cli._province_food_sales_stored_food_per_year(PROJECT) == stored_food.full_payload(_config())[SALES]

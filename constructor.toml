@@ -1407,6 +1407,20 @@ wheat_farm = { group = "tier0", profit = 0.22 }
 wheat_farmstead = { group = "tier1", profit = 0.29 }
 wheat_model_farm = { group = "tier3", profit = 0.47 }
 wheat_rotations = { group = "tier2", profit = 0.41 }
+# The free cash-crop farms employ peasants since 2026-12-04 (Jan). Profit = their median in run 884e49e6 as laborer
+# farms (same measure and rule as the rows above: 500+ levels own median, else today's group median above: base 0.14, upgrade 0.21).
+chili_plantation = { group = "base", profit = 0.14 }          # group median (6 levels in the run)
+cocoa_grove = { group = "base", profit = 0.14 }               # group median (206 levels)
+coffee_grove = { group = "base", profit = 0.14 }              # group median (71 levels)
+cotton_farm = { group = "base", profit = 1.60 }               # 1,401 levels
+dye_plantation = { group = "base", profit = 0.14 }            # group median (442 levels)
+managed_cocoa_grove = { group = "upgrade", profit = 0.21 }    # group median (202 levels)
+market_cotton_farm = { group = "upgrade", profit = 1.44 }     # 1,596 levels
+market_tobacco_farm = { group = "upgrade", profit = 0.21 }    # group median (316 levels)
+sugarcane_farm = { group = "base", profit = 1.35 }            # 614 levels
+terraced_coffee_grove = { group = "upgrade", profit = 0.21 }  # group median (118 levels)
+tobacco_farm = { group = "base", profit = 0.14 }              # group median (265 levels)
+trapiche_sugarcane_farm = { group = "upgrade", profit = 0.81 }  # 565 levels
 
 [farm_level_cost]
 # Farms (footprint farm_land) repeat their levels cheaper: this factor x the goods-derived increase_per_level_cost

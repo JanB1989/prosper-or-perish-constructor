@@ -2164,12 +2164,50 @@ no AI condition.
   start places none of these farms (RGOs make the crops), so the start does not move; on the zero-RGO line the
   RGO-building step (sugar 111 / cotton 325 levels at 10 land, 139 / 430 refused for land) will place fewer: measure
   in its build before relying on the study's "start fits" (that was a regional ceiling, not the per-location step).
-- **Columbian exchange: not changed.** The transfer costs 100 gold + 5 prestige (vanilla `move_good_to_new_location`,
-  no cooldown); the AI ticks every 60 months, up to 20 targets a tick, and its `ai_will_do` ignores the price. Run
+- **Columbian exchange: changed the same day,** see "Crop Transfer, Peasant Cash-Crop Farms, Laborer Slave Markets"
+  below. Before: 100 gold + 5 prestige (vanilla `move_good_to_new_location`, no cooldown); the AI ticks every 60
+  months, up to 20 targets a tick, and its `ai_will_do` ignores the price. Run
   28166d52: 384 Old World transfers 1637-1737 (tobacco 275, potato 91, cocoa 15), 120 in the first window; the median
   actor held 1,150 gold. Lever sizes in the study folder (`columbian_transfers*.py`); Jan decides.
 - Tests: `tests/test_atlantic_supply.py`, `tests/test_slave_trade.py` (worked output), `tests/test_europedia_style.py`
   (land rows).
+
+## Crop Transfer, Peasant Cash-Crop Farms, Laborer Slave Markets (2026-12-04, Jan; not tested in game)
+
+Study: `pp_workspace/trade_benchmark/americas_labour.md` (a location promotes S x 4 laborers a month out of each peasant
+pop of 500+, 5-7 in an American farm location, while a farm level wants 800), `atlantic_supply_design.md`,
+`columbian_transfers*.py`.
+- **Crop transfer** (Jan: "more prestige and more price and cooldown, like 10 years"): `price:move_good_to_new_location`
+  500 gold + 20 prestige (vanilla 100 flat gold + 5; hand-written `prices/pp_columbian_exchange.txt`, a `TRY_REPLACE`
+  of `prices/00_hardcoded.txt`, pinned; port it on game updates). Both move-good actions (`raw_material_placement.py`,
+  generated `generic_actions/pp_columbian_exchange_rgo_refresh.txt`) carry the generic-action field
+  `cooldown = { type = pp_crop_transfer years = 10 }`: one shared type, so any transfer blocks both actions for ten
+  years for the acting country, player and AI alike (loc key `pp_crop_transfer`, the name the game's cooldown line
+  shows). The actor is `scope:actor`, the country that performs it: an overlord may plant on its subjects' land
+  (`top_owner`), a subject acts for itself with its own cooldown. Vanilla's `maximum_targets_in_one_tick = 20` lets the
+  AI perform the action up to 20 times per look (the generic action readme: "perform the same action multiple times
+  per check"), one target location each; whether the engine re-reads the cooldown between those is not documented, so
+  the field is set to 1 (a player also plants one location per action) and the cooldown binds for certain.
+- **Free cash-crop farms on peasants** (Jan: "the plantations that are used in the colonies for these just take slaves
+  or peasants? Then we wouldn't have the promotion issue"): `sugarcane_farm`, `trapiche_sugarcane_farm`, `cotton_farm`,
+  `market_cotton_farm`, `tobacco_farm`, `market_tobacco_farm`, `coffee_grove`, `terraced_coffee_grove`, `cocoa_grove`,
+  `managed_cocoa_grove`, `dye_plantation`, `chili_plantation` employ peasants, `employment_size` 0.8 in the blueprint
+  (the laborers' size after `[building_scaling.employment_cut]`, which leaves peasants alone), recipes kept. They are
+  building-wide, so the Old World farms of these crops switch too (most cotton, sugar and tobacco farms stand there).
+  Left as laborer farms: tea, pepper, cloves, saffron, silk, wine (no colonial sites; 0-10 American RGOs by 1837 in
+  run 28166d52) and the dyes mill (a craft). The slave plantations keep slaves. Derived: the job room give-back line
+  goes (305 laborer and burgher buildings give room back, was 317); the labour threshold pass gives them the Hired
+  Hands slot of every peasant producer, rows in `[labour_threshold.buildings]` by its rule (median profit per level as
+  laborer farms in run 884e49e6 where the run has 500+ levels: sugarcane 1.35, trapiche 0.81, cotton 1.60, market
+  cotton 1.44; else today's group medians 0.14 / 0.21). With these rows the trapiche upgrade earned less than the cane farm (1.395 -> 1.362 a level), so Trapiche
+  Pressing gives 0.36 sugar (0.343), as the "Upgrades Never Worse" fixes did.
+- **Slave market on laborers**: `slave_market` employs laborers, 0.25 a level (the burghers' size after the cut), recipe
+  kept; the job room give-back moves from burghers to laborers (1 per level). Why: in run 28166d52 market 39 (Hausa
+  land) held 0.36-1.0 M slaves at 10-12 unstaffed slave market sites, towns with almost no burghers. The slave centre
+  stays a burgher building (50-70 % staffed in the runs).
+- Tests: `tests/test_atlantic_supply.py` (farms, transfer price and cooldown), `tests/test_slave_trade.py`,
+  `tests/test_raw_material_placement.py`, `tests/test_employment_cut.py`, `tests/test_project_config.py`,
+  `tests/test_building_upgrade_chains.py`.
 
 ## Slave Trade (2026-11-27, Jan; not tested in game)
 

@@ -75,7 +75,8 @@ def test_strip_removes_only_the_goods_own_potential(tmp_path: Path) -> None:
 
 
 def test_render_action_replaces_the_goods_test_and_adds_refresh_and_advances() -> None:
-    body = ("move_nw_good_to_new_location = {\n\tvisible = {\n\t\tNOT = { raw_material ?= scope:target_good }\n"
+    body = ("move_nw_good_to_new_location = {\n\tmaximum_targets_in_one_tick = 20\n\tprice = price:move_good_to_new_location\n"
+            "\tvisible = {\n\t\tNOT = { raw_material ?= scope:target_good }\n"
             f"\t\t{rmp.VALIDITY_TEST}\n\t}}\n\teffect = {{\n\t\tscope:target_location ?= {{\n\t\t\t{rmp.CHANGE_LINE}\n\t\t}}\n\t}}\n}}")
     crops = [rmp.GatedCrop("maize", "pp_maize_native_country", "pp_maize_farm_advance_general")]
     out = rmp.render_action("move_nw_good_to_new_location", body, ["maize"], crops)
@@ -84,6 +85,9 @@ def test_render_action_replaces_the_goods_test_and_adds_refresh_and_advances() -
     assert "\t\ttrigger_if = {\n\t\t\tlimit = { scope:target_good ?= goods:maize }\n\t\t\tpp_maize_placement_location = yes\n\t\t}" in out
     assert f"\t\t\t{rmp.CHANGE_LINE}\n\t\t\tpp_refresh_rgo_static_bonus = yes\n\t\t\tpp_refresh_fruit_orchard_eligibility = yes\n" in out
     assert "research_advance = advance_type:pp_maize_farm_advance_general" in out and out.endswith("\t\t}\n\t}\n}")
+    # one shared ten-year cooldown, and the AI performs one transfer per look as a player does per click (2026-12-04)
+    assert f"\t{rmp.PRICE_LINE}\n\t{rmp.TRANSFER_COOLDOWN}\n" in out
+    assert "\tmaximum_targets_in_one_tick = 1\n" in out and "= 20" not in out
     with pytest.raises(ValueError, match="expected one"):
         rmp.render_action("x", body.replace(rmp.VALIDITY_TEST, ""), [], [])
 

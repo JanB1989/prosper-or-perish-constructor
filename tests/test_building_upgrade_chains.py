@@ -245,6 +245,8 @@ SLAVE_PLANTATION_REPLACEMENTS = {
     "sugar_plantation": "sugar",
     "tobacco_plantation": "tobacco",
 }
+PEASANT_CROP_FARMS = {"cotton_farm", "market_cotton_farm", "sugarcane_farm", "trapiche_sugarcane_farm", "tobacco_farm",
+                      "market_tobacco_farm"}
 NON_SLAVE_CROP_FARMS = {
     "cotton_farm": {
         "good": "cotton",
@@ -1763,7 +1765,8 @@ def test_non_slave_crop_farms_are_default_rgo_laborer_buildings() -> None:
 
         assert blueprint["building"]["mode"] == "CREATE"
         assert blueprint["building"]["source"] == "pp_new_buildings.txt"
-        assert "pop_type = laborers" in body
+        # the sugar, cotton and tobacco farms are worked by peasants since 2026-12-04 (Jan; test_atlantic_supply.py)
+        assert ("pop_type = peasants" if building in PEASANT_CROP_FARMS else "pop_type = laborers") in body
         assert f"max_levels = farm_capacity_max_{building}" in body
         assert "farm_capacity > 0" not in body
         assert re.search(

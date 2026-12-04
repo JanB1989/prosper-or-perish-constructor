@@ -2367,7 +2367,15 @@ def test_normalized_production_sites_use_unit_employment_and_baseline_prices() -
     crop_tiers = {table.building(crop, tier): float(table.tier_value("tier_employment_size", tier))
                   for crop in table.crops for tier in crop_farms.TIERS}
 
+    # the free cash-crop farms employ peasants at the laborers' cut size, which the cut does not touch for peasants
+    # (2026-12-04, Jan; test_atlantic_supply.py)
+    PEASANT_CASH_CROP_FARMS = {"sugarcane_farm", "trapiche_sugarcane_farm", "cotton_farm", "market_cotton_farm",
+                               "tobacco_farm", "market_tobacco_farm", "coffee_grove", "terraced_coffee_grove", "cocoa_grove",
+                               "managed_cocoa_grove", "dye_plantation", "chili_plantation"}
+
     def unit(building: str) -> float:
+        if building in PEASANT_CASH_CROP_FARMS:
+            return 0.8
         if building in crop_tiers:
             return crop_tiers[building]
         if building in later_tiers:

@@ -9,8 +9,11 @@
 # 2026-12-04 (Jan, Early food set 2): the base value is +25 % (groups 9 / 8 / 7 / below eat +10 / +15 / +20 / +25 % at
 # the start), and four new advances at the start of the free trees of the ages 3-6 take 5 / 5 / 6 / 6 % back
 # (advances/pp_age_farming_advances.txt). These three stay as they are.
+# 2026-12-04 (Jan, Start food set 3): meritocracy gives 5 % back too (vanilla, level 6 of the ladder; the game hands it
+# at the start only to countries with the meritocracy institution in their capital, East Asia). The base value is +35 %.
 # The starting technology pass (`ppc start-tech apply`) copies these lines into the advances it rewrites (windmills,
 # merchant guilds).
 INJECT:windmills_advance = { global_peasants_food_consumption = -0.05 }
 INJECT:efficient_logistics = { global_peasants_food_consumption = -0.05 }
 INJECT:more_merchants_age_of_trad = { global_peasants_food_consumption = -0.05 }
+INJECT:meritocracy_advance = { global_peasants_food_consumption = -0.05 }

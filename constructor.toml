@@ -807,7 +807,7 @@ keep_pops_within_capacity = true
 fill_improvements_to_pops = true      # starting improvement levels rise to their caps where the 1337 pops need the room
 peasant_work_share = 0.6              # share of a location's peasants that may staff rural buildings at start
 max_farm_levels_per_location = 6
-food_target_ratio = 1.0               # province food supply aimed for, relative to what the pops eat (2026-11-30, Jan: 1.1 before; early stores too high)
+food_target_ratio = 0.85              # province food supply aimed for, relative to what the pops eat. 1.0 until 2026-12-04 (Jan: the start is too rich): the start model still reads the game's surplus about 11 points low, and at 1.0 the planner put back the food the start food set 3 took out (food buildings 6.25 -> 6.92 M gold); 0.85 places what it placed before (6.24 M). 1.1 before 2026-11-30
 # Subsistence is read from NLocation.SUBSISTENCE_AGRICULTURE.
 subsistence_pop_types = ["peasants", "laborers", "slaves"]
 max_cookshop_levels_per_location = 6
@@ -1493,7 +1493,9 @@ method_desc = "A few hands carry a small share of the produce straight to market
 # (months(settled price) - existing_months) x max(start use, start make), engine factors in start_market_stock.csv.
 existing_months = 2        # stock the engine itself gives a market at game start, in months of supply (day-0 save: 2.1)
 min_amount = 1             # no line for less
-not_goods = ["offset", "logistics", "local_food", "manual_labor", "province_food_sales"]
+# victuals: no start stock (2026-12-04, Jan, Start food set 3: Taverns lived on it and fed Europe from it); the start
+# food model reads this list (start_simulation.victuals_stock_rule) and counts only the engine's own stock.
+not_goods = ["offset", "logistics", "local_food", "manual_labor", "province_food_sales", "victuals"]
 
 [location_plan]
 # Location plan (2026-11-07, Jan; plans as town rights since 2026-11-19): the player decides what a location is for.

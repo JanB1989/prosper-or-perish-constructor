@@ -126,8 +126,9 @@ pools; production = `base_food_consumption + cached_structural_food_change`):
 Peasants eat their rate times (1 + the owner's country-wide peasant food modifier at
 the start): the country base value plus the first-age give-backs its starting
 technology group holds (`start_placement.country_peasant_food`; Early food set 2,
-2026-12-04: +25 %, groups 9 / 8 / 7 / below +10 / +15 / +20 / +25 %). Unowned land
-carries none of it; laws are not read.
+2026-12-04: +25 %, groups 9 / 8 / 7 / below +10 / +15 / +20 / +25 %; Start food set 3, same day: +35 %, and
+`meritocracy_advance` gives 5 % back too, see "Start food set 3" below). Unowned land carries none of it; laws are not
+read.
 
 Per pool the budget reports `demand` (pops' food plus overpopulation), `R` =
 (subsistence + building food) / demand without trade, `structural_balance`,
@@ -295,6 +296,20 @@ What the planner places (start script, same target): Taverns 2,390 -> 2,240 leve
 2,734 -> 2,479 (274k -> 249k), Purveyor's Stores 97 -> 111, Granaries 3,179 -> 3,043; food service 2.10 M -> 1.99 M gold,
 farms and other staple buildings 33,505 -> 33,029 levels (4.33 M -> 4.27 M gold; deficit farm levels 11,433 -> 10,735).
 Validator: food pools losing >= 25 % 12 -> 7, starving pools 605 -> 446, world population +3.6 % -> +4.0 %.
+
+### Start food set 3 (2026-12-04, Jan)
+
+The mod's numbers moved after both reference saves (AGENTS.md "Start food set 3"): base value +35 %, meritocracy -5 %,
+the four age advances -8 % each, `available_free_land` peasant food -0.05 (abundant -0.3 stays), and no victuals in
+the start market stock (`[start_market_stock] not_goods`). The budget reads all of it from the same files; the Taverns
+on day 0 buy only from the engine's own stock (`victuals_stock_rule` `inject` false). Result on 0.11, before -> after:
+settled at the game's mix minus the game world -5.4 -> -9.6 (W Europe -5.0 -> -8.5, E Europe -20.8 -> -26.5, MENA -4.5
+-> -9.1, South Asia +0.2 -> -5.5, East Asia -5.7 -> -8.9, SE Asia -3.7 -> -6.0, Other -17.2 -> -22.3; the game side is
+still the old numbers' game); the day-0 country modifier against the month-1 save -1.1 -> +4.5 world (the save ate at
++25 %). Planner: Taverns 2,240 -> 2,616, Cookshops 2,479 -> 3,328, Purveyor's Stores 111 -> 65, Granaries 3,043 ->
+3,298; farms and other staple buildings 33,029 -> 35,689 levels. Validator: food pools losing >= 25 % 7 -> 12, world
+population +3.95 % -> +3.53 %. The comparison tests move the game side by the model's own before / after change
+(`tests/test_start_food_reference.py`, `SET3_*`) until the references are rebuilt from a set-3 build.
 
 ## Placement v2
 

@@ -2926,6 +2926,36 @@ the budget at the next stage run). New stage inputs: `estate_privileges`, `laws`
 advance files in `cli.START_HOLDINGS_ADVANCE_FILES` (those that write a level, requires, allow, age or a peasant food /
 literacy line into a first-age advance; a test keeps the list complete, the rest of the folder stays out).
 
+## Start food set 3, 2026-12-04, Jan (build and full suite pass, not tested in game)
+
+Sized in a replay of Jan's test game; these numbers replace the ones for the same things in "Early food set 2".
+
+- **Meritocracy gives peasant food back:** `meritocracy_advance` (vanilla, ladder level 6; the game hands it at the
+  start only to countries with the meritocracy institution in their capital, East Asia) gets
+  `global_peasants_food_consumption = -0.05` (`advances/pp_x_peasant_food_advances.txt`, beside the three first-age
+  give-backs; neither the starting technology pass nor the institution trees pass rewrites it, so the plain inject
+  stands in the compiled mod). The start model reads it like the others (`start_placement.load_peasant_food_advances`,
+  held by `start_technology.start_holdings`).
+- **Peasants eat more at the base:** country base value `global_peasants_food_consumption` 0.25 -> 0.35.
+- **The four age farming advances** give 8 % back each (were 5 / 5 / 6 / 6). All eight give-backs together: 52 %, 17
+  points more than the base takes. Start modifiers: 1,429 countries +35 %, 737 +30 %, 17 +25 %, 152 +20 %, 16 +15 %.
+- **Available free land reined in, abundant kept:** `available_free_land` `local_peasants_food_consumption` -0.175 ->
+  -0.05 (`static_modifiers/pp_capacity_pressure_effects.txt`); `abundant_free_land` stays -0.3. The start model reads it
+  from the file (`start_food_terms`); `food_sim.SimRules` default follows (a test pins them together).
+- **No start market stock of victuals:** `victuals` is in `[start_market_stock] not_goods` (`constructor.toml`), so the
+  on_action adds none (121 rows fewer); every other good keeps its rule (their amounts move with the new start setup's
+  flows: 2.63 M -> 2.66 M gold). The start food model reads the same list (`start_simulation.victuals_stock_rule`,
+  `inject` false): on day 0 the Taverns buy only from the engine's own stock (`existing_months` x supply).
+- Before -> after on 0.11: validator food pools losing >= 25 % 7 -> 12 (12 -> 17 of all), world population +3.95 % ->
+  +3.53 %; Start Granaries 3,043 -> 3,298 levels; planner food service Taverns 2,240 -> 2,616 levels (358k -> 419k gold),
+  Cookshops 2,479 -> 3,328 (249k -> 339k), Purveyor's Stores 111 -> 65, Granaries 1.37 M -> 1.48 M gold; farms and other
+  staple buildings 33,029 -> 35,689 levels (4.27 M -> 4.68 M gold); provinces below the food target 2,246 -> 2,665.
+- Tests: `test_institution_trees.py` (eight give-backs, sum -0.17 with the base), `test_start_food_model.py`,
+  `test_food_sim.py`, `test_start_food_reference.py` (`test_victuals_get_no_start_stock`). Both reference saves were
+  played on the old numbers, so the comparison tests move the game side of the terms the set changed by the model's own
+  response measured before / after on 0.11 (`SET3_BALANCE_SHIFT`, `SET3_DAY0_SHIFT`, `SET3_FREE_LAND_RATIO`); the
+  references were not rebuilt. Rebuild them from saves of a set-3 build to drop the shifts.
+
 ## Start Investment Report (2026-11-30)
 
 Jan: the start script hands out buildings nobody paid for; it must show how much gold that is and how unevenly it

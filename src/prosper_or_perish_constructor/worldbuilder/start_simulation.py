@@ -1358,7 +1358,8 @@ class Simulation:
         month's supply) plus the start market stock the mod injects 5 days in, computed as start_market_stock.plan
         does it for victuals: min(months(settled price) x flow, share x ceiling) - existing_months x flow, flow =
         max(use, make) with the good's engine factors (use: the Taverns' and pops' wants, make: the buildings'
-        victuals), the ceiling from the market centre's development."""
+        victuals), the ceiling from the market centre's development. No injection while the pass leaves victuals out
+        (``inject`` false, ``[start_market_stock] not_goods``)."""
         rule = self.stock_rule
         if rule is None:
             return 0.0
@@ -1369,7 +1370,7 @@ class Simulation:
         ceiling = rule["ceiling_base"] + rule["ceiling_per_development"] * float(centre.get("development") or 0.0)
         total = min(rule["months"] * flow, rule["ceiling_share"] * ceiling) if centre else rule["months"] * flow
         injected = total - rule["existing_months"] * flow
-        injected = injected if injected >= rule["min_amount"] else 0.0
+        injected = injected if injected >= rule["min_amount"] and rule.get("inject", True) else 0.0
         return injected + rule["existing_months"] * max(0.0, supply)
 
     def budgets(self, subsistence=None, groups=None, settled=None):
@@ -2567,7 +2568,9 @@ def check_river_size_modifier(rules):
 
 def victuals_stock_rule(repo: Path, project: Path) -> dict | None:
     """The numbers start_market_stock.plan uses for victuals (its row in ``start_market_stock.csv``, the
-    ``[start_market_stock]`` config, the ceiling constants), for Simulation.victuals_start_stock; None without them."""
+    ``[start_market_stock]`` config, the ceiling constants), for Simulation.victuals_start_stock; None without them.
+    ``inject`` is false when the config's ``not_goods`` lists victuals (2026-12-04, Start food set 3: no start stock of
+    victuals): the pass then writes none, and only the engine's own stock (``existing_months`` x supply) is left."""
     from prosper_or_perish_constructor import start_market_stock as sms
 
     if not (repo / sms.TABLE).is_file():
@@ -2576,7 +2579,8 @@ def victuals_stock_rule(repo: Path, project: Path) -> dict | None:
     if row is None:
         return None
     config = sms.load_project_config(project)
-    return {"months": sms.stock_months(row.settled_price), "existing_months": config.existing_months,
+    return {"inject": VICTUALS_GOOD not in config.not_goods,
+            "months": sms.stock_months(row.settled_price), "existing_months": config.existing_months,
             "min_amount": config.min_amount, "input_factor": row.input_factor, "pop_factor": row.pop_factor,
             "output_factor": row.output_factor, "ceiling_base": sms.CEILING_BASE,
             "ceiling_per_development": sms.CEILING_PER_DEVELOPMENT, "ceiling_share": sms.CEILING_SHARE}

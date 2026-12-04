@@ -160,7 +160,7 @@ class SimRules:
     # - 0.0025 starving - 0.0747 x P, so ~0.24 at one stored year and ~0.49 at two. EU5 1.3 fit; in 1.4 the
     # Stored Food modifier (stored_food.py) gives the same prosperity per stored year again, so the fit stands (a 1.4
     # run can confirm it).
-    prosperity_consumption: float = 0.4     # 0.3 until 2026-10-05
+    prosperity_consumption: float = 0.2     # 0.3 until 2026-10-05, 0.4 until 2026-12-04 (Jan: halved)
     prosperity_per_year: float = 0.0181
     prosperity_starving: float = -0.0025
     prosperity_decay: float = 0.0747

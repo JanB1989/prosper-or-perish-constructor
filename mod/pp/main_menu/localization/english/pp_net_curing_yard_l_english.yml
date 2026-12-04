@@ -1,13 +1,19 @@
 ﻿l_english:
 
 # >>> eu5-building-pipeline:net_curing_yard:localization
-  net_curing_yard: "Net and Curing Yard"
-  net_curing_yard_desc: "Net and curing yards gather hemp nets, salting tables, drying racks, and small stores so village fishers can preserve more catch. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
   net_curing_yard_slot_0: "Fishing Grounds"
   net_curing_yard_slot_1: "Fishing Method"
-  net_curing_yard_slot_2: "Freshwater Works"
-  net_curing_yard_slot_3: "Preserved Catch"
-  net_curing_yard_slot_4: "Provisioning"
+  net_curing_yard_slot_2: "Great Site"
+  net_curing_yard_slot_3: "Freshwater Works"
+  net_curing_yard_slot_4: "Preserved Catch"
+  net_curing_yard_slot_5: "Provisioning"
+  net_curing_yard_slot_6: "Market"
+  pp_net_curing_yard_no_great_site: "No Great Site"
+  pp_net_curing_yard_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+  pp_net_curing_yard_great_site: "Famed Fishing Grounds"
+  pp_net_curing_yard_great_site_desc: "Each season the boats crowd onto banks where the shoals run so thick that nets fill in an hour. Salters and coopers wait on the shore, and the catch is packed in barrels for markets far inland. Only at a known legendary site of [ShowGoodsName('fish')|e], and only for works advanced enough for that site."
+  net_curing_yard: "Net and Curing Yard"
+  net_curing_yard_desc: "Net and curing yards gather hemp nets, salting tables, drying racks, and small stores so village fishers can preserve more catch. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
   pp_net_curing_yards: "Net and Curing Yards"
   pp_net_curing_yards_desc: "Shared hemp nets, salting tables, drying racks, and packing stores help village fishers preserve more catch before it spoils."
   pp_net_curing_yard_base_fish: "Fishing Grounds"
@@ -32,5 +38,4 @@
   pp_net_curing_yard_provision_desc: "The household buys its own catch back and cooks for the province. The lower the province store is, the more food it makes of it."
   pp_net_curing_yard_market_sales: "Market Sales"
   pp_net_curing_yard_market_sales_desc: "A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price."
-  net_curing_yard_slot_5: "Market"
 # <<< eu5-building-pipeline:net_curing_yard:localization

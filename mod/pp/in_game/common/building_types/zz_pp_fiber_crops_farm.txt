@@ -14,7 +14,7 @@ city = yes
 megalopolis = yes
 
 location_potential = {
-    pp_fiber_crops_farm_location_potential = yes
+    pp_gs_age1_fiber_crops__pp_fiber_crops_farm_location_potential = yes
 }
 
 category = rgo_building_category
@@ -67,6 +67,7 @@ raw_modifier = {
   pp_levels_fiber_crops_farm = 1
   local_population_capacity = -5
 }
+	can_close = no # building_shutdown
 	modifier = {
 		local_laborers_desired_pop = 3.2 # job_room
 		local_fiber_crops_output_modifier = -0.00506 # level scaling (config/level_scaling.toml)
@@ -75,6 +76,5 @@ ai_construct_weight = {
     value = 0
     add = pp_market_short_fiber_crops
 }
-	can_close = no # building_shutdown
 }
 # <<< eu5-building-pipeline:fiber_crops_farm:building

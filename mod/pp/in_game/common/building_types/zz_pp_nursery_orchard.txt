@@ -38,10 +38,11 @@ location_potential = {
         }
         AND = {
             NOT = { has_variable = pp_fruit_orchard_eligible }
-            pp_fruit_orchard_location_potential = yes
+            pp_gs_age3_fruit__pp_fruit_orchard_location_potential = yes
         }
         # staple sites (2026-12-01): every tier keeps the sites of the tier below it and adds its own
         pp_nursery_orchard_new_sites = yes
+        AND = { is_ownable = yes pp_great_site_allows_fruit_age_3 = yes }
     }
 }
 
@@ -134,9 +135,9 @@ raw_modifier = {
 }
 
 modifier = {
-    local_fruit_output_modifier = 0.00075 # level scaling (config/level_scaling.toml)
     local_monthly_food = 3.15
     local_food_capacity = 50
+    local_fruit_output_modifier = 0.00075 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
 }

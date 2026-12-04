@@ -70,10 +70,10 @@ ai_construct_weight = {
     divide = { value = scope:owner.monthly_income_total add = 10 }
     add = pp_market_short_leather
 }
+	can_close = no # building_shutdown
 	modifier = {
 		local_laborers_desired_pop = 4.64 # job_room
 		local_leather_output_modifier = 0.009 # level scaling (config/level_scaling.toml)
 	}
-	can_close = no # building_shutdown
 }
 # <<< eu5-building-pipeline:tannery_mill:building

@@ -21,6 +21,9 @@ MOD_ROOT = ROOT / "mod" / "pp"
 _ENTRY = re.compile(r'^\s*([\w.]+):\d*\s*"(.*)"\s*$')
 _REFERENCE = re.compile(r"\$(\w+)(?:\|[^$]*)?\$")
 _UNLINKED = re.compile(r"ShowBuildingTypeNameWithNoTooltip\(|ShowBuildingTypeName\('\w+'\)\]")
+# The Great Sites' names and texts are history about real places (great_sites.py): "Castle", "Cathedral" or "Alum
+# Works" there are plain words and proper names, not the game's buildings, so a link would be wrong.
+HISTORICAL_PROSE = {"pp_great_sites_l_english.yml", "pp_great_sites_vanilla_l_english.yml"}
 
 
 @pytest.fixture(scope="module")
@@ -137,7 +140,8 @@ def test_no_text_types_a_building_name(buildings: set[str], names: dict[str, str
     """Method names, modifier names, descriptions, Europedia: a building's game name is never plain text. Only the
     building's own name entry holds it."""
     offenders = [f"{name}: {key}: {', '.join(found)}" for name, key, text in english_entries()
-                 if key not in buildings and (found := building_links.typed_names(text, None, names))]
+                 if key not in buildings and name not in HISTORICAL_PROSE
+                 and (found := building_links.typed_names(text, None, names))]
     assert offenders == [], f"{len(offenders)} texts type a building's name:\n" + "\n".join(offenders[:40])
 
 

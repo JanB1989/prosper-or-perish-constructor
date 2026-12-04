@@ -3,7 +3,13 @@
 # >>> eu5-building-pipeline:copper_mine:localization
   copper_mine_slot_0: "Copper Lode"
   copper_mine_slot_1: "Ore Sorting"
-  copper_mine_slot_2: "Copper Workings"
+  copper_mine_slot_2: "Great Site"
+  copper_mine_slot_3: "Copper Workings"
+  copper_mine_slot_4: "Market"
+  pp_copper_mine_no_great_site: "No Great Site"
+  pp_copper_mine_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+  pp_copper_mine_great_site: "Great Copper Lode"
+  pp_copper_mine_great_site_desc: "The miners follow a copper lode of a size few places on earth can match, with ore rich enough to smelt at the pithead. Its yield alone can set the price of copper across whole regions. Only at a known legendary site of [ShowGoodsName('copper')|e], and only for works advanced enough for that site."
   copper_mine: "Copper Mine"
   copper_mine_desc: "Shallow pits and short headings follow exposed copper lodes. Ore pickers separate copper stone from waste and recover small lots of silver, gold, or tin ore when present."
   pp_copper_mine_base_copper: "Copper Outcrop"
@@ -24,5 +30,4 @@
   pp_copper_mine_tin_desc: "Some copper lodes carry tin stone near the surface, the heavy black cassiterite. The pickers set it aside, wash it in troughs and smelt a little tin, a metal every bronze founder needs."
   pp_copper_mine_market_sales: "Market Sales"
   pp_copper_mine_market_sales_desc: "A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price."
-  copper_mine_slot_3: "Market"
 # <<< eu5-building-pipeline:copper_mine:localization

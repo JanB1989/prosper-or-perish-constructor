@@ -9,6 +9,7 @@ import polars as pl
 from eu5gameparser.domain.eu5 import load_eu5_data
 from eu5_mod_orchestrator.blueprints import enabled_manifest_entries
 from eu5_mod_orchestrator.config import load_project_config
+from prosper_or_perish_constructor.great_site_buildings import unapply as great_site_unapply  # the site alternative names each tier's age
 from prosper_or_perish_constructor.production_gate import is_leg
 from prosper_or_perish_constructor import yaml_io
 from prosper_or_perish_constructor.crop_farms import load_crop_table
@@ -1404,7 +1405,7 @@ def test_enabled_upgrade_chain_location_requirements_match_initial_building() ->
             offenders.append(f"{family}: missing generated building output for {initial_building_key}")
             continue
         initial_generated_requirement = _normalized_first_script_block(
-            initial_generated_path.read_text(encoding="utf-8-sig"),
+            great_site_unapply(initial_generated_path.read_text(encoding="utf-8-sig")),
             "location_potential",
         )
         for tier, key in members[1:]:
@@ -1420,7 +1421,7 @@ def test_enabled_upgrade_chain_location_requirements_match_initial_building() ->
                 offenders.append(f"{family}: missing generated building output for {building_key}")
                 continue
             generated_requirement = _normalized_first_script_block(
-                generated_path.read_text(encoding="utf-8-sig"),
+                great_site_unapply(generated_path.read_text(encoding="utf-8-sig")),
                 "location_potential",
             )
             if generated_requirement != initial_generated_requirement and not _widened_by_new_sites(
@@ -1855,7 +1856,8 @@ def test_cash_crop_upgrade_chains_use_dedicated_discovery_advances_and_clean_inp
             expected_inputs = CASH_CROP_UPGRADE_INPUTS[key]
             # the Market gate leg pays a floor-pinned dummy; it is a technical method, not part of the recipe
             actual_inputs = set().union(
-                *(inputs for method, inputs in _inline_production_method_inputs(body).items() if not is_leg(method))
+                *(inputs for method, inputs in _inline_production_method_inputs(body).items()
+              if not is_leg(method) and not method.endswith("_great_site"))
             )
             assert actual_inputs <= expected_inputs["allowed"]
             assert expected_inputs["required"] <= actual_inputs

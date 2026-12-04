@@ -15,7 +15,7 @@ megalopolis = yes
 build_time = village_build_time
 
 location_potential = {
-    raw_material = goods:dyes
+    OR = { raw_material = goods:dyes pp_great_site_allows_dyes_age_1 = yes }
 }
 
 construction_demand = basic_construction_needs
@@ -69,13 +69,13 @@ raw_modifier = {
 
 modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
-	local_dyes_output_modifier = -0.00688 # level scaling (config/level_scaling.toml)
     local_migration_attraction = 0.003
+	local_dyes_output_modifier = -0.00688 # level scaling (config/level_scaling.toml)
 }
+	can_close = no # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_dyes
 }
-	can_close = no # building_shutdown
 }
 # <<< eu5-building-pipeline:dye_plantation:building

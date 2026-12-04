@@ -62,6 +62,7 @@ WORLDBUILDER_CODE_AND_DATA = (
     "src/prosper_or_perish_constructor/building_shutdown.py",     # job_room imports it
     "src/prosper_or_perish_constructor/location_baseline.py",
     "src/prosper_or_perish_constructor/location_methods.py",     # production_gate reads the methods' location gates
+    "src/prosper_or_perish_constructor/great_sites_data.py",     # location_methods reads the site gate from the table
     "src/prosper_or_perish_constructor/logistics.py",            # production_labour skips its network methods
     "src/prosper_or_perish_constructor/production_gate.py",
     "src/prosper_or_perish_constructor/production_labour.py",
@@ -498,6 +499,13 @@ def _build_parser() -> argparse.ArgumentParser:
         _level_scaling,
     )
     level_scaling_command.add_argument("action", choices=("apply", "check"), help="apply writes the lines; check reports what is off.")
+    great_sites_command = _add_command(
+        subcommands,
+        "great-sites",
+        "Great Sites: the named sites of config/great_sites.csv (modifiers, markers, texts, map mode) and their goods' buildings (gates, level caps).",
+        _great_sites,
+    )
+    great_sites_command.add_argument("action", choices=("apply", "check"), help="apply writes the files; check reports what is off.")
     stockpile.add_argument("action", choices=("apply", "check"), help="apply writes the goods file; check reports it off.")
     blockade = _add_command(
         subcommands,
@@ -1987,6 +1995,38 @@ def _apply_level_scaling(repo: Path, project: Path, mod_root: Path) -> None:
           f"{len(result.zero)} at 0, {len(result.kept)} kept, {result.files_changed} files changed.", flush=True)
 
 
+def _great_sites_results(repo: Path, project: Path, mod_root: Path, write: bool):
+    """The sites (modifiers, markers, texts, map mode) and what they do to their goods' buildings (gates, caps)."""
+    from prosper_or_perish_constructor import great_site_buildings, great_sites
+    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
+
+    vanilla = vanilla_root(repo, project)
+    sites = great_sites.apply(repo, project, mod_root, vanilla, write=write)
+    buildings = great_site_buildings.apply(repo, project, mod_root, vanilla, write=write)
+    return (great_sites.summary(sites), great_site_buildings.summary(buildings),
+            [*sites.problems, *buildings.problems], sites.files_changed + buildings.files_changed)
+
+
+def _apply_great_sites(repo: Path, project: Path, mod_root: Path) -> None:
+    sites, buildings, problems, _ = _great_sites_results(repo, project, mod_root, write=True)
+    if problems:
+        raise SystemExit("great sites (config/great_sites.csv):\n" + "\n".join(f"- {p}" for p in problems))
+    print(f"Great Sites: {sites}.", flush=True)
+    print(buildings, flush=True)
+
+
+def _great_sites(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
+    if extra:
+        raise SystemExit("great-sites does not accept extra arguments.")
+    sites, buildings, problems, changed = _great_sites_results(repo, project, _project_mod_root(repo, project),
+                                                               write=args.action == "apply")
+    print(sites)
+    print(buildings)
+    off = changed if args.action == "check" else 0
+    print(f"great sites: {len(problems)} problems, {off} files off.")
+    return 1 if problems or off else 0
+
+
 def _level_scaling(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
     if extra:
         raise SystemExit("level-scaling does not accept extra arguments.")
@@ -2157,6 +2197,7 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
     _apply_job_room(repo, project, mod_root)  # after the cut: it reads the final employment_size
     _apply_tier_lines(repo, project, mod_root)
     _apply_level_scaling(repo, project, mod_root)
+    _apply_great_sites(repo, project, mod_root)  # after level scaling; before the cap tooltips, the plan and the languages
     _apply_labour_threshold(repo, project, mod_root)  # after the tier prices: they are worked out from the real methods
     if local_free_building_levels_sheet_csv_path(repo).is_file():
         compile_free_building_level_modifiers(repo, mod_root)

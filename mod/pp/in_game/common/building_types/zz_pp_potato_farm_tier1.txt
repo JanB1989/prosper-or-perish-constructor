@@ -20,7 +20,7 @@ construction_demand = workshop_construction
 
 location_potential = {
     OR = {
-        pp_potato_farm_location_potential = yes
+        pp_gs_age3_potato__pp_potato_farm_location_potential = yes
         pp_potato_farmstead_new_sites = yes
     }
 }
@@ -117,12 +117,12 @@ raw_modifier = {
 }
 
 modifier = {
-    local_potato_output_modifier = -0.00506 # level scaling (config/level_scaling.toml)
     local_monthly_food = 2.02
     local_food_capacity = 50
     local_peasants_estate_power = 0.03
     local_peasant_enfranchisment = 0.002
     local_laborers_desired_pop = 0
+    local_potato_output_modifier = -0.00506 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
 }

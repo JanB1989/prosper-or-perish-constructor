@@ -3,7 +3,13 @@
 # >>> eu5-building-pipeline:copper_mine_adit:localization
   copper_mine_adit_slot_0: "Copper Lode"
   copper_mine_adit_slot_1: "Ore Dressing"
-  copper_mine_adit_slot_2: "Adit Workings"
+  copper_mine_adit_slot_2: "Great Site"
+  copper_mine_adit_slot_3: "Adit Workings"
+  copper_mine_adit_slot_4: "Market"
+  pp_copper_mine_adit_no_great_site: "No Great Site"
+  pp_copper_mine_adit_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+  pp_copper_mine_adit_great_site: "Great Copper Lode"
+  pp_copper_mine_adit_great_site_desc: "The miners follow a copper lode of a size few places on earth can match, with ore rich enough to smelt at the pithead. Its yield alone can set the price of copper across whole regions. Only at a known legendary site of [ShowGoodsName('copper')|e], and only for works advanced enough for that site."
   copper_mine_adit: "Adit Copper Mine"
   copper_mine_adit_desc: "Drainage adits, timbered shafts, and dressing floors let miners work copper lodes more regularly. Silver-bearing, gold-bearing, and tin-bearing stones are sorted where the lode allows."
   pp_copper_mine_adit_base_copper: "Surveyed Copper Lode"
@@ -22,5 +28,4 @@
   pp_copper_mine_adit_tin_desc: "Tin-bearing stone from the copper lode is crushed and washed on dressing floors, where the heavy tin ore settles in the troughs. The cleaner concentrate smelts into tin with little fuel."
   pp_copper_mine_adit_market_sales: "Market Sales"
   pp_copper_mine_adit_market_sales_desc: "A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price."
-  copper_mine_adit_slot_3: "Market"
 # <<< eu5-building-pipeline:copper_mine_adit:localization

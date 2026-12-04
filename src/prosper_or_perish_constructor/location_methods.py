@@ -108,9 +108,14 @@ def parse_gate(text: str) -> CList:
 
 def _entries(node: CList) -> Iterator[tuple[str, Any]]:
     # the parser keeps a safe-equality ``key ?= value`` as an entry named "?" with the key in ``items``
+    for key, _, value in _entries_op(node):
+        yield key, value
+
+
+def _entries_op(node: CList) -> Iterator[tuple[str, str, Any]]:
     pending = iter(node.items)
     for entry in node.entries:
-        yield (next(pending, "?") if entry.key == "?" else entry.key), entry.value
+        yield (next(pending, "?") if entry.key == "?" else entry.key), entry.op, entry.value
 
 
 def class_name(value: Any) -> str:
@@ -125,19 +130,19 @@ def holds(gate: str | CList, facts: Mapping[str, Any]) -> bool:
     modifiers, e.g. ``pp_wb_soil_peat``) and ``market_goods`` (the goods its market produces; None when unknown).
     Raises ``Unreadable`` for any other condition."""
     node = parse_gate(gate) if isinstance(gate, str) else gate
-    return all(_single(key, value, facts) for key, value in _entries(node))
+    return all(_single(key, value, facts, op) for key, op, value in _entries_op(node))
 
 
-def _single(key: str, value: Any, facts: Mapping[str, Any]) -> bool:
+def _single(key: str, value: Any, facts: Mapping[str, Any], op: str = "=") -> bool:
     upper = key.upper()
     if upper == "AND" and isinstance(value, CList):
         return holds(value, facts)
     if upper == "OR" and isinstance(value, CList):
-        return any(_single(k, v, facts) for k, v in _entries(value))
+        return any(_single(k, v, facts, o) for k, o, v in _entries_op(value))
     if upper == "NOT" and isinstance(value, CList):
         return not holds(value, facts)
     if upper == "NOR" and isinstance(value, CList):
-        return not any(_single(k, v, facts) for k, v in _entries(value))
+        return not any(_single(k, v, facts, o) for k, o, v in _entries_op(value))
     if key in CLASS_KEYS:
         return class_name(value) == facts.get(key)
     if key in FLAG_KEYS:
@@ -153,7 +158,72 @@ def _single(key: str, value: Any, facts: Mapping[str, Any]) -> bool:
         if goods is None:
             raise Unreadable(key)
         return str(value).split(":")[-1] in goods
+    site = _site_condition(key, value, facts, op)
+    if site is not None:
+        return site
     raise Unreadable(key)
+
+
+# ---------------------------------------------------------------- Great Sites (great_site_buildings.py)
+
+_ALLOWS = re.compile(r"^pp_great_site_allows_(?P<good>\w+)_age_(?P<age>\d)$")
+_SITE_VARIABLE = re.compile(r"^pp_site_(?:(?P<kind>age|levels)_)?(?P<good>\w+)$")
+_COMPARE = {"=": lambda a, b: a == b, "==": lambda a, b: a == b, "!=": lambda a, b: a != b, ">": lambda a, b: a > b,
+            ">=": lambda a, b: a >= b, "<": lambda a, b: a < b, "<=": lambda a, b: a <= b}
+
+
+def _site_condition(key: str, value: Any, facts: Mapping[str, Any], op: str) -> bool | None:
+    """The Great Site markers: the trigger ``pp_great_site_allows_<good>_age_<a>``, ``has_variable = pp_site_...`` and
+    ``var:pp_site_...`` comparisons, read from ``facts["great_sites"]`` (good -> (tier, min_age, levels) of the KNOWN
+    sites in the location, great_site_facts). None: not a site condition. Raises Unreadable without the facts."""
+    allows = _ALLOWS.match(key)
+    variable = _SITE_VARIABLE.match(str(value)) if key == "has_variable" else None
+    compared = _SITE_VARIABLE.match(key[4:]) if key.startswith("var:") else None
+    if not (allows or variable or compared):
+        return None
+    sites = facts.get("great_sites")
+    if sites is None:
+        raise Unreadable("great site")
+    if allows:
+        site = sites.get(allows["good"])
+        return (site is not None and site[1] <= int(allows["age"])) == (value is True or str(value) == "yes")
+    found = variable or compared
+    site = sites.get(found["good"])
+    number = None if site is None else {"age": site[1], "levels": site[2]}.get(found["kind"], site[0])
+    if variable:
+        return number is not None and (found["kind"] != "levels" or number > 0)
+    return _COMPARE[op](float(number or 0), float(value))
+
+
+_SITE_GATE = re.compile(r"^pp_great_site_allows_(?P<good>\w+)_age_(?P<age>\d) = yes var:pp_site_(?P=good) >= 3$")
+
+
+def site_gate(gate: str | None) -> tuple[str, int] | None:
+    """(good, age) of a legendary Great Site method's gate (great_site_buildings.method_gate), else None."""
+    found = _SITE_GATE.match(" ".join((gate or "").split()))
+    return (found["good"], int(found["age"])) if found else None
+
+
+def great_site_facts(repo: Path) -> dict[str, dict[str, tuple[int, int, int]]]:
+    """location -> good -> (tier, min_age, extra levels) of the sites known at game start (config/great_sites.csv): what
+    the core's markers read once the game has set them up."""
+    from prosper_or_perish_constructor import great_sites_data as gsd
+
+    config, stacks = gsd.load_config(repo), gsd.deep_stacks(repo)
+    out: dict[str, dict[str, tuple[int, int, int]]] = {}
+    for site in gsd.load_sites(repo):
+        if site.known:
+            out.setdefault(site.location, {})[site.good] = (site.tier, site.min_age, gsd.extra_levels(site, config, stacks))
+    return out
+
+
+def gate_covers(gate: str | None, method_gate: str | None) -> bool:
+    """A method with ``method_gate`` runs wherever ``gate`` holds: no gate, the same gate, or a legendary site method of
+    the same good gated on a later age (a building unlocked later may work every site an earlier one may)."""
+    if method_gate is None or method_gate == gate:
+        return True
+    outer, inner = site_gate(gate), site_gate(method_gate)
+    return outer is not None and inner is not None and outer[0] == inner[0] and inner[1] >= outer[1]
 
 
 def allowed(gate: str | None, facts: Mapping[str, Any]) -> bool:

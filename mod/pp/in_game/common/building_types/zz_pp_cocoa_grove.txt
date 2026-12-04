@@ -16,7 +16,7 @@ megalopolis = yes
 build_time = village_build_time
 
 location_potential = {
-    raw_material = goods:cocoa
+    OR = { raw_material = goods:cocoa pp_great_site_allows_cocoa_age_1 = yes }
 }
 
 construction_demand = basic_construction_needs
@@ -31,6 +31,27 @@ unique_production_methods = {
         manual_labor = 0.128
         produced = cocoa
         output = 0.16
+        category = building_maintenance
+    }
+}
+# great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+# the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+unique_production_methods = {
+    pp_cocoa_grove_no_great_site = {
+        icon_type = building_type
+        icon = cocoa_grove
+        category = building_maintenance
+    }
+    pp_cocoa_grove_great_site = {
+        icon_type = goods
+        icon = cocoa
+        location_allow = {
+            pp_great_site_allows_cocoa_age_1 = yes
+            var:pp_site_cocoa >= 3
+        }
+        manual_labor = 0.093
+        produced = cocoa
+        output = 0.116 # add-on rule: 16 % of the building's output value on a legendary site
         category = building_maintenance
     }
 }
@@ -69,13 +90,13 @@ raw_modifier = {
 
 modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
-	local_cocoa_output_modifier = -0.00688 # level scaling (config/level_scaling.toml)
     local_migration_attraction = 0.003
+	local_cocoa_output_modifier = -0.00688 # level scaling (config/level_scaling.toml)
 }
+	can_close = no # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_cocoa
 }
-	can_close = no # building_shutdown
 }
 # <<< eu5-building-pipeline:cocoa_grove:building

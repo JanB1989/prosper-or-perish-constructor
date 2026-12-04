@@ -4,6 +4,7 @@ footprint: extractive_open
 labour:
   class: primary_medieval
   methods:
+    pp_inland_saltworks_great_site: base
     pp_inland_saltworks_base_salt: base
 gate_method: pp_inland_saltworks_market_sales
 upgrade_chain:
@@ -22,9 +23,13 @@ building:
     - pp_inland_saltworks_base_salt
   - name: slot_1
     methods:
+    - pp_inland_saltworks_no_great_site
+    - pp_inland_saltworks_great_site
+  - name: slot_2
+    methods:
     - pp_inland_saltworks_salt_flat_scraping
     - pp_inland_saltworks_open_pan_boiling
-  - name: slot_2
+  - name: slot_3
     methods:
     - pp_inland_saltworks_market_sales
   possible_production_methods: []
@@ -105,6 +110,25 @@ building:
             category = building_maintenance
         }
     }
+    # great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+    # the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+    unique_production_methods = {
+        pp_inland_saltworks_no_great_site = {
+            category = building_maintenance
+        }
+        pp_inland_saltworks_great_site = {
+            icon_type = goods
+            icon = salt
+            location_allow = {
+                pp_great_site_allows_salt_age_1 = yes
+                var:pp_site_salt >= 3
+            }
+            manual_labor = 0.013
+            produced = salt
+            output = 0.013 # add-on rule: 15 % of the building's output value on a legendary site
+            category = building_maintenance
+        }
+    }
     unique_production_methods = {
         pp_inland_saltworks_salt_flat_scraping = {
             category = building_maintenance
@@ -138,7 +162,13 @@ building:
 localization:
   entries:
     inland_saltworks_slot_0: Inland Salt
-    inland_saltworks_slot_1: Brine Working
+    inland_saltworks_slot_1: Great Site
+    inland_saltworks_slot_2: Brine Working
+    inland_saltworks_slot_3: Market
+    pp_inland_saltworks_no_great_site: No Great Site
+    pp_inland_saltworks_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+    pp_inland_saltworks_great_site: Famed Salt Works
+    pp_inland_saltworks_great_site_desc: "The salt of this place is cut, boiled or raked in quantities that once fed the trade of whole regions. Caravans and boats come from far away to load it, and its owners grow rich on every block. Only at a known legendary site of [ShowGoodsName('salt')|e], and only for works advanced enough for that site."
     inland_saltworks: Inland Saltworks
     inland_saltworks_desc: Inland saltworks scrape dry salt flats and boil stronger brines from springs, wells, and salt lakes where the salt source is not a hard-rock mine.
     pp_inland_saltworks_base_salt: Surveyed Inland Brine
@@ -149,7 +179,6 @@ localization:
     pp_inland_saltworks_open_pan_boiling_desc: "Brine drawn from salt springs and wells is boiled over wood fires in wide shallow pans until the salt falls out. Towns like Luneburg and Droitwich lived for centuries on such panhouses and the wood they burnt."
     pp_inland_saltworks_market_sales: Market Sales
     pp_inland_saltworks_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    inland_saltworks_slot_2: Market
 icon:
   source_png: ../assets/icons/inland_saltworks.png
   output_dds: inland_saltworks.dds
@@ -157,6 +186,18 @@ icon:
   prompt: EU5-inspired hand-painted strategy-game building icon for an Inland Saltworks, transparent background. Center a compact early modern dry inland brine works with timber panhouse, clay hearths, open boiling pans filled with pale salt crystals, shallow rectangular salt-flat evaporation beds, capped brine well, salt heaps, sacks, baskets, rakes, and brine buckets. Use readable painterly historical UI art matching water_sawmill and lumber_mill_improved, three-quarter view, pale salt whites, tan dry earth, weathered wood, no blue water foreground, no sea, no river, no shoreline, no pier, no text, no frame.
 evaluation:
   production_methods:
+    pp_inland_saltworks_no_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Empty selector method intentionally leaves output unchanged away from a legendary Great Site.
+    pp_inland_saltworks_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        input_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        output_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        amortization_months: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        base_output_per_1k: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
     pp_inland_saltworks_base_salt:
       production_efficiency: 1.0
     pp_inland_saltworks_salt_flat_scraping:

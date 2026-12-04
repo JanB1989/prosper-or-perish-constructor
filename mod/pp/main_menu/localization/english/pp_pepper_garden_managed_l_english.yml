@@ -2,8 +2,14 @@
 
 # >>> eu5-building-pipeline:managed_pepper_garden:localization
   managed_pepper_garden_slot_0: "Pepper Vines"
-  managed_pepper_garden_slot_1: "Garbling & Sorting"
-  managed_pepper_garden_slot_2: "Drying & Blanching"
+  managed_pepper_garden_slot_1: "Great Site"
+  managed_pepper_garden_slot_2: "Garbling & Sorting"
+  managed_pepper_garden_slot_3: "Drying & Blanching"
+  managed_pepper_garden_slot_4: "Market"
+  pp_managed_pepper_garden_no_great_site: "No Great Site"
+  pp_managed_pepper_garden_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+  pp_managed_pepper_garden_great_site: "Famed Pepper Gardens"
+  pp_managed_pepper_garden_great_site_desc: "Pepper vines climb the trees of a coast whose berries have drawn ships from across the ocean since ancient times. The berries are picked by hand, dried black in the sun and sold to merchants waiting in the harbour. Only at a known legendary site of [ShowGoodsName('pepper')|e], and only for works advanced enough for that site."
   managed_pepper_garden: "Managed Pepper Garden"
   managed_pepper_garden_desc: "Managed pepper gardens train vines on living supports and move the harvest through bamboo drying mats, blanching pots, and sorting yards before it reaches market."
   pp_managed_pepper_garden: "Managed Pepper Gardens"
@@ -20,5 +26,4 @@
   pp_managed_pepper_garden_unsorted_harvest_desc: "No sorting is done here; the pepper goes out with its stalks and dust."
   pp_managed_pepper_garden_market_sales: "Market Sales"
   pp_managed_pepper_garden_market_sales_desc: "A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price."
-  managed_pepper_garden_slot_3: "Market"
 # <<< eu5-building-pipeline:managed_pepper_garden:localization

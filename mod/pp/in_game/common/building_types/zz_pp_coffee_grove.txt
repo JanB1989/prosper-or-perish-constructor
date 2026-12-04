@@ -16,7 +16,7 @@ megalopolis = yes
 build_time = village_build_time
 
 location_potential = {
-    raw_material = goods:coffee
+    OR = { raw_material = goods:coffee pp_great_site_allows_coffee_age_1 = yes }
 }
 
 construction_demand = basic_construction_needs
@@ -31,6 +31,27 @@ unique_production_methods = {
         manual_labor = 0.096
         produced = coffee
         output = 0.16
+        category = building_maintenance
+    }
+}
+# great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+# the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+unique_production_methods = {
+    pp_coffee_grove_no_great_site = {
+        icon_type = building_type
+        icon = coffee_grove
+        category = building_maintenance
+    }
+    pp_coffee_grove_great_site = {
+        icon_type = goods
+        icon = coffee
+        location_allow = {
+            pp_great_site_allows_coffee_age_1 = yes
+            var:pp_site_coffee >= 3
+        }
+        manual_labor = 0.071
+        produced = coffee
+        output = 0.119 # add-on rule: 16 % of the building's output value on a legendary site
         category = building_maintenance
     }
 }
@@ -69,13 +90,13 @@ raw_modifier = {
 
 modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
-	local_coffee_output_modifier = -0.00775 # level scaling (config/level_scaling.toml)
     local_migration_attraction = 0.003
+	local_coffee_output_modifier = -0.00775 # level scaling (config/level_scaling.toml)
 }
+	can_close = no # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_coffee
 }
-	can_close = no # building_shutdown
 }
 # <<< eu5-building-pipeline:coffee_grove:building

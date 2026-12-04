@@ -3,7 +3,13 @@
 # >>> eu5-building-pipeline:tin_streamworks:localization
   tin_streamworks_slot_0: "Tin Ground"
   tin_streamworks_slot_1: "Associated Ore Sorting"
-  tin_streamworks_slot_2: "Tin Streaming"
+  tin_streamworks_slot_2: "Great Site"
+  tin_streamworks_slot_3: "Tin Streaming"
+  tin_streamworks_slot_4: "Market"
+  pp_tin_streamworks_no_great_site: "No Great Site"
+  pp_tin_streamworks_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+  pp_tin_streamworks_great_site: "Great Tin Lodes"
+  pp_tin_streamworks_great_site_desc: "The tinners work lodes and streams of a richness that has drawn traders since ancient times. The ore is stamped, washed and smelted into blocks that carry the mark of the works. Only at a known legendary site of [ShowGoodsName('tin')|e], and only for works advanced enough for that site."
   tin_streamworks: "Tin Streamworks"
   tin_streamworks_desc: "Streamworks wash alluvial gravel for dark cassiterite, the chief tin ore. Workers also sort small lots of copper and lead ore from the same ground."
   pp_tin_streamworks_base_tin: "Cassiterite Gravel"
@@ -22,5 +28,4 @@
   pp_tin_streamworks_lead_desc: "Lumps of grey galena turn up in the tin gravel. The tinners pick them out and smelt a little lead on the side in the same hearths."
   pp_tin_streamworks_market_sales: "Market Sales"
   pp_tin_streamworks_market_sales_desc: "A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price."
-  tin_streamworks_slot_3: "Market"
 # <<< eu5-building-pipeline:tin_streamworks:localization

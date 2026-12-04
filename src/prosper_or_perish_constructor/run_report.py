@@ -24,6 +24,8 @@ writes `graphs/report/<run>/`:
 - `knowledge.html` + `knowledge/` - the knowledge and work page (`run_report_knowledge`): per world region and large
   country over the run, research points and the share of the advance tree held, literacy by pop type, school levels,
   and each class's people, idle people, jobs filled and unfilled. The research points map stays among the maps.
+- `sites.html` - the great sites page (`run_report_sites`): great sites known and hidden, locations surveyed and the
+  expeditions sent (dataset tables `great_site_markers` and `expeditions`); a note in their place on older runs.
 
 Before reading the run, the report brings two derived parts of the dataset up to date: the building investment
 table and the engine-only tables (trade routes, merchants, country economy) of snapshots ingested before the
@@ -1922,6 +1924,7 @@ def write_page(run: RunData, out: Path, maps: list[dict[str, str]], payload: dic
              ("budget.html", "Budget: money, buildings, jobs, countries"), ("knowledge.html", "Knowledge and work: population, technology, literacy, jobs"),
              ("society.html", "Societal values and the state of the realms"),
              ("disease.html", "Disease: deaths by disease, place and time"),
+             ("sites.html", "Great sites: sites known, surveys and expeditions"),
              (MAPS_PAGE, "Maps: the run as videos")]
     goods_link = "".join(f"<a href='{p}' class=goodslink>{esc(label)} →</a>" for p, label in pages if (out / p).is_file())
     # the main page: the overview sections, then any old section whose page is missing
@@ -2185,6 +2188,7 @@ def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, pl
     from prosper_or_perish_constructor.run_report_jobs import SECTION as JOBS_SECTION
     from prosper_or_perish_constructor.run_report_jobs import build_jobs_section
     from prosper_or_perish_constructor.run_report_knowledge import write_knowledge_page
+    from prosper_or_perish_constructor.run_report_sites import write_great_sites_page
     from prosper_or_perish_constructor.run_report_society import write_society_page
 
     run.benchmarks = load_benchmarks(repo)
@@ -2218,6 +2222,7 @@ def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, pl
         maps += jobs.videos
     run.benchmark_rows = benchmark_rows(run, knowledge)
     write_disease_page(run, out, disease_map.result(), log)
+    write_great_sites_page(run, out, dataset=dataset, repo=repo, log=log)
     placed = overview(run, out, maps, payload, knowledge, dataset, log, intros)
     page = write_page(run, out, maps, payload, placed, intros)
     (out / "report.json").write_text(json.dumps({
@@ -2230,6 +2235,7 @@ def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, pl
         "knowledge_page": (out / "knowledge.html").is_file(),
         "society_page": (out / "society.html").is_file(),
         "disease_page": (out / "disease.html").is_file(),
+        "sites_page": (out / "sites.html").is_file(),
         "benchmarks": run.benchmark_rows,
         "moved_sections": placed,
         "maps_page": (out / "maps.html").is_file(),

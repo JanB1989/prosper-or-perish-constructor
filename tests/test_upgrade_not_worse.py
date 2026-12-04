@@ -15,7 +15,9 @@ knows by then:
   building's.
 
 A location-gated method (``location_allow``, location_methods.py) runs only where its gate holds, so both buildings are
-compared outside every gate (no gated method) and inside each gate of the old building (its methods of that gate added);
+compared outside every gate (no gated method) and inside each gate of the old building (its methods of that gate added;
+a legendary Great Site method of a later tier, gated on its own later age, runs wherever the old tier's does:
+``location_methods.gate_covers``);
 ``tests/test_location_gated_methods.py`` makes sure the upgrade carries the same gate.
 
 No exceptions. Amounts are rounded to 3 decimals, so values within TOLERANCE count as equal.
@@ -75,7 +77,7 @@ class World:
                 for name in slot
                 if name in self.methods
                 and age_index(self.methods[name], "effective_") <= age
-                and self.gates.get(name, gate) == gate
+                and lm.gate_covers(gate, self.gates.get(name))
             ]
             for slot in self.slots(building)
         ]

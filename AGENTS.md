@@ -2205,6 +2205,46 @@ no AI condition.
 - Tests: `tests/test_slave_trade.py` (new values against vanilla, margins and input costs kept, the define untouched).
   Docs: `docs/market_rulebook.md` 8g.
 
+## Great Sites (2026-12-04, Jan; in-game tests: see `docs/great_sites.md`)
+
+- Rule (Jan: the historically outstanding mines, fishing grounds, forests and growing districts become named sites, some
+  worked from the start, some waiting for a technology, some to be found; one rule for player and AI; the counterpart of
+  level scaling, where ordinary places lose output as they stack). Design and decisions: `pp_workspace/deposits/PLAN.md`;
+  research (one note per good, 2,294 sites) and the map page beside it.
+- Table `config/great_sites.csv` (written by `pp_workspace/deposits/build_site_table.py`): 1,130 sites, tier 3 legendary
+  (20 %+ of world output at the peak) 95, 2 major (5-20 %) 229, 1 notable (1-5 % or among the good's ten strongest) 806;
+  `state` known (565) or hidden (565) at game start; `min_age` = the age of the technology that opened it; `family`
+  minerals / coastal / land; `modifier` = vanilla's historical base modifier where the site is one of vanilla's 46
+  (106 rows; the location template attaches it, so those are always known), `keep` = the Nile delta's seven, whose value
+  stays in `pp_nile_delta_adjustments.txt`. Numbers in `config/great_sites.toml`: output +10 / +20 / +35 % by tier, extra
+  levels 0.5 / 1.0 x the good group's `deep_stack`, site method 16 % of the building's output value, expedition numbers.
+- `great_sites.py` (finalize, `ppc great-sites apply|check`, names in `great_sites_data.py`): one static modifier
+  `pp_site_<id>` per site (name = title, description = the historical text) or a `TRY_REPLACE` of the vanilla key at our
+  tier value; `pp_great_sites_setup` on `on_game_start` adds the known sites' modifiers and sets the location variables
+  `pp_site_<good>` (tier), `pp_site_age_<good>`, `pp_site_levels_<good>`, `pp_site_known`, `pp_site_top_tier`, and for
+  hidden sites `pp_hs_<id>` and `pp_site_hidden_<family>`; effects `pp_reveal_great_sites_<family>` (a hidden site becomes
+  known for good); triggers `pp_great_site_allows_<good>_age_<a>`; customizable localization `pp_great_site_name` /
+  `_text`; the map mode `pp_great_sites` (economy group, colour by tier; the engine draws per-location icons only with the
+  raw-material colouring, so no good icons); the Great Site chip in the location view (`add_location_chip`, called from
+  `location_view.build_window`).
+- `great_site_buildings.py` (finalize, after level scaling): a producer gated on its good's raw material may also stand
+  on a known site of the good that its age can work (117 producers, 49 goods; farm gates through trigger copies
+  `pp_gs_age<a>_<good>__<trigger>`); lines on the rural cap family get a cap with one "Great Site" row reading
+  `pp_site_levels_<good>` (36 buildings; land, fish and forest capped lines get none); legendary sites give a site-only
+  method in an own slot (38 buildings, the location-gated pattern, labour only). `location_methods.py` reads the site
+  gate from the table; `start_market_stock.py` counts the method at known legendary sites.
+- Expeditions (hand-authored: `expedition_types/pp_great_site_expeditions.txt`, events `pp_great_site_expedition_events`,
+  their effects, triggers, values and text): Prospecting Expedition (minerals), Coastal Survey, Botanical Expedition
+  (land) replace vanilla's two surveys (`pp_vanilla_surveys_off.txt`, pinned). Gold up front becomes a purse; a start
+  event offers three areas; each area is worked (a construction that takes goods), every location there of ours or a
+  subject's gets `pp_surveyed_<family>` and the reveal effect, finds are told one by one; then press on or go home.
+  Vanilla's temporary survey bonuses are the result where nothing is hidden. The AI may start one only while it has
+  unsurveyed land of the family.
+- Tracking: the save engine writes `expeditions` (completed and running, per country) and the dataset keeps
+  `great_site_markers`; the run report has the page `sites.html` (`run_report_sites.py`).
+- Tests: `test_great_sites.py`, `test_great_site_buildings.py`, `test_great_site_expeditions.py`,
+  `test_run_report_sites.py`. Start market stock was rewritten by the build (site methods); no recalibration.
+
 ## Level Scaling (2026-12-04, Jan; not tested in game)
 
 - Rule (Jan: extraction gets worse the more one place does it, manufactures get better; the colonies' fresh sites then

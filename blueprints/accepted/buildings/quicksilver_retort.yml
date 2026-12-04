@@ -4,6 +4,7 @@ footprint: rural_processing
 labour:
   class: primary_reformation
   methods:
+    pp_quicksilver_retort_great_site: base
     pp_quicksilver_retort_base_mercury: base
 gate_method: pp_quicksilver_retort_market_sales
 upgrade_chain:
@@ -26,9 +27,13 @@ building:
         - pp_quicksilver_retort_stone
     - name: slot_2
       methods:
+        - pp_quicksilver_retort_no_great_site
+        - pp_quicksilver_retort_great_site
+    - name: slot_3
+      methods:
         - pp_quicksilver_retort_no_primary
         - pp_quicksilver_retort_mercury
-    - name: slot_3
+    - name: slot_4
       methods:
         - pp_quicksilver_retort_market_sales
   possible_production_methods: []
@@ -78,6 +83,25 @@ building:
             category = building_maintenance
         }
     }
+    # great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+    # the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+    unique_production_methods = {
+        pp_quicksilver_retort_no_great_site = {
+            category = building_maintenance
+        }
+        pp_quicksilver_retort_great_site = {
+            icon_type = goods
+            icon = mercury
+            location_allow = {
+                pp_great_site_allows_mercury_age_4 = yes
+                var:pp_site_mercury >= 3
+            }
+            manual_labor = 0.072
+            produced = mercury
+            output = 0.12 # add-on rule: 16 % of the building's output value on a legendary site
+            category = building_maintenance
+        }
+    }
     unique_production_methods = {
         pp_quicksilver_retort_no_primary = {
             category = building_maintenance
@@ -113,7 +137,13 @@ localization:
   entries:
     quicksilver_retort_slot_0: Cinnabar Deposit
     quicksilver_retort_slot_1: Gangue Sorting
-    quicksilver_retort_slot_2: Retort Works
+    quicksilver_retort_slot_2: Great Site
+    quicksilver_retort_slot_3: Retort Works
+    quicksilver_retort_slot_4: Market
+    pp_quicksilver_retort_no_great_site: No Great Site
+    pp_quicksilver_retort_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+    pp_quicksilver_retort_great_site: Great Cinnabar Lode
+    pp_quicksilver_retort_great_site_desc: "The miners cut into a cinnabar lode of a richness known across the world, red ore that sweats quicksilver at a touch of heat. Its flasks travel wherever silver is refined or mirrors are made. Only at a known legendary site of [ShowGoodsName('mercury')|e], and only for works advanced enough for that site."
     quicksilver_retort: Quicksilver Retort
     quicksilver_retort_desc: Timbered shafts feed retort furnaces where cinnabar is roasted into quicksilver. The mercury is stored for precious-metal refining and other trades.
     pp_quicksilver_retort_base_mercury: Surveyed Cinnabar Seam
@@ -128,7 +158,6 @@ localization:
     pp_quicksilver_retort_stone_desc: "Gangue rock from the deeper shafts is sorted at the pit head and sold to builders as rough stone. The growing waste heaps earn their keep."
     pp_quicksilver_retort_market_sales: Market Sales
     pp_quicksilver_retort_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    quicksilver_retort_slot_3: Market
 icon:
   source_png: ../assets/icons/quicksilver_retort.png
   output_dds: quicksilver_retort.dds
@@ -137,6 +166,18 @@ icon:
 
 evaluation:
   production_methods:
+    pp_quicksilver_retort_no_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Empty selector method intentionally leaves output unchanged away from a legendary Great Site.
+    pp_quicksilver_retort_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        input_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        output_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        amortization_months: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        base_output_per_1k: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
     pp_quicksilver_retort_base_mercury:
       production_efficiency: 1.00
       allow_rules:

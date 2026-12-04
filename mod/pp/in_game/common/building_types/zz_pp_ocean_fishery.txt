@@ -84,13 +84,13 @@ local_pp_staple_levels = 1  # counts toward the province's Cookshop cap like a f
 
 modifier = {
 	local_laborers_desired_pop = 5 # job_room
-	local_fish_output_modifier = -0.00888 # level scaling (config/level_scaling.toml)
     local_monthly_food = 2.925   # 2026-11-28 (Jan's food set): x0.9, was 3.25
     local_food_capacity = 50
     local_merchant_capacity = 0.040
     local_maritime_presence = 0.005
     harbor_suitability = 0.003
     local_sailors = 0.0015
+	local_fish_output_modifier = -0.00888 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
 }

@@ -3,7 +3,13 @@
 # >>> eu5-building-pipeline:gem_gravel_pit:localization
   gem_gravel_pit_slot_0: "Gem Gravel"
   gem_gravel_pit_slot_1: "Placer Byproducts"
-  gem_gravel_pit_slot_2: "Gem Washing"
+  gem_gravel_pit_slot_2: "Great Site"
+  gem_gravel_pit_slot_3: "Gem Washing"
+  gem_gravel_pit_slot_4: "Market"
+  pp_gem_gravel_pit_no_great_site: "No Great Site"
+  pp_gem_gravel_pit_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+  pp_gem_gravel_pit_great_site: "Legendary Gem Gravels"
+  pp_gem_gravel_pit_great_site_desc: "Diggers wash gravels so rich in stones that merchants travel from distant courts to buy at the pit's edge. Every basket is picked over by hand under the eyes of the owner's overseers. Only at a known legendary site of [ShowGoodsName('gems')|e], and only for works advanced enough for that site."
   gem_gravel_pit: "Gem Gravel Pit"
   gem_gravel_pit_desc: "Workers dig alluvial gravel from shallow pits and stream beds, then wash it in baskets and pans. Heavy sand may yield gemstones, gold specks, and clean sand."
   pp_gem_gravel_pit_base_gems: "Gem Gravel Outcrop"
@@ -20,5 +26,4 @@
   pp_gem_gravel_pit_sand_desc: "The clean sand left after washing is screened from the gravel. It is sold to builders and glassmakers, so the washing floors earn a little more."
   pp_gem_gravel_pit_market_sales: "Market Sales"
   pp_gem_gravel_pit_market_sales_desc: "A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price."
-  gem_gravel_pit_slot_3: "Market"
 # <<< eu5-building-pipeline:gem_gravel_pit:localization

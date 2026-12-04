@@ -4,6 +4,7 @@ footprint: farm_land
 labour:
   class: primary_medieval
   methods:
+    pp_simplers_grove_great_site: base
     pp_simplers_grove_base_medicaments: base
 gate_method: pp_simplers_grove_market_sales
 building:
@@ -16,9 +17,13 @@ building:
     - pp_simplers_grove_base_medicaments
   - name: slot_1
     methods:
+    - pp_simplers_grove_no_great_site
+    - pp_simplers_grove_great_site
+  - name: slot_2
+    methods:
     - pp_simplers_grove_no_drying
     - pp_simplers_grove_wicker_drying_racks
-  - name: slot_2
+  - name: slot_3
     methods:
     - pp_simplers_grove_market_sales
   possible_production_methods: []
@@ -55,6 +60,25 @@ building:
             category = building_maintenance
         }
     }
+    # great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+    # the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+    unique_production_methods = {
+        pp_simplers_grove_no_great_site = {
+            category = building_maintenance
+        }
+        pp_simplers_grove_great_site = {
+            icon_type = goods
+            icon = medicaments
+            location_allow = {
+                pp_great_site_allows_medicaments_age_1 = yes
+                var:pp_site_medicaments >= 3
+            }
+            manual_labor = 0.007
+            produced = medicaments
+            output = 0.037 # add-on rule: 16 % of the building's output value on a legendary site
+            category = building_maintenance
+        }
+    }
     unique_production_methods = {
         pp_simplers_grove_no_drying = {
             category = building_maintenance
@@ -88,7 +112,13 @@ building:
 localization:
   entries:
     simplers_grove_slot_0: Herb Grounds
-    simplers_grove_slot_1: Drying & Sorting
+    simplers_grove_slot_1: Great Site
+    simplers_grove_slot_2: Drying & Sorting
+    simplers_grove_slot_3: Market
+    pp_simplers_grove_no_great_site: No Great Site
+    pp_simplers_grove_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+    pp_simplers_grove_great_site: Famed Simples Grounds
+    pp_simplers_grove_great_site_desc: "The gatherers work grounds famous far beyond the region, where the best roots, barks and resins grow thick. Apothecaries in distant cities ask for the plants of this place by name. Only at a known legendary site of [ShowGoodsName('medicaments')|e], and only for works advanced enough for that site."
     simplers_grove: Herb Gatherers' Grove
     simplers_grove_desc: Herb gatherers collect useful roots, leaves, flowers, and bark for apothecaries. Drying racks and sorting sheds prepare cleaner medicaments for market.
     pp_simplers_grove_base_medicaments: Herb Grounds
@@ -99,7 +129,6 @@ localization:
     pp_simplers_grove_wicker_drying_racks_desc: "Gatherers hang bunches of herbs and spread roots and bark on wicker racks in airy sheds, out of the sun, and store them dry in crocks. Simplers, as herb gatherers were called, supplied the apothecaries this way."
     pp_simplers_grove_market_sales: Market Sales
     pp_simplers_grove_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    simplers_grove_slot_2: Market
 icon:
   source_png: ../assets/icons/simplers_grove.png
   output_dds: simplers_grove.dds
@@ -110,6 +139,18 @@ evaluation:
     input_throughput: Existing accepted input scale predates the global employment throughput baseline; revisit during the building-specific rebalance.
     output_throughput: Existing accepted output scale predates the global employment throughput baseline; revisit during the building-specific rebalance.
   production_methods:
+    pp_simplers_grove_no_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Empty selector method intentionally leaves output unchanged away from a legendary Great Site.
+    pp_simplers_grove_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        input_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        output_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        amortization_months: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        base_output_per_1k: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
     pp_simplers_grove_base_medicaments:
       production_efficiency: 1.0
       allow_rules:

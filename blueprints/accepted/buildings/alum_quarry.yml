@@ -4,6 +4,7 @@ footprint: extractive_open
 labour:
   class: primary_medieval
   methods:
+    pp_alum_quarry_great_site: base
     pp_alum_quarry_base_alum: base
 gate_method: pp_alum_quarry_market_sales
 upgrade_chain:
@@ -27,9 +28,13 @@ building:
         - pp_alum_quarry_stone
     - name: slot_2
       methods:
+        - pp_alum_quarry_no_great_site
+        - pp_alum_quarry_great_site
+    - name: slot_3
+      methods:
         - pp_alum_quarry_no_primary
         - pp_alum_quarry_alum
-    - name: slot_3
+    - name: slot_4
       methods:
         - pp_alum_quarry_market_sales
   possible_production_methods: []
@@ -86,6 +91,25 @@ building:
             category = building_maintenance
         }
     }
+    # great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+    # the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+    unique_production_methods = {
+        pp_alum_quarry_no_great_site = {
+            category = building_maintenance
+        }
+        pp_alum_quarry_great_site = {
+            icon_type = goods
+            icon = alum
+            location_allow = {
+                pp_great_site_allows_alum_age_1 = yes
+                var:pp_site_alum >= 3
+            }
+            manual_labor = 0.053
+            produced = alum
+            output = 0.088 # add-on rule: 16 % of the building's output value on a legendary site
+            category = building_maintenance
+        }
+    }
     unique_production_methods = {
         pp_alum_quarry_no_primary = {
             category = building_maintenance
@@ -120,7 +144,13 @@ localization:
   entries:
     alum_quarry_slot_0: Alum Deposit
     alum_quarry_slot_1: Waste Sorting
-    alum_quarry_slot_2: Alum Quarrying
+    alum_quarry_slot_2: Great Site
+    alum_quarry_slot_3: Alum Quarrying
+    alum_quarry_slot_4: Market
+    pp_alum_quarry_no_great_site: No Great Site
+    pp_alum_quarry_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+    pp_alum_quarry_great_site: Famed Alum Beds
+    pp_alum_quarry_great_site_desc: "The crews work alum stone of a richness known to every dyers' guild, beds that once supplied whole kingdoms. Merchants contract the yield years ahead, and the works never lack for buyers. Only at a known legendary site of [ShowGoodsName('alum')|e], and only for works advanced enough for that site."
     alum_quarry: Alum Quarry
     alum_quarry_desc: Open quarries strip alum shale and alum stone from exposed beds. Workers remove sandstone cover and sort useful shale for burning and leaching at alum works.
     pp_alum_quarry_base_alum: Exposed Alum Shale
@@ -138,7 +168,6 @@ localization:
     advanced_mining_desc: Better mine surveys and quarry practice open saltpeter beds and alum shales to organized working.
     pp_alum_quarry_market_sales: Market Sales
     pp_alum_quarry_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    alum_quarry_slot_3: Market
 icon:
   source_png: ../assets/icons/alum_quarry.png
   output_dds: alum_quarry.dds
@@ -147,6 +176,18 @@ icon:
 
 evaluation:
   production_methods:
+    pp_alum_quarry_no_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Empty selector method intentionally leaves output unchanged away from a legendary Great Site.
+    pp_alum_quarry_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        input_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        output_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        amortization_months: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        base_output_per_1k: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
     pp_alum_quarry_base_alum:
       production_efficiency: 1.00
       allow_rules:

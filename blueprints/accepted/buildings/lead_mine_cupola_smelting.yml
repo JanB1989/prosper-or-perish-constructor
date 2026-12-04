@@ -4,6 +4,7 @@ footprint: rural_processing
 labour:
   class: primary_revolutions
   methods:
+    pp_lead_mine_cupola_smelting_great_site: base
     pp_lead_mine_cupola_base_lead: base
 gate_method: pp_lead_mine_cupola_smelting_market_sales
 upgrade_chain:
@@ -27,9 +28,13 @@ building:
         - pp_lead_mine_cupola_gold
     - name: slot_2
       methods:
+        - pp_lead_mine_cupola_smelting_no_great_site
+        - pp_lead_mine_cupola_smelting_great_site
+    - name: slot_3
+      methods:
         - pp_lead_mine_cupola_no_primary
         - pp_lead_mine_cupola_lead
-    - name: slot_3
+    - name: slot_4
       methods:
         - pp_lead_mine_cupola_smelting_market_sales
   possible_production_methods: []
@@ -91,6 +96,25 @@ building:
             category = building_maintenance
         }
     }
+    # great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+    # the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+    unique_production_methods = {
+        pp_lead_mine_cupola_smelting_no_great_site = {
+            category = building_maintenance
+        }
+        pp_lead_mine_cupola_smelting_great_site = {
+            icon_type = goods
+            icon = lead
+            location_allow = {
+                pp_great_site_allows_lead_age_6 = yes
+                var:pp_site_lead >= 3
+            }
+            manual_labor = 0.091
+            produced = lead
+            output = 0.228 # add-on rule: 16 % of the building's output value on a legendary site
+            category = building_maintenance
+        }
+    }
     unique_production_methods = {
         pp_lead_mine_cupola_no_primary = {
             category = building_maintenance
@@ -126,7 +150,13 @@ localization:
   entries:
     lead_mine_cupola_smelting_slot_0: Galena Vein
     lead_mine_cupola_smelting_slot_1: Precious Metal Recovery
-    lead_mine_cupola_smelting_slot_2: Cupola Lead Workings
+    lead_mine_cupola_smelting_slot_2: Great Site
+    lead_mine_cupola_smelting_slot_3: Cupola Lead Workings
+    lead_mine_cupola_smelting_slot_4: Market
+    pp_lead_mine_cupola_smelting_no_great_site: No Great Site
+    pp_lead_mine_cupola_smelting_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+    pp_lead_mine_cupola_smelting_great_site: Great Lead Lodes
+    pp_lead_mine_cupola_smelting_great_site_desc: "Thick veins of galena run through this ground, worked in shafts and drifts for generations. The ore yields lead enough to roof cathedrals and cast shot for whole armies, and often silver besides. Only at a known legendary site of [ShowGoodsName('lead')|e], and only for works advanced enough for that site."
     lead_mine_cupola_smelting: Cupola Lead Mine
     lead_mine_cupola_smelting_desc: Cupola furnaces, stronger haulage, and dressing floors support deeper galena workings. Silver and gold recovery remain minor parts of the trade.
     pp_lead_mine_cupola_base_lead: Deep Galena Vein
@@ -145,7 +175,6 @@ localization:
     cupola_smelting_desc: Coal-fired cupola furnaces improve smelting at the best organized lead mines.
     pp_lead_mine_cupola_smelting_market_sales: Market Sales
     pp_lead_mine_cupola_smelting_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    lead_mine_cupola_smelting_slot_3: Market
 icon:
   source_png: ../assets/icons/lead_mine_cupola_smelting.png
   output_dds: lead_mine_cupola_smelting.dds
@@ -155,6 +184,18 @@ icon:
 
 evaluation:
   production_methods:
+    pp_lead_mine_cupola_smelting_no_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Empty selector method intentionally leaves output unchanged away from a legendary Great Site.
+    pp_lead_mine_cupola_smelting_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        input_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        output_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        amortization_months: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        base_output_per_1k: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
     pp_lead_mine_cupola_base_lead:
       production_efficiency: 1.00
       allow_rules:

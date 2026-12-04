@@ -6436,6 +6436,30 @@ widget = {
         icon = { size = { 24 24 } parentanchor = center texture = "[GetGoodsIcon(LocationView.GetLocation.GetRawMaterial)]" }
     }
 pp_land_potential_chip = {}
+# PP: Great Site chip (great_sites.py)
+widget = {
+        name = "pp_great_site_chip"
+        size = { 30 30 }
+        visible = "[GreaterThan_CFixedPoint(LocationView.GetLocation.MakeScope.ScriptValue('pp_great_site_known_count'), '(CFixedPoint)0.5')]"
+        datacontext = "[LocationView.GetLocation]"
+        tooltipwidget = {
+        ContextualTooltipType = {
+            blockoverride "title_text" { text = "[LocationView.GetLocation.Custom('pp_great_site_name')]" }
+            blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+            blockoverride "title_icon" {
+                widget = {
+                    using = tooltip_title_icon_size
+                    background = { texture = "gfx/interface/icons/pp_harvest/frame_neutral.dds" }
+                    icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/map_modes/pp_great_sites.dds" }
+                }
+            }
+            blockoverride "title_button" { mapmode_tooltip_button = { datacontext = "[GetMapMode('pp_great_sites')]" } }
+            blockoverride "tooltip_content" { TooltipFlavorTextBlock = { blockoverride "text" { text = "[LocationView.GetLocation.Custom('pp_great_site_text')]" } } }
+        }
+    }
+        background = { texture = "gfx/interface/icons/pp_harvest/frame_neutral.dds" }
+        icon = { size = { 24 24 } parentanchor = center texture = "gfx/interface/icons/map_modes/pp_great_sites.dds" }
+    }
 ### IS BLOCKADED by ice
 								widget = {
 									size = { 30 30 }

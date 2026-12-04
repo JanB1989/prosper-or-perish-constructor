@@ -4,6 +4,7 @@ footprint: farm_land
 labour:
   class: primary_medieval
   methods:
+    pp_coffee_grove_great_site: base
     pp_coffee_grove_base_coffee: base
 gate_method: pp_coffee_grove_market_sales
 upgrade_chain:
@@ -22,9 +23,13 @@ building:
     - pp_coffee_grove_base_coffee
   - name: slot_1
     methods:
+    - pp_coffee_grove_no_great_site
+    - pp_coffee_grove_great_site
+  - name: slot_2
+    methods:
     - pp_coffee_grove_no_washing
     - pp_coffee_grove_washing_stations
-  - name: slot_2
+  - name: slot_3
     methods:
     - pp_coffee_grove_market_sales
   possible_production_methods: []
@@ -61,6 +66,25 @@ building:
             category = building_maintenance
         }
     }
+    # great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+    # the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+    unique_production_methods = {
+        pp_coffee_grove_no_great_site = {
+            category = building_maintenance
+        }
+        pp_coffee_grove_great_site = {
+            icon_type = goods
+            icon = coffee
+            location_allow = {
+                pp_great_site_allows_coffee_age_1 = yes
+                var:pp_site_coffee >= 3
+            }
+            manual_labor = 0.071
+            produced = coffee
+            output = 0.119 # add-on rule: 16 % of the building's output value on a legendary site
+            category = building_maintenance
+        }
+    }
     unique_production_methods = {
         pp_coffee_grove_no_washing = {
             category = building_maintenance
@@ -94,7 +118,13 @@ building:
 localization:
   entries:
     coffee_grove_slot_0: Coffee Trees
-    coffee_grove_slot_1: Washing & Drying
+    coffee_grove_slot_1: Great Site
+    coffee_grove_slot_2: Washing & Drying
+    coffee_grove_slot_3: Market
+    pp_coffee_grove_no_great_site: No Great Site
+    pp_coffee_grove_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+    pp_coffee_grove_great_site: Famed Coffee Slopes
+    pp_coffee_grove_great_site_desc: "Coffee bushes climb hillsides whose beans are asked for by name in the coffee houses of distant ports. Pickers go over the slopes again and again to take each cherry when it is ripe. Only at a known legendary site of [ShowGoodsName('coffee')|e], and only for works advanced enough for that site."
     coffee_grove: Coffee Grove
     coffee_grove_desc: Shaded upland groves raise coffee trees and dry the picked cherries for market. Washing stations pulp and clean more of the crop.
     pp_coffee_grove_base_coffee: Coffee Trees
@@ -105,7 +135,6 @@ localization:
     pp_coffee_grove_washing_stations_desc: "Workers strip the pulp from the fresh cherries, let the beans ferment in vats and wash them clean in wooden troughs before drying. Washed coffee tastes cleaner and keeps more evenly than cherries dried whole."
     pp_coffee_grove_market_sales: Market Sales
     pp_coffee_grove_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    coffee_grove_slot_2: Market
 icon:
   source_png: ../assets/icons/coffee_grove.png
   output_dds: coffee_grove.dds
@@ -116,6 +145,18 @@ evaluation:
     input_throughput: Existing accepted input scale predates the global employment throughput baseline; revisit during the building-specific rebalance.
     output_throughput: Existing accepted output scale predates the global employment throughput baseline; revisit during the building-specific rebalance.
   production_methods:
+    pp_coffee_grove_no_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Empty selector method intentionally leaves output unchanged away from a legendary Great Site.
+    pp_coffee_grove_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        input_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        output_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        amortization_months: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        base_output_per_1k: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
     pp_coffee_grove_base_coffee:
       production_efficiency: 1.0
       allow_rules:

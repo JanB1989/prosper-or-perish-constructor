@@ -4,6 +4,7 @@ footprint: rural_processing
 labour:
   class: primary_discovery
   methods:
+    pp_tin_stamping_mill_great_site: base
     pp_tin_stamping_mill_base_tin: base
 output_tag: tin_streamworks_stamping_mill
 gate_method: pp_tin_stamping_mill_market_sales
@@ -28,9 +29,13 @@ building:
         - pp_tin_stamping_mill_copper
     - name: slot_2
       methods:
+        - pp_tin_stamping_mill_no_great_site
+        - pp_tin_stamping_mill_great_site
+    - name: slot_3
+      methods:
         - pp_tin_stamping_mill_no_primary
         - pp_tin_stamping_mill_tin
-    - name: slot_3
+    - name: slot_4
       methods:
         - pp_tin_stamping_mill_market_sales
   possible_production_methods: []
@@ -90,6 +95,25 @@ building:
             category = building_maintenance
         }
     }
+    # great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+    # the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+    unique_production_methods = {
+        pp_tin_stamping_mill_no_great_site = {
+            category = building_maintenance
+        }
+        pp_tin_stamping_mill_great_site = {
+            icon_type = goods
+            icon = tin
+            location_allow = {
+                pp_great_site_allows_tin_age_3 = yes
+                var:pp_site_tin >= 3
+            }
+            manual_labor = 0.074
+            produced = tin
+            output = 0.185 # add-on rule: 16 % of the building's output value on a legendary site
+            category = building_maintenance
+        }
+    }
     unique_production_methods = {
         pp_tin_stamping_mill_no_primary = {
             category = building_maintenance
@@ -124,7 +148,13 @@ localization:
   entries:
     tin_stamping_mill_slot_0: Tin Lode
     tin_stamping_mill_slot_1: Sulphide Ore Sorting
-    tin_stamping_mill_slot_2: Stamped Tin Dressing
+    tin_stamping_mill_slot_2: Great Site
+    tin_stamping_mill_slot_3: Stamped Tin Dressing
+    tin_stamping_mill_slot_4: Market
+    pp_tin_stamping_mill_no_great_site: No Great Site
+    pp_tin_stamping_mill_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+    pp_tin_stamping_mill_great_site: Great Tin Lodes
+    pp_tin_stamping_mill_great_site_desc: "The tinners work lodes and streams of a richness that has drawn traders since ancient times. The ore is stamped, washed and smelted into blocks that carry the mark of the works. Only at a known legendary site of [ShowGoodsName('tin')|e], and only for works advanced enough for that site."
     tin_stamping_mill: Tin Stamping Mill
     tin_stamping_mill_desc: Water-powered stamps crush lode tin for dressing floors and settling troughs. The mill concentrates cassiterite and sorts copper and lead ores from the waste.
     pp_tin_stamping_mill_base_tin: Surveyed Tin Lode
@@ -141,7 +171,6 @@ localization:
     pp_tin_stamping_mill_lead_desc: "Galena broken out with the tin lode is picked from the stamped ore at the dressing floors. It is smelted apart for its lead, a useful extra for the mill."
     pp_tin_stamping_mill_market_sales: Market Sales
     pp_tin_stamping_mill_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    tin_stamping_mill_slot_3: Market
 icon:
   source_png: ../assets/icons/tin_stamping_mill.png
   output_dds: tin_stamping_mill.dds
@@ -150,6 +179,18 @@ icon:
 
 evaluation:
   production_methods:
+    pp_tin_stamping_mill_no_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Empty selector method intentionally leaves output unchanged away from a legendary Great Site.
+    pp_tin_stamping_mill_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        input_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        output_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        amortization_months: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        base_output_per_1k: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
     pp_tin_stamping_mill_base_tin:
       production_efficiency: 1.00
       allow_rules:

@@ -27,7 +27,7 @@ construction_demand = workshop_construction
 location_potential = {
     # staple sites (2026-12-01): every tier keeps the sites of the tier below it and adds its own
     OR = {
-        pp_pasture_friendly_location_potential = yes
+        pp_gs_age2_wool__pp_pasture_friendly_location_potential = yes
         pp_hurdled_sheepcotes_new_sites = yes
     }
 }
@@ -102,7 +102,6 @@ raw_modifier = {
 }
 
 modifier = {
-    local_wool_output_modifier = -0.00278 # level scaling (config/level_scaling.toml)
     # 2026-11-28 (Jan, labour price): 0.0 -> 0.66, so a level makes at least 0.2 food more than its workers made
     # as subsistence peasants (tests/test_land_farm_food.py)
     local_monthly_food = 0.66
@@ -111,6 +110,7 @@ modifier = {
     local_millet_output_modifier = 0.0075
     local_maize_output_modifier = 0.0075
     local_potato_output_modifier = 0.0075
+    local_wool_output_modifier = -0.00278 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
 }

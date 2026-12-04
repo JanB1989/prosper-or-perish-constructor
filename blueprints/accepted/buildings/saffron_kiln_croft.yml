@@ -4,6 +4,7 @@ footprint: farm_land
 labour:
   class: primary_discovery
   methods:
+    pp_saffron_kiln_croft_great_site: base
     pp_saffron_kiln_croft_base_saffron: base
 gate_method: pp_saffron_kiln_croft_market_sales
 upgrade_chain:
@@ -22,13 +23,17 @@ building:
     - pp_saffron_kiln_croft_base_saffron
   - name: slot_1
     methods:
+    - pp_saffron_kiln_croft_no_great_site
+    - pp_saffron_kiln_croft_great_site
+  - name: slot_2
+    methods:
     - pp_saffron_kiln_croft_unmanured_beds
     - pp_saffron_kiln_croft_livestock_manure
-  - name: slot_2
+  - name: slot_3
     methods:
     - pp_saffron_kiln_croft_sun_drying
     - pp_saffron_kiln_croft_pottery_kilns
-  - name: slot_3
+  - name: slot_4
     methods:
     - pp_saffron_kiln_croft_market_sales
   possible_production_methods: []
@@ -63,6 +68,25 @@ building:
             manual_labor = 0.22
             produced = saffron
             output = 0.22
+            category = building_maintenance
+        }
+    }
+    # great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+    # the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+    unique_production_methods = {
+        pp_saffron_kiln_croft_no_great_site = {
+            category = building_maintenance
+        }
+        pp_saffron_kiln_croft_great_site = {
+            icon_type = goods
+            icon = saffron
+            location_allow = {
+                pp_great_site_allows_saffron_age_3 = yes
+                var:pp_site_saffron >= 3
+            }
+            manual_labor = 0.128
+            produced = saffron
+            output = 0.128 # add-on rule: 16 % of the building's output value on a legendary site
             category = building_maintenance
         }
     }
@@ -119,8 +143,14 @@ advancements:
 localization:
   entries:
     saffron_kiln_croft_slot_0: Crocus Beds
-    saffron_kiln_croft_slot_1: Bed Manuring
-    saffron_kiln_croft_slot_2: Kiln Drying
+    saffron_kiln_croft_slot_1: Great Site
+    saffron_kiln_croft_slot_2: Bed Manuring
+    saffron_kiln_croft_slot_3: Kiln Drying
+    saffron_kiln_croft_slot_4: Market
+    pp_saffron_kiln_croft_no_great_site: No Great Site
+    pp_saffron_kiln_croft_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+    pp_saffron_kiln_croft_great_site: Famed Saffron Fields
+    pp_saffron_kiln_croft_great_site_desc: "Every autumn the fields turn purple with crocus, and whole families pick the flowers at dawn and pluck the red threads by hand. The saffron of this place is known in distant markets by its name alone. Only at a known legendary site of [ShowGoodsName('saffron')|e], and only for works advanced enough for that site."
     saffron_kiln_croft: Saffron Kiln Croft
     saffron_kiln_croft_desc: Saffron kiln crofts keep crocus beds under closer care, enrich the soil with manure, and dry hand-separated stigmas on pottery trays over small braziers.
     pp_saffron_kiln_croft: Saffron Kiln Crofts
@@ -137,7 +167,6 @@ localization:
     pp_saffron_kiln_croft_unmanured_beds_desc: "No manure is spread here; the crocus corms grow on in tired soil."
     pp_saffron_kiln_croft_market_sales: Market Sales
     pp_saffron_kiln_croft_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    saffron_kiln_croft_slot_3: Market
 icon:
   source_png: ../assets/icons/saffron_kiln_croft.png
   output_dds: saffron_kiln_croft.dds
@@ -148,6 +177,18 @@ evaluation:
     input_throughput: Saffron kiln crofts preserve the accepted low-input specialty RGO scale below the generic laborer throughput baseline.
     output_throughput: Saffron kiln crofts preserve the accepted low-output specialty RGO scale below the generic laborer throughput baseline.
   production_methods:
+    pp_saffron_kiln_croft_no_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Empty selector method intentionally leaves output unchanged away from a legendary Great Site.
+    pp_saffron_kiln_croft_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        input_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        output_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        amortization_months: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        base_output_per_1k: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
     pp_saffron_kiln_croft_base_saffron:
       production_efficiency: 1.0
       allow_rules:

@@ -17,7 +17,7 @@ obsolete = sericulture_farm
 build_time = village_build_time
 
 location_potential = {
-    raw_material = goods:silk
+    OR = { raw_material = goods:silk pp_great_site_allows_silk_age_3 = yes }
 }
 
 construction_demand = basic_construction_needs
@@ -89,13 +89,13 @@ raw_modifier = {
 
 modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
-	local_silk_output_modifier = 0.0024 # level scaling (config/level_scaling.toml)
     local_migration_attraction = 0.003
+	local_silk_output_modifier = 0.0024 # level scaling (config/level_scaling.toml)
 }
+	can_close = no # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_silk
 }
-	can_close = no # building_shutdown
 }
 # <<< eu5-building-pipeline:regulated_sericulture_farm:building

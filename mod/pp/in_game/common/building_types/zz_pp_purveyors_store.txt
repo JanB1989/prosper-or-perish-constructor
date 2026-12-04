@@ -112,16 +112,16 @@ raw_modifier = {
 
 modifier = {
 	local_burghers_desired_pop = 0.8 # job_room
-	local_victuals_output_modifier = 0.006 # level scaling (config/level_scaling.toml)
   local_burghers_estate_power = 0.025
   # purveyors supplied the garrisons and the fleets
   local_repair_speed = 0.005
   local_sailors = 0.001   # engine cap: 0.0125 sailors per employed (0.2) = 0.0025, three decimals
+	local_victuals_output_modifier = 0.006 # level scaling (config/level_scaling.toml)
 }
+	can_close = no # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_victuals
 }
-	can_close = no # building_shutdown
 }
 # <<< eu5-building-pipeline:purveyors_store:building

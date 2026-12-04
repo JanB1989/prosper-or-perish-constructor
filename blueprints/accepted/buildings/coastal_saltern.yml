@@ -4,6 +4,7 @@ footprint: extractive_open
 labour:
   class: primary_medieval
   methods:
+    pp_salt_collector_great_site: base
     pp_coastal_saltern_base_salt: base
     pp_coastal_saltern_sun_pans: base
 gate_method: pp_salt_collector_market_sales
@@ -21,9 +22,13 @@ building:
         - pp_coastal_saltern_sun_pans
     - name: slot_2
       methods:
+        - pp_salt_collector_no_great_site
+        - pp_salt_collector_great_site
+    - name: slot_3
+      methods:
         - pp_coastal_saltern_open_salt_marshes
         - pp_coastal_saltern_lined_evaporation_pans
-    - name: slot_3
+    - name: slot_4
       methods:
         - pp_salt_collector_market_sales
   possible_production_methods: []
@@ -76,6 +81,25 @@ building:
             category = building_maintenance
         }
     }
+    # great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+    # the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+    unique_production_methods = {
+        pp_salt_collector_no_great_site = {
+            category = building_maintenance
+        }
+        pp_salt_collector_great_site = {
+            icon_type = goods
+            icon = salt
+            location_allow = {
+                pp_great_site_allows_salt_age_1 = yes
+                var:pp_site_salt >= 3
+            }
+            manual_labor = 0.051
+            produced = salt
+            output = 0.051 # add-on rule: 16 % of the building's output value on a legendary site
+            category = building_maintenance
+        }
+    }
     unique_production_methods = {
         pp_coastal_saltern_open_salt_marshes = {
             category = building_maintenance
@@ -110,8 +134,13 @@ localization:
   entries:
     salt_collector_slot_0: Coastal Salt
     salt_collector_slot_1: Solar Evaporation
-    salt_collector_slot_2: Evaporation Pans
-    salt_collector_slot_3: Market
+    salt_collector_slot_2: Great Site
+    salt_collector_slot_3: Evaporation Pans
+    salt_collector_slot_4: Market
+    pp_salt_collector_no_great_site: No Great Site
+    pp_salt_collector_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+    pp_salt_collector_great_site: Famed Salt Works
+    pp_salt_collector_great_site_desc: "The salt of this place is cut, boiled or raked in quantities that once fed the trade of whole regions. Caravans and boats come from far away to load it, and its owners grow rich on every block. Only at a known legendary site of [ShowGoodsName('salt')|e], and only for works advanced enough for that site."
     salt_collector: Coastal Saltern
     salt_collector_desc: Coastal salterns draw seawater into salt marshes, settling ponds, and shallow pans where sun, wind, and careful boiling turn brine into usable salt.
     pp_coastal_saltern_base_salt: Surveyed Salt Marshes
@@ -132,6 +161,18 @@ icon:
   size: 512
 evaluation:
   production_methods:
+    pp_salt_collector_no_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Empty selector method intentionally leaves output unchanged away from a legendary Great Site.
+    pp_salt_collector_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        input_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        output_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        amortization_months: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        base_output_per_1k: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
     pp_coastal_saltern_base_salt:
       production_efficiency: 1.00
     pp_coastal_saltern_open_salt_marshes:

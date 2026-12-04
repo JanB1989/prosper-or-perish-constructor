@@ -21,7 +21,7 @@ forbidden_for_estates = no
 important_for_AI = no
 
 location_potential = {
-    raw_material = goods:cotton
+    OR = { raw_material = goods:cotton pp_great_site_allows_cotton_age_3 = yes }
 }
 
 unique_production_methods = {
@@ -87,13 +87,13 @@ raw_modifier = {
 
 modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
-	local_cotton_output_modifier = -0.00259 # level scaling (config/level_scaling.toml)
     local_migration_attraction = 0.003
+	local_cotton_output_modifier = -0.00259 # level scaling (config/level_scaling.toml)
 }
+	can_close = no # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_cotton
 }
-	can_close = no # building_shutdown
 }
 # <<< eu5-building-pipeline:market_cotton_farm:building

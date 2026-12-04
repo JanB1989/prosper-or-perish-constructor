@@ -4,6 +4,7 @@ footprint: mining
 labour:
   class: primary_medieval
   methods:
+    pp_salt_mine_great_site: base
     pp_salt_mine_base_salt: base
 gate_method: pp_salt_mine_market_sales
 upgrade_chain:
@@ -22,9 +23,13 @@ building:
     - pp_salt_mine_base_salt
   - name: slot_1
     methods:
+    - pp_salt_mine_no_great_site
+    - pp_salt_mine_great_site
+  - name: slot_2
+    methods:
     - pp_salt_mine_no_primary
     - pp_salt_mine_hand_cut_galleries
-  - name: slot_2
+  - name: slot_3
     methods:
     - pp_salt_mine_market_sales
   possible_production_methods: []
@@ -104,6 +109,25 @@ building:
             category = building_maintenance
         }
     }
+    # great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+    # the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+    unique_production_methods = {
+        pp_salt_mine_no_great_site = {
+            category = building_maintenance
+        }
+        pp_salt_mine_great_site = {
+            icon_type = goods
+            icon = salt
+            location_allow = {
+                pp_great_site_allows_salt_age_1 = yes
+                var:pp_site_salt >= 3
+            }
+            manual_labor = 0.015
+            produced = salt
+            output = 0.015 # add-on rule: 16 % of the building's output value on a legendary site
+            category = building_maintenance
+        }
+    }
     unique_production_methods = {
         pp_salt_mine_no_primary = {
             category = building_maintenance
@@ -138,7 +162,13 @@ building:
 localization:
   entries:
     salt_mine_slot_0: Salt Deposit
-    salt_mine_slot_1: Galleries
+    salt_mine_slot_1: Great Site
+    salt_mine_slot_2: Galleries
+    salt_mine_slot_3: Market
+    pp_salt_mine_no_great_site: No Great Site
+    pp_salt_mine_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+    pp_salt_mine_great_site: Famed Salt Works
+    pp_salt_mine_great_site_desc: "The salt of this place is cut, boiled or raked in quantities that once fed the trade of whole regions. Caravans and boats come from far away to load it, and its owners grow rich on every block. Only at a known legendary site of [ShowGoodsName('salt')|e], and only for works advanced enough for that site."
     salt_mine: Salt Mine
     salt_mine_desc: Rock salt deposits and dry inland salt beds are cut from galleries, quarry faces, and desert slabs where the deposit is solid enough to mine directly.
     pp_salt_mine_base_salt: Surveyed Salt Seam
@@ -149,7 +179,6 @@ localization:
     pp_salt_mine_hand_cut_galleries_desc: "Miners cut rock salt from the face with picks and wedges by candlelight, shaping it into blocks or breaking it for sacks. Great salt mines such as Wieliczka in Poland were worked this way for centuries."
     pp_salt_mine_market_sales: Market Sales
     pp_salt_mine_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    salt_mine_slot_2: Market
 icon:
   source_png: ../assets/icons/salt_mine.png
   output_dds: salt_mine.dds
@@ -157,6 +186,18 @@ icon:
   prompt: EU5-inspired hand-painted strategy-game building icon for a medieval Salt Mine on a perfectly flat RGB 255 0 255 magenta chroma-key background. Center a compact three-quarter-view hand-cut rock-salt adit in a pale salt outcrop with rough timber braces, white crystals, squared salt blocks, picks, wedges, baskets, and a simple hand sledge. Material-rich painterly historical UI art matching water_sawmill and lumber_mill_improved, readable at low resolution, no advanced hoist or rails, no people, no text, no frame, not photorealistic, not cartoonish.
 evaluation:
   production_methods:
+    pp_salt_mine_no_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Empty selector method intentionally leaves output unchanged away from a legendary Great Site.
+    pp_salt_mine_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        input_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        output_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        amortization_months: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        base_output_per_1k: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
     pp_salt_mine_base_salt:
       production_efficiency: 1.0
     pp_salt_mine_no_primary:

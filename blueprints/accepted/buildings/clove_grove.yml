@@ -4,6 +4,7 @@ footprint: farm_land
 labour:
   class: primary_medieval
   methods:
+    pp_clove_grove_great_site: base
     pp_clove_grove_base_cloves: base
 gate_method: pp_clove_grove_market_sales
 building:
@@ -16,9 +17,13 @@ building:
     - pp_clove_grove_base_cloves
   - name: slot_1
     methods:
+    - pp_clove_grove_no_great_site
+    - pp_clove_grove_great_site
+  - name: slot_2
+    methods:
     - pp_clove_grove_no_curing
     - pp_clove_grove_curing_houses
-  - name: slot_2
+  - name: slot_3
     methods:
     - pp_clove_grove_market_sales
   possible_production_methods: []
@@ -55,6 +60,25 @@ building:
             category = building_maintenance
         }
     }
+    # great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+    # the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+    unique_production_methods = {
+        pp_clove_grove_no_great_site = {
+            category = building_maintenance
+        }
+        pp_clove_grove_great_site = {
+            icon_type = goods
+            icon = cloves
+            location_allow = {
+                pp_great_site_allows_cloves_age_1 = yes
+                var:pp_site_cloves >= 3
+            }
+            manual_labor = 0.104
+            produced = cloves
+            output = 0.104 # add-on rule: 16 % of the building's output value on a legendary site
+            category = building_maintenance
+        }
+    }
     unique_production_methods = {
         pp_clove_grove_no_curing = {
             category = building_maintenance
@@ -88,7 +112,13 @@ building:
 localization:
   entries:
     clove_grove_slot_0: Clove Trees
-    clove_grove_slot_1: Curing & Drying
+    clove_grove_slot_1: Great Site
+    clove_grove_slot_2: Curing & Drying
+    clove_grove_slot_3: Market
+    pp_clove_grove_no_great_site: No Great Site
+    pp_clove_grove_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+    pp_clove_grove_great_site: Ancestral Clove Groves
+    pp_clove_grove_great_site_desc: "The old clove trees of these islands grow in groves tended for generations. Their buds are picked before they open, dried on mats and carried to the harbour, where traders from across the ocean wait for them. Only at a known legendary site of [ShowGoodsName('cloves')|e], and only for works advanced enough for that site."
     clove_grove: Clove Grove
     clove_grove_desc: Warm groves raise clove trees for their unopened flower buds. Curing houses dry and sort the spice for longer storage and trade.
     pp_clove_grove_base_cloves: Clove Trees
@@ -99,7 +129,6 @@ localization:
     pp_clove_grove_curing_houses_desc: "Pickers strip the unopened flower buds by hand before they bloom, and the curing houses dry them on racks over gentle heat until they turn hard and dark brown. Dried cloves keep for years, a prize of the spice trade since the Moluccas first sent them west."
     pp_clove_grove_market_sales: Market Sales
     pp_clove_grove_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    clove_grove_slot_2: Market
 icon:
   source_png: ../assets/icons/clove_grove.png
   output_dds: clove_grove.dds
@@ -110,6 +139,18 @@ evaluation:
     input_throughput: Existing accepted input scale predates the global employment throughput baseline; revisit during the building-specific rebalance.
     output_throughput: Existing accepted output scale predates the global employment throughput baseline; revisit during the building-specific rebalance.
   production_methods:
+    pp_clove_grove_no_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Empty selector method intentionally leaves output unchanged away from a legendary Great Site.
+    pp_clove_grove_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        input_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        output_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        amortization_months: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        base_output_per_1k: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
     pp_clove_grove_base_cloves:
       production_efficiency: 1.0
       allow_rules:

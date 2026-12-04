@@ -2,7 +2,13 @@
 
 # >>> eu5-building-pipeline:simplers_grove:localization
   simplers_grove_slot_0: "Herb Grounds"
-  simplers_grove_slot_1: "Drying & Sorting"
+  simplers_grove_slot_1: "Great Site"
+  simplers_grove_slot_2: "Drying & Sorting"
+  simplers_grove_slot_3: "Market"
+  pp_simplers_grove_no_great_site: "No Great Site"
+  pp_simplers_grove_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+  pp_simplers_grove_great_site: "Famed Simples Grounds"
+  pp_simplers_grove_great_site_desc: "The gatherers work grounds famous far beyond the region, where the best roots, barks and resins grow thick. Apothecaries in distant cities ask for the plants of this place by name. Only at a known legendary site of [ShowGoodsName('medicaments')|e], and only for works advanced enough for that site."
   simplers_grove: "Herb Gatherers' Grove"
   simplers_grove_desc: "Herb gatherers collect useful roots, leaves, flowers, and bark for apothecaries. Drying racks and sorting sheds prepare cleaner medicaments for market."
   pp_simplers_grove_base_medicaments: "Herb Grounds"
@@ -13,5 +19,4 @@
   pp_simplers_grove_wicker_drying_racks_desc: "Gatherers hang bunches of herbs and spread roots and bark on wicker racks in airy sheds, out of the sun, and store them dry in crocks. Simplers, as herb gatherers were called, supplied the apothecaries this way."
   pp_simplers_grove_market_sales: "Market Sales"
   pp_simplers_grove_market_sales_desc: "A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price."
-  simplers_grove_slot_2: "Market"
 # <<< eu5-building-pipeline:simplers_grove:localization

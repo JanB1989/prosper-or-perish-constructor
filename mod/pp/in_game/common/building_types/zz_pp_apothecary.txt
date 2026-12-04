@@ -50,6 +50,7 @@ construction_demand = guild_construction
 # Non-raw producer: double price and triple level cost (2026-09-30, urbanisation brake).
 increase_per_level_cost = 0.52
 price = pp_apothecary_price
+	can_close = no # building_shutdown
 	modifier = {
 		local_burghers_desired_pop = 1 # job_room
 		local_medicaments_output_modifier = 0.0105 # level scaling (config/level_scaling.toml)
@@ -58,6 +59,5 @@ ai_construct_weight = {
     value = 0
     add = pp_market_short_medicaments
 }
-	can_close = no # building_shutdown
 }
 # <<< eu5-building-pipeline:apothecary:building

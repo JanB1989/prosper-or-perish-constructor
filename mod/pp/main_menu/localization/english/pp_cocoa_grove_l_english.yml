@@ -2,7 +2,13 @@
 
 # >>> eu5-building-pipeline:cocoa_grove:localization
   cocoa_grove_slot_0: "Cocoa Trees"
-  cocoa_grove_slot_1: "Fermentation & Drying"
+  cocoa_grove_slot_1: "Great Site"
+  cocoa_grove_slot_2: "Fermentation & Drying"
+  cocoa_grove_slot_3: "Market"
+  pp_cocoa_grove_no_great_site: "No Great Site"
+  pp_cocoa_grove_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+  pp_cocoa_grove_great_site: "Famed Cacao Orchards"
+  pp_cocoa_grove_great_site_desc: "Under the shade trees of this district grow cacao pods of a quality the old lords prized above all others. The beans are fermented, dried and packed with a care learned over generations. Only at a known legendary site of [ShowGoodsName('cocoa')|e], and only for works advanced enough for that site."
   cocoa_grove: "Cocoa Grove"
   cocoa_grove_desc: "Humid groves grow cacao trees for their pods and beans. Fermentation houses cure and dry the harvest before it spoils."
   pp_cocoa_grove_base_cocoa: "Cocoa Trees"
@@ -13,5 +19,4 @@
   pp_cocoa_grove_fermentation_houses_desc: "Workers split the pods and heap the wet beans in wooden boxes under leaves for several days, then spread them on raised trays to dry. Fermentation brings out the chocolate flavour and keeps the beans from rotting."
   pp_cocoa_grove_market_sales: "Market Sales"
   pp_cocoa_grove_market_sales_desc: "A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price."
-  cocoa_grove_slot_2: "Market"
 # <<< eu5-building-pipeline:cocoa_grove:localization

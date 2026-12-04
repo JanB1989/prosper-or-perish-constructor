@@ -1,0 +1,84 @@
+﻿# Great Sites expeditions: triggers (expedition_types/pp_great_site_expeditions.txt). Root = the expedition's country.
+
+# Location scope: the location is ours or a subject's, so our expeditions may survey it.
+pp_exp_ours = {
+	OR = {
+		owner ?= root
+		owner ?= { is_subject_of = root }
+	}
+}
+
+# Arrival hook (scope:location, scope:expedition): the expedition stands on the location it was sent to.
+pp_exp_at_target = {
+	scope:expedition = { has_variable = pp_exp_target }
+	scope:location = scope:expedition.var:pp_exp_target
+}
+
+# Location scope: not yet surveyed for minerals sites (and a place the minerals survey goes to).
+pp_exp_unsurveyed_minerals = {
+	NOT = { has_variable = pp_surveyed_minerals }
+}
+
+# Country scope: a location of ours or of a subject still waits for a minerals survey (not counting the capital, where the
+# expedition sets out; the capital is surveyed with its area).
+pp_exp_has_unsurveyed_minerals = {
+	OR = {
+		any_owned_location = {
+			NOT = { this = root.capital }
+			pp_exp_unsurveyed_minerals = yes
+		}
+		any_subject = {
+			any_owned_location = {
+				pp_exp_unsurveyed_minerals = yes
+			}
+		}
+	}
+}
+
+# Location scope: not yet surveyed for coastal sites (and a place the coastal survey goes to).
+pp_exp_unsurveyed_coastal = {
+	is_coastal = yes
+	NOT = { has_variable = pp_surveyed_coastal }
+}
+
+# Country scope: a location of ours or of a subject still waits for a coastal survey (not counting the capital, where the
+# expedition sets out; the capital is surveyed with its area).
+pp_exp_has_unsurveyed_coastal = {
+	OR = {
+		any_owned_location = {
+			NOT = { this = root.capital }
+			pp_exp_unsurveyed_coastal = yes
+		}
+		any_subject = {
+			any_owned_location = {
+				pp_exp_unsurveyed_coastal = yes
+			}
+		}
+	}
+}
+
+# Location scope: not yet surveyed for land sites (and a place the land survey goes to).
+pp_exp_unsurveyed_land = {
+	NOT = { has_variable = pp_surveyed_land }
+}
+
+# Country scope: a location of ours or of a subject still waits for a land survey (not counting the capital, where the
+# expedition sets out; the capital is surveyed with its area).
+pp_exp_has_unsurveyed_land = {
+	OR = {
+		any_owned_location = {
+			NOT = { this = root.capital }
+			pp_exp_unsurveyed_land = yes
+		}
+		any_subject = {
+			any_owned_location = {
+				pp_exp_unsurveyed_land = yes
+			}
+		}
+	}
+}
+
+# Location scope: an RGO vanilla's Highland Prospecting Survey could strike a rich seam in.
+pp_exp_mining_rgo = {
+	OR = { raw_material = goods:iron raw_material = goods:copper raw_material = goods:tin raw_material = goods:lead raw_material = goods:silver raw_material = goods:goods_gold raw_material = goods:coal raw_material = goods:stone raw_material = goods:marble raw_material = goods:gems raw_material = goods:mercury raw_material = goods:salt raw_material = goods:alum raw_material = goods:saltpeter }
+}

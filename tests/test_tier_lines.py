@@ -9,6 +9,7 @@ from eu5gameparser.domain.availability import annotate_building_data_availabilit
 from eu5gameparser.domain.eu5 import load_eu5_data
 
 from prosper_or_perish_constructor import tier_lines
+from prosper_or_perish_constructor.great_site_buildings import base_cap
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT / "constructor.toml"
@@ -98,7 +99,8 @@ def test_compiled_buildings_carry_the_plan(tiers: dict[str, tier_lines.Tier], co
         assert compiled[tag]["price"] == f"pp_{tag}_price", tag
         assert compiled[tag]["effective_price_gold"] == tier.price, tag
         if tier.deepens:
-            assert compiled[tag]["max_levels"] == tier_lines.cap_name(tier.tier), tag
+            # a line bound to a Great Site's raw material reads its tier cap through its site cap (great_site_buildings.py)
+            assert base_cap(compiled[tag]["max_levels"]) == tier_lines.cap_name(tier.tier), tag
 
 
 def test_upper_tiers_replace_every_older_tier(compiled: dict[str, dict]) -> None:
@@ -108,9 +110,9 @@ def test_upper_tiers_replace_every_older_tier(compiled: dict[str, dict]) -> None
 
 
 def test_depth_caps_keep_the_base_tier_on_the_rural_cap(compiled: dict[str, dict]) -> None:
-    assert compiled["iron_mine"]["max_levels"] == tier_lines.BASE_CAP
-    assert compiled["iron_mine_improved"]["max_levels"] == "pp_rural_building_cap_tier_1"
-    assert compiled["iron_mine_deep"]["max_levels"] == "pp_rural_building_cap_tier_2"
+    assert base_cap(compiled["iron_mine"]["max_levels"]) == tier_lines.BASE_CAP
+    assert base_cap(compiled["iron_mine_improved"]["max_levels"]) == "pp_rural_building_cap_tier_1"
+    assert base_cap(compiled["iron_mine_deep"]["max_levels"]) == "pp_rural_building_cap_tier_2"
     text = (MOD / tier_lines.CAPS_OUTPUT).read_text(encoding="utf-8-sig")
     assert text.count(f'desc = "{tier_lines.DEPTH_ROW}"') == 2
     assert re.search(r"pp_rural_building_cap_tier_2_depth = \{\n\tvalue = rural_building_cap\n\tmultiply = 0\.5\n", text)

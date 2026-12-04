@@ -17,7 +17,7 @@ obsolete = pepper_garden
 build_time = village_build_time
 
 location_potential = {
-    raw_material = goods:pepper
+    OR = { raw_material = goods:pepper pp_great_site_allows_pepper_age_3 = yes }
 }
 
 construction_demand = basic_construction_needs
@@ -32,6 +32,27 @@ unique_production_methods = {
         manual_labor = 0.184
         produced = pepper
         output = 0.184
+        category = building_maintenance
+    }
+}
+# great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+# the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+unique_production_methods = {
+    pp_managed_pepper_garden_no_great_site = {
+        icon_type = building_type
+        icon = managed_pepper_garden
+        category = building_maintenance
+    }
+    pp_managed_pepper_garden_great_site = {
+        icon_type = goods
+        icon = pepper
+        location_allow = {
+            pp_great_site_allows_pepper_age_3 = yes
+            var:pp_site_pepper >= 3
+        }
+        manual_labor = 0.135
+        produced = pepper
+        output = 0.135 # add-on rule: 16 % of the building's output value on a legendary site
         category = building_maintenance
     }
 }
@@ -87,13 +108,13 @@ raw_modifier = {
 
 modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
-	local_pepper_output_modifier = -0.00516 # level scaling (config/level_scaling.toml)
     local_migration_attraction = 0.003
+	local_pepper_output_modifier = -0.00516 # level scaling (config/level_scaling.toml)
 }
+	can_close = no # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_pepper
 }
-	can_close = no # building_shutdown
 }
 # <<< eu5-building-pipeline:managed_pepper_garden:building

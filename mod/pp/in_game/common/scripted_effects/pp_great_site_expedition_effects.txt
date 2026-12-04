@@ -1,0 +1,653 @@
+﻿# Great Sites expeditions: effects (expedition_types/pp_great_site_expeditions.txt, events/pp_great_site_expedition_events.txt).
+# Root = the expedition's country; scope:expedition = the expedition. The expedition keeps its own variables:
+#   pp_exp_purse (gold left), pp_exp_area_base (one near area's share), pp_exp_areas, pp_exp_finds (shown in its
+#   tooltip), pp_exp_target (the location it was sent to), pp_exp_area_finds, pp_exp_bonus_loc (last area),
+#   pp_exp_next_cost / pp_exp_cost_a/b/c (what the next area would draw), pp_exp_homeward, pp_exp_end_now (flags).
+# The country keeps pp_exp_found_sites (locations whose finds are still to be told) and pp_exp_find_chain (a find
+# event is under way).
+
+# on_start: pay, fill the purse, hold at the capital until the start event names the first area.
+pp_exp_depart = {
+	set_variable = { name = pp_exp_paid value = pp_exp_cost }
+	add_gold = {
+		value = root.var:pp_exp_paid
+		multiply = -1
+	}
+	scope:expedition = {
+		if = {
+			limit = { exists = expedition_leader }
+			remove_commander = expedition_leader
+		}
+		set_variable = { name = pp_exp_purse value = root.var:pp_exp_paid }
+		set_variable = {
+			name = pp_exp_area_base
+			value = {
+				value = root.var:pp_exp_paid
+				divide = 4
+			}
+		}
+	}
+	remove_variable = pp_exp_paid
+	stall_expedition = scope:expedition
+}
+
+# Event option: set out for scope:pp_exp_next, paying var:pp_exp_next_cost from the purse.
+pp_exp_go_next = {
+	scope:expedition = {
+		change_variable = { name = pp_exp_purse subtract = var:pp_exp_next_cost }
+		set_variable = { name = pp_exp_target value = scope:pp_exp_next }
+		add_new_waypoint = scope:pp_exp_next
+	}
+}
+
+# Event option: turn for home. At the capital already: the event's after block ends the expedition.
+pp_exp_go_home = {
+	scope:expedition = {
+		set_variable = pp_exp_homeward
+		if = {
+			limit = {
+				has_variable = pp_exp_target
+				var:pp_exp_target = root.capital
+			}
+			set_variable = pp_exp_end_now
+		}
+		else = {
+			add_new_waypoint = root.capital
+		}
+	}
+}
+
+# Event after block: the expedition goes on (a waypoint was added) or ends where it stands.
+pp_exp_continue = {
+	if = {
+		limit = { scope:expedition = { has_variable = pp_exp_end_now } }
+		end_expedition = scope:expedition
+	}
+	else = {
+		resume_expedition = scope:expedition
+	}
+}
+
+# Area event immediate: where the expedition stands, the nearest location still waiting (scope:pp_exp_next) and what it
+# would draw from the purse.
+pp_exp_price_next = {
+	if = {
+		limit = { exists = scope:pp_exp_next }
+		scope:pp_exp_next = { save_scope_as = pp_exp_leg_to }
+		scope:expedition = {
+			set_variable = { name = pp_exp_next_cost value = pp_exp_leg_cost }
+		}
+	}
+}
+
+# Area event immediate: the area just surveyed (scope:pp_exp_site, also scope:pp_exp_from) and its bonus location.
+pp_exp_read_area = {
+	scope:expedition = {
+		var:pp_exp_target = {
+			save_scope_as = pp_exp_site
+			save_scope_as = pp_exp_from
+		}
+		if = {
+			limit = { has_variable = pp_exp_bonus_loc }
+			var:pp_exp_bonus_loc = { save_scope_as = pp_exp_bonus }
+		}
+	}
+}
+
+# Start the find events once per batch: one event per location with a find, told one after the other
+# (pp_great_site_expeditions.20 takes the next from the list until it is empty). The chain flag lapses on its own after 60 days.
+pp_exp_tell_finds = {
+	if = {
+		limit = {
+			has_variable_list = pp_exp_found_sites
+			any_in_list = {
+				variable = pp_exp_found_sites
+				always = yes
+			}
+			NOT = { has_variable = pp_exp_find_chain }
+		}
+		set_variable = { name = pp_exp_find_chain value = 1 days = 60 }
+		trigger_event_non_silently = pp_great_site_expeditions.20
+	}
+}
+
+# on_end: the purse's rest comes back.
+pp_exp_refund_purse = {
+	if = {
+		limit = { scope:expedition = { var:pp_exp_purse > 0 } }
+		add_gold = {
+			value = scope:expedition.var:pp_exp_purse
+		}
+	}
+}
+
+# on_end: prestige as vanilla's surveys give it.
+pp_exp_prestige = {
+	if = {
+		limit = { scope:expedition = { var:pp_exp_finds >= 2 } }
+		add_prestige = prestige_mild_bonus
+	}
+	else_if = {
+		limit = { scope:expedition = { var:pp_exp_areas >= 1 } }
+		add_prestige = prestige_weak_bonus
+	}
+}
+
+# on_end / on_fail: nothing of the expedition stays on the country (the find list keeps what is still to be told).
+pp_exp_clear_country = {
+	if = {
+		limit = { has_variable = pp_exp_paid }
+		remove_variable = pp_exp_paid
+	}
+}
+
+# Country scope: every location of ours or of a subject that still waits for a minerals survey, except where the expedition
+# stands (scope:pp_exp_from), into the temporary list pp_exp_candidates.
+pp_exp_candidates_minerals = {
+	every_owned_location = {
+		limit = {
+			pp_exp_unsurveyed_minerals = yes
+			NOT = { this = scope:pp_exp_from }
+		}
+		add_to_list = pp_exp_candidates
+	}
+	every_subject = {
+		every_owned_location = {
+			limit = {
+				pp_exp_unsurveyed_minerals = yes
+				NOT = { this = scope:pp_exp_from }
+			}
+			add_to_list = pp_exp_candidates
+		}
+	}
+}
+
+# Arrival at an area of our own: the work there is a construction that takes goods from the market. A capable leader
+# (administration 60+) or one with a fitting trait shortens it, both together more.
+pp_exp_start_work_minerals = {
+	scope:expedition = {
+		if = {
+			limit = {
+				exists = expedition_leader
+				expedition_leader = {
+					adm >= 60
+					OR = { has_trait = midas_touched has_trait = entrepreneur has_trait = industrious }
+				}
+			}
+			start_expedition_wait_construction = {
+				duration = 25
+				goods_demand = demand:upgrade_rgo_demand_mining
+			}
+		}
+		else_if = {
+			limit = {
+				exists = expedition_leader
+				expedition_leader = {
+					OR = {
+						adm >= 60
+						has_trait = midas_touched has_trait = entrepreneur has_trait = industrious
+					}
+				}
+			}
+			start_expedition_wait_construction = {
+				duration = 40
+				goods_demand = demand:upgrade_rgo_demand_mining
+			}
+		}
+		else = {
+			start_expedition_wait_construction = {
+				duration = 60
+				goods_demand = demand:upgrade_rgo_demand_mining
+			}
+		}
+	}
+}
+
+# The work in an area is done (arrival hook or on_construction_finished; root = country, scope:expedition): every
+# location of the area that is ours or a subject's is surveyed for minerals sites, each hidden site there becomes known
+# (scope:pp_surveyor = us, so var:pp_survey_finds counts them), each location with a find goes on the list the find
+# events tell one by one. Then the expedition holds (stall) until the area event decides where it goes.
+pp_exp_survey_area_minerals = {
+	save_scope_as = pp_surveyor
+	scope:expedition = {
+		set_variable = { name = pp_exp_area_finds value = 0 }
+		if = {
+			limit = { has_variable = pp_exp_bonus_loc }
+			remove_variable = pp_exp_bonus_loc
+		}
+		var:pp_exp_target = { save_scope_as = pp_exp_site }
+	}
+	scope:pp_exp_site = {
+		area = {
+			every_location_in_area = {
+				limit = { pp_exp_ours = yes }
+				if = {
+					limit = { pp_has_hidden_great_site_minerals = yes }
+					root = {
+						add_to_variable_list = { name = pp_exp_found_sites target = prev }
+					}
+					scope:expedition = {
+						change_variable = { name = pp_exp_area_finds add = 1 }
+						change_variable = { name = pp_exp_finds add = 1 }
+					}
+				}
+				pp_reveal_great_sites_minerals = yes
+				set_variable = pp_surveyed_minerals
+			}
+		}
+	}
+	scope:expedition = {
+		change_variable = { name = pp_exp_areas add = 1 }
+	}
+	if = {
+		limit = { scope:expedition = { var:pp_exp_area_finds < 1 } }
+		pp_exp_survey_bonus_minerals = yes
+	}
+	pp_exp_tell_finds = yes
+	stall_expedition = scope:expedition
+	trigger_event_non_silently = pp_great_site_expeditions.11
+}
+
+# Home again: the purse's rest back to the treasury, prestige as vanilla's surveys give it,
+# and vanilla's 20-year Thorough Survey (not renewed while it lasts).
+pp_exp_end_minerals = {
+	pp_exp_refund_purse = yes
+	if = {
+		limit = {
+			scope:expedition = { var:pp_exp_areas >= 1 }
+			NOT = { has_country_modifier = thorough_survey }
+		}
+		add_country_modifier = {
+			modifier = thorough_survey
+			days = 7300
+		}
+	}
+	pp_exp_prestige = yes
+	pp_exp_clear_country = yes
+}
+
+# Country scope: every location of ours or of a subject that still waits for a coastal survey, except where the expedition
+# stands (scope:pp_exp_from), into the temporary list pp_exp_candidates.
+pp_exp_candidates_coastal = {
+	every_owned_location = {
+		limit = {
+			pp_exp_unsurveyed_coastal = yes
+			NOT = { this = scope:pp_exp_from }
+		}
+		add_to_list = pp_exp_candidates
+	}
+	every_subject = {
+		every_owned_location = {
+			limit = {
+				pp_exp_unsurveyed_coastal = yes
+				NOT = { this = scope:pp_exp_from }
+			}
+			add_to_list = pp_exp_candidates
+		}
+	}
+}
+
+# Arrival at an area of our own: the work there is a construction that takes goods from the market. A capable leader
+# (administration 60+) or one with a fitting trait shortens it, both together more.
+pp_exp_start_work_coastal = {
+	scope:expedition = {
+		if = {
+			limit = {
+				exists = expedition_leader
+				expedition_leader = {
+					adm >= 60
+					OR = { has_trait = navigator }
+				}
+			}
+			start_expedition_wait_construction = {
+				duration = 25
+				goods_demand = demand:upgrade_rgo_demand_gathering
+			}
+		}
+		else_if = {
+			limit = {
+				exists = expedition_leader
+				expedition_leader = {
+					OR = {
+						adm >= 60
+						has_trait = navigator
+					}
+				}
+			}
+			start_expedition_wait_construction = {
+				duration = 40
+				goods_demand = demand:upgrade_rgo_demand_gathering
+			}
+		}
+		else = {
+			start_expedition_wait_construction = {
+				duration = 60
+				goods_demand = demand:upgrade_rgo_demand_gathering
+			}
+		}
+	}
+}
+
+# The work in an area is done (arrival hook or on_construction_finished; root = country, scope:expedition): every
+# location of the area that is ours or a subject's is surveyed for coastal sites, each hidden site there becomes known
+# (scope:pp_surveyor = us, so var:pp_survey_finds counts them), each location with a find goes on the list the find
+# events tell one by one. Then the expedition holds (stall) until the area event decides where it goes.
+pp_exp_survey_area_coastal = {
+	save_scope_as = pp_surveyor
+	scope:expedition = {
+		set_variable = { name = pp_exp_area_finds value = 0 }
+		if = {
+			limit = { has_variable = pp_exp_bonus_loc }
+			remove_variable = pp_exp_bonus_loc
+		}
+		var:pp_exp_target = { save_scope_as = pp_exp_site }
+	}
+	scope:pp_exp_site = {
+		area = {
+			every_location_in_area = {
+				limit = { pp_exp_ours = yes }
+				if = {
+					limit = { pp_has_hidden_great_site_coastal = yes }
+					root = {
+						add_to_variable_list = { name = pp_exp_found_sites target = prev }
+					}
+					scope:expedition = {
+						change_variable = { name = pp_exp_area_finds add = 1 }
+						change_variable = { name = pp_exp_finds add = 1 }
+					}
+				}
+				pp_reveal_great_sites_coastal = yes
+				set_variable = pp_surveyed_coastal
+			}
+		}
+	}
+	scope:expedition = {
+		change_variable = { name = pp_exp_areas add = 1 }
+	}
+	if = {
+		limit = { scope:expedition = { var:pp_exp_area_finds < 1 } }
+		pp_exp_survey_bonus_coastal = yes
+	}
+	pp_exp_tell_finds = yes
+	stall_expedition = scope:expedition
+	trigger_event_non_silently = pp_great_site_expeditions.12
+}
+
+# Home again: the purse's rest back to the treasury, prestige as vanilla's surveys give it,
+# and after two areas vanilla's Accurate Charts (not renewed while they last).
+pp_exp_end_coastal = {
+	pp_exp_refund_purse = yes
+	if = {
+		limit = {
+			scope:expedition = { var:pp_exp_areas >= 2 }
+			NOT = { has_country_modifier = accurate_charts }
+		}
+		add_country_modifier = {
+			modifier = accurate_charts
+			days = 5475
+		}
+	}
+	pp_exp_prestige = yes
+	pp_exp_clear_country = yes
+}
+
+# Country scope: every location of ours or of a subject that still waits for a land survey, except where the expedition
+# stands (scope:pp_exp_from), into the temporary list pp_exp_candidates.
+pp_exp_candidates_land = {
+	every_owned_location = {
+		limit = {
+			pp_exp_unsurveyed_land = yes
+			NOT = { this = scope:pp_exp_from }
+		}
+		add_to_list = pp_exp_candidates
+	}
+	every_subject = {
+		every_owned_location = {
+			limit = {
+				pp_exp_unsurveyed_land = yes
+				NOT = { this = scope:pp_exp_from }
+			}
+			add_to_list = pp_exp_candidates
+		}
+	}
+}
+
+# Arrival at an area of our own: the work there is a construction that takes goods from the market. A capable leader
+# (administration 60+) or one with a fitting trait shortens it, both together more.
+pp_exp_start_work_land = {
+	scope:expedition = {
+		if = {
+			limit = {
+				exists = expedition_leader
+				expedition_leader = {
+					adm >= 60
+					OR = { has_trait = scholar }
+				}
+			}
+			start_expedition_wait_construction = {
+				duration = 25
+				goods_demand = demand:upgrade_rgo_demand_farming
+			}
+		}
+		else_if = {
+			limit = {
+				exists = expedition_leader
+				expedition_leader = {
+					OR = {
+						adm >= 60
+						has_trait = scholar
+					}
+				}
+			}
+			start_expedition_wait_construction = {
+				duration = 40
+				goods_demand = demand:upgrade_rgo_demand_farming
+			}
+		}
+		else = {
+			start_expedition_wait_construction = {
+				duration = 60
+				goods_demand = demand:upgrade_rgo_demand_farming
+			}
+		}
+	}
+}
+
+# The work in an area is done (arrival hook or on_construction_finished; root = country, scope:expedition): every
+# location of the area that is ours or a subject's is surveyed for land sites, each hidden site there becomes known
+# (scope:pp_surveyor = us, so var:pp_survey_finds counts them), each location with a find goes on the list the find
+# events tell one by one. Then the expedition holds (stall) until the area event decides where it goes.
+pp_exp_survey_area_land = {
+	save_scope_as = pp_surveyor
+	scope:expedition = {
+		set_variable = { name = pp_exp_area_finds value = 0 }
+		if = {
+			limit = { has_variable = pp_exp_bonus_loc }
+			remove_variable = pp_exp_bonus_loc
+		}
+		var:pp_exp_target = { save_scope_as = pp_exp_site }
+	}
+	scope:pp_exp_site = {
+		area = {
+			every_location_in_area = {
+				limit = { pp_exp_ours = yes }
+				if = {
+					limit = { pp_has_hidden_great_site_land = yes }
+					root = {
+						add_to_variable_list = { name = pp_exp_found_sites target = prev }
+					}
+					scope:expedition = {
+						change_variable = { name = pp_exp_area_finds add = 1 }
+						change_variable = { name = pp_exp_finds add = 1 }
+					}
+				}
+				pp_reveal_great_sites_land = yes
+				set_variable = pp_surveyed_land
+			}
+		}
+	}
+	scope:expedition = {
+		change_variable = { name = pp_exp_areas add = 1 }
+	}
+	pp_exp_tell_finds = yes
+	stall_expedition = scope:expedition
+	trigger_event_non_silently = pp_great_site_expeditions.13
+}
+
+# Home again: the purse's rest back to the treasury, prestige as vanilla's surveys give it.
+pp_exp_end_land = {
+	pp_exp_refund_purse = yes
+	pp_exp_prestige = yes
+	pp_exp_clear_country = yes
+}
+
+# Location scope: vanilla's rich seam for the location's RGO (the good outcome of mining_survey_events.10-.23).
+pp_exp_add_mining_bonus = {
+	if = {
+		limit = { raw_material = goods:iron }
+		add_location_modifier = { mode = add_and_extend modifier = rich_iron_seam years = 18 }
+	}
+	else_if = {
+		limit = { raw_material = goods:copper }
+		add_location_modifier = { mode = add_and_extend modifier = rich_copper_lode years = 18 }
+	}
+	else_if = {
+		limit = { raw_material = goods:tin }
+		add_location_modifier = { mode = add_and_extend modifier = rich_tin_lode years = 18 }
+	}
+	else_if = {
+		limit = { raw_material = goods:lead }
+		add_location_modifier = { mode = add_and_extend modifier = rich_lead_seam years = 18 }
+	}
+	else_if = {
+		limit = { raw_material = goods:silver }
+		add_location_modifier = { mode = add_and_extend modifier = rich_silver_vein years = 20 }
+	}
+	else_if = {
+		limit = { raw_material = goods:goods_gold }
+		add_location_modifier = { mode = add_and_extend modifier = rich_gold_strike years = 20 }
+	}
+	else_if = {
+		limit = { raw_material = goods:coal }
+		add_location_modifier = { mode = add_and_extend modifier = productive_coal_seam years = 15 }
+	}
+	else_if = {
+		limit = { raw_material = goods:stone }
+		add_location_modifier = { mode = add_and_extend modifier = productive_stone_quarry years = 15 }
+	}
+	else_if = {
+		limit = { raw_material = goods:marble }
+		add_location_modifier = { mode = add_and_extend modifier = productive_marble_quarry years = 18 }
+	}
+	else_if = {
+		limit = { raw_material = goods:gems }
+		add_location_modifier = { mode = add_and_extend modifier = productive_gem_pit years = 20 }
+	}
+	else_if = {
+		limit = { raw_material = goods:mercury }
+		add_location_modifier = { mode = add_and_extend modifier = productive_mercury_mine years = 18 }
+	}
+	else_if = {
+		limit = { raw_material = goods:salt }
+		add_location_modifier = { mode = add_and_extend modifier = productive_salt_mine years = 15 }
+	}
+	else_if = {
+		limit = { raw_material = goods:alum }
+		add_location_modifier = { mode = add_and_extend modifier = productive_alum_workings years = 18 }
+	}
+	else_if = {
+		limit = { raw_material = goods:saltpeter }
+		add_location_modifier = { mode = add_and_extend modifier = productive_saltpeter_workings years = 15 }
+	}
+}
+
+# Location scope: vanilla's coastal survey find for the location's RGO, or one of its harbour finds
+# (cartographic_survey_events.10-.16 and .20-.22).
+pp_exp_add_coast_bonus = {
+	if = {
+		limit = { raw_material = goods:fish }
+		add_location_modifier = { mode = add_and_extend modifier = surveyed_fishing_grounds years = 15 }
+	}
+	else_if = {
+		limit = { raw_material = goods:lumber }
+		add_location_modifier = { mode = add_and_extend modifier = surveyed_lumber_coast years = 15 }
+	}
+	else_if = {
+		limit = { raw_material = goods:salt }
+		add_location_modifier = { mode = add_and_extend modifier = surveyed_salt_pans years = 15 }
+	}
+	else_if = {
+		limit = { raw_material = goods:pearls }
+		add_location_modifier = { mode = add_and_extend modifier = surveyed_pearl_beds years = 20 }
+	}
+	else_if = {
+		limit = { raw_material = goods:wine }
+		add_location_modifier = { mode = add_and_extend modifier = surveyed_vineyard_coast years = 18 }
+	}
+	else_if = {
+		limit = { raw_material = goods:dyes }
+		add_location_modifier = { mode = add_and_extend modifier = surveyed_dye_coast years = 18 }
+	}
+	else_if = {
+		limit = { raw_material = goods:amber }
+		add_location_modifier = { mode = add_and_extend modifier = surveyed_amber_coast years = 20 }
+	}
+	else = {
+		random_list = {
+			33 = { add_location_modifier = { mode = add_and_extend modifier = surveyed_safe_harbour years = 10 } }
+			33 = { add_location_modifier = { mode = add_and_extend modifier = surveyed_reef_passage years = 10 } }
+			33 = { add_location_modifier = { mode = add_and_extend modifier = surveyed_smugglers_cove years = 10 } }
+		}
+	}
+}
+
+# Nothing of the family in the area: vanilla's survey roll instead (60 % a strike, as its highland survey), on a mining
+# RGO of the area that is ours or a subject's. The location goes on the expedition for the area event's text.
+pp_exp_survey_bonus_minerals = {
+	random = {
+		chance = 60
+		scope:pp_exp_site = {
+			area = {
+				random_location_in_area = {
+					limit = {
+						pp_exp_ours = yes
+						pp_exp_mining_rgo = yes
+					}
+					save_scope_as = pp_exp_bonus
+				}
+			}
+		}
+		if = {
+			limit = { exists = scope:pp_exp_bonus }
+			scope:pp_exp_bonus = { pp_exp_add_mining_bonus = yes }
+			scope:expedition = {
+				set_variable = { name = pp_exp_bonus_loc value = scope:pp_exp_bonus }
+			}
+		}
+	}
+}
+
+# The same for the coast (50 %, as vanilla's coastal survey), on a port of the area that is ours or a subject's.
+pp_exp_survey_bonus_coastal = {
+	random = {
+		chance = 50
+		scope:pp_exp_site = {
+			area = {
+				random_location_in_area = {
+					limit = {
+						pp_exp_ours = yes
+						is_port = yes
+					}
+					save_scope_as = pp_exp_bonus
+				}
+			}
+		}
+		if = {
+			limit = { exists = scope:pp_exp_bonus }
+			scope:pp_exp_bonus = { pp_exp_add_coast_bonus = yes }
+			scope:expedition = {
+				set_variable = { name = pp_exp_bonus_loc value = scope:pp_exp_bonus }
+			}
+		}
+	}
+}

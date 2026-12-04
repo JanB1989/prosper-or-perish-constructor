@@ -20,7 +20,7 @@ build_time = village_build_time
 construction_demand = village_construction
 
 location_potential = {
-    pp_wheat_farm_location_potential = yes
+    pp_gs_age1_wheat__pp_wheat_farm_location_potential = yes
 }
 ai_construct_weight = {
     value = 0
@@ -117,13 +117,13 @@ raw_modifier = {
 }
 
 modifier = {
-    local_wheat_output_modifier = -0.00506 # level scaling (config/level_scaling.toml)
     local_monthly_food = 1.575
     local_food_capacity = 50
     local_peasants_estate_power = 0.04
     local_peasant_enfranchisment = 0.002
     local_laborers_desired_pop = 0
     local_soldiers_desired_pop = 0
+    local_wheat_output_modifier = -0.00506 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
 }

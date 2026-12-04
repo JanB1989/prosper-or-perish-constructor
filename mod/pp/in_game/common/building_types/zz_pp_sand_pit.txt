@@ -56,6 +56,7 @@ unique_production_methods = {
 }
 
 construction_demand = basic_construction_needs
+	can_close = no # building_shutdown
 	modifier = {
 		local_laborers_desired_pop = 3.2 # job_room
 		local_sand_output_modifier = -0.00501 # level scaling (config/level_scaling.toml)
@@ -64,6 +65,5 @@ ai_construct_weight = {
     value = 0
     add = pp_market_short_sand
 }
-	can_close = no # building_shutdown
 }
 # <<< eu5-building-pipeline:sand_pit:building

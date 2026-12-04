@@ -2,7 +2,7 @@
 pearl_fishery = {
 is_foreign = no
 increase_per_level_cost = 0.18
-max_levels = rural_building_cap
+max_levels = rural_building_cap_site_pearls_age_1
 pop_type = laborers
 employment_size = 0.8   # [building_scaling.employment_cut] reference 1
 category = rgo_building_category
@@ -14,7 +14,7 @@ megalopolis = yes
 build_time = village_build_time
 
 location_potential = {
-    raw_material = goods:pearls
+    OR = { raw_material = goods:pearls pp_great_site_allows_pearls_age_1 = yes }
 }
 construction_demand = basic_construction_needs
 ai_forbid_shutdown = no
@@ -28,6 +28,27 @@ unique_production_methods = {
         manual_labor = 0.08
         produced = pearls
         output = 0.1
+        category = building_maintenance
+    }
+}
+# great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+# the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+unique_production_methods = {
+    pp_pearl_fishery_no_great_site = {
+        icon_type = building_type
+        icon = pearl_fishery
+        category = building_maintenance
+    }
+    pp_pearl_fishery_great_site = {
+        icon_type = goods
+        icon = pearls
+        location_allow = {
+            pp_great_site_allows_pearls_age_1 = yes
+            var:pp_site_pearls >= 3
+        }
+        manual_labor = 0.023
+        produced = pearls
+        output = 0.029 # add-on rule: 16 % of the building's output value on a legendary site
         category = building_maintenance
     }
 }
@@ -62,13 +83,13 @@ unique_production_methods = {
 
 modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
-	local_pearls_output_modifier = -0.0175 # level scaling (config/level_scaling.toml)
     local_migration_attraction = 0.003
+	local_pearls_output_modifier = -0.0175 # level scaling (config/level_scaling.toml)
 }
+	can_close = no # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_pearls
 }
-	can_close = no # building_shutdown
 }
 # <<< eu5-building-pipeline:pearl_fishery:building

@@ -4,6 +4,7 @@ footprint: extractive_open
 labour:
   class: primary_medieval
   methods:
+    pp_marble_quarry_great_site: base
     pp_marble_quarry_base_marble: base
 gate_method: pp_marble_quarry_market_sales
 upgrade_chain:
@@ -27,9 +28,13 @@ building:
         - pp_marble_quarry_stone
     - name: slot_2
       methods:
+        - pp_marble_quarry_no_great_site
+        - pp_marble_quarry_great_site
+    - name: slot_3
+      methods:
         - pp_marble_quarry_no_primary
         - pp_marble_quarry_marble
-    - name: slot_3
+    - name: slot_4
       methods:
         - pp_marble_quarry_market_sales
   possible_production_methods: []
@@ -86,6 +91,25 @@ building:
             category = building_maintenance
         }
     }
+    # great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+    # the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+    unique_production_methods = {
+        pp_marble_quarry_no_great_site = {
+            category = building_maintenance
+        }
+        pp_marble_quarry_great_site = {
+            icon_type = goods
+            icon = marble
+            location_allow = {
+                pp_great_site_allows_marble_age_1 = yes
+                var:pp_site_marble >= 3
+            }
+            manual_labor = 0.063
+            produced = marble
+            output = 0.063 # add-on rule: 16 % of the building's output value on a legendary site
+            category = building_maintenance
+        }
+    }
     unique_production_methods = {
         pp_marble_quarry_no_primary = {
             category = building_maintenance
@@ -121,7 +145,13 @@ localization:
   entries:
     marble_quarry_slot_0: Marble Deposit
     marble_quarry_slot_1: Quarry Waste
-    marble_quarry_slot_2: Marble Face
+    marble_quarry_slot_2: Great Site
+    marble_quarry_slot_3: Marble Face
+    marble_quarry_slot_4: Market
+    pp_marble_quarry_no_great_site: No Great Site
+    pp_marble_quarry_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+    pp_marble_quarry_great_site: Famed Marble Faces
+    pp_marble_quarry_great_site_desc: "Quarrymen cut blocks from faces of a stone that sculptors and builders ask for by name, flawless and of an even colour. The blocks are lowered down the slopes on sledges and shipped to the great building works of the age. Only at a known legendary site of [ShowGoodsName('marble')|e], and only for works advanced enough for that site."
     marble_quarry: Marble Quarry
     marble_quarry_desc: Quarrymen cut ornamental marble from exposed faces with drills, wedges, and skids. Rubble and fine stone waste are sorted for lesser uses.
     pp_marble_quarry_base_marble: Exposed Marble Face
@@ -138,7 +168,6 @@ localization:
     pp_marble_quarry_sand_desc: "Fine marble dust and chips from cutting are washed and screened into a white sand. It is sold for mortar, plaster and as a grit for polishing."
     pp_marble_quarry_market_sales: Market Sales
     pp_marble_quarry_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    marble_quarry_slot_3: Market
 icon:
   source_png: ../assets/icons/marble_quarry.png
   output_dds: marble_quarry.dds
@@ -147,6 +176,18 @@ icon:
 
 evaluation:
   production_methods:
+    pp_marble_quarry_no_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Empty selector method intentionally leaves output unchanged away from a legendary Great Site.
+    pp_marble_quarry_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        input_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        output_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        amortization_months: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        base_output_per_1k: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
     pp_marble_quarry_base_marble:
       production_efficiency: 1.00
       allow_rules:

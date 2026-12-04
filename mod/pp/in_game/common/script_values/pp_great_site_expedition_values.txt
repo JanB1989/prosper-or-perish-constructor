@@ -1,0 +1,49 @@
+﻿# Great Sites expeditions: costs and AI weights (config/great_sites.toml [expedition]; tests/test_great_site_expeditions.py
+# checks the numbers against it).
+
+# Country scope: gold paid at the start = years_of_income x yearly income, at least min_gold (AI treasuries hold 0.2-0.5
+# of a year's income; a gate above about 0.4 of a year almost never opens for the AI).
+pp_exp_cost = {
+	value = yearly_gold
+	multiply = 0.25
+	min = 40
+}
+
+# Any scope: what one area draws from the purse = the purse's share for one area near home (pp_exp_area_base on the
+# expedition, the gold paid / areas_per_purse) x (1 + distance / 1000 map pixels), at most a full purse.
+# Reads scope:pp_exp_leg_to (the next location), scope:pp_exp_from (where the expedition stands), scope:expedition.
+pp_exp_leg_cost = {
+	value = "scope:pp_exp_leg_to.distance_to(scope:pp_exp_from)"
+	divide = 1000
+	add = 1
+	max = 4
+	multiply = scope:expedition.var:pp_exp_area_base
+}
+
+# Location scope: higher = nearer to scope:pp_exp_from (ordered lists take the highest first).
+pp_exp_nearness = {
+	value = 0
+	subtract = "distance_to(scope:pp_exp_from)"
+}
+
+# Location scope: higher = farther from scope:pp_exp_from.
+pp_exp_farness = {
+	value = "distance_to(scope:pp_exp_from)"
+}
+
+# Any scope: what the purse keeps after the next area (scope:expedition); 0 or more = the expedition can press on.
+pp_exp_purse_after_leg = {
+	value = scope:expedition.var:pp_exp_purse
+	subtract = scope:expedition.var:pp_exp_next_cost
+}
+
+# AI: chance per check (each type is looked at every third month; about one expedition per eligible country and type in
+# ten years at 0.15, measured on the trade expeditions).
+pp_exp_ai_chance_to_check = {
+	value = 0.15
+}
+
+# AI: every survey ranks the same; it only orders the types that won their roll in the same month.
+pp_exp_utility = {
+	value = 3
+}

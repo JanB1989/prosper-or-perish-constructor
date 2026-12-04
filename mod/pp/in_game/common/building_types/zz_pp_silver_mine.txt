@@ -3,7 +3,7 @@ silver_mine = {
 is_foreign = no
 increase_per_level_cost = 0.21
 price = pp_silver_mine_price
-max_levels = rural_building_cap
+max_levels = rural_building_cap_site_silver_age_1
 pop_type = laborers
 employment_size = 0.8   # [building_scaling.employment_cut] reference 1
 category = rgo_building_category
@@ -16,7 +16,7 @@ megalopolis = yes
 build_time = village_build_time
 
 location_potential = {
-    raw_material = goods:silver
+    OR = { raw_material = goods:silver pp_great_site_allows_silver_age_1 = yes }
 }
 construction_demand = mercury_patio_construction
 ai_forbid_shutdown = no
@@ -59,6 +59,27 @@ unique_production_methods = {
         manual_labor = 0.046
         produced = goods_gold
         output = 0.026
+        category = building_maintenance
+    }
+}
+# great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+# the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+unique_production_methods = {
+    pp_silver_mine_no_great_site = {
+        icon_type = building_type
+        icon = silver_mine
+        category = building_maintenance
+    }
+    pp_silver_mine_great_site = {
+        icon_type = goods
+        icon = silver
+        location_allow = {
+            pp_great_site_allows_silver_age_1 = yes
+            var:pp_site_silver >= 3
+        }
+        manual_labor = 0.061
+        produced = silver
+        output = 0.051 # add-on rule: 16 % of the building's output value on a legendary site
         category = building_maintenance
     }
 }
@@ -105,14 +126,14 @@ unique_production_methods = {
 
 modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
-	local_silver_output_modifier = -0.01067 # level scaling (config/level_scaling.toml)
     local_population_growth = -0.00015
     local_migration_attraction = 0.010
+	local_silver_output_modifier = -0.01067 # level scaling (config/level_scaling.toml)
 }
+	can_close = no # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_silver
 }
-	can_close = no # building_shutdown
 }
 # <<< eu5-building-pipeline:silver_mine:building

@@ -20,9 +20,9 @@ construction_demand = workshop_construction
 
 location_potential = {
     OR = {
-        pp_olive_farm_location_potential = yes
-        pp_olive_farmstead_new_sites = yes
-        pp_olive_rotations_new_sites = yes
+        pp_gs_age4_olives__pp_olive_farm_location_potential = yes
+        pp_gs_age4_olives__pp_olive_farmstead_new_sites = yes
+        pp_gs_age4_olives__pp_olive_rotations_new_sites = yes
     }
 }
 country_potential = {
@@ -131,12 +131,12 @@ raw_modifier = {
 }
 
 modifier = {
-    local_olives_output_modifier = -0.00217 # level scaling (config/level_scaling.toml)
     local_monthly_food = 2.299
     local_food_capacity = 50
     local_peasants_estate_power = 0.021
     local_peasant_enfranchisment = 0.002
     local_laborers_desired_pop = 0
+    local_olives_output_modifier = -0.00217 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
 }

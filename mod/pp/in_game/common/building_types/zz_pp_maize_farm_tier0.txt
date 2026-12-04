@@ -20,7 +20,7 @@ build_time = village_build_time
 construction_demand = village_construction
 
 location_potential = {
-    pp_maize_farm_location_potential = yes
+    pp_gs_age1_maize__pp_maize_farm_location_potential = yes
 }
 country_potential = {
     OR = {
@@ -121,13 +121,13 @@ raw_modifier = {
 }
 
 modifier = {
-    local_maize_output_modifier = -0.00577 # level scaling (config/level_scaling.toml)
     local_monthly_food = 1.575
     local_food_capacity = 50
     local_peasants_estate_power = 0.04
     local_peasant_enfranchisment = 0.002
     local_laborers_desired_pop = 0
     local_soldiers_desired_pop = 0
+    local_maize_output_modifier = -0.00577 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
 }

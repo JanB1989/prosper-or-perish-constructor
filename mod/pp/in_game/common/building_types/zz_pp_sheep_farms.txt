@@ -22,7 +22,7 @@ REPLACE:sheep_farms = {
     }
     ai_forbid_shutdown = no
     location_potential = {
-        pp_pasture_friendly_location_potential = yes
+        pp_gs_age1_wool__pp_pasture_friendly_location_potential = yes
     }
     unique_production_methods = {
         pp_sheep_farm_base_wool = {
@@ -91,7 +91,6 @@ REPLACE:sheep_farms = {
     }
 
     modifier = {
-        local_wool_output_modifier = -0.00389 # level scaling (config/level_scaling.toml)
         # 2026-11-28 (Jan's food set): x0.9, was 0.25. 2026-11-28 (Jan, labour price): 0.225 -> 1.09, so a level
         # makes at least 0.2 food more than its workers made as subsistence peasants (tests/test_land_farm_food.py)
         local_monthly_food = 1.09
@@ -101,6 +100,7 @@ REPLACE:sheep_farms = {
         local_millet_output_modifier = 0.0075
         local_maize_output_modifier = 0.0075
         local_potato_output_modifier = 0.0075
+        local_wool_output_modifier = -0.00389 # level scaling (config/level_scaling.toml)
     }
     build_time = rural_build_time
     construction_demand = farm_constructions

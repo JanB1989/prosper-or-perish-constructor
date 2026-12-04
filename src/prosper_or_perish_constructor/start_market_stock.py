@@ -303,6 +303,7 @@ def model_flows(repo: Path, project: Path, mod_root: Path, vanilla_root: Path) -
     gates = lm.game_gates(lm.building_type_files(repo, project))
     inputs, outputs, gated = _slot_flows(building_data.buildings, building_data.production_methods, gates)
     attributes = _attributes(repo, project)
+    great_sites = lm.great_site_facts(repo)  # the sites known at game start (Great Site methods)
     produced = load_presence(repo) if (repo / PRESENCE).is_file() else {}
     for tag, levels in setup_levels(vanilla_root, mod_root).items():
         market = market_of.get(tag)
@@ -314,7 +315,8 @@ def model_flows(repo: Path, project: Path, mod_root: Path, vanilla_root: Path) -
             if building in gated:
                 # a gated slot runs its gated method only where the gate holds (setup buildings there start on it)
                 if facts is None:
-                    facts = {**lm.attribute_facts(attributes.get(tag, {})), "market_goods": produced.get(market)}
+                    facts = {**lm.attribute_facts(attributes.get(tag, {})), "market_goods": produced.get(market),
+                             "great_sites": great_sites.get(tag, {})}
                 extra_inputs, extra_outputs = _gated_flows(gated[building], facts)
                 building_inputs = {g: building_inputs.get(g, 0.0) + extra_inputs.get(g, 0.0) for g in {*building_inputs, *extra_inputs}}
                 building_outputs = {g: building_outputs.get(g, 0.0) + extra_outputs.get(g, 0.0) for g in {*building_outputs, *extra_outputs}}
@@ -367,7 +369,7 @@ def _fingerprint(repo: Path, project: Path, mod_root: Path, vanilla_root: Path) 
 
     handover = load_worldbuilder_config(repo, project).handover
     files = [repo / TABLE, repo / PRESENCE, repo / START_MARKETS, repo / LOCATIONS, project, Path(__file__), Path(location_methods.__file__),
-             handover / "location_attributes.csv", handover / "attribute_rows.csv"]
+             handover / "location_attributes.csv", handover / "attribute_rows.csv", repo / "config/great_sites.csv"]
     files.extend(sorted((vanilla_root / VANILLA_GOODS).glob("*.txt")))
     for folder in INPUT_FOLDERS:
         files.extend(sorted((mod_root / folder).glob("*.txt")))

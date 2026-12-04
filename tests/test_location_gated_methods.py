@@ -96,7 +96,9 @@ def game_buildings() -> dict[str, dict]:
 
 def test_every_upgrade_carries_the_gate(gated, game_buildings) -> None:
     """A building that replaces one with a gated method (once researched the old one cannot be built) carries a method
-    with the same gate, so the site keeps what its land gives (tests/test_upgrade_not_worse.py compares them)."""
+    with the same gate, so the site keeps what its land gives (tests/test_upgrade_not_worse.py compares them). A
+    legendary Great Site method of the upgrade is gated on the upgrade's own (later) age, which covers every site the
+    old tier may work (location_methods.gate_covers)."""
     gates = lm.game_gates(lm.building_type_files(ROOT, PROJECT))
 
     def building_gates(name: str) -> set[str]:
@@ -109,7 +111,8 @@ def test_every_upgrade_carries_the_gate(gated, game_buildings) -> None:
         assert wanted, f"{old}: the compiled mod lost its gated methods"
         for new, row in sorted(game_buildings.items()):
             if old in (row.get("obsolete_buildings") or []):
-                missing = wanted - building_gates(new)
+                carried = building_gates(new)
+                missing = {gate for gate in wanted if not any(lm.gate_covers(gate, other) for other in carried)}
                 problems += [f"{old} -> {new}: no method gated on {gate!r}" for gate in sorted(missing)]
     assert not problems, "\n".join(problems)
 

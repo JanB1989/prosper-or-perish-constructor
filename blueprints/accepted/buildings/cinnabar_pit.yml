@@ -4,6 +4,7 @@ footprint: extractive_open
 labour:
   class: primary_medieval
   methods:
+    pp_cinnabar_pit_great_site: base
     pp_cinnabar_pit_base_mercury: base
 gate_method: pp_cinnabar_pit_market_sales
 upgrade_chain:
@@ -26,9 +27,13 @@ building:
         - pp_cinnabar_pit_stone
     - name: slot_2
       methods:
+        - pp_cinnabar_pit_no_great_site
+        - pp_cinnabar_pit_great_site
+    - name: slot_3
+      methods:
         - pp_cinnabar_pit_no_primary
         - pp_cinnabar_pit_mercury
-    - name: slot_3
+    - name: slot_4
       methods:
         - pp_cinnabar_pit_market_sales
   possible_production_methods: []
@@ -77,6 +82,25 @@ building:
             category = building_maintenance
         }
     }
+    # great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+    # the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+    unique_production_methods = {
+        pp_cinnabar_pit_no_great_site = {
+            category = building_maintenance
+        }
+        pp_cinnabar_pit_great_site = {
+            icon_type = goods
+            icon = mercury
+            location_allow = {
+                pp_great_site_allows_mercury_age_1 = yes
+                var:pp_site_mercury >= 3
+            }
+            manual_labor = 0.054
+            produced = mercury
+            output = 0.09 # add-on rule: 16 % of the building's output value on a legendary site
+            category = building_maintenance
+        }
+    }
     unique_production_methods = {
         pp_cinnabar_pit_no_primary = {
             category = building_maintenance
@@ -112,7 +136,13 @@ localization:
   entries:
     cinnabar_pit_slot_0: Cinnabar Deposit
     cinnabar_pit_slot_1: Gangue Sorting
-    cinnabar_pit_slot_2: Cinnabar Workings
+    cinnabar_pit_slot_2: Great Site
+    cinnabar_pit_slot_3: Cinnabar Workings
+    cinnabar_pit_slot_4: Market
+    pp_cinnabar_pit_no_great_site: No Great Site
+    pp_cinnabar_pit_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+    pp_cinnabar_pit_great_site: Great Cinnabar Lode
+    pp_cinnabar_pit_great_site_desc: "The miners cut into a cinnabar lode of a richness known across the world, red ore that sweats quicksilver at a touch of heat. Its flasks travel wherever silver is refined or mirrors are made. Only at a known legendary site of [ShowGoodsName('mercury')|e], and only for works advanced enough for that site."
     cinnabar_pit: Cinnabar Pit
     cinnabar_pit_desc: Shallow pits and galleries follow red cinnabar seams for quicksilver ore. Workers sort waste stone by hand and send the richest ore for roasting.
     pp_cinnabar_pit_base_mercury: Exposed Cinnabar Seam
@@ -127,7 +157,6 @@ localization:
     pp_cinnabar_pit_stone_desc: "The barren gangue rock broken out with the red ore is sorted by hand. It is sold as rough stone for walls and roads, so the waste pays its way."
     pp_cinnabar_pit_market_sales: Market Sales
     pp_cinnabar_pit_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    cinnabar_pit_slot_3: Market
 icon:
   source_png: ../assets/icons/cinnabar_pit.png
   output_dds: cinnabar_pit.dds
@@ -136,6 +165,18 @@ icon:
 
 evaluation:
   production_methods:
+    pp_cinnabar_pit_no_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Empty selector method intentionally leaves output unchanged away from a legendary Great Site.
+    pp_cinnabar_pit_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        input_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        output_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        amortization_months: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        base_output_per_1k: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
     pp_cinnabar_pit_base_mercury:
       production_efficiency: 1.00
       allow_rules:

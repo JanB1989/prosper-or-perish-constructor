@@ -2290,8 +2290,12 @@ pop of 500+, 5-7 in an American farm location, while a farm level wants 800), `a
   `pp_site_<good>` (tier), `pp_site_age_<good>`, `pp_site_levels_<good>`, `pp_site_known`, `pp_site_top_tier`, and for
   hidden sites `pp_hs_<id>` and `pp_site_hidden_<family>`; effects `pp_reveal_great_sites_<family>` (a hidden site becomes
   known for good); triggers `pp_great_site_allows_<good>_age_<a>`; customizable localization `pp_great_site_name` /
-  `_text`; the map mode `pp_great_sites` (economy group, colour by tier; the engine draws per-location icons only with the
-  raw-material colouring, so no good icons); the Great Site chip in the location view (`add_location_chip`, called from
+  `_text`; the map mode `pp_great_sites` "Resource Sites" (since 2026-12-04 the player name of the whole feature; keys stay
+  `great_sites`): the good's icon on a tier-coloured tile over every site, drawn by vanilla's raw goods marker
+  (`marker_widget`, placed into `gui/map_markers.gui` by `location_plan.render_markers`; the marker exists only with
+  `color_mode = raw_material`, so the map under it is faded and the tooltip is the icon's: name linked to the modifier,
+  the modifier's own effect lines via `GetModifier(..).GetDesc`); hidden sites drawn faded while `[map_mode] shows_hidden`
+  (display markers `pp_hsite_<good>`, read by nothing else); own icon (vanilla's Mining Charter town right picture); the Great Site chip in the location view (`add_location_chip`, called from
   `location_view.build_window`).
 - `great_site_buildings.py` (finalize, after level scaling): a producer gated on its good's raw material may also stand
   on a known site of the good that its age can work (117 producers, 49 goods; farm gates through trigger copies

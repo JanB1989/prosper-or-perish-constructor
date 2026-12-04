@@ -429,7 +429,7 @@ def _marker_block_end(text: str, start: int) -> int:
             return index
 
 
-def render_markers(vanilla: str, plans: list[Plan] | None = None) -> str:
+def render_markers(vanilla: str, plans: list[Plan] | None = None, sites: str = "", sites_mode: str = "") -> str:
     """Vanilla's map_markers.gui with the raw goods marker split in two: its own content outside the Location Plan map
     mode, and in it, over the player's locations, the plans (``plans``: the plannable ones; one icon per plan, shown
     while the location carries the plan's marker) and after them the location's town rights (the charter a plan
@@ -437,7 +437,10 @@ def render_markers(vanilla: str, plans: list[Plan] | None = None) -> str:
 
     A plan is a location variable, so no datamodel lists a location's plans: every plan has its icon, behind the test
     of one variable (HAS_PLAN), so only the locations that hold a plan look at the plans (the same build as the map
-    icons of 2026-11-07, in game then with 84 items). The rights are one datamodel over the location's own rights."""
+    icons of 2026-11-07, in game then with 84 items). The rights are one datamodel over the location's own rights.
+
+    ``sites``: the Resource Sites map mode's part of the marker (great_sites.marker_widget), placed before the plans;
+    vanilla's own content then stays out of that map mode (``sites_mode``) too."""
     if vanilla.count(_MARKER_HEAD) != 1:
         raise ValueError("map_markers.gui: raw goods marker not found once")
     start = vanilla.index(_MARKER_HEAD)
@@ -469,11 +472,14 @@ def render_markers(vanilla: str, plans: list[Plan] | None = None) -> str:
         f"{tab}}}\n"
     )
     flow = "direction = horizontal\n\t\t\t\tallow_outside = yes\n\t\t\t\tspacing = 2\n"
+    hide = f"Or({_PLAN_MODE}, GetMapMode('{sites_mode}').IsSet)" if sites else _PLAN_MODE
     patched = (
         head
-        + f"\n\t# PP Location Plan (location_plan.py): vanilla's content outside the {MAP_MODE_KEY} map mode\n"
-        + f"\twidget = {{\n\t\tvisible = \"[Not({_PLAN_MODE})]\"\n\t\tsize = {{ 100% 100% }}\n\t\tallow_outside = yes\n"
+        + f"\n\t# PP Location Plan (location_plan.py): vanilla's content outside the {MAP_MODE_KEY}"
+        + (f" and {sites_mode}" if sites else "") + " map modes\n"
+        + f"\twidget = {{\n\t\tvisible = \"[Not({hide})]\"\n\t\tsize = {{ 100% 100% }}\n\t\tallow_outside = yes\n"
         + body.rstrip() + "\n\t}\n\n"
+        + (sites + "\n" if sites else "")
         + "\t# PP Location Plan: in its map mode, the plans and the town rights of the player's locations\n"
         + "\twidget = {\n\t\tname = \"pp_lplan_marker\"\n"
         + f"\t\tvisible = \"[And({_PLAN_MODE}, And(Location.GetOwner.IsPlayer, Or({HAS_PLAN}, {HAS_RIGHTS})))]\"\n"
@@ -604,7 +610,11 @@ def apply(repo: Path, project: Path, mod_root: Path, vanilla_root: Path, write: 
         mod_root / LOC: render_loc(plans, state_numbers(mod_root), grants, line_level_goods(mod_root)),
     }
     if vanilla_markers.is_file():
-        texts[mod_root / MARKERS] = "﻿" + render_markers(vanilla_markers.read_text(encoding="utf-8-sig"), plannable(plans))
+        from prosper_or_perish_constructor import great_sites  # the Resource Sites map icons ride on the same marker
+
+        texts[mod_root / MARKERS] = "﻿" + render_markers(
+            vanilla_markers.read_text(encoding="utf-8-sig"), plannable(plans),
+            great_sites.site_marker(repo, mod_root, vanilla_root), great_sites.MAP_MODE_KEY)
     for path, text in texts.items():
         if _write(path, text, write):
             result.files_changed += 1

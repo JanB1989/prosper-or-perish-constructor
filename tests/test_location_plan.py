@@ -404,7 +404,10 @@ def test_marker_draws_the_plans_and_town_rights_and_leaves_vanilla_alone() -> No
     assert outside(mod) == outside(vanilla)
     start = mod.index("### Raw Goods Marker")
     marker = mod[start:lp._marker_block_end(mod, start)]
-    assert f"visible = \"[Not(GetMapMode('{lp.MAP_MODE_KEY}').IsSet)]\"" in marker
+    # vanilla's own content stays out of the plan map mode and the Resource Sites map mode (great_sites.marker_widget)
+    assert (f"visible = \"[Not(Or(GetMapMode('{lp.MAP_MODE_KEY}').IsSet, "
+            f"GetMapMode('pp_great_sites').IsSet))]\"") in marker
+    assert marker.index("name = \"pp_gs_marker\"") < marker.index("name = \"pp_lplan_marker\"")
     plan = marker[marker.index('name = "pp_lplan_marker"'):]
     assert (f"visible = \"[And(GetMapMode('{lp.MAP_MODE_KEY}').IsSet, And(Location.GetOwner.IsPlayer, "
             f"Or({lp.HAS_PLAN}, {lp.HAS_RIGHTS})))]\"") in plan

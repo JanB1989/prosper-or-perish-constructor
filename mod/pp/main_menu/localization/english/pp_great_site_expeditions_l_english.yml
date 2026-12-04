@@ -1,6 +1,6 @@
 ﻿l_english:
 
- # Great Sites expeditions (in_game/common/expedition_types/pp_great_site_expeditions.txt)
+ # Resource Sites expeditions (in_game/common/expedition_types/pp_great_site_expeditions.txt)
  pp_prospecting_expedition: "Prospecting Expedition"
  pp_prospecting_expedition_desc: "Send prospectors and assayers through our lands, district by district, to sink trial shafts, wash the streambeds and break open the outcrops. Wherever a great deposit still lies unknown in a district they work, they will find it."
  pp_prospecting_expedition_historical_info: "Princes and mining towns sent out prospectors long before geology had a name. They followed old workings, the colour of streams and the talk of shepherds, and staked what they found under the mining law of the land. Georgius Agricola's #italic De re metallica#! (1556) describes their trial pits, their assays in small crucibles and their divining rods."
@@ -22,7 +22,7 @@
  pp_exp_areas: "Districts Surveyed"
  pp_exp_areas_desc: "The districts this expedition has worked so far."
  pp_exp_finds: "Finds"
- pp_exp_finds_desc: "The places where this expedition has found a great site."
+ pp_exp_finds_desc: "The places where this expedition has found a resource site."
  pp_exp_unsurveyed_minerals_tt: "A district of our land or of our [subjects|e] has not yet been prospected"
  pp_exp_unsurveyed_coastal_tt: "A coastal district of our land or of our [subjects|e] has not yet been surveyed"
  pp_exp_unsurveyed_land_tt: "A district of our land or of our [subjects|e] has not yet been studied by botanists"

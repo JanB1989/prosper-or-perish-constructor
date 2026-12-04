@@ -9,6 +9,9 @@ methods) and the expedition files agree on. Script names (all location scope unl
 - variable ``pp_site_levels_<good>`` = extra levels, set with it when above 0.
 - variable ``pp_site_known`` = number of known sites here.
 - variable ``pp_hs_<id>``: this HIDDEN site is here; ``pp_site_hidden_<family>`` = number of hidden sites of the family.
+- variables ``pp_hsite_<good>`` = tier and ``pp_hsite_levels_<good>`` = extra levels (when above 0): a HIDDEN site of that
+  good is here. Display only (the Resource Sites map mode draws hidden sites from them); nothing else reads them, so a
+  hidden site still gives nothing, opens no gate and stays hidden for the expeditions. Removed when the site is found.
 - variable ``pp_surveyed_<family>``: an expedition of that family has surveyed this location.
 - effect ``pp_reveal_great_sites_<family>``: every hidden site of the family here becomes known.
 - trigger ``pp_has_hidden_great_site_<family>``; trigger ``pp_great_site_allows_<good>_age_<a>``: a known site of the
@@ -71,6 +74,7 @@ class Config:
     levels: dict[int, Decimal]  # tier -> share of the good group's deep_stack
     method_add_on: Decimal
     expedition: dict[str, float]
+    map_shows_hidden: bool = False  # [map_mode] shows_hidden: the map mode also draws the sites not found yet
 
 
 def known_variable(good: str) -> str:
@@ -87,6 +91,14 @@ def levels_variable(good: str) -> str:
 
 def hidden_family_variable(family: str) -> str:
     return f"pp_site_hidden_{family}"
+
+
+def hidden_display_variable(good: str) -> str:
+    return f"pp_hsite_{good}"
+
+
+def hidden_levels_variable(good: str) -> str:
+    return f"pp_hsite_levels_{good}"
 
 
 def surveyed_variable(family: str) -> str:
@@ -127,7 +139,8 @@ def load_config(repo: Path) -> Config:
     raw = tomllib.loads((Path(repo) / CONFIG).read_text(encoding="utf-8"))
     return Config({int(k): Decimal(str(v)) for k, v in raw["output"].items()},
                   {int(k): Decimal(str(v)) for k, v in raw["levels"].items()},
-                  Decimal(str(raw["method"]["add_on"])), dict(raw["expedition"]))
+                  Decimal(str(raw["method"]["add_on"])), dict(raw["expedition"]),
+                  bool(raw["map_mode"]["shows_hidden"]))
 
 
 def deep_stacks(repo: Path) -> dict[str, int]:

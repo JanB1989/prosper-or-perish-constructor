@@ -1920,6 +1920,11 @@ pp_llama_caravan_post = { slot = "Mountain Network", method = "Chasqui Relay", d
 # Grange never packs a lean store. No country base values belong to this: at the pivot every line is zero.
 deadband_months = 0.05
 pivot_months = 12
+# Start store cut (2026-12-04, Jan: "reduce the starting stock to some sensible number, like 8 months stored, and not
+# the full 24 months"; a new game had 31 stored months on average at the first save, 35 % of people at their cap).
+# Once, a day into a new game, every province store above this many months of its own consumption is cut to it
+# (change_province_food; on_action/pp_start_food_store.txt, generated); lower stores stay. 0 = off. Never repeats.
+start_store_months = 8
 # Stored Food growth by stored month (2026-10-06, Jan): each step's local_population_growth, linear between the knots.
 # +0.05 %/yr per month up to 18 months (the growth law fitted 2026-10-03, 0.006 per stored year), then a slight
 # taper (+0.04, +0.04, then +0.03 per month) to a round 1.10 % at the 24-month cap (was 1.20 %).

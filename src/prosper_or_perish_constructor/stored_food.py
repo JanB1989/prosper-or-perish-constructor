@@ -34,7 +34,15 @@ growth included, come back through this carrier; the engine's own storage growth
   ``ai_construct_weight`` takes it out of the crop output modifier it reads as land quality (crop_farms.py).
 
 The refresh runs from ``in_game/common/on_action/pp_stored_food.txt`` (monthly country pulse, staggered over the month)
-and once at game start (pp_game_start.txt). ``ppc build`` / ``ppc sync`` write the generated files in their finalize
+and once at game start (pp_game_start.txt).
+
+Start store cut (2026-12-04, Jan: a new game starts with stores near full, world 31 stored months at the first save):
+``start_store_months`` in ``[stored_food]``. Once, a day into a new game (``on_game_start`` with a delay, generated
+``in_game/common/on_action/pp_start_food_store.txt``; never on a pulse, a loaded save never runs it), every province
+store (per province and owner) above that many months of its own consumption is cut to it with the vanilla effect
+``change_province_food`` (negative amounts are vanilla's own use: black_death.txt, little_ice_age_actions.txt), and the
+province's Stored Food step is refreshed at once. Stores below it and provinces nobody eats in stay as they are; the
+same for player and AI. 0 switches the cut off (no on_action is written). ``ppc build`` / ``ppc sync`` write the generated files in their finalize
 step; ``check`` reports files that differ from the configuration.
 """
 
@@ -74,7 +82,13 @@ STATIC_MODIFIERS = Path("in_game/common/static_modifiers/pp_stored_food.txt")
 SCRIPT_VALUES = Path("in_game/common/script_values/pp_stored_food.txt")
 SCRIPTED_EFFECTS = Path("in_game/common/scripted_effects/pp_stored_food.txt")
 LOCALIZATION = Path("main_menu/localization/english/pp_stored_food_l_english.yml")
-GENERATED_FILES = (STATIC_MODIFIERS, SCRIPT_VALUES, SCRIPTED_EFFECTS, LOCALIZATION)
+START_ON_ACTION = Path("in_game/common/on_action/pp_start_food_store.txt")
+GENERATED_FILES = (STATIC_MODIFIERS, SCRIPT_VALUES, SCRIPTED_EFFECTS, LOCALIZATION, START_ON_ACTION)
+START_EFFECT = "pp_cut_start_food_store"        # province scope: cut the store to start_store_months
+START_ACTION = "pp_start_food_store"            # the on_action run once, START_DELAY_DAYS into a new game
+START_DELAY_DAYS = 1                            # after the game's own day-0 setup (as pp_job_room_start)
+START_CONSUMPTION_LOCAL = "pp_start_store_consumption"
+START_EXCESS_LOCAL = "pp_start_store_excess"
 # The engine draws a static modifier with gfx/interface/icons/modifiers/<key>.dds (vanilla: overpopulation, looted) and
 # falls back to a generic icon; each step gets the location view's Stored Food chip icon.
 STEP_ICONS = Path("main_menu/gfx/interface/icons/modifiers")
@@ -113,6 +127,8 @@ class StoredFoodConfig:
     staple_factor_by_good: tuple[tuple[str, float], ...] = ()   # goods with their own factor (fish, fruit, game, wool)
     # growth_by_month: (stored months, local_population_growth); empty = the per_year growth x stored years
     growth_curve: tuple[tuple[float, float], ...] = ()
+    # once at the start of a new game, every store above this many months of its consumption is cut to it; 0 = off
+    start_store_months: float = 0.0
 
     def factor(self, good: str) -> float:
         """The store curve factor of a staple food: its own, else ``staple_factor``."""
@@ -139,6 +155,10 @@ def load_config(project: Path) -> StoredFoodConfig:
     pivot = float(section.get("pivot_months", 12))
     if not 0 < pivot < 24:
         raise ValueError(f"{project}: [{CONFIG_SECTION}] pivot_months must be between 0 and 24")
+    start_months = float(section.get("start_store_months", 0))
+    if not 0 <= start_months <= 24 or round(start_months, DECIMALS) != start_months:
+        raise ValueError(f"{project}: [{CONFIG_SECTION}] start_store_months must be in [0, 24] with at most "
+                         f"{DECIMALS} decimals")
     food_curve, staple_factor, staple_goods_, by_good = _curve(section.get(CURVE_SECTION, {}), pivot,
                                                                f"{project}: [{CONFIG_SECTION}.{CURVE_SECTION}]")
     return StoredFoodConfig(
@@ -152,6 +172,7 @@ def load_config(project: Path) -> StoredFoodConfig:
         staple_goods=staple_goods_,
         staple_factor_by_good=by_good,
         growth_curve=_growth_curve(section.get("growth_by_month"), per_year, f"{project}: [{CONFIG_SECTION}]"),
+        start_store_months=start_months,
     )
 
 
@@ -568,6 +589,74 @@ def render_scripted_effects(config: StoredFoodConfig) -> str:
         "\t}",
     ]
     lines.append("}")
+    lines += render_start_cut_effect(config)
+    return "\n".join(lines) + "\n"
+
+
+def render_start_cut_effect(config: StoredFoodConfig) -> list[str]:
+    """Province scope, once at the start of a new game (START_ON_ACTION): a store above ``start_store_months`` of the
+    province's consumption is cut to it, then the Stored Food step follows at once. Locals carry + 100."""
+    offset = VARIABLE_OFFSET
+    months = format_value(config.start_store_months)
+    return [
+        "",
+        f"# Province scope, once a day into a new game ({START_ON_ACTION.as_posix()}): a store holding more than {months} months",
+        "# of the province's own consumption is cut down to that many months (start_store_months in [stored_food]); a store",
+        "# below it and a province nobody eats in stay as they are. The Stored Food step is re-picked at once.",
+        f"# {START_EXCESS_LOCAL} = food above the target + {offset}.",
+        f"{START_EFFECT} = {{",
+        f"\tset_local_variable = {{ name = {START_CONSUMPTION_LOCAL} value = {{ value = {CONSUMPTION_VALUE} add = {offset} }} }}",
+        "\tif = {",
+        f"\t\tlimit = {{ local_var:{START_CONSUMPTION_LOCAL} > {offset} }}",
+        "\t\tset_local_variable = {",
+        f"\t\t\tname = {START_EXCESS_LOCAL}",
+        "\t\t\tvalue = {",
+        f"\t\t\t\tvalue = local_var:{START_CONSUMPTION_LOCAL}",
+        f"\t\t\t\tsubtract = {offset}",
+        f"\t\t\t\tmultiply = -{months}",
+        "\t\t\t\tadd = province_food",
+        f"\t\t\t\tadd = {offset}",
+        "\t\t\t}",
+        "\t\t}",
+        "\t\tif = {",
+        f"\t\t\tlimit = {{ local_var:{START_EXCESS_LOCAL} > {offset} }}",
+        f"\t\t\tchange_province_food = {{ value = local_var:{START_EXCESS_LOCAL} subtract = {offset} multiply = -1 }}",
+        f"\t\t\t{REFRESH_EFFECT} = yes",
+        "\t\t}",
+        "\t}",
+        "}",
+    ]
+
+
+def render_start_on_action(config: StoredFoodConfig) -> str:
+    lines = [
+        HEADER.rstrip("\n"),
+        "# Start store cut: once, a day into a new game (after the game's own day-0 setup and the day-0 Stored Food",
+        "# refresh in pp_game_start.txt), every province store above start_store_months of its own consumption is cut to",
+        f"# it ({START_EFFECT}, scripted_effects/pp_stored_food.txt). on_game_start fires only for a new game, never for a",
+        "# loaded save, and nothing repeats it.",
+    ]
+    if config.start_store_months <= 0:
+        lines.append("# start_store_months = 0: switched off.")
+        return "\n".join(lines) + "\n"
+    lines += [
+        "on_game_start = {",
+        "\ton_actions = {",
+        f"\t\tdelay = {{ days = {START_DELAY_DAYS} }}",
+        f"\t\t{START_ACTION}",
+        "\t}",
+        "}",
+        "",
+        f"{START_ACTION} = {{",
+        "\teffect = {",
+        "\t\tevery_country = {",
+        "\t\t\tevery_province = {",
+        f"\t\t\t\t{START_EFFECT} = yes",
+        "\t\t\t}",
+        "\t\t}",
+        "\t}",
+        "}",
+    ]
     return "\n".join(lines) + "\n"
 
 
@@ -585,6 +674,7 @@ def render(config: StoredFoodConfig) -> dict[Path, str]:
         SCRIPT_VALUES: render_script_values(config),
         SCRIPTED_EFFECTS: render_scripted_effects(config),
         LOCALIZATION: render_localization(config),
+        START_ON_ACTION: render_start_on_action(config),
     }
 
 

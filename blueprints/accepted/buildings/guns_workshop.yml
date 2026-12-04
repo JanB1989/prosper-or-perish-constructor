@@ -117,7 +117,6 @@ building:
     obsolete = gun_smith
     construction_demand = workshop_construction
     modifier = {
-        local_firearms_output_modifier = -0.0025  # manufacturing tiers 2026-10-06: stack malus per staffed level
     }
     custom_tags = {
         workshop

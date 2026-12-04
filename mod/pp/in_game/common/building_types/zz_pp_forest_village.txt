@@ -155,6 +155,7 @@ REPLACE:forest_village = {
     }
 
     modifier = {
+        local_beeswax_output_modifier = -0.00778 # level scaling (config/level_scaling.toml)
         # vanilla + injected (additive): 1.0-1.0=0, 0.1-0.1=0, 0.05-0.05=0
         local_monthly_food = 1.575   # 2026-11-28 (Jan's food set): x0.9, was 1.75
         local_food_capacity = 50

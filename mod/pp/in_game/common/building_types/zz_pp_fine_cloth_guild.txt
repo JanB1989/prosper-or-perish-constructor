@@ -112,15 +112,15 @@ increase_per_level_cost = 0.43
 price = pp_fine_cloth_guild_price
 modifier = {
 	local_burghers_desired_pop = 1 # job_room
-    local_fine_cloth_output_modifier = -0.005  # manufacturing tiers 2026-10-06: stack malus per staffed level
+	local_fine_cloth_output_modifier = 0.0048 # level scaling (config/level_scaling.toml)
 }
 raw_modifier = {
     local_pp_fine_cloth_line_levels = 1  # manufacturing tiers 2026-10-06: line levels for the town rights
 }
-	can_close = no # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_fine_cloth
 }
+	can_close = no # building_shutdown
 }
 # <<< eu5-building-pipeline:fine_cloth_guild:building

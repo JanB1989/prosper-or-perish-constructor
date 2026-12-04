@@ -160,9 +160,9 @@ REPLACE:fishing_village = {
     }
 
     modifier = {
+        local_fish_output_modifier = -0.01 # level scaling (config/level_scaling.toml)
         local_monthly_food = 1.575   # 2026-11-28 (Jan's food set): x0.9, was 1.75
         local_food_capacity = 50
-        local_fish_output_modifier = -0.006
         local_merchant_capacity = 0.010
         local_peasants_estate_power = 0.050
         local_peasant_enfranchisment = 0.002

@@ -90,6 +90,7 @@ raw_modifier = {
 }
 
 modifier = {
+    local_wild_game_output_modifier = -0.01 # level scaling (config/level_scaling.toml)
     local_monthly_food = 1.35   # 2026-11-28 (Jan's food set): x0.9, was 1.5
     local_crown_estate_power = 0.5
     local_max_control = 0.05

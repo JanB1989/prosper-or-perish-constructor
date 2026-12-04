@@ -361,8 +361,8 @@ the ones for the same things elsewhere in this file.
   `manufactory_max_level` = 3, `mills_max_level` = 4). Own methods (not legacy, not Market Sales) scaled goods in and
   out: tier 1 x0.7, tier 2 x1.3 with margin +0.05, tier 3 x1.7 +0.10, tier 4 x2.0 +0.12 (default prices, labour 1).
   Workers per level (after the employment cut): tier 2 x1.15 (0.287), tier 3 x1.3 (0.325 burghers, 1.04 laborers),
-  tier 4 x1.45 (1.16); these sizes are written directly, so the cut skips them. Stack malus in the staffed `modifier`:
-  `local_<good>_output_modifier` -0.005 (tier 1) / -0.0025 (tier 2) per level. The market village and the tatara
+  tier 4 x1.45 (1.16); these sizes are written directly, so the cut skips them. The stack malus
+  (-0.005 tier 1 / -0.0025 tier 2 per level) is gone since 2026-12-04: "Level Scaling" owns that line. The market village and the tatara
   craft methods: x0.7 only. The steel mill (a mill without a line) got the tier-4 numbers by hand on 2026-10-15
   (Jan: steel too weak): 4 -> 8.946 steel, iron/coal 3.44 -> 6.88, workers 1.16; no counter, malus or upgrade weight.
   Its Market leg runs at margin 1.06 (`[production_gate.leg] margin_by_good`): nothing demands steel until some exists, so
@@ -2204,6 +2204,33 @@ no AI condition.
   Americas per source market, slave centre count and staffing, Old World slaves goods price and janissary staffing.
 - Tests: `tests/test_slave_trade.py` (new values against vanilla, margins and input costs kept, the define untouched).
   Docs: `docs/market_rulebook.md` 8g.
+
+## Level Scaling (2026-12-04, Jan; not tested in game)
+
+- Rule (Jan: extraction gets worse the more one place does it, manufactures get better; the colonies' fresh sites then
+  out-produce the strained old ones): `NEconomy.PRODUCTION_EFFIENCY_BONUS_PER_LEVEL` 0.012 -> 0 (the flat +1.2 % per level of
+  every building, which the AI also scored as "expected profit from scale of production", many times the real bonus). Each
+  producer gets its own line instead: `config/level_scaling.toml` gives every one of the 226 producers (main good =
+  market_short_weight.main_good) a score -1..+1, and `level_scaling.py` (finalize, after the tier lines; `ppc level-scaling
+  apply|check`) writes `local_<good>_output_modifier = score x scale` per staffed level at the end of the owning block's top-level
+  `modifier` (kept in place on reruns, so the job room line stays first), after removing every own-good line of its
+  `modifier` and `raw_modifier`. Scales: positive 0.012 (the old bonus),
+  negative 0.02. The line hits every maker of the good in the location and its RGO (no modifier type scales one building).
+- It replaces the own-good lines that did the same job: the tier lines' level bonus (mines and quarries +1.5 / 2.5 / 3.5 % x
+  0.75; `level_bonus_factor` removed), the manufacturing tiers' stack malus, the fisheries' -0.4..-1 %, the sheep, the Yard's
+  raw +1 % / Purveyor's +0.5 % and vanilla's +10 % per level on the three plantations (now -1.1 to -1.2 %). Kept: the Schwaz
+  mine (one level, flat +200 %). Blueprints carry no own-good line any more (74 removed).
+- Scores: one Opus research agent per good on shared anchors (-1 placer gold / pearl beds, -0.6 hard rock before pumps, -0.3
+  fixed land, +0.3 guild towns, +0.6 industrial districts, +1 Jingdezhen / Lancashire), normalised by the extremes (raw -0.9
+  and +1). Notes and the table: `pp_workspace/level_scaling/research/<good>.md`, `scores.csv`, `manifest.json`. Ends: gold
+  diggings and pearl fisheries -1 (-2 %/level), silver mine -0.89, iron mine -0.44, wheat farm -0.39 and its later tiers
+  milder, lumber mill -0.61; guild crafts +0.25..+0.5, manufactories and mills +0.55..+0.9, Jingdezhen porcelain +1 (+1.2 %).
+- AI (1.4.9 code, private `notes/level_scaling_ai_149.md`): `local_<good>_output_modifier` has its own AI currency; a new
+  level's score carries today's per-level profit (k already applied to the stack) minus k x the location's whole output of
+  the good, so the AI stops near the real peak; the Market leg's margin reads the modifier too, so the gate shuts the good in
+  that location for every producer once the stack is deep enough. A fresh site sees no cost.
+- `tests/test_level_scaling.py`. Start market stock and the start planner were not recalibrated: start stacks lose or gain
+  output from day one.
 
 ## Harbour Merchant Capacity (2026-12-03, Jan; not tested in game)
 

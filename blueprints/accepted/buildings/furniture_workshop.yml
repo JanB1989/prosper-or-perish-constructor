@@ -54,7 +54,6 @@ building:
     construction_demand = workshop_construction
     increase_per_level_cost = 0.25
     modifier = {
-        local_furniture_output_modifier = -0.0025  # manufacturing tiers 2026-10-06: stack malus per staffed level
     }
     raw_modifier = {
         local_pp_furniture_line_levels = 1  # manufacturing tiers 2026-10-06: line levels for the town rights

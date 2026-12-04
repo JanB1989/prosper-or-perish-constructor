@@ -1674,7 +1674,6 @@ final_round_to = 5
 extra_lines = ["sand_pit", "fiber_crops_farm", "horse_breeders"]  # no raw material gate, same problem
 # charcoal: its recipe loses money at base prices and it already takes 65 % of clay demand; villages and camels: AI weights
 exclude_lines = ["charcoal_maker", "mining_village", "fishing_village", "forest_village", "camel_herders"]
-level_bonus_factor = 0.75   # the line's own local_<good>_output_modifier per level, where positive
 depth_per_tier = 0.25       # tiers on rural_building_cap: second tier x1.25, third x1.5 (Jan: higher tiers go deeper)
 
 [tier_lines.price_overrides]

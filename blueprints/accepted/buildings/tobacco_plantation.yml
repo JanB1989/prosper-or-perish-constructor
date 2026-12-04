@@ -87,7 +87,6 @@ building:
     }
 
     modifier = {
-        local_tobacco_output_modifier = 0.1
         local_slave_pop_satisfaction = -0.005
     }
     construction_demand = plantation_construction

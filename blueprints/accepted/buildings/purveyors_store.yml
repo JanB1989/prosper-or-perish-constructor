@@ -121,7 +121,6 @@ building:
     # per Store level, staffed or not: +0.5 % victuals (half the Yard's +1 %), and the Cookshop cap counts a Store level
     # like a Yard level (local_pp_victualling_yard_levels, half a kitchen level each)
     raw_modifier = {
-      local_victuals_output_modifier = 0.005
       local_pp_victualling_yard_levels = 1
     }
 

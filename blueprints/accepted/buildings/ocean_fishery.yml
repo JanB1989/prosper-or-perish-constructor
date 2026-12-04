@@ -108,7 +108,6 @@ building:
     modifier = {
         local_monthly_food = 2.925   # 2026-11-28 (Jan's food set): x0.9, was 3.25
         local_food_capacity = 50
-        local_fish_output_modifier = -0.010
         local_merchant_capacity = 0.040
         local_maritime_presence = 0.005
         harbor_suitability = 0.003

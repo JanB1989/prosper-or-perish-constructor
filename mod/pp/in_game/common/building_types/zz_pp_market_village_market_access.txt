@@ -13,6 +13,7 @@ category = village_category
 build_time = village_build_time
 construction_demand = village_construction
 modifier = {
+    local_tools_output_modifier = 0.0012 # level scaling (config/level_scaling.toml)
     local_merchant_capacity = 0.1
     local_merchant_power = 0.1
     local_peasants_estate_power = 0.25
@@ -101,10 +102,10 @@ unique_production_methods = {
         category = building_maintenance
     }
 }
-	can_close = no # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_tools
 }
+	can_close = no # building_shutdown
 }
 # <<< eu5-building-pipeline:market_village:building

@@ -52,13 +52,14 @@ raw_modifier = {
     local_burghers_desired_pop = 0.05
 }
 increase_per_level_cost = 0.15
-	can_close = no # building_shutdown
 	modifier = {
 		local_laborers_desired_pop = 3.2 # job_room
+		local_dyes_output_modifier = 0.0072 # level scaling (config/level_scaling.toml)
 	}
 ai_construct_weight = {
     value = 0
     add = pp_market_short_dyes
 }
+	can_close = no # building_shutdown
 }
 # <<< eu5-building-pipeline:dyes_mill:building

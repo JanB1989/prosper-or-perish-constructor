@@ -44,13 +44,14 @@ unique_production_methods = {
 
 custom_tags = { midgame_manufactory }
 construction_demand = manufactory_construction
-	can_close = no # building_shutdown
 	modifier = {
 		local_burghers_desired_pop = 0.8 # job_room
+		local_saltpeter_output_modifier = -0.00222 # level scaling (config/level_scaling.toml)
 	}
 ai_construct_weight = {
     value = 0
     add = pp_market_short_saltpeter
 }
+	can_close = no # building_shutdown
 }
 # <<< eu5-building-pipeline:putrefaction_works:building

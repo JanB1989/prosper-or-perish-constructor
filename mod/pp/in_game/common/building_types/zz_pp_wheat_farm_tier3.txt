@@ -113,6 +113,7 @@ raw_modifier = {
 }
 
 modifier = {
+    local_wheat_output_modifier = -0.00222 # level scaling (config/level_scaling.toml)
     local_monthly_food = 3.1
     local_food_capacity = 50
     local_laborers_desired_pop = 0

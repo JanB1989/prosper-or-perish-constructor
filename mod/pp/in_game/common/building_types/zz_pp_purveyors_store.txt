@@ -107,21 +107,21 @@ unique_production_methods = {
 # per Store level, staffed or not: +0.5 % victuals (half the Yard's +1 %), and the Cookshop cap counts a Store level
 # like a Yard level (local_pp_victualling_yard_levels, half a kitchen level each)
 raw_modifier = {
-  local_victuals_output_modifier = 0.005
   local_pp_victualling_yard_levels = 1
 }
 
 modifier = {
 	local_burghers_desired_pop = 0.8 # job_room
+	local_victuals_output_modifier = 0.0024 # level scaling (config/level_scaling.toml)
   local_burghers_estate_power = 0.025
   # purveyors supplied the garrisons and the fleets
   local_repair_speed = 0.005
   local_sailors = 0.001   # engine cap: 0.0125 sailors per employed (0.2) = 0.0025, three decimals
 }
-	can_close = no # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_victuals
 }
+	can_close = no # building_shutdown
 }
 # <<< eu5-building-pipeline:purveyors_store:building

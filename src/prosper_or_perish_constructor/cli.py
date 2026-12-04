@@ -488,9 +488,16 @@ def _build_parser() -> argparse.ArgumentParser:
     _add_command(
         subcommands,
         "tier-lines",
-        "Upgrade lines bound to a raw material: the price, depth and level bonus of each tier from [tier_lines].",
+        "Upgrade lines bound to a raw material: the price and depth of each tier from [tier_lines].",
         _tier_lines,
     )
+    level_scaling_command = _add_command(
+        subcommands,
+        "level-scaling",
+        "Per-level effect of each producer on its own good (local_<good>_output_modifier per staffed level) from config/level_scaling.toml.",
+        _level_scaling,
+    )
+    level_scaling_command.add_argument("action", choices=("apply", "check"), help="apply writes the lines; check reports what is off.")
     stockpile.add_argument("action", choices=("apply", "check"), help="apply writes the goods file; check reports it off.")
     blockade = _add_command(
         subcommands,
@@ -1684,11 +1691,9 @@ def _tier_lines(args: argparse.Namespace, extra: Sequence[str], repo: Path, proj
         raise SystemExit("tier-lines does not accept extra arguments.")
     from prosper_or_perish_constructor import tier_lines
 
-    config = tier_lines.load_config(project)
     for tier in tier_lines.plan(repo, project):
         depth = f" {tier_lines.cap_name(tier.tier)}" if tier.deepens else ""
-        bonus = "".join(f" {good} +{value} -> {value * config.level_bonus_factor}" for good, value in tier.bonus)
-        print(f"{tier.line:22} {tier.tier} {tier.tag:32} profit {tier.value:6.2f} price {tier.price:5}{depth}{bonus}")
+        print(f"{tier.line:22} {tier.tier} {tier.tag:32} profit {tier.value:6.2f} price {tier.price:5}{depth}")
     return 0
 
 
@@ -1967,6 +1972,33 @@ def _apply_tier_lines(repo: Path, project: Path, mod_root: Path) -> None:
           f"{result.files_changed} files changed{missing}.", flush=True)
 
 
+def _level_scaling_result(repo: Path, project: Path, mod_root: Path, write: bool):
+    from prosper_or_perish_constructor import level_scaling
+    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
+
+    return level_scaling.apply(repo, project, mod_root, vanilla_root(repo, project), write=write)
+
+
+def _apply_level_scaling(repo: Path, project: Path, mod_root: Path) -> None:
+    result = _level_scaling_result(repo, project, mod_root, write=True)
+    if result.problems:
+        raise SystemExit("level scaling (config/level_scaling.toml):\n" + "\n".join(f"- {p}" for p in result.problems))
+    print(f"Level scaling (config/level_scaling.toml): {len(result.written)} producers with a per-level line on their good, "
+          f"{len(result.zero)} at 0, {len(result.kept)} kept, {result.files_changed} files changed.", flush=True)
+
+
+def _level_scaling(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
+    if extra:
+        raise SystemExit("level-scaling does not accept extra arguments.")
+    result = _level_scaling_result(repo, project, _project_mod_root(repo, project), write=args.action == "apply")
+    for problem in result.problems:
+        print(f"problem: {problem}")
+    off = result.files_changed if args.action == "check" else 0
+    print(f"level scaling: {len(result.written)} written, {len(result.zero)} at 0, {len(result.kept)} kept, "
+          f"{len(result.problems)} problems, {off} files off.")
+    return 1 if result.problems or off else 0
+
+
 def _build(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
     clock = _StageClock("ppc build")
     try:
@@ -2124,6 +2156,7 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
     _apply_employment_cut(repo, project, mod_root)
     _apply_job_room(repo, project, mod_root)  # after the cut: it reads the final employment_size
     _apply_tier_lines(repo, project, mod_root)
+    _apply_level_scaling(repo, project, mod_root)
     _apply_labour_threshold(repo, project, mod_root)  # after the tier prices: they are worked out from the real methods
     if local_free_building_levels_sheet_csv_path(repo).is_file():
         compile_free_building_level_modifiers(repo, mod_root)

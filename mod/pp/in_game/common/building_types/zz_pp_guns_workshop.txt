@@ -104,7 +104,7 @@ obsolete = gun_smith
 construction_demand = workshop_construction
 modifier = {
 	local_burghers_desired_pop = 1.148 # job_room
-    local_firearms_output_modifier = -0.0025  # manufacturing tiers 2026-10-06: stack malus per staffed level
+	local_firearms_output_modifier = 0.006 # level scaling (config/level_scaling.toml)
 }
 custom_tags = {
     workshop

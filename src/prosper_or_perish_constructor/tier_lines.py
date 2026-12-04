@@ -1,4 +1,4 @@
-"""Upgrade lines bound to a raw material: tier prices, level bonus, depth caps, skip-tier upgrades ([tier_lines]).
+"""Upgrade lines bound to a raw material: tier prices, depth caps, skip-tier upgrades ([tier_lines]).
 
 Once a building's successor is researched, the old tier cannot be built any more, so the upgrade's price is the price
 of growing the site at all. Without an own price a building costs what its unlock's age costs, so these lines paid
@@ -10,7 +10,7 @@ over the compiled buildings, the blueprints stay as they are:
   inside `base_min` and `base_max`, a higher tier inside `step_min` and `step_max` x the tier below, in steps of
   `round_to`. The keys hold final gold = that price x `price_factor` in steps of `final_round_to` (`final_gold`);
   zz_pp_building_price_stockpile.txt (x1.5) does not touch them.
-- Level bonus: a positive `local_<good>_output_modifier` on the line's own good x `level_bonus_factor`.
+- Level bonus: none here since 2026-12-04; level_scaling.py owns every producer's own-good line per level.
 - Depth: a tier above the lowest on `rural_building_cap` gets that cap x (1 + `depth_per_tier` x tier), one labelled row.
 - Skip-tier upgrades: each tier also names every older tier as `obsolete`. Only the next tier was named, so a site two
   tiers behind could neither be built on nor upgraded (iron: 97 sites, 1 entry in the queue).
@@ -45,8 +45,6 @@ _OBSOLETE_RE = re.compile(r"(?m)^\s*obsolete\s*=\s*(\w+)")
 _POTENTIAL_RE = re.compile(r"location_potential\s*=\s*\{(.*?)\n\s*\}", re.DOTALL)
 _NEGATED_RE = re.compile(r"(NOT|NOR)\s*=\s*\{[^{}]*\}", re.DOTALL)
 _RAW_MATERIAL_RE = re.compile(r"raw_material\s*=\s*goods:(\w+)")
-_MODIFIER_RE = re.compile(r"(?m)^\s*modifier\s*=\s*\{(.*?)^\s*\}", re.DOTALL)
-_OUTPUT_MODIFIER_RE = re.compile(r"local_(\w+)_output_modifier\s*=\s*(-?[\d.]+)")
 _CAP_RE = re.compile(r"(?m)^\s*max_levels\s*=\s*(\S+)")
 
 
@@ -60,7 +58,6 @@ class Config:
     round_to: int
     extra_lines: frozenset[str]
     exclude_lines: frozenset[str]
-    level_bonus_factor: Decimal
     depth_per_tier: Decimal
     price_overrides: dict[str, int]
     price_factor: Decimal = Decimal(1)
@@ -77,7 +74,6 @@ class Tier:
     previous: str | None = None
     older: tuple[str, ...] = ()  # tiers below the previous one, nearest first
     deepens: bool = False  # on BASE_CAP above the lowest tier
-    bonus: tuple[tuple[str, Decimal], ...] = ()  # own good -> blueprint value
 
 
 @dataclass
@@ -99,7 +95,6 @@ def load_config(project: Path) -> Config:
         round_to=int(section["round_to"]),
         extra_lines=frozenset(section["extra_lines"]),
         exclude_lines=frozenset(section["exclude_lines"]),
-        level_bonus_factor=Decimal(str(section["level_bonus_factor"])),
         depth_per_tier=Decimal(str(section["depth_per_tier"])),
         price_overrides={str(tag): int(gold) for tag, gold in section.get("price_overrides", {}).items()},
         price_factor=Decimal(str(section.get("price_factor", 1))),
@@ -135,19 +130,6 @@ def _profit_per_level(body: str, prices: dict[str, float]) -> float:
 def _bound_to_raw_material(body: str) -> bool:
     potential = _POTENTIAL_RE.search(body)
     return bool(potential and _RAW_MATERIAL_RE.search(_NEGATED_RE.sub("", potential.group(1))))
-
-
-def _own_good_bonus(body: str) -> tuple[tuple[str, Decimal], ...]:
-    modifier = _MODIFIER_RE.search(body)
-    if not modifier:
-        return ()
-    slots, _ = pg.body_slots(body)
-    goods = {method.produced for slot in slots for method in slot.methods if method.produced}
-    return tuple(
-        (good, Decimal(value))
-        for good, value in _OUTPUT_MODIFIER_RE.findall(modifier.group(1))
-        if good in goods and Decimal(value) > 0
-    )
 
 
 def _producing_bodies(repo: Path) -> dict[str, str]:
@@ -198,7 +180,6 @@ def plan(repo: Path, project: Path) -> list[Tier]:
                 previous=below[-1] if below else None,
                 older=tuple(reversed(below[:-1])),
                 deepens=bool(below) and bool(cap) and cap.group(1) == BASE_CAP,
-                bonus=_own_good_bonus(bodies[tag]),
             ))
     tiers += [
         Tier(tag=tag, line=tag, tier=0, price=final_gold(gold, config)) for tag, gold in sorted(config.price_overrides.items())
@@ -241,26 +222,13 @@ def _add_obsolete(body: str, previous: str, older: tuple[str, ...]) -> str:
     return body[:line.end()] + "".join(f"{line['indent']}obsolete = {tag}\n" for tag in missing) + body[line.end():]
 
 
-def _set_bonus(body: str, good: str, value: str) -> str:
-    opening = re.search(r"(?m)^[ \t]*modifier[ \t]*=[ \t]*\{", bf._depth_zero_text(body))
-    if not opening:
-        raise ValueError(f"no modifier block for {good}")
-    close = bf._brace_pairs(body)[opening.end() - 1]
-    inner, changed = re.subn(rf"(local_{good}_output_modifier\s*=\s*)-?[\d.]+", rf"\g<1>{value}", body[opening.end():close])
-    if not changed:
-        raise ValueError(f"no local_{good}_output_modifier line")
-    return body[:opening.end()] + inner + body[close:]
-
-
 def rewrite(body: str, tier: Tier, config: Config) -> str:
-    """The compiled block body with this tier's price, cap, obsolete lines and bonus; the same again on a second run."""
+    """The compiled block body with this tier's price, cap and obsolete lines; the same again on a second run."""
     body = _set_price(body, f"pp_{tier.tag}_price")
     if tier.deepens:
         body = _set_cap(body, cap_name(tier.tier))
     if tier.older:
         body = _add_obsolete(body, tier.previous, tier.older)
-    for good, value in tier.bonus:
-        body = _set_bonus(body, good, _fmt(value * config.level_bonus_factor))
     return body
 
 

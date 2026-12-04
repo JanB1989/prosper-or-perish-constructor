@@ -2817,6 +2817,18 @@ fixed separately with building buffs. Together with the Purveyor's Store (sectio
   0.001 RGO can be expanded once to 1.0 at the expand_rgo prices (`prices/pp_rgo_adjustments.txt`: 1,950-4,950 gold);
   a max size below 1 would block it but the monthly pass then wipes the 0.001. Slaves who worked an RGO stay slaves.
 
+- **Known Great Sites on another RGO start with buildings too (2026-12-04, Jan; 407cc0d5, synced, not tested in
+  game):** a site known in 1337 whose location has another RGO gets the site good's main building, as many levels as
+  the location's RGO had, under every start rule (`rgo_buildings.place_sites`; report `great_site_buildings.csv` beside
+  `rgo_buildings.csv`). The RGOs stay as they are. Sites of a later age (`min_age` above 1) wait, as their gate does in
+  game. The stage reads the buildings before the finalize pass writes the site into their gates, so it learns the sites
+  itself: `mark_sites` sets the known sites' markers in the rule contexts and `sim.site_gates` names the (location,
+  building) gates a site opens; `Simulation.cap` and the setup audit test those as if the RGO were the site's good;
+  which buildings a site opens is the `site_gate` column of `config/rgo_building_candidates.csv`. The river top-up
+  guards such rows with `pp_start_topup_site_<good>__<building>_potential` (the potential with the site beside the raw
+  material). First build: 165 levels on 220 owned known sites off their RGO; not placed: 139 levels of later-age
+  sites, 93 land, 32 workers, 38 crafts without a raw building. Tests `test_rgo_site_buildings.py`.
+
 ## Start Investment Report (2026-11-30)
 
 Jan: the start script hands out buildings nobody paid for; it must show how much gold that is and how unevenly it

@@ -102,7 +102,7 @@ def test_slave_plantations_ask_a_third_of_the_slaves_goods_at_the_old_input_cost
     for building, (method_key, cost) in old_cost.items():
         method = _methods(_mod_body(building))[method_key]
         assert method["slaves_goods"] == 0.1, building
-        assert method["output"] == 0.667, building
+        assert method["output"] == 0.934, building  # 0.667 x 1.4 since 2026-12-04 (tests/test_atlantic_supply.py)
         assert abs(_cost(method, prices) - cost) < 0.01, (building, _cost(method, prices))
 
 

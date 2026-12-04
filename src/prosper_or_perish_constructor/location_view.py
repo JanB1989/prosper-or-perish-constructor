@@ -17,7 +17,7 @@ import re
 from pathlib import Path
 
 from prosper_or_perish_constructor import (
-    arable_land_bar, attribute_tooltips, construction_plan, location_plan, location_status, plan_closer,
+    arable_land_bar, attribute_tooltips, construction_plan, great_sites, location_plan, location_status, plan_closer,
     town_plan_gui,
 )
 from prosper_or_perish_constructor.worldbuilder.geography import EXPORT_BUILD_FILE, LOCATION_WINDOW
@@ -694,6 +694,8 @@ def build_window(export_text: str, mod_root: Path, vanilla: Path | None, stored_
     merged = plan_closer.add_row_locks(merged)
     # the building levels circle: counted levels over the limit, with the mod's tooltip
     merged = building_levels_circle(merged)
+    # the Great Site chip: the name and text of the known site here (great_sites.py)
+    merged = great_sites.add_location_chip(merged)
     return widen_window(chip_frames(merged))
 
 

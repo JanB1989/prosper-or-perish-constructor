@@ -13,7 +13,14 @@
 - The sync reruns the World Builder start setup (70-100 s) only when one of its inputs changed. Its mod inputs are the
   traced list `WORLDBUILDER_MOD_INPUTS` in `cli.py` (folders it lists, files it opens by name); edits elsewhere in the
   mod (advances, on_actions, area preferences, AI scripts, localization) skip it. When the stage starts reading another
-  mod file, add it there; `uv run python tools/trace_worldbuilder_inputs.py` measures the reads and exits 1 on a miss.
+  mod file, add it there; `uv run python tools/trace_worldbuilder_inputs.py` measures the reads and exits 1 on a miss
+  (run it in a throwaway worktree: the stage rewrites mod files; code that never writes into the mod, like the start
+  investment report, goes in its `NOT_STAGE_INPUT_READERS`).
+  In the trigger and script value folders a definition counts only when the stage can evaluate it (`_DefinitionReach`):
+  a name its inputs, the vanilla folders it evaluates (`WB_VANILLA_EVALUATED_FOLDERS`: buildings, static modifiers,
+  ranks, goods, pop types, location classes, prices ...) or a definition they reach mention. An override of any other
+  vanilla name (institution spread, AI, events) counts by its name only, so editing its body skips the start setup
+  (2026-12-03: an institution spread edit reran it, 119 s). A stage that starts evaluating another vanilla folder adds it there.
 - Machine-local paths and deploy targets belong in ignored `constructor.local.toml`.
 - Keep game-install paths in tracked config/examples, not in conversation memory. `constructor.load_order.toml` accepts Windows paths such as `C:\Games\steamapps\common\Europa Universalis V`; parser tooling resolves those to `/mnt/c/...` under WSL/Linux.
 - Keep constructor mod roots relative to the repo where possible so the checkout can live on another native WSL/Linux path.
@@ -354,8 +361,8 @@ the ones for the same things elsewhere in this file.
   `manufactory_max_level` = 3, `mills_max_level` = 4). Own methods (not legacy, not Market Sales) scaled goods in and
   out: tier 1 x0.7, tier 2 x1.3 with margin +0.05, tier 3 x1.7 +0.10, tier 4 x2.0 +0.12 (default prices, labour 1).
   Workers per level (after the employment cut): tier 2 x1.15 (0.287), tier 3 x1.3 (0.325 burghers, 1.04 laborers),
-  tier 4 x1.45 (1.16); these sizes are written directly, so the cut skips them. Stack malus in the staffed `modifier`:
-  `local_<good>_output_modifier` -0.005 (tier 1) / -0.0025 (tier 2) per level. The market village and the tatara
+  tier 4 x1.45 (1.16); these sizes are written directly, so the cut skips them. The stack malus
+  (-0.005 tier 1 / -0.0025 tier 2 per level) is gone since 2026-12-04: "Level Scaling" owns that line. The market village and the tatara
   craft methods: x0.7 only. The steel mill (a mill without a line) got the tier-4 numbers by hand on 2026-10-15
   (Jan: steel too weak): 4 -> 8.946 steel, iron/coal 3.44 -> 6.88, workers 1.16; no counter, malus or upgrade weight.
   Its Market leg runs at margin 1.06 (`[production_gate.leg] margin_by_good`): nothing demands steel until some exists, so
@@ -2197,6 +2204,107 @@ no AI condition.
   Americas per source market, slave centre count and staffing, Old World slaves goods price and janissary staffing.
 - Tests: `tests/test_slave_trade.py` (new values against vanilla, margins and input costs kept, the define untouched).
   Docs: `docs/market_rulebook.md` 8g.
+
+## Great Sites (2026-12-04, Jan; in-game tests: see `docs/great_sites.md`)
+
+- Rule (Jan: the historically outstanding mines, fishing grounds, forests and growing districts become named sites, some
+  worked from the start, some waiting for a technology, some to be found; one rule for player and AI; the counterpart of
+  level scaling, where ordinary places lose output as they stack). Design and decisions: `pp_workspace/deposits/PLAN.md`;
+  research (one note per good, 2,294 sites) and the map page beside it.
+- Table `config/great_sites.csv` (written by `pp_workspace/deposits/build_site_table.py`): 1,130 sites, tier 3 legendary
+  (20 %+ of world output at the peak) 95, 2 major (5-20 %) 229, 1 notable (1-5 % or among the good's ten strongest) 806;
+  `state` known (565) or hidden (565) at game start; `min_age` = the age of the technology that opened it; `family`
+  minerals / coastal / land; `modifier` = vanilla's historical base modifier where the site is one of vanilla's 46
+  (106 rows; the location template attaches it, so those are always known), `keep` = the Nile delta's seven, whose value
+  stays in `pp_nile_delta_adjustments.txt`. Numbers in `config/great_sites.toml`: output +10 / +20 / +35 % by tier, extra
+  levels 0.5 / 1.0 x the good group's `deep_stack`, site method 16 % of the building's output value, expedition numbers.
+- `great_sites.py` (finalize, `ppc great-sites apply|check`, names in `great_sites_data.py`): one static modifier
+  `pp_site_<id>` per site (name = title, description = the historical text) or a `TRY_REPLACE` of the vanilla key at our
+  tier value; `pp_great_sites_setup` on `on_game_start` adds the known sites' modifiers and sets the location variables
+  `pp_site_<good>` (tier), `pp_site_age_<good>`, `pp_site_levels_<good>`, `pp_site_known`, `pp_site_top_tier`, and for
+  hidden sites `pp_hs_<id>` and `pp_site_hidden_<family>`; effects `pp_reveal_great_sites_<family>` (a hidden site becomes
+  known for good); triggers `pp_great_site_allows_<good>_age_<a>`; customizable localization `pp_great_site_name` /
+  `_text`; the map mode `pp_great_sites` (economy group, colour by tier; the engine draws per-location icons only with the
+  raw-material colouring, so no good icons); the Great Site chip in the location view (`add_location_chip`, called from
+  `location_view.build_window`).
+- `great_site_buildings.py` (finalize, after level scaling): a producer gated on its good's raw material may also stand
+  on a known site of the good that its age can work (117 producers, 49 goods; farm gates through trigger copies
+  `pp_gs_age<a>_<good>__<trigger>`); lines on the rural cap family get a cap with one "Great Site" row reading
+  `pp_site_levels_<good>` (36 buildings; land, fish and forest capped lines get none); legendary sites give a site-only
+  method in an own slot (38 buildings, the location-gated pattern, labour only). `location_methods.py` reads the site
+  gate from the table; `start_market_stock.py` counts the method at known legendary sites.
+- Expeditions (hand-authored: `expedition_types/pp_great_site_expeditions.txt`, events `pp_great_site_expedition_events`,
+  their effects, triggers, values and text): Prospecting Expedition (minerals), Coastal Survey, Botanical Expedition
+  (land) replace vanilla's two surveys (`pp_vanilla_surveys_off.txt`, pinned). Gold up front becomes a purse; the
+  capital's own area is surveyed at once where it still waits (`pp_exp_survey_home_<family>`, so a one-location country
+  can survey its land), otherwise a start event offers three areas; each area is worked (a construction that takes
+  goods), every location there of ours or a subject's gets `pp_surveyed_<family>` and the reveal effect, finds are told
+  one by one; then press on or go home. Vanilla's temporary survey bonuses are the result where nothing is hidden. The
+  AI may start one only while it has unsurveyed land of the family, is at peace and holds 99 political influence
+  (the game's own gate); in a 14-year observer test it started about 25 a year from the fifth year on.
+- `pp_great_site_marker_names` (generated, never true) names every per-good marker once, so the game does not log the
+  markers no building reads as "set but never used".
+- Tracking: the save engine writes `expeditions` (completed and running, per country) and the dataset keeps
+  `great_site_markers`; the run report has the page `sites.html` (`run_report_sites.py`).
+- Tests: `test_great_sites.py`, `test_great_site_buildings.py`, `test_great_site_expeditions.py`,
+  `test_run_report_sites.py`. Start market stock was rewritten by the build (site methods); no recalibration.
+
+## Level Scaling (2026-12-04, Jan; not tested in game)
+
+- Rule (Jan: extraction gets worse the more one place does it, manufactures get better; the colonies' fresh sites then
+  out-produce the strained old ones): `NEconomy.PRODUCTION_EFFIENCY_BONUS_PER_LEVEL` 0.012 -> 0 (the flat +1.2 % per level of
+  every building, which the AI also scored as "expected profit from scale of production", many times the real bonus). Each
+  producer gets its own line instead: `config/level_scaling.toml` gives every one of the 226 producers (main good =
+  market_short_weight.main_good) a score -1..+1, and `level_scaling.py` (finalize, after the tier lines; `ppc level-scaling
+  apply|check`) writes `local_<good>_output_modifier = score x scale` per staffed level at the end of the owning block's top-level
+  `modifier` (kept in place on reruns, so the job room line stays first), after removing every own-good line of its
+  `modifier` and `raw_modifier`. The line hits every maker of the good in the location and its RGO (no modifier type
+  scales one building), so what counts is the stack of all producers of one good in one location.
+- Group scales (same day, Jan: stacks differ in depth, an extra level must never lower the stack's output, scale by group):
+  `[groups.<name>]` per good group with `negative` / `positive` per staffed level at score -1 / +1 and `deep_stack` /
+  `max_stack` (90th / 99th percentile of a good's levels per location in the group, run 879afa56, 1837). Negative: about
+  -12 % at the deep stack, capped at `MAX_LAST_LEVEL_LOSS` 0.3 / max_stack (the last level of a 99th-percentile stack keeps a
+  quarter of a fresh level with the other output modifiers at -20 %; a test enforces it); positive about +12 % at the deep
+  stack, 0.03 at most. Values (neg / pos, deep / max): ore mines 1.2 / 1.3 % (9 / 25), quarries 3 / 3 % (4 / 10), wild
+  1.75 / 3 % (4 / 14), forestry 2.4 / 2.4 % (5 / 12), fish 2 / 2 % (6 / 12), crops 1.3 / 1.5 % (8 / 21), cash crops 1.55 /
+  2.4 % (5 / 17), herds 1 / 1.2 % (10 / 27), crafts 2.5 / 3 % (4 / 12). The RGO next to deep stacks has almost no workers in
+  the run, so it does not change the limit. On the run's 1837 stacks: level-weighted output wild -5.1 %, ore -4.8 %,
+  forestry -4.6 %, fish -2.9 %, herds -2.8 %, crops -2.7 %, quarries -1.2 %, cash crops -0.7 %, crafts +4.2 % (the flat
+  scales gave -6..-10 % on extraction and +1.6 % on crafts); 99.7 % of stacks keep a last level worth a fifth or more.
+- It replaces the own-good lines that did the same job: the tier lines' level bonus (mines and quarries +1.5 / 2.5 / 3.5 % x
+  0.75; `level_bonus_factor` removed), the manufacturing tiers' stack malus, the fisheries' -0.4..-1 %, the sheep, the Yard's
+  raw +1 % / Purveyor's +0.5 % and vanilla's +10 % per level on the three plantations (now -1.1 to -1.2 %). Kept: the Schwaz
+  mine (one level, flat +200 %). Blueprints carry no own-good line any more (74 removed).
+- Scores: one Opus research agent per good on shared anchors (-1 placer gold / pearl beds, -0.6 hard rock before pumps, -0.3
+  fixed land, +0.3 guild towns, +0.6 industrial districts, +1 Jingdezhen / Lancashire), normalised by the extremes (raw -0.9
+  and +1). Notes and the table: `pp_workspace/level_scaling/research/<good>.md`, `scores.csv`, `manifest.json`. Per level
+  with the group scales: gold diggings -1.2 %, silver mine -1.07 %, bog iron -1.0 %, iron mine -0.53 %, lumber mill -1.47 %,
+  amber collector -1.36 %, sugar plantation -0.95 %, wheat farm -0.51 %, cattle farm -0.39 %; cloth guild +1.2 %, tools
+  guild +0.9 %, textile mill +2.7 %, Jingdezhen porcelain +3 %.
+- AI (1.4.9 code, private `notes/level_scaling_ai_149.md`): `local_<good>_output_modifier` has its own AI currency; a new
+  level's score carries today's per-level profit (k already applied to the stack) minus k x the location's whole output of
+  the good, so the AI stops near the real peak; the Market leg's margin reads the modifier too, so the gate shuts the good in
+  that location for every producer once the stack is deep enough. A fresh site sees no cost.
+- `tests/test_level_scaling.py`. Start market stock and the start planner were not recalibrated: start stacks lose or gain
+  output from day one.
+
+## Harbour Merchant Capacity (2026-12-03, Jan; not tested in game)
+
+- Rule (Jan: weaken the trade capacity buildings and give the capacity to geography): the Good Natural Harbor static
+  modifier (`location_template_natural_harbor_suitability_good`, scaled by natural harbor suitability 0..1, inject in
+  `pp_location_modifier_adjustments.txt`) gives `local_merchant_capacity = 1`: a perfect harbour = one Marketplace level,
+  75 % = 0.75, flat coast nothing. The Marketplace line's merchant capacity per level x0.8: Marketplace 1 -> 0.8,
+  Merchants' Quarters 1.8 -> 1.44, Grand Marketplace 3 -> 2.4, Commerce Center 7.2 -> 5.76; their burgher trade capacity
+  and the port buildings' own capacity (1 / 2 / 4 / 7.5 / 10) unchanged.
+- Why natural and not Harbor Capacity (`harbor`): harbor capacity is natural suitability plus port buildings, so it would
+  count the coast twice and let capacity be bought again; natural suitability never changes, so the AI never values the
+  line (local_merchant_capacity on the development modifier crashed the AI's development valuation in 1.3.11, private
+  `notes/trade_engine.md`).
+- Size on run 879afa56 (local capacity before country multipliers; world capacity 2,190 in 1342, 18,725 in 1837): owned
+  ports with positive suitability ~990 (1342) -> 1,240 (1837), 386 -> 500 points, so +386 -> +500; the cut -401 (1342),
+  -501 (1452), -641 (1602), -756 (1702). By super-region in 1452, against its own trade-building capacity: Europe +5 %,
+  Africa +5 %, Asia -11 % (-14 % in 1702); gainers Norway, England, Castile, Portugal, Brittany, Denmark, losers the
+  inland Chinese and Indian realms. Capacity is ~98 % used, so trade moves with it.
 
 ## Trade Reach (2026-11-24, Jan)
 

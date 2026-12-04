@@ -3,7 +3,7 @@ coal_mine_revolutions = {
 is_foreign = no
 increase_per_level_cost = 0.18
 price = pp_coal_mine_revolutions_price
-max_levels = pp_rural_building_cap_tier_2
+max_levels = pp_rural_building_cap_tier_2_site_coal_age_6
 pop_type = laborers
 employment_size = 0.8   # [building_scaling.employment_cut] reference 1
 category = rgo_building_category
@@ -18,7 +18,7 @@ obsolete = coal_mine
 build_time = manufactory_build_time
 
 location_potential = {
-    raw_material = goods:coal
+    OR = { raw_material = goods:coal pp_great_site_allows_coal_age_6 = yes }
 }
 construction_demand = manufactory_construction
 ai_forbid_shutdown = no
@@ -87,7 +87,7 @@ modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
     local_population_growth = -0.00015
     local_migration_attraction = 0.010
-    local_coal_output_modifier = 0.02625
+	local_coal_output_modifier = -0.00133 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
 ai_construct_weight = {

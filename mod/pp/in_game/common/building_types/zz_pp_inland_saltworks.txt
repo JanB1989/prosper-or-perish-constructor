@@ -3,7 +3,7 @@ inland_saltworks = {
 is_foreign = no
 increase_per_level_cost = 0.16
 price = pp_inland_saltworks_price
-max_levels = rural_building_cap
+max_levels = rural_building_cap_site_salt_age_1
 pop_type = laborers
 employment_size = 0.8   # [building_scaling.employment_cut] reference 1
 category = rgo_building_category
@@ -15,7 +15,7 @@ megalopolis = yes
 build_time = village_build_time
 
 location_potential = {
-    raw_material = goods:salt
+    OR = { raw_material = goods:salt pp_great_site_allows_salt_age_1 = yes }
     NOT = { pp_is_sea_coast = yes }
     NOT = {
         OR = {
@@ -78,6 +78,27 @@ unique_production_methods = {
         category = building_maintenance
     }
 }
+# great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+# the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+unique_production_methods = {
+    pp_inland_saltworks_no_great_site = {
+        icon_type = building_type
+        icon = inland_saltworks
+        category = building_maintenance
+    }
+    pp_inland_saltworks_great_site = {
+        icon_type = goods
+        icon = salt
+        location_allow = {
+            pp_great_site_allows_salt_age_1 = yes
+            var:pp_site_salt >= 3
+        }
+        manual_labor = 0.013
+        produced = salt
+        output = 0.013 # add-on rule: 15 % of the building's output value on a legendary site
+        category = building_maintenance
+    }
+}
 unique_production_methods = {
     pp_inland_saltworks_salt_flat_scraping = {
         icon_type = building_type
@@ -112,6 +133,7 @@ modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
     local_population_growth = -0.0000
     local_migration_attraction = 0.003
+	local_salt_output_modifier = -0.006 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
 ai_construct_weight = {

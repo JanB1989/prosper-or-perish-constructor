@@ -93,6 +93,7 @@ price = pp_winery_manufactory_price
 	can_close = no # building_shutdown
 	modifier = {
 		local_burghers_desired_pop = 1 # job_room
+		local_wine_output_modifier = 0.0108 # level scaling (config/level_scaling.toml)
 	}
 ai_construct_weight = {
     value = 0

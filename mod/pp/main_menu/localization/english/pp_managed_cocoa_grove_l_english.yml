@@ -2,8 +2,14 @@
 
 # >>> eu5-building-pipeline:managed_cocoa_grove:localization
   managed_cocoa_grove_slot_0: "Cocoa Trees"
-  managed_cocoa_grove_slot_1: "Fermentation & Drying"
-  managed_cocoa_grove_slot_2: "Managed Shade Groves"
+  managed_cocoa_grove_slot_1: "Great Site"
+  managed_cocoa_grove_slot_2: "Fermentation & Drying"
+  managed_cocoa_grove_slot_3: "Managed Shade Groves"
+  managed_cocoa_grove_slot_4: "Market"
+  pp_managed_cocoa_grove_no_great_site: "No Great Site"
+  pp_managed_cocoa_grove_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+  pp_managed_cocoa_grove_great_site: "Famed Cacao Orchards"
+  pp_managed_cocoa_grove_great_site_desc: "Under the shade trees of this district grow cacao pods of a quality the old lords prized above all others. The beans are fermented, dried and packed with a care learned over generations. Only at a known legendary site of [ShowGoodsName('cocoa')|e], and only for works advanced enough for that site."
   managed_cocoa_grove: "Managed Cocoa Grove"
   managed_cocoa_grove_desc: "Managed cocoa groves tend cacao under planned shade trees and move the harvest through dedicated fermentation boxes and drying trays."
   pp_managed_cocoa_grove: "Managed Cocoa Groves"
@@ -20,5 +26,4 @@
   pp_managed_cocoa_grove_unmanaged_shade_desc: "No shade trees are planted here; the cacao grows under whatever forest stands."
   pp_managed_cocoa_grove_market_sales: "Market Sales"
   pp_managed_cocoa_grove_market_sales_desc: "A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price."
-  managed_cocoa_grove_slot_3: "Market"
 # <<< eu5-building-pipeline:managed_cocoa_grove:localization

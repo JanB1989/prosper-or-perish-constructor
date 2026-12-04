@@ -149,7 +149,9 @@ NEconomy = {
 	# default prices (income about -25 %) this makes about x0.33 in all; x0.25 would leave metals too cheap early.
 	INFLATION_MINTING_GOLD_DEMANDS_FACTOR = 0.45 # 1.0
  	SUPPLY_AND_DEMAND_STABILITY_OFFSET_CONSTANT = 0.5
- 	PRODUCTION_EFFIENCY_BONUS_PER_LEVEL = 0.012
+ 	# 2026-12-04 (Jan): no flat stacking bonus (was 0.012, vanilla 0.01). Each producer's own per-level effect on its good
+ 	# comes from config/level_scaling.toml (level_scaling.py): depletion for extraction, skills clusters for crafts.
+ 	PRODUCTION_EFFIENCY_BONUS_PER_LEVEL = 0
  	# Stored-food cap (EU5 1.4): the engine's storage term (off: NPop.FOOD_STORAGE_POP_GROWTH = 0) would be full at
  	# this many years of the province's consumption; the mod's stored-food months and tiers stop at the same cap
  	# (24 months; pp_province_food_storage.txt reads it, a test pins tiers x months = this x 12).

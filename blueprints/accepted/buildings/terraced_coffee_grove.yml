@@ -4,6 +4,7 @@ footprint: farm_land
 labour:
   class: primary_discovery
   methods:
+    pp_terraced_coffee_grove_great_site: base
     pp_terraced_coffee_grove_base_coffee: base
 gate_method: pp_terraced_coffee_grove_market_sales
 upgrade_chain:
@@ -22,13 +23,17 @@ building:
     - pp_terraced_coffee_grove_base_coffee
   - name: slot_1
     methods:
+    - pp_terraced_coffee_grove_no_great_site
+    - pp_terraced_coffee_grove_great_site
+  - name: slot_2
+    methods:
     - pp_terraced_coffee_grove_open_grove
     - pp_terraced_coffee_grove_terraced_shade_gardens
-  - name: slot_2
+  - name: slot_3
     methods:
     - pp_terraced_coffee_grove_no_washing
     - pp_terraced_coffee_grove_washing_frames
-  - name: slot_3
+  - name: slot_4
     methods:
     - pp_terraced_coffee_grove_market_sales
   possible_production_methods: []
@@ -63,6 +68,25 @@ building:
             manual_labor = 0.18
             produced = coffee
             output = 0.3
+            category = building_maintenance
+        }
+    }
+    # great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+    # the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+    unique_production_methods = {
+        pp_terraced_coffee_grove_no_great_site = {
+            category = building_maintenance
+        }
+        pp_terraced_coffee_grove_great_site = {
+            icon_type = goods
+            icon = coffee
+            location_allow = {
+                pp_great_site_allows_coffee_age_3 = yes
+                var:pp_site_coffee >= 3
+            }
+            manual_labor = 0.15
+            produced = coffee
+            output = 0.25 # add-on rule: 16 % of the building's output value on a legendary site
             category = building_maintenance
         }
     }
@@ -121,8 +145,14 @@ advancements:
 localization:
   entries:
     terraced_coffee_grove_slot_0: Coffee Trees
-    terraced_coffee_grove_slot_1: Terraced Shade Gardens
-    terraced_coffee_grove_slot_2: Washing & Drying
+    terraced_coffee_grove_slot_1: Great Site
+    terraced_coffee_grove_slot_2: Terraced Shade Gardens
+    terraced_coffee_grove_slot_3: Washing & Drying
+    terraced_coffee_grove_slot_4: Market
+    pp_terraced_coffee_grove_no_great_site: No Great Site
+    pp_terraced_coffee_grove_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+    pp_terraced_coffee_grove_great_site: Famed Coffee Slopes
+    pp_terraced_coffee_grove_great_site_desc: "Coffee bushes climb hillsides whose beans are asked for by name in the coffee houses of distant ports. Pickers go over the slopes again and again to take each cherry when it is ripe. Only at a known legendary site of [ShowGoodsName('coffee')|e], and only for works advanced enough for that site."
     terraced_coffee_grove: Terraced Coffee Grove
     terraced_coffee_grove_desc: Terraced coffee groves step shaded trees across wet hillsides. Washing frames, pottery vessels, and woven drying mats keep cherries moving from harvest to cured beans.
     pp_terraced_coffee_grove: Terraced Coffee Groves
@@ -139,7 +169,6 @@ localization:
     pp_terraced_coffee_grove_washing_frames_desc: "Pulping frames squeeze the beans out of the fresh cherries, and the beans ferment in clay vessels before they are washed and laid out on woven mats. The terraced groves send down a cleaner, better graded bean."
     pp_terraced_coffee_grove_market_sales: Market Sales
     pp_terraced_coffee_grove_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    terraced_coffee_grove_slot_3: Market
 icon:
   source_png: ../assets/icons/terraced_coffee_grove.png
   output_dds: terraced_coffee_grove.dds
@@ -150,6 +179,18 @@ evaluation:
     input_throughput: Terraced coffee processing keeps the accepted coffee-grove input scale below the global employment throughput baseline.
     output_throughput: Terraced coffee processing keeps the accepted coffee-grove output scale below the global employment throughput baseline.
   production_methods:
+    pp_terraced_coffee_grove_no_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Empty selector method intentionally leaves output unchanged away from a legendary Great Site.
+    pp_terraced_coffee_grove_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        input_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        output_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        amortization_months: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        base_output_per_1k: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
     pp_terraced_coffee_grove_base_coffee:
       production_efficiency: 1.0
       allow_rules:

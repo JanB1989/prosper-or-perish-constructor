@@ -20,7 +20,7 @@ build_time = village_build_time
 construction_demand = village_construction
 
 location_potential = {
-    pp_olive_farm_location_potential = yes
+    pp_gs_age1_olives__pp_olive_farm_location_potential = yes
 }
 country_potential = {
     OR = {
@@ -127,6 +127,7 @@ modifier = {
     local_peasant_enfranchisment = 0.002
     local_laborers_desired_pop = 0
     local_soldiers_desired_pop = 0
+    local_olives_output_modifier = -0.00433 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
 }

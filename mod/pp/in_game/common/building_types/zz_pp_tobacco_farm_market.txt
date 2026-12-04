@@ -21,7 +21,7 @@ forbidden_for_estates = no
 important_for_AI = no
 
 location_potential = {
-    raw_material = goods:tobacco
+    OR = { raw_material = goods:tobacco pp_great_site_allows_tobacco_age_3 = yes }
 }
 
 unique_production_methods = {
@@ -88,6 +88,7 @@ raw_modifier = {
 modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
     local_migration_attraction = 0.003
+	local_tobacco_output_modifier = -0.00344 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
 ai_construct_weight = {

@@ -52,6 +52,7 @@ price = pp_pounamou_carver_price
 	can_close = no # building_shutdown
 	modifier = {
 		local_burghers_desired_pop = 1 # job_room
+		local_jewelry_output_modifier = 0.006 # level scaling (config/level_scaling.toml)
 	}
 ai_construct_weight = {
     value = 0

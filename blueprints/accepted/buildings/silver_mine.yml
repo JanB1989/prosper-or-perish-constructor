@@ -4,6 +4,7 @@ footprint: mining
 labour:
   class: primary_medieval
   methods:
+    pp_silver_mine_great_site: base
     pp_silver_mine_fire_setting: hand_work
     pp_silver_mine_base_silver: base
 gate_method: pp_silver_mine_market_sales
@@ -28,10 +29,14 @@ building:
         - pp_silver_mine_gold
     - name: slot_2
       methods:
+        - pp_silver_mine_no_great_site
+        - pp_silver_mine_great_site
+    - name: slot_3
+      methods:
         - pp_silver_mine_no_primary
         - pp_silver_mine_fire_setting
         - pp_silver_mine_silver
-    - name: slot_3
+    - name: slot_4
       methods:
         - pp_silver_mine_market_sales
   possible_production_methods: []
@@ -90,6 +95,25 @@ building:
             category = building_maintenance
         }
     }
+    # great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+    # the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+    unique_production_methods = {
+        pp_silver_mine_no_great_site = {
+            category = building_maintenance
+        }
+        pp_silver_mine_great_site = {
+            icon_type = goods
+            icon = silver
+            location_allow = {
+                pp_great_site_allows_silver_age_1 = yes
+                var:pp_site_silver >= 3
+            }
+            manual_labor = 0.061
+            produced = silver
+            output = 0.051 # add-on rule: 16 % of the building's output value on a legendary site
+            category = building_maintenance
+        }
+    }
     unique_production_methods = {
         pp_silver_mine_no_primary = {
             category = building_maintenance
@@ -128,13 +152,18 @@ building:
     modifier = {
         local_population_growth = -0.00015
         local_migration_attraction = 0.010
-        local_silver_output_modifier = 0.015
     }
 localization:
   entries:
     silver_mine_slot_0: Silver Vein
     silver_mine_slot_1: Associated Ore Recovery
-    silver_mine_slot_2: Silver Workings
+    silver_mine_slot_2: Great Site
+    silver_mine_slot_3: Silver Workings
+    silver_mine_slot_4: Market
+    pp_silver_mine_no_great_site: No Great Site
+    pp_silver_mine_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+    pp_silver_mine_great_site: Great Silver Lode
+    pp_silver_mine_great_site_desc: "The miners follow silver veins of a richness that draws fortune-seekers from across the world. Mule trains carry the ore down to the refineries day and night, and its silver moves the prices of distant markets. Only at a known legendary site of [ShowGoodsName('silver')|e], and only for works advanced enough for that site."
     silver_mine: Silver Mine
     silver_mine_desc: Shallow adits and hand-cut veins work silver-bearing stone from the hillside. Ore is broken, washed, and sorted by hand, with lead-bearing galena and auriferous pieces picked out when found.
     pp_silver_mine_base_silver: Exposed Silver Vein
@@ -153,7 +182,6 @@ localization:
     pp_silver_mine_gold_desc: "Some silver veins carry a little gold. The richest stones are set aside, and the gold stays with the silver through smelting and refining on the cupel until it is parted at the end."
     pp_silver_mine_market_sales: Market Sales
     pp_silver_mine_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    silver_mine_slot_3: Market
 icon:
   source_png: ../assets/icons/silver_mine.png
   output_dds: silver_mine.dds
@@ -162,6 +190,18 @@ icon:
 
 evaluation:
   production_methods:
+    pp_silver_mine_no_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Empty selector method intentionally leaves output unchanged away from a legendary Great Site.
+    pp_silver_mine_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        input_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        output_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        amortization_months: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        base_output_per_1k: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
     pp_silver_mine_base_silver:
       production_efficiency: 1.00
       allow_rules:

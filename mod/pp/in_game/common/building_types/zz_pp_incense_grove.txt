@@ -15,7 +15,7 @@ megalopolis = yes
 build_time = village_build_time
 
 location_potential = {
-    raw_material = goods:incense
+    OR = { raw_material = goods:incense pp_great_site_allows_incense_age_1 = yes }
     NOT = { has_building = building_type:perfumery }
 }
 
@@ -71,6 +71,7 @@ raw_modifier = {
 modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
     local_migration_attraction = 0.003
+	local_incense_output_modifier = -0.00973 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
 ai_construct_weight = {

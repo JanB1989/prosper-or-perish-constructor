@@ -4,6 +4,7 @@ footprint: farm_land
 labour:
   class: primary_discovery
   methods:
+    pp_managed_pepper_garden_great_site: base
     pp_managed_pepper_garden_base_pepper: base
 output_tag: pepper_garden_managed
 gate_method: pp_managed_pepper_garden_market_sales
@@ -23,13 +24,17 @@ building:
     - pp_managed_pepper_garden_base_pepper
   - name: slot_1
     methods:
+    - pp_managed_pepper_garden_no_great_site
+    - pp_managed_pepper_garden_great_site
+  - name: slot_2
+    methods:
     - pp_managed_pepper_garden_unsorted_harvest
     - pp_managed_pepper_garden_garbling_tables
-  - name: slot_2
+  - name: slot_3
     methods:
     - pp_managed_pepper_garden_no_drying_yard
     - pp_managed_pepper_garden_bamboo_drying_mats
-  - name: slot_3
+  - name: slot_4
     methods:
     - pp_managed_pepper_garden_market_sales
   possible_production_methods: []
@@ -64,6 +69,25 @@ building:
             manual_labor = 0.184
             produced = pepper
             output = 0.184
+            category = building_maintenance
+        }
+    }
+    # great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+    # the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+    unique_production_methods = {
+        pp_managed_pepper_garden_no_great_site = {
+            category = building_maintenance
+        }
+        pp_managed_pepper_garden_great_site = {
+            icon_type = goods
+            icon = pepper
+            location_allow = {
+                pp_great_site_allows_pepper_age_3 = yes
+                var:pp_site_pepper >= 3
+            }
+            manual_labor = 0.135
+            produced = pepper
+            output = 0.135 # add-on rule: 16 % of the building's output value on a legendary site
             category = building_maintenance
         }
     }
@@ -121,8 +145,14 @@ advancements:
 localization:
   entries:
     managed_pepper_garden_slot_0: Pepper Vines
-    managed_pepper_garden_slot_1: Garbling & Sorting
-    managed_pepper_garden_slot_2: Drying & Blanching
+    managed_pepper_garden_slot_1: Great Site
+    managed_pepper_garden_slot_2: Garbling & Sorting
+    managed_pepper_garden_slot_3: Drying & Blanching
+    managed_pepper_garden_slot_4: Market
+    pp_managed_pepper_garden_no_great_site: No Great Site
+    pp_managed_pepper_garden_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+    pp_managed_pepper_garden_great_site: Famed Pepper Gardens
+    pp_managed_pepper_garden_great_site_desc: "Pepper vines climb the trees of a coast whose berries have drawn ships from across the ocean since ancient times. The berries are picked by hand, dried black in the sun and sold to merchants waiting in the harbour. Only at a known legendary site of [ShowGoodsName('pepper')|e], and only for works advanced enough for that site."
     managed_pepper_garden: Managed Pepper Garden
     managed_pepper_garden_desc: Managed pepper gardens train vines on living supports and move the harvest through bamboo drying mats, blanching pots, and sorting yards before it reaches market.
     pp_managed_pepper_garden: Managed Pepper Gardens
@@ -139,7 +169,6 @@ localization:
     pp_managed_pepper_garden_unsorted_harvest_desc: "No sorting is done here; the pepper goes out with its stalks and dust."
     pp_managed_pepper_garden_market_sales: Market Sales
     pp_managed_pepper_garden_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    managed_pepper_garden_slot_3: Market
 icon:
   source_png: ../assets/icons/managed_pepper_garden.png
   output_dds: managed_pepper_garden.dds
@@ -151,6 +180,18 @@ evaluation:
     output_throughput: Existing accepted output scale predates the global employment throughput baseline; revisit during the building-specific rebalance.
     amortization_months: Existing accepted building cost and profit cadence predates the global amortization warning threshold; revisit during the building-specific rebalance.
   production_methods:
+    pp_managed_pepper_garden_no_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Empty selector method intentionally leaves output unchanged away from a legendary Great Site.
+    pp_managed_pepper_garden_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        input_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        output_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        amortization_months: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        base_output_per_1k: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
     pp_managed_pepper_garden_base_pepper:
       production_efficiency: 1.0
       allow_rules:

@@ -4,6 +4,7 @@ footprint: forestry
 labour:
   class: primary_medieval
   methods:
+    pp_amber_collector_great_site: base
     pp_amber_collector_base_amber: base
 gate_method: pp_amber_collector_market_sales
 upgrade_chain:
@@ -22,14 +23,18 @@ building:
         - pp_amber_collector_base_amber
     - name: slot_1
       methods:
+        - pp_amber_collector_no_great_site
+        - pp_amber_collector_great_site
+    - name: slot_2
+      methods:
         - pp_amber_collector_no_sand
         - pp_amber_collector_sand_horses
         - pp_amber_collector_sand_livestock
-    - name: slot_2
+    - name: slot_3
       methods:
         - pp_amber_collector_no_beach_gathering
         - pp_amber_collector_basket_gathering
-    - name: slot_3
+    - name: slot_4
       methods:
         - pp_amber_collector_market_sales
   possible_production_methods: []
@@ -61,6 +66,25 @@ building:
             manual_labor = 0.031
             produced = amber
             output = 0.039
+            category = building_maintenance
+        }
+    }
+    # great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+    # the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+    unique_production_methods = {
+        pp_amber_collector_no_great_site = {
+            category = building_maintenance
+        }
+        pp_amber_collector_great_site = {
+            icon_type = goods
+            icon = amber
+            location_allow = {
+                pp_great_site_allows_amber_age_1 = yes
+                var:pp_site_amber >= 3
+            }
+            manual_labor = 0.021
+            produced = amber
+            output = 0.026 # add-on rule: 16 % of the building's output value on a legendary site
             category = building_maintenance
         }
     }
@@ -115,8 +139,14 @@ building:
 localization:
   entries:
     amber_collector_slot_0: Amber Deposit
-    amber_collector_slot_1: Sand Carting
-    amber_collector_slot_2: Beach Gathering
+    amber_collector_slot_1: Great Site
+    amber_collector_slot_2: Sand Carting
+    amber_collector_slot_3: Beach Gathering
+    amber_collector_slot_4: Market
+    pp_amber_collector_no_great_site: No Great Site
+    pp_amber_collector_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+    pp_amber_collector_great_site: Famed Amber Grounds
+    pp_amber_collector_great_site_desc: "Storms and diggers alike bring up amber here in pieces larger and clearer than anywhere else on the coast. Rulers have long kept a jealous hold on this shore and all it yields. Only at a known legendary site of [ShowGoodsName('amber')|e], and only for works advanced enough for that site."
     amber_collector: Amber Gatherers
     amber_collector_desc: Coastal crews search beaches and shallow pits for amber washed from older deposits. Baskets and cart teams help sort the amber and carry usable sand from the shore.
     pp_amber_collector_base_amber: Shore Amber
@@ -133,7 +163,6 @@ localization:
     pp_amber_collector_sand_livestock_desc: "Ox carts carry off the sifted beach sand in slow, heavy loads. Oxen cost less to keep than horses, and the sand still finds buyers among builders and glassmakers."
     pp_amber_collector_market_sales: Market Sales
     pp_amber_collector_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    amber_collector_slot_3: Market
 icon:
   source_png: ../assets/icons/amber_collector.png
   output_dds: amber_collector.dds
@@ -146,6 +175,18 @@ evaluation:
     output_throughput: Existing accepted output scale predates the global employment throughput baseline; revisit during the building-specific rebalance.
     amortization_months: Existing accepted building cost and profit cadence predates the global amortization warning threshold; revisit during the building-specific rebalance.
   production_methods:
+    pp_amber_collector_no_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Empty selector method intentionally leaves output unchanged away from a legendary Great Site.
+    pp_amber_collector_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        input_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        output_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        amortization_months: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        base_output_per_1k: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
     pp_amber_collector_base_amber:
       production_efficiency: 1.00
       allow_rules:

@@ -60,7 +60,7 @@ custom_tags = {
 }
 modifier = {
 	local_burghers_desired_pop = 1 # job_room
-    local_cloth_output_modifier = -0.005  # manufacturing tiers 2026-10-06: stack malus per staffed level
+	local_cloth_output_modifier = 0.012 # level scaling (config/level_scaling.toml)
 }
 # Non-raw producer: double price and triple level cost (2026-09-30, urbanisation brake).
 increase_per_level_cost = 0.43

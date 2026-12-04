@@ -16,7 +16,7 @@ megalopolis = yes
 build_time = village_build_time
 
 location_potential = {
-    raw_material = goods:cotton
+    OR = { raw_material = goods:cotton pp_great_site_allows_cotton_age_1 = yes }
 }
 
 construction_demand = basic_construction_needs
@@ -71,6 +71,7 @@ raw_modifier = {
 modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
     local_migration_attraction = 0.003
+	local_cotton_output_modifier = -0.00516 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
 ai_construct_weight = {

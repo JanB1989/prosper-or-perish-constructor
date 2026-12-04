@@ -27,7 +27,7 @@ construction_demand = workshop_construction
 location_potential = {
     # staple sites (2026-12-01): every tier keeps the sites of the tier below it and adds its own
     OR = {
-        pp_pasture_friendly_location_potential = yes
+        pp_gs_age5_wool__pp_pasture_friendly_location_potential = yes
         pp_hurdled_sheepcotes_new_sites = yes
         pp_enclosed_sheep_walks_new_sites = yes
     }
@@ -94,12 +94,12 @@ raw_modifier = {
 modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
     local_monthly_food = 0.0
-    local_wool_output_modifier = 0.003
     # folding: the flock manures the field crops of the same location (cattle farms give +1 %)
     local_wheat_output_modifier = 0.0075
     local_millet_output_modifier = 0.0075
     local_maize_output_modifier = 0.0075
     local_potato_output_modifier = 0.0075
+	local_wool_output_modifier = -0.00111 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
 }

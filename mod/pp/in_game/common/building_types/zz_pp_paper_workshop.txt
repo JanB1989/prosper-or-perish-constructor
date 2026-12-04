@@ -70,6 +70,7 @@ raw_modifier = {
 	can_close = no # building_shutdown
 	modifier = {
 		local_burghers_desired_pop = 1 # job_room
+		local_paper_output_modifier = 0.012 # level scaling (config/level_scaling.toml)
 	}
 ai_construct_weight = {
     value = 0

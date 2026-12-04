@@ -20,7 +20,7 @@ build_time = workshop_build_time
 construction_demand = workshop_construction
 
 location_potential = {
-    pp_horse_breeders_location_potential = yes
+    pp_gs_age4_horses__pp_horse_breeders_location_potential = yes
 }
 
 unique_production_methods = {
@@ -85,6 +85,7 @@ raw_modifier = {
 modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
     local_monthly_food = 0.0
+	local_horses_output_modifier = 0.0012 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
 ai_construct_weight = {

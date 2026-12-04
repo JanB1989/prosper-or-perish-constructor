@@ -4,6 +4,7 @@ footprint: farm_land
 labour:
   class: primary_discovery
   methods:
+    pp_managed_cocoa_grove_great_site: base
     pp_managed_cocoa_grove_base_cocoa: base
 gate_method: pp_managed_cocoa_grove_market_sales
 upgrade_chain:
@@ -22,13 +23,17 @@ building:
     - pp_managed_cocoa_grove_base_cocoa
   - name: slot_1
     methods:
+    - pp_managed_cocoa_grove_no_great_site
+    - pp_managed_cocoa_grove_great_site
+  - name: slot_2
+    methods:
     - pp_managed_cocoa_grove_no_fermentation
     - pp_managed_cocoa_grove_fermentation_boxes
-  - name: slot_2
+  - name: slot_3
     methods:
     - pp_managed_cocoa_grove_unmanaged_shade
     - pp_managed_cocoa_grove_managed_shade
-  - name: slot_3
+  - name: slot_4
     methods:
     - pp_managed_cocoa_grove_market_sales
   possible_production_methods: []
@@ -63,6 +68,25 @@ building:
             manual_labor = 0.16
             produced = cocoa
             output = 0.2
+            category = building_maintenance
+        }
+    }
+    # great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+    # the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+    unique_production_methods = {
+        pp_managed_cocoa_grove_no_great_site = {
+            category = building_maintenance
+        }
+        pp_managed_cocoa_grove_great_site = {
+            icon_type = goods
+            icon = cocoa
+            location_allow = {
+                pp_great_site_allows_cocoa_age_3 = yes
+                var:pp_site_cocoa >= 3
+            }
+            manual_labor = 0.19
+            produced = cocoa
+            output = 0.237 # add-on rule: 16 % of the building's output value on a legendary site
             category = building_maintenance
         }
     }
@@ -120,8 +144,14 @@ advancements:
 localization:
   entries:
     managed_cocoa_grove_slot_0: Cocoa Trees
-    managed_cocoa_grove_slot_1: Fermentation & Drying
-    managed_cocoa_grove_slot_2: Managed Shade Groves
+    managed_cocoa_grove_slot_1: Great Site
+    managed_cocoa_grove_slot_2: Fermentation & Drying
+    managed_cocoa_grove_slot_3: Managed Shade Groves
+    managed_cocoa_grove_slot_4: Market
+    pp_managed_cocoa_grove_no_great_site: No Great Site
+    pp_managed_cocoa_grove_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+    pp_managed_cocoa_grove_great_site: Famed Cacao Orchards
+    pp_managed_cocoa_grove_great_site_desc: "Under the shade trees of this district grow cacao pods of a quality the old lords prized above all others. The beans are fermented, dried and packed with a care learned over generations. Only at a known legendary site of [ShowGoodsName('cocoa')|e], and only for works advanced enough for that site."
     managed_cocoa_grove: Managed Cocoa Grove
     managed_cocoa_grove_desc: Managed cocoa groves tend cacao under planned shade trees and move the harvest through dedicated fermentation boxes and drying trays.
     pp_managed_cocoa_grove: Managed Cocoa Groves
@@ -138,7 +168,6 @@ localization:
     pp_managed_cocoa_grove_unmanaged_shade_desc: "No shade trees are planted here; the cacao grows under whatever forest stands."
     pp_managed_cocoa_grove_market_sales: Market Sales
     pp_managed_cocoa_grove_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    managed_cocoa_grove_slot_3: Market
 icon:
   source_png: ../assets/icons/managed_cocoa_grove.png
   output_dds: managed_cocoa_grove.dds
@@ -150,6 +179,18 @@ evaluation:
     output_throughput: Existing accepted output scale predates the global employment throughput baseline; revisit during the building-specific rebalance.
     amortization_months: Existing accepted building cost and profit cadence predates the global amortization warning threshold; revisit during the building-specific rebalance.
   production_methods:
+    pp_managed_cocoa_grove_no_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Empty selector method intentionally leaves output unchanged away from a legendary Great Site.
+    pp_managed_cocoa_grove_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        input_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        output_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        amortization_months: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        base_output_per_1k: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
     pp_managed_cocoa_grove_base_cocoa:
       production_efficiency: 1.0
       allow_rules:

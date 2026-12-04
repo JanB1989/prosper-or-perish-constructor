@@ -34,7 +34,7 @@ location_potential = {
         is_adjacent_to_lake = yes
         topography = wetlands
         is_coastal = yes
-        raw_material = goods:fish
+        OR = { raw_material = goods:fish pp_great_site_allows_fish_age_2 = yes }
     }
 }
 
@@ -63,6 +63,27 @@ unique_production_methods = {
         produced = fish
         output = 0.065
         debug_max_profit = 0
+        category = building_maintenance
+    }
+}
+# great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+# the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+unique_production_methods = {
+    pp_net_curing_yard_no_great_site = {
+        icon_type = building_type
+        icon = net_curing_yard
+        category = building_maintenance
+    }
+    pp_net_curing_yard_great_site = {
+        icon_type = goods
+        icon = fish
+        location_allow = {
+            pp_great_site_allows_fish_age_2 = yes
+            var:pp_site_fish >= 3
+        }
+        manual_labor = 0.014
+        produced = fish
+        output = 0.069 # add-on rule: 16 % of the building's output value on a legendary site
         category = building_maintenance
     }
 }
@@ -169,12 +190,12 @@ local_pp_staple_levels = 1  # counts toward the province's Cookshop cap like a f
 modifier = {
     local_monthly_food = 1.575
     local_food_capacity = 50
-    local_fish_output_modifier = -0.005
     local_merchant_capacity = 0.014
     local_peasants_estate_power = 0.035
     local_peasant_enfranchisment = 0.002
     local_laborers_desired_pop = 0.020
     local_soldiers_desired_pop = 0.010
+    local_fish_output_modifier = -0.00666 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
 }

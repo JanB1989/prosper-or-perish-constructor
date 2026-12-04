@@ -3623,38 +3623,29 @@ pp_cplan_fs_fishing_village_2 = {
 }
 pp_cplan_fm_fishing_village_3_1 = {
 	value = 0
+	if = {
+		limit = { pp_great_site_allows_fish_age_1 = yes var:pp_site_fish >= 3 }
+		add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.042 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.008 }
+	}
+}
+pp_cplan_fs_fishing_village_3 = {
+	value = pp_cplan_fm_fishing_village_3_1
+	min = 0
+}
+pp_cplan_fm_fishing_village_4_1 = {
+	value = 0
 	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.04 }
 	subtract = { value = "market.market_price(goods:clay)" multiply = 0.018 }
 	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.011 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.007 }
 }
-pp_cplan_fm_fishing_village_3_2 = {
+pp_cplan_fm_fishing_village_4_2 = {
 	value = 0
 	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.059 }
 	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.011 }
 	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.015 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.011 }
-}
-pp_cplan_fs_fishing_village_3 = {
-	value = pp_cplan_fm_fishing_village_3_1
-	min = pp_cplan_fm_fishing_village_3_2
-	min = 0
-}
-pp_cplan_fm_fishing_village_4_1 = {
-	value = 0
-	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.085 }
-	subtract = { value = "market.market_price(goods:ivory)" multiply = 0.011 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.017 }
-	subtract = { value = "market.market_price(goods:salt)" multiply = 0.004 }
-}
-pp_cplan_fm_fishing_village_4_2 = {
-	value = 0
-	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.279 }
-	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.035 }
-	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.04 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.051 }
-	subtract = { value = "market.market_price(goods:salt)" multiply = 0.012 }
-	subtract = { value = "market.market_price(goods:tools)" multiply = 0.009 }
 }
 pp_cplan_fs_fishing_village_4 = {
 	value = pp_cplan_fm_fishing_village_4_1
@@ -3663,19 +3654,40 @@ pp_cplan_fs_fishing_village_4 = {
 }
 pp_cplan_fm_fishing_village_5_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 0.72 }
-	subtract = { value = "market.market_price(goods:fish)" multiply = 0.067 }
+	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.085 }
+	subtract = { value = "market.market_price(goods:ivory)" multiply = 0.011 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.017 }
+	subtract = { value = "market.market_price(goods:salt)" multiply = 0.004 }
+}
+pp_cplan_fm_fishing_village_5_2 = {
+	value = 0
+	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.279 }
+	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.035 }
+	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.04 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.051 }
+	subtract = { value = "market.market_price(goods:salt)" multiply = 0.012 }
+	subtract = { value = "market.market_price(goods:tools)" multiply = 0.009 }
 }
 pp_cplan_fs_fishing_village_5 = {
 	value = pp_cplan_fm_fishing_village_5_1
+	min = pp_cplan_fm_fishing_village_5_2
+	min = 0
 }
 pp_cplan_fm_fishing_village_6_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 0.72 }
+	subtract = { value = "market.market_price(goods:fish)" multiply = 0.067 }
+}
+pp_cplan_fs_fishing_village_6 = {
+	value = pp_cplan_fm_fishing_village_6_1
+}
+pp_cplan_fm_fishing_village_7_1 = {
 	value = 0
 	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.018 }
 	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
 }
-pp_cplan_fs_fishing_village_6 = {
-	value = pp_cplan_fm_fishing_village_6_1
+pp_cplan_fs_fishing_village_7 = {
+	value = pp_cplan_fm_fishing_village_7_1
 }
 pp_cplan_farm_est_fishing_village = {
 	value = 0
@@ -3687,6 +3699,7 @@ pp_cplan_farm_est_fishing_village = {
 		add = pp_cplan_fs_fishing_village_4
 		add = pp_cplan_fs_fishing_village_5
 		add = pp_cplan_fs_fishing_village_6
+		add = pp_cplan_fs_fishing_village_7
 	}
 }
 pp_cplan_farm_roi_fishing_village = {
@@ -3716,40 +3729,30 @@ pp_cplan_fs_net_curing_yard_2 = {
 }
 pp_cplan_fm_net_curing_yard_3_1 = {
 	value = 0
+	if = {
+		limit = { pp_great_site_allows_fish_age_2 = yes var:pp_site_fish >= 3 }
+		add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.069 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.014 }
+	}
+}
+pp_cplan_fs_net_curing_yard_3 = {
+	value = pp_cplan_fm_net_curing_yard_3_1
+	min = 0
+}
+pp_cplan_fm_net_curing_yard_4_1 = {
+	value = 0
 	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.055 }
 	subtract = { value = "market.market_price(goods:clay)" multiply = 0.021 }
 	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.013 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.01 }
 	subtract = { value = "market.market_price(goods:pottery)" multiply = 0.008 }
 }
-pp_cplan_fm_net_curing_yard_3_2 = {
+pp_cplan_fm_net_curing_yard_4_2 = {
 	value = 0
 	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.075 }
 	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.015 }
 	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.016 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.013 }
-}
-pp_cplan_fs_net_curing_yard_3 = {
-	value = pp_cplan_fm_net_curing_yard_3_1
-	min = pp_cplan_fm_net_curing_yard_3_2
-	min = 0
-}
-pp_cplan_fm_net_curing_yard_4_1 = {
-	value = 0
-	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.17 }
-	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.015 }
-	subtract = { value = "market.market_price(goods:ivory)" multiply = 0.009 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.025 }
-	subtract = { value = "market.market_price(goods:salt)" multiply = 0.007 }
-}
-pp_cplan_fm_net_curing_yard_4_2 = {
-	value = 0
-	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.43 }
-	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.048 }
-	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.028 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.082 }
-	subtract = { value = "market.market_price(goods:salt)" multiply = 0.039 }
-	subtract = { value = "market.market_price(goods:tools)" multiply = 0.009 }
 }
 pp_cplan_fs_net_curing_yard_4 = {
 	value = pp_cplan_fm_net_curing_yard_4_1
@@ -3758,19 +3761,41 @@ pp_cplan_fs_net_curing_yard_4 = {
 }
 pp_cplan_fm_net_curing_yard_5_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.008 }
-	subtract = { value = "market.market_price(goods:fish)" multiply = 0.093 }
+	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.17 }
+	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.015 }
+	subtract = { value = "market.market_price(goods:ivory)" multiply = 0.009 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.025 }
+	subtract = { value = "market.market_price(goods:salt)" multiply = 0.007 }
+}
+pp_cplan_fm_net_curing_yard_5_2 = {
+	value = 0
+	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.43 }
+	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.048 }
+	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.028 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.082 }
+	subtract = { value = "market.market_price(goods:salt)" multiply = 0.039 }
+	subtract = { value = "market.market_price(goods:tools)" multiply = 0.009 }
 }
 pp_cplan_fs_net_curing_yard_5 = {
 	value = pp_cplan_fm_net_curing_yard_5_1
+	min = pp_cplan_fm_net_curing_yard_5_2
+	min = 0
 }
 pp_cplan_fm_net_curing_yard_6_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.008 }
+	subtract = { value = "market.market_price(goods:fish)" multiply = 0.093 }
+}
+pp_cplan_fs_net_curing_yard_6 = {
+	value = pp_cplan_fm_net_curing_yard_6_1
+}
+pp_cplan_fm_net_curing_yard_7_1 = {
 	value = 0
 	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.018 }
 	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
 }
-pp_cplan_fs_net_curing_yard_6 = {
-	value = pp_cplan_fm_net_curing_yard_6_1
+pp_cplan_fs_net_curing_yard_7 = {
+	value = pp_cplan_fm_net_curing_yard_7_1
 }
 pp_cplan_farm_est_net_curing_yard = {
 	value = 0
@@ -3782,6 +3807,7 @@ pp_cplan_farm_est_net_curing_yard = {
 		add = pp_cplan_fs_net_curing_yard_4
 		add = pp_cplan_fs_net_curing_yard_5
 		add = pp_cplan_fs_net_curing_yard_6
+		add = pp_cplan_fs_net_curing_yard_7
 	}
 }
 pp_cplan_farm_roi_net_curing_yard = {
@@ -4870,11 +4896,11 @@ pp_cplan_bs_alum_quarry_2 = {
 }
 pp_cplan_bm_alum_quarry_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:alum)" multiply = { value = modifier:local_alum_output_modifier add = 1 min = 0 } multiply = 0.424 }
-	subtract = { value = "market.market_price(goods:coal)" multiply = 0.12 }
-	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.27 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.32 }
-	subtract = { value = "market.market_price(goods:tools)" multiply = 0.044 }
+	if = {
+		limit = { pp_great_site_allows_alum_age_1 = yes var:pp_site_alum >= 3 }
+		add = { value = "market.market_price(goods:alum)" multiply = { value = modifier:local_alum_output_modifier add = 1 min = 0 } multiply = 0.088 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.053 }
+	}
 }
 pp_cplan_bs_alum_quarry_3 = {
 	value = pp_cplan_bm_alum_quarry_3_1
@@ -4882,11 +4908,23 @@ pp_cplan_bs_alum_quarry_3 = {
 }
 pp_cplan_bm_alum_quarry_4_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:alum)" multiply = { value = modifier:local_alum_output_modifier add = 1 min = 0 } multiply = 0.006 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+	add = { value = "market.market_price(goods:alum)" multiply = { value = modifier:local_alum_output_modifier add = 1 min = 0 } multiply = 0.424 }
+	subtract = { value = "market.market_price(goods:coal)" multiply = 0.12 }
+	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.27 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.32 }
+	subtract = { value = "market.market_price(goods:tools)" multiply = 0.044 }
 }
 pp_cplan_bs_alum_quarry_4 = {
 	value = pp_cplan_bm_alum_quarry_4_1
+	min = 0
+}
+pp_cplan_bm_alum_quarry_5_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:alum)" multiply = { value = modifier:local_alum_output_modifier add = 1 min = 0 } multiply = 0.006 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+}
+pp_cplan_bs_alum_quarry_5 = {
+	value = pp_cplan_bm_alum_quarry_5_1
 }
 pp_cplan_bz_est_alum_quarry = {
 	value = 0
@@ -4894,6 +4932,7 @@ pp_cplan_bz_est_alum_quarry = {
 	add = pp_cplan_bs_alum_quarry_2
 	add = pp_cplan_bs_alum_quarry_3
 	add = pp_cplan_bs_alum_quarry_4
+	add = pp_cplan_bs_alum_quarry_5
 }
 pp_cplan_bz_roi_alum_quarry = {
 	value = pp_cplan_bz_est_alum_quarry
@@ -4930,12 +4969,11 @@ pp_cplan_bs_alum_works_2 = {
 }
 pp_cplan_bm_alum_works_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:alum)" multiply = { value = modifier:local_alum_output_modifier add = 1 min = 0 } multiply = 0.672 }
-	subtract = { value = "market.market_price(goods:coal)" multiply = 0.22 }
-	subtract = { value = "market.market_price(goods:lead)" multiply = 0.089 }
-	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.32 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.43 }
-	subtract = { value = "market.market_price(goods:tools)" multiply = 0.071 }
+	if = {
+		limit = { pp_great_site_allows_alum_age_3 = yes var:pp_site_alum >= 3 }
+		add = { value = "market.market_price(goods:alum)" multiply = { value = modifier:local_alum_output_modifier add = 1 min = 0 } multiply = 0.128 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.077 }
+	}
 }
 pp_cplan_bs_alum_works_3 = {
 	value = pp_cplan_bm_alum_works_3_1
@@ -4943,11 +4981,24 @@ pp_cplan_bs_alum_works_3 = {
 }
 pp_cplan_bm_alum_works_4_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:alum)" multiply = { value = modifier:local_alum_output_modifier add = 1 min = 0 } multiply = 0.006 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+	add = { value = "market.market_price(goods:alum)" multiply = { value = modifier:local_alum_output_modifier add = 1 min = 0 } multiply = 0.672 }
+	subtract = { value = "market.market_price(goods:coal)" multiply = 0.22 }
+	subtract = { value = "market.market_price(goods:lead)" multiply = 0.089 }
+	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.32 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.43 }
+	subtract = { value = "market.market_price(goods:tools)" multiply = 0.071 }
 }
 pp_cplan_bs_alum_works_4 = {
 	value = pp_cplan_bm_alum_works_4_1
+	min = 0
+}
+pp_cplan_bm_alum_works_5_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:alum)" multiply = { value = modifier:local_alum_output_modifier add = 1 min = 0 } multiply = 0.006 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+}
+pp_cplan_bs_alum_works_5 = {
+	value = pp_cplan_bm_alum_works_5_1
 }
 pp_cplan_bz_est_alum_works = {
 	value = 0
@@ -4955,6 +5006,7 @@ pp_cplan_bz_est_alum_works = {
 	add = pp_cplan_bs_alum_works_2
 	add = pp_cplan_bs_alum_works_3
 	add = pp_cplan_bs_alum_works_4
+	add = pp_cplan_bs_alum_works_5
 }
 pp_cplan_bz_roi_alum_works = {
 	value = pp_cplan_bz_est_alum_works
@@ -4972,22 +5024,34 @@ pp_cplan_bs_amber_collector_1 = {
 }
 pp_cplan_bm_amber_collector_2_1 = {
 	value = 0
+	if = {
+		limit = { pp_great_site_allows_amber_age_1 = yes var:pp_site_amber >= 3 }
+		add = { value = "market.market_price(goods:amber)" multiply = { value = modifier:local_amber_output_modifier add = 1 min = 0 } multiply = 0.026 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.021 }
+	}
+}
+pp_cplan_bs_amber_collector_2 = {
+	value = pp_cplan_bm_amber_collector_2_1
+	min = 0
+}
+pp_cplan_bm_amber_collector_3_1 = {
+	value = 0
 	add = { value = "market.market_price(goods:sand)" multiply = { value = modifier:local_sand_output_modifier add = 1 min = 0 } multiply = 0.288 }
 	subtract = { value = "market.market_price(goods:horses)" multiply = 0.029 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.033 }
 }
-pp_cplan_bm_amber_collector_2_2 = {
+pp_cplan_bm_amber_collector_3_2 = {
 	value = 0
 	add = { value = "market.market_price(goods:sand)" multiply = { value = modifier:local_sand_output_modifier add = 1 min = 0 } multiply = 0.288 }
 	subtract = { value = "market.market_price(goods:livestock)" multiply = 0.058 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.033 }
 }
-pp_cplan_bs_amber_collector_2 = {
-	value = pp_cplan_bm_amber_collector_2_1
-	min = pp_cplan_bm_amber_collector_2_2
+pp_cplan_bs_amber_collector_3 = {
+	value = pp_cplan_bm_amber_collector_3_1
+	min = pp_cplan_bm_amber_collector_3_2
 	min = 0
 }
-pp_cplan_bm_amber_collector_3_1 = {
+pp_cplan_bm_amber_collector_4_1 = {
 	value = 0
 	add = { value = "market.market_price(goods:amber)" multiply = { value = modifier:local_amber_output_modifier add = 1 min = 0 } multiply = 0.087 }
 	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.08 }
@@ -4995,17 +5059,17 @@ pp_cplan_bm_amber_collector_3_1 = {
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.083 }
 	subtract = { value = "market.market_price(goods:tools)" multiply = 0.008 }
 }
-pp_cplan_bs_amber_collector_3 = {
-	value = pp_cplan_bm_amber_collector_3_1
+pp_cplan_bs_amber_collector_4 = {
+	value = pp_cplan_bm_amber_collector_4_1
 	min = 0
 }
-pp_cplan_bm_amber_collector_4_1 = {
+pp_cplan_bm_amber_collector_5_1 = {
 	value = 0
 	add = { value = "market.market_price(goods:amber)" multiply = { value = modifier:local_amber_output_modifier add = 1 min = 0 } multiply = 0.004 }
 	subtract = { value = "market.market_price(goods:offset)" multiply = 0.015 }
 }
-pp_cplan_bs_amber_collector_4 = {
-	value = pp_cplan_bm_amber_collector_4_1
+pp_cplan_bs_amber_collector_5 = {
+	value = pp_cplan_bm_amber_collector_5_1
 }
 pp_cplan_bz_est_amber_collector = {
 	value = 0
@@ -5013,6 +5077,7 @@ pp_cplan_bz_est_amber_collector = {
 	add = pp_cplan_bs_amber_collector_2
 	add = pp_cplan_bs_amber_collector_3
 	add = pp_cplan_bs_amber_collector_4
+	add = pp_cplan_bs_amber_collector_5
 }
 pp_cplan_bz_roi_amber_collector = {
 	value = pp_cplan_bz_est_amber_collector
@@ -5047,11 +5112,11 @@ pp_cplan_bs_amber_diggings_2 = {
 }
 pp_cplan_bm_amber_diggings_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:amber)" multiply = { value = modifier:local_amber_output_modifier add = 1 min = 0 } multiply = 0.174 }
-	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.082 }
-	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.14 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.11 }
-	subtract = { value = "market.market_price(goods:tools)" multiply = 0.027 }
+	if = {
+		limit = { pp_great_site_allows_amber_age_4 = yes var:pp_site_amber >= 3 }
+		add = { value = "market.market_price(goods:amber)" multiply = { value = modifier:local_amber_output_modifier add = 1 min = 0 } multiply = 0.046 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.037 }
+	}
 }
 pp_cplan_bs_amber_diggings_3 = {
 	value = pp_cplan_bm_amber_diggings_3_1
@@ -5059,11 +5124,23 @@ pp_cplan_bs_amber_diggings_3 = {
 }
 pp_cplan_bm_amber_diggings_4_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:amber)" multiply = { value = modifier:local_amber_output_modifier add = 1 min = 0 } multiply = 0.004 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.015 }
+	add = { value = "market.market_price(goods:amber)" multiply = { value = modifier:local_amber_output_modifier add = 1 min = 0 } multiply = 0.174 }
+	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.082 }
+	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.14 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.11 }
+	subtract = { value = "market.market_price(goods:tools)" multiply = 0.027 }
 }
 pp_cplan_bs_amber_diggings_4 = {
 	value = pp_cplan_bm_amber_diggings_4_1
+	min = 0
+}
+pp_cplan_bm_amber_diggings_5_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:amber)" multiply = { value = modifier:local_amber_output_modifier add = 1 min = 0 } multiply = 0.004 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.015 }
+}
+pp_cplan_bs_amber_diggings_5 = {
+	value = pp_cplan_bm_amber_diggings_5_1
 }
 pp_cplan_bz_est_amber_diggings = {
 	value = 0
@@ -5071,6 +5148,7 @@ pp_cplan_bz_est_amber_diggings = {
 	add = pp_cplan_bs_amber_diggings_2
 	add = pp_cplan_bs_amber_diggings_3
 	add = pp_cplan_bs_amber_diggings_4
+	add = pp_cplan_bs_amber_diggings_5
 }
 pp_cplan_bz_roi_amber_diggings = {
 	value = pp_cplan_bz_est_amber_diggings
@@ -6264,12 +6342,11 @@ pp_cplan_bs_cinnabar_pit_2 = {
 }
 pp_cplan_bm_cinnabar_pit_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:mercury)" multiply = { value = modifier:local_mercury_output_modifier add = 1 min = 0 } multiply = 0.423 }
-	subtract = { value = "market.market_price(goods:beeswax)" multiply = 0.065 }
-	subtract = { value = "market.market_price(goods:coal)" multiply = 0.088 }
-	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.22 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.31 }
-	subtract = { value = "market.market_price(goods:tools)" multiply = 0.044 }
+	if = {
+		limit = { pp_great_site_allows_mercury_age_1 = yes var:pp_site_mercury >= 3 }
+		add = { value = "market.market_price(goods:mercury)" multiply = { value = modifier:local_mercury_output_modifier add = 1 min = 0 } multiply = 0.09 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.054 }
+	}
 }
 pp_cplan_bs_cinnabar_pit_3 = {
 	value = pp_cplan_bm_cinnabar_pit_3_1
@@ -6277,11 +6354,24 @@ pp_cplan_bs_cinnabar_pit_3 = {
 }
 pp_cplan_bm_cinnabar_pit_4_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:mercury)" multiply = { value = modifier:local_mercury_output_modifier add = 1 min = 0 } multiply = 0.006 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+	add = { value = "market.market_price(goods:mercury)" multiply = { value = modifier:local_mercury_output_modifier add = 1 min = 0 } multiply = 0.423 }
+	subtract = { value = "market.market_price(goods:beeswax)" multiply = 0.065 }
+	subtract = { value = "market.market_price(goods:coal)" multiply = 0.088 }
+	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.22 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.31 }
+	subtract = { value = "market.market_price(goods:tools)" multiply = 0.044 }
 }
 pp_cplan_bs_cinnabar_pit_4 = {
 	value = pp_cplan_bm_cinnabar_pit_4_1
+	min = 0
+}
+pp_cplan_bm_cinnabar_pit_5_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:mercury)" multiply = { value = modifier:local_mercury_output_modifier add = 1 min = 0 } multiply = 0.006 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+}
+pp_cplan_bs_cinnabar_pit_5 = {
+	value = pp_cplan_bm_cinnabar_pit_5_1
 }
 pp_cplan_bz_est_cinnabar_pit = {
 	value = 0
@@ -6289,6 +6379,7 @@ pp_cplan_bz_est_cinnabar_pit = {
 	add = pp_cplan_bs_cinnabar_pit_2
 	add = pp_cplan_bs_cinnabar_pit_3
 	add = pp_cplan_bs_cinnabar_pit_4
+	add = pp_cplan_bs_cinnabar_pit_5
 }
 pp_cplan_bz_roi_cinnabar_pit = {
 	value = pp_cplan_bz_est_cinnabar_pit
@@ -6552,10 +6643,11 @@ pp_cplan_bs_clove_grove_1 = {
 }
 pp_cplan_bm_clove_grove_2_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:cloves)" multiply = { value = modifier:local_cloves_output_modifier add = 1 subtract = scope:pp_cplan_hv_cloves min = 0 } multiply = 0.504 }
-	subtract = { value = "market.market_price(goods:coal)" multiply = 0.15 }
-	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.46 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.41 }
+	if = {
+		limit = { pp_great_site_allows_cloves_age_1 = yes var:pp_site_cloves >= 3 }
+		add = { value = "market.market_price(goods:cloves)" multiply = { value = modifier:local_cloves_output_modifier add = 1 subtract = scope:pp_cplan_hv_cloves min = 0 } multiply = 0.104 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.104 }
+	}
 }
 pp_cplan_bs_clove_grove_2 = {
 	value = pp_cplan_bm_clove_grove_2_1
@@ -6563,17 +6655,29 @@ pp_cplan_bs_clove_grove_2 = {
 }
 pp_cplan_bm_clove_grove_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:cloves)" multiply = { value = modifier:local_cloves_output_modifier add = 1 subtract = scope:pp_cplan_hv_cloves min = 0 } multiply = 0.004 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.019 }
+	add = { value = "market.market_price(goods:cloves)" multiply = { value = modifier:local_cloves_output_modifier add = 1 subtract = scope:pp_cplan_hv_cloves min = 0 } multiply = 0.504 }
+	subtract = { value = "market.market_price(goods:coal)" multiply = 0.15 }
+	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.46 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.41 }
 }
 pp_cplan_bs_clove_grove_3 = {
 	value = pp_cplan_bm_clove_grove_3_1
+	min = 0
+}
+pp_cplan_bm_clove_grove_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:cloves)" multiply = { value = modifier:local_cloves_output_modifier add = 1 subtract = scope:pp_cplan_hv_cloves min = 0 } multiply = 0.004 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.019 }
+}
+pp_cplan_bs_clove_grove_4 = {
+	value = pp_cplan_bm_clove_grove_4_1
 }
 pp_cplan_bz_est_clove_grove = {
 	value = 0
 	add = pp_cplan_bs_clove_grove_1
 	add = pp_cplan_bs_clove_grove_2
 	add = pp_cplan_bs_clove_grove_3
+	add = pp_cplan_bs_clove_grove_4
 }
 pp_cplan_bz_roi_clove_grove = {
 	value = pp_cplan_bz_est_clove_grove
@@ -6758,10 +6862,11 @@ pp_cplan_bs_cocoa_grove_1 = {
 }
 pp_cplan_bm_cocoa_grove_2_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:cocoa)" multiply = { value = modifier:local_cocoa_output_modifier add = 1 subtract = scope:pp_cplan_hv_cocoa min = 0 } multiply = 0.567 }
-	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.1 }
-	subtract = { value = "market.market_price(goods:furniture)" multiply = 0.26 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.38 }
+	if = {
+		limit = { pp_great_site_allows_cocoa_age_1 = yes var:pp_site_cocoa >= 3 }
+		add = { value = "market.market_price(goods:cocoa)" multiply = { value = modifier:local_cocoa_output_modifier add = 1 subtract = scope:pp_cplan_hv_cocoa min = 0 } multiply = 0.116 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.093 }
+	}
 }
 pp_cplan_bs_cocoa_grove_2 = {
 	value = pp_cplan_bm_cocoa_grove_2_1
@@ -6769,17 +6874,29 @@ pp_cplan_bs_cocoa_grove_2 = {
 }
 pp_cplan_bm_cocoa_grove_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:cocoa)" multiply = { value = modifier:local_cocoa_output_modifier add = 1 subtract = scope:pp_cplan_hv_cocoa min = 0 } multiply = 0.004 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.015 }
+	add = { value = "market.market_price(goods:cocoa)" multiply = { value = modifier:local_cocoa_output_modifier add = 1 subtract = scope:pp_cplan_hv_cocoa min = 0 } multiply = 0.567 }
+	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.1 }
+	subtract = { value = "market.market_price(goods:furniture)" multiply = 0.26 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.38 }
 }
 pp_cplan_bs_cocoa_grove_3 = {
 	value = pp_cplan_bm_cocoa_grove_3_1
+	min = 0
+}
+pp_cplan_bm_cocoa_grove_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:cocoa)" multiply = { value = modifier:local_cocoa_output_modifier add = 1 subtract = scope:pp_cplan_hv_cocoa min = 0 } multiply = 0.004 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.015 }
+}
+pp_cplan_bs_cocoa_grove_4 = {
+	value = pp_cplan_bm_cocoa_grove_4_1
 }
 pp_cplan_bz_est_cocoa_grove = {
 	value = 0
 	add = pp_cplan_bs_cocoa_grove_1
 	add = pp_cplan_bs_cocoa_grove_2
 	add = pp_cplan_bs_cocoa_grove_3
+	add = pp_cplan_bs_cocoa_grove_4
 }
 pp_cplan_bz_roi_cocoa_grove = {
 	value = pp_cplan_bz_est_cocoa_grove
@@ -6797,10 +6914,11 @@ pp_cplan_bs_coffee_grove_1 = {
 }
 pp_cplan_bm_coffee_grove_2_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:coffee)" multiply = { value = modifier:local_coffee_output_modifier add = 1 subtract = scope:pp_cplan_hv_coffee min = 0 } multiply = 0.581 }
-	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.34 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.28 }
-	subtract = { value = "market.market_price(goods:pottery)" multiply = 0.17 }
+	if = {
+		limit = { pp_great_site_allows_coffee_age_1 = yes var:pp_site_coffee >= 3 }
+		add = { value = "market.market_price(goods:coffee)" multiply = { value = modifier:local_coffee_output_modifier add = 1 subtract = scope:pp_cplan_hv_coffee min = 0 } multiply = 0.119 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.071 }
+	}
 }
 pp_cplan_bs_coffee_grove_2 = {
 	value = pp_cplan_bm_coffee_grove_2_1
@@ -6808,17 +6926,29 @@ pp_cplan_bs_coffee_grove_2 = {
 }
 pp_cplan_bm_coffee_grove_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:coffee)" multiply = { value = modifier:local_coffee_output_modifier add = 1 subtract = scope:pp_cplan_hv_coffee min = 0 } multiply = 0.006 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+	add = { value = "market.market_price(goods:coffee)" multiply = { value = modifier:local_coffee_output_modifier add = 1 subtract = scope:pp_cplan_hv_coffee min = 0 } multiply = 0.581 }
+	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.34 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.28 }
+	subtract = { value = "market.market_price(goods:pottery)" multiply = 0.17 }
 }
 pp_cplan_bs_coffee_grove_3 = {
 	value = pp_cplan_bm_coffee_grove_3_1
+	min = 0
+}
+pp_cplan_bm_coffee_grove_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:coffee)" multiply = { value = modifier:local_coffee_output_modifier add = 1 subtract = scope:pp_cplan_hv_coffee min = 0 } multiply = 0.006 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+}
+pp_cplan_bs_coffee_grove_4 = {
+	value = pp_cplan_bm_coffee_grove_4_1
 }
 pp_cplan_bz_est_coffee_grove = {
 	value = 0
 	add = pp_cplan_bs_coffee_grove_1
 	add = pp_cplan_bs_coffee_grove_2
 	add = pp_cplan_bs_coffee_grove_3
+	add = pp_cplan_bs_coffee_grove_4
 }
 pp_cplan_bz_roi_coffee_grove = {
 	value = pp_cplan_bz_est_coffee_grove
@@ -6868,12 +6998,24 @@ pp_cplan_bs_copper_mine_2 = {
 }
 pp_cplan_bm_copper_mine_3_1 = {
 	value = 0
+	if = {
+		limit = { pp_great_site_allows_copper_age_1 = yes var:pp_site_copper >= 3 }
+		add = { value = "market.market_price(goods:copper)" multiply = { value = modifier:local_copper_output_modifier add = 1 min = 0 } multiply = 0.123 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.074 }
+	}
+}
+pp_cplan_bs_copper_mine_3 = {
+	value = pp_cplan_bm_copper_mine_3_1
+	min = 0
+}
+pp_cplan_bm_copper_mine_4_1 = {
+	value = 0
 	add = { value = "market.market_price(goods:copper)" multiply = { value = modifier:local_copper_output_modifier add = 1 min = 0 } multiply = 0.48 }
 	subtract = { value = "market.market_price(goods:beeswax)" multiply = 0.092 }
 	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.33 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.63 }
 }
-pp_cplan_bm_copper_mine_3_2 = {
+pp_cplan_bm_copper_mine_4_2 = {
 	value = 0
 	add = { value = "market.market_price(goods:copper)" multiply = { value = modifier:local_copper_output_modifier add = 1 min = 0 } multiply = 0.6 }
 	subtract = { value = "market.market_price(goods:beeswax)" multiply = 0.066 }
@@ -6882,18 +7024,18 @@ pp_cplan_bm_copper_mine_3_2 = {
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.44 }
 	subtract = { value = "market.market_price(goods:tools)" multiply = 0.063 }
 }
-pp_cplan_bs_copper_mine_3 = {
-	value = pp_cplan_bm_copper_mine_3_1
-	min = pp_cplan_bm_copper_mine_3_2
+pp_cplan_bs_copper_mine_4 = {
+	value = pp_cplan_bm_copper_mine_4_1
+	min = pp_cplan_bm_copper_mine_4_2
 	min = 0
 }
-pp_cplan_bm_copper_mine_4_1 = {
+pp_cplan_bm_copper_mine_5_1 = {
 	value = 0
 	add = { value = "market.market_price(goods:copper)" multiply = { value = modifier:local_copper_output_modifier add = 1 min = 0 } multiply = 0.006 }
 	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
 }
-pp_cplan_bs_copper_mine_4 = {
-	value = pp_cplan_bm_copper_mine_4_1
+pp_cplan_bs_copper_mine_5 = {
+	value = pp_cplan_bm_copper_mine_5_1
 }
 pp_cplan_bz_est_copper_mine = {
 	value = 0
@@ -6901,6 +7043,7 @@ pp_cplan_bz_est_copper_mine = {
 	add = pp_cplan_bs_copper_mine_2
 	add = pp_cplan_bs_copper_mine_3
 	add = pp_cplan_bs_copper_mine_4
+	add = pp_cplan_bs_copper_mine_5
 }
 pp_cplan_bz_roi_copper_mine = {
 	value = pp_cplan_bz_est_copper_mine
@@ -6950,12 +7093,11 @@ pp_cplan_bs_copper_mine_adit_2 = {
 }
 pp_cplan_bm_copper_mine_adit_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:copper)" multiply = { value = modifier:local_copper_output_modifier add = 1 min = 0 } multiply = 0.78 }
-	subtract = { value = "market.market_price(goods:beeswax)" multiply = 0.089 }
-	subtract = { value = "market.market_price(goods:coal)" multiply = 0.25 }
-	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.41 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.49 }
-	subtract = { value = "market.market_price(goods:tools)" multiply = 0.08 }
+	if = {
+		limit = { pp_great_site_allows_copper_age_3 = yes var:pp_site_copper >= 3 }
+		add = { value = "market.market_price(goods:copper)" multiply = { value = modifier:local_copper_output_modifier add = 1 min = 0 } multiply = 0.154 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.092 }
+	}
 }
 pp_cplan_bs_copper_mine_adit_3 = {
 	value = pp_cplan_bm_copper_mine_adit_3_1
@@ -6963,11 +7105,24 @@ pp_cplan_bs_copper_mine_adit_3 = {
 }
 pp_cplan_bm_copper_mine_adit_4_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:copper)" multiply = { value = modifier:local_copper_output_modifier add = 1 min = 0 } multiply = 0.006 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+	add = { value = "market.market_price(goods:copper)" multiply = { value = modifier:local_copper_output_modifier add = 1 min = 0 } multiply = 0.78 }
+	subtract = { value = "market.market_price(goods:beeswax)" multiply = 0.089 }
+	subtract = { value = "market.market_price(goods:coal)" multiply = 0.25 }
+	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.41 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.49 }
+	subtract = { value = "market.market_price(goods:tools)" multiply = 0.08 }
 }
 pp_cplan_bs_copper_mine_adit_4 = {
 	value = pp_cplan_bm_copper_mine_adit_4_1
+	min = 0
+}
+pp_cplan_bm_copper_mine_adit_5_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:copper)" multiply = { value = modifier:local_copper_output_modifier add = 1 min = 0 } multiply = 0.006 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+}
+pp_cplan_bs_copper_mine_adit_5 = {
+	value = pp_cplan_bm_copper_mine_adit_5_1
 }
 pp_cplan_bz_est_copper_mine_adit = {
 	value = 0
@@ -6975,6 +7130,7 @@ pp_cplan_bz_est_copper_mine_adit = {
 	add = pp_cplan_bs_copper_mine_adit_2
 	add = pp_cplan_bs_copper_mine_adit_3
 	add = pp_cplan_bs_copper_mine_adit_4
+	add = pp_cplan_bs_copper_mine_adit_5
 }
 pp_cplan_bz_roi_copper_mine_adit = {
 	value = pp_cplan_bz_est_copper_mine_adit
@@ -7024,13 +7180,25 @@ pp_cplan_bs_copper_mine_deep_2 = {
 }
 pp_cplan_bm_copper_mine_deep_3_1 = {
 	value = 0
+	if = {
+		limit = { pp_great_site_allows_copper_age_5 = yes var:pp_site_copper >= 3 }
+		add = { value = "market.market_price(goods:copper)" multiply = { value = modifier:local_copper_output_modifier add = 1 min = 0 } multiply = 0.19 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.114 }
+	}
+}
+pp_cplan_bs_copper_mine_deep_3 = {
+	value = pp_cplan_bm_copper_mine_deep_3_1
+	min = 0
+}
+pp_cplan_bm_copper_mine_deep_4_1 = {
+	value = 0
 	add = { value = "market.market_price(goods:copper)" multiply = { value = modifier:local_copper_output_modifier add = 1 min = 0 } multiply = 0.52 }
 	subtract = { value = "market.market_price(goods:beeswax)" multiply = 0.07 }
 	subtract = { value = "market.market_price(goods:horses)" multiply = 0.2 }
 	subtract = { value = "market.market_price(goods:leather)" multiply = 0.1 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.21 }
 }
-pp_cplan_bm_copper_mine_deep_3_2 = {
+pp_cplan_bm_copper_mine_deep_4_2 = {
 	value = 0
 	add = { value = "market.market_price(goods:copper)" multiply = { value = modifier:local_copper_output_modifier add = 1 min = 0 } multiply = 0.88 }
 	subtract = { value = "market.market_price(goods:beeswax)" multiply = 0.09 }
@@ -7039,7 +7207,7 @@ pp_cplan_bm_copper_mine_deep_3_2 = {
 	subtract = { value = "market.market_price(goods:tar)" multiply = 0.28 }
 	subtract = { value = "market.market_price(goods:tools)" multiply = 0.09 }
 }
-pp_cplan_bm_copper_mine_deep_3_3 = {
+pp_cplan_bm_copper_mine_deep_4_3 = {
 	value = 0
 	add = { value = "market.market_price(goods:copper)" multiply = { value = modifier:local_copper_output_modifier add = 1 min = 0 } multiply = 0.99 }
 	subtract = { value = "market.market_price(goods:beeswax)" multiply = 0.1 }
@@ -7048,19 +7216,19 @@ pp_cplan_bm_copper_mine_deep_3_3 = {
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.44 }
 	subtract = { value = "market.market_price(goods:tools)" multiply = 0.095 }
 }
-pp_cplan_bs_copper_mine_deep_3 = {
-	value = pp_cplan_bm_copper_mine_deep_3_1
-	min = pp_cplan_bm_copper_mine_deep_3_2
-	min = pp_cplan_bm_copper_mine_deep_3_3
+pp_cplan_bs_copper_mine_deep_4 = {
+	value = pp_cplan_bm_copper_mine_deep_4_1
+	min = pp_cplan_bm_copper_mine_deep_4_2
+	min = pp_cplan_bm_copper_mine_deep_4_3
 	min = 0
 }
-pp_cplan_bm_copper_mine_deep_4_1 = {
+pp_cplan_bm_copper_mine_deep_5_1 = {
 	value = 0
 	add = { value = "market.market_price(goods:copper)" multiply = { value = modifier:local_copper_output_modifier add = 1 min = 0 } multiply = 0.006 }
 	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
 }
-pp_cplan_bs_copper_mine_deep_4 = {
-	value = pp_cplan_bm_copper_mine_deep_4_1
+pp_cplan_bs_copper_mine_deep_5 = {
+	value = pp_cplan_bm_copper_mine_deep_5_1
 }
 pp_cplan_bz_est_copper_mine_deep = {
 	value = 0
@@ -7068,6 +7236,7 @@ pp_cplan_bz_est_copper_mine_deep = {
 	add = pp_cplan_bs_copper_mine_deep_2
 	add = pp_cplan_bs_copper_mine_deep_3
 	add = pp_cplan_bs_copper_mine_deep_4
+	add = pp_cplan_bs_copper_mine_deep_5
 }
 pp_cplan_bz_roi_copper_mine_deep = {
 	value = pp_cplan_bz_est_copper_mine_deep
@@ -7869,6 +8038,18 @@ pp_cplan_bs_engineered_brine_saltworks_1 = {
 }
 pp_cplan_bm_engineered_brine_saltworks_2_1 = {
 	value = 0
+	if = {
+		limit = { pp_great_site_allows_salt_age_5 = yes var:pp_site_salt >= 3 }
+		add = { value = "market.market_price(goods:salt)" multiply = { value = modifier:local_salt_output_modifier add = 1 min = 0 } multiply = 0.069 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.069 }
+	}
+}
+pp_cplan_bs_engineered_brine_saltworks_2 = {
+	value = pp_cplan_bm_engineered_brine_saltworks_2_1
+	min = 0
+}
+pp_cplan_bm_engineered_brine_saltworks_3_1 = {
+	value = 0
 	add = { value = "market.market_price(goods:salt)" multiply = { value = modifier:local_salt_output_modifier add = 1 min = 0 } multiply = 0.33 }
 	subtract = { value = "market.market_price(goods:clay)" multiply = 0.18 }
 	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.5 }
@@ -7876,11 +8057,11 @@ pp_cplan_bm_engineered_brine_saltworks_2_1 = {
 	subtract = { value = "market.market_price(goods:pottery)" multiply = 0.21 }
 	subtract = { value = "market.market_price(goods:tools)" multiply = 0.068 }
 }
-pp_cplan_bs_engineered_brine_saltworks_2 = {
-	value = pp_cplan_bm_engineered_brine_saltworks_2_1
+pp_cplan_bs_engineered_brine_saltworks_3 = {
+	value = pp_cplan_bm_engineered_brine_saltworks_3_1
 	min = 0
 }
-pp_cplan_bm_engineered_brine_saltworks_3_1 = {
+pp_cplan_bm_engineered_brine_saltworks_4_1 = {
 	value = 0
 	add = { value = "market.market_price(goods:salt)" multiply = { value = modifier:local_salt_output_modifier add = 1 min = 0 } multiply = 0.363 }
 	subtract = { value = "market.market_price(goods:clay)" multiply = 0.36 }
@@ -7889,17 +8070,17 @@ pp_cplan_bm_engineered_brine_saltworks_3_1 = {
 	subtract = { value = "market.market_price(goods:pottery)" multiply = 0.2 }
 	subtract = { value = "market.market_price(goods:tools)" multiply = 0.062 }
 }
-pp_cplan_bs_engineered_brine_saltworks_3 = {
-	value = pp_cplan_bm_engineered_brine_saltworks_3_1
+pp_cplan_bs_engineered_brine_saltworks_4 = {
+	value = pp_cplan_bm_engineered_brine_saltworks_4_1
 	min = 0
 }
-pp_cplan_bm_engineered_brine_saltworks_4_1 = {
+pp_cplan_bm_engineered_brine_saltworks_5_1 = {
 	value = 0
 	add = { value = "market.market_price(goods:salt)" multiply = { value = modifier:local_salt_output_modifier add = 1 min = 0 } multiply = 0.004 }
 	subtract = { value = "market.market_price(goods:offset)" multiply = 0.019 }
 }
-pp_cplan_bs_engineered_brine_saltworks_4 = {
-	value = pp_cplan_bm_engineered_brine_saltworks_4_1
+pp_cplan_bs_engineered_brine_saltworks_5 = {
+	value = pp_cplan_bm_engineered_brine_saltworks_5_1
 }
 pp_cplan_bz_est_engineered_brine_saltworks = {
 	value = 0
@@ -7907,6 +8088,7 @@ pp_cplan_bz_est_engineered_brine_saltworks = {
 	add = pp_cplan_bs_engineered_brine_saltworks_2
 	add = pp_cplan_bs_engineered_brine_saltworks_3
 	add = pp_cplan_bs_engineered_brine_saltworks_4
+	add = pp_cplan_bs_engineered_brine_saltworks_5
 }
 pp_cplan_bz_roi_engineered_brine_saltworks = {
 	value = pp_cplan_bz_est_engineered_brine_saltworks
@@ -8453,38 +8635,29 @@ pp_cplan_bs_fishing_village_2 = {
 }
 pp_cplan_bm_fishing_village_3_1 = {
 	value = 0
+	if = {
+		limit = { pp_great_site_allows_fish_age_1 = yes var:pp_site_fish >= 3 }
+		add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.042 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.008 }
+	}
+}
+pp_cplan_bs_fishing_village_3 = {
+	value = pp_cplan_bm_fishing_village_3_1
+	min = 0
+}
+pp_cplan_bm_fishing_village_4_1 = {
+	value = 0
 	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.04 }
 	subtract = { value = "market.market_price(goods:clay)" multiply = 0.018 }
 	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.011 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.007 }
 }
-pp_cplan_bm_fishing_village_3_2 = {
+pp_cplan_bm_fishing_village_4_2 = {
 	value = 0
 	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.059 }
 	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.011 }
 	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.015 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.011 }
-}
-pp_cplan_bs_fishing_village_3 = {
-	value = pp_cplan_bm_fishing_village_3_1
-	min = pp_cplan_bm_fishing_village_3_2
-	min = 0
-}
-pp_cplan_bm_fishing_village_4_1 = {
-	value = 0
-	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.085 }
-	subtract = { value = "market.market_price(goods:ivory)" multiply = 0.011 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.017 }
-	subtract = { value = "market.market_price(goods:salt)" multiply = 0.004 }
-}
-pp_cplan_bm_fishing_village_4_2 = {
-	value = 0
-	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.279 }
-	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.035 }
-	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.04 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.051 }
-	subtract = { value = "market.market_price(goods:salt)" multiply = 0.012 }
-	subtract = { value = "market.market_price(goods:tools)" multiply = 0.009 }
 }
 pp_cplan_bs_fishing_village_4 = {
 	value = pp_cplan_bm_fishing_village_4_1
@@ -8493,27 +8666,48 @@ pp_cplan_bs_fishing_village_4 = {
 }
 pp_cplan_bm_fishing_village_5_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 0.72 }
-	subtract = { value = "market.market_price(goods:fish)" multiply = 0.067 }
+	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.085 }
+	subtract = { value = "market.market_price(goods:ivory)" multiply = 0.011 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.017 }
+	subtract = { value = "market.market_price(goods:salt)" multiply = 0.004 }
+}
+pp_cplan_bm_fishing_village_5_2 = {
+	value = 0
+	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.279 }
+	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.035 }
+	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.04 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.051 }
+	subtract = { value = "market.market_price(goods:salt)" multiply = 0.012 }
+	subtract = { value = "market.market_price(goods:tools)" multiply = 0.009 }
 }
 pp_cplan_bs_fishing_village_5 = {
 	value = pp_cplan_bm_fishing_village_5_1
+	min = pp_cplan_bm_fishing_village_5_2
+	min = 0
 }
 pp_cplan_bm_fishing_village_6_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.092 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.08 }
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 0.72 }
+	subtract = { value = "market.market_price(goods:fish)" multiply = 0.067 }
 }
 pp_cplan_bs_fishing_village_6 = {
 	value = pp_cplan_bm_fishing_village_6_1
 }
 pp_cplan_bm_fishing_village_7_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.018 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.092 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.08 }
 }
 pp_cplan_bs_fishing_village_7 = {
 	value = pp_cplan_bm_fishing_village_7_1
+}
+pp_cplan_bm_fishing_village_8_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.018 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+}
+pp_cplan_bs_fishing_village_8 = {
+	value = pp_cplan_bm_fishing_village_8_1
 }
 pp_cplan_bz_est_fishing_village = {
 	value = 0
@@ -8524,6 +8718,7 @@ pp_cplan_bz_est_fishing_village = {
 	add = pp_cplan_bs_fishing_village_5
 	add = pp_cplan_bs_fishing_village_6
 	add = pp_cplan_bs_fishing_village_7
+	add = pp_cplan_bs_fishing_village_8
 }
 pp_cplan_bz_roi_fishing_village = {
 	value = pp_cplan_bz_est_fishing_village
@@ -8849,11 +9044,11 @@ pp_cplan_bs_gem_gravel_pit_2 = {
 }
 pp_cplan_bm_gem_gravel_pit_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:gems)" multiply = { value = modifier:local_gems_output_modifier add = 1 min = 0 } multiply = 0.385 }
-	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.13 }
-	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.37 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.38 }
-	subtract = { value = "market.market_price(goods:tools)" multiply = 0.049 }
+	if = {
+		limit = { pp_great_site_allows_gems_age_1 = yes var:pp_site_gems >= 3 }
+		add = { value = "market.market_price(goods:gems)" multiply = { value = modifier:local_gems_output_modifier add = 1 min = 0 } multiply = 0.082 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.066 }
+	}
 }
 pp_cplan_bs_gem_gravel_pit_3 = {
 	value = pp_cplan_bm_gem_gravel_pit_3_1
@@ -8861,11 +9056,23 @@ pp_cplan_bs_gem_gravel_pit_3 = {
 }
 pp_cplan_bm_gem_gravel_pit_4_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:gems)" multiply = { value = modifier:local_gems_output_modifier add = 1 min = 0 } multiply = 0.004 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.015 }
+	add = { value = "market.market_price(goods:gems)" multiply = { value = modifier:local_gems_output_modifier add = 1 min = 0 } multiply = 0.385 }
+	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.13 }
+	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.37 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.38 }
+	subtract = { value = "market.market_price(goods:tools)" multiply = 0.049 }
 }
 pp_cplan_bs_gem_gravel_pit_4 = {
 	value = pp_cplan_bm_gem_gravel_pit_4_1
+	min = 0
+}
+pp_cplan_bm_gem_gravel_pit_5_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:gems)" multiply = { value = modifier:local_gems_output_modifier add = 1 min = 0 } multiply = 0.004 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.015 }
+}
+pp_cplan_bs_gem_gravel_pit_5 = {
+	value = pp_cplan_bm_gem_gravel_pit_5_1
 }
 pp_cplan_bz_est_gem_gravel_pit = {
 	value = 0
@@ -8873,6 +9080,7 @@ pp_cplan_bz_est_gem_gravel_pit = {
 	add = pp_cplan_bs_gem_gravel_pit_2
 	add = pp_cplan_bs_gem_gravel_pit_3
 	add = pp_cplan_bs_gem_gravel_pit_4
+	add = pp_cplan_bs_gem_gravel_pit_5
 }
 pp_cplan_bz_roi_gem_gravel_pit = {
 	value = pp_cplan_bz_est_gem_gravel_pit
@@ -8910,11 +9118,11 @@ pp_cplan_bs_gem_sluice_2 = {
 }
 pp_cplan_bm_gem_sluice_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:gems)" multiply = { value = modifier:local_gems_output_modifier add = 1 min = 0 } multiply = 0.476 }
-	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.14 }
-	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.52 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.37 }
-	subtract = { value = "market.market_price(goods:tools)" multiply = 0.068 }
+	if = {
+		limit = { pp_great_site_allows_gems_age_4 = yes var:pp_site_gems >= 3 }
+		add = { value = "market.market_price(goods:gems)" multiply = { value = modifier:local_gems_output_modifier add = 1 min = 0 } multiply = 0.097 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.078 }
+	}
 }
 pp_cplan_bs_gem_sluice_3 = {
 	value = pp_cplan_bm_gem_sluice_3_1
@@ -8922,11 +9130,23 @@ pp_cplan_bs_gem_sluice_3 = {
 }
 pp_cplan_bm_gem_sluice_4_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:gems)" multiply = { value = modifier:local_gems_output_modifier add = 1 min = 0 } multiply = 0.004 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.015 }
+	add = { value = "market.market_price(goods:gems)" multiply = { value = modifier:local_gems_output_modifier add = 1 min = 0 } multiply = 0.476 }
+	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.14 }
+	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.52 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.37 }
+	subtract = { value = "market.market_price(goods:tools)" multiply = 0.068 }
 }
 pp_cplan_bs_gem_sluice_4 = {
 	value = pp_cplan_bm_gem_sluice_4_1
+	min = 0
+}
+pp_cplan_bm_gem_sluice_5_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:gems)" multiply = { value = modifier:local_gems_output_modifier add = 1 min = 0 } multiply = 0.004 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.015 }
+}
+pp_cplan_bs_gem_sluice_5 = {
+	value = pp_cplan_bm_gem_sluice_5_1
 }
 pp_cplan_bz_est_gem_sluice = {
 	value = 0
@@ -8934,6 +9154,7 @@ pp_cplan_bz_est_gem_sluice = {
 	add = pp_cplan_bs_gem_sluice_2
 	add = pp_cplan_bs_gem_sluice_3
 	add = pp_cplan_bs_gem_sluice_4
+	add = pp_cplan_bs_gem_sluice_5
 }
 pp_cplan_bz_roi_gem_sluice = {
 	value = pp_cplan_bz_est_gem_sluice
@@ -9662,11 +9883,11 @@ pp_cplan_bs_inland_saltworks_1 = {
 }
 pp_cplan_bm_inland_saltworks_2_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:salt)" multiply = { value = modifier:local_salt_output_modifier add = 1 min = 0 } multiply = 0.233 }
-	subtract = { value = "market.market_price(goods:clay)" multiply = 0.14 }
-	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.34 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.32 }
-	subtract = { value = "market.market_price(goods:pottery)" multiply = 0.2 }
+	if = {
+		limit = { pp_great_site_allows_salt_age_1 = yes var:pp_site_salt >= 3 }
+		add = { value = "market.market_price(goods:salt)" multiply = { value = modifier:local_salt_output_modifier add = 1 min = 0 } multiply = 0.013 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.013 }
+	}
 }
 pp_cplan_bs_inland_saltworks_2 = {
 	value = pp_cplan_bm_inland_saltworks_2_1
@@ -9674,17 +9895,30 @@ pp_cplan_bs_inland_saltworks_2 = {
 }
 pp_cplan_bm_inland_saltworks_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:salt)" multiply = { value = modifier:local_salt_output_modifier add = 1 min = 0 } multiply = 0.004 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.019 }
+	add = { value = "market.market_price(goods:salt)" multiply = { value = modifier:local_salt_output_modifier add = 1 min = 0 } multiply = 0.233 }
+	subtract = { value = "market.market_price(goods:clay)" multiply = 0.14 }
+	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.34 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.32 }
+	subtract = { value = "market.market_price(goods:pottery)" multiply = 0.2 }
 }
 pp_cplan_bs_inland_saltworks_3 = {
 	value = pp_cplan_bm_inland_saltworks_3_1
+	min = 0
+}
+pp_cplan_bm_inland_saltworks_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:salt)" multiply = { value = modifier:local_salt_output_modifier add = 1 min = 0 } multiply = 0.004 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.019 }
+}
+pp_cplan_bs_inland_saltworks_4 = {
+	value = pp_cplan_bm_inland_saltworks_4_1
 }
 pp_cplan_bz_est_inland_saltworks = {
 	value = 0
 	add = pp_cplan_bs_inland_saltworks_1
 	add = pp_cplan_bs_inland_saltworks_2
 	add = pp_cplan_bs_inland_saltworks_3
+	add = pp_cplan_bs_inland_saltworks_4
 }
 pp_cplan_bz_roi_inland_saltworks = {
 	value = pp_cplan_bz_est_inland_saltworks
@@ -10225,12 +10459,24 @@ pp_cplan_bs_lead_mine_2 = {
 }
 pp_cplan_bm_lead_mine_3_1 = {
 	value = 0
+	if = {
+		limit = { pp_great_site_allows_lead_age_1 = yes var:pp_site_lead >= 3 }
+		add = { value = "market.market_price(goods:lead)" multiply = { value = modifier:local_lead_output_modifier add = 1 min = 0 } multiply = 0.135 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.054 }
+	}
+}
+pp_cplan_bs_lead_mine_3 = {
+	value = pp_cplan_bm_lead_mine_3_1
+	min = 0
+}
+pp_cplan_bm_lead_mine_4_1 = {
+	value = 0
 	add = { value = "market.market_price(goods:lead)" multiply = { value = modifier:local_lead_output_modifier add = 1 min = 0 } multiply = 0.504 }
 	subtract = { value = "market.market_price(goods:beeswax)" multiply = 0.067 }
 	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.22 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.43 }
 }
-pp_cplan_bm_lead_mine_3_2 = {
+pp_cplan_bm_lead_mine_4_2 = {
 	value = 0
 	add = { value = "market.market_price(goods:lead)" multiply = { value = modifier:local_lead_output_modifier add = 1 min = 0 } multiply = 0.63 }
 	subtract = { value = "market.market_price(goods:beeswax)" multiply = 0.029 }
@@ -10239,18 +10485,18 @@ pp_cplan_bm_lead_mine_3_2 = {
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.3 }
 	subtract = { value = "market.market_price(goods:tools)" multiply = 0.044 }
 }
-pp_cplan_bs_lead_mine_3 = {
-	value = pp_cplan_bm_lead_mine_3_1
-	min = pp_cplan_bm_lead_mine_3_2
+pp_cplan_bs_lead_mine_4 = {
+	value = pp_cplan_bm_lead_mine_4_1
+	min = pp_cplan_bm_lead_mine_4_2
 	min = 0
 }
-pp_cplan_bm_lead_mine_4_1 = {
+pp_cplan_bm_lead_mine_5_1 = {
 	value = 0
 	add = { value = "market.market_price(goods:lead)" multiply = { value = modifier:local_lead_output_modifier add = 1 min = 0 } multiply = 0.009 }
 	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
 }
-pp_cplan_bs_lead_mine_4 = {
-	value = pp_cplan_bm_lead_mine_4_1
+pp_cplan_bs_lead_mine_5 = {
+	value = pp_cplan_bm_lead_mine_5_1
 }
 pp_cplan_bz_est_lead_mine = {
 	value = 0
@@ -10258,6 +10504,7 @@ pp_cplan_bz_est_lead_mine = {
 	add = pp_cplan_bs_lead_mine_2
 	add = pp_cplan_bs_lead_mine_3
 	add = pp_cplan_bs_lead_mine_4
+	add = pp_cplan_bs_lead_mine_5
 }
 pp_cplan_bz_roi_lead_mine = {
 	value = pp_cplan_bz_est_lead_mine
@@ -10298,12 +10545,11 @@ pp_cplan_bs_lead_mine_bole_smelting_2 = {
 }
 pp_cplan_bm_lead_mine_bole_smelting_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:lead)" multiply = { value = modifier:local_lead_output_modifier add = 1 min = 0 } multiply = 0.952 }
-	subtract = { value = "market.market_price(goods:beeswax)" multiply = 0.055 }
-	subtract = { value = "market.market_price(goods:coal)" multiply = 0.2 }
-	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.36 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.35 }
-	subtract = { value = "market.market_price(goods:tools)" multiply = 0.068 }
+	if = {
+		limit = { pp_great_site_allows_lead_age_4 = yes var:pp_site_lead >= 3 }
+		add = { value = "market.market_price(goods:lead)" multiply = { value = modifier:local_lead_output_modifier add = 1 min = 0 } multiply = 0.186 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.074 }
+	}
 }
 pp_cplan_bs_lead_mine_bole_smelting_3 = {
 	value = pp_cplan_bm_lead_mine_bole_smelting_3_1
@@ -10311,11 +10557,24 @@ pp_cplan_bs_lead_mine_bole_smelting_3 = {
 }
 pp_cplan_bm_lead_mine_bole_smelting_4_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:lead)" multiply = { value = modifier:local_lead_output_modifier add = 1 min = 0 } multiply = 0.009 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+	add = { value = "market.market_price(goods:lead)" multiply = { value = modifier:local_lead_output_modifier add = 1 min = 0 } multiply = 0.952 }
+	subtract = { value = "market.market_price(goods:beeswax)" multiply = 0.055 }
+	subtract = { value = "market.market_price(goods:coal)" multiply = 0.2 }
+	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.36 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.35 }
+	subtract = { value = "market.market_price(goods:tools)" multiply = 0.068 }
 }
 pp_cplan_bs_lead_mine_bole_smelting_4 = {
 	value = pp_cplan_bm_lead_mine_bole_smelting_4_1
+	min = 0
+}
+pp_cplan_bm_lead_mine_bole_smelting_5_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:lead)" multiply = { value = modifier:local_lead_output_modifier add = 1 min = 0 } multiply = 0.009 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+}
+pp_cplan_bs_lead_mine_bole_smelting_5 = {
+	value = pp_cplan_bm_lead_mine_bole_smelting_5_1
 }
 pp_cplan_bz_est_lead_mine_bole_smelting = {
 	value = 0
@@ -10323,6 +10582,7 @@ pp_cplan_bz_est_lead_mine_bole_smelting = {
 	add = pp_cplan_bs_lead_mine_bole_smelting_2
 	add = pp_cplan_bs_lead_mine_bole_smelting_3
 	add = pp_cplan_bs_lead_mine_bole_smelting_4
+	add = pp_cplan_bs_lead_mine_bole_smelting_5
 }
 pp_cplan_bz_roi_lead_mine_bole_smelting = {
 	value = pp_cplan_bz_est_lead_mine_bole_smelting
@@ -10363,12 +10623,11 @@ pp_cplan_bs_lead_mine_cupola_smelting_2 = {
 }
 pp_cplan_bm_lead_mine_cupola_smelting_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:lead)" multiply = { value = modifier:local_lead_output_modifier add = 1 min = 0 } multiply = 1.22 }
-	subtract = { value = "market.market_price(goods:beeswax)" multiply = 0.073 }
-	subtract = { value = "market.market_price(goods:coal)" multiply = 0.41 }
-	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.37 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.31 }
-	subtract = { value = "market.market_price(goods:tools)" multiply = 0.091 }
+	if = {
+		limit = { pp_great_site_allows_lead_age_6 = yes var:pp_site_lead >= 3 }
+		add = { value = "market.market_price(goods:lead)" multiply = { value = modifier:local_lead_output_modifier add = 1 min = 0 } multiply = 0.228 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.091 }
+	}
 }
 pp_cplan_bs_lead_mine_cupola_smelting_3 = {
 	value = pp_cplan_bm_lead_mine_cupola_smelting_3_1
@@ -10376,11 +10635,24 @@ pp_cplan_bs_lead_mine_cupola_smelting_3 = {
 }
 pp_cplan_bm_lead_mine_cupola_smelting_4_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:lead)" multiply = { value = modifier:local_lead_output_modifier add = 1 min = 0 } multiply = 0.009 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+	add = { value = "market.market_price(goods:lead)" multiply = { value = modifier:local_lead_output_modifier add = 1 min = 0 } multiply = 1.22 }
+	subtract = { value = "market.market_price(goods:beeswax)" multiply = 0.073 }
+	subtract = { value = "market.market_price(goods:coal)" multiply = 0.41 }
+	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.37 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.31 }
+	subtract = { value = "market.market_price(goods:tools)" multiply = 0.091 }
 }
 pp_cplan_bs_lead_mine_cupola_smelting_4 = {
 	value = pp_cplan_bm_lead_mine_cupola_smelting_4_1
+	min = 0
+}
+pp_cplan_bm_lead_mine_cupola_smelting_5_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:lead)" multiply = { value = modifier:local_lead_output_modifier add = 1 min = 0 } multiply = 0.009 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+}
+pp_cplan_bs_lead_mine_cupola_smelting_5 = {
+	value = pp_cplan_bm_lead_mine_cupola_smelting_5_1
 }
 pp_cplan_bz_est_lead_mine_cupola_smelting = {
 	value = 0
@@ -10388,6 +10660,7 @@ pp_cplan_bz_est_lead_mine_cupola_smelting = {
 	add = pp_cplan_bs_lead_mine_cupola_smelting_2
 	add = pp_cplan_bs_lead_mine_cupola_smelting_3
 	add = pp_cplan_bs_lead_mine_cupola_smelting_4
+	add = pp_cplan_bs_lead_mine_cupola_smelting_5
 }
 pp_cplan_bz_roi_lead_mine_cupola_smelting = {
 	value = pp_cplan_bz_est_lead_mine_cupola_smelting
@@ -11124,10 +11397,11 @@ pp_cplan_bs_managed_cocoa_grove_1 = {
 }
 pp_cplan_bm_managed_cocoa_grove_2_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:cocoa)" multiply = { value = modifier:local_cocoa_output_modifier add = 1 subtract = scope:pp_cplan_hv_cocoa min = 0 } multiply = 0.634 }
-	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.12 }
-	subtract = { value = "market.market_price(goods:furniture)" multiply = 0.31 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.35 }
+	if = {
+		limit = { pp_great_site_allows_cocoa_age_3 = yes var:pp_site_cocoa >= 3 }
+		add = { value = "market.market_price(goods:cocoa)" multiply = { value = modifier:local_cocoa_output_modifier add = 1 subtract = scope:pp_cplan_hv_cocoa min = 0 } multiply = 0.237 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.19 }
+	}
 }
 pp_cplan_bs_managed_cocoa_grove_2 = {
 	value = pp_cplan_bm_managed_cocoa_grove_2_1
@@ -11135,10 +11409,10 @@ pp_cplan_bs_managed_cocoa_grove_2 = {
 }
 pp_cplan_bm_managed_cocoa_grove_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:cocoa)" multiply = { value = modifier:local_cocoa_output_modifier add = 1 subtract = scope:pp_cplan_hv_cocoa min = 0 } multiply = 0.647 }
-	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.23 }
-	subtract = { value = "market.market_price(goods:furniture)" multiply = 0.25 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.34 }
+	add = { value = "market.market_price(goods:cocoa)" multiply = { value = modifier:local_cocoa_output_modifier add = 1 subtract = scope:pp_cplan_hv_cocoa min = 0 } multiply = 0.634 }
+	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.12 }
+	subtract = { value = "market.market_price(goods:furniture)" multiply = 0.31 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.35 }
 }
 pp_cplan_bs_managed_cocoa_grove_3 = {
 	value = pp_cplan_bm_managed_cocoa_grove_3_1
@@ -11146,11 +11420,22 @@ pp_cplan_bs_managed_cocoa_grove_3 = {
 }
 pp_cplan_bm_managed_cocoa_grove_4_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:cocoa)" multiply = { value = modifier:local_cocoa_output_modifier add = 1 subtract = scope:pp_cplan_hv_cocoa min = 0 } multiply = 0.004 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.015 }
+	add = { value = "market.market_price(goods:cocoa)" multiply = { value = modifier:local_cocoa_output_modifier add = 1 subtract = scope:pp_cplan_hv_cocoa min = 0 } multiply = 0.647 }
+	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.23 }
+	subtract = { value = "market.market_price(goods:furniture)" multiply = 0.25 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.34 }
 }
 pp_cplan_bs_managed_cocoa_grove_4 = {
 	value = pp_cplan_bm_managed_cocoa_grove_4_1
+	min = 0
+}
+pp_cplan_bm_managed_cocoa_grove_5_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:cocoa)" multiply = { value = modifier:local_cocoa_output_modifier add = 1 subtract = scope:pp_cplan_hv_cocoa min = 0 } multiply = 0.004 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.015 }
+}
+pp_cplan_bs_managed_cocoa_grove_5 = {
+	value = pp_cplan_bm_managed_cocoa_grove_5_1
 }
 pp_cplan_bz_est_managed_cocoa_grove = {
 	value = 0
@@ -11158,6 +11443,7 @@ pp_cplan_bz_est_managed_cocoa_grove = {
 	add = pp_cplan_bs_managed_cocoa_grove_2
 	add = pp_cplan_bs_managed_cocoa_grove_3
 	add = pp_cplan_bs_managed_cocoa_grove_4
+	add = pp_cplan_bs_managed_cocoa_grove_5
 }
 pp_cplan_bz_roi_managed_cocoa_grove = {
 	value = pp_cplan_bz_est_managed_cocoa_grove
@@ -11273,10 +11559,11 @@ pp_cplan_bs_managed_pepper_garden_1 = {
 }
 pp_cplan_bm_managed_pepper_garden_2_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:pepper)" multiply = { value = modifier:local_pepper_output_modifier add = 1 subtract = scope:pp_cplan_hv_pepper min = 0 } multiply = 0.24 }
-	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.094 }
-	subtract = { value = "market.market_price(goods:furniture)" multiply = 0.12 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.17 }
+	if = {
+		limit = { pp_great_site_allows_pepper_age_3 = yes var:pp_site_pepper >= 3 }
+		add = { value = "market.market_price(goods:pepper)" multiply = { value = modifier:local_pepper_output_modifier add = 1 subtract = scope:pp_cplan_hv_pepper min = 0 } multiply = 0.135 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.135 }
+	}
 }
 pp_cplan_bs_managed_pepper_garden_2 = {
 	value = pp_cplan_bm_managed_pepper_garden_2_1
@@ -11284,10 +11571,10 @@ pp_cplan_bs_managed_pepper_garden_2 = {
 }
 pp_cplan_bm_managed_pepper_garden_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:pepper)" multiply = { value = modifier:local_pepper_output_modifier add = 1 subtract = scope:pp_cplan_hv_pepper min = 0 } multiply = 0.42 }
-	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.25 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.19 }
-	subtract = { value = "market.market_price(goods:pottery)" multiply = 0.15 }
+	add = { value = "market.market_price(goods:pepper)" multiply = { value = modifier:local_pepper_output_modifier add = 1 subtract = scope:pp_cplan_hv_pepper min = 0 } multiply = 0.24 }
+	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.094 }
+	subtract = { value = "market.market_price(goods:furniture)" multiply = 0.12 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.17 }
 }
 pp_cplan_bs_managed_pepper_garden_3 = {
 	value = pp_cplan_bm_managed_pepper_garden_3_1
@@ -11295,11 +11582,22 @@ pp_cplan_bs_managed_pepper_garden_3 = {
 }
 pp_cplan_bm_managed_pepper_garden_4_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:pepper)" multiply = { value = modifier:local_pepper_output_modifier add = 1 subtract = scope:pp_cplan_hv_pepper min = 0 } multiply = 0.004 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.019 }
+	add = { value = "market.market_price(goods:pepper)" multiply = { value = modifier:local_pepper_output_modifier add = 1 subtract = scope:pp_cplan_hv_pepper min = 0 } multiply = 0.42 }
+	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.25 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.19 }
+	subtract = { value = "market.market_price(goods:pottery)" multiply = 0.15 }
 }
 pp_cplan_bs_managed_pepper_garden_4 = {
 	value = pp_cplan_bm_managed_pepper_garden_4_1
+	min = 0
+}
+pp_cplan_bm_managed_pepper_garden_5_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:pepper)" multiply = { value = modifier:local_pepper_output_modifier add = 1 subtract = scope:pp_cplan_hv_pepper min = 0 } multiply = 0.004 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.019 }
+}
+pp_cplan_bs_managed_pepper_garden_5 = {
+	value = pp_cplan_bm_managed_pepper_garden_5_1
 }
 pp_cplan_bz_est_managed_pepper_garden = {
 	value = 0
@@ -11307,6 +11605,7 @@ pp_cplan_bz_est_managed_pepper_garden = {
 	add = pp_cplan_bs_managed_pepper_garden_2
 	add = pp_cplan_bs_managed_pepper_garden_3
 	add = pp_cplan_bs_managed_pepper_garden_4
+	add = pp_cplan_bs_managed_pepper_garden_5
 }
 pp_cplan_bz_roi_managed_pepper_garden = {
 	value = pp_cplan_bz_est_managed_pepper_garden
@@ -11343,12 +11642,11 @@ pp_cplan_bs_marble_quarry_2 = {
 }
 pp_cplan_bm_marble_quarry_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:marble)" multiply = { value = modifier:local_marble_output_modifier add = 1 min = 0 } multiply = 0.301 }
-	subtract = { value = "market.market_price(goods:leather)" multiply = 0.065 }
-	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.29 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.37 }
-	subtract = { value = "market.market_price(goods:sand)" multiply = 0.26 }
-	subtract = { value = "market.market_price(goods:tools)" multiply = 0.053 }
+	if = {
+		limit = { pp_great_site_allows_marble_age_1 = yes var:pp_site_marble >= 3 }
+		add = { value = "market.market_price(goods:marble)" multiply = { value = modifier:local_marble_output_modifier add = 1 min = 0 } multiply = 0.063 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.063 }
+	}
 }
 pp_cplan_bs_marble_quarry_3 = {
 	value = pp_cplan_bm_marble_quarry_3_1
@@ -11356,11 +11654,24 @@ pp_cplan_bs_marble_quarry_3 = {
 }
 pp_cplan_bm_marble_quarry_4_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:marble)" multiply = { value = modifier:local_marble_output_modifier add = 1 min = 0 } multiply = 0.004 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.019 }
+	add = { value = "market.market_price(goods:marble)" multiply = { value = modifier:local_marble_output_modifier add = 1 min = 0 } multiply = 0.301 }
+	subtract = { value = "market.market_price(goods:leather)" multiply = 0.065 }
+	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.29 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.37 }
+	subtract = { value = "market.market_price(goods:sand)" multiply = 0.26 }
+	subtract = { value = "market.market_price(goods:tools)" multiply = 0.053 }
 }
 pp_cplan_bs_marble_quarry_4 = {
 	value = pp_cplan_bm_marble_quarry_4_1
+	min = 0
+}
+pp_cplan_bm_marble_quarry_5_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:marble)" multiply = { value = modifier:local_marble_output_modifier add = 1 min = 0 } multiply = 0.004 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.019 }
+}
+pp_cplan_bs_marble_quarry_5 = {
+	value = pp_cplan_bm_marble_quarry_5_1
 }
 pp_cplan_bz_est_marble_quarry = {
 	value = 0
@@ -11368,6 +11679,7 @@ pp_cplan_bz_est_marble_quarry = {
 	add = pp_cplan_bs_marble_quarry_2
 	add = pp_cplan_bs_marble_quarry_3
 	add = pp_cplan_bs_marble_quarry_4
+	add = pp_cplan_bs_marble_quarry_5
 }
 pp_cplan_bz_roi_marble_quarry = {
 	value = pp_cplan_bz_est_marble_quarry
@@ -11404,12 +11716,11 @@ pp_cplan_bs_marble_saw_yard_2 = {
 }
 pp_cplan_bm_marble_saw_yard_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:marble)" multiply = { value = modifier:local_marble_output_modifier add = 1 min = 0 } multiply = 0.35 }
-	subtract = { value = "market.market_price(goods:leather)" multiply = 0.056 }
-	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.33 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.42 }
-	subtract = { value = "market.market_price(goods:sand)" multiply = 0.44 }
-	subtract = { value = "market.market_price(goods:tools)" multiply = 0.062 }
+	if = {
+		limit = { pp_great_site_allows_marble_age_2 = yes var:pp_site_marble >= 3 }
+		add = { value = "market.market_price(goods:marble)" multiply = { value = modifier:local_marble_output_modifier add = 1 min = 0 } multiply = 0.074 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.074 }
+	}
 }
 pp_cplan_bs_marble_saw_yard_3 = {
 	value = pp_cplan_bm_marble_saw_yard_3_1
@@ -11417,11 +11728,24 @@ pp_cplan_bs_marble_saw_yard_3 = {
 }
 pp_cplan_bm_marble_saw_yard_4_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:marble)" multiply = { value = modifier:local_marble_output_modifier add = 1 min = 0 } multiply = 0.004 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.019 }
+	add = { value = "market.market_price(goods:marble)" multiply = { value = modifier:local_marble_output_modifier add = 1 min = 0 } multiply = 0.35 }
+	subtract = { value = "market.market_price(goods:leather)" multiply = 0.056 }
+	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.33 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.42 }
+	subtract = { value = "market.market_price(goods:sand)" multiply = 0.44 }
+	subtract = { value = "market.market_price(goods:tools)" multiply = 0.062 }
 }
 pp_cplan_bs_marble_saw_yard_4 = {
 	value = pp_cplan_bm_marble_saw_yard_4_1
+	min = 0
+}
+pp_cplan_bm_marble_saw_yard_5_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:marble)" multiply = { value = modifier:local_marble_output_modifier add = 1 min = 0 } multiply = 0.004 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.019 }
+}
+pp_cplan_bs_marble_saw_yard_5 = {
+	value = pp_cplan_bm_marble_saw_yard_5_1
 }
 pp_cplan_bz_est_marble_saw_yard = {
 	value = 0
@@ -11429,6 +11753,7 @@ pp_cplan_bz_est_marble_saw_yard = {
 	add = pp_cplan_bs_marble_saw_yard_2
 	add = pp_cplan_bs_marble_saw_yard_3
 	add = pp_cplan_bs_marble_saw_yard_4
+	add = pp_cplan_bs_marble_saw_yard_5
 }
 pp_cplan_bz_roi_marble_saw_yard = {
 	value = pp_cplan_bz_est_marble_saw_yard
@@ -12006,40 +12331,30 @@ pp_cplan_bs_net_curing_yard_2 = {
 }
 pp_cplan_bm_net_curing_yard_3_1 = {
 	value = 0
+	if = {
+		limit = { pp_great_site_allows_fish_age_2 = yes var:pp_site_fish >= 3 }
+		add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.069 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.014 }
+	}
+}
+pp_cplan_bs_net_curing_yard_3 = {
+	value = pp_cplan_bm_net_curing_yard_3_1
+	min = 0
+}
+pp_cplan_bm_net_curing_yard_4_1 = {
+	value = 0
 	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.055 }
 	subtract = { value = "market.market_price(goods:clay)" multiply = 0.021 }
 	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.013 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.01 }
 	subtract = { value = "market.market_price(goods:pottery)" multiply = 0.008 }
 }
-pp_cplan_bm_net_curing_yard_3_2 = {
+pp_cplan_bm_net_curing_yard_4_2 = {
 	value = 0
 	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.075 }
 	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.015 }
 	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.016 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.013 }
-}
-pp_cplan_bs_net_curing_yard_3 = {
-	value = pp_cplan_bm_net_curing_yard_3_1
-	min = pp_cplan_bm_net_curing_yard_3_2
-	min = 0
-}
-pp_cplan_bm_net_curing_yard_4_1 = {
-	value = 0
-	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.17 }
-	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.015 }
-	subtract = { value = "market.market_price(goods:ivory)" multiply = 0.009 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.025 }
-	subtract = { value = "market.market_price(goods:salt)" multiply = 0.007 }
-}
-pp_cplan_bm_net_curing_yard_4_2 = {
-	value = 0
-	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.43 }
-	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.048 }
-	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.028 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.082 }
-	subtract = { value = "market.market_price(goods:salt)" multiply = 0.039 }
-	subtract = { value = "market.market_price(goods:tools)" multiply = 0.009 }
 }
 pp_cplan_bs_net_curing_yard_4 = {
 	value = pp_cplan_bm_net_curing_yard_4_1
@@ -12048,27 +12363,49 @@ pp_cplan_bs_net_curing_yard_4 = {
 }
 pp_cplan_bm_net_curing_yard_5_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.008 }
-	subtract = { value = "market.market_price(goods:fish)" multiply = 0.093 }
+	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.17 }
+	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.015 }
+	subtract = { value = "market.market_price(goods:ivory)" multiply = 0.009 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.025 }
+	subtract = { value = "market.market_price(goods:salt)" multiply = 0.007 }
+}
+pp_cplan_bm_net_curing_yard_5_2 = {
+	value = 0
+	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.43 }
+	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.048 }
+	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.028 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.082 }
+	subtract = { value = "market.market_price(goods:salt)" multiply = 0.039 }
+	subtract = { value = "market.market_price(goods:tools)" multiply = 0.009 }
 }
 pp_cplan_bs_net_curing_yard_5 = {
 	value = pp_cplan_bm_net_curing_yard_5_1
+	min = pp_cplan_bm_net_curing_yard_5_2
+	min = 0
 }
 pp_cplan_bm_net_curing_yard_6_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.1 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.087 }
+	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 1.008 }
+	subtract = { value = "market.market_price(goods:fish)" multiply = 0.093 }
 }
 pp_cplan_bs_net_curing_yard_6 = {
 	value = pp_cplan_bm_net_curing_yard_6_1
 }
 pp_cplan_bm_net_curing_yard_7_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.018 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.1 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.087 }
 }
 pp_cplan_bs_net_curing_yard_7 = {
 	value = pp_cplan_bm_net_curing_yard_7_1
+}
+pp_cplan_bm_net_curing_yard_8_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 min = 0 } multiply = 0.018 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+}
+pp_cplan_bs_net_curing_yard_8 = {
+	value = pp_cplan_bm_net_curing_yard_8_1
 }
 pp_cplan_bz_est_net_curing_yard = {
 	value = 0
@@ -12079,6 +12416,7 @@ pp_cplan_bz_est_net_curing_yard = {
 	add = pp_cplan_bs_net_curing_yard_5
 	add = pp_cplan_bs_net_curing_yard_6
 	add = pp_cplan_bs_net_curing_yard_7
+	add = pp_cplan_bs_net_curing_yard_8
 }
 pp_cplan_bz_roi_net_curing_yard = {
 	value = pp_cplan_bz_est_net_curing_yard
@@ -12709,10 +13047,11 @@ pp_cplan_bs_pearl_fishery_1 = {
 }
 pp_cplan_bm_pearl_fishery_2_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:pearls)" multiply = { value = modifier:local_pearls_output_modifier add = 1 min = 0 } multiply = 0.078 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.072 }
-	subtract = { value = "market.market_price(goods:naval_supplies)" multiply = 0.022 }
-	subtract = { value = "market.market_price(goods:victuals)" multiply = 0.044 }
+	if = {
+		limit = { pp_great_site_allows_pearls_age_1 = yes var:pp_site_pearls >= 3 }
+		add = { value = "market.market_price(goods:pearls)" multiply = { value = modifier:local_pearls_output_modifier add = 1 min = 0 } multiply = 0.029 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.023 }
+	}
 }
 pp_cplan_bs_pearl_fishery_2 = {
 	value = pp_cplan_bm_pearl_fishery_2_1
@@ -12720,17 +13059,29 @@ pp_cplan_bs_pearl_fishery_2 = {
 }
 pp_cplan_bm_pearl_fishery_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:pearls)" multiply = { value = modifier:local_pearls_output_modifier add = 1 min = 0 } multiply = 0.004 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.015 }
+	add = { value = "market.market_price(goods:pearls)" multiply = { value = modifier:local_pearls_output_modifier add = 1 min = 0 } multiply = 0.078 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.072 }
+	subtract = { value = "market.market_price(goods:naval_supplies)" multiply = 0.022 }
+	subtract = { value = "market.market_price(goods:victuals)" multiply = 0.044 }
 }
 pp_cplan_bs_pearl_fishery_3 = {
 	value = pp_cplan_bm_pearl_fishery_3_1
+	min = 0
+}
+pp_cplan_bm_pearl_fishery_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:pearls)" multiply = { value = modifier:local_pearls_output_modifier add = 1 min = 0 } multiply = 0.004 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.015 }
+}
+pp_cplan_bs_pearl_fishery_4 = {
+	value = pp_cplan_bm_pearl_fishery_4_1
 }
 pp_cplan_bz_est_pearl_fishery = {
 	value = 0
 	add = pp_cplan_bs_pearl_fishery_1
 	add = pp_cplan_bs_pearl_fishery_2
 	add = pp_cplan_bs_pearl_fishery_3
+	add = pp_cplan_bs_pearl_fishery_4
 }
 pp_cplan_bz_roi_pearl_fishery = {
 	value = pp_cplan_bz_est_pearl_fishery
@@ -12748,10 +13099,11 @@ pp_cplan_bs_pepper_garden_1 = {
 }
 pp_cplan_bm_pepper_garden_2_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:pepper)" multiply = { value = modifier:local_pepper_output_modifier add = 1 subtract = scope:pp_cplan_hv_pepper min = 0 } multiply = 0.416 }
-	subtract = { value = "market.market_price(goods:coal)" multiply = 0.23 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.33 }
-	subtract = { value = "market.market_price(goods:pottery)" multiply = 0.46 }
+	if = {
+		limit = { pp_great_site_allows_pepper_age_1 = yes var:pp_site_pepper >= 3 }
+		add = { value = "market.market_price(goods:pepper)" multiply = { value = modifier:local_pepper_output_modifier add = 1 subtract = scope:pp_cplan_hv_pepper min = 0 } multiply = 0.088 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.088 }
+	}
 }
 pp_cplan_bs_pepper_garden_2 = {
 	value = pp_cplan_bm_pepper_garden_2_1
@@ -12759,17 +13111,29 @@ pp_cplan_bs_pepper_garden_2 = {
 }
 pp_cplan_bm_pepper_garden_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:pepper)" multiply = { value = modifier:local_pepper_output_modifier add = 1 subtract = scope:pp_cplan_hv_pepper min = 0 } multiply = 0.004 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.019 }
+	add = { value = "market.market_price(goods:pepper)" multiply = { value = modifier:local_pepper_output_modifier add = 1 subtract = scope:pp_cplan_hv_pepper min = 0 } multiply = 0.416 }
+	subtract = { value = "market.market_price(goods:coal)" multiply = 0.23 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.33 }
+	subtract = { value = "market.market_price(goods:pottery)" multiply = 0.46 }
 }
 pp_cplan_bs_pepper_garden_3 = {
 	value = pp_cplan_bm_pepper_garden_3_1
+	min = 0
+}
+pp_cplan_bm_pepper_garden_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:pepper)" multiply = { value = modifier:local_pepper_output_modifier add = 1 subtract = scope:pp_cplan_hv_pepper min = 0 } multiply = 0.004 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.019 }
+}
+pp_cplan_bs_pepper_garden_4 = {
+	value = pp_cplan_bm_pepper_garden_4_1
 }
 pp_cplan_bz_est_pepper_garden = {
 	value = 0
 	add = pp_cplan_bs_pepper_garden_1
 	add = pp_cplan_bs_pepper_garden_2
 	add = pp_cplan_bs_pepper_garden_3
+	add = pp_cplan_bs_pepper_garden_4
 }
 pp_cplan_bz_roi_pepper_garden = {
 	value = pp_cplan_bz_est_pepper_garden
@@ -13564,12 +13928,11 @@ pp_cplan_bs_quicksilver_retort_2 = {
 }
 pp_cplan_bm_quicksilver_retort_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:mercury)" multiply = { value = modifier:local_mercury_output_modifier add = 1 min = 0 } multiply = 0.61 }
-	subtract = { value = "market.market_price(goods:beeswax)" multiply = 0.083 }
-	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.41 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.33 }
-	subtract = { value = "market.market_price(goods:pottery)" multiply = 0.22 }
-	subtract = { value = "market.market_price(goods:tools)" multiply = 0.067 }
+	if = {
+		limit = { pp_great_site_allows_mercury_age_4 = yes var:pp_site_mercury >= 3 }
+		add = { value = "market.market_price(goods:mercury)" multiply = { value = modifier:local_mercury_output_modifier add = 1 min = 0 } multiply = 0.12 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.072 }
+	}
 }
 pp_cplan_bs_quicksilver_retort_3 = {
 	value = pp_cplan_bm_quicksilver_retort_3_1
@@ -13577,11 +13940,24 @@ pp_cplan_bs_quicksilver_retort_3 = {
 }
 pp_cplan_bm_quicksilver_retort_4_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:mercury)" multiply = { value = modifier:local_mercury_output_modifier add = 1 min = 0 } multiply = 0.006 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+	add = { value = "market.market_price(goods:mercury)" multiply = { value = modifier:local_mercury_output_modifier add = 1 min = 0 } multiply = 0.61 }
+	subtract = { value = "market.market_price(goods:beeswax)" multiply = 0.083 }
+	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.41 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.33 }
+	subtract = { value = "market.market_price(goods:pottery)" multiply = 0.22 }
+	subtract = { value = "market.market_price(goods:tools)" multiply = 0.067 }
 }
 pp_cplan_bs_quicksilver_retort_4 = {
 	value = pp_cplan_bm_quicksilver_retort_4_1
+	min = 0
+}
+pp_cplan_bm_quicksilver_retort_5_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:mercury)" multiply = { value = modifier:local_mercury_output_modifier add = 1 min = 0 } multiply = 0.006 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+}
+pp_cplan_bs_quicksilver_retort_5 = {
+	value = pp_cplan_bm_quicksilver_retort_5_1
 }
 pp_cplan_bz_est_quicksilver_retort = {
 	value = 0
@@ -13589,6 +13965,7 @@ pp_cplan_bz_est_quicksilver_retort = {
 	add = pp_cplan_bs_quicksilver_retort_2
 	add = pp_cplan_bs_quicksilver_retort_3
 	add = pp_cplan_bs_quicksilver_retort_4
+	add = pp_cplan_bs_quicksilver_retort_5
 }
 pp_cplan_bz_roi_quicksilver_retort = {
 	value = pp_cplan_bz_est_quicksilver_retort
@@ -13975,10 +14352,11 @@ pp_cplan_bs_saffron_croft_1 = {
 }
 pp_cplan_bm_saffron_croft_2_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:saffron)" multiply = { value = modifier:local_saffron_output_modifier add = 1 subtract = scope:pp_cplan_hv_saffron min = 0 } multiply = 0.282 }
-	subtract = { value = "market.market_price(goods:coal)" multiply = 0.15 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.23 }
-	subtract = { value = "market.market_price(goods:pottery)" multiply = 0.31 }
+	if = {
+		limit = { pp_great_site_allows_saffron_age_1 = yes var:pp_site_saffron >= 3 }
+		add = { value = "market.market_price(goods:saffron)" multiply = { value = modifier:local_saffron_output_modifier add = 1 subtract = scope:pp_cplan_hv_saffron min = 0 } multiply = 0.06 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.06 }
+	}
 }
 pp_cplan_bs_saffron_croft_2 = {
 	value = pp_cplan_bm_saffron_croft_2_1
@@ -13986,17 +14364,29 @@ pp_cplan_bs_saffron_croft_2 = {
 }
 pp_cplan_bm_saffron_croft_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:saffron)" multiply = { value = modifier:local_saffron_output_modifier add = 1 subtract = scope:pp_cplan_hv_saffron min = 0 } multiply = 0.004 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.019 }
+	add = { value = "market.market_price(goods:saffron)" multiply = { value = modifier:local_saffron_output_modifier add = 1 subtract = scope:pp_cplan_hv_saffron min = 0 } multiply = 0.282 }
+	subtract = { value = "market.market_price(goods:coal)" multiply = 0.15 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.23 }
+	subtract = { value = "market.market_price(goods:pottery)" multiply = 0.31 }
 }
 pp_cplan_bs_saffron_croft_3 = {
 	value = pp_cplan_bm_saffron_croft_3_1
+	min = 0
+}
+pp_cplan_bm_saffron_croft_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:saffron)" multiply = { value = modifier:local_saffron_output_modifier add = 1 subtract = scope:pp_cplan_hv_saffron min = 0 } multiply = 0.004 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.019 }
+}
+pp_cplan_bs_saffron_croft_4 = {
+	value = pp_cplan_bm_saffron_croft_4_1
 }
 pp_cplan_bz_est_saffron_croft = {
 	value = 0
 	add = pp_cplan_bs_saffron_croft_1
 	add = pp_cplan_bs_saffron_croft_2
 	add = pp_cplan_bs_saffron_croft_3
+	add = pp_cplan_bs_saffron_croft_4
 }
 pp_cplan_bz_roi_saffron_croft = {
 	value = pp_cplan_bz_est_saffron_croft
@@ -14014,9 +14404,11 @@ pp_cplan_bs_saffron_kiln_croft_1 = {
 }
 pp_cplan_bm_saffron_kiln_croft_2_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:saffron)" multiply = { value = modifier:local_saffron_output_modifier add = 1 subtract = scope:pp_cplan_hv_saffron min = 0 } multiply = 0.2 }
-	subtract = { value = "market.market_price(goods:livestock)" multiply = 0.14 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.06 }
+	if = {
+		limit = { pp_great_site_allows_saffron_age_3 = yes var:pp_site_saffron >= 3 }
+		add = { value = "market.market_price(goods:saffron)" multiply = { value = modifier:local_saffron_output_modifier add = 1 subtract = scope:pp_cplan_hv_saffron min = 0 } multiply = 0.128 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.128 }
+	}
 }
 pp_cplan_bs_saffron_kiln_croft_2 = {
 	value = pp_cplan_bm_saffron_kiln_croft_2_1
@@ -14024,10 +14416,9 @@ pp_cplan_bs_saffron_kiln_croft_2 = {
 }
 pp_cplan_bm_saffron_kiln_croft_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:saffron)" multiply = { value = modifier:local_saffron_output_modifier add = 1 subtract = scope:pp_cplan_hv_saffron min = 0 } multiply = 0.38 }
-	subtract = { value = "market.market_price(goods:coal)" multiply = 0.11 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.13 }
-	subtract = { value = "market.market_price(goods:pottery)" multiply = 0.25 }
+	add = { value = "market.market_price(goods:saffron)" multiply = { value = modifier:local_saffron_output_modifier add = 1 subtract = scope:pp_cplan_hv_saffron min = 0 } multiply = 0.2 }
+	subtract = { value = "market.market_price(goods:livestock)" multiply = 0.14 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.06 }
 }
 pp_cplan_bs_saffron_kiln_croft_3 = {
 	value = pp_cplan_bm_saffron_kiln_croft_3_1
@@ -14035,11 +14426,22 @@ pp_cplan_bs_saffron_kiln_croft_3 = {
 }
 pp_cplan_bm_saffron_kiln_croft_4_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:saffron)" multiply = { value = modifier:local_saffron_output_modifier add = 1 subtract = scope:pp_cplan_hv_saffron min = 0 } multiply = 0.004 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.019 }
+	add = { value = "market.market_price(goods:saffron)" multiply = { value = modifier:local_saffron_output_modifier add = 1 subtract = scope:pp_cplan_hv_saffron min = 0 } multiply = 0.38 }
+	subtract = { value = "market.market_price(goods:coal)" multiply = 0.11 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.13 }
+	subtract = { value = "market.market_price(goods:pottery)" multiply = 0.25 }
 }
 pp_cplan_bs_saffron_kiln_croft_4 = {
 	value = pp_cplan_bm_saffron_kiln_croft_4_1
+	min = 0
+}
+pp_cplan_bm_saffron_kiln_croft_5_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:saffron)" multiply = { value = modifier:local_saffron_output_modifier add = 1 subtract = scope:pp_cplan_hv_saffron min = 0 } multiply = 0.004 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.019 }
+}
+pp_cplan_bs_saffron_kiln_croft_5 = {
+	value = pp_cplan_bm_saffron_kiln_croft_5_1
 }
 pp_cplan_bz_est_saffron_kiln_croft = {
 	value = 0
@@ -14047,6 +14449,7 @@ pp_cplan_bz_est_saffron_kiln_croft = {
 	add = pp_cplan_bs_saffron_kiln_croft_2
 	add = pp_cplan_bs_saffron_kiln_croft_3
 	add = pp_cplan_bs_saffron_kiln_croft_4
+	add = pp_cplan_bs_saffron_kiln_croft_5
 }
 pp_cplan_bz_roi_saffron_kiln_croft = {
 	value = pp_cplan_bz_est_saffron_kiln_croft
@@ -14076,10 +14479,11 @@ pp_cplan_bs_salt_collector_2 = {
 }
 pp_cplan_bm_salt_collector_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:salt)" multiply = { value = modifier:local_salt_output_modifier add = 1 min = 0 } multiply = 0.24 }
-	subtract = { value = "market.market_price(goods:clay)" multiply = 0.97 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.28 }
-	subtract = { value = "market.market_price(goods:pottery)" multiply = 0.28 }
+	if = {
+		limit = { pp_great_site_allows_salt_age_1 = yes var:pp_site_salt >= 3 }
+		add = { value = "market.market_price(goods:salt)" multiply = { value = modifier:local_salt_output_modifier add = 1 min = 0 } multiply = 0.051 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.051 }
+	}
 }
 pp_cplan_bs_salt_collector_3 = {
 	value = pp_cplan_bm_salt_collector_3_1
@@ -14087,11 +14491,22 @@ pp_cplan_bs_salt_collector_3 = {
 }
 pp_cplan_bm_salt_collector_4_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:salt)" multiply = { value = modifier:local_salt_output_modifier add = 1 min = 0 } multiply = 0.004 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.019 }
+	add = { value = "market.market_price(goods:salt)" multiply = { value = modifier:local_salt_output_modifier add = 1 min = 0 } multiply = 0.24 }
+	subtract = { value = "market.market_price(goods:clay)" multiply = 0.97 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.28 }
+	subtract = { value = "market.market_price(goods:pottery)" multiply = 0.28 }
 }
 pp_cplan_bs_salt_collector_4 = {
 	value = pp_cplan_bm_salt_collector_4_1
+	min = 0
+}
+pp_cplan_bm_salt_collector_5_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:salt)" multiply = { value = modifier:local_salt_output_modifier add = 1 min = 0 } multiply = 0.004 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.019 }
+}
+pp_cplan_bs_salt_collector_5 = {
+	value = pp_cplan_bm_salt_collector_5_1
 }
 pp_cplan_bz_est_salt_collector = {
 	value = 0
@@ -14099,6 +14514,7 @@ pp_cplan_bz_est_salt_collector = {
 	add = pp_cplan_bs_salt_collector_2
 	add = pp_cplan_bs_salt_collector_3
 	add = pp_cplan_bs_salt_collector_4
+	add = pp_cplan_bs_salt_collector_5
 }
 pp_cplan_bz_roi_salt_collector = {
 	value = pp_cplan_bz_est_salt_collector
@@ -14116,12 +14532,11 @@ pp_cplan_bs_salt_mine_1 = {
 }
 pp_cplan_bm_salt_mine_2_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:salt)" multiply = { value = modifier:local_salt_output_modifier add = 1 min = 0 } multiply = 0.28 }
-	subtract = { value = "market.market_price(goods:beeswax)" multiply = 0.074 }
-	subtract = { value = "market.market_price(goods:leather)" multiply = 0.044 }
-	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.33 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.39 }
-	subtract = { value = "market.market_price(goods:tools)" multiply = 0.057 }
+	if = {
+		limit = { pp_great_site_allows_salt_age_1 = yes var:pp_site_salt >= 3 }
+		add = { value = "market.market_price(goods:salt)" multiply = { value = modifier:local_salt_output_modifier add = 1 min = 0 } multiply = 0.015 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.015 }
+	}
 }
 pp_cplan_bs_salt_mine_2 = {
 	value = pp_cplan_bm_salt_mine_2_1
@@ -14129,17 +14544,31 @@ pp_cplan_bs_salt_mine_2 = {
 }
 pp_cplan_bm_salt_mine_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:salt)" multiply = { value = modifier:local_salt_output_modifier add = 1 min = 0 } multiply = 0.004 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.019 }
+	add = { value = "market.market_price(goods:salt)" multiply = { value = modifier:local_salt_output_modifier add = 1 min = 0 } multiply = 0.28 }
+	subtract = { value = "market.market_price(goods:beeswax)" multiply = 0.074 }
+	subtract = { value = "market.market_price(goods:leather)" multiply = 0.044 }
+	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.33 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.39 }
+	subtract = { value = "market.market_price(goods:tools)" multiply = 0.057 }
 }
 pp_cplan_bs_salt_mine_3 = {
 	value = pp_cplan_bm_salt_mine_3_1
+	min = 0
+}
+pp_cplan_bm_salt_mine_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:salt)" multiply = { value = modifier:local_salt_output_modifier add = 1 min = 0 } multiply = 0.004 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.019 }
+}
+pp_cplan_bs_salt_mine_4 = {
+	value = pp_cplan_bm_salt_mine_4_1
 }
 pp_cplan_bz_est_salt_mine = {
 	value = 0
 	add = pp_cplan_bs_salt_mine_1
 	add = pp_cplan_bs_salt_mine_2
 	add = pp_cplan_bs_salt_mine_3
+	add = pp_cplan_bs_salt_mine_4
 }
 pp_cplan_bz_roi_salt_mine = {
 	value = pp_cplan_bz_est_salt_mine
@@ -14157,12 +14586,11 @@ pp_cplan_bs_salt_mine_improved_1 = {
 }
 pp_cplan_bm_salt_mine_improved_2_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:salt)" multiply = { value = modifier:local_salt_output_modifier add = 1 min = 0 } multiply = 0.458 }
-	subtract = { value = "market.market_price(goods:horses)" multiply = 0.087 }
-	subtract = { value = "market.market_price(goods:leather)" multiply = 0.11 }
-	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.43 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.48 }
-	subtract = { value = "market.market_price(goods:tools)" multiply = 0.085 }
+	if = {
+		limit = { pp_great_site_allows_salt_age_3 = yes var:pp_site_salt >= 3 }
+		add = { value = "market.market_price(goods:salt)" multiply = { value = modifier:local_salt_output_modifier add = 1 min = 0 } multiply = 0.088 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.088 }
+	}
 }
 pp_cplan_bs_salt_mine_improved_2 = {
 	value = pp_cplan_bm_salt_mine_improved_2_1
@@ -14170,17 +14598,31 @@ pp_cplan_bs_salt_mine_improved_2 = {
 }
 pp_cplan_bm_salt_mine_improved_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:salt)" multiply = { value = modifier:local_salt_output_modifier add = 1 min = 0 } multiply = 0.004 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.019 }
+	add = { value = "market.market_price(goods:salt)" multiply = { value = modifier:local_salt_output_modifier add = 1 min = 0 } multiply = 0.458 }
+	subtract = { value = "market.market_price(goods:horses)" multiply = 0.087 }
+	subtract = { value = "market.market_price(goods:leather)" multiply = 0.11 }
+	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.43 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.48 }
+	subtract = { value = "market.market_price(goods:tools)" multiply = 0.085 }
 }
 pp_cplan_bs_salt_mine_improved_3 = {
 	value = pp_cplan_bm_salt_mine_improved_3_1
+	min = 0
+}
+pp_cplan_bm_salt_mine_improved_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:salt)" multiply = { value = modifier:local_salt_output_modifier add = 1 min = 0 } multiply = 0.004 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.019 }
+}
+pp_cplan_bs_salt_mine_improved_4 = {
+	value = pp_cplan_bm_salt_mine_improved_4_1
 }
 pp_cplan_bz_est_salt_mine_improved = {
 	value = 0
 	add = pp_cplan_bs_salt_mine_improved_1
 	add = pp_cplan_bs_salt_mine_improved_2
 	add = pp_cplan_bs_salt_mine_improved_3
+	add = pp_cplan_bs_salt_mine_improved_4
 }
 pp_cplan_bz_roi_salt_mine_improved = {
 	value = pp_cplan_bz_est_salt_mine_improved
@@ -14680,12 +15122,24 @@ pp_cplan_bs_silver_mine_2 = {
 }
 pp_cplan_bm_silver_mine_3_1 = {
 	value = 0
+	if = {
+		limit = { pp_great_site_allows_silver_age_1 = yes var:pp_site_silver >= 3 }
+		add = { value = "market.market_price(goods:silver)" multiply = { value = modifier:local_silver_output_modifier add = 1 min = 0 } multiply = 0.051 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.061 }
+	}
+}
+pp_cplan_bs_silver_mine_3 = {
+	value = pp_cplan_bm_silver_mine_3_1
+	min = 0
+}
+pp_cplan_bm_silver_mine_4_1 = {
+	value = 0
 	add = { value = "market.market_price(goods:silver)" multiply = { value = modifier:local_silver_output_modifier add = 1 min = 0 } multiply = 0.168 }
 	subtract = { value = "market.market_price(goods:beeswax)" multiply = 0.086 }
 	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.21 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.43 }
 }
-pp_cplan_bm_silver_mine_3_2 = {
+pp_cplan_bm_silver_mine_4_2 = {
 	value = 0
 	add = { value = "market.market_price(goods:silver)" multiply = { value = modifier:local_silver_output_modifier add = 1 min = 0 } multiply = 0.21 }
 	subtract = { value = "market.market_price(goods:beeswax)" multiply = 0.065 }
@@ -14694,18 +15148,18 @@ pp_cplan_bm_silver_mine_3_2 = {
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.31 }
 	subtract = { value = "market.market_price(goods:tools)" multiply = 0.044 }
 }
-pp_cplan_bs_silver_mine_3 = {
-	value = pp_cplan_bm_silver_mine_3_1
-	min = pp_cplan_bm_silver_mine_3_2
+pp_cplan_bs_silver_mine_4 = {
+	value = pp_cplan_bm_silver_mine_4_1
+	min = pp_cplan_bm_silver_mine_4_2
 	min = 0
 }
-pp_cplan_bm_silver_mine_4_1 = {
+pp_cplan_bm_silver_mine_5_1 = {
 	value = 0
 	add = { value = "market.market_price(goods:silver)" multiply = { value = modifier:local_silver_output_modifier add = 1 min = 0 } multiply = 0.003 }
 	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
 }
-pp_cplan_bs_silver_mine_4 = {
-	value = pp_cplan_bm_silver_mine_4_1
+pp_cplan_bs_silver_mine_5 = {
+	value = pp_cplan_bm_silver_mine_5_1
 }
 pp_cplan_bz_est_silver_mine = {
 	value = 0
@@ -14713,6 +15167,7 @@ pp_cplan_bz_est_silver_mine = {
 	add = pp_cplan_bs_silver_mine_2
 	add = pp_cplan_bs_silver_mine_3
 	add = pp_cplan_bs_silver_mine_4
+	add = pp_cplan_bs_silver_mine_5
 }
 pp_cplan_bz_roi_silver_mine = {
 	value = pp_cplan_bz_est_silver_mine
@@ -14751,12 +15206,11 @@ pp_cplan_bs_silver_mine_improved_2 = {
 }
 pp_cplan_bm_silver_mine_improved_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:silver)" multiply = { value = modifier:local_silver_output_modifier add = 1 min = 0 } multiply = 0.274 }
-	subtract = { value = "market.market_price(goods:beeswax)" multiply = 0.099 }
-	subtract = { value = "market.market_price(goods:coal)" multiply = 0.13 }
-	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.28 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.35 }
-	subtract = { value = "market.market_price(goods:tools)" multiply = 0.058 }
+	if = {
+		limit = { pp_great_site_allows_silver_age_3 = yes var:pp_site_silver >= 3 }
+		add = { value = "market.market_price(goods:silver)" multiply = { value = modifier:local_silver_output_modifier add = 1 min = 0 } multiply = 0.062 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.074 }
+	}
 }
 pp_cplan_bs_silver_mine_improved_3 = {
 	value = pp_cplan_bm_silver_mine_improved_3_1
@@ -14764,11 +15218,24 @@ pp_cplan_bs_silver_mine_improved_3 = {
 }
 pp_cplan_bm_silver_mine_improved_4_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:silver)" multiply = { value = modifier:local_silver_output_modifier add = 1 min = 0 } multiply = 0.003 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+	add = { value = "market.market_price(goods:silver)" multiply = { value = modifier:local_silver_output_modifier add = 1 min = 0 } multiply = 0.274 }
+	subtract = { value = "market.market_price(goods:beeswax)" multiply = 0.099 }
+	subtract = { value = "market.market_price(goods:coal)" multiply = 0.13 }
+	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.28 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.35 }
+	subtract = { value = "market.market_price(goods:tools)" multiply = 0.058 }
 }
 pp_cplan_bs_silver_mine_improved_4 = {
 	value = pp_cplan_bm_silver_mine_improved_4_1
+	min = 0
+}
+pp_cplan_bm_silver_mine_improved_5_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:silver)" multiply = { value = modifier:local_silver_output_modifier add = 1 min = 0 } multiply = 0.003 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+}
+pp_cplan_bs_silver_mine_improved_5 = {
+	value = pp_cplan_bm_silver_mine_improved_5_1
 }
 pp_cplan_bz_est_silver_mine_improved = {
 	value = 0
@@ -14776,6 +15243,7 @@ pp_cplan_bz_est_silver_mine_improved = {
 	add = pp_cplan_bs_silver_mine_improved_2
 	add = pp_cplan_bs_silver_mine_improved_3
 	add = pp_cplan_bs_silver_mine_improved_4
+	add = pp_cplan_bs_silver_mine_improved_5
 }
 pp_cplan_bz_roi_silver_mine_improved = {
 	value = pp_cplan_bz_est_silver_mine_improved
@@ -14793,10 +15261,11 @@ pp_cplan_bs_simplers_grove_1 = {
 }
 pp_cplan_bm_simplers_grove_2_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:medicaments)" multiply = { value = modifier:local_medicaments_output_modifier add = 1 subtract = scope:pp_cplan_hv_medicaments min = 0 } multiply = 0.116 }
-	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.026 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.024 }
-	subtract = { value = "market.market_price(goods:pottery)" multiply = 0.014 }
+	if = {
+		limit = { pp_great_site_allows_medicaments_age_1 = yes var:pp_site_medicaments >= 3 }
+		add = { value = "market.market_price(goods:medicaments)" multiply = { value = modifier:local_medicaments_output_modifier add = 1 subtract = scope:pp_cplan_hv_medicaments min = 0 } multiply = 0.037 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.007 }
+	}
 }
 pp_cplan_bs_simplers_grove_2 = {
 	value = pp_cplan_bm_simplers_grove_2_1
@@ -14804,17 +15273,29 @@ pp_cplan_bs_simplers_grove_2 = {
 }
 pp_cplan_bm_simplers_grove_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:medicaments)" multiply = { value = modifier:local_medicaments_output_modifier add = 1 subtract = scope:pp_cplan_hv_medicaments min = 0 } multiply = 0.018 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+	add = { value = "market.market_price(goods:medicaments)" multiply = { value = modifier:local_medicaments_output_modifier add = 1 subtract = scope:pp_cplan_hv_medicaments min = 0 } multiply = 0.116 }
+	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.026 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.024 }
+	subtract = { value = "market.market_price(goods:pottery)" multiply = 0.014 }
 }
 pp_cplan_bs_simplers_grove_3 = {
 	value = pp_cplan_bm_simplers_grove_3_1
+	min = 0
+}
+pp_cplan_bm_simplers_grove_4_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:medicaments)" multiply = { value = modifier:local_medicaments_output_modifier add = 1 subtract = scope:pp_cplan_hv_medicaments min = 0 } multiply = 0.018 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+}
+pp_cplan_bs_simplers_grove_4 = {
+	value = pp_cplan_bm_simplers_grove_4_1
 }
 pp_cplan_bz_est_simplers_grove = {
 	value = 0
 	add = pp_cplan_bs_simplers_grove_1
 	add = pp_cplan_bs_simplers_grove_2
 	add = pp_cplan_bs_simplers_grove_3
+	add = pp_cplan_bs_simplers_grove_4
 }
 pp_cplan_bz_roi_simplers_grove = {
 	value = pp_cplan_bz_est_simplers_grove
@@ -15486,10 +15967,11 @@ pp_cplan_bs_terraced_coffee_grove_1 = {
 }
 pp_cplan_bm_terraced_coffee_grove_2_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:coffee)" multiply = { value = modifier:local_coffee_output_modifier add = 1 subtract = scope:pp_cplan_hv_coffee min = 0 } multiply = 0.356 }
-	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.11 }
-	subtract = { value = "market.market_price(goods:furniture)" multiply = 0.093 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.14 }
+	if = {
+		limit = { pp_great_site_allows_coffee_age_3 = yes var:pp_site_coffee >= 3 }
+		add = { value = "market.market_price(goods:coffee)" multiply = { value = modifier:local_coffee_output_modifier add = 1 subtract = scope:pp_cplan_hv_coffee min = 0 } multiply = 0.25 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.15 }
+	}
 }
 pp_cplan_bs_terraced_coffee_grove_2 = {
 	value = pp_cplan_bm_terraced_coffee_grove_2_1
@@ -15497,11 +15979,10 @@ pp_cplan_bs_terraced_coffee_grove_2 = {
 }
 pp_cplan_bm_terraced_coffee_grove_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:coffee)" multiply = { value = modifier:local_coffee_output_modifier add = 1 subtract = scope:pp_cplan_hv_coffee min = 0 } multiply = 0.901 }
-	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.28 }
-	subtract = { value = "market.market_price(goods:furniture)" multiply = 0.15 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.38 }
-	subtract = { value = "market.market_price(goods:pottery)" multiply = 0.23 }
+	add = { value = "market.market_price(goods:coffee)" multiply = { value = modifier:local_coffee_output_modifier add = 1 subtract = scope:pp_cplan_hv_coffee min = 0 } multiply = 0.356 }
+	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.11 }
+	subtract = { value = "market.market_price(goods:furniture)" multiply = 0.093 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.14 }
 }
 pp_cplan_bs_terraced_coffee_grove_3 = {
 	value = pp_cplan_bm_terraced_coffee_grove_3_1
@@ -15509,11 +15990,23 @@ pp_cplan_bs_terraced_coffee_grove_3 = {
 }
 pp_cplan_bm_terraced_coffee_grove_4_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:coffee)" multiply = { value = modifier:local_coffee_output_modifier add = 1 subtract = scope:pp_cplan_hv_coffee min = 0 } multiply = 0.006 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+	add = { value = "market.market_price(goods:coffee)" multiply = { value = modifier:local_coffee_output_modifier add = 1 subtract = scope:pp_cplan_hv_coffee min = 0 } multiply = 0.901 }
+	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.28 }
+	subtract = { value = "market.market_price(goods:furniture)" multiply = 0.15 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.38 }
+	subtract = { value = "market.market_price(goods:pottery)" multiply = 0.23 }
 }
 pp_cplan_bs_terraced_coffee_grove_4 = {
 	value = pp_cplan_bm_terraced_coffee_grove_4_1
+	min = 0
+}
+pp_cplan_bm_terraced_coffee_grove_5_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:coffee)" multiply = { value = modifier:local_coffee_output_modifier add = 1 subtract = scope:pp_cplan_hv_coffee min = 0 } multiply = 0.006 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+}
+pp_cplan_bs_terraced_coffee_grove_5 = {
+	value = pp_cplan_bm_terraced_coffee_grove_5_1
 }
 pp_cplan_bz_est_terraced_coffee_grove = {
 	value = 0
@@ -15521,6 +16014,7 @@ pp_cplan_bz_est_terraced_coffee_grove = {
 	add = pp_cplan_bs_terraced_coffee_grove_2
 	add = pp_cplan_bs_terraced_coffee_grove_3
 	add = pp_cplan_bs_terraced_coffee_grove_4
+	add = pp_cplan_bs_terraced_coffee_grove_5
 }
 pp_cplan_bz_roi_terraced_coffee_grove = {
 	value = pp_cplan_bz_est_terraced_coffee_grove
@@ -15625,11 +16119,11 @@ pp_cplan_bs_tin_stamping_mill_2 = {
 }
 pp_cplan_bm_tin_stamping_mill_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:tin)" multiply = { value = modifier:local_tin_output_modifier add = 1 min = 0 } multiply = 0.95 }
-	subtract = { value = "market.market_price(goods:coal)" multiply = 0.15 }
-	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.47 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.4 }
-	subtract = { value = "market.market_price(goods:tools)" multiply = 0.071 }
+	if = {
+		limit = { pp_great_site_allows_tin_age_3 = yes var:pp_site_tin >= 3 }
+		add = { value = "market.market_price(goods:tin)" multiply = { value = modifier:local_tin_output_modifier add = 1 min = 0 } multiply = 0.185 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.074 }
+	}
 }
 pp_cplan_bs_tin_stamping_mill_3 = {
 	value = pp_cplan_bm_tin_stamping_mill_3_1
@@ -15637,11 +16131,23 @@ pp_cplan_bs_tin_stamping_mill_3 = {
 }
 pp_cplan_bm_tin_stamping_mill_4_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:tin)" multiply = { value = modifier:local_tin_output_modifier add = 1 min = 0 } multiply = 0.009 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+	add = { value = "market.market_price(goods:tin)" multiply = { value = modifier:local_tin_output_modifier add = 1 min = 0 } multiply = 0.95 }
+	subtract = { value = "market.market_price(goods:coal)" multiply = 0.15 }
+	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.47 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.4 }
+	subtract = { value = "market.market_price(goods:tools)" multiply = 0.071 }
 }
 pp_cplan_bs_tin_stamping_mill_4 = {
 	value = pp_cplan_bm_tin_stamping_mill_4_1
+	min = 0
+}
+pp_cplan_bm_tin_stamping_mill_5_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:tin)" multiply = { value = modifier:local_tin_output_modifier add = 1 min = 0 } multiply = 0.009 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+}
+pp_cplan_bs_tin_stamping_mill_5 = {
+	value = pp_cplan_bm_tin_stamping_mill_5_1
 }
 pp_cplan_bz_est_tin_stamping_mill = {
 	value = 0
@@ -15649,6 +16155,7 @@ pp_cplan_bz_est_tin_stamping_mill = {
 	add = pp_cplan_bs_tin_stamping_mill_2
 	add = pp_cplan_bs_tin_stamping_mill_3
 	add = pp_cplan_bs_tin_stamping_mill_4
+	add = pp_cplan_bs_tin_stamping_mill_5
 }
 pp_cplan_bz_roi_tin_stamping_mill = {
 	value = pp_cplan_bz_est_tin_stamping_mill
@@ -15687,11 +16194,23 @@ pp_cplan_bs_tin_streamworks_2 = {
 }
 pp_cplan_bm_tin_streamworks_3_1 = {
 	value = 0
+	if = {
+		limit = { pp_great_site_allows_tin_age_1 = yes var:pp_site_tin >= 3 }
+		add = { value = "market.market_price(goods:tin)" multiply = { value = modifier:local_tin_output_modifier add = 1 min = 0 } multiply = 0.136 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.054 }
+	}
+}
+pp_cplan_bs_tin_streamworks_3 = {
+	value = pp_cplan_bm_tin_streamworks_3_1
+	min = 0
+}
+pp_cplan_bm_tin_streamworks_4_1 = {
+	value = 0
 	add = { value = "market.market_price(goods:tin)" multiply = { value = modifier:local_tin_output_modifier add = 1 min = 0 } multiply = 0.505 }
 	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.32 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.45 }
 }
-pp_cplan_bm_tin_streamworks_3_2 = {
+pp_cplan_bm_tin_streamworks_4_2 = {
 	value = 0
 	add = { value = "market.market_price(goods:tin)" multiply = { value = modifier:local_tin_output_modifier add = 1 min = 0 } multiply = 0.631 }
 	subtract = { value = "market.market_price(goods:coal)" multiply = 0.088 }
@@ -15699,18 +16218,18 @@ pp_cplan_bm_tin_streamworks_3_2 = {
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.33 }
 	subtract = { value = "market.market_price(goods:tools)" multiply = 0.039 }
 }
-pp_cplan_bs_tin_streamworks_3 = {
-	value = pp_cplan_bm_tin_streamworks_3_1
-	min = pp_cplan_bm_tin_streamworks_3_2
+pp_cplan_bs_tin_streamworks_4 = {
+	value = pp_cplan_bm_tin_streamworks_4_1
+	min = pp_cplan_bm_tin_streamworks_4_2
 	min = 0
 }
-pp_cplan_bm_tin_streamworks_4_1 = {
+pp_cplan_bm_tin_streamworks_5_1 = {
 	value = 0
 	add = { value = "market.market_price(goods:tin)" multiply = { value = modifier:local_tin_output_modifier add = 1 min = 0 } multiply = 0.009 }
 	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
 }
-pp_cplan_bs_tin_streamworks_4 = {
-	value = pp_cplan_bm_tin_streamworks_4_1
+pp_cplan_bs_tin_streamworks_5 = {
+	value = pp_cplan_bm_tin_streamworks_5_1
 }
 pp_cplan_bz_est_tin_streamworks = {
 	value = 0
@@ -15718,6 +16237,7 @@ pp_cplan_bz_est_tin_streamworks = {
 	add = pp_cplan_bs_tin_streamworks_2
 	add = pp_cplan_bs_tin_streamworks_3
 	add = pp_cplan_bs_tin_streamworks_4
+	add = pp_cplan_bs_tin_streamworks_5
 }
 pp_cplan_bz_roi_tin_streamworks = {
 	value = pp_cplan_bz_est_tin_streamworks
@@ -26233,19 +26753,19 @@ pp_cplan_room_alhambra = {
 	subtract = "location_building_level(building_type:alhambra)"
 }
 pp_cplan_room_alum_quarry = {
-	value = rural_building_cap
+	value = rural_building_cap_site_alum_age_1
 	subtract = "location_building_level(building_type:alum_quarry)"
 }
 pp_cplan_room_alum_works = {
-	value = pp_rural_building_cap_tier_1
+	value = pp_rural_building_cap_tier_1_site_alum_age_3
 	subtract = "location_building_level(building_type:alum_works)"
 }
 pp_cplan_room_amber_collector = {
-	value = rural_building_cap
+	value = rural_building_cap_site_amber_age_1
 	subtract = "location_building_level(building_type:amber_collector)"
 }
 pp_cplan_room_amber_diggings = {
-	value = pp_rural_building_cap_tier_1
+	value = pp_rural_building_cap_tier_1_site_amber_age_4
 	subtract = "location_building_level(building_type:amber_diggings)"
 }
 pp_cplan_room_ambras_castle = {
@@ -26521,7 +27041,7 @@ pp_cplan_room_chili_plantation = {
 	subtract = "location_building_level(building_type:chili_plantation)"
 }
 pp_cplan_room_cinnabar_pit = {
-	value = rural_building_cap
+	value = rural_building_cap_site_mercury_age_1
 	subtract = "location_building_level(building_type:cinnabar_pit)"
 }
 pp_cplan_room_cinque_port = {
@@ -26581,15 +27101,15 @@ pp_cplan_room_clove_grove = {
 	subtract = "location_building_level(building_type:clove_grove)"
 }
 pp_cplan_room_coal_mine = {
-	value = rural_building_cap
+	value = rural_building_cap_site_coal_age_1
 	subtract = "location_building_level(building_type:coal_mine)"
 }
 pp_cplan_room_coal_mine_improved = {
-	value = pp_rural_building_cap_tier_1
+	value = pp_rural_building_cap_tier_1_site_coal_age_5
 	subtract = "location_building_level(building_type:coal_mine_improved)"
 }
 pp_cplan_room_coal_mine_revolutions = {
-	value = pp_rural_building_cap_tier_2
+	value = pp_rural_building_cap_tier_2_site_coal_age_6
 	subtract = "location_building_level(building_type:coal_mine_revolutions)"
 }
 pp_cplan_room_coastal_fort = {
@@ -26653,15 +27173,15 @@ pp_cplan_room_copenhagen_dockyard = {
 	subtract = "location_building_level(building_type:copenhagen_dockyard)"
 }
 pp_cplan_room_copper_mine = {
-	value = rural_building_cap
+	value = rural_building_cap_site_copper_age_1
 	subtract = "location_building_level(building_type:copper_mine)"
 }
 pp_cplan_room_copper_mine_adit = {
-	value = pp_rural_building_cap_tier_1
+	value = pp_rural_building_cap_tier_1_site_copper_age_3
 	subtract = "location_building_level(building_type:copper_mine_adit)"
 }
 pp_cplan_room_copper_mine_deep = {
-	value = pp_rural_building_cap_tier_2
+	value = pp_rural_building_cap_tier_2_site_copper_age_5
 	subtract = "location_building_level(building_type:copper_mine_deep)"
 }
 pp_cplan_room_corporation_of_london = {
@@ -26819,7 +27339,7 @@ pp_cplan_room_eng_royal_forest = {
 	subtract = "location_building_level(building_type:eng_royal_forest)"
 }
 pp_cplan_room_engineered_brine_saltworks = {
-	value = pp_rural_building_cap_tier_1
+	value = pp_rural_building_cap_tier_1_site_salt_age_5
 	subtract = "location_building_level(building_type:engineered_brine_saltworks)"
 }
 pp_cplan_room_entrepot = {
@@ -26967,11 +27487,11 @@ pp_cplan_room_gallowglass_sept = {
 	subtract = "location_building_level(building_type:gallowglass_sept)"
 }
 pp_cplan_room_gem_gravel_pit = {
-	value = rural_building_cap
+	value = rural_building_cap_site_gems_age_1
 	subtract = "location_building_level(building_type:gem_gravel_pit)"
 }
 pp_cplan_room_gem_sluice = {
-	value = pp_rural_building_cap_tier_1
+	value = pp_rural_building_cap_tier_1_site_gems_age_4
 	subtract = "location_building_level(building_type:gem_sluice)"
 }
 pp_cplan_room_general_archive_of_simancas = {
@@ -27011,11 +27531,11 @@ pp_cplan_room_globe_theatre = {
 	subtract = "location_building_level(building_type:globe_theatre)"
 }
 pp_cplan_room_gold_diggings = {
-	value = rural_building_cap
+	value = rural_building_cap_site_goods_gold_age_1
 	subtract = "location_building_level(building_type:gold_diggings)"
 }
 pp_cplan_room_gold_stamp_mill = {
-	value = pp_rural_building_cap_tier_1
+	value = pp_rural_building_cap_tier_1_site_goods_gold_age_4
 	subtract = "location_building_level(building_type:gold_stamp_mill)"
 }
 pp_cplan_room_gosho = {
@@ -27191,7 +27711,7 @@ pp_cplan_room_incense_grove = {
 	subtract = "location_building_level(building_type:incense_grove)"
 }
 pp_cplan_room_inland_saltworks = {
-	value = rural_building_cap
+	value = rural_building_cap_site_salt_age_1
 	subtract = "location_building_level(building_type:inland_saltworks)"
 }
 pp_cplan_room_institute_of_noble_maidens = {
@@ -27207,15 +27727,15 @@ pp_cplan_room_iron_mill = {
 	subtract = "location_building_level(building_type:iron_mill)"
 }
 pp_cplan_room_iron_mine = {
-	value = rural_building_cap
+	value = rural_building_cap_site_iron_age_1
 	subtract = "location_building_level(building_type:iron_mine)"
 }
 pp_cplan_room_iron_mine_deep = {
-	value = pp_rural_building_cap_tier_2
+	value = pp_rural_building_cap_tier_2_site_iron_age_4
 	subtract = "location_building_level(building_type:iron_mine_deep)"
 }
 pp_cplan_room_iron_mine_improved = {
-	value = pp_rural_building_cap_tier_1
+	value = pp_rural_building_cap_tier_1_site_iron_age_3
 	subtract = "location_building_level(building_type:iron_mine_improved)"
 }
 pp_cplan_room_irrigated_fields = {
@@ -27238,7 +27758,7 @@ pp_cplan_room_itinerant_court_seat = {
 	subtract = "location_building_level(building_type:itinerant_court_seat)"
 }
 pp_cplan_room_ivory_hunting_camp = {
-	value = rural_building_cap
+	value = rural_building_cap_site_ivory_age_1
 	subtract = "location_building_level(building_type:ivory_hunting_camp)"
 }
 pp_cplan_room_janissary_barracks = {
@@ -27342,15 +27862,15 @@ pp_cplan_room_lazaretto = {
 	subtract = "location_building_level(building_type:lazaretto)"
 }
 pp_cplan_room_lead_mine = {
-	value = rural_building_cap
+	value = rural_building_cap_site_lead_age_1
 	subtract = "location_building_level(building_type:lead_mine)"
 }
 pp_cplan_room_lead_mine_bole_smelting = {
-	value = pp_rural_building_cap_tier_1
+	value = pp_rural_building_cap_tier_1_site_lead_age_4
 	subtract = "location_building_level(building_type:lead_mine_bole_smelting)"
 }
 pp_cplan_room_lead_mine_cupola_smelting = {
-	value = pp_rural_building_cap_tier_2
+	value = pp_rural_building_cap_tier_2_site_lead_age_6
 	subtract = "location_building_level(building_type:lead_mine_cupola_smelting)"
 }
 pp_cplan_room_legume_farm = {
@@ -27496,11 +28016,11 @@ pp_cplan_room_maniot_toll_guards = {
 	subtract = "location_building_level(building_type:maniot_toll_guards)"
 }
 pp_cplan_room_marble_quarry = {
-	value = rural_building_cap
+	value = rural_building_cap_site_marble_age_1
 	subtract = "location_building_level(building_type:marble_quarry)"
 }
 pp_cplan_room_marble_saw_yard = {
-	value = pp_rural_building_cap_tier_1
+	value = pp_rural_building_cap_tier_1_site_marble_age_2
 	subtract = "location_building_level(building_type:marble_saw_yard)"
 }
 pp_cplan_room_market_cotton_farm = {
@@ -27839,7 +28359,7 @@ pp_cplan_room_patrician_hall = {
 	subtract = "location_building_level(building_type:patrician_hall)"
 }
 pp_cplan_room_pearl_fishery = {
-	value = rural_building_cap
+	value = rural_building_cap_site_pearls_age_1
 	subtract = "location_building_level(building_type:pearl_fishery)"
 }
 pp_cplan_room_peasants_hunting_grounds = {
@@ -28050,7 +28570,7 @@ pp_cplan_room_qanats = {
 	subtract = "location_building_level(building_type:qanats)"
 }
 pp_cplan_room_quicksilver_retort = {
-	value = pp_rural_building_cap_tier_1
+	value = pp_rural_building_cap_tier_1_site_mercury_age_4
 	subtract = "location_building_level(building_type:quicksilver_retort)"
 }
 pp_cplan_room_quirinal_palace = {
@@ -28189,19 +28709,19 @@ pp_cplan_room_saharan_trade_house = {
 	value = 1000
 }
 pp_cplan_room_salt_collector = {
-	value = rural_building_cap
+	value = rural_building_cap_site_salt_age_1
 	subtract = "location_building_level(building_type:salt_collector)"
 }
 pp_cplan_room_salt_mine = {
-	value = rural_building_cap
+	value = rural_building_cap_site_salt_age_1
 	subtract = "location_building_level(building_type:salt_mine)"
 }
 pp_cplan_room_salt_mine_improved = {
-	value = pp_rural_building_cap_tier_1
+	value = pp_rural_building_cap_tier_1_site_salt_age_3
 	subtract = "location_building_level(building_type:salt_mine_improved)"
 }
 pp_cplan_room_saltpeter_beds = {
-	value = rural_building_cap
+	value = rural_building_cap_site_saltpeter_age_1
 	subtract = "location_building_level(building_type:saltpeter_beds)"
 }
 pp_cplan_room_saltpeter_guild = {
@@ -28300,11 +28820,11 @@ pp_cplan_room_silk_production_guild = {
 	subtract = "location_building_level(building_type:silk_production_guild)"
 }
 pp_cplan_room_silver_mine = {
-	value = rural_building_cap
+	value = rural_building_cap_site_silver_age_1
 	subtract = "location_building_level(building_type:silver_mine)"
 }
 pp_cplan_room_silver_mine_improved = {
-	value = pp_rural_building_cap_tier_1
+	value = pp_rural_building_cap_tier_1_site_silver_age_3
 	subtract = "location_building_level(building_type:silver_mine_improved)"
 }
 pp_cplan_room_simplers_grove = {
@@ -28506,11 +29026,11 @@ pp_cplan_room_tibetan_great_monastery = {
 	subtract = "location_building_level(building_type:tibetan_great_monastery)"
 }
 pp_cplan_room_tin_stamping_mill = {
-	value = pp_rural_building_cap_tier_1
+	value = pp_rural_building_cap_tier_1_site_tin_age_3
 	subtract = "location_building_level(building_type:tin_stamping_mill)"
 }
 pp_cplan_room_tin_streamworks = {
-	value = rural_building_cap
+	value = rural_building_cap_site_tin_age_1
 	subtract = "location_building_level(building_type:tin_streamworks)"
 }
 pp_cplan_room_tobacco_farm = {

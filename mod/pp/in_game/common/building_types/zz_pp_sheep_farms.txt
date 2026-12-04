@@ -22,7 +22,7 @@ REPLACE:sheep_farms = {
     }
     ai_forbid_shutdown = no
     location_potential = {
-        pp_pasture_friendly_location_potential = yes
+        pp_gs_age1_wool__pp_pasture_friendly_location_potential = yes
     }
     unique_production_methods = {
         pp_sheep_farm_base_wool = {
@@ -100,6 +100,7 @@ REPLACE:sheep_farms = {
         local_millet_output_modifier = 0.0075
         local_maize_output_modifier = 0.0075
         local_potato_output_modifier = 0.0075
+        local_wool_output_modifier = -0.00389 # level scaling (config/level_scaling.toml)
     }
     build_time = rural_build_time
     construction_demand = farm_constructions

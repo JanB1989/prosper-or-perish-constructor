@@ -69,6 +69,7 @@ ai_construct_weight = {
 	can_close = no # building_shutdown
 	modifier = {
 		local_laborers_desired_pop = 4.64 # job_room
+		local_pottery_output_modifier = 0.024 # level scaling (config/level_scaling.toml)
 	}
 }
 # <<< eu5-building-pipeline:pottery_mill:building

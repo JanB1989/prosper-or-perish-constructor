@@ -3,7 +3,7 @@ iron_mine_deep = {
 is_foreign = no
 increase_per_level_cost = 0.19
 price = pp_iron_mine_deep_price
-max_levels = pp_rural_building_cap_tier_2
+max_levels = pp_rural_building_cap_tier_2_site_iron_age_4
 pop_type = laborers
 employment_size = 0.8   # [building_scaling.employment_cut] reference 1
 category = rgo_building_category
@@ -18,7 +18,7 @@ obsolete = iron_mine
 build_time = manufactory_build_time
 
 location_potential = {
-    raw_material = goods:iron
+    OR = { raw_material = goods:iron pp_great_site_allows_iron_age_4 = yes }
 }
 construction_demand = manufactory_construction
 ai_forbid_shutdown = no
@@ -104,7 +104,7 @@ modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
     local_population_growth = -0.00015
     local_migration_attraction = 0.010
-    local_iron_output_modifier = 0.02625
+	local_iron_output_modifier = -0.00266 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
 ai_construct_weight = {

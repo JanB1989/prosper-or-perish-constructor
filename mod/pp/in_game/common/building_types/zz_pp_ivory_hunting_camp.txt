@@ -2,7 +2,7 @@
 ivory_hunting_camp = {
 is_foreign = no
 increase_per_level_cost = 0.20
-max_levels = rural_building_cap
+max_levels = rural_building_cap_site_ivory_age_1
 pop_type = laborers
 employment_size = 0.8   # [building_scaling.employment_cut] reference 1
 category = rgo_building_category
@@ -14,7 +14,7 @@ megalopolis = yes
 build_time = village_build_time
 
 location_potential = {
-    raw_material = goods:ivory
+    OR = { raw_material = goods:ivory pp_great_site_allows_ivory_age_1 = yes }
 }
 construction_demand = basic_construction_needs
 ai_forbid_shutdown = no
@@ -64,6 +64,7 @@ unique_production_methods = {
 modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
     local_migration_attraction = 0.003
+	local_ivory_output_modifier = -0.01652 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
 ai_construct_weight = {

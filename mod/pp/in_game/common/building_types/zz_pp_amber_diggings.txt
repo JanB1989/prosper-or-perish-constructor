@@ -3,7 +3,7 @@ amber_diggings = {
 is_foreign = no
 increase_per_level_cost = 0.19
 price = pp_amber_diggings_price
-max_levels = pp_rural_building_cap_tier_1
+max_levels = pp_rural_building_cap_tier_1_site_amber_age_4
 pop_type = laborers
 employment_size = 0.8   # [building_scaling.employment_cut] reference 1
 category = rgo_building_category
@@ -16,7 +16,7 @@ obsolete = amber_collector
 build_time = workshop_build_time
 
 location_potential = {
-    raw_material = goods:amber
+    OR = { raw_material = goods:amber pp_great_site_allows_amber_age_4 = yes }
 }
 construction_demand = workshop_construction
 ai_forbid_shutdown = no
@@ -58,6 +58,27 @@ unique_production_methods = {
         category = building_maintenance
     }
 }
+# great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+# the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+unique_production_methods = {
+    pp_amber_diggings_no_great_site = {
+        icon_type = building_type
+        icon = amber_diggings
+        category = building_maintenance
+    }
+    pp_amber_diggings_great_site = {
+        icon_type = goods
+        icon = amber
+        location_allow = {
+            pp_great_site_allows_amber_age_4 = yes
+            var:pp_site_amber >= 3
+        }
+        manual_labor = 0.037
+        produced = amber
+        output = 0.046 # add-on rule: 16 % of the building's output value on a legendary site
+        category = building_maintenance
+    }
+}
 unique_production_methods = {
     pp_amber_diggings_no_pit_digging = {
         icon_type = building_type
@@ -91,6 +112,7 @@ unique_production_methods = {
 modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
     local_migration_attraction = 0.005
+	local_amber_output_modifier = -0.00875 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
 ai_construct_weight = {

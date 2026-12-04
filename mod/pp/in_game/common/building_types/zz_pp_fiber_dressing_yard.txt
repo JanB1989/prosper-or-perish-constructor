@@ -21,7 +21,7 @@ forbidden_for_estates = no
 important_for_AI = no
 
 location_potential = {
-    pp_fiber_crops_farm_location_potential = yes
+    pp_gs_age3_fiber_crops__pp_fiber_crops_farm_location_potential = yes
 }
 
 # upgrade not worse 2026-11-06: own method outputs x1.1, inputs kept; it earned less per level than the
@@ -73,6 +73,7 @@ raw_modifier = {
 	can_close = no # building_shutdown
 	modifier = {
 		local_laborers_desired_pop = 3.2 # job_room
+		local_fiber_crops_output_modifier = 0.0015 # level scaling (config/level_scaling.toml)
 	}
 ai_construct_weight = {
     value = 0

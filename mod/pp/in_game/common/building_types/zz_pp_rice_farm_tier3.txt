@@ -20,10 +20,10 @@ construction_demand = workshop_construction
 
 location_potential = {
     OR = {
-        pp_rice_farm_location_potential = yes
-        pp_rice_farmstead_new_sites = yes
-        pp_rice_rotations_new_sites = yes
-        pp_rice_model_farm_new_sites = yes
+        pp_gs_age5_rice__pp_rice_farm_location_potential = yes
+        pp_gs_age5_rice__pp_rice_farmstead_new_sites = yes
+        pp_gs_age5_rice__pp_rice_rotations_new_sites = yes
+        pp_gs_age5_rice__pp_rice_model_farm_new_sites = yes
     }
 }
 country_potential = {
@@ -122,6 +122,7 @@ modifier = {
     local_monthly_food = 3.1
     local_food_capacity = 50
     local_laborers_desired_pop = 0
+    local_rice_output_modifier = -0.00073 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
 }

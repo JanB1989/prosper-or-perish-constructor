@@ -4,6 +4,7 @@ footprint: extractive_open
 labour:
   class: primary_medieval
   methods:
+    pp_tin_streamworks_great_site: base
     pp_tin_streamworks_hand_streaming: hand_work
     pp_tin_streamworks_base_tin: base
 gate_method: pp_tin_streamworks_market_sales
@@ -28,10 +29,14 @@ building:
         - pp_tin_streamworks_copper
     - name: slot_2
       methods:
+        - pp_tin_streamworks_no_great_site
+        - pp_tin_streamworks_great_site
+    - name: slot_3
+      methods:
         - pp_tin_streamworks_no_primary
         - pp_tin_streamworks_hand_streaming
         - pp_tin_streamworks_tin
-    - name: slot_3
+    - name: slot_4
       methods:
         - pp_tin_streamworks_market_sales
   possible_production_methods: []
@@ -90,6 +95,25 @@ building:
             category = building_maintenance
         }
     }
+    # great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+    # the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+    unique_production_methods = {
+        pp_tin_streamworks_no_great_site = {
+            category = building_maintenance
+        }
+        pp_tin_streamworks_great_site = {
+            icon_type = goods
+            icon = tin
+            location_allow = {
+                pp_great_site_allows_tin_age_1 = yes
+                var:pp_site_tin >= 3
+            }
+            manual_labor = 0.054
+            produced = tin
+            output = 0.136 # add-on rule: 16 % of the building's output value on a legendary site
+            category = building_maintenance
+        }
+    }
     unique_production_methods = {
         pp_tin_streamworks_no_primary = {
             category = building_maintenance
@@ -126,13 +150,18 @@ building:
     modifier = {
         local_population_growth = -0.00015
         local_migration_attraction = 0.010
-        local_tin_output_modifier = 0.015
     }
 localization:
   entries:
     tin_streamworks_slot_0: Tin Ground
     tin_streamworks_slot_1: Associated Ore Sorting
-    tin_streamworks_slot_2: Tin Streaming
+    tin_streamworks_slot_2: Great Site
+    tin_streamworks_slot_3: Tin Streaming
+    tin_streamworks_slot_4: Market
+    pp_tin_streamworks_no_great_site: No Great Site
+    pp_tin_streamworks_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+    pp_tin_streamworks_great_site: Great Tin Lodes
+    pp_tin_streamworks_great_site_desc: "The tinners work lodes and streams of a richness that has drawn traders since ancient times. The ore is stamped, washed and smelted into blocks that carry the mark of the works. Only at a known legendary site of [ShowGoodsName('tin')|e], and only for works advanced enough for that site."
     tin_streamworks: Tin Streamworks
     tin_streamworks_desc: Streamworks wash alluvial gravel for dark cassiterite, the chief tin ore. Workers also sort small lots of copper and lead ore from the same ground.
     pp_tin_streamworks_base_tin: Cassiterite Gravel
@@ -151,7 +180,6 @@ localization:
     pp_tin_streamworks_lead_desc: "Lumps of grey galena turn up in the tin gravel. The tinners pick them out and smelt a little lead on the side in the same hearths."
     pp_tin_streamworks_market_sales: Market Sales
     pp_tin_streamworks_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    tin_streamworks_slot_3: Market
 icon:
   source_png: ../assets/icons/tin_streamworks.png
   output_dds: tin_streamworks.dds
@@ -160,6 +188,18 @@ icon:
 
 evaluation:
   production_methods:
+    pp_tin_streamworks_no_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Empty selector method intentionally leaves output unchanged away from a legendary Great Site.
+    pp_tin_streamworks_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        input_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        output_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        amortization_months: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        base_output_per_1k: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
     pp_tin_streamworks_base_tin:
       production_efficiency: 1.00
       allow_rules:

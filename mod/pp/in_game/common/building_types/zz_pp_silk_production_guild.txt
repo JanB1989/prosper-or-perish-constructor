@@ -46,6 +46,7 @@ price = pp_silk_production_guild_price
 	can_close = no # building_shutdown
 	modifier = {
 		local_burghers_desired_pop = 1 # job_room
+		local_silk_output_modifier = 0.0096 # level scaling (config/level_scaling.toml)
 	}
 ai_construct_weight = {
     value = 0

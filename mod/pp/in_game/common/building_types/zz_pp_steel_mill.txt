@@ -44,6 +44,7 @@ increase_per_level_cost = 0.16
 	can_close = no # building_shutdown
 	modifier = {
 		local_laborers_desired_pop = 4.64 # job_room
+		local_steel_output_modifier = 0.018 # level scaling (config/level_scaling.toml)
 	}
 ai_construct_weight = {
     value = 0

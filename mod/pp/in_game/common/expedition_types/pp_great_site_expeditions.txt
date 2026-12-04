@@ -1,0 +1,330 @@
+﻿# Great Sites expeditions (pp_workspace/deposits/PLAN.md section 3; config/great_sites.toml [expedition]).
+# Three surveys replace vanilla's Highland Prospecting Survey and Coastal Survey (pp_vanilla_surveys_off.txt). Each one
+# sweeps whole areas of our land and our subjects' land, nearest first, and makes every hidden great site of its family
+# there known (pp_reveal_great_sites_<family>, written by great_sites.py). The route is decided as it goes: the capital's
+# own area is surveyed at once where it still waits (no journey, one area's share of the purse), otherwise a start event
+# picks the first area; after each area an event offers to press on or to turn home. The purse (expedition variable
+# pp_exp_purse) is the gold paid at the start; each area draws on it, a far one more (pp_exp_leg_cost), and what is
+# left comes back to the treasury at the end. An area that held nothing gets vanilla's temporary survey bonus roll
+# instead. One rule for player and AI: the AI sweeps the nearest area and presses on while the purse lasts.
+# Effects: scripted_effects/pp_great_site_expedition_effects.txt; events: events/pp_great_site_expedition_events.txt.
+
+pp_prospecting_expedition = {
+	unique = yes
+	travel_speed = 0.75
+	dynamic_first_waypoint = yes
+	origin = capital
+	should_end_at_last_waypoint = no
+	show_start_message = no
+	stalled_status_text = pp_exp_stalled_status
+
+	variables = {
+		pp_exp_purse = {
+			icon = "gfx/interface/icons/flat_icons/gold.dds"
+			start = 0
+			min = 0
+		}
+		pp_exp_areas = {
+			icon = "gfx/interface/icons/expedition_types/expeditions_already_visited.dds"
+			start = 0
+			min = 0
+		}
+		pp_exp_finds = {
+			icon = "gfx/interface/icons/expedition_types/knowledge.dds"
+			start = 0
+			min = 0
+		}
+	}
+
+	can_start = {
+		at_war = no
+		NOT = { has_cooldown = pp_prospecting_expedition_cooldown }
+		gold >= pp_exp_cost
+		custom_tooltip = {
+			text = pp_exp_unsurveyed_minerals_tt
+			pp_exp_has_unsurveyed_minerals = yes
+		}
+	}
+
+	leader = {
+		is_adult = yes
+		is_expedition_leader = no
+		has_exploration = no
+	}
+
+	on_start = {
+		add_cooldown = {
+			type = pp_prospecting_expedition_cooldown
+			years = 5
+		}
+		pp_exp_depart = yes
+		if = {
+			limit = { capital = { pp_exp_unsurveyed_minerals = yes } }
+			pp_exp_survey_home_minerals = yes
+		}
+		else = {
+			trigger_event_non_silently = pp_great_site_expeditions.1
+		}
+	}
+
+	on_arrive_to_new_location = {
+		scope:location = {
+			discover_location = root
+		}
+	}
+
+	on_arrive_to_waypoint = {
+		if = {
+			limit = { scope:expedition = { has_variable = pp_exp_homeward } }
+			end_expedition = scope:expedition
+		}
+		else_if = {
+			limit = { pp_exp_at_target = yes }
+			if = {
+				limit = { scope:location.owner ?= root }
+				pp_exp_start_work_minerals = yes
+			}
+			else = {
+				pp_exp_survey_area_minerals = yes
+			}
+		}
+	}
+
+	on_construction_finished = {
+		pp_exp_survey_area_minerals = yes
+	}
+
+	on_end = {
+		pp_exp_end_minerals = yes
+	}
+
+	on_fail = {
+		pp_exp_clear_country = yes
+	}
+
+	ai_chance_to_check = {
+		value = pp_exp_ai_chance_to_check
+	}
+
+	utility = {
+		value = pp_exp_utility
+	}
+}
+
+pp_coastal_survey_expedition = {
+	unique = yes
+	travel_speed = 0.75
+	dynamic_first_waypoint = yes
+	origin = capital
+	should_end_at_last_waypoint = no
+	show_start_message = no
+	stalled_status_text = pp_exp_stalled_status
+
+	variables = {
+		pp_exp_purse = {
+			icon = "gfx/interface/icons/flat_icons/gold.dds"
+			start = 0
+			min = 0
+		}
+		pp_exp_areas = {
+			icon = "gfx/interface/icons/expedition_types/expeditions_already_visited.dds"
+			start = 0
+			min = 0
+		}
+		pp_exp_finds = {
+			icon = "gfx/interface/icons/expedition_types/knowledge.dds"
+			start = 0
+			min = 0
+		}
+	}
+
+	potential = {
+		has_ports = yes
+	}
+
+	can_start = {
+		at_war = no
+		NOT = { has_cooldown = pp_coastal_survey_expedition_cooldown }
+		gold >= pp_exp_cost
+		custom_tooltip = {
+			text = pp_exp_unsurveyed_coastal_tt
+			pp_exp_has_unsurveyed_coastal = yes
+		}
+	}
+
+	leader = {
+		is_adult = yes
+		is_expedition_leader = no
+		has_exploration = no
+	}
+
+	on_start = {
+		add_cooldown = {
+			type = pp_coastal_survey_expedition_cooldown
+			years = 5
+		}
+		pp_exp_depart = yes
+		if = {
+			limit = { capital = { pp_exp_unsurveyed_coastal = yes } }
+			pp_exp_survey_home_coastal = yes
+		}
+		else = {
+			trigger_event_non_silently = pp_great_site_expeditions.2
+		}
+	}
+
+	on_arrive_to_new_location = {
+		scope:location = {
+			discover_location = root
+		}
+	}
+
+	on_arrive_to_waypoint = {
+		if = {
+			limit = { scope:expedition = { has_variable = pp_exp_homeward } }
+			end_expedition = scope:expedition
+		}
+		else_if = {
+			limit = { pp_exp_at_target = yes }
+			if = {
+				limit = { scope:location.owner ?= root }
+				pp_exp_start_work_coastal = yes
+			}
+			else = {
+				pp_exp_survey_area_coastal = yes
+			}
+		}
+	}
+
+	on_construction_finished = {
+		pp_exp_survey_area_coastal = yes
+	}
+
+	on_end = {
+		pp_exp_end_coastal = yes
+	}
+
+	on_fail = {
+		pp_exp_clear_country = yes
+	}
+
+	ai_chance_to_check = {
+		value = pp_exp_ai_chance_to_check
+	}
+
+	utility = {
+		value = pp_exp_utility
+	}
+
+	leader_utility = {
+		value = 1
+		if = {
+			limit = {
+				has_trait = navigator
+			}
+			add = 5
+		}
+	}
+}
+
+pp_botanical_expedition = {
+	unique = yes
+	travel_speed = 0.75
+	dynamic_first_waypoint = yes
+	origin = capital
+	should_end_at_last_waypoint = no
+	show_start_message = no
+	stalled_status_text = pp_exp_stalled_status
+
+	variables = {
+		pp_exp_purse = {
+			icon = "gfx/interface/icons/flat_icons/gold.dds"
+			start = 0
+			min = 0
+		}
+		pp_exp_areas = {
+			icon = "gfx/interface/icons/expedition_types/expeditions_already_visited.dds"
+			start = 0
+			min = 0
+		}
+		pp_exp_finds = {
+			icon = "gfx/interface/icons/expedition_types/knowledge.dds"
+			start = 0
+			min = 0
+		}
+	}
+
+	can_start = {
+		at_war = no
+		NOT = { has_cooldown = pp_botanical_expedition_cooldown }
+		gold >= pp_exp_cost
+		custom_tooltip = {
+			text = pp_exp_unsurveyed_land_tt
+			pp_exp_has_unsurveyed_land = yes
+		}
+	}
+
+	leader = {
+		is_adult = yes
+		is_expedition_leader = no
+		has_exploration = no
+	}
+
+	on_start = {
+		add_cooldown = {
+			type = pp_botanical_expedition_cooldown
+			years = 5
+		}
+		pp_exp_depart = yes
+		if = {
+			limit = { capital = { pp_exp_unsurveyed_land = yes } }
+			pp_exp_survey_home_land = yes
+		}
+		else = {
+			trigger_event_non_silently = pp_great_site_expeditions.3
+		}
+	}
+
+	on_arrive_to_new_location = {
+		scope:location = {
+			discover_location = root
+		}
+	}
+
+	on_arrive_to_waypoint = {
+		if = {
+			limit = { scope:expedition = { has_variable = pp_exp_homeward } }
+			end_expedition = scope:expedition
+		}
+		else_if = {
+			limit = { pp_exp_at_target = yes }
+			if = {
+				limit = { scope:location.owner ?= root }
+				pp_exp_start_work_land = yes
+			}
+			else = {
+				pp_exp_survey_area_land = yes
+			}
+		}
+	}
+
+	on_construction_finished = {
+		pp_exp_survey_area_land = yes
+	}
+
+	on_end = {
+		pp_exp_end_land = yes
+	}
+
+	on_fail = {
+		pp_exp_clear_country = yes
+	}
+
+	ai_chance_to_check = {
+		value = pp_exp_ai_chance_to_check
+	}
+
+	utility = {
+		value = pp_exp_utility
+	}
+}

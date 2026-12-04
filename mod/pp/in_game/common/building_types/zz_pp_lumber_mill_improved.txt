@@ -22,7 +22,7 @@ location_potential = {
         OR = { vegetation = woods vegetation = ha1300_veg_thicket vegetation = ha1300_veg_dry_forest }
         OR = { vegetation = forest vegetation = ha1300_veg_coniferous_forest vegetation = ha1300_veg_mixed_forest vegetation = ha1300_veg_swamp }
         vegetation = jungle
-        raw_material = goods:lumber
+        OR = { raw_material = goods:lumber pp_great_site_allows_lumber_age_5 = yes }
         raw_material = goods:fur
         raw_material = goods:wild_game
     }
@@ -173,6 +173,7 @@ modifier = {
     local_build_buildings_efficiency = 0.003
     local_migration_attraction = 0.005
     local_population_growth = -0.0000
+	local_lumber_output_modifier = -0.00401 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
 ai_construct_weight = {

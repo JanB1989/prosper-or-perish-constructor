@@ -20,7 +20,7 @@ location_potential = {
         is_coastal = yes
         has_river = yes
         is_adjacent_to_lake = yes
-        raw_material = goods:clay
+        OR = { raw_material = goods:clay pp_great_site_allows_clay_age_3 = yes }
         # 2026-11-22 (Jan): also on clay soil; soil never changes, so location_potential is safe here
         has_location_modifier = pp_wb_soil_clay
     }

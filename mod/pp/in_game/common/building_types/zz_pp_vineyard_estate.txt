@@ -15,7 +15,7 @@ megalopolis = yes
 build_time = village_build_time
 
 location_potential = {
-    raw_material = goods:wine
+    OR = { raw_material = goods:wine pp_great_site_allows_wine_age_1 = yes }
     NOT = { has_building = building_type:winery }
     NOT = { has_building = building_type:winery_manufactory }
 }
@@ -67,6 +67,7 @@ raw_modifier = {
 modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
     local_migration_attraction = 0.003
+	local_wine_output_modifier = -0.00259 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
 ai_construct_weight = {

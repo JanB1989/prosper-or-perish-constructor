@@ -3041,7 +3041,8 @@ def test_victuals_trade_construction_and_coastal_saltern_debug_keys_are_localize
     assert isinstance(sun_pans_slot, CList)
     assert list(_entry_values(sun_pans_slot)) == ["pp_coastal_saltern_no_sun_pans", "pp_coastal_saltern_sun_pans"]
 
-    worked_methods = body.values("unique_production_methods")[2]
+    worked_methods = next(slot for slot in body.values("unique_production_methods")
+                          if isinstance(slot, CList) and "pp_coastal_saltern_lined_evaporation_pans" in _entry_values(slot))
     assert isinstance(worked_methods, CList)
     lined_pans = _entry_values(worked_methods)["pp_coastal_saltern_lined_evaporation_pans"]
     assert isinstance(lined_pans, CList)

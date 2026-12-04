@@ -62,6 +62,7 @@ WORLDBUILDER_CODE_AND_DATA = (
     "src/prosper_or_perish_constructor/building_shutdown.py",     # job_room imports it
     "src/prosper_or_perish_constructor/location_baseline.py",
     "src/prosper_or_perish_constructor/location_methods.py",     # production_gate reads the methods' location gates
+    "src/prosper_or_perish_constructor/great_sites_data.py",     # location_methods reads the site gate from the table
     "src/prosper_or_perish_constructor/logistics.py",            # production_labour skips its network methods
     "src/prosper_or_perish_constructor/production_gate.py",
     "src/prosper_or_perish_constructor/production_labour.py",
@@ -105,8 +106,7 @@ WORLDBUILDER_MOD_INPUTS = (
     "in_game/common/customizable_localization/ha1300_fertility.txt",
     "in_game/common/customizable_localization/ha1300_global_soils.txt",
     "in_game/common/customizable_localization/ha1300_native_geography.txt",
-    "in_game/common/decisions/generic_age_decisions.txt",
-    "in_game/common/decisions/manila_galleon_charter.txt",
+    "in_game/common/decisions",   # compat reads every file's override names (WB_DEFINITION_FOLDERS)
     "in_game/common/expedition_types/circumnavigation_expedition.txt",
     "in_game/common/expedition_types/pacific_crossing.txt",
     "in_game/common/expedition_types/treasure_fleet.txt",
@@ -489,9 +489,23 @@ def _build_parser() -> argparse.ArgumentParser:
     _add_command(
         subcommands,
         "tier-lines",
-        "Upgrade lines bound to a raw material: the price, depth and level bonus of each tier from [tier_lines].",
+        "Upgrade lines bound to a raw material: the price and depth of each tier from [tier_lines].",
         _tier_lines,
     )
+    level_scaling_command = _add_command(
+        subcommands,
+        "level-scaling",
+        "Per-level effect of each producer on its own good (local_<good>_output_modifier per staffed level) from config/level_scaling.toml.",
+        _level_scaling,
+    )
+    level_scaling_command.add_argument("action", choices=("apply", "check"), help="apply writes the lines; check reports what is off.")
+    great_sites_command = _add_command(
+        subcommands,
+        "great-sites",
+        "Great Sites: the named sites of config/great_sites.csv (modifiers, markers, texts, map mode) and their goods' buildings (gates, level caps).",
+        _great_sites,
+    )
+    great_sites_command.add_argument("action", choices=("apply", "check"), help="apply writes the files; check reports what is off.")
     stockpile.add_argument("action", choices=("apply", "check"), help="apply writes the goods file; check reports it off.")
     blockade = _add_command(
         subcommands,
@@ -1690,11 +1704,9 @@ def _tier_lines(args: argparse.Namespace, extra: Sequence[str], repo: Path, proj
         raise SystemExit("tier-lines does not accept extra arguments.")
     from prosper_or_perish_constructor import tier_lines
 
-    config = tier_lines.load_config(project)
     for tier in tier_lines.plan(repo, project):
         depth = f" {tier_lines.cap_name(tier.tier)}" if tier.deepens else ""
-        bonus = "".join(f" {good} +{value} -> {value * config.level_bonus_factor}" for good, value in tier.bonus)
-        print(f"{tier.line:22} {tier.tier} {tier.tag:32} profit {tier.value:6.2f} price {tier.price:5}{depth}{bonus}")
+        print(f"{tier.line:22} {tier.tier} {tier.tag:32} profit {tier.value:6.2f} price {tier.price:5}{depth}")
     return 0
 
 
@@ -1973,6 +1985,65 @@ def _apply_tier_lines(repo: Path, project: Path, mod_root: Path) -> None:
           f"{result.files_changed} files changed{missing}.", flush=True)
 
 
+def _level_scaling_result(repo: Path, project: Path, mod_root: Path, write: bool):
+    from prosper_or_perish_constructor import level_scaling
+    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
+
+    return level_scaling.apply(repo, project, mod_root, vanilla_root(repo, project), write=write)
+
+
+def _apply_level_scaling(repo: Path, project: Path, mod_root: Path) -> None:
+    result = _level_scaling_result(repo, project, mod_root, write=True)
+    if result.problems:
+        raise SystemExit("level scaling (config/level_scaling.toml):\n" + "\n".join(f"- {p}" for p in result.problems))
+    print(f"Level scaling (config/level_scaling.toml): {len(result.written)} producers with a per-level line on their good, "
+          f"{len(result.zero)} at 0, {len(result.kept)} kept, {result.files_changed} files changed.", flush=True)
+
+
+def _great_sites_results(repo: Path, project: Path, mod_root: Path, write: bool):
+    """The sites (modifiers, markers, texts, map mode) and what they do to their goods' buildings (gates, caps)."""
+    from prosper_or_perish_constructor import great_site_buildings, great_sites
+    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
+
+    vanilla = vanilla_root(repo, project)
+    sites = great_sites.apply(repo, project, mod_root, vanilla, write=write)
+    buildings = great_site_buildings.apply(repo, project, mod_root, vanilla, write=write)
+    return (great_sites.summary(sites), great_site_buildings.summary(buildings),
+            [*sites.problems, *buildings.problems], sites.files_changed + buildings.files_changed)
+
+
+def _apply_great_sites(repo: Path, project: Path, mod_root: Path) -> None:
+    sites, buildings, problems, _ = _great_sites_results(repo, project, mod_root, write=True)
+    if problems:
+        raise SystemExit("great sites (config/great_sites.csv):\n" + "\n".join(f"- {p}" for p in problems))
+    print(f"Great Sites: {sites}.", flush=True)
+    print(buildings, flush=True)
+
+
+def _great_sites(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
+    if extra:
+        raise SystemExit("great-sites does not accept extra arguments.")
+    sites, buildings, problems, changed = _great_sites_results(repo, project, _project_mod_root(repo, project),
+                                                               write=args.action == "apply")
+    print(sites)
+    print(buildings)
+    off = changed if args.action == "check" else 0
+    print(f"great sites: {len(problems)} problems, {off} files off.")
+    return 1 if problems or off else 0
+
+
+def _level_scaling(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
+    if extra:
+        raise SystemExit("level-scaling does not accept extra arguments.")
+    result = _level_scaling_result(repo, project, _project_mod_root(repo, project), write=args.action == "apply")
+    for problem in result.problems:
+        print(f"problem: {problem}")
+    off = result.files_changed if args.action == "check" else 0
+    print(f"level scaling: {len(result.written)} written, {len(result.zero)} at 0, {len(result.kept)} kept, "
+          f"{len(result.problems)} problems, {off} files off.")
+    return 1 if result.problems or off else 0
+
+
 def _build(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
     clock = _StageClock("ppc build")
     try:
@@ -2130,6 +2201,8 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
     _apply_employment_cut(repo, project, mod_root)
     _apply_job_room(repo, project, mod_root)  # after the cut: it reads the final employment_size
     _apply_tier_lines(repo, project, mod_root)
+    _apply_level_scaling(repo, project, mod_root)
+    _apply_great_sites(repo, project, mod_root)  # after level scaling; before the cap tooltips, the plan and the languages
     _apply_labour_threshold(repo, project, mod_root)  # after the tier prices: they are worked out from the real methods
     if local_free_building_levels_sheet_csv_path(repo).is_file():
         compile_free_building_level_modifiers(repo, mod_root)
@@ -4778,16 +4851,40 @@ def _vanilla_game_root(load_order: Path) -> Path | None:
 # Folders of named definitions (2026-10-15, Jan: a one-line edit to the enclave triggers reran the start setup, 73 s).
 # The stage loads them whole but reads a definition only by name: start_rules.Rules evaluates the scripted triggers and
 # script values the buildings, static modifiers, ranks, goods and classes reach, and compat.mod_overrides reads only the
-# REPLACE/INJECT names of a folder it patches (the stage never evaluates a generic action). So a file here counts whole
+# REPLACE/INJECT names of a folder it patches (the stage never evaluates a generic action or a decision; 2026-12-03: it
+# read pp_russia_decisions.txt, which no input listed, for its TRY_REPLACE). So a file here counts whole
 # only when the stage names it (stage code, config, geography export) or it replaces the vanilla file of that name;
-# elsewhere only the definitions an input reaches by name count (vanilla names always; True below), and of the rest only
-# their override names. tests/test_sync_fingerprint.py checks the stage reads these folders no other way.
+# elsewhere only the definitions an input reaches by name count (True below), and of the rest only their override names.
+# tests/test_sync_fingerprint.py checks the stage reads these folders no other way.
 WB_DEFINITION_FOLDERS = {
     "in_game/common/scripted_triggers": True,
     "in_game/common/script_values": True,
     "main_menu/common/script_values": True,
     "in_game/common/generic_actions": False,
+    "in_game/common/decisions": False,
 }
+# The vanilla folders whose definitions the stage evaluates, so what they name is reached like what a mod input names
+# (2026-12-03, Jan: an edit to the mod's REPLACE of an institution spread value reran the start setup, 119 s, because
+# every vanilla name counted): start_rules.Rules (buildings, static modifiers, town setups, cultures, ranks, goods,
+# location classes), the plain-number script values of the class modifiers (worldbuilder/modifiers.py), the parser's
+# building prices and employment sizes (eu5gameparser domain/buildings.py, food_economics.py), pop types (start
+# placement). Vanilla triggers and values count only as far as these, the mod inputs, the stage code and config reach
+# them; a mod override of any other vanilla name (institutions, AI, events) counts by its name only.
+WB_VANILLA_EVALUATED_FOLDERS = (
+    "in_game/common/building_types",
+    "in_game/common/static_modifiers",
+    "main_menu/common/static_modifiers",
+    "in_game/common/town_setups",
+    "in_game/common/cultures",
+    "in_game/common/location_ranks",
+    "in_game/common/goods",
+    "in_game/common/pop_types",
+    "in_game/common/climates",
+    "in_game/common/vegetation",
+    "in_game/common/topography",
+    "in_game/common/prices",
+    "in_game/common/production_methods",
+)
 _ROOT_SUFFIXES = {".txt", ".yml", ".yaml", ".toml", ".py", ".json", ".csv"}
 _WORD_BYTES = frozenset(b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_$")
 _WORDS = bytes(c if c in _WORD_BYTES else 0x20 for c in range(256))
@@ -4836,15 +4933,16 @@ def _top_level_entries(raw: bytes) -> list[tuple[bytes | None, bytes, bytes]] | 
 
 class _DefinitionReach:
     """Which definitions of WB_DEFINITION_FOLDERS the World Builder stage can read: the closure of the names its other
-    inputs, the stage-named and vanilla-replacing files and vanilla's own triggers and values mention."""
+    inputs, the stage-named and vanilla-replacing files and the vanilla definitions it evaluates
+    (WB_VANILLA_EVALUATED_FOLDERS) mention, over the mod's and vanilla's triggers and values."""
 
     def __init__(self) -> None:
         self.words: set[bytes] = set()
         self.patterns: list[re.Pattern[bytes]] = []
         self.whole_names: set[str] = set()        # file names the stage reads by name
         self.vanilla_files: set[tuple[str, str]] = set()   # (folder, file) a mod copy of which replaces vanilla's file
-        self.vanilla: set[bytes] = set()          # names vanilla defines (a mod override of one always counts)
-        self.kept: set[bytes] = set()
+        self.vanilla: dict[bytes, list[bytes]] = {}   # vanilla trigger / value name -> its definitions' text
+        self.kept: set[bytes] = set()             # reached names (mod and vanilla)
         self.folders: dict[Path, str] = {}        # mod folder -> its WB_DEFINITION_FOLDERS key
 
     def add_root(self, path: Path, data: bytes) -> None:
@@ -4871,15 +4969,22 @@ class _DefinitionReach:
             self.whole_names.update(Path(rel).name for rel in files if rel.endswith(".txt"))
 
     def add_vanilla(self, game: Path | None) -> None:
-        """Vanilla's evaluated definitions: their names, what they mention, and their file names."""
+        """Vanilla: what the definitions the stage evaluates mention (WB_VANILLA_EVALUATED_FOLDERS), the triggers and
+        values by name (reached ones add what they mention, ``index``), and their file names."""
         if game is None:
             return
+        for folder in WB_VANILLA_EVALUATED_FOLDERS:
+            for path in sorted((game / folder).rglob("*.txt")):
+                self._add_words(_worldbuilder_view(path, path.read_bytes()))
         for folder, bodies in WB_DEFINITION_FOLDERS.items():
             for path in sorted((game / folder).glob("*.txt")) if bodies else ():
                 data = path.read_bytes()
                 self.vanilla_files.add((folder, path.name))
-                self._add_words(_worldbuilder_view(path, data))
-                self.vanilla.update(name for _, name, _ in _top_level_entries(data) or ())
+                entries = _top_level_entries(data)
+                if entries is None:   # unreadable: everything it mentions counts
+                    self._add_words(_worldbuilder_view(path, data))
+                for _, name, text in entries or ():
+                    self.vanilla.setdefault(name, []).append(text)
 
     def _entries(self, path: Path, data: bytes) -> list[tuple[bytes | None, bytes, bytes]] | None:
         folder = self.folders.get(path.parent)
@@ -4892,7 +4997,7 @@ class _DefinitionReach:
     def index(self, roots: Mapping[Path, str]) -> None:
         """Read the mod's definition folders (``roots``: mod folder -> WB_DEFINITION_FOLDERS key) and close the kept
         names over what kept definitions mention."""
-        pending: dict[bytes, list[bytes]] = {}
+        pending: dict[bytes, list[bytes]] = {name: list(texts) for name, texts in self.vanilla.items()}
         for root, folder in roots.items():
             for path in sorted(root.rglob("*")) if root.is_dir() else ():
                 if not path.is_file():
@@ -4905,16 +5010,20 @@ class _DefinitionReach:
                 elif WB_DEFINITION_FOLDERS[folder]:
                     for _, name, text in entries:
                         pending.setdefault(name, []).append(text)
-        changed = True
-        while changed:
-            changed = False
-            for name in [n for n in pending if n not in self.kept]:
-                if name in self.vanilla or name in self.words or name.startswith(b"@") or any(
-                        p.fullmatch(name) for p in self.patterns):
-                    self.kept.add(name)
-                    for text in pending[name]:
-                        self._add_words(text)
-                    changed = True
+        open_names = [n for n in pending if n not in self.kept]
+        checked = 0   # patterns only grow: each name meets each pattern once
+        while open_names:
+            fresh = self.patterns[checked:]
+            checked = len(self.patterns)
+            reached = [n for n in open_names if n in self.words or n.startswith(b"@") or any(
+                p.fullmatch(n) for p in fresh)]
+            if not reached:   # nothing new was mentioned
+                break
+            for name in reached:
+                self.kept.add(name)
+                for text in pending[name]:
+                    self._add_words(text)
+            open_names = [n for n in open_names if n not in self.kept]
 
     def view(self, path: Path, data: bytes) -> bytes | None:
         """A definition file as the stage can read it; None (left out) when nothing in it can be read."""

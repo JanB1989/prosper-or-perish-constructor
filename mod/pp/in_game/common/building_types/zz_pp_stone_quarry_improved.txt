@@ -18,7 +18,7 @@ build_time = workshop_build_time
 
 location_potential = {
     OR = {
-        raw_material = goods:stone
+        OR = { raw_material = goods:stone pp_great_site_allows_stone_age_3 = yes }
         topography = mountains
         topography = plateau
         topography = hills
@@ -103,7 +103,7 @@ modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
     local_population_growth = -0.00015
     local_migration_attraction = 0.010
-    local_stone_output_modifier = 0.01875
+	local_stone_output_modifier = 0.0015 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
 ai_construct_weight = {

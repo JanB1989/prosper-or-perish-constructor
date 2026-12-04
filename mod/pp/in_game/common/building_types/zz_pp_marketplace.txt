@@ -42,7 +42,7 @@ modifier = {
 
 	local_merchant_power = 1
 	local_trades_per_burgher = 0.7
-	local_merchant_capacity = 1
+	local_merchant_capacity = 0.8 # 1; 2026-12-03 (Jan): Marketplace line x0.8, capacity moves to Good Natural Harbor
 }
 }
 # <<< eu5-building-pipeline:marketplace:building

@@ -4,6 +4,7 @@ footprint: extractive_open
 labour:
   class: primary_reformation
   methods:
+    pp_amber_diggings_great_site: base
     pp_amber_diggings_base_amber: base
 gate_method: pp_amber_diggings_market_sales
 upgrade_chain:
@@ -27,9 +28,13 @@ building:
         - pp_amber_diggings_spoil_livestock
     - name: slot_2
       methods:
+        - pp_amber_diggings_no_great_site
+        - pp_amber_diggings_great_site
+    - name: slot_3
+      methods:
         - pp_amber_diggings_no_pit_digging
         - pp_amber_diggings_shored_pits
-    - name: slot_3
+    - name: slot_4
       methods:
         - pp_amber_diggings_market_sales
   possible_production_methods: []
@@ -84,6 +89,25 @@ building:
             category = building_maintenance
         }
     }
+    # great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+    # the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+    unique_production_methods = {
+        pp_amber_diggings_no_great_site = {
+            category = building_maintenance
+        }
+        pp_amber_diggings_great_site = {
+            icon_type = goods
+            icon = amber
+            location_allow = {
+                pp_great_site_allows_amber_age_4 = yes
+                var:pp_site_amber >= 3
+            }
+            manual_labor = 0.037
+            produced = amber
+            output = 0.046 # add-on rule: 16 % of the building's output value on a legendary site
+            category = building_maintenance
+        }
+    }
     unique_production_methods = {
         pp_amber_diggings_no_pit_digging = {
             category = building_maintenance
@@ -130,7 +154,13 @@ localization:
   entries:
     amber_diggings_slot_0: Blue Earth Seam
     amber_diggings_slot_1: Spoil Carting
-    amber_diggings_slot_2: Pit Digging
+    amber_diggings_slot_2: Great Site
+    amber_diggings_slot_3: Pit Digging
+    amber_diggings_slot_4: Market
+    pp_amber_diggings_no_great_site: No Great Site
+    pp_amber_diggings_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+    pp_amber_diggings_great_site: Famed Amber Grounds
+    pp_amber_diggings_great_site_desc: "Storms and diggers alike bring up amber here in pieces larger and clearer than anywhere else on the coast. Rulers have long kept a jealous hold on this shore and all it yields. Only at a known legendary site of [ShowGoodsName('amber')|e], and only for works advanced enough for that site."
     amber_diggings: Amber Diggings
     amber_diggings_desc: "Where the [ShowBuildingTypeName('amber_collector')|e] searched the shore, these crews go after the source: timber-shored pits cut down to the dark blue earth that holds the amber, a windlass to bring it up, and sorting tables beside the spoil. Far more comes out of the ground than the sea ever gave up."
     pp_amber_diggings: Amber Regale
@@ -149,7 +179,6 @@ localization:
     pp_amber_diggings_shored_pits_desc: "Diggers sink timber-shored pits through the sand down to the dark blue earth that holds the amber. A windlass and baskets bring the earth up, and it is sieved and washed beside the spoil."
     pp_amber_diggings_market_sales: Market Sales
     pp_amber_diggings_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    amber_diggings_slot_3: Market
 icon:
   source_png: ../assets/icons/amber_diggings.png
   output_dds: amber_diggings.dds
@@ -161,6 +190,18 @@ evaluation:
     input_throughput: Amber is rare, so a level moves few goods; throughput stays below the global full-building target, as on the Amber Gatherers.
     output_throughput: Amber is rare, so a level moves few goods; throughput stays below the global full-building target, as on the Amber Gatherers.
   production_methods:
+    pp_amber_diggings_no_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Empty selector method intentionally leaves output unchanged away from a legendary Great Site.
+    pp_amber_diggings_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        input_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        output_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        amortization_months: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        base_output_per_1k: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
     pp_amber_diggings_base_amber:
       production_efficiency: 1.00
       allow_rules:

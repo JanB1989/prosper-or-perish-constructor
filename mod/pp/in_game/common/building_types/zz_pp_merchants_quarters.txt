@@ -47,7 +47,7 @@ modifier = {
 
 	local_merchant_power = 1.5
 	local_trades_per_burgher = 0.8
-	local_merchant_capacity = 1.8
+	local_merchant_capacity = 1.44 # 1.8; 2026-12-03 (Jan): Marketplace line x0.8, capacity moves to Good Natural Harbor
 }
 
 obsolete = marketplace

@@ -17,7 +17,7 @@ obsolete = coffee_grove
 build_time = workshop_build_time
 
 location_potential = {
-    raw_material = goods:coffee
+    OR = { raw_material = goods:coffee pp_great_site_allows_coffee_age_3 = yes }
 }
 
 construction_demand = workshop_construction
@@ -32,6 +32,27 @@ unique_production_methods = {
         manual_labor = 0.18
         produced = coffee
         output = 0.3
+        category = building_maintenance
+    }
+}
+# great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+# the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+unique_production_methods = {
+    pp_terraced_coffee_grove_no_great_site = {
+        icon_type = building_type
+        icon = terraced_coffee_grove
+        category = building_maintenance
+    }
+    pp_terraced_coffee_grove_great_site = {
+        icon_type = goods
+        icon = coffee
+        location_allow = {
+            pp_great_site_allows_coffee_age_3 = yes
+            var:pp_site_coffee >= 3
+        }
+        manual_labor = 0.15
+        produced = coffee
+        output = 0.25 # add-on rule: 16 % of the building's output value on a legendary site
         category = building_maintenance
     }
 }
@@ -89,6 +110,7 @@ raw_modifier = {
 modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
     local_migration_attraction = 0.003
+	local_coffee_output_modifier = -0.00259 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
 ai_construct_weight = {

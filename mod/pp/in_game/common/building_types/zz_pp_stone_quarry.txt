@@ -15,7 +15,7 @@ megalopolis = yes
 
 location_potential = {
     OR = {
-        raw_material = goods:stone
+        OR = { raw_material = goods:stone pp_great_site_allows_stone_age_1 = yes }
         topography = mountains
         topography = plateau
         topography = hills
@@ -67,6 +67,7 @@ construction_demand = basic_construction_needs
 	can_close = no # building_shutdown
 	modifier = {
 		local_laborers_desired_pop = 3.2 # job_room
+		local_stone_output_modifier = -0.00834 # level scaling (config/level_scaling.toml)
 	}
 ai_construct_weight = {
     value = 0

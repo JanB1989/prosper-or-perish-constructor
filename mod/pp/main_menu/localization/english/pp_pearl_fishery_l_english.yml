@@ -2,7 +2,13 @@
 
 # >>> eu5-building-pipeline:pearl_fishery:localization
   pearl_fishery_slot_0: "Oyster Beds"
-  pearl_fishery_slot_1: "Diving Crews"
+  pearl_fishery_slot_1: "Great Site"
+  pearl_fishery_slot_2: "Diving Crews"
+  pearl_fishery_slot_3: "Market"
+  pp_pearl_fishery_no_great_site: "No Great Site"
+  pp_pearl_fishery_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+  pp_pearl_fishery_great_site: "Famed Pearl Banks"
+  pp_pearl_fishery_great_site_desc: "Divers go down to oyster banks whose pearls have been the pride of princes for centuries. Each season's haul is opened, sorted and sold under close guard on the shore. Only at a known legendary site of [ShowGoodsName('pearls')|e], and only for works advanced enough for that site."
   pearl_fishery: "Pearl Fishery"
   pearl_fishery_desc: "Divers work natural oyster beds for rare pearls. Organized dhow crews carry ropes, weights, and baskets for seasonal pearling voyages."
   pp_pearl_fishery_base_pearls: "Oyster Beds"
@@ -13,5 +19,4 @@
   pp_pearl_fishery_dhow_diving_crews_desc: "Dhows carry crews out to the oyster banks for the summer season. Divers go down on a rope with a stone weight and a basket, while pullers on deck haul them up, as on the pearl banks of the Gulf."
   pp_pearl_fishery_market_sales: "Market Sales"
   pp_pearl_fishery_market_sales_desc: "A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price."
-  pearl_fishery_slot_2: "Market"
 # <<< eu5-building-pipeline:pearl_fishery:localization

@@ -17,7 +17,7 @@ obsolete = tea_garden
 build_time = village_build_time
 
 location_potential = {
-    raw_material = goods:tea
+    OR = { raw_material = goods:tea pp_great_site_allows_tea_age_3 = yes }
 }
 
 construction_demand = basic_construction_needs
@@ -90,6 +90,7 @@ raw_modifier = {
 modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
     local_migration_attraction = 0.003
+	local_tea_output_modifier = 0.0024 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
 ai_construct_weight = {

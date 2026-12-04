@@ -71,7 +71,7 @@ obsolete = tools_guild
 increase_per_level_cost = 0.16
 modifier = {
 	local_burghers_desired_pop = 1.148 # job_room
-    local_tools_output_modifier = -0.0025  # manufacturing tiers 2026-10-06: stack malus per staffed level
+	local_tools_output_modifier = 0.015 # level scaling (config/level_scaling.toml)
 }
 raw_modifier = {
     local_pp_tools_line_levels = 1  # manufacturing tiers 2026-10-06: line levels for the town rights

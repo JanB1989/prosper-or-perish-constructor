@@ -3,7 +3,13 @@
 # >>> eu5-building-pipeline:tin_stamping_mill:localization
   tin_stamping_mill_slot_0: "Tin Lode"
   tin_stamping_mill_slot_1: "Sulphide Ore Sorting"
-  tin_stamping_mill_slot_2: "Stamped Tin Dressing"
+  tin_stamping_mill_slot_2: "Great Site"
+  tin_stamping_mill_slot_3: "Stamped Tin Dressing"
+  tin_stamping_mill_slot_4: "Market"
+  pp_tin_stamping_mill_no_great_site: "No Great Site"
+  pp_tin_stamping_mill_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+  pp_tin_stamping_mill_great_site: "Great Tin Lodes"
+  pp_tin_stamping_mill_great_site_desc: "The tinners work lodes and streams of a richness that has drawn traders since ancient times. The ore is stamped, washed and smelted into blocks that carry the mark of the works. Only at a known legendary site of [ShowGoodsName('tin')|e], and only for works advanced enough for that site."
   tin_stamping_mill: "Tin Stamping Mill"
   tin_stamping_mill_desc: "Water-powered stamps crush lode tin for dressing floors and settling troughs. The mill concentrates cassiterite and sorts copper and lead ores from the waste."
   pp_tin_stamping_mill_base_tin: "Surveyed Tin Lode"
@@ -20,5 +26,4 @@
   pp_tin_stamping_mill_lead_desc: "Galena broken out with the tin lode is picked from the stamped ore at the dressing floors. It is smelted apart for its lead, a useful extra for the mill."
   pp_tin_stamping_mill_market_sales: "Market Sales"
   pp_tin_stamping_mill_market_sales_desc: "A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price."
-  tin_stamping_mill_slot_3: "Market"
 # <<< eu5-building-pipeline:tin_stamping_mill:localization

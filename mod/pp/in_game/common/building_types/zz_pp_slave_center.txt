@@ -66,6 +66,7 @@ modifier = {
 	local_burghers_desired_pop = 1 # job_room
     building_enslavement_power = 0.3 # vanilla 0.20; 2026-11-27 (Jan): the refill keeps up with the larger trade
     local_slave_pop_satisfaction = -0.05
+	local_slaves_goods_output_modifier = -0.00973 # level scaling (config/level_scaling.toml)
 }
 # foreign building (2026-10-01): each level supports itself
 raw_modifier = {

@@ -20,7 +20,7 @@ megalopolis = yes
             OR = { vegetation = woods vegetation = ha1300_veg_thicket vegetation = ha1300_veg_dry_forest }
             OR = { vegetation = forest vegetation = ha1300_veg_coniferous_forest vegetation = ha1300_veg_mixed_forest vegetation = ha1300_veg_swamp }
             vegetation = jungle
-            raw_material = goods:lumber
+            OR = { raw_material = goods:lumber pp_great_site_allows_lumber_age_1 = yes }
             raw_material = goods:fur
             raw_material = goods:wild_game
         }
@@ -168,6 +168,7 @@ build_time = rural_build_time
 
     modifier = {
       local_laborers_desired_pop = 3.2 # job_room
+      local_lumber_output_modifier = -0.01466 # level scaling (config/level_scaling.toml)
     }
     construction_demand = basic_construction_needs
 	can_close = no # building_shutdown

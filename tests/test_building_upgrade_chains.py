@@ -9,6 +9,7 @@ import polars as pl
 from eu5gameparser.domain.eu5 import load_eu5_data
 from eu5_mod_orchestrator.blueprints import enabled_manifest_entries
 from eu5_mod_orchestrator.config import load_project_config
+from prosper_or_perish_constructor.great_site_buildings import unapply as great_site_unapply  # the site alternative names each tier's age
 from prosper_or_perish_constructor.production_gate import is_leg
 from prosper_or_perish_constructor import yaml_io
 from prosper_or_perish_constructor.crop_farms import load_crop_table
@@ -209,7 +210,6 @@ ADDED_MINE_BUILDING_GOODS = {
     "stone_quarry_improved": "stone",
 }
 ADDED_MINE_BUILDING_TAG = "pp_mine_building"
-MINE_SITE_OUTPUT_BONUS_BY_TIER = {0: "0.015", 1: "0.025", 2: "0.035"}
 
 DEACTIVATED_MINING_VILLAGE_BLUEPRINTS = {
     "buildings/mining_village.yml",
@@ -1405,7 +1405,7 @@ def test_enabled_upgrade_chain_location_requirements_match_initial_building() ->
             offenders.append(f"{family}: missing generated building output for {initial_building_key}")
             continue
         initial_generated_requirement = _normalized_first_script_block(
-            initial_generated_path.read_text(encoding="utf-8-sig"),
+            great_site_unapply(initial_generated_path.read_text(encoding="utf-8-sig")),
             "location_potential",
         )
         for tier, key in members[1:]:
@@ -1421,7 +1421,7 @@ def test_enabled_upgrade_chain_location_requirements_match_initial_building() ->
                 offenders.append(f"{family}: missing generated building output for {building_key}")
                 continue
             generated_requirement = _normalized_first_script_block(
-                generated_path.read_text(encoding="utf-8-sig"),
+                great_site_unapply(generated_path.read_text(encoding="utf-8-sig")),
                 "location_potential",
             )
             if generated_requirement != initial_generated_requirement and not _widened_by_new_sites(
@@ -1856,7 +1856,8 @@ def test_cash_crop_upgrade_chains_use_dedicated_discovery_advances_and_clean_inp
             expected_inputs = CASH_CROP_UPGRADE_INPUTS[key]
             # the Market gate leg pays a floor-pinned dummy; it is a technical method, not part of the recipe
             actual_inputs = set().union(
-                *(inputs for method, inputs in _inline_production_method_inputs(body).items() if not is_leg(method))
+                *(inputs for method, inputs in _inline_production_method_inputs(body).items()
+              if not is_leg(method) and not method.endswith("_great_site"))
             )
             assert actual_inputs <= expected_inputs["allowed"]
             assert expected_inputs["required"] <= actual_inputs
@@ -1958,10 +1959,9 @@ def test_added_mine_buildings_are_tagged_and_have_site_modifiers() -> None:
         assert ADDED_MINE_BUILDING_TAG in _body_custom_tags(body)
         assert re.search(r"^\s*local_population_growth\s*=\s*-0\.00015\s*$", body, flags=re.M)   # -0.0002 until 2026-10-14
         assert re.search(r"^\s*local_migration_attraction\s*=\s*0\.010\s*$", body, flags=re.M)
-        # Per-level site bonus by upgrade tier (2026-10-14; flat 0.025 before): early mines weaker, upgrades stronger.
-        tier = raw["upgrade_chain"]["tier"]
-        site_bonus = re.findall(rf"^\s*local_{good}_output_modifier\s*=\s*(-?[0-9.]+)\s*$", body, flags=re.M)
-        assert site_bonus == [MINE_SITE_OUTPUT_BONUS_BY_TIER[tier]], (building, tier, site_bonus)
+        # The per-level line on the mine's own good is config/level_scaling.toml's (2026-12-04; a site bonus by tier
+        # before): the blueprint carries none.
+        assert not re.search(rf"^\s*local_{good}_output_modifier\s*=", body, flags=re.M), building
 
 
 def test_iron_mine_tiers_are_iron_deposit_only() -> None:

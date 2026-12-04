@@ -2,7 +2,7 @@
 saltpeter_beds = {
 is_foreign = no
 increase_per_level_cost = 0.14
-max_levels = rural_building_cap
+max_levels = rural_building_cap_site_saltpeter_age_1
 pop_type = laborers
 employment_size = 0.8   # [building_scaling.employment_cut] reference 1
 category = rgo_building_category
@@ -14,7 +14,7 @@ megalopolis = yes
 build_time = village_build_time
 
 location_potential = {
-    raw_material = goods:saltpeter
+    OR = { raw_material = goods:saltpeter pp_great_site_allows_saltpeter_age_1 = yes }
     NOT = { has_building = building_type:saltpeter_guild }
     NOT = { has_building = building_type:saltpeter_workshop }
     NOT = { has_building = building_type:putrefaction_works }
@@ -68,6 +68,7 @@ unique_production_methods = {
 modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
     local_migration_attraction = 0.003
+	local_saltpeter_output_modifier = -0.00777 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
 ai_construct_weight = {

@@ -46,6 +46,7 @@ construction_demand = mill_construction
 	can_close = no # building_shutdown
 	modifier = {
 		local_burghers_desired_pop = 0.8 # job_room
+		local_incense_output_modifier = 0.012 # level scaling (config/level_scaling.toml)
 	}
 ai_construct_weight = {
     value = 0

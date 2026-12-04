@@ -4,6 +4,7 @@ footprint: rural_village
 labour:
   class: primary_medieval
   methods:
+    pp_fishing_village_great_site: base
     pp_fishing_village_base_fish: base
     pp_fishing_village_provision: keep
 gate_method: pp_fishing_village_market_sales
@@ -27,18 +28,22 @@ building:
         - pp_fishing_village_clinker_craft
     - name: slot_2
       methods:
+        - pp_fishing_village_no_great_site
+        - pp_fishing_village_great_site
+    - name: slot_3
+      methods:
         - pp_fishing_village_no_freshwater_works
         - pp_fishing_village_stew_ponds
         - pp_fishing_village_wattle_weirs
-    - name: slot_3
+    - name: slot_4
       methods:
         - pp_fishing_village_no_primary
         - pp_arctic_fishing_village_maintenance
         - pp_fishing_village_maintenance
-    - name: slot_4
+    - name: slot_5
       methods:
         - pp_fishing_village_provision
-    - name: slot_5
+    - name: slot_6
       methods:
         - pp_fishing_village_market_sales
   possible_production_methods: []
@@ -96,7 +101,26 @@ building:
                 category = building_maintenance
             }
         }
-        # Slot 2 - freshwater and local-water works
+        # great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+        # the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+        unique_production_methods = {
+            pp_fishing_village_no_great_site = {
+                category = building_maintenance
+            }
+            pp_fishing_village_great_site = {
+                icon_type = goods
+                icon = fish
+                location_allow = {
+                    pp_great_site_allows_fish_age_1 = yes
+                    var:pp_site_fish >= 3
+                }
+                manual_labor = 0.008
+                produced = fish
+                output = 0.042 # add-on rule: 16 % of the building's output value on a legendary site
+                category = building_maintenance
+            }
+        }
+        # Slot 3 - freshwater and local-water works
         unique_production_methods = {
             pp_fishing_village_no_freshwater_works = {
                 category = building_maintenance
@@ -170,7 +194,6 @@ building:
         modifier = {
             local_monthly_food = 1.575   # 2026-11-28 (Jan's food set): x0.9, was 1.75
             local_food_capacity = 50
-            local_fish_output_modifier = -0.006
             local_merchant_capacity = 0.010
             local_peasants_estate_power = 0.050
             local_peasant_enfranchisment = 0.002
@@ -217,12 +240,18 @@ advancements:
       ai_weight = { add = 50 }
 localization:
   entries:
-    fishing_village_desc: "Water is the source of life, and thus it is full of life. It is not uncommon for whole villages to be able to develop on any shore by taking advantage of such plentiful environment, and for people there to make their living out of any water creature they can capture. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
     fishing_village_slot_0: Fishing grounds
     fishing_village_slot_1: Fishing method
-    fishing_village_slot_2: Freshwater Works
-    fishing_village_slot_3: Main Catch
-    fishing_village_slot_4: Provisioning
+    fishing_village_slot_2: Great Site
+    fishing_village_slot_3: Freshwater Works
+    fishing_village_slot_4: Main Catch
+    fishing_village_slot_5: Provisioning
+    fishing_village_slot_6: Market
+    pp_fishing_village_no_great_site: No Great Site
+    pp_fishing_village_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+    pp_fishing_village_great_site: Famed Fishing Grounds
+    pp_fishing_village_great_site_desc: "Each season the boats crowd onto banks where the shoals run so thick that nets fill in an hour. Salters and coopers wait on the shore, and the catch is packed in barrels for markets far inland. Only at a known legendary site of [ShowGoodsName('fish')|e], and only for works advanced enough for that site."
+    fishing_village_desc: "Water is the source of life, and thus it is full of life. It is not uncommon for whole villages to be able to develop on any shore by taking advantage of such plentiful environment, and for people there to make their living out of any water creature they can capture. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
     pp_arctic_fishing_village_maintenance: Arctic Fishing
     pp_arctic_fishing_village_maintenance_desc: "In the far north fishers work the icy waters with lines and hooks of bone or ivory. The catch dries on racks in the cold wind and keeps with very little salt."
     pp_fishing_village_base_fish: Fishing Grounds
@@ -255,7 +284,6 @@ localization:
     pp_wattle_fish_weirs_desc: Build wicker traps, wattle fences, and river weirs that guide local fish into village catches.
     pp_fishing_village_market_sales: Market Sales
     pp_fishing_village_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    fishing_village_slot_5: Market
 
 evaluation:
   allow_rules:
@@ -263,6 +291,18 @@ evaluation:
     input_throughput: Existing accepted input scale predates the global employment throughput baseline; revisit during the building-specific rebalance.
     output_throughput: Existing accepted output scale predates the global employment throughput baseline; revisit during the building-specific rebalance.
   production_methods:
+    pp_fishing_village_no_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Empty selector method intentionally leaves output unchanged away from a legendary Great Site.
+    pp_fishing_village_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        input_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        output_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        amortization_months: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        base_output_per_1k: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
     pp_fishing_village_base_fish:
       production_efficiency: 1.00
       allow_rules:

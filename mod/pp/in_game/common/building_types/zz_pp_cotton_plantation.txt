@@ -11,7 +11,7 @@ category = colonial_category
 
 custom_tags = { farming_capacity }
 location_potential = {
-    pp_cotton_plantation_site = yes
+    pp_gs_age3_cotton__pp_cotton_plantation_site = yes
 }
 allow = {
     pp_plantation_owner_allowed = yes
@@ -72,8 +72,8 @@ raw_modifier = {
 }
 
 modifier = {
-    local_cotton_output_modifier = 0.1
     local_slave_pop_satisfaction = -0.005
+    local_cotton_output_modifier = -0.00862 # level scaling (config/level_scaling.toml)
 }
 construction_demand = plantation_construction
 	can_close = no # building_shutdown

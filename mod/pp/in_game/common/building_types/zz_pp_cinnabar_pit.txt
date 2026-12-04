@@ -3,7 +3,7 @@ cinnabar_pit = {
 is_foreign = no
 increase_per_level_cost = 0.14
 price = pp_cinnabar_pit_price
-max_levels = rural_building_cap
+max_levels = rural_building_cap_site_mercury_age_1
 pop_type = laborers
 employment_size = 0.8   # [building_scaling.employment_cut] reference 1
 category = rgo_building_category
@@ -16,7 +16,7 @@ megalopolis = yes
 build_time = village_build_time
 
 location_potential = {
-    raw_material = goods:mercury
+    OR = { raw_material = goods:mercury pp_great_site_allows_mercury_age_1 = yes }
 }
 construction_demand = mercury_patio_construction
 ai_forbid_shutdown = no
@@ -47,6 +47,27 @@ unique_production_methods = {
         manual_labor = 0.032
         produced = stone
         output = 0.144
+        category = building_maintenance
+    }
+}
+# great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+# the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+unique_production_methods = {
+    pp_cinnabar_pit_no_great_site = {
+        icon_type = building_type
+        icon = cinnabar_pit
+        category = building_maintenance
+    }
+    pp_cinnabar_pit_great_site = {
+        icon_type = goods
+        icon = mercury
+        location_allow = {
+            pp_great_site_allows_mercury_age_1 = yes
+            var:pp_site_mercury >= 3
+        }
+        manual_labor = 0.054
+        produced = mercury
+        output = 0.09 # add-on rule: 16 % of the building's output value on a legendary site
         category = building_maintenance
     }
 }
@@ -85,7 +106,7 @@ modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
     local_population_growth = -0.00015
     local_migration_attraction = 0.010
-    local_mercury_output_modifier = 0.01125
+	local_mercury_output_modifier = -0.008 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
 ai_construct_weight = {

@@ -118,7 +118,7 @@ increase_per_level_cost = 0.34
 price = pp_brewery_price
 modifier = {
 	local_burghers_desired_pop = 1 # job_room
-    local_beer_output_modifier = -0.005  # manufacturing tiers 2026-10-06: stack malus per staffed level
+	local_beer_output_modifier = 0.006 # level scaling (config/level_scaling.toml)
 }
 raw_modifier = {
     local_pp_beer_line_levels = 1  # manufacturing tiers 2026-10-06: line levels for the town rights

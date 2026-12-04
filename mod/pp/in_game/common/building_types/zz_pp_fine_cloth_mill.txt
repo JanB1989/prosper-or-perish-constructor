@@ -99,6 +99,7 @@ ai_construct_weight = {
 	can_close = no # building_shutdown
 	modifier = {
 		local_laborers_desired_pop = 4.64 # job_room
+		local_fine_cloth_output_modifier = 0.021 # level scaling (config/level_scaling.toml)
 	}
 }
 # <<< eu5-building-pipeline:fine_cloth_mill:building

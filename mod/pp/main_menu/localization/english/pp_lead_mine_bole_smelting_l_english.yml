@@ -3,7 +3,13 @@
 # >>> eu5-building-pipeline:lead_mine_bole_smelting:localization
   lead_mine_bole_smelting_slot_0: "Galena Vein"
   lead_mine_bole_smelting_slot_1: "Precious Metal Recovery"
-  lead_mine_bole_smelting_slot_2: "Bole-Smelted Workings"
+  lead_mine_bole_smelting_slot_2: "Great Site"
+  lead_mine_bole_smelting_slot_3: "Bole-Smelted Workings"
+  lead_mine_bole_smelting_slot_4: "Market"
+  pp_lead_mine_bole_smelting_no_great_site: "No Great Site"
+  pp_lead_mine_bole_smelting_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+  pp_lead_mine_bole_smelting_great_site: "Great Lead Lodes"
+  pp_lead_mine_bole_smelting_great_site_desc: "Thick veins of galena run through this ground, worked in shafts and drifts for generations. The ore yields lead enough to roof cathedrals and cast shot for whole armies, and often silver besides. Only at a known legendary site of [ShowGoodsName('lead')|e], and only for works advanced enough for that site."
   lead_mine_bole_smelting: "Bole Lead Mine"
   lead_mine_bole_smelting_desc: "Wind-fed bole hearths smelt dressed galena on exposed uplands. Better ore handling lets lead works process more mine output and sort minor precious-metal values."
   pp_lead_mine_bole_base_lead: "Open Galena Vein"
@@ -20,5 +26,4 @@
   pp_lead_mine_bole_gold_desc: "A little gold travels with some lead ores. After cupellation the refiners part it from the silver and keep the few grains apart. It is a rare and small extra for the works."
   pp_lead_mine_bole_smelting_market_sales: "Market Sales"
   pp_lead_mine_bole_smelting_market_sales_desc: "A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price."
-  lead_mine_bole_smelting_slot_3: "Market"
 # <<< eu5-building-pipeline:lead_mine_bole_smelting:localization

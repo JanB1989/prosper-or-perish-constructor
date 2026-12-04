@@ -2,8 +2,14 @@
 
 # >>> eu5-building-pipeline:amber_collector:localization
   amber_collector_slot_0: "Amber Deposit"
-  amber_collector_slot_1: "Sand Carting"
-  amber_collector_slot_2: "Beach Gathering"
+  amber_collector_slot_1: "Great Site"
+  amber_collector_slot_2: "Sand Carting"
+  amber_collector_slot_3: "Beach Gathering"
+  amber_collector_slot_4: "Market"
+  pp_amber_collector_no_great_site: "No Great Site"
+  pp_amber_collector_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+  pp_amber_collector_great_site: "Famed Amber Grounds"
+  pp_amber_collector_great_site_desc: "Storms and diggers alike bring up amber here in pieces larger and clearer than anywhere else on the coast. Rulers have long kept a jealous hold on this shore and all it yields. Only at a known legendary site of [ShowGoodsName('amber')|e], and only for works advanced enough for that site."
   amber_collector: "Amber Gatherers"
   amber_collector_desc: "Coastal crews search beaches and shallow pits for amber washed from older deposits. Baskets and cart teams help sort the amber and carry usable sand from the shore."
   pp_amber_collector_base_amber: "Shore Amber"
@@ -20,5 +26,4 @@
   pp_amber_collector_sand_livestock_desc: "Ox carts carry off the sifted beach sand in slow, heavy loads. Oxen cost less to keep than horses, and the sand still finds buyers among builders and glassmakers."
   pp_amber_collector_market_sales: "Market Sales"
   pp_amber_collector_market_sales_desc: "A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price."
-  amber_collector_slot_3: "Market"
 # <<< eu5-building-pipeline:amber_collector:localization

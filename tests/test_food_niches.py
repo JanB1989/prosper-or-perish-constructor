@@ -134,11 +134,11 @@ def test_the_harbour_yard_ships_grain_and_takes_no_store_food() -> None:
     # 0.932 until the 2026-11-28 food set (Jan: the Yard weaker, about 20 % fewer victuals from the same staples)
     assert all(m["produced"] == "victuals" and m["output"] == 0.75 for m in shipments)
     # 2.33 staples (10.8 food each in the farms' Provisioning since 2026-11-28, 12 before) for 0.75 victuals: 33.6
-    # staple food per victual (30 until 2026-11-28, food-neutral against the Tavern; now packing costs about a tenth);
-    # every further level ships 1 % more
+    # staple food per victual (30 until 2026-11-28, food-neutral against the Tavern; now packing costs about a tenth)
     grain = shipments[0]["wheat"]
     assert abs(grain * 10.8 / 0.75 - 33.58) < 0.05
-    assert "local_victuals_output_modifier = 0.01" in text and "local_victuals_output_modifier = -" not in text
+    # the per-level line on victuals is config/level_scaling.toml's (2026-12-04; a raw +1 % before)
+    assert "local_victuals_output_modifier" not in text
     assert "employment_size = 0.2" in text and "pop_type = burghers" in text
     assert "local_food_capacity" not in text and "local_sailors = 0.002" in text
     assert "increase_per_level_cost = 1.0" in text and "{gold = 50}" in text

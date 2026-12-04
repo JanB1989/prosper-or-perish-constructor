@@ -14,7 +14,7 @@ city = yes
 megalopolis = yes
 
 location_potential = {
-    pp_fiber_crops_farm_location_potential = yes
+    pp_gs_age1_fiber_crops__pp_fiber_crops_farm_location_potential = yes
 }
 
 category = rgo_building_category
@@ -70,6 +70,7 @@ raw_modifier = {
 	can_close = no # building_shutdown
 	modifier = {
 		local_laborers_desired_pop = 3.2 # job_room
+		local_fiber_crops_output_modifier = -0.00506 # level scaling (config/level_scaling.toml)
 	}
 ai_construct_weight = {
     value = 0

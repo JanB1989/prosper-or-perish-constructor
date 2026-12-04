@@ -31,8 +31,9 @@ REPLACE:fruit_orchard = {
             }
             AND = {
                 NOT = { has_variable = pp_fruit_orchard_eligible }
-                pp_fruit_orchard_location_potential = yes
+                pp_gs_age1_fruit__pp_fruit_orchard_location_potential = yes
             }
+            AND = { is_ownable = yes pp_great_site_allows_fruit_age_1 = yes }
         }
     }
     unique_production_methods = {
@@ -124,6 +125,7 @@ REPLACE:fruit_orchard = {
     modifier = {
         local_monthly_food = 1.575   # 2026-11-28 (Jan's food set): x0.9, was 1.75
         local_food_capacity = 50
+        local_fruit_output_modifier = -0.00289 # level scaling (config/level_scaling.toml)
     }
     can_close = no # building_shutdown
 }

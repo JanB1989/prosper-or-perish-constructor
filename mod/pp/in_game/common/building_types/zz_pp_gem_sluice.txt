@@ -3,7 +3,7 @@ gem_sluice = {
 is_foreign = no
 increase_per_level_cost = 0.21
 price = pp_gem_sluice_price
-max_levels = pp_rural_building_cap_tier_1
+max_levels = pp_rural_building_cap_tier_1_site_gems_age_4
 pop_type = laborers
 employment_size = 0.8   # [building_scaling.employment_cut] reference 1
 category = rgo_building_category
@@ -17,7 +17,7 @@ obsolete = gem_gravel_pit
 build_time = workshop_build_time
 
 location_potential = {
-    raw_material = goods:gems
+    OR = { raw_material = goods:gems pp_great_site_allows_gems_age_4 = yes }
 }
 construction_demand = workshop_construction
 ai_forbid_shutdown = no
@@ -62,6 +62,27 @@ unique_production_methods = {
         category = building_maintenance
     }
 }
+# great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+# the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+unique_production_methods = {
+    pp_gem_sluice_no_great_site = {
+        icon_type = building_type
+        icon = gem_sluice
+        category = building_maintenance
+    }
+    pp_gem_sluice_great_site = {
+        icon_type = goods
+        icon = gems
+        location_allow = {
+            pp_great_site_allows_gems_age_4 = yes
+            var:pp_site_gems >= 3
+        }
+        manual_labor = 0.078
+        produced = gems
+        output = 0.097 # add-on rule: 16 % of the building's output value on a legendary site
+        category = building_maintenance
+    }
+}
 unique_production_methods = {
     pp_gem_sluice_no_primary = {
         icon_type = building_type
@@ -96,7 +117,7 @@ modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
     local_population_growth = -0.00015
     local_migration_attraction = 0.010
-    local_gems_output_modifier = 0.01875
+	local_gems_output_modifier = -0.00667 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
 ai_construct_weight = {

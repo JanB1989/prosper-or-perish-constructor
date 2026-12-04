@@ -4,6 +4,7 @@ footprint: fishery
 labour:
   class: primary_medieval
   methods:
+    pp_pearl_fishery_great_site: base
     pp_pearl_fishery_base_pearls: base
 gate_method: pp_pearl_fishery_market_sales
 building:
@@ -16,9 +17,13 @@ building:
         - pp_pearl_fishery_base_pearls
     - name: slot_1
       methods:
+        - pp_pearl_fishery_no_great_site
+        - pp_pearl_fishery_great_site
+    - name: slot_2
+      methods:
         - pp_pearl_fishery_no_diving
         - pp_pearl_fishery_dhow_diving_crews
-    - name: slot_2
+    - name: slot_3
       methods:
         - pp_pearl_fishery_market_sales
   possible_production_methods: []
@@ -53,6 +58,25 @@ building:
             category = building_maintenance
         }
     }
+    # great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+    # the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+    unique_production_methods = {
+        pp_pearl_fishery_no_great_site = {
+            category = building_maintenance
+        }
+        pp_pearl_fishery_great_site = {
+            icon_type = goods
+            icon = pearls
+            location_allow = {
+                pp_great_site_allows_pearls_age_1 = yes
+                var:pp_site_pearls >= 3
+            }
+            manual_labor = 0.023
+            produced = pearls
+            output = 0.029 # add-on rule: 16 % of the building's output value on a legendary site
+            category = building_maintenance
+        }
+    }
     unique_production_methods = {
         pp_pearl_fishery_no_diving = {
             category = building_maintenance
@@ -84,7 +108,13 @@ building:
 localization:
   entries:
     pearl_fishery_slot_0: Oyster Beds
-    pearl_fishery_slot_1: Diving Crews
+    pearl_fishery_slot_1: Great Site
+    pearl_fishery_slot_2: Diving Crews
+    pearl_fishery_slot_3: Market
+    pp_pearl_fishery_no_great_site: No Great Site
+    pp_pearl_fishery_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+    pp_pearl_fishery_great_site: Famed Pearl Banks
+    pp_pearl_fishery_great_site_desc: "Divers go down to oyster banks whose pearls have been the pride of princes for centuries. Each season's haul is opened, sorted and sold under close guard on the shore. Only at a known legendary site of [ShowGoodsName('pearls')|e], and only for works advanced enough for that site."
     pearl_fishery: Pearl Fishery
     pearl_fishery_desc: Divers work natural oyster beds for rare pearls. Organized dhow crews carry ropes, weights, and baskets for seasonal pearling voyages.
     pp_pearl_fishery_base_pearls: Oyster Beds
@@ -95,7 +125,6 @@ localization:
     pp_pearl_fishery_dhow_diving_crews_desc: "Dhows carry crews out to the oyster banks for the summer season. Divers go down on a rope with a stone weight and a basket, while pullers on deck haul them up, as on the pearl banks of the Gulf."
     pp_pearl_fishery_market_sales: Market Sales
     pp_pearl_fishery_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    pearl_fishery_slot_2: Market
 icon:
   source_png: ../assets/icons/pearl_fishery.png
   output_dds: pearl_fishery.dds
@@ -110,6 +139,18 @@ evaluation:
     input_throughput: Existing accepted input scale predates the global employment throughput baseline; revisit during the building-specific rebalance.
     output_throughput: Existing accepted output scale predates the global employment throughput baseline; revisit during the building-specific rebalance.
   production_methods:
+    pp_pearl_fishery_no_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Empty selector method intentionally leaves output unchanged away from a legendary Great Site.
+    pp_pearl_fishery_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        input_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        output_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        amortization_months: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        base_output_per_1k: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
     pp_pearl_fishery_base_pearls:
       production_efficiency: 1.00
     pp_pearl_fishery_dhow_diving_crews:

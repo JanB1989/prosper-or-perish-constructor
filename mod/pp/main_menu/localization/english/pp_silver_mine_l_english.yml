@@ -3,7 +3,13 @@
 # >>> eu5-building-pipeline:silver_mine:localization
   silver_mine_slot_0: "Silver Vein"
   silver_mine_slot_1: "Associated Ore Recovery"
-  silver_mine_slot_2: "Silver Workings"
+  silver_mine_slot_2: "Great Site"
+  silver_mine_slot_3: "Silver Workings"
+  silver_mine_slot_4: "Market"
+  pp_silver_mine_no_great_site: "No Great Site"
+  pp_silver_mine_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+  pp_silver_mine_great_site: "Great Silver Lode"
+  pp_silver_mine_great_site_desc: "The miners follow silver veins of a richness that draws fortune-seekers from across the world. Mule trains carry the ore down to the refineries day and night, and its silver moves the prices of distant markets. Only at a known legendary site of [ShowGoodsName('silver')|e], and only for works advanced enough for that site."
   silver_mine: "Silver Mine"
   silver_mine_desc: "Shallow adits and hand-cut veins work silver-bearing stone from the hillside. Ore is broken, washed, and sorted by hand, with lead-bearing galena and auriferous pieces picked out when found."
   pp_silver_mine_base_silver: "Exposed Silver Vein"
@@ -22,5 +28,4 @@
   pp_silver_mine_gold_desc: "Some silver veins carry a little gold. The richest stones are set aside, and the gold stays with the silver through smelting and refining on the cupel until it is parted at the end."
   pp_silver_mine_market_sales: "Market Sales"
   pp_silver_mine_market_sales_desc: "A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price."
-  silver_mine_slot_3: "Market"
 # <<< eu5-building-pipeline:silver_mine:localization

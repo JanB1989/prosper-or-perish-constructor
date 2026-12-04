@@ -47,6 +47,7 @@ construction_demand = manufactory_construction
 	can_close = no # building_shutdown
 	modifier = {
 		local_burghers_desired_pop = 0.8 # job_room
+		local_saltpeter_output_modifier = -0.00194 # level scaling (config/level_scaling.toml)
 	}
 ai_construct_weight = {
     value = 0

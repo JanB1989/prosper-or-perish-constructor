@@ -27,7 +27,7 @@ REPLACE:fishing_village = {
             is_adjacent_to_lake = yes
             topography = wetlands
             is_coastal = yes
-            raw_material = goods:fish
+            OR = { raw_material = goods:fish pp_great_site_allows_fish_age_1 = yes }
         }
     }
     build_time = village_build_time
@@ -60,7 +60,28 @@ REPLACE:fishing_village = {
             category = building_maintenance
         }
     }
-    # Slot 2 - freshwater and local-water works
+    # great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+    # the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+    unique_production_methods = {
+        pp_fishing_village_no_great_site = {
+            icon_type = building_type
+            icon = fishing_village
+            category = building_maintenance
+        }
+        pp_fishing_village_great_site = {
+            icon_type = goods
+            icon = fish
+            location_allow = {
+                pp_great_site_allows_fish_age_1 = yes
+                var:pp_site_fish >= 3
+            }
+            manual_labor = 0.008
+            produced = fish
+            output = 0.042 # add-on rule: 16 % of the building's output value on a legendary site
+            category = building_maintenance
+        }
+    }
+    # Slot 3 - freshwater and local-water works
     unique_production_methods = {
         pp_fishing_village_no_freshwater_works = {
             icon_type = building_type
@@ -162,12 +183,12 @@ REPLACE:fishing_village = {
     modifier = {
         local_monthly_food = 1.575   # 2026-11-28 (Jan's food set): x0.9, was 1.75
         local_food_capacity = 50
-        local_fish_output_modifier = -0.006
         local_merchant_capacity = 0.010
         local_peasants_estate_power = 0.050
         local_peasant_enfranchisment = 0.002
         local_laborers_desired_pop = 0.020
         local_soldiers_desired_pop = 0.010
+        local_fish_output_modifier = -0.01 # level scaling (config/level_scaling.toml)
     }
     can_close = no # building_shutdown
 }

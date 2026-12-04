@@ -106,6 +106,7 @@ ai_construct_weight = {
 	can_close = no # building_shutdown
 	modifier = {
 		local_laborers_desired_pop = 4.64 # job_room
+		local_beer_output_modifier = 0.0165 # level scaling (config/level_scaling.toml)
 	}
 }
 # <<< eu5-building-pipeline:brewery_mill:building

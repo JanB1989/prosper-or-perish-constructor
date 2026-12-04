@@ -17,6 +17,7 @@ modifier = {
     local_merchant_power = 0.1
     local_peasants_estate_power = 0.25
     local_peasant_enfranchisment = 0.01
+    local_tools_output_modifier = 0.003 # level scaling (config/level_scaling.toml)
 }
 raw_modifier = {
     local_burghers_desired_pop = 0.01

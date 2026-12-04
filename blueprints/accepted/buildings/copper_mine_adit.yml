@@ -4,6 +4,7 @@ footprint: mining
 labour:
   class: primary_discovery
   methods:
+    pp_copper_mine_adit_great_site: base
     pp_copper_mine_adit_base_copper: base
 gate_method: pp_copper_mine_adit_market_sales
 upgrade_chain:
@@ -28,9 +29,13 @@ building:
         - pp_copper_mine_adit_gold
     - name: slot_2
       methods:
+        - pp_copper_mine_adit_no_great_site
+        - pp_copper_mine_adit_great_site
+    - name: slot_3
+      methods:
         - pp_copper_mine_adit_no_primary
         - pp_copper_mine_adit_copper
-    - name: slot_3
+    - name: slot_4
       methods:
         - pp_copper_mine_adit_market_sales
   possible_production_methods: []
@@ -101,6 +106,25 @@ building:
             category = building_maintenance
         }
     }
+    # great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+    # the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+    unique_production_methods = {
+        pp_copper_mine_adit_no_great_site = {
+            category = building_maintenance
+        }
+        pp_copper_mine_adit_great_site = {
+            icon_type = goods
+            icon = copper
+            location_allow = {
+                pp_great_site_allows_copper_age_3 = yes
+                var:pp_site_copper >= 3
+            }
+            manual_labor = 0.092
+            produced = copper
+            output = 0.154 # add-on rule: 16 % of the building's output value on a legendary site
+            category = building_maintenance
+        }
+    }
     unique_production_methods = {
         pp_copper_mine_adit_no_primary = {
             category = building_maintenance
@@ -131,13 +155,18 @@ building:
     modifier = {
         local_population_growth = -0.00015
         local_migration_attraction = 0.010
-        local_copper_output_modifier = 0.025
     }
 localization:
   entries:
     copper_mine_adit_slot_0: Copper Lode
     copper_mine_adit_slot_1: Ore Dressing
-    copper_mine_adit_slot_2: Adit Workings
+    copper_mine_adit_slot_2: Great Site
+    copper_mine_adit_slot_3: Adit Workings
+    copper_mine_adit_slot_4: Market
+    pp_copper_mine_adit_no_great_site: No Great Site
+    pp_copper_mine_adit_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+    pp_copper_mine_adit_great_site: Great Copper Lode
+    pp_copper_mine_adit_great_site_desc: "The miners follow a copper lode of a size few places on earth can match, with ore rich enough to smelt at the pithead. Its yield alone can set the price of copper across whole regions. Only at a known legendary site of [ShowGoodsName('copper')|e], and only for works advanced enough for that site."
     copper_mine_adit: Adit Copper Mine
     copper_mine_adit_desc: Drainage adits, timbered shafts, and dressing floors let miners work copper lodes more regularly. Silver-bearing, gold-bearing, and tin-bearing stones are sorted where the lode allows.
     pp_copper_mine_adit_base_copper: Surveyed Copper Lode
@@ -158,7 +187,6 @@ localization:
     new_currency_demands_desc: Expanding coinage and artillery demands encourage better ore dressing in copper and tin lode mines.
     pp_copper_mine_adit_market_sales: Market Sales
     pp_copper_mine_adit_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    copper_mine_adit_slot_3: Market
 icon:
   source_png: ../assets/icons/copper_mine_adit.png
   output_dds: copper_mine_adit.dds
@@ -167,6 +195,18 @@ icon:
 
 evaluation:
   production_methods:
+    pp_copper_mine_adit_no_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Empty selector method intentionally leaves output unchanged away from a legendary Great Site.
+    pp_copper_mine_adit_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        input_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        output_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        amortization_months: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        base_output_per_1k: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
     pp_copper_mine_adit_base_copper:
       production_efficiency: 1.00
       allow_rules:

@@ -1,0 +1,35 @@
+# Great Sites (2026-12-04, Jan): the historically outstanding mines, fishing grounds, forests and growing districts of
+# config/great_sites.csv as named sites on their locations. A known site lifts its good there, lets the good's building
+# line be built on it whatever the location's RGO, and gives the line more levels and (legendary) a site-only method.
+# Sites not known in 1337 are hidden until an expedition surveys the area. Built by great_sites.py (the sites, their
+# modifiers, markers, texts, map mode), great_site_buildings.py (gates, level caps, methods) and the expedition files.
+#
+# The table comes from one research note per good (pp_workspace/deposits): tier 3 legendary = 20 %+ of world output at
+# the site's peak, 2 major = 5-20 %, 1 notable = 1-5 % or among the good's ten strongest. min_age = the age the technology
+# that opened the site belongs to: only buildings unlocked in that age or later work the site at depth (more levels, the
+# site method) or may be built on it where the RGO is another good.
+
+[output]
+# flat local_<good>_output_modifier of a known site, by tier. A deep stack loses about 12 % to level scaling.
+1 = 0.10
+2 = 0.20
+3 = 0.35
+
+[levels]
+# extra levels of the good's buildings on a known site: this share of the good group's deep_stack
+# (config/level_scaling.toml), rounded, by tier. Tier 1 gives none.
+2 = 0.5
+3 = 1.0
+
+[method]
+# the legendary site method adds this share of the building's output value per level (the add-on rule of the
+# location-gated methods, docs/mod_authoring_rules.md)
+add_on = 0.16
+
+[expedition]
+# gold paid up front = years_of_income x the country's yearly income, at least min_gold (AI treasuries hold 0.2-0.5 years)
+years_of_income = 0.25
+min_gold = 40
+areas_per_purse = 4          # areas one full purse covers near home; farther areas draw more
+cooldown_years = 5
+ai_chance_to_check = 0.15    # about one expedition per eligible country and type in ten years

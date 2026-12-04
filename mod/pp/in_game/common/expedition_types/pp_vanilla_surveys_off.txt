@@ -1,0 +1,35 @@
+﻿# Vanilla's two surveys are switched off (Great Sites, PLAN.md section 3): the Prospecting Expedition and the Coastal
+# Survey (pp_great_site_expeditions.txt) replace them and give their temporary bonuses where an area holds no great
+# site. The keys stay so old references resolve; nobody can see or start them, and the AI never tries.
+
+REPLACE:mining_survey_expedition = {
+	unique = yes
+	repeatable = no
+	ai = no
+	dynamic_first_waypoint = yes
+	origin = capital
+
+	potential = {
+		always = no
+	}
+
+	can_start = {
+		always = no
+	}
+}
+
+REPLACE:cartographic_survey_expedition = {
+	unique = yes
+	repeatable = no
+	ai = no
+	dynamic_first_waypoint = yes
+	origin = capital
+
+	potential = {
+		always = no
+	}
+
+	can_start = {
+		always = no
+	}
+}

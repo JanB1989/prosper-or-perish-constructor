@@ -5,7 +5,7 @@ startup_ramp_target = rural_startup_ramp_target
 is_foreign = no
 increase_per_level_cost = 0.16
 pop_type = laborers
-max_levels = rural_building_cap
+max_levels = rural_building_cap_site_salt_age_1
 employment_size = 0.8   # [building_scaling.employment_cut] reference 1
 category = rgo_building_category
 icon = salt_collector
@@ -15,7 +15,7 @@ city = yes
 megalopolis = yes
 
 location_potential = {
-    raw_material = goods:salt
+    OR = { raw_material = goods:salt pp_great_site_allows_salt_age_1 = yes }
     pp_is_sea_coast = yes
 }
 unique_production_methods = {
@@ -52,6 +52,27 @@ unique_production_methods = {
         category = building_maintenance
     }
 }
+# great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+# the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+unique_production_methods = {
+    pp_salt_collector_no_great_site = {
+        icon_type = building_type
+        icon = salt_collector
+        category = building_maintenance
+    }
+    pp_salt_collector_great_site = {
+        icon_type = goods
+        icon = salt
+        location_allow = {
+            pp_great_site_allows_salt_age_1 = yes
+            var:pp_site_salt >= 3
+        }
+        manual_labor = 0.051
+        produced = salt
+        output = 0.051 # add-on rule: 16 % of the building's output value on a legendary site
+        category = building_maintenance
+    }
+}
 unique_production_methods = {
     pp_coastal_saltern_open_salt_marshes = {
         icon_type = building_type
@@ -84,6 +105,7 @@ unique_production_methods = {
 modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
     local_migration_attraction = 0.003
+	local_salt_output_modifier = -0.00334 # level scaling (config/level_scaling.toml)
 }
 build_time = rural_build_time
 construction_demand = farm_constructions

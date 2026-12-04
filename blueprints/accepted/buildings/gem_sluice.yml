@@ -4,6 +4,7 @@ footprint: extractive_open
 labour:
   class: primary_reformation
   methods:
+    pp_gem_sluice_great_site: base
     pp_gem_sluice_base_gems: base
 gate_method: pp_gem_sluice_market_sales
 upgrade_chain:
@@ -27,9 +28,13 @@ building:
         - pp_gem_sluice_gold
     - name: slot_2
       methods:
+        - pp_gem_sluice_no_great_site
+        - pp_gem_sluice_great_site
+    - name: slot_3
+      methods:
         - pp_gem_sluice_no_primary
         - pp_gem_sluice_gems
-    - name: slot_3
+    - name: slot_4
       methods:
         - pp_gem_sluice_market_sales
   possible_production_methods: []
@@ -88,6 +93,25 @@ building:
             category = building_maintenance
         }
     }
+    # great sites 2026-12-04 (Jan): a known legendary site of the good (great_site_buildings.py). A slot of its own,
+    # the empty method first (location_methods.py); a site only ever becomes known, so the gate never turns false.
+    unique_production_methods = {
+        pp_gem_sluice_no_great_site = {
+            category = building_maintenance
+        }
+        pp_gem_sluice_great_site = {
+            icon_type = goods
+            icon = gems
+            location_allow = {
+                pp_great_site_allows_gems_age_4 = yes
+                var:pp_site_gems >= 3
+            }
+            manual_labor = 0.078
+            produced = gems
+            output = 0.097 # add-on rule: 16 % of the building's output value on a legendary site
+            category = building_maintenance
+        }
+    }
     unique_production_methods = {
         pp_gem_sluice_no_primary = {
             category = building_maintenance
@@ -117,13 +141,18 @@ building:
     modifier = {
         local_population_growth = -0.00015
         local_migration_attraction = 0.010
-        local_gems_output_modifier = 0.025
     }
 localization:
   entries:
     gem_sluice_slot_0: Gem Gravel
     gem_sluice_slot_1: Placer Byproducts
-    gem_sluice_slot_2: Sluice Washing
+    gem_sluice_slot_2: Great Site
+    gem_sluice_slot_3: Sluice Washing
+    gem_sluice_slot_4: Market
+    pp_gem_sluice_no_great_site: No Great Site
+    pp_gem_sluice_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
+    pp_gem_sluice_great_site: Legendary Gem Gravels
+    pp_gem_sluice_great_site_desc: "Diggers wash gravels so rich in stones that merchants travel from distant courts to buy at the pit's edge. Every basket is picked over by hand under the eyes of the owner's overseers. Only at a known legendary site of [ShowGoodsName('gems')|e], and only for works advanced enough for that site."
     gem_sluice: Gem Sluice
     gem_sluice_desc: Timbered sluices and sorting tables wash larger runs of gem-bearing gravel. The same water channels recover gold specks and clean sand.
     pp_gem_sluice_base_gems: Surveyed Gem Gravels
@@ -142,7 +171,6 @@ localization:
     foreign_mining_techniques_desc: Imported timbering, water control, and sluice practice improve gemstone recovery from gravel beds and shallow lodes.
     pp_gem_sluice_market_sales: Market Sales
     pp_gem_sluice_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    gem_sluice_slot_3: Market
 icon:
   source_png: ../assets/icons/gem_sluice.png
   output_dds: gem_sluice.dds
@@ -151,6 +179,18 @@ icon:
 
 evaluation:
   production_methods:
+    pp_gem_sluice_no_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Empty selector method intentionally leaves output unchanged away from a legendary Great Site.
+    pp_gem_sluice_great_site:
+      production_efficiency: 1.0
+      allow_rules:
+        profit_percent: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        input_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        output_throughput: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        amortization_months: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
+        base_output_per_1k: Location-gated add-on on a legendary Great Site, rated by the add-on rule (8-16 % of the building's output value, output / input at least 1.2 with labour at 1.8; AGENTS.md Location-Gated Methods), not by the whole-building bands.
     pp_gem_sluice_base_gems:
       production_efficiency: 1.00
       allow_rules:

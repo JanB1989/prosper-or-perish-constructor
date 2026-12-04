@@ -84,6 +84,7 @@ modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
     local_migration_attraction = 0.003
     local_population_growth = -0.0000
+	local_sand_output_modifier = 0.003 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
 ai_construct_weight = {

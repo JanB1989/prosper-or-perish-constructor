@@ -9,6 +9,7 @@ from eu5gameparser.domain.availability import annotate_building_data_availabilit
 from eu5gameparser.domain.eu5 import load_eu5_data
 
 from prosper_or_perish_constructor import tier_lines
+from prosper_or_perish_constructor.great_site_buildings import base_cap
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT / "constructor.toml"
@@ -98,7 +99,8 @@ def test_compiled_buildings_carry_the_plan(tiers: dict[str, tier_lines.Tier], co
         assert compiled[tag]["price"] == f"pp_{tag}_price", tag
         assert compiled[tag]["effective_price_gold"] == tier.price, tag
         if tier.deepens:
-            assert compiled[tag]["max_levels"] == tier_lines.cap_name(tier.tier), tag
+            # a line bound to a Great Site's raw material reads its tier cap through its site cap (great_site_buildings.py)
+            assert base_cap(compiled[tag]["max_levels"]) == tier_lines.cap_name(tier.tier), tag
 
 
 def test_upper_tiers_replace_every_older_tier(compiled: dict[str, dict]) -> None:
@@ -108,18 +110,12 @@ def test_upper_tiers_replace_every_older_tier(compiled: dict[str, dict]) -> None
 
 
 def test_depth_caps_keep_the_base_tier_on_the_rural_cap(compiled: dict[str, dict]) -> None:
-    assert compiled["iron_mine"]["max_levels"] == tier_lines.BASE_CAP
-    assert compiled["iron_mine_improved"]["max_levels"] == "pp_rural_building_cap_tier_1"
-    assert compiled["iron_mine_deep"]["max_levels"] == "pp_rural_building_cap_tier_2"
+    assert base_cap(compiled["iron_mine"]["max_levels"]) == tier_lines.BASE_CAP
+    assert base_cap(compiled["iron_mine_improved"]["max_levels"]) == "pp_rural_building_cap_tier_1"
+    assert base_cap(compiled["iron_mine_deep"]["max_levels"]) == "pp_rural_building_cap_tier_2"
     text = (MOD / tier_lines.CAPS_OUTPUT).read_text(encoding="utf-8-sig")
     assert text.count(f'desc = "{tier_lines.DEPTH_ROW}"') == 2
     assert re.search(r"pp_rural_building_cap_tier_2_depth = \{\n\tvalue = rural_building_cap\n\tmultiply = 0\.5\n", text)
-
-
-def test_level_bonus_is_scaled_from_the_blueprint(tiers: dict[str, tier_lines.Tier]) -> None:
-    assert tiers["iron_mine_deep"].bonus == (("iron", Decimal("0.035")),)
-    text = (MOD / "in_game/common/building_types/zz_pp_iron_mine_improved_deep.txt").read_text(encoding="utf-8-sig")
-    assert "local_iron_output_modifier = 0.02625" in text
 
 
 def test_price_keys_are_defined_once() -> None:
@@ -136,9 +132,9 @@ def test_rewrite_gives_the_same_body_on_a_second_run() -> None:
         "\nincrease_per_level_cost = 0.19\nmax_levels = rural_building_cap\nobsolete = b\n"
         "modifier = {\n    local_iron_output_modifier = 0.035\n    local_population_growth = -0.00015\n}\n"
     )
-    tier = tier_lines.Tier(tag="c", line="a", tier=2, price=225, previous="b", older=("a",), deepens=True,
-                           bonus=(("iron", Decimal("0.035")),))
+    tier = tier_lines.Tier(tag="c", line="a", tier=2, price=225, previous="b", older=("a",), deepens=True)
     once = tier_lines.rewrite(body, tier, config)
     assert tier_lines.rewrite(once, tier, config) == once
     assert "price = pp_c_price\n" in once and "max_levels = pp_rural_building_cap_tier_2\n" in once
-    assert "obsolete = b\nobsolete = a\n" in once and "local_iron_output_modifier = 0.02625\n" in once
+    # the own-good line is level_scaling.py's: tier lines leave it as it is
+    assert "obsolete = b\nobsolete = a\n" in once and "local_iron_output_modifier = 0.035\n" in once

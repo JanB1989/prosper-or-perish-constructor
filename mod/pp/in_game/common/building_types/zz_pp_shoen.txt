@@ -65,6 +65,7 @@ modifier = {
     merchant_power_from_building = 0.1
     merchant_capacity_from_building = 0.1
     manpower_to_building_owner = 0.001
+    local_lumber_output_modifier = -0.01334 # level scaling (config/level_scaling.toml)
 }
 unique_production_methods = {
     pp_shoen_shoen_quarries_maintenance = {

@@ -162,6 +162,7 @@ REPLACE:forest_village = {
         local_peasant_enfranchisment = 0.002
         local_laborers_desired_pop = 0.020
         local_soldiers_desired_pop = 0.010
+        local_beeswax_output_modifier = -0.00934 # level scaling (config/level_scaling.toml)
     }
     can_close = no # building_shutdown
 }

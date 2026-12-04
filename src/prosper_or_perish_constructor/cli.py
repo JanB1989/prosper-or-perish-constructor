@@ -76,11 +76,27 @@ WORLDBUILDER_CODE_AND_DATA = (
     "src/prosper_or_perish_constructor/store_lever.py",           # the start-food validator reads the store lever's numbers
     "src/prosper_or_perish_constructor/vanilla_food_productivity.py",   # script value resolution (EU5 1.4 override rule)
     "src/prosper_or_perish_constructor/yaml_io.py",
+    # (start food reads the victuals start stock through start_market_stock.py and its table start_market_stock.csv;
+    # both stay out on purpose, tests/test_start_market_stock.py and test_sync_fingerprint.py: a recalibration or a
+    # finalize change must not rerun the start setup; the budget picks them up at the next stage run, 2026-12-04)
     "scripts/generate_rural_capacity_values.py",
     "scripts/generate_raw_material_local_map_modes.py",
     "tools/map_mode_styles.py",
     "config",
     "data",
+)
+# The mod advance files that write a level, requires, allow, age or a peasant food / literacy line into a first-age
+# advance: the start food model's advance holdings depend on them (start_technology.start_holdings, 2026-12-04).
+START_HOLDINGS_ADVANCE_FILES = (
+    "pp_country_advances_adjustments.txt",
+    "pp_food_purchase_replacements.txt",
+    "pp_forest_village.txt",
+    "pp_local_resource_productivity_advances.txt",
+    "pp_victualling_yard.txt",
+    "pp_wheat_farm_tier0.txt",
+    "pp_x_peasant_food_advances.txt",
+    "zz_pp_literacy_sources.txt",
+    "zz_pp_start_technology.txt",
 )
 # The mod files the stage reads, measured by tracing every file it opens and every folder it lists during
 # `ppc worldbuilder apply` (`tools/trace_worldbuilder_inputs.py`, 2026-10-07). Map data and setup count whole. In
@@ -91,11 +107,16 @@ WORLDBUILDER_CODE_AND_DATA = (
 WORLDBUILDER_MOD_INPUTS = (
     "in_game/map_data",
     "main_menu/setup",
-    "in_game/common/advances/pp_x_peasant_food_advances.txt",        # start food: peasant food give-backs by group
+    # start food: the advances each country holds at the start (start_technology.start_holdings, 2026-12-04 second
+    # round): the mod files that write a level, requires, allow, age or a peasant food / literacy line into a first-age
+    # advance (tests/test_start_food_reference.py keeps this list complete); the rest of the folder is not read for it
+    *(f"in_game/common/advances/{name}" for name in START_HOLDINGS_ADVANCE_FILES),
     "in_game/common/auto_modifiers/pp_country_base_values.txt",      # start food: peasant food base value
-    "in_game/common/advances/zz_pp_start_technology.txt",            # start food: peasant literacy by group (2026-12-04)
-    "in_game/common/advances/zz_pp_literacy_sources.txt",            # start food: peasant literacy by group (2026-12-04)
-    "in_game/common/societal_values",                                # start food: serfdom's slave food line (2026-12-04)
+    "in_game/common/societal_values",                                # start food: serfdom's slave food line, every value's Province Food line
+    "in_game/common/estate_privileges",                              # start food: the start privileges' food lines (2026-12-04)
+    "in_game/common/laws",                                           # start food: the start law policies' food lines (2026-12-04)
+    "in_game/common/government_reforms",                             # start food: the start reforms' food lines (2026-12-04)
+    # (government types: the mod has none; the stage reads vanilla's tribe line)
     "in_game/common/building_types",
     "in_game/common/climates",
     "in_game/common/diseases",

@@ -516,6 +516,9 @@ class Simulation:
     settle_budget = False      # budgets() count the settled class mix by default (run() sets it with ``settle``)
     store_rules = None         # food_sim.SimRules: the store curve, the prosperity dynamics
     game_taverns = False       # every standing Tavern level runs, limited by its market's victuals
+    # the victuals the mod's start market stock puts into every market 5 days in (start_market_stock.py; 2026-12-04,
+    # second round): None leaves it out (fixtures); see victuals_start_stock
+    stock_rule = None
 
     def peasant_food_modifier(self, owner) -> float:
         if not owner:
@@ -1342,13 +1345,32 @@ class Simulation:
         return types
 
     def store_months_for(self, capacity, eats, balance, settled):
-        """Months of stored food the store curve reads: day 0 the store the game starts with (the engine fills it,
-        the start store cut trims the gaining pools); settled the full store a fed pool keeps (capped at 24 months, the
-        lever's last step)."""
+        """Months of stored food the store curve reads, capped at 24 months (the lever's last step): the full store
+        both on day 0 (the engine fills every store when the setup loads; the start store cut only runs 32 days in:
+        2,656 provinces still carried ``pp_food_store_24`` in the month-1 save of run 14f33d06, 2026-12-04) and settled
+        (the full store a fed pool keeps)."""
         if eats <= 1e-9:
             return 24.0
-        store = capacity if settled else self.food_model.start_store(capacity, eats, balance)
-        return min(24.0, store / eats)
+        return min(24.0, capacity / eats)
+
+    def victuals_start_stock(self, catchment, tavern_wanted, pop_wanted, made, supply):
+        """Victuals in the catchment's market in the first month: the engine's own stock (``existing_months`` x the
+        month's supply) plus the start market stock the mod injects 5 days in, computed as start_market_stock.plan
+        does it for victuals: min(months(settled price) x flow, share x ceiling) - existing_months x flow, flow =
+        max(use, make) with the good's engine factors (use: the Taverns' and pops' wants, make: the buildings'
+        victuals), the ceiling from the market centre's development."""
+        rule = self.stock_rule
+        if rule is None:
+            return 0.0
+        use = rule["input_factor"] * tavern_wanted + rule["pop_factor"] * pop_wanted
+        make = rule["output_factor"] * made
+        flow = max(use, make)
+        centre = self.base.get(catchment, {})
+        ceiling = rule["ceiling_base"] + rule["ceiling_per_development"] * float(centre.get("development") or 0.0)
+        total = min(rule["months"] * flow, rule["ceiling_share"] * ceiling) if centre else rule["months"] * flow
+        injected = total - rule["existing_months"] * flow
+        injected = injected if injected >= rule["min_amount"] else 0.0
+        return injected + rule["existing_months"] * max(0.0, supply)
 
     def budgets(self, subsistence=None, groups=None, settled=None):
         """Food budget per province/owner pool (start_food_model_v2, reconciled with run bb34ce62 on 2026-12-04).
@@ -1365,7 +1387,12 @@ class Simulation:
 
         ``settled`` (default ``settle_budget``): the class mix the job room rule settles to (``budget_pops``), the
         RGO worked by slaves first and laborers, never peasants; false: the day-0 mix with the RGO's peasant workers.
-        ``day0_production`` is production less the consumption modifiers, as the save's base + structural change."""
+        ``day0_production`` is production less the consumption modifiers, as the save's base + structural change.
+
+        Second round (2026-12-04 evening, start_food_residual.md): consumption also takes the owner's start privileges,
+        law policies, reforms and government type (``privileges``) and winter as a yearly average (``winter``); Province
+        Food is x (store step + the owner's Province Food output modifier); the store is the full store on day 0 too;
+        on day 0 the Taverns also buy from the market's start stock (``victuals_start_stock``)."""
         model = self.food_model
         terms = self.terms
         curve = self.store_rules
@@ -1379,9 +1406,12 @@ class Simulation:
         v = self.start.victuals
         producers = dict(v.get("producers") or {})
         pop_scale = float(v.get("pop_demand_scale", 0.0) or 0.0)
-        names = ("free_land", "forage", "overpopulation", "rgo_statics", "literacy", "serfdom", "kitchens", "prosperity")
+        names = ("free_land", "forage", "overpopulation", "rgo_statics", "literacy", "serfdom", "kitchens", "prosperity",
+                 "privileges", "winter")
         rows = {}
         market = defaultdict(lambda: [0.0, 0.0])    # catchment -> [victuals supply, victuals the pops and Taverns want]
+        made_by = defaultdict(float)                # catchment -> victuals the buildings make (not the common good)
+        pop_wants = defaultdict(float)              # catchment -> victuals the pops want
         locations = self.__dict__.setdefault("location_budget", {})
         for group, tags in ((g, self.groups[g]) for g in (groups if groups is not None else self.groups)):
             acc = defaultdict(float)
@@ -1401,7 +1431,9 @@ class Simulation:
                 for kind, n in types.items():
                     classes[kind] += max(0.0, n)
                 if here > 0:                              # the tribal share's flat food (tribesmen pop_percentage_impact)
-                    acc["own_food"] += float(model.tribal_share_food) * max(0.0, types.get("tribesmen", 0.0)) / here
+                    tribal = float(model.tribal_share_food) * max(0.0, types.get("tribesmen", 0.0)) / here
+                    acc["own_food"] += tribal
+                    acc["tribal_food"] += tribal
                 employed = Counter()
                 for k, n in staffed.items():
                     num = self.numbers.get(k)
@@ -1429,7 +1461,8 @@ class Simulation:
                     capacity = engine_capacity(land, here, idle_here)
                     parts = terms.location(types, self.food, pop_k=here, capacity_k=capacity,
                                            raw_material=self.locations.get(tag, {}).get("raw_material"), owner=owner,
-                                           staffed=staffed, prosperity=1.0 if settled else 0.0)
+                                           staffed=staffed, prosperity=1.0 if settled else 0.0,
+                                           climate=self.attrs.get(tag, {}).get("climate"))
                     for name in names:
                         acc[name] += parts[name]
                 else:
@@ -1439,7 +1472,9 @@ class Simulation:
                 locations[tag] = {"types": dict(types), "capacity_k": capacity, "idle_peasants_k": idle_here}
                 mult = self.food_mult.get(tag, 1.0)
                 market[catchment][0] += self.victuals_base * idle_here
-                market[catchment][1] += pop_scale * sum(n * self.victuals_pop_factors.get(kind, 0.0) for kind, n in types.items())
+                wants = pop_scale * sum(n * self.victuals_pop_factors.get(kind, 0.0) for kind, n in types.items())
+                market[catchment][1] += wants
+                pop_wants[catchment] += wants
                 for k, n in staffed.items():
                     if not n:
                         continue
@@ -1460,6 +1495,7 @@ class Simulation:
                         acc["provision_raw"] += n * float(self.province_food.get(k, 0.0))
                         # other buyers (the lumber mills' Extra Rations) buy only in a glut: the Taverns come first
                         market[catchment][0] += n * float(producers.get(k, 0.0))
+                        made_by[catchment] += n * float(producers.get(k, 0.0))
                 if self.game_taverns and self.counts[tag][self.TAVERN]:
                     standing += self.counts[tag][self.TAVERN]
                     acc["tavern_flat"] += self.counts[tag][self.TAVERN] * mult * self.numbers.get(self.TAVERN, {}).get("local_monthly_food", 0)
@@ -1469,10 +1505,13 @@ class Simulation:
                 acc["store"] += sum(n * per_level.get(k, 0.0) for k, n in staffed.items() if n)
             capacity = fm.food_capacity(cap_rows, model) + acc["store"]
             eats = (acc["demand"] + acc["overpopulation"] + acc["free_land"] + acc["rgo_statics"] + acc["literacy"]
-                    + acc["serfdom"] + acc["kitchens"])
+                    + acc["serfdom"] + acc["kitchens"] + acc["privileges"] + acc["winter"])
             fed = acc["subs"] + acc["own_food"] + acc["provision_raw"] + acc["serve_food"] + acc["forage"]
             months = self.store_months_for(capacity, eats, fed - eats, settled)
-            food_mod = curve.food_modifier(months) if curve is not None else 1.0
+            # the store step and the owner's Province Food output modifier (its start objects and societal values,
+            # start_food_terms.country_food) add up, as the game sums output modifiers
+            food_mod = (curve.food_modifier(months) if curve is not None else 1.0) + (
+                terms.food_output_by_owner.get(group[0], 0.0) if terms is not None else 0.0)
             prosperity = 0.0
             if settled and curve is not None and terms is not None:
                 # the prosperity a fed pool keeps (the validator's fitted dynamics: dP/yr = per_year x stored years -
@@ -1494,13 +1533,24 @@ class Simulation:
                 surplus -= running * food
                 made += running * victuals
             market[catchment][0] += made
+            made_by[catchment] += made
             market[catchment][1] += standing * float(model.tavern_victuals_per_level)
             rows[group] = (tags, acc, cookshop, taverns, standing, yards, packers, classes, capacity, eats, fed, months,
                            food_mod, prosperity, provision)
         result = {}
+        stock = {}
+        if not settled:
+            # day 0: the Taverns also buy from the market's start stock (the month-1 save of run 14f33d06: every start
+            # Tavern staffed, 1,372 victuals bought a month against 177 made); one month of it counts here, the
+            # validator runs it down month by month
+            for catchment, (supply_v, wanted_v) in market.items():
+                stock[catchment] = self.victuals_start_stock(catchment, wanted_v - pop_wants[catchment],
+                                                             pop_wants[catchment], made_by[catchment], supply_v)
+            self.victuals_day0_stock = stock   # the validator runs it down (food_sim.pools_from_simulation)
         for group, (tags, acc, cookshop, taverns, standing, yards, packers, classes, capacity, eats, fed, months,
                     food_mod, prosperity, provision) in rows.items():
             supply_v, wanted_v = market[self.catchments[group]]
+            supply_v += stock.get(self.catchments[group], 0.0)
             fill = min(1.0, supply_v / wanted_v) if wanted_v > 1e-9 else 1.0
             if self.game_taverns:
                 tavern_food = acc["tavern_flat"] + standing * float(self.province_food.get(self.TAVERN, 0.0)) * food_mod * fill
@@ -1533,13 +1583,17 @@ class Simulation:
                 "serfdom": acc["serfdom"],
                 "kitchens": acc["kitchens"],
                 "prosperity": prosperity,
+                "privileges": acc["privileges"],
+                "winter": acc["winter"],
+                "food_output_modifier": terms.food_output_by_owner.get(group[0], 0.0) if terms is not None else 0.0,
                 "subsistence": acc["subs"],
                 "subsistence_workers_k": acc["jobless"],
                 "idle_peasants_k": acc["idle_peasants"],
                 "workers_k": acc["workers"],
                 "jobs_k": acc["workers"] - acc["jobless"],
                 "building_food": acc["own_food"] + provision + acc["forage"],
-                "flat_food": acc["own_food"],
+                "flat_food": acc["own_food"] - acc["tribal_food"],
+                "tribal_food": acc["tribal_food"],
                 "provision_food": provision,
                 "provision_raw": acc["provision_raw"],
                 "forage": acc["forage"],
@@ -1550,6 +1604,7 @@ class Simulation:
                 "tavern_levels": tavern_levels,
                 "tavern_food": tavern_food,
                 "victuals_fill": fill,
+                "victuals_start_stock": stock.get(self.catchments[group], 0.0),
                 "yard_levels": yards,
                 "harbor_yard_levels": packers[self.YARD],
                 "grange_levels": packers[self.GRANGE],
@@ -2510,6 +2565,26 @@ def check_river_size_modifier(rules):
         raise ValueError(f"{RIVER_SIZE_MODIFIER} must equal the river size on river_flowing_through_N only: {wrong}")
 
 
+def victuals_stock_rule(repo: Path, project: Path) -> dict | None:
+    """The numbers start_market_stock.plan uses for victuals (its row in ``start_market_stock.csv``, the
+    ``[start_market_stock]`` config, the ceiling constants), for Simulation.victuals_start_stock; None without them."""
+    from prosper_or_perish_constructor import start_market_stock as sms
+
+    if not (repo / sms.TABLE).is_file():
+        return None
+    row = sms.load_table(repo).get(VICTUALS_GOOD)
+    if row is None:
+        return None
+    config = sms.load_project_config(project)
+    return {"months": sms.stock_months(row.settled_price), "existing_months": config.existing_months,
+            "min_amount": config.min_amount, "input_factor": row.input_factor, "pop_factor": row.pop_factor,
+            "output_factor": row.output_factor, "ceiling_base": sms.CEILING_BASE,
+            "ceiling_per_development": sms.CEILING_PER_DEVELOPMENT, "ceiling_share": sms.CEILING_SHARE}
+
+
+VICTUALS_GOOD = "victuals"
+
+
 def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations, development=None):
     write_market_caps(repo, mod_root)
     rules = Rules(repo, project)
@@ -2587,10 +2662,16 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
     # the validator and the start Granaries start from the store the game starts with (the start store cut)
     sim.food_model = replace(sim.food_model, start_store_months=stored_food.load_config(Path(repo) / "constructor.toml").start_store_months)
     sim.peasant_food_base = sp.load_peasant_food_base(mod_root)
+    holdings = None
     if sim.tech_gate is not None:
+        # the advances each country really holds at the start: the ladder's level, the requires chain and the
+        # institution gates (2026-12-04, second round: efficient_logistics needs meritocracy_advance, which only
+        # countries with the meritocracy institution in their capital hold)
+        holdings = start_technology.start_holdings(repo, vanilla_root, mod_root, sim.tech_gate.groups,
+                                                   sp.load_capitals(vanilla_root, mod_root))
         sim.peasant_food_by_owner = sp.country_peasant_food(
             sim.peasant_food_base, sp.load_peasant_food_advances(mod_root),
-            start_technology.load_ladder(repo).levels, sim.tech_gate.groups)
+            start_technology.load_ladder(repo).levels, sim.tech_gate.groups, holdings)
     # The game's food terms of the first days (2026-12-04, Jan: the start food model reconciled with run bb34ce62;
     # start_food_terms.py, docs/game_start_food.md): the consumption modifiers, the store curve and the prosperity
     # dynamics, every standing Tavern, and the class mix the job room rule settles to.
@@ -2601,9 +2682,16 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
     sim.terms = sft.load_terms(rules, buildings=rules.buildings, mod_root=mod_root)
     if sim.tech_gate is not None:
         sim.terms.literacy_by_owner = sft.peasant_literacy_by_owner(
-            mod_root, start_technology.load_ladder(repo).levels, sim.tech_gate.groups)
+            mod_root, start_technology.load_ladder(repo).levels, sim.tech_gate.groups, held=holdings)
     sim.terms.serfdom_by_owner = sft.setup_serfdom(vanilla_root, mod_root)
+    country_food = sft.country_food(rules, vanilla_root, mod_root)
+    sim.terms.country_lines = country_food.lines
+    sim.terms.food_output_by_owner = country_food.food_output
     sim.store_rules = _food_sim.SimRules.from_project(Path(repo), (cfg.raw.get("start") or {}).get("food_sim"))
+    # winter: the yearly average of the winter lines over the months the validator lets a winter last (the season
+    # length is not in the game files; winter_months / winter_scale in [worldbuilder.start.food_sim])
+    sim.terms.winter_share = float(sim.store_rules.winter_months) / 12.0 * float(sim.store_rules.winter_scale)
+    sim.stock_rule = victuals_stock_rule(Path(repo), Path(project))
     sim.game_taverns = True
     sim.settle = job_room.settled_room(Path(repo), Path(project), Path(vanilla_root), Path(mod_root))
     sim.settle_budget = sim.settle is not None
@@ -2857,9 +2945,20 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
             "settled": bool(sim.settle_budget),
             **{term: round(sum(b.get(term, 0.0) for b in budgets.values())) for term in
                ("free_land", "rgo_statics", "literacy", "serfdom", "kitchens", "prosperity", "forage", "provision_food",
-                "tavern_food", "country_modifier")},
+                "tavern_food", "country_modifier", "privileges", "winter", "tribal_food", "flat_food")},
             "day0": {key: round(sum(b.get(key, 0.0) for b in day0.values())) for key in
-                     ("demand", "supply", "balance", "subsistence", "laborers_k", "burghers_k", "peasants_k", "slaves_k")},
+                     ("demand", "supply", "balance", "subsistence", "laborers_k", "burghers_k", "peasants_k", "slaves_k",
+                      "privileges", "winter", "provision_food", "tavern_food")},
+            "day0_victuals_start_stock": round(sum(getattr(sim, "victuals_day0_stock", {}).values()), 1),
+            # winter is a yearly average: the season length is an assumption to fit later (docs/game_start_food.md)
+            "winter_assumption": {"winter_months": sim.store_rules.winter_months,
+                                  "winter_scale": sim.store_rules.winter_scale,
+                                  "share_of_year": round(sim.terms.winter_share, 4)},
+            "country_objects": country_food.sources,
+            "food_output_modifier_countries": len(country_food.food_output),
+            "peasant_food_advances_held": dict(sorted(Counter(
+                adv for have in (holdings or {}).values() for adv in have
+                if adv in sp.load_peasant_food_advances(mod_root)).items())),
             "day0_provinces_short": sum(b["shortfall"] > 1e-6 for b in day0.values()),
         },
         "tavern_food": sim.food_per_level(sim.TAVERN),
@@ -2905,7 +3004,8 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
             "RGO size and market access use zero lower bounds for cap safety; unsupported rules fail closed.",
             "Budget excludes seasonal harvests, prices, trade competition, armies and engine-only country modifiers.",
             "Subsistence (start_food_model_v2): the define per 1,000 jobless peasants and slaves (x the static food modifier stack, no fitted factors); pops in jobs do not farm, laborers never do; settled, only slaves and laborers work the RGO.",
-            "Consumption adds the modifiers of the first day (start_food_terms): overpopulation and free land on the engine capacity (land + everyone but the subsistence peasants), the RGO bonus statics, literate peasants, serfdom for slaves, the kitchens' peasant line; settled also the prosperity a fed pool keeps.",
+            "Consumption adds the modifiers of the first day (start_food_terms): overpopulation and free land on the engine capacity (land + everyone but the subsistence peasants), the RGO bonus statics, literate peasants, serfdom for slaves, the kitchens' peasant line, the start privileges, law policies, reforms and government type, winter as a yearly average over the validator's winter months; settled also the prosperity a fed pool keeps. The country peasant modifier counts the advances each country really holds (requires chain, institution gates).",
+            "Province Food (Provisioning, Taverns) x (the store step at the full store + the owner's Province Food output modifier from its start objects and every societal value); day 0 the Taverns also buy from the market's start stock (engine stock + the mod's start market stock), which the validator runs down month by month.",
             "Province Food of the Provisioning methods and of the Taverns is x the store curve at the pool's store (day 0: the start store; settled: the full store, up to 24 months); every standing Tavern runs, limited by its market's victuals; the Cookshops' Serve food counts on every staffed level.",
             "The planner reads the settled budget: laborers and burghers at their jobs plus the job room's flat room / (1 + k) (job_room.SettledRoom); provinces_day0.csv holds the day-0 mix.",
             "Not modelled (versus the game's 1342 save: report versus_game): the harvest rolls (expected value 0), wars, and a residual of about 7.8 points of the game's base consumption that the game eats less than its files add up to (start_food_reconciliation.md section 6).",

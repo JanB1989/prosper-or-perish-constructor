@@ -14,7 +14,13 @@ modifiers per person and the subsistence per jobless worker do not depend on the
 The free-land and overpopulation scales need each location's arable land: the build's start_placement.csv (run the
 build of the line the save comes from first).
 
+Two references (2026-12-04, second round): the settled state from run bb34ce62's 1342 save (config/start_food_reference.csv)
+and the day-0 terms from run 14f33d06's month-1 save (config/start_food_reference_day0.csv, --day0; its balance carries
+the tiny-RGO laborer trim that ran on its own date, so only the terms per person compare). The save engine's
+country_government table (privileges, law policies) and location_state.winter feed the rebuild.
+
     uv run python tools/start_food_reference.py --save ../pp_workspace/demand_study/saves/bb34ce62_1342_04_01.eu5
+    uv run python tools/start_food_reference.py --day0 --save ../pp_workspace/demand_study/saves/SP_Observer_1337_05_02_14f33d06-4769-43fe-9ce8-06b786e54444.eu5
 """
 
 from __future__ import annotations
@@ -30,8 +36,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--save", required=True, help="the save (path or name, as eu5q takes it)")
     parser.add_argument("--out", default=None, help="target csv (default config/start_food_reference.csv)")
+    parser.add_argument("--day0", action="store_true", help="write the day-0 reference (config/start_food_reference_day0.csv)")
     args = parser.parse_args()
 
+    from prosper_or_perish_constructor import start_technology as st
     from prosper_or_perish_constructor.worldbuilder import start_food_reference as sfr
     from prosper_or_perish_constructor.worldbuilder import start_food_terms as sft
     from prosper_or_perish_constructor.worldbuilder import start_placement as sp
@@ -53,8 +61,9 @@ def main() -> int:
     rows = sfr.rebuild(
         args.save, rules=rules, rates=sp.load_pop_food_consumption(vr, mod_root), terms=terms, capacity_people=capacity,
         peasant_food_base=sp.load_peasant_food_base(mod_root), peasant_food_advances=sp.load_peasant_food_advances(mod_root),
-        tribal_share_food=float(model.tribal_share_food))
-    out = Path(args.out) if args.out else REPO / sfr.REFERENCE
+        tribal_share_food=float(model.tribal_share_food), objects=sft.object_lines(vr, mod_root),
+        countries=st.country_blocks(vr, mod_root))
+    out = Path(args.out) if args.out else REPO / (sfr.REFERENCE_DAY0 if args.day0 else sfr.REFERENCE)
     sfr.write_reference(rows, out, Path(args.save).name)
     for r in rows:
         base = r["base"] or 1.0

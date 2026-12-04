@@ -215,15 +215,86 @@ world +1.6. The rest of the gap to the game is the class mix of the RGO mode (on
 workers than the zero-RGO game) and the game's Taverns (13.1k Province Food in 1342 against 4.6k in the model: the
 game's Taverns also draw the start market stock of victuals, which no steady state holds).
 
-**Unexplained.** The game eats about 7.8 % of its base consumption less than its files add up to (12.7 % in 1347),
-about -0.11 food per 1,000 peasants, largest in Bengal, Braj and Kyoto, near zero in Delhi's slave provinces, Cairo,
-the Yuan capital and Moscow. The model leaves it out (the report names it). To settle it, read in game (a save near
-1342 of a build with the same food files) the food consumption tooltip of the location **Pandua** (Bengal,
-`pandua_province`, owner STN), and as a control **Bettiah** (Delhi, all slaves): the peasants' consumption rows (base,
-the country's peasant food modifier, prosperity, available or abundant free land, the harvest, the RGO bonus, literate
-peasants). If the tooltip's total is about 0.11 per 1,000 peasants below the rows' sum, a hidden relief applies; if the
-prosperity row is missing, prosperity does not reach food; if free land is about three times the size here, the
-engine reads another capacity; if every row is about 0.87 of its file value, the modifiers are damped.
+**Unexplained (first round).** The game ate about 7.8 % of its base consumption less than its files added up to
+(12.7 % in 1347). The second round below found it: the start privileges, every societal value's Province Food line
+and winter. With them the 1342 rebuild closes within -1.1 % world-wide.
+
+### Second round (2026-12-04, evening)
+
+`pp_workspace/demand_study/start_food_residual.md` found the terms neither the model nor the rebuild had. All are read
+from the mod's and the game's files (new stage inputs: `estate_privileges`, `laws`, `government_reforms` and the
+advance files of `cli.START_HOLDINGS_ADVANCE_FILES`; `start_market_stock.py` and its table stay out on purpose, so a
+recalibration reaches the budget at the next stage run):
+
+- **Start privileges, law policies, reforms, government type** (`start_food_terms.country_food`, term `privileges`):
+  the `global_<pop>_food_consumption` lines of each setup country's objects (`start_technology.country_blocks`, includes
+  expanded). Found: `partial_yield` 863 countries, `noble_serfdom_rights` 531 (each -0.1 peasants and laborers),
+  `tribe` government 706 (-0.25 nobles), `dop_favor_the_nobles` 299 (+0.1 nobles), the clergy, burgher and commoner
+  policies. Reform lines are script values that are 0 in the mod; the setup gives no country a religion, so the folk
+  religions' -0.1 is not counted.
+- **Province Food output** (`food_output_modifier` per pool): every societal value's `global_local_food_output_modifier`
+  at the setup position (left at -value / 100, right at value / 100) plus the objects' lines, added to the store step
+  for Provisioning and Taverns (the validator too).
+- **Advances held** (`start_technology.start_holdings`): a ladder advance is held at the start when its level is at most
+  the group, one parent is held and every institution its `allow` names is embraced; the game embraces the institutions
+  present in the country's capital (`08_institutions.txt`). Checked on the month-1 save: `meritocracy_advance` 59 of 59
+  land countries, `efficient_logistics` 6 of 6, `windmills_advance` 610 of 636 (the rest are countries the game creates
+  that the setup does not list). The country peasant modifier and the start literacy use it.
+- **Winter** (term `winter`): the `winter_<level>` statics (with the mod's injects) at the climate's level, as a yearly
+  average: `winter_months` / 12 x `winter_scale` of `[worldbuilder.start.food_sim]` (3 months, scale 1). The season
+  length is not in the game files: this is an assumption to fit later on two saves of different months (the save
+  engine's `location_state.winter` now carries the level per location; March 1342: 3,151 locations severe, 700 normal;
+  May 1337: 2,013 mild, 80 normal). The report lists it under `food_model.winter_assumption`.
+- **Day-0 store**: the full store (the start store cut runs 32 days in); settled the same.
+- **Taverns on the start stock** (day 0): the market's victuals in the first month are the engine's own stock
+  (`existing_months` x supply) plus what `start_market_stock.plan` injects for victuals (its row of
+  `start_market_stock.csv`, the ceiling from the centre's development). The day-0 budget counts the Taverns at full
+  buying where that covers them; the validator keeps a stock per market, the Taverns buy from it beyond the month's
+  supply and a surplus refills it up to the ceiling (`market_stock_empty_month` per pool, `markets_stock_empty_by_month`
+  in the summary: 102 of 126 markets with Taverns run out within 2 months, 13 within 5; the month-1 save had 3,077 left
+  against a net draw of about 1,200 a month). The settled budget keeps the Taverns at the market's own victuals.
+- The tribal share's flat food is its own column (`tribal_food`; `flat_food` no longer holds it).
+- **Rebuild** (`start_food_reference.rebuild`): privileges and policies from the save's `country_government` table,
+  government type and reforms from the setup, every societal value's output from `country_ai`, winter from
+  `location_state.winter`, pools without a food record left out. Two references: `config/start_food_reference.csv`
+  (1342, settled) and `config/start_food_reference_day0.csv` (run 14f33d06's month-1 save, `--day0`; usable per term,
+  not for the balance: the laborer trim ran on its own date).
+
+Result on 0.11 (balance at prosperity 0, without harvest and winter, % of base consumption; "at mix" = settled model at
+the game's share of jobless workers minus the game's rebuilt 1342 balance; day-0 terms model minus the month-1 save):
+
+| region | day 0 | settled | game 1342 | at mix - game (first round) | at mix - game | privileges day 0 | Taverns day 0 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| W Europe | +13.0 | +5.9 | +26.8 | +0.8 | -5.0 | +0.4 | +10.8 |
+| E Europe | +25.9 | +5.6 | +46.2 | -12.3 | -20.8 | +0.7 | +19.4 |
+| MENA | +21.8 | -0.5 | +25.1 | +0.1 | -4.5 | +0.4 | +18.9 |
+| South Asia | +30.6 | +29.1 | +31.4 | +5.6 | +0.2 | 0.0 | +2.5 |
+| East Asia | +11.1 | +7.2 | +25.3 | +3.2 | -5.7 | +6.7 | +4.5 |
+| SE Asia | +16.3 | +8.4 | +23.6 | +2.0 | -3.7 | +0.2 | +9.0 |
+| Other | +31.4 | -4.6 | +28.7 | -9.8 | -17.2 | +0.6 | +12.8 |
+| World | +19.4 | +11.0 | +28.5 | +1.6 | -5.4 | +2.4 | +8.2 |
+
+The game's 1342 balance rose by about 10 points (privileges -8.9, Province Food lines), the model's settled balance by
+about 5; the first round's small "at mix" numbers had both sides without the privileges. What is left:
+
+- **Privileges adopted after the start**: the game holds -8.9 % in 1342 against the model's -4.8 (`noble_serfdom_rights`
+  498 countries in May 1337, 788 in 1342); China (83 M people) enacts it on 1337.5.1, which is East Asia's +6.7 on
+  day 0. No file says which privileges the AI takes.
+- **Taverns**: in 1342 the rebuild counts E Europe's and Other's Taverns at 10.8 / 15.9 % of base against the model's
+  1.1 / 1.1 (the residual study found the rebuild overstates Tavern pools by about 10 points). On day 0 the model's
+  Taverns make 20.6 food a level; the month-1 save's market bought 1,372 victuals for 1,837 levels (about 18 a level at
+  the full store), while the rebuild, which counts staffing from `employed` (0.69 k nobles for 1,837 levels), gives 8.8.
+  The two readings of the save disagree; the model follows the market's purchases.
+- **Class mix**: 0.11 keeps the RGO laborers (44.6 M settled against the zero-RGO game's 14.2 M), so the jobless share
+  is 0.59 of base against 0.68; the "at mix" column corrects for it. Flat building food runs about 3 points above the
+  game (0.11 places other start buildings than the zero-RGO build the saves come from).
+- **Day-0 country modifier and Provisioning** run 1-2.5 points below the save, because the save's pops are after the
+  laborer trim (more peasants per unit of base).
+
+What the planner places (start script, same target): Taverns 2,390 -> 2,240 levels (382k -> 358k gold), Cookshops
+2,734 -> 2,479 (274k -> 249k), Purveyor's Stores 97 -> 111, Granaries 3,179 -> 3,043; food service 2.10 M -> 1.99 M gold,
+farms and other staple buildings 33,505 -> 33,029 levels (4.33 M -> 4.27 M gold; deficit farm levels 11,433 -> 10,735).
+Validator: food pools losing >= 25 % 12 -> 7, starving pools 605 -> 446, world population +3.6 % -> +4.0 %.
 
 ## Placement v2
 

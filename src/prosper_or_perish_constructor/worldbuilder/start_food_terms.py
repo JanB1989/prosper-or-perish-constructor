@@ -14,7 +14,15 @@ from the first day and fitted subsistence yields that absorbed them. Every term 
   country's starting technology group holds, plus the country base value);
 * the serfdom societal value's ``global_<pop>_food_consumption`` at the setup's serfdom position;
 * the staffed buildings' own ``local_<pop>_food_consumption`` lines (Cookshops);
-* the ``prosperity`` static's food lines (per unit of prosperity).
+* the ``prosperity`` static's food lines (per unit of prosperity);
+* the country's start privileges, law policies, government reforms and government type (the setup gives a country
+  no religion of its own, so the folk religions' line is not counted; under 0.2 % of world eating by the residual study)
+  (``global_<pop>_food_consumption`` of their country modifier; 2026-12-04, second round: ``noble_serfdom_rights`` and
+  ``partial_yield`` take 0.1 off peasant and laborer eating in 531 and 863 countries) and the Province Food output lines
+  (``global_local_food_output_modifier``) of those objects and of every societal value at the setup's positions;
+* winter: the ``winter_<level>`` statics' food lines at the location climate's winter level, as a yearly average over
+  the months a winter lasts (the season length is not in the game files: the validator's ``winter_months`` and
+  ``winter_scale``, reported with the budget).
 
 ``REGION6`` groups macro regions the way the reconciliation reports them (W Europe, E Europe, MENA, South Asia,
 East Asia, SE Asia, Other).
@@ -53,6 +61,16 @@ LITERACY_ADVANCE_FILES = (
 COUNTRY_BASE_VALUES = Path("in_game/common/auto_modifiers/pp_country_base_values.txt")
 IN_GAME_STATICS = Path("in_game/common/static_modifiers")
 SOCIETAL_VALUES_FILE = Path("in_game/common/societal_values/pp_societal_value_adjustments.txt")
+LOCAL_FOOD_OUTPUT = "global_local_food_output_modifier"   # the Province Food good's country-wide output modifier
+WINTER_LEVELS = ("mild", "normal", "severe")
+CLIMATE_PREFIX = "ha1300_climate_"                         # the World Builder's climates (attributes drop the prefix)
+# where a country's start objects keep their country-wide lines (folder, modifier block)
+COUNTRY_OBJECTS = {
+    "privilege": (Path("in_game/common/estate_privileges"), "country_modifier"),
+    "policy": (Path("in_game/common/laws"), "country_modifier"),
+    "reform": (Path("in_game/common/government_reforms"), "country_modifier"),
+    "government": (Path("in_game/common/government_types"), "modifier"),
+}
 
 
 def region6(macro_region: str | None) -> str:
@@ -96,6 +114,15 @@ class FoodTerms:
     serfdom: dict[str, float] = field(default_factory=dict)                 # pop type -> consumption at full serfdom
     literacy_by_owner: dict[str, float] = field(default_factory=dict)       # country -> peasant literacy 0..1
     serfdom_by_owner: dict[str, float] = field(default_factory=dict)        # country -> serfdom share 0..1
+    country_lines: dict[str, dict[str, float]] = field(default_factory=dict)  # country -> pop type -> consumption
+    food_output_by_owner: dict[str, float] = field(default_factory=dict)    # country -> Province Food output modifier
+    winter: dict[str, dict[str, float]] = field(default_factory=dict)       # winter level -> pop type -> consumption
+    winter_by_climate: dict[str, str] = field(default_factory=dict)         # climate -> its winter level
+    winter_share: float = 0.0          # share of the year the winter lines apply (months / 12 x scale)
+
+    def winter_level(self, climate: str | None) -> str:
+        key = str(climate or "")
+        return self.winter_by_climate.get(f"{CLIMATE_PREFIX}{key}", self.winter_by_climate.get(key, "none"))
 
     def scales(self, pop_k: float, capacity_k: float) -> tuple[float, float, float]:
         """(abundant_free_land, available_free_land, overpopulation) scales on the engine capacity (migration.py)."""
@@ -105,7 +132,7 @@ class FoodTerms:
 
     def location(self, types: Mapping[str, float], rates: Mapping[str, float], *, pop_k: float, capacity_k: float,
                  raw_material: str | None, owner: str | None, staffed: Mapping[str, float] = (),
-                 prosperity: float = 0.0) -> dict[str, float]:
+                 prosperity: float = 0.0, climate: str | None = None) -> dict[str, float]:
         """Consumption change (food a month, + eats more) of one location by term, and its foraging food. ``types``
         are the pops (thousands), ``rates`` the pop types' own food per 1,000 (the modifiers multiply the base rate)."""
 
@@ -128,6 +155,8 @@ class FoodTerms:
             "serfdom": self.serfdom_by_owner.get(owner, 0.0) * eat(self.serfdom),
             "kitchens": eat(kitchens),
             "prosperity": max(0.0, prosperity) * eat(self.prosperity),
+            "privileges": eat(self.country_lines.get(owner, {})),
+            "winter": self.winter_share * eat(self.winter.get(self.winter_level(climate), {})) if self.winter_share else 0.0,
         }
 
 
@@ -151,17 +180,24 @@ def load_terms(rules, *, buildings: Iterable[str] = (), mod_root: Path | None = 
         terms.overpopulation = pop_food_lines(statics[OVERPOPULATION])
     if PROSPERITY in statics:
         terms.prosperity = pop_food_lines(statics[PROSPERITY])
-    # the mod adds the prosperity food lines by an inject in in_game, which the rules' per-scope merge does not join to
-    # vanilla's main_menu definition: add the injects' lines here
+    # the mod adds the prosperity and winter food lines by an inject in in_game, which the rules' per-scope merge does
+    # not join to vanilla's main_menu definition: add the injects' lines here
     if mod_root is not None:
-        for path in sorted((Path(mod_root) / IN_GAME_STATICS).glob("*.txt")):
-            text = _uncommented(path)
-            for m in re.finditer(rf"(?m)^\s*(?:TRY_INJECT|INJECT):{PROSPERITY}\s*=\s*\{{", text):
-                body = _blocks(text[m.start():]).get(PROSPERITY, "")
-                for t in POP_TYPES:
-                    v = _sum_lines(body, (f"local_{t}_food_consumption",))
-                    if v:
-                        terms.prosperity[t] = terms.prosperity.get(t, 0.0) + v
+        for t, v in inject_pop_lines(mod_root, PROSPERITY).items():
+            terms.prosperity[t] = terms.prosperity.get(t, 0.0) + v
+    for level in WINTER_LEVELS:
+        name = f"winter_{level}"
+        lines = dict(pop_food_lines(statics[name])) if name in statics else {}
+        if mod_root is not None:
+            for t, v in inject_pop_lines(mod_root, name).items():
+                lines[t] = lines.get(t, 0.0) + v
+        if lines:
+            terms.winter[level] = lines
+    for key, body in (getattr(rules, "classes", {}) or {}).get("climate", {}).items():
+        if isinstance(body, CList):
+            level = body.first("winter")
+            if isinstance(level, str):
+                terms.winter_by_climate[str(key)] = level
     for key, body in statics.items():
         if key.startswith(RGO_BONUS_PREFIX):
             lines = pop_food_lines(body)
@@ -186,6 +222,21 @@ def load_terms(rules, *, buildings: Iterable[str] = (), mod_root: Path | None = 
         if lines:
             terms.buildings[key] = lines
     return terms
+
+
+def inject_pop_lines(mod_root: Path, name: str) -> dict[str, float]:
+    """pop type -> the ``local_<pop>_food_consumption`` lines the mod's in_game static modifier files inject into
+    ``name``."""
+    out: dict[str, float] = {}
+    for path in sorted((Path(mod_root) / IN_GAME_STATICS).glob("*.txt")):
+        text = _uncommented(path)
+        for m in re.finditer(rf"(?m)^\s*(?:TRY_INJECT|INJECT):{name}\s*=\s*\{{", text):
+            body = _blocks(text[m.start():]).get(name, "")
+            for t in POP_TYPES:
+                v = _sum_lines(body, (f"local_{t}_food_consumption",))
+                if v:
+                    out[t] = out.get(t, 0.0) + v
+    return out
 
 
 _BLOCK_RE = re.compile(r"(?m)^\s*(?:INJECT:|TRY_INJECT:|REPLACE:|TRY_REPLACE:|REPLACE_OR_CREATE:)?([A-Za-z0-9_]+)\s*=\s*\{")
@@ -219,10 +270,11 @@ def _sum_lines(body: str, keys: Iterable[str]) -> float:
 
 
 def peasant_literacy_by_owner(mod_root: Path, levels: Mapping[str, int], groups: Mapping[str, int],
-                              pop_type: str = "peasants") -> dict[str, float]:
+                              pop_type: str = "peasants", held: Mapping[str, set[str]] | None = None) -> dict[str, float]:
     """country -> the pop type's start literacy (0..1): its ``global_max_literacy`` and ``global_<pop>_max_literacy``
-    from the country base values and the general first-age advances its starting technology group holds (pops start
-    at their maximum literacy). Specific, cultural and religious sources are not counted, so this errs low."""
+    from the country base values and the general first-age advances it holds (``held``: start_technology.start_holdings;
+    without it every advance at or below its group; pops start at their maximum literacy). Specific, cultural and
+    religious sources are not counted, so this errs low."""
     keys = ("global_max_literacy", f"global_{pop_type}_max_literacy")
     base = _sum_lines(_uncommented(Path(mod_root) / COUNTRY_BASE_VALUES), keys)
     per_advance: dict[str, float] = {}
@@ -234,8 +286,11 @@ def peasant_literacy_by_owner(mod_root: Path, levels: Mapping[str, int], groups:
                     per_advance[name] = value
     out = {}
     for tag, group in groups.items():
-        held = sum(v for adv, v in per_advance.items() if levels.get(adv, 99) <= group)
-        out[tag] = max(0.0, min(100.0, base + held)) / 100.0
+        if held is not None:
+            value = sum(v for adv, v in per_advance.items() if adv in held.get(tag, set()))
+        else:
+            value = sum(v for adv, v in per_advance.items() if levels.get(adv, 99) <= group)
+        out[tag] = max(0.0, min(100.0, base + value)) / 100.0
     return out
 
 
@@ -295,4 +350,136 @@ def setup_serfdom(vanilla_root: Path, mod_root: Path) -> dict[str, float]:
                     value = from_includes(entry.value)
                 if value is not None:
                     out[entry.key] = max(0.0, min(1.0, -value / 100.0))
+    return out
+
+
+# --------------------------------------------------------------------------------------------- the country's start
+def _stmt_numbers(body, block: str) -> dict[str, float]:
+    """key -> summed numeric value of the ``block = { ... }`` statements of a parsed definition (start_technology
+    statements; script value names are left out: every ``monthly_food_productivity_*`` value is 0 in the mod)."""
+    out: dict[str, float] = defaultdict(float)
+    for stmt in body or ():
+        if stmt.key == block and isinstance(stmt.value, tuple):
+            for line in stmt.value:
+                if line.key and isinstance(line.value, str):
+                    try:
+                        out[line.key] += float(line.value)
+                    except ValueError:
+                        continue
+    return out
+
+
+def object_lines(vanilla_root: Path, mod_root: Path) -> dict[str, dict[str, dict[str, float]]]:
+    """kind (``COUNTRY_OBJECTS``) -> object -> its country modifier's numeric lines, from the game's and the mod's
+    definitions as the game merges them (law policies are the blocks inside each law)."""
+    from prosper_or_perish_constructor import start_technology as st
+
+    out: dict[str, dict[str, dict[str, float]]] = {}
+    for kind, (folder, block) in COUNTRY_OBJECTS.items():
+        defs = st._definitions(Path(vanilla_root), Path(mod_root), folder)
+        found: dict[str, dict[str, float]] = {}
+        if kind == "policy":
+            for body in defs.values():
+                for stmt in body:
+                    if stmt.is_block and stmt.key and st._is_policy(stmt):
+                        lines = _stmt_numbers(stmt.value, block)
+                        if lines:
+                            found[str(stmt.key)] = dict(lines)
+        else:
+            for name, body in defs.items():
+                lines = _stmt_numbers(body, block)
+                if lines:
+                    found[name] = dict(lines)
+        out[kind] = found
+    return out
+
+
+def food_lines_of(numbers: Mapping[str, float]) -> tuple[dict[str, float], float]:
+    """(pop type -> ``global_<pop>_food_consumption``, ``global_local_food_output_modifier``) of a modifier's lines."""
+    return pop_food_lines(numbers, "global"), float(numbers.get(LOCAL_FOOD_OUTPUT, 0.0))
+
+
+def societal_food(rules) -> dict[str, tuple[dict[str, float], float, dict[str, float], float]]:
+    """societal value -> (left consumption lines, left Province Food output, right lines, right output), the game's and
+    the mod's lines merged (``rules.societal_values``)."""
+    out = {}
+    for key, body in (getattr(rules, "societal_values", {}) or {}).items():
+        if not isinstance(body, CList):
+            continue
+        sides = []
+        for side in ("left_modifier", "right_modifier"):
+            numbers: dict[str, float] = defaultdict(float)
+            for block in body.values(side):
+                for k, v in _numbers(block).items():
+                    numbers[k] += v
+            sides.append(food_lines_of(numbers))
+        out[str(key)] = (sides[0][0], sides[0][1], sides[1][0], sides[1][1])
+    return out
+
+
+def societal_scale(value: float) -> tuple[float, float]:
+    """(left share, right share) of a societal value at ``value`` (-100..100): the left modifier at -value / 100 when
+    negative, the right at value / 100 when positive (the convention of ``setup_serfdom``)."""
+    v = max(-100.0, min(100.0, float(value)))
+    return max(0.0, -v) / 100.0, max(0.0, v) / 100.0
+
+
+@dataclass
+class CountryFood:
+    """The country's start objects and societal values, read from the setup and the game's and the mod's files."""
+
+    lines: dict[str, dict[str, float]] = field(default_factory=dict)        # country -> pop type -> consumption
+    food_output: dict[str, float] = field(default_factory=dict)             # country -> Province Food output modifier
+    sources: dict[str, int] = field(default_factory=dict)                   # "kind:object" -> countries holding it
+    societal_output: dict[str, float] = field(default_factory=dict)         # country -> of it from societal values
+
+
+def country_food(rules, vanilla_root: Path, mod_root: Path, countries=None) -> CountryFood:
+    """Per country of the 1337 setup: the food consumption lines of its start privileges, law policies, government
+    reforms and government type (serfdom's slave line stays in its own term), and the Province Food output modifier of
+    those objects plus every societal value at its setup position (serfdom's included). Script values (the vanilla
+    ``monthly_food_productivity_*`` lines) are left out: every one of them is 0 in the mod."""
+    from prosper_or_perish_constructor import start_technology as st
+
+    countries = countries if countries is not None else st.country_blocks(Path(vanilla_root), Path(mod_root))
+    objects = object_lines(vanilla_root, mod_root)
+    values = societal_food(rules)
+    out = CountryFood()
+    used: dict[str, int] = defaultdict(int)
+    for c in countries:
+        held = [("privilege", x) for x in c.privileges] + [("policy", pol) for _, pol in c.laws]
+        held += [("reform", x) for x in c.reforms]
+        if c.government_type:
+            held.append(("government", c.government_type))
+        lines: dict[str, float] = defaultdict(float)
+        output = 0.0
+        for kind, name in held:
+            numbers = objects.get(kind, {}).get(name)
+            if not numbers:
+                continue
+            eat, food = food_lines_of(numbers)
+            if eat or food:
+                used[f"{kind}:{name}"] += 1
+            for t, v in eat.items():
+                lines[t] += v
+            output += food
+        sv_output = 0.0
+        for key, value in c.societal_values:
+            if key not in values:
+                continue
+            left, right = societal_scale(value)
+            left_eat, left_food, right_eat, right_food = values[key]
+            sv_output += left * left_food + right * right_food
+            if key != SERFDOM:      # serfdom's consumption is its own term
+                for t, v in left_eat.items():
+                    lines[t] += left * v
+                for t, v in right_eat.items():
+                    lines[t] += right * v
+        if any(abs(v) > 1e-12 for v in lines.values()):
+            out.lines[c.tag] = {t: v for t, v in lines.items() if abs(v) > 1e-12}
+        if abs(output + sv_output) > 1e-12:
+            out.food_output[c.tag] = output + sv_output
+        if abs(sv_output) > 1e-12:
+            out.societal_output[c.tag] = sv_output
+    out.sources = dict(sorted(used.items(), key=lambda kv: -kv[1]))
     return out

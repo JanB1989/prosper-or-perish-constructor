@@ -423,14 +423,21 @@ def load_peasant_food_advances(mod_root: Path) -> dict[str, float]:
 
 
 def country_peasant_food(base: float, advances: Mapping[str, float], levels: Mapping[str, int],
-                         groups: Mapping[str, int]) -> dict[str, float]:
+                         groups: Mapping[str, int], held: Mapping[str, set[str]] | None = None) -> dict[str, float]:
     """country tag -> summed ``global_peasants_food_consumption`` at game start: the base value plus each peasant food
-    advance whose ladder level is at most the country's starting technology group. A tag missing here (no country,
-    unowned land) carries none of it."""
+    advance the country holds. ``held`` (start_technology.start_holdings): the advances the game hands it, by the
+    ladder's level, the requires chain and the institution gates (2026-12-04: ``efficient_logistics`` needs
+    ``meritocracy_advance``, which only countries with the meritocracy institution in their capital hold); without
+    it, every advance whose ladder level is at most the country's group. A tag missing here (no country, unowned land)
+    carries none of it."""
     out = {}
     for tag, group in groups.items():
-        held = sum(v for adv, v in advances.items() if adv in levels and levels[adv] <= group)
-        out[tag] = round(base + held, 6)
+        if held is not None:
+            have = held.get(tag, set())
+            value = sum(v for adv, v in advances.items() if adv in have)
+        else:
+            value = sum(v for adv, v in advances.items() if adv in levels and levels[adv] <= group)
+        out[tag] = round(base + value, 6)
     return out
 
 

@@ -1,0 +1,10 @@
+﻿# Prosper or Perish - the price of a Columbian exchange crop transfer (2026-12-04, Jan: "more prestige and more price
+# and cooldown, like 10 years"). Both move-good actions (Spread a New World Good, Spread an Old World Good) pay it.
+# Vanilla 100 gold (flat, not scaled) and 5 prestige: run 28166d52 had 384 Old World transfers 1637-1737 whose median
+# actor held 1,150 gold. The ten-year cooldown and the AI's one transfer per look are in the generated actions
+# (worldbuilder/raw_material_placement.py, generic_actions/pp_columbian_exchange_rgo_refresh.txt).
+# Port this file when a game update changes prices/00_hardcoded.txt.
+TRY_REPLACE:move_good_to_new_location = {
+	prestige = 20 # 5
+	gold = 500 # 100
+}

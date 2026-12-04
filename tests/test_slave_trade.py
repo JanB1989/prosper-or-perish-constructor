@@ -111,3 +111,16 @@ def test_trade_slave_factor_stays_vanilla() -> None:
     assert paths
     for path in paths:
         assert "TRADE_SLAVE_FACTOR" not in path.read_text(encoding="utf-8-sig"), path
+
+
+def test_slave_market_is_staffed_by_laborers() -> None:
+    """2026-12-04 (Jan): inland West African slave market towns had almost no burghers, so their slave markets stood
+    empty and 0.36-1.0 M slaves sat unsold (pp_workspace/trade_benchmark/americas_labour.md C3). Same workers per level
+    as the burghers had after the employment cut (0.25), same recipe; the job room give-back moves to laborers."""
+    import re
+
+    text = (ROOT / "mod" / "pp" / "in_game" / "common" / "building_types" / "zz_pp_slave_market.txt").read_text(encoding="utf-8-sig")
+    assert re.search(r"^\s*pop_type = laborers\s*$", text, re.M)
+    assert re.search(r"^\s*employment_size = 0\.25\s*$", text, re.M)
+    assert re.search(r"local_laborers_desired_pop = 1 # job_room", text)   # 4 x 0.25
+    assert "local_burghers_desired_pop" not in text

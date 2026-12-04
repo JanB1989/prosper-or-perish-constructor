@@ -36,8 +36,10 @@ building:
     is_foreign = no
     increase_per_level_cost = 0.15
     max_levels = farm_capacity_max_trapiche_sugarcane_farm
-    pop_type = laborers
-    employment_size = 1
+    # 2026-12-04 (Jan): peasants, not laborers. A location promotes only a few peasants to laborers a month, so
+    # these farms stood unstaffed for years next to idle peasants. 0.8 = the laborers' size after the employment cut.
+    pop_type = peasants
+    employment_size = 0.8
     category = rgo_building_category
     custom_tags = { farming_capacity }
     icon = trapiche_sugarcane_farm
@@ -87,7 +89,7 @@ building:
             tools = 0.018 # roller fittings and cane knives
             manual_labor = 0.14
             produced = sugar
-            output = 0.343
+            output = 0.36 # 0.343 until 2026-12-04: the upgrade must not earn less than the cane farm once both are peasant farms
             category = building_maintenance
         }
     }

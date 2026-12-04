@@ -21,9 +21,11 @@ building:
     is_foreign = no
     max_levels = slave_market_max_level
     startup_ramp_target = rural_startup_ramp_target
-    pop_type = burghers
+    # 2026-12-04 (Jan): laborers, not burghers. Inland West African slave market towns had almost no burghers, so
+    # their slave markets stood empty and the slaves at them were never sold on. 0.25 = the burghers' size after the cut.
+    pop_type = laborers
     category = government_category
-    employment_size = 0.3
+    employment_size = 0.25
     rural_settlement = no
     town = yes
     city = yes

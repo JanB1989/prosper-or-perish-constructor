@@ -88,3 +88,61 @@ def test_sugar_and_cotton_farms_take_twice_the_plantation_land() -> None:
         land = 20 if key in wide else 10
         text = (BLUEPRINTS / f"{key}.yml").read_text(encoding="utf-8")
         assert re.search(rf"local_population_capacity = -{land}\b", text), key
+
+
+# The free cash-crop farms are worked by peasants (2026-12-04, Jan: "the plantations that are used in the colonies for
+# these just take slaves or peasants? Then we wouldn't have the promotion issue"). A location promotes only a handful of
+# peasants to laborers a month, so laborer farms stood unstaffed for 8-20 years next to idle peasants
+# (pp_workspace/trade_benchmark/americas_labour.md). Same workers per level as the laborers had after the cut, same
+# recipe; the laborer job room line goes, the Hired Hands slot of every peasant producer comes with the class.
+COMPILED = ROOT / "mod" / "pp" / "in_game" / "common" / "building_types"
+PEASANT_CASH_CROP_FARMS = (
+    "sugarcane_farm", "trapiche_sugarcane_farm", "cotton_farm", "market_cotton_farm", "tobacco_farm",
+    "market_tobacco_farm", "coffee_grove", "terraced_coffee_grove", "cocoa_grove", "managed_cocoa_grove",
+    "dye_plantation", "chili_plantation",
+)
+# Old World cash crops that stay laborer farms (they do not stand in colonies)
+LABORER_CASH_CROP_FARMS = ("tea_garden", "tea_sorting_garden", "pepper_garden", "managed_pepper_garden", "clove_grove",
+                           "saffron_croft", "saffron_kiln_croft", "sericulture_farm", "regulated_sericulture_farm",
+                           "vineyard_estate")
+
+
+def _compiled(key: str) -> str:
+    """The compiled file that defines ``key`` (one building a file; names do not always follow the key)."""
+    for path in sorted(COMPILED.glob("zz_pp_*.txt")):
+        text = path.read_text(encoding="utf-8-sig")
+        if re.search(rf"^(?:REPLACE:)?{key} = \{{", text, re.M):
+            return text
+    raise AssertionError(f"{key}: not in the compiled mod")
+
+
+def test_free_cash_crop_farms_are_worked_by_peasants() -> None:
+    from prosper_or_perish_constructor import labour_threshold
+
+    rows = labour_threshold.load_config(ROOT / "constructor.toml").buildings
+    for key in PEASANT_CASH_CROP_FARMS:
+        text = _compiled(key)
+        assert re.search(r"^\s*pop_type = peasants\s*$", text, re.M), key
+        assert re.search(r"^\s*employment_size = 0\.8\s*$", text, re.M), key   # the laborers' 1.0 after the cut
+        assert "local_laborers_desired_pop" not in text, key                 # no laborer job room give-back
+        assert f"pp_{key}_hired_hands" in text and key in rows, key           # every peasant producer's slot
+    for key in LABORER_CASH_CROP_FARMS:
+        assert re.search(r"^\s*pop_type = laborers\s*$", _compiled(key), re.M), key
+    for plantation, _, _ in CROPS.values():
+        assert re.search(r"^\s*pop_type = slaves\s*$", _compiled(plantation), re.M), plantation
+
+
+# Columbian exchange (2026-12-04, Jan: "more prestige and more price and cooldown, like 10 years")
+def test_crop_transfer_is_dear_and_has_a_ten_year_cooldown() -> None:
+    from prosper_or_perish_constructor.worldbuilder import raw_material_placement as rmp
+
+    price = parse_text((ROOT / "mod" / "pp" / "in_game" / "common" / "prices" / "pp_columbian_exchange.txt")
+                       .read_text(encoding="utf-8-sig")).entries
+    assert [e.key for e in price] == ["TRY_REPLACE:move_good_to_new_location"]
+    values = {e.key: float(e.value) for e in price[0].value.entries}
+    assert values == {"gold": 500.0, "prestige": 20.0}   # vanilla 100 gold (flat) and 5 prestige
+    actions = (ROOT / "mod" / "pp" / rmp.ACTIONS_PATH).read_text(encoding="utf-8-sig")
+    assert actions.count(rmp.TRANSFER_COOLDOWN) == 2 and "years = 10" in rmp.TRANSFER_COOLDOWN
+    assert actions.count("maximum_targets_in_one_tick = 1\n") == 2 and "maximum_targets_in_one_tick = 20" not in actions
+    loc = ROOT / "mod" / "pp" / "main_menu" / "localization" / "english" / "pp_columbian_exchange_l_english.yml"
+    assert re.search(r"^ pp_crop_transfer: \"", loc.read_text(encoding="utf-8-sig"), re.M)   # the cooldown's name

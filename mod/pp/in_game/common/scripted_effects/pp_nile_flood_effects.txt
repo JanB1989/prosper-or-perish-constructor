@@ -9,7 +9,7 @@ pp_nile_flood_destroy_buildings = {
 		max = {
 			value = 1
 			add = {
-				value = location.num_buildings
+				value = num_buildings
 				divide = 5
 			}
 		}

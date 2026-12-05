@@ -1,7 +1,10 @@
 ﻿# Zero RGO Output experiment (branch zero-rgo-output), 2026-12-03, Jan: the five expand-operations parliament issues
-# never come up for now (chance 0). They were the main source of RGO levels left in the zero-RGO build (+1 RGO on
-# the owner's most populous locations of a kind, ~5,000 location steps in run 879afa56). What replaces them comes
-# later. Same blocks as vanilla otherwise; the RGO expansion cost cut while debated is redirected here by hand into
+# never come up for now. They were the main source of RGO levels left in the zero-RGO build (+1 RGO on the owner's
+# most populous locations of a kind, ~5,000 location steps in run 879afa56). What replaces them comes later.
+# 2026-12-05: chance 0 alone did not stop them (run de4fb062 still had 2,724 RGO steps, 985 of them on RGOs at 1+,
+# and the log showed their on_debate_passed running), so allow is never true, as vanilla does for its event-only
+# issues. The raw material is read with ?= (a location may have none: script error in the same run).
+# Same blocks as vanilla otherwise; the RGO expansion cost cut while debated is redirected here by hand into
 # rural construction efficiency, as the generated pp_rgo_building_cost_redirects.txt did before (a replaced block must
 # carry it itself). Port on game updates (vanilla pins).
 
@@ -13,10 +16,15 @@ REPLACE:expand_farming_operations = {
 		global_rgo_build_time = -0.2
 	}
 
+	potential = {
+		always = no   # PP zero RGO: never debated (chance 0 alone still let it pass); vanilla does the same for its event-only issues
+	}
+
 	allow = {
+		always = no
 		has_any_rgo_of_goods_method = farming
 		any_owned_location = {
-			raw_material = {
+			raw_material ?= {
 				goods_method = farming
 			}
 			is_full_expanded_rgo = no
@@ -28,7 +36,7 @@ REPLACE:expand_farming_operations = {
 	on_debate_passed = {
 		ordered_owned_location = {
 			limit = {
-				raw_material = {
+				raw_material ?= {
 					goods_method = farming
 				}
 				is_full_expanded_rgo = no
@@ -58,10 +66,15 @@ REPLACE:expand_forestry_operations = {
 		global_rgo_build_time = -0.2
 	}
 
+	potential = {
+		always = no   # PP zero RGO: never debated (chance 0 alone still let it pass); vanilla does the same for its event-only issues
+	}
+
 	allow = {
+		always = no
 		has_any_rgo_of_goods_method = forestry
 		any_owned_location = {
-			raw_material = {
+			raw_material ?= {
 				goods_method = forestry
 			}
 			is_full_expanded_rgo = no
@@ -73,7 +86,7 @@ REPLACE:expand_forestry_operations = {
 	on_debate_passed = {
 		ordered_owned_location = {
 			limit = {
-                raw_material = {
+                raw_material ?= {
                     goods_method = forestry
                 }
 				is_full_expanded_rgo = no
@@ -103,10 +116,15 @@ REPLACE:expand_mining_operations = {
 		global_rgo_build_time = -0.2
 	}
 
+	potential = {
+		always = no   # PP zero RGO: never debated (chance 0 alone still let it pass); vanilla does the same for its event-only issues
+	}
+
 	allow = {
+		always = no
 		has_any_rgo_of_goods_method = mining
 		any_owned_location = {
-			raw_material = {
+			raw_material ?= {
 				goods_method = mining
 			}
 			is_full_expanded_rgo = no
@@ -118,7 +136,7 @@ REPLACE:expand_mining_operations = {
 	on_debate_passed = {
 		ordered_owned_location = {
 			limit = {
-				raw_material = {
+				raw_material ?= {
 					goods_method = mining
 				}
 				is_full_expanded_rgo = no
@@ -149,10 +167,15 @@ REPLACE:expand_hunting_operations = {
 		global_rgo_build_time = -0.2
 	}
 
+	potential = {
+		always = no   # PP zero RGO: never debated (chance 0 alone still let it pass); vanilla does the same for its event-only issues
+	}
+
 	allow = {
+		always = no
 		has_any_rgo_of_goods_method = hunting
 		any_owned_location = {
-			raw_material = {
+			raw_material ?= {
 				goods_method = hunting
 			}
 			is_full_expanded_rgo = no
@@ -164,7 +187,7 @@ REPLACE:expand_hunting_operations = {
 	on_debate_passed = {
 		ordered_owned_location = {
 			limit = {
-                raw_material = {
+                raw_material ?= {
                     goods_method = hunting
                 }
 				is_full_expanded_rgo = no
@@ -193,10 +216,15 @@ REPLACE:expand_gathering_operations = {
 		global_rgo_build_time = -0.2
 	}
 
+	potential = {
+		always = no   # PP zero RGO: never debated (chance 0 alone still let it pass); vanilla does the same for its event-only issues
+	}
+
 	allow = {
+		always = no
 		has_any_rgo_of_goods_method = gathering
 		any_owned_location = {
-			raw_material = {
+			raw_material ?= {
 				goods_method = gathering
 			}
 			is_full_expanded_rgo = no
@@ -208,7 +236,7 @@ REPLACE:expand_gathering_operations = {
 	on_debate_passed = {
 		ordered_owned_location = {
 			limit = {
-                raw_material = {
+                raw_material ?= {
                     goods_method = gathering
                 }
 				is_full_expanded_rgo = no

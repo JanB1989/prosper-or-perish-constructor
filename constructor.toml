@@ -2022,3 +2022,10 @@ pops_pay = 0.81  # vanilla 1.33; sized 2026-12-08 (pp_workspace/demand_overhaul/
 # Since 2026-12-08 only the goods config/pop_demand.csv keeps (staple foods): the table's `set` goods carry the cut in their
 # seed values.
 cut = 0.5
+
+# Debug overlays (debug_overlay.py): hand-written mod files for a look in the game. A folder debug_overlay/<name>/ holds
+# files in the mod tree; `ppc sync` copies the ones named here over the LIVE folder after the deploy. They are never in
+# mod/pp or the blueprints, so no pass, guard or test sees them. Off the list = gone at the next sync. This tracked
+# list stays empty (a test); switch an overlay on for this machine in constructor.local.toml, same section.
+[debug_overlay]
+enabled = []

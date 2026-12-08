@@ -3276,3 +3276,15 @@ realms; wet-ground and dry-land works stay cheap per level because a level gives
   `tests/test_age_goods_demand.py` keeps the values equal to vanilla's block. If a game patch makes `goods_demand`
   work, the values would count twice: remove the lines then. The age tooltip shows the values twice (the dead block
   and the modifier). Tea's and coffee's event demand (`prices.7`, `coffee_boom_happened`) adds on top.
+
+## Debug Overlays (2026-12-08, Jan: debug buildings need a marker so tests ignore them)
+
+A debug building (or any throwaway mod file for a look in the game) never goes into `mod/pp` or
+`blueprints/accepted`: there the build imports it into a blueprint and every pass and guard wants it classified. It
+goes into `debug_overlay/<name>/` in the mod's own tree. `ppc sync` copies the overlays switched on over the LIVE
+folder after the deploy (`debug_overlay.py`); they may only add files. Switch on per machine in
+`constructor.local.toml`: `[debug_overlay] enabled = ["estate_workshop"]`; the tracked list in `constructor.toml`
+stays empty (`tests/test_debug_overlay.py`). Off the list = gone at the next sync (the deploy mirrors with
+`--clean`). Overlay files get none of the finalize passes (no job room, employment cut, shutdown lock): write what
+the look needs by hand. First overlay: `estate_workshop`, a production building only the burghers estate may build.
+

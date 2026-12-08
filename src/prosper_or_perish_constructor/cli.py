@@ -5411,7 +5411,29 @@ def _deploy_built_mod(repo: Path, project: Path, *, force: bool, while_running: 
     command: list[str | os.PathLike[str]] = ["eu5-orchestrator", "deploy", "--project", project, "--clean"]
     if force:
         command.append("--force")
-    return _run(command, repo)
+    result = _run(command, repo)
+    if result == 0:
+        _apply_debug_overlay(repo, project)
+    return result
+
+
+def _apply_debug_overlay(repo: Path, project: Path) -> None:
+    """Debug overlays ([debug_overlay] enabled) go over the live folder only, after the mirror."""
+    from eu5_mod_orchestrator.config import load_project_config
+
+    from prosper_or_perish_constructor import debug_overlay
+
+    if not debug_overlay.enabled(repo):
+        return
+    config = load_project_config(project)
+    if config.deploy_target is None:
+        return
+    result = debug_overlay.apply(repo, config.mod_root, config.deploy_target)
+    print(
+        f"DEBUG OVERLAY live: {", ".join(result.overlays)} ({len(result.copied)} files, not part of the mod; "
+        "take it off [debug_overlay] enabled and sync to remove it).",
+        flush=True,
+    )
 
 
 def _smart_sync(args: argparse.Namespace, repo: Path, project: Path, clock: "_StageClock") -> int:

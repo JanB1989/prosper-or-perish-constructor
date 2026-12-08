@@ -13,6 +13,7 @@ from pathlib import Path
 import pytest
 
 from prosper_or_perish_constructor import literacy_sources as ls
+from prosper_or_perish_constructor import pop_demand_groups as pdg
 from prosper_or_perish_constructor import start_technology as st
 from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
 
@@ -50,7 +51,7 @@ def rule() -> ls.Rule:
 
 @pytest.fixture(scope="module")
 def result(rule: ls.Rule, vanilla: Path) -> ls.Result:
-    return ls.plan(rule, vanilla, MOD)
+    return ls.plan(rule, vanilla, MOD, pdg.carry(REPO))
 
 
 def test_rule_gives_clean_numbers(rule: ls.Rule) -> None:
@@ -165,6 +166,7 @@ def test_files_are_current(vanilla: Path) -> None:
 
 def test_written_blocks_are_the_effective_objects_with_only_literacy_numbers_changed(
         rule: ls.Rule, result: ls.Result, vanilla: Path) -> None:
+    carry = pdg.carry(REPO)
     for name, blocks in result.written.items():
         written = {}
         for file_name in ls.OUTPUTS:
@@ -181,6 +183,7 @@ def test_written_blocks_are_the_effective_objects_with_only_literacy_numbers_cha
             obj_rule = rule if owner == ls.GENERAL else rule.groups[owner].rule
             scope = result.scopes[(name, key)]
             cut = ls.cut_statements(obj_rule, scope, key, effective[key].body)[0]
+            carried = carry(result.paths[name], key, cut)   # the pop demand groups table's lines (pop_demand_groups.py)
             if mode in ("INJECT", "TRY_INJECT"):
                 assert rule.groups[owner].mode == "inject", key
                 assert mode == ("INJECT" if effective[key].base_defined else "TRY_INJECT"), key
@@ -188,13 +191,14 @@ def test_written_blocks_are_the_effective_objects_with_only_literacy_numbers_cha
                 assert all(ls.LITERACY_KEY.match(s.key) for b in body for s in b.value), f"{name}/{key}: non-literacy line"
                 continue
             assert mode == ("REPLACE" if effective[key].base_defined else "TRY_REPLACE"), key
-            assert body == cut, key
+            assert body == carried, key
 
             def strip(stmts):
                 return tuple(st.Stmt(s.key, s.op, strip(s.value)) if s.is_block else s
                              for s in stmts if s.is_block or not (s.key and ls.LITERACY_KEY.match(s.key)))
 
-            assert strip(body) == strip(effective[key].body), f"{name}/{key}: more than literacy numbers changed"
+            assert strip(body) == strip(carry(result.paths[name], key, effective[key].body)), \
+                f"{name}/{key}: more than literacy numbers and the groups table's demand lines changed"
 
 
 def test_one_replace_per_object(rule: ls.Rule, result: ls.Result, vanilla: Path) -> None:

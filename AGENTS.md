@@ -1174,6 +1174,64 @@ difference, so nobles are not touched), peasants 62 / 79 / 84.
   levels and the labour price by region, the horse price, the prices of the basic goods, tax bases (lower peasant
   demand lowers prices everywhere), Great Britain (84 % peasants, it loses like Asia).
 
+## Pop Demand Table (2026-12-08, Jan's demand overhaul; seed = today's game, not tested in game)
+
+One table owns the pop goods demand (`pop_demand.py`, `uv run ppc pop-demand apply|check`, run by finalize before the
+start market stock; spec `pp_workspace/demand_overhaul/SPEC_v1.md`).
+- `config/pop_demand.csv` (`good,mode,nobles,clergy,burghers,laborers,soldiers,peasants,tribesmen,slaves,
+  threshold_upper,threshold_lower,note[,threshold_by_type]`): mode `set` = the eight numbers are the FINAL base per needs
+  unit and the wealth gate (`threshold_upper` for nobles / clergy / burghers, `threshold_lower` for the rest, empty =
+  none; the optional last column overrides one pop type, e.g. `burghers=1.5`); mode `keep` = vanilla + the mod's other
+  layers, untouched (the staple foods, camels included). A good not in the table is untouched too.
+  `config/pop_demand_regions.csv` (`good,scope,key,factor`, scope continent / sub_continent / region / climate / winter,
+  `set` goods only): replaces the entry of the same key in the good's own `*_demand_modifier`, keeps the others; an
+  unknown key (vanilla map definitions, vanilla + mod climates) is an error. `[pop_demand] pops_pay` =
+  `NPop.POP_NEEDS_INCOME_SCALE` (marker block in `pp_defines_adjustments.txt`).
+- Write form: every vanilla goods file defining a `set` good gets a same-name copy (the writer of the
+  `location_potential` copies, `raw_material_placement.goods_copies`; `02_produced_goods.txt` is new) where that good's
+  own `demand_add` / `demand_multiply` / `wealth_impact_threshold` are replaced by ONE plain `demand_add` (all eight types)
+  and one gate block. Nothing else may write those keys for a `set` good: `pp_goods_adjustments.txt` lost its silk /
+  elephants / salt / lumber demand lines, `[stockpile_prices.pop_demand]` is empty (a `set` good there is an error), the
+  peasant pass skips `set` goods (11 staple goods left); `apply` reports any file that still does and finalize stops.
+  So the engine sees no multiply on a `set` good: right whether it applies adds and multiplies in file order or not.
+- The numbers of `REPLACE:pop_demand` are 1 for every `set` good (written by the pass; measured: the engine does not
+  apply them, membership is what counts). A `set` good with demand outside the list is an error.
+- Numbers: at most five decimals, none negative, a non-zero value below 0.00001 is an error. `pop_demand.effective`
+  evaluates the goods folder like the engine (fixed point x1e5, multiplies truncate, injects append); the seed is its
+  result for the build of 2026-12-08, so the compiled demand equals the old one in all 648 good x pop type cells
+  (`tests/test_pop_demand.py`).
+- Start market stock reads the table for `set` goods (no list factor, multiplies folded in); `pop_factor` of 18 goods in
+  `start_market_stock.csv` was scaled by old / new nominal flow that day (= what `ppc start-stock calibrate` gives
+  against the same save); the plan moved in 5 rows by 0.1.
+- To swap in a sized table: overwrite the two CSVs and `pops_pay`, then `uv run ppc pop-demand apply` (or `ppc build`),
+  `uv run pytest tests/test_pop_demand.py`, and `uv run ppc start-stock calibrate --save <day-0 save of the new build>`
+  once a new game exists (the nominal start demand changes with the table; until then the old factors apply).
+- Open, for one in-game look: the pop needs tooltip of a noble and a peasant for a `set` good that has a vanilla
+  multiply (coal, beer, fur) shows exactly the table's base; `POP_NEEDS_INCOME_SCALE` changes the estates' "pop" expense.
+- **Sized table** (2026-12-08): `pops_pay` 0.68; the simulator that sizes the tables lives in
+  `pp_workspace/demand_overhaul/sim` and re-sizes in under a minute.
+- **Third table, the cultural layer** (`pop_demand_groups.py`, written by the same `ppc pop-demand apply|check`):
+  `config/pop_demand_groups.csv` (`good,scope,key,factor,confidence,note,source`), scope religion / religion_group /
+  culture / culture_group / clergy_religion / clergy_religion_group / country; `factor` is a plain multiplier on that
+  good's pop demand for the group (1 = none). Only `set` goods; keys checked against vanilla objects; country rows
+  only for tags that exist at game start (the setup's countries); factor 0..5 (0..10 for the clergy scopes: vanilla's
+  clergy wine 10); at most five decimals. Engine (private `pop_goods_demand_141.md`, tooltips "x$VAL$"): religion
+  group x religion, culture groups x culture, clergy group x clergy religion are multipliers, the written value is the
+  factor; `global_<good>_pop_demand` sums over all country modifiers and multiplies by 1 + sum, so country rows are
+  written as factor - 1 (additive with the ages' lines). A row is the final value of its good in that object's block;
+  other entries stay. Write form: religions the literacy pass replaces get the line inside its copy
+  (`literacy_sources.plan(..., carry)`); objects that have the block get a REPLACE copy of the merged object in
+  `<folder>/zz_pp_pop_demand_groups.txt` (pinned like every REPLACE in `tests/vanilla_replace_pins.csv`); objects
+  without it an INJECT of one block. Countries: static modifier `pp_national_tastes_<TAG>` ("National Tastes"),
+  added once on `on_game_start` (`on_action/pp_national_tastes.txt`); factor 1 writes nothing.
+- To change a factor (or swap in a new table): edit / copy `config/pop_demand_groups.csv`, `uv run ppc pop-demand
+  apply` (it reruns the literacy pass), `uv run ppc vanilla-pins record` when a new object gets a REPLACE copy (the
+  pin test lists it), `uv run pytest tests/test_pop_demand.py tests/test_literacy_sources.py`.
+- In-game check still open for the third table: a REPLACE of a culture / culture group / religion group is honoured
+  (only religion replaces are proven); an INJECT of the block into an object without one works; a noble's pop needs
+  tooltip shows Religion / Culture / Clergy at the table's multiplier; the national modifier shows in the Country row
+  as x(1 + sum) with the age line; it survives forming a new tag.
+
 ## Schools Run on Books (2026-11-30, Jan)
 
 Jan: rather than capping school levels by technology, make what the schools use dear where the technology is missing.

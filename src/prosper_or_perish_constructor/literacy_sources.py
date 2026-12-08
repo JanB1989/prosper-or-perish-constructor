@@ -54,7 +54,9 @@ INJECT_OUTPUT_NAME = "zz_a_pp_literacy_sources.txt"
 OUTPUTS = (OUTPUT_NAME, INJECT_OUTPUT_NAME)
 # institution_trees.py's file replaces advances after this pass with the block this pass left (cut included): this
 # pass reads the folders without it, or its numbers would be cut a second time
-READ_SKIP = (*OUTPUTS, "zzz_pp_institution_trees.txt")
+# the pop demand groups file (pop_demand_groups.py) replaces or injects only objects this pass does not replace; it is
+# rebuilt after this pass, so this pass reads the folders without it (a stale copy must not be folded in)
+READ_SKIP = (*OUTPUTS, "zzz_pp_institution_trees.txt", "zz_pp_pop_demand_groups.txt")
 REPORT_DIR = Path("artifacts/data/literacy_sources")
 CHANGES_CSV = REPORT_DIR / "changes.csv"
 LEFT_OUT_CSV = REPORT_DIR / "left_out.csv"
@@ -554,6 +556,8 @@ class Result:
     scopes: dict[tuple[str, str], FolderScope] = field(default_factory=dict)
     covered: dict[tuple[str, str], str] = field(default_factory=dict)    # (folder path, object) -> how it is covered
     defines: dict[str, tuple[str, str]] = field(default_factory=dict)    # define key -> (vanilla, new)
+    # (folder path, object, body) -> body: the pop demand groups table's demand lines on every object written whole
+    carry: object = None
 
     @property
     def objects(self) -> int:
@@ -603,8 +607,11 @@ def _left_out_rows(name: str, key: str, file: str, lines: list[tuple[str, str, s
             for b, k, v in lines]
 
 
-def plan(rule: Rule, vanilla_root: Path, mod_root: Path) -> Result:
+def plan(rule: Rule, vanilla_root: Path, mod_root: Path, carry=None) -> Result:
+    """``carry``: (folder path, object, body) -> body, applied to every object this pass replaces whole (the pop
+    demand groups table, pop_demand_groups.carry: this pass is the one writer of those objects)."""
     res = Result([], {}, [], [], [])
+    res.carry = carry or (lambda folder, key, body: body)
     handoff: dict[str, list[tuple[GroupSource, str]]] = {}
     dbs: dict[str, tuple[dict[str, Obj], dict[str, Obj]]] = {}
 
@@ -664,7 +671,7 @@ def plan(rule: Rule, vanilla_root: Path, mod_root: Path) -> Result:
                 continue
             body, done = cut_statements(rule, scope, key, obj.body)
             mode = "REPLACE" if obj.base_defined else "TRY_REPLACE"
-            res.written.setdefault(name, {})[key] = (mode, body)
+            res.written.setdefault(name, {})[key] = (mode, res.carry(scope.path, key, body))
             res.owner[(name, key)] = GENERAL
             res.scopes[(name, key)] = scope
             res.changes += [(c, OWN_WRITER) for c in done]
@@ -720,7 +727,8 @@ def _group_object(rule: Rule, group: Group, src: GroupSource, key: str, obj: Obj
     if not done:
         return
     if group.mode == "replace":
-        res.written.setdefault(name, {})[key] = ("REPLACE" if obj.base_defined else "TRY_REPLACE", body)
+        res.written.setdefault(name, {})[key] = ("REPLACE" if obj.base_defined else "TRY_REPLACE",
+                                                 res.carry(src.path, key, body))
     else:
         delta = inject_delta(obj.body, body)
         if delta is None:
@@ -882,7 +890,9 @@ def apply(repo: Path, project: Path, mod_root: Path | None = None, vanilla_root:
     mod_root = Path(mod_root) if mod_root is not None else repo / "mod" / MOD_FOLDER
     vanilla_root = Path(vanilla_root) if vanilla_root is not None else configured_vanilla_root(repo, project)
     rule = load_rule(repo)
-    result = plan(rule, vanilla_root, mod_root)
+    from prosper_or_perish_constructor import pop_demand_groups
+
+    result = plan(rule, vanilla_root, mod_root, pop_demand_groups.carry(repo))
     if result.problems:
         raise LiteracySourcesError("literacy sources: " + "; ".join(result.problems))
     for name, path_rel in output_folders(rule).items():

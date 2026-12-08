@@ -148,14 +148,11 @@ TRY_INJECT:furniture = {
 	transport_cost = 0.5
 }
 
-# Reducing burgher demand for salt, because they used salt to preserve foods, so we increase the demand for victuals instead
+# Salt's pop demand: config/pop_demand.csv (pop_demand.py).
 TRY_INJECT:salt = {
 	block_rgo_upgrade = yes
 	default_market_price = 5 # 4
 	transport_cost = 1
-	demand_add = {
-		all = 0
-	}
 }
 
 # RGO upgrade blocks (Prosper or Perish building PM matrix); n_pm > 0
@@ -172,16 +169,7 @@ TRY_INJECT:lumber = {
 	block_rgo_upgrade = yes
 	default_market_price = 1.75 # 1.5
 	transport_cost = 1
-	demand_add = {
-		# Cancel vanilla pop demand.
-		nobles = -0.00125
-		clergy = -0.00125
-		burghers = -0.00125
-		laborers = -0.00025 # lower class since 2026-11-03: vanilla 0.00025, no upper x5 to cancel
-		soldiers = -0.00025
-		peasants = -0.00025
-		slaves = -0.00025
-	}
+	# Pop demand: 0 for every class, set in config/pop_demand.csv (pop_demand.py; was a cancel of vanilla's lines here).
 }
 TRY_INJECT:saltpeter = {
 	block_rgo_upgrade = yes
@@ -255,16 +243,9 @@ TRY_INJECT:sand = {
 }
 # Silk is an upper-class luxury (2026-10-14, Jan): vanilla gives pops no silk demand. Sized like a dear spice
 # (~240 a month at 1837 pops), Europe a quarter more; no development threshold (it cut demand by two thirds).
+# Base demand and wealth gate: config/pop_demand.csv (pop_demand.py).
 TRY_INJECT:silk = {
 	block_rgo_upgrade = yes
-	demand_add = {
-		nobles = 0.08
-		clergy = 0.006
-		burghers = 0.004
-	}
-	wealth_impact_threshold = {
-		all = 1.1
-	}
 	continent_demand_modifier = {
 		europe = 1.25
 	}
@@ -297,16 +278,11 @@ TRY_INJECT:coffee = {
 }
 # Court elephants (2026-11-02, Jan: find uses; run ebdb631e: 230 a month made, 25 wanted, at the price floor wherever they
 # are bred). Vanilla's nobles want 0.1, but only above wealth 2, which almost no estate reaches: pops bought under 0.2 a
-# month all game. Now as for pearls: wealth 1 (this key adds to vanilla's), half vanilla's rate (about 25 a month in 1342,
-# 85 in 1837), and only in markets that breed them, so South Asian markets without any get no unmet demand.
+# month all game. Now as for pearls: wealth 1, half vanilla's rate (about 25 a month in 1342, 85 in 1837; both numbers
+# in config/pop_demand.csv since 2026-12-08), and only in markets that breed them, so South Asian markets without any get
+# no unmet demand.
 TRY_INJECT:elephants = {
 	block_rgo_upgrade = yes
-	demand_add = {
-		nobles = -0.05 # vanilla 0.1
-	}
-	wealth_impact_threshold = {
-		nobles = -1 # vanilla 2
-	}
 	no_demand_if_no_market_availability = yes
 }
 TRY_INJECT:camels = {

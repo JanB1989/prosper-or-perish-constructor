@@ -106,13 +106,18 @@ def test_goods_carry_no_location_potential_in_the_merged_result() -> None:
 
 
 def test_goods_copies_are_current_with_vanilla() -> None:
+    """Each copy is vanilla's file without the potentials and with the pop demand table's lines (pop_demand.py; the
+    table's own test checks those lines)."""
+    from prosper_or_perish_constructor import pop_demand
+
+    copies = rmp.goods_copies(_vanilla(), pop_demand.goods_transform(ROOT, MOD_ROOT, _vanilla()))
+    assert {name for name, (_, info) in copies.items() if info["potentials"]} >= {"00_raw_materials.txt", "03_food.txt"}
     for path in sorted((_vanilla() / "game" / rmp.GOODS_DIR).glob("*.txt")):
-        text, stripped = rmp.strip_goods_potentials(path.read_text(encoding="utf-8-sig"))
         copy = MOD_ROOT / rmp.GOODS_DIR / path.name
-        if not stripped:
+        if path.name not in copies:
             assert not copy.exists() or not copy.read_text(encoding="utf-8-sig").startswith(rmp.GOODS_HEADER), path.name
             continue
-        assert copy.read_text(encoding="utf-8-sig") == rmp.GOODS_HEADER + "\n" + text, f"{path.name}: rerun ppc build"
+        assert copy.read_text(encoding="utf-8-sig") == copies[path.name][0], f"{path.name}: rerun ppc build"
 
 
 def test_no_setup_rgo_keeper_is_left() -> None:

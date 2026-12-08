@@ -848,6 +848,13 @@ in_game/common/cabinet_actions,develop_province,db7d49dfc685
 in_game/common/cabinet_actions,kbo_sharia_courts,69e540b7375e
 in_game/common/cabinet_actions,peasant_labor_rights_action,42e7c2168a81
 in_game/common/casus_belli,cb_make_tributary,9aeaa725a2c3
+in_game/common/culture_groups,andean_group,a658f681e573
+in_game/common/culture_groups,iberian_group,9d1ea2999081
+in_game/common/culture_groups,japanese_group,21f1a3fe6102
+in_game/common/culture_groups,maghrebi_group,c733ee314d9a
+in_game/common/cultures,lower_egyptian_culture,84f1ff793457
+in_game/common/cultures,turkish_culture,7c54d4196f5c
+in_game/common/cultures,upper_egyptian_culture,181e3eaf74ba
 in_game/common/decisions,rus_proclaim_tsardom_decision,93fbab6d662f
 in_game/common/diseases,great_pestilence,2ce5cd07d930
 in_game/common/employment_systems,capitalism,371f62603d32
@@ -974,9 +981,13 @@ in_game/common/production_methods,rural_jewelry_carver,19f3a2a8d6ed
 in_game/common/production_methods,rural_millet_brewery,6fda4ad25402
 in_game/common/production_methods,rural_pottery_maker,24802de7f144
 in_game/common/production_methods,rural_weaponmaker,4fb09a93f2d7
+in_game/common/religion_groups,christian,eeb083a77ff1
+in_game/common/religion_groups,muslim,f4b4f35ce277
 in_game/common/religions,anglican,97745df608e0
 in_game/common/religions,bon,7a32b616522c
 in_game/common/religions,catharism,7bcba2be1053
+in_game/common/religions,catholic,4f51f23b9a24
+in_game/common/religions,hindu,bbd362928008
 in_game/common/religions,jain,4384a65070c3
 in_game/common/religions,judaism,4fdf65dcc1a8
 in_game/common/religions,lollardy,b9bcfd91d3ac
@@ -985,6 +996,7 @@ in_game/common/religions,orthodox,35cb99faeeb5
 in_game/common/religions,paulicianism,41c142147c4c
 in_game/common/religions,sanjiao,3135e48da239
 in_game/common/religions,shinto,e3ba61cc93a9
+in_game/common/religions,sikhism,56a5c51ef41b
 in_game/common/religions,strigolniki,b02079946e65
 in_game/common/religions,tibetan_buddhism,e88947b44d8f
 in_game/common/religions,waldensian,c049de9aef7e

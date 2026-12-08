@@ -49,6 +49,8 @@ REPLACE:anglican = {
 	}
 	tags = { protestant_gfx western_christian_gfx christian_gfx abrahamic_gfx }
 	custom_tags = { protestant church_aspects }
+	clergy_goods_demand_modifier = { incense = 0.5 }
+	goods_demand_modifier = { books = 1.2 }
 }
 
 REPLACE:bon = {
@@ -106,14 +108,17 @@ REPLACE:jain = {
 		wine = 0
 		liquor = 0
 		beer = 0
-		fur = 0
-		ivory = 0
-		weaponry = 0
-		firearms = 0
+		fur = 0.25
+		ivory = 0.25
+		weaponry = 0.25
+		firearms = 0.25
 		fish = 0
 		livestock = 0
 		potato = 0
 		wild_game = 0
+		silk = 0.5
+		leather = 0.3
+		books = 1.5
 	}
 	definition_modifier = {
 		cannot_declare_no_cb_wars = yes
@@ -262,6 +267,7 @@ REPLACE:sanjiao = {
 	}
 	opinions = { mahayana = kindred }
 	tags = { buddhist_gfx }
+	goods_demand_modifier = { paper = 1.5 }
 }
 
 REPLACE:shinto = {
@@ -271,7 +277,7 @@ REPLACE:shinto = {
 	has_purity = yes
 	has_honor = yes
 	max_sects = 1
-	clergy_goods_demand_modifier = { wine = 10 }
+	clergy_goods_demand_modifier = { wine = 1 liquor = 3 }
 	definition_modifier = {
 		global_nobles_max_literacy = 10
 		global_clergy_max_literacy = 10

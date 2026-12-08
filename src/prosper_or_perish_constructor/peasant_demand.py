@@ -3,7 +3,8 @@ is nearly unilaterally a good thing. In my head, peasants are mostly subsistence
 
 A pop type's demand for a good is the good's `demand_add` (its `all` line plus the type's own line) times its
 `demand_multiply` lines, applied in file order. This pass writes one inject per good peasants buy that multiplies the
-peasants' value by 1 - `[peasant_demand] cut`. Nothing is shifted to other classes.
+peasants' value by 1 - `[peasant_demand] cut`. Nothing is shifted to other classes. Since 2026-12-08 the goods of
+config/pop_demand.csv in mode `set` are left out: the table owns their whole base (its seed carries this cut).
 
 The first version (a negative `peasants` add line with seven decimals) did nothing in game: the game silently drops a
 number with more than five decimals (tested in game 2026-11-30, four new-game starts: -0.0010000 and -0.000750 ignored,
@@ -41,13 +42,19 @@ def load_cut(project: Path) -> float:
 
 
 def plan(repo: Path, project: Path) -> list[Good]:
-    """Every good whose add lines give peasants a demand above zero."""
+    """Every good whose add lines give peasants a demand above zero, except the goods config/pop_demand.csv sets (their
+    table values carry the cut; pop_demand.py)."""
     from eu5gameparser.domain.eu5 import load_eu5_data
 
+    from prosper_or_perish_constructor.pop_demand import owned_goods
+
+    owned = owned_goods(repo)
     factor = round(1 - load_cut(project), 3)
     data = load_eu5_data(profile="constructor", load_order_path=Path(repo) / "constructor.load_order.toml")
     goods: list[Good] = []
     for row in data.goods.select("name", "demand_add").to_dicts():
+        if row["name"] in owned:
+            continue
         add = json.loads(row["demand_add"] or "{}")
         base = float(add.get("all", 0) or 0) + float(add.get("peasants", 0) or 0)
         if base > 1e-9:

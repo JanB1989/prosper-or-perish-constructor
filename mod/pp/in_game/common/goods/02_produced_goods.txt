@@ -15,24 +15,18 @@ porcelain = {
 	development_threshold = 20
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.009
-		clergy = 0.0045
-		burghers = 0.006
+		nobles = 0.02482
+		clergy = 0.00259
+		burghers = 0.00497
 		laborers = 0
 		soldiers = 0
 		peasants = 0
 		tribesmen = 0
 		slaves = 0
 	}
-	wealth_impact_threshold = {
-		nobles = 1.1
-		clergy = 1.1
-		burghers = 1.1
-		laborers = 1.1
-		soldiers = 1.1
-		peasants = 1.1
-		tribesmen = 1.1
-		slaves = 1.1
+	sub_continent_demand_modifier = {
+		east_asia = 3
+		south_east_asia = 1.5
 	}
 }
 
@@ -50,24 +44,24 @@ firearms = { #Guns, Gunpowder, Grenades
 	transport_cost = 1.0
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.2
+		nobles = 0.00885
 		clergy = 0
-		burghers = 0
+		burghers = 0.00021
 		laborers = 0
-		soldiers = 0.001
+		soldiers = 0.00006
 		peasants = 0
 		tribesmen = 0
 		slaves = 0
 	}
 	wealth_impact_threshold = {
-		nobles = 1.2
-		clergy = 1.2
-		burghers = 1.2
-		laborers = 1.2
-		soldiers = 1.2
-		peasants = 1.2
-		tribesmen = 1.2
-		slaves = 1.2
+		nobles = 0.94
+		clergy = 0.94
+		burghers = 0.94
+		laborers = 0.88
+		soldiers = 0.88
+		peasants = 0.88
+		tribesmen = 0.88
+		slaves = 0.88
 	}
 }
 
@@ -85,24 +79,14 @@ weaponry = { #Swords, clubs, spears, halberds, bows, crossbows, etc
 	default_market_price = 3
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.1
+		nobles = 0.0093
 		clergy = 0
-		burghers = 0
-		laborers = 0.0005
-		soldiers = 0.0025
-		peasants = 0.00025
+		burghers = 0.0003
+		laborers = 0.00002
+		soldiers = 0.00011
+		peasants = 0
 		tribesmen = 0
 		slaves = 0
-	}
-	wealth_impact_threshold = {
-		nobles = 1.1
-		clergy = 1.1
-		burghers = 1.1
-		laborers = 1.1
-		soldiers = 1.1
-		peasants = 1.1
-		tribesmen = 1.1
-		slaves = 1.1
 	}
 }
 glass = {	#Everything from beads and bottles to fine Lenses
@@ -115,9 +99,9 @@ glass = {	#Everything from beads and bottles to fine Lenses
 	development_threshold = 20
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.1
-		clergy = 0.01
-		burghers = 0.025
+		nobles = 0.04029
+		clergy = 0.00823
+		burghers = 0.00852
 		laborers = 0
 		soldiers = 0
 		peasants = 0
@@ -139,35 +123,28 @@ cloth = {		#Daily clothing, Canvas, Uniforms, Course table cloth, etc
 	color = goods_cloth
 	default_market_price = 3
 	transport_cost = 0.5
-
-
-
-	winter_demand_modifier = {
-		none = 0.5
-		mild = 1
-		normal = 1.5
-		severe = 2
-	}
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0
-		clergy = 0.09
-		burghers = 0.045
-		laborers = 0.00338
-		soldiers = 0.0045
-		peasants = 0.00112
+		nobles = 0.04649
+		clergy = 0.03668
+		burghers = 0.03093
+		laborers = 0.00277
+		soldiers = 0.00379
+		peasants = 0.00048
 		tribesmen = 0
-		slaves = 0.00113
+		slaves = 0.00035
 	}
-	wealth_impact_threshold = {
-		nobles = 0.5
-		clergy = 0.5
-		burghers = 0.5
-		laborers = 0.5
-		soldiers = 0.5
-		peasants = 0.5
-		tribesmen = 0.5
-		slaves = 0.5
+	climate_demand_modifier = {
+		tropical = 0.7
+		ha1300_climate_tropical_monsoon = 0.7
+		ha1300_climate_savanna = 0.7
+		arid = 0.7
+	}
+	winter_demand_modifier = {
+		none = 0.8
+		mild = 1
+		normal = 1.1
+		severe = 1.25
 	}
 }
 
@@ -182,9 +159,9 @@ fine_cloth = {	#Embroidery, Silks, Luxury Clothing, etc
 	development_threshold = 20
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.2
-		clergy = 0.032
-		burghers = 0.024
+		nobles = 0.01109
+		clergy = 0.00079
+		burghers = 0.00077
 		laborers = 0
 		soldiers = 0
 		peasants = 0
@@ -192,14 +169,14 @@ fine_cloth = {	#Embroidery, Silks, Luxury Clothing, etc
 		slaves = 0
 	}
 	wealth_impact_threshold = {
-		nobles = 1.25
-		clergy = 1.25
-		burghers = 1.25
-		laborers = 1.25
-		soldiers = 1.25
-		peasants = 1.25
-		tribesmen = 1.25
-		slaves = 1.25
+		nobles = 0.81
+		clergy = 0.81
+		burghers = 0.81
+		laborers = 0.86
+		soldiers = 0.86
+		peasants = 0.86
+		tribesmen = 0.86
+		slaves = 0.86
 	}
 }
 
@@ -222,24 +199,17 @@ liquor = { 		#What it says
 	}
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.0072
-		clergy = 0.0036
-		burghers = 0.0036
-		laborers = 0.00072
-		soldiers = 0.00072
-		peasants = 0.00036
+		nobles = 0.00964
+		clergy = 0.00173
+		burghers = 0.004
+		laborers = 0.00027
+		soldiers = 0.00037
+		peasants = 0.00004
 		tribesmen = 0
 		slaves = 0
 	}
-	wealth_impact_threshold = {
-		nobles = 0.5
-		clergy = 0.5
-		burghers = 0.5
-		laborers = 0.5
-		soldiers = 0.5
-		peasants = 0.5
-		tribesmen = 0.5
-		slaves = 0.5
+	sub_continent_demand_modifier = {
+		east_asia = 1.5
 	}
 }
 
@@ -259,24 +229,17 @@ beer = { 		#the nectar of the gods
 	}
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.024
-		clergy = 0.024
-		burghers = 0.024
-		laborers = 0.0048
-		soldiers = 0.0072
-		peasants = 0.0012
+		nobles = 0.01435
+		clergy = 0.01065
+		burghers = 0.01423
+		laborers = 0.00139
+		soldiers = 0.00196
+		peasants = 0.00023
 		tribesmen = 0
 		slaves = 0
 	}
-	wealth_impact_threshold = {
-		nobles = 0.75
-		clergy = 0.75
-		burghers = 0.75
-		laborers = 0.75
-		soldiers = 0.75
-		peasants = 0.75
-		tribesmen = 0.75
-		slaves = 0.75
+	sub_continent_demand_modifier = {
+		east_asia = 0.5
 	}
 }
 
@@ -293,24 +256,17 @@ paper = {		#Paper
 	literacy_demand_factor = 1
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.017
-		clergy = 0.067
-		burghers = 0.034
+		nobles = 0.04226
+		clergy = 0.02382
+		burghers = 0.01221
 		laborers = 0
 		soldiers = 0
 		peasants = 0
 		tribesmen = 0
 		slaves = 0
 	}
-	wealth_impact_threshold = {
-		nobles = 1.2
-		clergy = 1.2
-		burghers = 1.2
-		laborers = 1.2
-		soldiers = 1.2
-		peasants = 1.2
-		tribesmen = 1.2
-		slaves = 1.2
+	sub_continent_demand_modifier = {
+		east_asia = 1.5
 	}
 }
 
@@ -327,24 +283,17 @@ books = { #books, newspapers, booklets, pamphlets, etc
 	literacy_demand_factor = 1
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.015
-		clergy = 0.06
-		burghers = 0.03
+		nobles = 0.06143
+		clergy = 0.02937
+		burghers = 0.01065
 		laborers = 0
 		soldiers = 0
 		peasants = 0
 		tribesmen = 0
 		slaves = 0
 	}
-	wealth_impact_threshold = {
-		nobles = 1.1
-		clergy = 1.1
-		burghers = 1.1
-		laborers = 1.1
-		soldiers = 1.1
-		peasants = 1.1
-		tribesmen = 1.1
-		slaves = 1.1
+	sub_continent_demand_modifier = {
+		east_asia = 1.5
 	}
 }
 
@@ -356,9 +305,9 @@ jewelry = {
 	transport_cost = 0.5
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.1
-		clergy = 0
-		burghers = 0.005
+		nobles = 0.0069
+		clergy = 0.00016
+		burghers = 0.00031
 		laborers = 0
 		soldiers = 0
 		peasants = 0
@@ -366,14 +315,17 @@ jewelry = {
 		slaves = 0
 	}
 	wealth_impact_threshold = {
-		nobles = 1.2
-		clergy = 1.2
-		burghers = 1.2
-		laborers = 1.2
-		soldiers = 1.2
-		peasants = 1.2
-		tribesmen = 1.2
-		slaves = 1.2
+		nobles = 1.05
+		clergy = 1.05
+		burghers = 1.05
+		laborers = 1.1
+		soldiers = 1.1
+		peasants = 1.1
+		tribesmen = 1.1
+		slaves = 1.1
+	}
+	sub_continent_demand_modifier = {
+		south_asia = 2
 	}
 }
 
@@ -383,12 +335,12 @@ leather = {
 	default_market_price = 3
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.0225
-		clergy = 0
-		burghers = 0
-		laborers = 0.00225
-		soldiers = 0.0045
-		peasants = 0.00011
+		nobles = 0.02254
+		clergy = 0.00297
+		burghers = 0.00561
+		laborers = 0.00053
+		soldiers = 0.00098
+		peasants = 0.00009
 		tribesmen = 0
 		slaves = 0
 	}
@@ -404,22 +356,12 @@ tools = {
 	demand_add = {
 		nobles = 0
 		clergy = 0
-		burghers = 0
-		laborers = 0.001
-		soldiers = 0
-		peasants = 0
+		burghers = 0.00252
+		laborers = 0.00027
+		soldiers = 0.00037
+		peasants = 0.00004
 		tribesmen = 0
 		slaves = 0
-	}
-	wealth_impact_threshold = {
-		nobles = 0.75
-		clergy = 0.75
-		burghers = 0.75
-		laborers = 0.75
-		soldiers = 0.75
-		peasants = 0.75
-		tribesmen = 0.75
-		slaves = 0.75
 	}
 }
 
@@ -434,24 +376,14 @@ masonry = {		# basically bricks etc..
 	ai_rgo_expansion_priority = 0.25
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.00001
-		clergy = 0.00001
-		burghers = 0.00001
-		laborers = 0.00031
-		soldiers = 0.00001
-		peasants = 0.0001
+		nobles = 0
+		clergy = 0
+		burghers = 0
+		laborers = 0.00003
+		soldiers = 0.00004
+		peasants = 0
 		tribesmen = 0
 		slaves = 0
-	}
-	wealth_impact_threshold = {
-		nobles = 1
-		clergy = 1
-		burghers = 1
-		laborers = 1
-		soldiers = 1
-		peasants = 1
-		tribesmen = 1
-		slaves = 1
 	}
 }
 
@@ -465,24 +397,17 @@ lacquerware = {
 	development_threshold = 20
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.05
-		clergy = 0
-		burghers = 0.02
+		nobles = 0.03694
+		clergy = 0.00289
+		burghers = 0.00838
 		laborers = 0
 		soldiers = 0
 		peasants = 0
 		tribesmen = 0
 		slaves = 0
 	}
-	wealth_impact_threshold = {
-		nobles = 1.2
-		clergy = 1.2
-		burghers = 1.2
-		laborers = 1.2
-		soldiers = 1.2
-		peasants = 1.2
-		tribesmen = 1.2
-		slaves = 1.2
+	sub_continent_demand_modifier = {
+		east_asia = 3
 	}
 }
 
@@ -494,14 +419,14 @@ pottery  = {
 	transport_cost = 0.5
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.0015
-		clergy = 0.0015
-		burghers = 0.003
-		laborers = 0.00225
-		soldiers = 0.0015
-		peasants = 0.00075
+		nobles = 0.0061
+		clergy = 0.00811
+		burghers = 0.01192
+		laborers = 0.00101
+		soldiers = 0.00141
+		peasants = 0.00017
 		tribesmen = 0
-		slaves = 0
+		slaves = 0.00008
 	}
 }
 
@@ -513,23 +438,13 @@ furniture  = {
 	transport_cost = 0.5
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.018
-		clergy = 0.009
-		burghers = 0.009
-		laborers = 0.0009
-		soldiers = 0.0009
-		peasants = 0.00045
+		nobles = 0.01192
+		clergy = 0.0012
+		burghers = 0.00227
+		laborers = 0.00007
+		soldiers = 0.00009
+		peasants = 0.00001
 		tribesmen = 0
 		slaves = 0
-	}
-	wealth_impact_threshold = {
-		nobles = 1
-		clergy = 1
-		burghers = 1
-		laborers = 1
-		soldiers = 1
-		peasants = 1
-		tribesmen = 1
-		slaves = 1
 	}
 }

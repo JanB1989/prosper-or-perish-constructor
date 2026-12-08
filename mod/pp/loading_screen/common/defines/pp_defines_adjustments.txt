@@ -268,7 +268,7 @@ NPop = {
 	DISCRIMINATED_CULTURE_MAX_LITERACY = -6 # vanilla -15
 	# <<< literacy_sources
 	# >>> pop_demand: what an estate pays for its pops' goods ([pop_demand] pops_pay; generated)
-	POP_NEEDS_INCOME_SCALE = 1.33 # vanilla 1.33
+	POP_NEEDS_INCOME_SCALE = 0.67 # vanilla 1.33
 	# <<< pop_demand
 }
 

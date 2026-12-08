@@ -2001,7 +2001,7 @@ factor = 10
 # Pop goods demand table (pop_demand.py, `ppc pop-demand apply|check`, part of finalize; 2026-12-08, Jan's demand overhaul):
 # config/pop_demand.csv sets the base demand per pop type and the wealth gates of its `set` goods, config/pop_demand_regions.csv
 # their region factors. pops_pay = NPop.POP_NEEDS_INCOME_SCALE: an estate pays consumed x price x this for its pops' goods.
-pops_pay = 1.33  # vanilla 1.33
+pops_pay = 0.67  # vanilla 1.33; sized 2026-12-08 (pp_workspace/demand_overhaul/v1)
 
 [peasant_demand]
 # Peasants buy this share less of every good (peasant_demand.py, `ppc peasant-demand apply|check`; 2026-11-30, Jan:

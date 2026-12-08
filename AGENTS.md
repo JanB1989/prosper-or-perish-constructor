@@ -1208,6 +1208,29 @@ start market stock; spec `pp_workspace/demand_overhaul/SPEC_v1.md`).
   once a new game exists (the nominal start demand changes with the table; until then the old factors apply).
 - Open, for one in-game look: the pop needs tooltip of a noble and a peasant for a `set` good that has a vanilla
   multiply (coal, beer, fur) shows exactly the table's base; `POP_NEEDS_INCOME_SCALE` changes the estates' "pop" expense.
+- **Sized table** (2026-12-08): `pops_pay` 0.68; the simulator that sizes the tables lives in
+  `pp_workspace/demand_overhaul/sim` and re-sizes in under a minute.
+- **Third table, the cultural layer** (`pop_demand_groups.py`, written by the same `ppc pop-demand apply|check`):
+  `config/pop_demand_groups.csv` (`good,scope,key,factor,confidence,note,source`), scope religion / religion_group /
+  culture / culture_group / clergy_religion / clergy_religion_group / country; `factor` is a plain multiplier on that
+  good's pop demand for the group (1 = none). Only `set` goods; keys checked against vanilla objects; country rows
+  only for tags that exist at game start (the setup's countries); factor 0..5 (0..10 for the clergy scopes: vanilla's
+  clergy wine 10); at most five decimals. Engine (private `pop_goods_demand_141.md`, tooltips "x$VAL$"): religion
+  group x religion, culture groups x culture, clergy group x clergy religion are multipliers, the written value is the
+  factor; `global_<good>_pop_demand` sums over all country modifiers and multiplies by 1 + sum, so country rows are
+  written as factor - 1 (additive with the ages' lines). A row is the final value of its good in that object's block;
+  other entries stay. Write form: religions the literacy pass replaces get the line inside its copy
+  (`literacy_sources.plan(..., carry)`); objects that have the block get a REPLACE copy of the merged object in
+  `<folder>/zz_pp_pop_demand_groups.txt` (pinned like every REPLACE in `tests/vanilla_replace_pins.csv`); objects
+  without it an INJECT of one block. Countries: static modifier `pp_national_tastes_<TAG>` ("National Tastes"),
+  added once on `on_game_start` (`on_action/pp_national_tastes.txt`); factor 1 writes nothing.
+- To change a factor (or swap in a new table): edit / copy `config/pop_demand_groups.csv`, `uv run ppc pop-demand
+  apply` (it reruns the literacy pass), `uv run ppc vanilla-pins record` when a new object gets a REPLACE copy (the
+  pin test lists it), `uv run pytest tests/test_pop_demand.py tests/test_literacy_sources.py`.
+- In-game check still open for the third table: a REPLACE of a culture / culture group / religion group is honoured
+  (only religion replaces are proven); an INJECT of the block into an object without one works; a noble's pop needs
+  tooltip shows Religion / Culture / Clergy at the table's multiplier; the national modifier shows in the Country row
+  as x(1 + sum) with the age line; it survives forming a new tag.
 
 ## Schools Run on Books (2026-11-30, Jan)
 

@@ -47,24 +47,14 @@ fur = {
 	}
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.5
-		clergy = 0.05
-		burghers = 0.05
+		nobles = 0.14027
+		clergy = 0.00909
+		burghers = 0.01096
 		laborers = 0
 		soldiers = 0
 		peasants = 0
 		tribesmen = 0
 		slaves = 0
-	}
-	wealth_impact_threshold = {
-		nobles = 1
-		clergy = 1
-		burghers = 1
-		laborers = 1
-		soldiers = 1
-		peasants = 1
-		tribesmen = 1
-		slaves = 1
 	}
 }
 
@@ -308,14 +298,25 @@ horses = { #War Horses
 	custom_tags = { old_world_goods }
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.25
+		nobles = 0.15761
 		clergy = 0
-		burghers = 0
+		burghers = 0.00334
 		laborers = 0
 		soldiers = 0
 		peasants = 0
 		tribesmen = 0
 		slaves = 0
+	}
+	sub_continent_demand_modifier = {
+		central_asia = 1.5
+		west_africa = 0.5
+		central_africa = 0.5
+		east_africa = 0.5
+		south_east_asia = 0.5
+	}
+	region_demand_modifier = {
+		steppes_region = 1.5
+		mongolia_region = 1.5
 	}
 }
 
@@ -392,12 +393,12 @@ beeswax = {
 	no_demand_if_no_market_availability = yes
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.0016
-		clergy = 0.0016
-		burghers = 0.0016
-		laborers = 0.0008
-		soldiers = 0.0008
-		peasants = 0.0004
+		nobles = 0.05724
+		clergy = 0.02152
+		burghers = 0.00727
+		laborers = 0.0002
+		soldiers = 0.00027
+		peasants = 0.00004
 		tribesmen = 0
 		slaves = 0
 	}

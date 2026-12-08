@@ -14,7 +14,9 @@ from pathlib import Path
 
 import pytest
 
+from prosper_or_perish_constructor import literacy_sources as ls
 from prosper_or_perish_constructor import pop_demand as pd
+from prosper_or_perish_constructor import pop_demand_groups as pdg
 from prosper_or_perish_constructor.worldbuilder import raw_material_placement as rmp
 from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
 
@@ -209,3 +211,161 @@ def test_regions_only_for_set_goods_and_known_scopes(tmp_path: Path) -> None:
 def test_unknown_region_key_is_an_error() -> None:
     table = pd.Table(_table().rows, (pd.RegionRow("coal", "region", "atlantis_region", Decimal(2)),), Decimal(1))
     assert any("atlantis_region" in p for p in pd.validate(table, _vanilla(), MOD))
+
+
+# ------------------------------------------------------------------------------------------ the cultural layer (groups)
+
+
+@cache
+def _groups() -> tuple[pdg.GroupRow, ...]:
+    return pdg.load_groups(ROOT)
+
+
+def _merged(blocks: list[dict[str, str]]) -> dict[str, str]:
+    out: dict[str, str] = {}
+    for entries in blocks:
+        out.update(entries)
+    return out
+
+
+def test_group_table_is_valid_and_covers_every_scope() -> None:
+    rows = _groups()
+    assert pdg.validate(rows, set(_table().owned), _vanilla()) == []
+    assert {r.scope for r in rows} == {*pdg.SCOPES, pdg.COUNTRY}
+
+
+def test_every_group_row_is_in_the_compiled_mod_at_its_value() -> None:
+    """One block of the key per object, holding the table's value (the final value whatever order the engine reads)."""
+    assert pdg.landed(_groups(), _vanilla(), MOD) == []
+    countries = pdg.by_country(_groups())
+    text = (MOD / pdg.MODIFIER_FILE).read_text(encoding="utf-8-sig") if countries else ""
+    for tag, goods in countries.items():
+        block = text.split(f"{pdg.MODIFIER_PREFIX}{tag} = {{", 1)[1].split("\n}", 1)[0]
+        for good, value in goods.items():
+            assert re.findall(rf"^\s*global_{good}_pop_demand\s*=\s*(\S+)", block, re.M) == [pdg.fmt(value)], (tag, good)
+    if not countries:
+        assert not (MOD / pdg.MODIFIER_FILE).exists() and not (MOD / pdg.ON_ACTION_FILE).exists()
+
+
+def test_vanilla_group_lines_the_table_does_not_name_survive() -> None:
+    named = pdg.by_object(_groups())
+    vanilla = pdg.compiled_entries(_vanilla(), None)
+    compiled = pdg.compiled_entries(_vanilla(), MOD)
+    assert vanilla.keys() <= compiled.keys()
+    for obj, blocks in vanilla.items():
+        for block, copies in blocks.items():
+            mine = named.get(obj, {}).get(block, {})
+            want = {g: v for g, v in _merged(copies).items() if g not in mine}
+            have = {g: v for g, v in _merged(compiled[obj][block]).items() if g not in mine}
+            assert have == want, (obj, block)
+
+
+def test_no_group_object_is_replaced_twice() -> None:
+    for folder in pdg.FOLDERS:
+        seen: dict[str, list[str]] = {}
+        for path in sorted((MOD / folder).glob("*.txt")):
+            for key, _, _, value in pd.statements(path.read_text(encoding="utf-8-sig")):
+                if key and isinstance(value, tuple):
+                    mode, name = pd._split_prefix(key)
+                    if mode in ("REPLACE", "TRY_REPLACE", "REPLACE_OR_CREATE"):
+                        seen.setdefault(name, []).append(path.name)
+        assert {k: v for k, v in seen.items() if len(v) > 1} == {}, folder
+
+
+def test_country_modifiers_are_added_once_at_game_start() -> None:
+    countries = {"TUR": {"tea": Decimal("1.5")}, "CAS": {"wine": Decimal("-0.2"), "sugar": Decimal("0.25")}}
+    text = pdg.render_on_action(countries)
+    assert text.count("on_game_start") == 1
+    assert not re.search(r"pulse|monthly|yearly|on_\w*_tick", text)
+    for tag in countries:
+        assert text.count(f"modifier = {pdg.MODIFIER_PREFIX}{tag} ") == 1
+        assert text.count(f"c:{tag} ?= {{") == 1
+    modifiers = pdg.render_modifiers(countries)
+    assert "global_wine_pop_demand = -0.2" in modifiers and "global_sugar_pop_demand = 0.25" in modifiers
+    if (MOD / pdg.ON_ACTION_FILE).exists():
+        live = (MOD / pdg.ON_ACTION_FILE).read_text(encoding="utf-8-sig")
+        assert live.count("on_game_start") == 1
+        for tag in pdg.by_country(_groups()):
+            assert live.count(f"modifier = {pdg.MODIFIER_PREFIX}{tag} ") == 1
+
+
+def test_national_tastes_text_names_no_numbers() -> None:
+    texts = [pdg.render_loc({"TUR": {"tea": Decimal(1)}})]
+    if (MOD / pdg.LOC_FILE).exists():
+        texts.append((MOD / pdg.LOC_FILE).read_text(encoding="utf-8-sig"))
+    for text in texts:
+        for line in text.splitlines()[1:]:
+            assert not re.search(r"\d", line.split(":", 1)[1]), line
+
+
+def test_literacy_pass_carries_the_rows_into_the_religions_it_replaces() -> None:
+    rows = (pdg.GroupRow("liquor", "religion", "jain", Decimal("0.5")),
+            pdg.GroupRow("tea", "clergy_religion", "orthodox", Decimal("1.5")))
+    result = ls.plan(ls.load_rule(ROOT), _vanilla(), MOD, pdg.carry(ROOT, rows))
+    written = {k: body for k, (_, body) in result.written["religions"].items()}
+    jain = _merged(pdg.block_entries(written["jain"], "goods_demand_modifier"))
+    assert jain["liquor"] == "0.5" and jain["wine"] == "0" and jain["firearms"] == "0"
+    orthodox = _merged(pdg.block_entries(written["orthodox"], "clergy_goods_demand_modifier"))
+    assert orthodox == {"incense": "2", "tea": "1.5"}
+    # and the groups pass leaves them to the literacy pass
+    plan = pdg.plan(ROOT, MOD, _vanilla(), set(_table().owned), rows)
+    assert plan.problems == []
+    assert all(how.startswith("carried by zz_pp_literacy_sources") for how in plan.written.values())
+
+
+def test_written_value_per_scope() -> None:
+    assert pdg.GroupRow("tea", "culture", "x", Decimal("2")).written() == 2
+    assert pdg.GroupRow("tea", "clergy_religion", "x", Decimal("0.5")).written() == Decimal("0.5")
+    assert pdg.GroupRow("tea", "country", "TUR", Decimal("2.5")).written() == Decimal("1.5")
+    assert pdg.GroupRow("tea", "country", "TUR", Decimal("0.8")).written() == Decimal("-0.2")
+    assert pdg.by_country((pdg.GroupRow("tea", "country", "TUR", Decimal(1)),)) == {}
+
+
+def test_set_entries_replaces_one_good_and_keeps_the_others() -> None:
+    from prosper_or_perish_constructor.start_technology import parse_statements
+
+    body = parse_statements("a = 1\ngoods_demand_modifier = { wine = 0 beer = 0 }\ngoods_demand_modifier = { tea = 2 }")
+    out = pdg.set_entries(body, {"goods_demand_modifier": {"beer": Decimal("0.5")},
+                                 "clergy_goods_demand_modifier": {"incense": Decimal(2)}})
+    assert pdg.block_entries(out, "goods_demand_modifier") == [{"wine": "0", "beer": "0.5", "tea": "2"}]
+    assert pdg.block_entries(out, "clergy_goods_demand_modifier") == [{"incense": "2"}]
+
+
+@pytest.mark.parametrize("line, match", [
+    ("tea,culture,turkish_culture,6,,,", "outside"),
+    ("tea,culture,turkish_culture,-1,,,", "outside"),
+    ("wine,clergy_religion_group,christian,10.5,,,", "outside"),
+    ("tea,culture,turkish_culture,1.000001,,,", "five decimals"),
+    ("tea,country,TUR,1.0000005,,,", "five decimals"),
+    ("tea,area,x,1,,,", "scope"),
+    ("tea,culture,turkish_culture,x,,,", "no number"),
+])
+def test_group_table_format_errors(tmp_path: Path, line: str, match: str) -> None:
+    (tmp_path / "config").mkdir()
+    (tmp_path / pdg.GROUPS).write_text(",".join(pdg.GROUP_COLUMNS) + "\n" + line + "\n", encoding="utf-8")
+    with pytest.raises(pdg.PopDemandGroupsError, match=match):
+        pdg.load_groups(tmp_path)
+
+
+def test_clergy_scopes_take_vanillas_ten(tmp_path: Path) -> None:
+    (tmp_path / "config").mkdir()
+    (tmp_path / pdg.GROUPS).write_text(",".join(pdg.GROUP_COLUMNS) + "\nwine,clergy_religion_group,christian,10,,,\n",
+                                       encoding="utf-8")
+    assert pdg.load_groups(tmp_path)[0].written() == 10
+
+
+def test_group_table_duplicate_is_an_error(tmp_path: Path) -> None:
+    (tmp_path / "config").mkdir()
+    row = "tea,culture,turkish_culture,2,,,"
+    (tmp_path / pdg.GROUPS).write_text(",".join(pdg.GROUP_COLUMNS) + f"\n{row}\n{row}\n", encoding="utf-8")
+    with pytest.raises(pdg.PopDemandGroupsError, match="twice"):
+        pdg.load_groups(tmp_path)
+
+
+def test_unknown_group_good_or_key_is_an_error() -> None:
+    rows = (pdg.GroupRow("wheat", "culture", "turkish_culture", Decimal(2)),       # a keep good
+            pdg.GroupRow("tea", "culture", "atlantean_culture", Decimal(2)),
+            pdg.GroupRow("tea", "clergy_religion_group", "turkish_culture", Decimal(2)),
+            pdg.GroupRow("tea", "country", "XXX", Decimal(2)))
+    problems = pdg.validate(rows, set(_table().owned), _vanilla())
+    assert len(problems) == 4, problems

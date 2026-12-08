@@ -66,6 +66,7 @@ WORLDBUILDER_CODE_AND_DATA = (
     "src/prosper_or_perish_constructor/start_market_stock.py",   # the start food model: Taverns buy from the start victuals stock
     "src/prosper_or_perish_constructor/logistics.py",            # production_labour skips its network methods
     "src/prosper_or_perish_constructor/pop_demand.py",            # the goods copies carry the pop demand table's lines
+    "src/prosper_or_perish_constructor/pop_demand_groups.py",     # pop_demand and literacy_sources import it
     "src/prosper_or_perish_constructor/production_gate.py",
     "src/prosper_or_perish_constructor/production_labour.py",
     "src/prosper_or_perish_constructor/provisioning.py",
@@ -1555,7 +1556,8 @@ def _apply_pop_demand(repo: Path, project: Path, mod_root: Path) -> None:
     from prosper_or_perish_constructor import pop_demand
     from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
 
-    result = pop_demand.apply(repo, project, mod_root, vanilla_root(repo, project))
+    # literacy_sources ran just before (it carries the groups table's lines into the religions it replaces)
+    result = pop_demand.apply(repo, project, mod_root, vanilla_root(repo, project), literacy=False)
     print(pop_demand.summary(result), flush=True)
     if result.problems:
         raise SystemExit("pop demand: " + "; ".join(result.problems))

@@ -1,5 +1,7 @@
 """Pop goods demand from one table (2026-12-08, Jan's demand overhaul): `config/pop_demand.csv`,
-`config/pop_demand_regions.csv` and `[pop_demand] pops_pay` in constructor.toml.
+`config/pop_demand_regions.csv` and `[pop_demand] pops_pay` in constructor.toml; the cultural layer (religions,
+religion groups, cultures, culture groups, clergy, countries) from `config/pop_demand_groups.csv` through
+`pop_demand_groups.py` (written by the same `apply`).
 
 What the table owns. A good with mode `set` gets exactly the table's base demand per pop type (`demand_add`), its
 wealth gate per pop type (`wealth_impact_threshold`: `threshold_upper` for the pop types with `upper = yes`, nobles,
@@ -628,6 +630,9 @@ class Result:
     rewritten: dict[str, list[str]] = field(default_factory=dict)   # goods file -> goods rewritten
     files_changed: list[str] = field(default_factory=list)
     problems: list[str] = field(default_factory=list)
+    groups: int = 0                                                  # rows of config/pop_demand_groups.csv
+    group_objects: dict[str, int] = field(default_factory=dict)      # write form -> objects
+    countries: int = 0
 
 
 def _write(path: Path, text: str, write: bool, bom: bool = True) -> bool:
@@ -640,7 +645,11 @@ def _write(path: Path, text: str, write: bool, bom: bool = True) -> bool:
     return True
 
 
-def apply(repo: Path, project: Path, mod_root: Path, vanilla_root: Path, *, write: bool = True) -> Result:
+def apply(repo: Path, project: Path, mod_root: Path, vanilla_root: Path, *, write: bool = True,
+          literacy: bool = True) -> Result:
+    """``literacy``: also run the literacy sources pass first (it writes the religions it replaces whole, and carries
+    the groups table's lines into them); finalize runs it just before and passes False."""
+    from prosper_or_perish_constructor import pop_demand_groups as pdg
     from prosper_or_perish_constructor.worldbuilder import raw_material_placement as rmp
 
     repo, mod_root = Path(repo), Path(mod_root)
@@ -668,14 +677,35 @@ def apply(repo: Path, project: Path, mod_root: Path, vanilla_root: Path, *, writ
     define_path = mod_root / DEFINES
     if _write(define_path, render_define(_read(define_path), table, vanilla_define(vanilla_root)), write):
         result.files_changed.append(str(DEFINES))
+    # the cultural layer
+    if literacy:
+        from prosper_or_perish_constructor import literacy_sources
+
+        result.files_changed += [str(p) for p in literacy_sources.apply(repo, project, mod_root, vanilla_root,
+                                                                       write=write).changed]
+    try:
+        changed, problems, plan = pdg.apply(repo, mod_root, vanilla_root, set(table.owned), write=write)
+    except pdg.PopDemandGroupsError as exc:
+        result.problems.append(str(exc))
+        return result
+    result.files_changed += changed
+    result.problems += problems
+    result.groups, result.countries = len(plan.rows), len(plan.countries)
+    for how in plan.written.values():
+        form = "carried by another pass" if how.startswith("carried") else how
+        result.group_objects[form] = result.group_objects.get(form, 0) + 1
+    if not plan.problems and (write or not changed):
+        result.problems += pdg.landed(plan.rows, vanilla_root, mod_root)
     return result
 
 
 def summary(result: Result, action: str = "apply") -> str:
     n = len(result.files_changed)
-    state = (f"{n} files " + ("written" if action == "apply" else "OFF (run ppc pop-demand apply)")) if n else "files in step"
+    state = (f"{n} files " + ("written" if action != "check" else "OFF (run ppc pop-demand apply)")) if n else "files in step"
+    forms = ", ".join(f"{n} {form}" for form, n in sorted(result.group_objects.items())) or "none"
     text = (f"Pop demand: {result.owned} goods set by {TABLE}, {result.kept} kept, {result.regions} region factors; "
-            f"{sum(len(g) for g in result.rewritten.values())} goods in {len(result.rewritten)} goods copies; {state}")
+            f"{sum(len(g) for g in result.rewritten.values())} goods in {len(result.rewritten)} goods copies; "
+            f"{result.groups} group factors (objects: {forms}; {result.countries} national modifiers); {state}")
     if result.problems:
         text += f"; {len(result.problems)} PROBLEMS:\n  " + "\n  ".join(result.problems)
     return text + "."

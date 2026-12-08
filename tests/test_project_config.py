@@ -2516,7 +2516,8 @@ def test_silk_is_a_farmed_upper_class_luxury() -> None:
     from prosper_or_perish_constructor.pop_demand import load_table
 
     silk_row = load_table(ROOT, None).owned["silk"]
-    assert float(silk_row.values["nobles"]) == 0.08 and float(silk_row.values["laborers"]) == 0
+    assert silk_row.values["nobles"] > 0 and silk_row.values["laborers"] == 0 and silk_row.values["peasants"] == 0
+    assert silk_row.threshold_upper is not None and silk_row.threshold_upper > 0   # an upper-class luxury: a wealth gate
     goods = {e.key: e.value for e in parse_file(MOD_ROOT / "in_game/common/goods/pp_goods_adjustments.txt").entries}
     silk = {e.key: e.value for e in goods["TRY_INJECT:silk"].entries}
     assert "development_threshold" not in silk and "demand_add" not in silk

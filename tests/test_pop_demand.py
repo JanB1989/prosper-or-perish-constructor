@@ -152,6 +152,8 @@ _GOODS = textwrap.dedent("""\
     \t}
     \twealth_impact_threshold = { all = 1 }
     \tregion_demand_modifier = { iberia_region = 2 }
+    \twinter_demand_modifier = { none = 0 severe = 2 }
+    \tregion_demand_modifier = { italy_region = 3 }
     }
     salt = {
     \tdemand_add = { all = 0.001 }
@@ -165,7 +167,9 @@ def _row(good: str, **values: str) -> pd.Row:
                   Decimal(values["low"]) if "low" in values else None)
 
 
-def test_rewrite_replaces_every_line_and_merges_regions() -> None:
+def test_rewrite_replaces_every_line_and_owns_the_scopes_it_names() -> None:
+    """A regions row owns its scope: every block of that scope goes (vanilla's iberia and italy entries too), one block
+    with exactly the table's keys is written; a scope the table does not name (winter here) stays as it was."""
     upper = {t: t in ("nobles", "clergy", "burghers") for t in pd.POP_TYPES}
     table = pd.Table({"coal": _row("coal", nobles="0.0025", laborers="0.0001", up="0.75", low="0.8")},
                      (pd.RegionRow("coal", "region", "east_asia_region", Decimal("1.5")),), Decimal("1"))
@@ -174,7 +178,9 @@ def test_rewrite_replaces_every_line_and_merges_regions() -> None:
     d = pd.evaluate([(k, v, text) for k, _, _, v in pd.statements(text, *pd.statements(text)[0][3])], upper)
     assert d.base["nobles"] == 250 and d.base["laborers"] == 10 and d.base["clergy"] == 0
     assert d.threshold["clergy"] == 75000 and d.threshold["peasants"] == 80000
-    assert d.maps["region_demand_modifier"] == {"iberia_region": "2", "east_asia_region": "1.5"}
+    assert d.maps["region_demand_modifier"] == {"east_asia_region": "1.5"}
+    assert text.count("region_demand_modifier") == 1
+    assert d.maps["winter_demand_modifier"] == {"none": "0", "severe": "2"}
     assert "demand_multiply" not in text.split("salt =")[0] and "salt = {\n\tdemand_add = { all = 0.001 }\n}" in text
     assert pd.rewrite_goods_text(text, table, upper)[0] == text   # idempotent
 
@@ -209,8 +215,66 @@ def test_regions_only_for_set_goods_and_known_scopes(tmp_path: Path) -> None:
 
 
 def test_unknown_region_key_is_an_error() -> None:
-    table = pd.Table(_table().rows, (pd.RegionRow("coal", "region", "atlantis_region", Decimal(2)),), Decimal(1))
-    assert any("atlantis_region" in p for p in pd.validate(table, _vanilla(), MOD))
+    table = pd.Table(_table().rows, (pd.RegionRow("coal", "region", "atlantis_region", Decimal(2)),
+                                     pd.RegionRow("coal", "topography", "volcano_rim", Decimal(2)),
+                                     pd.RegionRow("coal", "topography", "flatland", Decimal(2)),
+                                     pd.RegionRow("coal", "topography", "ha1300_topo_deltas", Decimal(2))), Decimal(1))
+    problems = pd.validate(table, _vanilla(), MOD)
+    assert any("atlantis_region" in p for p in problems) and any("volcano_rim" in p for p in problems)
+    assert not any("flatland" in p or "ha1300_topo_deltas" in p for p in problems), problems   # vanilla and mod keys
+
+
+def test_topography_is_a_scope_and_note_columns_are_optional(tmp_path: Path) -> None:
+    (tmp_path / "config").mkdir()
+    head = ",".join(pd.COLUMNS)
+    (tmp_path / pd.TABLE).write_text(f"{head}\ncoal,set,0,0,0,0,0,0,0,0,,,\n", encoding="utf-8")
+    regions = tmp_path / pd.REGIONS
+    regions.write_text('good,scope,key,factor,note,source\ncoal,topography,mountains,1.2,"cold, high",https://x\n',
+                       encoding="utf-8")
+    table = pd.load_table(tmp_path, None)
+    assert table.regions_of("coal") == {"topography_demand_modifier": {"mountains": Decimal("1.2")}}
+    regions.write_text("good,scope,key,factor\ncoal,topography,mountains,1.2\n", encoding="utf-8")
+    assert pd.load_table(tmp_path, None).regions == table.regions
+    for header in ("good,scope,key,factor,source,note", "good,scope,key,factor,comment", "good,scope,factor,key"):
+        regions.write_text(f"{header}\n", encoding="utf-8")
+        with pytest.raises(pd.PopDemandError, match="columns"):
+            pd.load_table(tmp_path, None)
+
+
+def test_a_scope_the_table_owns_has_one_block_with_exactly_its_keys() -> None:
+    """For every `set` good and every scope its regions rows name: across the whole goods folder (vanilla, DLC, the mod)
+    exactly one block of that scope survives, and it holds exactly the table's keys."""
+    owned = _table().owned
+    blocks: dict[tuple[str, str], list[dict[str, str]]] = {}
+    for _, text in pd.merged_files(pd.game_root(_vanilla()), MOD, pd.GOODS_DIR):
+        for key, _, _, value in pd.statements(text):
+            if key is None or not isinstance(value, tuple):
+                continue
+            good = pd._split_prefix(key)[1]
+            if good not in owned:
+                continue
+            for k, _, _, v in pd.statements(text, *value):
+                if k in pd.MAP_KEYS and isinstance(v, tuple):
+                    blocks.setdefault((good, k), []).append(
+                        {s: x for s, _, _, x in pd.statements(text, *v) if s and isinstance(x, str)})
+    named = 0
+    for good in owned:
+        for scope_key, factors in _table().regions_of(good).items():
+            named += 1
+            found = blocks.get((good, scope_key), [])
+            assert len(found) == 1, (good, scope_key, found)
+            assert {k: Decimal(v) for k, v in found[0].items()} == factors, (good, scope_key)
+    assert named >= 40
+
+
+def test_a_hand_written_block_of_an_owned_scope_is_reported(tmp_path: Path) -> None:
+    goods = tmp_path / pd.GOODS_DIR
+    goods.mkdir(parents=True)
+    (goods / "pp_hand.txt").write_text("TRY_INJECT:coal = {\n\twinter_demand_modifier = { none = 1 }\n"
+                                       "\tclimate_demand_modifier = { arid = 1 }\n}\n", encoding="utf-8")
+    table = pd.Table({"coal": _row("coal")}, (pd.RegionRow("coal", "winter", "none", Decimal("0.5")),), Decimal(1))
+    problems = pd.other_layers(table, tmp_path, set())
+    assert len(problems) == 1 and "winter_demand_modifier" in problems[0]   # climate is not owned: no problem
 
 
 # ------------------------------------------------------------------------------------------ the cultural layer (groups)

@@ -1,47 +1,101 @@
-good,scope,key,factor
-tea,sub_continent,east_asia,1.5
-tea,sub_continent,south_asia,0.7
-porcelain,sub_continent,east_asia,3.0
-porcelain,sub_continent,south_east_asia,1.5
-lacquerware,sub_continent,east_asia,3.0
-silk,sub_continent,east_asia,2.0
-silk,sub_continent,central_asia,1.3
-coffee,region,arabia_region,3.0
-coffee,region,anatolia_region,3.0
-coffee,region,persia_region,3.0
-coffee,region,egypt_region,3.0
-cocoa,region,mesoamerica_region,4.0
-cocoa,region,caribbean_region,4.0
-cocoa,region,central_america_region,4.0
-cocoa,sub_continent,south_america,1.5
-tobacco,continent,america,2.0
-sugar,sub_continent,south_asia,1.5
-sugar,continent,america,1.5
-pepper,sub_continent,south_asia,2.0
-pepper,sub_continent,south_east_asia,2.0
-cloves,sub_continent,south_east_asia,2.0
-jewelry,sub_continent,south_asia,2.0
-goods_gold,sub_continent,south_asia,2.0
-silver,sub_continent,south_asia,1.5
-silver,sub_continent,east_asia,1.5
-horses,sub_continent,central_asia,1.5
-horses,region,steppes_region,1.5
-horses,region,mongolia_region,1.5
-horses,sub_continent,west_africa,0.5
-horses,sub_continent,central_africa,0.5
-horses,sub_continent,east_africa,0.5
-horses,sub_continent,south_east_asia,0.5
-incense,sub_continent,south_asia,1.5
-incense,sub_continent,east_asia,1.5
-paper,sub_continent,east_asia,1.5
-books,sub_continent,east_asia,1.5
-beer,sub_continent,east_asia,0.5
-liquor,sub_continent,east_asia,1.5
-cloth,climate,tropical,0.7
-cloth,climate,ha1300_climate_tropical_monsoon,0.7
-cloth,climate,ha1300_climate_savanna,0.7
-cloth,climate,arid,0.7
-cloth,winter,none,0.8
-cloth,winter,mild,1.0
-cloth,winter,normal,1.1
-cloth,winter,severe,1.25
+good,scope,key,factor,confidence,note,source
+tea,sub_continent,east_asia,1.5,,,
+tea,sub_continent,south_asia,0.7,,,
+porcelain,sub_continent,east_asia,3.0,,,
+porcelain,sub_continent,south_east_asia,1.5,,,
+lacquerware,sub_continent,east_asia,3.0,,,
+silk,sub_continent,east_asia,2.0,,,
+silk,sub_continent,central_asia,1.3,,,
+coffee,region,arabia_region,3.0,,,
+coffee,region,anatolia_region,3.0,,,
+coffee,region,persia_region,3.0,,,
+coffee,region,egypt_region,3.0,,,
+cocoa,region,mesoamerica_region,4.0,,,
+cocoa,region,caribbean_region,4.0,,,
+cocoa,region,central_america_region,4.0,,,
+cocoa,sub_continent,south_america,1.5,,,
+tobacco,continent,america,2.0,,,
+sugar,sub_continent,south_asia,1.5,,,
+sugar,continent,america,1.5,,,
+pepper,sub_continent,south_asia,2.0,,,
+pepper,sub_continent,south_east_asia,2.0,,,
+cloves,sub_continent,south_east_asia,2.0,,,
+jewelry,sub_continent,south_asia,2.0,,,
+goods_gold,sub_continent,south_asia,2.0,,,
+silver,sub_continent,south_asia,1.5,,,
+silver,sub_continent,east_asia,1.5,,,
+horses,sub_continent,central_asia,1.5,,,
+horses,region,steppes_region,1.5,,,
+horses,region,mongolia_region,1.5,,,
+horses,sub_continent,west_africa,0.5,,,
+horses,sub_continent,central_africa,0.5,,,
+horses,sub_continent,east_africa,0.5,,,
+horses,sub_continent,south_east_asia,0.5,,,
+incense,sub_continent,south_asia,1.5,,,
+incense,sub_continent,east_asia,1.5,,,
+paper,sub_continent,east_asia,1.5,,,
+books,sub_continent,east_asia,1.5,,,
+beer,sub_continent,east_asia,0.5,,,
+liquor,sub_continent,east_asia,1.5,,,
+cloth,climate,tropical,0.7,sourced_direction,"Keep existing mod row: 3 m cloth a year is the cold-climate need, warm climates much less",https://mpra.ub.uni-muenchen.de/73891/1/MPRA_paper_73891.pdf
+cloth,climate,ha1300_climate_tropical_monsoon,0.7,sourced_direction,"Keep existing mod row: 3 m cloth a year is the cold-climate need, warm climates much less",https://mpra.ub.uni-muenchen.de/73891/1/MPRA_paper_73891.pdf
+cloth,climate,ha1300_climate_savanna,0.7,sourced_direction,"Keep existing mod row: 3 m cloth a year is the cold-climate need, warm climates much less",https://mpra.ub.uni-muenchen.de/73891/1/MPRA_paper_73891.pdf
+cloth,climate,arid,0.7,sourced_direction,"Keep existing mod row: 3 m cloth a year is the cold-climate need, warm climates much less",https://mpra.ub.uni-muenchen.de/73891/1/MPRA_paper_73891.pdf
+cloth,winter,none,0.8,sourced_direction,Keep existing mod rows (vanilla had 0.5/1/1.5/2). Combined with the hot climate rows tropics 0.56 vs severe 1.25,https://mpra.ub.uni-muenchen.de/73891/1/MPRA_paper_73891.pdf
+cloth,winter,mild,1,sourced_direction,Keep existing mod rows (vanilla had 0.5/1/1.5/2). Combined with the hot climate rows tropics 0.56 vs severe 1.25,https://mpra.ub.uni-muenchen.de/73891/1/MPRA_paper_73891.pdf
+cloth,winter,normal,1.1,sourced_direction,Keep existing mod rows (vanilla had 0.5/1/1.5/2). Combined with the hot climate rows tropics 0.56 vs severe 1.25,https://mpra.ub.uni-muenchen.de/73891/1/MPRA_paper_73891.pdf
+cloth,winter,severe,1.25,sourced_direction,Keep existing mod rows (vanilla had 0.5/1/1.5/2). Combined with the hot climate rows tropics 0.56 vs severe 1.25,https://mpra.ub.uni-muenchen.de/73891/1/MPRA_paper_73891.pdf
+coal,winter,none,0.35,sourced_number,Heating fuel curve: cooking ~half the fuel of a mild-winter (English) basket; Sweden firewood 2.7x Italy/Spain; St Petersburg 4x Bombay. Replaces vanilla 0/0.5/1/2 (0 = no smithing or cooking coal in 57 % of the world),https://mpra.ub.uni-muenchen.de/73891/1/MPRA_paper_73891.pdf ; https://lup.lub.lu.se/search/files/2970903/1729192.pdf ; https://www.aeaweb.org/articles?id=10.1257/aer.20161080
+coal,winter,mild,1,sourced_number,Heating fuel curve: cooking ~half the fuel of a mild-winter (English) basket; Sweden firewood 2.7x Italy/Spain; St Petersburg 4x Bombay. Replaces vanilla 0/0.5/1/2 (0 = no smithing or cooking coal in 57 % of the world),https://mpra.ub.uni-muenchen.de/73891/1/MPRA_paper_73891.pdf ; https://lup.lub.lu.se/search/files/2970903/1729192.pdf ; https://www.aeaweb.org/articles?id=10.1257/aer.20161080
+coal,winter,normal,1.4,sourced_number,Heating fuel curve: cooking ~half the fuel of a mild-winter (English) basket; Sweden firewood 2.7x Italy/Spain; St Petersburg 4x Bombay. Replaces vanilla 0/0.5/1/2 (0 = no smithing or cooking coal in 57 % of the world),https://mpra.ub.uni-muenchen.de/73891/1/MPRA_paper_73891.pdf ; https://lup.lub.lu.se/search/files/2970903/1729192.pdf ; https://www.aeaweb.org/articles?id=10.1257/aer.20161080
+coal,winter,severe,1.8,sourced_number,Heating fuel curve: cooking ~half the fuel of a mild-winter (English) basket; Sweden firewood 2.7x Italy/Spain; St Petersburg 4x Bombay. Replaces vanilla 0/0.5/1/2 (0 = no smithing or cooking coal in 57 % of the world),https://mpra.ub.uni-muenchen.de/73891/1/MPRA_paper_73891.pdf ; https://lup.lub.lu.se/search/files/2970903/1729192.pdf ; https://www.aeaweb.org/articles?id=10.1257/aer.20161080
+coal,climate,mediterranean,1.3,sourced_direction,"Map gives mediterranean winter none, but Jan means 5-10 C need braziers; lifts it to 0.46, between tropics and mild",https://en.wikipedia.org/wiki/Mediterranean_climate ; https://lup.lub.lu.se/search/files/2970903/1729192.pdf
+coal,climate,subtropical,1.3,sourced_direction,"Humid subtropical (91 % East Asia: Yangtze, Jan ~4 C) is winter none on the map; braziers and coal heating in winter",https://en.wikipedia.org/wiki/Humid_subtropical_climate
+coal,topography,mountains,1.2,sourced_number,Keep vanilla. Himalayan villages: fuel per head 2.2 kg/day at 3000 m vs 5.4 at 3800 m; higher in winter,https://agris.fao.org/search/en/records/65df22eb4c5aef494fe0386d ; https://energsustainsoc.biomedcentral.com/articles/10.1186/s13705-024-00448-1
+beeswax,winter,none,0.95,sourced_number,"Waking hours (06-22) in darkness, year average: 4.1 h at 10-20 N, 4.6 h at 50 N, 5.0 h at 60 N, 5.3 h at 65 N (computed from day length). Replaces vanilla 0.5/0.5/1.2/2, which is far steeper than the light need; church wax is not seasonal",https://en.wikipedia.org/wiki/Day_length
+beeswax,winter,mild,1,sourced_number,"Waking hours (06-22) in darkness, year average: 4.1 h at 10-20 N, 4.6 h at 50 N, 5.0 h at 60 N, 5.3 h at 65 N (computed from day length). Replaces vanilla 0.5/0.5/1.2/2, which is far steeper than the light need; church wax is not seasonal",https://en.wikipedia.org/wiki/Day_length
+beeswax,winter,normal,1.1,sourced_number,"Waking hours (06-22) in darkness, year average: 4.1 h at 10-20 N, 4.6 h at 50 N, 5.0 h at 60 N, 5.3 h at 65 N (computed from day length). Replaces vanilla 0.5/0.5/1.2/2, which is far steeper than the light need; church wax is not seasonal",https://en.wikipedia.org/wiki/Day_length
+beeswax,winter,severe,1.25,sourced_number,"Waking hours (06-22) in darkness, year average: 4.1 h at 10-20 N, 4.6 h at 50 N, 5.0 h at 60 N, 5.3 h at 65 N (computed from day length). Replaces vanilla 0.5/0.5/1.2/2, which is far steeper than the light need; church wax is not seasonal",https://en.wikipedia.org/wiki/Day_length
+salt,winter,none,0.9,sourced_direction,Winter slaughter and salting of meat and fish raise northern salt use; hot-climate sweat loss works the other way but acclimatized populations thrive on 2-6 g NaCl/day. Replaces vanilla 0.75/1/1.2/2,https://www.nationalacademies.org/read/2094/chapter/16 ; https://link.springer.com/article/10.1007/s11457-018-9196-0 ; https://www.medievalists.net/2016/01/using-salt-in-the-middle-ages/
+salt,winter,mild,1,sourced_direction,Winter slaughter and salting of meat and fish raise northern salt use; hot-climate sweat loss works the other way but acclimatized populations thrive on 2-6 g NaCl/day. Replaces vanilla 0.75/1/1.2/2,https://www.nationalacademies.org/read/2094/chapter/16 ; https://link.springer.com/article/10.1007/s11457-018-9196-0 ; https://www.medievalists.net/2016/01/using-salt-in-the-middle-ages/
+salt,winter,normal,1.15,sourced_direction,Winter slaughter and salting of meat and fish raise northern salt use; hot-climate sweat loss works the other way but acclimatized populations thrive on 2-6 g NaCl/day. Replaces vanilla 0.75/1/1.2/2,https://www.nationalacademies.org/read/2094/chapter/16 ; https://link.springer.com/article/10.1007/s11457-018-9196-0 ; https://www.medievalists.net/2016/01/using-salt-in-the-middle-ages/
+salt,winter,severe,1.3,sourced_direction,Winter slaughter and salting of meat and fish raise northern salt use; hot-climate sweat loss works the other way but acclimatized populations thrive on 2-6 g NaCl/day. Replaces vanilla 0.75/1/1.2/2,https://www.nationalacademies.org/read/2094/chapter/16 ; https://link.springer.com/article/10.1007/s11457-018-9196-0 ; https://www.medievalists.net/2016/01/using-salt-in-the-middle-ages/
+cloth,climate,hot_semi_arid,0.7,sourced_direction,"Keep existing mod row (new: hot_semi_arid was missing, same hot dry South Asian belt as savanna): 3 m cloth a year is the cold-climate need, warm climates much less",https://mpra.ub.uni-muenchen.de/73891/1/MPRA_paper_73891.pdf
+fur,winter,none,0.4,sourced_direction,"Fur is cold-weather clothing; hot courts (Ottoman, Persian) still bought sable as a status good, so not 0. Replaces both the vanilla block 0/0.5/1/2 and the mod's TRY_INJECT 0.5/0.75/1/1.25 (two blocks for one key)",https://www.cambridge.org/core/product/identifier/CBO9780511523199A021/type/BOOK_PART ; https://www.cambridge.org/core/product/identifier/CBO9780511523199A032/type/BOOK_PART ; https://mpra.ub.uni-muenchen.de/73891/1/MPRA_paper_73891.pdf
+fur,winter,mild,0.8,sourced_direction,"Fur is cold-weather clothing; hot courts (Ottoman, Persian) still bought sable as a status good, so not 0. Replaces both the vanilla block 0/0.5/1/2 and the mod's TRY_INJECT 0.5/0.75/1/1.25 (two blocks for one key)",https://www.cambridge.org/core/product/identifier/CBO9780511523199A021/type/BOOK_PART ; https://www.cambridge.org/core/product/identifier/CBO9780511523199A032/type/BOOK_PART ; https://mpra.ub.uni-muenchen.de/73891/1/MPRA_paper_73891.pdf
+fur,winter,normal,1.3,sourced_direction,"Fur is cold-weather clothing; hot courts (Ottoman, Persian) still bought sable as a status good, so not 0. Replaces both the vanilla block 0/0.5/1/2 and the mod's TRY_INJECT 0.5/0.75/1/1.25 (two blocks for one key)",https://www.cambridge.org/core/product/identifier/CBO9780511523199A021/type/BOOK_PART ; https://www.cambridge.org/core/product/identifier/CBO9780511523199A032/type/BOOK_PART ; https://mpra.ub.uni-muenchen.de/73891/1/MPRA_paper_73891.pdf
+fur,winter,severe,2,sourced_direction,"Fur is cold-weather clothing; hot courts (Ottoman, Persian) still bought sable as a status good, so not 0. Replaces both the vanilla block 0/0.5/1/2 and the mod's TRY_INJECT 0.5/0.75/1/1.25 (two blocks for one key)",https://www.cambridge.org/core/product/identifier/CBO9780511523199A021/type/BOOK_PART ; https://www.cambridge.org/core/product/identifier/CBO9780511523199A032/type/BOOK_PART ; https://mpra.ub.uni-muenchen.de/73891/1/MPRA_paper_73891.pdf
+fur,climate,tropical,0.6,sourced_direction,Humid or dry heat on top of winter none (replaces the INJECT's 0 / 0.5). FLAG combined 0.24-0.30,https://mpra.ub.uni-muenchen.de/73891/1/MPRA_paper_73891.pdf
+fur,climate,ha1300_climate_tropical_monsoon,0.6,sourced_direction,Humid or dry heat on top of winter none (replaces the INJECT's 0 / 0.5). FLAG combined 0.24-0.30,https://mpra.ub.uni-muenchen.de/73891/1/MPRA_paper_73891.pdf
+fur,climate,ha1300_climate_savanna,0.6,sourced_direction,Humid or dry heat on top of winter none (replaces the INJECT's 0 / 0.5). FLAG combined 0.24-0.30,https://mpra.ub.uni-muenchen.de/73891/1/MPRA_paper_73891.pdf
+fur,climate,arid,0.75,sourced_direction,Humid or dry heat on top of winter none (replaces the INJECT's 0 / 0.5). FLAG combined 0.24-0.30,https://mpra.ub.uni-muenchen.de/73891/1/MPRA_paper_73891.pdf
+fur,climate,hot_semi_arid,0.75,sourced_direction,Humid or dry heat on top of winter none (replaces the INJECT's 0 / 0.5). FLAG combined 0.24-0.30,https://mpra.ub.uni-muenchen.de/73891/1/MPRA_paper_73891.pdf
+fur,topography,mountains,1.1,sourced_direction,Keep vanilla: altitude is colder,https://agris.fao.org/search/en/records/65df22eb4c5aef494fe0386d ; https://energsustainsoc.biomedcentral.com/articles/10.1186/s13705-024-00448-1
+leather,winter,none,0.85,sourced_direction,"Boots, skin and leather garments in cold climates; clothing need rises with cold",https://mpra.ub.uni-muenchen.de/73891/1/MPRA_paper_73891.pdf ; https://www.e-flux.com/architecture/after-comfort/618625/lessons-from-the-arctic-vernacular/ ; https://habitatio.epitesz.bme.hu/en/iii-koznepi-lakohelyek/
+leather,winter,mild,1,sourced_direction,"Boots, skin and leather garments in cold climates; clothing need rises with cold",https://mpra.ub.uni-muenchen.de/73891/1/MPRA_paper_73891.pdf ; https://www.e-flux.com/architecture/after-comfort/618625/lessons-from-the-arctic-vernacular/ ; https://habitatio.epitesz.bme.hu/en/iii-koznepi-lakohelyek/
+leather,winter,normal,1.1,sourced_direction,"Boots, skin and leather garments in cold climates; clothing need rises with cold",https://mpra.ub.uni-muenchen.de/73891/1/MPRA_paper_73891.pdf ; https://www.e-flux.com/architecture/after-comfort/618625/lessons-from-the-arctic-vernacular/ ; https://habitatio.epitesz.bme.hu/en/iii-koznepi-lakohelyek/
+leather,winter,severe,1.35,sourced_direction,"Boots, skin and leather garments in cold climates; clothing need rises with cold",https://mpra.ub.uni-muenchen.de/73891/1/MPRA_paper_73891.pdf ; https://www.e-flux.com/architecture/after-comfort/618625/lessons-from-the-arctic-vernacular/ ; https://habitatio.epitesz.bme.hu/en/iii-koznepi-lakohelyek/
+glass,winter,none,0.75,sourced_direction,"Glazing kept out wind and cold while letting in light (north, double frames from the Alps north); south used shutters, lattices and blinds against sun. Severe = normal: Russian and Nordic peasants used mica, bladder or small windows. FLAG with confucian 0.4 -> 0.30 in South China",https://britannica.com/technology/window ; https://www.archdaily.com/617266/light-matters-learning-from-vernacular-windows
+glass,winter,mild,1.1,sourced_direction,"Glazing kept out wind and cold while letting in light (north, double frames from the Alps north); south used shutters, lattices and blinds against sun. Severe = normal: Russian and Nordic peasants used mica, bladder or small windows. FLAG with confucian 0.4 -> 0.30 in South China",https://britannica.com/technology/window ; https://www.archdaily.com/617266/light-matters-learning-from-vernacular-windows
+glass,winter,normal,1.15,sourced_direction,"Glazing kept out wind and cold while letting in light (north, double frames from the Alps north); south used shutters, lattices and blinds against sun. Severe = normal: Russian and Nordic peasants used mica, bladder or small windows. FLAG with confucian 0.4 -> 0.30 in South China",https://britannica.com/technology/window ; https://www.archdaily.com/617266/light-matters-learning-from-vernacular-windows
+glass,winter,severe,1.1,sourced_direction,"Glazing kept out wind and cold while letting in light (north, double frames from the Alps north); south used shutters, lattices and blinds against sun. Severe = normal: Russian and Nordic peasants used mica, bladder or small windows. FLAG with confucian 0.4 -> 0.30 in South China",https://britannica.com/technology/window ; https://www.archdaily.com/617266/light-matters-learning-from-vernacular-windows
+masonry,climate,subpolar,0.75,sourced_direction,"Log construction in the forest north (Fennoscandia, Baltic, western Russia), insulating and timber-rich",https://www.e-flux.com/architecture/after-comfort/618625/lessons-from-the-arctic-vernacular/ ; https://habitatio.epitesz.bme.hu/en/iii-koznepi-lakohelyek/
+pottery,climate,arid,1.2,sourced_direction,"Porous clay jars cool drinking water by evaporation in dry heat (zeer, matka, botijo)",https://en.wikipedia.org/wiki/Pot-in-pot_refrigerator ; https://en.wikipedia.org/wiki/Botijo ; https://ceramics.org/ceramic-tech-today/terracotta-evaporative-cooling-systems/
+pottery,climate,hot_semi_arid,1.2,sourced_direction,Matka water pots of dry South Asia,https://en.wikipedia.org/wiki/Pot-in-pot_refrigerator ; https://en.wikipedia.org/wiki/Botijo ; https://ceramics.org/ceramic-tech-today/terracotta-evaporative-cooling-systems/
+pottery,climate,mediterranean,1.1,sourced_direction,Botijo: evaporative water jar of the Mediterranean summer,https://en.wikipedia.org/wiki/Pot-in-pot_refrigerator ; https://en.wikipedia.org/wiki/Botijo ; https://ceramics.org/ceramic-tech-today/terracotta-evaporative-cooling-systems/
+pottery,climate,ha1300_climate_savanna,1.1,sourced_direction,"Dry-season water storage in porous jars (cooling needs RH < 40 %, so savanna only partly)",https://en.wikipedia.org/wiki/Pot-in-pot_refrigerator ; https://en.wikipedia.org/wiki/Botijo ; https://ceramics.org/ceramic-tech-today/terracotta-evaporative-cooling-systems/
+liquor,winter,none,0.9,sourced_direction,"Spirits belt: south boundary = -2 C January isotherm; grapes and (mostly) hops fail; brännvin ~90 % of Swedish alcohol late 19th c. FLAG with vanilla region x2 (Scandinavia, Russia, Ural) -> 2.4-2.8",https://en.wikipedia.org/wiki/Alcohol_preferences_in_Europe ; https://runeberg.org/sverig01en/0306.html ; https://en.wikipedia.org/wiki/Alcoholic_drinks_in_Sweden
+liquor,winter,mild,1,sourced_direction,"Spirits belt: south boundary = -2 C January isotherm; grapes and (mostly) hops fail; brännvin ~90 % of Swedish alcohol late 19th c. FLAG with vanilla region x2 (Scandinavia, Russia, Ural) -> 2.4-2.8",https://en.wikipedia.org/wiki/Alcohol_preferences_in_Europe ; https://runeberg.org/sverig01en/0306.html ; https://en.wikipedia.org/wiki/Alcoholic_drinks_in_Sweden
+liquor,winter,normal,1.2,sourced_direction,"Spirits belt: south boundary = -2 C January isotherm; grapes and (mostly) hops fail; brännvin ~90 % of Swedish alcohol late 19th c. FLAG with vanilla region x2 (Scandinavia, Russia, Ural) -> 2.4-2.8",https://en.wikipedia.org/wiki/Alcohol_preferences_in_Europe ; https://runeberg.org/sverig01en/0306.html ; https://en.wikipedia.org/wiki/Alcoholic_drinks_in_Sweden
+liquor,winter,severe,1.4,sourced_direction,"Spirits belt: south boundary = -2 C January isotherm; grapes and (mostly) hops fail; brännvin ~90 % of Swedish alcohol late 19th c. FLAG with vanilla region x2 (Scandinavia, Russia, Ural) -> 2.4-2.8",https://en.wikipedia.org/wiki/Alcohol_preferences_in_Europe ; https://runeberg.org/sverig01en/0306.html ; https://en.wikipedia.org/wiki/Alcoholic_drinks_in_Sweden
+beer,climate,oceanic,1.15,sourced_direction,Beer belt follows the humid temperate range of hops and barley. Region lines cover Iberia/Italy/Balkans 0.5 and cultures UK/DE/NL 1.3 (-> 1.5),https://en.wikipedia.org/wiki/Alcohol_preferences_in_Europe
+beer,climate,continental,1.1,sourced_direction,"Beer belt reaches Bohemia, Poland, central Russia",https://en.wikipedia.org/wiki/Alcohol_preferences_in_Europe
+beer,climate,subpolar,0.85,sourced_direction,North of the hop range (most of Scandinavia and Russia),https://en.wikipedia.org/wiki/Alcohol_preferences_in_Europe
+wine,climate,subpolar,0.6,sourced_direction,Vine cultivation impossible or very difficult; wine only as import,https://en.wikipedia.org/wiki/Alcohol_preferences_in_Europe
+wine,climate,arctic,0.6,sourced_direction,"As subpolar (arctic is also the high Andes, chicha country)",https://en.wikipedia.org/wiki/Alcohol_preferences_in_Europe
+medicaments,topography,wetlands,1.25,sourced_direction,"Marsh fevers (ague, malaria) endemic in fens and marshes until the 19th c; marsh parishes had higher infant mortality; bark given before going ashore in marshy districts",https://www.campop.geog.cam.ac.uk/blog/2025/03/13/malaria-in-northern-europe/ ; https://wellcomecollection.org/stories/the-cinchona-tree--malaria-and-colonisation
+medicaments,topography,ha1300_topo_deltas,1.2,sourced_direction,As wetlands: deltas are marsh-fever country,https://www.campop.geog.cam.ac.uk/blog/2025/03/13/malaria-in-northern-europe/ ; https://wellcomecollection.org/stories/the-cinchona-tree--malaria-and-colonisation
+elephants,winter,none,1.1,sourced_direction,Asian elephants survive best at ~23 C and high rain; captive elephants need care below 5 C and are unsuited to cold winters. Mild kept at 1: North Indian plain (subtropical monsoon) is Mughal elephant country,https://lummaalab.utu.fi/wp-content/uploads/2024/04/Climatic-variation-and-age‐specific-survival-in-Asian-elephants-from-Myanmar.pdf ; https://www.tapatalk.com/groups/elephantcommentator/elephants-and-cold-weather-t11475.html
+elephants,winter,mild,1,sourced_direction,Asian elephants survive best at ~23 C and high rain; captive elephants need care below 5 C and are unsuited to cold winters. Mild kept at 1: North Indian plain (subtropical monsoon) is Mughal elephant country,https://lummaalab.utu.fi/wp-content/uploads/2024/04/Climatic-variation-and-age‐specific-survival-in-Asian-elephants-from-Myanmar.pdf ; https://www.tapatalk.com/groups/elephantcommentator/elephants-and-cold-weather-t11475.html
+elephants,winter,normal,0.5,sourced_direction,Asian elephants survive best at ~23 C and high rain; captive elephants need care below 5 C and are unsuited to cold winters. Mild kept at 1: North Indian plain (subtropical monsoon) is Mughal elephant country,https://lummaalab.utu.fi/wp-content/uploads/2024/04/Climatic-variation-and-age‐specific-survival-in-Asian-elephants-from-Myanmar.pdf ; https://www.tapatalk.com/groups/elephantcommentator/elephants-and-cold-weather-t11475.html
+elephants,winter,severe,0.25,sourced_direction,Asian elephants survive best at ~23 C and high rain; captive elephants need care below 5 C and are unsuited to cold winters. Mild kept at 1: North Indian plain (subtropical monsoon) is Mughal elephant country,https://lummaalab.utu.fi/wp-content/uploads/2024/04/Climatic-variation-and-age‐specific-survival-in-Asian-elephants-from-Myanmar.pdf ; https://www.tapatalk.com/groups/elephantcommentator/elephants-and-cold-weather-t11475.html

@@ -31,30 +31,32 @@ fur = {
 	transport_cost = 0.25
 
 	food = 2.0
-
-
-
-
-
-	winter_demand_modifier = {
-		none = 0
-		mild = 0.5
-		normal = 1
-		severe = 2
-	}
-	topography_demand_modifier = {
-		mountains = 1.1
-	}
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.14027
-		clergy = 0.00909
-		burghers = 0.01096
+		nobles = 0.05296
+		clergy = 0.00414
+		burghers = 0.00441
 		laborers = 0
 		soldiers = 0
 		peasants = 0
 		tribesmen = 0
 		slaves = 0
+	}
+	winter_demand_modifier = {
+		none = 0.4
+		mild = 0.8
+		normal = 1.3
+		severe = 2
+	}
+	climate_demand_modifier = {
+		tropical = 0.6
+		ha1300_climate_tropical_monsoon = 0.6
+		ha1300_climate_savanna = 0.6
+		arid = 0.75
+		hot_semi_arid = 0.75
+	}
+	topography_demand_modifier = {
+		mountains = 1.1
 	}
 }
 
@@ -298,9 +300,9 @@ horses = { #War Horses
 	custom_tags = { old_world_goods }
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.15761
+		nobles = 0.1733
 		clergy = 0
-		burghers = 0.00334
+		burghers = 0.00387
 		laborers = 0
 		soldiers = 0
 		peasants = 0
@@ -382,24 +384,24 @@ beeswax = {
 
 
 
-	winter_demand_modifier = {
-		none = 0.5
-		mild = 0.5
-		normal = 1.2
-		severe = 2
-	}
 	origin_in_old_world = yes
 	custom_tags = { old_world_goods }
 	no_demand_if_no_market_availability = yes
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.05724
-		clergy = 0.02152
-		burghers = 0.00727
-		laborers = 0.0002
-		soldiers = 0.00027
-		peasants = 0.00004
+		nobles = 0.02309
+		clergy = 0.01046
+		burghers = 0.00314
+		laborers = 0.00009
+		soldiers = 0.00012
+		peasants = 0.00002
 		tribesmen = 0
 		slaves = 0
+	}
+	winter_demand_modifier = {
+		none = 0.95
+		mild = 1
+		normal = 1.1
+		severe = 1.25
 	}
 }

@@ -15,9 +15,9 @@ porcelain = {
 	development_threshold = 20
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.02482
-		clergy = 0.00259
-		burghers = 0.00497
+		nobles = 0.01653
+		clergy = 0.00204
+		burghers = 0.00334
 		laborers = 0
 		soldiers = 0
 		peasants = 0
@@ -44,11 +44,11 @@ firearms = { #Guns, Gunpowder, Grenades
 	transport_cost = 1.0
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.00885
+		nobles = 0.00148
 		clergy = 0
-		burghers = 0.00021
+		burghers = 0.00004
 		laborers = 0
-		soldiers = 0.00006
+		soldiers = 0.00001
 		peasants = 0
 		tribesmen = 0
 		slaves = 0
@@ -79,11 +79,11 @@ weaponry = { #Swords, clubs, spears, halberds, bows, crossbows, etc
 	default_market_price = 3
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.0093
+		nobles = 0.0074
 		clergy = 0
-		burghers = 0.0003
+		burghers = 0.00025
 		laborers = 0.00002
-		soldiers = 0.00011
+		soldiers = 0.00009
 		peasants = 0
 		tribesmen = 0
 		slaves = 0
@@ -99,14 +99,20 @@ glass = {	#Everything from beads and bottles to fine Lenses
 	development_threshold = 20
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.04029
-		clergy = 0.00823
-		burghers = 0.00852
+		nobles = 0.09583
+		clergy = 0.02353
+		burghers = 0.02126
 		laborers = 0
 		soldiers = 0
 		peasants = 0
 		tribesmen = 0
 		slaves = 0
+	}
+	winter_demand_modifier = {
+		none = 0.75
+		mild = 1.1
+		normal = 1.15
+		severe = 1.1
 	}
 }
 
@@ -125,20 +131,21 @@ cloth = {		#Daily clothing, Canvas, Uniforms, Course table cloth, etc
 	transport_cost = 0.5
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.04649
-		clergy = 0.03668
-		burghers = 0.03093
+		nobles = 0.04461
+		clergy = 0.04217
+		burghers = 0.03147
 		laborers = 0.00277
-		soldiers = 0.00379
-		peasants = 0.00048
+		soldiers = 0.00375
+		peasants = 0.00049
 		tribesmen = 0
-		slaves = 0.00035
+		slaves = 0.00038
 	}
 	climate_demand_modifier = {
 		tropical = 0.7
 		ha1300_climate_tropical_monsoon = 0.7
 		ha1300_climate_savanna = 0.7
 		arid = 0.7
+		hot_semi_arid = 0.7
 	}
 	winter_demand_modifier = {
 		none = 0.8
@@ -159,9 +166,9 @@ fine_cloth = {	#Embroidery, Silks, Luxury Clothing, etc
 	development_threshold = 20
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.01109
-		clergy = 0.00079
-		burghers = 0.00077
+		nobles = 0.00519
+		clergy = 0.0004
+		burghers = 0.00036
 		laborers = 0
 		soldiers = 0
 		peasants = 0
@@ -199,17 +206,23 @@ liquor = { 		#What it says
 	}
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.00964
-		clergy = 0.00173
-		burghers = 0.004
-		laborers = 0.00027
+		nobles = 0.00981
+		clergy = 0.0021
+		burghers = 0.00422
+		laborers = 0.00028
 		soldiers = 0.00037
-		peasants = 0.00004
+		peasants = 0.00005
 		tribesmen = 0
 		slaves = 0
 	}
 	sub_continent_demand_modifier = {
 		east_asia = 1.5
+	}
+	winter_demand_modifier = {
+		none = 0.9
+		mild = 1
+		normal = 1.2
+		severe = 1.4
 	}
 }
 
@@ -229,17 +242,22 @@ beer = { 		#the nectar of the gods
 	}
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.01435
-		clergy = 0.01065
-		burghers = 0.01423
-		laborers = 0.00139
-		soldiers = 0.00196
-		peasants = 0.00023
+		nobles = 0.01065
+		clergy = 0.00936
+		burghers = 0.0109
+		laborers = 0.00104
+		soldiers = 0.00146
+		peasants = 0.00018
 		tribesmen = 0
 		slaves = 0
 	}
 	sub_continent_demand_modifier = {
 		east_asia = 0.5
+	}
+	climate_demand_modifier = {
+		oceanic = 1.15
+		continental = 1.1
+		subpolar = 0.85
 	}
 }
 
@@ -256,9 +274,9 @@ paper = {		#Paper
 	literacy_demand_factor = 1
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.04226
-		clergy = 0.02382
-		burghers = 0.01221
+		nobles = 0.0096
+		clergy = 0.00644
+		burghers = 0.00292
 		laborers = 0
 		soldiers = 0
 		peasants = 0
@@ -283,9 +301,9 @@ books = { #books, newspapers, booklets, pamphlets, etc
 	literacy_demand_factor = 1
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.06143
-		clergy = 0.02937
-		burghers = 0.01065
+		nobles = 0.00892
+		clergy = 0.00508
+		burghers = 0.00163
 		laborers = 0
 		soldiers = 0
 		peasants = 0
@@ -305,9 +323,9 @@ jewelry = {
 	transport_cost = 0.5
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.0069
-		clergy = 0.00016
-		burghers = 0.00031
+		nobles = 0.00234
+		clergy = 0.00005
+		burghers = 0.00009
 		laborers = 0
 		soldiers = 0
 		peasants = 0
@@ -335,14 +353,20 @@ leather = {
 	default_market_price = 3
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.02254
-		clergy = 0.00297
-		burghers = 0.00561
-		laborers = 0.00053
-		soldiers = 0.00098
-		peasants = 0.00009
+		nobles = 0.02857
+		clergy = 0.00449
+		burghers = 0.00741
+		laborers = 0.00068
+		soldiers = 0.00124
+		peasants = 0.00013
 		tribesmen = 0
 		slaves = 0
+	}
+	winter_demand_modifier = {
+		none = 0.85
+		mild = 1
+		normal = 1.1
+		severe = 1.35
 	}
 }
 
@@ -356,10 +380,10 @@ tools = {
 	demand_add = {
 		nobles = 0
 		clergy = 0
-		burghers = 0.00252
-		laborers = 0.00027
-		soldiers = 0.00037
-		peasants = 0.00004
+		burghers = 0.00022
+		laborers = 0.00002
+		soldiers = 0.00003
+		peasants = 0
 		tribesmen = 0
 		slaves = 0
 	}
@@ -385,6 +409,9 @@ masonry = {		# basically bricks etc..
 		tribesmen = 0
 		slaves = 0
 	}
+	climate_demand_modifier = {
+		subpolar = 0.75
+	}
 }
 
 lacquerware = {
@@ -397,9 +424,9 @@ lacquerware = {
 	development_threshold = 20
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.03694
-		clergy = 0.00289
-		burghers = 0.00838
+		nobles = 0.0067
+		clergy = 0.00062
+		burghers = 0.00153
 		laborers = 0
 		soldiers = 0
 		peasants = 0
@@ -419,14 +446,20 @@ pottery  = {
 	transport_cost = 0.5
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.0061
-		clergy = 0.00811
-		burghers = 0.01192
-		laborers = 0.00101
-		soldiers = 0.00141
-		peasants = 0.00017
+		nobles = 0.00678
+		clergy = 0.01079
+		burghers = 0.01412
+		laborers = 0.00117
+		soldiers = 0.00163
+		peasants = 0.0002
 		tribesmen = 0
-		slaves = 0.00008
+		slaves = 0.00009
+	}
+	climate_demand_modifier = {
+		arid = 1.2
+		hot_semi_arid = 1.2
+		mediterranean = 1.1
+		ha1300_climate_savanna = 1.1
 	}
 }
 
@@ -438,11 +471,11 @@ furniture  = {
 	transport_cost = 0.5
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.01192
-		clergy = 0.0012
-		burghers = 0.00227
-		laborers = 0.00007
-		soldiers = 0.00009
+		nobles = 0.00649
+		clergy = 0.00078
+		burghers = 0.00131
+		laborers = 0.00004
+		soldiers = 0.00005
 		peasants = 0.00001
 		tribesmen = 0
 		slaves = 0

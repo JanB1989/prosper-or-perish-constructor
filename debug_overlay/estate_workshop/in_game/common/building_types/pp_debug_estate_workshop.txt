@@ -1,0 +1,29 @@
+﻿# Debug: a production building only the burghers estate may build (tested in game 2026-12-08).
+pp_debug_estate_workshop = {
+	audio_tier = 2
+	is_foreign = no
+	max_levels = estate_building_single_level
+	pop_type = burghers
+	employment_size = 0.25
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+	category = estate_category
+	build_time = estate_build_time
+	estate = burghers_estate
+	can_close = no
+	unique_production_methods = {
+		pp_debug_estate_workshop_books = {
+			icon_type = goods
+			icon = books
+			paper = 0.05
+			produced = books
+			output = 1
+		}
+	}
+	construction_demand = estate_construct_building
+	modifier = {
+		local_burghers_estate_power = 0.5
+	}
+}

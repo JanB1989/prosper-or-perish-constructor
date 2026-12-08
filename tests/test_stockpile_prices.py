@@ -37,9 +37,18 @@ def test_a_config_entry_without_a_raised_good_is_an_error(table: str) -> None:
 
 
 def test_pop_demand_factors_cut_and_leave_staple_foods_alone() -> None:
+    """Since 2026-12-08 the pop demand table owns every good the section named (its seed carries the factors), so the
+    section is empty; a factor may only ever cut, never on a staple food, never on a `set` good of the table."""
+    from prosper_or_perish_constructor.pop_demand import owned_goods
+
     raw = tomllib.loads(PROJECT.read_text(encoding="utf-8-sig"))
     factors = raw["stockpile_prices"]["pop_demand"]
-    assert factors and all(0 < v < 1 for v in factors.values())
+    assert all(0 < v < 1 for v in factors.values())
     assert not set(factors) & set(staple_foods())
-    # 2026-11-27 (Jan: fit history): tobacco and sugar raised back toward vanilla, the 2026-11-01 run's shortage is gone
-    assert factors["tobacco"] == 0.65 and factors["sugar"] == 0.8
+    assert not set(factors) & owned_goods(ROOT)
+
+
+def test_a_factor_on_a_table_good_is_an_error() -> None:
+    raw = {"stockpile_prices": {"base_price_mult": 1.5, "keep_base_price": [], "pop_demand": {"tea": 0.5}}}
+    with pytest.raises(ValueError, match="pop_demand.csv sets"):
+        sp.render(raw, {"tea": 4.0}, frozenset({"tea"}))

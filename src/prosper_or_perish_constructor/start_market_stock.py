@@ -220,6 +220,20 @@ def _per_person_demand(goods: pl.DataFrame, pop_types: pl.DataFrame, pop_demand:
     return out
 
 
+def _table_demand(repo: Path) -> dict[str, dict[str, float]]:
+    """good -> pop type -> base demand per 1,000 people for the goods config/pop_demand.csv sets: the table's final
+    values (every multiply folded in, no pop_demand list factor, which the engine does not apply). Since 2026-12-08;
+    the pop_factor column of start_market_stock.csv was rescaled that day so the stock stayed the same."""
+    from prosper_or_perish_constructor import pop_demand
+
+    if not (Path(repo) / pop_demand.TABLE).is_file():
+        return {}
+    out: dict[str, dict[str, float]] = {}
+    for good, row in pop_demand.load_table(repo, None).owned.items():
+        out[good] = {t: float(v) for t, v in row.values.items() if v > 0}
+    return out
+
+
 def _pop_demand_values(mod_root: Path) -> dict[str, float]:
     text = (mod_root / POP_DEMAND_FILE).read_text(encoding="utf-8-sig")
     block = text.split("REPLACE:pop_demand", 1)[1].split("\n}", 1)[0]
@@ -280,6 +294,7 @@ def model_flows(repo: Path, project: Path, mod_root: Path, vanilla_root: Path) -
     building_data = load_building_data(profile="constructor", load_order_path=load_order, goods_data=goods_data)
     pop_types = load_pop_type_data(profile="constructor", load_order_path=load_order).pop_types
     per_person = _per_person_demand(goods_data.goods, pop_types, _pop_demand_values(mod_root))
+    per_person.update(_table_demand(repo))
     locations = pl.read_parquet(repo / LOCATIONS, columns=["location_tag", "province", "raw_material"])
     market_of = _markets_of_locations(repo, mod_root, vanilla_root, locations)
     flows = Flows()
@@ -370,6 +385,7 @@ def _fingerprint(repo: Path, project: Path, mod_root: Path, vanilla_root: Path) 
     handover = load_worldbuilder_config(repo, project).handover
     files = [repo / TABLE, repo / PRESENCE, repo / START_MARKETS, repo / LOCATIONS, project, Path(__file__), Path(location_methods.__file__),
              handover / "location_attributes.csv", handover / "attribute_rows.csv", repo / "config/great_sites.csv"]
+    files += [path for path in (repo / "config/pop_demand.csv",) if path.is_file()]
     files.extend(sorted((vanilla_root / VANILLA_GOODS).glob("*.txt")))
     for folder in INPUT_FOLDERS:
         files.extend(sorted((mod_root / folder).glob("*.txt")))

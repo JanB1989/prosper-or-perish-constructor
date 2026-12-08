@@ -2,8 +2,10 @@
 ## REPLACE of vanilla's `pop_demand` (in_game/common/goods_demand/pop_demands.txt): the game rejects an INJECT of a good
 ## vanilla already lists ("Goods already specified"), so PP owns the whole object. Vanilla's content with PP's values;
 ## a changed value carries vanilla's in the comment. Never INJECT into pop_demand elsewhere: the engine ignores injects
-## into a block the mod replaces. The value multiplies the good's demand_add for every pop type (the per-pop-type
-## objects nobles_demand ... tribesmen_demand copy_from this one).
+## into a block the mod replaces. Membership puts a good into every pop type's demand list (the per-pop-type objects
+## nobles_demand ... tribesmen_demand copy_from this one). The NUMBER is not applied by the engine (measured 2026-12-08:
+## goods with a cut here are demanded like every other good), so every good config/pop_demand.csv sets has 1 here,
+## written by `ppc pop-demand apply` (pop_demand.py); the staple foods keep their old numbers, which do nothing.
 REPLACE:pop_demand = {
 
 	#########################
@@ -28,14 +30,14 @@ REPLACE:pop_demand = {
 	incense = 1
 	gems = 1
 	marble = 1
-	# Horses and camels: pops' demand cut ~30 % (2026-10-14, Jan).
-	horses = 0.7 # 1
+	# Camels: pops' demand cut ~30 % (2026-10-14, Jan; the number is not applied). Horses: config/pop_demand.csv.
+	horses = 1
 	camels = 0.7 # 1
 	elephants = 1
 	medicaments = 1
 	masonry = 1
 	mercury = 1
-	# Silk: pops demand it (upper classes, goods demand_add in pp_goods_adjustments.txt; 2026-10-14, Jan). Not in vanilla.
+	# Silk: pops demand it (upper classes, config/pop_demand.csv; 2026-10-14, Jan). Not in vanilla.
 	silk = 1
 
 	############################
@@ -54,8 +56,7 @@ REPLACE:pop_demand = {
 	books = 1
 	weaponry = 1
 	firearms = 1
-	# Salt: pops demand a third (2026-10-14, Jan).
-	salt = 0.33 # 1
+	salt = 1
 	leather = 1
 
 	###########################
@@ -63,9 +64,8 @@ REPLACE:pop_demand = {
 	###########################
 	sugar = 1
 	tobacco = 1
-	# Tea and cocoa: half of pops' demand went unmet all game (1837: 48 % / 45 %); about 3/4 met at these.
-	tea = 0.6 # 1
-	cocoa = 0.7 # 1
+	tea = 1
+	cocoa = 1
 	coffee = 1
 	saffron = 1
 	pepper = 1
@@ -75,7 +75,7 @@ REPLACE:pop_demand = {
 	###########################
 	# Food
 	###########################
-	# Staple foods (config/goods_categories.csv staple_group): pops' demand cut ~30 % (2026-10-14, Jan).
+	# Staple foods (config/goods_categories.csv staple_group): pops' demand cut ~30 % (2026-10-14, Jan; not applied).
 	potato = 0.7 # 1
 	maize = 0.7 # 1
 	millet = 0.7 # 1

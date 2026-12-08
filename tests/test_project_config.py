@@ -2454,8 +2454,13 @@ def test_pop_demand_replace_keeps_vanilla_content() -> None:
     assert set(vanilla) <= set(values)
     assert set(values) - set(vanilla) == {"silk"}   # victuals left on 2026-11-28 (no pop demand, Jan's food set)
     changed = {key for key in vanilla if str(values[key]) != str(vanilla[key])}
+    # the staple foods keep their 2026-10-14 numbers; the goods config/pop_demand.csv sets have 1 since 2026-12-08
+    # (horses, salt, tea, cocoa were cut here; the engine does not apply the number, pop_demand.py)
     assert changed == {"wheat", "rice", "millet", "maize", "potato", "legumes", "livestock", "fish", "wild_game",
-                       "camels", "fruit", "olives", "horses", "salt", "tea", "cocoa"}
+                       "camels", "fruit", "olives"}
+    from prosper_or_perish_constructor.pop_demand import owned_goods
+
+    assert all(str(values[good]) == "1" for good in owned_goods(ROOT) if good in values)
     assert values["category"] == "pop_needs"
 
 
@@ -2506,11 +2511,15 @@ def test_silk_is_a_farmed_upper_class_luxury() -> None:
     """2026-10-14 (Jan): pops (upper classes) demand silk, tea and cocoa demand is cut, fiber crops make silk only when
     it is dear (guild output 0.6 -> 0.3) and sericulture farms carry silk (0.2 / 0.3 silk per level)."""
     demand = _entry_values({e.key: e.value for e in parse_file(GOODS_DEMAND).entries}["REPLACE:pop_demand"])
-    assert float(demand["silk"]) == 1 and float(demand["tea"]) == 0.6 and float(demand["cocoa"]) == 0.7
+    assert float(demand["silk"]) == 1
+    # base demand and gate in config/pop_demand.csv since 2026-12-08 (the list's tea / cocoa cuts were never applied)
+    from prosper_or_perish_constructor.pop_demand import load_table
+
+    silk_row = load_table(ROOT, None).owned["silk"]
+    assert float(silk_row.values["nobles"]) == 0.08 and float(silk_row.values["laborers"]) == 0
     goods = {e.key: e.value for e in parse_file(MOD_ROOT / "in_game/common/goods/pp_goods_adjustments.txt").entries}
     silk = {e.key: e.value for e in goods["TRY_INJECT:silk"].entries}
-    add = _entry_values(silk["demand_add"])
-    assert float(add["nobles"]) == 0.08 and "development_threshold" not in silk
+    assert "development_threshold" not in silk and "demand_add" not in silk
     buildings = ROOT / "blueprints" / "accepted" / "buildings"
 
     def silk_out(blueprint: str) -> float:
@@ -2566,9 +2575,10 @@ def test_staple_and_horse_pop_demand_cut() -> None:
     vanilla = {"wheat": 0.75, "fruit": 0.5}
     staples = [row["good"] for row in csv.DictReader((ROOT / "config/goods_categories.csv").open(encoding="utf-8"))
                if row["staple_group"] and row["good"] != "wool"]
-    for good in [*staples, "horses"]:
+    for good in staples:
         assert abs(float(values[good]) / vanilla.get(good, 1) - 0.7) < 0.011, good
-    assert float(values["salt"]) == 0.33   # a third of vanilla's 1 (2026-10-14)
+    # horses and salt: config/pop_demand.csv since 2026-12-08, their list number is 1 (not applied by the engine)
+    assert float(values["horses"]) == 1 and float(values["salt"]) == 1
 
 
 def test_pp_law_adjustments_use_existing_modifier_types() -> None:

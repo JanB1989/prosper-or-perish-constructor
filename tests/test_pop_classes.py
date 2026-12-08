@@ -50,10 +50,16 @@ def test_workers_are_lower_class(pop_type: str) -> None:
 
 
 def test_lumber_still_cancels_all_pop_demand() -> None:
-    """Vanilla 0.00025 x5 for the upper class; the inject takes each type's own amount back to 0."""
-    add = _values(dict(_blocks(_inject("lumber"), "demand_add"))["demand_add"])
-    assert add["laborers"] == add["soldiers"] == add["peasants"] == -0.00025
-    assert add["nobles"] == add["clergy"] == add["burghers"] == -0.00125
+    """Vanilla 0.00025 x5 for the upper class; the pop demand table (config/pop_demand.csv, since 2026-12-08; an inject
+    cancelled it before) sets every pop type to 0, laborers and soldiers included, and the compiled mod says so."""
+    from prosper_or_perish_constructor import pop_demand
+    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
+
+    row = pop_demand.load_table(ROOT, None).owned["lumber"]
+    assert all(value == 0 for value in row.values.values())
+    compiled = pop_demand.effective(vanilla_root(ROOT, ROOT / "constructor.toml"), MOD_ROOT)["lumber"]
+    assert compiled.base["laborers"] == compiled.base["soldiers"] == 0 and set(compiled.base.values()) == {0}
+    assert "demand_add" not in _inject("lumber")
 
 
 def test_devastation_hits_higher_pops_harder() -> None:

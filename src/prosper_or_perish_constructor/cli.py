@@ -65,6 +65,7 @@ WORLDBUILDER_CODE_AND_DATA = (
     "src/prosper_or_perish_constructor/great_sites_data.py",     # location_methods reads the site gate from the table
     "src/prosper_or_perish_constructor/start_market_stock.py",   # the start food model: Taverns buy from the start victuals stock
     "src/prosper_or_perish_constructor/logistics.py",            # production_labour skips its network methods
+    "src/prosper_or_perish_constructor/pop_demand.py",            # the goods copies carry the pop demand table's lines
     "src/prosper_or_perish_constructor/production_gate.py",
     "src/prosper_or_perish_constructor/production_labour.py",
     "src/prosper_or_perish_constructor/provisioning.py",
@@ -433,6 +434,14 @@ def _build_parser() -> argparse.ArgumentParser:
         _peasant_demand,
     )
     peasant_demand.add_argument("action", choices=("apply", "check"), help="apply writes the file from the goods' demand and [peasant_demand] cut; check reports whether it is current.")
+    pop_demand_cmd = _add_command(
+        subcommands,
+        "pop-demand",
+        "Pop goods demand from config/pop_demand.csv, config/pop_demand_regions.csv and [pop_demand] pops_pay: the goods copies, "
+        "the pop_demand list numbers and NPop.POP_NEEDS_INCOME_SCALE (part of finalize).",
+        _pop_demand,
+    )
+    pop_demand_cmd.add_argument("action", choices=("apply", "check"), help="apply writes the files; check reports whether they are current and any problem.")
     ship_build = _add_command(
         subcommands,
         "ship-build",
@@ -1525,6 +1534,33 @@ def _peasant_demand(args: argparse.Namespace, extra: Sequence[str], repo: Path, 
     return 0 if args.action == "apply" or not changed else 1
 
 
+def _pop_demand(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
+    if extra:
+        raise SystemExit("pop-demand does not accept extra arguments.")
+    from prosper_or_perish_constructor import pop_demand
+    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
+
+    result = pop_demand.apply(repo, project, _project_mod_root(repo, project), vanilla_root(repo, project),
+                              write=args.action == "apply")
+    print(pop_demand.summary(result, args.action))
+    for path in result.files_changed:
+        print(f"  {path}")
+    off = args.action == "check" and bool(result.files_changed)
+    return 1 if result.problems or off else 0
+
+
+def _apply_pop_demand(repo: Path, project: Path, mod_root: Path) -> None:
+    """Finalize: after every pass that writes goods demand (the goods copies of the World Builder stage, the hand-written
+    injects, the stockpile and peasant files); fatal on a problem (a second owner of a `set` good's demand)."""
+    from prosper_or_perish_constructor import pop_demand
+    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
+
+    result = pop_demand.apply(repo, project, mod_root, vanilla_root(repo, project))
+    print(pop_demand.summary(result), flush=True)
+    if result.problems:
+        raise SystemExit("pop demand: " + "; ".join(result.problems))
+
+
 def _ship_build(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
     if extra:
         raise SystemExit("ship-build does not accept extra arguments.")
@@ -2409,6 +2445,7 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
 
     print(advance_research_cost.summary(*advance_research_cost.apply(repo, project, mod_root, vanilla_root(repo, project))),
           flush=True)
+    _apply_pop_demand(repo, project, mod_root)   # last writer of goods demand; before the start stock, which reads it
     from prosper_or_perish_constructor import start_market_stock
 
     print(_start_stock_line(start_market_stock.apply(repo, project, mod_root, vanilla_root(repo, project))), flush=True)

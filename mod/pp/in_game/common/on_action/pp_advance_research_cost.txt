@@ -4889,6 +4889,8 @@ pp_advance_research_cost = {
 			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:powerful_statues value = 27.2 }
 			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_academy_of_sciences_advance value = 40 }
 			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_academy_of_sciences_advance value = 27.2 }
+			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_agricultural_manuals_advance value = 40 }
+			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_agricultural_manuals_advance value = 27.2 }
 			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_amber_diggings value = 36.25 }
 			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_amber_diggings value = 24.65 }
 			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_camel_stud value = 36.25 }
@@ -4903,6 +4905,8 @@ pp_advance_research_cost = {
 			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_day_labour value = 19.55 }
 			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_distant_water_fishing value = 40 }
 			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_distant_water_fishing value = 27.2 }
+			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_double_cropping_advance value = 32.5 }
+			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_double_cropping_advance value = 22.1 }
 			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_enclosed_sheep_walks value = 40 }
 			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_enclosed_sheep_walks value = 27.2 }
 			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_engineered_brine_saltworks value = 40 }
@@ -4917,12 +4921,16 @@ pp_advance_research_cost = {
 			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_field_management_improved value = 27.2 }
 			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_foldcourse_husbandry value = 28.75 }
 			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_foldcourse_husbandry value = 19.55 }
+			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_forest_reserves value = 28.75 }
+			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_forest_reserves value = 19.55 }
 			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_fur_trapping_advance_colonial value = 32.5 }
 			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_fur_trapping_advance_colonial value = 22.1 }
 			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_fur_trapping_advance_general value = 36.25 }
 			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_fur_trapping_advance_general value = 24.65 }
 			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_fur_trapping_advance_native value = 25 }
 			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_fur_trapping_advance_native value = 17 }
+			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_green_manuring_advance value = 36.25 }
+			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_green_manuring_advance value = 24.65 }
 			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_heavy_plough value = 25 }
 			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_heavy_plough value = 17 }
 			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_herring_buss value = 36.25 }
@@ -4971,12 +4979,16 @@ pp_advance_research_cost = {
 			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_reverberatory_copper value = 27.2 }
 			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_rice_farm_advance_general value = 32.5 }
 			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_rice_farm_advance_general value = 22.1 }
+			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_royal_manufactures value = 40 }
+			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_royal_manufactures value = 27.2 }
 			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_saffron_kiln_croft value = 32.5 }
 			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_saffron_kiln_croft value = 22.1 }
 			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_sand_washery value = 32.5 }
 			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_sand_washery value = 22.1 }
 			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_selected_stallions value = 32.5 }
 			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_selected_stallions value = 22.1 }
+			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_selective_breeding_advance value = 43.75 }
+			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_selective_breeding_advance value = 29.75 }
 			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_steam_trawling value = 43.75 }
 			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_steam_trawling value = 29.75 }
 			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_stone_quarry_improvements value = 32.5 }
@@ -4989,6 +5001,8 @@ pp_advance_research_cost = {
 			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_tea_sorting_garden value = 22.1 }
 			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_terraced_coffee_grove value = 32.5 }
 			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_terraced_coffee_grove value = 22.1 }
+			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_tobacco_estanco value = 36.25 }
+			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_tobacco_estanco value = 24.65 }
 			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_trapiche_sugarcane_farm value = 32.5 }
 			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_trapiche_sugarcane_farm value = 22.1 }
 			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_victualling_yard value = 28.75 }

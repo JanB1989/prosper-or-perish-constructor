@@ -15,7 +15,10 @@ an object), and it makes the table the single source: an industry not in the tab
 
 Per industry the file carries: `color`, `potential = { num_locations > 0 }` (vanilla's), `allow` with
 `NOT = { has_industry_promotion = industry_type:<self> }` when `once_per_country` (so the grants cannot stack the
-country-wide demand line; root = country, readme), `goods`, numeric `output` and `pop_demand` (no goods list and no
+country-wide demand line; root = country, readme), the one gate rule (2026-12-08, Jan): in `allow`, the country holds the
+industry's `advance` OR one of the industry's goods is produced in a market present in the country (an industry without
+goods: the advance alone); the picker greys the industry out with the failed condition as the reason, nothing is hidden),
+`goods`, numeric `output` and `pop_demand` (no goods list and no
 numbers for an industry without goods), and the optional blocks. Its name and description are the localization keys
 `<industry>` and `<industry>_desc` (vanilla's pattern, `game_industry_type_struct: "$KEY_LOC$"`): keys vanilla defines
 go to `localization/replace/english`, new keys to `localization/english`. The Industry Promotion concept's description
@@ -38,7 +41,13 @@ from prosper_or_perish_constructor import pop_demand as pd
 
 TABLE = Path("config/industries.csv")
 COLUMNS = ("industry", "goods", "output", "pop_demand", "once_per_country", "location_modifier", "country_modifier",
-           "name", "description", "note", "color")
+           "advance", "name", "description", "note", "color")
+# The gate (2026-12-08, Jan: one simple rule for every industry): it can be promoted when the country holds `advance` OR
+# one of the industry's goods is produced in a market present in the country. Written whole in `allow`, so the picker
+# greys the industry out and names the reason; `potential` stays vanilla's. An industry without goods: the advance alone.
+# An advance of the first age may be any (the starting technology ladder hands them out by group); from the second age
+# on it must hang under an institution (AGENTS.md "No Economy in the Free Trees").
+FIRST_AGE = "age_1_traditions"
 INDUSTRY_FILE = Path("in_game/common/industry_types/01_industries.txt")
 VANILLA_README = Path("in_game/common/industry_types/readme.txt")
 VANILLA_LOC = Path("main_menu/localization/english/industry_types_l_english.yml")
@@ -52,7 +61,8 @@ CONCEPT_DESC = (
     "promoting one raises the [output|e] of those [goods] in that [area], and raises the demand your [pops|e] have for "
     "them across your whole [country|e]. Each industry can be promoted in only one [area] of a country at a time. Some "
     "industries also improve their [area] or the [country] in other ways, and a few cover no [goods] at all and improve "
-    "the land and farming of their [area] instead.\\n\\n"
+    "the land and farming of their [area] instead. Each industry opens with an [advance] of its own, or earlier where "
+    "one of its [goods] is produced in one of your [markets|e].\\n\\n"
     "Promoting industry requires the [advance_icon][ShowAdvanceName('industry_promotion_advance')] [advance|e]. How "
     "many industries you can promote at once is set by $MODIFIER_TYPE_NAME_possible_industry_promotions$, which grows "
     "with your [country] rank, your [government_reforms|e], and later [advances]. A promotion can be revoked at any "
@@ -89,6 +99,7 @@ class Industry:
     description: str
     color: tuple[str, str, str]
     note: str = ""
+    advance: str = ""
 
 
 # ---------------------------------------------------------------------------------------------- the table
@@ -181,8 +192,11 @@ def load_table(repo: Path) -> tuple[Industry, ...]:
         if color in seen_colors:
             raise IndustriesError(f"{where}: color {' '.join(color)} is used twice")
         seen_colors.add(color)
+        advance = (raw["advance"] or "").strip()
+        if not _KEY.fullmatch(advance):
+            raise IndustriesError(f"{where}: advance must be an advance key (every industry has one)")
         out.append(Industry(key, goods, out_value, demand_value, once == "yes", location, country, name, desc,
-                            color, (raw["note"] or "").strip()))
+                            color, (raw["note"] or "").strip(), advance))
     return tuple(out)
 
 
@@ -231,10 +245,24 @@ def validate(industries: tuple[Industry, ...], vanilla_root: Path, mod_root: Pat
     vanilla_loc = loc_replace.vanilla_english(game)
     industry_loc = set(loc_replace.read_entries(game / VANILLA_LOC)) if (game / VANILLA_LOC).is_file() else set()
     listed = {g for i in industries for g in i.goods}
+    advances: dict = {}
+    inside: set[str] = set()
+    if any(i.advance for i in industries):
+        from prosper_or_perish_constructor import institution_trees as it
+        from prosper_or_perish_constructor import start_technology as st
+
+        advances = st.effective_advances(vanilla_root, mod_root, skip=(), mod_last=True)
+        inside = it.inside_institutions(advances)
     for ind in industries:
         for good in ind.goods:
             if good not in goods:
                 problems.append(f"{TABLE} {ind.key}: {good} is no good")
+        if ind.advance:
+            if ind.advance not in advances:
+                problems.append(f"{TABLE} {ind.key}: {ind.advance} is no advance")
+            elif ind.advance not in inside and advances[ind.advance].age != FIRST_AGE:
+                problems.append(f"{TABLE} {ind.key}: {ind.advance} hangs under no institution (from the second age on "
+                                "the free trees hold no economy)")
         for label, lines, allowed in (("location_modifier", ind.location_modifier, LOCATION_CATEGORIES),
                                       ("country_modifier", ind.country_modifier, COUNTRY_CATEGORIES)):
             for key, _ in lines:
@@ -253,13 +281,25 @@ def validate(industries: tuple[Industry, ...], vanilla_root: Path, mod_root: Pat
 
 
 # ---------------------------------------------------------------------------------------------- the files
+def gate(ind: Industry) -> list[str]:
+    """The gate in `allow`: the advance OR one of the goods produced in a market of the country (vanilla's form,
+    advances/2_army_unlocks.txt); the advance alone for an industry without goods."""
+    if not ind.goods:
+        return [f"\t\thas_advance = {ind.advance}"]
+    return ["\t\tOR = {", f"\t\t\thas_advance = {ind.advance}", "\t\t\tany_market_present_in_country = {", "\t\t\t\tOR = {",
+            *[f"\t\t\t\t\tis_produced_in_market = goods:{good}" for good in ind.goods], "\t\t\t\t}", "\t\t\t}", "\t\t}"]
+
+
 def render(industries: tuple[Industry, ...]) -> str:
     out = [HEADER]
     for ind in industries:
         lines = [f"{ind.key} = {{", f"\tcolor = hsv {{ {' '.join(ind.color)} }}", "",
                  "\tpotential = { num_locations > 0 }"]
+        allow: list[str] = []
         if ind.once_per_country:
-            lines += ["\tallow = {", f"\t\tNOT = {{ has_industry_promotion = industry_type:{ind.key} }}", "\t}"]
+            allow.append(f"\t\tNOT = {{ has_industry_promotion = industry_type:{ind.key} }}")
+        allow += gate(ind)
+        lines += ["\tallow = {", *allow, "\t}"]
         if ind.goods:
             lines += ["", f"\tgoods = {{ {' '.join(ind.goods)} }}",
                       f"\toutput = {pd.fmt_units(int(ind.output * pd.UNIT))}",
@@ -272,11 +312,22 @@ def render(industries: tuple[Industry, ...]) -> str:
     return "\n".join(out)
 
 
+def full_description(ind: Industry) -> str:
+    """The table's text and the gate in plain words (the advance by its in-game name, the goods by their names)."""
+    advance = f"[advance_icon][ShowAdvanceName('{ind.advance}')]"
+    if not ind.goods:
+        return f"{ind.description} It can be promoted once we have researched {advance}."
+    goods = [f"[ShowGoodsName('{g}')|e]" for g in ind.goods]
+    listed = goods[0] if len(goods) == 1 else ", ".join(goods[:-1]) + " or " + goods[-1]
+    return (f"{ind.description} It can be promoted once we have researched {advance}, or as soon as {listed} is produced "
+            "in one of our [markets|e].")
+
+
 def loc_entries(industries: tuple[Industry, ...]) -> dict[str, str]:
     out = {}
     for ind in industries:
         out[ind.key] = ind.name
-        out[f"{ind.key}_desc"] = ind.description
+        out[f"{ind.key}_desc"] = full_description(ind)
     out[CONCEPT_KEY] = CONCEPT_DESC
     return out
 

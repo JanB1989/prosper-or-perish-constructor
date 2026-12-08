@@ -60,15 +60,79 @@ def test_the_file_holds_exactly_the_tables_industries() -> None:
     assert "luxury" not in written and "beverages" not in written
 
 
-def test_every_industry_is_once_per_country_with_vanillas_potential() -> None:
+def _flat(text: object) -> str:
+    return re.sub(r"\s+", " ", str(text)).strip()
+
+
+def test_every_industry_has_vanillas_potential_and_the_one_gate_rule() -> None:
+    """One rule for every industry (2026-12-08, Jan): promotable when the country holds the industry's advance OR one of
+    its goods is produced in a market present in the country; the advance alone without goods. Nothing is hidden: the
+    gate stands whole in allow, next to the once-per-country rule."""
     for i in _table():
         body = _written()[i.key]
-        assert re.sub(r"\s+", " ", str(body["potential"])).strip() == "num_locations > 0", i.key
-        if i.once_per_country:
-            assert re.sub(r"\s+", " ", str(body["allow"])).strip() == (
-                f"NOT = {{ has_industry_promotion = industry_type:{i.key} }}"), i.key
+        assert _flat(body["potential"]) == "num_locations > 0", i.key
+        assert i.advance, i.key
+        if i.goods:
+            produced = " ".join(f"is_produced_in_market = goods:{g}" for g in i.goods)
+            gate = f"OR = {{ has_advance = {i.advance} any_market_present_in_country = {{ OR = {{ {produced} }} }} }}"
         else:
-            assert "allow" not in body
+            gate = f"has_advance = {i.advance}"
+        once = f"NOT = {{ has_industry_promotion = industry_type:{i.key} }} " if i.once_per_country else ""
+        assert _flat(body["allow"]) == once + gate, i.key
+        assert "is_traded_in_market" not in str(body["allow"]), i.key
+
+
+ADVANCES_2026_12_08 = {
+    # existing first-age advances that open the craft (its guild building, its town charters, its law or its farming)
+    "textiles": "city_building_advance", "crafts": "city_building_advance", "glassmaking": "city_building_advance",
+    "brewing": "city_building_advance", "viticulture": "city_building_advance", "metalwork": "metallurgy",
+    "arms": "weapon_guild_advance", "paper_goods": "paper_guild_advance", "naval": "ship_building_advance",
+    "apothecaries": "apothecary_advance", "horse_breeding": "ranching", "mines_and_smelters": "mining_law_advance",
+    "agrarian_improvement": "pp_heavy_plough", "land_reclamation": "windmills_advance",
+    # existing later advances of the craft or its trade, under an institution
+    "silks": "pp_regulated_sericulture_farm", "sugar_refining": "pp_trapiche_sugarcane_farm",
+    "stimulants": "global_trade_advance", "spices": "chartered_companies",
+    # the mod's three industry advances
+    "managed_forests": "pp_forest_reserves", "tobacco_monopoly": "pp_tobacco_estanco",
+    "furnishings": "pp_royal_manufactures", "fine_ceramics": "pp_royal_manufactures",
+}
+ADVANCE_AGES = {"pp_forest_reserves": ("age_2_renaissance", "banking_advance"),
+                "pp_tobacco_estanco": ("age_4_reformation", "global_trade_advance"),
+                "pp_royal_manufactures": ("age_5_absolutism", "manufactories_advance")}
+
+
+def test_advances_of_2026_12_08() -> None:
+    assert {i.key: i.advance for i in _table()} == ADVANCES_2026_12_08
+
+
+def test_every_gate_advance_exists_and_hangs_under_an_institution_root() -> None:
+    """Every named advance exists and every country may research it; a first-age one may sit anywhere in the first
+    age's tree, a later one hangs under an institution. The mod's three industry advances sit directly under the
+    production root of their age."""
+    from prosper_or_perish_constructor import institution_trees as it
+    from prosper_or_perish_constructor import start_technology as st
+
+    after = st.effective_advances(_vanilla(), MOD, skip=(), mod_last=True)
+    roots = it.institution_roots(after)
+    inside = it.inside_institutions(after)
+    for key in {i.advance for i in _table()}:
+        assert key in after, key
+        assert after[key].age == ind.FIRST_AGE or key in inside, key
+        assert "potential" not in {s.key for s in after[key].body}, key
+    for key, (age, root) in ADVANCE_AGES.items():
+        adv = after[key]
+        assert adv.age == age and adv.requires == [root] and root in roots and key in inside, key
+        assert [st._flat(s) for s in adv.body if s.key == "ai_weight"] == ["ai_weight = { add = 100 }"], key
+        assert "allow" not in {s.key for s in adv.body}, key
+
+
+def test_resized_lines_of_2026_12_08() -> None:
+    """The AI values a country tax line above everything, literacy in small countries and development in one-location
+    countries: those lines are small."""
+    table = {i.key: i for i in _table()}
+    assert dict(table["tobacco_monopoly"].country_modifier) == {"tax_income_efficiency": "0.0005"}
+    assert dict(table["paper_goods"].location_modifier) == {"local_max_literacy": "0.2"}
+    assert dict(table["land_reclamation"].location_modifier) == {"local_monthly_development": "0.0001"}
 
 
 def test_goods_numbers_and_blocks_are_the_tables() -> None:
@@ -113,7 +177,7 @@ def test_every_industry_has_its_name_and_description() -> None:
     assert replace.keys() <= vanilla.keys()
     both = {**vanilla, **new, **replace}   # a text that is vanilla's word for word is not written (Furnishings)
     for i in _table():
-        assert both[i.key] == i.name and both[f"{i.key}_desc"] == i.description, i.key
+        assert both[i.key] == i.name and both[f"{i.key}_desc"] == ind.full_description(i), i.key
     assert replace[ind.CONCEPT_KEY] == ind.CONCEPT_DESC
 
 
@@ -133,6 +197,10 @@ def test_vanilla_files_match_the_pins() -> None:
 
 
 def test_check_detects_drift(tmp_path: Path) -> None:
+    import shutil
+
+    advances = Path("in_game/common/advances")    # the gate advances the table names are the mod's
+    shutil.copytree(MOD / advances, tmp_path / advances)
     assert ind.apply(ROOT, tmp_path, _vanilla(), write=True).problems == []
     assert ind.apply(ROOT, tmp_path, _vanilla(), write=False).files_changed == []
     path = tmp_path / ind.INDUSTRY_FILE
@@ -140,32 +208,36 @@ def test_check_detects_drift(tmp_path: Path) -> None:
     assert ind.apply(ROOT, tmp_path, _vanilla(), write=False).files_changed == [str(ind.INDUSTRY_FILE)]
 
 
-def test_render_without_goods_and_without_allow() -> None:
+def test_render_without_goods_gates_on_the_advance_alone() -> None:
     one = ind.Industry("x_test", (), None, None, False, (("local_monthly_development", "0.0005"),), (), "X", "Y",
-                       ("0.1", "0.2", "0.3"))
+                       ("0.1", "0.2", "0.3"), advance="x_adv")
     text = ind.render((one,))
-    assert "goods" not in text and "output" not in text and "pop_demand" not in text and "allow" not in text
+    assert "goods" not in text and "output" not in text and "pop_demand" not in text and "market" not in text
+    assert "allow = {\n\t\thas_advance = x_adv\n\t}" in text
     assert "location_modifier = {\n\t\tlocal_monthly_development = 0.0005\n\t}" in text
+    assert ind.full_description(one) == "Y It can be promoted once we have researched [advance_icon][ShowAdvanceName('x_adv')]."
 
 
 _HEAD = ",".join(ind.COLUMNS)
-_GOOD = "a_ind,cloth,0.05,0.2,yes,,,Name A,Text a.,,0.1 0.2 0.3"
+_GOOD = "a_ind,cloth,0.05,0.2,yes,,,x_adv,Name A,Text a.,,0.1 0.2 0.3"
 
 
 @pytest.mark.parametrize("line, match", [
-    ("b_ind,cloth,0.05,0.2,yes,,,Name B,Text b.,,0.2 0.2 0.3", "one industry"),
-    ("b_ind,,0.05,,yes,local_monthly_development = 0.1,,Name B,Text b.,,0.2 0.2 0.3", "need a goods list"),
-    ("b_ind,tea,,0.2,yes,,,Name B,Text b.,,0.2 0.2 0.3", "needs output and pop_demand"),
-    ("b_ind,,,,yes,,,Name B,Text b.,,0.2 0.2 0.3", "without goods needs"),
-    ("b_ind,tea,0.05,0.2,yes,local_merchant_capacity = 0.25,,Name B,Text b.,,0.2 0.2 0.3", "not allowed"),
-    ("b_ind,tea,0.05,0.2,maybe,,,Name B,Text b.,,0.2 0.2 0.3", "once_per_country"),
-    ("b_ind,tea,0.000001,0.2,yes,,,Name B,Text b.,,0.2 0.2 0.3", "five decimals"),
-    ("b_ind,tea,0.05,-0.2,yes,,,Name B,Text b.,,0.2 0.2 0.3", "negative"),
-    ("b_ind,tea,0.05,0.2,yes,,,Name A,Text b.,,0.2 0.2 0.3", "used twice"),
-    ("b_ind,tea,0.05,0.2,yes,,,Name 2,Text b.,,0.2 0.2 0.3", "without numbers"),
-    ("b_ind,tea,0.05,0.2,yes,,,Name B,Text b.,,0.1 0.2 0.3", "color"),
-    ("b_ind,tea,0.05,0.2,yes,oops,,Name B,Text b.,,0.2 0.2 0.3", "key = value"),
-    ("a_ind,tea,0.05,0.2,yes,,,Name B,Text b.,,0.2 0.2 0.3", "listed twice"),
+    ("b_ind,cloth,0.05,0.2,yes,,,x_adv,Name B,Text b.,,0.2 0.2 0.3", "one industry"),
+    ("b_ind,,0.05,,yes,local_monthly_development = 0.1,,x_adv,Name B,Text b.,,0.2 0.2 0.3", "need a goods list"),
+    ("b_ind,tea,,0.2,yes,,,x_adv,Name B,Text b.,,0.2 0.2 0.3", "needs output and pop_demand"),
+    ("b_ind,,,,yes,,,x_adv,Name B,Text b.,,0.2 0.2 0.3", "without goods needs"),
+    ("b_ind,tea,0.05,0.2,yes,local_merchant_capacity = 0.25,,x_adv,Name B,Text b.,,0.2 0.2 0.3", "not allowed"),
+    ("b_ind,tea,0.05,0.2,maybe,,,x_adv,Name B,Text b.,,0.2 0.2 0.3", "once_per_country"),
+    ("b_ind,tea,0.000001,0.2,yes,,,x_adv,Name B,Text b.,,0.2 0.2 0.3", "five decimals"),
+    ("b_ind,tea,0.05,-0.2,yes,,,x_adv,Name B,Text b.,,0.2 0.2 0.3", "negative"),
+    ("b_ind,tea,0.05,0.2,yes,,,x_adv,Name A,Text b.,,0.2 0.2 0.3", "used twice"),
+    ("b_ind,tea,0.05,0.2,yes,,,x_adv,Name 2,Text b.,,0.2 0.2 0.3", "without numbers"),
+    ("b_ind,tea,0.05,0.2,yes,,,x_adv,Name B,Text b.,,0.1 0.2 0.3", "color"),
+    ("b_ind,tea,0.05,0.2,yes,oops,,x_adv,Name B,Text b.,,0.2 0.2 0.3", "key = value"),
+    ("a_ind,tea,0.05,0.2,yes,,,x_adv,Name B,Text b.,,0.2 0.2 0.3", "listed twice"),
+    ("b_ind,tea,0.05,0.2,yes,,,,Name B,Text b.,,0.2 0.2 0.3", "advance key"),
+    ("b_ind,tea,0.05,0.2,yes,,,X Adv,Name B,Text b.,,0.2 0.2 0.3", "advance key"),
 ])
 def test_table_format_errors(tmp_path: Path, line: str, match: str) -> None:
     (tmp_path / "config").mkdir()

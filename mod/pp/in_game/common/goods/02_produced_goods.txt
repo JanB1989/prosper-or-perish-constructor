@@ -424,9 +424,9 @@ lacquerware = {
 	development_threshold = 20
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.0067
-		clergy = 0.00062
-		burghers = 0.00153
+		nobles = 0.014
+		clergy = 0.0025
+		burghers = 0.0035
 		laborers = 0
 		soldiers = 0
 		peasants = 0
@@ -435,6 +435,17 @@ lacquerware = {
 	}
 	sub_continent_demand_modifier = {
 		east_asia = 3
+	}
+	region_demand_modifier = {
+		japan_region = 1.5
+		indochina_region = 2
+		mongolia_region = 0.3333
+		tibet_region = 0.3333
+		xinjiang_region = 0.3333
+		manchuria_region = 0.3333
+	}
+	continent_demand_modifier = {
+		europe = 0.5
 	}
 }
 

@@ -822,6 +822,19 @@ laborer_conversion_share = 0.5        # share of a location's peasants that may 
 # Four since 2026-11-29 (education half steps: Library levels 2 / 4 / 6, a University needs four).
 university = { library = 4 }
 
+[worldbuilder.start.building_levels]
+# Start levels set by hand (2026-12-08, Jan's demand overhaul; start_simulation.set_start_levels): building = { location =
+# levels } replaces every level the vanilla town presets and setup rows give that building, so it stands only where
+# listed. A listed location must allow the building by rank and rules and keep the levels through the start's trims,
+# else the build fails. Report: artifacts/data/worldbuilder/food_simulation/start_building_levels.csv.
+# Lacquerware: vanilla's four Chinese town presets carry two guild levels each (553 levels in 277 locations), far more
+# than the new pop demand (about 56-74 a month in East Asia at the start) can keep staffed: the price sat at the floor
+# and every guild laid its workers off. 73 levels in 17 markets, about 0.9 x the market's 1342 demand / 0.7 a level
+# (pp_workspace/demand_overhaul/v1/results.md, "Lacquerware"). Per market: the market centre first, then the market's
+# other locations that had the guild, by rank and population, at most 4 levels each; a market without a guild before
+# (Japan, Korea, Southeast Asia) gets it in its market centre.
+lacquerware_guild = { shangyuan = 4, wuxian = 4, jiangdu = 3, nanchang = 4, fuliang = 4, shangrao = 2, dadu = 4, datong_datong = 4, kaifeng = 4, zichuan = 4, hangzhou = 4, shaoxing = 4, kyoto = 7, guangzhou = 4, jingzhao = 4, jinjiang = 3, chengdu = 2, kaesong = 2, akita = 1, lanzhou = 1, xuanhua_nanning = 1, angkor = 1, pinya = 1, martaban = 1 }
+
 [worldbuilder.start.merchant_houses]
 # Merchant houses (trade_office, fondaco, hanseatic_kontor; 2026-11-24, Jan; AGENTS.md "Merchant Houses"): the whole
 # start list ("TAG:building:location:step"); every vanilla house row is replaced by it. Each house must stand on a site

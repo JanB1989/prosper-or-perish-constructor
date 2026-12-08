@@ -1121,6 +1121,42 @@ class Simulation:
                         added.append({"location": tag, "building": dep, "before": have, "after": int(level), "for": key})
         return added
 
+    def set_start_levels(self, raw):
+        """Start levels of a building set by hand (``[worldbuilder.start.building_levels]``: building = { location =
+        levels }, 2026-12-08): every level the vanilla presets and setup rows give that building is replaced by the
+        configured table, so the building stands only where listed. A listed location must exist, have an owner and
+        allow the building by its rank and placement rules (the merchant houses' site check), else the build fails.
+        Returns one report row per location that had or gets the building."""
+        rows = []
+        wanted_all = self.__dict__.setdefault("start_level_rows", {})
+        for key, table in sorted((raw or {}).items()):
+            if key not in self.rules.buildings:
+                raise ValueError(f"[worldbuilder.start.building_levels] {key}: no such building")
+            wanted = {str(loc): int(n) for loc, n in (table or {}).items()}
+            bad = [loc for loc, n in wanted.items()
+                   if n < 1 or loc not in self.locations or loc not in self.owners or not self.merchant_house_site(loc, key)]
+            if bad:
+                raise ValueError(f"[worldbuilder.start.building_levels] {key}: not allowed or unowned at " + ", ".join(sorted(bad)))
+            for tag in sorted(set(self.locations) | set(wanted)):
+                before = self.counts[tag].get(key, 0)
+                after = wanted.get(tag, 0)
+                if before or after:
+                    self.counts[tag][key] = after
+                    rows.append({"location": tag, "building": key, "before": before, "after": after})
+                    if after:
+                        wanted_all[tag, key] = after
+        return rows
+
+    def check_start_levels(self):
+        """The configured start levels survive the start's own trims (rank, rules, advance lock, caps); a cut fails the
+        build so the table is corrected instead of drifting."""
+        cut = [f"{tag}:{key} {n} -> {self.counts[tag].get(key, 0)}"
+               for (tag, key), n in sorted(self.__dict__.get("start_level_rows", {}).items())
+               if self.counts[tag].get(key, 0) != n]
+        if cut:
+            raise ValueError("[worldbuilder.start.building_levels] cut by the start's trims (lower the levels or move "
+                             "them): " + ", ".join(cut))
+
     def drop_invalid(self):
         """Remove setup rows that break the building's own rules: a location rank the building may not stand in, a
         failing location_potential (vanilla tar kilns on land the World Builder made unwooded) or a failing allow
@@ -2966,9 +3002,11 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
     sim.settle = job_room.settled_room(Path(repo), Path(project), Path(vanilla_root), Path(mod_root))
     sim.settle_budget = sim.settle is not None
     sim.lay_foundations((cfg.raw.get("start") or {}).get("foundations"))
+    start_levels = sim.set_start_levels((cfg.raw.get("start") or {}).get("building_levels"))
     sim.drop_invalid()
     sim.drop_locked()
     sim.clamp()
+    sim.check_start_levels()
     sim.refresh_navigation()
     # Keep source rows split: improvements, expanded vanilla presets, new plan.
     kept_improvements = defaultdict(Counter)
@@ -3092,6 +3130,10 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
         merchant_houses,
         schema={"building": pl.String, "owner": pl.String, "location": pl.String, "before": pl.Int64, "after": pl.Int64},
     ).write_csv(folder / "merchant_houses.csv")
+    pl.DataFrame(
+        start_levels,
+        schema={"location": pl.String, "building": pl.String, "before": pl.Int64, "after": pl.Int64},
+    ).write_csv(folder / "start_building_levels.csv")
     sensitivity = []
     for factor in sorted({1.0, 1.25, float(rules.subsistence), 1.75, 2.0}):
         b = list(sim.budgets(factor).values())
@@ -3266,6 +3308,9 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
         "merchant_houses": {"rows": len(merchant_houses), "kept": sum(r["after"] > 0 for r in merchant_houses),
                             "levels_before": sum(r["before"] for r in merchant_houses),
                             "levels_after": sum(r["after"] for r in merchant_houses)},
+        "start_building_levels": {key: {"levels_before": sum(r["before"] for r in start_levels if r["building"] == key),
+                                        "levels_after": sum(r["after"] for r in start_levels if r["building"] == key)}
+                                  for key in sorted({r["building"] for r in start_levels})},
         "clamped_levels": sum(r["before"] - r["after"] for r in sim.trimmed),
         "provinces": len(budgets),
         "provinces_short_of_food": sum(b["shortfall"] > 1e-6 for b in budgets.values()),

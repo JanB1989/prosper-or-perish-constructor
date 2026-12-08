@@ -1247,8 +1247,8 @@ One table owns the industry types of the Promote Industry system (`industries.py
 apply|check|pin`, run by finalize after the pop demand pass, before the text passes). Mechanics:
 `pp_workspace/demand_overhaul/industry/mechanics.txt`; proposal and sources: `industries_proposal.csv`, `history_notes.txt`
 in the same folder.
-- `config/industries.csv` (`industry,goods,output,pop_demand,once_per_country,location_modifier,country_modifier,name,
-  description,note,color`): goods space separated (may be empty); modifiers `key = value` pairs separated by `;`;
+- `config/industries.csv` (`industry,goods,output,pop_demand,once_per_country,location_modifier,country_modifier,
+  advance,name,description,note,color`): goods space separated (may be empty); modifiers `key = value` pairs separated by `;`;
   color = three hsv numbers. 22 industries: vanilla's luxury and beverages are split (glassmaking + fine_ceramics,
   brewing + viticulture) and 14 are new; `output` 0.05 (vanilla's `industry_promotion_output`) for every industry with
   goods, pop_demand per industry (0.05-0.25; mines and smelters 0); bespoke lines on seven industries (metalwork build
@@ -1273,12 +1273,56 @@ in the same folder.
   gave x(1 + 3 x 0.5)). Hence **once per country**: every industry carries `allow = { NOT = { has_industry_promotion =
   industry_type:<self> } }`, so one country holds each industry in one area only and the demand line cannot stack.
   Several industries in one area stay possible.
+- Gate, one rule for all 22 industries (2026-12-08, Jan: simple and foolproof; not tested in game): an industry can be
+  promoted when the country holds its `advance` OR one of the industry's own goods is PRODUCED in a market present in
+  the country (`any_market_present_in_country` + `is_produced_in_market`; traded goods do not count). An industry
+  without goods (improved husbandry, land reclamation) needs its advance alone. The whole gate stands in `allow` next to
+  the once-per-country rule, so the picker greys the industry out and names the reason; `potential` stays vanilla's and
+  nothing is hidden. The industry's description ends with the rule in plain words (its advance by name, its goods).
+  - Advances: city building (towns and their craft charters) for textiles, guild crafts, glass and goldsmiths,
+    breweries, vineyards; metallurgy for ironworks; weapon guild for arms; paper guild for paper; ship building for
+    naval stores; apothecary for apothecaries; ranching for studs; mining law for mines and smelters; the mod's heavy
+    plough for improved husbandry; windmills for land reclamation (all first age); regulated sericulture farm (age 3)
+    for silks; trapiche sugarcane farm (age 3) for sugar works; global trade (age 4) for tea, coffee and chocolate;
+    chartered companies (age 4) for spices; and three new advances of the mod (`advances/pp_industry_advances.txt`,
+    text `pp_industry_advances_l_english.yml`, each under the production root of its age's institution, AI weight 100,
+    one small line of its own so the card is not blank, the description names the industry): Forest Reserves for the
+    Fleet (age 2, banking; ship build speed) for managed forests, Tobacco Estanco (age 4, global trade; tobacco output)
+    for the tobacco monopoly, Royal Manufactures (age 5, manufactories; cheaper industry promotion) for furnishings and
+    porcelain and lacquer.
+  - Industries of common goods (cloth, dyes, masonry, tools, iron, coal) are open from the start wherever those goods
+    are made; the advance matters where they are not.
+  - Checks: every industry names an advance that exists and, from the second age on, hangs under an institution; the
+    generated `allow` has exactly the rule's shape.
+  - Not re-checked once granted: a grant made while the good was made in the market stays when the market loses it.
+- Extra lines re-sized the same day, because the AI values a country tax line above everything, literacy in small
+  countries and development in one-location countries: tobacco tax efficiency 0.0005 (0.01), paper area maximum
+  literacy 0.2 (1), land reclamation area monthly development 0.0001 (0.0005).
 - To change: edit `config/industries.csv`, `uv run ppc industries apply`, `uv run pytest tests/test_industries.py`.
 - Open, for one in-game look (one test game, mechanics.txt section 7 lists the steps): `has_industry_promotion` is
   valid in `allow` and does not revoke the industry's own grant if the engine re-checks `allow` later; an industry
   without goods loads, shows in the picker and applies its location line; the bespoke blocks merge with the generated
   lines (tooltip "For locations in area" / "For country"); the AI ever picks a no-goods industry (its score counts
   only valued modifiers, likely 0); the concept text shows.
+
+## Start Levels Set by Hand (2026-12-08, Jan's demand overhaul; not tested in game)
+
+`[worldbuilder.start.building_levels]` in `constructor.toml` (`start_simulation.set_start_levels`, run by the World
+Builder start stage after the foundations, before the rule and cap trims): building = { location = levels } replaces
+every start level the vanilla town presets and setup rows give that building, so it stands at the start only where the
+table lists it. A listed location must have an owner and allow the building by rank and rules, and the levels must
+survive the start's trims (rules, advance lock, caps); otherwise the build fails. Report:
+`artifacts/data/worldbuilder/food_simulation/start_building_levels.csv`, totals in the stage report.
+- Only `lacquerware_guild` uses it: vanilla's four Chinese town presets gave 553 levels in 277 locations, far more than
+  the new pop demand can keep staffed (observer run d2885ac2: price at the floor, every guild laid off, so the markets
+  stopped making the good and pops stopped wanting it). Now 73 levels in 24 locations of 17 markets, about 0.9 x the
+  market's 1342 demand / 0.7 a level (`pp_workspace/demand_overhaul/v1/results.md`, "Lacquerware"): per market the
+  market centre first, then its other locations that had the guild, by rank and population, at most four levels each;
+  Kyoto, Kaesong, Akita, Angkor, Pinya and Martaban had no guild and get it in the market centre.
+- Not regenerated (they need a new game's saves): `config/start_job_fill.csv` (the guild's fill share, from saves of
+  the 553-level start) and `start_market_goods.csv` (markets that produced the good at the start: the six new markets
+  get no start stock of it, the four that lost their guilds still get some). Porcelain is unchanged (296 levels in 285
+  locations of 16 markets).
 
 ## Schools Run on Books (2026-11-30, Jan)
 

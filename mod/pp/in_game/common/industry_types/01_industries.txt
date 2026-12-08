@@ -7,6 +7,14 @@ textiles = {
 	potential = { num_locations > 0 }
 	allow = {
 		NOT = { has_industry_promotion = industry_type:textiles }
+		OR = {
+			has_advance = city_building_advance
+			any_market_present_in_country = {
+				OR = {
+					is_produced_in_market = goods:cloth
+				}
+			}
+		}
 	}
 
 	goods = { cloth }
@@ -20,6 +28,16 @@ silks = {
 	potential = { num_locations > 0 }
 	allow = {
 		NOT = { has_industry_promotion = industry_type:silks }
+		OR = {
+			has_advance = pp_regulated_sericulture_farm
+			any_market_present_in_country = {
+				OR = {
+					is_produced_in_market = goods:fine_cloth
+					is_produced_in_market = goods:silk
+					is_produced_in_market = goods:dyes
+				}
+			}
+		}
 	}
 
 	goods = { fine_cloth silk dyes }
@@ -33,6 +51,16 @@ crafts = {
 	potential = { num_locations > 0 }
 	allow = {
 		NOT = { has_industry_promotion = industry_type:crafts }
+		OR = {
+			has_advance = city_building_advance
+			any_market_present_in_country = {
+				OR = {
+					is_produced_in_market = goods:leather
+					is_produced_in_market = goods:fur
+					is_produced_in_market = goods:masonry
+				}
+			}
+		}
 	}
 
 	goods = { leather fur masonry }
@@ -46,6 +74,15 @@ metalwork = {
 	potential = { num_locations > 0 }
 	allow = {
 		NOT = { has_industry_promotion = industry_type:metalwork }
+		OR = {
+			has_advance = metallurgy
+			any_market_present_in_country = {
+				OR = {
+					is_produced_in_market = goods:tools
+					is_produced_in_market = goods:steel
+				}
+			}
+		}
 	}
 
 	goods = { tools steel }
@@ -62,6 +99,16 @@ arms = {
 	potential = { num_locations > 0 }
 	allow = {
 		NOT = { has_industry_promotion = industry_type:arms }
+		OR = {
+			has_advance = weapon_guild_advance
+			any_market_present_in_country = {
+				OR = {
+					is_produced_in_market = goods:weaponry
+					is_produced_in_market = goods:firearms
+					is_produced_in_market = goods:cannons
+				}
+			}
+		}
 	}
 
 	goods = { weaponry firearms cannons }
@@ -78,6 +125,15 @@ glassmaking = {
 	potential = { num_locations > 0 }
 	allow = {
 		NOT = { has_industry_promotion = industry_type:glassmaking }
+		OR = {
+			has_advance = city_building_advance
+			any_market_present_in_country = {
+				OR = {
+					is_produced_in_market = goods:glass
+					is_produced_in_market = goods:jewelry
+				}
+			}
+		}
 	}
 
 	goods = { glass jewelry }
@@ -91,6 +147,15 @@ fine_ceramics = {
 	potential = { num_locations > 0 }
 	allow = {
 		NOT = { has_industry_promotion = industry_type:fine_ceramics }
+		OR = {
+			has_advance = pp_royal_manufactures
+			any_market_present_in_country = {
+				OR = {
+					is_produced_in_market = goods:porcelain
+					is_produced_in_market = goods:lacquerware
+				}
+			}
+		}
 	}
 
 	goods = { porcelain lacquerware }
@@ -104,13 +169,22 @@ paper_goods = {
 	potential = { num_locations > 0 }
 	allow = {
 		NOT = { has_industry_promotion = industry_type:paper_goods }
+		OR = {
+			has_advance = paper_guild_advance
+			any_market_present_in_country = {
+				OR = {
+					is_produced_in_market = goods:paper
+					is_produced_in_market = goods:books
+				}
+			}
+		}
 	}
 
 	goods = { paper books }
 	output = 0.05
 	pop_demand = 0.2
 	location_modifier = {
-		local_max_literacy = 1
+		local_max_literacy = 0.2
 	}
 }
 
@@ -120,6 +194,15 @@ furnishings = {
 	potential = { num_locations > 0 }
 	allow = {
 		NOT = { has_industry_promotion = industry_type:furnishings }
+		OR = {
+			has_advance = pp_royal_manufactures
+			any_market_present_in_country = {
+				OR = {
+					is_produced_in_market = goods:furniture
+					is_produced_in_market = goods:pottery
+				}
+			}
+		}
 	}
 
 	goods = { furniture pottery }
@@ -133,6 +216,15 @@ naval = {
 	potential = { num_locations > 0 }
 	allow = {
 		NOT = { has_industry_promotion = industry_type:naval }
+		OR = {
+			has_advance = ship_building_advance
+			any_market_present_in_country = {
+				OR = {
+					is_produced_in_market = goods:naval_supplies
+					is_produced_in_market = goods:tar
+				}
+			}
+		}
 	}
 
 	goods = { naval_supplies tar }
@@ -149,6 +241,15 @@ brewing = {
 	potential = { num_locations > 0 }
 	allow = {
 		NOT = { has_industry_promotion = industry_type:brewing }
+		OR = {
+			has_advance = city_building_advance
+			any_market_present_in_country = {
+				OR = {
+					is_produced_in_market = goods:beer
+					is_produced_in_market = goods:liquor
+				}
+			}
+		}
 	}
 
 	goods = { beer liquor }
@@ -162,6 +263,14 @@ viticulture = {
 	potential = { num_locations > 0 }
 	allow = {
 		NOT = { has_industry_promotion = industry_type:viticulture }
+		OR = {
+			has_advance = city_building_advance
+			any_market_present_in_country = {
+				OR = {
+					is_produced_in_market = goods:wine
+				}
+			}
+		}
 	}
 
 	goods = { wine }
@@ -175,6 +284,14 @@ sugar_refining = {
 	potential = { num_locations > 0 }
 	allow = {
 		NOT = { has_industry_promotion = industry_type:sugar_refining }
+		OR = {
+			has_advance = pp_trapiche_sugarcane_farm
+			any_market_present_in_country = {
+				OR = {
+					is_produced_in_market = goods:sugar
+				}
+			}
+		}
 	}
 
 	goods = { sugar }
@@ -188,6 +305,16 @@ stimulants = {
 	potential = { num_locations > 0 }
 	allow = {
 		NOT = { has_industry_promotion = industry_type:stimulants }
+		OR = {
+			has_advance = global_trade_advance
+			any_market_present_in_country = {
+				OR = {
+					is_produced_in_market = goods:tea
+					is_produced_in_market = goods:coffee
+					is_produced_in_market = goods:cocoa
+				}
+			}
+		}
 	}
 
 	goods = { tea coffee cocoa }
@@ -201,13 +328,21 @@ tobacco_monopoly = {
 	potential = { num_locations > 0 }
 	allow = {
 		NOT = { has_industry_promotion = industry_type:tobacco_monopoly }
+		OR = {
+			has_advance = pp_tobacco_estanco
+			any_market_present_in_country = {
+				OR = {
+					is_produced_in_market = goods:tobacco
+				}
+			}
+		}
 	}
 
 	goods = { tobacco }
 	output = 0.05
 	pop_demand = 0.2
 	country_modifier = {
-		tax_income_efficiency = 0.01
+		tax_income_efficiency = 0.0005
 	}
 }
 
@@ -217,6 +352,17 @@ spices = {
 	potential = { num_locations > 0 }
 	allow = {
 		NOT = { has_industry_promotion = industry_type:spices }
+		OR = {
+			has_advance = chartered_companies
+			any_market_present_in_country = {
+				OR = {
+					is_produced_in_market = goods:pepper
+					is_produced_in_market = goods:cloves
+					is_produced_in_market = goods:saffron
+					is_produced_in_market = goods:chili
+				}
+			}
+		}
 	}
 
 	goods = { pepper cloves saffron chili }
@@ -230,6 +376,15 @@ apothecaries = {
 	potential = { num_locations > 0 }
 	allow = {
 		NOT = { has_industry_promotion = industry_type:apothecaries }
+		OR = {
+			has_advance = apothecary_advance
+			any_market_present_in_country = {
+				OR = {
+					is_produced_in_market = goods:medicaments
+					is_produced_in_market = goods:incense
+				}
+			}
+		}
 	}
 
 	goods = { medicaments incense }
@@ -246,6 +401,14 @@ horse_breeding = {
 	potential = { num_locations > 0 }
 	allow = {
 		NOT = { has_industry_promotion = industry_type:horse_breeding }
+		OR = {
+			has_advance = ranching
+			any_market_present_in_country = {
+				OR = {
+					is_produced_in_market = goods:horses
+				}
+			}
+		}
 	}
 
 	goods = { horses }
@@ -262,6 +425,18 @@ mines_and_smelters = {
 	potential = { num_locations > 0 }
 	allow = {
 		NOT = { has_industry_promotion = industry_type:mines_and_smelters }
+		OR = {
+			has_advance = mining_law_advance
+			any_market_present_in_country = {
+				OR = {
+					is_produced_in_market = goods:iron
+					is_produced_in_market = goods:copper
+					is_produced_in_market = goods:tin
+					is_produced_in_market = goods:lead
+					is_produced_in_market = goods:coal
+				}
+			}
+		}
 	}
 
 	goods = { iron copper tin lead coal }
@@ -275,6 +450,14 @@ managed_forests = {
 	potential = { num_locations > 0 }
 	allow = {
 		NOT = { has_industry_promotion = industry_type:managed_forests }
+		OR = {
+			has_advance = pp_forest_reserves
+			any_market_present_in_country = {
+				OR = {
+					is_produced_in_market = goods:lumber
+				}
+			}
+		}
 	}
 
 	goods = { lumber }
@@ -288,6 +471,7 @@ agrarian_improvement = {
 	potential = { num_locations > 0 }
 	allow = {
 		NOT = { has_industry_promotion = industry_type:agrarian_improvement }
+		has_advance = pp_heavy_plough
 	}
 	location_modifier = {
 		local_peasants_food_consumption = -0.05
@@ -300,8 +484,9 @@ land_reclamation = {
 	potential = { num_locations > 0 }
 	allow = {
 		NOT = { has_industry_promotion = industry_type:land_reclamation }
+		has_advance = windmills_advance
 	}
 	location_modifier = {
-		local_monthly_development = 0.0005
+		local_monthly_development = 0.0001
 	}
 }

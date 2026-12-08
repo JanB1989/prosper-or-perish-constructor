@@ -1,0 +1,37 @@
+﻿# Industry gates (2026-12-08, Jan's demand overhaul): three advances open Promote Industry types that history places
+# late (config/industries.csv, column advance; an industry opens with its advance or where its goods are produced). The
+# industry itself shows no unlock line on the advance, so each advance carries one small line of its own and its
+# description names the industry it opens. Each hangs under the production root of an institution of its age, never in
+# the institution-free part (config/institution_trees.toml, AGENTS.md "No Economy in the Free Trees").
+# Research cost: the age's normal one. Icons: vanilla advances on the same subject. AI weight: the AI does not value the
+# industry an advance opens, so each carries a plain weight.
+
+# Age of Renaissance: forests reserved and cut in turn for the fleet (Venice's Arsenal forests, later Colbert's 1669
+# ordinance); opens the Managed Forests industry.
+pp_forest_reserves = {
+	age = age_2_renaissance
+	icon = lumber_improvements_discovery
+	requires = banking_advance
+	ship_build_speed = 0.05
+	ai_weight = { add = 100 }
+}
+
+# Age of Reformation: the crown's tobacco monopoly (Spain's estanco 1636, France 1674); opens the Tobacco Monopoly
+# industry (also open where tobacco is produced in one of the country's markets).
+pp_tobacco_estanco = {
+	age = age_4_reformation
+	icon = royal_revenue
+	requires = global_trade_advance
+	global_tobacco_output_modifier = 0.05
+	ai_weight = { add = 100 }
+}
+
+# Age of Absolutism: crown manufactories for the court's furnishings and porcelain (Gobelins 1667, Meissen 1710); opens
+# the Furnishings industry, and Porcelain and Lacquer for countries whose markets make neither.
+pp_royal_manufactures = {
+	age = age_5_absolutism
+	icon = cas_royal_factories
+	requires = manufactories_advance
+	grant_industry_promotion_cost_modifier = -0.1
+	ai_weight = { add = 100 }
+}

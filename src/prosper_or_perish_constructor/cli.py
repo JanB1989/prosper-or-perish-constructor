@@ -443,6 +443,16 @@ def _build_parser() -> argparse.ArgumentParser:
         _pop_demand,
     )
     pop_demand_cmd.add_argument("action", choices=("apply", "check"), help="apply writes the files; check reports whether they are current and any problem.")
+    industries_cmd = _add_command(
+        subcommands,
+        "industries",
+        "Promote Industry from config/industries.csv: the industry types (a same-path copy of vanilla's "
+        "in_game/common/industry_types/01_industries.txt) and their names and descriptions (part of finalize).",
+        _industries,
+    )
+    industries_cmd.add_argument("action", choices=("apply", "check", "pin"),
+                                help="apply writes the files; check reports whether they are current and any problem; "
+                                     "pin records the hashes of the vanilla files the pass replaces (after a game update).")
     ship_build = _add_command(
         subcommands,
         "ship-build",
@@ -1550,6 +1560,36 @@ def _pop_demand(args: argparse.Namespace, extra: Sequence[str], repo: Path, proj
     return 1 if result.problems or off else 0
 
 
+def _industries(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
+    if extra:
+        raise SystemExit("industries does not accept extra arguments.")
+    from prosper_or_perish_constructor import industries
+    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
+
+    if args.action == "pin":
+        pins = industries.write_pins(repo, vanilla_root(repo, project))
+        print(f"industries: {len(pins)} vanilla files pinned in {industries.PINS_PATH}.")
+        return 0
+    result = industries.apply(repo, _project_mod_root(repo, project), vanilla_root(repo, project),
+                              write=args.action == "apply")
+    print(industries.summary(result, args.action))
+    for path in result.files_changed:
+        print(f"  {path}")
+    off = args.action == "check" and bool(result.files_changed)
+    return 1 if result.problems or off else 0
+
+
+def _apply_industries(repo: Path, project: Path, mod_root: Path) -> None:
+    """Finalize: the industry types and their text (before the text passes); fatal on a problem."""
+    from prosper_or_perish_constructor import industries
+    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
+
+    result = industries.apply(repo, mod_root, vanilla_root(repo, project))
+    print(industries.summary(result), flush=True)
+    if result.problems:
+        raise SystemExit("industries: " + "; ".join(result.problems))
+
+
 def _apply_pop_demand(repo: Path, project: Path, mod_root: Path) -> None:
     """Finalize: after every pass that writes goods demand (the goods copies of the World Builder stage, the hand-written
     injects, the stockpile and peasant files); fatal on a problem (a second owner of a `set` good's demand)."""
@@ -2448,6 +2488,7 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
     print(advance_research_cost.summary(*advance_research_cost.apply(repo, project, mod_root, vanilla_root(repo, project))),
           flush=True)
     _apply_pop_demand(repo, project, mod_root)   # last writer of goods demand; before the start stock, which reads it
+    _apply_industries(repo, project, mod_root)   # writes text: before loc_replace and loc_languages
     from prosper_or_perish_constructor import start_market_stock
 
     print(_start_stock_line(start_market_stock.apply(repo, project, mod_root, vanilla_root(repo, project))), flush=True)

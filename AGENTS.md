@@ -1183,10 +1183,19 @@ start market stock; spec `pp_workspace/demand_overhaul/SPEC_v1.md`).
   unit and the wealth gate (`threshold_upper` for nobles / clergy / burghers, `threshold_lower` for the rest, empty =
   none; the optional last column overrides one pop type, e.g. `burghers=1.5`); mode `keep` = vanilla + the mod's other
   layers, untouched (the staple foods, camels included). A good not in the table is untouched too.
-  `config/pop_demand_regions.csv` (`good,scope,key,factor`, scope continent / sub_continent / region / climate / winter,
-  `set` goods only): replaces the entry of the same key in the good's own `*_demand_modifier`, keeps the others; an
-  unknown key (vanilla map definitions, vanilla + mod climates) is an error. `[pop_demand] pops_pay` =
-  `NPop.POP_NEEDS_INCOME_SCALE` (marker block in `pp_defines_adjustments.txt`).
+  `config/pop_demand_regions.csv` (`good,scope,key,factor[,confidence][,note][,source]`; the optional columns are kept
+  by the file and ignored by the writer; scope continent / sub_continent / region / climate / winter / topography, `set`
+  goods only; the game has no vegetation scope): **a row owns its good's block of that scope** (since 2026-12-08): the
+  goods copy carries one block of that scope with exactly the table's keys, vanilla's block of the scope is dropped,
+  and a hand-written mod file that still writes the scope for that good is a problem (`apply` reports it, finalize
+  stops); scopes without a row stay as vanilla and the mod make them (lumber keeps vanilla's winter and mountains: its
+  base is 0, no rows). An unknown key (vanilla map definitions, vanilla + mod climates, vanilla + mod topographies) is
+  an error. The 62 researched climate / winter / topography rows came from
+  `pp_workspace/demand_overhaul/geo/pop_demand_geo.csv` (lumber skipped; cloth's 8 rows replaced by the sourced ones,
+  plus hot_semi_arid); removed for them: the fur winter and climate blocks of the TRY_INJECT in
+  `pp_goods_adjustments.txt`; vanilla's winter blocks of coal, salt, cloth, fur, beeswax and the mountains rows of coal
+  and fur are replaced by the table's. `[pop_demand] pops_pay` = `NPop.POP_NEEDS_INCOME_SCALE` (marker block in
+  `pp_defines_adjustments.txt`).
 - Write form: every vanilla goods file defining a `set` good gets a same-name copy (the writer of the
   `location_potential` copies, `raw_material_placement.goods_copies`; `02_produced_goods.txt` is new) where that good's
   own `demand_add` / `demand_multiply` / `wealth_impact_threshold` are replaced by ONE plain `demand_add` (all eight types)
@@ -1231,6 +1240,45 @@ start market stock; spec `pp_workspace/demand_overhaul/SPEC_v1.md`).
   (only religion replaces are proven); an INJECT of the block into an object without one works; a noble's pop needs
   tooltip shows Religion / Culture / Clergy at the table's multiplier; the national modifier shows in the Country row
   as x(1 + sum) with the age line; it survives forming a new tag.
+
+## Promote Industry Table (2026-12-08, Jan's demand overhaul; not tested in game)
+
+One table owns the industry types of the Promote Industry system (`industries.py`, `uv run ppc industries
+apply|check|pin`, run by finalize after the pop demand pass, before the text passes). Mechanics:
+`pp_workspace/demand_overhaul/industry/mechanics.txt`; proposal and sources: `industries_proposal.csv`, `history_notes.txt`
+in the same folder.
+- `config/industries.csv` (`industry,goods,output,pop_demand,once_per_country,location_modifier,country_modifier,name,
+  description,note,color`): goods space separated (may be empty); modifiers `key = value` pairs separated by `;`;
+  color = three hsv numbers. 22 industries: vanilla's luxury and beverages are split (glassmaking + fine_ceramics,
+  brewing + viticulture) and 14 are new; `output` 0.05 (vanilla's `industry_promotion_output`) for every industry with
+  goods, pop_demand per industry (0.05-0.25; mines and smelters 0); bespoke lines on seven industries (metalwork build
+  efficiency, paper literacy, naval ship build speed, apothecaries disease resistance, arms artillery cost, tobacco tax
+  efficiency, studs heavy cavalry reinforce cost); agrarian_improvement and land_reclamation have no goods list, only
+  a location line. Four proposal keys were renamed because vanilla uses them as text keys already (glassworks ->
+  glassmaking, tobacco -> tobacco_monopoly, mining -> mines_and_smelters, forestry -> managed_forests): the industry's
+  name is the text key `<industry>`, its description `<industry>_desc`.
+- Checks: every good exists and sits in at most one industry, every good of a vanilla industry is in one; every
+  modifier key exists (vanilla, DLC, mod modifier types) in the right category (location / country); no merchant
+  capacity line (it crashed the AI valuation on a static modifier); numbers at most five decimals; names unique, no
+  numbers in the text; colours distinct; an industry key must not be another vanilla text key.
+- Write form: `in_game/common/industry_types/01_industries.txt`, a same-path copy that replaces vanilla's file wholesale
+  (the only form that removes vanilla's luxury and beverages; the table is the single source). Text: new keys in
+  `main_menu/localization/english/pp_industries_l_english.yml`, vanilla keys (the six kept industries, the
+  `game_concept_industry_promotion_desc`) in `localization/replace/english/pp_industries_l_english.yml`; a text equal
+  to vanilla's is not written (Furnishings). `tests/industries_vanilla_pins.csv` pins vanilla's 01_industries.txt,
+  readme.txt and industry_types_l_english.yml (`ppc industries pin` after porting a game update).
+- How grants stack in the engine: per grant the area's locations owned by the granting country get
+  `local_<good>_output_modifier = output` per good (RGOs and buildings), and the country gets
+  `global_<good>_pop_demand = pop_demand` per good **per grant** (measured in run 4d1153be: Yuan's three luxury grants
+  gave x(1 + 3 x 0.5)). Hence **once per country**: every industry carries `allow = { NOT = { has_industry_promotion =
+  industry_type:<self> } }`, so one country holds each industry in one area only and the demand line cannot stack.
+  Several industries in one area stay possible.
+- To change: edit `config/industries.csv`, `uv run ppc industries apply`, `uv run pytest tests/test_industries.py`.
+- Open, for one in-game look (one test game, mechanics.txt section 7 lists the steps): `has_industry_promotion` is
+  valid in `allow` and does not revoke the industry's own grant if the engine re-checks `allow` later; an industry
+  without goods loads, shows in the picker and applies its location line; the bespoke blocks merge with the generated
+  lines (tooltip "For locations in area" / "For country"); the AI ever picks a no-goods industry (its score counts
+  only valued modifiers, likely 0); the concept text shows.
 
 ## Schools Run on Books (2026-11-30, Jan)
 

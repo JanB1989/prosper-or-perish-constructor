@@ -6,7 +6,9 @@ religion groups, cultures, culture groups, clergy, countries) from `config/pop_d
 What the table owns. A good with mode `set` gets exactly the table's base demand per pop type (`demand_add`), its
 wealth gate per pop type (`wealth_impact_threshold`: `threshold_upper` for the pop types with `upper = yes`, nobles,
 clergy and burghers, `threshold_lower` for the other five; empty = no gate) and the region factors of the regions file,
-whatever vanilla or any other layer of the mod said. A good with mode `keep`, or not in the table, is left exactly as
+whatever vanilla or any other layer of the mod said. A regions row OWNS its good's block of that scope (continent,
+sub-continent, region, climate, winter, topography): the written block holds exactly the table's keys of that scope,
+and no other line of that scope survives, from vanilla or from a hand-written mod file. A good with mode `keep`, or not in the table, is left exactly as
 vanilla and the mod's other files make it (the staple foods). `pops_pay` is the define `NPop.POP_NEEDS_INCOME_SCALE`
 (what an estate pays: consumed x price x this). The numbers of the `REPLACE:pop_demand` list are 1 for every `set` good
 (measured: the engine does not apply them; the list's membership is what puts a good into the pops' demand lists).
@@ -16,8 +18,9 @@ mechanism and the same writer as the copies without `location_potential`, `world
 file of the same relative path replaces vanilla's file, a `REPLACE:` of a good is ignored by the engine). In the copy,
 each `set` good's own `demand_add`, `demand_multiply` and `wealth_impact_threshold` statements are removed and ONE
 plain `demand_add` block with the final value of all eight pop types (0 written out) and one
-`wealth_impact_threshold` block are written instead; a region factor replaces the entry of the same key in the good's
-own block. No other file may write those keys for a `set` good: the hand-written injects (pp_goods_adjustments.txt),
+`wealth_impact_threshold` block are written instead; each scope the regions file names for the good is written as one
+block with exactly the table's keys (the good's own block of that scope is removed). No other file may write those keys
+for a `set` good: the hand-written injects (pp_goods_adjustments.txt),
 the stockpile prices pass (its per-good `demand_multiply all`) and the peasant pass (`demand_multiply peasants`) skip
 `set` goods, and `apply`/`check` report any file that still does. So for a `set` good the engine sees one add per pop
 type and no multiply at all.
@@ -58,6 +61,7 @@ DEFINE_END = "\t# <<< pop_demand"
 VANILLA_DEFINES = Path("loading_screen/common/defines/00_defines.txt")
 MAP_DEFINITIONS = Path("in_game/map_data/definitions.txt")
 CLIMATES = Path("in_game/common/climates")
+TOPOGRAPHY = Path("in_game/common/topography")
 
 POP_TYPES = ("nobles", "clergy", "burghers", "laborers", "soldiers", "peasants", "tribesmen", "slaves")
 COLUMNS = ("good", "mode", *POP_TYPES, "threshold_upper", "threshold_lower", "note")
@@ -65,12 +69,15 @@ COLUMNS = ("good", "mode", *POP_TYPES, "threshold_upper", "threshold_lower", "no
 # where vanilla gates one upper class differently (amber, pearls: nobles 1, burghers 1.5)
 OVERRIDE_COLUMN = "threshold_by_type"
 REGION_COLUMNS = ("good", "scope", "key", "factor")
+# optional columns after the four (any subset, this order): kept by the file, ignored by the writer
+REGION_OPTIONAL = ("confidence", "note", "source")
 SCOPE_KEYS = {
     "continent": "continent_demand_modifier",
     "sub_continent": "sub_continent_demand_modifier",
     "region": "region_demand_modifier",
     "climate": "climate_demand_modifier",
     "winter": "winter_demand_modifier",
+    "topography": "topography_demand_modifier",
 }
 WINTER = ("none", "mild", "normal", "severe")
 BASE_KEYS = ("demand_add", "demand_multiply", "wealth_impact_threshold")
@@ -416,8 +423,11 @@ def load_table(repo: Path, project: Path | None) -> Table:
     seen = set()
     with (repo / REGIONS).open(encoding="utf-8", newline="") as fh:
         reader = csv.DictReader(_rows(fh))
-        if tuple(reader.fieldnames or ()) != REGION_COLUMNS:
-            raise PopDemandError(f"{REGIONS}: columns must be {','.join(REGION_COLUMNS)}")
+        names = tuple(reader.fieldnames or ())
+        extra = names[len(REGION_COLUMNS):]
+        if names[:len(REGION_COLUMNS)] != REGION_COLUMNS or extra != tuple(c for c in REGION_OPTIONAL if c in extra):
+            raise PopDemandError(f"{REGIONS}: columns must be {','.join(REGION_COLUMNS)} and optionally, in this order, "
+                                 f"{','.join(REGION_OPTIONAL)}")
         for raw in reader:
             good, scope, key = raw["good"].strip(), raw["scope"].strip(), raw["key"].strip()
             where = f"{REGIONS} {good} {scope} {key}"
@@ -440,7 +450,7 @@ def load_table(repo: Path, project: Path | None) -> Table:
 
 def geography(vanilla_root: Path, mod_root: Path) -> dict[str, frozenset[str]]:
     """Valid keys per scope: vanilla's continents / sub-continents / regions (map definitions, depth 1-3), the
-    climates of vanilla and the mod, the four winter classes."""
+    climates and topographies of vanilla and the mod, the four winter classes."""
     game = game_root(vanilla_root)
     text = _read(game / MAP_DEFINITIONS)
     levels: dict[int, set[str]] = {1: set(), 2: set(), 3: set()}
@@ -453,8 +463,9 @@ def geography(vanilla_root: Path, mod_root: Path) -> dict[str, frozenset[str]]:
 
     walk(0, len(text), 1)
     climates = set(load_objects(merged_files(game, mod_root, CLIMATES)))
+    topographies = set(load_objects(merged_files(game, mod_root, TOPOGRAPHY)))
     return {"continent": frozenset(levels[1]), "sub_continent": frozenset(levels[2]), "region": frozenset(levels[3]),
-            "climate": frozenset(climates), "winter": frozenset(WINTER)}
+            "climate": frozenset(climates), "winter": frozenset(WINTER), "topography": frozenset(topographies)}
 
 
 def validate(table: Table, vanilla_root: Path, mod_root: Path) -> list[str]:
@@ -467,7 +478,7 @@ def validate(table: Table, vanilla_root: Path, mod_root: Path) -> list[str]:
     valid = geography(vanilla_root, mod_root)
     for r in table.regions:
         if r.key not in valid[r.scope]:
-            problems.append(f"{REGIONS}: {r.good} {r.scope} key {r.key!r} does not exist in vanilla")
+            problems.append(f"{REGIONS}: {r.good} {r.scope} key {r.key!r} does not exist in vanilla or the mod")
     listed = pop_demand_list(vanilla_root, mod_root)
     for good, row in table.owned.items():
         if good not in listed and any(v > 0 for v in row.values.values()):
@@ -491,15 +502,12 @@ def _line_span(text: str, start: int, end: int) -> tuple[int, int]:
 
 def rewrite_good(text: str, body: tuple[int, int], row: Row, regions: dict[str, dict[str, Decimal]],
                  upper: dict[str, bool], indent: str = "\t") -> str:
-    """The good's body (text[body[0]:body[1]]) with its demand lines replaced by the table's."""
+    """The good's body (text[body[0]:body[1]]) with its demand lines replaced by the table's: every block of a scope the
+    table names for the good is removed and written again with exactly the table's keys (the table owns the scope)."""
     start, end = body
     cuts: list[tuple[int, int]] = []
-    merged: dict[str, dict[str, str]] = {}
     for key, a, b, value in statements(text, start, end):
-        if key in BASE_KEYS:
-            cuts.append(_line_span(text, a, b))
-        elif key in regions and isinstance(value, tuple):
-            merged[key] = {k: v for k, _, _, v in statements(text, *value) if k and isinstance(v, str)}
+        if key in BASE_KEYS or key in regions:
             cuts.append(_line_span(text, a, b))
     inner = text[start:end]
     for a, b in sorted(cuts, reverse=True):
@@ -514,10 +522,8 @@ def rewrite_good(text: str, body: tuple[int, int], row: Row, regions: dict[str, 
         lines += [f"{indent}\t{t} = {fmt_units(v)}" for t, v in gates.items()]
         lines.append(f"{indent}}}")
     for key, factors in regions.items():
-        entries = dict(merged.get(key, {}))
-        entries.update({k: fmt_units(int(v * UNIT)) for k, v in factors.items()})
         lines.append(f"{indent}{key} = {{")
-        lines += [f"{indent}\t{k} = {v}" for k, v in entries.items()]
+        lines += [f"{indent}\t{k} = {fmt_units(int(v * UNIT))}" for k, v in factors.items()]
         lines.append(f"{indent}}}")
     inner = inner.rstrip() + "\n"
     return text[:start] + inner + "\n".join(lines) + "\n" + text[end:]
@@ -550,7 +556,8 @@ def goods_transform(repo: Path, mod_root: Path, vanilla_root: Path):
 
 
 def other_layers(table: Table, mod_root: Path, generated: set[str]) -> list[str]:
-    """Mod goods files (not the generated copies) that still write a `set` good's demand keys or a region key the table owns."""
+    """Mod goods files (not the generated copies) that still write a `set` good's demand keys or a block of a scope the
+    regions table owns for that good (a second block of the scope would add to or override the table's)."""
     problems = []
     folder = Path(mod_root) / GOODS_DIR
     for path in sorted(folder.glob("*.txt")):

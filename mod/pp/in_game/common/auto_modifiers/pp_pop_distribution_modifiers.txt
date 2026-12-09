@@ -7,12 +7,14 @@ TRY_INJECT:burghers_percentage_in_country = {
     global_monthly_prosperity = 0.002
     global_merchant_capacity_modifier = 1.0
     # 2026-11-30, Jan: a very slight shift towards Capital Economy. An inject adds to vanilla's line: 0.5 + 0.1 = 0.6 x the
-    # burgher share, and for the peasants 0.1 - 0.01 = 0.09 x their share towards Traditional Economy.
+    # burgher share, and for the peasants 0.1 - 0.04 = 0.06 x their share towards Traditional Economy (0.09 until
+    # 2026-12-09, Jan: a couple more capital economies late; PP's peasants are 85-90 % of people and its burghers about
+    # 1 %, so the peasant line alone set the drift, about 9.5 points a decade towards Traditional in run ac3b60ce).
     monthly_towards_capital_economy = 0.1
 }
 TRY_INJECT:peasants_percentage_in_country = {
     global_institution_growth_modifier = -0.00350
-    monthly_towards_traditional_economy = -0.01
+    monthly_towards_traditional_economy = -0.04
 }
 # EU5 1.4 scales this modifier by 20 x the soldier share (capped at 1, reached at 5 % soldiers); 0.05 keeps the
 # 1.3 effect of +1.00 x the share up to that cap

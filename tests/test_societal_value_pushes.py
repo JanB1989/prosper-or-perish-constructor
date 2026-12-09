@@ -23,6 +23,14 @@ def test_default_employment_system_pushes_a_fifth_of_vanilla() -> None:
 
 def test_pop_share_pushes_shift_only_slightly() -> None:
     path = MOD / "auto_modifiers" / "pp_pop_distribution_modifiers.txt"
-    # an inject adds to vanilla's line: burghers 0.5 + 0.1, peasants 0.1 - 0.01
+    # an inject adds to vanilla's line: burghers 0.5 + 0.1, peasants 0.1 - 0.04 (0.01 until 2026-12-09)
     assert "monthly_towards_capital_economy = 0.1" in _lines(path, "TRY_INJECT:burghers_percentage_in_country = {", "\n}")
-    assert "monthly_towards_traditional_economy = -0.01" in _lines(path, "TRY_INJECT:peasants_percentage_in_country = {", "\n}")
+    assert "monthly_towards_traditional_economy = -0.04" in _lines(path, "TRY_INJECT:peasants_percentage_in_country = {", "\n}")
+
+
+def test_subjects_do_not_push_their_overlord_towards_decentralization() -> None:
+    """2026-12-09, Jan: a country's centralization must not follow its number of vassals and fiefdoms."""
+    for name in ("pp_vassal.txt", "pp_fiefdom.txt"):
+        text = (MOD / "subject_types" / name).read_text(encoding="utf-8-sig")
+        code = "\n".join(line.split("#", 1)[0] for line in text.splitlines())
+        assert "monthly_towards_decentralization" not in code, name

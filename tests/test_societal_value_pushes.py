@@ -34,3 +34,12 @@ def test_subjects_do_not_push_their_overlord_towards_decentralization() -> None:
         text = (MOD / "subject_types" / name).read_text(encoding="utf-8-sig")
         code = "\n".join(line.split("#", 1)[0] for line in text.splitlines())
         assert "monthly_towards_decentralization" not in code, name
+
+
+def test_traditional_economy_agendas_of_nobles_and_peasants_at_half_chance() -> None:
+    """2026-12-09, Jan: the uncapped +5 agenda steps of two estates ratcheted nearly every country to Traditional."""
+    path = MOD / "parliament_agendas" / "pp_parliament_agenda_adjustments.txt"
+    for agenda in ("pa_move_towards_traditional_economy_nobles", "pa_move_towards_traditional_economy_peasants"):
+        lines = _lines(path, f"TRY_REPLACE:{agenda} = {{", "\n}")
+        assert "chance = 5" in lines, agenda
+        assert "value = societal_value_minor_move_to_right" in lines, agenda

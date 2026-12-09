@@ -84,7 +84,8 @@ def test_free_economy_exceptions_hang_under_their_parent(config: it.Config, resu
     """Jan's exceptions (2026-12-03): the Rotherham plough keeps its food relief in the free tree, four steps down under
     Crown Power, so every region gets it about 1750-1765 (behind the Enlightenment it never reached Asia). Each stays
     outside every institution, hangs under exactly its named parent and keeps its economy."""
-    assert config.free_economy == {"rotherham_plough": "crown_power_advance_revolutions", **AGE_FARMING_ROOTS}
+    assert config.free_economy == {"rotherham_plough": "crown_power_advance_revolutions", **AGE_FARMING_ROOTS,
+                                   "pp_poor_relief_advance": "pharmacology_advance"}  # the Alms Kitchen (2026-12-09)
     inside = it.inside_institutions(after)
     for key, parent in config.free_economy.items():
         assert result.free_economy[key] == parent

@@ -108,7 +108,7 @@ BUILD_PAYBACK_MIN_PROFIT = 0.05   # profit per level per month counted at least 
 # the mod's internal goods: accounting goods pinned at their price floor that no one trades or consumes (in_game/common/
 # goods/pp_goods_*.txt). The market, the goods ledger, the markets ledger's surplus/demand icons and the trade-order
 # goods picker skip them; tooltips, building panels and production methods still show them.
-INTERNAL_GOODS = ("offset", "logistics", "local_food", "province_food_sales")
+INTERNAL_GOODS = ("offset", "logistics", "local_food", "province_food_sales", "pp_alms")
 INTERNAL_GOODS_TEMPLATE = "pp_hide_internal_goods"
 INTERNAL_GOODS_GUI = "shared/pp_internal_goods.gui"
 MARKET_GOODS = "panels/market/market_goods.gui"

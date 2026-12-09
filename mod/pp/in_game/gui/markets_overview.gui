@@ -228,9 +228,9 @@
 
 												dynamicgridbox = {
 													flipdirection = yes
-													datamodel_wrap = 9
+													datamodel_wrap = 10
 													ignoreinvisible = yes
-													datamodel = "[DataModelFirst(Market.GetSurplusGoods, '(int32)9')]"
+													datamodel = "[DataModelFirst(Market.GetSurplusGoods, '(int32)10')]"
 													item = {
 														icon = {
 															size = { 24 24 }
@@ -261,9 +261,9 @@
 
 												dynamicgridbox = {
 													flipdirection = yes
-													datamodel_wrap = 9
+													datamodel_wrap = 10
 													ignoreinvisible = yes
-													datamodel = "[DataModelFirst(Market.GetHighestDemandGoods, '(int32)9')]"
+													datamodel = "[DataModelFirst(Market.GetHighestDemandGoods, '(int32)10')]"
 													item = {
 														icon = {
 															size = { 24 24 }

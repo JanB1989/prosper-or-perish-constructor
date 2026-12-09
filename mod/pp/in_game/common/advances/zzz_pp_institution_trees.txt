@@ -3682,6 +3682,47 @@ REPLACE:zab_biskra_fair = {
 
 # economy kept in the free tree on purpose ([free_economy]): under the advance named there
 
+REPLACE:pp_agricultural_manuals_advance = {
+	age = age_5_absolutism
+	icon = dan_danish_agriculture
+	requires = sanitation_advance
+	global_peasants_food_consumption = -0.06
+	ai_weight = { add = 300 }
+}
+
+REPLACE:pp_double_cropping_advance = {
+	age = age_3_discovery
+	icon = ayu_floating_rice
+	requires = surgery_advance
+	global_peasants_food_consumption = -0.05
+	ai_weight = { add = 300 }
+}
+
+REPLACE:pp_green_manuring_advance = {
+	age = age_4_reformation
+	icon = fla_prospering_agriculture
+	requires = pharmacology_advance
+	global_peasants_food_consumption = -0.05
+	ai_weight = { add = 300 }
+}
+
+REPLACE:pp_poor_relief_advance = {
+	age = age_4_reformation
+	icon = church_councils
+	requires = pharmacology_advance
+	unlock_building = pp_alms_kitchen
+	peasants_estate_target_satisfaction = 0.01
+	ai_weight = { add = 300 }
+}
+
+REPLACE:pp_selective_breeding_advance = {
+	age = age_6_revolutions
+	icon = zmw_experienced_cattle_herder
+	requires = vaccination_advance
+	global_peasants_food_consumption = -0.06
+	ai_weight = { add = 300 }
+}
+
 REPLACE:rotherham_plough = {
 	age = age_6_revolutions
 	icon = expanded_supply_trains

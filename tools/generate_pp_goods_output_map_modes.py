@@ -34,6 +34,7 @@ GOODS_WITHOUT_OUTPUT_MAP_MODES = {
     "offset",
     "logistics",
     "manual_labor",
+    "pp_alms",  # the Alms Kitchen's hidden output, held at its maximum price
 }
 
 

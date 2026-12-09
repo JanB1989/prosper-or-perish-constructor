@@ -66,7 +66,8 @@ def test_constructor_owned_unlocks_do_not_depend_on_age_focus_advances() -> None
 # Advances after age one that unlock constructor buildings without an institution behind them, each by a decision:
 # pp_day_labour (2026-11-28, Jan): the labour yards' unlock, "something that pretty much almost everyone can research",
 # in the second age's general part so the game start cannot build yards while labour is not short anywhere.
-INSTITUTION_FREE_BY_DECISION = frozenset({"pp_day_labour"})
+# pp_poor_relief_advance (2026-12-09, Jan): the Alms Kitchen comes for everyone in the Age of Reformation
+INSTITUTION_FREE_BY_DECISION = frozenset({"pp_day_labour", "pp_poor_relief_advance"})
 
 
 def test_constructor_owned_unlocks_after_age_one_have_institution_gated_ancestry() -> None:

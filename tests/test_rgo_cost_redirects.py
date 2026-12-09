@@ -79,6 +79,7 @@ def test_pop_rgo_building_cost_classification_uses_raw_material_methods() -> Non
         "purveyors_store": "pp_purveyors_store_price",
         "grange": "pp_grange_price",
         "tavern": "pp_tavern_price",
+        "pp_alms_kitchen": "pp_alms_kitchen_price",  # clergy estate kitchen (2026-12-09)
         "granary": "pp_granary_price",   # own price since 2026-10-06 (af413ddc: 75 gold, province capitals only)
 
         "hired_labor_yard": "pp_hired_labor_yard_price",

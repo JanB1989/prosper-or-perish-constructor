@@ -1,0 +1,7 @@
+﻿# Market scope: give the market the Alms sink unless it has it (goods_demand/pp_alms_sink.txt).
+pp_add_alms_sink = {
+	if = {
+		limit = { NOT = { has_temporary_demand = demand:pp_alms_sink } }
+		add_temporary_demand = { type = demand:pp_alms_sink scale = 1 years = 600 }
+	}
+}

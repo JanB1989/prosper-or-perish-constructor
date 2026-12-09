@@ -1,0 +1,8 @@
+﻿l_english:
+  pp_alms: "Alms"
+  pp_alms_desc: "The charity a religious house hands out: bread, pottage and preserved food for the poor. Only the [ShowBuildingTypeName('pp_alms_kitchen')|e] makes it. It is wanted in every market far beyond what is given, so it always fetches its highest price, and nobody buys it: you can ignore it."
+  pp_poor_relief_advance: "Poor Relief"
+  pp_poor_relief_advance_desc: "Towns and religious houses no longer leave the poor to chance alms at the gate. They keep lists of the needy, collect for them and feed them every day. The clergy [estate|e] may now build an [ShowBuildingTypeName('pp_alms_kitchen')|e] in [towns_and_cities|e]."
+  PP_ALMS_KITCHEN_LEVEL_DEVELOPMENT: "[development|E]"
+  PP_ALMS_KITCHEN_LEVEL_CATHEDRAL: "[ShowBuildingTypeName('cathedral')|e]"
+  PP_ALMS_KITCHEN_LEVEL_RELIGIOUS_HOUSE: "[ShowBuildingTypeName('madrasa')|e], [ShowBuildingTypeName('orthodox_monastery')|e], [ShowBuildingTypeName('miaphysite_monastery')|e] or [ShowBuildingTypeName('fortress_church')|e]"

@@ -1,0 +1,8 @@
+﻿# The sink that holds Alms at its maximum price (goods/pp_goods_alms.txt). Added to every market as a temporary
+# demand (on_action/pp_alms_sink.txt). The price is at its cap once demand >= about 10 x supply; one Alms Kitchen level
+# makes 0.667 a month, so 5,000 covers about 750 levels in one market. Nobody pays for a temporary demand.
+pp_alms_sink = {
+	pp_alms = 5000
+	hidden = yes
+	category = special_demands
+}

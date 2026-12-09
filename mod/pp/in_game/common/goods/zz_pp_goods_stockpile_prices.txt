@@ -1,6 +1,6 @@
 ﻿# Prosper or Perish - stockpile prices (branch stockpile-prices). Written by ppc stockpile apply from [stockpile_prices]
 # in constructor.toml; do not edit by hand.
-# Every default_market_price x1.55 (base_price_mult), the floor-pinned dummy goods (local_food, logistics, manual_labor, offset, province_food_sales) excepted.
+# Every default_market_price x1.55 (base_price_mult), the floor-pinned dummy goods (local_food, logistics, manual_labor, offset, pp_alms, province_food_sales) excepted.
 # A market with supply = demand sits at the default price with an empty stock and lower the more months of stock it holds.
 # Loads last (zz_), so it wins over the full copies and pp_goods_adjustments.txt. The comment is the value before the raise
 # and the [stockpile_prices.price_factor] on top (oversupplied goods a little cheaper, undersupplied dearer).

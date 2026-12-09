@@ -4967,6 +4967,8 @@ pp_advance_research_cost = {
 			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_pan_amalgamation_mines value = 24.65 }
 			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_pomological_orchard value = 40 }
 			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_pomological_orchard value = 27.2 }
+			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_poor_relief_advance value = 36.25 }
+			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_poor_relief_advance value = 24.65 }
 			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_potato_farm_advance_general value = 40 }
 			add_to_global_variable_map = { name = pp_advance_cost_past key = advance_type:pp_potato_farm_advance_general value = 27.2 }
 			add_to_global_variable_map = { name = pp_advance_cost key = advance_type:pp_public_kitchen value = 40 }

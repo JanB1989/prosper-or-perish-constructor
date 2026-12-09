@@ -125,7 +125,7 @@ PP_EU_GOODS_STEP_YARD_DESC: "In harbours and market centres merchants buy [pp_st
 PP_EU_GOODS_STEP_TRADED: "Traded"
 PP_EU_GOODS_STEP_TRADED_DESC: "Victuals keep and travel: they go to whichever market pays for them, like any other good."
 PP_EU_GOODS_STEP_FOOD: "Food Again"
-PP_EU_GOODS_STEP_FOOD_DESC: "A [ShowBuildingTypeName('tavern')|e] in a [province_capital|e] buys them and serves them to its province as [ShowGoodsName('local_food')|e], above all while the store runs low."
+PP_EU_GOODS_STEP_FOOD_DESC: "A [ShowBuildingTypeName('tavern')|e] in a [province_capital|e] buys them and serves them to its province as [ShowGoodsName('local_food')|e], above all while the store runs low. In [towns_and_cities|e] the clergy [estate|e] may build an [ShowBuildingTypeName('pp_alms_kitchen')|e] that feeds the poor from them too."
 PP_EU_GOODS_USERS: "Who Else Buys Victuals"
 PP_EU_GOODS_MILITARY_ROW: "#T Armies and fleets#!\nfor their buildings' upkeep"
 PP_EU_GOODS_CARRIERS_ROW: "#T Carriers#!\nto feed their crews"

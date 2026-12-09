@@ -2438,20 +2438,45 @@ Jan: "we need more population in North America earlier so that they can start th
   first-age price, 115 in PP), flat AI weight 60; still +1 %/yr growth and migration attraction 1. Jan: it must help
   colonies, never stand all over Europe (the first version, 25 % / 50 % and no continent, was replaced the same
   evening). Run 0b1f90e6: in 66 of 473 East Coast colony locations, 15 of 635 in Canada, none in South America.
-- **Cash-crop farms on colonial sites:** the six free cash-crop farms (`tobacco_farm`, `market_tobacco_farm`,
-  `sugarcane_farm`, `trapiche_sugarcane_farm`, `cotton_farm`, `market_cotton_farm`) stand on their raw material, and
-  in the Americas and Oceania also on their plantation's climate site (`pp_<crop>_plantation_site` + `continent`,
-  location_potential); `allow` needs the raw material, `pp_plantation_owner_allowed`, a location that is no climate
-  site or one outside the Americas and Oceania (both: a Resource Site of the crop). The first version had no continent
-  line and listed the farms on every warm Old World location (cotton 2,816, sugar 1,648, tobacco 1,920; blocked only by
-  `allow`); a player reported them buildable everywhere (Discord, 2026-12-09 22:24). Map:
-  https://claude.ai/artifact/RQ47mvb7ogjpC2DSE36Xed (`pp_workspace/cash_crop_sites`). The smaller start of
-  sugar and cotton farms on the zero-RGO line (190 / 66 levels, 325 / 111 before) is the 12-04 land of 20k a level;
-  both were in glut at the start of run 0b1f90e6 (price 0.25-0.28 of default, 15k in stock), so it was left. Old World tobacco,
-  sugar and cotton stay on their RGOs and sites (Europe made 135 % of its tobacco demand in run 28166d52).
+- **Cash-crop farms:** replaced by the next section (2026-12-10). The first version (12-09) put the plantation
+  climate site on the six free sugar / cotton / tobacco farms everywhere and listed them on every warm Old World
+  location (blocked only by an owner rule in `allow`; Discord report 2026-12-09 22:24); a continent limit followed
+  the same night and was rejected by Jan. The smaller start of sugar and cotton farms on the zero-RGO line
+  (190 / 66 levels, 325 / 111 before) is the 12-04 land of 20k a level; both were in glut at the start of run 0b1f90e6.
 - Watch in the next run: first American land of Portugal and Castile, England's colonial range and its first charters,
   East Coast people 1650-1750, Settlement levels in the Americas, colonies founded per decade (fewer, larger),
   American tobacco / sugar / cotton farm levels.
+
+
+## Cash-Crop Sites by Location Attributes (2026-12-10, Jan; not tested in game)
+
+Jan: where a cash crop stands is decided by the location's lasting attributes (climate, topography, vegetation,
+soil, fertility, river, coast, lake, raw material), never by region or continent and never by who owns it; researched
+with sources; an upgrade tier may stand on more locations than the tier before it. One Opus research agent per crop
+group wrote `pp_workspace/cash_crop_sites/specs/<good>.json` (stages per tier) and `research/<good>.md` (history by
+era with sources, hits, misses, false sites); `apply_sites.py` there writes them into a worktree (verifies every
+emitted trigger against the spec on the location table): `[[site_lines]]` in `config/crop_farms.toml` (rendered as
+`pp_<building>_new_sites` by `ppc crop-farms --write`), each tier's `location_potential` = OR { raw material (Resource
+Sites come with it), the new sites of every tier up to it }, the tier's description sentence, and
+`pp_<crop>_plantation_site` in `pp_plantation_site_triggers.txt`. Map with every crop's progression:
+https://claude.ai/artifact/RQ47mvb7ogjpC2DSE36Xed.
+
+- Widened (locations the tier adds): trapiche sugar farm +1,442 (age 3), market cotton +3,408, market tobacco
+  +2,975, terraced coffee grove +150, tea sorting garden +667, regulated sericulture farm +438, vineyard estate +290
+  (game start: one building). The free first tiers keep the raw material and Resource Sites.
+- Slave plantations: attribute sites only (sugar 1,539, cotton 3,212, tobacco 2,159 locations, each inside its farm
+  tier's set), no `allow` block: slaves to work them are the practical limit. `pp_plantation_owner_allowed` stays only
+  for the Settlement.
+- Kept on raw material + Resource Sites (no attribute rule fits their history): cocoa, pepper, cloves, saffron,
+  chili, dyes, incense, medicaments.
+- Main false sites (research notes): sugar outer Indonesia / Melanesia / Guinea (375); cotton Australia, Kongo, Chaco,
+  Iberia (788); tobacco Kongo, Chaco, Manchuria, Australia, Italy (758); tea southern Appalachians and Balkans (about
+  50); wine Maghreb (50); silk the American plains (54). Mediterranean sugar stays on its RGOs (opening that climate
+  would open southern Europe).
+- Found, not changed: 16 Resource Sites open too early (chili sites all `min_age` 1, clove sites in Zanzibar,
+  Reunion, Mauritius, Cayenne, Penang, Bengkulu at 1; proposed ages in `research/chili.md`, `research/cloves.md`).
+- Tests: `test_staple_sites.py` (site keys incl. fertility and river size; "It can also be built" sentence),
+  `test_building_upgrade_chains.py` (`_has_crop_gate`: no continent or owner term; plantation without allow).
 
 ## Slave Trade (2026-11-27, Jan; not tested in game)
 

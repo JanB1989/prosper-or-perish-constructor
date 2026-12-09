@@ -56,31 +56,13 @@ building:
     important_for_AI = no
     can_close = yes
 
-    # Colonies (2026-12-09, Jan: cash-crop farms on more sites, as the crop farms have): the raw material anywhere,
-    # and in the Americas and Oceania also the slave plantation's climate site, for colonial owners (allow). The
-    # Old World keeps the old rule; the first version listed the farm on every warm Old World location (Discord).
-    # The NOT and NOR lines let a Resource Site of the crop through (outside the climate, or in the Old World).
+    # Sites (2026-12-10, Jan: location attributes only, no region and no owner rule): the raw material (its
+    # Resource Sites come with it), and what this tier and the tiers below it add (pp_<building>_new_sites,
+    # config/crop_farms.toml [[site_lines]]; research pp_workspace/cash_crop_sites).
     location_potential = {
         OR = {
             raw_material = goods:tobacco
-            AND = {
-                pp_tobacco_plantation_site = yes
-                OR = {
-                    continent = continent:america
-                    continent = continent:oceania
-                }
-            }
-        }
-    }
-    allow = {
-        OR = {
-            raw_material = goods:tobacco
-            pp_plantation_owner_allowed = yes
-            NOT = { pp_tobacco_plantation_site = yes }
-            NOR = {
-                continent = continent:america
-                continent = continent:oceania
-            }
+            pp_market_tobacco_farm_new_sites = yes
         }
     }
 
@@ -147,7 +129,7 @@ advancements:
 localization:
   entries:
     market_tobacco_farm: Market Tobacco Farm
-    market_tobacco_farm_desc: Market tobacco farms organize field rows, air-cure leaves on racks, and sort packed hogsheads for regular sale.
+    market_tobacco_farm_desc: "Market tobacco farms organize field rows, air-cure leaves on racks, and sort packed hogsheads for regular sale. It can also be built on rich soil in warm climates with hot summers, on flat land, valleys and hills, but not in swamp, jungle or dry scrub."
     market_tobacco_farm_slot_0: Tobacco Fields
     market_tobacco_farm_slot_1: Sorting & Packing
     market_tobacco_farm_slot_2: Curing

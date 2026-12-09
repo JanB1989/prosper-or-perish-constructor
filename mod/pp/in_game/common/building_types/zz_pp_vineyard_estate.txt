@@ -14,15 +14,20 @@ city = yes
 megalopolis = yes
 build_time = village_build_time
 
+# Sites (2026-12-10, Jan: location attributes only, no region and no owner rule): the raw material (its
+# Resource Sites come with it), and what this tier and the tiers below it add (pp_<building>_new_sites,
+# config/crop_farms.toml [[site_lines]]; research pp_workspace/cash_crop_sites).
 location_potential = {
-    OR = { raw_material = goods:wine pp_great_site_allows_wine_age_1 = yes }
+    OR = {
+        OR = { raw_material = goods:wine pp_great_site_allows_wine_age_1 = yes }
+        pp_vineyard_estate_new_sites = yes
+    }
     NOT = { has_building = building_type:winery }
     NOT = { has_building = building_type:winery_manufactory }
 }
 
 construction_demand = farm_constructions
 ai_forbid_shutdown = no
-forbidden_for_estates = no
 important_for_AI = no
 
 unique_production_methods = {
@@ -69,10 +74,11 @@ modifier = {
     local_migration_attraction = 0.003
 	local_wine_output_modifier = -0.00259 # level scaling (config/level_scaling.toml)
 }
+	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_wine
 }
-	can_close = no # building_shutdown
 }
 # <<< eu5-building-pipeline:vineyard_estate:building

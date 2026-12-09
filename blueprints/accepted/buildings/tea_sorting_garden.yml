@@ -48,8 +48,14 @@ building:
     obsolete = tea_garden
     build_time = village_build_time
 
+    # Sites (2026-12-10, Jan: location attributes only, no region and no owner rule): the raw material (its
+    # Resource Sites come with it), and what this tier and the tiers below it add (pp_<building>_new_sites,
+    # config/crop_farms.toml [[site_lines]]; research pp_workspace/cash_crop_sites).
     location_potential = {
-        raw_material = goods:tea
+        OR = {
+            raw_material = goods:tea
+            pp_tea_sorting_garden_new_sites = yes
+        }
     }
 
     construction_demand = basic_construction_needs
@@ -125,7 +131,7 @@ localization:
     tea_sorting_garden_slot_1: Sorting & Packing
     tea_sorting_garden_slot_2: Withering & Firing
     tea_sorting_garden: Tea Sorting Garden
-    tea_sorting_garden_desc: Organized tea gardens add rolling tables, firing hearths, sorting trays, and packing sheds so finished leaves reach market in better order.
+    tea_sorting_garden_desc: "Organized tea gardens add rolling tables, firing hearths, sorting trays, and packing sheds so finished leaves reach market in better order. It can also be built on mild, wet hills and mountains under forest or marsh."
     pp_tea_sorting_garden: Tea Sorting Gardens
     pp_tea_sorting_garden_desc: Better tea handling combines withering, firing, sorting, and packing work around productive upland tea gardens.
     pp_tea_sorting_garden_base_tea: Tea Bushes

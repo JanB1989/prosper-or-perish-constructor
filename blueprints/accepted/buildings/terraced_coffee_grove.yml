@@ -55,8 +55,14 @@ building:
     obsolete = coffee_grove
     build_time = workshop_build_time
 
+    # Sites (2026-12-10, Jan: location attributes only, no region and no owner rule): the raw material (its
+    # Resource Sites come with it), and what this tier and the tiers below it add (pp_<building>_new_sites,
+    # config/crop_farms.toml [[site_lines]]; research pp_workspace/cash_crop_sites).
     location_potential = {
-        raw_material = goods:coffee
+        OR = {
+            raw_material = goods:coffee
+            pp_terraced_coffee_grove_new_sites = yes
+        }
     }
 
     construction_demand = workshop_construction
@@ -156,7 +162,7 @@ localization:
     pp_terraced_coffee_grove_great_site: Famed Coffee Slopes
     pp_terraced_coffee_grove_great_site_desc: "Coffee bushes climb hillsides whose beans are asked for by name in the coffee houses of distant ports. Pickers go over the slopes again and again to take each cherry when it is ripe. It can run only where a legendary site of [ShowGoodsName('coffee')|e] is known ([pp_great_sites|e])."
     terraced_coffee_grove: Terraced Coffee Grove
-    terraced_coffee_grove_desc: Terraced coffee groves step shaded trees across wet hillsides. Washing frames, pottery vessels, and woven drying mats keep cherries moving from harvest to cured beans.
+    terraced_coffee_grove_desc: "Terraced coffee groves step shaded trees across wet hillsides. Washing frames, pottery vessels, and woven drying mats keep cherries moving from harvest to cured beans. It can also be built on warm, wet tropical hills and mountains with rich soil."
     pp_terraced_coffee_grove: Terraced Coffee Groves
     pp_terraced_coffee_grove_base_coffee: Coffee Trees
     pp_terraced_coffee_grove_base_coffee_desc: "The trees themselves: what the coffee groves yield with plain picking before any washing."

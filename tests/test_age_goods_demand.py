@@ -42,12 +42,17 @@ def _demand(block: str) -> dict[str, float]:
     return {g: float(v) for g, v in re.findall(r"global_(\w+)_pop_demand\s*=\s*(-?[0-9.]+)", block)}
 
 
+# The mod's own values (2026-12-09, Jan: vanilla's late tea fashion reached East Asia, which drank tea from 1337 and
+# then wanted twice the tea it made; "massively reduced").
+PP_OWN = {"age_5_absolutism": {"tea": 0.25}, "age_6_revolutions": {"tea": 0.5}}
+
+
 def test_age_modifier_blocks_repeat_vanillas_goods_demand() -> None:
     vanilla = _blocks(_vanilla_ages())
     mod = _blocks(MOD_AGES.read_text(encoding="utf-8-sig"), "TRY_INJECT:")
     assert set(mod) == set(vanilla) and len(mod) == 6
     for age, body in vanilla.items():
-        want = {g: v for g, v in _demand(_sub(body, "goods_demand")).items() if v}
+        want = {g: v for g, v in _demand(_sub(body, "goods_demand")).items() if v} | PP_OWN.get(age, {})
         got = _demand(_sub(mod[age], "modifier"))
         got.pop("fur", None)   # the mod's own medieval fur fashion
         assert got == want, age

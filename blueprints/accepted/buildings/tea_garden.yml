@@ -32,8 +32,11 @@ building:
     is_foreign = no
     increase_per_level_cost = 0.14
     max_levels = farm_capacity_max_tea_garden
-    pop_type = laborers
-    employment_size = 1
+    # 2026-12-09 (Jan): peasants, not laborers: peasant households grew the bushes on hill plots. The gardens stood
+    # 77-89 % staffed beside idle peasants (run 0b1f90e6). The Tea Sorting Garden stays a laborer building.
+    # 0.8 = the laborers' size after the employment cut.
+    pop_type = peasants
+    employment_size = 0.8
     category = rgo_building_category
     custom_tags = { farming_capacity }
     icon = tea_garden

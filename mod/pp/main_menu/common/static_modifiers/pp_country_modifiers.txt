@@ -47,4 +47,15 @@ TRY_REPLACE:average_literacy = {
 	# the country (global_ = country category, added to each location's resistance). The Black Death is kept from
 	# getting weaker by the bubonic plague's start resistance (main_menu/setup/1337/19_diseases.txt).
 	global_disease_resistance = 0.5 # 0.25 until 2026-12-09 (Jan: later plague weaker through literacy)
+	# 2026-12-09 (Jan: demand should rise with literacy, slowly enough that buildings and estate income can follow; only
+	# from the mid game on): a reading country buys a little more of everything, and more books, paper, glass
+	# (spectacles, windows) and medicaments (physicians and apothecaries). Strength = the average 0..1, so the lines grow
+	# with it. Run ac3b60ce, people-weighted average literacy 3.9 % 1342, 7.1 % 1604, 11.9 % 1834 (W Europe 19.3, East
+	# Asia 10.5): all goods +2 % / +4 % / +6 % (W Europe +10 % in 1834). The per-good lines add to the good's own
+	# literacy factor (books and paper scale by each pop's literacy already).
+	global_pop_demand = 0.5
+	global_books_pop_demand = 1
+	global_medicaments_pop_demand = 1
+	global_paper_pop_demand = 0.5
+	global_glass_pop_demand = 0.5
 }

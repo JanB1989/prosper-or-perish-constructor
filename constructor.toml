@@ -249,7 +249,7 @@ gate = [{ culture = ["wu_culture","yue_wu_culture","wuzhou_culture","xuanzhou_cu
 [worldbuilder.improvement_development]
 # 2026-11-28 night (Jan, after run b46dfe26: the Yangtze delta went 32 -> 82 and Bengal 26 -> 69): 0.00003 -> 0.00002
 base_per_1000_people = 0.00002
-decay_per_point = 0.0001            # keep equal to the development static modifier's decay (a test checks it); 0.0003 for a few hours on 2026-11-28
+decay_per_point = 0.00008           # 0.0001 until 2026-12-09; keep equal to the development static modifier's decay (a test checks it); 0.0003 for a few hours on 2026-11-28
 
 # Weights by kind (2026-11-28, Jan: "a little bit dependent on the type of improvement"): works that reshape the land for
 # good weigh more, plain clearance 1, the field-management tiers (a way of farming more than a change of the land) less.

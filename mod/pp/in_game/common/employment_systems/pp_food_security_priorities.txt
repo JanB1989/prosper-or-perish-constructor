@@ -41,6 +41,14 @@ TRY_REPLACE:first_come_first_serve = {
 			}
 			add = 80000
 		}
+		# EU5 1.4.10: military buildings staff before other buildings (slave barracks lost their workers to other
+		# slave employers); vanilla +10000, here the same 10000 under PP's RGO enhancers at 80000
+		if = {
+			limit = {
+				building_category = military_category
+			}
+			add = 70000
+		}
 		# Prosper or Perish tiers, 1000 apart: the tier decides, this system's own value orders within a tier
 		add = pp_employment_priority_bonus
 	}
@@ -72,6 +80,14 @@ TRY_REPLACE:capitalism = {
 				building_category = rgo_enhancement_category
 			}
 			add = 80000
+		}
+		# EU5 1.4.10: military buildings staff before other buildings (slave barracks lost their workers to other
+		# slave employers); vanilla +10000, here the same 10000 under PP's RGO enhancers at 80000
+		if = {
+			limit = {
+				building_category = military_category
+			}
+			add = 70000
 		}
 		# Prosper or Perish tiers, 1000 apart: the tier decides, this system's own value orders within a tier
 		add = pp_employment_priority_bonus
@@ -115,6 +131,14 @@ TRY_REPLACE:capitalism_prioritising_infrastructure = {
 				building_category = rgo_enhancement_category
 			}
 			add = 15000000
+		}
+		# EU5 1.4.10: military buildings staff before other buildings (slave barracks lost their workers to other
+		# slave employers); vanilla +10000, equal to infrastructure as in vanilla (this system's numbers are vanilla's x 1000)
+		if = {
+			limit = {
+				building_category = military_category
+			}
+			add = 10000000
 		}
 		# Prosper or Perish tiers, 1000 apart: the tier decides, this system's own value orders within a tier
 		add = pp_employment_priority_bonus
@@ -172,6 +196,14 @@ TRY_REPLACE:capitalism_prioritising_infrastructure_trade = {
 				building_category = rgo_enhancement_category
 			}
 			add = 15000000
+		}
+		# EU5 1.4.10: military buildings staff before other buildings (slave barracks lost their workers to other
+		# slave employers); vanilla +10000, equal to infrastructure as in vanilla (this system's numbers are vanilla's x 1000)
+		if = {
+			limit = {
+				building_category = military_category
+			}
+			add = 10000000
 		}
 		# Prosper or Perish tiers, 1000 apart: the tier decides, this system's own value orders within a tier
 		add = pp_employment_priority_bonus
@@ -237,6 +269,14 @@ TRY_REPLACE:capitalism_prioritising_infrastructure_trade_and_culture = {
 				building_category = rgo_enhancement_category
 			}
 			add = 15000000
+		}
+		# EU5 1.4.10: military buildings staff before other buildings (slave barracks lost their workers to other
+		# slave employers); vanilla +10000, equal to infrastructure as in vanilla (this system's numbers are vanilla's x 1000)
+		if = {
+			limit = {
+				building_category = military_category
+			}
+			add = 10000000
 		}
 		# Prosper or Perish tiers, 1000 apart: the tier decides, this system's own value orders within a tier
 		add = pp_employment_priority_bonus

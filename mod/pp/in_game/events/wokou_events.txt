@@ -207,6 +207,7 @@ wokou_events.2 = {
 			text = wokou_amount_of_slaves_gained
 			every_in_list = {
 				list = raided_pop
+				limit = { exists = this }
 				save_temporary_scope_as = raided_pop_scope
 				root.capital = {
 					add_pop = {

@@ -49,6 +49,7 @@ OWN: dict[str, tuple[str, str, str]] = {
     "jobs": ("budget.html", "Jobs left unfilled", "Building jobs nobody fills, save by save: production buildings and the "
                                                   "others, by class, world region and building type, and whether idle people "
                                                   "of the job's class live where the job is."),
+    "art": ("knowledge.html", "Art", "The works of art of the world: how many stand, of which kind, where, how good, and who holds them."),
 }
 SECTIONS = {**OWN, **MOVED}
 MAPS_PAGE = "maps.html"

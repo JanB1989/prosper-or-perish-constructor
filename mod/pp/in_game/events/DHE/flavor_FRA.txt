@@ -23,31 +23,66 @@ flavor_fra.2 = { # The Anjou Claim to Naples
 			has_ruler = yes
 			has_regent = yes
 		}
-		country_exists = c:NAP
-		c:NAP = {
-			has_ruler = yes
-			ruler ?= {
-				OR = {
-					NOT = {
-						dynasty_exists = anjou_dynasty
-					}
-					dynasty != dynasty:anjou_dynasty
-				}
-				dynasty != root.ruler_or_heir_if_regent.dynasty
+		trigger_if = {
+			limit = {
+				country_exists = c:NAP
+				NOT = { country_exists = c:TWS }
 			}
-			any_international_organizations_member_of = {
-				OR = {
-					this = international_organization:foreign_league_france
-					this = international_organization:foreign_league_hre
-					this = international_organization:foreign_league_iberia
-					this = international_organization:italian_league_3
-					this = international_organization:italian_league_2
-					this = international_organization:italian_league_1
+			NOT = { in_union_with = c:NAP }
+			c:NAP = {
+				has_ruler = yes
+				ruler ?= {
+					OR = {
+						NOT = {
+							dynasty_exists = anjou_dynasty
+						}
+						dynasty != dynasty:anjou_dynasty
+					}
+					dynasty != root.ruler_or_heir_if_regent.dynasty
 				}
-				NOT = { has_member = root }
+				any_international_organizations_member_of = {
+					OR = {
+						this = international_organization:foreign_league_france
+						this = international_organization:foreign_league_hre
+						this = international_organization:foreign_league_iberia
+						this = international_organization:italian_league_3
+						this = international_organization:italian_league_2
+						this = international_organization:italian_league_1
+					}
+					NOT = { has_member = root }
+				}
 			}
 		}
-		NOT = { in_union_with = c:NAP }
+		trigger_if = {
+			limit = {
+				country_exists = c:TWS
+				NOT = { country_exists = c:NAP }
+			}
+			NOT = { in_union_with = c:TWS }
+			c:TWS = {
+				has_ruler = yes
+				ruler ?= {
+					OR = {
+						NOT = {
+							dynasty_exists = anjou_dynasty
+						}
+						dynasty != dynasty:anjou_dynasty
+					}
+					dynasty != root.ruler_or_heir_if_regent.dynasty
+				}
+				any_international_organizations_member_of = {
+					OR = {
+						this = international_organization:foreign_league_france
+						this = international_organization:foreign_league_hre
+						this = international_organization:foreign_league_iberia
+						this = international_organization:italian_league_3
+						this = international_organization:italian_league_2
+						this = international_organization:italian_league_1
+					}
+					NOT = { has_member = root }
+				}
+			}
+		}
 	}
 
 	illustration_tags = {
@@ -61,20 +96,56 @@ flavor_fra.2 = { # The Anjou Claim to Naples
         ruler_or_regent ?= {
             save_scope_as = ruler_fra
         }
-        c:NAP = {
-            ruler ?= {
-                save_scope_as = ruler_nap
-            }
-        }
+		if = {
+			limit = {
+				country_exists = c:NAP
+				NOT = { country_exists = c:TWS }
+			}
+			c:NAP = {
+				save_scope_as = naples_country
+            	ruler ?= {
+                	save_scope_as = ruler_nap
+            	}
+        	}
+		}
+		if = {
+			limit = {
+				country_exists = c:TWS
+				NOT = { country_exists = c:NAP }
+			}
+			c:TWS = {
+				save_scope_as = naples_country
+            	ruler ?= {
+                	save_scope_as = ruler_nap
+            	}
+        	}
+		}
 	}
 
 	option = {
 		name = flavor_fra.2.a
 		historical_option = yes
-		add_casus_belli = {
-			target = c:NAP
-			type = casus_belli:cb_claim_throne
-			character = scope:ruler_fra
+		if = {
+			limit = {
+				country_exists = c:NAP
+				NOT = { country_exists = c:TWS }
+			}
+			add_casus_belli = {
+				target = c:NAP
+				type = casus_belli:cb_claim_throne
+				character = scope:ruler_fra
+			}
+		}
+		if = {
+			limit = {
+				country_exists = c:TWS
+				NOT = { country_exists = c:NAP }
+			}
+			add_casus_belli = {
+				target = c:TWS
+				type = casus_belli:cb_claim_throne
+				character = scope:ruler_fra
+			}
 		}
 		every_known_country = {
 			limit = {
@@ -6244,7 +6315,39 @@ flavor_fra.2014 = { # The Praguerie
 	
 	option = { # Agree to the Abdication
 		name = flavor_fra.2014.b
-		set_new_ruler = scope:fra_heir
+		every_subject = {
+			limit = { subject_type = { has_overlords_ruler = yes } }
+			set_new_foreign_ruler_no_update = scope:fra_heir
+		}
+		if = {
+			limit = {
+				c:FRA = {
+					has_heir = yes
+				}
+			}
+			c:FRA = {
+				if = {
+					limit = {
+						exists = union
+					}
+					union = {
+						every_international_organization_member = {
+							limit = {
+								this != c:FRA
+							}
+							set_new_foreign_ruler_no_update = scope:fra_heir
+						}
+					}
+					set_new_ruler = scope:fra_heir
+					union ?= {
+						update_leadership = this
+					}
+				}
+				else = {
+					set_new_ruler = scope:fra_heir
+				}
+			}
+		}
 		add_stability = stability_mild_bonus
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_severe_bonus }
 		add_country_modifier = { modifier = fra_success_of_the_praguerie_faction years = modifier_duration_years_normal mode = add }
@@ -8117,21 +8220,50 @@ flavor_fra.2102 = { # Milan requests aid against Naples
 				has_regent = yes
 			}
 		}
-		c:NAP ?= {
-			OR = {
-				has_ruler = yes
-				has_regent = yes
+		trigger_if = {
+			limit = {
+				country_exists = c:NAP
+				NOT = { country_exists = c:TWS }
 			}
-			any_international_organizations_member_of = {
+			c:NAP ?= {
 				OR = {
-					this = international_organization:foreign_league_france
-					this = international_organization:foreign_league_hre
-					this = international_organization:foreign_league_iberia
-					this = international_organization:italian_league_3
-					this = international_organization:italian_league_2
-					this = international_organization:italian_league_1
+					has_ruler = yes
+					has_regent = yes
 				}
-				NOT = { has_member = c:MLO }
+				any_international_organizations_member_of = {
+					OR = {
+						this = international_organization:foreign_league_france
+						this = international_organization:foreign_league_hre
+						this = international_organization:foreign_league_iberia
+						this = international_organization:italian_league_3
+						this = international_organization:italian_league_2
+						this = international_organization:italian_league_1
+					}
+					NOT = { has_member = c:MLO }
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				country_exists = c:TWS
+				NOT = { country_exists = c:NAP }
+			}
+			c:NAP ?= {
+				OR = {
+					has_ruler = yes
+					has_regent = yes
+				}
+				any_international_organizations_member_of = {
+					OR = {
+						this = international_organization:foreign_league_france
+						this = international_organization:foreign_league_hre
+						this = international_organization:foreign_league_iberia
+						this = international_organization:italian_league_3
+						this = international_organization:italian_league_2
+						this = international_organization:italian_league_1
+					}
+					NOT = { has_member = c:MLO }
+				}
 			}
 		}
  	}
@@ -8152,27 +8284,69 @@ flavor_fra.2102 = { # Milan requests aid against Naples
                 save_scope_as = ruler_mlo
             }
         }
-        c:NAP = {
-            ruler ?= {
-                save_scope_as = ruler_nap
-            }
-        }
+		if = {
+			limit = {
+				country_exists = c:NAP
+				NOT = { country_exists = c:TWS }
+			}
+			c:NAP = {
+				save_scope_as = naples_country
+            	ruler ?= {
+                	save_scope_as = ruler_nap
+            	}
+        	}
+		}
+		if = {
+			limit = {
+				country_exists = c:TWS
+				NOT = { country_exists = c:NAP }
+			}
+			c:TWS = {
+				save_scope_as = naples_country
+            	ruler ?= {
+                	save_scope_as = ruler_nap
+            	}
+        	}
+		}
  	}
 
  	option = { # Answer Sforza calls, as press our rightful claims to Naples!
 		name = flavor_fra.2102.a
 		historical_option = yes
-		drop_antagonism_bomb = {
-			target = c:NAP.capital
-			modifier = antagonism_pressed_claim
-			value = 15
+		if = {
+			limit = {
+				country_exists = c:NAP
+				NOT = { country_exists = c:TWS }
+			}
+			drop_antagonism_bomb = {
+				target = c:NAP.capital
+				modifier = antagonism_pressed_claim
+				value = 15
+			}
+			add_casus_belli = {
+				target = c:NAP
+				type = casus_belli:cb_claim_throne
+				character = scope:ruler_fra
+			}
+			add_opinion = { target = c:NAP modifier = fra_claimed_naples }
 		}
-		add_casus_belli = {
-			target = c:NAP
-			type = casus_belli:cb_claim_throne
-			character = scope:ruler_fra
+		if = {
+			limit = {
+				country_exists = c:TWS
+				NOT = { country_exists = c:NAP }
+			}
+			drop_antagonism_bomb = {
+				target = c:TWS.capital
+				modifier = antagonism_pressed_claim
+				value = 15
+			}
+			add_casus_belli = {
+				target = c:TWS
+				type = casus_belli:cb_claim_throne
+				character = scope:ruler_fra
+			}
+			add_opinion = { target = c:TWS modifier = fra_claimed_naples }
 		}
-		add_opinion = { target = c:NAP modifier = fra_claimed_naples }
 		add_opinion = { target = c:MLO modifier = opinion_came_to_our_aid_mlo }
 		ai_chance = {
 			factor = 0.65
@@ -8181,12 +8355,30 @@ flavor_fra.2102 = { # Milan requests aid against Naples
 
  	option = { # Our pact with Sforza remains purely a defensive one
 		name = flavor_fra.2102.b
-		drop_antagonism_bomb = {
-			target = c:NAP.capital
-			modifier = antagonism_renounced_claim
-			value = -2
+		if = {
+			limit = {
+				country_exists = c:NAP
+				NOT = { country_exists = c:TWS }
+			}
+			drop_antagonism_bomb = {
+				target = c:NAP.capital
+				modifier = antagonism_renounced_claim
+				value = -2
+			}
+			add_opinion = { target = c:NAP modifier = opinion_ignored_our_ambitions }
 		}
-		add_opinion = { target = c:NAP modifier = opinion_ignored_our_ambitions }
+		if = {
+			limit = {
+				country_exists = c:TWS
+				NOT = { country_exists = c:NAP }
+			}
+			drop_antagonism_bomb = {
+				target = c:TWS.capital
+				modifier = antagonism_renounced_claim
+				value = -2
+			}
+			add_opinion = { target = c:TWS modifier = opinion_ignored_our_ambitions }
+		}
 		add_opinion = { target = c:MLO modifier = opinion_declined_invasion_of_naples }
 		ai_chance = {
 			factor = 0.1
@@ -8197,7 +8389,20 @@ flavor_fra.2102 = { # Milan requests aid against Naples
 		name = flavor_fra.2102.c
 		add_prestige = prestige_mild_penalty
 		add_stability = stability_mild_bonus
-		add_opinion = { target = c:NAP modifier = opinion_ignored_our_ambitions }
+		if = {
+			limit = {
+				country_exists = c:NAP
+				NOT = { country_exists = c:TWS }
+			}
+			add_opinion = { target = c:NAP modifier = opinion_ignored_our_ambitions }
+		}
+		if = {
+			limit = {
+				country_exists = c:TWS
+				NOT = { country_exists = c:NAP }
+			}
+			add_opinion = { target = c:TWS modifier = opinion_ignored_our_ambitions }
+		}
 		add_opinion = { target = c:MLO modifier = opinion_abandoned_us_mlo }
 		if = {
 			limit = {
@@ -8237,10 +8442,25 @@ flavor_fra.2103 = { # The Neapolitan Aftermath
 			text = variable_tt_france_italian_interests
 			has_variable = france_italian_interests
 		}
-		c:NAP ?= {
-			in_union_with = c:FRA
-		}
 		has_ruler = yes
+		trigger_if = {
+			limit = {
+				country_exists = c:NAP
+				NOT = { country_exists = c:TWS }
+			}
+			c:NAP ?= {
+				in_union_with = c:FRA
+			}
+		}
+		trigger_if = {
+			limit = {
+				country_exists = c:TWS
+				NOT = { country_exists = c:NAP }
+			}
+			c:TWS ?= {
+				in_union_with = c:FRA
+			}
+		}
 		c:MLO ?= {
 			has_ruler = yes
 			at_war = no
@@ -8255,8 +8475,23 @@ flavor_fra.2103 = { # The Neapolitan Aftermath
  	immediate = {	
 		event_illustration_estate_background_effect = { background = estate_type:nobles_estate }
 		set_variable = { name = naples_under_france value = 1 }
-		c:NAP = {
-			save_scope_as = naples_treasury
+		if = {
+			limit = {
+				country_exists = c:NAP
+				NOT = { country_exists = c:TWS }
+			}
+			c:NAP = {
+            	save_scope_as = naples_country
+        	}
+		}
+		if = {
+			limit = {
+				country_exists = c:TWS
+				NOT = { country_exists = c:NAP }
+			}
+			c:TWS = {
+            	save_scope_as = naples_country
+        	}
 		}
         c:MLO = {
             ruler ?= {
@@ -8333,12 +8568,28 @@ flavor_fra.2103 = { # The Neapolitan Aftermath
 		custom_tooltip = formalize_disabled_tt
 		add_legitimacy = legitimacy_mild_penalty
 		add_gold = {
-			value = scope:naples_treasury.monthly_income_trade_and_tax
+			value = scope:naples_country.monthly_income_trade_and_tax
 			multiply = 12
 		}
-		c:NAP.capital = {
-			change_development = development_mild_penalty
-			change_prosperity = prosperity_radical_penalty
+		if = {
+			limit = {
+				country_exists = c:NAP
+				NOT = { country_exists = c:TWS }
+			}
+			c:NAP.capital = {
+				change_development = development_mild_penalty
+				change_prosperity = prosperity_radical_penalty
+			}
+		}
+		if = {
+			limit = {
+				country_exists = c:TWS
+				NOT = { country_exists = c:NAP }
+			}
+			c:TWS.capital = {
+				change_development = development_mild_penalty
+				change_prosperity = prosperity_radical_penalty
+			}
 		}
 		hidden_effect = {
 			every_known_country = {
@@ -8399,25 +8650,59 @@ flavor_fra.2103 = { # The Neapolitan Aftermath
 		name = flavor_fra.2103.c
 		custom_tooltip = withdraw_opinion_penalty_increase
 		custom_tooltip = formalize_disabled_tt
-		drop_antagonism_bomb = {
-			target = c:NAP.capital
-			modifier = antagonism_renounced_claim
-			value = -15
-		}
-		c:NAP = {
-			create_character = {
-				estate = estate_type:nobles_estate
-				adm = 50
-				dip = 45
-				mil = 55
-				age = 30
-				save_scope_as = new_neapolitan_king
+		if = {
+			limit = {
+				country_exists = c:NAP
+				NOT = { country_exists = c:TWS }
 			}
-			set_new_ruler = scope:new_neapolitan_king
-			if = {
-				limit = { is_subject = yes }
-				overlord = {
-					cancel_subject = root
+			drop_antagonism_bomb = {
+				target = c:NAP.capital
+				modifier = antagonism_renounced_claim
+				value = -15
+			}
+			c:NAP = {
+				create_character = {
+					estate = estate_type:nobles_estate
+					adm = 50
+					dip = 45
+					mil = 55
+					age = 30
+					save_scope_as = new_neapolitan_king
+				}
+				set_new_ruler = scope:new_neapolitan_king
+				if = {
+					limit = { is_subject = yes }
+					overlord = {
+						cancel_subject = root
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				country_exists = c:TWS
+				NOT = { country_exists = c:NAP }
+			}
+			drop_antagonism_bomb = {
+				target = c:TWS.capital
+				modifier = antagonism_renounced_claim
+				value = -15
+			}
+			c:TWS = {
+				create_character = {
+					estate = estate_type:nobles_estate
+					adm = 50
+					dip = 45
+					mil = 55
+					age = 30
+					save_scope_as = new_neapolitan_king
+				}
+				set_new_ruler = scope:new_neapolitan_king
+				if = {
+					limit = { is_subject = yes }
+					overlord = {
+						cancel_subject = root
+					}
 				}
 			}
 		}
@@ -8481,8 +8766,23 @@ flavor_fra.2104 = { # The Administration of Naples
 		}
 		has_ruler = yes
 		at_war = no
-		c:NAP ?= {
-			in_union_with = c:FRA
+		trigger_if = {
+			limit = {
+				country_exists = c:NAP
+				NOT = { country_exists = c:TWS }
+			}
+			c:NAP ?= {
+				in_union_with = c:FRA
+			}
+		}
+		trigger_if = {
+			limit = {
+				country_exists = c:TWS
+				NOT = { country_exists = c:NAP }
+			}
+			c:TWS ?= {
+				in_union_with = c:FRA
+			}
 		}
  	}
 
@@ -8496,6 +8796,24 @@ flavor_fra.2104 = { # The Administration of Naples
         ruler ?= {
             save_scope_as = ruler_fra
         }
+		if = {
+			limit = {
+				country_exists = c:NAP
+				NOT = { country_exists = c:TWS }
+			}
+			c:NAP = {
+            	save_scope_as = naples_country
+        	}
+		}
+		if = {
+			limit = {
+				country_exists = c:TWS
+				NOT = { country_exists = c:NAP }
+			}
+			c:TWS = {
+            	save_scope_as = naples_country
+        	}
+		}
  	}
 
  	option = { # Leave an court loyal to the Crown to govern Naples
@@ -8503,7 +8821,7 @@ flavor_fra.2104 = { # The Administration of Naples
 		historical_option = yes
 		custom_tooltip = bonuses_will_be_lost_if_broken
 		add_country_modifier = { modifier = fra_aligned_neapolitan_court years = 25 mode = add }
-		c:NAP = { add_country_modifier = { modifier = nap_aligned_neapolitan_court years = 25 mode = add } }
+		scope:naples_country = { add_country_modifier = { modifier = nap_aligned_neapolitan_court years = 25 mode = add } }
 		set_variable = {
 			name = france_naples_union
 			value = 1
@@ -8518,7 +8836,7 @@ flavor_fra.2104 = { # The Administration of Naples
 		name = flavor_fra.2104.b
 		custom_tooltip = bonuses_will_be_lost_if_broken
 		add_country_modifier = { modifier = fra_tight_grip_over_neapolitan_court years = 25 mode = add }
-		c:NAP = { add_country_modifier = { modifier = nap_tight_grip_over_neapolitan_court years = 25 mode = add } }
+		scope:naples_country = { add_country_modifier = { modifier = nap_tight_grip_over_neapolitan_court years = 25 mode = add } }
 		set_variable = {
 			name = france_naples_union
 			value = 1
@@ -8533,7 +8851,7 @@ flavor_fra.2104 = { # The Administration of Naples
 		name = flavor_fra.2104.c
 		custom_tooltip = bonuses_will_be_lost_if_broken
 		add_country_modifier = { modifier = fra_neapolitan_court_autonomy years = 25 mode = add }
-		c:NAP = { add_country_modifier = { modifier = nap_neapolitan_court_autonomy years = 25 mode = add } }
+		scope:naples_country = { add_country_modifier = { modifier = nap_neapolitan_court_autonomy years = 25 mode = add } }
 		set_variable = {
 			name = france_naples_union
 			value = 1
@@ -8573,10 +8891,28 @@ flavor_fra.2105 = { # Campaign for Milan
 				has_regent = yes
 			}
 		}
-		c:NAP ?= {
-			OR = {
-				in_union_with = root
-				is_subject_of = root
+		trigger_if = {
+			limit = {
+				country_exists = c:NAP
+				NOT = { country_exists = c:TWS }
+			}
+			c:NAP ?= {
+				OR = {
+					in_union_with = root
+					is_subject_of = root
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				country_exists = c:TWS
+				NOT = { country_exists = c:NAP }
+			}
+			c:TWS ?= {
+				OR = {
+					in_union_with = root
+					is_subject_of = root
+				}
 			}
 		}
 		custom_tooltip = {
@@ -8600,6 +8936,24 @@ flavor_fra.2105 = { # Campaign for Milan
                 save_scope_as = ruler_mlo
             }
         }
+		if = {
+			limit = {
+				country_exists = c:NAP
+				NOT = { country_exists = c:TWS }
+			}
+			c:NAP = {
+            	save_scope_as = naples_country
+        	}
+		}
+		if = {
+			limit = {
+				country_exists = c:TWS
+				NOT = { country_exists = c:NAP }
+			}
+			c:TWS = {
+            	save_scope_as = naples_country
+        	}
+		}
  	}
 
  	option = { # Sforza must pay for his betrayal
@@ -8714,6 +9068,24 @@ flavor_fra.2106 = { # Fate of Milan
         }
 		international_organization:hre.leader_country = {
 			ruler ?= { save_scope_as = target_hre_ruler }
+		}
+		if = {
+			limit = {
+				country_exists = c:NAP
+				NOT = { country_exists = c:TWS }
+			}
+			c:NAP = {
+            	save_scope_as = naples_country
+        	}
+		}
+		if = {
+			limit = {
+				country_exists = c:TWS
+				NOT = { country_exists = c:NAP }
+			}
+			c:TWS = {
+            	save_scope_as = naples_country
+        	}
 		}
  	}
 

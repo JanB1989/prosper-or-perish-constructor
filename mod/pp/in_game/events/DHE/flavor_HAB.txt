@@ -2114,11 +2114,7 @@ flavor_hab.38 = { #The Tomb of the First Emperor
 			is_alive = no
 		}
 		owns = location:vienna
-		location:vienna = {
-			any_work_of_art_in_location = {
-				this = work_of_art:st_stephens_cathedral
-			}
-		}
+		work_of_art:st_stephens_cathedral.location ?= location:vienna
 	}
 
 	option = {
@@ -4461,11 +4457,7 @@ flavor_hab.79 = { #St Stephens Cathedral Bell
 			has_variable = hab_church_bell_variable
 		}
 		owns = location:vienna
-		location:vienna = {
-			any_work_of_art_in_location = {
-				this = work_of_art:st_stephens_cathedral
-			}
-		}
+		work_of_art:st_stephens_cathedral.location ?= location:vienna
 		has_ruler = yes
 	}
 
@@ -9718,75 +9710,135 @@ flavor_hab.2400 = { #Bohemian Marriage
 }
 
 flavor_hab.2401 = { #An Offer of Marriage - Bohemia
-    type = country_event
+	type = country_event
 	title = flavor_hab.2401.title
 	desc = flavor_hab.2401.desc
 	outcome = neutral
-
 	historical_info = flavor_hab.2400.historical_info
 
-    option = {
-        name = flavor_hab.2401.a
+	option = {
+		name = flavor_hab.2401.a
+		trigger = {
+			country_exists = c:HAB
+			country_exists = c:BOH
+			exists = scope:austrian_ruler
+			exists = scope:target_princess
+			scope:austrian_ruler = { is_alive = yes }
+			scope:target_princess = {
+				is_alive = yes
+				OR = {
+					is_spouse_of = scope:austrian_ruler
+					can_marry_character = scope:austrian_ruler
+				}
+			}
+		}
 		historical_option = yes
 		add_legitimacy = legitimacy_severe_bonus
-        c:HAB = { trigger_event_non_silently = { id = flavor_hab.2402 days = 20 } }
+		c:HAB = { trigger_event_non_silently = { id = flavor_hab.2402 days = 20 } }
 		show_as_tooltip = {
-			scope:target_princess ?= {
-				marry_character = scope:austrian_ruler
-			}
-			c:HAB = {
-				add_opinion = {
-					modifier = hab_austro_bohemian_friendship
-					target = root
+			if = {
+				limit = {
+					exists = scope:target_princess
+					exists = scope:austrian_ruler
+					scope:target_princess = {
+						OR = {
+							is_spouse_of = scope:austrian_ruler
+							can_marry_character = scope:austrian_ruler
+						}
+					}
 				}
-				reverse_add_opinion = {
-					modifier = hab_austro_bohemian_friendship
-					target = root
+				scope:target_princess ?= {
+					marry_character = scope:austrian_ruler
+				}
+				c:HAB = {
+					add_opinion = { modifier = hab_austro_bohemian_friendship target = root }
+					reverse_add_opinion = { modifier = hab_austro_bohemian_friendship target = root }
 				}
 			}
 		}
-    }
+		custom_tooltip = flavor_hab.2401.a.contingency_tt
+	}
 
-    option = {
-        name = flavor_hab.2401.b
+	option = {
+		name = flavor_hab.2401.b
 		add_prestige = prestige_severe_bonus
-        c:HAB = { trigger_event_non_silently = { id = flavor_hab.2403 days = 20 } }
+		c:HAB = { trigger_event_non_silently = { id = flavor_hab.2403 days = 20 } }
 		show_as_tooltip = {
 			c:HAB = {
-				add_opinion = {
-					modifier = hab_austro_bohemian_friendship_refused
-					target = root
-				}
-				reverse_add_opinion = {
-					modifier = hab_austro_bohemian_friendship_refused
-					target = root
-				}
+				add_opinion = { modifier = hab_austro_bohemian_friendship_refused target = root }
+				reverse_add_opinion = { modifier = hab_austro_bohemian_friendship_refused target = root }
 			}
 		}
-    }
+	}
 }
 
 flavor_hab.2402 = { #Positive Response
-    type = country_event
+	type = country_event
 	title = flavor_hab.2402.title
-	desc = flavor_hab.2402.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					country_exists = c:HAB
+					country_exists = c:BOH
+					exists = scope:austrian_ruler
+					exists = scope:target_princess
+					scope:austrian_ruler = { is_alive = yes }
+					scope:target_princess = {
+						is_alive = yes
+						OR = {
+							is_spouse_of = scope:austrian_ruler
+							can_marry_character = scope:austrian_ruler
+						}
+					}
+				}
+				desc = flavor_hab.2402.valid.desc
+			}
+			triggered_desc = { desc = flavor_hab.2402.failed.desc }
+		}
+	}
 	outcome = neutral
-    option = {
-        name = flavor_hab.2402.a
-		scope:target_princess ?= {
-			marry_character = scope:austrian_ruler
-		}
-		c:BOH = {
-			add_opinion = {
-				modifier = hab_austro_bohemian_friendship
-				target = root
+
+	option = {
+		name = flavor_hab.2402.a
+		trigger = {
+			country_exists = c:HAB
+			country_exists = c:BOH
+			exists = scope:austrian_ruler
+			exists = scope:target_princess
+			scope:austrian_ruler = { is_alive = yes }
+			scope:target_princess = {
+				is_alive = yes
+				OR = {
+					is_spouse_of = scope:austrian_ruler
+					can_marry_character = scope:austrian_ruler
+				}
 			}
-			reverse_add_opinion = {
-				modifier = hab_austro_bohemian_friendship
-				target = root
+		}
+		if = {
+			limit = {
+				scope:target_princess = {
+					NOT = { is_spouse_of = scope:austrian_ruler }
+					can_marry_character = scope:austrian_ruler
+				}
+			}
+			scope:target_princess = { marry_character = scope:austrian_ruler }
+		}
+		if = {
+			limit = {
+				scope:target_princess = { is_spouse_of = scope:austrian_ruler }
+			}
+			c:BOH = {
+				add_opinion = { modifier = hab_austro_bohemian_friendship target = root }
+				reverse_add_opinion = { modifier = hab_austro_bohemian_friendship target = root }
 			}
 		}
-    }
+	}
+
+	option = {
+		name = flavor_hab.2402.b
+		fallback = yes
+	}
 }
 
 flavor_hab.2403 = { #Negative Response

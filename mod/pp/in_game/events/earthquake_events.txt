@@ -250,6 +250,7 @@ scripted_effect catastrophic_earthquake_damage = {
 				ceiling = yes
 			}
 		}
+		check_range_bounds = no
 		location = { catastrophic_destroy_building_levels_in_location = yes }
 	}
 	every_unit_in_location = {

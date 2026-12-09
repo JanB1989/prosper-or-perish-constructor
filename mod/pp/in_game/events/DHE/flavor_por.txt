@@ -19,6 +19,7 @@ flavor_por.1 = { #Christopher Columbus in Portugal
 	}
 
 	trigger = {
+		NOT = { has_global_variable = christopher_columbus_created }
 		has_advance = quest_for_the_new_world
 		NOT = {
 			discovered_any_in_americas_trigger = yes
@@ -57,22 +58,7 @@ flavor_por.1 = { #Christopher Columbus in Portugal
 			}
 		}
 
-		create_character = {
-			first_name = name_christopher
-			last_name = Columbus
-			culture = culture:ligurian
-			religion = religion:catholic
-			age = 34
-			birth_location = location:genoa
-			trait_category = explorer
-			estate = estate_type:burghers_estate
-			adm = 85
-			dip = 90
-			mil = 85
-			script = christopher_columbus
-			save_scope_as = columbus_scope
-			create_in_limbo = yes
-		}
+		create_christopher_columbus_effect = yes
 	}
 
 	option = {
@@ -750,8 +736,9 @@ flavor_por.17 = {
 
 		is_subject = no
 
+		has_ruler = yes
 		OR = {
-			ruler = {
+			ruler ?= {
 				AND = {
 					is_female = no
 					age_in_years > 30
@@ -767,7 +754,7 @@ flavor_por.17 = {
 					}
 				}
 			}
-			ruler = {
+			ruler ?= {
 				is_female = yes
 			}
 			NOT = {
@@ -3386,7 +3373,7 @@ flavor_por.43 = { # The Last Troubadour - Livro das Cantigas
 
 	trigger = {
 		character:por_pedro_barcelos = {
-			owner = ROOT
+			owner ?= ROOT
 			is_alive = yes
 		}
 		character:cas_alfonso_xi_burgundy = {
@@ -4745,6 +4732,10 @@ flavor_por.62 = { #Magellan
 	}
 	fire_only_once = yes
 
+	trigger = {
+		NOT = { has_global_variable = ferdinand_magellan_created }
+	}
+
 	illustration_tags = {
 		10 = regular
 		10 = exterior
@@ -4753,21 +4744,7 @@ flavor_por.62 = { #Magellan
 	immediate = {
 		event_illustration_estate_effect = { foreground = estate_type:burghers_estate background = estate_type:burghers_estate }
 		
-		create_character = {
-			estate = estate_type:nobles_estate
-			first_name = name_ferdinand
-			dynasty = dynasty:magellan_dynasty
-			adm = 65
-			dip = 90
-			mil = 80
-			birth_date = 1480.2.4
-			birth_location = location:porto
-			trait_category = explorer
-			female = no
-			save_scope_as = target_character
-			create_in_limbo = yes
-			script = por_magellan
-		}
+		create_ferdinand_magellan_effect = yes
 
 		if = {
 			limit = {

@@ -471,7 +471,7 @@ flavor_mos.6 = {
 			while = {
 				count = 10
 				region:russian_region = {
-					random_location_in_region = {
+					random_ownable_location_in_region = {
 						limit = {
 							num_pop_type:clergy > 0
 						}
@@ -2863,9 +2863,7 @@ flavor_mos.34 = {
 			}
 			if = {
 				limit = {
-					any_work_of_art_in_location = {
-						this = work_of_art:uspensky_sobor
-					}
+					work_of_art:uspensky_sobor.location ?= this
 				}
 				random_work_of_art_in_location = {
 					limit = {

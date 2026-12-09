@@ -304,6 +304,7 @@ set_up_patriarch_for_io = {
 
 set_patriarch_variables = {
 	$organization$ = {
+		var:patriarch ?= { remove_variable = is_patriarch }
 		set_variable = {
 			name = patriarch
 			value = $character$
@@ -683,6 +684,9 @@ set_up_cardinal = {
 						religion = religion:catholic
 						is_artist = no
 						is_religious_order_member = no
+						has_unit = no
+						has_exploration = no
+						is_expedition_leader = no
 						or = {
 							is_religious_figure = no
 							religious_figure != religious_figure:cardinal
@@ -699,6 +703,9 @@ set_up_cardinal = {
 						religion = religion:catholic
 						is_artist = no
 						is_religious_order_member = no
+						has_unit = no
+						has_exploration = no
+						is_expedition_leader = no
 						or = {
 							is_religious_figure = no
 							religious_figure != religious_figure:cardinal

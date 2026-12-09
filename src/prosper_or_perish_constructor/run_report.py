@@ -1921,7 +1921,8 @@ def write_page(run: RunData, out: Path, maps: list[dict[str, str]], payload: dic
     if world_maps:
         (out / MAPS_PAGE).write_text(maps_page(run.name, run.years, world_maps), encoding="utf-8")
     pages = [("goods.html", "Goods: what makes and uses them, trade, prices, towns"), ("food.html", "Food: stores, sources and eaters"),
-             ("budget.html", "Budget: money, buildings, jobs, countries"), ("knowledge.html", "Knowledge and work: population, technology, literacy, jobs"),
+             ("budget.html", "Budget: money, buildings, jobs, countries"), ("knowledge.html", "Knowledge and work: population, technology, literacy, jobs, art"),
+             ("estates.html", "Estates: satisfaction, wealth, privileges, ledger, what they build"),
              ("society.html", "Societal values and the state of the realms"),
              ("disease.html", "Disease: deaths by disease, place and time"),
              ("sites.html", "Great sites: sites known, surveys and expeditions"),
@@ -2017,7 +2018,7 @@ def benchmark_rows(run: RunData, knowledge: Mapping[str, Any] | None = None) -> 
     columns = [c for c in ("snapshot_id", "total_population", "macro_region", "super_region") if c in run.locations.columns]
     measures = run_measures(run.locations.select(columns), xs, literacy, economy_of(run, xs),
                             disease=getattr(run, "disease", None), specs=[b.measure for b in run.benchmarks])
-    return evaluate_all(run.benchmarks, measures)
+    return evaluate_all([b for b in run.benchmarks if b.show], measures)
 
 
 def economy_of(run: RunData, xs: Mapping[str, float] | None = None) -> dict[str, list[tuple[float, float]]]:
@@ -2039,7 +2040,9 @@ def overview(run: RunData, out: Path, maps: list[dict[str, str]], payload: dict[
 
     charts = payload["charts"]
     at = next((i for i, c in enumerate(charts) if c["key"] == "world_population"), None)
-    headline = [c for c in (ov.literacy_chart(run, knowledge), ov.economy_chart(run), ov.plague_chart(run)) if c is not None]
+    # the economy index only while one of its benchmarks is shown (2026-12-09, Jan: off while the economy is not balanced)
+    economy = any(b.show and b.measure in ("output_index", "output_per_head_index") for b in (getattr(run, "benchmarks", None) or []))
+    headline = [c for c in (ov.literacy_chart(run, knowledge), ov.economy_chart(run) if economy else None, ov.plague_chart(run)) if c is not None]
     charts[(0 if at is None else at + 1):(0 if at is None else at + 1)] = headline
     payload["tables"] += ov.ledger_tables(run, knowledge)
     placed = ov.move_sections(out, payload, maps, SECTION_VIDEOS, intros)
@@ -2189,15 +2192,18 @@ def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, pl
     from prosper_or_perish_constructor.run_report_jobs import build_jobs_section
     from prosper_or_perish_constructor.run_report_knowledge import write_knowledge_page
     from prosper_or_perish_constructor.run_report_sites import write_great_sites_page
+    from prosper_or_perish_constructor.run_report_estates import write_estates_page
     from prosper_or_perish_constructor.run_report_society import write_society_page
 
     run.benchmarks = load_benchmarks(repo)
     knowledge: dict[str, Any] = {}
-    with ThreadPoolExecutor(7) as pool:
+    with ThreadPoolExecutor(8) as pool:
         budget_page = pool.submit(write_budget_page, run, out, repo=repo, dataset=dataset, cache=budget_cache, log=log)
         knowledge_page = pool.submit(write_knowledge_page, run, out, repo=repo, project=project, dataset=dataset,
                                      cache=out_root / ".knowledge_cache" / playthrough, results=knowledge, log=log)
         society_page = pool.submit(write_society_page, run, out, dataset=dataset, cache=out_root / ".society_cache" / playthrough, log=log)
+        estates_page = pool.submit(write_estates_page, run, out, repo=repo, project=project, dataset=dataset,
+                                   cache=out_root / ".estates_cache" / playthrough, log=log)
         pages = pool.submit(write_goods_page, run, out, repo=repo, project=project, dataset=dataset, cache=goods_cache,
                             canvas=canvas, fps=fps, prepared=prepared, log=log)
         location_maps = pool.submit(render_maps, run, canvas, out / "maps", repo=repo, project=project, fps=fps, log=log)
@@ -2213,6 +2219,7 @@ def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, pl
         budget_page.result()
         knowledge_page.result()
         society_page.result()
+        estates_page.result()
         jobs = jobs_part.result()
     intros: dict[str, str] = {}
     if jobs is not None:  # the budget page's section on unfilled building jobs (run_report_jobs)
@@ -2220,6 +2227,12 @@ def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, pl
         payload["tables"] += jobs.tables
         intros[JOBS_SECTION] = jobs.intro
         maps += jobs.videos
+    from prosper_or_perish_constructor.run_report_art import build_art_section
+
+    art_charts, art_tables = build_art_section(run, dataset)  # drawn on the knowledge page (run_report_overview.OWN)
+    payload["charts"] += art_charts
+    payload["tables"] += art_tables
+    log(f"art: {len(art_charts)} charts" if art_charts else "art: no works of art in the dataset; left out")
     run.benchmark_rows = benchmark_rows(run, knowledge)
     write_disease_page(run, out, disease_map.result(), log)
     write_great_sites_page(run, out, dataset=dataset, repo=repo, log=log)
@@ -2234,6 +2247,7 @@ def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, pl
         "budget_page": (out / "budget.html").is_file(),
         "knowledge_page": (out / "knowledge.html").is_file(),
         "society_page": (out / "society.html").is_file(),
+        "estates_page": (out / "estates.html").is_file(),
         "disease_page": (out / "disease.html").is_file(),
         "sites_page": (out / "sites.html").is_file(),
         "benchmarks": run.benchmark_rows,

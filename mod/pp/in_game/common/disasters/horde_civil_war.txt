@@ -18,7 +18,7 @@ horde_civil_war = {
 				OR = {
 					has_regent = yes 
 					AND = {
-						has_heir = yes 
+						has_heir = no
 						horde_unity <= 60
 					}
 				}

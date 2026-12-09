@@ -4342,6 +4342,10 @@ flavor_dan.1203 = { #A Royal Marriage
 		historical_option = yes
 		add_prestige = prestige_mild_bonus
 		scope:target_valdemar = { marry_character = scope:target_helvig }
+		if = {
+			limit = { scope:target_helvig = { is_ruler = no } }
+			scope:target_helvig = { move_country = c:DAN }
+		}
 		custom_tooltip = {
 			text = flavor_dan.1200.slv.tt
 			c:DAN = { trigger_event_non_silently = flavor_dan.1201 }

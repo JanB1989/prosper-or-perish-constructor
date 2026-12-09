@@ -231,6 +231,7 @@ flavor_swe.4 = {
 			}
 			change_religion = religion:lutheran
 			change_religion_for_ruler_and_family = { country = ROOT religion = religion:lutheran }
+				ruler ?= { remove_character_modifier = enacted_placitum_regium }
 			
 			custom_tooltip = {
 				text = flavor_swe.4.a.custom

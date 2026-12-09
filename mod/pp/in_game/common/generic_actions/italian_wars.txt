@@ -115,15 +115,15 @@ join_a_league = {
 						OR = {
 							AND = {
 								exists = international_organization:foreign_league_france
-								this = international_organization:foreign_league_france
+								international_organization:foreign_league_france ?= this
 							}
 							AND = {
 								exists = international_organization:foreign_league_iberia
-								this = international_organization:foreign_league_iberia
+								international_organization:foreign_league_iberia ?= this
 							}
 							AND = {
 								exists = international_organization:foreign_league_hre
-								this = international_organization:foreign_league_hre
+								international_organization:foreign_league_hre ?= this
 							}
 						}
 					}
@@ -417,9 +417,9 @@ dissolve_italian_league = {
 			at_war = no
 			any_international_organizations_member_of = {
 				OR = {
-					this = international_organization:italian_league_1
-					this = international_organization:italian_league_2
-					this = international_organization:italian_league_3
+					international_organization:italian_league_1 ?= this
+					international_organization:italian_league_2 ?= this
+					international_organization:italian_league_3 ?= this
 				}
 			}
 		}
@@ -497,9 +497,9 @@ dissolve_italian_league = {
 				scope:actor ?= {
 					any_international_organizations_member_of = {
 						OR = {
-							this = international_organization:italian_league_1
-							this = international_organization:italian_league_2
-							this = international_organization:italian_league_3
+							international_organization:italian_league_1 ?= this
+							international_organization:italian_league_2 ?= this
+							international_organization:italian_league_3 ?= this
 						}
 						total_members < 2
 					}
@@ -1157,10 +1157,10 @@ iw_send_aid = {
 						any_current_war = {
 							attacker_leader = {
 								OR = {
-									this = international_organization:foreign_league_france.leader_country
-									this = international_organization:foreign_league_hre.leader_country
-									this = international_organization:foreign_league_iberia.leader_country
-									this = international_organization:foreign_league_balkan.leader_country
+									international_organization:foreign_league_france.leader_country ?= this
+									international_organization:foreign_league_hre.leader_country ?= this
+									international_organization:foreign_league_iberia.leader_country ?= this
+									international_organization:foreign_league_balkan.leader_country ?= this
 								}
 								OR = {
 									is_enemy_of = scope:actor
@@ -1248,15 +1248,15 @@ expel_league_member = {
 			OR = {
 				AND = {
 					exists = international_organization:italian_league_1
-					this = international_organization:italian_league_1
+					international_organization:italian_league_1 ?= this
 				}
 				AND = {
 					exists = international_organization:italian_league_2
-					this = international_organization:italian_league_2
+					international_organization:italian_league_2 ?= this
 				}
 				AND = {
 					exists = international_organization:italian_league_3
-					this = international_organization:italian_league_3
+					international_organization:italian_league_3 ?= this
 				}
 			}
 			leader_country ?= scope:actor
@@ -1392,15 +1392,15 @@ challenge_league_leadership = {
 			OR = {
 				AND = {
 					exists = international_organization:italian_league_1
-					this = international_organization:italian_league_1
+					international_organization:italian_league_1 ?= this
 				}
 				AND = {
 					exists = international_organization:italian_league_2
-					this = international_organization:italian_league_2
+					international_organization:italian_league_2 ?= this
 				}
 				AND = {
 					exists = international_organization:italian_league_3
-					this = international_organization:italian_league_3
+					international_organization:italian_league_3 ?= this
 				}
 			}
 			scope:actor = {

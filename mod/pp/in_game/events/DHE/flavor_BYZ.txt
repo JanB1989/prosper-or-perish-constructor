@@ -1440,8 +1440,9 @@ flavor_byz.19 = {
 
 	trigger = {
 		has_or_had_tag = BYZ
-		c:ACH ?= {
-			is_subject = no
+		c:ACH = {
+			exists = yes
+			NOT = { is_subject_of = root }
 			has_presence_in = region:balkan_region
 		}
 	}

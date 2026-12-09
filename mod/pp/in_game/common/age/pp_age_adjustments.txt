@@ -2,8 +2,9 @@
 # goods_demand block only for the age tooltip; pop demand never sees it (private notes pop_goods_demand_141.md, hub
 # demand_study/age_demand.md). The same keys in the age's modifier block are country modifiers and do reach pop demand,
 # so vanilla's per-age values for liquor, tobacco, coffee, sugar and tea are repeated there, and the mod's medieval fur
-# fashion moved there too. tests/test_age_goods_demand.py keeps them equal to vanilla's block; if a game patch makes
-# goods_demand work, these would count twice: remove them then.
+# fashion moved there too. tests/test_age_goods_demand.py keeps them equal to vanilla's block except the mod's own
+# values listed there (tea in ages 5 and 6 since 2026-12-09); if a game patch makes goods_demand work, these would
+# count twice: remove them then. The age tooltip still shows vanilla's goods_demand block.
 TRY_INJECT:age_1_traditions = {
 	efficiency = 1.0
 	price_stability = 0.20
@@ -64,7 +65,7 @@ TRY_INJECT:age_5_absolutism = {
 		global_tobacco_pop_demand = 1
 		global_coffee_pop_demand = 0.5
 		global_sugar_pop_demand = 1.25
-		global_tea_pop_demand = 0.5
+		global_tea_pop_demand = 0.25 # PP, vanilla 0.5 (2026-12-09, Jan: East Asia ate all its tea, see age_6)
 		global_free_building_levels_modifier = -0.5 # cancels vanilla's +0.5 (2026-11-24, Jan)
 	}
 }
@@ -77,7 +78,9 @@ TRY_INJECT:age_6_revolutions = {
 		global_tobacco_pop_demand = 1.5
 		global_coffee_pop_demand = 1.25
 		global_sugar_pop_demand = 1.75
-		global_tea_pop_demand = 1.5
+		# PP, vanilla 1.5 (2026-12-09, Jan: "massively reduced"). Vanilla's late tea fashion reaches every country, and
+		# East Asia already drank tea in 1337: in run 0b1f90e6 its pops wanted twice the tea it made from 1737.
+		global_tea_pop_demand = 0.5
 		global_free_building_levels_modifier = -1.0 # cancels vanilla's +1.0 (2026-11-24, Jan)
 	}
 }

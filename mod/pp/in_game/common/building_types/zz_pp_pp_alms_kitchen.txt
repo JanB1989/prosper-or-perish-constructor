@@ -19,12 +19,15 @@ pop_type = clergy
 employment_size = 0.2
 max_levels = pp_alms_kitchen_max_level
 price = pp_alms_kitchen_price
-increase_per_level_cost = 0.10
+increase_per_level_cost = 0.08
 icon = pp_alms_kitchen
 rural_settlement = no
 town = yes
 city = yes
 megalopolis = yes
+allow = {
+  owner ?= { has_advance = pp_poor_relief_advance }
+}
 build_time = estate_build_time
 construction_demand = estate_construct_building
 graphical_tags = { small_religious }

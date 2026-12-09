@@ -2415,18 +2415,23 @@ Jan: "we need more population in North America earlier so that they can start th
   and the Lesser Antilles (age 5). Removed and re-added every age (`pp_readd_area_preference`): vanilla adds
   `avoid_american_colonization` again at every new age and the later preference wins on an area (vanilla's own
   comment on castile_explore_brazil). Vanilla's england_explore_usa and the like are defined but never granted.
-- **Colony size:** `COLONIAL_CHARTER_MIN_POPS_TO_TAKE_LOCATION` 1 -> 2 (thousand; `pp_defines_adjustments.txt`).
-  Colonial migration crosses only while a charter runs; a charter on an empty location ends at this target, so each new
-  colony starts with 2,000 settlers and a charter founds colonies at about half the pace.
-- **Settlement** (`settlement_building`, now a REPLACE blueprint): stands below a quarter of the location's population
-  capacity (vanilla 5 %), goes above half (10 %), only where `pp_plantation_owner_allowed` (overseas or a colonial
-  subject's land, in `allow`), 40 gold (`pp_settlement_building_price`; vanilla used the first-age price, 115 in PP),
-  flat AI weight 60; still +1 %/yr growth and migration attraction 1. Run 0b1f90e6: in 66 of 473 East Coast colony
-  locations, 15 of 635 in Canada, none in South America.
+- **Colony size:** `COLONIAL_CHARTER_MIN_POPS_TO_TAKE_LOCATION` 1 -> 1.5 (thousand; `pp_defines_adjustments.txt`; 2 for
+  an hour, Jan asked for less). Colonial migration crosses only while a charter runs; a charter on an empty location
+  ends at this target, so each new colony starts with 1,500 settlers and a charter founds colonies at about two thirds
+  of the pace.
+- **Settlement** (`settlement_building`, now a REPLACE blueprint): only in the Americas and Oceania (`continent`, in
+  location_potential: static) and only where `pp_plantation_owner_allowed` (overseas or a colonial subject's land, in
+  `allow`; `is_overseas_for_owner` alone would let in Old World islands); stands below 10 % of the location's
+  population capacity (vanilla 5 %), goes above 20 % (10 %); 40 gold (`pp_settlement_building_price`; vanilla used the
+  first-age price, 115 in PP), flat AI weight 60; still +1 %/yr growth and migration attraction 1. Jan: it must help
+  colonies, never stand all over Europe (the first version, 25 % / 50 % and no continent, was replaced the same
+  evening). Run 0b1f90e6: in 66 of 473 East Coast colony locations, 15 of 635 in Canada, none in South America.
 - **Cash-crop farms on colonial sites:** the six free cash-crop farms (`tobacco_farm`, `market_tobacco_farm`,
-  `sugarcane_farm`, `trapiche_sugarcane_farm`, `cotton_farm`, `market_cotton_farm`) stand on their plantation's climate
-  site (`pp_<crop>_plantation_site`, location_potential) and in `allow` need the raw material or
-  `pp_plantation_owner_allowed` (or a location that is no climate site: a Great Site of the crop). Old World tobacco,
+  `sugarcane_farm`, `trapiche_sugarcane_farm`, `cotton_farm`, `market_cotton_farm`) stand on their raw material or their
+  plantation's climate site (`pp_<crop>_plantation_site`, location_potential) and in `allow` need the raw material or
+  `pp_plantation_owner_allowed` (or a location that is no climate site: a Great Site of the crop). The smaller start of
+  sugar and cotton farms on the zero-RGO line (190 / 66 levels, 325 / 111 before) is the 12-04 land of 20k a level;
+  both were in glut at the start of run 0b1f90e6 (price 0.25-0.28 of default, 15k in stock), so it was left. Old World tobacco,
   sugar and cotton stay on their RGOs and sites (Europe made 135 % of its tobacco demand in run 28166d52).
 - Watch in the next run: first American land of Portugal and Castile, England's colonial range and its first charters,
   East Coast people 1650-1750, Settlement levels in the Americas, colonies founded per decade (fewer, larger),

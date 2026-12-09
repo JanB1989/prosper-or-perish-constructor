@@ -64,11 +64,11 @@ DELIBERATE_REPLACE_DIFFERENCES: dict[str, tuple[set[str], set[str]]] = {
     # capacity % that came with it became more resistance on 2026-10-27 (Jan: capacity is farmland)
     "sanitation_advance": (
         {"global_disease_resistance = 0.07", "global_population_growth = 0.001"},
-        {"global_disease_resistance = 0.11"},
+        {"global_disease_resistance = 0.17"},  # 0.11 until the plague set of 2026-12-09
     ),
     "vaccination_advance": (
         {"global_disease_resistance = 0.07", "global_population_growth = 0.002"},
-        {"global_disease_resistance = 0.13"},
+        {"global_disease_resistance = 0.2"},  # 0.13 until the plague set of 2026-12-09
     ),
     # trade (2026-10-07, Jan): a little cheaper merchants for the printing countries
     # literacy (2026-11-26, Jan): the all-class cap goes to the three estates (literacy_sources.py checks these lines)
@@ -95,7 +95,8 @@ DELIBERATE_REPLACE_DIFFERENCES: dict[str, tuple[set[str], set[str]]] = {
         {"allow = {has_embraced_institution=institution:new_world}"},
         {
             "allow = {OR={has_embraced_institution=institution:new_world AND={exists=culture "
-            "culture={has_culture_group=culture_group:iberian_group} religion.group=religion_group:christian}}}",
+            "culture={has_culture_group=culture_group:iberian_group} religion.group=religion_group:christian "
+            "exists=capital capital={institution_progress:new_world>=20}}}}",
             "ai_weight = {if={limit={exists=culture culture={has_culture_group=culture_group:iberian_group} "
             "religion.group=religion_group:christian} add=100}}",
         },

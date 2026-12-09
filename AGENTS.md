@@ -2392,6 +2392,46 @@ pop of 500+, 5-7 in an American farm location, while a farm level wants 800), `a
   `tests/test_raw_material_placement.py`, `tests/test_employment_cut.py`, `tests/test_project_config.py`,
   `tests/test_building_upgrade_chains.py`.
 
+## North America Settlement Set (2026-12-09, Jan; not tested in game)
+
+Study: `pp_workspace/trade_benchmark/americas_colonization_0b1f90e6.md`, `colonization_timing_proposal.md` (run
+0b1f90e6): the US East Coast was settled about 85 years late (first colony 1677-1702) and held 1.4 M people in 1837
+(history 15 M); England's charters went to Canada and the Plains; colonies grow 0.6-1.2 %/yr at full stores (settlers
+about 2.3 %/yr historically); Latin America is 2.4-3.9x over history (the native collapse and regrowth, not timing).
+Jan: "we need more population in North America earlier so that they can start the farms ... tobacco".
+- **Iberians later:** the Christian Iberian skip of the New World institution (`advances/pp_institution_advances_adjustments.txt`,
+  `new_world_advance` allow) also needs `exists = capital + capital = { institution_progress:new_world >= 20 }` (location progress 0..100).
+  Run 0b1f90e6: both took the line in 1442; Lisbon passed 20 about 1461, Valladolid about 1468; first land came 30-35
+  years after the advance (1472 / 1477). Jan rejected a count of researched advances as arbitrary. If the institution
+  spawns far from Iberia the skip comes later (it may spawn only in an Atlantic port of an owner who discovered the
+  Azores, Canaries or Cape Verde, so normally in Iberia).
+- **Colonial range advances:** Exploration (+500 range), Overseas Exploration (+50 %) and Colonial Ventures (+25 %
+  colonial migration) carry AI weight 100 for countries holding the New World advance
+  (`advances/pp_colonial_advances_adjustments.txt`). England's range stayed 4,020 from 1582 to 1827 without them.
+- **Colonization aims** (`area_preferences/pp_colonizer_preferences.txt` `pp_colony_*`, set in
+  `on_action/pp_country_finetunes.txt`, AI only, +5 = colony score x6): Portugal Brazil (age 3); Castile/Spain the
+  Caribbean (age 3), Mexico, Central America, the Andes and New Granada (age 4); England/Great Britain Virginia to
+  Maine (age 4), Hudson to Georgia and the Lesser Antilles (age 5); France the St Lawrence and Acadia (age 4), Louisiana
+  and the Lesser Antilles (age 5). Removed and re-added every age (`pp_readd_area_preference`): vanilla adds
+  `avoid_american_colonization` again at every new age and the later preference wins on an area (vanilla's own
+  comment on castile_explore_brazil). Vanilla's england_explore_usa and the like are defined but never granted.
+- **Colony size:** `COLONIAL_CHARTER_MIN_POPS_TO_TAKE_LOCATION` 1 -> 2 (thousand; `pp_defines_adjustments.txt`).
+  Colonial migration crosses only while a charter runs; a charter on an empty location ends at this target, so each new
+  colony starts with 2,000 settlers and a charter founds colonies at about half the pace.
+- **Settlement** (`settlement_building`, now a REPLACE blueprint): stands below a quarter of the location's population
+  capacity (vanilla 5 %), goes above half (10 %), only where `pp_plantation_owner_allowed` (overseas or a colonial
+  subject's land, in `allow`), 40 gold (`pp_settlement_building_price`; vanilla used the first-age price, 115 in PP),
+  flat AI weight 60; still +1 %/yr growth and migration attraction 1. Run 0b1f90e6: in 66 of 473 East Coast colony
+  locations, 15 of 635 in Canada, none in South America.
+- **Cash-crop farms on colonial sites:** the six free cash-crop farms (`tobacco_farm`, `market_tobacco_farm`,
+  `sugarcane_farm`, `trapiche_sugarcane_farm`, `cotton_farm`, `market_cotton_farm`) stand on their plantation's climate
+  site (`pp_<crop>_plantation_site`, location_potential) and in `allow` need the raw material or
+  `pp_plantation_owner_allowed` (or a location that is no climate site: a Great Site of the crop). Old World tobacco,
+  sugar and cotton stay on their RGOs and sites (Europe made 135 % of its tobacco demand in run 28166d52).
+- Watch in the next run: first American land of Portugal and Castile, England's colonial range and its first charters,
+  East Coast people 1650-1750, Settlement levels in the Americas, colonies founded per decade (fewer, larger),
+  American tobacco / sugar / cotton farm levels.
+
 ## Slave Trade (2026-11-27, Jan; not tested in game)
 
 - How the game moves people (behaviour, checked against three runs' saves): a traded unit of `slaves_goods` moves people

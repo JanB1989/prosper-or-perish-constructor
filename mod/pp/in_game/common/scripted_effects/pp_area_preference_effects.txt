@@ -6,3 +6,14 @@ pp_add_area_preference_once = {
 		add_area_preference = $preference$
 	}
 }
+
+# Country scope. Removes the preference if the country has it and adds it again, so it is the newest preference on its
+# areas (the later preference wins on an area; vanilla re-adds avoid_american_colonization at every new age).
+# Usage: pp_readd_area_preference = { preference = <key> }
+pp_readd_area_preference = {
+	if = {
+		limit = { has_area_preference = $preference$ }
+		remove_area_preference = $preference$
+	}
+	add_area_preference = $preference$
+}

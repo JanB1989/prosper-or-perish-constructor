@@ -55,8 +55,17 @@ building:
     important_for_AI = no
     can_close = yes
 
+    # Colonies (2026-12-09, Jan: cash-crop farms on more sites, as the crop farms have): on the slave plantation's
+    # climate sites in colonies, the raw material anywhere (Old World tobacco stays on its own RGOs and sites).
     location_potential = {
-        raw_material = goods:sugar
+        pp_sugar_plantation_site = yes
+    }
+    allow = {
+        OR = {
+            raw_material = goods:sugar
+            pp_plantation_owner_allowed = yes
+            NOT = { pp_sugar_plantation_site = yes }
+        }
     }
 
     unique_production_methods = {

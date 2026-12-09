@@ -4,8 +4,10 @@ is_foreign = no
 increase_per_level_cost = 0.11
 price = pp_sugarcane_farm_price
 max_levels = farm_capacity_max_sugarcane_farm
-pop_type = laborers
-employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+# 2026-12-04 (Jan): peasants, not laborers. A location promotes only a few peasants to laborers a month, so
+# these farms stood unstaffed for years next to idle peasants. 0.8 = the laborers' size after the employment cut.
+pop_type = peasants
+employment_size = 0.8
 category = rgo_building_category
 custom_tags = { farming_capacity }
 icon = sugarcane_farm
@@ -15,13 +17,21 @@ city = yes
 megalopolis = yes
 build_time = village_build_time
 
+# Colonies (2026-12-09, Jan: cash-crop farms on more sites, as the crop farms have): on the slave plantation's
+# climate sites in colonies, the raw material anywhere (Old World tobacco stays on its own RGOs and sites).
 location_potential = {
-    OR = { raw_material = goods:sugar pp_great_site_allows_sugar_age_1 = yes }
+    pp_gs_age1_sugar__pp_sugar_plantation_site = yes
+}
+allow = {
+    OR = {
+        raw_material = goods:sugar
+        pp_plantation_owner_allowed = yes
+        NOT = { pp_sugar_plantation_site = yes }
+    }
 }
 
 construction_demand = basic_construction_needs
 ai_forbid_shutdown = no
-forbidden_for_estates = no
 important_for_AI = no
 
 unique_production_methods = {
@@ -52,6 +62,18 @@ unique_production_methods = {
         category = building_maintenance
     }
 }
+# >>> labour_threshold
+unique_production_methods = {
+    pp_sugarcane_farm_hired_hands = {
+        icon_type = goods
+        icon = manual_labor
+        manual_labor = 1.8
+        produced = offset
+        output = 2.07
+        category = building_maintenance
+    }
+}
+# <<< labour_threshold
 unique_production_methods = {
     pp_sugarcane_farm_market_sales = {
         icon_type = goods
@@ -65,15 +87,15 @@ unique_production_methods = {
 
 raw_modifier = {
   pp_levels_sugarcane_farm = 1
-  local_population_capacity = -10
+  local_population_capacity = -20
 }
 
 modifier = {
-	local_laborers_desired_pop = 3.2 # job_room
     local_migration_attraction = 0.003
-	local_sugar_output_modifier = -0.00603 # level scaling (config/level_scaling.toml)
+    local_sugar_output_modifier = -0.00603 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_sugar

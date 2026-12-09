@@ -157,6 +157,75 @@ pp_colonizer_area_preferences = {
 				pp_add_area_preference_once = { preference = pp_station_cape }
 				pp_add_area_preference_once = { preference = pp_station_mascarenes }
 			}
+			# American colonies (2026-12-09, Jan): removed and re-added every age so they win over vanilla's
+			# avoid_american_colonization, which vanilla's setup adds again a day earlier.
+			# Portugal: Brazil from the Age of Discovery.
+			if = {
+				limit = {
+					tag = POR
+					current_age_or_later = { age = age_3_discovery }
+				}
+				pp_readd_area_preference = { preference = pp_colony_portugal_brazil }
+			}
+			# Castile/Spain: the Caribbean from the Age of Discovery, the mainland from the Age of Reformation.
+			if = {
+				limit = {
+					OR = {
+						tag = CAS
+						tag = SPA
+					}
+					current_age_or_later = { age = age_3_discovery }
+				}
+				pp_readd_area_preference = { preference = pp_colony_castile_caribbean }
+			}
+			if = {
+				limit = {
+					OR = {
+						tag = CAS
+						tag = SPA
+					}
+					current_age_or_later = { age = age_4_reformation }
+				}
+				pp_readd_area_preference = { preference = pp_colony_castile_mainland }
+			}
+			# England/Great Britain: Virginia and New England from the Age of Reformation, the middle and southern
+			# colonies and Barbados from the Age of Absolutism.
+			if = {
+				limit = {
+					OR = {
+						tag = ENG
+						tag = GBR
+					}
+					current_age_or_later = { age = age_4_reformation }
+				}
+				pp_readd_area_preference = { preference = pp_colony_england_chesapeake_new_england }
+			}
+			if = {
+				limit = {
+					OR = {
+						tag = ENG
+						tag = GBR
+					}
+					current_age_or_later = { age = age_5_absolutism }
+				}
+				pp_readd_area_preference = { preference = pp_colony_england_middle_south }
+			}
+			# France: the St Lawrence from the Age of Reformation, Louisiana and the Antilles from the Age of
+			# Absolutism.
+			if = {
+				limit = {
+					tag = FRA
+					current_age_or_later = { age = age_4_reformation }
+				}
+				pp_readd_area_preference = { preference = pp_colony_france_st_lawrence }
+			}
+			if = {
+				limit = {
+					tag = FRA
+					current_age_or_later = { age = age_5_absolutism }
+				}
+				pp_readd_area_preference = { preference = pp_colony_france_louisiana_antilles }
+			}
 		}
 	}
 }

@@ -6,3 +6,35 @@
 TRY_INJECT:colonial_administration_advance = {
 	ai_weight = { add = 50 }
 }
+
+# Colonial range and settlers (2026-12-09, Jan: the colonizers must take the colonial range advances). In run 0b1f90e6
+# England's colonial range stayed 4,020 from 1582 to 1827: it never took Exploration (+500 range) or Overseas
+# Exploration (+50 %), which France and Portugal held (6,545+), and its charters stayed in Canada and the Plains. The AI
+# scores colonial range at almost nothing, so every country holding the New World advance gets a weight on both, and on
+# Colonial Ventures (+25 % colonial migration: more settlers per charter).
+TRY_INJECT:exploration = {
+	ai_weight = {
+		if = {
+			limit = { has_advance = new_world_advance }
+			add = 100
+		}
+	}
+}
+
+TRY_INJECT:overseas_exploration = {
+	ai_weight = {
+		if = {
+			limit = { has_advance = new_world_advance }
+			add = 100
+		}
+	}
+}
+
+TRY_INJECT:colonial_ventures = {
+	ai_weight = {
+		if = {
+			limit = { has_advance = new_world_advance }
+			add = 100
+		}
+	}
+}

@@ -1755,6 +1755,32 @@ def test_plantation_site_triggers_keep_the_rgo_and_carry_no_owner_term() -> None
             assert term not in site, (good, term)  # static location classes only
 
 
+# The six free sugar, cotton and tobacco farms stand on their plantation's climate site in colonies and on the raw
+# material anywhere (2026-12-09, Jan; constructor AGENTS.md "North America Settlement Set").
+COLONIAL_SITE_FARMS = {
+    "tobacco_farm": "pp_tobacco_plantation_site",
+    "market_tobacco_farm": "pp_tobacco_plantation_site",
+    "sugarcane_farm": "pp_sugar_plantation_site",
+    "trapiche_sugarcane_farm": "pp_sugar_plantation_site",
+    "cotton_farm": "pp_cotton_plantation_site",
+    "market_cotton_farm": "pp_cotton_plantation_site",
+}
+
+
+def _has_crop_gate(building: str, body: str, good: str) -> bool:
+    if building in COLONIAL_SITE_FARMS:
+        site = COLONIAL_SITE_FARMS[building]
+        return bool(
+            re.search(rf"location_potential\s*=\s*\{{\s*{site}\s*=\s*yes\s*\}}", body)
+            and re.search(
+                rf"allow\s*=\s*\{{\s*OR\s*=\s*\{{\s*raw_material\s*=\s*goods:{good}\s*"
+                rf"pp_plantation_owner_allowed\s*=\s*yes\s*NOT\s*=\s*\{{\s*{site}\s*=\s*yes\s*\}}",
+                body,
+            )
+        )
+    return bool(re.search(rf"location_potential\s*=\s*\{{\s*raw_material\s*=\s*goods:{good}\s*\}}", body))
+
+
 def test_non_slave_crop_farms_are_default_rgo_laborer_buildings() -> None:
     for building, expected in NON_SLAVE_CROP_FARMS.items():
         blueprint = _load_blueprint(building)
@@ -1769,10 +1795,7 @@ def test_non_slave_crop_farms_are_default_rgo_laborer_buildings() -> None:
         assert ("pop_type = peasants" if building in PEASANT_CROP_FARMS else "pop_type = laborers") in body
         assert f"max_levels = farm_capacity_max_{building}" in body
         assert "farm_capacity > 0" not in body
-        assert re.search(
-            rf"location_potential\s*=\s*\{{\s*raw_material\s*=\s*goods:{good}\s*\}}",
-            body,
-        )
+        assert _has_crop_gate(building, body, good), building
         assert "slaves_goods" not in body
         assert "is_overseas_for_owner" not in body
         assert "is_colonial_subject" not in body
@@ -1824,7 +1847,7 @@ def test_cash_crop_upgrade_chains_use_dedicated_discovery_advances_and_clean_inp
             assert raw["building"]["source"] == "pp_new_buildings.txt"
             assert f"max_levels = farm_capacity_max_{key}" in body
             assert f"pp_levels_{key} = 1" in body
-            assert re.search(rf"location_potential\s*=\s*\{{\s*raw_material\s*=\s*goods:{good}\s*\}}", body)
+            assert _has_crop_gate(key, body, good), key
             assert not any(term in body for term in FORBIDDEN_CASH_CROP_UPGRADE_TERMS)
             assert raw.get("upgrade_chain") == {
                 "family": family,

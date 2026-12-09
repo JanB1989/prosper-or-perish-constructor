@@ -1741,7 +1741,7 @@ round_to = 25
 # base of six runs (256k) and 298 M gold of buildings.
 price_factor = 1.50
 final_round_to = 5
-extra_lines = ["sand_pit", "fiber_crops_farm", "horse_breeders"]  # no raw material gate, same problem
+extra_lines = ["sand_pit", "fiber_crops_farm", "horse_breeders", "tobacco_farm", "sugarcane_farm", "cotton_farm"]  # no raw material gate, same problem (the cash-crop farms: plantation sites since 2026-12-09)
 # charcoal: its recipe loses money at base prices and it already takes 65 % of clay demand; villages and camels: AI weights
 exclude_lines = ["charcoal_maker", "mining_village", "fishing_village", "forest_village", "camel_herders"]
 depth_per_tier = 0.25       # tiers on rural_building_cap: second tier x1.25, third x1.5 (Jan: higher tiers go deeper)

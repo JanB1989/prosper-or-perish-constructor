@@ -2,6 +2,16 @@
 
 Hand-tuned changes for single countries, one entry each: what and why.
 
+- **Portugal, Castile/Spain, England/Great Britain, France: American colonization aims; Iberians later** (2026-12-09,
+  Jan, not tested in game). AI area preferences, desire only (+5), by age: Portugal Brazil (3); Castile/Spain the
+  Caribbean (3), the mainland from Mexico to the Andes and New Granada (4); England/Great Britain Virginia to Maine (4),
+  Hudson to Georgia and the Lesser Antilles (5); France the St Lawrence and Acadia (4), Louisiana and the Lesser Antilles
+  (5) (`area_preferences/pp_colonizer_preferences.txt`, `on_action/pp_country_finetunes.txt`). The Christian Iberian
+  skip of the New World institution waits until it is 20 % of the way into the capital (Lisbon about 1461, Valladolid
+  about 1468 in run 0b1f90e6, both 1442 before). Why: run 0b1f90e6 settled the East Coast about 85 years late, England
+  went to Canada and the Plains, the Caribbean had 6 colonial locations in 1502 and 26 in 1602. The rest of the set
+  (colonial range advance weights, colony size, Settlement, cash-crop farm sites) is systemic: constructor AGENTS.md
+  "North America Settlement Set".
 - **Ottomans and Mamluks: historical rivals; loose Mamluk vassals** (2026-12-09, Jan: "an alliance is bad, the royal
   marriage is bad"; baked into the start, no script). Run ac3b60ce: the Ottomans allied the Mamluks in 1782 and married
   into them in 1794 while holding the Egypt claim and planning war on them; vanilla's alliance forbids war between allies

@@ -28,6 +28,10 @@ TRY_INJECT:country_base_values = {
 	# the free-subjects gate (auto_modifiers/pp_free_movement.txt) and the institution steps (advances/zzzz_pp_migration_advances.txt)
 	# by a replay of the run's own migrations: pp_workspace/migration_study/migration_proposal.md (set J).
 	global_migration_speed = 0.0019
+	# Towns, cities and megalopolises +0.5 migration attraction (2026-12-09, Jan): with the free-jobs pull at +1.5 per 1k
+	# up to 4k, Western Europe nets about 0.09-0.26 % of its people a year into towns on five saves of run 0b1f90e6 (game
+	# 0.05-0.12, history 0.10-0.25, 0.2-0.4 after 1800); a town without free jobs still pulls less than free land.
+	non_rural_migration_attraction = 0.5
 	# province store spoilage: vanilla's 0.005 + this = 0.004 a month (2026-10-04, Jan; was +0.01 = 0.015)
 	global_food_decay = -0.001
 	# unit experience decay: vanilla's 0.05 + this = 0.01 a month, a fifth (2026-11-10, Jan); the other sources are cut

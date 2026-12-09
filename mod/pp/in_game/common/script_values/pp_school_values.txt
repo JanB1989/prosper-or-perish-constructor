@@ -72,6 +72,9 @@ pp_village_school_ai_weight = {
 	multiply = 2
 	add = 30
 	max = 150
+	# promotion (2026-12-09, Jan): the school speeds promotion, so free jobs next to idle peasants add up to 60
+	# (pp_promotion_signal, full at 4k free jobs)
+	add = { value = pp_promotion_signal multiply = 60 }
 }
 
 # Trade School: 30 + 10 per 1,000 burghers of the location, at most 150.

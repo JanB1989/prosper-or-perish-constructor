@@ -2981,6 +2981,23 @@ already on the capital side; the peasant share adds 0.1 x share. A push carries 
   4 -> 8, below 0 0 -> 3 (Portugal about 1680, Sweden about 1720, Milan). Agrarian realms stay Traditional. The AI's
   own choices (employment system, parliament agendas) are not in the replay. Not tested in game.
 - Test `tests/test_societal_value_pushes.py`. Check in the next run: the report's societal values.
+- **2026-12-09 (Jan, after run ac3b60ce):** still 32 of 53 large countries at +90 or more all game, only countries with
+  their own policies broke out (England +17, Habsburgs +49, Japan and Ottomans +55, Dai Viet -1). The value is set by
+  the uncapped parliament agenda steps, not the monthly pushes (a push carries a value only out to 100 x the push):
+  nobles and peasants each had a +5 "move towards traditional economy" agenda against the burghers' one -5 step, and
+  PP's burghers are about 1 % of people. Now both traditional agendas at chance 5 (10; TRY_REPLACE in
+  `parliament_agendas/pp_parliament_agenda_adjustments.txt`), the burgher one kept at 10; peasant share push 0.09 -> 0.06
+  (inject -0.04; it moves the push cap by about 3 points only). Expect the capital side where burghers win parliament
+  slots (mercantile states), agrarian realms stay Traditional. Not tested in game, not replayed.
+
+## Centralization: no push per subject (2026-12-09)
+
+Jan, after run ac3b60ce: great powers were the least centralized group (+55 to +85 against +11 to +32 for small and mid
+countries) because every vassal and fiefdom pushed its overlord 0.025 a month towards Decentralization, stacking (11+
+such subjects about +90; Russia +100 with 35, Japan +97 with 25). `pp_vassal` and `pp_fiefdom` have no
+`overlord_modifier` any more; pronoia, uc_bey and familial_governor stay vanilla (1-6 of them in a run). A value above a
+push's cap freezes, so this stops great powers being carried up in a new game; it does not pull a loaded save's values
+back. Test `tests/test_societal_value_pushes.py`. Not tested in game.
 
 ## Early food set: Grange line, kitchens, start planner (2026-11-30)
 

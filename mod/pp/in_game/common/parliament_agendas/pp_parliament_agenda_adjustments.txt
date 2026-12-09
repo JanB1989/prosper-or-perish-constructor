@@ -17,3 +17,44 @@ TRY_REPLACE:pa_move_towards_land = {
 	}
 	chance = 3
 }
+
+# Nobles' and peasants' "move towards traditional economy" (2026-12-09, Jan: a couple more capital economies late):
+# chance 10 -> 5. Each accepted agenda is an uncapped +5 step towards Traditional; two estates had one against the
+# burghers' single -5 step (pa_push_towards_capital_economy, chance 10, kept), and PP's burghers are about 1 % of
+# people, so the steps ratcheted nearly every country to +90 (run ac3b60ce: 32 of 53 large countries all game). The
+# monthly pushes barely matter there: a push carries a value only out to 100 x the push.
+TRY_REPLACE:pa_move_towards_traditional_economy_nobles = {
+	estate = nobles_estate
+
+	potential = {
+		societal_value:capital_economy_vs_traditional_economy > 0
+		societal_value:capital_economy_vs_traditional_economy < 90
+	}
+
+	on_accept = {
+		add_stability = stability_weak_penalty
+		change_societal_value = {
+			type = capital_economy_vs_traditional_economy
+			value = societal_value_minor_move_to_right
+		}
+	}
+	chance = 5
+}
+
+TRY_REPLACE:pa_move_towards_traditional_economy_peasants = {
+	estate = peasants_estate
+
+	potential = {
+		societal_value:capital_economy_vs_traditional_economy > 0
+		societal_value:capital_economy_vs_traditional_economy < 90
+	}
+
+	on_accept = {
+		add_stability = stability_weak_penalty
+		change_societal_value = {
+			type = capital_economy_vs_traditional_economy
+			value = societal_value_minor_move_to_right
+		}
+	}
+	chance = 5
+}

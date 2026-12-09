@@ -46,9 +46,13 @@ building:
     build_time = village_build_time
 
     # Colonies (2026-12-09, Jan: cash-crop farms on more sites, as the crop farms have): on the slave plantation's
-    # climate sites in colonies, the raw material anywhere (Old World tobacco stays on its own RGOs and sites).
+    # climate sites in colonies, the raw material anywhere (Old World tobacco stays on its own RGOs and sites; the
+    # NOT line lets a Great Site of the crop outside the climate through).
     location_potential = {
-        pp_tobacco_plantation_site = yes
+        OR = {
+            raw_material = goods:tobacco
+            pp_tobacco_plantation_site = yes
+        }
     }
     allow = {
         OR = {

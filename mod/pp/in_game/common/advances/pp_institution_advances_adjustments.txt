@@ -42,6 +42,10 @@ TRY_REPLACE:printing_press_advance = {
 # New World institution. With the slower spread it spawned in London (~1440) and had not reached Iberia by 1557
 # (Portugal 3 %, Castile 9 % of their development), so neither could recruit explorers or sail the open sea and England
 # found the Americas alone (~1542). Same advances for everyone, nothing doubled: the Iberians only skip the gate.
+# Since 2026-12-09 (Jan: Iberian colonization about 20 years later) the skip waits until the New World institution is a
+# fifth of the way into their capital (location progress 20 of 100). In run 0b1f90e6 it spawned in Castile in 1442
+# and both took the line in 1442 (first American land Portugal 1472, Castile 1477); the capitals passed 20 about 1461
+# (Lisbon) and 1468 (Valladolid). Historically: Hispaniola 1493, Brazil 1500.
 TRY_REPLACE:new_world_advance = {
 	age = age_3_discovery
 
@@ -54,6 +58,8 @@ TRY_REPLACE:new_world_advance = {
 				exists = culture
 				culture = { has_culture_group = culture_group:iberian_group }
 				religion.group = religion_group:christian
+				exists = capital
+				capital = { institution_progress:new_world >= 20 }
 			}
 		}
 	}

@@ -202,3 +202,100 @@ pp_station_mascarenes = {
 
 	area = mascarene_islands_area
 }
+
+# American colonies (2026-12-09, Jan: historical colonization aims for the four main colonizers, rough). Set by
+# on_action/pp_country_finetunes.txt one age at a time; the setup removes and re-adds them every new age, so they sit
+# after vanilla re-adds avoid_american_colonization (the later preference wins on an area). Desire only: the engine
+# multiplies a colony's score by 1 + modifier. Vanilla defines england_explore_usa and the like but never grants them.
+# Sea lanes as in vanilla's own American preferences.
+
+# Portugal: Brazil (Cabral 1500, captaincies from 1534).
+pp_colony_portugal_brazil = {
+	preference_type = exploration
+	modifier = 5
+
+	region = brazil_region
+	area = atlantic_north_equatorial_area
+	area = atlantic_equatorial_countercurrent_area
+	area = guayana_sea_zones_area
+}
+
+# Castile/Spain: the Caribbean first (Hispaniola 1493, Puerto Rico 1508, Cuba 1511).
+pp_colony_castile_caribbean = {
+	preference_type = exploration
+	modifier = 5
+
+	region = caribbean_region
+	area = azores_sea_area
+	area = atlantic_north_equatorial_area
+}
+
+# Castile/Spain: the mainland (Mexico 1519, Panama 1519, Peru 1532, New Granada 1538).
+pp_colony_castile_mainland = {
+	preference_type = exploration
+	modifier = 5
+
+	region = mesoamerica_region
+	region = central_america_region
+	region = andes_region
+	region = colombia_region
+}
+
+# England/Great Britain: Virginia and New England (Jamestown 1607, Plymouth 1620, Massachusetts Bay 1630, Maryland
+# 1634, Maine and New Hampshire).
+pp_colony_england_chesapeake_new_england = {
+	preference_type = exploration
+	modifier = 5
+
+	area = virginia_area
+	area = maryland_area
+	area = north_carolina_area
+	area = massachusetts_area
+	area = southern_new_england_area
+	area = new_hampshire_area
+	area = maine_area
+	area = east_coast_sea_zones_area
+	area = atlantic_north_atlantic_current_area
+	area = atlantic_gulf_stream_area
+}
+
+# England/Great Britain: the later colonies (Barbados 1627, New York 1664, Carolina 1670, Pennsylvania 1681, Georgia
+# 1733).
+pp_colony_england_middle_south = {
+	preference_type = exploration
+	modifier = 5
+
+	area = hudson_area
+	area = new_jersey_area
+	area = pennsylvania_area
+	area = south_carolina_area
+	area = georgia_us_area
+	area = lesser_antilles_area
+}
+
+# France: the St Lawrence and Acadia (Port-Royal 1605, Quebec 1608, Montreal 1642).
+pp_colony_france_st_lawrence = {
+	preference_type = exploration
+	modifier = 5
+
+	area = quebec_area
+	area = lower_canada_area
+	area = acadia_area
+	area = new_brunswick_area
+	area = prince_edward_island_area
+	area = canadian_atlantic_coast_area
+	area = atlantic_north_atlantic_current_area
+	area = atlantic_labrador_area
+}
+
+# France: Louisiana and the Antilles (Martinique and Guadeloupe 1635, Louisiana 1699, New Orleans 1718).
+pp_colony_france_louisiana_antilles = {
+	preference_type = exploration
+	modifier = 5
+
+	area = louisiana_area
+	area = mississippi_area
+	area = arkansas_area
+	area = lesser_antilles_area
+	area = gulf_of_mexico_area
+}

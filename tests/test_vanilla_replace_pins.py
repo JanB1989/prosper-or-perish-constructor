@@ -29,6 +29,9 @@ DELIBERATE_SOCIETAL_VALUE_MOVES = {
     ("in_game/common/laws", "maritime_law"),  # impressment and trade-route protection also push towards naval
     # 2026-11-30: the default employment system pushes a fifth of vanilla towards Traditional Economy
     ("in_game/common/employment_systems", "first_come_first_serve"),
+    # 2026-12-09 (Jan): vassals and fiefdoms no longer push their overlord towards Decentralization
+    ("in_game/common/subject_types", "vassal"),
+    ("in_game/common/subject_types", "fiefdom"),
 }
 
 

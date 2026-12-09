@@ -1701,6 +1701,19 @@ Jan: "we reduce ship prices. Make them fair, there should be upgrades ... in con
   -> about 35.2 % (resistance 0.10 -> 0.091), the Great Pestilence about 0.5 % fewer deaths in the Americas.
 - Text: one sentence in the literacy concept (`game_concept_literacy_desc`). Tests:
   `tests/test_literacy_disease_resistance.py` (the line and its bound, no pop-type lines, the setup copy against vanilla).
+- **Later plague waves milder, the Black Death a little deadlier (2026-12-09, Jan; not tested in game).** Run ac3b60ce:
+  besides the Black Death (~75 M dead) two global bubonic waves, 1547 (~67 M) and 1829 (108 M). Changed: mortality
+  `{ 0.45 0.55 }` while `situation:black_death` has not ended (spawn included), `{ 0.34 0.42 }` for every later outbreak
+  (was `{ 0.40 0.50 }` always; `[[worldbuilder.compat.replacements]]` in constructor.toml); literacy line 0.25 -> 0.5;
+  Sanitation 0.11 -> 0.17, Vaccination 0.13 -> 0.20. Engine (private `notes/disease_engine_149.md`): resistance never
+  scales mortality, deaths = fated x mortality x (1 + impact modifier), survivors become stored resistance, and the leak
+  (0.0002 a month) runs only where there is no outbreak; a wave ends at about 0.85-0.9 total resistance through the
+  plague's own stagnation roll. Wave model `pp_workspace/plague_sim/psim.py` (calibrated on run ac3b60ce: a new wave
+  strikes once the people-weighted median room 1 - stored - modifier resistance in the Old World core reaches about 0.37,
+  up to 24 years later; deaths about mortality x room x people where it reaches). 16 seeds: Black Death 78 -> 86 M
+  dead, the 1500s wave 70 -> 59 M, no later global wave (base: one in 1816-1832, about 104 M); the peak room after the
+  1500s wave stays at 0.29-0.32. Resistance sources delay waves, only mortality makes one shallower; doubling literacy
+  alone moves the late wave a decade and cuts it to about 91 M, the late advances alone remove it.
 
 ## Literacy Conditions and Sources 2026-11-28 (Jan; not tested in game)
 

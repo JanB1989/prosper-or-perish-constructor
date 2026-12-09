@@ -4,12 +4,14 @@
 # 2026-10-27 (Jan: capacity is farmland) and became disease resistance at a third of its size, rounded to whole percent
 # (+0.02 / +0.03); cut to a third of that the same evening (+0.01 / +0.01) with the food advances' cut (world 1.39 bn
 # by 1837 in run 3f8fec0a, target about 1 bn).
+# 2026-12-09 (Jan: later plague a little weaker): x1.5, 0.17 / 0.20. With literacy's line doubled the Old World never
+# gets susceptible enough for a global plague wave after the 1500s one (run ac3b60ce: 1829, 108 M dead).
 
 TRY_REPLACE:sanitation_advance = {
 	age = age_5_absolutism
 
 	global_life_expectancy = 4
-	global_disease_resistance = 0.11 # vanilla 0.07; 0.10 + 0.01 for the capacity % (was global_population_growth = 0.001)
+	global_disease_resistance = 0.17 # vanilla 0.07; 0.11 until 2026-12-09 (Jan: keep plague immunity late)
 
 	depth = 0
 }
@@ -20,7 +22,7 @@ TRY_REPLACE:vaccination_advance = {
 
 	casualty_pop_losses = -0.07
 	global_life_expectancy = 4
-	global_disease_resistance = 0.13 # vanilla 0.07; 0.12 + 0.01 for the capacity % (was global_population_growth = 0.002)
+	global_disease_resistance = 0.20 # vanilla 0.07; 0.13 until 2026-12-09 (Jan: keep plague immunity late)
 
 	depth = 0
 }

@@ -41,10 +41,10 @@ TRY_REPLACE:average_literacy = {
 	monthly_towards_innovative = societal_value_monthly_move
 	skill_of_new_artists = 0.1
 	# 2026-11-28 (Jan: "put disease resistance on a global average literacy ... On average literacy is the best spot"):
-	# a reading country keeps its physicians, quarantine rules and clean water: 0.25 at full literacy (strength = the
+	# a reading country keeps its physicians, quarantine rules and clean water: 0.5 at full literacy (0.25 until 2026-12-09; strength = the
 	# average 0..1, the research line above is 1.2 % per point). Run 2ae8dd7a: +0.011 in 1347 (average 4.4 %), +0.031
 	# in 1702, +0.048 in 1837 (19 %; England +0.052, Korea +0.086, the best-read city states +0.13). Every location of
 	# the country (global_ = country category, added to each location's resistance). The Black Death is kept from
 	# getting weaker by the bubonic plague's start resistance (main_menu/setup/1337/19_diseases.txt).
-	global_disease_resistance = 0.25
+	global_disease_resistance = 0.5 # 0.25 until 2026-12-09 (Jan: later plague weaker through literacy)
 }

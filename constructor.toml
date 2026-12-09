@@ -383,11 +383,15 @@ replace = [
 ]
 
 [[worldbuilder.compat.replacements]]
-# 2026-11-29 (Jan): the Black Death's mortality roll narrower, same mean; four runs lost 28-37 % of Western Europe
-# from this roll alone. The file is also widened (vanilla_files).
+# 2026-11-29 (Jan): the Black Death's mortality roll narrower; four runs lost 28-37 % of Western Europe from this roll
+# alone. 2026-12-09 (Jan: early plague a little stronger, later plague a little weaker): until the Black Death has
+# ended { 0.45 0.55 } (was { 0.40 0.50 }), every later wave { 0.34 0.42 }. A later wave strikes once about 37 % of the
+# Old World's people are susceptible again (1 - stored - modifier resistance), so its depth is fixed by that point and
+# only mortality makes it shallower; resistance sources only delay it (pp_workspace/plague_sim). "has_ended = no" also
+# covers the spawn itself, which runs before the situation starts. The file is also widened (vanilla_files).
 file = "in_game/common/diseases/bubonic_plague.txt"
 replace = [
-  { find = "mortality_rate = { 0.3 0.6 }", with = "mortality_rate = { 0.40 0.50 } # PP 2026-11-29 (vanilla { 0.3 0.6 })", count = 1 },
+  { find = "mortality_rate = { 0.3 0.6 }", with = "mortality_rate = { # PP 2026-12-09 (vanilla { 0.3 0.6 })\n\t\tif = {\n\t\t\tlimit = { situation:black_death = { situation_has_ended = no } }\n\t\t\tvalue = { 0.45 0.55 }\n\t\t}\n\t\telse = { value = { 0.34 0.42 } }\n\t}", count = 1 },
 ]
 
 [worldbuilder.navigation_scripts]

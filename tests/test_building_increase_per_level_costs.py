@@ -26,6 +26,7 @@ INTENTIONAL_SOURCE_COST_OVERRIDES = {
     "grange": "steep repeat cost so only market centres and developed capitals grow large Granges",
     "victualling_yard": "each harbour Yard level costs another full base price, so strong Yards stay rare",
     "purveyors_store": "the Victualling Yard's early tier keeps the Yard's steep repeat cost",
+    "pp_alms_kitchen": "clergy kitchen (2026-12-09, Jan): a little gentler than its hidden good would give",
 }
 
 

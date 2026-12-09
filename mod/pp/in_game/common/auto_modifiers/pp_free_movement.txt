@@ -1,0 +1,12 @@
+﻿# Free movement (2026-12-09, Jan): peasants and laborers may move to other locations of their market where the country
+# leans towards free subjects. Vanilla lets them move only with a law, a privilege or an event (country_base_values: no);
+# PP's starving province lets them flee (static_modifiers/pp_location_modifier_adjustments.txt). Serfdom-leaning countries
+# keep that. Sized in pp_workspace/migration_study/migration_proposal.md (set J): without this gate Western Europe's moves
+# fall back after 1500 as countries drift to free subjects.
+pp_free_movement = {
+	potential_trigger = {
+		societal_value:serfdom_vs_free_subjects > 0
+	}
+	global_peasants_migration_allowed = yes
+	global_laborers_migration_allowed = yes
+}

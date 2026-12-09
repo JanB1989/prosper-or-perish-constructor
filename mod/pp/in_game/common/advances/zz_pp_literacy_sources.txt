@@ -850,6 +850,7 @@ REPLACE:scientific_revolution_advance = {
 	global_burghers_max_literacy = 10
 	depth = 0
 	allow = { has_embraced_institution = institution:scientific_revolution }
+	global_migration_speed_modifier = 0.3
 }
 
 REPLACE:scottish_education = {

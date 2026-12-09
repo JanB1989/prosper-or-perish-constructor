@@ -25,6 +25,8 @@ REPLACE:nobles = {
 	
 	promotion_factor = 0.3 # PP (vanilla 0.1)
 	
+	migration_factor = 0.2 # PP (vanilla 1, the default; 2026-12-09 with the migration speed x20)
+	
 	upper = yes
 	has_cap = yes
 	
@@ -103,6 +105,8 @@ REPLACE:burghers = {
 	
 	promotion_factor = 0.25 # PP (vanilla 0.5)
 	
+	migration_factor = 0.2 # PP (vanilla 1, the default; 2026-12-09 with the migration speed x20)
+	
 	migration_factor = 0.5
 	
 	upper = yes
@@ -154,7 +158,7 @@ REPLACE:laborers = {
 
 	promotion_factor = 4 # PP (vanilla 1.5)
 
-	migration_factor = 0.1
+	migration_factor = 0.4 # PP (vanilla 0.1; 2026-12-09, migration set J)
 
 	dhimmi_estate = { is_dhimmi = yes }
 	tribes_estate = { is_gaelic_clans = yes }
@@ -205,7 +209,7 @@ REPLACE:peasants = {
 
 	assimilation_conversion_factor = 1.0
 
-	migration_factor = 0.1
+	migration_factor = 0.15 # PP (vanilla 0.1; 2026-12-09, migration set J)
 
 	city_graphics = 0.01
 	dhimmi_estate = { is_dhimmi = yes }

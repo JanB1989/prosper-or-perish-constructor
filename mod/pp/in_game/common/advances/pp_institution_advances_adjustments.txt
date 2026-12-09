@@ -11,6 +11,7 @@ TRY_REPLACE:printing_press_advance = {
 	global_clergy_max_literacy = 10
 	global_burghers_max_literacy = 10
 	merchant_maintenance_efficiency = 0.10 # 2026-10-07, Jan: a little cheaper trade for the printing countries
+	global_migration_speed_modifier = 0.15 # 2026-12-09 (Jan): migration grows with the institutions, pp_migration_advances.txt
 
 	# specialization rights (2026-10-07): a rights type with no unlocking advance counts as unlocked from the start, and
 	# the engine never grants a charter whose upgrade is unlocked, so the charters were never granted (run 43dbb336)
@@ -116,6 +117,7 @@ TRY_REPLACE:global_trade_advance = {
 	max_tariff = 0.1
 	max_trade_subventions = 0.1
 	trade_sea_efficiency = 0.50
+	global_migration_speed_modifier = 0.3 # 2026-12-09 (Jan): migration grows with the institutions, pp_migration_advances.txt
 	depth = 0
 	allow = { has_embraced_institution = institution:global_trade }
 }

@@ -51,8 +51,8 @@ def test_flows_amount_room_and_uncapped_peasants():
     flows = mig.monthly_flows(market(), dist)
     by = {(f.source, f.pop_type): f for f in flows}
     assert {f.target for f in flows} == {"near"}
-    assert by[("src", "peasants")].amount == pytest.approx(10.0 * 0.1 * 0.0151)      # 0.15 % of the peasants
-    assert by[("src", "nobles")].amount == pytest.approx(0.2 * 1.0 * 0.0151)
+    assert by[("src", "peasants")].amount == pytest.approx(10.0 * mig.MIGRATION_FACTOR["peasants"] * 0.0151)
+    assert by[("src", "nobles")].amount == pytest.approx(max(0.001, 0.2 * mig.MIGRATION_FACTOR["nobles"] * 0.0151))
     assert ("src", "burghers") not in by               # near is full of burghers (0.2 >= 0.1): they stay
 
 
@@ -78,7 +78,7 @@ def test_apply_moves_people_between_pops():
     before = sum(p.population() for p in places.values())
     mig.apply(places, flows)
     assert sum(p.population() for p in places.values()) == pytest.approx(before)
-    assert places["near"].pops["peasants"][0][0] == pytest.approx(10.0 * 0.1 * 0.0151)
+    assert places["near"].pops["peasants"][0][0] == pytest.approx(10.0 * mig.MIGRATION_FACTOR["peasants"] * 0.0151)
 
 
 def test_scale_helpers():
@@ -86,8 +86,8 @@ def test_scale_helpers():
     assert mig.free_land_scales(15.0, 200.0) == pytest.approx((0.0, 0.925, 0.0))  # 10k or more: available
     assert mig.free_land_scales(12.0, 10.0) == pytest.approx((0.0, 0.0, 0.2))
     assert mig.surplus_jobs_scale(3.0, 1.5) == 1.0 and mig.surplus_jobs_scale(1.0, 1.5) == 0.0
-    assert mig.speed(starving=True, overpopulation=0.4) == pytest.approx(0.0001 + 0.015 + 0.001)
-    assert mig.speed(starving=False, modifier=-0.25) == pytest.approx(0.000075)
+    assert mig.speed(starving=True, overpopulation=0.4) == pytest.approx(mig.GLOBAL_SPEED + 0.015 + 0.001)
+    assert mig.speed(starving=False, modifier=-0.25) == pytest.approx(mig.GLOBAL_SPEED * 0.75)
     starving = mig.dynamic_attraction(starving=True, pop_k=5.0, capacity_k=5.0)
     fed = mig.dynamic_attraction(starving=False, pop_k=5.0, capacity_k=5.0)
     assert fed - starving == pytest.approx(7.5)

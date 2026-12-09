@@ -52,9 +52,9 @@ REPLACE:fiefdom = { # like a personal union except the subject has much less pow
 	institution_spread_to_overlord = monthly_institution_spread_severe
 	institution_spread_to_subject = monthly_institution_spread_severe
 	
-	overlord_modifier = {
-		monthly_towards_decentralization = societal_value_tiny_monthly_move
-	}
+	# PP: no overlord_modifier (2026-12-09, Jan): vanilla pushed the overlord 0.025 a month towards Decentralization per
+	# subject, stacking, so a country's centralization followed its subject count (run ac3b60ce: 11+ such subjects about
+	# +90, Russia +100 with 35).
 
 	subject_modifier = {
 		country_cabinet_efficiency = -0.50

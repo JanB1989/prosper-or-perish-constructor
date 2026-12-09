@@ -386,7 +386,62 @@ def population_charts(run: RunData, x: pl.DataFrame) -> list[dict[str, Any]]:
         "unemployment", "population", "Unemployment",
         "Subsistence peasants (peasants without a job) as a share of all people, world and per world region.",
         [view("Share of population", "pct", line_option(xs, rates, unit="pct", y_max=100))], height=460))
+    charts += settlement_rank_charts(run, x)
     return charts
+
+
+# location ranks (game keys) in display order: label, colour
+SETTLEMENT_RANKS: tuple[tuple[str, str, str], ...] = (
+    ("rural_settlement", "Rural settlements", "#1baf7a"),
+    ("town", "Towns", "#2a78d6"),
+    ("city", "Cities", "#eb6834"),
+    ("megalopolis", "Megalopolises", "#4a3aa7"),
+)
+
+
+def settlement_rank_charts(run: RunData, x: pl.DataFrame) -> list[dict[str, Any]]:
+    """Owned locations by rank (rural settlement, town, city, megalopolis): how many, how many people live in each,
+    their average size, and the share of people in a town or larger per world region."""
+    locs = run.locations
+    if locs.is_empty() or "rank" not in locs.columns:
+        return []
+    owned = locs.filter(pl.col("owner_country_id").is_not_null() & pl.col("rank").is_not_null())
+    if owned.is_empty():
+        return []
+    xs = x["x"].to_list()
+    by_rank = owned.group_by("snapshot_id", "rank").agg(pl.len().cast(pl.Float64).alias("n"),
+                                                         pl.col("total_population").sum().alias("people"))
+    totals = owned.group_by("snapshot_id").agg(pl.col("total_population").sum().alias("all"))
+    by_rank = by_rank.join(totals, on="snapshot_id").with_columns(
+        (pl.col("people") / pl.col("all") * 100).alias("share"), (pl.col("people") / pl.col("n")).alias("size"))
+    count, share, size = (_by_key(by_rank, "rank", v, x) for v in ("n", "share", "size"))
+    ranks = [(k, label, colour) for k, label, colour in SETTLEMENT_RANKS if k in count]
+    views = [
+        view("Locations", "count", line_option(xs, [_series(label, count[k], colour) for k, label, colour in ranks],
+                                                unit="count", stack=True)),
+        view("Towns and cities", "count", line_option(xs, [_series(label, count[k], colour) for k, label, colour in ranks
+                                                            if k != "rural_settlement"], unit="count", stack=True)),
+        view("Share of people", "pct", line_option(xs, [_series(label, share[k], colour) for k, label, colour in ranks],
+                                                    unit="pct", stack=True, y_max=100)),
+        view("People per location", "kpeople", line_option(xs, [_series(label, size[k], colour) for k, label, colour in ranks],
+                                                            unit="kpeople")),
+    ]
+    regional = owned.filter(land_region_expr())
+    if regional.height:
+        urban = pl.col("rank") != "rural_settlement"
+        world = owned.group_by("snapshot_id").agg(
+            (pl.col("total_population").filter(urban).sum() / pl.col("total_population").sum() * 100).alias("v"))
+        per_region = regional.group_by("snapshot_id", "macro_region").agg(
+            (pl.col("total_population").filter(urban).sum() / pl.col("total_population").sum() * 100).alias("v"))
+        values = _by_key(per_region, "macro_region", "v", x)
+        lines = [_series("World", _aligned(world, "v", x), WORLD, width=3)] + [
+            _series(label, values[k], colour, width=1.6) for k, label, colour in region_palette(run) if k in values]
+        views.append(view("Town or larger, by region", "pct", line_option(xs, lines, unit="pct")))
+    return [chart(
+        "settlement_ranks", "population", "Rural settlements, towns and cities",
+        "Owned locations by rank at each save: how many there are, how many of the world's people live in each rank, "
+        "the average people per location of each rank, and the share of people living in a town or larger per world "
+        "region. Rural settlements rise late as empty land is settled.", views, height=480)]
 
 
 # --------------------------------------------------------------------------------------------------------

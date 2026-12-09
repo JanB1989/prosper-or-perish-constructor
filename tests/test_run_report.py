@@ -691,3 +691,23 @@ def test_political_colours_use_save_colours_and_shade_subjects_by_top_overlord()
 
     assert unpack(rgb[2]) == _subject_variant_rgb((0x0F, 0x1A, 0x4C), "NOR", "fiefdom")
     assert unpack(rgb[3]) == _subject_variant_rgb((0x0F, 0x1A, 0x4C), "ICE", "dominion")  # top overlord, not NOR
+
+
+def test_settlement_ranks_count_owned_locations_and_their_people() -> None:
+    """Rank chart: owned locations only, people shares sum to 100, town-or-larger share per region and world."""
+
+    run = _trade_run()
+    rank = {"paris": "city", "london": "rural_settlement", "atlantis": "rural_settlement"}
+    run.locations = run.locations.with_columns(
+        pl.col("slug").replace_strict(rank).alias("rank"),
+        pl.col("owner").alias("owner_country_id"))  # atlantis has no owner: left out
+    from prosper_or_perish_constructor.run_report_charts import build_payload
+
+    charts = {c["key"]: c for c in build_payload(run)["charts"]}
+    views = {v["label"]: v["option"]["series"] for v in charts["settlement_ranks"]["views"]}
+    counts = {s["name"]: [p[1] for p in s["data"]] for s in views["Locations"]}
+    assert counts == {"Rural settlements": [1.0, 1.0], "Cities": [1.0, 1.0]}
+    shares = {s["name"]: s["data"][0][1] for s in views["Share of people"]}
+    assert abs(shares["Cities"] - 100 / 150 * 100) < 0.01 and abs(sum(shares.values()) - 100) < 0.02
+    regional = {s["name"]: s["data"][0][1] for s in views["Town or larger, by region"]}
+    assert regional["World"] == shares["Cities"] and regional["Western Europe"] == 100 and regional["British Isles"] == 0

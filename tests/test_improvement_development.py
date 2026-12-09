@@ -46,11 +46,12 @@ def _raw_lines(body: str) -> dict[str, float]:
 
 def test_config_arithmetic_and_decay_match_the_static_modifier():
     base, decay = float(SECTION["base_per_1000_people"]), float(SECTION["decay_per_point"])
-    # one 10k level (10 capacity units) at weight 1: 2 points in the long run (monthly gain / decay per point), with a
-    # time constant of about 830 years; inside 500 years about a quarter of a point per century (base 0.00002 since the
-    # night of 2026-11-28, Jan after run b46dfe26; 3 points and 0.36 at 0.00003 before)
-    assert base * 10 / decay == pytest.approx(2.0)
-    assert 1 / (decay * 12) == pytest.approx(833, abs=5)
+    # one 10k level (10 capacity units) at weight 1: 2.5 points in the long run (monthly gain / decay per point), with a
+    # time constant of about 1,040 years; inside 500 years about a quarter of a point per century (base 0.00002 since the
+    # night of 2026-11-28, Jan after run b46dfe26; 3 points and 0.36 at 0.00003 before; decay 0.00008 since 2026-12-09,
+    # 2 points and 830 years at 0.0001 before)
+    assert base * 10 / decay == pytest.approx(2.5)
+    assert 1 / (decay * 12) == pytest.approx(1042, abs=5)
     assert base * 10 * 12 * 100 == pytest.approx(0.24)
     text = (MOD_ROOT / "main_menu/common/static_modifiers/pp_location_modifier_adjustments.txt").read_text(encoding="utf-8-sig")
     block = text.split("TRY_REPLACE:development = {", 1)[1].split("\n}", 1)[0]

@@ -43,7 +43,7 @@ unique_production_methods = {
 modifier = {
   local_monthly_food = 14
   local_clergy_estate_power = 0.25
-  peasants_estate_target_satisfaction = 0.001
+  local_peasants_estate_unrest = -0.02
 }
 	can_close = no # building_shutdown
 ai_construct_weight = {

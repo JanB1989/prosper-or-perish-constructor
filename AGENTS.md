@@ -3341,3 +3341,30 @@ stays empty (`tests/test_debug_overlay.py`). Off the list = gone at the next syn
 `--clean`). Overlay files get none of the finalize passes (no job room, employment cut, shutdown lock): write what
 the look needs by hand. First overlay: `estate_workshop`, a production building only the burghers estate may build.
 
+
+## Works of Art (2026-12-09, Jan; build and full suite pass)
+
+`art_works.py`, part of finalize, `uv run ppc art-works apply|check|pin`. Tables: `config/art_types.toml` (per type the
+owner lines: pop demand, literacy ceiling per estate, societal value push; the location lines: room for one estate,
+migration; artist kinds and weights, lean, home; hire roll, placement, commission delay and quality, historic rule),
+`config/art_works.csv` (456 real works with game location, year and age; 50 standing in 1337), `config/art_retypes.csv`
+(89 vanilla works that change type: 15 setup, 74 event). Research, sources and the location matching live in
+`pp_workspace/art_works` (README there; `export_to_constructor.py` writes the three tables).
+
+What the game gets: vanilla work types with the table lines (same-path copy of `artist_work/00_default.txt`), 8 new
+types (`pp_art_types.txt`, vanilla icons copied); the artist kind rolled from what the country is (same-path copy of
+`hire_artist.txt`); the work type rolled from the kind and the country, the artist busy, and the hidden event
+`pp_art_works.1` finishing the work 7-10 years later (4-7 with cultural spending of at least 0.5), quality from skill
+(same-path copy of `commission_art.txt`). Why: the engine moves a work in progress only while the country pays for
+culture, and the AI never does (1,990 of 2,124 countries at 0 in 1602; private notes). One event per commission, no
+pulse, AI and players alike. The creation hook (`on_action/pp_art_works.txt`) makes vanilla event works again with
+their new type (destroy + create, same key), turns a finished commission with the table chance into a historic work of
+its owner (same type, owner holds the location, its age has come, not made before: global mark `<key>_made` survives a
+destroyed work, so no duplicate), else moves it to a fitting location once. Setup: same-path copy of
+`main_menu/setup/1337/11_art.txt`, no BOM. The four copied vanilla files are pinned (`config/art_works_pins.csv`): after
+a game update `check` fails on a changed one; look at the copy, then `pin`.
+
+Tested in game on the test layer (2026-12-09, pp_workspace/art_works/README.md): setup 50/50 at type and place, 15/15
+retyped, event retype 5/5, 193 commissions at historic places -> 111 historic works, 172 interaction commissions all
+finished by the event, no error. `tests/test_art_works.py`; `test_building_links.py` treats the art text as historic
+prose (real titles name castles and cathedrals).

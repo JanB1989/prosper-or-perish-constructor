@@ -1,0 +1,341 @@
+# Works of art: what each type gives, who makes it, where it goes.
+# Read by build_art_mod.py, which writes the test mod (out/mod).
+#
+# Every value is for ONE work at full quality (100). The game scales by quality / 100
+# (the average work is 45). Country lines add up over all works the country owns.
+# Location lines count only for the best work standing in the location.
+#
+# Sizing (run d2885ac2, countries of 2M+ people, quality units = sum of quality / 100):
+#   1512 median 4, top 25 | 1677 median 7, top 80 | 1837 median 11, top 104.
+# Jan 2026-12-08: societal push up to about 0.20 at the largest collection; literacy
+# ceiling up to 5-10 points, always for one named estate; demand as below or higher
+# for specific goods.
+
+[scale]
+# One number per kind of line, multiplied into every value below of that kind.
+demand = 1.0
+literacy = 1.0
+push = 1.0
+room = 1.0
+migration = 1.0
+
+# country: demand_<good> = share (0.01 = +1 % pop demand for that good in the country)
+#          literacy_<estate> = points of maximum literacy for that estate, country-wide
+#          push_<societal side> = monthly push towards that side
+# location: room_<estate> = room for that estate (1 = 1,000 people)
+#           migration = migration attraction
+# home: where a commissioned work goes (court / church / learning / town), see [placement]
+# makers: artist kind = weight when that kind is commissioned
+# lean: societal side that triples the chance (the country already leans that way)
+
+[types.painting]
+country = { demand_fine_cloth = 0.01, demand_furniture = 0.005 }
+location = { room_nobles = 0.5, migration = 0.1 }
+home = "court"
+makers = { painter = 10 }
+
+[types.miniature_painting]
+country = { demand_paper = 0.01, literacy_nobles = 0.2 }
+location = { room_nobles = 0.25 }
+home = "court"
+makers = { painter = 3, calligrapher = 5 }
+
+[types.icon]
+country = { demand_beeswax = 0.01, demand_incense = 0.01 }
+location = { room_clergy = 0.5 }      # vanilla's own location lines stay
+home = "church"
+makers = { iconographer = 10 }
+
+[types.scripture]                      # historic works only
+country = { demand_books = 0.005, literacy_clergy = 0.25 }
+location = { room_clergy = 1.0 }
+home = "church"
+
+[types.holy_relic]                     # historic works only
+country = { demand_incense = 0.01, demand_beeswax = 0.01 }
+location = { room_clergy = 1.0, migration = 0.1 }
+home = "church"
+
+[types.statue]
+country = { demand_marble = 0.02, demand_masonry = 0.005 }
+location = { room_nobles = 0.5, migration = 0.05 }
+home = "town"
+makers = { sculptor = 10 }
+
+[types.motet]
+country = { demand_incense = 0.005, demand_beeswax = 0.005 }
+location = { room_clergy = 0.5 }
+home = "church"
+makers = { composer = 6 }
+
+[types.hymnal]
+country = { demand_books = 0.005, demand_beeswax = 0.005 }
+location = { room_clergy = 0.5 }
+home = "church"
+makers = { composer = 6 }
+
+[types.symphony]
+country = { demand_furniture = 0.02, demand_fine_cloth = 0.005 }
+location = { room_burghers = 1.0, migration = 0.2 }
+home = "town"
+makers = { composer = 10 }
+
+[types.chronicle]
+country = { demand_paper = 0.005, literacy_nobles = 0.25 }
+location = { room_nobles = 0.5 }
+home = "court"
+makers = { writer = 4, philosopher = 2, storyteller = 2 }
+
+[types.novel]
+country = { demand_books = 0.02, literacy_burghers = 0.25 }
+location = { room_burghers = 0.5 }
+home = "town"
+makers = { writer = 5 }
+
+[types.poem]
+country = { demand_paper = 0.005, demand_wine = 0.005, literacy_nobles = 0.1 }
+location = { migration = 0.05 }
+home = "court"
+makers = { writer = 8 }
+
+[types.play]
+country = { demand_fine_cloth = 0.005, demand_liquor = 0.005, literacy_burghers = 0.1 }
+location = { room_burghers = 0.5, migration = 0.1 }
+home = "town"
+makers = { writer = 4 }
+
+[types.prayer_book]
+country = { demand_books = 0.005, literacy_clergy = 0.2 }
+location = { room_clergy = 0.5 }
+home = "church"
+makers = { writer = 2, calligrapher = 5 }
+
+[types.treatise]
+country = { demand_paper = 0.005, literacy_clergy = 0.15, literacy_burghers = 0.15 }
+location = { room_burghers = 0.25 }
+home = "learning"
+makers = { philosopher = 6, jurist = 5, scientist = 5, doctor = 6 }
+
+[types.oral_traditions]
+country = { demand_tobacco = 0.005, demand_fur = 0.005 }
+location = { room_tribesmen = 0.5 }
+home = "court"
+makers = { storyteller = 10 }
+
+[types.mansion]
+country = { demand_furniture = 0.01, demand_glass = 0.01 }
+location = { room_nobles = 1.0 }
+home = "town"
+makers = { architect = 5 }
+
+[types.monument]
+country = { demand_masonry = 0.01, demand_marble = 0.005 }
+location = { room_clergy = 0.5, migration = 0.15 }
+home = "town"
+makers = { architect = 8 }
+
+[types.palace]
+country = { demand_furniture = 0.01, demand_glass = 0.005, demand_porcelain = 0.005 }
+location = { room_nobles = 1.0, migration = 0.05 }
+home = "court"
+makers = { architect = 5 }
+
+[types.temple_tower]
+country = { demand_masonry = 0.005, demand_incense = 0.005 }
+location = { room_clergy = 1.0 }
+home = "church"
+makers = { architect = 4 }
+
+[types.weapon]
+country = { demand_weaponry = 0.01 }
+location = { room_soldiers = 0.5 }
+home = "court"
+makers = { metalsmith = 5 }
+
+[types.regalia]
+country = { demand_jewelry = 0.02, demand_gems = 0.01 }
+location = { room_nobles = 0.5 }
+home = "court"
+makers = { metalsmith = 8 }
+
+# ---- New types: works with a message. One societal push each. ----
+
+[types.pp_court_panegyric]
+name = "Court Panegyric"
+desc = "Verse in praise of the ruler, read at court and copied for every household that wishes to be seen as loyal."
+names = ["In Praise of $FIRST_NOUN|U$", "The $ADJECTIVE|U$ Crown", "Mirror of $FIRST_NOUN|U$"]
+icon = "poem"
+country = { push_absolutism = 0.01, demand_paper = 0.005 }
+location = { room_nobles = 0.5 }
+home = "court"
+makers = { writer = 2 }
+lean = "absolutism"
+
+[types.pp_liberty_tract]
+name = "Tract on Liberty"
+desc = "A short work on the rights of subjects and the limits of rule, passed from hand to hand and read aloud where people gather."
+names = ["On the Liberty of $FIRST_NOUN|U$", "The $ADJECTIVE|U$ Rights", "A Defence of $FIRST_NOUN|U$"]
+icon = "treatise"
+country = { push_liberalism = 0.01, demand_paper = 0.005 }
+location = { room_burghers = 0.5 }
+home = "town"
+makers = { writer = 2, philosopher = 1 }
+lean = "liberalism"
+
+[types.pp_heroic_epic]
+name = "Heroic Epic"
+desc = "The deeds of the ancestors told in verse, so that their descendants remember what they are and how things were done."
+names = ["Song of $FIRST_NOUN|U$", "The $ADJECTIVE|U$ Fathers", "Deeds of $FIRST_NOUN|U$"]
+icon = "chronicle"
+country = { push_traditionalist = 0.01, literacy_nobles = 0.1 }
+location = { room_nobles = 0.5 }
+home = "court"
+makers = { writer = 2, storyteller = 4 }
+lean = "traditionalist"
+
+[types.pp_humanist_treatise]
+name = "Humanist Treatise"
+desc = "A study of people, their letters and their history, written for readers who look to the world and not past it."
+names = ["On the Dignity of $FIRST_NOUN|U$", "The $ADJECTIVE|U$ Letters", "Dialogues on $FIRST_NOUN|U$"]
+icon = "treatise"
+country = { push_humanist = 0.01, literacy_burghers = 0.15 }
+location = { room_burghers = 0.5 }
+home = "learning"
+makers = { philosopher = 2 }
+lean = "humanist"
+
+[types.pp_theological_treatise]
+name = "Theological Treatise"
+desc = "A work on doctrine and the right way to live by it, argued point by point for the learned of the faith."
+names = ["On the Nature of $FIRST_NOUN|U$", "The $ADJECTIVE|U$ Doctrine", "Sum of $FIRST_NOUN|U$"]
+icon = "scripture"
+country = { push_spiritualist = 0.01, literacy_clergy = 0.15 }
+location = { room_clergy = 0.5 }
+home = "church"
+makers = { philosopher = 2, writer = 1 }
+lean = "spiritualist"
+
+[types.pp_legal_code]
+name = "Legal Commentary"
+desc = "The laws of the realm gathered, ordered and explained, so that one law is read the same way in every court."
+names = ["Institutes of $FIRST_NOUN|U$", "The $ADJECTIVE|U$ Laws", "Commentaries on $FIRST_NOUN|U$"]
+icon = "treatise"
+country = { push_centralization = 0.01, literacy_nobles = 0.1 }
+location = { room_burghers = 0.25 }
+home = "learning"
+makers = { jurist = 4 }
+lean = "centralization"
+
+[types.pp_commercial_treatise]
+name = "Treatise on Commerce"
+desc = "A work on money, credit and trade, written for those who keep books and for those who tax them."
+names = ["On the Wealth of $FIRST_NOUN|U$", "The $ADJECTIVE|U$ Exchange", "Discourse on $FIRST_NOUN|U$"]
+icon = "treatise"
+country = { push_capital_economy = 0.01, literacy_burghers = 0.1 }
+location = { room_burghers = 0.5 }
+home = "town"
+makers = { jurist = 2, philosopher = 1 }
+lean = "capital_economy"
+
+[types.pp_natural_philosophy]
+name = "Work of Natural Philosophy"
+desc = "Observations and experiments set down in order, with the instruments described so that others can repeat them."
+names = ["Principles of $FIRST_NOUN|U$", "The $ADJECTIVE|U$ Motions", "Observations on $FIRST_NOUN|U$"]
+icon = "treatise"
+country = { push_innovative = 0.01, literacy_burghers = 0.15, demand_glass = 0.005 }
+location = { room_burghers = 0.5 }
+home = "learning"
+makers = { scientist = 5, doctor = 3 }
+lean = "innovative"
+
+# Which side of which societal value a "lean" reads (side = "left" below 0, "right" above 0).
+[leans]
+absolutism = { value = "absolutism_vs_liberalism", side = "left" }
+liberalism = { value = "absolutism_vs_liberalism", side = "right" }
+traditionalist = { value = "traditionalist_vs_innovative", side = "left" }
+innovative = { value = "traditionalist_vs_innovative", side = "right" }
+spiritualist = { value = "spiritualist_vs_humanist", side = "left" }
+humanist = { value = "spiritualist_vs_humanist", side = "right" }
+centralization = { value = "centralization_vs_decentralization", side = "left" }
+capital_economy = { value = "capital_economy_vs_traditional_economy", side = "left" }
+
+# Hiring: which artist kind a country gets. weight = base chance; goods = a good made in
+# one of the country's markets adds "bonus"; university = a University in the country adds "bonus".
+# Kinds with a vanilla gate (iconographer, metalsmith, calligrapher, storyteller, doctor) keep it.
+[hire.painter]
+weight = 10
+goods = ["fine_cloth", "silk"]
+bonus = 10
+[hire.sculptor]
+weight = 6
+goods = ["marble"]
+bonus = 20
+[hire.composer]
+weight = 5
+[hire.writer]
+weight = 10
+goods = ["paper", "books"]
+bonus = 10
+[hire.architect]
+weight = 6
+goods = ["masonry"]
+bonus = 10
+[hire.philosopher]
+weight = 5
+university = true
+bonus = 5
+[hire.jurist]
+weight = 4
+university = true
+bonus = 4
+[hire.scientist]
+weight = 3
+university = true
+bonus = 6
+[hire.iconographer]
+weight = 10
+[hire.metalsmith]
+weight = 6
+goods = ["goods_gold", "silver", "gems"]
+bonus = 15
+[hire.calligrapher]
+weight = 8
+goods = ["paper"]
+bonus = 6
+[hire.storyteller]
+weight = 10
+[hire.doctor]
+weight = 3
+goods = ["medicaments"]
+bonus = 4
+
+# Where a commissioned work goes. Chances out of 100; the rest stays in the capital.
+[placement]
+home = 60          # a location of the work's home class, if the country has one
+random_town = 15   # any town or city of the country
+[placement.homes]
+court = []                               # the capital
+church = ["cathedral", "temple"]         # a location with one of these buildings
+learning = ["university", "library"]
+town = []                                # a town or city
+
+# A commission is finished by script after its time (event pp_art_works.1); the game moves an artist only while
+# the country pays for culture, which the AI never does. Quality = base + artist skill (0..1) x per_skill.
+[commission]
+days_unfunded = [2500, 3600]   # 7 to 10 years
+days_funded = [1500, 2500]     # 4 to 7 years, while cultural spending is at least funded_at
+funded_at = 0.5
+quality_base = 30
+quality_per_skill = 50
+
+# Historic works (new_works.csv). A finished commission becomes one of its owner's historic works of the same type
+# with this chance, if the owner holds the work's location and the age of the work has come; else it is placed.
+[historic]
+chance = 50
+key_prefix = "pp_art_"
+[historic.age_from_year]       # the game's own age years (in_game/common/age)
+age_2_renaissance = 1342
+age_3_discovery = 1437
+age_4_reformation = 1537
+age_5_absolutism = 1637
+age_6_revolutions = 1737

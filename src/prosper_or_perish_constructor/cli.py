@@ -453,6 +453,16 @@ def _build_parser() -> argparse.ArgumentParser:
     industries_cmd.add_argument("action", choices=("apply", "check", "pin"),
                                 help="apply writes the files; check reports whether they are current and any problem; "
                                      "pin records the hashes of the vanilla files the pass replaces (after a game update).")
+    art_cmd = _add_command(
+        subcommands,
+        "art-works",
+        "Works of art from config/art_types.toml, config/art_works.csv and config/art_retypes.csv: the work types, the "
+        "artist hire and commission rolls, the historic works and the scripted finish of a commission (part of finalize).",
+        _art_works,
+    )
+    art_cmd.add_argument("action", choices=("apply", "check", "pin"),
+                         help="apply writes the files; check reports whether they are current and any problem; "
+                              "pin records the hashes of the vanilla files the pass copies (after a game update).")
     ship_build = _add_command(
         subcommands,
         "ship-build",
@@ -1584,6 +1594,36 @@ def _industries(args: argparse.Namespace, extra: Sequence[str], repo: Path, proj
     return 1 if result.problems or off else 0
 
 
+def _art_works(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
+    if extra:
+        raise SystemExit("art-works does not accept extra arguments.")
+    from prosper_or_perish_constructor import art_works
+    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
+
+    if args.action == "pin":
+        pins = art_works.write_pins(repo, vanilla_root(repo, project))
+        print(f"art works: {len(pins)} vanilla files pinned in {art_works.PINS_PATH}.")
+        return 0
+    result = art_works.apply(repo, _project_mod_root(repo, project), vanilla_root(repo, project),
+                             write=args.action == "apply")
+    print(art_works.summary(result, args.action))
+    for path in result.files_changed:
+        print(f"  {path}")
+    off = args.action == "check" and bool(result.files_changed)
+    return 1 if result.problems or off else 0
+
+
+def _apply_art_works(repo: Path, project: Path, mod_root: Path) -> None:
+    """Finalize: the works of art (types, hire and commission copies, hook, event, setup, text); fatal on a problem."""
+    from prosper_or_perish_constructor import art_works
+    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
+
+    result = art_works.apply(repo, mod_root, vanilla_root(repo, project))
+    print(art_works.summary(result), flush=True)
+    if result.problems:
+        raise SystemExit("art works: " + "; ".join(result.problems))
+
+
 def _apply_industries(repo: Path, project: Path, mod_root: Path) -> None:
     """Finalize: the industry types and their text (before the text passes); fatal on a problem."""
     from prosper_or_perish_constructor import industries
@@ -2494,6 +2534,7 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
           flush=True)
     _apply_pop_demand(repo, project, mod_root)   # last writer of goods demand; before the start stock, which reads it
     _apply_industries(repo, project, mod_root)   # writes text: before loc_replace and loc_languages
+    _apply_art_works(repo, project, mod_root)    # writes text: before loc_replace and loc_languages
     from prosper_or_perish_constructor import start_market_stock
 
     print(_start_stock_line(start_market_stock.apply(repo, project, mod_root, vanilla_root(repo, project))), flush=True)

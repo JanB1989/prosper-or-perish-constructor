@@ -26,6 +26,8 @@ writes `graphs/report/<run>/`:
   and each class's people, idle people, jobs filled and unfilled. The research points map stays among the maps.
 - `sites.html` - the great sites page (`run_report_sites`): great sites known and hidden, locations surveyed and the
   expeditions sent (dataset tables `great_site_markers` and `expeditions`); a note in their place on older runs.
+- `migration.html` - the migration page (`run_report_migration`): people moving between locations as a share of all
+  people a year, rural to town / city moves and net into towns, who moves, where to (dataset table `migrations`).
 
 Before reading the run, the report brings two derived parts of the dataset up to date: the building investment
 table and the engine-only tables (trade routes, merchants, country economy) of snapshots ingested before the
@@ -1925,6 +1927,7 @@ def write_page(run: RunData, out: Path, maps: list[dict[str, str]], payload: dic
              ("estates.html", "Estates: satisfaction, wealth, privileges, ledger, what they build"),
              ("society.html", "Societal values and the state of the realms"),
              ("disease.html", "Disease: deaths by disease, place and time"),
+             ("migration.html", "Migration: people moving, from the countryside to the towns"),
              ("sites.html", "Great sites: sites known, surveys and expeditions"),
              (MAPS_PAGE, "Maps: the run as videos")]
     goods_link = "".join(f"<a href='{p}' class=goodslink>{esc(label)} →</a>" for p, label in pages if (out / p).is_file())
@@ -2236,6 +2239,9 @@ def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, pl
     run.benchmark_rows = benchmark_rows(run, knowledge)
     write_disease_page(run, out, disease_map.result(), log)
     write_great_sites_page(run, out, dataset=dataset, repo=repo, log=log)
+    from prosper_or_perish_constructor.run_report_migration import write_migration_page
+
+    write_migration_page(run, out, dataset=dataset, log=log)
     placed = overview(run, out, maps, payload, knowledge, dataset, log, intros)
     page = write_page(run, out, maps, payload, placed, intros)
     (out / "report.json").write_text(json.dumps({
@@ -2250,6 +2256,7 @@ def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, pl
         "estates_page": (out / "estates.html").is_file(),
         "disease_page": (out / "disease.html").is_file(),
         "sites_page": (out / "sites.html").is_file(),
+        "migration_page": (out / "migration.html").is_file(),
         "benchmarks": run.benchmark_rows,
         "moved_sections": placed,
         "maps_page": (out / "maps.html").is_file(),

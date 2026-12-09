@@ -219,3 +219,12 @@ TRY_REPLACE:diwan_of_the_azzaba_reform = {
 
 	years = 2
 }
+
+# Mamluk vassals (2026-12-09, Jan; docs/country_finetunes.md): a Turkic and Circassian slave-soldier elite ruling Arab
+# emirs, sharifs and Bedouin tribes holds them loosely. Run ac3b60ce: 14 vassals in 1834, nine of them since 1342, all
+# loyal. Vanilla's loyalty sources are 5-15; ends with the Mamluk government.
+TRY_INJECT:mamluk_government = {
+	country_modifier = {
+		subject_loyalty = -25
+	}
+}

@@ -2,6 +2,23 @@
 
 Hand-tuned changes for single countries, one entry each: what and why.
 
+- **Ottomans and Mamluks: historical rivals; loose Mamluk vassals** (2026-12-09, Jan: "an alliance is bad, the royal
+  marriage is bad"; baked into the start, no script). Run ac3b60ce: the Ottomans allied the Mamluks in 1782 and married
+  into them in 1794 while holding the Egypt claim and planning war on them; vanilla's alliance forbids war between allies
+  and its "desires our land" term only counts below opinion 150. Now a fixed opinion of -75 both ways from the start
+  (`main_menu/setup/1337/18_pp_opinions.txt`, bias `pp_opinion_historical_rivals_tur_mam`): an alliance needs opinion
+  >= 0 on both sides and ends by itself below it, and the land term stays on (improve relations +100, alliance +50,
+  marriage +20 cannot lift them to 150). A marriage costs only -7.5 more (the AI weighs opinion x0.1 there). The 14
+  Mamluk vassals of 1834 (nine since 1342) never revolted: a subject declares only at a 25 % win chance counting the
+  overlord and all its other subjects. The Mamluk government reform now carries `subject_loyalty = -25` (vanilla's
+  sources 5-15; `government_reforms/pp_government_reform_adjustments.txt`): disloyal vassals form independence
+  movements and cannot be annexed; a revolt still needs that chance, most likely once an Ottoman war breaks the
+  Mamluk army. Not tested in game.
+- **All countries: subjects integrate faster** (2026-12-09, Jan). Vassal and fiefdom annexation: speed 2 (1), 5 years
+  (10), opinion 100 (150), stall 75 (125); AI bordering control 0.25 (0.35), annex diplomatic priority 3 (2). Run
+  ac3b60ce, 1834: 15 annexations running for 377 subjects; of Muscovy's 36 subjects 1 tributary, 3 under 10 years,
+  20 without a bordering Muscovite location, 2 next to Muscovite land under 0.35 control, 10 annexable (7 of them at
+  0.353-0.359). Watch: enclave land annexed back at low control may be released again. Not tested in game.
 - **Ottomans: the Caucasus, Pontic and Empire aims at a tenth for real; what conquer desire does** (2026-12-03, Jan, not
   tested in game). The three vanilla aims were `modifier = 0.1`, meant as a tenth: the game multiplies conquer desire by
   1 + modifier, so 0.1 was x1.1, and any positive aim also lets land beyond the AI's normal reach count. Now -0.9 (x0.1).

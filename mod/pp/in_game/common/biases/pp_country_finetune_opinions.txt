@@ -5,3 +5,12 @@ pp_opinion_iberian_concord = {
 	value = 200
 	years = 100
 }
+
+# Ottomans and Mamluks (2026-12-09, Jan): a fixed -75 both ways from the start (main_menu/setup/1337/18_pp_opinions.txt),
+# like vanilla's fixed Polish-Lithuanian friendship. An alliance needs opinion >= 0 on both sides, and vanilla's
+# "desires our land" term in the alliance AI only counts below opinion 150; run ac3b60ce: allied 1782, married 1794.
+pp_opinion_historical_rivals_tur_mam = {
+	value = -75
+	max = -75
+	min = -75
+}

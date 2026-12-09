@@ -1,4 +1,6 @@
-"""Every production building is open to the estates (Jan, 2026-11-22).
+"""The production blueprints themselves stay open to the estates (Jan, 2026-11-22); since 2026-12-09 (Jan: keep the
+estates' gold) the finalize pass building_shutdown.py writes `forbidden_for_estates = yes` into every compiled producer
+but the alms kitchen and estate-only buildings (tests/test_building_shutdown.py), so the ban sits in one place.
 
 An estate may pay for a building its own people work in unless the type says `forbidden_for_estates = yes`. No
 building with a goods output carries that ban; military, naval and administration buildings may.

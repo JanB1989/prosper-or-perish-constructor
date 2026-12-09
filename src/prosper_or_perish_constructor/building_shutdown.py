@@ -17,6 +17,11 @@ replaced). ``can_close`` is the engine's last check for the player's button and 
 it; without ``ai_forbid_shutdown`` the building stays in the AI's close / subsidy pass, so the AI still subsidises it
 (read in the 1.4.9 code, not tested in game). A producer that loses money lays workers off instead. A blueprint's
 ``shutdown: keep`` leaves a producer closable.
+
+Estates build no production building (2026-12-09, Jan: keep the estates' gold, they build senseless producers): every
+producer also gets ``forbidden_for_estates = yes`` (its own line, whatever it says, is replaced), except the buildings in
+``ESTATES_MAY_BUILD`` and estate-only buildings (a top-level ``estate =``, which nobody else may build). Non-producers
+(schools, temples, kitchens without a goods output) keep their own flag.
 """
 
 from __future__ import annotations
@@ -42,12 +47,15 @@ CONFIG_SECTION = "building_shutdown"
 NEVER, KEEP = "never", "keep"
 MARKER = "# building_shutdown"
 FLAGS = (("can_close", "no"), ("ai_forbid_shutdown", "yes"))
-PRODUCER_FLAGS = (("can_close", "no"),)
+PRODUCER_FLAGS = (("can_close", "no"), ("forbidden_for_estates", "yes"))
+# producers estates may still build (2026-12-09, Jan: the alms kitchen being designed is the one exception)
+ESTATES_MAY_BUILD = frozenset({"pp_alms_kitchen"})
+_ESTATE_ONLY_RE = re.compile(r"^[ \t]*estate\s*=\s*\w+", re.MULTILINE)
 PRODUCTION_METHOD_DIRS = (Path("in_game/common/production_methods"),)
 _INJECT = {"INJECT", "TRY_INJECT", "INJECT_OR_CREATE"}
 
-_FLAG_LINE_RE = re.compile(r"^[ \t]*(?:can_close|ai_forbid_shutdown)\s*=\s*\S+[ \t]*#\s*building_shutdown[^\n]*\n?", re.MULTILINE)
-_ANY_FLAG_RE = {key: re.compile(rf"^[ \t]*{key}\s*=\s*(?P<value>\S+)", re.MULTILINE) for key, _ in FLAGS}
+_FLAG_LINE_RE = re.compile(r"^[ \t]*(?:can_close|ai_forbid_shutdown|forbidden_for_estates)\s*=\s*\S+[ \t]*#\s*building_shutdown[^\n]*\n?", re.MULTILINE)
+_ANY_FLAG_RE = {key: re.compile(rf"^[ \t]*{key}\s*=\s*(?P<value>\S+)", re.MULTILINE) for key in ("can_close", "ai_forbid_shutdown", "forbidden_for_estates")}
 _METHOD_LIST_RE = re.compile(r"possible_production_methods\s*=\s*\{(?P<body>[^{}]*)\}")
 _UNIQUE_RE = re.compile(r"unique_production_methods\s*=\s*\{")
 _PRODUCED_RE = re.compile(r"(?<![A-Za-z_0-9])produced\s*=")
@@ -140,16 +148,25 @@ def _drop_top_level(body: str, key: str) -> str:
         body = body[: match.start()] + body[(len(body) if end < 0 else end + 1):]
 
 
-def set_flags(body: str, lock: bool, inherited: str = "", producer: bool = False) -> str:
+def producer_flags(key: str, body: str) -> tuple[tuple[str, str], ...]:
+    """The flags a producer gets: can_close = no, and forbidden_for_estates = yes unless estates may build it or it is
+    an estate-only building."""
+    if key in ESTATES_MAY_BUILD or _ESTATE_ONLY_RE.search(_depth_zero_text(body)):
+        return (("can_close", "no"),)
+    return PRODUCER_FLAGS
+
+
+def set_flags(body: str, lock: bool, inherited: str = "", producer: bool = False, key: str = "") -> str:
     """Drop the marked flag lines; when locking, add them as top-level lines at the end of the body. inherited is
     the vanilla definition an INJECT adds to: a flag it already sets is not repeated (the engine drops INJECT dupes).
     A producer gets ``can_close = no`` only, and its own ``can_close`` line, whatever it says, is replaced."""
     body = _FLAG_LINE_RE.sub("", body)
+    flags = producer_flags(key, body) if producer else FLAGS
     if producer:
-        body = _drop_top_level(body, "can_close")
+        for flag, _value in flags:
+            body = _drop_top_level(body, flag)
     if not lock and not producer:
         return body
-    flags = PRODUCER_FLAGS if producer else FLAGS
     tops = _depth_zero_text(body) + "\n" + (_depth_zero_text(inherited) if inherited else "")
     indent = "\t"
     for line in body.splitlines():
@@ -193,13 +210,13 @@ def apply(repo: Path, mod_root: Path, project: Path, vanilla_root: Path) -> Shut
         else:
             result.kept += 1
         inherited = vanilla.get(key, "") if block.mode in _INJECT else ""
-        edits.setdefault(block.path, []).append((block, lock, inherited, producer))
+        edits.setdefault(block.path, []).append((block, lock, inherited, producer, key))
     for path, items in edits.items():
         original = _read(path)
         text = original
-        for block, lock, inherited, producer in sorted(items, key=lambda item: -item[0].open):
+        for block, lock, inherited, producer, key in sorted(items, key=lambda item: -item[0].open):
             body = text[block.open + 1: block.close]
-            text = text[: block.open + 1] + set_flags(body, lock, inherited, producer) + text[block.close:]
+            text = text[: block.open + 1] + set_flags(body, lock, inherited, producer, key) + text[block.close:]
         if text != original:
             path.write_text(text, encoding="utf-8-sig", newline="\n")
             result.files_changed += 1
@@ -243,7 +260,7 @@ def check(repo: Path, mod_root: Path, project: Path, vanilla_root: Path) -> list
         if has_output(full, shared):
             if override == KEEP:
                 continue
-            flags = PRODUCER_FLAGS
+            flags = producer_flags(key, body)
         elif rule(config, footprint, override) == NEVER:
             flags = FLAGS
         else:

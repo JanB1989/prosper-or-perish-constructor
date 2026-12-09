@@ -306,3 +306,8 @@ Farm, Camel Stud, the English royal forest, the fishing and forest villages with
 Clothmaker and the Rural Glassmaker), three from vanilla, twelve inherited from the old 0.8 mod file without a
 written reason. Military, naval and administration buildings keep theirs. A new production blueprint leaves the key
 out or sets `no`; `tests/test_estates_may_build_producers.py` fails on a ban.
+
+**Since 2026-12-09 (Jan: keep the estates' gold; they built senseless producers) estates build no production building
+at all**, set in one place: the finalize pass `building_shutdown.py` writes `forbidden_for_estates = yes` into every
+compiled producer, except `ESTATES_MAY_BUILD` (the alms kitchen) and estate-only buildings (top-level `estate =`). The
+blueprints stay open, so switching the rule off is one line.

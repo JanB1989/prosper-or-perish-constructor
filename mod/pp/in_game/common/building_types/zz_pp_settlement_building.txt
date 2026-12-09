@@ -1,11 +1,11 @@
 ﻿# >>> eu5-building-pipeline:settlement_building:building
 REPLACE:settlement_building = {
-# Settlement (2026-12-09, Jan: the colony building that adds growth on free land should be built more, cheaper).
-# Vanilla stands below 5 % of the location's population capacity and goes above 10 %; in PP's capacity (townsfolk +
-# arable land left) that is almost never: in run 0b1f90e6 it stood in 66 of 473 East Coast colony locations, 15 of
-# 635 in Canada, none in South America. Now: below a quarter, gone above half; only in colonies (overseas for the
-# owner, or a colonial subject's land; an owner gate belongs in allow); its own price; a flat AI weight (the
-# engine scores a growth modifier at about nothing).
+# Settlement (2026-12-09, Jan: the colony building that adds growth on free land should be built more, cheaper, and
+# only help colonies). Vanilla stands below 5 % of the location population capacity and goes above 10 %: in run
+# 0b1f90e6 it stood in 66 of 473 East Coast colony locations, 15 of 635 in Canada, none in South America. Now: the
+# Americas and Oceania only (a location never changes continent), in colonies only (overseas for the owner or a
+# colonial subject land; an owner gate belongs in allow), below 10 %, gone above 20 %; its own price; a flat AI
+# weight (the engine scores a growth modifier at about nothing).
 audio_tier = 1
 is_foreign = no
 max_levels = 1
@@ -17,14 +17,18 @@ town = no
 city = no
 price = pp_settlement_building_price
 location_potential = {
-    location_population_percentage < 0.25
+    OR = {
+        continent = continent:america
+        continent = continent:oceania
+    }
+    location_population_percentage < 0.1
 }
 allow = {
     pp_plantation_owner_allowed = yes
 }
 remove_if = {
     location = {
-        location_population_percentage > 0.5
+        location_population_percentage > 0.2
     }
 }
 possible_production_methods = {

@@ -301,11 +301,11 @@ NCountry = {
 	# trade barely carried institutions (Scientific Revolution in 0 % of South and East Asia by 1837).
 	INSTITUTION_TRADE_SPREAD_RANGE_HALFCOST = 50 # 25
 	# 2026-12-09 (Jan: more people in North America earlier, so the colonies can start farms): a colonial charter takes
-	# an empty location (natives' people near 0) at 2,000 settlers instead of 1,000. Colonial migration flows only while
-	# a charter runs and ends when the location is taken, so each new colony starts with twice the settlers and new
-	# colonies come at about half the pace per charter. The target still rises to MAX (15,000) with the location's own
+	# an empty location (natives people near 0) at 1,500 settlers instead of 1,000 (2,000 for an hour). Migration flows only while
+	# a charter runs and ends when the location is taken, so each new colony starts with half again the settlers and new
+	# colonies come at about two thirds of the pace per charter. The target still rises to MAX (15,000) with the location's own
 	# people, and power projection against a rival moves it (private notes expedition_ai_140.md section 5).
-	COLONIAL_CHARTER_MIN_POPS_TO_TAKE_LOCATION = 2 # 1 (thousand)
+	COLONIAL_CHARTER_MIN_POPS_TO_TAKE_LOCATION = 1.5 # 1 (thousand)
 }
 
 NUnit = {

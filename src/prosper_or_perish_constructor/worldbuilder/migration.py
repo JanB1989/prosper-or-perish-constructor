@@ -13,14 +13,14 @@ import math
 from dataclasses import dataclass, field
 from typing import Callable, Iterable, Mapping
 
-# pop_types/00_default.txt migration_factor (nobles, clergy and tribesmen use the default 1)
-MIGRATION_FACTOR = {"nobles": 1.0, "clergy": 1.0, "burghers": 0.5, "laborers": 0.1, "soldiers": 0.05, "peasants": 0.1,
+# migration_factor: PP's pop_types/pp_pop_adjustments.txt (2026-12-09, set J), else vanilla 00_default.txt (tribesmen the default 1)
+MIGRATION_FACTOR = {"nobles": 0.2, "clergy": 0.2, "burghers": 0.5, "laborers": 0.4, "soldiers": 0.05, "peasants": 0.15,
                     "tribesmen": 1.0, "slaves": 0.01}
 # country_base_values: which types may migrate without a local or global *_migration_allowed modifier
 BASE_ALLOWED = frozenset({"nobles", "clergy", "burghers"})
 STARVING_ALLOWED = frozenset({"laborers", "peasants"})    # province_starving (mod; tribesmen removed)
 UNCAPPED = frozenset({"peasants"})                         # no population_ratio room check
-GLOBAL_SPEED = 0.0001
+GLOBAL_SPEED = 0.002  # country_base_values: vanilla 0.0001 + PP 0.0019 (2026-12-09)
 STARVING_SPEED = 0.015
 OVERPOP_SPEED = 0.0025
 MIN_AMOUNT = 0.001          # one person per moving pop

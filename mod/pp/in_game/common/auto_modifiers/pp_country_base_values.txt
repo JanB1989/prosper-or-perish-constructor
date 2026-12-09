@@ -22,6 +22,12 @@ TRY_INJECT:country_base_values = {
 	# with building_levels -0.5 per staffed level the allowance is twice the free levels minus the staffed levels, so a
 	# staffed level over the limit counts twice at half the unsupported_building_levels penalty and a closed one once
 	global_free_building_levels_modifier = 1.0
+	# Migration speed: vanilla's 0.0001 + this = 0.002 a month (2026-12-09, Jan). At 0.0001 almost every move was the
+	# engine's floor of one person per pop, so the share of people moving fell as pops grew (run ac3b60ce: 0.06 % a year
+	# in 1342, 0.03 % in 1834; history about 0.2-0.4 % in Europe). Sized with the pop factors (pop_types/pp_pop_adjustments.txt),
+	# the free-subjects gate (auto_modifiers/pp_free_movement.txt) and the institution steps (advances/zzzz_pp_migration_advances.txt)
+	# by a replay of the run's own migrations: pp_workspace/migration_study/migration_proposal.md (set J).
+	global_migration_speed = 0.0019
 	# province store spoilage: vanilla's 0.005 + this = 0.004 a month (2026-10-04, Jan; was +0.01 = 0.015)
 	global_food_decay = -0.001
 	# unit experience decay: vanilla's 0.05 + this = 0.01 a month, a fifth (2026-11-10, Jan); the other sources are cut

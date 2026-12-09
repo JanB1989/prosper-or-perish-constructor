@@ -1241,6 +1241,26 @@ start market stock; spec `pp_workspace/demand_overhaul/SPEC_v1.md`).
   tooltip shows Religion / Culture / Clergy at the table's multiplier; the national modifier shows in the Country row
   as x(1 + sum) with the age line; it survives forming a new tag.
 
+## Literacy Demand and Development Decay (2026-12-09, Jan; not tested in game)
+
+Jan: too many subsistence peasants late; demand should rise with literacy and development from the mid game on, slowly
+enough that buildings and estate income can follow. Study: `pp_workspace/demand_growth/estate_money_and_demand_slope.md`
+sections 5-6 (run ac3b60ce).
+
+- **Average literacy** (`average_literacy` static modifier in `pp_country_modifiers.txt`, strength = the country's
+  average 0..1): `global_pop_demand` 0.5, `global_books_pop_demand` 1, `global_medicaments_pop_demand` 1,
+  `global_paper_pop_demand` 0.5, `global_glass_pop_demand` 0.5. People-weighted average literacy in run ac3b60ce 3.9 %
+  (1342), 7.1 % (1604), 11.9 % (1834; W Europe 19.3, East Asia 10.5), so all goods +2 / +4 / +6 % (W Europe +10 % in 1834).
+  The game has no per-good LOCAL demand modifier: per good only the country line exists, per location only all goods.
+- **Development decay** -0.0001 -> -0.00008 a month per point (development static modifier;
+  `[worldbuilder.improvement_development] decay_per_point` follows it, a test checks both). Replay with the gains of
+  run ac3b60ce held fixed: +0.5 points by 1442, +2.7 by 1834. Prosperity (mostly stored food) is about half of all
+  development gain, land improvements a quarter, flat all game.
+- `DEVELOPMENT_SCALE_ON_DEMAND` stays 0.04: development's demand factor is linear from a high start (21 world, East
+  Asia 27), so a raise lands on the early game as much as the late one and favours East Asia.
+- Side effect: a larger goods bill lowers estate wealth; fewer estates reach full wealth (39-52 % of noble, clergy and
+  burgher pops in 1834) and the deficit factor takes back part of the raise.
+
 ## Promote Industry Table (2026-12-08, Jan's demand overhaul; not tested in game)
 
 One table owns the industry types of the Promote Industry system (`industries.py`, `uv run ppc industries

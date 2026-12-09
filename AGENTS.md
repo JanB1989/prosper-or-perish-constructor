@@ -2459,7 +2459,7 @@ emitted trigger against the spec on the location table): `[[site_lines]]` in `co
 `pp_<building>_new_sites` by `ppc crop-farms --write`), each tier's `location_potential` = OR { raw material (Resource
 Sites come with it), the new sites of every tier up to it }, the tier's description sentence, and
 `pp_<crop>_plantation_site` in `pp_plantation_site_triggers.txt`. Map with every crop's progression:
-https://claude.ai/artifact/RQ47mvb7ogjpC2DSE36Xed.
+https://claude.ai/artifact/VLx8JeBBjhSU5ipB8TCQnw (the first version's before / after map: RQ47mvb7ogjpC2DSE36Xed).
 
 - Widened (locations the tier adds): trapiche sugar farm +1,442 (age 3), market cotton +3,408, market tobacco
   +2,975, terraced coffee grove +150, tea sorting garden +667, regulated sericulture farm +438, vineyard estate +290

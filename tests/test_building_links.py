@@ -23,7 +23,8 @@ _REFERENCE = re.compile(r"\$(\w+)(?:\|[^$]*)?\$")
 _UNLINKED = re.compile(r"ShowBuildingTypeNameWithNoTooltip\(|ShowBuildingTypeName\('\w+'\)\]")
 # The Great Sites' names and texts are history about real places (great_sites.py): "Castle", "Cathedral" or "Alum
 # Works" there are plain words and proper names, not the game's buildings, so a link would be wrong.
-HISTORICAL_PROSE = {"pp_great_sites_l_english.yml", "pp_great_sites_vanilla_l_english.yml"}
+# The historic works of art (art_works.py) are real titles and their history ("The Interior Castle", the Royal Society).
+HISTORICAL_PROSE = {"pp_great_sites_l_english.yml", "pp_great_sites_vanilla_l_english.yml", "pp_art_works_l_english.yml"}
 
 
 @pytest.fixture(scope="module")

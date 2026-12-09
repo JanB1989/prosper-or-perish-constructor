@@ -21,13 +21,20 @@ construction_demand = workshop_construction
 ai_forbid_shutdown = no
 important_for_AI = no
 
-# Colonies (2026-12-09, Jan: cash-crop farms on more sites, as the crop farms have): on the slave plantation's
-# climate sites in colonies, the raw material anywhere (Old World tobacco stays on its own RGOs and sites; the
-# NOT line lets a Great Site of the crop outside the climate through).
+# Colonies (2026-12-09, Jan: cash-crop farms on more sites, as the crop farms have): the raw material anywhere,
+# and in the Americas and Oceania also the slave plantation's climate site, for colonial owners (allow). The
+# Old World keeps the old rule; the first version listed the farm on every warm Old World location (Discord).
+# The NOT and NOR lines let a Resource Site of the crop through (outside the climate, or in the Old World).
 location_potential = {
     OR = {
         OR = { raw_material = goods:cotton pp_great_site_allows_cotton_age_3 = yes }
-        pp_gs_age3_cotton__pp_cotton_plantation_site = yes
+        AND = {
+            pp_gs_age3_cotton__pp_cotton_plantation_site = yes
+            OR = {
+                continent = continent:america
+                continent = continent:oceania
+            }
+        }
     }
 }
 allow = {
@@ -35,6 +42,10 @@ allow = {
         raw_material = goods:cotton
         pp_plantation_owner_allowed = yes
         NOT = { pp_cotton_plantation_site = yes }
+        NOR = {
+            continent = continent:america
+            continent = continent:oceania
+        }
     }
 }
 

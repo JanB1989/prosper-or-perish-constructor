@@ -1771,7 +1771,7 @@ def _has_crop_gate(building: str, body: str, good: str) -> bool:
     if building in COLONIAL_SITE_FARMS:
         site = COLONIAL_SITE_FARMS[building]
         return bool(
-            re.search(rf"location_potential\s*=\s*\{{\s*OR\s*=\s*\{{\s*raw_material\s*=\s*goods:{good}\s*{site}\s*=\s*yes\s*\}}\s*\}}", body)
+            re.search(rf"location_potential\s*=\s*\{{\s*OR\s*=\s*\{{\s*raw_material\s*=\s*goods:{good}\s*AND\s*=\s*\{{\s*{site}\s*=\s*yes\s*OR\s*=\s*\{{\s*continent\s*=\s*continent:america\s*continent\s*=\s*continent:oceania\s*\}}\s*\}}\s*\}}\s*\}}", body)
             and re.search(
                 rf"allow\s*=\s*\{{\s*OR\s*=\s*\{{\s*raw_material\s*=\s*goods:{good}\s*"
                 rf"pp_plantation_owner_allowed\s*=\s*yes\s*NOT\s*=\s*\{{\s*{site}\s*=\s*yes\s*\}}",

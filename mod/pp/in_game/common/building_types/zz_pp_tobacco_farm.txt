@@ -17,13 +17,20 @@ city = yes
 megalopolis = yes
 build_time = village_build_time
 
-# Colonies (2026-12-09, Jan: cash-crop farms on more sites, as the crop farms have): on the slave plantation's
-# climate sites in colonies, the raw material anywhere (Old World tobacco stays on its own RGOs and sites; the
-# NOT line lets a Great Site of the crop outside the climate through).
+# Colonies (2026-12-09, Jan: cash-crop farms on more sites, as the crop farms have): the raw material anywhere,
+# and in the Americas and Oceania also the slave plantation's climate site, for colonial owners (allow). The
+# Old World keeps the old rule; the first version listed the farm on every warm Old World location (Discord).
+# The NOT and NOR lines let a Resource Site of the crop through (outside the climate, or in the Old World).
 location_potential = {
     OR = {
         OR = { raw_material = goods:tobacco pp_great_site_allows_tobacco_age_1 = yes }
-        pp_gs_age1_tobacco__pp_tobacco_plantation_site = yes
+        AND = {
+            pp_gs_age1_tobacco__pp_tobacco_plantation_site = yes
+            OR = {
+                continent = continent:america
+                continent = continent:oceania
+            }
+        }
     }
 }
 allow = {
@@ -31,6 +38,10 @@ allow = {
         raw_material = goods:tobacco
         pp_plantation_owner_allowed = yes
         NOT = { pp_tobacco_plantation_site = yes }
+        NOR = {
+            continent = continent:america
+            continent = continent:oceania
+        }
     }
 }
 

@@ -55,13 +55,20 @@ building:
     important_for_AI = no
     can_close = yes
 
-    # Colonies (2026-12-09, Jan: cash-crop farms on more sites, as the crop farms have): on the slave plantation's
-    # climate sites in colonies, the raw material anywhere (Old World tobacco stays on its own RGOs and sites; the
-    # NOT line lets a Great Site of the crop outside the climate through).
+    # Colonies (2026-12-09, Jan: cash-crop farms on more sites, as the crop farms have): the raw material anywhere,
+    # and in the Americas and Oceania also the slave plantation's climate site, for colonial owners (allow). The
+    # Old World keeps the old rule; the first version listed the farm on every warm Old World location (Discord).
+    # The NOT and NOR lines let a Resource Site of the crop through (outside the climate, or in the Old World).
     location_potential = {
         OR = {
             raw_material = goods:sugar
-            pp_sugar_plantation_site = yes
+            AND = {
+                pp_sugar_plantation_site = yes
+                OR = {
+                    continent = continent:america
+                    continent = continent:oceania
+                }
+            }
         }
     }
     allow = {
@@ -69,6 +76,10 @@ building:
             raw_material = goods:sugar
             pp_plantation_owner_allowed = yes
             NOT = { pp_sugar_plantation_site = yes }
+            NOR = {
+                continent = continent:america
+                continent = continent:oceania
+            }
         }
     }
 

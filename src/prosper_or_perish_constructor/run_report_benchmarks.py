@@ -47,6 +47,7 @@ class Benchmark:
     points: list[tuple[float, float, float]] = field(default_factory=list)  # (year, low, high), a band over time
     low: float | None = None  # a single value
     high: float | None = None
+    show: bool = True  # false: kept in the file, left off the report (panel and chart)
 
     @property
     def banded(self) -> bool:
@@ -104,7 +105,8 @@ def load_benchmarks(repo: Path, path: Path | None = None) -> list[Benchmark]:
             problems.append(f"{where}: low above high")
         out.append(Benchmark(key, str(entry.get("title", "")), str(entry.get("measure", "")), str(entry.get("unit", "")),
                              str(entry.get("note", "")), sources, points,  # type: ignore[arg-type]
-                             None if low is None else float(low), None if high is None else float(high)))
+                             None if low is None else float(low), None if high is None else float(high),
+                             bool(entry.get("show", True))))
     if problems:
         raise BenchmarkError("run benchmarks:\n" + "\n".join(f"- {p}" for p in problems))
     return out

@@ -56,6 +56,7 @@ sources = [
 
 [[benchmark]]
 id = "world_output"
+show = false  # 2026-12-09, Jan: not a target while the economy is not being balanced; true brings it back
 title = "World output, index"
 measure = "output_index"
 unit = "index, game start = 1"
@@ -77,6 +78,7 @@ sources = [
 
 [[benchmark]]
 id = "world_output_per_head"
+show = false  # 2026-12-09, Jan: not a target while the economy is not being balanced; true brings it back
 title = "World output per head, index"
 measure = "output_per_head_index"
 unit = "index, game start = 1"

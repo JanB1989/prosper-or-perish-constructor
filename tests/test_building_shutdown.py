@@ -26,13 +26,25 @@ def test_set_flags_does_not_repeat_a_flag_the_definition_or_vanilla_sets() -> No
 
 
 def test_a_producer_gets_can_close_no_only_and_its_own_line_is_replaced() -> None:
-    """2026-11-27 (Jan: nobody closes a production building): can_close = no alone, so the AI still subsidises."""
-    body = "\n\tcan_close = yes\n\tai_forbid_shutdown = no\n\tmodifier = { can_close = yes }\n"
-    locked = bs.set_flags(body, False, producer=True)
+    """2026-11-27 (Jan: nobody closes a production building): can_close = no, so the AI still subsidises; 2026-12-09
+    (Jan: estates build no production building): forbidden_for_estates = yes, its own line replaced."""
+    body = "\n\tcan_close = yes\n\tforbidden_for_estates = no\n\tai_forbid_shutdown = no\n\tmodifier = { can_close = yes }\n"
+    locked = bs.set_flags(body, False, producer=True, key="glass_guild")
     assert locked.count("can_close = no # building_shutdown") == 1
+    assert locked.count("forbidden_for_estates = yes # building_shutdown") == 1
+    assert "forbidden_for_estates = no" not in locked
     assert "\tcan_close = yes\n" not in locked and "modifier = { can_close = yes }" in locked
     assert "ai_forbid_shutdown = yes" not in locked and "ai_forbid_shutdown = no" in locked
-    assert bs.set_flags(locked, False, producer=True) == locked
+    assert bs.set_flags(locked, False, producer=True, key="glass_guild") == locked
+
+
+def test_estates_keep_the_alms_kitchen_and_their_own_buildings() -> None:
+    """The exceptions to the estate ban: ESTATES_MAY_BUILD and estate-only buildings (top-level estate = ...)."""
+    body = "\n\tforbidden_for_estates = no\n"
+    kitchen = bs.set_flags(body, False, producer=True, key="pp_alms_kitchen")
+    assert "forbidden_for_estates = no" in kitchen and "forbidden_for_estates = yes" not in kitchen
+    own = bs.set_flags("\n\testate = burghers_estate\n", False, producer=True, key="some_estate_building")
+    assert "forbidden_for_estates" not in own and "can_close = no # building_shutdown" in own
 
 
 def test_no_production_building_can_be_closed() -> None:
@@ -53,6 +65,8 @@ def test_no_production_building_can_be_closed() -> None:
         tops = bf._depth_zero_text(bf._read(block.path)[block.open + 1: block.close])
         assert bs._ANY_FLAG_RE["can_close"].search(tops).group("value") == "no", key
         assert "ai_forbid_shutdown = yes # building_shutdown" not in tops, key
+        if key not in bs.ESTATES_MAY_BUILD and not bs._ESTATE_ONLY_RE.search(tops):
+            assert bs._ANY_FLAG_RE["forbidden_for_estates"].search(tops).group("value") == "yes", key
     for key in ("glass_guild", "mason", "tannery", "charcoal_maker", "wheat_farm", "cookshop", "tavern"):
         assert key in producers, key
 

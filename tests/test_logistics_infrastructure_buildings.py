@@ -148,7 +148,8 @@ def test_logistics_buildings_are_laborer_buildings_that_never_close() -> None:
         assert _field(body, "can_close") == "no"
         assert _field(body, "always_add_demands") == "yes"
         assert _field(body, "ai_forbid_shutdown") == "yes"
-        assert "forbidden_for_estates" not in body
+        # 2026-12-09 (Jan): estates build no production building (building_shutdown.py writes the ban)
+        assert "forbidden_for_estates = yes # building_shutdown" in body
         assert "important_for_AI" not in body
         assert {rank for rank in ("rural_settlement", "town", "city", "megalopolis") if f"{rank} = yes" in body} == ranks
         assert _custom_tags(body) == {"pp_logistics", PRIORITY_TAG.get(building, "pp_rural_logistics_priority")}

@@ -75,7 +75,9 @@ DELIBERATE_REPLACE_DIFFERENCES: dict[str, tuple[set[str], set[str]]] = {
     "printing_press_advance": (
         {"global_max_literacy = 10"},
         {"global_nobles_max_literacy = 10", "global_clergy_max_literacy = 10", "global_burghers_max_literacy = 10",
-         "merchant_maintenance_efficiency = 0.1"}
+         "merchant_maintenance_efficiency = 0.1",
+         # migration grows with the institutions (2026-12-09, Jan; pp_migration_advances.txt)
+         "global_migration_speed_modifier = 0.15"}
         # specialization rights (2026-10-07): unlocked here, so their charters can be granted before
         | {f"unlock_town_rights = pp_{good}_rights" for good in (
             "cloth", "fine_cloth", "leather", "pottery", "furniture", "glass", "jewelry", "porcelain", "lacquerware",
@@ -83,7 +85,8 @@ DELIBERATE_REPLACE_DIFFERENCES: dict[str, tuple[set[str], set[str]]] = {
     ),
     # trade (2026-10-07, Jan): Global Trade countries' long sea hauls use a bit less merchant capacity
     # (2026-11-29, Jan: 0.15 -> 0.50, the ocean routes of the 17th and 18th century in range; land unchanged)
-    "global_trade_advance": (set(), {"trade_sea_efficiency = 0.5"}),
+    # migration grows with the institutions (2026-12-09, Jan; pp_migration_advances.txt)
+    "global_trade_advance": (set(), {"trade_sea_efficiency = 0.5", "global_migration_speed_modifier = 0.3"}),
     # food purchase efficiency does nothing in PP (2026-10-17, Jan): live food modifiers instead
     "peasant_connections_advance": ({"food_purchase_efficiency = 0.2"}, {"global_peasants_food_consumption = -0.03"}),
     "zan_food_imports": ({"food_purchase_efficiency = 0.1"}, {"global_victuals_output_modifier = 0.03"}),

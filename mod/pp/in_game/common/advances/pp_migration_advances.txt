@@ -1,12 +1,12 @@
 ﻿# Migration grows with the institutions (2026-12-09, Jan): Banking +0.15, Printing Press +0.15, Global Trade +0.3 and
-# Scientific Revolution +0.3 migration speed modifier, so people move 1.15x / 1.3x / 1.6x / 1.9x as fast as the base
-# speed (the modifier multiplies the speed: amount = size x factor x speed x (1 + modifier)). Printing Press and Global
-# Trade carry their line in pp_institution_advances_adjustments.txt; Scientific Revolution's block is replaced by
-# zz_pp_literacy_sources.txt, which copies this inject in (`ppc literacy apply`). Sized in
-# pp_workspace/migration_study/migration_proposal.md (set J).
+# Newspapers (the first advance of the Scientific Revolution tree) +0.3 migration speed modifier, so people move 1.15x /
+# 1.3x / 1.6x / 1.9x as fast as the base speed (the modifier multiplies the speed: amount = size x factor x speed x
+# (1 + modifier)). Printing Press and Global Trade carry their line in pp_institution_advances_adjustments.txt; the
+# Scientific Revolution root is written by the literacy pass alone (zz_pp_literacy_sources.txt), hence Newspapers.
+# Sized in pp_workspace/migration_study/migration_proposal.md (set J).
 TRY_INJECT:banking_advance = {
 	global_migration_speed_modifier = 0.15
 }
-TRY_INJECT:scientific_revolution_advance = {
+TRY_INJECT:newspapers_advance = {
 	global_migration_speed_modifier = 0.3
 }

@@ -1,11 +1,12 @@
-﻿# Alms Kitchen (2026-12-09, Jan): the clergy's kitchens for the poor come in the Age of Reformation (from 1537): the
-# poor relief reforms of the 1520s to 1601 and the Ottoman imarets. Under the age's free root like the age farming
-# advances (advances/pp_age_farming_advances.txt), so every country has it within about 15 years of the age's start,
+﻿# Alms Kitchen (2026-12-09, Jan): the clergy's kitchens for the poor come in the Age of Discovery (from 1437; first
+# age 4, moved a step earlier the same day, Jan: food relief a little earlier): the almonries and town alms of the
+# late Middle Ages and the Ottoman imarets. Under the age's free root like the age farming advances
+# (advances/pp_age_farming_advances.txt), so every country has it within about 15 years of the age's start,
 # institutions or not; an exception to the free-tree rule listed in [free_economy] of config/institution_trees.toml.
 pp_poor_relief_advance = {
-	age = age_4_reformation
+	age = age_3_discovery
 	icon = church_councils
-	requires = pharmacology_advance
+	requires = surgery_advance
 	unlock_building = pp_alms_kitchen
 	peasants_estate_target_satisfaction = 0.01
 	ai_weight = { add = 300 }

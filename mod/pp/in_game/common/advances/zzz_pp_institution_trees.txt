@@ -3707,9 +3707,9 @@ REPLACE:pp_green_manuring_advance = {
 }
 
 REPLACE:pp_poor_relief_advance = {
-	age = age_4_reformation
+	age = age_3_discovery
 	icon = church_councils
-	requires = pharmacology_advance
+	requires = surgery_advance
 	unlock_building = pp_alms_kitchen
 	peasants_estate_target_satisfaction = 0.01
 	ai_weight = { add = 300 }

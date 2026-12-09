@@ -2439,9 +2439,13 @@ Jan: "we need more population in North America earlier so that they can start th
   colonies, never stand all over Europe (the first version, 25 % / 50 % and no continent, was replaced the same
   evening). Run 0b1f90e6: in 66 of 473 East Coast colony locations, 15 of 635 in Canada, none in South America.
 - **Cash-crop farms on colonial sites:** the six free cash-crop farms (`tobacco_farm`, `market_tobacco_farm`,
-  `sugarcane_farm`, `trapiche_sugarcane_farm`, `cotton_farm`, `market_cotton_farm`) stand on their raw material or their
-  plantation's climate site (`pp_<crop>_plantation_site`, location_potential) and in `allow` need the raw material or
-  `pp_plantation_owner_allowed` (or a location that is no climate site: a Great Site of the crop). The smaller start of
+  `sugarcane_farm`, `trapiche_sugarcane_farm`, `cotton_farm`, `market_cotton_farm`) stand on their raw material, and
+  in the Americas and Oceania also on their plantation's climate site (`pp_<crop>_plantation_site` + `continent`,
+  location_potential); `allow` needs the raw material, `pp_plantation_owner_allowed`, a location that is no climate
+  site or one outside the Americas and Oceania (both: a Resource Site of the crop). The first version had no continent
+  line and listed the farms on every warm Old World location (cotton 2,816, sugar 1,648, tobacco 1,920; blocked only by
+  `allow`); a player reported them buildable everywhere (Discord, 2026-12-09 22:24). Map:
+  https://claude.ai/artifact/RQ47mvb7ogjpC2DSE36Xed (`pp_workspace/cash_crop_sites`). The smaller start of
   sugar and cotton farms on the zero-RGO line (190 / 66 levels, 325 / 111 before) is the 12-04 land of 20k a level;
   both were in glut at the start of run 0b1f90e6 (price 0.25-0.28 of default, 15k in stock), so it was left. Old World tobacco,
   sugar and cotton stay on their RGOs and sites (Europe made 135 % of its tobacco demand in run 28166d52).

@@ -246,7 +246,11 @@ NPop = {
 	# in run 67859be2's terms, and it grows slower with development. Staple foods have room to spare.
 	DEVELOPMENT_SCALE_ON_DEMAND = 0.04 # 0.05
  	# GOODS_PRICE_SATISFACTION_SCALE vanilla -0.05 since 2026-10-05 (was -0.10, then -0.06; French pops sat at 0.2-0.3)
-	POP_JOB_SURPLUS_SCALE_CAP = 1 # vanilla 5
+	# surplus_jobs static modifier: applied at min(this, free jobs in k), free jobs = every class but peasants, tribesmen
+	# and slaves, jobs (+ RGO size for laborers) - people. 4 since 2026-12-09 (Jan: a village with 1,000 free jobs must not
+	# pull like a city that needs thousands): +1.5 migration attraction per 1k up to +6 at 4k (was 1, +2 at 1k), sized
+	# on five saves of run 0b1f90e6 (pp_workspace/migration_study/pull_sim.py).
+	POP_JOB_SURPLUS_SCALE_CAP = 4 # vanilla 5
 	# EU5 1.4 migration after conquest and under discrimination. Migration moves people, it is not growth; in PP it
 	# follows land and food (free land, overpopulation, starving provinces, jobs), so the new pushes and pulls stay small.
 	SETTLER_PULL_BASE = 1.0 # 2.0; peak 2x attraction after a culture-shifting conquest instead of 3x, so land and food attraction still decide

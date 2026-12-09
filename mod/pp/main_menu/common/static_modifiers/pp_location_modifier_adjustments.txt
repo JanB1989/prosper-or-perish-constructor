@@ -80,10 +80,16 @@ TRY_INJECT:surplus_jobs = {
 	game_data = {
 		category = location
 	}
-	# with vanilla 0.1 and POP_JOB_SURPLUS_SCALE_CAP = 1: up to +2 migration attraction at 1k free jobs
-	local_migration_attraction = 1.9
-	# the promotion signal the Library and University AI weights read (pp_promotion_building_weight)
-	local_pp_surplus_laborer_jobs = 1
+	# per 1k free jobs, up to POP_JOB_SURPLUS_SCALE_CAP = 4 (2026-12-09, Jan): vanilla 0.1 + 1.4 = +1.5 migration
+	# attraction per 1k, +6 at 4k (was +2 at 1k). Free jobs outrank free land (+1, +2 on almost empty land) and a
+	# place that needs thousands outranks one that needs a few hundred.
+	local_migration_attraction = 1.4
+	# vanilla's -0.1 construction speed and +0.02 peasant enfranchisement per 1k keep their old most (-10 %, +0.02 at
+	# the cap): -0.025 and +0.005 per 1k
+	local_construction_speed = 0.075
+	local_peasant_enfranchisment = -0.015
+	# the promotion signal the University and Village School AI weights read (pp_promotion_signal): 0..1, full at 4k
+	local_pp_surplus_laborer_jobs = 0.25
 }
 
 # I want to in general move more towards satisfaction mattering more and being more dependent on demand

@@ -85,7 +85,8 @@ def test_scale_helpers():
     assert mig.free_land_scales(0.5, 10.0) == pytest.approx((0.95, 0.0, 0.0))    # abundant under 10 % and 10k
     assert mig.free_land_scales(15.0, 200.0) == pytest.approx((0.0, 0.925, 0.0))  # 10k or more: available
     assert mig.free_land_scales(12.0, 10.0) == pytest.approx((0.0, 0.0, 0.2))
-    assert mig.surplus_jobs_scale(3.0, 1.5) == 1.0 and mig.surplus_jobs_scale(1.0, 1.5) == 0.0
+    assert mig.surplus_jobs_scale(3.0, 1.5) == 1.5 and mig.surplus_jobs_scale(9.0, 1.5) == 4.0
+    assert mig.surplus_jobs_scale(1.0, 1.5) == 0.0
     assert mig.speed(starving=True, overpopulation=0.4) == pytest.approx(mig.GLOBAL_SPEED + 0.015 + 0.001)
     assert mig.speed(starving=False, modifier=-0.25) == pytest.approx(mig.GLOBAL_SPEED * 0.75)
     starving = mig.dynamic_attraction(starving=True, pop_k=5.0, capacity_k=5.0)

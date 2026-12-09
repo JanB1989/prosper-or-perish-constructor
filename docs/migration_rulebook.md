@@ -40,7 +40,7 @@ Its sibling for market membership is linked in `market_rulebook.md`.
 | `location_base_values` | +0.1 | always 1 |
 | `development` | +0.0025 | development |
 | `prosperity` | +0.1 | prosperity if > 0, else 0 |
-| `surplus_jobs` | +2.0 (0.1 vanilla + 1.9 mod) | min(1, laborer jobs − laborers) in k; jobs = RGO worker slots + laborer building jobs (mod define `POP_JOB_SURPLUS_SCALE_CAP = 1`) |
+| `surplus_jobs` | +1.5 per 1k (0.1 vanilla + 1.4 mod), up to +6 | min(4, free jobs) in k; free jobs = sum over every class but peasants, tribesmen and slaves of max(0, jobs − people), laborer jobs including RGO worker slots (mod define `POP_JOB_SURPLUS_SCALE_CAP = 4`, 2026-12-09; was +2 at 1k) |
 | `unemployed_peasants` | −0.001 | unemployed peasants (k), approximately |
 | `raw_material_relative_price` | +0.05 | relative price of the RGO good (can be negative) |
 | `abundant_free_land` | +2.0 | 1 − pop/capacity when pop/capacity < 0.1 and pop < 10k |

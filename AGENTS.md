@@ -844,6 +844,18 @@ the ones for the same things elsewhere in this file.
   keeps it), where at least 2k peasants stand idle (`unemployed_pops_of_pop_type_in_location`), else 0. Evaluated only
   when the AI scores the candidate. Run 4f95382e: on in 230-680 locations, 86-91 % without a Library; 87-93 % of
   locations have more laborers than laborer jobs and get nothing (more promotion would only add unemployed laborers).
+  Since 2026-12-09 (Jan) the signal is 0.25 per 1k free jobs up to 4k (the engine counts every class but peasants,
+  tribesmen and slaves) and the Village School, which speeds promotion too, adds 60 x the signal to its weight.
+- Free-jobs migration pull (2026-12-09, Jan: a village with 1,000 free jobs must not pull like a city that needs
+  thousands): `NPop.POP_JOB_SURPLUS_SCALE_CAP` 1 -> 4 and the `surplus_jobs` inject 1.9 -> 1.4, so +1.5 attraction per
+  1k free jobs up to +6 at 4k (was +2 at 1k; free land gives +1, +2 on almost empty land). The same static modifier's
+  vanilla construction speed (-0.1) and peasant enfranchisement (+0.02) per 1k keep their old most through -0.025 /
+  +0.005 per 1k. Towns and up +0.5 (`non_rural_migration_attraction` in the country base values). Sized on five saves
+  of run 0b1f90e6 (`pp_workspace/migration_study/pull_sim.py`: rebuilt attraction, the engine's one-target rule, the
+  saves' own senders): Western Europe net into towns 0.09-0.26 % of its people a year in 1442-1832 with the model's
+  town gap to the game added back (0.04-0.14 read directly; game 0.05-0.12, history 0.10-0.25, 0.2-0.4 after 1800),
+  into places with free jobs 91-95 %, into free land only 5-9 % (5-18 % now), largest monthly receiver gain at 1832
+  23 % (109 %). `docs/migration_rulebook.md`.
 
 ## Production Method Icons (EU5 1.4)
 

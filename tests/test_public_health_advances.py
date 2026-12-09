@@ -12,8 +12,8 @@ VANILLA_ADVANCES = Path.home() / ".cache/eu5-vanilla/game/in_game/common/advance
 # resistance; their population capacity % became more resistance on 2026-10-27 (a third of it: +0.02 / +0.03, then a
 # third of that: +0.01 / +0.01).
 EXPECTED = {
-    "sanitation_advance": {"global_disease_resistance": 0.11},
-    "vaccination_advance": {"global_disease_resistance": 0.13},
+    "sanitation_advance": {"global_disease_resistance": 0.17},   # 0.11 until 2026-12-09 (plague immunity late)
+    "vaccination_advance": {"global_disease_resistance": 0.20},  # 0.13 until 2026-12-09
 }
 
 

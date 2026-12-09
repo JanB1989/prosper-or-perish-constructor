@@ -20,8 +20,9 @@ MOD = ROOT / "mod" / "pp"
 STATIC = MOD / "main_menu/common/static_modifiers/pp_country_modifiers.txt"
 POPS = MOD / "in_game/common/pop_types/pp_pop_adjustments.txt"
 SETUP = Path("main_menu/setup/1337/19_diseases.txt")
-LINE = 0.25          # at full average literacy
-BOUND = 0.3          # never more than this at full literacy (a Public Health advance gives 0.11 / 0.13)
+LINE = 0.5           # at full average literacy (0.25 until 2026-12-09)
+BOUND = 0.5          # never more than this at full literacy (a Public Health advance gives 0.17 / 0.20)
+BD_MORTALITY = 0.50  # mean of the Black Death's roll (constructor.toml), vanilla 0.45
 START_LITERACY = {"europe": 0.06, "asia": 0.10}   # above every 1347 region average (4.5 % / 7.8 %) in run 2ae8dd7a
 
 
@@ -58,8 +59,10 @@ def test_bubonic_start_resistance_is_cut_by_more_than_literacy_gives_at_the_star
     assert changed == [(("bubonic_plague", 0.1), ("bubonic_plague", 0.08)),
                        (("bubonic_plague", 0.4), ("bubonic_plague", 0.37))]
     (_, (_, europe)), (_, (_, asia)) = changed
-    assert 0.1 - europe > LINE * START_LITERACY["europe"]
-    assert 0.4 - asia > LINE * START_LITERACY["asia"]
+    # the Black Death never weaker than vanilla's: mortality x susceptible share at the start (2026-12-09: the higher
+    # Black Death mortality carries the doubled literacy line)
+    assert BD_MORTALITY * (1 - europe - LINE * START_LITERACY["europe"]) > 0.45 * (1 - 0.1)
+    assert BD_MORTALITY * (1 - asia - LINE * START_LITERACY["asia"]) > 0.45 * (1 - 0.4)
     assert asia + LINE * START_LITERACY["asia"] < 0.5      # below the plague's stagnation / R0 threshold, as before
     # everything else is vanilla's text, line for line
     strip = lambda t: [ln.split("#")[0].rstrip() for ln in t.splitlines()]  # noqa: E731

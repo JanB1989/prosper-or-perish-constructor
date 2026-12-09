@@ -13,14 +13,19 @@ surrender_civil_war = {
 	potential = {
 		scope:actor = {
 			in_civil_war = yes
+			exists = civil_war_opponent
 			NOT = { has_variable = will_not_surrender }
 		}
 	}
 
 	allow = {
 		scope:actor = {
-			"war_with_country(civil_war_opponent)" = {
-				war_length >= 12
+			trigger_if = {
+				limit = { surrenders_to_revolution_trigger = yes }
+			}
+			trigger_else = {
+				civil_war = { war_length >= 12 }
+				is_at_war_with = civil_war_opponent
 			}
 		}
 	}
@@ -44,6 +49,7 @@ surrender_civil_war = {
 		}
         enabled = {
 			OR = {
+				scope:actor = { surrenders_to_revolution_trigger = yes }
 				total_population > {
 					value = scope:actor.total_population
 					multiply = 2
@@ -104,10 +110,28 @@ surrender_civil_war = {
 	}
 
 	effect = {
-        scope:recipient = {
-			annex_country = {
-				country = scope:actor
-				reason = CivilWar
+		if = {
+			limit = { scope:actor = { surrenders_to_revolution_trigger = yes } }
+			scope:actor = {
+				set_variable = revolution_surrendered_var
+				annex_country = {
+					country = scope:recipient
+					reason = CivilWar
+				}
+				trigger_event_silently = revolution_disaster.4
+				block_disaster_temporarily_effect = {
+					type = revolution_disaster
+					years = 20
+					years_in_days = 7300
+				}
+			}
+		}
+		else = {
+			scope:recipient = {
+				annex_country = {
+					country = scope:actor
+					reason = CivilWar
+				}
 			}
 		}
 	}

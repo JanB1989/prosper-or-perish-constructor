@@ -8,7 +8,10 @@ charter_manila_galleon = {
 	}
 
 	allow = {
-		NOT = { has_variable = manila_galleon_charter_cooldown }
+		custom_tooltip = {
+			text = manila_galleon_charter_cooldown_tt
+			NOT = { has_variable = manila_galleon_charter_cooldown }
+		}
 		any_owned_location = {
 			is_port = yes pp_is_sea_coast = yes
 			top_owner ?= root

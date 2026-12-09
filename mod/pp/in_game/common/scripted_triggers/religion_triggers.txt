@@ -42,7 +42,13 @@ crusade_potential_trigger = {
 	OR = {
 		current_age = age_1_traditions
 		current_age = age_2_renaissance
-		religion:catholic = { has_religion_modifier = illius_qui_se_pro_divini }
+		religion:catholic = {
+			OR = {
+				has_religion_modifier = illius_qui_se_pro_divini
+				has_religion_modifier = illius_qui_se_pro_divini_weak
+				has_religion_modifier = illius_qui_se_pro_divini_zealous
+			}
+		}
 	}
 }
 

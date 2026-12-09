@@ -76,7 +76,10 @@ country_has_no_other_copy_of_building = {
 		text = country_has_no_other_copy_of_building_tt
 		OR = {
 			has_building = building_type:$type$
-			owner ?= { total_building_levels_including_construction:$type$ < 1 }
+			owner ?= {
+				total_building_levels_including_construction:$type$ < 1
+				NOT = { has_building_in_capital_locations = building_type:$type$ }
+			}
 		}
 	}
 }

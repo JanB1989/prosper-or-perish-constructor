@@ -16,6 +16,7 @@ REPLACE:catholic = {
 	has_religious_head = yes
 	has_cardinals = yes
 	has_canonization = yes
+	celibate_clergy = yes
 	important_country = PAP
 	tithe = 0.02
 	goods_demand_modifier = { fish = 1.25 amber = 1.5 }

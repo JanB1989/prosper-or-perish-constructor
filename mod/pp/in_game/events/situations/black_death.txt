@@ -601,10 +601,10 @@ black_death.1004 = { # The Dire Death
 			}
 			if = {
 				limit = {
-					max_control <= {
+					local_control <= {
 						value = {
 							add = this.max_control
-							subtract = 0.05
+							subtract = control_weak_bonus
 						}
 					}
 				}

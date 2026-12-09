@@ -78,7 +78,13 @@ revolution_disaster = {
 		trigger_event_non_silently = revolution_disaster.1
 	}
 	on_end = {
-		trigger_event_non_silently = revolution_disaster.3
+		if = {
+			limit = { has_variable = revolution_surrendered_var }
+			remove_variable = revolution_surrendered_var
+		}
+		else = {
+			trigger_event_non_silently = revolution_disaster.3
+		}
 		# PP: growing pain
 		pp_disaster_pain_clear_modifiers_effect = { type = revolution_disaster }
 	}

@@ -17363,8 +17363,11 @@ flavor_tur.1001 = {
 	}
 
 	immediate = {
-		location:elbasan = {
-			create_dynasty_from_location = kastrioti_dynasty
+		if = {
+			limit = { NOT = { exists = dynasty:kastrioti_dynasty } }
+			location:elbasan = {
+				create_dynasty_from_location = kastrioti_dynasty
+			}
 		}
 		create_character = {
 			first_name = name_george

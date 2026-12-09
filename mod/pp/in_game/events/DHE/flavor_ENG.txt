@@ -1863,7 +1863,7 @@ flavor_eng.17 = {
 		location:arkhangelsk.market = {
 			ordered_location_in_market = {
 				limit = {
-					owner != root
+					owner ?= { NOT = { this = root } }
 					OR = {
 						location_rank = location_rank:town
 						location_rank = location_rank:city
@@ -4625,7 +4625,7 @@ flavor_eng.47 = {
 	}
 
 	trigger = {
-		ruler = character:eng_edward_iii
+		ruler ?= character:eng_edward_iii
 		character:eng_edward_iii = {
 			any_child = {
 				count < 3
@@ -6568,7 +6568,7 @@ flavor_eng.71 = {
 
 	option = {
 		name = flavor_eng.71.c
-		trigger = { ruler = { dip >= 50 } }
+		trigger = { ruler ?= { dip >= 50 } }
 
 		change_gold_effect = { scale = -2 }
 
@@ -8058,7 +8058,7 @@ flavor_eng.92 = {
 			country_economical_base < c:TUR.country_economical_base
 		}
 		location:constantinople = {
-			any_neighbor_location = { owner = c:TUR }
+			any_neighbor_location = { owner ?= c:TUR }
 		}
 
 	}
@@ -11112,7 +11112,7 @@ flavor_eng.118 = {
 					area = area:brittany_area
 				}
 				pp_is_sea_coast = yes
-				any_neighbor_location = { owner = c:FRA }
+				any_neighbor_location = { owner ?= c:FRA }
 				owner ?= root
 				controller = root
 			}
@@ -11216,7 +11216,7 @@ flavor_eng.119 = {
 				scope:sender = this
 			}
 			add_opinion = {
-				target = root
+				target = scope:target_root_country
 				modifier = opinion_good_relations
 			}
 		}
@@ -21935,7 +21935,7 @@ flavor_eng.225 = {
 					}
 					every_pop = {
 						limit = {
-							owner = root
+							owner ?= root
 							pop_type = pop_type:peasants
 						}
 						add_pop_satisfaction = pop_satisfaction_ultimate_penalty

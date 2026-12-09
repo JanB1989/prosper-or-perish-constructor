@@ -204,7 +204,7 @@ iberian_culture.4 = { #Miracle of the Virgin Mary
 		region:iberia_region = {
 			random_location_in_region = {
 				limit = {
-					dominant_religion = religion:catholic
+					dominant_religion ?= religion:catholic
 					location_rank = location_rank:rural_settlement
                     owner ?= ROOT
 				}
@@ -837,7 +837,7 @@ iberian_culture.13 = { #Combating Heat and Plague
 		area:granada_area = {
 			random_location_in_area = {
 				limit = {
-					owner = root
+					owner ?= root
 					NOT = {
 						has_location_modifier = iberian_culture_whitewashed_houses
 					}
@@ -912,7 +912,7 @@ iberian_culture.14 = { #Dispute Over Cañadas Reales
 		region:iberia_region = {
 			random_location_in_region = {
 				limit = {
-					raw_material = goods:wool
+					raw_material ?= goods:wool
 					owner ?= root
 				}
 				save_scope_as = target_location
@@ -1296,7 +1296,7 @@ iberian_culture.21 = { #Cristianos Nuevos
 		region:iberia_region = {
 			random_location_in_region = {
 				limit = {
-					owner = root
+					owner ?= root
 					any_pop = {
 						religion = religion:judaism
 					}
@@ -1565,7 +1565,7 @@ iberian_culture.25 = { #Preserving the Irrigation Systems
 				NOT = {
 					has_building = building_type:irrigation_systems
 				}
-				owner = root
+				owner ?= root
 			}
 		}
 	}
@@ -1583,7 +1583,7 @@ iberian_culture.25 = { #Preserving the Irrigation Systems
 					NOT = {
 						has_building = building_type:irrigation_systems
 					}
-					owner = root
+					owner ?= root
 				}
 				save_scope_as = target_location
 			}
@@ -1641,7 +1641,7 @@ iberian_culture.26 = { #Road to Compostela
 		area:galicia_area = {
 			random_location_in_area = {
 				limit = {
-					owner = root
+					owner ?= root
 					is_connected_to = location:santiago_compostela
 					NOT = { has_road_to = location:santiago_compostela }
 				}
@@ -1874,7 +1874,7 @@ iberian_culture.30 = { #The Vines of Rioja
 		region:iberia_region = {
 			random_location_in_region = {
 				limit = {
-					owner = root
+					owner ?= root
 					raw_material = goods:wheat
 				}
 				save_scope_as = target_location

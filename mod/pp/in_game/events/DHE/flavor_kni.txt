@@ -1802,6 +1802,7 @@ flavor_kni.1000 = {
 				order_by = "opinion(root)"
 				max = 1
 				limit = {
+					this != ROOT
 					NOT = {
 						is_subject_of = ROOT
 					}

@@ -3030,6 +3030,13 @@ rise_of_the_ottomans.218 = {
 			value = estate_satisfaction_severe_penalty
 		}
 	}
+
+	after = {
+		if = {
+			limit = { has_variable = trunk_road_to_erzurum_pending_var }
+			remove_variable = trunk_road_to_erzurum_pending_var
+		}
+	}
 }
 
 rise_of_the_ottomans.300 = {

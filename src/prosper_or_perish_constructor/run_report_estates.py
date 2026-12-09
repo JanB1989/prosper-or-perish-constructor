@@ -7,8 +7,12 @@ Data per save (`save_estates`, cached as parquet per save):
 - `population`: the estate's people (an estate without people in a country is left out there; the crown has none).
 - `country_government`: the implemented privileges, each counted for its estate (`estate = ...` of the privilege in
   the game's `estate_privileges`).
-- `constructions`: the civil constructions running at the save, by the estate paying for them (none = the crown). A
-  construction's building is its price key (`pp_trade_school_price`), roads are `build_<kind>_road`.
+- `constructions`: the civil constructions running at the save, by the estate paying for them (none = the crown), named
+  by the building they raise (`building_id` in the save's `buildings`; the price key is shared by many buildings) or
+  by their kind (roads, RGO expansion, settlement rank), grouped by the building's `category`. Gold: estates store none
+  on a construction, they pay through their ledger (constructions and roads, investment; with their price multiplier),
+  split here by the constructions they have running; the crown's constructions hold the gold paid at their start,
+  spread over their build time as gold a month.
 - Wealth gates: each estate's largest pop type and every good with a `wealth_impact_threshold` for that pop type in
   the built game; "gated goods it may buy" = the share of those gates its Wealth Impact reaches.
 
@@ -40,10 +44,23 @@ from prosper_or_perish_constructor.run_report_society import (MIN_COUNTRIES, QUA
 if TYPE_CHECKING:
     from prosper_or_perish_constructor.run_report import RunData
 
-CACHE_VERSION = "estates-1"
+CACHE_VERSION = "estates-2"
 OTHER_REGION = "other"
 TOP_COUNTRIES = 20  # countries of each save with lines of their own (by people)
-TOP_BUILDINGS = 14  # buildings per scope and estate in the constructions chart; the rest is "Other"
+TOP_BUILDINGS = 20  # buildings per scope and estate in the "most built" bars
+TOP_UNDER_WAY = 25  # buildings per scope and estate in the save's table of constructions running
+DAYS_A_MONTH = 30.4
+# constructions without a building: their kind (price key prefix) -> category id; explorations are no construction of a building
+OTHER_KINDS = (("build_", "pp_roads"), ("expand_rgo_", "pp_rgo_expansion"), ("town_upgrade", "pp_settlement_rank"), ("city_upgrade", "pp_settlement_rank"),
+               ("megalopolis_upgrade", "pp_settlement_rank"))
+# the building categories as the game names them (main_menu buildings_l_english), and the kinds without a building
+CATEGORY_NAMES = {"colonial_category": "Colonial Buildings", "cultural_category": "Cultural Buildings", "defense_category": "Defensive Buildings",
+                  "government_category": "Government Buildings", "infrastructure_category": "Infrastructure Buildings",
+                  "military_category": "Military Buildings", "naval_category": "Naval Buildings", "rgo_building_category": "Raw Material Production",
+                  "rgo_enhancement_category": "Raw Material Enhancement", "basic_industry_category": "Basic Industry",
+                  "weapons_industry_category": "Weapons Industry", "consumer_goods_category": "Consumer Goods", "estate_category": "Estate Buildings",
+                  "religious_category": "Religious Buildings", "trade_category": "Trade Buildings", "village_category": "Villages",
+                  "pp_roads": "Roads", "pp_rgo_expansion": "RGO expansion", "pp_settlement_rank": "Settlement rank", "pp_other": "Other"}
 TOP_PRIVILEGES = 30  # privileges per scope and estate in the save's table
 ESTATE_ORDER = ("nobles_estate", "clergy_estate", "burghers_estate", "peasants_estate", "tribes_estate", "dhimmi_estate",
                 "cossacks_estate", "crown_estate")
@@ -52,24 +69,26 @@ UPPER = ("nobles", "clergy", "burghers")  # the pop types with `upper = yes` (a 
 POP_TYPES = ("nobles", "clergy", "burghers", "laborers", "soldiers", "peasants", "tribesmen", "slaves")
 # the ledger lines summed per scope: in, out, gold, people
 SUM_FIELDS = (*ESTATE_IN, *ESTATE_OUT, "gold", "people")
+CATEGORY_PALETTE = ("#2a78d6", "#e34948", "#eda100", "#1baf7a", "#e87ba4", "#4a3aa7", "#008300", "#a0522d", "#5fb8c4", "#eb6834",
+                    "#7d8b2a", "#9a9a96", "#c9a227", "#6b4c9a", "#b3b3ad", "#3c6e71", "#d1495b", "#66a182")
 
 # id, label, unit, kind (band: quantiles; mean: one line, the share of countries / people), axis min, axis max, block
 MEASURES: tuple[tuple[str, str, str, str, float | None, float | None, str], ...] = (
     ("satisfaction", "Satisfaction", "pct", "band", 0.0, 100.0, "standing"),
     ("privileges", "Privileges held", "num", "band", 0.0, None, "standing"),
-    ("people_share", "Share of the country's people", "pct", "band", 0.0, 100.0, "standing"),
-    ("income_share", "Share of all estate income in the country", "pct", "band", 0.0, 100.0, "standing"),
+    ("people_share", "Share of the country's people", "pct", "band", 0.0, None, "standing"),
+    ("income_share", "Share of all estate income in the country", "pct", "band", 0.0, None, "standing"),
     ("wealth_impact", "Wealth Impact (income / expenses)", "num", "band", 0.0, None, "wealth"),
     ("gates_open", "Wealth-gated goods it may buy", "pct", "band", 0.0, 100.0, "wealth"),
     ("gold_months", "Gold in months of its income", "months", "band", 0.0, None, "wealth"),
     ("saving", "Kept of its income (balance)", "pct", "band", None, None, "wealth"),
-    ("deficit", "Estates spending above their income", "pct", "mean", 0.0, 100.0, "wealth"),
+    ("deficit", "Estates spending above their income", "pct", "mean", 0.0, None, "wealth"),
     ("income_head", "Income a month per 1,000 of its people", "num", "band", 0.0, None, "money"),
     ("spend_head", "Spending a month per 1,000 of its people", "num", "band", 0.0, None, "money"),
-    ("tax_rate", "Taxes paid, share of its income", "pct", "band", 0.0, 100.0, "money"),
-    ("needs_share", "Pop needs, share of its spending", "pct", "band", 0.0, 100.0, "money"),
-    ("build_share", "Buildings and roads, share of its spending", "pct", "band", 0.0, 100.0, "money"),
-    ("building", "Estates with a construction running", "pct", "mean", 0.0, 100.0, "money"),
+    ("tax_rate", "Taxes paid, share of its income", "pct", "band", 0.0, None, "money"),
+    ("needs_share", "Pop needs, share of its spending", "pct", "band", 0.0, None, "money"),
+    ("build_share", "Buildings and roads, share of its spending", "pct", "band", 0.0, None, "money"),
+    ("building", "Estates with a construction running", "pct", "mean", 0.0, None, "money"),
 )
 
 
@@ -77,7 +96,8 @@ MEASURES: tuple[tuple[str, str, str, str, float | None, float | None, str], ...]
 # game data: privileges -> estate, wealth gates per pop type
 
 def load_game_data(repo: Path, project: Path) -> dict[str, Any]:
-    """{"privileges": privilege -> estate, "gates": pop type -> [(good, threshold), ...]} of the built game."""
+    """{"privileges": privilege -> estate, "gates": pop type -> [(good, threshold), ...], "categories": building -> its
+    `category`} of the built game."""
     from eu5gameparser.clausewitz.syntax import CList
     from eu5gameparser.load_order import load_merged_directory, load_profile
 
@@ -105,16 +125,46 @@ def load_game_data(repo: Path, project: Path) -> dict[str, Any]:
         for t, v in per.items():
             if v > 0 and t in gates:
                 gates[t].append((entry.key, v))
-    return {"privileges": privileges, "gates": {t: sorted(g, key=lambda x: x[1]) for t, g in gates.items()}}
+    categories: dict[str, str] = {}
+    for entry in load_merged_directory(profile, "building_types", scope="in_game").entries:
+        category = entry.value.first("category") if isinstance(entry.value, CList) else None
+        if isinstance(category, str):
+            categories[entry.key.split(":")[-1]] = category
+    return {"privileges": privileges, "gates": {t: sorted(g, key=lambda x: x[1]) for t, g in gates.items()}, "categories": categories}
 
 
-def construction_name(price: object) -> str | None:
-    """A civil construction's building (its price key without `_price`; roads `build_<kind>_road` -> `<kind>_road`)."""
-    if not isinstance(price, str) or not price:
+def construction_name(price: object, building_type: object = None) -> str | None:
+    """A civil construction's building: the type of the building it raises (`building_id` in the save's buildings),
+    else its kind from the price key (roads `build_<kind>_road` -> `<kind>_road`, `expand_rgo_<kind>`, `town_upgrade`);
+    None for explorations."""
+    if isinstance(building_type, str) and building_type:
+        return building_type
+    if not isinstance(price, str) or not price or price.startswith("start_exploration"):
         return None
     if price.startswith("build_") and price.endswith("_road"):
         return price.removeprefix("build_")
     return price.removesuffix("_price")
+
+
+def construction_label(building: str, text: Callable[[str], str]) -> str:
+    """A construction's name on the page: the building's own name, or its kind for the ones without a building."""
+    if building.startswith("expand_rgo_"):
+        return f"RGO expansion ({building.removeprefix('expand_rgo_').replace('_', ' ')})"
+    if building.endswith("_upgrade") and building.split("_")[0] in ("town", "city", "megalopolis"):
+        return f"Rank: {building.split('_')[0]}"
+    return text(building)
+
+
+def construction_category(building: str, categories: dict[str, str]) -> str:
+    """The building's `category`, or the kind of a construction without a building (roads, RGO expansion, rank)."""
+    if building in categories:
+        return categories[building]
+    if building.endswith("_road"):
+        return "pp_roads"
+    for prefix, category in OTHER_KINDS:
+        if building.startswith(prefix):
+            return category
+    return "pp_other"
 
 
 # --------------------------------------------------------------------------------------------------------
@@ -165,14 +215,27 @@ def save_estates(dataset: Path, playthrough: str, snapshot: str, game: dict[str,
                       .filter(pl.col("estate_type").is_not_null()).select("country_id", "estate_type", "privilege"))
     held = privileges.group_by("country_id", "estate_type").agg(pl.len().cast(pl.Float64).alias("privileges"))
 
-    cons = _read(dataset, "constructions", playthrough, snapshot, ["type", "country_id", "estate", "price"])
-    build = pl.DataFrame(schema={"country_id": pl.Int64, "estate_type": pl.String, "building": pl.String, "n": pl.Float64})
+    # constructions running: the building they raise (buildings table) or their kind; the crown's paid gold (paid when
+    # the construction starts) spread over its build time is its gold a month; estates book theirs in the ledger
+    cons = _read(dataset, "constructions", playthrough, snapshot, ["type", "country_id", "estate", "price", "building_id", "total", "gold_spent"])
+    build = pl.DataFrame(schema={"country_id": pl.Int64, "estate_type": pl.String, "building": pl.String, "category": pl.String,
+                                 "n": pl.Float64, "gold_month": pl.Float64})
     if not cons.is_empty():
-        build = (cons.filter(pl.col("type") == "CIVIL")
-                 .with_columns(pl.col("country_id").cast(pl.Int64), pl.col("estate").fill_null(CROWN).alias("estate_type"),
-                               pl.col("price").map_elements(construction_name, return_dtype=pl.String).alias("building"))
-                 .filter(pl.col("building").is_not_null())
-                 .group_by("country_id", "estate_type", "building").agg(pl.len().cast(pl.Float64).alias("n")))
+        categories = game.get("categories") or {}
+        cons = cons.filter(pl.col("type") == "CIVIL").with_columns(pl.col("building_id").cast(pl.Int64))
+        types = _read(dataset, "buildings", playthrough, snapshot, ["building_id", "building_type"])
+        if not types.is_empty():
+            cons = cons.join(types.select(pl.col("building_id").cast(pl.Int64), "building_type").unique("building_id"), on="building_id", how="left")
+        else:
+            cons = cons.with_columns(pl.lit(None, dtype=pl.String).alias("building_type"))
+        named = [construction_name(p, b) for p, b in zip(cons["price"].to_list(), cons["building_type"].to_list())]
+        cons = cons.with_columns(pl.Series("building", named, dtype=pl.String)).filter(pl.col("building").is_not_null())
+        cons = cons.with_columns(pl.Series("category", [construction_category(b, categories) for b in cons["building"].to_list()], dtype=pl.String))
+        build = (cons.with_columns(pl.col("country_id").cast(pl.Int64), pl.col("estate").fill_null(CROWN).alias("estate_type"),
+                                   pl.when(pl.col("total").cast(pl.Float64) > 0)
+                                   .then(pl.col("gold_spent").cast(pl.Float64) * DAYS_A_MONTH / pl.col("total").cast(pl.Float64)).alias("gold_month"))
+                 .group_by("country_id", "estate_type", "building", "category")
+                 .agg(pl.len().cast(pl.Float64).alias("n"), pl.col("gold_month").sum().alias("gold_month")))
     building_now = build.group_by("country_id", "estate_type").agg(pl.col("n").sum().alias("constructions"))
 
     income = pl.sum_horizontal(*[pl.col(c).fill_null(0.0) for c in ESTATE_IN])
@@ -230,6 +293,33 @@ def save_estates(dataset: Path, playthrough: str, snapshot: str, game: dict[str,
 
 
 TABLES = ("rows", "build", "plans", "privileges")
+
+
+def _scoped(frame: pl.DataFrame, region_of: dict[int, str], region_index: dict[str, int]) -> pl.DataFrame:
+    """frame twice over: once for the world (scope "0"), once for the world region of each row's country (its scope id)."""
+    regional = {cid: str(region_index[r]) for cid, r in region_of.items() if r in region_index}
+    world = frame.with_columns(pl.lit("0").alias("scope"))
+    by_region = frame.with_columns(pl.col("country_id").replace_strict(regional, default=None, return_dtype=pl.String).alias("scope"))
+    return pl.concat([world, by_region.filter(pl.col("scope").is_not_null())])
+
+
+def _top_per_scope(frame: pl.DataFrame, region_of: dict[int, str], region_index: dict[str, int], e_index: dict[str, int], item: str,
+                   value: str, limit: int, row: Callable[[dict[str, Any]], list[Any]], extra: list[str] | None = None,
+                   extra_sum: list[str] | None = None) -> dict[str, dict[str, list[list[Any]]]]:
+    """{scope: {estate index: [row(...) for the `limit` items with the largest summed `value`]}} for the world and the
+    regions: one group-by over the save, not a filter per scope and estate."""
+    out: dict[str, dict[str, list[list[Any]]]] = {}
+    if not frame.height:
+        return out
+    keys = ["scope", "estate_type", item, *(extra or [])]
+    grouped = (_scoped(frame, region_of, region_index).group_by(keys)
+               .agg(pl.col(value).sum(), *[pl.col(c).sum() for c in extra_sum or []])
+               .sort(["scope", "estate_type", value, item], descending=[False, False, True, False])
+               .group_by("scope", "estate_type", maintain_order=True).head(limit))
+    for r in grouped.iter_rows(named=True):
+        if r["estate_type"] in e_index:
+            out.setdefault(r["scope"], {}).setdefault(str(e_index[r["estate_type"]]), []).append(row(r))
+    return out
 
 
 def _cached(cache: Path | None, snapshot: str, make: Callable[[], dict[str, pl.DataFrame] | None]) -> dict[str, pl.DataFrame] | None:
@@ -307,8 +397,10 @@ def build_estates_data(run: RunData, dataset: Path, out: Path, game: dict[str, A
     kinds = {m[0]: m[3] for m in MEASURES}
     summary: dict[str, dict[str, Any]] = {}
     sums: dict[str, dict[str, dict[str, list[float | None]]]] = {}
-    build_by: dict[str, dict[str, dict[str, list[float]]]] = {}  # scope -> estate -> building -> per save
-    buildings_seen: dict[str, str] = {}
+    build_by: dict[str, dict[str, dict[str, list[float]]]] = {}  # scope -> estate -> building -> constructions per save
+    cat_n: dict[str, dict[str, dict[str, list[float]]]] = {}  # scope -> estate -> category -> constructions per save
+    cat_gold: dict[str, dict[str, dict[str, list[float]]]] = {}  # scope -> estate -> category -> gold a month (crown only)
+    building_category: dict[str, str] = {}
 
     def put(scope: int, key: str, n: int, mode: str, qs: dict[str, float | None]) -> None:
         entry = summary.setdefault(str(scope), {}).setdefault(key, {}).setdefault(mode, {q: [None] * count for _, q in QUANTILES})
@@ -378,63 +470,74 @@ def build_estates_data(run: RunData, dataset: Path, out: Path, game: dict[str, A
                 entry = sums.setdefault(str(sid), {}).setdefault(str(e_index[e]), {c: [None] * count for c in SUM_FIELDS})
                 for c in SUM_FIELDS:
                     entry[c][n] = _r(t[c])
-        # constructions running, per scope, estate and building
-        for cid, e, building, k in d["build"].iter_rows():
+        # constructions running, per scope, estate, building and category
+        for cid, e, building, category, k, gold in d["build"].select("country_id", "estate_type", "building", "category", "n", "gold_month").iter_rows():
             if e not in e_index or cid not in region_of:
                 continue
-            buildings_seen[building] = text(building)
+            building_category[building] = category
             for sid in scope_ids(cid):
-                series = build_by.setdefault(str(sid), {}).setdefault(str(e_index[e]), {}).setdefault(building, [0.0] * count)
-                series[n] += k
-
+                key = str(e_index[e])
+                build_by.setdefault(str(sid), {}).setdefault(key, {}).setdefault(building, [0.0] * count)[n] += k
+                cat_n.setdefault(str(sid), {}).setdefault(key, {}).setdefault(category, [0.0] * count)[n] += k
+                if e == CROWN:
+                    cat_gold.setdefault(str(sid), {}).setdefault(key, {}).setdefault(category, [0.0] * count)[n] += gold or 0.0
+        underway = _top_per_scope(d["build"].rename({"n": "k"}), region_of, region_index, e_index, "building", "k", TOP_UNDER_WAY,
+                                  lambda r: [construction_label(r["building"], text), r["category"], int(r["k"])], extra=["category"])
         # the save's file: every country x estate with its measures; the privileges held and the plans per scope
-        privileges: dict[str, dict[str, list[list[Any]]]] = {}
-        estates_here = rows.select("country_id", "estate_type", "people", "region")
-        for scope_key, scope_filter in (("0", None), *[(str(i), k) for k, i in region_index.items()]):
-            part = estates_here if scope_filter is None else estates_here.filter(pl.col("region") == scope_filter)
-            if not part.height:
-                continue
-            base = part.group_by("estate_type").agg(pl.len().alias("countries"), pl.col("people").sum().alias("people_all"))
-            have = (d["privileges"].join(part.drop("region"), on=["country_id", "estate_type"], how="inner")
-                    .group_by("estate_type", "privilege").agg(pl.len().alias("n"), pl.col("people").sum().alias("people"))
-                    .join(base, on="estate_type", how="left"))
-            for e in estates:
-                top = have.filter(pl.col("estate_type") == e).sort("n", descending=True).head(TOP_PRIVILEGES)
-                if top.height:
-                    privileges.setdefault(scope_key, {})[str(e_index[e])] = [
-                        [text(p), int(k), _r(100.0 * k / c), _r(100.0 * pp / pa if pa else None)]
-                        for p, k, pp, c, pa in top.select("privilege", "n", "people", "countries", "people_all").iter_rows()]
-        plans: dict[str, dict[str, list[list[Any]]]] = {}
-        if d["plans"].height:
-            planned = d["plans"].with_columns(pl.col("country_id").replace_strict(region_of, default=None).alias("region"))
-            for scope_key, scope_filter in (("0", None), *[(str(i), k) for k, i in region_index.items()]):
-                part = planned if scope_filter is None else planned.filter(pl.col("region") == scope_filter)
-                grouped = part.group_by("estate_type", "building").agg(pl.len().alias("n"))
-                for e in estates:
-                    top = grouped.filter(pl.col("estate_type") == e).sort("n", descending=True).head(15)
-                    if top.height:
-                        plans.setdefault(scope_key, {})[str(e_index[e])] = [[text(b), int(k)] for b, k in top.select("building", "n").iter_rows()]
+        estates_here = rows.select("country_id", "estate_type", "people")
+        held_by = d["privileges"].join(estates_here, on=["country_id", "estate_type"], how="inner").with_columns(pl.lit(1.0).alias("k"))
+        bases = _scoped(estates_here, region_of, region_index).group_by("scope", "estate_type").agg(
+            pl.len().alias("countries"), pl.col("people").sum().alias("people_all"))
+        base_of = {(s, e): (c, pa) for s, e, c, pa in bases.iter_rows()}
+
+        def privilege_row(r: dict[str, Any]) -> list[Any]:
+            c, pa = base_of.get((r["scope"], r["estate_type"]), (0, 0.0))
+            return [text(r["privilege"]), int(r["k"]), _r(100.0 * r["k"] / c if c else None), _r(100.0 * r["people"] / pa if pa else None)]
+
+        privileges = _top_per_scope(held_by, region_of, region_index, e_index, "privilege", "k", TOP_PRIVILEGES, privilege_row, extra_sum=["people"])
+        plans = _top_per_scope(d["plans"].with_columns(pl.lit(1.0).alias("k")), region_of, region_index, e_index, "building", "k", 15,
+                               lambda r: [text(r["building"]), int(r["k"])])
         write_data(out, name, {
             "rows": [[position.get(f"c:{r['country_id']}", -1), _r(r["people"]), region_index.get(r["region"], -1), size_index.get(r["size"] or "", -1),
                       e_index[r["estate_type"]], *[_r(r.get(m)) for m in measure_ids]] for r in rows.iter_rows(named=True)],
-            "privileges": privileges, "plans": plans})
+            "privileges": privileges, "plans": plans, "underway": underway})
 
-    # the constructions chart: per scope and estate its TOP_BUILDINGS buildings by total, the rest summed
-    build_out: dict[str, dict[str, list[list[Any]]]] = {}
-    for sid, by_estate in build_by.items():
-        for e, by_building in by_estate.items():
-            ordered = sorted(by_building.items(), key=lambda kv: -sum(kv[1]))
-            top, rest = ordered[:TOP_BUILDINGS], ordered[TOP_BUILDINGS:]
-            series = [[buildings_seen.get(b, b), [_r(v) for v in vals]] for b, vals in top]
-            if rest:
-                series.append(["Other", [_r(sum(v[j] for _, v in rest)) for j in range(count)]])
-            build_out.setdefault(sid, {})[e] = series
+    # what each estate builds: constructions and gold a month by category per save, the buildings it built most.
+    # Gold: an estate's ledger lines for constructions and investment, split by its constructions running at the save;
+    # the crown's from the gold its running constructions paid, spread over their build time
+    totals_by_category: dict[str, float] = {}
+    for by_estate in cat_n.get("0", {}).values():
+        for c, vals in by_estate.items():
+            totals_by_category[c] = totals_by_category.get(c, 0.0) + sum(vals)
+    category_ids = sorted(totals_by_category, key=lambda c: -totals_by_category[c])
+    c_index = {c: i for i, c in enumerate(category_ids)}
+    categories_meta = [{"id": c, "name": CATEGORY_NAMES.get(c) or titleize(c.removesuffix("_category")), "color": CATEGORY_PALETTE[i % len(CATEGORY_PALETTE)]}
+                       for i, c in enumerate(category_ids)]
+    crown_key = str(e_index[CROWN]) if CROWN in e_index else None
+    build_out: dict[str, dict[str, dict[str, Any]]] = {}
+    for sid, by_estate in cat_n.items():
+        for e, by_cat in by_estate.items():
+            if e == crown_key:
+                gold = {c: [_r(v) for v in vals] for c, vals in (cat_gold.get(sid, {}).get(e) or {}).items()}
+            else:
+                ledger_sum = sums.get(sid, {}).get(e) or {}
+                spend = [(ledger_sum.get("infra_expense", [None] * count)[j] or 0.0) + (ledger_sum.get("invest_expense", [None] * count)[j] or 0.0)
+                         for j in range(count)]
+                running = [sum(vals[j] for vals in by_cat.values()) for j in range(count)]
+                gold = {c: [_r(spend[j] * vals[j] / running[j]) if running[j] else (0.0 if spend[j] == 0 else None) for j in range(count)]
+                        for c, vals in by_cat.items()}
+            most = sorted((build_by.get(sid, {}).get(e) or {}).items(), key=lambda kv: -sum(kv[1]))[:TOP_BUILDINGS]
+            build_out.setdefault(sid, {})[e] = {
+                "n": {str(c_index[c]): [_r(v) for v in vals] for c, vals in by_cat.items()},
+                "gold": {str(c_index[c]): vals for c, vals in gold.items() if c in c_index},
+                "top": [[construction_label(b, text), c_index.get(building_category.get(b, "pp_other"), -1), _r(sum(vals))] for b, vals in most],
+            }
     write_data(out, "estates/summary.js", {"q": summary, "sums": sums, "build": build_out})
     measures_meta = [{"id": m, "name": label, "unit": unit, "kind": kind, "min": low, "max": high, "block": block}
                      for m, label, unit, kind, low, high, block in MEASURES]
     log(f"estates page: {count} saves, {len(estates)} estates, {len(known)} countries, {time.perf_counter() - started:.1f}s")
     return {"run": run.name, "years": list(run.years), "saves": saves, "scopes": scopes, "estates": estates_meta, "measures": measures_meta,
-            "sumFields": list(SUM_FIELDS), "in": list(ESTATE_IN), "out": list(ESTATE_OUT),
+            "categories": categories_meta, "categoryIndex": {c: i for i, c in enumerate(category_ids)}, "sumFields": list(SUM_FIELDS), "in": list(ESTATE_IN), "out": list(ESTATE_OUT),
             "quantiles": [{"id": key, "q": q} for q, key in QUANTILES], "firstCountry": first_country, "minCountries": MIN_COUNTRIES}
 
 

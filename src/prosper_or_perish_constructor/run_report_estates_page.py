@@ -1,9 +1,11 @@
 """The estates page of the run report (`estates.html`), drawn from `estates/index.js`, `estates/summary.js` and
 `estates/<n>.js` (run_report_estates). Layout as the societal values page: world, world regions, size classes and the
-largest countries on the left; save, weighting and estate on top; then the estate's measures as a table and as band
-charts over the run (median, 16-84 % and 2.5-97.5 % of the countries), one measure large, every estate side by side,
-the distribution at the chosen save, the estate's ledger over the run (summed over the scope), the constructions it
-pays for, and at the chosen save its privileges, plans and wealth gates. State lives in the URL hash.
+largest countries on the left; save and weighting on top. Then: every estate at the chosen save as one table and every
+estate's median of a chosen measure over the run; one card per measure with the band chart over the run (median,
+16-84 % and 2.5-97.5 % of the countries) and its own estate buttons; the ledger over the run (summed over the scope);
+what an estate builds (gold a month and constructions by kind of building, the buildings it built most, what is under
+way at the save); its privileges, plans and wealth gates at the chosen save. Every card picks its estate on its own.
+State lives in the URL hash.
 """
 
 from __future__ import annotations
@@ -17,8 +19,16 @@ from prosper_or_perish_constructor.run_report_goods_page import GOODS_CSS
 from prosper_or_perish_constructor.run_report_society_page import SOCIETY_CSS
 
 ESTATES_CSS = r"""
-.eseg button i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:baseline}
-.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 12px}
+.eseg{display:flex;flex-wrap:wrap;gap:4px}
+.eseg button{font-size:12px;padding:3px 8px}
+.eseg button i,.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:baseline}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:0 12px}
+.card header{flex-wrap:wrap;gap:6px}
+.blockhead{margin:22px 0 4px}
+.blockhead h2{margin:0;font-size:18px}
+.blockhead p{margin:4px 0 0}
+select.msel{font:inherit;padding:3px 6px}
+td .muted{font-size:11px}
 """
 
 ESTATES_JS = r"""
@@ -29,23 +39,31 @@ ESTATES_JS = r"""
   const dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
   const INK = dark ? '#eceef0' : '#1d1d1b', MUTED = dark ? '#a0a6b0' : '#6b6b67', BAND = dark ? '#6da7ec' : '#2a78d6';
   const num = v => (v == null || !isFinite(v)) ? '–' : (Math.abs(v) >= 100 ? v.toFixed(0) : Math.abs(v) >= 10 ? v.toFixed(1) : v.toFixed(2));
+  const big = v => (v == null || !isFinite(v)) ? '–' : Math.abs(v) >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : Math.abs(v) >= 1e4 ? (v / 1e3).toFixed(0) + 'k' : Math.abs(v) >= 1e3 ? (v / 1e3).toFixed(1) + 'k' : num(v);
   const PALETTE = ['#2a78d6', '#e34948', '#eda100', '#1baf7a', '#e87ba4', '#4a3aa7', '#008300', '#a0522d', '#5fb8c4', '#eb6834', '#7d8b2a', '#9a9a96', '#c9a227', '#6b4c9a', '#b3b3ad'];
   const LEDGER = {taxable_income: 'Taxable income', uncontrolled_income: 'Untaxed income (outside crown control)', trade_income: 'Trade', tariff_income: 'Tariffs',
     interest_income: 'Interest', other: 'Other income', paid_taxes: 'Taxes paid', pop_expense: 'Pop needs', building_expense: 'Upkeep of its buildings',
     invest_expense: 'Investment in buildings', infra_expense: 'Constructions and roads', io_expense: 'Orders and organisations', rebel_expense: 'Rebels',
     food_expense: 'Food', private_army_expense: 'Private armies'};
-  let IX = null, SUM = null;
-  const SAVES = new Map(), charts = {};
-  const S = {k: 0, s: 0, w: 'w', e: 0, v: 0, per: 't'};
+  const BLOCKS = [['standing', 'Standing', 'Satisfaction (0 to 100 %), the privileges it holds (each counted for its estate), its share of the country\'s people and its share of the income of all the country\'s estates. Estate power is not written to the save (the game works it out when it shows it); the share of estate income stands for its weight.'],
+    ['wealth', 'Wealth', 'Wealth Impact is the estate\'s income over its expenses, as the game books it; a good with a wealth gate is bought by a pop only when its estate\'s Wealth Impact reaches the gate (dotted lines: the lowest, middle and highest gate of the estate\'s largest pop type). Gated goods it may buy: the share of those gates it reaches. Gold in months of its income; kept of its income: last month\'s balance over its income.'],
+    ['money', 'Income and spending', 'Last month\'s ledger: income and spending a month per 1,000 of its people, the share of its income paid as tax, the shares of its spending on pop needs and on buildings and roads, and the share of estates with a construction of their own running at the save.']];
+  const GLANCE = [['satisfaction', 'Satisfaction'], ['privileges', 'Privileges'], ['people_share', 'Share of people'], ['income_share', 'Share of estate income'],
+    ['wealth_impact', 'Wealth Impact'], ['gates_open', 'Gated goods open'], ['gold_months', 'Gold, months of income'], ['income_head', 'Income per 1,000'],
+    ['tax_rate', 'Tax rate'], ['building', 'Building now']];
+  let IX = null, SUM = null, CROWN = -1, PEOPLED = [];
+  const SAVES = new Map(), charts = {}, renderers = {};
+  const S = {k: 0, s: 0, w: 'w', per: 't', m: 0, bv: 'g', cards: {}};
   const scopeIndex = new Map();
   const scope = i => IX.scopes[i] || {name: '?'};
   const isCountry = i => scope(i).kind === 'country';
-  const estate = () => IX.estates[S.e] || {name: '?'};
-  function loadSave(i) { if (!SAVES.has(i)) SAVES.set(i, loadData(IX.saves[i].file).catch(() => ({rows: [], privileges: {}, plans: {}}))); return SAVES.get(i); }
+  const estateOf = card => { const e = S.cards[card]; return e == null ? PEOPLED[0] : e; };
+  function loadSave(i) { if (!SAVES.has(i)) SAVES.set(i, loadData(IX.saves[i].file).catch(() => ({rows: [], privileges: {}, plans: {}, underway: {}}))); return SAVES.get(i); }
   const saveTime = i => { const d = String(IX.saves[i].date || IX.saves[i].label).split('.').map(Number); return Date.UTC(d[0], (d[1] || 1) - 1, d[2] || 1); };
-  const yearOf = i => Number(String(IX.saves[i].label).slice(0, 4));
   const xs = () => IX.saves.map((s, i) => saveTime(i));
   const keyOf = (e, m) => `${e}|${m}`;
+  const atScope = () => scope(S.k).kind === 'region' ? String(S.k) : '0';
+  const whereText = () => scope(S.k).kind === 'region' ? scope(S.k).name : 'the world';
 
   function chart(id) {
     const el = document.getElementById(id);
@@ -61,208 +79,231 @@ ESTATES_JS = r"""
   const ownOf = (k, key) => (((SUM.q[String(k)] || {})[key] || {}).own) || null;
   const UNIT = {pct: v => num(v) + '%', months: v => num(v) + ' mo', num};
   const fmtOf = meta => UNIT[meta.unit] || num;
-  const timeAxis = small => ({type: 'time', min: xs()[0], max: xs()[xs().length - 1], axisLabel: {formatter: v => String(new Date(v).getUTCFullYear()), hideOverlap: true, fontSize: small ? 9 : 12}});
-  const gridOf = small => small ? {left: 4, right: 8, top: 6, bottom: 18, containLabel: true} : {left: 8, right: 16, top: 40, bottom: 30, containLabel: true};
+  const timeAxis = () => ({type: 'time', min: xs()[0], max: xs()[xs().length - 1], axisLabel: {formatter: v => String(new Date(v).getUTCFullYear()), hideOverlap: true}});
+  const GRID = {left: 8, right: 18, top: 36, bottom: 26, containLabel: true};
   const saveLine = () => ({silent: true, symbol: 'none', label: {show: false}, lineStyle: {color: MUTED, type: 'dashed', width: 1}, data: [{xAxis: xs()[S.s]}]});
+  function niceMax(values) {
+    const top = Math.max(...values.filter(v => v != null && isFinite(v)), 0);
+    if (top <= 0) return 1;
+    const step = Math.pow(10, Math.floor(Math.log10(top)));
+    return Math.ceil(top * 1.08 / step * 2) / 2 * step;
+  }
+  // the axis top: the 97.5 % line, unless a few countries lie far out (then 1.8 x the 84 % line; the light band is cut there)
+  function tailTop(Q) {
+    const hi = Math.max(...Q.q975.filter(v => v != null), 0), mid = Math.max(...Q.q84.filter(v => v != null), 0);
+    return mid > 0 && hi > 2.5 * mid ? 1.8 * mid : hi;
+  }
+  function seg(card, list) {
+    const on = estateOf(card);
+    return `<div class="seg eseg" data-seg="${card}">${list.map(e => { const x = IX.estates[e]; return `<button type=button data-card="${card}" data-e="${e}" class="${e === on ? 'on' : ''}"><i style="background:${x.color}"></i>${esc(x.name)}</button>`; }).join('')}</div>`;
+  }
 
-  // the wealth gates of the estate's pop type as dashed lines on the Wealth Impact chart: lowest, middle and highest
-  function gateMarks(meta) {
+  // the wealth gates of the estate's pop type as dotted lines: lowest, middle and highest
+  function gateMarks(meta, e) {
     if (meta.id !== 'wealth_impact') return [];
-    const g = (estate().gates || []).map(x => x[1]).filter(v => v != null).sort((a, b) => a - b);
+    const g = (IX.estates[e].gates || []).map(x => x[1]).filter(v => v != null).sort((a, b) => a - b);
     if (!g.length) return [];
     const pick = [['lowest gate', g[0]], ['middle gate', g[Math.floor(g.length / 2)]], ['highest gate', g[g.length - 1]]];
     return pick.map(([name, y]) => ({yAxis: y, name, lineStyle: {color: '#c9a227', type: 'dotted', width: 1.2}, label: {show: true, formatter: `${name} ${num(y)}`, color: MUTED, fontSize: 9, position: 'insideEndTop'}}));
   }
 
-  function band(id, meta, opts = {}) {
+  // one measure of one estate over the run: median and the 1 / 2 sigma bands of the countries (a country: its own line)
+  function band(id, meta, e) {
     const el = chart(id);
-    const key = keyOf(S.e, meta.id);
+    const key = keyOf(e, meta.id);
     const Q = bandOf(S.k, key);
     const fmt = fmtOf(meta);
-    if (!Q) { empty(el, 'Too few countries with this estate'); return; }
+    const own = isCountry(S.k) ? ownOf(S.k, key) : null;
+    if (!Q) { empty(el, 'Too few countries with this estate here'); return; }
     const X = xs();
     if (meta.kind === 'mean') {
-      const own = isCountry(S.k) ? ownOf(S.k, key) : null;
+      const line = Q.mean || [];
       el.setOption({
         backgroundColor: 'transparent', animation: false, tooltip: {trigger: 'axis', confine: true, valueFormatter: v => fmt(v)},
-        legend: opts.small ? {show: false} : {top: 0, left: 0, textStyle: {color: INK}}, grid: gridOf(opts.small), xAxis: timeAxis(opts.small),
-        yAxis: {type: 'value', min: meta.min, max: meta.max, axisLabel: {fontSize: opts.small ? 9 : 11, formatter: v => fmt(v)}},
+        legend: {top: 0, left: 0, textStyle: {color: INK}}, grid: GRID, xAxis: timeAxis(),
+        yAxis: {type: 'value', min: 0, max: meta.max != null ? meta.max : niceMax([...line, ...(own || [])]), axisLabel: {formatter: v => fmt(v)}},
         series: [{type: 'line', name: S.w === 'w' ? 'Share, weighted by people' : 'Share of countries', showSymbol: false, color: INK, lineStyle: {width: 2},
-          areaStyle: {color: BAND, opacity: 0.2}, data: (Q.mean || []).map((v, j) => [X[j], v]), markLine: saveLine()},
+          areaStyle: {color: BAND, opacity: 0.2}, data: line.map((v, j) => [X[j], v]), markLine: saveLine()},
           ...(own ? [{type: 'line', name: scope(S.k).name, showSymbol: false, color: '#e34948', data: own.map((v, j) => [X[j], v])}] : [])],
       }, true);
       return;
     }
     const diff = (a, b) => a.map((v, j) => (v == null || b[j] == null) ? null : b[j] - v);
-    const hidden = {type: 'line', showSymbol: false, silent: true, lineStyle: {opacity: 0}, stackStrategy: 'all', tooltip: {show: false}};
+    const hidden = {type: 'line', showSymbol: false, silent: true, lineStyle: {opacity: 0}, stackStrategy: 'all', tooltip: {show: false}, color: BAND};
     const marks = saveLine();
-    marks.data = [...marks.data, ...(opts.small ? [] : gateMarks(meta))];
+    marks.data = [...marks.data, ...gateMarks(meta, e)];
     const series = [
       {...hidden, name: '2.5-97.5 %', stack: 'outer', data: Q.q025.map((v, j) => [X[j], v])},
       {...hidden, name: '2.5-97.5 %', stack: 'outer', color: BAND, areaStyle: {color: BAND, opacity: 0.16}, data: diff(Q.q025, Q.q975).map((v, j) => [X[j], v])},
       {...hidden, name: '16-84 %', stack: 'inner', data: Q.q16.map((v, j) => [X[j], v])},
       {...hidden, name: '16-84 %', stack: 'inner', color: BAND, areaStyle: {color: BAND, opacity: 0.38}, data: diff(Q.q16, Q.q84).map((v, j) => [X[j], v])},
-      {type: 'line', name: isCountry(S.k) ? 'World median' : 'Median', showSymbol: false, color: INK, lineStyle: {width: opts.small ? 1.6 : 2.5}, data: Q.q50.map((v, j) => [X[j], v]), markLine: marks},
+      {type: 'line', name: isCountry(S.k) ? 'World median' : 'Median', showSymbol: false, color: INK, lineStyle: {width: 2.5}, data: Q.q50.map((v, j) => [X[j], v]), markLine: marks},
     ];
-    const own = isCountry(S.k) ? ownOf(S.k, key) : null;
     if (own) series.push({type: 'line', name: scope(S.k).name, showSymbol: false, color: '#e34948', lineStyle: {width: 2.5}, data: own.map((v, j) => [X[j], v])});
-    for (const [name, values, color] of opts.extra || []) series.push({type: 'line', name, showSymbol: false, color, lineStyle: {width: 1.4}, data: values.map((v, j) => [X[j], v])});
     const tip = ps => {
       const j = ps[0] ? ps[0].dataIndex : 0;
-      let h = `<b>${esc(IX.saves[j].label)}</b><br>median ${fmt(Q.q50[j])} · 16-84 %: ${fmt(Q.q16[j])} to ${fmt(Q.q84[j])} · 2.5-97.5 %: ${fmt(Q.q025[j])} to ${fmt(Q.q975[j])}`;
-      for (const p of ps) if (p.seriesIndex >= 5 && p.value && p.value[1] != null) h += `<br>${esc(p.seriesName)}: ${fmt(p.value[1])}`;
+      let h = `<b>${esc(IX.saves[j].label)}</b><br>median ${fmt(Q.q50[j])}<br>16-84 %: ${fmt(Q.q16[j])} to ${fmt(Q.q84[j])}<br>2.5-97.5 %: ${fmt(Q.q025[j])} to ${fmt(Q.q975[j])}`;
+      if (own && own[j] != null) h += `<br>${esc(scope(S.k).name)}: ${fmt(own[j])}`;
       return h;
     };
-    const top = meta.max != null ? meta.max : Math.max(...Q.q975.filter(v => v != null), ...(own || []).filter(v => v != null), 1);
+    const gates = gateMarks(meta, e).map(g => g.yAxis);
     el.setOption({
       backgroundColor: 'transparent', animation: false, tooltip: {trigger: 'axis', confine: true, formatter: tip},
-      legend: opts.small ? {show: false} : {type: 'scroll', top: 0, left: 0, right: 0, textStyle: {color: INK}}, grid: gridOf(opts.small), xAxis: timeAxis(opts.small),
-      yAxis: {type: 'value', min: meta.min != null ? meta.min : undefined, max: meta.max != null ? meta.max : (top >= 5 ? Math.ceil(top) : undefined), scale: meta.min == null,
-              axisLabel: {fontSize: opts.small ? 9 : 11, formatter: v => fmt(v)}},
+      legend: {top: 0, left: 0, right: 0, textStyle: {color: INK}, data: [{name: 'Median'}, {name: 'World median'}, {name: '16-84 %', icon: 'rect', itemStyle: {color: BAND, opacity: 0.6}},
+        {name: '2.5-97.5 %', icon: 'rect', itemStyle: {color: BAND, opacity: 0.25}}, {name: scope(S.k).name}]},
+      grid: GRID, xAxis: timeAxis(),
+      yAxis: {type: 'value', min: meta.min != null ? meta.min : undefined, scale: meta.min == null,
+              max: meta.max != null ? meta.max : niceMax([tailTop(Q), ...(gates.length ? [gates[Math.floor(gates.length / 2)]] : [])]),
+              axisLabel: {formatter: v => fmt(v)}},
       series,
     }, true);
   }
 
-  // ---------------------------------------------------------------- measures: grid, table, large chart, all estates, histogram
-  const BLOCKS = [['#gstanding', 'standing'], ['#gwealth', 'wealth'], ['#gmoney', 'money']];
-  function grid() {
-    const cell = (m, i) => `<div class="svcell${i === S.v ? ' on' : ''}" data-v="${i}"><div class=svname>${esc(m.name)}</div><div id="em-${i}" class=svchart></div></div>`;
-    for (const [id, block] of BLOCKS) $(id).innerHTML = IX.measures.map((m, i) => m.block === block ? cell(m, i) : '').join('');
-    IX.measures.forEach((m, i) => band('em-' + i, m, {small: true}));
-  }
-  function nearest(year) { let best = 0; IX.saves.forEach((s, i) => { if (Math.abs(yearOf(i) - year) < Math.abs(yearOf(best) - year)) best = i; }); return best; }
-  function table() {
-    const points = [0, nearest(1450), nearest(1550), nearest(1650), IX.saves.length - 1].filter((v, i, a) => a.indexOf(v) === i);
-    const head = `<table class=gt><thead><tr><th>${esc(estate().name)}</th>${points.map(i => `<th class=num title="median (16 % to 84 %)">${esc(IX.saves[i].label)}</th>`).join('')}</tr></thead><tbody>`;
-    const row = (m, mi) => {
-      const key = keyOf(S.e, m.id), Q = bandOf(S.k, key), own = isCountry(S.k) ? ownOf(S.k, key) : null, fmt = fmtOf(m);
-      const at = i => own ? fmt(own[i]) : !Q ? '–' : m.kind === 'mean' ? fmt(Q.mean[i]) : `${fmt(Q.q50[i])} <span class=muted>(${fmt(Q.q16[i])} to ${fmt(Q.q84[i])})</span>`;
-      return `<tr class="grp flat" data-v="${mi}"><td class=lead>${esc(m.name)}</td>${points.map(i => `<td class=num>${at(i)}</td>`).join('')}</tr>`;
+  // ---------------------------------------------------------------- overview: every estate at the save, every estate over the run
+  function glance() {
+    const ms = GLANCE.map(([id, short]) => ({...IX.measures.find(m => m.id === id), short})).filter(m => m.id);
+    const cell = (e, m) => {
+      const key = keyOf(e, m.id), fmt = fmtOf(m);
+      if (isCountry(S.k)) { const own = ownOf(S.k, key); return own ? fmt(own[S.s]) : '–'; }
+      const Q = bandOf(S.k, key);
+      if (!Q) return '–';
+      if (m.kind === 'mean') return fmt(Q.mean[S.s]);
+      return Q.q50[S.s] == null ? '–' : `${fmt(Q.q50[S.s])}<br><span class=muted>${fmt(Q.q16[S.s])} to ${fmt(Q.q84[S.s])}</span>`;
     };
-    const names = {standing: 'Standing', wealth: 'Wealth', money: 'Income and spending'};
-    return head + BLOCKS.map(([, b]) => `<tr class=sum><td colspan=${points.length + 1}>${names[b]}</td></tr>` + IX.measures.map((m, mi) => m.block === b ? row(m, mi) : '').join('')).join('') + '</tbody></table>';
+    return `<table class=gt><thead><tr><th>Estate</th>${ms.map(m => `<th class=num title="${esc(m.name)}">${esc(m.short)}</th>`).join('')}</tr></thead><tbody>` +
+      PEOPLED.map(e => `<tr class="grp flat"><td class=lead style="white-space:nowrap"><i class=dot style="background:${IX.estates[e].color}"></i>${esc(IX.estates[e].name)}</td>${ms.map(m => `<td class=num>${cell(e, m)}</td>`).join('')}</tr>`).join('') +
+      '</tbody></table>';
   }
-  async function big() {
-    const m = IX.measures[S.v];
-    $('#bigtitle').textContent = `${estate().name}: ${m.name}`;
-    const D = await loadSave(S.s);
-    const extra = [];
-    if (!isCountry(S.k)) {
-      const sc = scope(S.k);
-      const seen = new Set();
-      const rows = D.rows.filter(r => r[0] >= 0 && r[4] === S.e && (sc.kind !== 'region' || r[2] === S.k) && (sc.kind !== 'size' || r[3] === S.k))
-        .sort((a, b) => b[1] - a[1]).filter(r => !seen.has(r[0]) && seen.add(r[0])).slice(0, 6);
-      rows.forEach((r, j) => { const own = ownOf(r[0], keyOf(S.e, m.id)); if (own) extra.push([scope(r[0]).name, own, PALETTE[(j + 1) % PALETTE.length]]); });
-    }
-    band('big', m, {extra});
-    // every estate's median (or share) of the same measure
+  function overview() {
+    const m = IX.measures[S.m];
     const el = chart('allest');
     const X = xs(), fmt = fmtOf(m);
-    const series = IX.estates.map((e, ei) => {
-      const key = keyOf(ei, m.id);
+    const lines = [];
+    const series = PEOPLED.map(e => {
+      const key = keyOf(e, m.id);
       const line = isCountry(S.k) ? ownOf(S.k, key) : (bandOf(S.k, key) || {})[m.kind === 'mean' ? 'mean' : 'q50'];
-      return line ? {type: 'line', name: e.name, showSymbol: false, color: e.color, lineStyle: {width: ei === S.e ? 3 : 1.5}, data: line.map((v, j) => [X[j], v])} : null;
+      if (!line) return null;
+      lines.push(...line);
+      return {type: 'line', name: IX.estates[e].name, showSymbol: false, color: IX.estates[e].color, lineStyle: {width: 2.2}, data: line.map((v, j) => [X[j], v])};
     }).filter(Boolean);
-    if (!series.length) { empty(el, 'No estate has this measure here'); } else {
-      series[0].markLine = saveLine();
-      el.setOption({backgroundColor: 'transparent', animation: false, tooltip: {trigger: 'axis', confine: true, valueFormatter: v => fmt(v)},
-        legend: {type: 'scroll', top: 0, left: 0, right: 0, textStyle: {color: INK}}, grid: gridOf(false), xAxis: timeAxis(false),
-        yAxis: {type: 'value', min: m.min != null ? m.min : undefined, max: m.max != null ? m.max : undefined, scale: m.min == null, axisLabel: {formatter: v => fmt(v)}}, series}, true);
-    }
-    $('#alltitle').textContent = `Every estate: ${m.name}`;
+    if (!series.length) { empty(el, 'No estate has this measure here'); return; }
+    series[0].markLine = saveLine();
+    el.setOption({backgroundColor: 'transparent', animation: false, tooltip: {trigger: 'axis', confine: true, valueFormatter: v => fmt(v), order: 'valueDesc'},
+      legend: {type: 'scroll', top: 0, left: 0, right: 0, textStyle: {color: INK}}, grid: GRID, xAxis: timeAxis(),
+      yAxis: {type: 'value', min: m.min != null ? m.min : undefined, max: m.max != null ? m.max : niceMax(lines), scale: m.min == null, axisLabel: {formatter: v => fmt(v)}}, series}, true);
   }
-  async function hist() {
-    const m = IX.measures[S.v];
-    const D = await loadSave(S.s);
-    const sc = scope(S.k);
-    const col = 5 + IX.measures.indexOf(m);
-    const rows = D.rows.filter(r => r[4] === S.e).filter(r => sc.kind === 'region' ? r[2] === S.k : sc.kind === 'size' ? r[3] === S.k : true).filter(r => r[col] != null);
-    const sorted = rows.map(r => r[col]).sort((a, b) => a - b);
-    const lo = m.min != null ? m.min : (sorted[0] || 0);
-    const hi = m.max != null ? m.max : (sorted[Math.floor(sorted.length * 0.975)] || lo + 1);
-    const step = (hi - lo) / 20 || 1, fmt = fmtOf(m);
-    const bin = x => Math.max(0, Math.min(19, Math.floor((x - lo) / step)));
-    const bins = Array.from({length: 20}, (_, b) => lo + b * step);
-    const totals = bins.map(() => 0);
-    for (const r of rows) totals[bin(r[col])] += S.w === 'w' ? r[1] : 1;
-    const all = totals.reduce((a, b) => a + b, 0) || 1;
-    const own = isCountry(S.k) ? (D.rows.find(r => r[0] === S.k && r[4] === S.e) || [])[col] : null;
-    chart('hist').setOption({
-      backgroundColor: 'transparent', animation: false, tooltip: {trigger: 'axis', confine: true, valueFormatter: x => (x * 100).toFixed(1) + '%'},
-      grid: {left: 8, right: 16, top: 16, bottom: 30, containLabel: true},
-      xAxis: {type: 'category', data: bins.map(b => `${fmt(b)} to ${fmt(b + step)}`), axisLabel: {formatter: (x, i) => i % 4 === 0 ? fmt(bins[i]) : '', interval: 0}},
-      yAxis: {type: 'value', axisLabel: {formatter: x => (x * 100).toFixed(0) + '%'}},
-      series: [{type: 'bar', name: S.w === 'w' ? 'Share of people' : 'Share of countries', color: BAND, data: totals.map(t => t / all),
-        markLine: own == null ? undefined : {silent: true, symbol: 'none', label: {formatter: scope(S.k).name}, lineStyle: {color: '#e34948', width: 2}, data: [{xAxis: bin(own)}]}}],
-    }, true);
-    $('#histtitle').textContent = `Distribution at the chosen save: ${estate().name}, ${m.name}`;
-    $('#histnote').textContent = `${rows.length} countries with this estate and the value in ${IX.saves[S.s].label}${isCountry(S.k) ? ' (the world; the red line is ' + scope(S.k).name + ')' : ''}.`;
+
+  // ---------------------------------------------------------------- one card per measure
+  function measureCards() {
+    $('#measures').innerHTML = BLOCKS.map(([block, title, caption]) => `<div class=blockhead><h2>${esc(title)}</h2><p class=caption>${esc(caption)} Line: the median of the countries with the estate; dark band: 16 % to 84 % of them (about one sigma); light band: 2.5 % to 97.5 % (about two sigma); dashed: the chosen save.</p></div><div class=cols2>` +
+      IX.measures.map((m, i) => m.block !== block ? '' : `<section class=card id="card-m${i}"><header><h3>${esc(m.name)}</h3><span id="seg-m${i}"></span></header><div id="ch-m${i}" class=chart style="height:300px"></div></section>`).join('') + '</div>').join('');
+    IX.measures.forEach((m, i) => { renderers['m' + i] = () => { $('#seg-m' + i).innerHTML = seg('m' + i, PEOPLED); band('ch-m' + i, m, estateOf('m' + i)); }; renderers['m' + i](); });
   }
 
   // ---------------------------------------------------------------- the ledger over the run, summed over the scope
   function ledger() {
-    const T = ((SUM.sums[String(S.k)] || {})[String(S.e)]) || null;
+    const e = estateOf('led');
+    $('#seg-led').innerHTML = seg('led', PEOPLED);
+    const T = ((SUM.sums[String(S.k)] || {})[String(e)]) || null;
     const X = xs();
     const per = S.per === 'h';
     const scale = j => per ? (T.people[j] > 0 ? 1 / T.people[j] : null) : 1;
-    for (const [id, fields, title] of [['ledin', IX.in, 'Income'], ['ledout', IX.out, 'Spending']]) {
+    for (const [id, fields] of [['ledin', IX.in], ['ledout', IX.out]]) {
       const el = chart(id);
       if (!T) { empty(el, 'No such estate here'); continue; }
       const series = fields.map((f, i) => ({type: 'line', name: LEDGER[f] || f, stack: 'all', showSymbol: false, areaStyle: {opacity: 0.85}, lineStyle: {width: 0},
         color: PALETTE[i % PALETTE.length], data: (T[f] || []).map((v, j) => [X[j], v == null || scale(j) == null ? null : v * scale(j)])}))
         .filter(s => s.data.some(p => p[1]));
       if (series.length) series[0].markLine = saveLine();
-      el.setOption({backgroundColor: 'transparent', animation: false, tooltip: {trigger: 'axis', confine: true, valueFormatter: v => num(v)},
-        legend: {type: 'scroll', top: 0, left: 0, right: 0, textStyle: {color: INK}}, grid: gridOf(false), xAxis: timeAxis(false),
-        yAxis: {type: 'value', name: per ? 'gold a month per 1,000 of its people' : 'gold a month', nameTextStyle: {color: MUTED, align: 'left'}, axisLabel: {formatter: v => num(v)}}, series}, true);
+      el.setOption({backgroundColor: 'transparent', animation: false, tooltip: {trigger: 'axis', confine: true, valueFormatter: v => num(v), order: 'valueDesc'},
+        legend: {type: 'scroll', top: 0, left: 0, right: 0, textStyle: {color: INK}}, grid: {...GRID, top: 52}, xAxis: timeAxis(),
+        yAxis: {type: 'value', name: per ? 'gold a month per 1,000 of its people' : 'gold a month', nameTextStyle: {color: MUTED, align: 'left'}, axisLabel: {formatter: v => big(v)}}, series}, true);
     }
     const el = chart('ledgold');
     if (!T) { empty(el, 'No such estate here'); return; }
-    el.setOption({backgroundColor: 'transparent', animation: false, tooltip: {trigger: 'axis', confine: true, valueFormatter: v => num(v)},
-      legend: {top: 0, left: 0, textStyle: {color: INK}}, grid: gridOf(false), xAxis: timeAxis(false),
-      yAxis: [{type: 'value', name: per ? 'gold per 1,000 of its people' : 'gold', nameTextStyle: {color: MUTED, align: 'left'}, axisLabel: {formatter: v => num(v)}},
-              {type: 'value', name: 'people (thousands)', nameTextStyle: {color: MUTED, align: 'right'}, axisLabel: {formatter: v => num(v)}, splitLine: {show: false}}],
+    el.setOption({backgroundColor: 'transparent', animation: false, tooltip: {trigger: 'axis', confine: true, valueFormatter: v => big(v)},
+      legend: {top: 0, left: 0, textStyle: {color: INK}}, grid: {...GRID, top: 44}, xAxis: timeAxis(),
+      yAxis: [{type: 'value', name: per ? 'gold per 1,000 of its people' : 'gold', nameTextStyle: {color: MUTED, align: 'left'}, axisLabel: {formatter: v => big(v)}},
+              {type: 'value', name: 'its people', nameTextStyle: {color: MUTED, align: 'right'}, axisLabel: {formatter: v => big(v * 1000)}, splitLine: {show: false}}],
       series: [{type: 'line', name: 'Gold held', showSymbol: false, color: '#c9a227', lineStyle: {width: 2.5}, data: T.gold.map((v, j) => [X[j], v == null || scale(j) == null ? null : v * scale(j)]), markLine: saveLine()},
                {type: 'line', name: 'Its people', yAxisIndex: 1, showSymbol: false, color: MUTED, lineStyle: {width: 1.5, type: 'dashed'}, data: T.people.map((v, j) => [X[j], v])}]}, true);
   }
 
-  // ---------------------------------------------------------------- constructions running, per save
-  function building() {
-    const el = chart('build');
-    const B = ((SUM.build[String(S.k)] || {})[String(S.e)]) || [];
+  // ---------------------------------------------------------------- what it builds
+  async function builds() {
+    const e = estateOf('build');
+    $('#seg-build').innerHTML = seg('build', [...PEOPLED, ...(CROWN >= 0 ? [CROWN] : [])]);
+    document.querySelectorAll('#bview button').forEach(b => b.classList.toggle('on', b.dataset.v === S.bv));
+    const B = ((SUM.build[String(S.k)] || {})[String(e)]) || null;
     const X = xs();
-    if (!B.length) { empty(el, 'No construction of this estate running in any save'); return; }
-    const series = B.map(([name, vals], i) => ({type: 'bar', name, stack: 'all', barMaxWidth: 18, color: name === 'Other' ? '#b3b3ad' : PALETTE[i % PALETTE.length],
-      data: vals.map((v, j) => [X[j], v || null])}));
-    series[0].markLine = saveLine();
-    el.setOption({backgroundColor: 'transparent', animation: false, tooltip: {trigger: 'axis', confine: true, order: 'valueDesc'},
-      legend: {type: 'scroll', top: 0, left: 0, right: 0, textStyle: {color: INK}}, grid: gridOf(false), xAxis: timeAxis(false),
-      yAxis: {type: 'value', name: 'constructions running', nameTextStyle: {color: MUTED, align: 'left'}}, series}, true);
+    const el = chart('build');
+    const gold = S.bv === 'g';
+    const by = B ? (gold ? B.gold : B.n) : null;
+    if (!by || !Object.keys(by).length) { empty(el, 'No construction of this estate running in any save here'); }
+    else {
+      const ids = Object.keys(by).sort((a, b) => Number(a) - Number(b));
+      const series = ids.map(c => ({type: 'line', name: IX.categories[c].name, stack: 'all', showSymbol: false, areaStyle: {opacity: 0.88}, lineStyle: {width: 0.6},
+        color: IX.categories[c].color, emphasis: {focus: 'series'}, data: by[c].map((v, j) => [X[j], v])}));
+      series[0].markLine = saveLine();
+      const tip = ps => {
+        const j = ps[0] ? ps[0].dataIndex : 0;
+        const items = ps.filter(p => p.value && p.value[1]).sort((a, b) => b.value[1] - a.value[1]);
+        const total = items.reduce((a, p) => a + p.value[1], 0);
+        return `<b>${esc(IX.saves[j].label)}</b> · ${gold ? big(total) + ' gold a month' : Math.round(total) + ' constructions'}<br>` +
+          items.map(p => `${p.marker}${esc(p.seriesName)}: ${gold ? big(p.value[1]) : Math.round(p.value[1])} <span style="color:${MUTED}">(${(p.value[1] / total * 100).toFixed(0)} %)</span>`).join('<br>');
+      };
+      el.setOption({backgroundColor: 'transparent', animation: false, tooltip: {trigger: 'axis', confine: true, formatter: tip},
+        legend: {type: 'scroll', bottom: 0, left: 0, right: 0, textStyle: {color: INK}}, grid: {left: 8, right: 18, top: 30, bottom: 40, containLabel: true}, xAxis: timeAxis(),
+        yAxis: {type: 'value', name: gold ? 'gold a month' : 'constructions running at the save', nameTextStyle: {color: MUTED, align: 'left'}, axisLabel: {formatter: v => gold ? big(v) : String(v)}}, series}, true);
+    }
+    // the buildings it built most over the run
+    const top = B ? B.top || [] : [];
+    const tel = chart('buildtop');
+    tel.getDom().style.height = Math.max(160, 30 + top.length * 22) + 'px';
+    tel.resize();
+    if (!top.length) empty(tel, 'Nothing built here');
+    else tel.setOption({backgroundColor: 'transparent', animation: false,
+      tooltip: {trigger: 'item', confine: true, formatter: p => `${esc(p.name)}<br>${esc((IX.categories[top[p.dataIndex][1]] || {}).name || '')}<br>${Math.round(p.value)} constructions seen at the saves`},
+      grid: {left: 8, right: 40, top: 6, bottom: 6, containLabel: true},
+      xAxis: {type: 'value', axisLabel: {formatter: v => String(v)}, splitLine: {lineStyle: {opacity: 0.4}}},
+      yAxis: {type: 'category', inverse: true, data: top.map(r => r[0]), axisTick: {show: false}, axisLabel: {color: INK, width: 220, overflow: 'truncate'}},
+      series: [{type: 'bar', barMaxWidth: 16, label: {show: true, position: 'right', color: MUTED, formatter: p => Math.round(p.value)},
+        data: top.map(r => ({value: r[2], itemStyle: {color: (IX.categories[r[1]] || {}).color || '#9a9a96'}}))}]}, true);
+    // under way at the chosen save
+    const D = await loadSave(S.s);
+    const rows = ((D.underway || {})[atScope()] || {})[String(e)] || [];
+    const total = rows.reduce((a, r) => a + r[2], 0);
+    $('#underway').innerHTML = !rows.length ? '<div class=empty>Nothing under construction.</div>' :
+      `<table class=gt><thead><tr><th>Building</th><th>Kind</th><th class=num>Constructions</th><th class=num>Share</th></tr></thead><tbody>` +
+      rows.map(r => { const c = IX.categories[IX.categoryIndex[r[1]]] || {name: r[1], color: '#9a9a96'};
+        return `<tr class="grp flat"><td>${esc(r[0])}</td><td><i class=dot style="background:${c.color}"></i>${esc(c.name)}</td><td class=num>${r[2]}</td><td class=num>${(r[2] / total * 100).toFixed(0)}%</td></tr>`; }).join('') + '</tbody></table>';
+    $('#underwaynote').textContent = `Constructions the ${IX.estates[e].name.toLowerCase()} have running in ${whereText()} in ${IX.saves[S.s].label}${scope(S.k).kind === 'size' || isCountry(S.k) ? ' (the world: this table is kept for the world and its regions only)' : ''}.`;
   }
 
   // ---------------------------------------------------------------- at the chosen save: privileges, plans, wealth gates
   async function atSave() {
+    const e = estateOf('save');
+    $('#seg-save').innerHTML = seg('save', PEOPLED);
+    const est = IX.estates[e];
     const D = await loadSave(S.s);
     const sc = scope(S.k);
-    const at = sc.kind === 'region' ? String(S.k) : '0';
-    const where = sc.kind === 'region' ? sc.name : 'the world';
-    const priv = ((D.privileges || {})[at] || {})[String(S.e)] || [];
-    $('#privnote').textContent = `Held by the ${estate().name.toLowerCase()} of ${where} in ${IX.saves[S.s].label}${sc.kind === 'size' || sc.kind === 'country' ? ' (the world: privileges are summed for the world and its regions only)' : ''}.`;
+    const at = atScope();
+    const priv = ((D.privileges || {})[at] || {})[String(e)] || [];
+    $('#privnote').textContent = `Held by the ${est.name.toLowerCase()} of ${whereText()} in ${IX.saves[S.s].label}${sc.kind === 'size' || sc.kind === 'country' ? ' (the world: privileges are summed for the world and its regions only)' : ''}.`;
     $('#priv').innerHTML = !priv.length ? '<div class=empty>No privileges held.</div>' :
       `<table class=gt><thead><tr><th>Privilege</th><th class=num>Countries</th><th class=num title="of the countries with this estate">Share</th><th class=num title="of the people of the countries with this estate">People</th></tr></thead><tbody>` +
       priv.map(r => `<tr class="grp flat"><td>${esc(r[0])}</td><td class=num>${r[1]}</td><td class=num>${num(r[2])}%</td><td class=num>${num(r[3])}%</td></tr>`).join('') + '</tbody></table>';
-    const plans = ((D.plans || {})[at] || {})[String(S.e)] || [];
-    $('#plannote').textContent = `The building each estate plans next, ${where}, ${IX.saves[S.s].label}.`;
+    const plans = ((D.plans || {})[at] || {})[String(e)] || [];
+    $('#plannote').textContent = `The building each estate plans next, ${whereText()}, ${IX.saves[S.s].label}.`;
     $('#plans').innerHTML = !plans.length ? '<div class=empty>No plans.</div>' :
       `<table class=gt><thead><tr><th>Building</th><th class=num>Estates planning it</th></tr></thead><tbody>` +
       plans.map(r => `<tr class="grp flat"><td>${esc(r[0])}</td><td class=num>${r[1]}</td></tr>`).join('') + '</tbody></table>';
-    // gates: the share of this scope's estates whose Wealth Impact reaches each gate
-    const g = estate().gates || [];
+    const g = est.gates || [];
     const wcol = 5 + IX.measures.findIndex(m => m.id === 'wealth_impact');
-    const rows = D.rows.filter(r => r[4] === S.e && r[wcol] != null).filter(r => sc.kind === 'region' ? r[2] === S.k : sc.kind === 'size' ? r[3] === S.k : sc.kind === 'country' ? r[0] === S.k : true);
+    const rows = D.rows.filter(r => r[4] === e && r[wcol] != null).filter(r => sc.kind === 'region' ? r[2] === S.k : sc.kind === 'size' ? r[3] === S.k : sc.kind === 'country' ? r[0] === S.k : true);
     const weight = r => S.w === 'w' ? r[1] : 1;
     const total = rows.reduce((a, r) => a + weight(r), 0);
-    $('#gatenote').textContent = estate().popName ? `Goods gated for ${estate().popName.toLowerCase()} (the ${estate().name.toLowerCase()}' largest pop type), with the share of ${sc.kind === 'country' ? 'this country' : 'the countries'} whose ${estate().name.toLowerCase()} reach the gate in ${IX.saves[S.s].label}.` : '';
+    $('#gatenote').textContent = est.popName ? `Goods gated for ${est.popName.toLowerCase()} (the ${est.name.toLowerCase()}' largest pop type), with the share of ${sc.kind === 'country' ? 'this country' : 'the countries'} whose ${est.name.toLowerCase()} reach the gate in ${IX.saves[S.s].label}.` : '';
     $('#gates').innerHTML = !g.length ? '<div class=empty>No wealth gates for this estate\'s pop type.</div>' :
       `<table class=gt><thead><tr><th>Good</th><th class=num>Gate</th><th class=num>Reach it</th></tr></thead><tbody>` +
       g.map(([good, t]) => { const reach = total ? rows.filter(r => r[wcol] >= t).reduce((a, r) => a + weight(r), 0) / total * 100 : null;
@@ -277,54 +318,62 @@ ESTATES_JS = r"""
     $('#scopelist').innerHTML = item(0) + '<h4>World regions</h4>' + of('region').map(item).join('') + '<h4>Countries by size</h4>' + of('size').map(item).join('') +
       '<h4>Largest countries of this save</h4>' + (IX.saves[S.s].top || []).map(item).join('');
   }
-  function writeHash() { const h = `#k=${encodeURIComponent(scope(S.k).id)}&s=${S.s}&w=${S.w}&e=${encodeURIComponent(estate().id)}&v=${S.v}&p=${S.per}`; if (location.hash !== h) history.replaceState(null, '', h); }
+  function writeHash() {
+    const cards = Object.entries(S.cards).map(([c, e]) => `${c}.${encodeURIComponent(IX.estates[e].id)}`).join(',');
+    const h = `#k=${encodeURIComponent(scope(S.k).id)}&s=${S.s}&w=${S.w}&p=${S.per}&m=${encodeURIComponent(IX.measures[S.m].id)}&b=${S.bv}${cards ? '&e=' + cards : ''}`;
+    if (location.hash !== h) history.replaceState(null, '', h);
+  }
   function readHash() {
     const p = new URLSearchParams(location.hash.slice(1));
     if (p.has('k') && scopeIndex.has(p.get('k'))) S.k = scopeIndex.get(p.get('k'));
     if (p.has('s')) { const s = Number(p.get('s')); if (s >= 0 && s < IX.saves.length) S.s = s; }
     if (['w', 'n'].includes(p.get('w'))) S.w = p.get('w');
-    if (p.has('e')) { const e = IX.estates.findIndex(x => x.id === p.get('e')); if (e >= 0) S.e = e; }
-    if (p.has('v')) { const v = Number(p.get('v')); if (v >= 0 && v < IX.measures.length) S.v = v; }
     if (['t', 'h'].includes(p.get('p'))) S.per = p.get('p');
+    if (['g', 'n'].includes(p.get('b'))) S.bv = p.get('b');
+    if (p.has('m')) { const m = IX.measures.findIndex(x => x.id === p.get('m')); if (m >= 0) S.m = m; }
+    if (p.has('e')) for (const part of p.get('e').split(',')) { const [c, id] = part.split('.'); const e = IX.estates.findIndex(x => x.id === decodeURIComponent(id || '')); if (c && e >= 0) S.cards[c] = e; }
   }
   async function render() {
     writeHash();
     $('#save').value = String(S.s);
+    $('#msel').value = String(S.m);
     document.querySelectorAll('#weight button').forEach(b => b.classList.toggle('on', b.dataset.w === S.w));
-    document.querySelectorAll('#estate button').forEach(b => b.classList.toggle('on', Number(b.dataset.e) === S.e));
     document.querySelectorAll('#per button').forEach(b => b.classList.toggle('on', b.dataset.p === S.per));
     buildList();
-    document.title = `${estate().name} · ${scope(S.k).name} · Estates · ${IX.run}`;
-    $('#head').innerHTML = `<div class=ghead><div><h1><i class=dot style="background:${estate().color}"></i>${esc(estate().name)} · ${esc(scope(S.k).name)}</h1><div class=muted>Estates · ${S.w === 'w' ? 'countries weighted by their people' : 'every country counts once'} · save ${esc(IX.saves[S.s].label)}${isCountry(S.k) ? ' · its own line against the world' : ''}</div></div></div>`;
-    $('#table').innerHTML = table();
-    grid();
-    await big();
-    await hist();
+    document.title = `${scope(S.k).name} · Estates · ${IX.run}`;
+    $('#head').innerHTML = `<div class=ghead><div><h1>Estates · ${esc(scope(S.k).name)}</h1><div class=muted>${S.w === 'w' ? 'countries weighted by their people' : 'every country counts once'} · save ${esc(IX.saves[S.s].label)}${isCountry(S.k) ? ' · its own values against the world' : ''}</div></div></div>`;
+    $('#glance').innerHTML = glance();
+    overview();
+    measureCards();
     ledger();
-    building();
+    await builds();
     await atSave();
   }
   async function init() {
     try { IX = await loadData('estates/index.js'); SUM = await loadData('estates/summary.js'); }
     catch (err) { $('#head').innerHTML = '<div class=empty>The estates data did not load. Open the page from the published site or over a local web server.</div>'; return; }
     IX.scopes.forEach((s, i) => scopeIndex.set(s.id, i));
+    CROWN = IX.estates.findIndex(e => e.id === 'crown_estate');
+    PEOPLED = IX.estates.map((e, i) => i).filter(i => i !== CROWN);
     S.s = IX.saves.length - 1;
     readHash();
+    renderers.led = ledger; renderers.build = builds; renderers.save = atSave;
     $('#runname').textContent = `${IX.run} · ${IX.years[0]}–${IX.years[1]}`;
     $('#save').innerHTML = IX.saves.map((s, i) => `<option value="${i}">${esc(s.label)}</option>`).join('');
-    $('#estate').innerHTML = IX.estates.map((e, i) => `<button type=button data-e="${i}"><i style="background:${e.color}"></i>${esc(e.name)}</button>`).join('');
+    $('#msel').innerHTML = IX.measures.map((m, i) => `<option value="${i}">${esc(m.name)}</option>`).join('');
     $('#save').addEventListener('change', e => { S.s = Number(e.target.value); render(); });
+    $('#msel').addEventListener('change', e => { S.m = Number(e.target.value); writeHash(); overview(); });
     $('#prev').addEventListener('click', () => { if (S.s > 0) { S.s--; render(); } });
     $('#next').addEventListener('click', () => { if (S.s < IX.saves.length - 1) { S.s++; render(); } });
     document.querySelectorAll('#weight button').forEach(b => b.addEventListener('click', () => { S.w = b.dataset.w; render(); }));
-    document.querySelectorAll('#estate button').forEach(b => b.addEventListener('click', () => { S.e = Number(b.dataset.e); render(); }));
-    document.querySelectorAll('#per button').forEach(b => b.addEventListener('click', () => { S.per = b.dataset.p; render(); }));
+    document.querySelectorAll('#per button').forEach(b => b.addEventListener('click', () => { S.per = b.dataset.p; writeHash(); document.querySelectorAll('#per button').forEach(x => x.classList.toggle('on', x.dataset.p === S.per)); ledger(); }));
+    document.querySelectorAll('#bview button').forEach(b => b.addEventListener('click', () => { S.bv = b.dataset.v; writeHash(); builds(); }));
     $('#search').addEventListener('input', () => buildList());
     document.addEventListener('click', e => {
       const a = e.target.closest('.klist a[data-k]');
       if (a) { e.preventDefault(); S.k = Number(a.dataset.k); render(); window.scrollTo({top: 0}); return; }
-      const cell = e.target.closest('[data-v]');
-      if (cell) { S.v = Number(cell.dataset.v); render(); document.getElementById('bigcard').scrollIntoView({behavior: 'smooth', block: 'start'}); }
+      const b = e.target.closest('button[data-card]');
+      if (b) { S.cards[b.dataset.card] = Number(b.dataset.e); writeHash(); (renderers[b.dataset.card] || render)(); }
     });
     window.addEventListener('hashchange', () => { readHash(); render(); });
     render();
@@ -354,48 +403,40 @@ def estates_page_html(run_name: str, years: tuple[int, int]) -> str:
     <label>Save <button id=prev type=button title="Previous save">‹</button><select id=save></select><button id=next type=button title="Next save">›</button></label>
     <label>Countries <span class=seg id=weight><button type=button data-w=w>Weighted by people</button><button type=button data-w=n>Each counts once</button></span></label>
   </div>
-  <div class=bar><label>Estate <span class="seg eseg" id=estate></span></label></div>
   <section id=head></section>
-  <section class=card><header><h3>The estate at a glance</h3></header><div class=table-wrap id=table></div>
-    <p class=caption>Per save: the median of the countries that have this estate and, in brackets, the range holding the middle 68 % (16 % to 84 %,
-    about one sigma). A country: its own value. Land owners only; an estate without people in a country is left out there (the crown has none,
-    so it has no per-head figures). Estate power is not written to the save (the game works it out when it shows it), so it is not here; the
-    estate's share of all estate income in its country stands for its weight. Click a row to open the measure large.</p></section>
-  <section class=card><header><h3>Standing</h3></header><div id=gstanding class=svgrid></div>
-    <p class=caption>Satisfaction (0 to 100 %), the privileges it holds (implemented, each counted for its estate), its share of the country's
-    people and its share of the income of all the country's estates. Line: the median; dark band: 16 % to 84 % of the countries (about one
-    sigma); light band: 2.5 % to 97.5 % (about two sigma); dashed: the chosen save. Click a chart to open it large.</p></section>
-  <section class=card><header><h3>Wealth</h3></header><div id=gwealth class=svgrid></div>
-    <p class=caption>Wealth Impact is the estate's income over its expenses, as the game books it; a good with a wealth gate is bought by a pop
-    only when its estate's Wealth Impact reaches the gate. "Wealth-gated goods it may buy": the share of its largest pop type's gated goods
-    whose gate it reaches. Gold in months of its income; kept of its income: last month's balance over its income (below zero: it spent
-    more than it earned); the share of estates spending above their income is one line.</p></section>
-  <section class=card><header><h3>Income and spending</h3></header><div id=gmoney class=svgrid></div>
-    <p class=caption>Last month's ledger: income and spending a month per 1,000 of its people, the share of its income paid as tax, the shares
-    of its spending on pop needs and on buildings and roads (upkeep of its own buildings, investment in others, constructions), and the share
-    of estates with a construction of their own running at the save.</p></section>
-  <section class=card id=bigcard><header><h3 id=bigtitle>Measure</h3></header><div id=big class=chart style="height:440px"></div>
-    <p class=caption>The same bands, with the largest countries of the scope at the chosen save as lines of their own (a country: its line
-    against the world's bands). On Wealth Impact the dotted lines are the lowest, middle and highest wealth gate of the estate's pop type.</p></section>
-  <section class=card><header><h3 id=alltitle>Every estate</h3></header><div id=allest class=chart style="height:360px"></div>
-    <p class=caption>The median of each estate (a country: its own values; a yes / no measure: its share), the chosen estate drawn thicker.</p></section>
-  <section class=card><header><h3 id=histtitle>Distribution at the chosen save</h3></header><div id=hist class=chart style="height:300px"></div>
-    <p class=caption><span id=histnote></span> Twenty bars along the measure's range; the share of the scope's people or countries in each.</p></section>
-  <section class=card><header><h3>Ledger over the run</h3><span class=seg id=per><button type=button data-p=t>Total</button><button type=button data-p=h>Per 1,000 of its people</button></span></header>
-    <div class=cols2><div id=ledin class=chart style="height:340px"></div><div id=ledout class=chart style="height:340px"></div></div>
+  <section class=card><header><h3>The estates at the chosen save</h3></header><div class=table-wrap id=glance></div>
+    <p class=caption>Every estate with people: the median of the countries that have it and, below, the range holding the middle 68 % of them
+    (16 % to 84 %, about one sigma); a country: its own values. Land owners only; an estate without people in a country is left out there.
+    Estate power is not written to the save (the game works it out when it shows it), so the estate's share of all estate income in its
+    country stands for its weight.</p></section>
+  <section class=card><header><h3>Every estate over the run</h3><select id=msel class=msel aria-label="Measure"></select></header>
+    <div id=allest class=chart style="height:360px"></div>
+    <p class=caption>The median of each estate for the measure picked (a country: its own values; a yes / no measure: its share).</p></section>
+  <div id=measures></div>
+  <div class=blockhead><h2>Money and building</h2></div>
+  <section class=card><header><h3>Ledger over the run</h3><span id=seg-led></span><span class=seg id=per><button type=button data-p=t>Total</button><button type=button data-p=h>Per 1,000 of its people</button></span></header>
+    <div class=cols2><div id=ledin class=chart style="height:360px"></div><div id=ledout class=chart style="height:360px"></div></div>
     <div id=ledgold class=chart style="height:280px"></div>
     <p class=caption>Last month's income (left) and spending (right) of the estate summed over the scope, in gold a month, stacked by line, and
-    the gold it holds with its people. Taxable income is what its land and buildings earn under the crown's control; the
-    untaxed income is what it earns where the crown has no control. Constructions and roads: what it pays for building; the upkeep of its buildings is a
-    flat charge per building it owns.</p></section>
-  <section class=card><header><h3>What it builds</h3></header><div id=build class=chart style="height:380px"></div>
-    <p class=caption>The civil constructions the estate pays for that are running at each save, by building (roads by kind), summed over the
-    scope; the crown is the state's own building. A snapshot of the queue every five years, not every level built in between.</p></section>
-  <div class=cols2>
-    <section class=card><header><h3>Privileges at the chosen save</h3></header><div class=table-wrap id=priv></div><p class=caption id=privnote></p></section>
-    <section class=card><header><h3>Planned next</h3></header><div class=table-wrap id=plans></div><p class=caption id=plannote></p></section>
-  </div>
-  <section class=card><header><h3>Wealth gates</h3></header><div class=table-wrap id=gates></div><p class=caption id=gatenote></p></section>
+    the gold it holds with its people. Taxable income is what its land and buildings earn under the crown's control; the untaxed income is
+    what it earns where the crown has no control. Constructions and roads: what it pays for building (with the estates' own price
+    multiplier); the upkeep of its buildings is a flat charge per building it owns.</p></section>
+  <section class=card><header><h3>What it builds</h3><span id=seg-build></span><span class=seg id=bview><button type=button data-v=g>Gold a month</button><button type=button data-v=n>Constructions</button></span></header>
+    <div id=build class=chart style="height:400px"></div>
+    <p class=caption>By kind of building (the building's category in the game; roads, RGO expansions and settlement ranks on their own).
+    Gold a month: an estate's ledger lines for constructions and roads and for investment in buildings (what it really paid, its price
+    multiplier included), split in proportion to the constructions it has running at the save; the crown: the gold its running constructions
+    paid, spread over their build time. Constructions: those running at each save. Saves are five years apart and a construction takes about
+    a year, so these are samples of the building going on, not every level built.</p>
+    <h4>Built most over the run</h4><div id=buildtop class=chart style="height:300px"></div>
+    <p class=caption>Constructions of each building seen running at the saves, summed over the run; colour: its kind.</p>
+    <h4>Under construction at the chosen save</h4><div class=table-wrap id=underway></div><p class=caption id=underwaynote></p></section>
+  <section class=card><header><h3>At the chosen save</h3><span id=seg-save></span></header>
+    <div class=cols2>
+      <div><h4>Privileges</h4><div class=table-wrap id=priv></div><p class=caption id=privnote></p></div>
+      <div><h4>Planned next</h4><div class=table-wrap id=plans></div><p class=caption id=plannote></p></div>
+    </div>
+    <h4>Wealth gates</h4><div class=table-wrap id=gates></div><p class=caption id=gatenote></p></section>
 </div>
 </div>
 <script src="{ECHARTS_URL}"></script>

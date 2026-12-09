@@ -3,7 +3,7 @@
 # Needs a Goods context; the lists that use it lay out visible items only (vbox, dynamicgridbox with
 # ignoreinvisible).
 template pp_hide_internal_goods {
-	visible = "[Not(Or(Or(EqualTo_string(Goods.GetKey, 'offset'), EqualTo_string(Goods.GetKey, 'logistics')), Or(EqualTo_string(Goods.GetKey, 'local_food'), EqualTo_string(Goods.GetKey, 'province_food_sales'))))]"
+	visible = "[Not(Or(Or(Or(EqualTo_string(Goods.GetKey, 'offset'), EqualTo_string(Goods.GetKey, 'logistics')), EqualTo_string(Goods.GetKey, 'local_food')), Or(EqualTo_string(Goods.GetKey, 'province_food_sales'), EqualTo_string(Goods.GetKey, 'pp_alms'))))]"
 }
 
 types PPInternalGoods {

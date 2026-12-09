@@ -386,7 +386,7 @@ def test_trade_goods_victuals_users_follow_the_buildings():
     assert "tavern" in users and "ShowBuildingTypeName('tavern')" in _card("trade_goods")
     assert military and set(rows["PP_EU_GOODS_MILITARY_ROW"]) == military
     assert carriers and set(rows["PP_EU_GOODS_CARRIERS_ROW"]) == carriers
-    assert set(rows["PP_EU_GOODS_CREWS_ROW"]) == set(users) - military - carriers - {"tavern"}
+    assert set(rows["PP_EU_GOODS_CREWS_ROW"]) == set(users) - military - carriers - {"tavern", "pp_alms_kitchen"}
     # no Pops row since 2026-11-28 (Jan's food set): the victuals goods file gives no pop type a demand
     card = _card("trade_goods")
     goods = (MOD_ROOT / "in_game/common/goods/pp_goods_victuals.txt").read_text(encoding="utf-8-sig")

@@ -1,0 +1,10 @@
+﻿l_english:
+
+# >>> eu5-building-pipeline:pp_alms_kitchen:localization
+  pp_alms_kitchen: "Alms Kitchen"
+  pp_alms_kitchen_desc: "The clergy [estate|e] feeds the poor of its [towns_and_cities|e] every day with [ShowGoodsName('victuals')|e] bought in the market, which adds food to the province store. Only the clergy build it, never the crown; the more [development|e] the town has, the more levels it can hold, and a [ShowBuildingTypeName('cathedral')|e] or another great religious house adds more. It pays for itself while victuals are cheap and lays off its clergy when they become very dear."
+  pp_alms_kitchen_slot_0: "Dole"
+  pp_alms_kitchen_daily_dole: "Daily Dole"
+  pp_alms_kitchen_daily_dole_desc: "Each morning the clergy ladle out pottage and bread at the gate to widows, beggars and wanderers. The Ottoman imarets, the Sikh langars and the convent soup of Spain all fed the poor this way, and the poor do not forget who fed them."
+  pp_alms_kitchen_price: "[ShowBuildingTypeName('pp_alms_kitchen')|e] Price"
+# <<< eu5-building-pipeline:pp_alms_kitchen:localization

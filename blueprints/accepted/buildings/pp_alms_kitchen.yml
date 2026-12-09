@@ -1,0 +1,85 @@
+version: 2
+tag: pp_alms_kitchen
+footprint: trade
+labour:
+  class: keep
+gate_method: pp_alms_kitchen_daily_dole
+building:
+  key: pp_alms_kitchen
+  mode: CREATE
+  source: pp_new_buildings.txt
+  production_method_slots:
+    - name: slot_0
+      methods:
+        - pp_alms_kitchen_daily_dole
+  possible_production_methods: []
+  body: |2-
+    # Alms Kitchen (2026-12-09, Jan): the clergy feed the poor of a town. Only the clergy estate builds it (estate =):
+    # the crown cannot, the estate pays its price and the flat 1 gold a building, nobody pays its inputs, it cannot be
+    # closed and the AI never subsidises it. The estate planner builds a producer only where every good it makes has
+    # supply below 1.5 x demand, so its one method makes Alms, held at its maximum price (3 x default) in every market
+    # by a hidden temporary demand (goods/pp_goods_alms.txt); no other method, no Market leg. Profit a level = 0.667 x
+    # 3 x 1 - 0.33 x victuals price: about +1.0 gold at the usual victuals price (0.65 x default 4.65), zero at 1.3 x
+    # default, which victuals almost never reach after 1450 (runs d2885ac2, de4fb062); above that it lays off workers.
+    # Its food is the flat local_monthly_food in modifier (follows staffing and the victuals it gets, not the store):
+    # 14 a level = 42 food a victual (the Tavern makes 32 at 12 stored months); its clergy eat about 1.
+    # Towns and up only: the planner's rule that every good sells at 1.5 x default applies only outside towns.
+    # Design and numbers: pp_workspace/tavern_study/tavern_design.md section 8.
+    is_foreign = no
+    estate = clergy_estate
+    category = estate_category
+    audio_tier = 2
+    pop_type = clergy
+    employment_size = 0.2
+    max_levels = pp_alms_kitchen_max_level
+    price = pp_alms_kitchen_price
+    increase_per_level_cost = 0.13
+    icon = pp_alms_kitchen
+    rural_settlement = no
+    town = yes
+    city = yes
+    megalopolis = yes
+    can_close = no
+    build_time = estate_build_time
+    construction_demand = estate_construct_building
+    graphical_tags = { small_religious }
+
+    unique_production_methods = {
+      pp_alms_kitchen_daily_dole = {
+        victuals = 0.33
+        produced = pp_alms
+        output = 0.667
+        category = building_maintenance
+      }
+    }
+
+    modifier = {
+      local_monthly_food = 14
+      local_clergy_estate_power = 0.25
+      peasants_estate_target_satisfaction = 0.001
+    }
+prices:
+  - key: pp_alms_kitchen_price
+    body: |2-
+      {gold = 150}
+localization:
+  entries:
+    pp_alms_kitchen: Alms Kitchen
+    pp_alms_kitchen_desc: "The clergy [estate|e] feeds the poor of its [towns_and_cities|e] every day with [ShowGoodsName('victuals')|e] bought in the market, which adds food to the province store. Only the clergy build it, never the crown; the more [development|e] the town has, the more levels it can hold, and a [ShowBuildingTypeName('cathedral')|e] or another great religious house adds more. It pays for itself while victuals are cheap and lays off its clergy when they become very dear."
+    pp_alms_kitchen_slot_0: Dole
+    pp_alms_kitchen_daily_dole: Daily Dole
+    pp_alms_kitchen_daily_dole_desc: "Each morning the clergy ladle out pottage and bread at the gate to widows, beggars and wanderers. The Ottoman imarets, the Sikh langars and the convent soup of Spain all fed the poor this way, and the poor do not forget who fed them."
+    pp_alms_kitchen_price: "[ShowBuildingTypeName('pp_alms_kitchen')|e] Price"
+icon:
+  source_png: ../assets/icons/pp_alms_kitchen.png
+  output_dds: pp_alms_kitchen.dds
+  size: 512
+  drawing: ../../../assets/icon_drawings/pp_alms_kitchen/draw.py
+
+evaluation:
+  allow_rules:
+    profit_percent: Sells Alms, a hidden good held at its maximum price in every market so the estate planner builds it; the profit is sized against the victuals price.
+    input_throughput: Small on purpose - 1 gold of victuals a level; the food is the flat modifier food.
+    output_throughput: The output is the hidden Alms good, not a production line.
+    amortization_months: Built by the clergy estate, which never weighs profit; the crown cannot build it.
+    base_output_per_1k: Clergy kitchen for the poor, not a production line.

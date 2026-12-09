@@ -33,7 +33,7 @@ if TYPE_CHECKING:
     from prosper_or_perish_constructor.run_report import RunData
 
 # Mod bookkeeping goods without a real market (pinned 1-gold offsets, province food accounting, labour, logistics).
-DUMMY_GOODS = frozenset({"offset", "logistics", "local_food", "manual_labor", "province_food_sales"})
+DUMMY_GOODS = frozenset({"offset", "logistics", "local_food", "manual_labor", "province_food_sales", "pp_alms"})
 # The labour good production methods buy: out of the price heatmap and the world sums, but it has its own chart
 # (labour_charts) and is a good of its own on the goods page.
 LABOUR_GOOD = "manual_labor"

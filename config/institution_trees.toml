@@ -179,6 +179,8 @@ pp_double_cropping_advance = "surgery_advance"
 pp_green_manuring_advance = "pharmacology_advance"
 pp_agricultural_manuals_advance = "sanitation_advance"
 pp_selective_breeding_advance = "vaccination_advance"
+# Alms Kitchen (2026-12-09, Jan): the clergy kitchen for the poor comes for everyone in the Age of Reformation.
+pp_poor_relief_advance = "pharmacology_advance"
 
 # general advances that stay in the institution-free tree
 [keep]

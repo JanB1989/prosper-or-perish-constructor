@@ -663,7 +663,7 @@ template Market_tooltip {
 								}
 							}
 
-							blockoverride "column_datamodel"  {  datamodel = "[DataModelFirst(Market.GetHighestProducedGoods, '(int32)9')]" }
+							blockoverride "column_datamodel"  {  datamodel = "[DataModelFirst(Market.GetHighestProducedGoods, '(int32)10')]" }
 						}
 					}
 					
@@ -753,7 +753,7 @@ template Market_tooltip {
 								}
 							}
 
-							blockoverride "column_datamodel" { datamodel = "[DataModelFirst(Market.GetHighestLocalDemandGoods, '(int32)9')]" }
+							blockoverride "column_datamodel" { datamodel = "[DataModelFirst(Market.GetHighestLocalDemandGoods, '(int32)10')]" }
 						}
 					}
 

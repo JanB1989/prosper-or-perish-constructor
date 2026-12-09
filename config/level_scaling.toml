@@ -79,7 +79,8 @@ goods = ["beer", "books", "cannons", "cloth", "fine_cloth", "firearms", "furnitu
 
 [keep]
 # one-level specials whose own-good line is a flat bonus, not a stacking effect
-buildings = ["schwaz_mine"]
+# and the Alms Kitchen (2026-12-09): its good is the hidden Alms, held at its maximum price by a sink
+buildings = ["schwaz_mine", "pp_alms_kitchen"]
 
 [buildings]
 # alum

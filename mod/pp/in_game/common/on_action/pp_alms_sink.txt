@@ -1,0 +1,36 @@
+﻿# Alms sink (2026-12-09, Jan): every market gets the hidden temporary demand that holds Alms at its maximum price.
+# A day into a new game every market of the world gets it. No on_action fires when a market is founded, and most new
+# markets are a construction that finishes later (or the engine's own AI and colonial founding, where no script
+# runs), so every country's four-yearly pulse gives it to the markets whose centre it owns and that lack it: a new
+# market waits at most four years. A market without the sink has Alms at its floor price, so an Alms Kitchen there
+# runs at a loss and lays its workers off until the sink arrives.
+
+on_game_start = {
+	on_actions = {
+		delay = { days = 1 }
+		pp_alms_sink_start
+	}
+}
+
+four_yearly_country_pulse = {
+	on_actions = {
+		pp_alms_sink_new_markets
+	}
+}
+
+pp_alms_sink_start = {
+	effect = {
+		every_market_in_world = {
+			pp_add_alms_sink = yes
+		}
+	}
+}
+
+# Country scope.
+pp_alms_sink_new_markets = {
+	effect = {
+		every_market_center_in_country = {
+			pp_add_alms_sink = yes
+		}
+	}
+}

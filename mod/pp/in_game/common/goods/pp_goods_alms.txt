@@ -1,0 +1,13 @@
+﻿# Alms (2026-12-09, Jan): what the Alms Kitchen hands out. Every market carries the hidden temporary demand
+# pp_alms_sink (goods_demand/pp_alms_sink.txt, on_action/pp_alms_sink.txt) far above any supply, so Alms sits at its
+# maximum price in every market: 3 x default in every age (age/pp_age_adjustments.txt sets max_price = 3 in all six).
+# Why: the estate planner builds a producer only where every good it makes has supply below 1.5 x demand; this good
+# passes in every market that has the sink, and the kitchen's profit is known (output x 3 x default - its victuals).
+# No base production, no pop demand, never an input or a construction good, kept at its default price by
+# [stockpile_prices] keep_base_price. Hidden in the market panels and ledgers like offset (tools/port_vanilla_gui.py).
+pp_alms = {
+	category = produced
+	color = goods_pp_alms
+	default_market_price = 1
+	transport_cost = 100.0
+}

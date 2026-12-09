@@ -1498,7 +1498,8 @@ threshold = 1.2               # fallback only: the gate reads NAI.AI_BUILDING_PR
 # Grange's Surplus Sales): their slots go last, and a gate flagged on one keeps it (no Market leg)
 dynamic_goods = ["province_food_sales", "local_food"]
 # floor-pinned dummy goods: their price never moves, so they are never a building's main (market) good
-pinned_goods = ["local_food", "offset", "logistics"]
+# pp_alms (2026-12-09): the Alms Kitchen's output, held at its maximum price by a sink; never a Market leg
+pinned_goods = ["local_food", "offset", "logistics", "pp_alms"]
 # No good may carry ai_rgo_expansion_priority > 0: a building that outputs one skips the margin check (and gets a
 # construction-shortage bonus), so masons and quarries were built against the price. pp_goods_adjustments.txt sets the
 # seven vanilla goods to 0 (2026-10-09); every market-good building gets the Market leg.
@@ -1546,7 +1547,7 @@ not_goods = ["offset", "logistics", "local_food", "manual_labor", "province_food
 # engine; Location Profiles and the building marks are gone). location_plan.py writes the picker, the toggles and the
 # map marker at finalize.
 # Goods never offered (dummy goods nobody plans for).
-hidden_goods = ["offset", "logistics", "local_food", "manual_labor", "province_food_sales"]
+hidden_goods = ["offset", "logistics", "local_food", "manual_labor", "province_food_sales", "pp_alms"]
 # Icons per row in the picker.
 per_row = 11
 
@@ -1630,7 +1631,7 @@ yards = ["victualling_yard", "purveyors_store"]
 # Logistics buildings, first that can be built wins (their zones never overlap; river and coast before roads).
 logistics_order = ["river_boatmen_yard", "coastal_shipping_office", "transport_office", "carrier_inn", "pp_caravanserai", "pp_oasis_caravan_station", "pp_yam_station", "pp_banjara_tanda", "pp_llama_caravan_post"]
 # Goods no business is built for (not traded, or another rule makes them).
-hidden_goods = ["offset", "logistics", "local_food", "manual_labor", "province_food_sales"]
+hidden_goods = ["offset", "logistics", "local_food", "manual_labor", "province_food_sales", "pp_alms"]
 # Payback (Jan 2026-11-06: the one money number the plan decides on, not cost or profit): a level's build cost (the
 # engine's own formula, calibrated in game: base x (1 + increase_per_level_cost x levels) / max(0.5, 1 + build
 # efficiency) x the construction goods' clamped price factor) over its monthly profit x 12. A business's profit: each
@@ -1761,7 +1762,7 @@ saltpeter_workshop = 300    # 1,023 vs 68, was 600
 # (pinned) offset the labour bill (pinned); per building median -4 %, thin workshops -10 %, food and logistics buildings up.
 # The Market legs keep their amounts, so they open at the same gold price, a higher price / default (see [production_gate.leg]).
 base_price_mult = 1.55  # 1.6 until 2026-11-02
-keep_base_price = ["offset", "logistics", "local_food", "manual_labor", "province_food_sales"]
+keep_base_price = ["offset", "logistics", "local_food", "manual_labor", "province_food_sales", "pp_alms"]  # pp_alms: held at its cap by a sink, priced at 1 x 3
 
 [stockpile_prices.report_price_scale]
 # The run report's price colours, as price / default (2026-11-01, Jan): 1x is an empty stock here, not a normal price. Where

@@ -1,0 +1,45 @@
+﻿# Alms Kitchen levels (2026-12-09, Jan): one per 20 development, one more with a Cathedral and one more with a
+# Madrasa, an Orthodox or Miaphysite Monastery or a Fortress Church. Development grows over the game, so the
+# kitchens and their food come late.
+pp_alms_kitchen_max_level = {
+	add = {
+		desc = "PP_ALMS_KITCHEN_LEVEL_DEVELOPMENT"
+		value = this.pp_alms_kitchen_max_level_development
+	}
+	add = {
+		desc = "PP_ALMS_KITCHEN_LEVEL_CATHEDRAL"
+		value = this.pp_alms_kitchen_max_level_cathedral
+	}
+	add = {
+		desc = "PP_ALMS_KITCHEN_LEVEL_RELIGIOUS_HOUSE"
+		value = this.pp_alms_kitchen_max_level_religious_house
+	}
+	min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 }
+}
+
+# Tooltip helpers of pp_alms_kitchen_max_level (cap_tooltips.py): each is one row of the cap, read through this.
+pp_alms_kitchen_max_level_development = {
+	value = development
+	divide = 20
+	floor = yes
+}
+
+pp_alms_kitchen_max_level_cathedral = {
+	value = 0
+	if = { limit = { has_building = building_type:cathedral } add = 1 }
+}
+
+pp_alms_kitchen_max_level_religious_house = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_building = building_type:madrasa
+				has_building = building_type:orthodox_monastery
+				has_building = building_type:miaphysite_monastery
+				has_building = building_type:fortress_church
+			}
+		}
+		add = 1
+	}
+}

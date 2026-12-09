@@ -796,6 +796,21 @@ pp_market_short_pottery = {
     }
 }
 
+pp_market_short_pp_alms = {
+    value = 0
+    if = {
+        limit = { market ?= { "goods_demand_in_market(goods:pp_alms)" > 1 } }
+        add = {
+            value = 1
+            subtract = { value = "market.stockpile_in_market(goods:pp_alms)" divide = "market.goods_demand_in_market(goods:pp_alms)" }
+            min = 0
+            max = 1
+            multiply = 20
+            multiply = { value = owner.country_tax_base divide = 2000 max = 1 }
+        }
+    }
+}
+
 pp_market_short_rice = {
     value = 0
     if = {

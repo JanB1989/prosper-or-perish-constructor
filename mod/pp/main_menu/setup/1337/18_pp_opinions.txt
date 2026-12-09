@@ -1,0 +1,6 @@
+# Prosper or Perish start opinions (2026-12-09, Jan; docs/country_finetunes.md). Fixed biases from
+# in_game/common/biases/pp_country_finetune_opinions.txt; merges with vanilla's 18_opinions.txt.
+diplomacy_manager = {
+	opinion = { first = TUR second = MAM type = pp_opinion_historical_rivals_tur_mam }
+	opinion = { first = MAM second = TUR type = pp_opinion_historical_rivals_tur_mam }
+}

@@ -19,10 +19,10 @@ REPLACE:fiefdom = { # like a personal union except the subject has much less pow
 	}
 	has_overlords_ruler = yes
 	has_overlords_religion = yes
-	annexation_speed = 1
-	annexation_min_years_before = 10
-	annexation_min_opinion = 150
-	annexation_stall_opinion = 125
+	annexation_speed = 2 # PP: vanilla 1 (2026-12-09, Jan: faster subject integration)
+	annexation_min_years_before = 5 # PP: vanilla 10
+	annexation_min_opinion = 100 # PP: vanilla 150
+	annexation_stall_opinion = 75 # PP: vanilla 125
 	subject_can_cancel = no
 	overlord_can_cancel = yes
 

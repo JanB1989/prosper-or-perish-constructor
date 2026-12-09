@@ -141,6 +141,11 @@ NAI = {
 	#   other costs leave: 17-27 % of income for the countries of run fda925aa with these numbers, 39-48 % with vanilla's.
 	AI_MAINTENANCE_BUDGET_RATIO = 0.05 # 0.2
 	AI_MAINTENANCE_BUDGET_RATIO_AGE_INCREASE = 0.005 # 0.025
+	# Subject annexation (2026-12-09, Jan: subjects integrate too slowly; with the vassal / fiefdom annexation lines in
+	# subject_types/pp_vassal.txt, pp_fiefdom.txt). Run ac3b60ce, 1834: 15 annexations running for 377 subjects; 7 of
+	# Muscovy's 10 annexable subjects had a bordering Muscovite location at control 0.353-0.359.
+	AI_ANNEX_SUBJECT_BORDERING_CONTROL_NEEDED = 0.25 # 0.35
+	AI_ANNEX_SUBJECT_DIPLO_PRIORITY = 3 # 2
 }
 
 NEconomy = {

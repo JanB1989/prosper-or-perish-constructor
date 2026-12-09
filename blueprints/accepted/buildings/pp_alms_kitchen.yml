@@ -56,7 +56,7 @@ building:
     modifier = {
       local_monthly_food = 14
       local_clergy_estate_power = 0.25
-      peasants_estate_target_satisfaction = 0.001
+      local_peasants_estate_unrest = -0.02
     }
 prices:
   - key: pp_alms_kitchen_price

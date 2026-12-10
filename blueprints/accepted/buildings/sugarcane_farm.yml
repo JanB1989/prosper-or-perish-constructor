@@ -5,6 +5,7 @@ labour:
   class: primary_medieval
   methods:
     pp_sugarcane_farm_base_sugar: base
+    pp_sugarcane_farm_jaggery_pans: keep
 gate_method: pp_sugarcane_farm_market_sales
 upgrade_chain:
   family: sugarcane_farm
@@ -23,6 +24,7 @@ building:
   - name: slot_1
     methods:
     - pp_sugarcane_farm_cane_fields
+    - pp_sugarcane_farm_jaggery_pans
     - pp_sugarcane_farm_boiling_house
   - name: slot_2
     methods:
@@ -67,6 +69,12 @@ building:
         pp_sugarcane_farm_cane_fields = {
             category = building_maintenance
         }
+        pp_sugarcane_farm_jaggery_pans = {
+            manual_labor = 0.669 # Jaggery Pans: 0.6 of the gated method, labour only
+            produced = sugar
+            output = 0.371
+            category = building_maintenance
+        }
         pp_sugarcane_farm_boiling_house = {
             lumber = 0.24 # cane press frames
             pottery = 0.29 # sugar molds, syrup jars
@@ -94,10 +102,21 @@ building:
     modifier = {
         local_migration_attraction = 0.003
     }
+advancements:
+- key: pp_boiling_houses
+  body: |-
+    icon = bavarian_brewing_expertise
+    age = age_1_traditions
+    requires = bronze_working
+    research_cost = 2.0
+    unlock_production_method = pp_sugarcane_farm_boiling_house
+    unlock_production_method = pp_dye_plantation_vat_curing
+    ai_weight = { add = 50 }
 localization:
   entries:
     sugarcane_farm_slot_0: Cane Fields
     sugarcane_farm_slot_1: Pressing & Boiling
+    sugarcane_farm_slot_2: Market
     sugarcane_farm: Sugarcane Farm
     sugarcane_farm_desc: Cane farms grow sugarcane where the soil and climate suit it. Presses and boiling houses turn fresh cane juice into marketable sugar before it spoils.
     pp_sugarcane_farm_base_sugar: Cane Fields
@@ -108,7 +127,10 @@ localization:
     pp_sugarcane_farm_boiling_house_desc: "Rollers crush the cut cane and the juice is boiled down in a row of pans, then poured into clay molds where the sugar drains and hardens into loaves. The cane must be pressed within a day or two of cutting."
     pp_sugarcane_farm_market_sales: Market Sales
     pp_sugarcane_farm_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    sugarcane_farm_slot_2: Market
+    pp_sugarcane_farm_jaggery_pans: Jaggery Pans
+    pp_sugarcane_farm_jaggery_pans_desc: "The cane juice is boiled down in open pans over a field fire until it sets in dark lumps of jaggery or panela. Unrefined and quick to make, it was the sugar of most villages that grew cane."
+    pp_boiling_houses: Boiling Houses
+    pp_boiling_houses_desc: "Rows of copper cauldrons boil the cane juice down in stages to a sugar that keeps and travels, and steeping vats cure indigo and other dyes to a strong, even colour. Both are the work of skilled masters and much fuel."
 icon:
   source_png: ../assets/icons/sugarcane_farm.png
   output_dds: sugarcane_farm.dds
@@ -120,6 +142,11 @@ evaluation:
     output_throughput: Specialty crop farms preserve the accepted low-output rural RGO scale below the generic laborer throughput baseline.
     amortization_months: Specialty crop farms use a low-cost, slow-payback cadence matching the existing small crop RGO buildings.
   production_methods:
+    pp_sugarcane_farm_jaggery_pans:
+      production_efficiency: 1.0
+      allow_rules:
+        base_output_per_1k: "Traditional method (tier 0 gates, 2026-12-10): labour only, a share of the gated method's output at the gated method's margin with labour at its floor; an alternative in its slot for societies without the advance, not a base yield."
+        profit_percent: "Traditional method (tier 0 gates, 2026-12-10): labour only, a share of the gated method's output at the gated method's margin with labour at its floor; an alternative in its slot for societies without the advance, not a base yield."
     pp_sugarcane_farm_base_sugar:
       production_efficiency: 1.0
       allow_rules:

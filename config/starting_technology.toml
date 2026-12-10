@@ -74,6 +74,10 @@ colonies = 6
 road_building = 6
 unlock_traditional_galley_advance = 6
 advanced_mining = 6
+# 2026-12-10 (Jan): technique advances that gate the cash crops processing methods (traditional methods stay open)
+pp_roller_gins = 6
+pp_boiling_houses = 6
+pp_curing_houses = 6
 fort_limit_1_advance = 6
 meritocracy_advance = 6
 # group 7: charter kingdoms (written law, chartered towns, coin)
@@ -194,6 +198,7 @@ paper_guild_advance = 0.1
 # 1000 and 2000). In the first ladder run the AI left unweighted first-age advances lying for 50 years (Mali 1388:
 # no Library, no Paper Guild).
 [ai_weight]
+advanced_mining = 50            # 2026-12-10: gates the mines full methods
 written_alphabet = 300
 scriptorium_advance = 250
 library_advance = 200

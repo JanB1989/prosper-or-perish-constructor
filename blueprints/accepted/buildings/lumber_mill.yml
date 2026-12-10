@@ -5,6 +5,7 @@ labour:
   class: primary_medieval
   methods:
     pp_lumber_mill_base_lumber: base
+    pp_lumber_mill_hand_felling: keep
 gate_method: pp_lumber_mill_market_sales
 upgrade_chain:
   family: lumber_mill
@@ -32,6 +33,7 @@ building:
   - name: slot_3
     methods:
     - pp_lumber_mill_no_primary
+    - pp_lumber_mill_hand_felling
     - pp_lumber_mill_livestock_victuals
     - pp_lumber_mill_horse_victuals
     - pp_lumber_mill_livestock_tools
@@ -134,6 +136,12 @@ building:
             pp_lumber_mill_no_primary = {
                 category = building_maintenance
             }
+            pp_lumber_mill_hand_felling = {
+                manual_labor = 0.724 # Hand Felling: 0.55 of the gated method, labour only
+                produced = lumber
+                output = 0.509
+                category = building_maintenance
+            }
             pp_lumber_mill_livestock_victuals = {
                 produced = lumber
                 output = 0.712
@@ -197,12 +205,17 @@ advancements:
     requires = improved_book_binding
     global_lumber_output_modifier = 0.2
     ai_weight = { add = 150 }
+- key: TRY_INJECT:iron_working
+  body: |-
+    unlock_production_method = pp_lumber_mill_livestock_tools
+    unlock_production_method = pp_lumber_mill_horse_tools
 localization:
   entries:
     lumber_mill_slot_0: Woodland Cutting
     lumber_mill_slot_1: Forest Elephants
     lumber_mill_slot_2: Crew Support
     lumber_mill_slot_3: Logging Method
+    lumber_mill_slot_4: Market
     lumber_improvements_discovery: Dedicated Forestry
     lumber_improvements_discovery_desc: Dedicated woodland management prepares larger forest districts for later sawmill improvements.
     pp_lumber_mill_base_lumber: Woodland Cutting
@@ -229,9 +242,15 @@ localization:
     pp_lumber_mill_wound_salves_desc: "Felling and hauling cause cuts, crushed limbs and broken bones. A supply of salves and dressings keeps injured woodsmen at work and on their feet."
     pp_lumber_mill_market_sales: Market Sales
     pp_lumber_mill_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    lumber_mill_slot_4: Market
+    pp_lumber_mill_hand_felling: Hand Felling
+    pp_lumber_mill_hand_felling_desc: "Fellers cut and split the trees with stone or bronze tools and fire, and drag the logs out by hand. Without iron axes and saws the work is slow, but every forest people knows it."
 evaluation:
   production_methods:
+    pp_lumber_mill_hand_felling:
+      production_efficiency: 1.0
+      allow_rules:
+        base_output_per_1k: "Traditional method (tier 0 gates, 2026-12-10): labour only, a share of the gated method's output at the gated method's margin with labour at its floor; an alternative in its slot for societies without the advance, not a base yield."
+        profit_percent: "Traditional method (tier 0 gates, 2026-12-10): labour only, a share of the gated method's output at the gated method's margin with labour at its floor; an alternative in its slot for societies without the advance, not a base yield."
     pp_lumber_mill_base_lumber:
       production_efficiency: 1.0
       allow_rules:

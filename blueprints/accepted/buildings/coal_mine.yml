@@ -1,4 +1,4 @@
-﻿version: 2
+version: 2
 tag: coal_mine
 footprint: mining
 labour:
@@ -124,6 +124,7 @@ localization:
     coal_mine_slot_0: Coal Seam
     coal_mine_slot_1: Clay Recovery
     coal_mine_slot_2: Coal Workings
+    coal_mine_slot_3: Market
     coal_mine: Coal Drift
     coal_mine_desc: Shallow drifts follow exposed coal seams from the surface. Timbering, hand haulage, and simple sorting floors also recover seat-clay from the coal measures.
     pp_coal_mine_base_coal: Outcropping Coal Seam
@@ -140,7 +141,6 @@ localization:
     pp_coal_mine_fireclay_desc: "Beneath every coal seam lies a bed of pale seat-clay, the old soil the coal forest grew in. The colliers set the best of it aside to weather, and potters and brickmakers buy it for work that must stand fire."
     pp_coal_mine_market_sales: Market Sales
     pp_coal_mine_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    coal_mine_slot_3: Market
 icon:
   source_png: ../assets/icons/coal_mine.png
   output_dds: coal_mine.dds

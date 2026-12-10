@@ -2533,7 +2533,8 @@ def test_silk_is_a_farmed_upper_class_luxury() -> None:
     def silk_out(blueprint: str) -> float:
         text = (buildings / f"{blueprint}.yml").read_text(encoding="utf-8")
         total = 0.0
-        for body in re.findall(r"^\s*pp_\w+ = \{\n(.*?)^\s*\}", text, flags=re.S | re.M):
+        # the tier 0 traditional method (2026-12-10) is the low-tech alternative to reeling, not extra silk
+        for body in re.findall(r"^\s*pp_(?!sericulture_farm_wild_cocoon)\w+ = \{\n(.*?)^\s*\}", text, flags=re.S | re.M):
             if re.search(r"produced = silk", body) and "offset" not in body:
                 total += float(re.search(r"output = ([0-9.]+)", body).group(1))
         return total

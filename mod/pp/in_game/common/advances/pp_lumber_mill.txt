@@ -6,4 +6,9 @@ requires = improved_book_binding
 global_lumber_output_modifier = 0.2
 ai_weight = { add = 150 }
 }
+
+TRY_INJECT:iron_working = {
+unlock_production_method = pp_lumber_mill_livestock_tools
+unlock_production_method = pp_lumber_mill_horse_tools
+}
 # <<< eu5-building-pipeline:lumber_mill:advancement

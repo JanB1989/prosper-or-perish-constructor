@@ -6,6 +6,7 @@ labour:
   methods:
     pp_pepper_garden_great_site: base
     pp_pepper_garden_base_pepper: base
+    pp_pepper_garden_sun_dried_berries: keep
 gate_method: pp_pepper_garden_market_sales
 upgrade_chain:
   family: pepper_garden
@@ -28,6 +29,7 @@ building:
   - name: slot_2
     methods:
     - pp_pepper_garden_no_garbling
+    - pp_pepper_garden_sun_dried_berries
     - pp_pepper_garden_blanched_garbling_yards
   - name: slot_3
     methods:
@@ -89,6 +91,12 @@ building:
         pp_pepper_garden_no_garbling = {
             category = building_maintenance
         }
+        pp_pepper_garden_sun_dried_berries = {
+            manual_labor = 0.875 # Sun-Dried Berries: 0.7 of the gated method, labour only
+            produced = pepper
+            output = 0.291
+            category = building_maintenance
+        }
         pp_pepper_garden_blanched_garbling_yards = {
             pottery = 0.46 # blanching pots
             coal = 0.23 # boiling fuel
@@ -135,6 +143,8 @@ localization:
     pp_pepper_garden_blanched_garbling_yards_desc: "Workers dry the picked spikes on mats in the yard, thresh off the berries, and sift and pick over the black peppercorns to clear out stalks, dust and light berries. Pepper from the Malabar coast reached the whole Old World cleaned this way."
     pp_pepper_garden_market_sales: Market Sales
     pp_pepper_garden_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
+    pp_pepper_garden_sun_dried_berries: Sun-Dried Berries
+    pp_pepper_garden_sun_dried_berries_desc: "The green berry spikes are spread on mats and dried in the sun until the berries turn black and wrinkled, then rubbed off the stalks by hand. Unsorted and uneven, this is the pepper of the Malabar and Sumatran smallholders."
 icon:
   source_png: ../assets/icons/pepper_garden.png
   output_dds: pepper_garden.dds
@@ -145,6 +155,11 @@ evaluation:
     input_throughput: Existing accepted input scale predates the global employment throughput baseline; revisit during the building-specific rebalance.
     output_throughput: Existing accepted output scale predates the global employment throughput baseline; revisit during the building-specific rebalance.
   production_methods:
+    pp_pepper_garden_sun_dried_berries:
+      production_efficiency: 1.0
+      allow_rules:
+        base_output_per_1k: "Traditional method (tier 0 gates, 2026-12-10): labour only, a share of the gated method's output at the gated method's margin with labour at its floor; an alternative in its slot for societies without the advance, not a base yield."
+        profit_percent: "Traditional method (tier 0 gates, 2026-12-10): labour only, a share of the gated method's output at the gated method's margin with labour at its floor; an alternative in its slot for societies without the advance, not a base yield."
     pp_pepper_garden_no_great_site:
       production_efficiency: 1.0
       allow_rules:

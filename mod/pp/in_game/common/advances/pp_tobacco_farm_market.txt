@@ -4,6 +4,7 @@ icon = market_tobacco_farm
 age = age_3_discovery
 requires = plantation_buildings_advance
 unlock_building = market_tobacco_farm
+unlock_production_method = pp_tobacco_farm_curing_barns
 ai_weight = { add = 125 }
 }
 # <<< eu5-building-pipeline:market_tobacco_farm:advancement

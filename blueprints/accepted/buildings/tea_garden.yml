@@ -5,6 +5,7 @@ labour:
   class: primary_medieval
   methods:
     pp_tea_garden_base_tea: base
+    pp_tea_garden_sun_dried_leaf: keep
 gate_method: pp_tea_garden_market_sales
 upgrade_chain:
   family: tea_garden
@@ -23,6 +24,7 @@ building:
   - name: slot_1
     methods:
     - pp_tea_garden_no_withering
+    - pp_tea_garden_sun_dried_leaf
     - pp_tea_garden_bamboo_withering_trays
   - name: slot_2
     methods:
@@ -68,6 +70,12 @@ building:
         pp_tea_garden_no_withering = {
             category = building_maintenance
         }
+        pp_tea_garden_sun_dried_leaf = {
+            manual_labor = 0.472 # Sun-Dried Leaf: 0.5 of the gated method, labour only
+            produced = tea
+            output = 0.262
+            category = building_maintenance
+        }
         pp_tea_garden_bamboo_withering_trays = {
             fiber_crops = 0.29 # bamboo trays
             clay = 0.23 # firing hearths
@@ -98,6 +106,7 @@ localization:
   entries:
     tea_garden_slot_0: Tea Bushes
     tea_garden_slot_1: Withering & Firing
+    tea_garden_slot_2: Market
     tea_garden: Tea Garden
     tea_garden_desc: Hillside gardens grow tea bushes and hand-pluck tender leaves. Withering trays and hearths dry and finish more tea for market.
     pp_tea_garden_base_tea: Tea Bushes
@@ -108,7 +117,8 @@ localization:
     pp_tea_garden_bamboo_withering_trays_desc: "Pluckers take the tender top leaves and buds, which wilt on bamboo trays before they are fired in pans over clay hearths to stop them spoiling. This was the craft of the tea hills of southern China."
     pp_tea_garden_market_sales: Market Sales
     pp_tea_garden_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    tea_garden_slot_2: Market
+    pp_tea_garden_sun_dried_leaf: Sun-Dried Leaf
+    pp_tea_garden_sun_dried_leaf_desc: "The plucked leaves wilt in the sun and are rolled by hand and dried, or pressed and dried as bricks. It keeps less of the flavour than tea withered and fired with care, but every hill village can make it."
 icon:
   source_png: ../assets/icons/tea_garden.png
   output_dds: tea_garden.dds
@@ -119,6 +129,11 @@ evaluation:
     input_throughput: Existing accepted input scale predates the global employment throughput baseline; revisit during the building-specific rebalance.
     output_throughput: Existing accepted output scale predates the global employment throughput baseline; revisit during the building-specific rebalance.
   production_methods:
+    pp_tea_garden_sun_dried_leaf:
+      production_efficiency: 1.0
+      allow_rules:
+        base_output_per_1k: "Traditional method (tier 0 gates, 2026-12-10): labour only, a share of the gated method's output at the gated method's margin with labour at its floor; an alternative in its slot for societies without the advance, not a base yield."
+        profit_percent: "Traditional method (tier 0 gates, 2026-12-10): labour only, a share of the gated method's output at the gated method's margin with labour at its floor; an alternative in its slot for societies without the advance, not a base yield."
     pp_tea_garden_base_tea:
       production_efficiency: 1.0
       allow_rules:

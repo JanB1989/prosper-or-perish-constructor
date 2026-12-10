@@ -1,4 +1,4 @@
-﻿version: 2
+version: 2
 tag: iron_mine
 footprint: mining
 labour:
@@ -115,6 +115,7 @@ localization:
   entries:
     iron_mine_slot_0: Iron Deposit
     iron_mine_slot_1: Ore Workings
+    iron_mine_slot_2: Market
     iron_mine: Iron Ore Pit
     iron_mine_desc: Shallow pits and short adits work exposed iron ores. Ore is broken and washed by hand.
     pp_iron_mine_base_iron: Exposed Iron Ore
@@ -129,7 +130,6 @@ localization:
     pp_iron_mine_ore_dressing_floors_desc: "With few iron tools to spare, the crew breaks and washes the ore by hand on open floors, sifting it through screens and sorting cloths. Clean ore wastes less charcoal in the bloomery."
     pp_iron_mine_market_sales: Market Sales
     pp_iron_mine_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    iron_mine_slot_2: Market
 icon:
   source_png: ../assets/icons/iron_mine.png
   output_dds: iron_mine.dds

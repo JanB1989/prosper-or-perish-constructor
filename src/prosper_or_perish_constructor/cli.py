@@ -91,10 +91,13 @@ WORLDBUILDER_CODE_AND_DATA = (
 # The mod advance files that write a level, requires, allow, age or a peasant food / literacy line into a first-age
 # advance: the start food model's advance holdings depend on them (start_technology.start_holdings, 2026-12-04).
 START_HOLDINGS_ADVANCE_FILES = (
+    "pp_clove_grove.txt",
+    "pp_cotton_farm.txt",
     "pp_country_advances_adjustments.txt",
     "pp_food_purchase_replacements.txt",
     "pp_forest_village.txt",
     "pp_local_resource_productivity_advances.txt",
+    "pp_sugarcane_farm.txt",
     "pp_victualling_yard.txt",
     "pp_wheat_farm_tier0.txt",
     "pp_x_peasant_food_advances.txt",

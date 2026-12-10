@@ -26,6 +26,9 @@ INJECT:colonies = { starting_technology_level = 6 }
 INJECT:fort_limit_1_advance = { starting_technology_level = 6 }
 INJECT:mapmaking = { starting_technology_level = 6 }
 INJECT:meritocracy_advance = { starting_technology_level = 6 }
+INJECT:pp_boiling_houses = { starting_technology_level = 6 }
+INJECT:pp_curing_houses = { starting_technology_level = 6 }
+INJECT:pp_roller_gins = { starting_technology_level = 6 }
 INJECT:road_building = { starting_technology_level = 6 }
 INJECT:unlock_traditional_galley_advance = { starting_technology_level = 6 }
 INJECT:abacus_advance = { starting_technology_level = 7 }
@@ -215,6 +218,15 @@ REPLACE:advanced_mining = {
 	can_extract_alum = yes
 	unlock_building = alum_quarry
 	unlock_building = saltpeter_beds
+	unlock_production_method = pp_iron_mine_iron
+	unlock_production_method = pp_copper_mine_copper
+	unlock_production_method = pp_silver_mine_silver
+	unlock_production_method = pp_gold_diggings_gold
+	unlock_production_method = pp_lead_mine_lead
+	unlock_production_method = pp_tin_streamworks_tin
+	unlock_production_method = pp_coal_mine_coal
+	unlock_production_method = pp_cinnabar_pit_mercury
+	ai_weight = { add = 50 }
 	starting_technology_level = 6
 }
 

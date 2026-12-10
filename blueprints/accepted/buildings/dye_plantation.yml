@@ -5,6 +5,7 @@ labour:
   class: primary_medieval
   methods:
     pp_dye_plantation_base_dyes: base
+    pp_dye_plantation_dye_cakes: keep
 gate_method: pp_dye_plantation_market_sales
 building:
   key: dye_plantation
@@ -17,6 +18,7 @@ building:
   - name: slot_1
     methods:
     - pp_dye_plantation_no_curing
+    - pp_dye_plantation_dye_cakes
     - pp_dye_plantation_vat_curing
   - name: slot_2
     methods:
@@ -61,6 +63,12 @@ building:
         pp_dye_plantation_no_curing = {
             category = building_maintenance
         }
+        pp_dye_plantation_dye_cakes = {
+            manual_labor = 0.813 # Dye Cakes: 0.6 of the gated method, labour only
+            produced = dyes
+            output = 0.338
+            category = building_maintenance
+        }
         pp_dye_plantation_vat_curing = {
             lumber = 0.42 # drying racks, vats, beater paddles
             tools = 0.037 # knives, presses
@@ -92,6 +100,7 @@ localization:
   entries:
     dye_plantation_slot_0: Dye Crops
     dye_plantation_slot_1: Dye Curing
+    dye_plantation_slot_2: Market
     dye_plantation: Dye Plantation
     dye_plantation_desc: Fields of dye plants supply leaves, roots, and stems for dyers. Vat curing and drying preserve stronger colors for trade.
     pp_dye_plantation_base_dyes: Dye Crops
@@ -102,7 +111,8 @@ localization:
     pp_dye_plantation_vat_curing_desc: "Workers steep the cut leaves in vats of water until they ferment, beat the liquor with paddles and let the blue settle in jars, as indigo makers did in India and the Americas. The dried cakes keep and travel far."
     pp_dye_plantation_market_sales: Market Sales
     pp_dye_plantation_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    dye_plantation_slot_2: Market
+    pp_dye_plantation_dye_cakes: Dye Cakes
+    pp_dye_plantation_dye_cakes_desc: "The steeped leaves or roots are beaten, the dye settles in pits and the paste is dried in cakes in the sun. Such cakes travelled far, but their colour is weaker and less even than the dye of curing vats."
 icon:
   source_png: ../assets/icons/dye_plantation.png
   output_dds: dye_plantation.dds
@@ -114,6 +124,11 @@ evaluation:
     output_throughput: Existing accepted output scale predates the global employment throughput baseline; revisit during the building-specific rebalance.
     amortization_months: Existing accepted building cost and profit cadence predates the global amortization warning threshold; revisit during the building-specific rebalance.
   production_methods:
+    pp_dye_plantation_dye_cakes:
+      production_efficiency: 1.0
+      allow_rules:
+        base_output_per_1k: "Traditional method (tier 0 gates, 2026-12-10): labour only, a share of the gated method's output at the gated method's margin with labour at its floor; an alternative in its slot for societies without the advance, not a base yield."
+        profit_percent: "Traditional method (tier 0 gates, 2026-12-10): labour only, a share of the gated method's output at the gated method's margin with labour at its floor; an alternative in its slot for societies without the advance, not a base yield."
     pp_dye_plantation_base_dyes:
       production_efficiency: 1.0
       allow_rules:

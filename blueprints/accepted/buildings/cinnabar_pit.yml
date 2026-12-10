@@ -1,4 +1,4 @@
-﻿version: 2
+version: 2
 tag: cinnabar_pit
 footprint: extractive_open
 labour:
@@ -6,6 +6,7 @@ labour:
   methods:
     pp_cinnabar_pit_great_site: base
     pp_cinnabar_pit_base_mercury: base
+    pp_cinnabar_pit_surface_digging: keep
 gate_method: pp_cinnabar_pit_market_sales
 upgrade_chain:
   family: mercury_mine
@@ -32,6 +33,7 @@ building:
     - name: slot_3
       methods:
         - pp_cinnabar_pit_no_primary
+        - pp_cinnabar_pit_surface_digging
         - pp_cinnabar_pit_mercury
     - name: slot_4
       methods:
@@ -105,6 +107,12 @@ building:
         pp_cinnabar_pit_no_primary = {
             category = building_maintenance
         }
+        pp_cinnabar_pit_surface_digging = {
+            manual_labor = 0.686 # Surface Digging: 0.6 of the gated method, labour only
+            produced = mercury
+            output = 0.254
+            category = building_maintenance
+        }
         pp_cinnabar_pit_mercury = {
             lumber = 0.22 # pit props, galleries
             tools = 0.044 # picks, wedges
@@ -157,6 +165,8 @@ localization:
     pp_cinnabar_pit_stone_desc: "The barren gangue rock broken out with the red ore is sorted by hand. It is sold as rough stone for walls and roads, so the waste pays its way."
     pp_cinnabar_pit_market_sales: Market Sales
     pp_cinnabar_pit_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
+    pp_cinnabar_pit_surface_digging: Surface Digging
+    pp_cinnabar_pit_surface_digging_desc: "Diggers break the red ore from outcrops and shallow pits and roast it in pots, where the quicksilver gathers on the cool lids. Little of the metal is caught, and the fumes sicken the workers."
 icon:
   source_png: ../assets/icons/cinnabar_pit.png
   output_dds: cinnabar_pit.dds
@@ -165,6 +175,11 @@ icon:
 
 evaluation:
   production_methods:
+    pp_cinnabar_pit_surface_digging:
+      production_efficiency: 1.0
+      allow_rules:
+        base_output_per_1k: "Traditional method (tier 0 gates, 2026-12-10): labour only, a share of the gated method's output at the gated method's margin with labour at its floor; an alternative in its slot for societies without the advance, not a base yield."
+        profit_percent: "Traditional method (tier 0 gates, 2026-12-10): labour only, a share of the gated method's output at the gated method's margin with labour at its floor; an alternative in its slot for societies without the advance, not a base yield."
     pp_cinnabar_pit_no_great_site:
       production_efficiency: 1.0
       allow_rules:

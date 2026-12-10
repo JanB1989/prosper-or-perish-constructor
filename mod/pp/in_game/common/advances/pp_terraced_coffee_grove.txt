@@ -4,6 +4,7 @@ icon = terraced_coffee_grove
 age = age_3_discovery
 requires = plantation_buildings_advance
 unlock_building = terraced_coffee_grove
+unlock_production_method = pp_coffee_grove_washing_stations
 ai_weight = { add = 125 }
 }
 # <<< eu5-building-pipeline:terraced_coffee_grove:advancement

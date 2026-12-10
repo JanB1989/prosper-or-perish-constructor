@@ -542,7 +542,7 @@ def write_disease_page(run: Any, out: Path, video: list[dict[str, str]], log: Ca
     esc = html.escape
     figures = disease_figures(run)
     charts = disease_charts(run, figures)
-    from prosper_or_perish_constructor.run_report_war import deaths_chart, largest_wars_table, war_tiles, war_windows
+    from prosper_or_perish_constructor.run_report_war import deaths_chart, largest_wars_table, war_history_table, war_tiles, war_windows
 
     war = war_windows(run, figures["windows"])
     cause_chart = deaths_chart(run, figures, war)
@@ -571,7 +571,7 @@ def write_disease_page(run: Any, out: Path, video: list[dict[str, str]], log: Ca
 outbreak since the start of the game and each country's deaths in it. The deaths between two saves go to the country's
 locations where that disease's resistance rose (the mark a disease leaves where it passed), by people; a country without
 such a location spreads them over its land. The game's monthly population records never list disease deaths. War
-deaths (soldiers killed in battle and by attrition, civilians killed in sieges) come from the wars each save holds;
+deaths (soldiers killed in battle and by attrition, civilians lost to sieges and occupations, each country once) come from the wars each save holds;
 how they are estimated is under the chart.</p>
 {late}<div class=tiles>{tile_html}</div>
 {_benchmark_panel(rows) if rows else ''}
@@ -581,6 +581,7 @@ how they are estimated is under the chart.</p>
 <h2 id=tables>Totals</h2>
 {region_table(run, figures)}
 {waves_table(run, figures)}
+{war_history_table(run, figures, war)}
 {largest_wars_table(run)}
 <footer>Generated {datetime.now().strftime('%Y-%m-%d %H:%M')} by <code>ppc report</code>. Charts: Apache ECharts.</footer>
 </main>

@@ -187,15 +187,21 @@ def test_the_great_powers_ledger_and_the_moved_sections(tmp_path: Path) -> None:
     assert row["literacy"] == pytest.approx(1040 / 45, rel=1e-3) and row["region"] == "Western Europe"
     assert large["collapsed"] and len(large["rows"][0]) == 1  # the landless pretender never appears
     # an old section goes to the end of its page's main column with its data and the chart script
-    page = tmp_path / "goods.html"
+    page = tmp_path / "budget.html"
     page.write_text(f"<html><body><div class=main>x{ov.MOVED_MARK}</div><script src=e></script></body></html>", encoding="utf-8")
-    payload = {"charts": [{"key": "price_index", "section": "prices", "title": "P", "caption": "c", "height": 300,
-                           "views": [{"label": "a", "unit": "num", "option": {}}]}], "tables": [], "goods": {}, "groups": []}
-    placed = ov.move_sections(tmp_path, payload, [], {})
+    one = lambda key, section: {"key": key, "section": section, "title": "P", "caption": "c", "height": 300,  # noqa: E731
+                                "views": [{"label": "a", "unit": "num", "option": {}}]}
+    payload = {"charts": [one("price_index", "prices"), one("levels", "buildings")], "tables": [], "goods": {}, "groups": []}
+    placed = ov.move_sections(tmp_path, payload, [], {}, run_name="Run")
     text = page.read_text(encoding="utf-8")
-    assert placed == {"prices": "goods.html"} and "<h2 id=prices>" in text and 'data-key=\'price_index\'' in text
-    assert text.index("<h2 id=prices>") < text.index("</div><script src=e>") and "report-data" in text
-    assert "goods.html#prices" in ov.redirect_js(placed)
+    assert placed == {"prices": "prices.html", "buildings": "budget.html"}
+    assert "<h2 id=buildings>" in text and "data-key='levels'" in text
+    assert text.index("<h2 id=buildings>") < text.index("</div><script src=e>") and "report-data" in text
+    assert "budget.html#buildings" in ov.redirect_js(placed)
+    # trade and prices have a page of their own (all goods together; the goods page is per good), made for its sections
+    trade = (tmp_path / "prices.html").read_text(encoding="utf-8")
+    assert "<h1>Prices</h1>" in trade and "<h2 id=prices>" in trade and "data-key='price_index'" in trade
+    assert "moved here" not in trade and not (tmp_path / "trade.html").exists()  # no trade section: no trade page
 
 
 def _ids(html: str) -> list[str]:

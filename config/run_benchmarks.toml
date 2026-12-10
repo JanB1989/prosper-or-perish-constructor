@@ -208,3 +208,34 @@ sources = [
     "Cook, Born to Die: Disease and New World Conquest 1492-1650 (1998)",
     "Koch et al., Earth system impacts of the European arrival and Great Dying in the Americas after 1492, Quaternary Science Reviews 207 (2019)",
 ]
+
+# Trade (Jan, 2026-12-10): design targets, not history. The economy is demand-based: trade should answer shortages. The
+# engine's burgher import pass serves a market's monthly deficit and reads neither its stock nor its price, so burghers
+# can carry goods into markets that sit on a glut (run c1778a60: 78 % of their trade value in 1347, 10-23 % later).
+
+[[benchmark]]
+id = "burgher_trade_into_gluts"
+title = "Burgher trade into gluts"
+measure = "trade_glut_share:burgher"
+unit = "share of trade value"
+note = "Share of the burghers' traded value landing in markets that already sit on a glut of the good (12 months or more in stock, price under 0.7x base). Design target: little of it."
+points = [[1337, 0.0, 0.10], [1837, 0.0, 0.10]]
+sources = ["Design target (Jan, 2026-12-10): trade answers shortages; run_report_trade"]
+
+[[benchmark]]
+id = "burgher_trade_against_price"
+title = "Burgher trade against the price"
+measure = "trade_against_price:burgher"
+unit = "share of trade value"
+note = "Share of the burghers' traded value in goods whose importing markets are cheaper than the exporting ones. Design target: little of it."
+points = [[1337, 0.0, 0.15], [1837, 0.0, 0.15]]
+sources = ["Design target (Jan, 2026-12-10): trade runs from cheap to dear; run_report_trade"]
+
+[[benchmark]]
+id = "country_trade_into_gluts"
+title = "Country trade into gluts"
+measure = "trade_glut_share:country"
+unit = "share of trade value"
+note = "The same share for the routes countries run on merchant capacity, which pick their trades by profit."
+points = [[1337, 0.0, 0.10], [1837, 0.0, 0.10]]
+sources = ["Design target (Jan, 2026-12-10): trade answers shortages; run_report_trade"]

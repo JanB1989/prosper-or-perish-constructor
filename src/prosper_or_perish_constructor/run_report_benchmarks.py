@@ -15,7 +15,12 @@ Measures:
 - disease_deaths:<disease|all>:<area>:<from>:<to>: deaths from the disease in millions, summed over the windows between
   saves that end after <from> and before <to> + 1 (the save's outbreak records, run_report_disease); <area> is world or
   <macro_region|super_region>:<key>, a country's deaths going to the regions by where its people live;
-- disease_share:<disease|all>:<area>:<from>:<to>: the same deaths over the area's people at the last save at or before <from>.
+- disease_share:<disease|all>:<area>:<from>:<to>: the same deaths over the area's people at the last save at or before <from>;
+- trade_glut_share:<country|burgher>: the share of that trade's value landing in markets that already hold a glut of the
+  good, per save; trade_against_price:<country|burgher>: the share in goods whose importers are cheaper than their
+  exporters (run_report_trade).
+
+A benchmark's `group` is the topic the main page lists it under (GROUPS by measure unless the file names one).
 """
 
 from __future__ import annotations
@@ -31,7 +36,12 @@ BENCHMARKS = Path("config/run_benchmarks.toml")
 PLAGUE_START = 1348.0  # the last save before this year is the pre-plague level
 PLAGUE_END = 1362.0  # the trough is looked for until here (the first two waves)
 MEASURES = ("world_population", "world_literacy", "recovery_year", "plague_loss", "output_index", "output_per_head_index",
-            "tax_index", "tax_per_head_index", "disease_deaths", "disease_share")
+            "tax_index", "tax_per_head_index", "disease_deaths", "disease_share", "trade_glut_share", "trade_against_price")
+# measure -> the main page's topic
+GROUPS = {"world_population": "People", "world_literacy": "Knowledge", "recovery_year": "Plague and disease",
+          "plague_loss": "Plague and disease", "disease_deaths": "Plague and disease", "disease_share": "Plague and disease",
+          "output_index": "Economy", "output_per_head_index": "Economy", "tax_index": "Economy", "tax_per_head_index": "Economy",
+          "trade_glut_share": "Trade", "trade_against_price": "Trade"}
 DISEASE_MEASURES = ("disease_deaths", "disease_share")
 ECONOMY = ("output_index", "output_per_head_index", "tax_index", "tax_per_head_index")
 
@@ -48,6 +58,7 @@ class Benchmark:
     low: float | None = None  # a single value
     high: float | None = None
     show: bool = True  # false: kept in the file, left off the report (panel and chart)
+    group: str = ""  # the main page's topic
 
     @property
     def banded(self) -> bool:
@@ -106,7 +117,8 @@ def load_benchmarks(repo: Path, path: Path | None = None) -> list[Benchmark]:
         out.append(Benchmark(key, str(entry.get("title", "")), str(entry.get("measure", "")), str(entry.get("unit", "")),
                              str(entry.get("note", "")), sources, points,  # type: ignore[arg-type]
                              None if low is None else float(low), None if high is None else float(high),
-                             bool(entry.get("show", True))))
+                             bool(entry.get("show", True)),
+                             str(entry.get("group") or GROUPS.get(str(entry.get("measure", "")).split(":")[0], "Other"))))
     if problems:
         raise BenchmarkError("run benchmarks:\n" + "\n".join(f"- {p}" for p in problems))
     return out
@@ -255,7 +267,7 @@ def _ranges(years: list[float]) -> str:
 def evaluate(benchmark: Benchmark, measure: dict[str, Any] | None) -> dict[str, Any]:
     """One row: id, title, unit, status (inside / below / above / mixed / not reached / no data), value, band, worst
     (relative distance to the band, below < 0), outside [[from, to, side]], summary."""
-    row: dict[str, Any] = {"id": benchmark.id, "title": benchmark.title, "unit": benchmark.unit, "note": benchmark.note,
+    row: dict[str, Any] = {"id": benchmark.id, "title": benchmark.title, "group": benchmark.group, "unit": benchmark.unit, "note": benchmark.note,
                            "sources": benchmark.sources, "status": "no data", "value": None, "worst": None, "outside": []}
     if benchmark.banded:
         row["band"] = " · ".join(f"{y:.0f}: {_fmt(lo, benchmark.unit)}-{_fmt(hi, benchmark.unit)}" for y, lo, hi in benchmark.points)

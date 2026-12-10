@@ -34,11 +34,6 @@ MOVED: dict[str, tuple[str, str, str]] = {
     "population": ("knowledge.html", "Population", "Who lives where, and how many have work."),
     "institutions": ("knowledge.html", "Institutions", "How far the institutions have spread: a location has an institution "
                                                          "once its spread reaches 100 %."),
-    "trade": ("goods.html", "Trade", "What moved between markets and what did not: the routes and the trade balance of every "
-                                     "market as videos, then trade per goods group, per good and per market."),
-    "prices": ("goods.html", "Prices", "Every good's price against its base price, and whether the world uses more than it makes."),
-    "towns": ("goods.html", "Town rights & industry", "Which town rights and industry promotions the AI grants, where, and "
-                                                      "whether they sit where their goods are made."),
     "buildings": ("budget.html", "Buildings", "Building levels, what they cost to build, and how much of the possible land "
                                               "improvement stands."),
     "countries": ("budget.html", "Countries", "The largest countries by population and by income."),
@@ -51,8 +46,37 @@ OWN: dict[str, tuple[str, str, str]] = {
                                                   "of the job's class live where the job is."),
     "art": ("knowledge.html", "Art", "The works of art of the world: how many stand, of which kind, where, how good, and who holds them."),
 }
+# the world trade page and the towns page (Jan, 2026-12-10: the goods page is per good; what is about all goods together has
+# its own pages): sections of the main build, drawn on a page made for them (PAGE_SHELLS)
+TRADE_PAGE, PRICES_PAGE, TOWNS_PAGE = "trade.html", "prices.html", "towns.html"
+OWN.update({
+    "trade": (TRADE_PAGE, "World trade", "What moved between markets: country trade and burgher trade, trade per goods group "
+                                         "and between world regions."),
+    "trade_health": (TRADE_PAGE, "Does trade go where goods are short?",
+                     "Country trade (merchant capacity) and burgher trade, each by where its goods land, which way the price "
+                     "runs and where they leave."),
+    "trade_tables": (TRADE_PAGE, "Regions, markets, goods and routes", "The chosen save in tables."),
+    "prices": (PRICES_PAGE, "Goods prices and the price of labour",
+               "Every good's price against its base price, and whether the world uses more than it makes."),
+    "towns": (TOWNS_PAGE, "Town rights and industry", "Which town rights and industry promotions the AI grants, where, and "
+                                                      "whether they sit where their goods are made."),
+})
+# page -> (title, lead): pages that hold nothing but their sections
+PAGE_SHELLS: dict[str, tuple[str, str]] = {
+    TRADE_PAGE: ("Trade", "All goods together. One good at a time: the goods page."),
+    PRICES_PAGE: ("Prices", "All goods together. One good at a time: the goods page."),
+    TOWNS_PAGE: ("Towns and industry", "Town rights and industry promotions."),
+}
 SECTIONS = {**OWN, **MOVED}
 MAPS_PAGE = "maps.html"
+# the maps page: every video of the report, by topic (keys of the videos; any other video goes last)
+MAP_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("World", ("political", "population", "population_change", "development", "unemployment")),
+    ("Economy", ("buildings", "investment", "investment_change", "unfilled_jobs", "industry_promotions")),
+    ("Trade", ("trade_regions", "trade_routes", "trade_balance")),
+    ("Food and disease", ("food_months", "disease")),
+    ("Knowledge", ("institutions", "research")),
+)
 MOVED_MARK = "<!--pp-moved-sections-->"
 
 
@@ -267,7 +291,7 @@ def ledger_tables(run: RunData, knowledge: Mapping[str, Any]) -> list[dict[str, 
 def sections_html(payload: dict[str, Any], keys: list[str], maps: list[dict[str, str]], section_videos: Mapping[str, tuple[str, ...]],
                   intros: Mapping[str, str] | None = None) -> str:
     """intros: HTML a section opens with after its lead (tiles, how it counts)."""
-    from prosper_or_perish_constructor.run_report import _chart_card, _table_card, _video_card
+    from prosper_or_perish_constructor.run_report import _chart_card, _table_card
 
     esc = html.escape
     parts = []
@@ -275,11 +299,13 @@ def sections_html(payload: dict[str, Any], keys: list[str], maps: list[dict[str,
         _, title, lead = SECTIONS[key]
         charts = [c for c in payload["charts"] if c["section"] == key]
         tables = [t for t in payload["tables"] if t["section"] == key]
-        videos = "".join(_video_card(m) for m in maps if m["key"] in section_videos.get(key, ()))
+        # the videos are on the maps page (Jan, 2026-12-10: every video in one place); the section links to its own
+        videos = " · ".join(f"<a href='{MAPS_PAGE}#video-{esc(m['key'])}'>{esc(m['title'])}</a>"
+                            for m in maps if m["key"] in section_videos.get(key, ()))
         if not (charts or tables or videos):
             continue
-        body = (f"<div class=grid>{videos}</div>" if videos else "") + "".join(_chart_card(c, payload) for c in charts) + "".join(
-            _table_card(t) for t in tables)
+        body = (f"<p class=lead>On the maps page as video: {videos}</p>" if videos else "") + "".join(
+            _chart_card(c, payload) for c in charts) + "".join(_table_card(t) for t in tables)
         parts.append(f"<h2 id={key}>{esc(title)}</h2><p class=lead>{esc(lead)}</p>{(intros or {}).get(key, '')}{body}")
     return "".join(parts)
 
@@ -308,20 +334,47 @@ def page_payload(payload: dict[str, Any], keys: list[str]) -> dict[str, Any]:
 
 
 def move_sections(out: Path, payload: dict[str, Any], maps: list[dict[str, str]], section_videos: Mapping[str, tuple[str, ...]],
-                  intros: Mapping[str, str] | None = None) -> dict[str, str]:
+                  intros: Mapping[str, str] | None = None, run_name: str = "") -> dict[str, str]:
     """Every OWN and MOVED section onto its page (when that page is missing it stays on the main page); returns
     section -> the page it went to."""
     by_page: dict[str, list[str]] = {}
     for key, (page, _, _) in SECTIONS.items():
         by_page.setdefault(page, []).append(key)
     placed: dict[str, str] = {}
+    esc = html.escape
     for page, keys in by_page.items():
         have = [k for k in keys if sections_html(payload, [k], maps, section_videos)]
         own = sections_html(payload, [k for k in have if k in OWN], maps, section_videos, intros)
         moved = sections_html(payload, [k for k in have if k not in OWN], maps, section_videos, intros)
+        shell = bool(page in PAGE_SHELLS and have and not (out / page).is_file())
+        if shell:
+            (out / page).write_text(shell_page(run_name, *PAGE_SHELLS[page]), encoding="utf-8")
+            if len(have) > 1:  # the page's sections as links
+                own = "<div class=toc>" + "".join(f"<a href='#{k}'>{esc(SECTIONS[k][1])}</a>" for k in have) + "</div>" + own
         if append_to_page(out / page, moved, page_payload(payload, have), own=own):
             placed.update({k: page for k in have})
+        elif shell:
+            (out / page).unlink()
     return placed
+
+
+def shell_page(run_name: str, title: str, lead: str) -> str:
+    """A page that holds only sections of the main build (trade, towns): the sections and their data go in at MOVED_MARK."""
+    from prosper_or_perish_constructor.run_report import ECHARTS_URL, PAGE_CSS
+
+    esc = html.escape
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)} · {esc(run_name)} · Prosper or Perish</title>
+<meta name="robots" content="noindex">
+<style>{PAGE_CSS}</style></head><body><main>
+<p><a href="index.html">← Run report</a></p>
+<h1>{esc(title)}</h1><div class=muted>{esc(run_name)} · {esc(lead)}</div>
+{MOVED_MARK}
+</main>
+<script src="{ECHARTS_URL}"></script>
+</body></html>
+"""
 
 
 def redirect_js(placed: Mapping[str, str]) -> str:
@@ -330,17 +383,26 @@ def redirect_js(placed: Mapping[str, str]) -> str:
             + "; const h = location.hash.slice(1); if (M[h]) location.replace(M[h]); })();")
 
 
-def maps_page(run_name: str, years: tuple[int, int], cards: str) -> str:
-    from prosper_or_perish_constructor.run_report import PAGE_CSS
+def maps_page(run_name: str, years: tuple[int, int], maps: list[dict[str, str]]) -> str:
+    """Every video of the report on one page, by topic (MAP_GROUPS)."""
+    from prosper_or_perish_constructor.run_report import PAGE_CSS, _video_card
 
     esc = html.escape
+    by_key = {m["key"]: m for m in maps}
+    grouped = {k for _, keys in MAP_GROUPS for k in keys}
+    groups = [(title, [by_key[k] for k in keys if k in by_key]) for title, keys in MAP_GROUPS]
+    groups.append(("Other", [m for m in by_key.values() if m["key"] not in grouped]))
+    groups = [(title, items) for title, items in groups if items]
+    toc = "<div class=toc>" + "".join(f"<a href='#maps-{i}'>{esc(t)}</a>" for i, (t, _) in enumerate(groups)) + "</div>" if len(groups) > 1 else ""
+    body = "".join(f"<h2 id=maps-{i}>{esc(title)}</h2><div class=grid>{''.join(_video_card(m) for m in items)}</div>"
+                   for i, (title, items) in enumerate(groups))
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maps · {esc(run_name)} · {years[0]}–{years[1]} · Prosper or Perish</title>
 <meta name="robots" content="noindex">
 <style>{PAGE_CSS}</style></head><body><main>
 <p><a href="index.html">← Run report</a></p>
-<h1>Maps</h1><div class=muted>{esc(run_name)} · {years[0]}–{years[1]} · one frame per save</div>
-<div class=grid style="margin-top:20px">{cards}</div>
+<h1>Maps</h1><div class=muted>{esc(run_name)} · {years[0]}–{years[1]} · every video of the report, one frame per save</div>
+{toc}{body}
 </main></body></html>
 """

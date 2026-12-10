@@ -323,6 +323,7 @@ def load_run(dataset: Path, playthrough: str | None = None, labels: Labels | Non
                 pl.col("supplied_Trade").fill_null(0.0).alias("imports"),
                 pl.col("demanded_Trade").fill_null(0.0).alias("exports"),
                 pl.col("demanded_BurgherTrades").fill_null(0.0).alias("burgher_trade"),
+                pl.col("supplied_BurgherTrades").fill_null(0.0).alias("burgher_imports"),
                 pl.col("stockpile").fill_null(0.0),
             )
             .join(stock_caps, on=["snapshot_id", "market_id"], how="left")
@@ -1604,7 +1605,14 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 td.wide{min-width:240px;color:var(--muted);font-size:12px} td.pos{color:var(--pos)} td.neg{color:var(--neg)}
 .more{display:block;margin:8px 16px 0;font:inherit;font-size:13px;background:none;border:none;color:var(--accent);cursor:pointer;padding:0}
 a{color:var(--accent)} footer{margin-top:40px;font-size:12px;color:var(--muted)}
-nav a.goodslink{background:var(--accent);color:#fff}
+.keyfig{margin-top:18px} .kf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:0 32px;padding:4px 16px 12px}
+.kf h4{margin:12px 0 2px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.kf table{font-size:13px} .kf td{padding:4px 8px 4px 0;border-bottom:1px solid var(--line);vertical-align:baseline} .kf tr:last-child td{border-bottom:none}
+.kf td.num{font-size:15px} .kf td.kf-sub{color:var(--muted);font-size:12px;text-align:right;white-space:nowrap;padding-right:0}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
+.toc a{padding:3px 10px;border-radius:6px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13px} .toc a:hover{background:var(--chip)}
+.bm-group{display:flex;justify-content:space-between;align-items:baseline;margin:10px 8px 2px;padding-bottom:3px;border-bottom:1px solid var(--line);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+.bm-group span{text-transform:none;letter-spacing:0;font-weight:400;font-size:12px}
 .bm-list{display:flex;flex-direction:column;padding:2px 8px 8px}
 .bm-row{display:grid;grid-template-columns:minmax(140px,24rem) minmax(120px,1fr) 5.5rem 6.5rem;align-items:center;gap:10px;padding:5px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:13px}
 .bm-row:hover{background:var(--chip)} .bm-title{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1743,7 +1751,7 @@ PAGE_JS = r"""
     chart.on('mouseover', p => { if (p.componentType === 'yAxis' && GOODS[p.value]) el.title = goodName(p.value); });
     chart.on('mouseout', p => { if (p.componentType === 'yAxis') el.title = ''; });
     chart.on('click', p => {
-      if (p.componentType === 'yAxis' && GOODS[p.value] && document.querySelector("a.goodslink[href='goods.html']"))
+      if (p.componentType === 'yAxis' && GOODS[p.value] && document.querySelector(".sitenav a[href='goods.html']"))
         window.location.href = 'goods.html#g=' + encodeURIComponent(p.value) + '&tv=3';
     });
     const buttons = el.closest('.card').querySelectorAll('.views button');
@@ -1845,7 +1853,7 @@ PAGE_JS = r"""
 
 def _video_card(m: dict[str, str]) -> str:
     esc = html.escape
-    return (f"<figure class=card><video controls loop muted playsinline preload=metadata poster='{esc(m['poster'])}'>"
+    return (f"<figure class=card id='video-{esc(m['key'])}'><video controls loop muted playsinline preload=metadata poster='{esc(m['poster'])}'>"
             f"<source src='{esc(m['video'])}' type='video/mp4'></video>"
             f"<figcaption><b>{esc(m['title'])}</b> · {esc(m['subtitle'])} · <a href='{esc(m['video'])}' download>MP4</a></figcaption></figure>")
 
@@ -1884,8 +1892,22 @@ def _table_card(t: dict[str, Any]) -> str:
             f"<p class=caption>{esc(t['caption'])}</p></section>")
 
 
+def _key_figures(figures: list[tuple[str, str, str, str]]) -> str:
+    """The run's headline numbers as one card: a short table per topic (label, the last save, the first save)."""
+    esc = html.escape
+    groups: dict[str, list[tuple[str, str, str]]] = {}
+    for group, label, value, sub in figures:
+        groups.setdefault(group, []).append((label, value, sub))
+    columns = "".join(
+        f"<div class=kf><h4>{esc(group)}</h4><table>"
+        + "".join(f"<tr><td>{esc(a)}</td><td class=num><b>{esc(b)}</b></td><td class=kf-sub>{esc(c)}</td></tr>" for a, b, c in rows)
+        + "</table></div>" for group, rows in groups.items())
+    return f"<section class='card keyfig'><div class=kf-grid>{columns}</div></section>"
+
+
 def write_page(run: RunData, out: Path, maps: list[dict[str, str]], payload: dict[str, Any],
-               placed: Mapping[str, str] | None = None, intros: Mapping[str, str] | None = None) -> Path:
+               placed: Mapping[str, str] | None = None, intros: Mapping[str, str] | None = None,
+               extra_videos: list[dict[str, str]] | None = None) -> Path:
     """The main page: overview, benchmarks, game speed, great powers. `placed`: old sections already drawn on a sub page
     (run_report_overview.move_sections); the others stay here (with their `intros`). The world maps go to maps.html."""
     start, end = run.years
@@ -1896,57 +1918,45 @@ def write_page(run: RunData, out: Path, maps: list[dict[str, str]], payload: dic
     esc = html.escape
     pct = lambda v: "–" if v is None else f"{float(v) * 100:.0f}%"  # noqa: E731
     speed = speed_average(speed_segments(xaxis(run), run.snapshots))  # same average as the Game speed chart
-    tiles = [
-        ("Years", f"{start}–{end}", f"{run.snapshots.height} saves" + (f" · {speed:.1f} s per game year" if speed is not None else "")),
-        ("Population", _format_number(pop1), f"{change:+.1f}% since {start}"),
-        ("Unemployment", pct(last.get("subsistence_share")), f"{pct(first.get('subsistence_share'))} in {start}"),  # type: ignore[union-attr]
-        ("Countries", str(last.get("countries", "–")), f"{first.get('countries', '–')} in {start}"),  # type: ignore[union-attr]
-        ("Building levels", _format_number(float(summary["levels_last"] or 0)), f"{_format_number(float(summary['levels_first'] or 0))} in {start}"),
-        ("Unowned land", f"{float(last.get('unowned_share') or 0) * 100:.0f}%", f"{float(first.get('unowned_share') or 0) * 100:.0f}% in {start}"),  # type: ignore[union-attr]
+    # key figures: (group, label, value at the last save, the first save's)
+    figures: list[tuple[str, str, str, str]] = [
+        ("People", "Population", _format_number(pop1), f"{change:+.1f}% since {start}"),
+        ("People", "Unemployment", pct(last.get("subsistence_share")), f"{pct(first.get('subsistence_share'))} in {start}"),  # type: ignore[union-attr]
+        ("People", "Countries", str(last.get("countries", "–")), f"{first.get('countries', '–')} in {start}"),  # type: ignore[union-attr]
+        ("People", "Unowned land", f"{float(last.get('unowned_share') or 0) * 100:.0f}%", f"{float(first.get('unowned_share') or 0) * 100:.0f}% in {start}"),  # type: ignore[union-attr]
+        ("Economy", "Building levels", _format_number(float(summary["levels_last"] or 0)), f"{_format_number(float(summary['levels_first'] or 0))} in {start}"),
     ]
-    if summary.get("trade_last") is not None:
-        tiles.insert(3, ("Imported share", f"{float(summary['trade_last']) * 100:.1f}%",  # type: ignore[arg-type]
-                         f"{float(summary['trade_first'] or 0) * 100:.1f}% in {start}"))  # type: ignore[arg-type]
-    if summary.get("burgher_last") is not None:
-        tiles.insert(4, ("Burgher share of trade", f"{float(summary['burgher_last']) * 100:.0f}%",  # type: ignore[arg-type]
-                         f"{float(summary['burgher_first'] or 0) * 100:.0f}% in {start}"))  # type: ignore[arg-type]
-    if summary.get("institutions_last") is not None:
-        tiles.insert(3, ("Institutions per person", f"{float(summary['institutions_last']):.1f}",  # type: ignore[arg-type]
-                         f"{float(summary['institutions_first'] or 0):.1f} in {start}"))  # type: ignore[arg-type]
-    if summary.get("research_last") is not None:
-        at = 4 if summary.get("institutions_last") is not None else 3
-        tiles.insert(at, ("Research points per person", _format_number(float(summary["research_last"])),  # type: ignore[arg-type]
-                          f"{_format_number(float(summary['research_first'] or 0))} in {summary['research_first_year']}"))  # type: ignore[arg-type]
-    if summary.get("rights_last") is not None:
-        tiles.insert(-1, ("Town rights", str(summary["rights_last"]),
-                          f"{summary['rights_first']} in {start} · {summary['promotions_last']} industry promotions"))
     if summary.get("investment_last") is not None:
-        tiles.insert(-1, ("Building investment", f"{_format_number(float(summary['investment_last']))} gold",  # type: ignore[arg-type]
-                          f"{_format_number(float(summary['investment_first'] or 0))} in {start}"))  # type: ignore[arg-type]
+        figures.append(("Economy", "Building investment", f"{_format_number(float(summary['investment_last']))} gold",  # type: ignore[arg-type]
+                        f"{_format_number(float(summary['investment_first'] or 0))} in {start}"))  # type: ignore[arg-type]
     if summary.get("improvements_total"):
         built, total = float(summary["improvements_built"]), float(summary["improvements_total"])  # type: ignore[arg-type]
-        tiles.insert(-1, ("Land improvements built", f"{built / total * 100:.0f}%",
-                          f"{_format_number(built)} of {_format_number(total)} levels · "
-                          f"{float(summary['improvements_first']) * 100:.0f}% in {start}"))  # type: ignore[arg-type]
-    tile_html = "".join(f"<div class=tile><div class=label>{esc(a)}</div><div class=value>{esc(b)}</div><div class=sub>{esc(c)}</div></div>"
-                        for a, b, c in tiles)
+        figures.append(("Economy", "Land improvements built", f"{built / total * 100:.0f}%",
+                        f"{built:.0f} of {total:.0f} levels · {float(summary['improvements_first']) * 100:.0f}% in {start}"))  # type: ignore[arg-type]
+    if summary.get("rights_last") is not None:
+        figures.append(("Economy", "Town rights", str(summary["rights_last"]), f"{summary['rights_first']} in {start}"))
+        figures.append(("Economy", "Industry promotions", str(summary["promotions_last"]), ""))
+    if summary.get("trade_last") is not None:
+        figures.append(("Trade", "Imported share", f"{float(summary['trade_last']) * 100:.1f}%",  # type: ignore[arg-type]
+                        f"{float(summary['trade_first'] or 0) * 100:.1f}% in {start}"))  # type: ignore[arg-type]
+    if summary.get("burgher_last") is not None:
+        figures.append(("Trade", "Burgher share of trade", f"{float(summary['burgher_last']) * 100:.0f}%",  # type: ignore[arg-type]
+                        f"{float(summary['burgher_first'] or 0) * 100:.0f}% in {start}"))  # type: ignore[arg-type]
+    if summary.get("institutions_last") is not None:
+        figures.append(("Knowledge", "Institutions per person", f"{float(summary['institutions_last']):.1f}",  # type: ignore[arg-type]
+                        f"{float(summary['institutions_first'] or 0):.1f} in {start}"))  # type: ignore[arg-type]
+    if summary.get("research_last") is not None:
+        figures.append(("Knowledge", "Research points per person", _format_number(float(summary["research_last"])),  # type: ignore[arg-type]
+                        f"{_format_number(float(summary['research_first'] or 0))} in {summary['research_first_year']}"))  # type: ignore[arg-type]
+    tile_html = _key_figures(figures)
     from prosper_or_perish_constructor.run_report_overview import MAPS_PAGE, SECTIONS, maps_page, redirect_js
 
     placed = dict(placed or {})
     in_sections = {key for keys in SECTION_VIDEOS.values() for key in keys}
     world_maps = "".join(_video_card(m) for m in maps if m["key"] not in in_sections)
-    sections, nav = [], []
-    if world_maps:
-        (out / MAPS_PAGE).write_text(maps_page(run.name, run.years, world_maps), encoding="utf-8")
-    pages = [("goods.html", "Goods: what makes and uses them, trade, prices, towns"), ("food.html", "Food: stores, sources and eaters"),
-             ("budget.html", "Budget: money, buildings, jobs, countries"), ("knowledge.html", "Knowledge and work: population, technology, literacy, jobs, art"),
-             ("estates.html", "Estates: satisfaction, wealth, privileges, ledger, what they build"),
-             ("society.html", "Societal values and the state of the realms"),
-             ("disease.html", "Disease and war: deaths by disease, place and time; soldiers and civilians killed in wars"),
-             ("migration.html", "Migration: people moving, from the countryside to the towns"),
-             ("sites.html", "Great sites: sites known, surveys and expeditions"),
-             (MAPS_PAGE, "Maps: the run as videos")]
-    goods_link = "".join(f"<a href='{p}' class=goodslink>{esc(label)} →</a>" for p, label in pages if (out / p).is_file())
+    sections = []
+    if maps:  # every video of the report, also the ones a section shows (Jan, 2026-12-10)
+        (out / MAPS_PAGE).write_text(maps_page(run.name, run.years, [*maps, *(extra_videos or [])]), encoding="utf-8")
     # the main page: the overview sections, then any old section whose page is missing
     main_sections = [*MAIN_SECTIONS, *[(k, title, lead) for k, (_, title, lead) in SECTIONS.items() if k not in placed]]
     keys = {k for k, _, _ in main_sections}
@@ -1958,7 +1968,6 @@ def write_page(run: RunData, out: Path, maps: list[dict[str, str]], payload: dic
         videos = "".join(_video_card(m) for m in maps if m["key"] in SECTION_VIDEOS.get(key, ()))
         if not (charts or tables or videos):
             continue
-        nav.append(f"<a href='#{key}'>{esc(title)}</a>")
         cards = "".join(f"<details><summary>{esc(t['title'])}</summary>{_table_card(t)}</details>" if t.get("collapsed") else _table_card(t)
                         for t in tables)
         body = (f"<div class=grid>{videos}</div>" if videos else "") + "".join(_chart_card(c, shown) for c in charts) + cards
@@ -1975,10 +1984,9 @@ def write_page(run: RunData, out: Path, maps: list[dict[str, str]], payload: dic
 <meta property="og:image" content="maps/political.png">
 <style>{PAGE_CSS}</style></head><body><main>
 <h1>{esc(run.name)}</h1>
-<div class=muted>Prosper or Perish · observer run {start}–{end} · {run.snapshots.height} saves</div>
+<div class=muted>Prosper or Perish · observer run {start}–{end} · {run.snapshots.height} saves{f" · {speed:.1f} s per game year" if speed is not None else ""}</div>
 {settings_row(run.game_rules)}
-<div class=tiles>{tile_html}</div>
-<nav>{goods_link}{''.join(nav)}</nav>
+{tile_html}
 {_benchmark_panel(run.benchmark_rows)}
 {''.join(sections)}
 <footer>Generated {datetime.now().strftime('%Y-%m-%d %H:%M')} by <code>ppc report</code> from {run.snapshots.height} saves. Charts: Apache ECharts.</footer>
@@ -1991,6 +1999,9 @@ def write_page(run: RunData, out: Path, maps: list[dict[str, str]], payload: dic
 """
     path = out / "index.html"
     path.write_text(page, encoding="utf-8")
+    from prosper_or_perish_constructor.run_report_nav import apply as apply_nav
+
+    apply_nav(out)  # the main page is the last one written: the navigation bar goes into every page
     return path
 
 
@@ -2092,6 +2103,9 @@ def benchmark_rows(run: RunData, knowledge: Mapping[str, Any] | None = None) -> 
     columns = [c for c in ("snapshot_id", "total_population", "macro_region", "super_region") if c in run.locations.columns]
     measures = run_measures(run.locations.select(columns), xs, literacy, economy_of(run, xs),
                             disease=getattr(run, "disease", None), specs=[b.measure for b in run.benchmarks])
+    from prosper_or_perish_constructor.run_report_trade import measures as trade_measures
+
+    measures.update(trade_measures(run, xs))
     return evaluate_all([b for b in run.benchmarks if b.show], measures)
 
 
@@ -2119,7 +2133,7 @@ def overview(run: RunData, out: Path, maps: list[dict[str, str]], payload: dict[
     headline = [c for c in (ov.literacy_chart(run, knowledge), ov.economy_chart(run) if economy else None, ov.plague_chart(run)) if c is not None]
     charts[(0 if at is None else at + 1):(0 if at is None else at + 1)] = headline
     payload["tables"] += ov.ledger_tables(run, knowledge)
-    placed = ov.move_sections(out, payload, maps, SECTION_VIDEOS, intros)
+    placed = ov.move_sections(out, payload, maps, SECTION_VIDEOS, intros, run_name=run.name)
     log(f"overview: sections moved {placed}")
     return placed
 
@@ -2130,7 +2144,10 @@ BENCHMARK_CHARTS = {"world_population": "world_population", "world_literacy": "w
                     "black_death_deaths_world": "disease.html#chart-disease_waves",
                     "black_death_deaths_europe": "disease.html#chart-disease_regions",
                     "plague_europe_after_1722": "disease.html#chart-disease_regions",
-                    "americas_disease_1450_1650": "disease.html#chart-disease_regions"}  # the rest: the plague chart
+                    "americas_disease_1450_1650": "disease.html#chart-disease_regions",
+                    "burgher_trade_into_gluts": "trade.html#chart-trade_landing",
+                    "country_trade_into_gluts": "trade.html#chart-trade_landing",
+                    "burgher_trade_against_price": "trade.html#chart-trade_direction"}  # the rest: the plague chart
 
 
 SPARK_W, SPARK_H = 300, 30  # the panel's picture, in its own units (it scales to the column)
@@ -2185,25 +2202,35 @@ def _bullet(row: dict[str, Any]) -> str:
 
 
 def _benchmark_panel(rows: list[dict[str, Any]]) -> str:
-    """One slim row per benchmark: title, picture, value, status chip; the words in the tooltip and the notes below."""
+    """The benchmarks by topic, one slim row each: title, picture, value, status chip; inside a topic the rows outside
+    their band come first. The words are in the tooltip and in the notes below."""
     if not rows:
         return ""
     esc = html.escape
-    items, notes = [], []
+    groups: dict[str, list[dict[str, Any]]] = {}
     for r in rows:
-        status = r["status"]
-        chip = "ok" if status == "inside" else "none" if status == "no data" else "off"
-        tip = f"{r['title']}: {r.get('summary') or ''}. Band {r.get('band') or ''}. {r['note']}"
-        picture = (_spark(r) if r.get("track") else _bullet(r)) or (
-            f"<svg class=bm-pic viewBox='0 0 {SPARK_W} {SPARK_H}' aria-hidden=true></svg>")  # no data: the row keeps its shape
-        items.append(
-            f"<a class=bm-row href='{_benchmark_href(r['id'])}' title='{esc(tip)}'>"
-            f"<span class=bm-title>{esc(r['title'])}</span><span class=bm-picbox>{picture}</span>"
-            f"<span class=bm-value>{esc(r.get('display_value') or '–')}</span><span class='bm-chip {chip}'>{esc(status)}</span></a>")
-        notes.append(f"<li><b>{esc(r['title'])}</b>: {esc(r.get('summary') or '')}. Band {esc(r.get('band') or '')}. {esc(r['note'])} "
-                     f"<span class=muted>Sources: {esc('; '.join(r.get('sources') or []))}</span></li>")
+        groups.setdefault(str(r.get("group") or "Benchmarks"), []).append(r)
+    off = lambda r: r["status"] not in ("inside", "no data")  # noqa: E731
+    items, notes = [], []
+    for group, members in groups.items():
+        inside = sum(1 for r in members if r["status"] == "inside")
+        if len(groups) > 1:
+            items.append(f"<div class=bm-group>{esc(group)}<span>{inside} of {len(members)} inside</span></div>")
+        for r in sorted(members, key=lambda r: not off(r)):
+            status = r["status"]
+            chip = "ok" if status == "inside" else "none" if status == "no data" else "off"
+            tip = f"{r['title']}: {r.get('summary') or ''}. Band {r.get('band') or ''}. {r['note']}"
+            picture = (_spark(r) if r.get("track") else _bullet(r)) or (
+                f"<svg class=bm-pic viewBox='0 0 {SPARK_W} {SPARK_H}' aria-hidden=true></svg>")  # no data: the row keeps its shape
+            items.append(
+                f"<a class=bm-row href='{_benchmark_href(r['id'])}' title='{esc(tip)}'>"
+                f"<span class=bm-title>{esc(r['title'])}</span><span class=bm-picbox>{picture}</span>"
+                f"<span class=bm-value>{esc(r.get('display_value') or '–')}</span><span class='bm-chip {chip}'>{esc(status)}</span></a>")
+            notes.append(f"<li><b>{esc(r['title'])}</b>: {esc(r.get('summary') or '')}. Band {esc(r.get('band') or '')}. {esc(r['note'])} "
+                         f"<span class=muted>Sources: {esc('; '.join(r.get('sources') or []))}</span></li>")
+    inside = sum(1 for r in rows if r["status"] == "inside")
     return ("<section class=card id=benchmarks-panel><header><h3>Benchmarks</h3><span class=muted style='font-size:12px'>"
-            "run against its target band (shaded) · click a row for its chart</span></header>"
+            f"{inside} of {len(rows)} inside their target band (shaded) · click a row for its chart</span></header>"
             f"<div class=bm-list>{''.join(items)}</div>"
             f"<details class=bm-notes><summary>Where each leaves the band, the bands and their sources</summary><ul>{''.join(notes)}</ul></details></section>")
 
@@ -2286,7 +2313,7 @@ def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, pl
         disease_map = pool.submit(render_disease_map, run, canvas, out / "maps", fps=fps, log=log)
         jobs_part = pool.submit(build_jobs_section, run, canvas, out / "maps", dataset=dataset, repo=repo, project=project,
                                 fps=fps, log=log)
-        payload = build_payload(run)
+        payload = build_payload(run, dataset)
         log(f"charts: {len(payload['charts'])}, tables: {len(payload['tables'])}")
         maps = location_maps.result() + trade_maps.result() + promotion_map.result()
         pages.result()
@@ -2308,18 +2335,25 @@ def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, pl
     payload["tables"] += art_tables
     log(f"art: {len(art_charts)} charts" if art_charts else "art: no works of art in the dataset; left out")
     run.benchmark_rows = benchmark_rows(run, knowledge)
-    write_disease_page(run, out, disease_map.result(), log)
+    disease_videos = disease_map.result()
+    write_disease_page(run, out, disease_videos, log)
     write_great_sites_page(run, out, dataset=dataset, repo=repo, log=log)
     from prosper_or_perish_constructor.run_report_migration import write_migration_page
 
     write_migration_page(run, out, dataset=dataset, log=log)
     placed = overview(run, out, maps, payload, knowledge, dataset, log, intros)
-    page = write_page(run, out, maps, payload, placed, intros)
+    extra_videos = [*(disease_videos or [])]
+    if (out / "maps" / "food_months.mp4").is_file():  # the food page's video (run_report_food)
+        extra_videos.append({"key": "food_months", "title": "Food stores", "subtitle": "Months of food in each province's store",
+                             "video": "maps/food_months.mp4", "poster": "maps/food_months.png"})
+    page = write_page(run, out, maps, payload, placed, intros, extra_videos)
     (out / "report.json").write_text(json.dumps({
         "playthrough_id": run.playthrough_id, "name": run.name, "years": run.years, "saves": run.snapshots.height,
         "maps": maps, "charts": [{"key": c["key"], "section": c["section"], "title": c["title"]} for c in payload["charts"]],
         "tables": [{"key": t["key"], "section": t["section"], "title": t["title"]} for t in payload["tables"]],
         "goods_page": (out / "goods.html").is_file(),
+        "trade_page": (out / "trade.html").is_file(),
+        "towns_page": (out / "towns.html").is_file(),
         "food_page": (out / "food.html").is_file(),
         "budget_page": (out / "budget.html").is_file(),
         "knowledge_page": (out / "knowledge.html").is_file(),

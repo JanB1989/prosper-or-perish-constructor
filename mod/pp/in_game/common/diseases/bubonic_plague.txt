@@ -342,12 +342,12 @@ bubonic_plague = {
 	}
 
 	# If untreated, the mortality rate is between 40% and 70%
-	mortality_rate = { # PP 2026-12-09 (vanilla { 0.3 0.6 })
+	mortality_rate = { # PP 2026-12-10 (vanilla { 0.3 0.6 })
 		if = {
 			limit = { situation:black_death = { situation_has_ended = no } }
 			value = { 0.45 0.55 }
 		}
-		else = { value = { 0.34 0.42 } }
+		else = { value = { 0.17 0.21 } }
 	}
 
 	character_trait = bubonic_plague_trait

@@ -1,11 +1,11 @@
 ﻿# >>> eu5-building-pipeline:fiber_dressing_yard:building
 fiber_dressing_yard = {
 is_foreign = no
-increase_per_level_cost = 0.08
+increase_per_level_cost = 0.03
 price = pp_fiber_dressing_yard_price
 max_levels = farm_capacity_max_fiber_dressing_yard
 pop_type = laborers
-employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+employment_size = 0.92   # [building_scaling.employment_cut] reference 1.15
 category = rgo_building_category
 custom_tags = { farming_capacity }
 icon = fiber_dressing_yard
@@ -17,7 +17,6 @@ obsolete = fiber_crops_farm
 build_time = workshop_build_time
 construction_demand = workshop_construction
 ai_forbid_shutdown = no
-forbidden_for_estates = no
 important_for_AI = no
 
 location_potential = {
@@ -71,8 +70,9 @@ raw_modifier = {
   local_population_capacity = -5
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	modifier = {
-		local_laborers_desired_pop = 3.2 # job_room
+		local_laborers_desired_pop = 3.68 # job_room
 		local_fiber_crops_output_modifier = 0.0015 # level scaling (config/level_scaling.toml)
 	}
 ai_construct_weight = {

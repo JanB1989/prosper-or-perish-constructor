@@ -54,17 +54,17 @@ building:
 
     unique_production_methods = {
         pp_clay_pit_base_clay = {
-            manual_labor = 0.03
+            manual_labor = 0.028
             produced = clay
-            output = 0.3
+            output = 0.285
                 category = building_maintenance
             }
             pp_clay_pit_maintenance = {
                 produced = clay
-                output = 1.44
-                lumber = 0.2
-                livestock = 0.087
-                manual_labor = 0.19
+                output = 1.368
+                lumber = 0.19
+                livestock = 0.083
+                manual_labor = 0.18
                 category = building_maintenance
             }
         }

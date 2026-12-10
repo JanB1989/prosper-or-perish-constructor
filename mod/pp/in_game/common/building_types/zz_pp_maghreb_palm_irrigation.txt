@@ -103,7 +103,8 @@ unique_production_methods = {
         category = building_maintenance
     }
 }
-increase_per_level_cost = 0.19
+increase_per_level_cost = 0.11
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 }
 # <<< eu5-building-pipeline:maghreb_palm_irrigation:building

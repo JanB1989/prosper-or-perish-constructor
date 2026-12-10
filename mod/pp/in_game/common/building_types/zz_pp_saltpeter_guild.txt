@@ -3,7 +3,7 @@ REPLACE:saltpeter_guild = {
 startup_ramp_target = guild_startup_ramp_target
 is_foreign = no
 # Non-raw producer: double price and triple level cost (2026-09-30, urbanisation brake).
-increase_per_level_cost = 0.41
+increase_per_level_cost = 0.24
 price = pp_saltpeter_guild_price
 pop_type = burghers
 max_levels = guild_max_level
@@ -48,6 +48,7 @@ unique_production_methods = {
 custom_tags = { guild }
 construction_demand = guild_construction
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	modifier = {
 		local_burghers_desired_pop = 0.4 # job_room
 		local_saltpeter_output_modifier = -0.00875 # level scaling (config/level_scaling.toml)

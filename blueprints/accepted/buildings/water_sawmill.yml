@@ -46,7 +46,7 @@ building:
     increase_per_level_cost = 0.26
     max_levels = forest_capacity_max_water_sawmill
     pop_type = laborers
-    employment_size = 1
+    employment_size = 1.15  # tier step, cut at finalize (2026-12-10, Jan: an upgrade employs a bit more than lumber_mill)
     category = rgo_building_category
     custom_tags = { forest_capacity }
     icon = water_sawmill
@@ -75,9 +75,9 @@ building:
 
     unique_production_methods = {
         pp_water_sawmill_base_lumber = {
-            manual_labor = 0.028
+            manual_labor = 0.029
             produced = lumber
-            output = 0.079
+            output = 0.081
             category = building_maintenance
         }
     }

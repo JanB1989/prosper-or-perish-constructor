@@ -1,7 +1,8 @@
 ﻿# >>> eu5-building-pipeline:camel_stud:building
 camel_stud = {
 is_foreign = no
-increase_per_level_cost = 0.08
+increase_per_level_cost = 0.03
+price = pp_camel_stud_price
 pop_type = laborers
 max_levels = farm_capacity_max_camel_stud
 employment_size = 1.25
@@ -19,7 +20,6 @@ town = yes
 city = yes
 megalopolis = yes
 obsolete = camel_herders
-forbidden_for_estates = no # every production building is open to estates (Jan 2026-11-22)
 ai_forbid_shutdown = no
 build_time = workshop_build_time
 construction_demand = workshop_construction
@@ -107,5 +107,6 @@ modifier = {
 	local_camels_output_modifier = -0.00111 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 }
 # <<< eu5-building-pipeline:camel_stud:building

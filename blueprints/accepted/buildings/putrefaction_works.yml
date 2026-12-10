@@ -37,12 +37,12 @@ building:
     }
     unique_production_methods = {
         pp_putrefaction_works_demands = {
-            pottery = 0.5
-            livestock = 1.01
-            manual_labor = 0.39
+            pottery = 0.58
+            livestock = 1.172
+            manual_labor = 0.452
             produced = saltpeter
-            output = 2.0
-            debug_max_profit = 0.75
+            output = 2.32
+            debug_max_profit = 0.87
             category = manufactory_input
         }
     }

@@ -192,7 +192,7 @@ building:
         }
 
         modifier = {
-            local_monthly_food = 1.575   # 2026-11-28 (Jan's food set): x0.9, was 1.75
+            local_monthly_food = 1.228   # 2026-11-28 (Jan's food set): x0.9, was 1.75
             local_food_capacity = 50
             local_merchant_capacity = 0.010
             local_peasants_estate_power = 0.050

@@ -352,22 +352,49 @@ pp_gs_age3_cotton__pp_cotton_plantation_site = {
 	OR = {
 		OR = { raw_material = goods:cotton pp_great_site_allows_cotton_age_3 = yes }
 		AND = {
-			NOR = {
-				vegetation = desert
-				vegetation = jungle
-				vegetation = ha1300_veg_coniferous_forest
-				vegetation = ha1300_veg_swamp
-				has_location_modifier = pp_wb_fertility_very_low
+			OR = {
+				has_location_modifier = pp_wb_fertility_moderate
+				has_location_modifier = pp_wb_fertility_high
+				has_location_modifier = pp_wb_fertility_very_high
+			}
+			NOT = {
+				OR = {
+					vegetation = jungle
+					vegetation = ha1300_veg_swamp
+					vegetation = ha1300_veg_tundra
+					vegetation = sparse
+					vegetation = desert
+				}
+			}
+			OR = {
+				climate = subtropical
+				climate = ha1300_climate_subtropical_monsoon
+				climate = ha1300_climate_savanna
+				climate = hot_semi_arid
 			}
 			OR = {
 				AND = {
-					OR = { climate = subtropical climate = ha1300_climate_subtropical_monsoon climate = ha1300_climate_savanna climate = ha1300_climate_tropical_monsoon climate = hot_semi_arid climate = mediterranean }
-					OR = { topography = flatland topography = ha1300_topo_rolling topography = ha1300_topo_valleys topography = ha1300_topo_floodplains topography = ha1300_topo_deltas topography = plateau }
+					OR = {
+						topography = flatland
+						topography = ha1300_topo_rolling
+						topography = ha1300_topo_valleys
+						topography = ha1300_topo_floodplains
+						topography = ha1300_topo_deltas
+					}
 				}
 				AND = {
-					OR = { climate = arid climate = hot_semi_arid }
-					pp_navigation_has_river = yes
-					OR = { topography = flatland topography = ha1300_topo_rolling topography = ha1300_topo_valleys topography = ha1300_topo_floodplains topography = ha1300_topo_deltas }
+					topography = hills
+					OR = {
+						has_location_modifier = pp_wb_fertility_high
+						has_location_modifier = pp_wb_fertility_very_high
+					}
+					NOT = {
+						climate = ha1300_climate_savanna
+					}
+				}
+				AND = {
+					topography = plateau
+					climate = hot_semi_arid
 				}
 			}
 		}
@@ -573,9 +600,19 @@ pp_gs_age3_olives__pp_olive_farm_location_potential = {
 
 pp_gs_age3_olives__pp_olive_farmstead_new_sites = {
 	is_ownable = yes
-	pp_gs_age3_olives__pp_general_farmable_food_location_potential = yes
-	OR = { climate = cold_semi_arid climate = hot_semi_arid }
-	OR = { region = region:iberia_region region = region:maghreb_region region = region:crescent_region region = region:egypt_region }
+	OR = {
+		AND = {
+			pp_gs_age3_olives__pp_general_farmable_food_location_potential = yes
+			OR = { climate = cold_semi_arid climate = hot_semi_arid }
+			OR = { region = region:iberia_region region = region:maghreb_region region = region:crescent_region region = region:egypt_region }
+		}
+		AND = {
+			pp_gs_age3_olives__pp_general_farmable_food_location_potential = yes
+			OR = { climate = arid climate = cold_semi_arid climate = hot_semi_arid }
+			OR = { region = region:aridoamerica_region region = region:mesoamerica_region region = region:andes_region region = region:la_plata_region region = region:chaco_region }
+			NOT = { topography = mountains }
+		}
+	}
 }
 
 pp_gs_age3_potato__pp_general_farmable_food_location_potential = {
@@ -662,47 +699,98 @@ pp_gs_age3_rice__pp_rice_farm_location_potential = {
 
 pp_gs_age3_rice__pp_rice_farmstead_new_sites = {
 	is_ownable = yes
-	pp_gs_age3_rice__pp_general_farmable_food_location_potential = yes
 	OR = {
-		has_river = yes
-		is_adjacent_to_lake = yes
-		topography = wetlands
-		topography = ha1300_topo_floodplains
-		topography = ha1300_topo_deltas
-		vegetation = ha1300_veg_marsh
-		vegetation = ha1300_veg_swamp
+		AND = {
+			pp_gs_age3_rice__pp_general_farmable_food_location_potential = yes
+			OR = {
+				has_river = yes
+				is_adjacent_to_lake = yes
+				topography = wetlands
+				topography = ha1300_topo_floodplains
+				topography = ha1300_topo_deltas
+				vegetation = ha1300_veg_marsh
+				vegetation = ha1300_veg_swamp
+			}
+			OR = { climate = arid climate = hot_semi_arid }
+		}
+		AND = {
+			pp_gs_age3_rice__pp_general_farmable_food_location_potential = yes
+			OR = { climate = tropical climate = ha1300_climate_tropical_monsoon climate = subtropical climate = ha1300_climate_subtropical_monsoon climate = ha1300_climate_highland_monsoon }
+		}
 	}
-	OR = { climate = arid climate = hot_semi_arid }
 }
 
 pp_gs_age3_sugar__pp_sugar_plantation_site = {
 	OR = {
 		OR = { raw_material = goods:sugar pp_great_site_allows_sugar_age_3 = yes }
 		AND = {
-			OR = { topography = flatland topography = ha1300_topo_rolling topography = ha1300_topo_valleys topography = ha1300_topo_floodplains topography = ha1300_topo_deltas topography = wetlands }
-			NOR = {
-				vegetation = desert
-				vegetation = sparse
-				vegetation = ha1300_veg_scrubland
-				vegetation = ha1300_veg_tundra
-				has_location_modifier = pp_wb_fertility_very_low
-			}
 			OR = {
-				is_coastal = yes
-				pp_navigation_has_river = yes
+				has_location_modifier = pp_wb_fertility_moderate
+				has_location_modifier = pp_wb_fertility_high
+				has_location_modifier = pp_wb_fertility_very_high
+			}
+			NOT = {
+				OR = {
+					vegetation = desert
+					vegetation = sparse
+					vegetation = ha1300_veg_scrubland
+					vegetation = ha1300_veg_tundra
+					vegetation = ha1300_veg_coniferous_forest
+					vegetation = ha1300_veg_savanna
+				}
 			}
 			OR = {
 				AND = {
-					OR = { climate = tropical climate = ha1300_climate_tropical_monsoon climate = ha1300_climate_savanna }
 					OR = {
-						NOT = { vegetation = jungle }
-						pp_is_sea_coast = yes
+						climate = tropical
+						climate = ha1300_climate_tropical_monsoon
+						climate = ha1300_climate_savanna
+						climate = ha1300_climate_subtropical_monsoon
+					}
+					OR = {
+						AND = {
+							is_coastal = yes
+							OR = {
+								topography = flatland
+								topography = ha1300_topo_rolling
+								topography = ha1300_topo_valleys
+								topography = ha1300_topo_floodplains
+								topography = ha1300_topo_deltas
+								topography = wetlands
+								topography = hills
+							}
+						}
+						AND = {
+							OR = {
+								pp_navigation_river_level_3 = yes
+								pp_navigation_river_level_4 = yes
+								pp_navigation_river_level_5 = yes
+							}
+							OR = {
+								topography = flatland
+								topography = ha1300_topo_rolling
+								topography = ha1300_topo_valleys
+								topography = ha1300_topo_floodplains
+								topography = ha1300_topo_deltas
+								topography = wetlands
+							}
+							NOT = {
+								vegetation = jungle
+							}
+						}
 					}
 				}
 				AND = {
-					OR = { climate = subtropical climate = ha1300_climate_subtropical_monsoon }
-					OR = { topography = ha1300_topo_floodplains topography = ha1300_topo_deltas topography = wetlands }
-					NOT = { vegetation = jungle }
+					climate = subtropical
+					OR = {
+						topography = ha1300_topo_floodplains
+						topography = ha1300_topo_deltas
+					}
+					OR = {
+						pp_navigation_river_level_3 = yes
+						pp_navigation_river_level_4 = yes
+						pp_navigation_river_level_5 = yes
+					}
 				}
 			}
 		}
@@ -713,21 +801,37 @@ pp_gs_age3_tobacco__pp_tobacco_plantation_site = {
 	OR = {
 		OR = { raw_material = goods:tobacco pp_great_site_allows_tobacco_age_3 = yes }
 		AND = {
-			OR = { climate = tropical climate = ha1300_climate_tropical_monsoon climate = ha1300_climate_savanna climate = subtropical climate = ha1300_climate_subtropical_monsoon climate = mediterranean }
-			OR = { topography = flatland topography = ha1300_topo_rolling topography = ha1300_topo_valleys topography = ha1300_topo_floodplains topography = ha1300_topo_deltas topography = hills }
-			NOR = {
-				vegetation = desert
-				vegetation = sparse
-				vegetation = ha1300_veg_scrubland
-				vegetation = ha1300_veg_tundra
-				vegetation = ha1300_veg_swamp
-				vegetation = ha1300_veg_marsh
-				vegetation = jungle
-			}
 			OR = {
-				has_location_modifier = pp_wb_fertility_moderate
 				has_location_modifier = pp_wb_fertility_high
 				has_location_modifier = pp_wb_fertility_very_high
+			}
+			OR = {
+				climate = subtropical
+				climate = ha1300_climate_subtropical_monsoon
+				climate = tropical
+				climate = ha1300_climate_tropical_monsoon
+				climate = ha1300_climate_savanna
+			}
+			OR = {
+				topography = flatland
+				topography = ha1300_topo_rolling
+				topography = ha1300_topo_valleys
+				topography = ha1300_topo_floodplains
+				topography = hills
+			}
+			NOT = {
+				OR = {
+					vegetation = desert
+					vegetation = sparse
+					vegetation = ha1300_veg_scrubland
+					vegetation = ha1300_veg_tundra
+					vegetation = ha1300_veg_swamp
+					vegetation = jungle
+				}
+			}
+			OR = {
+				is_coastal = yes
+				pp_navigation_has_river = yes
 			}
 		}
 	}
@@ -940,17 +1044,27 @@ pp_gs_age4_olives__pp_olive_farm_location_potential = {
 
 pp_gs_age4_olives__pp_olive_farmstead_new_sites = {
 	is_ownable = yes
-	pp_gs_age4_olives__pp_general_farmable_food_location_potential = yes
-	OR = { climate = cold_semi_arid climate = hot_semi_arid }
-	OR = { region = region:iberia_region region = region:maghreb_region region = region:crescent_region region = region:egypt_region }
+	OR = {
+		AND = {
+			pp_gs_age4_olives__pp_general_farmable_food_location_potential = yes
+			OR = { climate = cold_semi_arid climate = hot_semi_arid }
+			OR = { region = region:iberia_region region = region:maghreb_region region = region:crescent_region region = region:egypt_region }
+		}
+		AND = {
+			pp_gs_age4_olives__pp_general_farmable_food_location_potential = yes
+			OR = { climate = arid climate = cold_semi_arid climate = hot_semi_arid }
+			OR = { region = region:aridoamerica_region region = region:mesoamerica_region region = region:andes_region region = region:la_plata_region region = region:chaco_region }
+			NOT = { topography = mountains }
+		}
+	}
 }
 
 pp_gs_age4_olives__pp_olive_rotations_new_sites = {
 	is_ownable = yes
 	pp_gs_age4_olives__pp_general_farmable_food_location_potential = yes
-	OR = { climate = arid climate = cold_semi_arid climate = hot_semi_arid }
-	OR = { region = region:aridoamerica_region region = region:mesoamerica_region region = region:andes_region region = region:la_plata_region region = region:chaco_region }
-	NOT = { topography = mountains }
+	OR = { climate = oceanic climate = subtropical }
+	OR = { topography = hills topography = ha1300_topo_valleys topography = ha1300_topo_rolling }
+	OR = { region = region:italy_region region = region:iberia_region region = region:balkan_region }
 }
 
 pp_gs_age4_potato__pp_general_farmable_food_location_potential = {
@@ -1037,6 +1151,29 @@ pp_gs_age4_rice__pp_rice_farm_location_potential = {
 
 pp_gs_age4_rice__pp_rice_farmstead_new_sites = {
 	is_ownable = yes
+	OR = {
+		AND = {
+			pp_gs_age4_rice__pp_general_farmable_food_location_potential = yes
+			OR = {
+				has_river = yes
+				is_adjacent_to_lake = yes
+				topography = wetlands
+				topography = ha1300_topo_floodplains
+				topography = ha1300_topo_deltas
+				vegetation = ha1300_veg_marsh
+				vegetation = ha1300_veg_swamp
+			}
+			OR = { climate = arid climate = hot_semi_arid }
+		}
+		AND = {
+			pp_gs_age4_rice__pp_general_farmable_food_location_potential = yes
+			OR = { climate = tropical climate = ha1300_climate_tropical_monsoon climate = subtropical climate = ha1300_climate_subtropical_monsoon climate = ha1300_climate_highland_monsoon }
+		}
+	}
+}
+
+pp_gs_age4_rice__pp_rice_rotations_new_sites = {
+	is_ownable = yes
 	pp_gs_age4_rice__pp_general_farmable_food_location_potential = yes
 	OR = {
 		has_river = yes
@@ -1047,13 +1184,8 @@ pp_gs_age4_rice__pp_rice_farmstead_new_sites = {
 		vegetation = ha1300_veg_marsh
 		vegetation = ha1300_veg_swamp
 	}
-	OR = { climate = arid climate = hot_semi_arid }
-}
-
-pp_gs_age4_rice__pp_rice_rotations_new_sites = {
-	is_ownable = yes
-	pp_gs_age4_rice__pp_general_farmable_food_location_potential = yes
-	OR = { climate = tropical climate = ha1300_climate_tropical_monsoon climate = subtropical climate = ha1300_climate_subtropical_monsoon climate = ha1300_climate_highland_monsoon }
+	OR = { climate = cold_arid climate = cold_semi_arid climate = ha1300_climate_dry_summer_continental }
+	NOT = { OR = { topography = mountains topography = plateau } }
 }
 
 pp_gs_age4_wheat__pp_general_farmable_food_location_potential = {
@@ -1263,25 +1395,27 @@ pp_gs_age5_olives__pp_olive_farm_location_potential = {
 
 pp_gs_age5_olives__pp_olive_farmstead_new_sites = {
 	is_ownable = yes
-	pp_gs_age5_olives__pp_general_farmable_food_location_potential = yes
-	OR = { climate = cold_semi_arid climate = hot_semi_arid }
-	OR = { region = region:iberia_region region = region:maghreb_region region = region:crescent_region region = region:egypt_region }
-}
-
-pp_gs_age5_olives__pp_olive_model_farm_new_sites = {
-	is_ownable = yes
-	pp_gs_age5_olives__pp_general_farmable_food_location_potential = yes
-	OR = { climate = oceanic climate = subtropical }
-	OR = { topography = hills topography = ha1300_topo_valleys topography = ha1300_topo_rolling }
-	OR = { region = region:italy_region region = region:iberia_region region = region:balkan_region }
+	OR = {
+		AND = {
+			pp_gs_age5_olives__pp_general_farmable_food_location_potential = yes
+			OR = { climate = cold_semi_arid climate = hot_semi_arid }
+			OR = { region = region:iberia_region region = region:maghreb_region region = region:crescent_region region = region:egypt_region }
+		}
+		AND = {
+			pp_gs_age5_olives__pp_general_farmable_food_location_potential = yes
+			OR = { climate = arid climate = cold_semi_arid climate = hot_semi_arid }
+			OR = { region = region:aridoamerica_region region = region:mesoamerica_region region = region:andes_region region = region:la_plata_region region = region:chaco_region }
+			NOT = { topography = mountains }
+		}
+	}
 }
 
 pp_gs_age5_olives__pp_olive_rotations_new_sites = {
 	is_ownable = yes
 	pp_gs_age5_olives__pp_general_farmable_food_location_potential = yes
-	OR = { climate = arid climate = cold_semi_arid climate = hot_semi_arid }
-	OR = { region = region:aridoamerica_region region = region:mesoamerica_region region = region:andes_region region = region:la_plata_region region = region:chaco_region }
-	NOT = { topography = mountains }
+	OR = { climate = oceanic climate = subtropical }
+	OR = { topography = hills topography = ha1300_topo_valleys topography = ha1300_topo_rolling }
+	OR = { region = region:italy_region region = region:iberia_region region = region:balkan_region }
 }
 
 pp_gs_age5_potato__pp_general_farmable_food_location_potential = {
@@ -1368,20 +1502,28 @@ pp_gs_age5_rice__pp_rice_farm_location_potential = {
 
 pp_gs_age5_rice__pp_rice_farmstead_new_sites = {
 	is_ownable = yes
-	pp_gs_age5_rice__pp_general_farmable_food_location_potential = yes
 	OR = {
-		has_river = yes
-		is_adjacent_to_lake = yes
-		topography = wetlands
-		topography = ha1300_topo_floodplains
-		topography = ha1300_topo_deltas
-		vegetation = ha1300_veg_marsh
-		vegetation = ha1300_veg_swamp
+		AND = {
+			pp_gs_age5_rice__pp_general_farmable_food_location_potential = yes
+			OR = {
+				has_river = yes
+				is_adjacent_to_lake = yes
+				topography = wetlands
+				topography = ha1300_topo_floodplains
+				topography = ha1300_topo_deltas
+				vegetation = ha1300_veg_marsh
+				vegetation = ha1300_veg_swamp
+			}
+			OR = { climate = arid climate = hot_semi_arid }
+		}
+		AND = {
+			pp_gs_age5_rice__pp_general_farmable_food_location_potential = yes
+			OR = { climate = tropical climate = ha1300_climate_tropical_monsoon climate = subtropical climate = ha1300_climate_subtropical_monsoon climate = ha1300_climate_highland_monsoon }
+		}
 	}
-	OR = { climate = arid climate = hot_semi_arid }
 }
 
-pp_gs_age5_rice__pp_rice_model_farm_new_sites = {
+pp_gs_age5_rice__pp_rice_rotations_new_sites = {
 	is_ownable = yes
 	pp_gs_age5_rice__pp_general_farmable_food_location_potential = yes
 	OR = {
@@ -1395,12 +1537,6 @@ pp_gs_age5_rice__pp_rice_model_farm_new_sites = {
 	}
 	OR = { climate = cold_arid climate = cold_semi_arid climate = ha1300_climate_dry_summer_continental }
 	NOT = { OR = { topography = mountains topography = plateau } }
-}
-
-pp_gs_age5_rice__pp_rice_rotations_new_sites = {
-	is_ownable = yes
-	pp_gs_age5_rice__pp_general_farmable_food_location_potential = yes
-	OR = { climate = tropical climate = ha1300_climate_tropical_monsoon climate = subtropical climate = ha1300_climate_subtropical_monsoon climate = ha1300_climate_highland_monsoon }
 }
 
 pp_gs_age5_wheat__pp_general_farmable_food_location_potential = {

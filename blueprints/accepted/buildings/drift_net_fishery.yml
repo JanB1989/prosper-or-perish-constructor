@@ -81,13 +81,13 @@ building:
             category = building_maintenance
         }
         pp_drift_net_fishery_coastal_drift_nets = {
-            fiber_crops = 0.172 # hemp and flax nets and cordage
-            cloth = 0.034 # small sails and net patches
-            salt = 0.049 # brine and shore curing
-            lumber = 0.054 # floats, cask staves, light repairs
-            manual_labor = 0.115
+            fiber_crops = 0.103 # hemp and flax nets and cordage
+            cloth = 0.02 # small sails and net patches
+            salt = 0.029 # brine and shore curing
+            lumber = 0.032 # floats, cask staves, light repairs
+            manual_labor = 0.069
             produced = fish
-            output = 1.24
+            output = 0.74
             debug_max_profit = 0
             category = building_maintenance
         }

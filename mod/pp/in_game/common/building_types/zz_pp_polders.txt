@@ -10,7 +10,7 @@ REPLACE:polders = {
   # side effect: estates never pick this type for their own construction.
   country_potential = { always = yes }
   max_levels = pp_wb_cap_polders
-  increase_per_level_cost = 0.05
+  increase_per_level_cost = 0.03
   pop_type = laborers
   category = infrastructure_category
   employment_size = 0

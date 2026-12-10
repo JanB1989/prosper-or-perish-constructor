@@ -144,6 +144,8 @@ def test_vanilla_production_blueprint_employment_sizes_use_50_pop_steps() -> Non
         )
         # manufacturing tiers (2026-10-06, Jan): tiers 2+ employ x1.15/1.3/1.45 of the cut size, written directly (the
         # cut skips them); the cut size stays on the 50-pop steps and the value is that size x the tier factor
+        if "tier step" in (match or ""):  # tier steps 2026-12-10 (test_tier_employment_step.py): the size before the comment
+            match = match.split("#", 1)[0].strip()
         tier = MANUFACTURING_TIER_EMPLOYMENT.match(match or "")
         if tier:
             size, base, factor = (float(tier[k]) for k in ("size", "base", "factor"))

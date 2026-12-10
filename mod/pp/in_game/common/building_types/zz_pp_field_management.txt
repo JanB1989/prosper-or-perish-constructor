@@ -6,7 +6,7 @@ is_indestructible = yes
 # side effect: estates never pick this type for their own construction.
 country_potential = { always = yes }
 max_levels = pp_wb_cap_field_management
-increase_per_level_cost = 0.10
+increase_per_level_cost = 0.06
 pop_type = peasants
 employment_size = 0.20
 price = pp_field_management_price

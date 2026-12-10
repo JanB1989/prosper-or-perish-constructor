@@ -1,7 +1,8 @@
 ﻿# >>> eu5-building-pipeline:camel_herders:building
 camel_herders = {
 is_foreign = no
-increase_per_level_cost = 0.08
+increase_per_level_cost = 0.03
+price = pp_camel_herders_price
 pop_type = laborers
 max_levels = farm_capacity_max_camel_herders
 employment_size = 1.25
@@ -21,7 +22,6 @@ megalopolis = yes
 build_time = rural_build_time
 construction_demand = basic_construction_needs
 ai_forbid_shutdown = no
-forbidden_for_estates = no
 important_for_AI = no
 
 location_potential = {
@@ -112,5 +112,6 @@ modifier = {
 	local_camels_output_modifier = -0.00389 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 }
 # <<< eu5-building-pipeline:camel_herders:building

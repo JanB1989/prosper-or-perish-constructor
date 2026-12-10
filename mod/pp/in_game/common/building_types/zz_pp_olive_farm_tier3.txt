@@ -1,10 +1,11 @@
 ﻿# >>> eu5-building-pipeline:olive_model_farm:building
 olive_model_farm = {
 is_foreign = no
-increase_per_level_cost = 0.11
+increase_per_level_cost = 0.05
+price = pp_olive_model_farm_price
 max_levels = farm_capacity_max_olive_model_farm
 pop_type = peasants
-employment_size = 2
+employment_size = 2.2
 category = village_category
 custom_tags = { farming_capacity pp_food_security_priority pp_staple_food_priority }
 icon = olive_model_farm
@@ -13,7 +14,8 @@ town = yes
 city = yes
 megalopolis = yes
 obsolete = olive_rotations
-forbidden_for_estates = no
+obsolete = olive_farmstead
+obsolete = olive_farm
 ai_forbid_shutdown = no
 build_time = workshop_build_time
 construction_demand = workshop_construction
@@ -23,7 +25,6 @@ location_potential = {
         pp_gs_age5_olives__pp_olive_farm_location_potential = yes
         pp_gs_age5_olives__pp_olive_farmstead_new_sites = yes
         pp_gs_age5_olives__pp_olive_rotations_new_sites = yes
-        pp_gs_age5_olives__pp_olive_model_farm_new_sites = yes
     }
 }
 country_potential = {
@@ -49,22 +50,27 @@ ai_construct_weight = {
     add = { value = 14 subtract = pp_location_stored_months divide = 14 min = 0 max = 1 multiply = 120 }
     # spread out: every farm level already here makes the next one less wanted
     subtract = { value = modifier:local_pp_farm_levels max = 30 multiply = 4 }
-    # upgrade where the previous tier stands ([age_food] upgrade_weight): the engine scores a replacement with a
-    # near-zero upgrade utility, so the weight carries it
-    if = { limit = { has_building = building_type:olive_rotations } add = 200 }
+    # hands: the more subsistence peasants live here, the more a farm is wanted
+    add = { value = pp_subsistence_peasants divide = 5 max = 1 multiply = 100 }
+    # upgrade where a lower tier of the line stands ([age_food] upgrade_weight): the engine scores a replacement
+    # with a near-zero upgrade utility, so the weight carries it; only where subsistence peasants can take the
+    # places the upgrade adds
+    if = { limit = { OR = { has_building = building_type:olive_farm has_building = building_type:olive_farmstead has_building = building_type:olive_rotations } pp_subsistence_peasants >= 0.25 } add = 200 }
     divide = { value = scope:owner.monthly_income_total add = 10 }
     # the AI answers a low province store (pp_food_urgency_weight, flat)
     add = pp_food_urgency_weight
     add = pp_market_short_olives
+    # no hands: where no subsistence peasants are left the AI adds no farm level (an upgrade is judged above)
+    if = { limit = { pp_subsistence_peasants < 0.25 NOR = { has_building = building_type:olive_farm has_building = building_type:olive_farmstead has_building = building_type:olive_rotations } } multiply = 0 subtract = 10000 }
 }
 
 unique_production_methods = {
     pp_olive_model_farm_base = {
         icon_type = building_type
         icon = olive_model_farm
-        manual_labor = 0.014
+        manual_labor = 0.016
         produced = olives
-        output = 0.071
+        output = 0.078
         category = building_maintenance
     }
 }
@@ -77,13 +83,13 @@ unique_production_methods = {
     pp_olive_model_farm_beam_press = {
         icon_type = building_type
         icon = olive_model_farm
-        tools = 0.029
-        livestock = 0.085
-        lumber = 0.11
-        pottery = 0.21
-        manual_labor = 0.054
+        tools = 0.032
+        livestock = 0.094
+        lumber = 0.12
+        pottery = 0.23
+        manual_labor = 0.061
         produced = olives
-        output = 0.742
+        output = 0.817
         debug_max_profit = 0
         category = building_maintenance
     }
@@ -104,10 +110,10 @@ unique_production_methods = {
     pp_olive_model_farm_provision = {
         icon_type = goods
         icon = olives
-        olives = 0.012
+        olives = 0.013
         produced = local_food
-        output = 3.788
-        debug_max_profit = 100.828
+        output = 3.258
+        debug_max_profit = 79.844
         category = building_maintenance
     }
 }
@@ -119,11 +125,12 @@ raw_modifier = {
 }
 
 modifier = {
-    local_monthly_food = 3.1
+    local_monthly_food = 0.575
     local_food_capacity = 50
     local_laborers_desired_pop = 0
     local_olives_output_modifier = -0.00073 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 }
 # <<< eu5-building-pipeline:olive_model_farm:building

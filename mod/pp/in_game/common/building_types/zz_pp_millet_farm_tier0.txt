@@ -3,7 +3,8 @@ millet_farm = {
 audio_tier = 1
 startup_ramp_target = rural_startup_ramp_target
 is_foreign = no
-increase_per_level_cost = 0.07
+increase_per_level_cost = 0.03
+price = pp_millet_farm_price
 max_levels = farm_capacity_max_millet_farm
 pop_type = peasants
 employment_size = 1.25
@@ -14,7 +15,6 @@ rural_settlement = yes
 town = yes
 city = yes
 megalopolis = yes
-forbidden_for_estates = no
 ai_forbid_shutdown = no
 build_time = village_build_time
 construction_demand = village_construction
@@ -39,10 +39,14 @@ ai_construct_weight = {
     add = { value = 14 subtract = pp_location_stored_months divide = 14 min = 0 max = 1 multiply = 120 }
     # spread out: every farm level already here makes the next one less wanted
     subtract = { value = modifier:local_pp_farm_levels max = 30 multiply = 4 }
+    # hands: the more subsistence peasants live here, the more a farm is wanted
+    add = { value = pp_subsistence_peasants divide = 5 max = 1 multiply = 100 }
     divide = { value = scope:owner.monthly_income_total add = 10 }
     # the AI answers a low province store (pp_food_urgency_weight, flat)
     add = pp_food_urgency_weight
     add = pp_market_short_millet
+    # no hands: where no subsistence peasants are left the AI adds no farm level (an upgrade is judged above)
+    if = { limit = { pp_subsistence_peasants < 0.25 } multiply = 0 subtract = 10000 }
 }
 
 unique_production_methods = {
@@ -104,8 +108,8 @@ unique_production_methods = {
         icon = millet
         millet = 0.01
         produced = local_food
-        output = 1.35
-        debug_max_profit = 42.548
+        output = 1.053
+        debug_max_profit = 32.968
         category = building_maintenance
     }
 }
@@ -117,7 +121,7 @@ raw_modifier = {
 }
 
 modifier = {
-    local_monthly_food = 1.575
+    local_monthly_food = 1.229
     local_food_capacity = 50
     local_peasants_estate_power = 0.04
     local_peasant_enfranchisment = 0.002
@@ -126,5 +130,6 @@ modifier = {
     local_millet_output_modifier = -0.00506 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 }
 # <<< eu5-building-pipeline:millet_farm:building

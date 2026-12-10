@@ -45,7 +45,7 @@ building:
     increase_per_level_cost = 0.26
     max_levels = forest_capacity_max_lumber_mill_improved
     pop_type = laborers
-    employment_size = 1
+    employment_size = 1.3  # tier step, cut at finalize (2026-12-10, Jan: an upgrade employs a bit more than water_sawmill)
     category = rgo_building_category
     custom_tags = { forest_capacity }
     icon = lumber_mill_improved

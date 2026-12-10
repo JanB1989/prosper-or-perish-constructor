@@ -326,7 +326,13 @@ def apply(project: Path, mod_root: Path, vanilla_root: Path, write: bool = True)
         value = f"{VALUE_PREFIX}{good}"
         if building.weight is not None:
             text = bare[building.weight_path]
-            inserts.setdefault(building.weight_path, []).append(_insertion(text, building.weight.body_end, f"    add = {value}\n"))
+            close = building.weight.body_end
+            marker = text.rfind("# no hands", 0, close)
+            if marker != -1 and "ai_construct_weight" not in text[marker:close]:
+                # farm set 2026-12-08: the farm weight ends in its no-hands rule, the short-market term goes before it
+                inserts.setdefault(building.weight_path, []).append((_line_start(text, marker), f"    add = {value}\n"))
+            else:
+                inserts.setdefault(building.weight_path, []).append(_insertion(text, close, f"    add = {value}\n"))
         else:
             text = bare[building.path]
             block = f"ai_construct_weight = {{\n    value = 0\n    add = {value}\n}}\n"

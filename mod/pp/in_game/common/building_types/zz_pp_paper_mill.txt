@@ -89,8 +89,9 @@ raw_modifier = {
     local_burghers_desired_pop = 0.05
     local_pp_paper_line_levels = 1  # paper rights 2026-11-18: line levels for the town rights
 }
-increase_per_level_cost = 0.16
+increase_per_level_cost = 0.09
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	modifier = {
 		local_laborers_desired_pop = 3.2 # job_room
 		local_paper_output_modifier = 0.0135 # level scaling (config/level_scaling.toml)

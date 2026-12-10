@@ -1,10 +1,11 @@
 ﻿# >>> eu5-building-pipeline:legume_model_farm:building
 legume_model_farm = {
 is_foreign = no
-increase_per_level_cost = 0.07
+increase_per_level_cost = 0.03
+price = pp_legume_model_farm_price
 max_levels = farm_capacity_max_legume_model_farm
 pop_type = peasants
-employment_size = 2
+employment_size = 2.2
 category = village_category
 custom_tags = { farming_capacity pp_food_security_priority pp_staple_food_priority }
 icon = legume_model_farm
@@ -13,7 +14,8 @@ town = yes
 city = yes
 megalopolis = yes
 obsolete = legume_rotations
-forbidden_for_estates = no
+obsolete = legume_farmstead
+obsolete = legume_farm
 ai_forbid_shutdown = no
 build_time = workshop_build_time
 construction_demand = workshop_construction
@@ -23,7 +25,6 @@ location_potential = {
         pp_gs_age5_legumes__pp_legume_farm_location_potential = yes
         pp_legume_farmstead_new_sites = yes
         pp_legume_rotations_new_sites = yes
-        pp_legume_model_farm_new_sites = yes
     }
 }
 ai_construct_weight = {
@@ -43,22 +44,27 @@ ai_construct_weight = {
     add = { value = 14 subtract = pp_location_stored_months divide = 14 min = 0 max = 1 multiply = 120 }
     # spread out: every farm level already here makes the next one less wanted
     subtract = { value = modifier:local_pp_farm_levels max = 30 multiply = 4 }
-    # upgrade where the previous tier stands ([age_food] upgrade_weight): the engine scores a replacement with a
-    # near-zero upgrade utility, so the weight carries it
-    if = { limit = { has_building = building_type:legume_rotations } add = 200 }
+    # hands: the more subsistence peasants live here, the more a farm is wanted
+    add = { value = pp_subsistence_peasants divide = 5 max = 1 multiply = 100 }
+    # upgrade where a lower tier of the line stands ([age_food] upgrade_weight): the engine scores a replacement
+    # with a near-zero upgrade utility, so the weight carries it; only where subsistence peasants can take the
+    # places the upgrade adds
+    if = { limit = { OR = { has_building = building_type:legume_farm has_building = building_type:legume_farmstead has_building = building_type:legume_rotations } pp_subsistence_peasants >= 0.25 } add = 200 }
     divide = { value = scope:owner.monthly_income_total add = 10 }
     # the AI answers a low province store (pp_food_urgency_weight, flat)
     add = pp_food_urgency_weight
     add = pp_market_short_legumes
+    # no hands: where no subsistence peasants are left the AI adds no farm level (an upgrade is judged above)
+    if = { limit = { pp_subsistence_peasants < 0.25 NOR = { has_building = building_type:legume_farm has_building = building_type:legume_farmstead has_building = building_type:legume_rotations } } multiply = 0 subtract = 10000 }
 }
 
 unique_production_methods = {
     pp_legume_model_farm_base = {
         icon_type = building_type
         icon = legume_model_farm
-        manual_labor = 0.014
+        manual_labor = 0.016
         produced = legumes
-        output = 0.071
+        output = 0.078
         category = building_maintenance
     }
 }
@@ -71,14 +77,14 @@ unique_production_methods = {
     pp_legume_model_farm_drilled_rows = {
         icon_type = building_type
         icon = legume_model_farm
-        tools = 0.029
-        horses = 0.062
-        livestock = 0.11
-        paper = 0.088
-        manual_labor = 0.051
+        tools = 0.035
+        horses = 0.075
+        livestock = 0.13
+        paper = 0.11
+        manual_labor = 0.054
         produced = legumes
-        output = 0.739
-        debug_max_profit = 0
+        output = 1.01
+        debug_max_profit = 0.063
         category = building_maintenance
     }
 }
@@ -98,10 +104,10 @@ unique_production_methods = {
     pp_legume_model_farm_provision = {
         icon_type = goods
         icon = legumes
-        legumes = 0.012
+        legumes = 0.013
         produced = local_food
-        output = 3.788
-        debug_max_profit = 100.828
+        output = 3.258
+        debug_max_profit = 79.844
         category = building_maintenance
     }
 }
@@ -113,7 +119,7 @@ raw_modifier = {
 }
 
 modifier = {
-    local_monthly_food = 3.1
+    local_monthly_food = 0.575
     local_food_capacity = 50
     local_laborers_desired_pop = 0
     local_wheat_output_modifier = 0.02
@@ -123,5 +129,6 @@ modifier = {
     local_legumes_output_modifier = -0.00144 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 }
 # <<< eu5-building-pipeline:legume_model_farm:building

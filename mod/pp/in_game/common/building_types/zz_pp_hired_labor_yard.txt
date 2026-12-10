@@ -2,7 +2,7 @@
 hired_labor_yard = {
 is_foreign = no
 max_levels = 6
-increase_per_level_cost = 0.14
+increase_per_level_cost = 0.08
 pop_type = laborers
 employment_size = 2
 price = pp_hired_labor_yard_price
@@ -11,7 +11,6 @@ icon = hired_labor_yard
 town = yes
 city = yes
 megalopolis = yes
-forbidden_for_estates = no
 ai_forbid_shutdown = no
 build_time = workshop_build_time
 construction_demand = workshop_construction
@@ -63,6 +62,7 @@ unique_production_methods = {
   }
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	modifier = {
 		local_laborers_desired_pop = 8 # job_room
 	}

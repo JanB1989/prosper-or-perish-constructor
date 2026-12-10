@@ -2,7 +2,7 @@
 rural_daywork_yard = {
 is_foreign = no
 max_levels = 6
-increase_per_level_cost = 0.14
+increase_per_level_cost = 0.08
 pop_type = peasants
 employment_size = 0.25
 price = pp_rural_daywork_yard_price
@@ -12,7 +12,6 @@ rural_settlement = yes
 town = yes
 city = yes
 megalopolis = yes
-forbidden_for_estates = no
 ai_forbid_shutdown = no
 build_time = village_build_time
 construction_demand = village_construction
@@ -61,5 +60,6 @@ unique_production_methods = {
   }
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 }
 # <<< eu5-building-pipeline:rural_daywork_yard:building

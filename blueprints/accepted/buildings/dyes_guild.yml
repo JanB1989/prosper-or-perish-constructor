@@ -59,7 +59,7 @@ building:
     }
     construction_demand = guild_construction
     # Non-raw producer: double price and triple level cost (2026-09-30, urbanisation brake).
-    increase_per_level_cost = 0.6
+    increase_per_level_cost = 0.60
     price = pp_dyes_guild_price
 prices:
   - key: pp_dyes_guild_price

@@ -43,7 +43,7 @@ building:
     increase_per_level_cost = 0.28
     max_levels = rural_building_cap
     pop_type = laborers
-    employment_size = 1
+    employment_size = 1.1  # tier step, cut at finalize (2026-12-10, Jan: an upgrade employs a bit more than gem_gravel_pit)
     category = rgo_building_category
     custom_tags = { pp_mine_building }
     icon = gem_sluice
@@ -65,9 +65,9 @@ building:
 
     unique_production_methods = {
         pp_gem_sluice_base_gems = {
-            manual_labor = 0.056
+            manual_labor = 0.062
             produced = gems
-            output = 0.07
+            output = 0.078
             category = building_maintenance
         }
     }

@@ -75,7 +75,7 @@ unique_production_methods = {
     }
 }
 construction_demand = workshop_construction
-increase_per_level_cost = 0.16
+increase_per_level_cost = 0.09
 modifier = {
 	local_burghers_desired_pop = 1.148 # job_room
     local_monthly_literacy = 0.002  # literacy rework 2026-11-25 (Jan): print shops spread reading where they stand; 0.005 until 2026-11-27
@@ -93,5 +93,6 @@ ai_construct_weight = {
     add = pp_market_short_books
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 }
 # <<< eu5-building-pipeline:printing_press_shop:building

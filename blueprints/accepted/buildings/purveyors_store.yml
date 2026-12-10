@@ -67,45 +67,45 @@ building:
     # victuals (0.75 -> 0.45); 0.6 x and half until 2026-12-02 (Jan: a little more throughput, same staples per victual). Rice and maize need the same advances as the Yard's.
     unique_production_methods = {
       pp_purveyors_store_grain_shipment = {
-        wheat = 1.679
+        wheat = 1.444
         produced = victuals
-        output = 0.45
+        output = 0.387
         category = building_maintenance
       }
       pp_purveyors_store_rice_shipment = {
-        rice = 1.679
+        rice = 1.111
         produced = victuals
-        output = 0.45
+        output = 0.387
         category = building_maintenance
       }
       pp_purveyors_store_millet_shipment = {
-        millet = 1.679
+        millet = 1.444
         produced = victuals
-        output = 0.45
+        output = 0.387
         category = building_maintenance
       }
       pp_purveyors_store_maize_shipment = {
-        maize = 1.679
+        maize = 1.444
         produced = victuals
-        output = 0.45
+        output = 0.387
         category = building_maintenance
       }
       pp_purveyors_store_legumes_shipment = {
-        legumes = 1.679
+        legumes = 1.444
         produced = victuals
-        output = 0.45
+        output = 0.387
         category = building_maintenance
       }
       pp_purveyors_store_fish_shipment = {
-        fish = 1.679
+        fish = 1.699
         produced = victuals
-        output = 0.45
+        output = 0.387
         category = building_maintenance
       }
       pp_purveyors_store_salt_beef_shipment = {
-        livestock = 1.12
+        livestock = 0.963
         produced = victuals
-        output = 0.45
+        output = 0.387
         category = building_maintenance
       }
     }

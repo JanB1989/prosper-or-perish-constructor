@@ -2,7 +2,7 @@
 coastal_shipping_office = {
 is_foreign = no
 max_levels = pp_coastal_shipping_office_logistics_max_level
-increase_per_level_cost = 0.15
+increase_per_level_cost = 0.09
 pop_type = laborers
 employment_size = 0.8   # [building_scaling.employment_cut] reference 1
 category = infrastructure_category
@@ -119,5 +119,6 @@ ai_construct_weight = {
   value = pp_logistics_urgency_weight
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 }
 # <<< eu5-building-pipeline:coastal_shipping_office:building

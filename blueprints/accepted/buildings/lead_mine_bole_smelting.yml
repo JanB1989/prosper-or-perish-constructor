@@ -43,7 +43,7 @@ building:
     increase_per_level_cost = 0.25
     max_levels = rural_building_cap
     pop_type = laborers
-    employment_size = 1
+    employment_size = 1.15  # tier step, cut at finalize (2026-12-10, Jan: an upgrade employs a bit more than lead_mine)
     category = rgo_building_category
     custom_tags = { pp_mine_building }
     icon = lead_mine_bole_smelting

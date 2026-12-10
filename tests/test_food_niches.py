@@ -132,16 +132,16 @@ def test_the_harbour_yard_ships_grain_and_takes_no_store_food() -> None:
     shipments = [_method(text, f"pp_victualling_yard_{m}_shipment") for m in ("grain", "rice", "millet")]
     assert [next(g for g in ("wheat", "rice", "millet") if g in m) for m in shipments] == ["wheat", "rice", "millet"]
     # 0.932 until the 2026-11-28 food set (Jan: the Yard weaker, about 20 % fewer victuals from the same staples)
-    assert all(m["produced"] == "victuals" and m["output"] == 0.75 for m in shipments)
+    assert all(m["produced"] == "victuals" and m["output"] == 0.825 for m in shipments)   # 0.75 until 2026-12-09
     # 2.33 staples (10.8 food each in the farms' Provisioning since 2026-11-28, 12 before) for 0.75 victuals: 33.6
     # staple food per victual (30 until 2026-11-28, food-neutral against the Tavern; now packing costs about a tenth)
     grain = shipments[0]["wheat"]
-    assert abs(grain * 10.8 / 0.75 - 33.58) < 0.05
+    assert abs(grain * 10.8 / 0.825 - 30.53) < 0.05
     # the per-level line on victuals is config/level_scaling.toml's (2026-12-04; a raw +1 % before)
     assert "local_victuals_output_modifier" not in text
-    assert "employment_size = 0.2" in text and "pop_type = burghers" in text
+    assert "employment_size = 0.4" in text and "pop_type = burghers" in text   # doubled 2026-12-09 (Jan)
     assert "local_food_capacity" not in text and "local_sailors = 0.002" in text
-    assert "increase_per_level_cost = 1.0" in text and "{gold = 50}" in text
+    assert "increase_per_level_cost = 0.25" in text and "{gold = 40}" in text   # 2026-12-09 (Jan)
     assert "free_building_levels" not in text   # supported levels come only from attributes and rank (2026-09-30)
     assert "tin_cans" not in text and "pottery_jars" not in text
     grange = (BLUEPRINTS / "grange.yml").read_text(encoding="utf-8-sig")

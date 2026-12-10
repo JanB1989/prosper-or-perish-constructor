@@ -3,7 +3,7 @@ REPLACE:charcoal_maker = {
     audio_tier = 1
     startup_ramp_target = rural_startup_ramp_target
     is_foreign = no
-increase_per_level_cost = 0.18
+increase_per_level_cost = 0.11
     pop_type = laborers
     max_levels = rural_building_cap
 
@@ -74,6 +74,7 @@ increase_per_level_cost = 0.18
     construction_demand = guild_construction
 
     can_close = no # building_shutdown
+    forbidden_for_estates = yes # building_shutdown
     modifier = {
       local_laborers_desired_pop = 3.2 # job_room
       local_coal_output_modifier = -0.006 # level scaling (config/level_scaling.toml)

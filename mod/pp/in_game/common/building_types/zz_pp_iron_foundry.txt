@@ -79,7 +79,7 @@ unique_production_methods = {
 }
 obsolete = tools_workshop
 construction_demand = manufactory_construction
-increase_per_level_cost = 0.16
+increase_per_level_cost = 0.09
 raw_modifier = {
     local_pp_tools_line_levels = 1  # manufacturing tiers 2026-10-06: line levels for the town rights
 }
@@ -92,6 +92,7 @@ ai_construct_weight = {
     add = pp_market_short_tools
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	modifier = {
 		local_laborers_desired_pop = 4.16 # job_room
 		local_tools_output_modifier = 0.0165 # level scaling (config/level_scaling.toml)

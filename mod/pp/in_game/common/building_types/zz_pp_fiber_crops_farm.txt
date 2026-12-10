@@ -3,7 +3,7 @@ REPLACE:fiber_crops_farm = {
 audio_tier = 1
 startup_ramp_target = rural_startup_ramp_target
 is_foreign = no
-increase_per_level_cost = 0.08
+increase_per_level_cost = 0.03
 price = pp_fiber_crops_farm_price
 max_levels = farm_capacity_max_fiber_crops_farm
 pop_type = laborers
@@ -68,6 +68,7 @@ raw_modifier = {
   local_population_capacity = -5
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	modifier = {
 		local_laborers_desired_pop = 3.2 # job_room
 		local_fiber_crops_output_modifier = -0.00506 # level scaling (config/level_scaling.toml)

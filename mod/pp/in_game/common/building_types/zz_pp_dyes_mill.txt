@@ -51,8 +51,9 @@ construction_demand = manufactory_construction
 raw_modifier = {
     local_burghers_desired_pop = 0.05
 }
-increase_per_level_cost = 0.15
+increase_per_level_cost = 0.09
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	modifier = {
 		local_laborers_desired_pop = 3.2 # job_room
 		local_dyes_output_modifier = 0.0144 # level scaling (config/level_scaling.toml)

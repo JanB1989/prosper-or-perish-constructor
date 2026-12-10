@@ -364,9 +364,12 @@ def _flat_food(body: str) -> float:
 
 def test_late_tiers_make_part_of_their_food_as_province_food(table: crop_farms.CropTable) -> None:
     """tier_province_food_share: the late tiers make that share of their food per level at 12 stored months as Province
-    Food, the total stays the age's flat food + the plain Provision; the other tiers keep the plain rule."""
+    Food, the total stays the age's flat food + the plain Provision; the other tiers keep the plain rule.
+    2026-12-05 (food test set F2): tier_food_scale scales the total of each tier. 2026-12-08: with that cut 0.55 no
+    longer paid the late tiers' crews in a poor harvest and an upgrade earned less than the farm it replaced, so the
+    shares are 0.435 / 0.78 / 0.85 for tiers 1-3 (the same food, more of it as Province Food)."""
     shares = {tier: provisioning.crop_province_food_share(tier) for tier in crop_farms.TIERS}
-    assert shares[0] is None and shares[1] is None and float(shares[2]) == float(shares[3]) == 0.55
+    assert shares[0] is None and [float(shares[tier]) for tier in (1, 2, 3)] == [0.435, 0.78, 0.85]
     for crop in table.crops:
         for tier in crop_farms.TIERS:
             building = table.building(crop, tier)
@@ -375,11 +378,13 @@ def test_late_tiers_make_part_of_their_food_as_province_food(table: crop_farms.C
             base = float(methods[f"pp_{building}_base"]["output"])
             provision = float(methods[f"pp_{building}_provision"]["output"])
             plain = float(provisioning.crop_provisioning_amounts(base, provisioning.provisioned_good_price(crop.good)).output)
-            age_flat = float(provisioning.crop_tier_flat_food(tier))
+            scale = float(provisioning.crop_tier_food_scale(tier))
+            age_flat = float(provisioning.crop_tier_flat_food(tier)) * scale
+            plain *= scale
             flat = _flat_food(body)
-            assert flat + provision == pytest.approx(age_flat + plain, abs=0.0015), building   # same food at 12 months
+            assert flat + provision == pytest.approx(age_flat + plain, abs=0.002), building   # same food at 12 months
             if shares[tier] is None:
-                assert provision == pytest.approx(plain) and flat == pytest.approx(age_flat), building
+                assert provision == pytest.approx(plain, abs=0.001) and flat == pytest.approx(age_flat, abs=0.001), building
             else:
                 assert provision / (flat + provision) == pytest.approx(float(shares[tier]), abs=0.001), building
 

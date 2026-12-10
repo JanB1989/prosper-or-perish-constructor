@@ -38,10 +38,11 @@ def test_store_makes_six_tenths_of_the_yards_victuals_at_the_yards_staples_per_v
     for shipment in SHIPMENTS:
         s = _method(store, f"pp_purveyors_store_{shipment}_shipment")
         y = _method(yard, f"pp_victualling_yard_{shipment}_shipment")
-        assert s.pop("output") == pytest.approx(y.pop("output") * 0.6), shipment
+        # Store x0.86 throughput on 2026-12-10 (Jan: the Yard makes more per worker than the Store it replaces)
+        assert s.pop("output") == pytest.approx(0.387) and y.pop("output") == pytest.approx(0.825), shipment   # Yard +10 % 2026-12-09
         assert set(s) == set(y), shipment
         for good, amount in y.items():
-            assert s[good] == pytest.approx(round(amount * 0.72, 3)), (shipment, good)
+            assert s[good] == pytest.approx(round(round(amount * 0.72, 3) * 0.86, 3)), (shipment, good)
 
 
 def test_both_tiers_count_for_the_cookshop_cap_and_share_the_sites() -> None:

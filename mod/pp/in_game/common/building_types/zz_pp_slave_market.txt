@@ -4,9 +4,11 @@ audio_tier = 2
 is_foreign = no
 max_levels = slave_market_max_level
 startup_ramp_target = rural_startup_ramp_target
-pop_type = burghers
+# 2026-12-04 (Jan): laborers, not burghers. Inland West African slave market towns had almost no burghers, so
+# their slave markets stood empty and the slaves at them were never sold on. 0.25 = the burghers' size after the cut.
+pop_type = laborers
 category = government_category
-employment_size = 0.25   # [building_scaling.employment_cut] reference 0.3
+employment_size = 0.25
 rural_settlement = no
 town = yes
 city = yes
@@ -56,14 +58,15 @@ unique_production_methods = {
     }
 }
 modifier = {
-	local_burghers_desired_pop = 1 # job_room
+	local_laborers_desired_pop = 1 # job_room
     building_enslavement_power = 0.1
     local_slave_pop_satisfaction = -0.025
 	local_slaves_goods_output_modifier = -0.00487 # level scaling (config/level_scaling.toml)
 }
 construction_demand = town_building_construction
-increase_per_level_cost = 0.15
+increase_per_level_cost = 0.09
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_slaves_goods

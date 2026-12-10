@@ -50,7 +50,7 @@ unique_production_methods = {
 }
 construction_demand = guild_construction
 # Non-raw producer: double price and triple level cost (2026-09-30, urbanisation brake).
-increase_per_level_cost = 0.47
+increase_per_level_cost = 0.28
 price = pp_scriptorium_price
 modifier = {
 	local_books_output_modifier = 0.0075 # level scaling (config/level_scaling.toml)
@@ -59,6 +59,7 @@ raw_modifier = {
     local_pp_books_line_levels = 1  # manufacturing tiers 2026-10-06: line levels for the town rights
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_books

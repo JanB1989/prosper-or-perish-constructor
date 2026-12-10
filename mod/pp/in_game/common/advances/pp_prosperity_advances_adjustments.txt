@@ -71,6 +71,6 @@ TRY_INJECT:rotherham_plough = {
 	# 2026-11-29 (Jan, growth replay on run 0f0a5482: relief from the mid to the late game): -0.02 -> -0.08; the same
 	# day after run 669f8e8e (world above its band 1572-1722, Asia on subsistence): -0.15, with new_world_crops' -0.01
 	# gone (replay: world -4 % in 1602, -8 % in 1702, -1 % in 1837).
-	global_peasants_food_consumption = -0.15   # was global_population_capacity_modifier = 0.09
+	global_peasants_food_consumption = -0.25   # was global_population_capacity_modifier = 0.09
 }
 # There are other modifiers from gods or religious_aspects maybe worth changing aswell

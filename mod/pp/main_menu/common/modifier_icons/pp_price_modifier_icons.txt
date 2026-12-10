@@ -31,7 +31,25 @@ pp_brewery_price_cost_modifier = {
 pp_bund_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
+pp_camel_herders_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_camel_stud_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
 pp_cannon_maker_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_cattle_farm_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_cattle_farmstead_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_cattle_model_farm_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_cattle_rotations_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
 pp_cinnabar_pit_price_cost_modifier = {
@@ -85,6 +103,9 @@ pp_dyes_guild_price_cost_modifier = {
 pp_dyes_workshop_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
+pp_enclosed_sheep_walks_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
 pp_engineered_brine_saltworks_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
@@ -109,7 +130,16 @@ pp_field_management_price_cost_modifier = {
 pp_fine_cloth_guild_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
+pp_fishing_village_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
 pp_fondaco_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_forest_village_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_fruit_orchard_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
 pp_furniture_guild_price_cost_modifier = {
@@ -155,6 +185,9 @@ pp_horse_breeders_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
 pp_hsa_burgtor_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_hurdled_sheepcotes_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
 pp_incamisana_price_cost_modifier = {
@@ -205,6 +238,18 @@ pp_lead_mine_cupola_smelting_price_cost_modifier = {
 pp_lead_mine_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
+pp_legume_farm_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_legume_farmstead_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_legume_model_farm_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_legume_rotations_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
 pp_library_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
@@ -214,7 +259,22 @@ pp_lumber_mill_improved_price_cost_modifier = {
 pp_lumber_mill_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
+pp_maize_farm_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_maize_farmstead_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_maize_model_farm_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_maize_rotations_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
 pp_managed_cocoa_grove_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_managed_forest_village_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
 pp_managed_pepper_garden_price_cost_modifier = {
@@ -232,7 +292,37 @@ pp_market_cotton_farm_price_cost_modifier = {
 pp_market_tobacco_farm_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
+pp_millet_farm_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_millet_farmstead_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_millet_model_farm_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_millet_rotations_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
 pp_naval_supplies_guild_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_net_curing_yard_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_nursery_orchard_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_olive_farm_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_olive_farmstead_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_olive_model_farm_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_olive_rotations_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
 pp_paddy_water_control_price_cost_modifier = {
@@ -250,13 +340,31 @@ pp_pepper_garden_price_cost_modifier = {
 pp_polders_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
+pp_pomological_orchard_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
 pp_porcelain_guild_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_potato_farm_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_potato_farmstead_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_potato_model_farm_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_potato_rotations_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
 pp_pottery_guild_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
 pp_pounamou_carver_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_public_kitchen_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
 pp_purveyors_store_price_cost_modifier = {
@@ -269,6 +377,18 @@ pp_quicksilver_retort_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
 pp_regulated_sericulture_farm_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_rice_farm_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_rice_farmstead_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_rice_model_farm_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_rice_rotations_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
 pp_rural_clothmaker_price_cost_modifier = {
@@ -308,6 +428,12 @@ pp_scriptorium_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
 pp_sericulture_farm_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_settlement_building_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_sheep_farms_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
 pp_silk_production_guild_price_cost_modifier = {
@@ -389,6 +515,18 @@ pp_water_sawmill_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
 pp_weapon_guild_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_wheat_farm_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_wheat_farmstead_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_wheat_model_farm_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_wheat_rotations_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
 pp_winery_manufactory_price_cost_modifier = {

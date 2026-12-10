@@ -46,9 +46,10 @@ unique_production_methods = {
 }
 construction_demand = guild_construction
 # Non-raw producer: double price and triple level cost (2026-09-30, urbanisation brake).
-increase_per_level_cost = 0.45
+increase_per_level_cost = 0.27
 price = pp_dyes_guild_price
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	modifier = {
 		local_burghers_desired_pop = 1 # job_room
 		local_dyes_output_modifier = 0.0072 # level scaling (config/level_scaling.toml)

@@ -43,7 +43,7 @@ building:
     increase_per_level_cost = 0.18
     max_levels = rural_building_cap
     pop_type = laborers
-    employment_size = 1
+    employment_size = 1.15  # tier step, cut at finalize (2026-12-10, Jan: an upgrade employs a bit more than alum_quarry)
     category = rgo_building_category
     icon = alum_works
     rural_settlement = yes
@@ -64,9 +64,9 @@ building:
 
     unique_production_methods = {
         pp_alum_works_base_alum = {
-            manual_labor = 0.048
+            manual_labor = 0.049
             produced = alum
-            output = 0.08
+            output = 0.081
             category = building_maintenance
         }
     }

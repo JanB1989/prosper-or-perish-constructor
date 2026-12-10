@@ -1,7 +1,7 @@
 ﻿# >>> eu5-building-pipeline:ocean_fishery:building
 ocean_fishery = {
 is_foreign = no
-increase_per_level_cost = 0.18
+increase_per_level_cost = 0.11
 max_levels = fish_capacity_max_ocean_fishery
 pop_type = laborers
 employment_size = 1.25
@@ -25,7 +25,6 @@ location_potential = {
 }
 construction_demand = village_construction
 ai_forbid_shutdown = no
-forbidden_for_estates = no
 important_for_AI = no
 
 unique_production_methods = {
@@ -47,11 +46,11 @@ unique_production_methods = {
     pp_ocean_fishery_coastal_boats = {
         icon_type = building_type
         icon = ocean_fishery
-        lumber = 0.36 # boat hulls
-        salt = 0.025 # curing barrels
-        manual_labor = 0.17
+        lumber = 0.272 # boat hulls
+        salt = 0.019 # curing barrels
+        manual_labor = 0.128
         produced = fish
-        output = 0.834
+        output = 0.63
         debug_max_profit = 0
         category = building_maintenance
     }
@@ -84,7 +83,7 @@ local_pp_staple_levels = 1  # counts toward the province's Cookshop cap like a f
 
 modifier = {
 	local_laborers_desired_pop = 5 # job_room
-    local_monthly_food = 2.925   # 2026-11-28 (Jan's food set): x0.9, was 3.25
+    local_monthly_food = 2.281   # 2026-11-28 (Jan's food set): x0.9, was 3.25
     local_food_capacity = 50
     local_merchant_capacity = 0.040
     local_maritime_presence = 0.005
@@ -93,5 +92,6 @@ modifier = {
 	local_fish_output_modifier = -0.00888 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 }
 # <<< eu5-building-pipeline:ocean_fishery:building

@@ -871,9 +871,10 @@ def test_offshore_fishery_output_tuning_and_evaluation_bands_are_locked() -> Non
     expected_outputs = {
         # x1.35 since [age_food] (2026-10-03): was 1.185 / 1.55 / 1.80; x1.3 since 2026-11-06 (it earned less per level
         # than the drift net fishery it replaces, tests/test_upgrade_not_worse.py): was 1.6 / 2.09 / 2.43
-        "pp_offshore_fishery_herring_busses": "2.08",
-        "pp_offshore_fishery_distant_water_schooners": "2.717",
-        "pp_offshore_fishery_steam_trawlers": "3.159",
+        # 2026-12-07 (Jan, fish gear cut: fish was the staple in glut everywhere): was 2.08 / 2.717 / 3.159
+        "pp_offshore_fishery_herring_busses": "0.94",
+        "pp_offshore_fishery_distant_water_schooners": "1.14",
+        "pp_offshore_fishery_steam_trawlers": "1.33",
     }
 
     for method, output in expected_outputs.items():
@@ -885,7 +886,7 @@ def test_offshore_fishery_output_tuning_and_evaluation_bands_are_locked() -> Non
 
     # production labour (2026-09-23) folded the small cloth input into labour
     assert re.search(
-        r"pp_offshore_fishery_herring_busses\s*=\s*\{.*?\bfiber_crops\s*=\s*0\.243\b.*?\bmanual_labor\s*=\s*0\.176\b",
+        r"pp_offshore_fishery_herring_busses\s*=\s*\{.*?\bfiber_crops\s*=\s*0\.11\b.*?\bmanual_labor\s*=\s*0\.08\b",
         body,
         flags=re.S,
     )
@@ -1485,7 +1486,13 @@ def test_food_upgrade_successors_use_obsolete_instead_of_manual_building_gates()
                 offenders.append(f"{key}: missing generated building output for {building_key}")
                 continue
             obsolete_entries = _obsolete_entries(body)
-            if obsolete_entries != [previous_building_key]:
+            # the tier-line pass names every older tier in the build (farm set 2026-12-08: the food lines are tier lines)
+            older, step = [], previous_key
+            while step in blueprints:
+                older.append(blueprints[step]["building"]["key"])
+                step = (blueprints[step].get("upgrade_chain") or {}).get("previous")
+            allowed = [older[:count] for count in range(1, len(older) + 1)] if source_name == "generated" else [[previous_building_key]]
+            if obsolete_entries not in allowed:
                 offenders.append(
                     f"{key}: {source_name} must obsolete only previous tier "
                     f"{previous_building_key}, found {obsolete_entries}"

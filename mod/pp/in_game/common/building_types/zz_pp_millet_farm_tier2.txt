@@ -1,10 +1,11 @@
 ﻿# >>> eu5-building-pipeline:millet_rotations:building
 millet_rotations = {
 is_foreign = no
-increase_per_level_cost = 0.07
+increase_per_level_cost = 0.03
+price = pp_millet_rotations_price
 max_levels = farm_capacity_max_millet_rotations
 pop_type = peasants
-employment_size = 1.75
+employment_size = 1.9
 category = village_category
 custom_tags = { farming_capacity pp_food_security_priority pp_staple_food_priority }
 icon = millet_rotations
@@ -13,7 +14,7 @@ town = yes
 city = yes
 megalopolis = yes
 obsolete = millet_farmstead
-forbidden_for_estates = no
+obsolete = millet_farm
 ai_forbid_shutdown = no
 build_time = workshop_build_time
 construction_demand = workshop_construction
@@ -42,22 +43,27 @@ ai_construct_weight = {
     add = { value = 14 subtract = pp_location_stored_months divide = 14 min = 0 max = 1 multiply = 120 }
     # spread out: every farm level already here makes the next one less wanted
     subtract = { value = modifier:local_pp_farm_levels max = 30 multiply = 4 }
-    # upgrade where the previous tier stands ([age_food] upgrade_weight): the engine scores a replacement with a
-    # near-zero upgrade utility, so the weight carries it
-    if = { limit = { has_building = building_type:millet_farmstead } add = 200 }
+    # hands: the more subsistence peasants live here, the more a farm is wanted
+    add = { value = pp_subsistence_peasants divide = 5 max = 1 multiply = 100 }
+    # upgrade where a lower tier of the line stands ([age_food] upgrade_weight): the engine scores a replacement
+    # with a near-zero upgrade utility, so the weight carries it; only where subsistence peasants can take the
+    # places the upgrade adds
+    if = { limit = { OR = { has_building = building_type:millet_farm has_building = building_type:millet_farmstead } pp_subsistence_peasants >= 0.25 } add = 200 }
     divide = { value = scope:owner.monthly_income_total add = 10 }
     # the AI answers a low province store (pp_food_urgency_weight, flat)
     add = pp_food_urgency_weight
     add = pp_market_short_millet
+    # no hands: where no subsistence peasants are left the AI adds no farm level (an upgrade is judged above)
+    if = { limit = { pp_subsistence_peasants < 0.25 NOR = { has_building = building_type:millet_farm has_building = building_type:millet_farmstead } } multiply = 0 subtract = 10000 }
 }
 
 unique_production_methods = {
     pp_millet_rotations_base = {
         icon_type = building_type
         icon = millet_rotations
-        manual_labor = 0.009
+        manual_labor = 0.01
         produced = millet
-        output = 0.047
+        output = 0.051
         category = building_maintenance
     }
 }
@@ -70,26 +76,26 @@ unique_production_methods = {
     pp_millet_rotations_millet_fallow = {
         icon_type = building_type
         icon = millet_rotations
-        tools = 0.015
-        horses = 0.042
-        livestock = 0.087
-        fiber_crops = 0.048
-        manual_labor = 0.05
+        tools = 0.016
+        horses = 0.045
+        livestock = 0.094
+        fiber_crops = 0.053
+        manual_labor = 0.054
         produced = millet
-        output = 0.52
+        output = 0.564
         debug_max_profit = 0
         category = building_maintenance
     }
     pp_millet_rotations_sorghum_cowpea = {
         icon_type = building_type
         icon = millet_rotations
-        tools = 0.015
-        horses = 0.036
-        legumes = 0.081
-        pottery = 0.16
-        manual_labor = 0.053
+        tools = 0.016
+        horses = 0.039
+        legumes = 0.088
+        pottery = 0.18
+        manual_labor = 0.051
         produced = millet
-        output = 0.54
+        output = 0.586
         debug_max_profit = 0
         category = building_maintenance
     }
@@ -110,10 +116,10 @@ unique_production_methods = {
     pp_millet_rotations_provision = {
         icon_type = goods
         icon = millet
-        millet = 0.008
+        millet = 0.009
         produced = local_food
-        output = 2.809
-        debug_max_profit = 112.266
+        output = 2.583
+        debug_max_profit = 91.581
         category = building_maintenance
     }
 }
@@ -125,7 +131,7 @@ raw_modifier = {
 }
 
 modifier = {
-    local_monthly_food = 2.299
+    local_monthly_food = 0.729
     local_food_capacity = 50
     local_peasants_estate_power = 0.021
     local_peasant_enfranchisment = 0.002
@@ -133,5 +139,6 @@ modifier = {
     local_millet_output_modifier = -0.00289 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 }
 # <<< eu5-building-pipeline:millet_rotations:building

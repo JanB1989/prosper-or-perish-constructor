@@ -1,11 +1,11 @@
 ﻿# >>> eu5-building-pipeline:marble_saw_yard:building
 marble_saw_yard = {
 is_foreign = no
-increase_per_level_cost = 0.10
+increase_per_level_cost = 0.06
 price = pp_marble_saw_yard_price
 max_levels = pp_rural_building_cap_tier_1_site_marble_age_2
 pop_type = laborers
-employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+employment_size = 0.84   # [building_scaling.employment_cut] reference 1.05
 category = rgo_building_category
 custom_tags = { pp_mine_building }
 icon = marble_saw_yard
@@ -21,7 +21,6 @@ location_potential = {
 }
 construction_demand = workshop_construction
 ai_forbid_shutdown = no
-forbidden_for_estates = no
 important_for_AI = no
 
 unique_production_methods = {
@@ -114,12 +113,13 @@ unique_production_methods = {
 
 
 modifier = {
-	local_laborers_desired_pop = 3.2 # job_room
+	local_laborers_desired_pop = 3.36 # job_room
     local_population_growth = -0.00015
     local_migration_attraction = 0.010
 	local_marble_output_modifier = 0.0045 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_marble

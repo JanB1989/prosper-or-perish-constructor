@@ -2,10 +2,16 @@
 # Building scope: the land farms by their land per level (capacity units, [worldbuilder.farm_land] in
 # constructor.toml), read by the farm max levels for the farm levels under construction in a location.
 
+pp_farm_land_class_1_5 = {
+	OR = {
+		building_type = building_type:rice_model_farm
+	}
+}
 pp_farm_land_class_2 = {
 	OR = {
 		building_type = building_type:wheat_model_farm
-		building_type = building_type:rice_model_farm
+		building_type = building_type:rice_farmstead
+		building_type = building_type:rice_rotations
 		building_type = building_type:millet_model_farm
 		building_type = building_type:maize_model_farm
 		building_type = building_type:legume_model_farm
@@ -27,10 +33,14 @@ pp_farm_land_class_2 = {
 		building_type = building_type:camel_stud
 	}
 }
+pp_farm_land_class_2_5 = {
+	OR = {
+		building_type = building_type:rice_farm
+	}
+}
 pp_farm_land_class_3 = {
 	OR = {
 		building_type = building_type:wheat_rotations
-		building_type = building_type:rice_rotations
 		building_type = building_type:millet_rotations
 		building_type = building_type:maize_rotations
 		building_type = building_type:legume_rotations
@@ -41,7 +51,6 @@ pp_farm_land_class_3 = {
 pp_farm_land_class_4 = {
 	OR = {
 		building_type = building_type:wheat_farmstead
-		building_type = building_type:rice_farmstead
 		building_type = building_type:millet_farmstead
 		building_type = building_type:maize_farmstead
 		building_type = building_type:legume_farmstead
@@ -52,7 +61,6 @@ pp_farm_land_class_4 = {
 pp_farm_land_class_5 = {
 	OR = {
 		building_type = building_type:wheat_farm
-		building_type = building_type:rice_farm
 		building_type = building_type:millet_farm
 		building_type = building_type:maize_farm
 		building_type = building_type:legume_farm
@@ -73,11 +81,7 @@ pp_farm_land_class_5 = {
 pp_farm_land_class_10 = {
 	OR = {
 		building_type = building_type:cotton_plantation
-		building_type = building_type:cotton_farm
-		building_type = building_type:market_cotton_farm
 		building_type = building_type:sugar_plantation
-		building_type = building_type:sugarcane_farm
-		building_type = building_type:trapiche_sugarcane_farm
 		building_type = building_type:tobacco_plantation
 		building_type = building_type:tobacco_farm
 		building_type = building_type:market_tobacco_farm
@@ -94,5 +98,13 @@ pp_farm_land_class_10 = {
 		building_type = building_type:saffron_kiln_croft
 		building_type = building_type:tea_garden
 		building_type = building_type:tea_sorting_garden
+	}
+}
+pp_farm_land_class_20 = {
+	OR = {
+		building_type = building_type:cotton_farm
+		building_type = building_type:market_cotton_farm
+		building_type = building_type:sugarcane_farm
+		building_type = building_type:trapiche_sugarcane_farm
 	}
 }

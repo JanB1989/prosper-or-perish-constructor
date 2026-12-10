@@ -72,8 +72,9 @@ modifier = {
 raw_modifier = {
     free_building_levels = 1
 }
-increase_per_level_cost = 0.15
+increase_per_level_cost = 0.09
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_slaves_goods

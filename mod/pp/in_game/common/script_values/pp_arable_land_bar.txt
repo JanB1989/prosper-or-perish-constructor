@@ -138,7 +138,8 @@ pp_land_bar_farms_flat = {
 		add = modifier:pp_levels_millet_model_farm
 		add = modifier:pp_levels_olive_model_farm
 		add = modifier:pp_levels_potato_model_farm
-		add = modifier:pp_levels_rice_model_farm
+		add = modifier:pp_levels_rice_farmstead
+		add = modifier:pp_levels_rice_rotations
 		add = modifier:pp_levels_sheep_farms
 		add = modifier:pp_levels_stud_farm
 		add = modifier:pp_levels_wheat_model_farm
@@ -149,25 +150,28 @@ pp_land_bar_farms_flat = {
 		add = modifier:pp_levels_clove_grove
 		add = modifier:pp_levels_cocoa_grove
 		add = modifier:pp_levels_coffee_grove
-		add = modifier:pp_levels_cotton_farm
 		add = modifier:pp_levels_cotton_plantation
 		add = modifier:pp_levels_dye_plantation
 		add = modifier:pp_levels_managed_cocoa_grove
 		add = modifier:pp_levels_managed_pepper_garden
-		add = modifier:pp_levels_market_cotton_farm
 		add = modifier:pp_levels_market_tobacco_farm
 		add = modifier:pp_levels_pepper_garden
 		add = modifier:pp_levels_saffron_croft
 		add = modifier:pp_levels_saffron_kiln_croft
 		add = modifier:pp_levels_sugar_plantation
-		add = modifier:pp_levels_sugarcane_farm
 		add = modifier:pp_levels_tea_garden
 		add = modifier:pp_levels_tea_sorting_garden
 		add = modifier:pp_levels_terraced_coffee_grove
 		add = modifier:pp_levels_tobacco_farm
 		add = modifier:pp_levels_tobacco_plantation
-		add = modifier:pp_levels_trapiche_sugarcane_farm
 		multiply = 10
+	}
+	add = {
+		value = modifier:pp_levels_cotton_farm
+		add = modifier:pp_levels_market_cotton_farm
+		add = modifier:pp_levels_sugarcane_farm
+		add = modifier:pp_levels_trapiche_sugarcane_farm
+		multiply = 20
 	}
 	add = {
 		value = modifier:pp_levels_fiber_crops_farm
@@ -182,7 +186,6 @@ pp_land_bar_farms_flat = {
 		add = modifier:pp_levels_pomological_orchard
 		add = modifier:pp_levels_potato_farm
 		add = modifier:pp_levels_regulated_sericulture_farm
-		add = modifier:pp_levels_rice_farm
 		add = modifier:pp_levels_sericulture_farm
 		add = modifier:pp_levels_simplers_grove
 		add = modifier:pp_levels_vineyard_estate
@@ -195,7 +198,6 @@ pp_land_bar_farms_flat = {
 		add = modifier:pp_levels_millet_farmstead
 		add = modifier:pp_levels_olive_farmstead
 		add = modifier:pp_levels_potato_farmstead
-		add = modifier:pp_levels_rice_farmstead
 		add = modifier:pp_levels_wheat_farmstead
 		multiply = 4
 	}
@@ -205,9 +207,16 @@ pp_land_bar_farms_flat = {
 		add = modifier:pp_levels_millet_rotations
 		add = modifier:pp_levels_olive_rotations
 		add = modifier:pp_levels_potato_rotations
-		add = modifier:pp_levels_rice_rotations
 		add = modifier:pp_levels_wheat_rotations
 		multiply = 3
+	}
+	add = {
+		value = modifier:pp_levels_rice_farm
+		multiply = 2.5
+	}
+	add = {
+		value = modifier:pp_levels_rice_model_farm
+		multiply = 1.5
 	}
 }
 

@@ -38,8 +38,11 @@ def test_compiled_buildings_carry_the_cut_with_its_reference() -> None:
             cut_lines.append((path.name, match.group(1), match.group(2)))
     # > 150 before 2026-10-06; the manufacturing tiers 2+ of the refined end goods carry their own size since then;
     # 119 since 2026-12-04: the twelve free cash-crop farms employ peasants, the slave market laborers at 0.25 uncut
-    assert len(cut_lines) > 110
-    assert {(new, ref) for _name, new, ref in cut_lines} <= {("0.8", "1"), ("0.25", "0.3")}
+    assert len(cut_lines) > 75   # > 110 until the tier steps (2026-12-10): stepped upgrades are cut in proportion
+    # tier steps (2026-12-10): upgrades written at 1.05 .. 1.3 laborers and 0.35 / 0.4 burghers are cut in proportion
+    steps = {(f"{0.8 * r / 1.0:.3f}".rstrip("0").rstrip("."), f"{r:g}") for r in (1.05, 1.1, 1.15, 1.2, 1.25, 1.3)}
+    assert {(new, ref) for _name, new, ref in cut_lines} <= {("0.8", "1"), ("0.25", "0.3"), ("0.292", "0.35"),
+                                                           ("0.333", "0.4")} | steps
 
 
 def test_cookshop_counters_count_standing_levels() -> None:

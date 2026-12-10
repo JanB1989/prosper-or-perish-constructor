@@ -3975,9 +3975,9 @@ widget = {
 	datacontext = "[RawGoodsMarker.GetLocation.GetRawMaterial]"
 	datacontext = "[RawGoodsMarker.GetLocation.GetMarket]"
 
-	# PP Location Plan (location_plan.py): vanilla's content outside the pp_location_plan map mode
+	# PP Location Plan (location_plan.py): vanilla's content outside the pp_location_plan and pp_great_sites map modes
 	widget = {
-		visible = "[Not(GetMapMode('pp_location_plan').IsSet)]"
+		visible = "[Not(Or(GetMapMode('pp_location_plan').IsSet, GetMapMode('pp_great_sites').IsSet))]"
 		size = { 100% 100% }
 		allow_outside = yes
 
@@ -4051,6 +4051,2174 @@ widget = {
 			# 	title = "OPEN_GOOD_PANEL"
 			# 	on_action = "[ShowGoods(Location.GetRawMaterial.Self)]"
 			# }
+		}
+	}
+
+	# PP Resource Sites (great_sites.py): in its map mode, the icon of each site's good on its tier's tile
+	widget = {
+		name = "pp_gs_marker"
+		visible = "[And(GetMapMode('pp_great_sites').IsSet, Or(Location.MakeScope.Var('pp_site_hidden_minerals').IsSet, Or(Location.MakeScope.Var('pp_site_hidden_coastal').IsSet, Or(Location.MakeScope.Var('pp_site_hidden_land').IsSet, Location.MakeScope.Var('pp_site_known').IsSet))))]"
+		size = { 100% 100% }
+		allow_outside = yes
+		flowcontainer = {
+			parentanchor = center
+			widgetanchor = center
+			direction = horizontal
+			ignoreinvisible = yes
+			allow_outside = yes
+			spacing = 2
+			widget = { # alum
+				visible = "[Location.MakeScope.Var('pp_site_alum').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_alum').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[And(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_alum').GetValue, '(CFixedPoint)1.5'), Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_alum').GetValue, '(CFixedPoint)2.5')))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_alum').GetValue, '(CFixedPoint)2.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.839 0.627 0.157 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_alum.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_alum')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_alum.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_alum')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_alum')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_alum').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_ALUM" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_alum')]" } }
+						}
+					}
+				}
+			}
+			widget = { # alum (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_alum').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_alum').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { visible = "[And(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_alum').GetValue, '(CFixedPoint)1.5'), Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_alum').GetValue, '(CFixedPoint)2.5')))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.4 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_alum').GetValue, '(CFixedPoint)2.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.839 0.627 0.157 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_alum.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_alum')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_alum.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_alum')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_alum')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_hsite_levels_alum').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_H_ALUM" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_alum')]" } }
+						}
+					}
+				}
+			}
+			widget = { # amber
+				visible = "[Location.MakeScope.Var('pp_site_amber').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_amber').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[And(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_amber').GetValue, '(CFixedPoint)1.5'), Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_amber').GetValue, '(CFixedPoint)2.5')))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_amber').GetValue, '(CFixedPoint)2.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.839 0.627 0.157 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_amber.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_amber')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_amber.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_amber')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_amber')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_amber').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_AMBER" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_amber')]" } }
+						}
+					}
+				}
+			}
+			widget = { # amber (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_amber').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_amber.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_amber')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_amber.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_amber')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_amber')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_hsite_levels_amber').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_H_AMBER" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_amber')]" } }
+						}
+					}
+				}
+			}
+			widget = { # beeswax
+				visible = "[Location.MakeScope.Var('pp_site_beeswax').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_beeswax').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_beeswax').GetValue, '(CFixedPoint)1.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_beeswax.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_beeswax')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_beeswax.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_beeswax')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_beeswax')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_beeswax').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_BEESWAX" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_beeswax')]" } }
+						}
+					}
+				}
+			}
+			widget = { # beeswax (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_beeswax').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_beeswax.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_beeswax')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_beeswax.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_beeswax')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_beeswax')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_beeswax')]" } }
+						}
+					}
+				}
+			}
+			widget = { # camels
+				visible = "[Location.MakeScope.Var('pp_site_camels').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_camels').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_camels').GetValue, '(CFixedPoint)1.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_camels.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_camels')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_camels.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_camels')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_camels')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_camels').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_CAMELS" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_camels')]" } }
+						}
+					}
+				}
+			}
+			widget = { # camels (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_camels').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_camels.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_camels')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_camels.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_camels')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_camels')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_camels')]" } }
+						}
+					}
+				}
+			}
+			widget = { # chili
+				visible = "[Location.MakeScope.Var('pp_site_chili').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_chili.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_chili')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_chili.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_chili')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_chili')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_chili')]" } }
+						}
+					}
+				}
+			}
+			widget = { # chili (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_chili').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_chili.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_chili')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_chili.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_chili')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_chili')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_chili')]" } }
+						}
+					}
+				}
+			}
+			widget = { # clay
+				visible = "[Location.MakeScope.Var('pp_site_clay').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_clay.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_clay')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_clay.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_clay')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_clay')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_clay')]" } }
+						}
+					}
+				}
+			}
+			widget = { # clay (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_clay').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_clay.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_clay')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_clay.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_clay')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_clay')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_clay')]" } }
+						}
+					}
+				}
+			}
+			widget = { # cloth
+				visible = "[Location.MakeScope.Var('pp_site_cloth').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_cloth.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_cloth')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_cloth.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_cloth')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_cloth')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_cloth')]" } }
+						}
+					}
+				}
+			}
+			widget = { # cloves
+				visible = "[Location.MakeScope.Var('pp_site_cloves').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_cloves').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[And(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_cloves').GetValue, '(CFixedPoint)1.5'), Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_cloves').GetValue, '(CFixedPoint)2.5')))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_cloves').GetValue, '(CFixedPoint)2.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.839 0.627 0.157 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_cloves.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_cloves')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_cloves.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_cloves')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_cloves')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_cloves').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_CLOVES" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_cloves')]" } }
+						}
+					}
+				}
+			}
+			widget = { # cloves (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_cloves').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_cloves').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { visible = "[And(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_cloves').GetValue, '(CFixedPoint)1.5'), Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_cloves').GetValue, '(CFixedPoint)2.5')))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.4 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_cloves').GetValue, '(CFixedPoint)2.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.839 0.627 0.157 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_cloves.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_cloves')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_cloves.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_cloves')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_cloves')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_hsite_levels_cloves').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_H_CLOVES" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_cloves')]" } }
+						}
+					}
+				}
+			}
+			widget = { # coal
+				visible = "[Location.MakeScope.Var('pp_site_coal').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_coal').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_coal').GetValue, '(CFixedPoint)1.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_coal.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_coal')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_coal.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_coal')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_coal')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_coal').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_COAL" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_coal')]" } }
+						}
+					}
+				}
+			}
+			widget = { # coal (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_coal').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_coal.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_coal')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_coal.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_coal')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_coal')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_coal')]" } }
+						}
+					}
+				}
+			}
+			widget = { # cocoa
+				visible = "[Location.MakeScope.Var('pp_site_cocoa').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_cocoa').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[And(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_cocoa').GetValue, '(CFixedPoint)1.5'), Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_cocoa').GetValue, '(CFixedPoint)2.5')))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_cocoa').GetValue, '(CFixedPoint)2.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.839 0.627 0.157 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_cocoa.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_cocoa')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_cocoa.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_cocoa')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_cocoa')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_cocoa').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_COCOA" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_cocoa')]" } }
+						}
+					}
+				}
+			}
+			widget = { # cocoa (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_cocoa').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_cocoa').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { visible = "[And(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_cocoa').GetValue, '(CFixedPoint)1.5'), Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_cocoa').GetValue, '(CFixedPoint)2.5')))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.4 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_cocoa').GetValue, '(CFixedPoint)2.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.839 0.627 0.157 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_cocoa.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_cocoa')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_cocoa.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_cocoa')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_cocoa')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_hsite_levels_cocoa').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_H_COCOA" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_cocoa')]" } }
+						}
+					}
+				}
+			}
+			widget = { # coffee
+				visible = "[Location.MakeScope.Var('pp_site_coffee').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_coffee').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[And(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_coffee').GetValue, '(CFixedPoint)1.5'), Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_coffee').GetValue, '(CFixedPoint)2.5')))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_coffee').GetValue, '(CFixedPoint)2.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.839 0.627 0.157 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_coffee.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_coffee')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_coffee.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_coffee')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_coffee')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_coffee').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_COFFEE" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_coffee')]" } }
+						}
+					}
+				}
+			}
+			widget = { # coffee (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_coffee').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_coffee').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { visible = "[And(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_coffee').GetValue, '(CFixedPoint)1.5'), Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_coffee').GetValue, '(CFixedPoint)2.5')))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.4 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_coffee').GetValue, '(CFixedPoint)2.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.839 0.627 0.157 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_coffee.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_coffee')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_coffee.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_coffee')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_coffee')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_hsite_levels_coffee').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_H_COFFEE" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_coffee')]" } }
+						}
+					}
+				}
+			}
+			widget = { # copper
+				visible = "[Location.MakeScope.Var('pp_site_copper').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_copper').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[And(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_copper').GetValue, '(CFixedPoint)1.5'), Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_copper').GetValue, '(CFixedPoint)2.5')))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_copper').GetValue, '(CFixedPoint)2.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.839 0.627 0.157 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_copper.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_copper')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_copper.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_copper')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_copper')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_copper').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_COPPER" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_copper')]" } }
+						}
+					}
+				}
+			}
+			widget = { # copper (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_copper').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_copper').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { visible = "[And(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_copper').GetValue, '(CFixedPoint)1.5'), Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_copper').GetValue, '(CFixedPoint)2.5')))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.4 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_copper').GetValue, '(CFixedPoint)2.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.839 0.627 0.157 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_copper.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_copper')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_copper.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_copper')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_copper')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_hsite_levels_copper').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_H_COPPER" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_copper')]" } }
+						}
+					}
+				}
+			}
+			widget = { # cotton
+				visible = "[Location.MakeScope.Var('pp_site_cotton').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_cotton').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_cotton').GetValue, '(CFixedPoint)1.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_cotton.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_cotton')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_cotton.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_cotton')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_cotton')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_cotton').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_COTTON" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_cotton')]" } }
+						}
+					}
+				}
+			}
+			widget = { # cotton (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_cotton').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_cotton').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_cotton').GetValue, '(CFixedPoint)1.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_cotton.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_cotton')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_cotton.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_cotton')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_cotton')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_hsite_levels_cotton').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_H_COTTON" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_cotton')]" } }
+						}
+					}
+				}
+			}
+			widget = { # dyes
+				visible = "[Location.MakeScope.Var('pp_site_dyes').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_dyes').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_dyes').GetValue, '(CFixedPoint)1.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_dyes.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_dyes')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_dyes.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_dyes')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_dyes')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_dyes').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_DYES" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_dyes')]" } }
+						}
+					}
+				}
+			}
+			widget = { # dyes (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_dyes').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_dyes').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_dyes').GetValue, '(CFixedPoint)1.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_dyes.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_dyes')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_dyes.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_dyes')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_dyes')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_hsite_levels_dyes').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_H_DYES" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_dyes')]" } }
+						}
+					}
+				}
+			}
+			widget = { # elephants
+				visible = "[Location.MakeScope.Var('pp_site_elephants').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_elephants').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_elephants').GetValue, '(CFixedPoint)1.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_elephants.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_elephants')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_elephants.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_elephants')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_elephants')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_elephants').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_ELEPHANTS" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_elephants')]" } }
+						}
+					}
+				}
+			}
+			widget = { # elephants (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_elephants').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_elephants').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_elephants').GetValue, '(CFixedPoint)1.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_elephants.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_elephants')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_elephants.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_elephants')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_elephants')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_hsite_levels_elephants').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_H_ELEPHANTS" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_elephants')]" } }
+						}
+					}
+				}
+			}
+			widget = { # fiber_crops
+				visible = "[Location.MakeScope.Var('pp_site_fiber_crops').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_fiber_crops.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_fiber_crops')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_fiber_crops.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_fiber_crops')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_fiber_crops')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_fiber_crops')]" } }
+						}
+					}
+				}
+			}
+			widget = { # fiber_crops (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_fiber_crops').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_fiber_crops.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_fiber_crops')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_fiber_crops.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_fiber_crops')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_fiber_crops')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_fiber_crops')]" } }
+						}
+					}
+				}
+			}
+			widget = { # fine_cloth
+				visible = "[Location.MakeScope.Var('pp_site_fine_cloth').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_fine_cloth.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_fine_cloth')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_fine_cloth.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_fine_cloth')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_fine_cloth')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_fine_cloth')]" } }
+						}
+					}
+				}
+			}
+			widget = { # fish
+				visible = "[Location.MakeScope.Var('pp_site_fish').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_fish').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[And(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_fish').GetValue, '(CFixedPoint)1.5'), Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_fish').GetValue, '(CFixedPoint)2.5')))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_fish').GetValue, '(CFixedPoint)2.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.839 0.627 0.157 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_fish.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_fish')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_fish.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_fish')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_fish')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_fish').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_FISH" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_fish')]" } }
+						}
+					}
+				}
+			}
+			widget = { # fish (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_fish').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_fish').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_fish').GetValue, '(CFixedPoint)1.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_fish.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_fish')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_fish.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_fish')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_fish')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_hsite_levels_fish').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_H_FISH" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_fish')]" } }
+						}
+					}
+				}
+			}
+			widget = { # fruit
+				visible = "[Location.MakeScope.Var('pp_site_fruit').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_fruit.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_fruit')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_fruit.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_fruit')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_fruit')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_fruit')]" } }
+						}
+					}
+				}
+			}
+			widget = { # fruit (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_fruit').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_fruit.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_fruit')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_fruit.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_fruit')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_fruit')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_fruit')]" } }
+						}
+					}
+				}
+			}
+			widget = { # fur
+				visible = "[Location.MakeScope.Var('pp_site_fur').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_fur').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[And(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_fur').GetValue, '(CFixedPoint)1.5'), Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_fur').GetValue, '(CFixedPoint)2.5')))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_fur').GetValue, '(CFixedPoint)2.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.839 0.627 0.157 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_fur.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_fur')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_fur.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_fur')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_fur')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_fur')]" } }
+						}
+					}
+				}
+			}
+			widget = { # fur (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_fur').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_fur').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { visible = "[And(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_fur').GetValue, '(CFixedPoint)1.5'), Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_fur').GetValue, '(CFixedPoint)2.5')))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.4 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_fur').GetValue, '(CFixedPoint)2.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.839 0.627 0.157 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_fur.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_fur')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_fur.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_fur')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_fur')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_fur')]" } }
+						}
+					}
+				}
+			}
+			widget = { # gems
+				visible = "[Location.MakeScope.Var('pp_site_gems').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_gems').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[And(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_gems').GetValue, '(CFixedPoint)1.5'), Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_gems').GetValue, '(CFixedPoint)2.5')))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_gems').GetValue, '(CFixedPoint)2.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.839 0.627 0.157 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_gems.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_gems')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_gems.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_gems')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_gems')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_gems').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_GEMS" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_gems')]" } }
+						}
+					}
+				}
+			}
+			widget = { # gems (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_gems').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_gems').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { visible = "[And(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_gems').GetValue, '(CFixedPoint)1.5'), Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_gems').GetValue, '(CFixedPoint)2.5')))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.4 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_gems').GetValue, '(CFixedPoint)2.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.839 0.627 0.157 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_gems.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_gems')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_gems.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_gems')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_gems')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_hsite_levels_gems').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_H_GEMS" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_gems')]" } }
+						}
+					}
+				}
+			}
+			widget = { # glass
+				visible = "[Location.MakeScope.Var('pp_site_glass').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_glass.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_glass')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_glass.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_glass')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_glass')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_glass')]" } }
+						}
+					}
+				}
+			}
+			widget = { # goods_gold
+				visible = "[Location.MakeScope.Var('pp_site_goods_gold').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_goods_gold').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_goods_gold').GetValue, '(CFixedPoint)1.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_goods_gold.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_goods_gold')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_goods_gold.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_goods_gold')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_goods_gold')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_goods_gold').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_GOODS_GOLD" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_goods_gold')]" } }
+						}
+					}
+				}
+			}
+			widget = { # goods_gold (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_goods_gold').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_goods_gold').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_goods_gold').GetValue, '(CFixedPoint)1.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_goods_gold.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_goods_gold')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_goods_gold.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_goods_gold')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_goods_gold')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_hsite_levels_goods_gold').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_H_GOODS_GOLD" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_goods_gold')]" } }
+						}
+					}
+				}
+			}
+			widget = { # horses
+				visible = "[Location.MakeScope.Var('pp_site_horses').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_horses.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_horses')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_horses.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_horses')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_horses')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_horses')]" } }
+						}
+					}
+				}
+			}
+			widget = { # horses (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_horses').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_horses.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_horses')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_horses.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_horses')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_horses')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_horses')]" } }
+						}
+					}
+				}
+			}
+			widget = { # incense
+				visible = "[Location.MakeScope.Var('pp_site_incense').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_incense').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_incense').GetValue, '(CFixedPoint)1.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_incense.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_incense')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_incense.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_incense')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_incense')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_incense').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_INCENSE" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_incense')]" } }
+						}
+					}
+				}
+			}
+			widget = { # incense (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_incense').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_incense').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_incense').GetValue, '(CFixedPoint)1.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_incense.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_incense')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_incense.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_incense')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_incense')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_hsite_levels_incense').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_H_INCENSE" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_incense')]" } }
+						}
+					}
+				}
+			}
+			widget = { # iron
+				visible = "[Location.MakeScope.Var('pp_site_iron').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_iron').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_iron').GetValue, '(CFixedPoint)1.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_iron.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_iron')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_iron.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_iron')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_iron')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_iron').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_IRON" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_iron')]" } }
+						}
+					}
+				}
+			}
+			widget = { # iron (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_iron').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_iron').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_iron').GetValue, '(CFixedPoint)1.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_iron.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_iron')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_iron.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_iron')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_iron')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_hsite_levels_iron').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_H_IRON" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_iron')]" } }
+						}
+					}
+				}
+			}
+			widget = { # ivory
+				visible = "[Location.MakeScope.Var('pp_site_ivory').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_ivory').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_ivory').GetValue, '(CFixedPoint)1.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_ivory.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_ivory')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_ivory.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_ivory')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_ivory')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_ivory').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_IVORY" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_ivory')]" } }
+						}
+					}
+				}
+			}
+			widget = { # ivory (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_ivory').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_ivory').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_ivory').GetValue, '(CFixedPoint)1.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_ivory.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_ivory')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_ivory.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_ivory')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_ivory')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_hsite_levels_ivory').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_H_IVORY" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_ivory')]" } }
+						}
+					}
+				}
+			}
+			widget = { # lead
+				visible = "[Location.MakeScope.Var('pp_site_lead').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_lead').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[And(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_lead').GetValue, '(CFixedPoint)1.5'), Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_lead').GetValue, '(CFixedPoint)2.5')))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_lead').GetValue, '(CFixedPoint)2.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.839 0.627 0.157 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_lead.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_lead')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_lead.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_lead')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_lead')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_lead').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_LEAD" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_lead')]" } }
+						}
+					}
+				}
+			}
+			widget = { # lead (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_lead').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_lead').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { visible = "[And(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_lead').GetValue, '(CFixedPoint)1.5'), Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_lead').GetValue, '(CFixedPoint)2.5')))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.4 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_lead').GetValue, '(CFixedPoint)2.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.839 0.627 0.157 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_lead.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_lead')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_lead.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_lead')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_lead')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_hsite_levels_lead').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_H_LEAD" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_lead')]" } }
+						}
+					}
+				}
+			}
+			widget = { # legumes
+				visible = "[Location.MakeScope.Var('pp_site_legumes').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_legumes.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_legumes')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_legumes.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_legumes')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_legumes')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_legumes')]" } }
+						}
+					}
+				}
+			}
+			widget = { # legumes (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_legumes').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_legumes.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_legumes')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_legumes.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_legumes')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_legumes')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_legumes')]" } }
+						}
+					}
+				}
+			}
+			widget = { # livestock
+				visible = "[Location.MakeScope.Var('pp_site_livestock').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_livestock.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_livestock')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_livestock.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_livestock')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_livestock')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_livestock')]" } }
+						}
+					}
+				}
+			}
+			widget = { # livestock (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_livestock').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_livestock.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_livestock')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_livestock.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_livestock')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_livestock')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_livestock')]" } }
+						}
+					}
+				}
+			}
+			widget = { # lumber
+				visible = "[Location.MakeScope.Var('pp_site_lumber').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_lumber.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_lumber')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_lumber.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_lumber')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_lumber')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_lumber')]" } }
+						}
+					}
+				}
+			}
+			widget = { # lumber (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_lumber').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_lumber.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_lumber')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_lumber.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_lumber')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_lumber')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_lumber')]" } }
+						}
+					}
+				}
+			}
+			widget = { # maize
+				visible = "[Location.MakeScope.Var('pp_site_maize').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_maize.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_maize')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_maize.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_maize')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_maize')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_maize')]" } }
+						}
+					}
+				}
+			}
+			widget = { # maize (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_maize').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_maize.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_maize')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_maize.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_maize')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_maize')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_maize')]" } }
+						}
+					}
+				}
+			}
+			widget = { # marble
+				visible = "[Location.MakeScope.Var('pp_site_marble').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_marble').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_marble').GetValue, '(CFixedPoint)2.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.839 0.627 0.157 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_marble.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_marble')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_marble.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_marble')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_marble')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_marble').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_MARBLE" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_marble')]" } }
+						}
+					}
+				}
+			}
+			widget = { # marble (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_marble').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_marble.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_marble')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_marble.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_marble')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_marble')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_marble')]" } }
+						}
+					}
+				}
+			}
+			widget = { # medicaments
+				visible = "[Location.MakeScope.Var('pp_site_medicaments').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_medicaments').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[And(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_medicaments').GetValue, '(CFixedPoint)1.5'), Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_medicaments').GetValue, '(CFixedPoint)2.5')))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_medicaments').GetValue, '(CFixedPoint)2.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.839 0.627 0.157 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_medicaments.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_medicaments')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_medicaments.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_medicaments')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_medicaments')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_medicaments').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_MEDICAMENTS" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_medicaments')]" } }
+						}
+					}
+				}
+			}
+			widget = { # medicaments (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_medicaments').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_medicaments').GetValue, '(CFixedPoint)2.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.4 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_medicaments').GetValue, '(CFixedPoint)2.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.839 0.627 0.157 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_medicaments.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_medicaments')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_medicaments.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_medicaments')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_medicaments')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_hsite_levels_medicaments').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_H_MEDICAMENTS" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_medicaments')]" } }
+						}
+					}
+				}
+			}
+			widget = { # mercury
+				visible = "[Location.MakeScope.Var('pp_site_mercury').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_mercury').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_mercury').GetValue, '(CFixedPoint)2.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.839 0.627 0.157 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_mercury.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_mercury')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_mercury.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_mercury')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_mercury')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_mercury').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_MERCURY" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_mercury')]" } }
+						}
+					}
+				}
+			}
+			widget = { # mercury (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_mercury').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_mercury.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_mercury')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_mercury.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_mercury')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_mercury')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_mercury')]" } }
+						}
+					}
+				}
+			}
+			widget = { # millet
+				visible = "[Location.MakeScope.Var('pp_site_millet').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_millet.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_millet')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_millet.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_millet')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_millet')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_millet')]" } }
+						}
+					}
+				}
+			}
+			widget = { # millet (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_millet').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_millet.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_millet')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_millet.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_millet')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_millet')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_millet')]" } }
+						}
+					}
+				}
+			}
+			widget = { # olives
+				visible = "[Location.MakeScope.Var('pp_site_olives').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_olives').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_olives').GetValue, '(CFixedPoint)1.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_olives.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_olives')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_olives.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_olives')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_olives')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_olives').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_OLIVES" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_olives')]" } }
+						}
+					}
+				}
+			}
+			widget = { # olives (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_olives').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_olives.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_olives')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_olives.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_olives')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_olives')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_olives')]" } }
+						}
+					}
+				}
+			}
+			widget = { # pearls
+				visible = "[Location.MakeScope.Var('pp_site_pearls').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_pearls').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[And(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_pearls').GetValue, '(CFixedPoint)1.5'), Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_pearls').GetValue, '(CFixedPoint)2.5')))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_pearls').GetValue, '(CFixedPoint)2.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.839 0.627 0.157 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_pearls.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_pearls')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_pearls.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_pearls')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_pearls')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_pearls').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_PEARLS" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_pearls')]" } }
+						}
+					}
+				}
+			}
+			widget = { # pearls (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_pearls').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_pearls').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { visible = "[And(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_pearls').GetValue, '(CFixedPoint)1.5'), Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_pearls').GetValue, '(CFixedPoint)2.5')))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.4 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_pearls').GetValue, '(CFixedPoint)2.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.839 0.627 0.157 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_pearls.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_pearls')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_pearls.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_pearls')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_pearls')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_hsite_levels_pearls').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_H_PEARLS" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_pearls')]" } }
+						}
+					}
+				}
+			}
+			widget = { # pepper
+				visible = "[Location.MakeScope.Var('pp_site_pepper').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_pepper').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[And(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_pepper').GetValue, '(CFixedPoint)1.5'), Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_pepper').GetValue, '(CFixedPoint)2.5')))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_pepper').GetValue, '(CFixedPoint)2.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.839 0.627 0.157 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_pepper.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_pepper')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_pepper.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_pepper')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_pepper')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_pepper').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_PEPPER" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_pepper')]" } }
+						}
+					}
+				}
+			}
+			widget = { # pepper (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_pepper').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_pepper').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { visible = "[And(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_pepper').GetValue, '(CFixedPoint)1.5'), Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_pepper').GetValue, '(CFixedPoint)2.5')))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.4 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_pepper').GetValue, '(CFixedPoint)2.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.839 0.627 0.157 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_pepper.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_pepper')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_pepper.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_pepper')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_pepper')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_hsite_levels_pepper').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_H_PEPPER" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_pepper')]" } }
+						}
+					}
+				}
+			}
+			widget = { # potato
+				visible = "[Location.MakeScope.Var('pp_site_potato').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_potato').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_potato').GetValue, '(CFixedPoint)1.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_potato.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_potato')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_potato.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_potato')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_potato')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_potato').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_POTATO" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_potato')]" } }
+						}
+					}
+				}
+			}
+			widget = { # potato (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_potato').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_potato').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_potato').GetValue, '(CFixedPoint)1.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_potato.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_potato')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_potato.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_potato')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_potato')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_hsite_levels_potato').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_H_POTATO" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_potato')]" } }
+						}
+					}
+				}
+			}
+			widget = { # pottery
+				visible = "[Location.MakeScope.Var('pp_site_pottery').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_pottery.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_pottery')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_pottery.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_pottery')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_pottery')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_pottery')]" } }
+						}
+					}
+				}
+			}
+			widget = { # rice
+				visible = "[Location.MakeScope.Var('pp_site_rice').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_rice.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_rice')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_rice.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_rice')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_rice')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_rice')]" } }
+						}
+					}
+				}
+			}
+			widget = { # rice (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_rice').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_rice.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_rice')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_rice.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_rice')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_rice')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_rice')]" } }
+						}
+					}
+				}
+			}
+			widget = { # saffron
+				visible = "[Location.MakeScope.Var('pp_site_saffron').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_saffron').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[And(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_saffron').GetValue, '(CFixedPoint)1.5'), Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_saffron').GetValue, '(CFixedPoint)2.5')))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_saffron').GetValue, '(CFixedPoint)2.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.839 0.627 0.157 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_saffron.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_saffron')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_saffron.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_saffron')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_saffron')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_saffron').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_SAFFRON" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_saffron')]" } }
+						}
+					}
+				}
+			}
+			widget = { # saffron (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_saffron').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_saffron').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { visible = "[And(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_saffron').GetValue, '(CFixedPoint)1.5'), Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_saffron').GetValue, '(CFixedPoint)2.5')))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.4 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_saffron').GetValue, '(CFixedPoint)2.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.839 0.627 0.157 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_saffron.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_saffron')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_saffron.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_saffron')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_saffron')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_hsite_levels_saffron').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_H_SAFFRON" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_saffron')]" } }
+						}
+					}
+				}
+			}
+			widget = { # salt
+				visible = "[Location.MakeScope.Var('pp_site_salt').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_salt').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[And(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_salt').GetValue, '(CFixedPoint)1.5'), Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_salt').GetValue, '(CFixedPoint)2.5')))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_salt').GetValue, '(CFixedPoint)2.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.839 0.627 0.157 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_salt.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_salt')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_salt.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_salt')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_salt')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_salt').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_SALT" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_salt')]" } }
+						}
+					}
+				}
+			}
+			widget = { # salt (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_salt').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_salt.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_salt')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_salt.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_salt')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_salt')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_salt')]" } }
+						}
+					}
+				}
+			}
+			widget = { # saltpeter
+				visible = "[Location.MakeScope.Var('pp_site_saltpeter').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_saltpeter').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_saltpeter').GetValue, '(CFixedPoint)1.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_saltpeter.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_saltpeter')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_saltpeter.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_saltpeter')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_saltpeter')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_saltpeter').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_SALTPETER" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_saltpeter')]" } }
+						}
+					}
+				}
+			}
+			widget = { # saltpeter (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_saltpeter').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_saltpeter').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_saltpeter').GetValue, '(CFixedPoint)1.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_saltpeter.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_saltpeter')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_saltpeter.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_saltpeter')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_saltpeter')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_hsite_levels_saltpeter').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_H_SALTPETER" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_saltpeter')]" } }
+						}
+					}
+				}
+			}
+			widget = { # sand
+				visible = "[Location.MakeScope.Var('pp_site_sand').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_sand.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_sand')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_sand.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_sand')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_sand')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_sand')]" } }
+						}
+					}
+				}
+			}
+			widget = { # sand (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_sand').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_sand.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_sand')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_sand.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_sand')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_sand')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_sand')]" } }
+						}
+					}
+				}
+			}
+			widget = { # silk
+				visible = "[Location.MakeScope.Var('pp_site_silk').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_silk').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_silk').GetValue, '(CFixedPoint)1.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_silk.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_silk')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_silk.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_silk')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_silk')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_silk').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_SILK" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_silk')]" } }
+						}
+					}
+				}
+			}
+			widget = { # silk (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_silk').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_silk').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_silk').GetValue, '(CFixedPoint)1.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_silk.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_silk')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_silk.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_silk')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_silk')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_hsite_levels_silk').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_H_SILK" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_silk')]" } }
+						}
+					}
+				}
+			}
+			widget = { # silver
+				visible = "[Location.MakeScope.Var('pp_site_silver').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_silver').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[And(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_silver').GetValue, '(CFixedPoint)1.5'), Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_silver').GetValue, '(CFixedPoint)2.5')))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_silver').GetValue, '(CFixedPoint)2.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.839 0.627 0.157 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_silver.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_silver')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_silver.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_silver')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_silver')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_silver').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_SILVER" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_silver')]" } }
+						}
+					}
+				}
+			}
+			widget = { # silver (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_silver').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_silver').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_silver').GetValue, '(CFixedPoint)1.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_silver.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_silver')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_silver.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_silver')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_silver')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_hsite_levels_silver').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_H_SILVER" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_silver')]" } }
+						}
+					}
+				}
+			}
+			widget = { # stone
+				visible = "[Location.MakeScope.Var('pp_site_stone').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_stone.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_stone')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_stone.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_stone')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_stone')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_stone')]" } }
+						}
+					}
+				}
+			}
+			widget = { # stone (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_stone').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_stone.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_stone')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_stone.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_stone')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_stone')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_stone')]" } }
+						}
+					}
+				}
+			}
+			widget = { # sugar
+				visible = "[Location.MakeScope.Var('pp_site_sugar').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_sugar').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_sugar').GetValue, '(CFixedPoint)1.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_sugar.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_sugar')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_sugar.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_sugar')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_sugar')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_sugar').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_SUGAR" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_sugar')]" } }
+						}
+					}
+				}
+			}
+			widget = { # sugar (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_sugar').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_sugar').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_sugar').GetValue, '(CFixedPoint)1.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_sugar.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_sugar')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_sugar.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_sugar')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_sugar')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_hsite_levels_sugar').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_H_SUGAR" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_sugar')]" } }
+						}
+					}
+				}
+			}
+			widget = { # tea
+				visible = "[Location.MakeScope.Var('pp_site_tea').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_tea').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_tea').GetValue, '(CFixedPoint)1.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_tea.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_tea')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_tea.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_tea')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_tea')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_tea').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_TEA" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_tea')]" } }
+						}
+					}
+				}
+			}
+			widget = { # tea (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_tea').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_tea.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_tea')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_tea.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_tea')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_tea')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_tea')]" } }
+						}
+					}
+				}
+			}
+			widget = { # tin
+				visible = "[Location.MakeScope.Var('pp_site_tin').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_tin').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[And(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_tin').GetValue, '(CFixedPoint)1.5'), Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_tin').GetValue, '(CFixedPoint)2.5')))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_tin').GetValue, '(CFixedPoint)2.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.839 0.627 0.157 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_tin.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_tin')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_tin.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_tin')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_tin')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_tin').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_TIN" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_tin')]" } }
+						}
+					}
+				}
+			}
+			widget = { # tin (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_tin').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_tin').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { visible = "[And(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_tin').GetValue, '(CFixedPoint)1.5'), Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_tin').GetValue, '(CFixedPoint)2.5')))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.4 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_tin').GetValue, '(CFixedPoint)2.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.839 0.627 0.157 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_tin.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_tin')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_tin.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_tin')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_tin')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_hsite_levels_tin').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_H_TIN" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_tin')]" } }
+						}
+					}
+				}
+			}
+			widget = { # tobacco
+				visible = "[Location.MakeScope.Var('pp_site_tobacco').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_tobacco').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_site_tobacco').GetValue, '(CFixedPoint)1.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_tobacco.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_tobacco')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_tobacco.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_tobacco')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_tobacco')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_site_levels_tobacco').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_K_TOBACCO" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_tobacco')]" } }
+						}
+					}
+				}
+			}
+			widget = { # tobacco (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_tobacco').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { visible = "[Not(GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_tobacco').GetValue, '(CFixedPoint)1.5'))]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { visible = "[GreaterThan_CFixedPoint(Location.MakeScope.Var('pp_hsite_tobacco').GetValue, '(CFixedPoint)1.5')]" size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.690 0.361 0.627 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_tobacco.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_tobacco')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_tobacco.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_tobacco')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_tobacco')]" }
+							TooltipTextBlock = { visible = "[Location.MakeScope.Var('pp_hsite_levels_tobacco').IsSet]" blockoverride "text" { text = "PP_GS_LEVELS_H_TOBACCO" } }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_tobacco')]" } }
+						}
+					}
+				}
+			}
+			widget = { # weaponry
+				visible = "[Location.MakeScope.Var('pp_site_weaponry').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_weaponry.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_weaponry')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_weaponry.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_weaponry')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_weaponry')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_weaponry')]" } }
+						}
+					}
+				}
+			}
+			widget = { # wheat
+				visible = "[Location.MakeScope.Var('pp_site_wheat').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_wheat.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_wheat')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_wheat.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_wheat')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_wheat')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_wheat')]" } }
+						}
+					}
+				}
+			}
+			widget = { # wheat (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_wheat').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_wheat.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_wheat')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_wheat.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_wheat')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_wheat')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_wheat')]" } }
+						}
+					}
+				}
+			}
+			widget = { # wild_game
+				visible = "[Location.MakeScope.Var('pp_site_wild_game').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_wild_game.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_wild_game')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_wild_game.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_wild_game')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_wild_game')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_wild_game')]" } }
+						}
+					}
+				}
+			}
+			widget = { # wild_game (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_wild_game').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_wild_game.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_wild_game')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_wild_game.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_wild_game')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_wild_game')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_wild_game')]" } }
+						}
+					}
+				}
+			}
+			widget = { # wine
+				visible = "[Location.MakeScope.Var('pp_site_wine').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_wine.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_wine')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_wine.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_wine')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_wine')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_wine')]" } }
+						}
+					}
+				}
+			}
+			widget = { # wine (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_wine').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_wine.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_wine')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_wine.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_wine')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_wine')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_wine')]" } }
+						}
+					}
+				}
+			}
+			widget = { # wool
+				visible = "[Location.MakeScope.Var('pp_site_wool').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.95 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_wool.dds" }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_wool')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_wool.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_wool')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_wool')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_wool')]" } }
+						}
+					}
+				}
+			}
+			widget = { # wool (not found yet)
+				visible = "[Location.MakeScope.Var('pp_hsite_wool').IsSet]"
+				size = "[Min_CVector2f(Multiply_CVector2f(GetInverseZoom2, '(CVector2f)9333, 9333'), '(CVector2f)60, 60')]"
+				icon = { size = { 100% 100% } texture = "gfx/interface/component_tiles/square_tile.dds" color = { 0.337 0.549 0.769 0.4 } }
+				icon = { size = { 84% 84% } parentanchor = center texture = "gfx/interface/icons/trade_goods/icon_goods_wool.dds" alpha = 0.5 }
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[Location.Custom('pp_gs_title_wool')]" }
+						blockoverride "concept_link" { visible = yes text = "[pp_great_sites|E]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/trade_goods/icon_goods_wool.dds" } }
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_info_wool')]" } }
+							TooltipRowList = { textcontext = "[Location.Custom('pp_gs_fx_wool')]" }
+							TooltipFlavorTextBlock = { blockoverride "text" { text = "[Location.Custom('pp_gs_text_wool')]" } }
+						}
+					}
+				}
+			}
 		}
 	}
 

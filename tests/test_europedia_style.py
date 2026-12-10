@@ -526,9 +526,11 @@ def test_rural_capacities_farm_rows_take_arable_land():
     farm_land = tomllib.loads((ROOT / "constructor.toml").read_text(encoding="utf-8"))["worldbuilder"]["farm_land"]
     land_of = {b: farm_land[cls]["land"] for cls, members in farm_land["classes"].items() for b in members}
     land = {"PP_EU_RURAL_FIELDS_ROW": farm_land["arable"]["land"], "PP_EU_RURAL_HERDS_ROW": farm_land["herd"]["land"],
+            "PP_EU_RURAL_PADDIES_ROW": farm_land["paddy"]["land"],   # 2026-12-07 (Jan): rice takes half a field's land
             "PP_EU_RURAL_PLANTATIONS_ROW": farm_land["plantation"]["land"],
             "PP_EU_RURAL_WIDE_CROPS_ROW": farm_land["wide_cash_crop"]["land"]}
-    assert (land["PP_EU_RURAL_HERDS_ROW"] < land["PP_EU_RURAL_FIELDS_ROW"] < land["PP_EU_RURAL_PLANTATIONS_ROW"]
+    assert (land["PP_EU_RURAL_HERDS_ROW"] < land["PP_EU_RURAL_PADDIES_ROW"] < land["PP_EU_RURAL_FIELDS_ROW"]
+            < land["PP_EU_RURAL_PLANTATIONS_ROW"]
             < land["PP_EU_RURAL_WIDE_CROPS_ROW"])
     rows = _rows("rural_capacities")
     omitted = capacity_max_omitted_buildings_by_building(blueprint_root=blueprints, capacity_buildings=LAND_FARM_BUILDINGS)

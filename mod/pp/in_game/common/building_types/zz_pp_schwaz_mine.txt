@@ -49,8 +49,9 @@ modifier = {
     local_silver_output_modifier = 2.0
 }
 construction_demand = basic_construction_needs
-increase_per_level_cost = 0.21
+increase_per_level_cost = 0.13
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_silver

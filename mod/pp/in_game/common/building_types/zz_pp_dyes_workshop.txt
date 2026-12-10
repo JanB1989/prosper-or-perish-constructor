@@ -6,7 +6,7 @@ pop_type = burghers
 max_levels = workshop_max_level
 startup_ramp_target = workshop_startup_ramp_target
 category = basic_industry_category
-employment_size = 0.25   # [building_scaling.employment_cut] reference 0.3
+employment_size = 0.292   # [building_scaling.employment_cut] reference 0.35
 obsolete = dyes_guild
 town = yes
 city = yes
@@ -47,11 +47,12 @@ unique_production_methods = {
     }
 }
 construction_demand = workshop_construction
-increase_per_level_cost = 0.15
+increase_per_level_cost = 0.09
 price = pp_dyes_workshop_price
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	modifier = {
-		local_burghers_desired_pop = 1 # job_room
+		local_burghers_desired_pop = 1.168 # job_room
 		local_dyes_output_modifier = 0.0096 # level scaling (config/level_scaling.toml)
 	}
 ai_construct_weight = {

@@ -1,12 +1,12 @@
 ﻿# >>> eu5-building-pipeline:victualling_yard:building
 victualling_yard = {
 is_foreign = no
-# steep: every further level costs another full base price, so a harbour grows its Yard slowly
-increase_per_level_cost = 0.75
+# 2026-12-09 (Jan): a quarter of the base price per further level (was a full base price), so harbours grow their Yard
+increase_per_level_cost = 0.11
 max_levels = victualling_yard_max_level
 pop_type = burghers
-# about 200 burghers per level (test value 2026-09-26; most buildings use 1.0, small ones 0.3)
-employment_size = 0.2
+# about 400 burghers per level (2026-12-09, Jan: doubled from 0.2)
+employment_size = 0.4
 price = pp_victualling_yard_price
 category = consumer_goods_category
 custom_tags = { pp_food_security_priority pp_food_distribution_priority }
@@ -20,7 +20,6 @@ city = yes
 megalopolis = yes
 ai_forbid_shutdown = yes
 important_for_AI = yes
-forbidden_for_estates = no
 AI_ignore_available_worker_flag = yes
 build_time = 365
 construction_demand = victuals_trade_construction
@@ -69,15 +68,15 @@ unique_production_methods = {
     icon = victualling_yard
     wheat = 2.332
     produced = victuals
-    output = 0.75
+    output = 0.825
     category = building_maintenance
   }
   pp_victualling_yard_rice_shipment = {
     icon_type = building_type
     icon = victualling_yard
-    rice = 2.332
+    rice = 1.794
     produced = victuals
-    output = 0.75
+    output = 0.825
     category = building_maintenance
   }
   pp_victualling_yard_millet_shipment = {
@@ -85,7 +84,7 @@ unique_production_methods = {
     icon = victualling_yard
     millet = 2.332
     produced = victuals
-    output = 0.75
+    output = 0.825
     category = building_maintenance
   }
   pp_victualling_yard_maize_shipment = {
@@ -93,7 +92,7 @@ unique_production_methods = {
     icon = victualling_yard
     maize = 2.332
     produced = victuals
-    output = 0.75
+    output = 0.825
     category = building_maintenance
   }
   pp_victualling_yard_legumes_shipment = {
@@ -101,15 +100,15 @@ unique_production_methods = {
     icon = victualling_yard
     legumes = 2.332
     produced = victuals
-    output = 0.75
+    output = 0.825
     category = building_maintenance
   }
   pp_victualling_yard_fish_shipment = {
     icon_type = building_type
     icon = victualling_yard
-    fish = 2.332
+    fish = 2.744
     produced = victuals
-    output = 0.75
+    output = 0.825
     category = building_maintenance
   }
   pp_victualling_yard_salt_beef_shipment = {
@@ -117,7 +116,7 @@ unique_production_methods = {
     icon = victualling_yard
     livestock = 1.555
     produced = victuals
-    output = 0.75
+    output = 0.825
     category = building_maintenance
   }
 }
@@ -146,7 +145,7 @@ raw_modifier = {
 }
 
 modifier = {
-	local_burghers_desired_pop = 0.8 # job_room
+	local_burghers_desired_pop = 1.6 # job_room
   local_burghers_estate_power = 0.05
   # yards provisioned and refitted the fleets
   local_repair_speed = 0.01
@@ -154,5 +153,6 @@ modifier = {
 	local_victuals_output_modifier = 0.015 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 }
 # <<< eu5-building-pipeline:victualling_yard:building

@@ -469,7 +469,7 @@ def test_build_cost_data() -> None:
     assert costs["castle"].category == "fort"
     assert costs["stockade"].category == "fort"
     assert costs["dock"].category == "port"
-    assert costs["cookshop"].ipl == 0.1 and costs["cookshop"].category == "std"
+    assert costs["cookshop"].ipl == 0.06 and costs["cookshop"].category == "std"
     # a building that names no construction demand uses the game's default (masonry and lumber, 0.1 each)
     assert costs["winery"].demand == cp.DEFAULT_DEMAND
     assert demands[cp.DEFAULT_DEMAND] == {"masonry": 0.1, "lumber": 0.1}

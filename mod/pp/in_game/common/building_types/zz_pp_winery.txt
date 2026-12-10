@@ -60,9 +60,10 @@ unique_production_methods = {
     }
 }
 # Non-raw producer: double price and triple level cost (2026-09-30, urbanisation brake).
-increase_per_level_cost = 0.56
+increase_per_level_cost = 0.34
 price = pp_winery_price
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	modifier = {
 		local_burghers_desired_pop = 1 # job_room
 		local_wine_output_modifier = 0.0048 # level scaling (config/level_scaling.toml)

@@ -221,6 +221,9 @@ def _clausewitz_code(line: str) -> str:
 EMPLOYMENT_CUT_SECTION = "employment_cut"
 # written after the new size; the footprint (building_footprint._employment) reads the reference back from it
 EMPLOYMENT_CUT_MARKER = "[building_scaling.employment_cut] reference"
+# an upgrade written above the reference (2026-12-10, Jan: each tier employs a bit more than the one it replaces) carries
+# this mark in its blueprint and is cut in proportion: size x employment / reference
+TIER_STEP_CUT_MARK = "tier step, cut at finalize"
 _POP_TYPE_RE = re.compile(r"^[ \t]*pop_type\s*=\s*(?P<pop>\w+)", re.MULTILINE)
 _EMPLOYMENT_LINE_RE = re.compile(r"^(?P<indent>[ \t]*)employment_size\s*=\s*(?P<value>[^\s#{}]+)(?P<rest>[^\n]*)$", re.MULTILINE)
 _REFERENCE_RE = re.compile(re.escape(EMPLOYMENT_CUT_MARKER) + r"\s+(?P<ref>[0-9.]+)")
@@ -284,9 +287,13 @@ def apply_employment_cut(mod_root: Path, project: Path, vanilla_root: Path) -> E
             current = employment_reference(rest) or Decimal(line.group("value"))
         except ArithmeticError:
             continue  # a script value name: not a plain size
-        if current != cut.reference:
+        if current == cut.reference:
+            size = cut.employment
+        elif TIER_STEP_CUT_MARK in rest:
+            size = (current * cut.employment / cut.reference).quantize(Decimal("0.001"))
+        else:
             continue
-        new_line = f"{line.group('indent')}employment_size = {_fmt_size(cut.employment)}   # {EMPLOYMENT_CUT_MARKER} {_fmt_size(cut.reference)}"
+        new_line = f"{line.group('indent')}employment_size = {_fmt_size(size)}   # {EMPLOYMENT_CUT_MARKER} {_fmt_size(current)}"
         start = block.open + 1 + line.start()
         end = block.open + 1 + line.end()
         edits.setdefault(block.path, []).append((start, end, new_line))

@@ -93,13 +93,13 @@ building:
     }
 
     modifier = {
-        local_monthly_food = 1.35   # 2026-11-28 (Jan's food set): x0.9, was 1.5
+        local_monthly_food = 1.09   # 2026-11-28 (Jan's food set): x0.9, was 1.5; 2026-12-08: 1.09, its workers made more as subsistence peasants at 1.053
         local_crown_estate_power = 0.5
         local_max_control = 0.05
         local_monthly_development_modifier = -0.1
         cannot_upgrade_location = yes
     }
-    increase_per_level_cost = 0.14
+    increase_per_level_cost = 0.09
 localization:
   entries:
     eng_royal_forest_desc: "The Charter of the Forest allows great hunting preserves to fall under the direct control of the Crown. A 'forest' in this sense is not necessarily heavily-wooded: just good for hunting. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."

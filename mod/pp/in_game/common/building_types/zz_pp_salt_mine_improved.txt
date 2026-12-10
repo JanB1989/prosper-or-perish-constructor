@@ -1,11 +1,11 @@
 ﻿# >>> eu5-building-pipeline:salt_mine_improved:building
 salt_mine_improved = {
 is_foreign = no
-increase_per_level_cost = 0.16
+increase_per_level_cost = 0.09
 price = pp_salt_mine_improved_price
 max_levels = pp_rural_building_cap_tier_1_site_salt_age_3
 pop_type = laborers
-employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+employment_size = 0.92   # [building_scaling.employment_cut] reference 1.15
 category = rgo_building_category
 custom_tags = { pp_mine_building }
 icon = salt_mine_improved
@@ -65,7 +65,6 @@ location_potential = {
 }
 construction_demand = workshop_construction
 ai_forbid_shutdown = no
-forbidden_for_estates = no
 important_for_AI = no
 
 # upgrade not worse 2026-11-06: own method outputs x1.25, inputs kept; it earned less per level than the
@@ -133,12 +132,13 @@ unique_production_methods = {
 
 
 modifier = {
-	local_laborers_desired_pop = 3.2 # job_room
+	local_laborers_desired_pop = 3.68 # job_room
     local_population_growth = -0.00015
     local_migration_attraction = 0.010
 	local_salt_output_modifier = -0.002 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_salt

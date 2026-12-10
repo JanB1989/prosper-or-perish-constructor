@@ -112,7 +112,7 @@ raw_modifier = {
     local_pp_liquor_line_levels = 1  # manufacturing tiers 2026-10-06: line levels for the town rights
     local_burghers_desired_pop = 0.05
 }
-increase_per_level_cost = 0.11
+increase_per_level_cost = 0.07
 # manufacturing tiers 2026-10-06: the engine scores a replacement with AI_UPGRADE_BUILDING_UTILITY 0.001, so the
 # AI barely upgraded; 200 / (income + 10) where the predecessor stands, like the farm upgrades
 ai_construct_weight = {
@@ -122,6 +122,7 @@ ai_construct_weight = {
     add = pp_market_short_liquor
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	modifier = {
 		local_laborers_desired_pop = 4.64 # job_room
 		local_liquor_output_modifier = 0.018 # level scaling (config/level_scaling.toml)

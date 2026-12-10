@@ -34,7 +34,7 @@ building:
     build_time = small_fort_building
 
     price = pp_hsa_burgtor_price
-    increase_per_level_cost = 1.3333 # x [building_scaling] increase_per_level_cost_multiplier 0.75 = 1.0 in the build: each level adds the first level's price again
+    increase_per_level_cost = 2.2222 # x [building_scaling] increase_per_level_cost_multiplier 0.45 = 1.0 in the build: each level adds the first level's price again
 
     # no advance unlocks it any more (the League has it from the start), so the builder rule sits here as for the
     # League's other buildings

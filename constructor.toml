@@ -51,7 +51,7 @@ amortization_months_min = 120
 base_method_input_goods = ["manual_labor"]  # base methods pay a token labour cost and stay base methods
 
 [building_scaling]
-increase_per_level_cost_multiplier = 0.75
+increase_per_level_cost_multiplier = 0.45   # 0.75 until the farm set 2026-12-08, 0.6 until 2026-12-10 (Jan: the cost of the next level rises more slowly)
 burgher_building_employment_size = 0.3
 # Provisioning slot of calorie buildings (provisioning.py): per level of a building whose base output equals the
 # reference, the gold of its own good bought back and the Province Food per gold of that good.
@@ -999,7 +999,7 @@ pop_demand_scale = 0.305  # observed pop demand vs the goods file's demand_add x
 # victuals per building level as the market shows them (food-check refits). Cookshops make none since 2026-09-25 (Serve
 # only); the Grange packs 1.5 per level loose, the harbour Victualling Yard makes 3 (20 food + shipped grain) and the
 # Tavern buys 2 (the former 90-food Victualler's measured 1.8 x 2/3).
-producers = { victualling_yard = 0.75, purveyors_store = 0.45, grange = 0.6 }   # 2026-10-03: the Yard ships grain only; the Grange packs 24 food; Yard 0.932 -> 0.75 2026-11-28 (Jan's food set)
+producers = { victualling_yard = 0.825, purveyors_store = 0.45, grange = 0.6 }   # 2026-10-03: the Yard ships grain only; the Grange packs 24 food; Yard 0.932 -> 0.75 2026-11-28 (Jan's food set)
 consumers = { tavern = 1.2, lumber_mill = 0.3 }
 [worldbuilder.start.province_food]
 # Province Food (the local_food good, 1 food per unit) one staffed level makes on top of its local_monthly_food, as the
@@ -1187,6 +1187,12 @@ herd = { land = 2, reserve = 0 }
 arable_tier1 = { land = 4, reserve = 0 }
 arable_tier2 = { land = 3, reserve = 0 }
 arable_tier3 = { land = 2, reserve = 0 }
+# 2026-12-07 (Jan): rice feeds more people from the same field, so the rice farms take half the land of the other
+# crop farms on every tier (pp_workspace/class_sim/apply_rice.py)
+paddy = { land = 2.5, reserve = 0 }
+paddy_tier1 = { land = 2, reserve = 0 }
+paddy_tier2 = { land = 2, reserve = 0 }
+paddy_tier3 = { land = 1.5, reserve = 0 }
 
 [worldbuilder.farm_land.classes]
 # cash crops take twice the land of grain; their methods carry the throughput to pay for it (2026-09-26: outputs x4)
@@ -1202,9 +1208,14 @@ wide_cash_crop = ["sugarcane_farm", "trapiche_sugarcane_farm", "cotton_farm", "m
 # land_reserve footprint class)
 herd = ["sheep_farms", "hurdled_sheepcotes", "enclosed_sheep_walks", "horse_breeders", "stud_farm", "elephant_kraal", "camel_herders", "camel_stud", "cattle_farm", "cattle_farmstead", "cattle_rotations", "cattle_model_farm", "eng_royal_forest", "elephant_hunting_grounds"]
 # 2026-11-28 (Jan, farm tiers): the arable crop farms' tiers 1-3 (config/crop_farms.toml tier_land_class); tier 0 stays arable
-arable_tier1 = ["wheat_farmstead", "rice_farmstead", "millet_farmstead", "maize_farmstead", "legume_farmstead", "potato_farmstead", "olive_farmstead"]
-arable_tier2 = ["wheat_rotations", "rice_rotations", "millet_rotations", "maize_rotations", "legume_rotations", "potato_rotations", "olive_rotations"]
-arable_tier3 = ["wheat_model_farm", "rice_model_farm", "millet_model_farm", "maize_model_farm", "legume_model_farm", "potato_model_farm", "olive_model_farm"]
+arable_tier1 = ["wheat_farmstead", "millet_farmstead", "maize_farmstead", "legume_farmstead", "potato_farmstead", "olive_farmstead"]
+arable_tier2 = ["wheat_rotations", "millet_rotations", "maize_rotations", "legume_rotations", "potato_rotations", "olive_rotations"]
+arable_tier3 = ["wheat_model_farm", "millet_model_farm", "maize_model_farm", "legume_model_farm", "potato_model_farm", "olive_model_farm"]
+# 2026-12-07 (Jan): the rice farms, every tier
+paddy = ["rice_farm"]
+paddy_tier1 = ["rice_farmstead"]
+paddy_tier2 = ["rice_rotations"]
+paddy_tier3 = ["rice_model_farm"]
 
 [building_footprint]
 # Every accepted blueprint carries `footprint: <class>`. ppc build/sync writes
@@ -1458,7 +1469,7 @@ trapiche_sugarcane_farm = { group = "upgrade", profit = 0.81 }  # 565 levels
 # Farms (footprint farm_land) repeat their levels cheaper: this factor x the goods-derived increase_per_level_cost
 # (2026-09-30, reduce farm scaling). The increase-cost rule and the crop farm generator apply it.
 footprints = ["farm_land"]
-increase_per_level_cost_factor = 0.6
+increase_per_level_cost_factor = 0.4   # 0.6 until the farm set 2026-12-08
 
 [building_price_brake]
 # Non-raw producers (blueprint labour class) pay double their age price (an explicit price key in each blueprint:
@@ -1739,11 +1750,11 @@ round_to = 25
 # 1.50 (2026-11-28, Jan: building prices up by a sensible rounded amount, 10-25 %, so the economy and the AI's catching
 # up go slower): +15 % on every building price in gold, for players and AI alike. Run bd7d9616 ended with the highest tax
 # base of six runs (256k) and 298 M gold of buildings.
-price_factor = 1.50
+price_factor = 1.40   # 1.50 until the farm set 2026-12-08
 final_round_to = 5
-extra_lines = ["sand_pit", "fiber_crops_farm", "horse_breeders", "tobacco_farm", "sugarcane_farm", "cotton_farm"]  # no raw material gate, same problem (the cash-crop farms: plantation sites since 2026-12-09)
+extra_lines = ["sand_pit", "fiber_crops_farm", "horse_breeders", "wheat_farm", "rice_farm", "millet_farm", "maize_farm", "legume_farm", "potato_farm", "olive_farm", "cattle_farm", "fruit_orchard", "sheep_farms", "tobacco_farm", "sugarcane_farm", "cotton_farm"]  # no raw material gate, same problem (the cash-crop farms: plantation sites since 2026-12-09)
 # charcoal: its recipe loses money at base prices and it already takes 65 % of clay demand; villages and camels: AI weights
-exclude_lines = ["charcoal_maker", "mining_village", "fishing_village", "forest_village", "camel_herders"]
+exclude_lines = ["charcoal_maker", "mining_village"]
 depth_per_tier = 0.25       # tiers on rural_building_cap: second tier x1.25, third x1.5 (Jan: higher tiers go deeper)
 
 [tier_lines.price_overrides]
@@ -1753,6 +1764,7 @@ winery_manufactory = 600    # 1,709 vs 32, was 1200
 paper_manufactory = 600     # 4,084 vs 406, was 1200
 dyes_workshop = 300         # 1,428 vs 48, was 600
 saltpeter_workshop = 300    # 1,023 vs 68, was 600
+public_kitchen = 100        # farm set 2026-12-08: off the Cookshop (40), was its age's price
 
 [stockpile_prices]
 # Branch stockpile-prices (2026-10-31, Jan): prices follow the market stockpile. in_game/common/goods/
@@ -2023,7 +2035,7 @@ local_defensive = 0.24     # defensiveness: +24 % at 24 months, 2 % per month ab
 # takes the line out of the crop output modifier it reads as land quality (pp_stored_food_staple_line).
 province_food_share = { 0 = 1.0, 6 = 0.8, 12 = 0.65, 18 = 0.5, 24 = 0.4 }
 staple_per_province_food = -0.40
-staple_per_province_food_by_good = { fish = -0.20, fruit = -0.21, wild_game = -0.14, wool = -0.23, camels = -0.16 }
+staple_per_province_food_by_good = { fish = -0.23, fruit = -0.21, wild_game = -0.14, wool = -0.23, camels = -0.16 }
 
 
 [blockade_capacity]

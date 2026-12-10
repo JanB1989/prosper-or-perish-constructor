@@ -114,7 +114,7 @@ custom_tags = {
 }
 construction_demand = guild_construction
 # Non-raw producer: double price and triple level cost (2026-09-30, urbanisation brake).
-increase_per_level_cost = 0.34
+increase_per_level_cost = 0.20
 price = pp_brewery_price
 modifier = {
 	local_burghers_desired_pop = 1 # job_room
@@ -124,6 +124,7 @@ raw_modifier = {
     local_pp_beer_line_levels = 1  # manufacturing tiers 2026-10-06: line levels for the town rights
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_beer

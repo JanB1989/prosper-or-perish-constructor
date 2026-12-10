@@ -310,7 +310,7 @@ def test_the_mod_files_give_the_configured_base_and_give_backs():
 
     repo = Path(__file__).resolve().parents[1]
     mod = repo / "mod" / "pp"
-    assert sp.load_peasant_food_base(mod) == 0.25
+    assert sp.load_peasant_food_base(mod) == 0.39   # 0.25 until the food test set F2 (2026-12-05)
     advances = sp.load_peasant_food_advances(mod)
     assert advances == {"windmills_advance": -0.05, "efficient_logistics": -0.05, "more_merchants_age_of_trad": -0.05,
                         "meritocracy_advance": -0.05}

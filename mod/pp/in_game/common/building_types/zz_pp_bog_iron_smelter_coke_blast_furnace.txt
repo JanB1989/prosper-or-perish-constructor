@@ -1,7 +1,7 @@
 ﻿# >>> eu5-building-pipeline:bog_iron_smelter_coke_blast_furnace:building
 bog_iron_smelter_coke_blast_furnace = {
 is_foreign = no
-increase_per_level_cost = 0.19
+increase_per_level_cost = 0.11
 max_levels = rural_building_cap
 pop_type = laborers
 employment_size = 0.8   # [building_scaling.employment_cut] reference 1
@@ -79,6 +79,7 @@ unique_production_methods = {
 
 construction_demand = manufactory_construction
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	modifier = {
 		local_laborers_desired_pop = 3.2 # job_room
 		local_iron_output_modifier = -0.00667 # level scaling (config/level_scaling.toml)

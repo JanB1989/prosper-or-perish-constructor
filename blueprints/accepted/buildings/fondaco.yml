@@ -39,7 +39,7 @@ building:
     megalopolis = yes
 
     price = pp_fondaco_price
-    increase_per_level_cost = 2.6667 # x [building_scaling] increase_per_level_cost_multiplier 0.75 = 2.0 in the build: each step adds 200 % of the first (2026-11-24, Jan)
+    increase_per_level_cost = 4.4444 # x [building_scaling] increase_per_level_cost_multiplier 0.45 = 2.0 in the build: each step adds 200 % of the first (2026-11-24, Jan)
 
     country_potential = {
     	OR = {

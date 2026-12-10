@@ -157,7 +157,7 @@ def test_hansa_buildings_in_member_towns(key) -> None:
     assert _first(body, "price") == f"pp_{key}_price"
     assert float(_first(body, "increase_per_level_cost")) == pytest.approx(1.0)
     prices = (MOD / "in_game/common/prices/zz_pp_building_price_stockpile.txt").read_text(encoding="utf-8-sig")
-    assert re.search(rf"^TRY_INJECT:pp_{key}_price = \{{ gold = 1155 \}}", prices, re.M)  # 1,000 until 2026-11-28 (every building price +15 %)
+    assert re.search(rf"^TRY_INJECT:pp_{key}_price = \{{ gold = 1075 \}}", prices, re.M)  # 1,155 until the farm set 2026-12-08 (every building price -7 %);  # 1,000 until 2026-11-28 (every building price +15 %)
     # cheap to keep: about a quarter of vanilla's upkeep per level (a third until 2026-11-27, Jan: the League's upkeep
     # a bit lower), on a quarter or half of its staff
     vanilla = LoadOrderConfig.load(ROOT / "constructor.load_order.toml").vanilla_root
@@ -347,7 +347,7 @@ def test_steps_strength_price_and_weight(buildings, key) -> None:
     assert "scope:builder.monthly_income_total" in weight and "has_merchant = scope:builder" in weight
     assert float(_first(_first(body, "raw_modifier"), "free_building_levels")) == 1
     prices = (MOD / "in_game/common/prices/zz_pp_building_price_stockpile.txt").read_text(encoding="utf-8-sig")
-    assert re.search(rf"^TRY_INJECT:pp_{key}_price = \{{ gold = 1845 \}}", prices, re.M)
+    assert re.search(rf"^TRY_INJECT:pp_{key}_price = \{{ gold = 1720 \}}", prices, re.M)  # 1,845 until the farm set 2026-12-08 (every building price -7 %)
 
 
 def test_site_trigger() -> None:

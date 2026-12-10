@@ -2,7 +2,7 @@
 slave_labor_yard = {
 is_foreign = no
 max_levels = 4
-increase_per_level_cost = 0.14
+increase_per_level_cost = 0.08
 pop_type = slaves
 employment_size = 1
 price = pp_slave_labor_yard_price
@@ -27,7 +27,6 @@ remove_if = {
     has_slavery = no
   }
 }
-forbidden_for_estates = no
 ai_forbid_shutdown = no
 build_time = plantation_build_time
 construction_demand = plantation_construction
@@ -80,5 +79,6 @@ modifier = {
   local_slave_pop_satisfaction = -0.01
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 }
 # <<< eu5-building-pipeline:slave_labor_yard:building

@@ -2,13 +2,13 @@
 
 # >>> eu5-building-pipeline:clove_grove:localization
   clove_grove_slot_0: "Clove Trees"
-  clove_grove_slot_1: "Great Site"
+  clove_grove_slot_1: "Resource Site"
   clove_grove_slot_2: "Curing & Drying"
   clove_grove_slot_3: "Market"
-  pp_clove_grove_no_great_site: "No Great Site"
+  pp_clove_grove_no_great_site: "No Resource Site"
   pp_clove_grove_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
   pp_clove_grove_great_site: "Ancestral Clove Groves"
-  pp_clove_grove_great_site_desc: "The old clove trees of these islands grow in groves tended for generations. Their buds are picked before they open, dried on mats and carried to the harbour, where traders from across the ocean wait for them. Only at a known legendary site of [ShowGoodsName('cloves')|e], and only for works advanced enough for that site."
+  pp_clove_grove_great_site_desc: "The old clove trees of these islands grow in groves tended for generations. Their buds are picked before they open, dried on mats and carried to the harbour, where traders from across the ocean wait for them. It can run only where a legendary site of [ShowGoodsName('cloves')|e] is known ([pp_great_sites|e])."
   clove_grove: "Clove Grove"
   clove_grove_desc: "Warm groves raise clove trees for their unopened flower buds. Curing houses dry and sort the spice for longer storage and trade."
   pp_clove_grove_base_cloves: "Clove Trees"

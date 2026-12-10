@@ -8,7 +8,7 @@ is_indestructible = yes
 # side effect: estates never pick this type for their own construction.
 country_potential = { always = yes }
 max_levels = pp_wb_cap_bund
-increase_per_level_cost = 0.05
+increase_per_level_cost = 0.03
 pop_type = laborers
 price = pp_bund_price
 category = infrastructure_category

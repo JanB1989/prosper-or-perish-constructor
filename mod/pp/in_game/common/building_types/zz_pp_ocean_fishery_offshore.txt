@@ -1,7 +1,7 @@
 ﻿# >>> eu5-building-pipeline:offshore_fishery:building
 offshore_fishery = {
 is_foreign = no
-increase_per_level_cost = 0.18
+increase_per_level_cost = 0.11
 max_levels = fish_capacity_max_offshore_fishery
 pop_type = laborers
 employment_size = 0.8   # [building_scaling.employment_cut] reference 1
@@ -30,7 +30,6 @@ location_potential = {
 }
 construction_demand = workshop_construction
 ai_forbid_shutdown = no
-forbidden_for_estates = no
 important_for_AI = no
 
 # upgrade not worse 2026-11-06: own method outputs x1.3, inputs kept; it earned less per level than the
@@ -54,36 +53,36 @@ unique_production_methods = {
     pp_offshore_fishery_herring_busses = {
         icon_type = building_type
         icon = offshore_fishery
-        lumber = 0.392 # buss hulls
-        fiber_crops = 0.243 # drift nets
-        salt = 0.053 # barrel curing
-        manual_labor = 0.176
+        lumber = 0.177 # buss hulls
+        fiber_crops = 0.11 # drift nets
+        salt = 0.024 # barrel curing
+        manual_labor = 0.08
         produced = fish
-        output = 2.08
-        debug_max_profit = 0.024
+        output = 0.94
+        debug_max_profit = 0.022
         category = building_maintenance
     }
     pp_offshore_fishery_distant_water_schooners = {
         icon_type = building_type
         icon = offshore_fishery
-        naval_supplies = 0.338 # rigging stores
-        victuals = 0.189 # fleet provisions
-        salt = 0.062 # catch curing
-        manual_labor = 0.243
+        naval_supplies = 0.142 # rigging stores
+        victuals = 0.079 # fleet provisions
+        salt = 0.026 # catch curing
+        manual_labor = 0.102
         produced = fish
-        output = 2.717
+        output = 1.14
         debug_max_profit = 0.004
         category = building_maintenance
     }
     pp_offshore_fishery_steam_trawlers = {
         icon_type = building_type
         icon = offshore_fishery
-        naval_supplies = 0.34 # trawl gear, warps, nets and canvas (more, worn out on the seabed)
-        coal = 0.35 # steam fuel for engine and winches
-        tools = 0.066 # winch and engine repairs
-        manual_labor = 0.216
+        naval_supplies = 0.143 # trawl gear, warps, nets and canvas (more, worn out on the seabed)
+        coal = 0.147 # steam fuel for engine and winches
+        tools = 0.028 # winch and engine repairs
+        manual_labor = 0.091
         produced = fish
-        output = 3.159
+        output = 1.33
         debug_max_profit = 0.201
         category = building_maintenance
     }
@@ -125,5 +124,6 @@ modifier = {
 	local_fish_output_modifier = 0.003 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 }
 # <<< eu5-building-pipeline:offshore_fishery:building

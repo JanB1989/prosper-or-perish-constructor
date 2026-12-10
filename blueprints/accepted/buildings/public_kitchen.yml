@@ -3,6 +3,7 @@ tag: public_kitchen
 footprint: manufactory
 labour:
   class: craft_absolutism
+  keep_goods: [salt, pepper, sugar, saffron, chili, wine, beeswax]
   methods:
     pp_public_kitchen_well_water: keep
 gate_method: pp_public_kitchen_well_water
@@ -91,9 +92,9 @@ building:
     	unique_production_methods = {
     		# 2026-10-14, Jan: wild game instead of fur 0.15 (same gold); fur is a luxury, not food
     		pp_public_kitchen_boreal_hunter_stew_serve = {
-    			wild_game = 0.3
-    			millet = 0.13
-    			salt = 0.014
+    			wild_game = 0.401
+    			millet = 0.076
+    			salt = 0.005
     			manual_labor = 0.039
     			produced = offset
     			output = 0.582
@@ -101,10 +102,10 @@ building:
     		}
     		# --- OCEANIA (NEW) ---
     		pp_public_kitchen_ika_mata_serve = {
-    			fish = 0.31
-    			fruit = 0.16
-    			salt = 0.006
-    			manual_labor = 0.04
+    			fish = 0.483
+    			fruit = 0.066
+    			salt = 0.005
+    			manual_labor = 0.045
     			produced = offset
     			output = 0.583
     			category = building_maintenance
@@ -112,86 +113,86 @@ building:
 
     		# --- BASE GOODS COVERAGE (all_base_goods): sugar, beeswax as honey ---
     		pp_public_kitchen_kheer_serve = {
-    			rice = 0.24
-    			sugar = 0.022
-    			livestock = 0.13
-    			manual_labor = 0.042
+    			rice = 0.33
+    			livestock = 0.034
+    			sugar = 0.008
+    			manual_labor = 0.031
     			produced = offset
     			output = 0.586
     			category = building_maintenance
     		}
     		# Hokkien braised pork on rice (Fujian, Taiwan): pork, soy sauce, a little rock sugar
     		pp_public_kitchen_khong_bah_png_serve = {
-    			rice = 0.25
-    			livestock = 0.1
-    			legumes = 0.065
-    			sugar = 0.013
-    			manual_labor = 0.039
+    			rice = 0.319
+    			livestock = 0.027
+    			legumes = 0.025
+    			sugar = 0.008
+    			manual_labor = 0.032
     			produced = offset
     			output = 0.586
     			category = building_maintenance
     		}
     		# --- EUROPE ---
     		pp_public_kitchen_livestock_pottage_serve = {
-    			wheat = 0.22
-    			livestock = 0.16
-    			legumes = 0.045
+    			wheat = 0.413
+    			livestock = 0.034
+    			legumes = 0.04
     			manual_labor = 0.039
     			produced = offset
     			output = 0.588
     			category = building_maintenance
     		}
     		pp_public_kitchen_pemmican_serve = {
-    			wild_game = 0.33
-    			livestock = 0.069
-    			fruit = 0.073
-    			manual_labor = 0.04
+    			wild_game = 0.414
+    			livestock = 0.03
+    			fruit = 0.045
+    			manual_labor = 0.039
     			produced = offset
     			output = 0.59
     			category = building_maintenance
     		}
 
     		pp_public_kitchen_camel_stew_serve = {
-    			camels = 0.15
-    			salt = 0.014
+    			camels = 0.146
+    			salt = 0.005
     			manual_labor = 0.039
     			produced = offset
     			output = 0.59
     			category = building_maintenance
     		}
     		pp_public_kitchen_labskaus_serve = {
-    			potato = 0.069
-    			fish = 0.11
-    			livestock = 0.22
-    			manual_labor = 0.039
+    			potato = 0.354
+    			livestock = 0.06
+    			fish = 0.071
+    			manual_labor = 0.04
     			produced = offset
     			output = 0.592
     			category = building_maintenance
     		}
     		# --- ASIA ---
     		pp_public_kitchen_khichdi_serve = {
-    			rice = 0.25
-    			legumes = 0.22
-    			pepper = 0.008
-    			manual_labor = 0.039
+    			rice = 0.318
+    			legumes = 0.066
+    			pepper = 0.006
+    			manual_labor = 0.032
     			produced = offset
     			output = 0.593
     			category = building_maintenance
     		}
     		pp_public_kitchen_fish_congee_serve = {
-    			rice = 0.25
-    			fish = 0.22
-    			pepper = 0.008
-    			manual_labor = 0.039
+    			rice = 0.318
+    			fish = 0.077
+    			pepper = 0.006
+    			manual_labor = 0.033
     			produced = offset
     			output = 0.593
     			category = building_maintenance
     		}
     		pp_public_kitchen_saltfish_porridge_serve = {
-    			millet = 0.18
-    			fish = 0.26
-    			salt = 0.014
-    			manual_labor = 0.039
+    			millet = 0.401
+    			fish = 0.089
+    			salt = 0.005
+    			manual_labor = 0.04
     			produced = offset
     			output = 0.593
     			category = building_maintenance
@@ -199,58 +200,58 @@ building:
 
     		# --- AMERICA ---
     		pp_public_kitchen_pozole_serve = {
-    			maize = 0.16
-    			wild_game = 0.2
-    			chili = 0.031
-    			manual_labor = 0.035
+    			maize = 0.413
+    			wild_game = 0.066
+    			chili = 0.006
+    			manual_labor = 0.039
     			produced = offset
     			output = 0.594
     			category = building_maintenance
     		}
     		pp_public_kitchen_mediterranean_fish_serve = {
-    			fish = 0.37
-    			olives = 0.11
-    			wine = 0.015
-    			manual_labor = 0.04
+    			fish = 0.485
+    			olives = 0.066
+    			wine = 0.013
+    			manual_labor = 0.045
     			produced = offset
     			output = 0.594
     			category = building_maintenance
     		}
 
     		pp_public_kitchen_honey_gruel_serve = {
-    			wheat = 0.16
-    			fruit = 0.11
-    			beeswax = 0.12
-    			manual_labor = 0.04
+    			wheat = 0.429
+    			fruit = 0.05
+    			beeswax = 0.015
+    			manual_labor = 0.039
     			produced = offset
     			output = 0.594
     			category = building_maintenance
     		}
 
     		pp_public_kitchen_surstromming_serve = {
-    			fish = 0.32
-    			millet = 0.033
-    			salt = 0.033
-    			manual_labor = 0.035
+    			fish = 0.502
+    			millet = 0.05
+    			salt = 0.005
+    			manual_labor = 0.045
     			produced = offset
     			output = 0.597
     			category = building_maintenance
     		}
     		pp_public_kitchen_mutton_and_pease_serve = {
-    			wool = 0.16
-    			legumes = 0.075
-    			salt = 0.009
-    			manual_labor = 0.038
+    			wool = 0.219
+    			legumes = 0.066
+    			salt = 0.005
+    			manual_labor = 0.05
     			produced = offset
     			output = 0.603
     			category = building_maintenance
     		}
     		# --- AFRICA (NEW) ---
     		pp_public_kitchen_meat_tajine_serve = {
-    			livestock = 0.24
-    			fruit = 0.11
-    			saffron = 0.01
-    			manual_labor = 0.04
+    			livestock = 0.275
+    			fruit = 0.066
+    			saffron = 0.006
+    			manual_labor = 0.039
     			produced = offset
     			output = 0.605
     			category = building_maintenance
@@ -319,7 +320,7 @@ building:
     		# and by the inputs the kitchen gets
     		# 2026-11-28 (Jan, food set after run 2ae8dd7a): halved, 18.0 -> 9.0
     		# 2026-11-30 (Jan: a bit less flat food): 7.2, was 9.0 (18 before 2026-11-28)
-    		local_monthly_food = 7.2
+    		local_monthly_food = 1.8
     		# people eat the perishables: a little less food spoils in store, and the peasants eat a little less
     		local_food_preservation_efficiency_modifier = 0.05
     		local_peasants_food_consumption = -0.005 # 2026-11-28 night (Jan, after run b46dfe26): halved, was -0.01
@@ -404,3 +405,16 @@ evaluation:
     output_throughput: Farm reward (2026-10-03, Jan) - the meals sell for offset at a thin margin; the food is the flat modifier food.
     amortization_months: Thin fixed margins (dish 1.08, drink 1.2) so the kitchen is no money maker; the AI builds it by its construct weight.
     base_output_per_1k: Well Water is the always-available gate method (a little labour for offset at margin 1.2), not a production line.
+  production_methods:
+    pp_public_kitchen_khichdi_serve:
+      allow_rules:
+        profit_percent: Staple weight (rice 1.3) - the dish takes less rice than a plain dish, so that kitchens keep cooking rice until it is that much dearer than the other staples; tests/test_kitchen_recipes.py holds the dishes to one plain value.
+    pp_public_kitchen_fish_congee_serve:
+      allow_rules:
+        profit_percent: Staple weight (rice 1.3) - the dish takes less rice than a plain dish, so that kitchens keep cooking rice until it is that much dearer than the other staples; tests/test_kitchen_recipes.py holds the dishes to one plain value.
+    pp_public_kitchen_khong_bah_png_serve:
+      allow_rules:
+        profit_percent: Staple weight (rice 1.3) - the dish takes less rice than a plain dish, so that kitchens keep cooking rice until it is that much dearer than the other staples; tests/test_kitchen_recipes.py holds the dishes to one plain value.
+    pp_public_kitchen_kheer_serve:
+      allow_rules:
+        profit_percent: Staple weight (rice 1.3) - the dish takes less rice than a plain dish, so that kitchens keep cooking rice until it is that much dearer than the other staples; tests/test_kitchen_recipes.py holds the dishes to one plain value.

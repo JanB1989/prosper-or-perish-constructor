@@ -664,7 +664,8 @@ def render_blueprint(table: CropTable, crop: Crop, tier: int, context: RenderCon
     # the tier's flat food and Provision; a tier with tier_province_food_share makes that share of the two as Province Food
     amounts, flat_food = provisioning.crop_food_split(base_output, Decimal(str(flat_food)), good_price=price,
                                                       config=context.provisioning,
-                                                      share=provisioning.crop_province_food_share(tier, table.raw))
+                                                      share=provisioning.crop_province_food_share(tier, table.raw),
+                                                      food_scale=provisioning.crop_tier_food_scale(tier, table.raw))
 
     # ---- body
     shared = dict(general.get("body", {}))
@@ -886,6 +887,8 @@ def render_blueprint(table: CropTable, crop: Crop, tier: int, context: RenderCon
 # Location-scope script value (script_values/pp_food_building_values.txt): the AI's food urgency, 7.5 per stored
 # month below 12; added flat to every food building's ai_construct_weight (2026-10-04).
 FOOD_URGENCY_WEIGHT = "pp_food_urgency_weight"
+# farm set 2026-12-08: the last lines of the farm weight; market_short_weight.py puts its term before this comment
+NO_HANDS_MARKER = "# no hands"
 
 
 def ai_construct_weight_lines(table: CropTable, crop: Crop, tier: int = 0, context: "RenderContext | None" = None) -> list[str]:
@@ -907,6 +910,11 @@ def ai_construct_weight_lines(table: CropTable, crop: Crop, tier: int = 0, conte
     full = float(spec.get("store_full_months", 14))
     crowding = float(spec.get("crowding_per_level", 0))
     cap = float(spec.get("crowding_cap_levels", 30))
+    idle_min = float(spec.get("idle_min", 0))          # farm set 2026-12-08: thousand subsistence peasants
+    idle_veto = float(spec.get("idle_veto", 0))
+    hands_bonus = float(spec.get("hands_bonus", 0))
+    hands_full = float(spec.get("hands_full", 5))
+    lower = [table.building(crop, t) for t in range(tier)]
     good = crop.good
     lines = [
         "ai_construct_weight = {",
@@ -939,19 +947,33 @@ def ai_construct_weight_lines(table: CropTable, crop: Crop, tier: int = 0, conte
             "    # spread out: every farm level already here makes the next one less wanted",
             f"    subtract = {{ value = modifier:local_pp_farm_levels max = {_num(cap)} multiply = {_num(crowding)} }}",
         ]
-    upgrade = float(getattr(getattr(context, "age_food", None), "upgrade_weight", 0.0) or 0.0)
-    if tier > 0 and upgrade:
+    if hands_bonus:
         lines += [
-            "    # upgrade where the previous tier stands ([age_food] upgrade_weight): the engine scores a replacement with a",
-            "    # near-zero upgrade utility, so the weight carries it",
-            f"    if = {{ limit = {{ has_building = building_type:{table.building(crop, tier - 1)} }} add = {_num(upgrade)} }}",
+            "    # hands: the more subsistence peasants live here, the more a farm is wanted",
+            f"    add = {{ value = pp_subsistence_peasants divide = {_num(hands_full)} max = 1 multiply = {_num(hands_bonus)} }}",
+        ]
+    upgrade = float(getattr(getattr(context, "age_food", None), "upgrade_weight", 0.0) or 0.0)
+    stands = " ".join(f"has_building = building_type:{name}" for name in lower)
+    if tier > 0 and upgrade:
+        hands = f" pp_subsistence_peasants >= {_num(idle_min)}" if idle_min else ""
+        lines += [
+            "    # upgrade where a lower tier of the line stands ([age_food] upgrade_weight): the engine scores a replacement",
+            "    # with a near-zero upgrade utility, so the weight carries it; only where subsistence peasants can take the",
+            "    # places the upgrade adds",
+            f"    if = {{ limit = {{ OR = {{ {stands} }}{hands} }} add = {_num(upgrade)} }}",
         ]
     lines += [
         f"    divide = {{ value = scope:owner.monthly_income_total add = {_num(offset)} }}",
         f"    # the AI answers a low province store ({FOOD_URGENCY_WEIGHT}, flat)",
         f"    add = {FOOD_URGENCY_WEIGHT}",
-        "}",
     ]
+    if idle_min and idle_veto:
+        added = f" NOR = {{ {stands} }}" if lower else ""
+        lines += [
+            f"    {NO_HANDS_MARKER}: where no subsistence peasants are left the AI adds no farm level (an upgrade is judged above)",
+            f"    if = {{ limit = {{ pp_subsistence_peasants < {_num(idle_min)}{added} }} multiply = 0 subtract = {_num(idle_veto)} }}",
+        ]
+    lines.append("}")
     return lines
 
 

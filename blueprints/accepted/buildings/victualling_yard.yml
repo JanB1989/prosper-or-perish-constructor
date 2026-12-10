@@ -30,12 +30,12 @@ building:
   possible_production_methods: []
   body: |2-
     is_foreign = no
-    # steep: every further level costs another full base price, so a harbour grows its Yard slowly
-    increase_per_level_cost = 1.0
+    # 2026-12-09 (Jan): a quarter of the base price per further level (was a full base price), so harbours grow their Yard
+    increase_per_level_cost = 0.25
     max_levels = victualling_yard_max_level
     pop_type = burghers
-    # about 200 burghers per level (test value 2026-09-26; most buildings use 1.0, small ones 0.3)
-    employment_size = 0.2
+    # about 400 burghers per level (2026-12-09, Jan: doubled from 0.2)
+    employment_size = 0.4
     price = pp_victualling_yard_price
     category = consumer_goods_category
     custom_tags = { pp_food_security_priority pp_food_distribution_priority }
@@ -96,43 +96,43 @@ building:
       pp_victualling_yard_grain_shipment = {
         wheat = 2.332
         produced = victuals
-        output = 0.75
+        output = 0.825
         category = building_maintenance
       }
       pp_victualling_yard_rice_shipment = {
-        rice = 2.332
+        rice = 1.794
         produced = victuals
-        output = 0.75
+        output = 0.825
         category = building_maintenance
       }
       pp_victualling_yard_millet_shipment = {
         millet = 2.332
         produced = victuals
-        output = 0.75
+        output = 0.825
         category = building_maintenance
       }
       pp_victualling_yard_maize_shipment = {
         maize = 2.332
         produced = victuals
-        output = 0.75
+        output = 0.825
         category = building_maintenance
       }
       pp_victualling_yard_legumes_shipment = {
         legumes = 2.332
         produced = victuals
-        output = 0.75
+        output = 0.825
         category = building_maintenance
       }
       pp_victualling_yard_fish_shipment = {
-        fish = 2.332
+        fish = 2.744
         produced = victuals
-        output = 0.75
+        output = 0.825
         category = building_maintenance
       }
       pp_victualling_yard_salt_beef_shipment = {
         livestock = 1.555
         produced = victuals
-        output = 0.75
+        output = 0.825
         category = building_maintenance
       }
     }
@@ -167,7 +167,7 @@ building:
 prices:
   - key: pp_victualling_yard_price
     body: |2-
-      {gold = 50}
+      {gold = 40}
 advancements:
   # The rice and maize lands ship their staple from the start (starting_technology_level 1, like vanilla's regional crop
   # advances; level-0 countries research it in the first age without prerequisites); everyone else unlocks the method

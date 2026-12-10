@@ -1,7 +1,7 @@
 ﻿# >>> eu5-building-pipeline:inland_saltworks:building
 inland_saltworks = {
 is_foreign = no
-increase_per_level_cost = 0.16
+increase_per_level_cost = 0.09
 price = pp_inland_saltworks_price
 max_levels = rural_building_cap_site_salt_age_1
 pop_type = laborers
@@ -65,7 +65,6 @@ location_potential = {
 }
 construction_demand = basic_construction_needs
 ai_forbid_shutdown = no
-forbidden_for_estates = no
 important_for_AI = no
 
 unique_production_methods = {
@@ -136,6 +135,7 @@ modifier = {
 	local_salt_output_modifier = -0.006 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_salt

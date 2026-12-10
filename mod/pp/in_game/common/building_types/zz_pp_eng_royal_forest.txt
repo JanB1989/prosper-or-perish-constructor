@@ -10,7 +10,6 @@ max_levels = {
 }
 startup_ramp_target = rural_startup_ramp_target
 pop_type = peasants
-forbidden_for_estates = no # every production building is open to estates (Jan 2026-11-22)
 category = government_category
 employment_size = 1.25
 # a staple food maker (2026-10-04): staffed with the farms and fisheries (pp_employment_priority.txt)
@@ -90,14 +89,15 @@ raw_modifier = {
 }
 
 modifier = {
-    local_monthly_food = 1.35   # 2026-11-28 (Jan's food set): x0.9, was 1.5
+    local_monthly_food = 1.09   # 2026-11-28 (Jan's food set): x0.9, was 1.5; 2026-12-08: 1.09, its workers made more as subsistence peasants at 1.053
     local_crown_estate_power = 0.5
     local_max_control = 0.05
     local_monthly_development_modifier = -0.1
     cannot_upgrade_location = yes
     local_wild_game_output_modifier = -0.00875 # level scaling (config/level_scaling.toml)
 }
-increase_per_level_cost = 0.11
+increase_per_level_cost = 0.04
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 }
 # <<< eu5-building-pipeline:eng_royal_forest:building

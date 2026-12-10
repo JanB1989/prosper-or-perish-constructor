@@ -70,6 +70,21 @@ pp_start_topup_fishing_village_potential = {
 	}
 }
 
+pp_start_topup_fruit_orchard_potential = {
+	OR = {
+		AND = {
+			has_variable = pp_fruit_orchard_eligible
+			var:pp_fruit_orchard_eligible > 0
+		}
+		AND = {
+			NOT = {
+				has_variable = pp_fruit_orchard_eligible
+			}
+			pp_fruit_orchard_location_potential = yes
+		}
+	}
+}
+
 pp_start_topup_gem_gravel_pit_potential = {
 	raw_material = goods:gems
 }
@@ -298,6 +313,10 @@ pp_start_topup_ocean_fishery_potential = {
 	pp_is_sea_coast = yes
 }
 
+pp_start_topup_olive_farm_potential = {
+	pp_olive_farm_location_potential = yes
+}
+
 pp_start_topup_pearl_fishery_potential = {
 	raw_material = goods:pearls
 }
@@ -456,6 +475,10 @@ pp_start_topup_site_clay__clay_pit_potential = {
 	}
 }
 
+pp_start_topup_site_coal__coal_mine_potential = {
+	OR = { raw_material = goods:coal pp_great_site_allows_coal_age_1 = yes }
+}
+
 pp_start_topup_site_cocoa__cocoa_grove_potential = {
 	OR = { raw_material = goods:cocoa pp_great_site_allows_cocoa_age_1 = yes }
 }
@@ -491,6 +514,18 @@ pp_start_topup_site_incense__incense_grove_potential = {
 	}
 }
 
+pp_start_topup_site_iron__iron_mine_potential = {
+	OR = { raw_material = goods:iron pp_great_site_allows_iron_age_1 = yes }
+}
+
+pp_start_topup_site_ivory__ivory_hunting_camp_potential = {
+	OR = { raw_material = goods:ivory pp_great_site_allows_ivory_age_1 = yes }
+}
+
+pp_start_topup_site_lead__lead_mine_potential = {
+	OR = { raw_material = goods:lead pp_great_site_allows_lead_age_1 = yes }
+}
+
 pp_start_topup_site_marble__marble_quarry_potential = {
 	OR = { raw_material = goods:marble pp_great_site_allows_marble_age_1 = yes }
 }
@@ -501,6 +536,11 @@ pp_start_topup_site_pearls__pearl_fishery_potential = {
 
 pp_start_topup_site_saffron__saffron_croft_potential = {
 	OR = { raw_material = goods:saffron pp_great_site_allows_saffron_age_1 = yes }
+}
+
+pp_start_topup_site_salt__salt_collector_potential = {
+	OR = { raw_material = goods:salt pp_great_site_allows_salt_age_1 = yes }
+	pp_is_sea_coast = yes
 }
 
 pp_start_topup_site_silk__sericulture_farm_potential = {
@@ -537,7 +577,10 @@ pp_start_topup_site_tin__tin_streamworks_potential = {
 }
 
 pp_start_topup_site_wine__vineyard_estate_potential = {
-	OR = { raw_material = goods:wine pp_great_site_allows_wine_age_1 = yes }
+	OR = {
+		OR = { raw_material = goods:wine pp_great_site_allows_wine_age_1 = yes }
+		pp_vineyard_estate_new_sites = yes
+	}
 	NOT = {
 		has_building = building_type:winery
 	}

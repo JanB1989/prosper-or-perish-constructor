@@ -1,7 +1,7 @@
 ﻿# >>> eu5-building-pipeline:drift_net_fishery:building
 drift_net_fishery = {
 is_foreign = no
-increase_per_level_cost = 0.18
+increase_per_level_cost = 0.11
 max_levels = fish_capacity_max_drift_net_fishery
 pop_type = laborers
 employment_size = 1.25
@@ -30,7 +30,6 @@ location_potential = {
 }
 construction_demand = workshop_construction
 ai_forbid_shutdown = no
-forbidden_for_estates = no
 important_for_AI = no
 
 unique_production_methods = {
@@ -52,14 +51,14 @@ unique_production_methods = {
     pp_drift_net_fishery_coastal_drift_nets = {
         icon_type = building_type
         icon = drift_net_fishery
-        fiber_crops = 0.172 # hemp and flax nets and cordage
-        cloth = 0.034 # small sails and net patches
-        salt = 0.049 # brine and shore curing
-        lumber = 0.054 # floats, cask staves, light repairs
-        manual_labor = 0.115
+        fiber_crops = 0.103 # hemp and flax nets and cordage
+        cloth = 0.02 # small sails and net patches
+        salt = 0.029 # brine and shore curing
+        lumber = 0.032 # floats, cask staves, light repairs
+        manual_labor = 0.069
         produced = fish
-        output = 1.24
-        debug_max_profit = 0.050
+        output = 0.74
+        debug_max_profit = 0.051
         category = building_maintenance
     }
 }
@@ -100,5 +99,6 @@ modifier = {
 	local_fish_output_modifier = -0.00222 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 }
 # <<< eu5-building-pipeline:drift_net_fishery:building

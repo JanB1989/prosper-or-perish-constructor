@@ -2104,7 +2104,6 @@
                                                                     spacing = 4
                                                                     layoutpolicy_horizontal = expanding
                                                                     pp_eu_item = { blockoverride "item_icon" { texture = "gfx/interface/icons/buildings/wheat_farm.dds" } blockoverride "item_link" { raw_text = "[ShowBuildingTypeName('wheat_farm')|e]" } }
-                                                                    pp_eu_item = { blockoverride "item_icon" { texture = "gfx/interface/icons/buildings/rice_farm.dds" } blockoverride "item_link" { raw_text = "[ShowBuildingTypeName('rice_farm')|e]" } }
                                                                     pp_eu_item = { blockoverride "item_icon" { texture = "gfx/interface/icons/buildings/millet_farm.dds" } blockoverride "item_link" { raw_text = "[ShowBuildingTypeName('millet_farm')|e]" } }
                                                                     pp_eu_item = { blockoverride "item_icon" { texture = "gfx/interface/icons/buildings/maize_farm.dds" } blockoverride "item_link" { raw_text = "[ShowBuildingTypeName('maize_farm')|e]" } }
                                                                     pp_eu_item = { blockoverride "item_icon" { texture = "gfx/interface/icons/buildings/legume_farm.dds" } blockoverride "item_link" { raw_text = "[ShowBuildingTypeName('legume_farm')|e]" } }
@@ -2124,6 +2123,12 @@
                                                                     expand = {}
                                                                 }
                                                             }
+                                                        }
+                                                    }
+                                                    pp_eu_goods_row = {
+                                                        blockoverride "row_label" { text = "PP_EU_RURAL_PADDIES_ROW" }
+                                                        blockoverride "row_goods" {
+                                                            pp_eu_item = { blockoverride "item_icon" { texture = "gfx/interface/icons/buildings/rice_farm.dds" } blockoverride "item_link" { raw_text = "[ShowBuildingTypeName('rice_farm')|e]" } }
                                                         }
                                                     }
                                                     pp_eu_goods_row = {

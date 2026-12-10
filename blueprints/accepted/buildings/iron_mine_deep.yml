@@ -37,7 +37,7 @@ building:
     increase_per_level_cost = 0.25
     max_levels = rural_building_cap
     pop_type = laborers
-    employment_size = 1
+    employment_size = 1.2  # tier step, cut at finalize (2026-12-10, Jan: an upgrade employs a bit more than iron_mine_improved)
     category = rgo_building_category
     custom_tags = { pp_mine_building }
     icon = iron_mine_deep
@@ -59,9 +59,9 @@ building:
 
     unique_production_methods = {
         pp_iron_mine_deep_base_iron = {
-            manual_labor = 0.056
+            manual_labor = 0.059
             produced = iron
-            output = 0.08
+            output = 0.085
             category = building_maintenance
         }
     }

@@ -2,13 +2,13 @@
 
 # >>> eu5-building-pipeline:coffee_grove:localization
   coffee_grove_slot_0: "Coffee Trees"
-  coffee_grove_slot_1: "Great Site"
+  coffee_grove_slot_1: "Resource Site"
   coffee_grove_slot_2: "Washing & Drying"
   coffee_grove_slot_3: "Market"
-  pp_coffee_grove_no_great_site: "No Great Site"
+  pp_coffee_grove_no_great_site: "No Resource Site"
   pp_coffee_grove_no_great_site_desc: "Only ordinary ground is worked here; no famed site lies within reach."
   pp_coffee_grove_great_site: "Famed Coffee Slopes"
-  pp_coffee_grove_great_site_desc: "Coffee bushes climb hillsides whose beans are asked for by name in the coffee houses of distant ports. Pickers go over the slopes again and again to take each cherry when it is ripe. Only at a known legendary site of [ShowGoodsName('coffee')|e], and only for works advanced enough for that site."
+  pp_coffee_grove_great_site_desc: "Coffee bushes climb hillsides whose beans are asked for by name in the coffee houses of distant ports. Pickers go over the slopes again and again to take each cherry when it is ripe. It can run only where a legendary site of [ShowGoodsName('coffee')|e] is known ([pp_great_sites|e])."
   coffee_grove: "Coffee Grove"
   coffee_grove_desc: "Shaded upland groves raise coffee trees and dry the picked cherries for market. Washing stations pulp and clean more of the crop."
   pp_coffee_grove_base_coffee: "Coffee Trees"

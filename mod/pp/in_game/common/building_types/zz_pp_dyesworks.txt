@@ -6,7 +6,7 @@ pop_type = burghers
 max_levels = manufactory_max_level
 startup_ramp_target = manufactory_startup_ramp_target
 category = basic_industry_category
-employment_size = 0.25   # [building_scaling.employment_cut] reference 0.3
+employment_size = 0.333   # [building_scaling.employment_cut] reference 0.4
 town = yes
 city = yes
 megalopolis = yes
@@ -47,10 +47,11 @@ unique_production_methods = {
 }
 obsolete = dyes_workshop
 construction_demand = manufactory_construction
-increase_per_level_cost = 0.15
+increase_per_level_cost = 0.09
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	modifier = {
-		local_burghers_desired_pop = 1 # job_room
+		local_burghers_desired_pop = 1.332 # job_room
 		local_dyes_output_modifier = 0.0108 # level scaling (config/level_scaling.toml)
 	}
 ai_construct_weight = {

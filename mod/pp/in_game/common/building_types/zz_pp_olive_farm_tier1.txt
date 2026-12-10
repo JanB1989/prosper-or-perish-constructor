@@ -1,10 +1,11 @@
 ﻿# >>> eu5-building-pipeline:olive_farmstead:building
 olive_farmstead = {
 is_foreign = no
-increase_per_level_cost = 0.11
+increase_per_level_cost = 0.05
+price = pp_olive_farmstead_price
 max_levels = farm_capacity_max_olive_farmstead
 pop_type = peasants
-employment_size = 1.5
+employment_size = 1.6
 category = village_category
 custom_tags = { farming_capacity pp_food_security_priority pp_staple_food_priority }
 icon = olive_farmstead
@@ -13,7 +14,6 @@ town = yes
 city = yes
 megalopolis = yes
 obsolete = olive_farm
-forbidden_for_estates = no
 ai_forbid_shutdown = no
 build_time = workshop_build_time
 construction_demand = workshop_construction
@@ -47,22 +47,27 @@ ai_construct_weight = {
     add = { value = 14 subtract = pp_location_stored_months divide = 14 min = 0 max = 1 multiply = 120 }
     # spread out: every farm level already here makes the next one less wanted
     subtract = { value = modifier:local_pp_farm_levels max = 30 multiply = 4 }
-    # upgrade where the previous tier stands ([age_food] upgrade_weight): the engine scores a replacement with a
-    # near-zero upgrade utility, so the weight carries it
-    if = { limit = { has_building = building_type:olive_farm } add = 200 }
+    # hands: the more subsistence peasants live here, the more a farm is wanted
+    add = { value = pp_subsistence_peasants divide = 5 max = 1 multiply = 100 }
+    # upgrade where a lower tier of the line stands ([age_food] upgrade_weight): the engine scores a replacement
+    # with a near-zero upgrade utility, so the weight carries it; only where subsistence peasants can take the
+    # places the upgrade adds
+    if = { limit = { OR = { has_building = building_type:olive_farm } pp_subsistence_peasants >= 0.25 } add = 200 }
     divide = { value = scope:owner.monthly_income_total add = 10 }
     # the AI answers a low province store (pp_food_urgency_weight, flat)
     add = pp_food_urgency_weight
     add = pp_market_short_olives
+    # no hands: where no subsistence peasants are left the AI adds no farm level (an upgrade is judged above)
+    if = { limit = { pp_subsistence_peasants < 0.25 NOR = { has_building = building_type:olive_farm } } multiply = 0 subtract = 10000 }
 }
 
 unique_production_methods = {
     pp_olive_farmstead_base = {
         icon_type = building_type
         icon = olive_farmstead
-        manual_labor = 0.012
+        manual_labor = 0.013
         produced = olives
-        output = 0.059
+        output = 0.063
         category = building_maintenance
     }
 }
@@ -75,14 +80,14 @@ unique_production_methods = {
     pp_olive_farmstead_manured_grove = {
         icon_type = building_type
         icon = olive_farmstead
-        livestock = 0.047
+        livestock = 0.051
         tools = 0.008
-        lumber = 0.039
-        pottery = 0.075
-        manual_labor = 0.038
+        lumber = 0.041
+        pottery = 0.08
+        manual_labor = 0.04
         produced = olives
-        output = 0.434
-        debug_max_profit = 0.174
+        output = 0.463
+        debug_max_profit = 0.183
         category = building_maintenance
     }
 }
@@ -102,10 +107,10 @@ unique_production_methods = {
     pp_olive_farmstead_provision = {
         icon_type = goods
         icon = olives
-        olives = 0.01
+        olives = 0.011
         produced = local_food
-        output = 1.328
-        debug_max_profit = 41.839
+        output = 1.324
+        debug_max_profit = 37.827
         category = building_maintenance
     }
 }
@@ -117,7 +122,7 @@ raw_modifier = {
 }
 
 modifier = {
-    local_monthly_food = 2.02
+    local_monthly_food = 1.72
     local_food_capacity = 50
     local_peasants_estate_power = 0.03
     local_peasant_enfranchisment = 0.002
@@ -125,5 +130,6 @@ modifier = {
     local_olives_output_modifier = -0.00289 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 }
 # <<< eu5-building-pipeline:olive_farmstead:building

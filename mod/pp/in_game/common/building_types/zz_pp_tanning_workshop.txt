@@ -56,7 +56,7 @@ custom_tags = {
     workshop
 }
 construction_demand = workshop_construction
-increase_per_level_cost = 0.14
+increase_per_level_cost = 0.09
 modifier = {
 	local_burghers_desired_pop = 1.148 # job_room
 	local_leather_output_modifier = 0.0045 # level scaling (config/level_scaling.toml)
@@ -73,5 +73,6 @@ ai_construct_weight = {
     add = pp_market_short_leather
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 }
 # <<< eu5-building-pipeline:tanning_workshop:building

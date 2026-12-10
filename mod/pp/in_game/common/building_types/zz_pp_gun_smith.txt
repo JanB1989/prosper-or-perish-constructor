@@ -109,12 +109,13 @@ modifier = {
 	local_firearms_output_modifier = 0.012 # level scaling (config/level_scaling.toml)
 }
 # Non-raw producer: double price and triple level cost (2026-09-30, urbanisation brake).
-increase_per_level_cost = 0.56
+increase_per_level_cost = 0.34
 price = pp_gun_smith_price
 raw_modifier = {
     local_pp_firearms_line_levels = 1  # manufacturing tiers 2026-10-06: line levels for the town rights
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_firearms

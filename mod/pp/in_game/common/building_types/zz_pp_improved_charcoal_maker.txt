@@ -3,11 +3,11 @@ REPLACE:improved_charcoal_maker = {
     audio_tier = 1
     startup_ramp_target = rural_startup_ramp_target
     is_foreign = no
-increase_per_level_cost = 0.18
+increase_per_level_cost = 0.11
     pop_type = laborers
     max_levels = rural_building_cap
 
-    employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+    employment_size = 0.92   # [building_scaling.employment_cut] reference 1.15
     obsolete = charcoal_maker
 
     category = rgo_building_category
@@ -74,8 +74,9 @@ increase_per_level_cost = 0.18
     construction_demand = guild_construction
 
     can_close = no # building_shutdown
+    forbidden_for_estates = yes # building_shutdown
     modifier = {
-      local_laborers_desired_pop = 3.2 # job_room
+      local_laborers_desired_pop = 3.68 # job_room
       local_coal_output_modifier = -0.004 # level scaling (config/level_scaling.toml)
     }
 ai_construct_weight = {

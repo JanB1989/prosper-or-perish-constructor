@@ -226,227 +226,227 @@ pp_cplan_country_upgrade_building = {
 		}
 		else_if = {
 			limit = { building_type = building_type:brewery scope:pp_cplan_country = { can_build_building = building_type:beer_workshop } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = beer_workshop demand = workshop_construction ipl = 0.11 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = beer_workshop demand = workshop_construction ipl = 0.07 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:beer_workshop scope:pp_cplan_country = { can_build_building = building_type:brewery_manufactory } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = brewery_manufactory demand = manufactory_construction ipl = 0.11 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = brewery_manufactory demand = manufactory_construction ipl = 0.07 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:brewery_manufactory scope:pp_cplan_country = { can_build_building = building_type:brewery_mill } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = brewery_mill demand = mill_construction ipl = 0.11 cat = mill } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = brewery_mill demand = mill_construction ipl = 0.07 cat = mill } }
 		}
 		else_if = {
 			limit = { building_type = building_type:scriptorium scope:pp_cplan_country = { can_build_building = building_type:printing_press_shop } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = printing_press_shop demand = workshop_construction ipl = 0.16 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = printing_press_shop demand = workshop_construction ipl = 0.09 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:printing_press_shop scope:pp_cplan_country = { can_build_building = building_type:printing_manufactory } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = printing_manufactory demand = manufactory_construction ipl = 0.16 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = printing_manufactory demand = manufactory_construction ipl = 0.09 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:printing_manufactory scope:pp_cplan_country = { can_build_building = building_type:printing_mill } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = printing_mill demand = mill_construction ipl = 0.16 cat = mill } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = printing_mill demand = mill_construction ipl = 0.09 cat = mill } }
 		}
 		else_if = {
 			limit = { building_type = building_type:cannon_maker scope:pp_cplan_country = { can_build_building = building_type:cannon_workshop } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = cannon_workshop demand = workshop_construction ipl = 0.19 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = cannon_workshop demand = workshop_construction ipl = 0.11 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:cannon_workshop scope:pp_cplan_country = { can_build_building = building_type:cannon_foundry } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = cannon_foundry demand = mill_construction ipl = 0.19 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = cannon_foundry demand = mill_construction ipl = 0.11 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:cannon_foundry scope:pp_cplan_country = { can_build_building = building_type:cannons_factory } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = cannons_factory demand = mill_construction ipl = 0.19 cat = mill } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = cannons_factory demand = mill_construction ipl = 0.11 cat = mill } }
 		}
 		else_if = {
 			limit = { building_type = building_type:cloth_guild scope:pp_cplan_country = { can_build_building = building_type:cloth_workshop } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = cloth_workshop demand = workshop_construction ipl = 0.14 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = cloth_workshop demand = workshop_construction ipl = 0.09 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:cloth_workshop scope:pp_cplan_country = { can_build_building = building_type:cloth_manufactory } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = cloth_manufactory demand = guild_construction ipl = 0.14 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = cloth_manufactory demand = guild_construction ipl = 0.09 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:cloth_manufactory scope:pp_cplan_country = { can_build_building = building_type:textile_mill } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = textile_mill demand = mill_construction ipl = 0.14 cat = mill } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = textile_mill demand = mill_construction ipl = 0.09 cat = mill } }
 		}
 		else_if = {
 			limit = { building_type = building_type:dyes_guild scope:pp_cplan_country = { can_build_building = building_type:dyes_workshop } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = dyes_workshop demand = workshop_construction ipl = 0.15 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = dyes_workshop demand = workshop_construction ipl = 0.09 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:dyes_workshop scope:pp_cplan_country = { can_build_building = building_type:dyesworks } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = dyesworks demand = manufactory_construction ipl = 0.15 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = dyesworks demand = manufactory_construction ipl = 0.09 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:dyesworks scope:pp_cplan_country = { can_build_building = building_type:dyes_mill } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = dyes_mill demand = manufactory_construction ipl = 0.15 cat = mill } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = dyes_mill demand = manufactory_construction ipl = 0.09 cat = mill } }
 		}
 		else_if = {
 			limit = { building_type = building_type:fine_cloth_guild scope:pp_cplan_country = { can_build_building = building_type:fine_cloth_workshop } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = fine_cloth_workshop demand = workshop_construction ipl = 0.14 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = fine_cloth_workshop demand = workshop_construction ipl = 0.09 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:fine_cloth_workshop scope:pp_cplan_country = { can_build_building = building_type:fine_cloth_manufactory } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = fine_cloth_manufactory demand = guild_construction ipl = 0.14 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = fine_cloth_manufactory demand = guild_construction ipl = 0.09 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:fine_cloth_manufactory scope:pp_cplan_country = { can_build_building = building_type:fine_cloth_mill } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = fine_cloth_mill demand = mill_construction ipl = 0.14 cat = mill } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = fine_cloth_mill demand = mill_construction ipl = 0.09 cat = mill } }
 		}
 		else_if = {
 			limit = { building_type = building_type:hand_cannon_guild scope:pp_cplan_country = { can_build_building = building_type:gun_smith } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = gun_smith demand = guild_construction ipl = 0.56 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = gun_smith demand = guild_construction ipl = 0.34 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:gun_smith scope:pp_cplan_country = { can_build_building = building_type:guns_workshop } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = guns_workshop demand = workshop_construction ipl = 0.19 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = guns_workshop demand = workshop_construction ipl = 0.11 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:guns_workshop scope:pp_cplan_country = { can_build_building = building_type:firearms_manufactory } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = firearms_manufactory demand = manufactory_construction ipl = 0.19 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = firearms_manufactory demand = manufactory_construction ipl = 0.11 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:firearms_manufactory scope:pp_cplan_country = { can_build_building = building_type:firearms_factory } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = firearms_factory demand = mill_construction ipl = 0.19 cat = mill } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = firearms_factory demand = mill_construction ipl = 0.11 cat = mill } }
 		}
 		else_if = {
 			limit = { building_type = building_type:furniture_guild scope:pp_cplan_country = { can_build_building = building_type:furniture_workshop } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = furniture_workshop demand = workshop_construction ipl = 0.19 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = furniture_workshop demand = workshop_construction ipl = 0.11 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:furniture_workshop scope:pp_cplan_country = { can_build_building = building_type:furniture_manufactory } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = furniture_manufactory demand = manufactory_construction ipl = 0.19 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = furniture_manufactory demand = manufactory_construction ipl = 0.11 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:furniture_manufactory scope:pp_cplan_country = { can_build_building = building_type:furniture_mill } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = furniture_mill demand = mill_construction ipl = 0.19 cat = mill } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = furniture_mill demand = mill_construction ipl = 0.11 cat = mill } }
 		}
 		else_if = {
 			limit = { building_type = building_type:glass_guild scope:pp_cplan_country = { can_build_building = building_type:glass_workshop } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = glass_workshop demand = workshop_construction ipl = 0.11 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = glass_workshop demand = workshop_construction ipl = 0.07 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:glass_workshop scope:pp_cplan_country = { can_build_building = building_type:glassworks } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = glassworks demand = manufactory_construction ipl = 0.11 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = glassworks demand = manufactory_construction ipl = 0.07 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:glassworks scope:pp_cplan_country = { can_build_building = building_type:glass_mill } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = glass_mill demand = manufactory_construction ipl = 0.11 cat = mill } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = glass_mill demand = manufactory_construction ipl = 0.07 cat = mill } }
 		}
 		else_if = {
 			limit = { building_type = building_type:lacquerware_guild scope:pp_cplan_country = { can_build_building = building_type:lacquerware_manufactory } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = lacquerware_manufactory demand = manufactory_construction ipl = 0.19 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = lacquerware_manufactory demand = manufactory_construction ipl = 0.11 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:tannery scope:pp_cplan_country = { can_build_building = building_type:tanning_workshop } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = tanning_workshop demand = workshop_construction ipl = 0.14 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = tanning_workshop demand = workshop_construction ipl = 0.09 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:tanning_workshop scope:pp_cplan_country = { can_build_building = building_type:tannery_manufactory } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = tannery_manufactory demand = manufactory_construction ipl = 0.14 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = tannery_manufactory demand = manufactory_construction ipl = 0.09 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:tannery_manufactory scope:pp_cplan_country = { can_build_building = building_type:tannery_mill } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = tannery_mill demand = mill_construction ipl = 0.14 cat = mill } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = tannery_mill demand = mill_construction ipl = 0.09 cat = mill } }
 		}
 		else_if = {
 			limit = { building_type = building_type:distillers_guild scope:pp_cplan_country = { can_build_building = building_type:distillers_workshop } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = distillers_workshop demand = workshop_construction ipl = 0.11 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = distillers_workshop demand = workshop_construction ipl = 0.07 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:distillers_workshop scope:pp_cplan_country = { can_build_building = building_type:distiller_manufactory } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = distiller_manufactory demand = manufactory_construction ipl = 0.11 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = distiller_manufactory demand = manufactory_construction ipl = 0.07 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:distiller_manufactory scope:pp_cplan_country = { can_build_building = building_type:distiller_mill } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = distiller_mill demand = mill_construction ipl = 0.11 cat = mill } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = distiller_mill demand = mill_construction ipl = 0.07 cat = mill } }
 		}
 		else_if = {
 			limit = { building_type = building_type:naval_supplies_guild scope:pp_cplan_country = { can_build_building = building_type:naval_supplies_workshop } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = naval_supplies_workshop demand = workshop_construction ipl = 0.2 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = naval_supplies_workshop demand = workshop_construction ipl = 0.12 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:naval_supplies_workshop scope:pp_cplan_country = { can_build_building = building_type:naval_supplies_manufactory } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = naval_supplies_manufactory demand = manufactory_construction ipl = 0.2 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = naval_supplies_manufactory demand = manufactory_construction ipl = 0.12 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:naval_supplies_manufactory scope:pp_cplan_country = { can_build_building = building_type:naval_supplies_mill } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = naval_supplies_mill demand = mill_construction ipl = 0.2 cat = mill } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = naval_supplies_mill demand = mill_construction ipl = 0.12 cat = mill } }
 		}
 		else_if = {
 			limit = { building_type = building_type:paper_guild scope:pp_cplan_country = { can_build_building = building_type:paper_workshop } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = paper_workshop demand = workshop_construction ipl = 0.16 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = paper_workshop demand = workshop_construction ipl = 0.09 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:paper_workshop scope:pp_cplan_country = { can_build_building = building_type:paper_manufactory } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = paper_manufactory demand = manufactory_construction ipl = 0.16 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = paper_manufactory demand = manufactory_construction ipl = 0.09 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:paper_manufactory scope:pp_cplan_country = { can_build_building = building_type:paper_mill } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = paper_mill demand = mill_construction ipl = 0.16 cat = mill } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = paper_mill demand = mill_construction ipl = 0.09 cat = mill } }
 		}
 		else_if = {
 			limit = { building_type = building_type:porcelain_guild scope:pp_cplan_country = { can_build_building = building_type:porcelain_manufactory } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = porcelain_manufactory demand = manufactory_construction ipl = 0.19 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = porcelain_manufactory demand = manufactory_construction ipl = 0.11 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:pottery_guild scope:pp_cplan_country = { can_build_building = building_type:pottery_workshop } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = pottery_workshop demand = workshop_construction ipl = 0.11 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = pottery_workshop demand = workshop_construction ipl = 0.07 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:pottery_workshop scope:pp_cplan_country = { can_build_building = building_type:pottery_manufactory } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = pottery_manufactory demand = manufactory_construction ipl = 0.11 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = pottery_manufactory demand = manufactory_construction ipl = 0.07 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:pottery_manufactory scope:pp_cplan_country = { can_build_building = building_type:pottery_mill } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = pottery_mill demand = mill_construction ipl = 0.11 cat = mill } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = pottery_mill demand = mill_construction ipl = 0.07 cat = mill } }
 		}
 		else_if = {
 			limit = { building_type = building_type:saltpeter_guild scope:pp_cplan_country = { can_build_building = building_type:saltpeter_workshop } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = saltpeter_workshop demand = workshop_construction ipl = 0.14 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = saltpeter_workshop demand = workshop_construction ipl = 0.08 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:saltpeter_workshop scope:pp_cplan_country = { can_build_building = building_type:putrefaction_works } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = putrefaction_works demand = manufactory_construction ipl = 0.14 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = putrefaction_works demand = manufactory_construction ipl = 0.08 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:putrefaction_works scope:pp_cplan_country = { can_build_building = building_type:putrefaction_mill } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = putrefaction_mill demand = mill_construction ipl = 0.14 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = putrefaction_mill demand = mill_construction ipl = 0.08 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:tools_guild scope:pp_cplan_country = { can_build_building = building_type:tools_workshop } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = tools_workshop demand = workshop_construction ipl = 0.16 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = tools_workshop demand = workshop_construction ipl = 0.09 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:tools_workshop scope:pp_cplan_country = { can_build_building = building_type:iron_foundry } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = iron_foundry demand = manufactory_construction ipl = 0.16 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = iron_foundry demand = manufactory_construction ipl = 0.09 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:iron_foundry scope:pp_cplan_country = { can_build_building = building_type:iron_mill } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = iron_mill demand = mill_construction ipl = 0.16 cat = mill } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = iron_mill demand = mill_construction ipl = 0.09 cat = mill } }
 		}
 		else_if = {
 			limit = { building_type = building_type:weapon_guild scope:pp_cplan_country = { can_build_building = building_type:weapon_workshop } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = weapon_workshop demand = workshop_construction ipl = 0.19 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = weapon_workshop demand = workshop_construction ipl = 0.11 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:weapon_workshop scope:pp_cplan_country = { can_build_building = building_type:weapon_manufactory } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = weapon_manufactory demand = manufactory_construction ipl = 0.19 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = weapon_manufactory demand = manufactory_construction ipl = 0.11 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:weapon_manufactory scope:pp_cplan_country = { can_build_building = building_type:weapon_factory } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = weapon_factory demand = mill_construction ipl = 0.19 cat = mill } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = weapon_factory demand = mill_construction ipl = 0.11 cat = mill } }
 		}
 		else_if = {
 			limit = { building_type = building_type:winery scope:pp_cplan_country = { can_build_building = building_type:winery_manufactory } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = winery_manufactory demand = manufactory_construction ipl = 0.19 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = winery_manufactory demand = manufactory_construction ipl = 0.11 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:charcoal_maker scope:pp_cplan_country = { can_build_building = building_type:improved_charcoal_maker } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = improved_charcoal_maker demand = guild_construction ipl = 0.18 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = improved_charcoal_maker demand = guild_construction ipl = 0.11 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:marketplace scope:pp_cplan_country = { can_build_building = building_type:merchants_quarters } }
@@ -466,315 +466,419 @@ pp_cplan_country_upgrade_building = {
 		}
 		else_if = {
 			limit = { building_type = building_type:alum_quarry scope:pp_cplan_country = { can_build_building = building_type:alum_works } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = alum_works demand = workshop_construction ipl = 0.14 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = alum_works demand = workshop_construction ipl = 0.08 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:amber_collector scope:pp_cplan_country = { can_build_building = building_type:amber_diggings } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = amber_diggings demand = workshop_construction ipl = 0.19 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = amber_diggings demand = workshop_construction ipl = 0.11 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:bog_iron_smelter scope:pp_cplan_country = { can_build_building = building_type:bog_iron_smelter_blast_furnace } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = bog_iron_smelter_blast_furnace demand = workshop_construction ipl = 0.19 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = bog_iron_smelter_blast_furnace demand = workshop_construction ipl = 0.11 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:bog_iron_smelter_blast_furnace scope:pp_cplan_country = { can_build_building = building_type:bog_iron_smelter_coke_blast_furnace } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = bog_iron_smelter_coke_blast_furnace demand = manufactory_construction ipl = 0.19 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = bog_iron_smelter_coke_blast_furnace demand = manufactory_construction ipl = 0.11 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:camel_herders scope:pp_cplan_country = { can_build_building = building_type:camel_stud } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = camel_stud demand = workshop_construction ipl = 0.08 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = camel_stud demand = workshop_construction ipl = 0.03 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:cattle_farm scope:pp_cplan_country = { can_build_building = building_type:cattle_farmstead } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = cattle_farmstead demand = workshop_construction ipl = 0.08 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = cattle_farmstead demand = workshop_construction ipl = 0.03 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:cattle_farmstead scope:pp_cplan_country = { can_build_building = building_type:cattle_rotations } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = cattle_rotations demand = workshop_construction ipl = 0.08 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = cattle_rotations demand = workshop_construction ipl = 0.03 cat = std } }
+		}
+		else_if = {
+			limit = { building_type = building_type:cattle_farm scope:pp_cplan_country = { can_build_building = building_type:cattle_rotations } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = cattle_rotations demand = workshop_construction ipl = 0.03 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:cattle_rotations scope:pp_cplan_country = { can_build_building = building_type:cattle_model_farm } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = cattle_model_farm demand = workshop_construction ipl = 0.08 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = cattle_model_farm demand = workshop_construction ipl = 0.03 cat = std } }
+		}
+		else_if = {
+			limit = { building_type = building_type:cattle_farmstead scope:pp_cplan_country = { can_build_building = building_type:cattle_model_farm } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = cattle_model_farm demand = workshop_construction ipl = 0.03 cat = std } }
+		}
+		else_if = {
+			limit = { building_type = building_type:cattle_farm scope:pp_cplan_country = { can_build_building = building_type:cattle_model_farm } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = cattle_model_farm demand = workshop_construction ipl = 0.03 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:clay_pit scope:pp_cplan_country = { can_build_building = building_type:clay_washmill } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = clay_washmill demand = workshop_construction ipl = 0.1 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = clay_washmill demand = workshop_construction ipl = 0.06 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:coal_mine scope:pp_cplan_country = { can_build_building = building_type:coal_mine_improved } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = coal_mine_improved demand = workshop_construction ipl = 0.18 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = coal_mine_improved demand = workshop_construction ipl = 0.11 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:coal_mine_improved scope:pp_cplan_country = { can_build_building = building_type:coal_mine_revolutions } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = coal_mine_revolutions demand = manufactory_construction ipl = 0.18 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = coal_mine_revolutions demand = manufactory_construction ipl = 0.11 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:coal_mine scope:pp_cplan_country = { can_build_building = building_type:coal_mine_revolutions } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = coal_mine_revolutions demand = manufactory_construction ipl = 0.18 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = coal_mine_revolutions demand = manufactory_construction ipl = 0.11 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:copper_mine scope:pp_cplan_country = { can_build_building = building_type:copper_mine_adit } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = copper_mine_adit demand = workshop_construction ipl = 0.19 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = copper_mine_adit demand = workshop_construction ipl = 0.11 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:copper_mine_adit scope:pp_cplan_country = { can_build_building = building_type:copper_mine_deep } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = copper_mine_deep demand = manufactory_construction ipl = 0.19 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = copper_mine_deep demand = manufactory_construction ipl = 0.11 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:copper_mine scope:pp_cplan_country = { can_build_building = building_type:copper_mine_deep } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = copper_mine_deep demand = manufactory_construction ipl = 0.19 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = copper_mine_deep demand = manufactory_construction ipl = 0.11 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:fiber_crops_farm scope:pp_cplan_country = { can_build_building = building_type:fiber_dressing_yard } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = fiber_dressing_yard demand = workshop_construction ipl = 0.08 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = fiber_dressing_yard demand = workshop_construction ipl = 0.03 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:field_management scope:pp_cplan_country = { can_build_building = building_type:field_management_convertible } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = field_management_convertible demand = village_construction ipl = 0.1 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = field_management_convertible demand = village_construction ipl = 0.06 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:field_management_convertible scope:pp_cplan_country = { can_build_building = building_type:field_management_improved } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = field_management_improved demand = village_construction ipl = 0.1 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = field_management_improved demand = village_construction ipl = 0.06 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:gem_gravel_pit scope:pp_cplan_country = { can_build_building = building_type:gem_sluice } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = gem_sluice demand = workshop_construction ipl = 0.21 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = gem_sluice demand = workshop_construction ipl = 0.13 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:gold_diggings scope:pp_cplan_country = { can_build_building = building_type:gold_stamp_mill } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = gold_stamp_mill demand = workshop_construction ipl = 0.21 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = gold_stamp_mill demand = workshop_construction ipl = 0.13 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:inland_saltworks scope:pp_cplan_country = { can_build_building = building_type:engineered_brine_saltworks } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = engineered_brine_saltworks demand = workshop_construction ipl = 0.16 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = engineered_brine_saltworks demand = workshop_construction ipl = 0.09 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:iron_mine scope:pp_cplan_country = { can_build_building = building_type:iron_mine_improved } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = iron_mine_improved demand = workshop_construction ipl = 0.19 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = iron_mine_improved demand = workshop_construction ipl = 0.11 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:iron_mine_improved scope:pp_cplan_country = { can_build_building = building_type:iron_mine_deep } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = iron_mine_deep demand = manufactory_construction ipl = 0.19 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = iron_mine_deep demand = manufactory_construction ipl = 0.11 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:iron_mine scope:pp_cplan_country = { can_build_building = building_type:iron_mine_deep } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = iron_mine_deep demand = manufactory_construction ipl = 0.19 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = iron_mine_deep demand = manufactory_construction ipl = 0.11 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:lead_mine scope:pp_cplan_country = { can_build_building = building_type:lead_mine_bole_smelting } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = lead_mine_bole_smelting demand = manufactory_construction ipl = 0.19 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = lead_mine_bole_smelting demand = manufactory_construction ipl = 0.11 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:lead_mine_bole_smelting scope:pp_cplan_country = { can_build_building = building_type:lead_mine_cupola_smelting } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = lead_mine_cupola_smelting demand = manufactory_construction ipl = 0.19 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = lead_mine_cupola_smelting demand = manufactory_construction ipl = 0.11 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:lead_mine scope:pp_cplan_country = { can_build_building = building_type:lead_mine_cupola_smelting } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = lead_mine_cupola_smelting demand = manufactory_construction ipl = 0.19 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = lead_mine_cupola_smelting demand = manufactory_construction ipl = 0.11 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:legume_farm scope:pp_cplan_country = { can_build_building = building_type:legume_farmstead } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = legume_farmstead demand = workshop_construction ipl = 0.07 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = legume_farmstead demand = workshop_construction ipl = 0.03 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:legume_farmstead scope:pp_cplan_country = { can_build_building = building_type:legume_rotations } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = legume_rotations demand = workshop_construction ipl = 0.07 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = legume_rotations demand = workshop_construction ipl = 0.03 cat = std } }
+		}
+		else_if = {
+			limit = { building_type = building_type:legume_farm scope:pp_cplan_country = { can_build_building = building_type:legume_rotations } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = legume_rotations demand = workshop_construction ipl = 0.03 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:legume_rotations scope:pp_cplan_country = { can_build_building = building_type:legume_model_farm } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = legume_model_farm demand = workshop_construction ipl = 0.07 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = legume_model_farm demand = workshop_construction ipl = 0.03 cat = std } }
+		}
+		else_if = {
+			limit = { building_type = building_type:legume_farmstead scope:pp_cplan_country = { can_build_building = building_type:legume_model_farm } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = legume_model_farm demand = workshop_construction ipl = 0.03 cat = std } }
+		}
+		else_if = {
+			limit = { building_type = building_type:legume_farm scope:pp_cplan_country = { can_build_building = building_type:legume_model_farm } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = legume_model_farm demand = workshop_construction ipl = 0.03 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:lumber_mill scope:pp_cplan_country = { can_build_building = building_type:water_sawmill } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = water_sawmill demand = workshop_construction ipl = 0.2 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = water_sawmill demand = workshop_construction ipl = 0.12 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:water_sawmill scope:pp_cplan_country = { can_build_building = building_type:lumber_mill_improved } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = lumber_mill_improved demand = workshop_construction ipl = 0.2 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = lumber_mill_improved demand = workshop_construction ipl = 0.12 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:lumber_mill scope:pp_cplan_country = { can_build_building = building_type:lumber_mill_improved } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = lumber_mill_improved demand = workshop_construction ipl = 0.2 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = lumber_mill_improved demand = workshop_construction ipl = 0.12 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:maize_farm scope:pp_cplan_country = { can_build_building = building_type:maize_farmstead } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = maize_farmstead demand = workshop_construction ipl = 0.07 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = maize_farmstead demand = workshop_construction ipl = 0.03 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:maize_farmstead scope:pp_cplan_country = { can_build_building = building_type:maize_rotations } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = maize_rotations demand = workshop_construction ipl = 0.07 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = maize_rotations demand = workshop_construction ipl = 0.03 cat = std } }
+		}
+		else_if = {
+			limit = { building_type = building_type:maize_farm scope:pp_cplan_country = { can_build_building = building_type:maize_rotations } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = maize_rotations demand = workshop_construction ipl = 0.03 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:maize_rotations scope:pp_cplan_country = { can_build_building = building_type:maize_model_farm } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = maize_model_farm demand = workshop_construction ipl = 0.07 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = maize_model_farm demand = workshop_construction ipl = 0.03 cat = std } }
+		}
+		else_if = {
+			limit = { building_type = building_type:maize_farmstead scope:pp_cplan_country = { can_build_building = building_type:maize_model_farm } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = maize_model_farm demand = workshop_construction ipl = 0.03 cat = std } }
+		}
+		else_if = {
+			limit = { building_type = building_type:maize_farm scope:pp_cplan_country = { can_build_building = building_type:maize_model_farm } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = maize_model_farm demand = workshop_construction ipl = 0.03 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:cocoa_grove scope:pp_cplan_country = { can_build_building = building_type:managed_cocoa_grove } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = managed_cocoa_grove demand = workshop_construction ipl = 0.11 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = managed_cocoa_grove demand = workshop_construction ipl = 0.04 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:forest_village scope:pp_cplan_country = { can_build_building = building_type:managed_forest_village } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = managed_forest_village demand = workshop_construction ipl = 0.14 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = managed_forest_village demand = workshop_construction ipl = 0.09 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:marble_quarry scope:pp_cplan_country = { can_build_building = building_type:marble_saw_yard } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = marble_saw_yard demand = workshop_construction ipl = 0.1 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = marble_saw_yard demand = workshop_construction ipl = 0.06 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:cotton_farm scope:pp_cplan_country = { can_build_building = building_type:market_cotton_farm } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = market_cotton_farm demand = workshop_construction ipl = 0.08 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = market_cotton_farm demand = workshop_construction ipl = 0.03 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:millet_farm scope:pp_cplan_country = { can_build_building = building_type:millet_farmstead } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = millet_farmstead demand = workshop_construction ipl = 0.07 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = millet_farmstead demand = workshop_construction ipl = 0.03 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:millet_farmstead scope:pp_cplan_country = { can_build_building = building_type:millet_rotations } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = millet_rotations demand = workshop_construction ipl = 0.07 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = millet_rotations demand = workshop_construction ipl = 0.03 cat = std } }
+		}
+		else_if = {
+			limit = { building_type = building_type:millet_farm scope:pp_cplan_country = { can_build_building = building_type:millet_rotations } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = millet_rotations demand = workshop_construction ipl = 0.03 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:millet_rotations scope:pp_cplan_country = { can_build_building = building_type:millet_model_farm } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = millet_model_farm demand = workshop_construction ipl = 0.07 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = millet_model_farm demand = workshop_construction ipl = 0.03 cat = std } }
+		}
+		else_if = {
+			limit = { building_type = building_type:millet_farmstead scope:pp_cplan_country = { can_build_building = building_type:millet_model_farm } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = millet_model_farm demand = workshop_construction ipl = 0.03 cat = std } }
+		}
+		else_if = {
+			limit = { building_type = building_type:millet_farm scope:pp_cplan_country = { can_build_building = building_type:millet_model_farm } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = millet_model_farm demand = workshop_construction ipl = 0.03 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:fishing_village scope:pp_cplan_country = { can_build_building = building_type:net_curing_yard } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = net_curing_yard demand = workshop_construction ipl = 0.18 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = net_curing_yard demand = workshop_construction ipl = 0.11 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:fruit_orchard scope:pp_cplan_country = { can_build_building = building_type:nursery_orchard } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = nursery_orchard demand = workshop_construction ipl = 0.11 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = nursery_orchard demand = workshop_construction ipl = 0.05 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:ocean_fishery scope:pp_cplan_country = { can_build_building = building_type:drift_net_fishery } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = drift_net_fishery demand = workshop_construction ipl = 0.18 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = drift_net_fishery demand = workshop_construction ipl = 0.11 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:drift_net_fishery scope:pp_cplan_country = { can_build_building = building_type:offshore_fishery } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = offshore_fishery demand = workshop_construction ipl = 0.18 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = offshore_fishery demand = workshop_construction ipl = 0.11 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:olive_farm scope:pp_cplan_country = { can_build_building = building_type:olive_farmstead } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = olive_farmstead demand = workshop_construction ipl = 0.11 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = olive_farmstead demand = workshop_construction ipl = 0.05 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:olive_farmstead scope:pp_cplan_country = { can_build_building = building_type:olive_rotations } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = olive_rotations demand = workshop_construction ipl = 0.11 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = olive_rotations demand = workshop_construction ipl = 0.05 cat = std } }
+		}
+		else_if = {
+			limit = { building_type = building_type:olive_farm scope:pp_cplan_country = { can_build_building = building_type:olive_rotations } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = olive_rotations demand = workshop_construction ipl = 0.05 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:olive_rotations scope:pp_cplan_country = { can_build_building = building_type:olive_model_farm } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = olive_model_farm demand = workshop_construction ipl = 0.11 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = olive_model_farm demand = workshop_construction ipl = 0.05 cat = std } }
+		}
+		else_if = {
+			limit = { building_type = building_type:olive_farmstead scope:pp_cplan_country = { can_build_building = building_type:olive_model_farm } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = olive_model_farm demand = workshop_construction ipl = 0.05 cat = std } }
+		}
+		else_if = {
+			limit = { building_type = building_type:olive_farm scope:pp_cplan_country = { can_build_building = building_type:olive_model_farm } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = olive_model_farm demand = workshop_construction ipl = 0.05 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:pepper_garden scope:pp_cplan_country = { can_build_building = building_type:managed_pepper_garden } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = managed_pepper_garden demand = basic_construction_needs ipl = 0.13 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = managed_pepper_garden demand = basic_construction_needs ipl = 0.05 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:nursery_orchard scope:pp_cplan_country = { can_build_building = building_type:pomological_orchard } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = pomological_orchard demand = workshop_construction ipl = 0.11 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = pomological_orchard demand = workshop_construction ipl = 0.05 cat = std } }
+		}
+		else_if = {
+			limit = { building_type = building_type:fruit_orchard scope:pp_cplan_country = { can_build_building = building_type:pomological_orchard } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = pomological_orchard demand = workshop_construction ipl = 0.05 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:potato_farm scope:pp_cplan_country = { can_build_building = building_type:potato_farmstead } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = potato_farmstead demand = workshop_construction ipl = 0.07 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = potato_farmstead demand = workshop_construction ipl = 0.03 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:potato_farmstead scope:pp_cplan_country = { can_build_building = building_type:potato_rotations } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = potato_rotations demand = workshop_construction ipl = 0.07 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = potato_rotations demand = workshop_construction ipl = 0.03 cat = std } }
+		}
+		else_if = {
+			limit = { building_type = building_type:potato_farm scope:pp_cplan_country = { can_build_building = building_type:potato_rotations } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = potato_rotations demand = workshop_construction ipl = 0.03 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:potato_rotations scope:pp_cplan_country = { can_build_building = building_type:potato_model_farm } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = potato_model_farm demand = workshop_construction ipl = 0.07 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = potato_model_farm demand = workshop_construction ipl = 0.03 cat = std } }
+		}
+		else_if = {
+			limit = { building_type = building_type:potato_farmstead scope:pp_cplan_country = { can_build_building = building_type:potato_model_farm } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = potato_model_farm demand = workshop_construction ipl = 0.03 cat = std } }
+		}
+		else_if = {
+			limit = { building_type = building_type:potato_farm scope:pp_cplan_country = { can_build_building = building_type:potato_model_farm } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = potato_model_farm demand = workshop_construction ipl = 0.03 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:cookshop scope:pp_cplan_country = { can_build_building = building_type:public_kitchen } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = public_kitchen demand = workshop_construction ipl = 0.1 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = public_kitchen demand = workshop_construction ipl = 0.06 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:cinnabar_pit scope:pp_cplan_country = { can_build_building = building_type:quicksilver_retort } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = quicksilver_retort demand = workshop_construction ipl = 0.14 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = quicksilver_retort demand = workshop_construction ipl = 0.08 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:rice_farm scope:pp_cplan_country = { can_build_building = building_type:rice_farmstead } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = rice_farmstead demand = workshop_construction ipl = 0.07 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = rice_farmstead demand = workshop_construction ipl = 0.03 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:rice_farmstead scope:pp_cplan_country = { can_build_building = building_type:rice_rotations } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = rice_rotations demand = workshop_construction ipl = 0.07 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = rice_rotations demand = workshop_construction ipl = 0.03 cat = std } }
+		}
+		else_if = {
+			limit = { building_type = building_type:rice_farm scope:pp_cplan_country = { can_build_building = building_type:rice_rotations } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = rice_rotations demand = workshop_construction ipl = 0.03 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:rice_rotations scope:pp_cplan_country = { can_build_building = building_type:rice_model_farm } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = rice_model_farm demand = workshop_construction ipl = 0.07 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = rice_model_farm demand = workshop_construction ipl = 0.03 cat = std } }
+		}
+		else_if = {
+			limit = { building_type = building_type:rice_farmstead scope:pp_cplan_country = { can_build_building = building_type:rice_model_farm } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = rice_model_farm demand = workshop_construction ipl = 0.03 cat = std } }
+		}
+		else_if = {
+			limit = { building_type = building_type:rice_farm scope:pp_cplan_country = { can_build_building = building_type:rice_model_farm } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = rice_model_farm demand = workshop_construction ipl = 0.03 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:saffron_croft scope:pp_cplan_country = { can_build_building = building_type:saffron_kiln_croft } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = saffron_kiln_croft demand = basic_construction_needs ipl = 0.11 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = saffron_kiln_croft demand = basic_construction_needs ipl = 0.06 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:salt_mine scope:pp_cplan_country = { can_build_building = building_type:salt_mine_improved } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = salt_mine_improved demand = workshop_construction ipl = 0.16 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = salt_mine_improved demand = workshop_construction ipl = 0.09 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:sand_pit scope:pp_cplan_country = { can_build_building = building_type:sand_washery } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = sand_washery demand = workshop_construction ipl = 0.1 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = sand_washery demand = workshop_construction ipl = 0.06 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:sericulture_farm scope:pp_cplan_country = { can_build_building = building_type:regulated_sericulture_farm } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = regulated_sericulture_farm demand = basic_construction_needs ipl = 0.08 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = regulated_sericulture_farm demand = basic_construction_needs ipl = 0.03 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:sheep_farms scope:pp_cplan_country = { can_build_building = building_type:hurdled_sheepcotes } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = hurdled_sheepcotes demand = workshop_construction ipl = 0.08 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = hurdled_sheepcotes demand = workshop_construction ipl = 0.03 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:hurdled_sheepcotes scope:pp_cplan_country = { can_build_building = building_type:enclosed_sheep_walks } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = enclosed_sheep_walks demand = workshop_construction ipl = 0.08 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = enclosed_sheep_walks demand = workshop_construction ipl = 0.03 cat = std } }
+		}
+		else_if = {
+			limit = { building_type = building_type:sheep_farms scope:pp_cplan_country = { can_build_building = building_type:enclosed_sheep_walks } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = enclosed_sheep_walks demand = workshop_construction ipl = 0.03 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:silver_mine scope:pp_cplan_country = { can_build_building = building_type:silver_mine_improved } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = silver_mine_improved demand = workshop_construction ipl = 0.21 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = silver_mine_improved demand = workshop_construction ipl = 0.13 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:stone_quarry scope:pp_cplan_country = { can_build_building = building_type:stone_quarry_improved } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = stone_quarry_improved demand = workshop_construction ipl = 0.1 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = stone_quarry_improved demand = workshop_construction ipl = 0.06 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:horse_breeders scope:pp_cplan_country = { can_build_building = building_type:stud_farm } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = stud_farm demand = workshop_construction ipl = 0.08 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = stud_farm demand = workshop_construction ipl = 0.03 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:tea_garden scope:pp_cplan_country = { can_build_building = building_type:tea_sorting_garden } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = tea_sorting_garden demand = basic_construction_needs ipl = 0.11 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = tea_sorting_garden demand = basic_construction_needs ipl = 0.04 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:coffee_grove scope:pp_cplan_country = { can_build_building = building_type:terraced_coffee_grove } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = terraced_coffee_grove demand = workshop_construction ipl = 0.11 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = terraced_coffee_grove demand = workshop_construction ipl = 0.04 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:tin_streamworks scope:pp_cplan_country = { can_build_building = building_type:tin_stamping_mill } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = tin_stamping_mill demand = workshop_construction ipl = 0.19 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = tin_stamping_mill demand = workshop_construction ipl = 0.11 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:tobacco_farm scope:pp_cplan_country = { can_build_building = building_type:market_tobacco_farm } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = market_tobacco_farm demand = workshop_construction ipl = 0.09 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = market_tobacco_farm demand = workshop_construction ipl = 0.04 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:sugarcane_farm scope:pp_cplan_country = { can_build_building = building_type:trapiche_sugarcane_farm } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = trapiche_sugarcane_farm demand = workshop_construction ipl = 0.11 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = trapiche_sugarcane_farm demand = workshop_construction ipl = 0.05 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:purveyors_store scope:pp_cplan_country = { can_build_building = building_type:victualling_yard } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = victualling_yard demand = victuals_trade_construction ipl = 0.75 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = victualling_yard demand = victuals_trade_construction ipl = 0.11 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:wheat_farm scope:pp_cplan_country = { can_build_building = building_type:wheat_farmstead } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = wheat_farmstead demand = workshop_construction ipl = 0.07 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = wheat_farmstead demand = workshop_construction ipl = 0.03 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:wheat_farmstead scope:pp_cplan_country = { can_build_building = building_type:wheat_rotations } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = wheat_rotations demand = workshop_construction ipl = 0.07 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = wheat_rotations demand = workshop_construction ipl = 0.03 cat = std } }
+		}
+		else_if = {
+			limit = { building_type = building_type:wheat_farm scope:pp_cplan_country = { can_build_building = building_type:wheat_rotations } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = wheat_rotations demand = workshop_construction ipl = 0.03 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:wheat_rotations scope:pp_cplan_country = { can_build_building = building_type:wheat_model_farm } }
-			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = wheat_model_farm demand = workshop_construction ipl = 0.07 cat = std } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = wheat_model_farm demand = workshop_construction ipl = 0.03 cat = std } }
+		}
+		else_if = {
+			limit = { building_type = building_type:wheat_farmstead scope:pp_cplan_country = { can_build_building = building_type:wheat_model_farm } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = wheat_model_farm demand = workshop_construction ipl = 0.03 cat = std } }
+		}
+		else_if = {
+			limit = { building_type = building_type:wheat_farm scope:pp_cplan_country = { can_build_building = building_type:wheat_model_farm } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = wheat_model_farm demand = workshop_construction ipl = 0.03 cat = std } }
 		}
 	}
 }
@@ -933,7 +1037,7 @@ pp_cplan_country_buildings = {
 		limit = { has_variable = pp_cplan_pub_terraces }
 		if = {
 			limit = { can_build_building = building_type:terraces }
-			pp_cplan_country_public = { type = terraces line = terraces demand = terraces_construction ipl = 0.3 cat = std where = pp_cplan_pub_where_terraces }
+			pp_cplan_country_public = { type = terraces line = terraces demand = terraces_construction ipl = 0.18 cat = std where = pp_cplan_pub_where_terraces }
 		}
 	}
 	if = {
@@ -961,7 +1065,7 @@ pp_cplan_country_buildings = {
 		limit = { has_variable = pp_cplan_pub_maghreb_palm_irrigation }
 		if = {
 			limit = { can_build_building = building_type:maghreb_palm_irrigation }
-			pp_cplan_country_public = { type = maghreb_palm_irrigation line = maghreb_palm_irrigation demand = maghreb_palm_irrigation_building_construction ipl = 0.19 cat = std where = pp_cplan_pub_anywhere }
+			pp_cplan_country_public = { type = maghreb_palm_irrigation line = maghreb_palm_irrigation demand = maghreb_palm_irrigation_building_construction ipl = 0.11 cat = std where = pp_cplan_pub_anywhere }
 		}
 	}
 	if = {

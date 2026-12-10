@@ -1,7 +1,7 @@
 ﻿# >>> eu5-building-pipeline:coal_mine:building
 coal_mine = {
 is_foreign = no
-increase_per_level_cost = 0.18
+increase_per_level_cost = 0.11
 price = pp_coal_mine_price
 max_levels = rural_building_cap_site_coal_age_1
 pop_type = laborers
@@ -20,7 +20,6 @@ location_potential = {
 }
 construction_demand = mercury_patio_construction
 ai_forbid_shutdown = no
-forbidden_for_estates = no
 important_for_AI = no
 
 unique_production_methods = {
@@ -99,6 +98,7 @@ modifier = {
 	local_coal_output_modifier = -0.00667 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_coal

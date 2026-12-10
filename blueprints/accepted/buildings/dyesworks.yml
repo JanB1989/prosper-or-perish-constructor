@@ -25,7 +25,7 @@ building:
     max_levels = manufactory_max_level
     startup_ramp_target = manufactory_startup_ramp_target
     category = basic_industry_category
-    employment_size = 0.3
+    employment_size = 0.4  # tier step, cut at finalize (2026-12-10, Jan: an upgrade employs a bit more than dyes_workshop)
     town = yes
     city = yes
     megalopolis = yes

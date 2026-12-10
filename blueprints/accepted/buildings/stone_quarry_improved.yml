@@ -38,7 +38,7 @@ building:
     increase_per_level_cost = 0.13
     max_levels = rural_building_cap
     pop_type = laborers
-    employment_size = 1
+    employment_size = 1.15  # tier step, cut at finalize (2026-12-10, Jan: an upgrade employs a bit more than stone_quarry)
     category = rgo_building_category
     custom_tags = { pp_mine_building }
     icon = stone_quarry_improved
@@ -89,13 +89,13 @@ building:
             category = building_maintenance
         }
         pp_stone_quarry_improved_ox_haulage = {
-            lumber = 0.36 # skids, block sledges, rollers
-            tools = 0.057 # picks, wedges, dressing tools
-            leather = 0.03 # yokes and straps
-            livestock = 0.12 # ox haulage teams
-            manual_labor = 0.34
+            lumber = 0.368 # skids, block sledges, rollers
+            tools = 0.059 # picks, wedges, dressing tools
+            leather = 0.031 # yokes and straps
+            livestock = 0.123 # ox haulage teams
+            manual_labor = 0.347
             produced = stone
-            output = 1.47
+            output = 1.5
             category = building_maintenance
         }
         pp_stone_quarry_improved_crane_winch_quarrying = {

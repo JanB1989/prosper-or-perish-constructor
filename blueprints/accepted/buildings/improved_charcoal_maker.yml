@@ -30,7 +30,7 @@ building:
         pop_type = laborers
         max_levels = rural_building_cap
 
-        employment_size = 1
+        employment_size = 1.15  # tier step, cut at finalize (2026-12-10, Jan: an upgrade employs a bit more than charcoal_maker)
         obsolete = charcoal_maker
 
         category = rgo_building_category

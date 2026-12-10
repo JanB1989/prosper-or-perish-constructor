@@ -124,7 +124,8 @@ def test_free_cash_crop_farms_are_worked_by_peasants() -> None:
     for key in PEASANT_CASH_CROP_FARMS:
         text = _compiled(key)
         assert re.search(r"^\s*pop_type = peasants\s*$", text, re.M), key
-        assert re.search(r"^\s*employment_size = 0\.8\s*$", text, re.M), key   # the laborers' 1.0 after the cut
+        # the laborers' 1.0 after the cut; an upgrade 0.9 (tier step 2026-12-10, Jan: an upgrade employs a bit more)
+        assert re.search(r"^\s*employment_size = 0\.[89]\s*(#.*)?$", text, re.M), key
         assert "local_laborers_desired_pop" not in text, key                 # no laborer job room give-back
         assert f"pp_{key}_hired_hands" in text and key in rows, key           # every peasant producer's slot
     for key in LABORER_CASH_CROP_FARMS:

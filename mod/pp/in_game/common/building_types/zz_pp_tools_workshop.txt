@@ -68,7 +68,7 @@ unique_production_methods = {
 }
 construction_demand = workshop_construction
 obsolete = tools_guild
-increase_per_level_cost = 0.16
+increase_per_level_cost = 0.09
 modifier = {
 	local_burghers_desired_pop = 1.148 # job_room
 	local_tools_output_modifier = 0.015 # level scaling (config/level_scaling.toml)
@@ -85,5 +85,6 @@ ai_construct_weight = {
     add = pp_market_short_tools
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 }
 # <<< eu5-building-pipeline:tools_workshop:building

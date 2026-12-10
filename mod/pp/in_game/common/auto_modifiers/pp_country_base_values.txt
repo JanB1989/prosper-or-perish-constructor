@@ -88,5 +88,5 @@ TRY_INJECT:country_base_values = {
 	# 2026-12-04 late (Jan, after the test game: the +10 % hit South Asia, not Europe; 18 % of South Asians under 3
 	# stored months in 1362): back to 25 %, the age advances back to 5 / 5 / 6 / 6 %, meritocracy keeps its 5 % (eight
 	# give-backs, 42 % together, 17 points more than this).
-	global_peasants_food_consumption = 0.25
+	global_peasants_food_consumption = 0.39
 }

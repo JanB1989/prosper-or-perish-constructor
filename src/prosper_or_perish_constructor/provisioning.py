@@ -253,6 +253,7 @@ def crop_food_split(
     good_price: Decimal | float | str = 1,
     config: ProvisioningConfig | None = None,
     share: Decimal | None = None,
+    food_scale: Decimal | float = 1,
 ) -> tuple[ProvisioningAmounts, Decimal]:
     """A crop farm's Provision amounts and its flat food per level. With ``share`` the farm makes that share of its
     food per level at 12 stored months (``flat_food`` + the plain Provision output) as Province Food and keeps the rest
@@ -260,11 +261,22 @@ def crop_food_split(
     which keeps the late tiers' crews through a poor harvest there)."""
     amounts = crop_provisioning_amounts(base_output, good_price, config)
     flat = _decimal(flat_food, "flat_food")
+    scale = _decimal(food_scale, "food_scale")
+    if scale != 1:      # tier_food_scale (2026-12-05): the tier's food alone, flat food and Provision, goods untouched
+        amounts = ProvisioningAmounts(input=amounts.input, output=round_amount(amounts.output * scale))
+        flat = round_amount(flat * scale)
     if share is None:
         return amounts, flat
     total = flat + amounts.output
     output = round_amount(total * share)
     return ProvisioningAmounts(input=amounts.input, output=output), total - output
+
+
+def crop_tier_food_scale(tier: int, raw: dict[str, Any] | None = None) -> Decimal:
+    """tier_food_scale of the crop table (2026-12-05, Jan, fitted on the class simulator): a factor on the food a
+    crop farm tier makes per level (flat food and Provision), on top of everything else; the crop is untouched."""
+    scales = (raw if raw is not None else _CROP_TABLE).get("general", {}).get("tier_food_scale", {})
+    return _decimal(scales.get(str(tier), 1), f"tier_food_scale.{tier}")
 
 
 def crop_tier_flat_food(tier: int, project: Path = DEFAULT_PROJECT, raw: dict[str, Any] | None = None) -> Decimal:
@@ -302,9 +314,7 @@ def building_amounts(
     if building_key in CROP_FARM_GOODS:
         tier = CROP_FARM_TIERS[building_key]
         share = crop_province_food_share(tier)
-        if share is None:
-            return crop_provisioning_amounts(base_output, good_price, config)
-        amounts, _ = crop_food_split(base_output, crop_tier_flat_food(tier), good_price, config, share)
+        amounts, _ = crop_food_split(base_output, crop_tier_flat_food(tier), good_price, config, share, crop_tier_food_scale(tier))
         return amounts
     return provisioning_amounts(base_output, good_price, config)
 

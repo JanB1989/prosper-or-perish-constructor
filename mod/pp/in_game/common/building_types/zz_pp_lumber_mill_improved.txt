@@ -1,11 +1,11 @@
 ﻿# >>> eu5-building-pipeline:lumber_mill_improved:building
 lumber_mill_improved = {
 is_foreign = no
-increase_per_level_cost = 0.20
+increase_per_level_cost = 0.12
 price = pp_lumber_mill_improved_price
 max_levels = forest_capacity_max_lumber_mill_improved
 pop_type = laborers
-employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+employment_size = 1.04   # [building_scaling.employment_cut] reference 1.3
 category = rgo_building_category
 custom_tags = { forest_capacity }
 icon = lumber_mill_improved
@@ -29,7 +29,6 @@ location_potential = {
 }
 construction_demand = workshop_construction
 ai_forbid_shutdown = no
-forbidden_for_estates = no
 important_for_AI = no
 
 # upgrade not worse 2026-11-06: own method outputs x1.1, inputs kept; it earned less per level than the
@@ -169,13 +168,14 @@ unique_production_methods = {
 
 
 modifier = {
-	local_laborers_desired_pop = 3.2 # job_room
+	local_laborers_desired_pop = 4.16 # job_room
     local_build_buildings_efficiency = 0.003
     local_migration_attraction = 0.005
     local_population_growth = -0.0000
 	local_lumber_output_modifier = -0.00401 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_lumber

@@ -2338,10 +2338,10 @@ def test_cookshop_building_line_has_resolved_prices() -> None:
     assert buildings["cookshop"]["effective_price_gold"] == _stockpile_building_gold(40.0)
     assert buildings["cookshop"]["price_kind"] == "explicit"
 
-    assert buildings["public_kitchen"]["price"] is None
-    assert buildings["public_kitchen"]["effective_price"] == "p_building_age_5_absolutism"
-    assert buildings["public_kitchen"]["effective_price_gold"] == _stockpile_building_gold(800.0)
-    assert buildings["public_kitchen"]["price_kind"] == "baseline_age"
+    assert buildings["public_kitchen"]["price"] == "pp_public_kitchen_price"
+    assert buildings["public_kitchen"]["effective_price"] == "pp_public_kitchen_price"
+    assert buildings["public_kitchen"]["effective_price_gold"] == 140.0   # [tier_lines.price_overrides] 100 x price_factor (farm set 2026-12-08)
+    assert buildings["public_kitchen"]["price_kind"] == "explicit"
 
     assert buildings["tavern"]["price"] == "pp_tavern_price"
     assert buildings["tavern"]["price_gold"] == _stockpile_building_gold(70.0)  # doubled 2026-10-01: the expensive urban option
@@ -2385,6 +2385,8 @@ def test_normalized_production_sites_use_unit_employment_and_baseline_prices() -
         return 1.25 if building in PROVISIONED_GOOD_BY_BUILDING else 1.0
 
     for building, blueprint in scoped_blueprints:
+        if "tier step" in blueprint.read_text(encoding="utf-8-sig"):
+            continue  # an upgrade employs a bit more than what it replaces (2026-12-10, test_tier_employment_step.py)
         blueprint_values = _accepted_blueprint_building_values_from_path(blueprint)
         assert blueprint_values["employment_size"] == unit(building), building
 
@@ -2401,7 +2403,10 @@ def test_normalized_production_sites_use_unit_employment_and_baseline_prices() -
     _factor, braked = _price_brake(ROOT / "constructor.toml", accepted_blueprint_paths_by_building(ROOT))
     tiered = {tier.tag for tier in tier_lines.plan(ROOT, ROOT / "constructor.toml")}
     assert {"cloth_guild", "cookshop", "tools_guild"} <= braked and "mason" not in braked
+    stepped = {b for b, path in scoped_blueprints if "tier step" in path.read_text(encoding="utf-8-sig")}
     for building in scoped_buildings:
+        if building in stepped:
+            continue  # tier steps 2026-12-10: test_tier_employment_step.py
         expected = _rendered_employment(buildings[building]["pop_type"], unit(building))
         assert buildings[building]["employment_size"] == expected, building
         if building in braked or building in tiered:
@@ -2414,7 +2419,7 @@ def test_normalized_production_sites_use_unit_employment_and_baseline_prices() -
     # the Tavern stays a one-pop market; the harbour Yard employs about 200 burghers per level (test value 2026-09-26)
     for building, price, employment in (
         ("tavern", "pp_tavern_price", 0.001),
-        ("victualling_yard", "pp_victualling_yard_price", 0.2),
+        ("victualling_yard", "pp_victualling_yard_price", 0.4),
     ):
         victualling_yard = buildings[building]
         assert victualling_yard["employment_size"] == employment
@@ -2609,12 +2614,13 @@ def test_prosperity_advances_cut_peasant_food_consumption_without_capacity_or_go
     # 2026-10-27 (Jan): the former capacity % (5/5/6/7/8/9) at half size (-3/-3/-3/-4/-4/-5), then a third of that
     # (world 1.39 bn by 1837 in run 3f8fec0a), rounded to whole percent; 2026-11-29 (Jan, growth replay on run
     # 0f0a5482): shifted to the late game, reformation none (-0.01), absolutism -0.03 (-0.01), rotherham -0.08 (-0.02);
-    # the same day after run 669f8e8e (mid game above its band): new world crops none (-0.01), rotherham -0.15
+    # the same day after run 669f8e8e (mid game above its band): new world crops none (-0.01), rotherham -0.15;
+    # 2026-12-05 (food test set F2, fitted on the class simulator): rotherham -0.25
     expected_consumption = {
         "TRY_INJECT:fertile_lands": -0.01,
         "TRY_INJECT:food_advance_renaissance": -0.01,
         "TRY_INJECT:food_advance_absolutism": -0.03,
-        "TRY_INJECT:rotherham_plough": -0.15,
+        "TRY_INJECT:rotherham_plough": -0.25,
     }
 
     for advance in checked_advances:

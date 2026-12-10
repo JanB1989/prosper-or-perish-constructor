@@ -5,7 +5,7 @@ is_foreign = no
 # available from the start. The Yard (advance pp_victualling_yard, Banking tree) replaces it. Same sites, staff,
 # price and level cost as the Yard; three quarters of its levels (purveyors_store_max_level), half its victuals per
 # level, about 17 % less victuals per staple.
-increase_per_level_cost = 0.75
+increase_per_level_cost = 0.45
 max_levels = purveyors_store_max_level
 pop_type = burghers
 employment_size = 0.2
@@ -19,7 +19,6 @@ city = yes
 megalopolis = yes
 ai_forbid_shutdown = yes
 important_for_AI = yes
-forbidden_for_estates = no
 AI_ignore_available_worker_flag = yes
 build_time = 365
 construction_demand = victuals_trade_construction
@@ -39,57 +38,57 @@ unique_production_methods = {
   pp_purveyors_store_grain_shipment = {
     icon_type = building_type
     icon = purveyors_store
-    wheat = 1.679
+    wheat = 1.444
     produced = victuals
-    output = 0.45
+    output = 0.387
     category = building_maintenance
   }
   pp_purveyors_store_rice_shipment = {
     icon_type = building_type
     icon = purveyors_store
-    rice = 1.679
+    rice = 1.111
     produced = victuals
-    output = 0.45
+    output = 0.387
     category = building_maintenance
   }
   pp_purveyors_store_millet_shipment = {
     icon_type = building_type
     icon = purveyors_store
-    millet = 1.679
+    millet = 1.444
     produced = victuals
-    output = 0.45
+    output = 0.387
     category = building_maintenance
   }
   pp_purveyors_store_maize_shipment = {
     icon_type = building_type
     icon = purveyors_store
-    maize = 1.679
+    maize = 1.444
     produced = victuals
-    output = 0.45
+    output = 0.387
     category = building_maintenance
   }
   pp_purveyors_store_legumes_shipment = {
     icon_type = building_type
     icon = purveyors_store
-    legumes = 1.679
+    legumes = 1.444
     produced = victuals
-    output = 0.45
+    output = 0.387
     category = building_maintenance
   }
   pp_purveyors_store_fish_shipment = {
     icon_type = building_type
     icon = purveyors_store
-    fish = 1.679
+    fish = 1.699
     produced = victuals
-    output = 0.45
+    output = 0.387
     category = building_maintenance
   }
   pp_purveyors_store_salt_beef_shipment = {
     icon_type = building_type
     icon = purveyors_store
-    livestock = 1.12
+    livestock = 0.963
     produced = victuals
-    output = 0.45
+    output = 0.387
     category = building_maintenance
   }
 }
@@ -119,6 +118,7 @@ modifier = {
 	local_victuals_output_modifier = 0.006 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_victuals

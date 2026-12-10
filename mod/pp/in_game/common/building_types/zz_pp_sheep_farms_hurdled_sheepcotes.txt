@@ -1,7 +1,8 @@
 ﻿# >>> eu5-building-pipeline:hurdled_sheepcotes:building
 hurdled_sheepcotes = {
 is_foreign = no
-increase_per_level_cost = 0.08
+increase_per_level_cost = 0.03
+price = pp_hurdled_sheepcotes_price
 pop_type = peasants
 max_levels = farm_capacity_max_hurdled_sheepcotes
 employment_size = 1.25
@@ -13,7 +14,6 @@ town = yes
 city = yes
 megalopolis = yes
 obsolete = sheep_farms
-forbidden_for_estates = no # every production building is open to estates (Jan 2026-11-22)
 # the AI answers a low province store (pp_food_urgency_weight, flat)
 ai_construct_weight = {
     value = 0
@@ -113,5 +113,6 @@ modifier = {
     local_wool_output_modifier = -0.00278 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 }
 # <<< eu5-building-pipeline:hurdled_sheepcotes:building

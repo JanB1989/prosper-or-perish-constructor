@@ -1,11 +1,11 @@
 ﻿# >>> eu5-building-pipeline:sand_washery:building
 sand_washery = {
 is_foreign = no
-increase_per_level_cost = 0.10
+increase_per_level_cost = 0.06
 price = pp_sand_washery_price
 max_levels = pp_rural_building_cap_tier_1
 pop_type = laborers
-employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+employment_size = 0.92   # [building_scaling.employment_cut] reference 1.15
 category = rgo_building_category
 icon = sand_washery
 rural_settlement = yes
@@ -17,7 +17,6 @@ build_time = workshop_build_time
 # buildable everywhere, so no location_potential (2026-10-24: was "sand RGO OR not sand RGO")
 construction_demand = workshop_construction
 ai_forbid_shutdown = no
-forbidden_for_estates = no
 important_for_AI = no
 
 # upgrade not worse 2026-11-06: own method outputs x1.1, inputs kept; it earned less per level than the
@@ -81,12 +80,13 @@ unique_production_methods = {
 
 
 modifier = {
-	local_laborers_desired_pop = 3.2 # job_room
+	local_laborers_desired_pop = 3.68 # job_room
     local_migration_attraction = 0.003
     local_population_growth = -0.0000
 	local_sand_output_modifier = 0.003 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_sand

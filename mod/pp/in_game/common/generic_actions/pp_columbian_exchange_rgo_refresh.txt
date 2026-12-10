@@ -2,7 +2,8 @@
 # Prosper or Perish places raw materials itself: the goods carry no location_potential (EU5 1.4), so the two
 # move-good actions test the mod's placement rules (scripted_triggers/pp_raw_material_placement.txt) instead of
 # is_goods_valid_for_location, refresh the RGO bonus right after change_raw_material, and teach the acting country
-# to farm a gated crop it planted outside its native lands. Everything else is vanilla's.
+# to farm a gated crop it planted outside its native lands. Since 2026-12-04 (Jan) both share a ten-year cooldown per
+# acting country and the AI performs one transfer per look (vanilla up to 20). Everything else is vanilla's.
 
 TRY_REPLACE:move_nw_good_to_new_location = {
 	type = situation
@@ -12,7 +13,7 @@ TRY_REPLACE:move_nw_good_to_new_location = {
 	automation_tick = never
 	automation_tick_frequency = 12
 
-	maximum_targets_in_one_tick = 20
+	maximum_targets_in_one_tick = 1
 	disallowed_duplicates_of_targets_for_ai = { target_location }
 
 	potential = {
@@ -27,6 +28,7 @@ TRY_REPLACE:move_nw_good_to_new_location = {
 	}
 	
 	price = price:move_good_to_new_location
+	cooldown = { type = pp_crop_transfer years = 10 }
 
 	select_trigger = {
 		looking_for_a = situation
@@ -254,7 +256,7 @@ TRY_REPLACE:move_ow_good_to_new_location = {
 	automation_tick = never
 	automation_tick_frequency = 12
 
-	maximum_targets_in_one_tick = 20
+	maximum_targets_in_one_tick = 1
 	disallowed_duplicates_of_targets_for_ai = { target_location }
 
 	potential = {
@@ -269,6 +271,7 @@ TRY_REPLACE:move_ow_good_to_new_location = {
 	}
 	
 	price = price:move_good_to_new_location
+	cooldown = { type = pp_crop_transfer years = 10 }
 
 	select_trigger = {
 		looking_for_a = situation

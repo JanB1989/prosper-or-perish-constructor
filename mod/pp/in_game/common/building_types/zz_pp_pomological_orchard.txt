@@ -1,7 +1,8 @@
 ﻿# >>> eu5-building-pipeline:pomological_orchard:building
 pomological_orchard = {
 is_foreign = no
-increase_per_level_cost = 0.11
+increase_per_level_cost = 0.05
+price = pp_pomological_orchard_price
 pop_type = laborers
 max_levels = farm_capacity_max_pomological_orchard
 employment_size = 0.8   # [building_scaling.employment_cut] reference 1
@@ -13,6 +14,7 @@ town = yes
 city = yes
 megalopolis = yes
 obsolete = nursery_orchard
+obsolete = fruit_orchard
 # AI (age_food.py): build the upgrade where its predecessor stands; the engine scores a replacement
 # with a near-zero upgrade utility, so the weight carries it
 ai_construct_weight = {
@@ -23,7 +25,6 @@ ai_construct_weight = {
     add = pp_food_urgency_weight
     add = pp_market_short_fruit
 }
-forbidden_for_estates = no # every production building is open to estates (Jan 2026-11-22)
 ai_forbid_shutdown = no
 build_time = workshop_build_time
 construction_demand = workshop_construction
@@ -134,5 +135,6 @@ modifier = {
 	local_fruit_output_modifier = 0.003 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 }
 # <<< eu5-building-pipeline:pomological_orchard:building

@@ -73,8 +73,9 @@ raw_modifier = {
   local_population_capacity = -2
 }
 construction_demand = village_construction
-increase_per_level_cost = 0.12
+increase_per_level_cost = 0.05
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	modifier = {
 		local_ivory_output_modifier = -0.00973 # level scaling (config/level_scaling.toml)
 	}

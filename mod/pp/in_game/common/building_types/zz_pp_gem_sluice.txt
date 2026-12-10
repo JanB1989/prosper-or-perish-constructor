@@ -1,11 +1,11 @@
 ﻿# >>> eu5-building-pipeline:gem_sluice:building
 gem_sluice = {
 is_foreign = no
-increase_per_level_cost = 0.21
+increase_per_level_cost = 0.13
 price = pp_gem_sluice_price
 max_levels = pp_rural_building_cap_tier_1_site_gems_age_4
 pop_type = laborers
-employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+employment_size = 0.88   # [building_scaling.employment_cut] reference 1.1
 category = rgo_building_category
 custom_tags = { pp_mine_building }
 icon = gem_sluice
@@ -21,16 +21,15 @@ location_potential = {
 }
 construction_demand = workshop_construction
 ai_forbid_shutdown = no
-forbidden_for_estates = no
 important_for_AI = no
 
 unique_production_methods = {
     pp_gem_sluice_base_gems = {
         icon_type = building_type
         icon = gem_sluice
-        manual_labor = 0.056
+        manual_labor = 0.062
         produced = gems
-        output = 0.07
+        output = 0.078
         category = building_maintenance
     }
 }
@@ -114,12 +113,13 @@ unique_production_methods = {
 
 
 modifier = {
-	local_laborers_desired_pop = 3.2 # job_room
+	local_laborers_desired_pop = 3.52 # job_room
     local_population_growth = -0.00015
     local_migration_attraction = 0.010
 	local_gems_output_modifier = -0.00667 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_gems

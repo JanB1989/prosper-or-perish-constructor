@@ -42,7 +42,7 @@ megalopolis = yes
 build_time = medium_port_building_time
 
 price = pp_hanseatic_shipwright_guild_price
-increase_per_level_cost = 1.00 # x [building_scaling] increase_per_level_cost_multiplier 0.75 = 1.0 in the build: each level adds the first level's price again
+increase_per_level_cost = 1.00 # x [building_scaling] increase_per_level_cost_multiplier 0.45 = 1.0 in the build: each level adds the first level's price again
 
 construction_demand = port_building_construction
 

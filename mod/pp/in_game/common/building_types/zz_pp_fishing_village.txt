@@ -3,7 +3,8 @@ REPLACE:fishing_village = {
     audio_tier = 1
     startup_ramp_target = rural_startup_ramp_target
     is_foreign = no
-    increase_per_level_cost = 0.18
+    increase_per_level_cost = 0.11
+    price = pp_fishing_village_price
     max_levels = fish_capacity_max_fishing_village
     pop_type = peasants
     category = village_category
@@ -13,7 +14,6 @@ REPLACE:fishing_village = {
     town = yes
     city = yes
     megalopolis = yes
-    forbidden_for_estates = no # every production building is open to estates (Jan 2026-11-22)
     # the AI answers a low province store (pp_food_urgency_weight, flat)
     ai_construct_weight = {
         value = 0
@@ -181,7 +181,7 @@ REPLACE:fishing_village = {
     }
 
     modifier = {
-        local_monthly_food = 1.575   # 2026-11-28 (Jan's food set): x0.9, was 1.75
+        local_monthly_food = 1.228   # 2026-11-28 (Jan's food set): x0.9, was 1.75
         local_food_capacity = 50
         local_merchant_capacity = 0.010
         local_peasants_estate_power = 0.050
@@ -191,5 +191,6 @@ REPLACE:fishing_village = {
         local_fish_output_modifier = -0.01 # level scaling (config/level_scaling.toml)
     }
     can_close = no # building_shutdown
+    forbidden_for_estates = yes # building_shutdown
 }
 # <<< eu5-building-pipeline:fishing_village:building

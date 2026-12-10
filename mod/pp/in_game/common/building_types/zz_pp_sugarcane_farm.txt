@@ -1,7 +1,7 @@
 ﻿# >>> eu5-building-pipeline:sugarcane_farm:building
 sugarcane_farm = {
 is_foreign = no
-increase_per_level_cost = 0.11
+increase_per_level_cost = 0.05
 price = pp_sugarcane_farm_price
 max_levels = farm_capacity_max_sugarcane_farm
 # 2026-12-04 (Jan): peasants, not laborers. A location promotes only a few peasants to laborers a month, so

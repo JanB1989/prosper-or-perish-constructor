@@ -1679,11 +1679,18 @@ class Simulation:
             supply_v, wanted_v = market[self.catchments[group]]
             supply_v += stock.get(self.catchments[group], 0.0)
             fill = min(1.0, supply_v / wanted_v) if wanted_v > 1e-9 else 1.0
+            if self.game_taverns and settled:
+                # 2026-12-08: five years in the victuals limit no longer binds. Run 3cabaf2a (a new game without any
+                # start stock of victuals, 1342): the AI had built Purveyors Stores from 90 to 383 levels and 138
+                # Grange levels, the markets made 451 victuals a month and the Taverns bought 536 of the 566 they
+                # wanted, at the staffed share the model already uses (0.29 of the levels). Day 0 keeps the limit.
+                fill = 1.0
             if self.game_taverns:
                 # the staffed share of the standing levels serves, limited by its market's victuals (the market wants
                 # 0.8 a month per staffed level; third round, 2026-12-04: in the game a Tavern runs as far as its
                 # profit staffs it, 0.27 of the levels five years in, 0.38 in the first month with the start stock)
-                # Both budgets keep the victuals limit: the reference runs fed their Taverns partly from the start stock
+                # Day 0 keeps the victuals limit (the settled budget dropped it on 2026-12-08, see above): the
+                # reference runs fed their Taverns partly from the start stock
                 # of victuals (1342: E Europe made 28 a month and bought 54-56, MENA 38-40 / 42-48, Other 26-27 / 40-45;
                 # W Europe made more than it bought), and since Start food set 3 the mod gives no such stock, so a
                 # Tavern gets what its market makes (day 0 also the engine's own two months of it).

@@ -85,32 +85,32 @@ building:
             category = building_maintenance
         }
         pp_offshore_fishery_herring_busses = {
-            lumber = 0.392 # buss hulls
-            fiber_crops = 0.243 # drift nets
-            salt = 0.053 # barrel curing
-            manual_labor = 0.176
+            lumber = 0.177 # buss hulls
+            fiber_crops = 0.11 # drift nets
+            salt = 0.024 # barrel curing
+            manual_labor = 0.08
             produced = fish
-            output = 2.08
+            output = 0.94
             debug_max_profit = 0
             category = building_maintenance
         }
         pp_offshore_fishery_distant_water_schooners = {
-            naval_supplies = 0.338 # rigging stores
-            victuals = 0.189 # fleet provisions
-            salt = 0.062 # catch curing
-            manual_labor = 0.243
+            naval_supplies = 0.142 # rigging stores
+            victuals = 0.079 # fleet provisions
+            salt = 0.026 # catch curing
+            manual_labor = 0.102
             produced = fish
-            output = 2.717
+            output = 1.14
             debug_max_profit = 0
             category = building_maintenance
         }
         pp_offshore_fishery_steam_trawlers = {
-            naval_supplies = 0.34 # trawl gear, warps, nets and canvas (more, worn out on the seabed)
-            coal = 0.35 # steam fuel for engine and winches
-            tools = 0.066 # winch and engine repairs
-            manual_labor = 0.216
+            naval_supplies = 0.143 # trawl gear, warps, nets and canvas (more, worn out on the seabed)
+            coal = 0.147 # steam fuel for engine and winches
+            tools = 0.028 # winch and engine repairs
+            manual_labor = 0.091
             produced = fish
-            output = 3.159
+            output = 1.33
             debug_max_profit = 0
             category = building_maintenance
         }

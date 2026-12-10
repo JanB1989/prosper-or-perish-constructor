@@ -1,7 +1,8 @@
 ﻿# >>> eu5-building-pipeline:enclosed_sheep_walks:building
 enclosed_sheep_walks = {
 is_foreign = no
-increase_per_level_cost = 0.08
+increase_per_level_cost = 0.03
+price = pp_enclosed_sheep_walks_price
 pop_type = laborers
 max_levels = farm_capacity_max_enclosed_sheep_walks
 employment_size = 0.8   # [building_scaling.employment_cut] reference 1
@@ -13,7 +14,7 @@ town = yes
 city = yes
 megalopolis = yes
 obsolete = hurdled_sheepcotes
-forbidden_for_estates = no # every production building is open to estates (Jan 2026-11-22)
+obsolete = sheep_farms
 # the AI answers a low province store (pp_food_urgency_weight, flat)
 ai_construct_weight = {
     value = 0
@@ -102,5 +103,6 @@ modifier = {
 	local_wool_output_modifier = -0.00111 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 }
 # <<< eu5-building-pipeline:enclosed_sheep_walks:building

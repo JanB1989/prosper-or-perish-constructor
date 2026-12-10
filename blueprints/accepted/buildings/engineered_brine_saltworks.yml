@@ -43,7 +43,7 @@ building:
     increase_per_level_cost = 0.21
     max_levels = rural_building_cap
     pop_type = laborers
-    employment_size = 1
+    employment_size = 1.15  # tier step, cut at finalize (2026-12-10, Jan: an upgrade employs a bit more than inland_saltworks)
     category = rgo_building_category
     icon = engineered_brine_saltworks
     rural_settlement = yes
@@ -110,9 +110,9 @@ building:
 
     unique_production_methods = {
         pp_engineered_brine_saltworks_base_salt = {
-            manual_labor = 0.07
+            manual_labor = 0.081
             produced = salt
-            output = 0.070
+            output = 0.081
             category = building_maintenance
         }
     }
@@ -140,13 +140,13 @@ building:
             category = building_maintenance
         }
         pp_engineered_brine_saltworks_pumped_brine_channels = {
-            lumber = 0.5 # bored log brine pipes, pump rods
-            tools = 0.068 # pump valves, fittings
-            pottery = 0.21 # storage jars, pipe joints
-            clay = 0.18 # puddled channel linings
-            manual_labor = 0.27
+            lumber = 0.509 # bored log brine pipes, pump rods
+            tools = 0.07 # pump valves, fittings
+            pottery = 0.214 # storage jars, pipe joints
+            clay = 0.184 # puddled channel linings
+            manual_labor = 0.275
             produced = salt
-            output = 0.330
+            output = 0.336
             category = building_maintenance
         }
     }
@@ -155,13 +155,13 @@ building:
             category = building_maintenance
         }
         pp_engineered_brine_saltworks_mineral_fired_pans = {
-            coal = 0.37 # pan fuel
-            clay = 0.36 # furnace linings, pan seals
-            pottery = 0.2 # brine vessels
-            tools = 0.062 # iron pans
-            manual_labor = 0.29
+            coal = 0.39 # pan fuel
+            clay = 0.379 # furnace linings, pan seals
+            pottery = 0.211 # brine vessels
+            tools = 0.066 # iron pans
+            manual_labor = 0.306
             produced = salt
-            output = 0.363
+            output = 0.383
             category = building_maintenance
         }
     }

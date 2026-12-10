@@ -42,7 +42,7 @@ building:
     increase_per_level_cost = 0.14
     max_levels = farm_capacity_max_saffron_kiln_croft
     pop_type = laborers
-    employment_size = 1
+    employment_size = 1.15  # tier step, cut at finalize (2026-12-10, Jan: an upgrade employs a bit more than saffron_croft)
     category = rgo_building_category
     custom_tags = { farming_capacity }
     icon = saffron_kiln_croft

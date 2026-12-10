@@ -1,7 +1,7 @@
 ﻿# >>> eu5-building-pipeline:clay_washmill:building
 clay_washmill = {
 is_foreign = no
-increase_per_level_cost = 0.10
+increase_per_level_cost = 0.06
 price = pp_clay_washmill_price
 max_levels = pp_rural_building_cap_tier_1
 pop_type = laborers
@@ -27,7 +27,6 @@ location_potential = {
 }
 construction_demand = workshop_construction
 ai_forbid_shutdown = no
-forbidden_for_estates = no
 important_for_AI = no
 
 # upgrade not worse 2026-11-06: own method outputs x1.4, inputs kept; it earned less per level than the
@@ -106,6 +105,7 @@ modifier = {
     local_population_growth = -0.0000
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_clay

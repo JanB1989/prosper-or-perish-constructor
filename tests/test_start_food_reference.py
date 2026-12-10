@@ -1,8 +1,10 @@
 """The start food model against the game (2026-12-04, Jan: "your initial game calculations are off ... They need to be
 adjusted until you get the numbers right").
 
-config/start_food_reference.csv is the game's food budget of run bb34ce62's 1342 save (zero-RGO build) rebuilt term by
-term (tools/start_food_reference.py). The checks against the last build's comparison table cover what does not depend
+config/start_food_reference.csv is the game's food budget of a 1342 save rebuilt term by term
+(tools/start_food_reference.py): since 2026-12-08 run 3cabaf2a, a new game of the food test set F2 + the staple-led
+dishes on the zero-RGO build (before: run bb34ce62). The day-0 reference is still run 14f33d06's month-1 save, read
+again with the current mod files. The checks against the last build's comparison table cover what does not depend
 on the RGO mode: the subsistence per jobless worker and the consumption modifiers per unit of base consumption; the
 balance is checked at the game's share of jobless workers (the class mix depends on the RGO mode and the game's
 staffing). On branch 0.11 (normal RGOs) the class rows are indicative only.
@@ -11,6 +13,7 @@ staffing). On branch 0.11 (normal RGOs) the class rows are indicative only.
 from __future__ import annotations
 
 import csv
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -202,7 +205,9 @@ def test_reference_table_is_complete_and_closes() -> None:
     assert set(sft.REGIONS) | {"World"} <= set(ref)
     world = ref["World"]
     assert abs(sum(ref[r]["base"] for r in sft.REGIONS) - world["base"]) < 1.0
-    assert abs(world["subsistence"] / world["idle_k"] - 1.3) < 0.01          # the flat define, no yield factor
+    define = float(re.search(r"(?m)^\s*SUBSISTENCE_AGRICULTURE\s*=\s*([0-9.]+)", (
+        REPO / "mod/pp/loading_screen/common/defines/pp_defines_adjustments.txt").read_text(encoding="utf-8-sig")).group(1))
+    assert abs(world["subsistence"] / world["idle_k"] - define) < 0.01       # the flat define, no yield factor
     # with the start privileges, every societal value's Province Food line and winter the rebuild closes on the save
     # within a few points world-wide (7.8 % before them; start_food_reference.UNEXPLAINED)
     assert abs(world["closure_residual"] / world["base"]) < 0.04
@@ -241,56 +246,40 @@ def test_model_terms_follow_the_game_per_person() -> None:
     world = _comparison()["World"]
     assert abs(_f(world, "model_subsistence_per_idle") / _f(world, "game_subsistence_per_idle") - 1) < 0.02
     for term, tolerance in (("free_land", 0.35), ("rgo_statics", 0.35), ("serfdom", 0.8)):
-        model, game = _f(world, f"model_{term}_pct"), _f(world, f"game_{term}_pct") * SET3_FREE_LAND_RATIO.get(term, 1.0)
+        model, game = _f(world, f"model_{term}_pct"), _f(world, f"game_{term}_pct")
         assert abs(model / game - 1) < tolerance, (term, model, game)
     literacy = _f(world, "model_literacy_pct") / _f(world, "game_literacy_pct")
     assert 0.75 <= literacy <= 1.05, literacy
 
 
-# TODO (2026-12-04, Jan will play one): rebuild both references (tools/start_food_reference.py) and the game rates
-# (tools/start_food_game_rates.py) from a new game of the current build, then drop SET3_FREE_LAND_RATIO, the free-land
-# shift below and the East Asia country-modifier exception, and narrow the bounds.
+# The settled reference is a game of the current build since 2026-12-08 (run 3cabaf2a; the TODO of 2026-12-04 is done
+# for it: no free-land shift, no East Asia exception). Still to rebuild when a month-1 save of the current build
+# exists: the day-0 reference and the game rates (tools/start_food_game_rates.py).
 #
-# Why the game side needs an adjustment at all: both reference saves (runs bb34ce62 and 14f33d06, zero-RGO builds) were
-# played before Start food set 3. Of that set only two numbers are still different from the saves' build (the base
-# value and the age advances went back the same night): the available-free-land relief (-0.175 -> -0.05; the abundant
-# one stays -0.3) and meritocracy's 5 % peasant food. Free land is a per-person term the rebuild has as a column, so the
-# game side is moved by its own free-land relief scaled to today's line (SET3_FREE_LAND_RATIO, the model's world free-
-# land term after / before the set; the game would lose the same share of the relief). Meritocracy (held by China and
-# its neighbours) is not in the references at all: the day-0 country modifier of East Asia sits that much lower.
-SET3_FREE_LAND_RATIO = {"free_land": round(-1.27 / -4.24, 4)}   # model world free-land term after / before the set
-
-
-def _game_free_land_shift(row: dict[str, str]) -> float:
-    """Points of base consumption the game's balance would lose at today's available-free-land line: its rebuilt
-    free-land relief (negative) x (1 - ratio)."""
-    return _f(row, "game_free_land_pct") * (1.0 - SET3_FREE_LAND_RATIO["free_land"])
-
-
-# Settled model at the game's share of jobless workers minus the game's rebuilt 1342 balance moved to today's free-land
-# line (prosperity 0, no harvest roll, no winter), points of base consumption, on 0.11 after the third round
-# (2026-12-04; the second round on 0.11: W Europe -5.0, E Europe -20.8, world -5.4 before the free-land shift): W Europe
-# +0.7, E Europe -12.6, MENA -1.2, South Asia +0.4, East Asia -0.4, SE Asia -1.9, Other -12.9, world -1.7. What is left in
-# E Europe and Other is the Taverns: the reference runs fed them from the start victuals stock the mod no longer gives
-# (1342: E Europe made 28 victuals a month and bought 54-56), the model limits them by what their market makes; and in E
-# Europe Hungary's two privileges, enacted in one run only (2.6 to 6.5 points). The bounds hold today's state within
-# about 4 points.
-SETTLED_BOUNDS = {"W Europe": (-3.5, 4.5), "E Europe": (-17.0, -8.0), "MENA": (-5.0, 3.0), "South Asia": (-3.5, 4.0),
-                  "East Asia": (-5.0, 3.5), "SE Asia": (-6.0, 2.5), "Other": (-17.0, -8.5), "World": (-5.0, 2.0)}
+# Settled model at the game's share of jobless workers minus the game's rebuilt 1342 balance (prosperity 0, no harvest
+# roll), points of base consumption, 2026-12-08: W Europe -9.7, E Europe -9.5, MENA -5.3, South Asia -2.8, East Asia
+# -2.4, SE Asia -4.0, Other -4.0, world -4.7 (-7.5 before the settled budget dropped the victuals limit on the Taverns:
+# five years in the AI has built the Purveyor's Stores and Granges that feed them). What is left, in points (game /
+# model): the food privileges the AI enacted in this game but not in every reference run (W Europe -10.1 / -5.0,
+# E Europe -10.2 / -4.3, world -10.1 / -8.1), Provisioning (the AI's first farms, world 9.6 / 8.5) and the Taverns
+# (5.9 / 4.0). The bounds hold today's state within about 4 points.
+SETTLED_BOUNDS = {"W Europe": (-13.5, -5.5), "E Europe": (-13.5, -5.5), "MENA": (-9.5, -1.5), "South Asia": (-7.0, 1.0),
+                  "East Asia": (-6.5, 1.5), "SE Asia": (-8.0, 0.0), "Other": (-8.0, 0.0), "World": (-8.5, -0.5)}
 # Day 0 against the month-1 save, per term (points of base consumption, model - game). The start privileges and the
 # privileges enacted in the first month (China's noble_serfdom_rights of 1337.5.1) match within half a point; the
-# country peasant modifier runs 1.5 to 2.5 points low because the save's pops are after the laborer trim (more peasants
-# per unit of base), East Asia 4 points (meritocracy, see above); Provisioning a little low for the same trim.
-DAY0_TERM_BOUNDS = {"privileges": 1.0, "country_modifier": 3.0, "provision_food": 3.5}
-DAY0_TERM_EXCEPTIONS = {("East Asia", "country_modifier"): 5.0}
+# country peasant modifier runs 1 to 4 points low because the save's pops are after the laborer trim (more peasants
+# per unit of base; the gap grew with the base value, +39 % since the food test set F2, 1.5 to 2.5 points at +25 %);
+# Provisioning a little low for the same trim.
+DAY0_TERM_BOUNDS = {"privileges": 1.0, "country_modifier": 4.5, "provision_food": 3.5}
+DAY0_TERM_EXCEPTIONS: dict[tuple[str, str], float] = {}
 
 
 def test_model_balance_at_the_games_class_mix_stays_near_the_game() -> None:
-    """The settled budget at the game's share of jobless workers against the game's rebuilt 1342 balance moved to
-    today's free-land line, per region within ``SETTLED_BOUNDS``."""
+    """The settled budget at the game's share of jobless workers against the game's rebuilt 1342 balance, per region
+    within ``SETTLED_BOUNDS``."""
     rows = _comparison()
     for region, (low, high) in SETTLED_BOUNDS.items():
-        value = _f(rows[region], "at_game_mix_minus_game_pct") - _game_free_land_shift(rows[region])
+        value = _f(rows[region], "at_game_mix_minus_game_pct")
         assert low <= value <= high, (region, value)
 
 

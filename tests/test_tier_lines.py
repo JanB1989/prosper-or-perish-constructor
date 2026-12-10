@@ -19,6 +19,9 @@ LINES = {
     "fiber_crops_farm", "gem_gravel_pit", "gold_diggings", "horse_breeders", "inland_saltworks", "iron_mine", "lead_mine",
     "lumber_mill", "marble_quarry", "pepper_garden", "saffron_croft", "salt_mine", "sand_pit", "sericulture_farm",
     "silver_mine", "stone_quarry", "sugarcane_farm", "tea_garden", "tin_streamworks", "tobacco_farm",
+    # farm set 2026-12-08 (Jan: farms and food upgrades cheaper): the food lines are priced like every other line
+    "wheat_farm", "rice_farm", "millet_farm", "maize_farm", "legume_farm", "potato_farm", "olive_farm", "cattle_farm",
+    "fruit_orchard", "sheep_farms", "fishing_village", "forest_village", "camel_herders",
 }
 
 
@@ -49,21 +52,25 @@ def test_final_gold_carries_the_rank_efficiency_factor() -> None:
     """[tier_lines] price_factor: 1.30 from 2026-11-06 (the flat -0.3 rank build efficiency moved into the prices), 1.50
     since 2026-11-28 (Jan: building prices up 15 %)."""
     config = tier_lines.load_config(PROJECT)
-    assert config.price_factor == Decimal("1.50") and config.final_round_to == 5
-    assert tier_lines.final_gold(75, config) == 115  # 112.5 rounds up
-    assert tier_lines.final_gold(125, config) == 190  # 187.5
-    assert tier_lines.final_gold(225, config) == 340  # 337.5
-    assert tier_lines.final_gold(600, config) == 900
+    # 1.40 since the farm set (2026-12-08, Jan: building prices down a little)
+    assert config.price_factor == Decimal("1.40") and config.final_round_to == 5
+    assert tier_lines.final_gold(75, config) == 105
+    assert tier_lines.final_gold(125, config) == 175
+    assert tier_lines.final_gold(225, config) == 315
+    assert tier_lines.final_gold(600, config) == 840
 
 
 def test_price_pass_carries_the_same_factor() -> None:
     """zz_pp_building_price_stockpile.txt: gold = the old value in its comment x 1.5 x price_factor, in steps of 5."""
     config = tier_lines.load_config(PROJECT)
     text = (MOD / "in_game/common/prices/zz_pp_building_price_stockpile.txt").read_text(encoding="utf-8-sig")
-    rows = re.findall(r"(?m)^TRY_INJECT:(\w+) = \{ gold = (\d+) \} # ([\d.]+) ", text)
+    rows = re.findall(r"(?m)^TRY_INJECT:(\w+) = \{ gold = (\d+) \} # ([\d.]+) (.*)$", text)
     assert len(rows) == 75
-    for key, gold, old in rows:
-        assert int(gold) == tier_lines.final_gold(float(old) * 1.5, config), key
+    for key, gold, old, rest in rows:
+        # age steps x1.7 instead of x2 (2026-12-10): the age 3-6 keys name their extra factor after the old value
+        step = re.search(r" x([\d.]+) age step$", rest.rstrip())
+        factor = float(step.group(1)) if step else 1.0
+        assert int(gold) == tier_lines.final_gold(float(old) * 1.5 * factor, config), key
 
 
 def test_no_rank_build_efficiency() -> None:
@@ -75,7 +82,7 @@ def test_no_rank_build_efficiency() -> None:
 def test_scope_is_the_raw_material_lines_and_the_extras(tiers: dict[str, tier_lines.Tier]) -> None:
     overrides = tier_lines.load_config(PROJECT).price_overrides
     assert {tier.line for tier in tiers.values()} - set(overrides) == LINES
-    assert not {"charcoal_maker", "bog_iron_smelter", "wheat_farm", "cloth_guild"} & set(tiers)
+    assert not {"charcoal_maker", "bog_iron_smelter", "cloth_guild"} & set(tiers)
 
 
 @pytest.mark.parametrize(("line", "prices"), [

@@ -29,7 +29,7 @@ REPLACE:terraces = {
       topography = hills
     }
   }
-  increase_per_level_cost = 0.30
+  increase_per_level_cost = 0.18
   custom_tags = { pp_food_security_priority pp_water_control_priority }
   modifier = {
     local_laborers_desired_pop = 0.2 # job_room

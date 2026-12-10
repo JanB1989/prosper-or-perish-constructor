@@ -1746,6 +1746,13 @@ Jan: "we reduce ship prices. Make them fair, there should be upgrades ... in con
   dead, the 1500s wave 70 -> 59 M, no later global wave (base: one in 1816-1832, about 104 M); the peak room after the
   1500s wave stays at 0.29-0.32. Resistance sources delay waves, only mortality makes one shallower; doubling literacy
   alone moves the late wave a decade and cuts it to about 91 M, the late advances alone remove it.
+- **Later plague waves halved (2026-12-10, Jan: "make the plague later hit less"; not tested in game).** Run c1778a60:
+  one synchronised bubonic wave 1611-1622 from the Caucasus to Japan killed 43.6 M (Western Europe 16 %, Eastern
+  Europe 17 %, South Asia 8 %), about ten times any real outbreak of the period (Italy 1629-31 and Naples 1656 about
+  1 M each); every run has one such wave, its date set by when resistance runs out (0b1f90e6 1571, 34 M). Later
+  outbreaks `{ 0.17 0.21 }` (`{ 0.34 0.42 }`); the Black Death unchanged. Wave model, 8 seeds: the 1500s wave
+  60 -> 30 M, the late wave about 89 -> 44 M, timing unchanged. Without the 1611 wave run c1778a60 would have had
+  about 829 M in 1837 instead of 786 (estimate, pp_workspace/run_c1778a60/plague_1600).
 
 ## Literacy Conditions and Sources 2026-11-28 (Jan; not tested in game)
 
@@ -2477,6 +2484,8 @@ https://claude.ai/artifact/VLx8JeBBjhSU5ipB8TCQnw (the first version's before / 
   Reunion, Mauritius, Cayenne, Penang, Bengkulu at 1; proposed ages in `research/chili.md`, `research/cloves.md`).
 - Tests: `test_staple_sites.py` (site keys incl. fertility and river size; "It can also be built" sentence),
   `test_building_upgrade_chains.py` (`_has_crop_gate`: no continent or owner term; plantation without allow).
+
+- Same day (ac5c1f11): the Settlement lost its continent and owner rule (any location below 10 % of its capacity), and Resource Sites carry `open_age` (`config/great_sites.csv`): a site whose history starts after its capped `min_age` works only from that world age (`pp_site_open_<good>`, vanilla's `current_later_age_N_trigger` inside `pp_great_site_allows_<good>_age_<a>`; 162 sites, every chili and clove site among them).
 
 ## Slave Trade (2026-11-27, Jan; not tested in game)
 

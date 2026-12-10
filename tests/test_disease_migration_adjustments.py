@@ -48,11 +48,11 @@ def test_bubonic_plague_keeps_stronger_vanilla_migration_penalty() -> None:
 
 
 def test_bubonic_plague_mortality_black_death_deadlier_later_waves_milder() -> None:
-    # 2026-11-29 (Jan): narrower roll; 2026-12-09 (Jan): the Black Death deadlier, later waves milder
-    # ([[worldbuilder.compat.replacements]])
+    # 2026-11-29 (Jan): narrower roll; 2026-12-09 (Jan): the Black Death deadlier, later waves milder;
+    # 2026-12-10 (Jan): later waves halved again ([[worldbuilder.compat.replacements]])
     text = (ROOT / "mod/pp/in_game/common/diseases/bubonic_plague.txt").read_text(encoding="utf-8-sig")
     assert "mortality_rate = { 0.3 0.6 }" not in text
     block = text[text.index("mortality_rate = {"):]
     block = block[:block.index("character_trait")]
     assert "situation:black_death = { situation_has_ended = no }" in block
-    assert block.index("value = { 0.45 0.55 }") < block.index("value = { 0.34 0.42 }")
+    assert block.index("value = { 0.45 0.55 }") < block.index("value = { 0.17 0.21 }")

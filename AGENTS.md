@@ -2628,8 +2628,10 @@ traditional method beside it that anyone can run.
   open methods by output, the gated method last; the mines' existing hand methods (fire-setting, panning, hushing,
   streaming, bell pits, dressing floors, horse whim) are their open methods.
 - **Gates**: new first-age advances at ladder level 6 (groups 6-9 hold them at the start), research cost 2, AI weight
-  50: `pp_roller_gins` (under Agriculture: cotton gin house, cocoon reeling), `pp_boiling_houses` (under Bronze
-  Working: sugar boiling house, dye vat curing), `pp_curing_houses` (under Trade Fairs: clove curing houses, pepper
+  50: `pp_roller_gins` (under Iron Working: cotton gin house, cocoon reeling), `pp_boiling_houses` (under Iron
+  Working: sugar boiling house, dye vat curing; both Old World techniques: Iron Working's vanilla allow is held at the
+  start by every Old World country of group 6+ and by no American one, so Tlaxcala, the Mixtec and Zapotec states keep
+  hand ginning and dye cakes until iron reaches their market; checked on run c1778a60's 1342 save, `who_holds.py`), `pp_curing_houses` (under Trade Fairs: clove curing houses, pepper
   garbling yards, tea withering trays). `advanced_mining` (level 6, AI weight 50 now) gates the full method of the iron,
   copper, silver, gold, lead, tin and coal mines and the cinnabar pit; it hangs under `iron_working`, whose vanilla
   `allow` needs an Old World or African capital, iron in the capital's market or feudalism, so the Americas and Oceania

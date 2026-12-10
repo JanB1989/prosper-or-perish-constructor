@@ -2605,6 +2605,46 @@ https://claude.ai/artifact/VLx8JeBBjhSU5ipB8TCQnw (the first version's before / 
   surveyed); the event's after block resumes once. `test_every_hold_has_exactly_one_release` counts them. Saves
   made since 12-09 keep their stuck expeditions.
 
+## Tier 0 Technique Gates (2026-12-10, Jan; not tested in game)
+
+Low-tech societies (start groups 2-5) ran the same processing methods as the commercial heartlands: native Mexico's
+cocoa groves fermented in plantation houses, every gold digging ran deep shafts. Audit of every raw-goods method and
+the run's advance timing: `pp_workspace/tier0_audit/` (report.txt, audit.csv, adv_timing.py). Rule: every first-tier
+building stays open to all; the slot that carries most of its value gets its full method behind an advance, and a
+traditional method beside it that anyone can run.
+
+- **Engine (1.4.9 code, the audit agent):** the method picker (new building, setup building, AI valuation) skips a
+  locked method and takes the most profitable allowed one whose inputs are in the market, else the allowed one with
+  the largest output; the first method only when every method of the slot is locked or the location has no market.
+  Run c1778a60's 1342 save: none of 231 wheat farms without `pp_heavy_plough` run Heavy Plough. The AI's method switcher
+  picks one favourite ignoring research and does not move a building whose favourite is locked, so a low-tech building
+  keeps its traditional method until it researches the advance.
+- **Traditional methods** (12, labour only, `labour: keep`): share x the gated method's output for share x its input
+  cost in labour at the floor price (same margin): Heap Fermentation 0.6 (cocoa), Sun-Dried Cherries 0.7 (coffee), Sun
+  and Air Curing 0.6 (tobacco), Hand Ginning 0.5 (cotton), Jaggery Pans 0.6 (sugar), Dye Cakes 0.6, Sun-Dried Berries
+  0.7 (pepper), Drying Mats 0.7 (cloves), Sun-Dried Leaf 0.5 (tea), Wild Cocoon Spinning 0.5 (silk), Surface Digging
+  0.6 (cinnabar), Hand Felling 0.55 (lumber). Labour only because labour is always in the market: a method with goods
+  inputs could leave a building on the empty method until the research. The gate pass orders each slot: empty method,
+  open methods by output, the gated method last; the mines' existing hand methods (fire-setting, panning, hushing,
+  streaming, bell pits, dressing floors, horse whim) are their open methods.
+- **Gates**: new first-age advances at ladder level 6 (groups 6-9 hold them at the start), research cost 2, AI weight
+  50: `pp_roller_gins` (under Agriculture: cotton gin house, cocoon reeling), `pp_boiling_houses` (under Bronze
+  Working: sugar boiling house, dye vat curing), `pp_curing_houses` (under Trade Fairs: clove curing houses, pepper
+  garbling yards, tea withering trays). `advanced_mining` (level 6, AI weight 50 now) gates the full method of the iron,
+  copper, silver, gold, lead, tin and coal mines and the cinnabar pit; it hangs under `iron_working`, whose vanilla
+  `allow` needs an Old World or African capital, iron in the capital's market or feudalism, so the Americas and Oceania
+  run the hand methods until then. `iron_working` gates the lumber mill's two iron-tool methods (same region rule). The
+  age-3 tier-1 advances (managed cocoa grove, terraced coffee grove, market tobacco farm) gate the tier 0's
+  fermentation houses, washing stations and curing barns for everybody (17th-18th century plantation techniques).
+- Advance timing in run c1778a60 (before): groups 3-5 held half of the level-6 advances 15-60 years in (writing by
+  1357, Advanced Mining by 1397-1407), 90 % by 1442 (group 3) to 1747 (group 5); the American natives held Advanced
+  Mining from 1747 on. Start output (audit, the start buildings at their methods): Americas -14.5 % (70 % of it lumber),
+  Sub-Saharan Africa -3.8 %, South Asia -1.9 %, world -1.1 %. Start market stock reads every method of a slot and was
+  not recalibrated. Watch: cloves, coffee, mercury early; when the natives and Africa get the gates.
+- Tests: `test_buildings_have_at_most_one_free_output_slot_except_provisioning_sales` (`TIER0_TRADITIONAL`),
+  `test_replaced_advances_differ_from_vanilla_only_where_the_mod_means_to`, evaluation allow rules in the blueprints;
+  the three advance files are start-holdings stage inputs (`cli.START_HOLDINGS_ADVANCE_FILES`).
+
 ## Level Scaling (2026-12-04, Jan; not tested in game)
 
 - Rule (Jan: extraction gets worse the more one place does it, manufactures get better; the colonies' fresh sites then

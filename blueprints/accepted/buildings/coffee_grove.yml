@@ -6,6 +6,7 @@ labour:
   methods:
     pp_coffee_grove_great_site: base
     pp_coffee_grove_base_coffee: base
+    pp_coffee_grove_sun_dried_cherries: keep
 gate_method: pp_coffee_grove_market_sales
 upgrade_chain:
   family: coffee_grove
@@ -28,6 +29,7 @@ building:
   - name: slot_2
     methods:
     - pp_coffee_grove_no_washing
+    - pp_coffee_grove_sun_dried_cherries
     - pp_coffee_grove_washing_stations
   - name: slot_3
     methods:
@@ -91,6 +93,12 @@ building:
         pp_coffee_grove_no_washing = {
             category = building_maintenance
         }
+        pp_coffee_grove_sun_dried_cherries = {
+            manual_labor = 0.732 # Sun-Dried Cherries: 0.7 of the gated method, labour only
+            produced = coffee
+            output = 0.407
+            category = building_maintenance
+        }
         pp_coffee_grove_washing_stations = {
             lumber = 0.34 # washing troughs
             pottery = 0.17 # fermentation vats
@@ -137,6 +145,8 @@ localization:
     pp_coffee_grove_washing_stations_desc: "Workers strip the pulp from the fresh cherries, let the beans ferment in vats and wash them clean in wooden troughs before drying. Washed coffee tastes cleaner and keeps more evenly than cherries dried whole."
     pp_coffee_grove_market_sales: Market Sales
     pp_coffee_grove_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
+    pp_coffee_grove_sun_dried_cherries: Sun-Dried Cherries
+    pp_coffee_grove_sun_dried_cherries_desc: "The ripe cherries are spread whole on mats or beaten earth and dried in the sun before the husks are pounded off. This dry way of the Ethiopian and Yemeni highlands needs no water works and gives a rougher bean."
 icon:
   source_png: ../assets/icons/coffee_grove.png
   output_dds: coffee_grove.dds
@@ -147,6 +157,11 @@ evaluation:
     input_throughput: Existing accepted input scale predates the global employment throughput baseline; revisit during the building-specific rebalance.
     output_throughput: Existing accepted output scale predates the global employment throughput baseline; revisit during the building-specific rebalance.
   production_methods:
+    pp_coffee_grove_sun_dried_cherries:
+      production_efficiency: 1.0
+      allow_rules:
+        base_output_per_1k: "Traditional method (tier 0 gates, 2026-12-10): labour only, a share of the gated method's output at the gated method's margin with labour at its floor; an alternative in its slot for societies without the advance, not a base yield."
+        profit_percent: "Traditional method (tier 0 gates, 2026-12-10): labour only, a share of the gated method's output at the gated method's margin with labour at its floor; an alternative in its slot for societies without the advance, not a base yield."
     pp_coffee_grove_no_great_site:
       production_efficiency: 1.0
       allow_rules:

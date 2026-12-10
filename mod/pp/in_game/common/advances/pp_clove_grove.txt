@@ -1,0 +1,12 @@
+﻿# >>> eu5-building-pipeline:clove_grove:advancement
+pp_curing_houses = {
+icon = the_tea_trade
+age = age_1_traditions
+requires = trade_advance_age_of_trad
+research_cost = 2.0
+unlock_production_method = pp_clove_grove_curing_houses
+unlock_production_method = pp_pepper_garden_blanched_garbling_yards
+unlock_production_method = pp_tea_garden_bamboo_withering_trays
+ai_weight = { add = 50 }
+}
+# <<< eu5-building-pipeline:clove_grove:advancement

@@ -6,6 +6,7 @@ labour:
   methods:
     pp_clove_grove_great_site: base
     pp_clove_grove_base_cloves: base
+    pp_clove_grove_drying_mats: keep
 gate_method: pp_clove_grove_market_sales
 building:
   key: clove_grove
@@ -22,6 +23,7 @@ building:
   - name: slot_2
     methods:
     - pp_clove_grove_no_curing
+    - pp_clove_grove_drying_mats
     - pp_clove_grove_curing_houses
   - name: slot_3
     methods:
@@ -83,6 +85,12 @@ building:
         pp_clove_grove_no_curing = {
             category = building_maintenance
         }
+        pp_clove_grove_drying_mats = {
+            manual_labor = 1.06 # Drying Mats: 0.7 of the gated method, labour only
+            produced = cloves
+            output = 0.353
+            category = building_maintenance
+        }
         pp_clove_grove_curing_houses = {
             lumber = 0.46 # curing racks
             coal = 0.15 # drying heat
@@ -109,6 +117,17 @@ building:
     modifier = {
         local_migration_attraction = 0.003
     }
+advancements:
+- key: pp_curing_houses
+  body: |-
+    icon = the_tea_trade
+    age = age_1_traditions
+    requires = trade_advance_age_of_trad
+    research_cost = 2.0
+    unlock_production_method = pp_clove_grove_curing_houses
+    unlock_production_method = pp_pepper_garden_blanched_garbling_yards
+    unlock_production_method = pp_tea_garden_bamboo_withering_trays
+    ai_weight = { add = 50 }
 localization:
   entries:
     clove_grove_slot_0: Clove Trees
@@ -129,6 +148,10 @@ localization:
     pp_clove_grove_curing_houses_desc: "Pickers strip the unopened flower buds by hand before they bloom, and the curing houses dry them on racks over gentle heat until they turn hard and dark brown. Dried cloves keep for years, a prize of the spice trade since the Moluccas first sent them west."
     pp_clove_grove_market_sales: Market Sales
     pp_clove_grove_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
+    pp_clove_grove_drying_mats: Drying Mats
+    pp_clove_grove_drying_mats_desc: "The pickers spread the buds on mats in the open sun and turn them for days until they are dark and hard. So the growers of Ternate and Tidore dried their cloves long before any curing house stood on the islands."
+    pp_curing_houses: Curing Houses
+    pp_curing_houses_desc: "Houses with drying racks, gentle fires and sorting floors cure cloves, pepper and tea for the long trade. What leaves them is graded, keeps for years and fetches the best prices in distant markets."
 icon:
   source_png: ../assets/icons/clove_grove.png
   output_dds: clove_grove.dds
@@ -139,6 +162,11 @@ evaluation:
     input_throughput: Existing accepted input scale predates the global employment throughput baseline; revisit during the building-specific rebalance.
     output_throughput: Existing accepted output scale predates the global employment throughput baseline; revisit during the building-specific rebalance.
   production_methods:
+    pp_clove_grove_drying_mats:
+      production_efficiency: 1.0
+      allow_rules:
+        base_output_per_1k: "Traditional method (tier 0 gates, 2026-12-10): labour only, a share of the gated method's output at the gated method's margin with labour at its floor; an alternative in its slot for societies without the advance, not a base yield."
+        profit_percent: "Traditional method (tier 0 gates, 2026-12-10): labour only, a share of the gated method's output at the gated method's margin with labour at its floor; an alternative in its slot for societies without the advance, not a base yield."
     pp_clove_grove_no_great_site:
       production_efficiency: 1.0
       allow_rules:

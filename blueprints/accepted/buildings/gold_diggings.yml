@@ -1,4 +1,4 @@
-﻿version: 2
+version: 2
 tag: gold_diggings
 footprint: extractive_open
 labour:
@@ -132,6 +132,7 @@ localization:
     gold_diggings_slot_0: Gold Deposit
     gold_diggings_slot_1: Associated Ores
     gold_diggings_slot_2: Gold Workings
+    gold_diggings_slot_3: Market
     gold_diggings: Gold Diggings
     gold_diggings_desc: Gold-bearing gravels and shallow lode outcrops are washed by hand. Workers also pick over associated ore for silver-bearing electrum and traces of copper.
     pp_gold_diggings_base_gold: Native Gold Deposit
@@ -150,7 +151,6 @@ localization:
     pp_gold_diggings_copper_desc: "Green-stained copper ore turns up beside the gold in the lode outcrops. The diggers pick it out, smelt it in a small hearth and sell the copper."
     pp_gold_diggings_market_sales: Market Sales
     pp_gold_diggings_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    gold_diggings_slot_3: Market
 icon:
   source_png: ../assets/icons/gold_diggings.png
   output_dds: gold_diggings.dds

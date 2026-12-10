@@ -6,6 +6,7 @@ labour:
   methods:
     pp_cocoa_grove_great_site: base
     pp_cocoa_grove_base_cocoa: base
+    pp_cocoa_grove_heap_fermentation: keep
 gate_method: pp_cocoa_grove_market_sales
 upgrade_chain:
   family: cocoa_grove
@@ -28,6 +29,7 @@ building:
   - name: slot_2
     methods:
     - pp_cocoa_grove_no_fermentation
+    - pp_cocoa_grove_heap_fermentation
     - pp_cocoa_grove_fermentation_houses
   - name: slot_3
     methods:
@@ -91,6 +93,12 @@ building:
         pp_cocoa_grove_no_fermentation = {
             category = building_maintenance
         }
+        pp_cocoa_grove_heap_fermentation = {
+            manual_labor = 0.816 # Heap Fermentation: 0.6 of the gated method, labour only
+            produced = cocoa
+            output = 0.34
+            category = building_maintenance
+        }
         pp_cocoa_grove_fermentation_houses = {
             furniture = 0.26 # light fermentation boxes and raised trays
             fiber_crops = 0.1 # drying mats, sacks, and ties
@@ -137,6 +145,8 @@ localization:
     pp_cocoa_grove_fermentation_houses_desc: "Workers split the pods and heap the wet beans in wooden boxes under leaves for several days, then spread them on raised trays to dry. Fermentation brings out the chocolate flavour and keeps the beans from rotting."
     pp_cocoa_grove_market_sales: Market Sales
     pp_cocoa_grove_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
+    pp_cocoa_grove_heap_fermentation: Heap Fermentation
+    pp_cocoa_grove_heap_fermentation_desc: "The pickers split the pods and pile the wet beans in heaps under leaves, where the pulp ferments for some days before the beans are spread to dry in the sun. So the Maya and the Mexica prepared the cacao that served them as drink, tribute and money."
 icon:
   source_png: ../assets/icons/cocoa_grove.png
   output_dds: cocoa_grove.dds
@@ -148,6 +158,11 @@ evaluation:
     output_throughput: Existing accepted output scale predates the global employment throughput baseline; revisit during the building-specific rebalance.
     amortization_months: Existing accepted building cost and profit cadence predates the global amortization warning threshold; revisit during the building-specific rebalance.
   production_methods:
+    pp_cocoa_grove_heap_fermentation:
+      production_efficiency: 1.0
+      allow_rules:
+        base_output_per_1k: "Traditional method (tier 0 gates, 2026-12-10): labour only, a share of the gated method's output at the gated method's margin with labour at its floor; an alternative in its slot for societies without the advance, not a base yield."
+        profit_percent: "Traditional method (tier 0 gates, 2026-12-10): labour only, a share of the gated method's output at the gated method's margin with labour at its floor; an alternative in its slot for societies without the advance, not a base yield."
     pp_cocoa_grove_no_great_site:
       production_efficiency: 1.0
       allow_rules:

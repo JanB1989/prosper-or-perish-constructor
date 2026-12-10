@@ -5,6 +5,7 @@ labour:
   class: primary_medieval
   methods:
     pp_sericulture_farm_base_silk: base
+    pp_sericulture_farm_wild_cocoon_spinning: keep
 gate_method: pp_sericulture_farm_market_sales
 upgrade_chain:
   family: sericulture_farm
@@ -23,6 +24,7 @@ building:
   - name: slot_1
     methods:
     - pp_sericulture_farm_no_reeling
+    - pp_sericulture_farm_wild_cocoon_spinning
     - pp_sericulture_farm_cocoon_reeling
   - name: slot_2
     methods:
@@ -65,6 +67,12 @@ building:
         pp_sericulture_farm_no_reeling = {
             category = building_maintenance
         }
+        pp_sericulture_farm_wild_cocoon_spinning = {
+            manual_labor = 0.169 # Wild Cocoon Spinning: 0.5 of the gated method, labour only
+            produced = silk
+            output = 0.069
+            category = building_maintenance
+        }
         pp_sericulture_farm_cocoon_reeling = {
             lumber = 0.11 # rearing trays, frames, reeling wheels and fuel for the cocoon basins
             tools = 0.009 # knives, reel fittings
@@ -96,6 +104,7 @@ localization:
   entries:
     sericulture_farm_slot_0: Mulberry Groves
     sericulture_farm_slot_1: Rearing & Reeling
+    sericulture_farm_slot_2: Market
     sericulture_farm: Silk Farm
     sericulture_farm_desc: Mulberry groves feed silkworms raised on household trays. Reeling teams draw silk from the cocoons before the filaments break.
     pp_sericulture_farm_base_silk: Mulberry Groves
@@ -106,7 +115,8 @@ localization:
     pp_sericulture_farm_cocoon_reeling_desc: "The household rears silkworms on trays of mulberry leaves, then drops the cocoons into basins of hot water and draws the filaments of several onto a reel. Reeling must be done before the moths break out, as it was in China for thousands of years."
     pp_sericulture_farm_market_sales: Market Sales
     pp_sericulture_farm_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    sericulture_farm_slot_2: Market
+    pp_sericulture_farm_wild_cocoon_spinning: Wild Cocoon Spinning
+    pp_sericulture_farm_wild_cocoon_spinning_desc: "The cocoons of wild and half-tame silkworms are gathered from the trees, softened and spun by hand into a rough thread, since their broken filament cannot be reeled. Such wild silks were woven in India and China long before reeled silk spread."
 icon:
   source_png: ../assets/icons/sericulture_farm.png
   output_dds: sericulture_farm.dds
@@ -118,6 +128,11 @@ evaluation:
     output_throughput: Existing accepted output scale predates the global employment throughput baseline; revisit during the building-specific rebalance.
     amortization_months: Existing accepted building cost and profit cadence predates the global amortization warning threshold; revisit during the building-specific rebalance.
   production_methods:
+    pp_sericulture_farm_wild_cocoon_spinning:
+      production_efficiency: 1.0
+      allow_rules:
+        base_output_per_1k: "Traditional method (tier 0 gates, 2026-12-10): labour only, a share of the gated method's output at the gated method's margin with labour at its floor; an alternative in its slot for societies without the advance, not a base yield."
+        profit_percent: "Traditional method (tier 0 gates, 2026-12-10): labour only, a share of the gated method's output at the gated method's margin with labour at its floor; an alternative in its slot for societies without the advance, not a base yield."
     pp_sericulture_farm_base_silk:
       production_efficiency: 1.0
       allow_rules:

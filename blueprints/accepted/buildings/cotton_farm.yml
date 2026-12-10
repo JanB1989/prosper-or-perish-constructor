@@ -5,6 +5,7 @@ labour:
   class: primary_medieval
   methods:
     pp_cotton_farm_base_cotton: base
+    pp_cotton_farm_hand_ginning: keep
 gate_method: pp_cotton_farm_market_sales
 upgrade_chain:
   family: cotton_farm
@@ -23,6 +24,7 @@ building:
   - name: slot_1
     methods:
     - pp_cotton_farm_field_picking
+    - pp_cotton_farm_hand_ginning
     - pp_cotton_farm_gin_house
   - name: slot_2
     methods:
@@ -67,6 +69,12 @@ building:
         pp_cotton_farm_field_picking = {
             category = building_maintenance
         }
+        pp_cotton_farm_hand_ginning = {
+            manual_labor = 0.558 # Hand Ginning: 0.5 of the gated method, labour only
+            produced = cotton
+            output = 0.309
+            category = building_maintenance
+        }
         pp_cotton_farm_gin_house = {
             lumber = 0.27 # drying sheds
             fiber_crops = 0.12 # picking sacks, bale cloth
@@ -94,10 +102,21 @@ building:
     modifier = {
         local_migration_attraction = 0.003
     }
+advancements:
+- key: pp_roller_gins
+  body: |-
+    icon = ori_refined_cloth_production
+    age = age_1_traditions
+    requires = agriculture_advance
+    research_cost = 2.0
+    unlock_production_method = pp_cotton_farm_gin_house
+    unlock_production_method = pp_sericulture_farm_cocoon_reeling
+    ai_weight = { add = 50 }
 localization:
   entries:
     cotton_farm_slot_0: Cotton Fields
     cotton_farm_slot_1: Picking & Ginning
+    cotton_farm_slot_2: Market
     cotton_farm: Cotton Farm
     cotton_farm_desc: Cotton farms raise fiber crops in suitable fields and prepare picked bolls for market. Gin houses separate lint from seed with rollers, bags, and drying sheds.
     pp_cotton_farm_base_cotton: Cotton Fields
@@ -108,7 +127,10 @@ localization:
     pp_cotton_farm_gin_house_desc: "Workers dry the picked bolls in sheds and feed them through a pair of wooden rollers that hold back the seeds and let the lint pass. The roller gin is an old device of India that spread across the cotton lands of Asia."
     pp_cotton_farm_market_sales: Market Sales
     pp_cotton_farm_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    cotton_farm_slot_2: Market
+    pp_cotton_farm_hand_ginning: Hand Ginning
+    pp_cotton_farm_hand_ginning_desc: "The seeds are picked from the bolls by hand or rolled out on a flat stone, a slow work done in every household between the harvests. It cleans far less fibre a day than a gin house with its roller gins."
+    pp_roller_gins: Roller Gins and Reels
+    pp_roller_gins_desc: "Roller gins strip the seeds from the cotton bolls, and reels draw the silk from the cocoon in one unbroken thread. Both came from the workshops of India and China and spread along the trade routes."
 icon:
   source_png: ../assets/icons/cotton_farm.png
   output_dds: cotton_farm.dds
@@ -120,6 +142,11 @@ evaluation:
     output_throughput: Specialty crop farms preserve the accepted low-output rural RGO scale below the generic laborer throughput baseline.
     amortization_months: Specialty crop farms use a low-cost, slow-payback cadence matching the existing small crop RGO buildings.
   production_methods:
+    pp_cotton_farm_hand_ginning:
+      production_efficiency: 1.0
+      allow_rules:
+        base_output_per_1k: "Traditional method (tier 0 gates, 2026-12-10): labour only, a share of the gated method's output at the gated method's margin with labour at its floor; an alternative in its slot for societies without the advance, not a base yield."
+        profit_percent: "Traditional method (tier 0 gates, 2026-12-10): labour only, a share of the gated method's output at the gated method's margin with labour at its floor; an alternative in its slot for societies without the advance, not a base yield."
     pp_cotton_farm_base_cotton:
       production_efficiency: 1.0
       allow_rules:

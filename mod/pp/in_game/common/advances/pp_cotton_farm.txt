@@ -1,0 +1,11 @@
+﻿# >>> eu5-building-pipeline:cotton_farm:advancement
+pp_roller_gins = {
+icon = ori_refined_cloth_production
+age = age_1_traditions
+requires = agriculture_advance
+research_cost = 2.0
+unlock_production_method = pp_cotton_farm_gin_house
+unlock_production_method = pp_sericulture_farm_cocoon_reeling
+ai_weight = { add = 50 }
+}
+# <<< eu5-building-pipeline:cotton_farm:advancement

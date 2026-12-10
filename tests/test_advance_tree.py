@@ -108,7 +108,17 @@ DELIBERATE_REPLACE_DIFFERENCES: dict[str, tuple[set[str], set[str]]] = {
             "religion.group=religion_group:christian} add=100}}",
         },
     ),
-    "advanced_mining": (set(), {"unlock_building = alum_quarry", "unlock_building = saltpeter_beds"}),
+    # 2026-12-10 (Jan, tier 0 gates): the mines full methods; their hand methods stay open
+    "advanced_mining": (set(), {"unlock_building = alum_quarry", "unlock_building = saltpeter_beds",
+                             "unlock_production_method = pp_iron_mine_iron",
+                             "unlock_production_method = pp_copper_mine_copper",
+                             "unlock_production_method = pp_silver_mine_silver",
+                             "unlock_production_method = pp_gold_diggings_gold",
+                             "unlock_production_method = pp_lead_mine_lead",
+                             "unlock_production_method = pp_tin_streamworks_tin",
+                             "unlock_production_method = pp_coal_mine_coal",
+                             "unlock_production_method = pp_cinnabar_pit_mercury",
+                             }),
     # the RGO cost redirect by hand (one owner of the block; rgo_cost_redirects.py leaves mod-replaced blocks alone)
     "efficient_mining": (
         {"global_iron_output_modifier = 0.1", "expand_rgo_mining_cost_modifier = -0.1"},

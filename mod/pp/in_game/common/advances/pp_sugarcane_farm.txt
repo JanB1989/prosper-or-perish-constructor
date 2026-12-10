@@ -1,0 +1,11 @@
+﻿# >>> eu5-building-pipeline:sugarcane_farm:advancement
+pp_boiling_houses = {
+icon = bavarian_brewing_expertise
+age = age_1_traditions
+requires = bronze_working
+research_cost = 2.0
+unlock_production_method = pp_sugarcane_farm_boiling_house
+unlock_production_method = pp_dye_plantation_vat_curing
+ai_weight = { add = 50 }
+}
+# <<< eu5-building-pipeline:sugarcane_farm:advancement

@@ -1643,6 +1643,11 @@ def test_non_base_production_method_slots_have_inputs_or_outputs() -> None:
     assert offenders == []
 
 
+# Tier 0 gates (2026-12-10, Jan): labour-only traditional methods beside a method behind a first-age advance, the
+# alternative of societies without the advance (labour is always in the market, so they never sit on the empty one)
+TIER0_TRADITIONAL = frozenset({"pp_cocoa_grove_heap_fermentation", "pp_coffee_grove_sun_dried_cherries", "pp_tobacco_farm_sun_air_curing", "pp_cotton_farm_hand_ginning", "pp_sugarcane_farm_jaggery_pans", "pp_dye_plantation_dye_cakes", "pp_pepper_garden_sun_dried_berries", "pp_clove_grove_drying_mats", "pp_tea_garden_sun_dried_leaf", "pp_sericulture_farm_wild_cocoon_spinning", "pp_cinnabar_pit_surface_digging", "pp_lumber_mill_hand_felling"})
+
+
 def test_buildings_have_at_most_one_free_output_slot_except_provisioning_sales() -> None:
     from prosper_or_perish_constructor import location_methods
 
@@ -1676,7 +1681,7 @@ def test_buildings_have_at_most_one_free_output_slot_except_provisioning_sales()
             continue
         if not _production_method_outputs_without_inputs(row):
             continue
-        if _is_provisioning_sale_method(row) or row["name"] in gated:
+        if _is_provisioning_sale_method(row) or row["name"] in gated or row["name"] in TIER0_TRADITIONAL:
             continue
         # The Hired Hands slot of the peasant buildings (labour_threshold.py) buys labour and is paid in the dummy
         # good: a wage that follows the labour price, no second free base slot.

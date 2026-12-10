@@ -5,6 +5,7 @@ labour:
   class: primary_medieval
   methods:
     pp_tobacco_farm_base_tobacco: base
+    pp_tobacco_farm_sun_air_curing: keep
 gate_method: pp_tobacco_farm_market_sales
 upgrade_chain:
   family: tobacco_farm
@@ -23,6 +24,7 @@ building:
   - name: slot_1
     methods:
     - pp_tobacco_farm_field_cutting
+    - pp_tobacco_farm_sun_air_curing
     - pp_tobacco_farm_curing_barns
   - name: slot_2
     methods:
@@ -67,6 +69,12 @@ building:
         pp_tobacco_farm_field_cutting = {
             category = building_maintenance
         }
+        pp_tobacco_farm_sun_air_curing = {
+            manual_labor = 0.692 # Sun and Air Curing: 0.6 of the gated method, labour only
+            produced = tobacco
+            output = 0.385
+            category = building_maintenance
+        }
         pp_tobacco_farm_curing_barns = {
             lumber = 0.34 # curing barns
             fiber_crops = 0.069 # hanging cords, packing twine, hand-of-leaf ties
@@ -98,6 +106,7 @@ localization:
   entries:
     tobacco_farm_slot_0: Tobacco Fields
     tobacco_farm_slot_1: Curing
+    tobacco_farm_slot_2: Market
     tobacco_farm: Tobacco Farm
     tobacco_farm_desc: Tobacco farms tend field rows, cut the leaves at harvest, and cure them in barns before packing them for trade.
     pp_tobacco_farm_base_tobacco: Tobacco Fields
@@ -108,7 +117,8 @@ localization:
     pp_tobacco_farm_curing_barns_desc: "The cut plants hang from tiers of poles in a tall wooden barn, where air and slow fires cure the leaf for weeks. The cured leaf is tied into hands and packed for shipping."
     pp_tobacco_farm_market_sales: Market Sales
     pp_tobacco_farm_market_sales_desc: A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price.
-    tobacco_farm_slot_2: Market
+    pp_tobacco_farm_sun_air_curing: Sun and Air Curing
+    pp_tobacco_farm_sun_air_curing_desc: "Cut leaves hang from poles and racks in the open or under thatch and cure slowly in sun and wind. The peoples of the Americas cured their tobacco this way long before any barn stood in the fields."
 icon:
   source_png: ../assets/icons/tobacco_farm.png
   output_dds: tobacco_farm.dds
@@ -120,6 +130,11 @@ evaluation:
     output_throughput: Specialty crop farms preserve the accepted low-output rural RGO scale below the generic laborer throughput baseline.
     amortization_months: Specialty crop farms use a low-cost, slow-payback cadence matching the existing small crop RGO buildings.
   production_methods:
+    pp_tobacco_farm_sun_air_curing:
+      production_efficiency: 1.0
+      allow_rules:
+        base_output_per_1k: "Traditional method (tier 0 gates, 2026-12-10): labour only, a share of the gated method's output at the gated method's margin with labour at its floor; an alternative in its slot for societies without the advance, not a base yield."
+        profit_percent: "Traditional method (tier 0 gates, 2026-12-10): labour only, a share of the gated method's output at the gated method's margin with labour at its floor; an alternative in its slot for societies without the advance, not a base yield."
     pp_tobacco_farm_base_tobacco:
       production_efficiency: 1.0
       allow_rules:

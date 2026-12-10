@@ -20,6 +20,15 @@ REPLACE:advanced_mining = {
 	can_extract_alum = yes
 	unlock_building = alum_quarry
 	unlock_building = saltpeter_beds
+	# PP 2026-12-10 (Jan): the mines' full methods (deep shafts, iron tools, drainage); the hand methods stay open
+	unlock_production_method = pp_iron_mine_iron
+	unlock_production_method = pp_copper_mine_copper
+	unlock_production_method = pp_silver_mine_silver
+	unlock_production_method = pp_gold_diggings_gold
+	unlock_production_method = pp_lead_mine_lead
+	unlock_production_method = pp_tin_streamworks_tin
+	unlock_production_method = pp_coal_mine_coal
+	unlock_production_method = pp_cinnabar_pit_mercury
 }
 
 REPLACE:efficient_mining = {

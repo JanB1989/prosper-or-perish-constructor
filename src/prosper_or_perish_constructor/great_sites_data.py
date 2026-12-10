@@ -48,6 +48,9 @@ class Site:
     desc: str
     vanilla_modifier: str = ""  # vanilla's historical base modifier that is this site (the location template attaches it)
     keep_value: bool = False  # its value is set elsewhere in the mod (the Nile delta): the site joins, the number stays
+    # 2026-12-10 (Jan): the world age from which its works may stand, when history starts later than min_age (which is
+    # capped at the good's latest building age: every chili and clove site opened in age 1); 1 = from the start
+    open_age: int = 1
 
     @property
     def known(self) -> bool:
@@ -85,6 +88,11 @@ def age_variable(good: str) -> str:
     return f"pp_site_age_{good}"
 
 
+def open_variable(good: str) -> str:
+    """The world age from which a known site's works may stand (set only when above 1)."""
+    return f"pp_site_open_{good}"
+
+
 def levels_variable(good: str) -> str:
     return f"pp_site_levels_{good}"
 
@@ -120,7 +128,8 @@ def allows_trigger(good: str, age: int) -> str:
 def load_sites(repo: Path) -> list[Site]:
     with (Path(repo) / TABLE).open(encoding="utf-8", newline="") as handle:
         sites = [Site(r["id"], r["good"], r["location"], int(r["tier"]), r["state"], int(r["min_age"]), r["family"],
-                      r["title"], r["desc"], r.get("modifier", ""), bool(r.get("keep"))) for r in csv.DictReader(handle)]
+                      r["title"], r["desc"], r.get("modifier", ""), bool(r.get("keep")), int(r.get("open_age") or 1))
+                 for r in csv.DictReader(handle)]
     ids = [site.id for site in sites]
     if len(ids) != len(set(ids)):
         raise ValueError(f"{TABLE}: duplicate site ids")
@@ -128,7 +137,8 @@ def load_sites(repo: Path) -> list[Site]:
     if len(pairs) != len(set(pairs)):
         raise ValueError(f"{TABLE}: two sites of one good on one location")
     for site in sites:
-        if site.tier not in TIERS or site.state not in ("known", "hidden") or site.min_age not in AGES or site.family not in FAMILIES:
+        if (site.tier not in TIERS or site.state not in ("known", "hidden") or site.min_age not in AGES
+                or site.family not in FAMILIES or site.open_age not in AGES):
             raise ValueError(f"{TABLE}: {site.id} has a value outside its range")
         if site.vanilla and not site.known:
             raise ValueError(f"{TABLE}: {site.id} is a vanilla site (always on its location) and cannot be hidden")

@@ -339,8 +339,8 @@ def render_localization(sites: list[gsd.Site], levels: dict[str, int] | None = N
         lines.append(f"  {effects_key(modifier)}: \"[GetModifier('{modifier}').GetDesc]\"")
     for site in sites:
         what = f"$PP_GS_TIER_{site.tier}$ of [ShowGoodsName('{site.good}')|e]"
-        if site.min_age > 1:   # a later-age site must say so, or it reads as broken (Jan, 2026-12-04, the Cornish tin)
-            what += f". Its works can stand here from the {AGE_NAME[site.min_age]} on"
+        if max(site.min_age, site.open_age) > 1:   # a later-age site must say so (Jan, 2026-12-04, the Cornish tin)
+            what += f". Its works can stand here from the {AGE_NAME[max(site.min_age, site.open_age)]} on"
         lines.append(f'  {info_key(site, False)}: "{what}.{_method_line(site, methods, names)}"')
         if not site.known:
             lines.append(f'  {info_key(site, True)}: "{what}, not found yet.\\n$PP_GS_HIDDEN_NOTE${_method_line(site, methods, names)}"')
@@ -383,6 +383,8 @@ def _known_lines(site: gsd.Site, levels: int, indent: str) -> list[str]:
     lines = [] if site.vanilla else [f"add_location_modifier = {{ modifier = {site.modifier} days = -1 mode = replace }}"]
     lines += [f"set_variable = {{ name = {gsd.known_variable(site.good)} value = {site.tier} }}",
               f"set_variable = {{ name = {gsd.age_variable(site.good)} value = {site.min_age} }}"]
+    if site.open_age > 1:
+        lines.append(f"set_variable = {{ name = {gsd.open_variable(site.good)} value = {site.open_age} }}")
     if levels > 0:
         lines.append(f"set_variable = {{ name = {gsd.levels_variable(site.good)} value = {levels} }}")
     return [indent + line for line in lines]
@@ -461,7 +463,20 @@ def marker_names(effects: str) -> list[str]:
     return sorted(set(re.findall(r"name = ((?:pp_site_(?!hidden_|known\b|top_tier\b)|pp_hsite_)[a-z0-9_]+) value", effects)))
 
 
-def render_triggers(goods: list[str], markers: list[str]) -> str:
+# vanilla's own "the world is at least in age n" triggers (scripted_triggers/game_triggers.txt)
+WORLD_AGE_TRIGGERS = {2: "current_later_age_2_renaissance_trigger", 3: "current_later_age_3_discovery_trigger",
+                      4: "current_later_age_4_reformation_trigger", 5: "current_later_age_5_absolutism_trigger",
+                      6: "current_later_age_6_revolutions_trigger"}
+
+
+def _open_check(good: str) -> str:
+    """A site with an open age works once the world has reached it (2026-12-10)."""
+    var = gsd.open_variable(good)
+    ages = " ".join(f"AND = {{ var:{var} <= {age} {trigger} = yes }}" for age, trigger in WORLD_AGE_TRIGGERS.items())
+    return f" OR = {{ NOT = {{ has_variable = {var} }} {ages} }}"
+
+
+def render_triggers(goods: list[str], markers: list[str], open_goods: frozenset[str] = frozenset()) -> str:
     lines = [HEADER, "", "# Location scope: a hidden great site of the family is here."]
     for family in gsd.FAMILIES:
         lines.append(f"{gsd.hidden_trigger(family)} = {{ has_variable = {gsd.hidden_family_variable(family)} }}")
@@ -469,7 +484,8 @@ def render_triggers(goods: list[str], markers: list[str]) -> str:
     for good in goods:
         for age in gsd.AGES:
             lines.append(f"{gsd.allows_trigger(good, age)} = {{ has_variable = {gsd.known_variable(good)} "
-                         f"has_variable = {gsd.age_variable(good)} var:{gsd.age_variable(good)} <= {age} }}")
+                         f"has_variable = {gsd.age_variable(good)} var:{gsd.age_variable(good)} <= {age}"
+                         f"{_open_check(good) if good in open_goods else ''} }}")
     lines += ["", "# Location scope, never true. A good's markers are read by its gated producers and cap lines where it has any, and",
               "# by the save reader for every good; this names them all once, so the game does not log the others as typos.",
               f"{MARKER_NAMES} = {{", "\talways = no"]
@@ -784,7 +800,7 @@ def apply(repo: Path, project: Path, mod_root: Path, vanilla_root: Path, write: 
     effects = render_effects(usable, levels)
     _put(mod_root, EFFECTS, effects, result, write)
     _put(mod_root, ON_ACTION, render_on_action(), result, write)
-    _put(mod_root, TRIGGERS, render_triggers(goods, marker_names(effects)), result, write)
+    _put(mod_root, TRIGGERS, render_triggers(goods, marker_names(effects), frozenset(s.good for s in sites if s.open_age > 1)), result, write)
     _put(mod_root, VALUES, render_values(), result, write)
     _put(mod_root, CUSTOM_LOC, render_custom_localization(usable), result, write)
     _put(mod_root, MAP_MODE, render_map_mode(), result, write)

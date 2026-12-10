@@ -357,8 +357,9 @@ def test_burgher_trade_chart_compares_burgher_and_country_trade() -> None:
         pl.when((pl.col("market_id") == 1) & (pl.col("good_id") == "cloth")).then(2.0).otherwise(pl.col("burgher_trade"))
         .alias("burgher_trade"))
     chart = {c["key"]: c for c in build_payload(run)["charts"]}["burgher_trade"]
-    value, share, production = ({s["name"]: s["data"][-1][1] for s in v["option"]["series"]} for v in chart["views"])
+    value, units, share, production = ({s["name"]: s["data"][-1][1] for s in v["option"]["series"]} for v in chart["views"])
     assert value == {"Country trade (merchants)": 12.0, "Burgher trade": 6.0}
+    assert units == {"Country trade (merchants)": 4.0, "Burgher trade": 2.0}
     assert share["All goods"] == pytest.approx(100 / 3, rel=1e-3) and share["Manufactured"] == pytest.approx(100 / 3, rel=1e-3)
     assert share["Farming"] is None  # no trade at all
     assert production["Country trade"] == pytest.approx(1200 / 35, rel=1e-3)
@@ -544,10 +545,14 @@ def test_research_points_price_held_advances_for_land_owners_and_feed_map_charts
     payload = build_payload(run)
     # the research charts are on the knowledge page now (run_report_knowledge); the tile and the map stay here
     assert not [c for c in payload["charts"] if c["section"] == "research"]
-    (tmp_path / "knowledge.html").write_text("", encoding="utf-8")
+    (tmp_path / "knowledge.html").write_text('<html><body><main><p><a href="index.html">← Run report</a></p></main></body></html>', encoding="utf-8")
     page = rr.write_page(run, tmp_path, [], payload).read_text(encoding="utf-8")
     assert "<h2 id=research>" not in page and "Research points per person" in page and "in 1347" in page
-    assert "href='knowledge.html'" in page
+    # one navigation bar on every page: it lists the pages that exist and replaces the pages' own back links
+    assert "href='knowledge.html'" in page and "<a href='goods.html'" not in page and "goodslink" not in page
+    knowledge = (tmp_path / "knowledge.html").read_text(encoding="utf-8")
+    assert "class='home'>Overview</a>" in knowledge and "← Run report" not in knowledge
+    assert "<a href='knowledge.html' class='on'>" in knowledge
 
     if shutil.which("ffmpeg"):
         index = np.full((20, 40), -1, dtype=np.int32)

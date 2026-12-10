@@ -736,7 +736,8 @@ def burgher_trade_chart(x: pl.DataFrame, world: pl.DataFrame) -> dict[str, Any]:
                            (pl.col("burgher_trade") * pl.col("default_price")).alias("bv"),
                            (pl.col("production") * pl.col("default_price")).alias("pv"))
     share = (pl.col("bv") / (pl.col("bv") + pl.col("cv")) * 100).alias("share")
-    total = g.group_by("snapshot_id").agg(pl.col("cv").sum(), pl.col("bv").sum(), pl.col("pv").sum()).with_columns(
+    total = g.group_by("snapshot_id").agg(pl.col("cv").sum(), pl.col("bv").sum(), pl.col("pv").sum(),
+                                           pl.col("imports").sum().alias("cu"), pl.col("burgher_trade").sum().alias("bu")).with_columns(
         share, (pl.col("cv") / pl.col("pv") * 100).alias("c_prod"), (pl.col("bv") / pl.col("pv") * 100).alias("b_prod"))
     by_group = g.group_by("snapshot_id", "group").agg(pl.col("cv").sum(), pl.col("bv").sum()).with_columns(share)
     shares = _by_key(by_group, "group", "share", x)
@@ -750,6 +751,9 @@ def burgher_trade_chart(x: pl.DataFrame, world: pl.DataFrame) -> dict[str, Any]:
         [view("Traded value", "gold", line_option(xs, [
             _series("Country trade (merchants)", _aligned(total, "cv", x), COUNTRY_TRADE),
             _series("Burgher trade", _aligned(total, "bv", x), BURGHER_TRADE)], unit="gold", stack=True)),
+         view("Units moved", "num", line_option(xs, [
+            _series("Country trade (merchants)", _aligned(total, "cu", x), COUNTRY_TRADE, width=3),
+            _series("Burgher trade", _aligned(total, "bu", x), BURGHER_TRADE, width=3)], unit="num")),
          view("Burgher share", "pct", line_option(xs, [_series("All goods", _aligned(total, "share", x), WORLD, width=3)] + [
              _series(label, shares[k], colour) for k, label, colour in groups], unit="pct", y_max=100, reference=50.0)),
          view("Share of production", "pct", line_option(xs, [
@@ -882,12 +886,12 @@ def region_trade_tables(run: RunData, x: pl.DataFrame, flows: pl.DataFrame) -> l
             [titleize(r["from_region"]), titleize(r["to_region"]), _r(r["value"]), _r(r["share"]), _goods_cell(r["top_value"])]
             for r in frame.sort("value", descending=True).iter_rows(named=True)])
     return [{
-        "key": "regions", "section": "trade", "title": "World regions: trade in and out",
+        "key": "regions", "section": "trade_tables", "title": "World regions: trade in and out",
         "caption": "Every world region of the save: what it sent to and received from other regions, trade inside it, "
                    "its main goods and partners (gold per month at base prices).",
         "columns": columns, "snapshots": labels, "rows": rows, "sort": "exports", "limit": 40,
     }, {
-        "key": "region_pairs", "section": "trade", "title": "Flows between world regions",
+        "key": "region_pairs", "section": "trade_tables", "title": "Flows between world regions",
         "caption": "Every pair of world regions that traded, exporter to importer, with the goods that made up the flow.",
         "columns": pcolumns, "snapshots": labels, "rows": prows, "sort": "value", "limit": 30,
     }]
@@ -974,7 +978,7 @@ def trade_tables(run: RunData, x: pl.DataFrame, world: pl.DataFrame) -> list[dic
             ])
         rows.append(out)
     tables = [{
-        "key": "markets", "section": "trade", "title": "Markets",
+        "key": "markets", "section": "trade_tables", "title": "Markets",
         "caption": "Every market of the save: what it produced, imported and exported (gold per month at base prices; "
                    "main goods with their value), how much of its supply came from other markets and how much demand "
                    "nothing covered. Click a column to sort; pick another save above the table.",
@@ -1021,7 +1025,7 @@ def trade_tables(run: RunData, x: pl.DataFrame, world: pl.DataFrame) -> list[dic
             ])
         grows.append(out)
     tables.append({
-        "key": "goods", "section": "trade", "title": "Goods",
+        "key": "goods", "section": "trade_tables", "title": "Goods",
         "caption": "Every good of the save (units per month): world production and use, price, how much markets "
                    "imported, demand nothing covered, how many markets were short or in surplus, and the markets that "
                    "exported, imported or lacked it most.",
@@ -1057,7 +1061,7 @@ def trade_tables(run: RunData, x: pl.DataFrame, world: pl.DataFrame) -> list[dic
             rrows.append([[r["from_name"] or "?", r["to_name"] or "?", r["good_id"], _r(r["amount"]), _r(r["value"]),
                            run.labels.country(r["country_tag"]) if r["country_tag"] else ""] for r in frame.iter_rows(named=True)])
         tables.append({
-            "key": "routes", "section": "trade", "title": "Largest trade routes",
+            "key": "routes", "section": "trade_tables", "title": "Largest trade routes",
             "caption": "The 150 largest routes of the save by value at base price (amount moved per month).",
             "columns": rcolumns, "snapshots": labels, "rows": rrows, "sort": "value", "limit": 30,
         })
@@ -1339,8 +1343,8 @@ def speed_charts(run: RunData, x: pl.DataFrame) -> list[dict[str, Any]]:
                   [view("Seconds per game year", "sec", option)], height=380)]  # one view only (Jan, 2026-11-28)
 
 
-def build_payload(run: RunData) -> dict[str, Any]:
-    """Every chart and table of the page, in section order."""
+def build_payload(run: RunData, dataset: Path | None = None) -> dict[str, Any]:
+    """Every chart and table of the page, in section order. dataset: for the tables the run does not hold (merchants)."""
     x = xaxis(run)
     charts = population_charts(run, x) + institution_charts(run, x)  # research: the knowledge page (run_report_knowledge)
     tables: list[dict[str, Any]] = []
@@ -1351,6 +1355,9 @@ def build_payload(run: RunData) -> dict[str, Any]:
         flows = region_trade(run)
         charts += trade_charts(run, x, world)
         charts += region_trade_charts(run, x, flows)
+        from prosper_or_perish_constructor.run_report_trade import health_charts  # it imports this module
+
+        charts += health_charts(run, x, world, dataset)
         tables += region_trade_tables(run, x, flows)
         tables += trade_tables(run, x, world)
         charts += price_charts(run, x, world)

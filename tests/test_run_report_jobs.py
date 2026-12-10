@@ -179,4 +179,6 @@ def test_the_section_over_the_run_lands_on_the_budget_page(tmp_path: Path) -> No
     text = page.read_text(encoding="utf-8")
     assert placed == {"jobs": "budget.html", "buildings": "budget.html"}
     assert text.index("<h2 id=jobs>") < text.index("moved here") < text.index("<h2 id=buildings>")
-    assert "maps/v.mp4" in text and "table-jobs_types" in text and "No building type is left out" in text
+    # the video itself is on the maps page; the section links to it
+    assert "maps/v.mp4" not in text and f"maps.html#video-{rj.VIDEO_KEY}" in text
+    assert "table-jobs_types" in text and "No building type is left out" in text

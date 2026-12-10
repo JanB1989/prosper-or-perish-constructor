@@ -13,7 +13,8 @@
   -1 = no goods output, building, region, workers] (`save_workforce`); amounts are goods per month,
   indices point into the index lists (-1 = none); months stored = the typical market's stock ÷ its demand (`_weighted_median`);
 - `goods/summary.js`: per good and save the world production, use and price, production / use by building type,
-  and the spread over markets of the price, the months stored and the stock fill (`market_bands`), for the charts over the run.
+  the spread over markets of the price, the months stored and the stock fill (`market_bands`), and what merchants and
+  burghers moved, where it landed and at which prices (`trade`, run_report_trade.good_series), for the charts over the run.
 
 How production is split. A market's totals per good are exact (`supplied_Production`, `demanded_Building`,
 `taken_Building`). A good's `base_production` x the market's idle peasants (thousands) is part of that production
@@ -610,6 +611,9 @@ def build_goods_data(run: RunData, dataset: Path, out: Path, recipes: Recipes, *
     # over the run: production by building type and use by building type / bucket (top 8 + other) per good
     summary: dict[str, Any] = {}
     bands = market_bands(page_market_goods(run), [s["snapshot_id"] for s in snapshots])
+    from prosper_or_perish_constructor.run_report_trade import good_series
+
+    traded = good_series(run)  # merchants against burghers, per save (the page's trade card)
     goods = sorted({g for s in summaries for g in s})
     for good in goods:
         rows = [s.get(good, {"made": {}, "used": {}}) for s in summaries]
@@ -620,6 +624,8 @@ def build_goods_data(run: RunData, dataset: Path, out: Path, recipes: Recipes, *
         }
         if good in bands:
             entry["bands"] = bands[good]
+        if good in traded:
+            entry["trade"] = traded[good]
         for side in ("made", "used"):
             peak: dict[str, float] = {}
             for r in rows:

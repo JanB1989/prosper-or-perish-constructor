@@ -361,24 +361,38 @@ graphs/report/<playthrough>/charts/*.png    progression charts
 
 `uv run ppc report` rebuilds it on its own (`--playthrough` for another run, `--fps`, `--width`).
 
-The pages of a report (2026-11-28):
+The pages of a report (2026-11-28; reorganised 2026-12-10). Every page carries the same navigation bar
+(`run_report_nav.py`: Overview · Economy: Goods, Trade, Prices, Towns and industry, Budget, Estates · People: Food,
+Knowledge and work, Migration, Disease and war, Society · World: Maps, Resource sites; only pages the build wrote).
 
-- `index.html`, the overview: the summary tiles, links to every page, the **Benchmarks** panel (each benchmark of
+- `index.html`, the overview: the key figures (people, economy, trade, knowledge: the last save against the first),
+  the **Benchmarks** panel by topic, rows outside their band first (each benchmark of
   `config/run_benchmarks.toml` with the run's value, its band and whether and where the run leaves it; the same rows in
   `report.json` under `benchmarks`, computed by `run_report_benchmarks.evaluate_all`), world population and world
   literacy against their target bands with the Black Death recovery marks, the game speed (game years per real minute
   from the save file times the manifest keeps; pauses shaded; every run of the dataset compared) and the great powers
   ledger (the game's great powers in rank order and, collapsed, the 40 largest countries: land, people by class,
   literacy, tax, income, gold, building levels, technology tree; per save, sortable).
-- `maps.html`: the world map videos.
+- `goods.html`: one good at a time (what makes and uses it, over the run, by region) with the card **Trade: merchants
+  and burghers** (units moved by country trade and by burgher trade, as a share of what is made, where it lands, the
+  price where it lands and leaves, by region in the chosen save).
+- `trade.html`: all goods together: world trade, trade between regions, and **Does trade go where goods are short?**
+  (`run_report_trade.py`): country trade (merchant capacity) against burgher trade by where the goods land (importing
+  market short, normal or on a glut before the imports), which way the price runs, exports out of markets short
+  themselves, merchant capacity and its use, and per good the share carried into gluts; then the tables of regions,
+  markets, goods and routes. Three benchmarks read it (burgher / country trade into gluts, burgher trade against the
+  price; design targets).
+- `prices.html`: every good's price against its base price, the price index, the price of labour.
+- `towns.html`: town rights and industry promotions.
+- `maps.html`: every video of the report, by topic (world, economy, trade, food and disease, knowledge). The sections
+  link to their videos here instead of showing them.
 - `society.html` (`run_report_society.py`): every societal value as the game's slider (-100 left pole .. +100 right
   pole) over the run, the median with the 16-84 % and 2.5-97.5 % bands of the countries (weighted by people or each
   once), per world, world region and country size class, a country's own line against the world; the same for the
   state of the realms (stability, prestige, government power, influence a month, war exhaustion, control, treasury and
   debt in months of income, deficits, literacy); a summary table and the distribution at the chosen save.
-- `goods.html` (+ the old Trade, Prices and Town rights & industry sections and their videos), `food.html`,
-  `budget.html` (+ Jobs left unfilled, Buildings, Countries), `knowledge.html` (+ Population, Institutions). A link to an old main-page
-  section (`index.html#trade`) goes on to its new place.
+- `food.html`, `budget.html` (+ Jobs left unfilled, Buildings, Countries), `knowledge.html` (+ Population,
+  Institutions). A link to an old main-page section (`index.html#trade`) goes on to its new place.
 
 Benchmarks are global and generous on purpose (Jan: a plausible scenario, not a regional fit); edit the bands and
 their sources in `config/run_benchmarks.toml`; `tests/test_run_report_benchmarks.py` checks the file.

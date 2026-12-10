@@ -93,7 +93,7 @@ GOODS_JS = r"""
 
   let IX = null, SUM = null;
   const SAVES = new Map();
-  const S = {g: 0, s: 0, r: -1, d: 'building', tv: 0};
+  const S = {g: 0, s: 0, r: -1, d: 'building', tv: 0, xv: 0};
   let goodIndex = new Map(), regionIndex = new Map(), TRADE = new Set(), charts = {};
 
   const goodName = i => (IX.goods[i] || {}).name || '?';
@@ -471,6 +471,66 @@ GOODS_JS = r"""
           layer('80 %', 0.16, j => gap(j, 3, 4))]};
     }
   }
+  // ---------------------------------------------------------------- trade: merchants against burghers
+  const MERCHANT = '#5fb8c4', BURGHER = '#eda100';
+  // units of the good the two kinds of trade brought into and took out of the chosen region's markets
+  function tradeOf(D, g) {
+    const t = {min: 0, mout: 0, bin: 0, bout: 0, byRegion: new Map()};
+    const at = r => { if (!t.byRegion.has(r)) t.byRegion.set(r, {min: 0, mout: 0, bin: 0, bout: 0}); return t.byRegion.get(r); };
+    for (const r of D.by[g].s) {
+      const k = IX.supply[r[1]].id === 'Trade' ? 'min' : IX.supply[r[1]].id === 'BurgherTrades' ? 'bin' : null;
+      if (!k) continue;
+      at(r[2])[k] += r[3] || 0;
+      if (inRegion(r[2])) t[k] += r[3] || 0;
+    }
+    for (const r of D.by[g].d) {
+      const k = IX.demand[r[1]].id === 'Trade' ? 'mout' : IX.demand[r[1]].id === 'BurgherTrades' ? 'bout' : null;
+      if (!k) continue;
+      at(r[2])[k] += r[4] || 0;
+      if (inRegion(r[2])) t[k] += r[4] || 0;
+    }
+    return t;
+  }
+  function tradeOption(D, g) {
+    const e = SUM && SUM[IX.goods[g].id], t = e && e.trade;
+    const xs = IX.saves.map((s, i) => saveTime(i));
+    const base = {
+      backgroundColor: 'transparent', legend: {type: 'scroll', top: 0, left: 0, right: 0, textStyle: {color: INK}},
+      grid: {left: 8, right: 16, top: 40, bottom: 30, containLabel: true},
+    };
+    if (S.xv === 4) {
+      const T = tradeOf(D, g);
+      const regions = [...T.byRegion.keys()].sort((a, b) => { const x = T.byRegion.get(a), y = T.byRegion.get(b); return (y.min + y.mout + y.bin + y.bout) - (x.min + x.mout + x.bin + x.bout); });
+      const bar = (name, k, color, opacity) => ({type: 'bar', name, color, itemStyle: {opacity}, barMaxWidth: 9, data: regions.map(r => T.byRegion.get(r)[k])});
+      return {height: Math.max(300, regions.length * 44 + 70), option: {...base,
+        title: regions.length ? undefined : {text: 'Not traded in this save', left: 'center', top: 'middle', textStyle: {color: MUTED, fontSize: 13, fontWeight: 'normal'}},
+        tooltip: {trigger: 'axis', axisPointer: {type: 'shadow'}, confine: true, valueFormatter: v => num(v) + ' / month'},
+        xAxis: {type: 'value', axisLabel: {formatter: v => num(v)}},
+        yAxis: {type: 'category', data: regions.map(r => IX.regions[r].name), inverse: true, axisLabel: {color: INK}},
+        series: [bar('Merchants in', 'min', MERCHANT, 1), bar('Merchants out', 'mout', MERCHANT, 0.45), bar('Burghers in', 'bin', BURGHER, 1), bar('Burghers out', 'bout', BURGHER, 0.45)]}};
+    }
+    if (!t) return {height: 300, option: {backgroundColor: 'transparent', title: {text: SUM ? 'No trade data for this good in this report' : 'Loading…', left: 'center', top: 'middle', textStyle: {color: MUTED, fontSize: 13, fontWeight: 'normal'}}}};
+    const line = (name, values, color, dashed, scale) => ({type: 'line', name, showSymbol: false, color, lineStyle: {width: dashed ? 1.5 : 2.5, type: dashed ? 'dashed' : 'solid'},
+      data: values.map((v, j) => [xs[j], v == null ? null : v * (scale || 1)])});
+    const time = {...base, xAxis: {type: 'time', min: xs[0], max: xs[xs.length - 1], axisLabel: {formatter: v => String(new Date(v).getUTCFullYear()), hideOverlap: true}}};
+    const marker = {silent: true, symbol: 'none', label: {show: false}, lineStyle: {type: 'dashed', color: MUTED, width: 1}, data: [{xAxis: xs[S.s]}]};
+    const share = values => values.map((v, j) => v == null || !e.made[j] ? null : v / e.made[j]);
+    const views = [
+      {...time, tooltip: {trigger: 'axis', confine: true, valueFormatter: v => num(v)}, yAxis: {type: 'value', axisLabel: {formatter: v => num(v)}},
+       series: [line('Merchants (country trade)', t.c, MERCHANT), line('Burghers', t.b, BURGHER)]},
+      {...time, tooltip: {trigger: 'axis', confine: true, valueFormatter: v => v == null ? '–' : v.toFixed(1) + ' %'}, yAxis: {type: 'value', min: 0, axisLabel: {formatter: v => v + ' %'}},
+       series: [line('Merchants (country trade)', share(t.c), MERCHANT, false, 100), line('Burghers', share(t.b), BURGHER, false, 100)]},
+      {...time, tooltip: {trigger: 'axis', confine: true, valueFormatter: v => v == null ? '–' : v.toFixed(0) + ' %'}, yAxis: {type: 'value', min: 0, max: 100, axisLabel: {formatter: v => v + ' %'}},
+       series: [line('Merchants: into gluts', t.cg, MERCHANT, false, 100), line('Merchants: into shortages', t.cs, MERCHANT, true, 100),
+                line('Burghers: into gluts', t.bg, BURGHER, false, 100), line('Burghers: into shortages', t.bs, BURGHER, true, 100)]},
+      {...time, tooltip: {trigger: 'axis', confine: true, valueFormatter: v => v == null ? '–' : v.toFixed(2) + '×'}, yAxis: {type: 'value', min: 0, axisLabel: {formatter: v => v.toFixed(1) + '×'}},
+       series: [line('Merchants: where it lands', t.ci, MERCHANT), line('Merchants: where it leaves', t.co, MERCHANT, true),
+                line('Burghers: where it lands', t.bi, BURGHER), line('Burghers: where it leaves', t.bo, BURGHER, true)]},
+    ];
+    const option = views[S.xv] || views[0];
+    option.series[0].markLine = S.xv === 3 ? {...marker, data: [...marker.data, {yAxis: IX.priceScale.normal}]} : marker;
+    return {height: 340, option};
+  }
   function regionOption(D, g) {
     const rows = D.by[g], pg = goodPrice(g);
     const made = new Map(), used = new Map();
@@ -506,7 +566,7 @@ GOODS_JS = r"""
   }
   function writeHash() {
     const r = S.r >= 0 ? IX.regions[S.r].id : 'world';
-    const h = `#g=${encodeURIComponent(IX.goods[S.g].id)}&s=${S.s}&r=${encodeURIComponent(r)}&d=${S.d}&tv=${S.tv}`;
+    const h = `#g=${encodeURIComponent(IX.goods[S.g].id)}&s=${S.s}&r=${encodeURIComponent(r)}&d=${S.d}&tv=${S.tv}&xv=${S.xv}`;
     if (location.hash !== h) history.replaceState(null, '', h);
   }
   function readHash() {
@@ -516,6 +576,7 @@ GOODS_JS = r"""
     if (p.has('r')) S.r = regionIndex.has(p.get('r')) ? regionIndex.get(p.get('r')) : -1;
     if (p.get('d') === 'method' || p.get('d') === 'building') S.d = p.get('d');
     if (p.has('tv')) { const tv = Number(p.get('tv')); if (tv >= 0 && tv < document.querySelectorAll('#timeviews button').length) S.tv = tv; }
+    if (p.has('xv')) { const xv = Number(p.get('xv')); if (xv >= 0 && xv < document.querySelectorAll('#tradeviews button').length) S.xv = xv; }
   }
   function select(g, push = true) {
     if (g == null || !IX.goods[g]) return;
@@ -607,12 +668,15 @@ GOODS_JS = r"""
     const O = outputShares(D);
     const priceRatio = X.mk.vol > 0 ? X.mk.pv / X.mk.vol / pg : null;
     const unmet = X.wanted > 0 ? 1 - X.used / X.wanted : null;
+    const T = tradeOf(D, X.g), world = S.r < 0, tr = SUM && SUM[IX.goods[X.g].id] && SUM[IX.goods[X.g].id].trade;
     const t = [
       ['Made', num(X.made) + ' / mo', num(X.made * pg) + ' gold at base price'],
       ['Share of output', shareText(O.share[X.g]), `of everything made in ${S.r >= 0 ? IX.regions[S.r].name : 'the world'} (${num(O.total)} gold / mo)`],
       ['Share of workforce', O.work ? shareText(O.work[X.g]) : '–', O.work ? `${num(O.workers[X.g] * 1000)} of ${num(O.workTotal * 1000)} employed people (RGO and building jobs)` : 'no workforce data in this report'],
       ['Used', num(X.used) + ' / mo', `${num(X.usedB)} by buildings · ${num(X.usedD)} other`],
       ['Unmet demand', pct(unmet), `${num(Math.max(0, X.wanted - X.used))} / mo wanted but not received`],
+      ['Merchant trade', num(T.min) + ' in', `${num(T.mout)} out per month${world && tr && tr.cg[S.s] != null ? ' · ' + pct(tr.cg[S.s]) + ' into gluts' : ''}`],
+      ['Burgher trade', num(T.bin) + ' in', `${num(T.bout)} out per month${world && tr && tr.bg[S.s] != null ? ' · ' + pct(tr.bg[S.s]) + ' into gluts' : ''}`],
       ['Price ÷ base', ratio(priceRatio), `base price ${num(pg)} gold`],
       ['Output ÷ recipe', ratio(X.efficiency), 'buildings, roughly: efficiency, modifiers, inputs, access'],
       ['Markets', `${X.mk.short} short`, `${X.mk.surplus} in surplus of ${X.mk.markets}`],
@@ -629,6 +693,7 @@ GOODS_JS = r"""
     $('#region').value = String(S.r);
     document.querySelectorAll('#detail button').forEach(b => b.classList.toggle('on', b.dataset.v === S.d));
     document.querySelectorAll('#timeviews button').forEach((b, i) => b.classList.toggle('on', i === S.tv));
+    document.querySelectorAll('#tradeviews button').forEach((b, i) => b.classList.toggle('on', i === S.xv));
     $('.main').classList.add('loading');
     let D;
     try { D = await loadSave(S.s); } catch (err) { $('#head').innerHTML = `<div class=empty>Could not load ${esc(IX.saves[S.s].file)} (${esc(err.message)}).</div>`; return; }
@@ -655,6 +720,11 @@ GOODS_JS = r"""
       const opt = timeOption(g);
       if (opt) chart('time').setOption(opt, true);
     }
+    const tro = tradeOption(D, g);
+    document.getElementById('tradechart').style.height = tro.height + 'px';
+    const tc = chart('tradechart');
+    tc.resize();
+    tc.setOption(tro.option, true);
     const reg = regionOption(D, g);
     document.getElementById('regions').style.height = reg.height + 'px';
     const rc = chart('regions');
@@ -689,6 +759,7 @@ GOODS_JS = r"""
     $('#region').addEventListener('change', e => { S.r = Number(e.target.value); render(); });
     document.querySelectorAll('#detail button').forEach(b => b.addEventListener('click', () => { S.d = b.dataset.v; render(); }));
     document.querySelectorAll('#timeviews button').forEach((b, i) => b.addEventListener('click', () => { S.tv = i; render(); }));
+    document.querySelectorAll('#tradeviews button').forEach((b, i) => b.addEventListener('click', () => { S.xv = i; render(); }));
     $('#search').addEventListener('input', () => loadSave(S.s).then(buildList));
     $('#search').addEventListener('keydown', e => {
       const items = [...document.querySelectorAll('.glist a')];
@@ -719,7 +790,7 @@ GOODS_JS = r"""
     window.addEventListener('popstate', () => { readHash(); render(); });
     window.addEventListener('hashchange', () => { readHash(); render(); });
     render();
-    loadData('goods/summary.js').then(s => { SUM = s; const opt = timeOption(S.g); if (opt) chart('time').setOption(opt, true); }).catch(() => {});
+    loadData('goods/summary.js').then(s => { SUM = s; render(); }).catch(() => {});
   }
   init();
 })();
@@ -771,6 +842,14 @@ def goods_page_html(run_name: str, years: tuple[int, int]) -> str:
     demand (months) or its supply + demand of the good (price, fill). Price ÷ the good's base price (dashed: the normal price and 1×); months = the
     market's stock of the good ÷ its demand, 24 or more reads 24 (dashed: normal); fill = its stock ÷ its stockpile cap, the same cap for every
     good, so it shows which markets are full, not how long a stock lasts. The dashed vertical line marks the chosen save.</p></section>
+  <section class=card id=trade><header><h3>Trade: merchants and burghers</h3><div class=views id=tradeviews><button type=button>Units moved</button><button type=button>Share of what is made</button><button type=button>Where it lands</button><button type=button>Price where it lands and leaves</button><button type=button>By region, this save</button></div></header>
+    <div id=tradechart class=chart style="height:340px"></div>
+    <p class=caption>Two ways this good moves between markets. Merchants: the routes countries run on their merchant capacity. Burghers:
+    what the burghers of a market carry on their own. Units per month, the world over the run; as a share of the world's production of
+    the good. Where it lands: the importing market's
+    state before the imports; a glut is 12 months or more of its own use in stock at a price under 0.7× base, a shortage under 3
+    months or a price at the base price or above (share of the value moved). Prices are ÷ the base price, weighted by the value moved (dashed across: the normal price). By region: units into and out
+    of each world region's markets in the chosen save. All goods together: <a href="trade.html#trade_health">Trade</a>.</p></section>
   <section class=card><header><h3>By world region</h3></header><div id=regions class=chart style="height:320px"></div>
     <p class=caption>Value made and used per world region in the chosen save. Click a region to show only it (again for the world).</p></section>
   <!--pp-moved-sections-->

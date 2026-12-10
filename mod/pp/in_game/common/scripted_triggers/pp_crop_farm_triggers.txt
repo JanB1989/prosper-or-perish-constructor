@@ -366,6 +366,267 @@ pp_enclosed_sheep_walks_new_sites = {
 	}
 }
 
+pp_terraced_coffee_grove_new_sites = {
+	is_ownable = yes
+	OR = {
+		climate = tropical
+		climate = ha1300_climate_tropical_monsoon
+	}
+	OR = {
+		topography = hills
+		topography = mountains
+	}
+	OR = {
+		has_location_modifier = pp_wb_fertility_high
+		has_location_modifier = pp_wb_fertility_very_high
+	}
+}
+
+pp_market_cotton_farm_new_sites = {
+	is_ownable = yes
+	OR = {
+		has_location_modifier = pp_wb_fertility_moderate
+		has_location_modifier = pp_wb_fertility_high
+		has_location_modifier = pp_wb_fertility_very_high
+	}
+	NOT = {
+		OR = {
+			vegetation = jungle
+			vegetation = ha1300_veg_swamp
+			vegetation = ha1300_veg_tundra
+			vegetation = sparse
+			vegetation = desert
+		}
+	}
+	OR = {
+		AND = {
+			OR = {
+				climate = subtropical
+				climate = ha1300_climate_subtropical_monsoon
+				climate = ha1300_climate_savanna
+				climate = hot_semi_arid
+				climate = ha1300_climate_continental_monsoon
+			}
+			OR = {
+				topography = flatland
+				topography = ha1300_topo_rolling
+				topography = ha1300_topo_valleys
+				topography = ha1300_topo_floodplains
+				topography = ha1300_topo_deltas
+			}
+		}
+		AND = {
+			OR = {
+				climate = subtropical
+				climate = ha1300_climate_subtropical_monsoon
+				climate = hot_semi_arid
+			}
+			topography = hills
+			OR = {
+				has_location_modifier = pp_wb_fertility_high
+				has_location_modifier = pp_wb_fertility_very_high
+			}
+		}
+		AND = {
+			climate = hot_semi_arid
+			topography = plateau
+		}
+		AND = {
+			OR = {
+				climate = mediterranean
+				climate = arid
+				climate = cold_arid
+				climate = cold_semi_arid
+				climate = ha1300_climate_dry_summer_continental
+			}
+			OR = {
+				pp_navigation_has_river = yes
+				AND = {
+					climate = mediterranean
+					is_coastal = yes
+				}
+			}
+			OR = {
+				topography = flatland
+				topography = ha1300_topo_rolling
+				topography = ha1300_topo_valleys
+				topography = ha1300_topo_floodplains
+				topography = ha1300_topo_deltas
+			}
+		}
+	}
+}
+
+pp_regulated_sericulture_farm_new_sites = {
+	is_ownable = yes
+	OR = {
+		climate = mediterranean
+		climate = subtropical
+	}
+	OR = {
+		vegetation = farmland
+		vegetation = ha1300_veg_marsh
+	}
+	OR = {
+		has_location_modifier = pp_wb_fertility_high
+		has_location_modifier = pp_wb_fertility_very_high
+	}
+}
+
+pp_trapiche_sugarcane_farm_new_sites = {
+	is_ownable = yes
+	OR = {
+		has_location_modifier = pp_wb_fertility_moderate
+		has_location_modifier = pp_wb_fertility_high
+		has_location_modifier = pp_wb_fertility_very_high
+	}
+	NOT = {
+		OR = {
+			vegetation = desert
+			vegetation = sparse
+			vegetation = ha1300_veg_scrubland
+			vegetation = ha1300_veg_tundra
+			vegetation = ha1300_veg_coniferous_forest
+			vegetation = ha1300_veg_savanna
+		}
+	}
+	OR = {
+		AND = {
+			OR = {
+				climate = tropical
+				climate = ha1300_climate_tropical_monsoon
+				climate = ha1300_climate_savanna
+				climate = ha1300_climate_subtropical_monsoon
+			}
+			OR = {
+				AND = {
+					is_coastal = yes
+					OR = {
+						topography = flatland
+						topography = ha1300_topo_rolling
+						topography = ha1300_topo_valleys
+						topography = ha1300_topo_floodplains
+						topography = ha1300_topo_deltas
+						topography = wetlands
+						topography = hills
+					}
+				}
+				AND = {
+					OR = {
+						pp_navigation_river_level_3 = yes
+						pp_navigation_river_level_4 = yes
+						pp_navigation_river_level_5 = yes
+					}
+					OR = {
+						topography = flatland
+						topography = ha1300_topo_rolling
+						topography = ha1300_topo_valleys
+						topography = ha1300_topo_floodplains
+						topography = ha1300_topo_deltas
+						topography = wetlands
+					}
+					NOT = {
+						vegetation = jungle
+					}
+				}
+			}
+		}
+		AND = {
+			OR = {
+				climate = subtropical
+				climate = arid
+				climate = hot_semi_arid
+			}
+			OR = {
+				topography = ha1300_topo_floodplains
+				topography = ha1300_topo_deltas
+			}
+			OR = {
+				pp_navigation_river_level_3 = yes
+				pp_navigation_river_level_4 = yes
+				pp_navigation_river_level_5 = yes
+			}
+		}
+	}
+}
+
+pp_tea_sorting_garden_new_sites = {
+	is_ownable = yes
+	OR = {
+		climate = subtropical
+		climate = ha1300_climate_subtropical_monsoon
+	}
+	OR = {
+		topography = hills
+		topography = mountains
+	}
+	OR = {
+		vegetation = forest
+		vegetation = ha1300_veg_mixed_forest
+		vegetation = ha1300_veg_coniferous_forest
+		vegetation = ha1300_veg_marsh
+	}
+}
+
+pp_market_tobacco_farm_new_sites = {
+	is_ownable = yes
+	OR = {
+		has_location_modifier = pp_wb_fertility_high
+		has_location_modifier = pp_wb_fertility_very_high
+	}
+	OR = {
+		climate = subtropical
+		climate = ha1300_climate_subtropical_monsoon
+		climate = tropical
+		climate = ha1300_climate_tropical_monsoon
+		climate = ha1300_climate_savanna
+		climate = ha1300_climate_continental_monsoon
+		climate = hot_semi_arid
+	}
+	OR = {
+		topography = flatland
+		topography = ha1300_topo_rolling
+		topography = ha1300_topo_valleys
+		topography = ha1300_topo_floodplains
+		topography = hills
+	}
+	NOT = {
+		OR = {
+			vegetation = desert
+			vegetation = sparse
+			vegetation = ha1300_veg_scrubland
+			vegetation = ha1300_veg_tundra
+			vegetation = ha1300_veg_swamp
+			vegetation = jungle
+		}
+	}
+}
+
+pp_vineyard_estate_new_sites = {
+	is_ownable = yes
+	climate = mediterranean
+	OR = {
+		topography = hills
+		topography = ha1300_topo_valleys
+		topography = ha1300_topo_rolling
+	}
+	NOT = {
+		OR = {
+			vegetation = desert
+			vegetation = sparse
+			vegetation = ha1300_veg_swamp
+			vegetation = ha1300_veg_marsh
+			vegetation = jungle
+			vegetation = ha1300_veg_tundra
+		}
+	}
+	OR = {
+		has_location_modifier = pp_wb_fertility_moderate
+		has_location_modifier = pp_wb_fertility_high
+		has_location_modifier = pp_wb_fertility_very_high
+	}
+}
+
 pp_rice_native_country = {
 	original_capital ?= {
 		OR = {

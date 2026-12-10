@@ -1724,17 +1724,16 @@ def test_target_raw_material_producers_have_no_input_base_methods() -> None:
 
 
 def test_slave_plantation_replacements_keep_site_trigger_owner_allow_and_farm_capacity() -> None:
-    # 2026-11-27 (Jan): the site is the crop's RGO or its climate gate (scripted trigger), the owner rule sits in allow
-    # (the engine re-checks location_potential on an owner change and would remove the plantation).
+    # 2026-11-27 (Jan): the site is the crop's RGO or its climate gate (scripted trigger). Since 2026-12-10 (Jan: no
+    # owner rule, location attributes only) the plantation has no allow block.
     for building, good in SLAVE_PLANTATION_REPLACEMENTS.items():
         blueprint = _load_blueprint(building)
         body = blueprint["building"]["body"]
 
         assert blueprint["building"]["mode"] == "REPLACE"
         potential = body.split("location_potential = {", 1)[1].split("\n}", 1)[0]
-        allow = body.split("allow = {", 1)[1].split("\n}", 1)[0]
         assert potential.strip() == f"pp_{good}_plantation_site = yes"
-        assert allow.strip() == "pp_plantation_owner_allowed = yes"
+        assert "allow = {" not in body and "pp_plantation_owner_allowed" not in body
         assert "pop_type = slaves" in body
         assert "slaves_goods" in body
         assert f"max_levels = farm_capacity_max_{building}" in body
@@ -1755,30 +1754,16 @@ def test_plantation_site_triggers_keep_the_rgo_and_carry_no_owner_term() -> None
             assert term not in site, (good, term)  # static location classes only
 
 
-# The six free sugar, cotton and tobacco farms stand on their plantation's climate site in colonies and on the raw
-# material anywhere (2026-12-09, Jan; constructor AGENTS.md "North America Settlement Set").
-COLONIAL_SITE_FARMS = {
-    "tobacco_farm": "pp_tobacco_plantation_site",
-    "market_tobacco_farm": "pp_tobacco_plantation_site",
-    "sugarcane_farm": "pp_sugar_plantation_site",
-    "trapiche_sugarcane_farm": "pp_sugar_plantation_site",
-    "cotton_farm": "pp_cotton_plantation_site",
-    "market_cotton_farm": "pp_cotton_plantation_site",
-}
-
-
+# Cash-crop sites (2026-12-10, Jan: location attributes only, no region and no owner rule): a farm stands on its raw
+# material (Resource Sites come with it) and on the sites its tier and the tiers below it add
+# (pp_<building>_new_sites, config/crop_farms.toml [[site_lines]]; tests/test_staple_sites.py checks the rules).
 def _has_crop_gate(building: str, body: str, good: str) -> bool:
-    if building in COLONIAL_SITE_FARMS:
-        site = COLONIAL_SITE_FARMS[building]
-        return bool(
-            re.search(rf"location_potential\s*=\s*\{{\s*OR\s*=\s*\{{\s*raw_material\s*=\s*goods:{good}\s*AND\s*=\s*\{{\s*{site}\s*=\s*yes\s*OR\s*=\s*\{{\s*continent\s*=\s*continent:america\s*continent\s*=\s*continent:oceania\s*\}}\s*\}}\s*\}}\s*\}}", body)
-            and re.search(
-                rf"allow\s*=\s*\{{\s*OR\s*=\s*\{{\s*raw_material\s*=\s*goods:{good}\s*"
-                rf"pp_plantation_owner_allowed\s*=\s*yes\s*NOT\s*=\s*\{{\s*{site}\s*=\s*yes\s*\}}",
-                body,
-            )
-        )
-    return bool(re.search(rf"location_potential\s*=\s*\{{\s*raw_material\s*=\s*goods:{good}\s*\}}", body))
+    if re.search(r"is_overseas_for_owner|pp_plantation_owner_allowed|continent\s*=", body):
+        return False
+    return bool(
+        re.search(rf"location_potential\s*=\s*\{{\s*raw_material\s*=\s*goods:{good}\s*\}}", body)
+        or re.search(rf"location_potential\s*=\s*\{{\s*OR\s*=\s*\{{\s*raw_material\s*=\s*goods:{good}\s*(pp_\w+_new_sites\s*=\s*yes\s*)+\}}", body)
+    )
 
 
 def test_non_slave_crop_farms_are_default_rgo_laborer_buildings() -> None:

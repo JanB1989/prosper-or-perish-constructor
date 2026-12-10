@@ -21,31 +21,13 @@ construction_demand = workshop_construction
 ai_forbid_shutdown = no
 important_for_AI = no
 
-# Colonies (2026-12-09, Jan: cash-crop farms on more sites, as the crop farms have): the raw material anywhere,
-# and in the Americas and Oceania also the slave plantation's climate site, for colonial owners (allow). The
-# Old World keeps the old rule; the first version listed the farm on every warm Old World location (Discord).
-# The NOT and NOR lines let a Resource Site of the crop through (outside the climate, or in the Old World).
+# Sites (2026-12-10, Jan: location attributes only, no region and no owner rule): the raw material (its
+# Resource Sites come with it), and what this tier and the tiers below it add (pp_<building>_new_sites,
+# config/crop_farms.toml [[site_lines]]; research pp_workspace/cash_crop_sites).
 location_potential = {
     OR = {
         OR = { raw_material = goods:sugar pp_great_site_allows_sugar_age_3 = yes }
-        AND = {
-            pp_gs_age3_sugar__pp_sugar_plantation_site = yes
-            OR = {
-                continent = continent:america
-                continent = continent:oceania
-            }
-        }
-    }
-}
-allow = {
-    OR = {
-        raw_material = goods:sugar
-        pp_plantation_owner_allowed = yes
-        NOT = { pp_sugar_plantation_site = yes }
-        NOR = {
-            continent = continent:america
-            continent = continent:oceania
-        }
+        pp_trapiche_sugarcane_farm_new_sites = yes
     }
 }
 

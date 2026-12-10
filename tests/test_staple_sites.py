@@ -41,7 +41,11 @@ SITE_KEYS = frozenset({
     "AND", "OR", "NOT", "NOR", "is_ownable", "climate", "vegetation", "topography", "has_river", "is_coastal",
     "is_adjacent_to_lake", "raw_material", "region", "continent", "sub_continent", "area", "has_location_modifier",
     "pp_general_farmable_food_location_potential", "pp_pasture_friendly_location_potential",
+    # cash-crop sites (2026-12-10): rivers by size
+    "pp_navigation_has_river", *(f"pp_navigation_river_level_{n}" for n in range(1, 6)),
 })
+# cash-crop lines in [[site_lines]] (2026-12-10, Jan: by location attributes only; not staples, so no store sentence)
+CASH_CROP_LINES = frozenset({"coffee", "cotton", "silk", "sugar", "tea", "tobacco", "wine"})
 
 
 @pytest.fixture(scope="module")
@@ -133,7 +137,7 @@ def test_site_rules_name_only_lasting_location_attributes(table: crop_farms.Crop
         assert body.entries[0].key == "is_ownable", name
         assert _keys(body) <= SITE_KEYS, f"{name}: {sorted(_keys(body) - SITE_KEYS)}"
         modifiers = re.findall(r"has_location_modifier\s*=\s*(\S+)", TRIGGERS.read_text(encoding="utf-8-sig"))
-        assert all(key.startswith("pp_wb_soil_") for key in modifiers)
+        assert all(key.startswith(("pp_wb_soil_", "pp_wb_fertility_")) for key in modifiers)
 
 
 def test_every_new_sites_trigger_is_used_from_its_tier_on(table: crop_farms.CropTable) -> None:
@@ -150,8 +154,9 @@ def test_every_new_sites_trigger_is_used_from_its_tier_on(table: crop_farms.Crop
 
 def test_wider_tiers_say_where_they_can_be_built(table: crop_farms.CropTable) -> None:
     stages = [crop.sites[tier] for crop in table.crops for tier in crop.sites] + crop_farms.site_lines(table)
+    cash = {str(item["building"]) for item in table.raw.get("site_lines", []) if item.get("line") in CASH_CROP_LINES}
     for stage in stages:
         desc = _blueprint(stage.building)["localization"]["entries"][f"{stage.building}_desc"]
         assert "It can also be built" in desc, stage.building
-        assert desc.endswith(provisioning.STORE_DESC), stage.building
+        assert stage.building in cash or desc.endswith(provisioning.STORE_DESC), stage.building
         assert not re.search(r"\d", re.sub(r"\[[^\]]*\]", "", desc)), stage.building   # no numbers outside links

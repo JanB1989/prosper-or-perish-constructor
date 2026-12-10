@@ -1,100 +1,182 @@
-﻿# Prosper or Perish - where the three slave plantations may stand (2026-11-27, Jan: relax them by climate, well
-# scoped; hand-written). Location scope. Static World Builder classes only (climate, topography, vegetation,
-# fertility, river, coast), never ownership: the owner rule is pp_plantation_owner_allowed, read in allow (the engine
-# re-checks location_potential when a location changes owner and removes the building).
-# A location whose raw material is the crop always qualifies (the old rule). Counts and the historical zones:
-# constructor AGENTS.md "Colonial Plantations and Cash-Crop Trade".
+﻿# Prosper or Perish - where the three slave plantations may stand (2026-12-10, Jan: location attributes only,
+# no region and no owner rule; written by pp_workspace/cash_crop_sites/apply_sites.py from specs/<crop>.json,
+# research in pp_workspace/cash_crop_sites/research). Location scope, static classes only.
 
-# Sugar cane: frost-free humid tropics on low ground by the sea or a river (mills, boiling houses, shipping);
-# subtropical only on river lowlands (Louisiana, the Nile and Ganges deltas). Rainforest only on the sea coast.
+# Where the raw material is sugar or on a sugar Resource Site, and on the same hot, wet land as the trapiche farms, but not in the irrigated deserts.
 pp_sugar_plantation_site = {
 	OR = {
 		raw_material = goods:sugar
 		AND = {
-			OR = { topography = flatland topography = ha1300_topo_rolling topography = ha1300_topo_valleys topography = ha1300_topo_floodplains topography = ha1300_topo_deltas topography = wetlands }
-			NOR = {
-				vegetation = desert
-				vegetation = sparse
-				vegetation = ha1300_veg_scrubland
-				vegetation = ha1300_veg_tundra
-				has_location_modifier = pp_wb_fertility_very_low
-			}
-			OR = {
-				is_coastal = yes
-				pp_navigation_has_river = yes
-			}
-			OR = {
-				AND = {
-					OR = { climate = tropical climate = ha1300_climate_tropical_monsoon climate = ha1300_climate_savanna }
-					OR = {
-						NOT = { vegetation = jungle }
-						pp_is_sea_coast = yes
-					}
-				}
-				AND = {
-					OR = { climate = subtropical climate = ha1300_climate_subtropical_monsoon }
-					OR = { topography = ha1300_topo_floodplains topography = ha1300_topo_deltas topography = wetlands }
-					NOT = { vegetation = jungle }
-				}
-			}
-		}
-	}
-}
-
-# Cotton: warm with a dry season (the American South, the Brazilian north-east, Mexico, India, the Levant);
-# arid land only along a river (Egypt, the Peruvian coast, Central Asia's oases).
-pp_cotton_plantation_site = {
-	OR = {
-		raw_material = goods:cotton
-		AND = {
-			NOR = {
-				vegetation = desert
-				vegetation = jungle
-				vegetation = ha1300_veg_coniferous_forest
-				vegetation = ha1300_veg_swamp
-				has_location_modifier = pp_wb_fertility_very_low
-			}
-			OR = {
-				AND = {
-					OR = { climate = subtropical climate = ha1300_climate_subtropical_monsoon climate = ha1300_climate_savanna climate = ha1300_climate_tropical_monsoon climate = hot_semi_arid climate = mediterranean }
-					OR = { topography = flatland topography = ha1300_topo_rolling topography = ha1300_topo_valleys topography = ha1300_topo_floodplains topography = ha1300_topo_deltas topography = plateau }
-				}
-				AND = {
-					OR = { climate = arid climate = hot_semi_arid }
-					pp_navigation_has_river = yes
-					OR = { topography = flatland topography = ha1300_topo_rolling topography = ha1300_topo_valleys topography = ha1300_topo_floodplains topography = ha1300_topo_deltas }
-				}
-			}
-		}
-	}
-}
-
-# Tobacco: warm, frost-free growing season on good soil, flat land or hills (the Chesapeake, Cuba, Bahia, Macedonia).
-pp_tobacco_plantation_site = {
-	OR = {
-		raw_material = goods:tobacco
-		AND = {
-			OR = { climate = tropical climate = ha1300_climate_tropical_monsoon climate = ha1300_climate_savanna climate = subtropical climate = ha1300_climate_subtropical_monsoon climate = mediterranean }
-			OR = { topography = flatland topography = ha1300_topo_rolling topography = ha1300_topo_valleys topography = ha1300_topo_floodplains topography = ha1300_topo_deltas topography = hills }
-			NOR = {
-				vegetation = desert
-				vegetation = sparse
-				vegetation = ha1300_veg_scrubland
-				vegetation = ha1300_veg_tundra
-				vegetation = ha1300_veg_swamp
-				vegetation = ha1300_veg_marsh
-				vegetation = jungle
-			}
 			OR = {
 				has_location_modifier = pp_wb_fertility_moderate
 				has_location_modifier = pp_wb_fertility_high
 				has_location_modifier = pp_wb_fertility_very_high
 			}
+			NOT = {
+				OR = {
+					vegetation = desert
+					vegetation = sparse
+					vegetation = ha1300_veg_scrubland
+					vegetation = ha1300_veg_tundra
+					vegetation = ha1300_veg_coniferous_forest
+					vegetation = ha1300_veg_savanna
+				}
+			}
+			OR = {
+				AND = {
+					OR = {
+						climate = tropical
+						climate = ha1300_climate_tropical_monsoon
+						climate = ha1300_climate_savanna
+						climate = ha1300_climate_subtropical_monsoon
+					}
+					OR = {
+						AND = {
+							is_coastal = yes
+							OR = {
+								topography = flatland
+								topography = ha1300_topo_rolling
+								topography = ha1300_topo_valleys
+								topography = ha1300_topo_floodplains
+								topography = ha1300_topo_deltas
+								topography = wetlands
+								topography = hills
+							}
+						}
+						AND = {
+							OR = {
+								pp_navigation_river_level_3 = yes
+								pp_navigation_river_level_4 = yes
+								pp_navigation_river_level_5 = yes
+							}
+							OR = {
+								topography = flatland
+								topography = ha1300_topo_rolling
+								topography = ha1300_topo_valleys
+								topography = ha1300_topo_floodplains
+								topography = ha1300_topo_deltas
+								topography = wetlands
+							}
+							NOT = {
+								vegetation = jungle
+							}
+						}
+					}
+				}
+				AND = {
+					climate = subtropical
+					OR = {
+						topography = ha1300_topo_floodplains
+						topography = ha1300_topo_deltas
+					}
+					OR = {
+						pp_navigation_river_level_3 = yes
+						pp_navigation_river_level_4 = yes
+						pp_navigation_river_level_5 = yes
+					}
+				}
+			}
 		}
 	}
 }
 
-# Owner rule (unchanged from the old location_potential): overseas for the owner, or a colonial subject's land.
+# Where the raw material is cotton or on a cotton Resource Site, and on the market cotton land of the warm climates with a wet and a dry season; not in dry-summer, cold-winter or desert lands.
+pp_cotton_plantation_site = {
+	OR = {
+		raw_material = goods:cotton
+		AND = {
+			OR = {
+				has_location_modifier = pp_wb_fertility_moderate
+				has_location_modifier = pp_wb_fertility_high
+				has_location_modifier = pp_wb_fertility_very_high
+			}
+			NOT = {
+				OR = {
+					vegetation = jungle
+					vegetation = ha1300_veg_swamp
+					vegetation = ha1300_veg_tundra
+					vegetation = sparse
+					vegetation = desert
+				}
+			}
+			OR = {
+				climate = subtropical
+				climate = ha1300_climate_subtropical_monsoon
+				climate = ha1300_climate_savanna
+				climate = hot_semi_arid
+			}
+			OR = {
+				AND = {
+					OR = {
+						topography = flatland
+						topography = ha1300_topo_rolling
+						topography = ha1300_topo_valleys
+						topography = ha1300_topo_floodplains
+						topography = ha1300_topo_deltas
+					}
+				}
+				AND = {
+					topography = hills
+					OR = {
+						has_location_modifier = pp_wb_fertility_high
+						has_location_modifier = pp_wb_fertility_very_high
+					}
+					NOT = {
+						climate = ha1300_climate_savanna
+					}
+				}
+				AND = {
+					topography = plateau
+					climate = hot_semi_arid
+				}
+			}
+		}
+	}
+}
+
+# Where the raw material is tobacco or on a tobacco Resource Site, and on the market tobacco land of the humid warm climates by the sea or a river.
+pp_tobacco_plantation_site = {
+	OR = {
+		raw_material = goods:tobacco
+		AND = {
+			OR = {
+				has_location_modifier = pp_wb_fertility_high
+				has_location_modifier = pp_wb_fertility_very_high
+			}
+			OR = {
+				climate = subtropical
+				climate = ha1300_climate_subtropical_monsoon
+				climate = tropical
+				climate = ha1300_climate_tropical_monsoon
+				climate = ha1300_climate_savanna
+			}
+			OR = {
+				topography = flatland
+				topography = ha1300_topo_rolling
+				topography = ha1300_topo_valleys
+				topography = ha1300_topo_floodplains
+				topography = hills
+			}
+			NOT = {
+				OR = {
+					vegetation = desert
+					vegetation = sparse
+					vegetation = ha1300_veg_scrubland
+					vegetation = ha1300_veg_tundra
+					vegetation = ha1300_veg_swamp
+					vegetation = jungle
+				}
+			}
+			OR = {
+				is_coastal = yes
+				pp_navigation_has_river = yes
+			}
+		}
+	}
+}
+
+# Owner rule of the Settlement (settlement_building allow): overseas for the owner, or a colonial subject's
+# land. No crop building reads it since 2026-12-10.
 pp_plantation_owner_allowed = {
 	OR = {
 		is_overseas_for_owner = yes

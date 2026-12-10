@@ -16,13 +16,18 @@ megalopolis = yes
 obsolete = tea_garden
 build_time = village_build_time
 
+# Sites (2026-12-10, Jan: location attributes only, no region and no owner rule): the raw material (its
+# Resource Sites come with it), and what this tier and the tiers below it add (pp_<building>_new_sites,
+# config/crop_farms.toml [[site_lines]]; research pp_workspace/cash_crop_sites).
 location_potential = {
-    OR = { raw_material = goods:tea pp_great_site_allows_tea_age_3 = yes }
+    OR = {
+        OR = { raw_material = goods:tea pp_great_site_allows_tea_age_3 = yes }
+        pp_tea_sorting_garden_new_sites = yes
+    }
 }
 
 construction_demand = basic_construction_needs
 ai_forbid_shutdown = no
-forbidden_for_estates = no
 important_for_AI = no
 
 unique_production_methods = {
@@ -93,6 +98,7 @@ modifier = {
 	local_tea_output_modifier = 0.0024 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_tea

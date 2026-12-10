@@ -55,31 +55,13 @@ building:
     important_for_AI = no
     can_close = yes
 
-    # Colonies (2026-12-09, Jan: cash-crop farms on more sites, as the crop farms have): the raw material anywhere,
-    # and in the Americas and Oceania also the slave plantation's climate site, for colonial owners (allow). The
-    # Old World keeps the old rule; the first version listed the farm on every warm Old World location (Discord).
-    # The NOT and NOR lines let a Resource Site of the crop through (outside the climate, or in the Old World).
+    # Sites (2026-12-10, Jan: location attributes only, no region and no owner rule): the raw material (its
+    # Resource Sites come with it), and what this tier and the tiers below it add (pp_<building>_new_sites,
+    # config/crop_farms.toml [[site_lines]]; research pp_workspace/cash_crop_sites).
     location_potential = {
         OR = {
             raw_material = goods:sugar
-            AND = {
-                pp_sugar_plantation_site = yes
-                OR = {
-                    continent = continent:america
-                    continent = continent:oceania
-                }
-            }
-        }
-    }
-    allow = {
-        OR = {
-            raw_material = goods:sugar
-            pp_plantation_owner_allowed = yes
-            NOT = { pp_sugar_plantation_site = yes }
-            NOR = {
-                continent = continent:america
-                continent = continent:oceania
-            }
+            pp_trapiche_sugarcane_farm_new_sites = yes
         }
     }
 
@@ -145,7 +127,7 @@ advancements:
 localization:
   entries:
     trapiche_sugarcane_farm: Trapiche Sugarcane Farm
-    trapiche_sugarcane_farm_desc: Trapiche farms press fresh cane with wooden rollers, then boil the juice in pans and clay molds before it spoils.
+    trapiche_sugarcane_farm_desc: "Trapiche farms press fresh cane with wooden rollers, then boil the juice in pans and clay molds before it spoils. It can also be built on fertile, hot and wet lowlands and coastal hills by the sea or a great river, but not on open savanna; in drier or milder lands only on the floodplains and deltas of a great river."
     trapiche_sugarcane_farm_slot_0: Cane Fields
     trapiche_sugarcane_farm_slot_1: Boiling
     trapiche_sugarcane_farm_slot_2: Trapiche Pressing

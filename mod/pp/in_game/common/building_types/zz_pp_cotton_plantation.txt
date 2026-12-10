@@ -13,9 +13,6 @@ custom_tags = { farming_capacity }
 location_potential = {
     pp_gs_age3_cotton__pp_cotton_plantation_site = yes
 }
-allow = {
-    pp_plantation_owner_allowed = yes
-}
 
 rural_settlement = yes
 town = yes
@@ -28,9 +25,9 @@ unique_production_methods = {
     pp_cotton_plantation_base_cotton = {
         icon_type = building_type
         icon = cotton_plantation
-        manual_labor = 0.18
+        manual_labor = 0.25
         produced = cotton
-        output = 0.300
+        output = 0.420 # 2026-12-04 (Jan): x1.4, the slave plantation's edge (0.300)
         category = building_maintenance
     }
 }
@@ -51,7 +48,7 @@ unique_production_methods = {
         tools = 0.056 # ginning rollers (0.032)
         manual_labor = 0.096
         produced = cotton
-        output = 0.667
+        output = 0.934 # 2026-12-04 (Jan): x1.4, inputs kept (0.667)
         category = building_maintenance
     }
 }
@@ -77,6 +74,7 @@ modifier = {
 }
 construction_demand = plantation_construction
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_cotton

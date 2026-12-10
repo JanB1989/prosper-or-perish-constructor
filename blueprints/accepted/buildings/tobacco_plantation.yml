@@ -36,9 +36,6 @@ building:
     location_potential = {
         pp_tobacco_plantation_site = yes
     }
-    allow = {
-        pp_plantation_owner_allowed = yes
-    }
 
     rural_settlement = yes
     town = yes

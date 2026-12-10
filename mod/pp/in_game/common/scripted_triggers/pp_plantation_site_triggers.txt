@@ -175,11 +175,3 @@ pp_tobacco_plantation_site = {
 	}
 }
 
-# Owner rule of the Settlement (settlement_building allow): overseas for the owner, or a colonial subject's
-# land. No crop building reads it since 2026-12-10.
-pp_plantation_owner_allowed = {
-	OR = {
-		is_overseas_for_owner = yes
-		owner ?= { is_colonial_subject = yes }
-	}
-}

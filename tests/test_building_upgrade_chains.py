@@ -1752,8 +1752,7 @@ def test_plantation_site_triggers_keep_the_rgo_and_carry_no_owner_term() -> None
         encoding="utf-8-sig"
     )
     text = re.sub(r"#[^\n]*", "", text)
-    owner_rule = text.split("pp_plantation_owner_allowed = {", 1)[1]
-    assert "is_overseas_for_owner = yes" in owner_rule and "is_colonial_subject = yes" in owner_rule
+    assert "pp_plantation_owner_allowed" not in text  # the Settlement lost its owner rule too (2026-12-10)
     for good in SLAVE_PLANTATION_REPLACEMENTS.values():
         site = text.split(f"pp_{good}_plantation_site = {{", 1)[1].split("\npp_", 1)[0]
         assert f"raw_material = goods:{good}" in site  # every RGO site of the crop stays a site
@@ -2159,3 +2158,14 @@ def test_marble_output_localization_uses_dedicated_quarry_chain() -> None:
     assert any("marble_quarry" in line for line in marble_lines)
     assert any("marble_saw_yard" in line for line in marble_lines)
     assert not any("mining_village" in line for line in marble_lines)
+
+
+def test_settlement_has_no_region_or_owner_rule() -> None:
+    """Jan 2026-12-10: the Settlement stands wherever a location is that empty, no continent and no owner rule."""
+    body = (ROOT / "mod" / "pp" / "in_game" / "common" / "building_types" / "zz_pp_settlement_building.txt").read_text(
+        encoding="utf-8-sig"
+    )
+    body = re.sub(r"#[^\n]*", "", body)
+    assert "location_population_percentage < 0.1" in body
+    for term in ("continent", "is_overseas_for_owner", "is_colonial_subject", "pp_plantation_owner_allowed", "allow = {"):
+        assert term not in body, term

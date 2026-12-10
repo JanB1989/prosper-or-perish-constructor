@@ -190,6 +190,10 @@ class RunData:
     # empty when no snapshot has the engine tables disease_deaths / disease_outbreak_locations
     disease: pl.DataFrame = field(default_factory=pl.DataFrame)
     disease_locations: pl.DataFrame = field(default_factory=pl.DataFrame)
+    # the wars every save keeps with their losses so far (run_report_war.load_wars); empty without the engine table
+    wars: pl.DataFrame = field(default_factory=pl.DataFrame)
+    # the game rules of the run (game_rules.setting of the last save that has them)
+    game_rules: list[str] = field(default_factory=list)
 
     @property
     def investment_prices(self) -> str:
@@ -372,6 +376,15 @@ def load_run(dataset: Path, playthrough: str | None = None, labels: Labels | Non
     from prosper_or_perish_constructor.run_report_disease import load_disease
 
     run.disease_locations, run.disease = load_disease(dataset, playthrough, wanted, locations)
+    from prosper_or_perish_constructor.run_report_war import load_wars
+
+    run.wars = load_wars(dataset, playthrough, wanted)
+    rules = _scan_optional(dataset, "game_rules", playthrough)
+    if rules is not None:
+        got = rules.filter(pl.col("snapshot_id").is_in(wanted)).select("snapshot_id", "setting").collect()
+        if not got.is_empty():
+            last = [s for s in wanted if s in set(got["snapshot_id"].to_list())][-1]
+            run.game_rules = got.filter(pl.col("snapshot_id") == last)["setting"].to_list()
     return run
 
 
@@ -1564,7 +1577,10 @@ PAGE_CSS = """
 *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:1320px;margin:0 auto;padding:28px 16px 48px} h1{margin:0 0 4px;font-size:28px;line-height:1.2}
 h2{margin:48px 0 4px;font-size:22px} .lead{margin:0 0 16px;color:var(--muted);font-size:14px;max-width:80ch} h3{margin:0;font-size:16px}
-.muted{color:var(--muted)} nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.muted{color:var(--muted)} .settings{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.setting{font-size:12px;border:1px solid var(--line, #8883);border-radius:12px;padding:2px 9px 2px 3px}
+.setting .src{font-size:10px;font-weight:600;border-radius:9px;padding:1px 6px;margin-right:6px;background:#8a8f9833}
+.setting[data-source=pp] .src{background:#1baf7a;color:#fff} nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 nav a{padding:4px 12px;border-radius:999px;background:var(--chip);color:var(--ink);text-decoration:none;font-size:13px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:20px}
 .tile,.card{background:var(--card);border:1px solid var(--line);border-radius:10px}
@@ -1926,7 +1942,7 @@ def write_page(run: RunData, out: Path, maps: list[dict[str, str]], payload: dic
              ("budget.html", "Budget: money, buildings, jobs, countries"), ("knowledge.html", "Knowledge and work: population, technology, literacy, jobs, art"),
              ("estates.html", "Estates: satisfaction, wealth, privileges, ledger, what they build"),
              ("society.html", "Societal values and the state of the realms"),
-             ("disease.html", "Disease: deaths by disease, place and time"),
+             ("disease.html", "Disease and war: deaths by disease, place and time; soldiers and civilians killed in wars"),
              ("migration.html", "Migration: people moving, from the countryside to the towns"),
              ("sites.html", "Great sites: sites known, surveys and expeditions"),
              (MAPS_PAGE, "Maps: the run as videos")]
@@ -1960,6 +1976,7 @@ def write_page(run: RunData, out: Path, maps: list[dict[str, str]], payload: dic
 <style>{PAGE_CSS}</style></head><body><main>
 <h1>{esc(run.name)}</h1>
 <div class=muted>Prosper or Perish · observer run {start}–{end} · {run.snapshots.height} saves</div>
+{settings_row(run.game_rules)}
 <div class=tiles>{tile_html}</div>
 <nav>{goods_link}{''.join(nav)}</nav>
 {_benchmark_panel(run.benchmark_rows)}
@@ -1975,6 +1992,60 @@ def write_page(run: RunData, out: Path, maps: list[dict[str, str]], payload: dic
     path = out / "index.html"
     path.write_text(page, encoding="utf-8")
     return path
+
+
+# The game rules the main page shows (Jan, 2026-12-10): (label, source, one regex per setting it reads, default
+# settings). Source "Game" = the game's own rule, "PP" = a rule of the mod. A rule off its default is bold.
+SETTINGS = (
+    ("AI aggression", "Game", (r"^ai_(\w+)_aggression$",), ("ai_normal_aggression",)),
+    ("AI difficulty", "Game", (r"^ai_(\w+)_difficulty$",), ("ai_normal_difficulty",)),
+    ("AI personalities", "Game", (r"^ai_personalities_(\w+)$",), ("ai_personalities_historical",)),
+    ("AI choices", "Game", (r"^(historical|weighted|random)_ai_choices$",), ("historical_ai_choices",)),
+    ("Black Death", "Game", (r"^black_death_date_(\w+)$", r"^black_death_origin_(\w+)$"),
+     ("black_death_date_historical", "black_death_origin_historical")),
+    ("Colonisation and exploration", "Game", (r"^(western|all_countries)_coloni[sz]ation_only$|^all_countries_(colonize)$",
+                                              r"^(western)_exploration_only$|^all_countries_(explore)$"),
+     ("western_colonisation_only", "western_exploration_only")),
+    ("Variable harvests", "PP", (r"^pp_variable_harvest_(\w+)$",), ("pp_variable_harvest_enabled",)),
+)
+SETTING_WORDS = {"enabled": "on", "disabled": "off", "all_countries": "all countries", "colonize": "all countries",
+                 "explore": "all countries", "western": "Western nations only", "random_per_age": "random per age",
+                 "random_per_ruler": "random per ruler", "very_easy": "very easy", "very_hard": "very hard"}
+
+
+def settings_row(rules: list[str]) -> str:
+    """The run's main game rules as chips under the title; empty when the saves carry no game rules."""
+    import re
+
+    if not rules:
+        return ""
+    chips = []
+    for label, source, patterns, defaults in SETTINGS:
+        words, found = [], []
+        for pattern in patterns:
+            hit = next(((r, m) for r in rules if (m := re.match(pattern, r))), None)
+            if hit is None:
+                continue
+            setting, match = hit
+            found.append(setting)
+            word = next(g for g in match.groups() if g)
+            words.append(SETTING_WORDS.get(word, word.replace("_", " ")))
+        if not found:
+            continue
+        unique = list(dict.fromkeys(words))
+        if label == "Black Death" and len(unique) == 2:
+            text = f"date {unique[0]}, origin {unique[1]}"
+        else:
+            text = " / ".join(unique)
+        text = text[:1].upper() + text[1:]
+        changed = set(found) != set(defaults)
+        value = f"<b>{html.escape(text)}</b>" if changed else html.escape(text)
+        chips.append(f"<span class=setting data-source={source.lower()}><span class=src>{source}</span>"
+                     f"{html.escape(label)}: {value}</span>")
+    if not chips:
+        return ""
+    return (f"<div class=settings>{''.join(chips)}</div><div class=muted style='font-size:12px;margin-top:4px'>Game rules of "
+            f"the run. Game: the game's own rules; PP: rules of Prosper or Perish. Bold: changed from the default.</div>")
 
 
 def _backfill_engine_tables(repo: Path, project: Path, dataset: Path, playthrough: str, log: Callable[[str], None]) -> None:

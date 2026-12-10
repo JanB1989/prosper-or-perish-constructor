@@ -2596,6 +2596,14 @@ https://claude.ai/artifact/VLx8JeBBjhSU5ipB8TCQnw (the first version's before / 
   `great_site_markers`; the run report has the page `sites.html` (`run_report_sites.py`).
 - Tests: `test_great_sites.py`, `test_great_site_buildings.py`, `test_great_site_expeditions.py`,
   `test_run_report_sites.py`. Start market stock was rewritten by the build (site methods); no recalibration.
+- **Stalls nest since EU5 build 27086590 (2026-12-09; fixed 2026-12-10).** Vanilla `expedition_types/readme.txt`: each
+  `stall_expedition` adds one, each `resume_expedition` removes one, the expedition waits until all are resumed. Our
+  flow stalled two or three times (departure, area survey, the event's immediate) and resumed once, so every
+  expedition that pressed on stayed stuck and blocked its type for the rest of the game: run c1778a60 had 1,219 of
+  3,165 still running in 1837 (Portugal's botanical survey since 1375), 328 sites still hidden (41 in run 28166d52).
+  Now one stall per pending event, right before it (the area survey effects, on_start when the capital is already
+  surveyed); the event's after block resumes once. `test_every_hold_has_exactly_one_release` counts them. Saves
+  made since 12-09 keep their stuck expeditions.
 
 ## Level Scaling (2026-12-04, Jan; not tested in game)
 

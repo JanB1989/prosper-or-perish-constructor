@@ -6,7 +6,8 @@
 # The country keeps pp_exp_found_sites (locations whose finds are still to be told) and pp_exp_find_chain (a find
 # event is under way).
 
-# on_start: pay, fill the purse, hold at the capital until the start event names the first area.
+# on_start: pay and fill the purse. The hold until the first area is named is on_start's (one stall per pending
+# event: since EU5 build 27086590 stalls nest, each needs its own resume).
 pp_exp_depart = {
 	set_variable = { name = pp_exp_paid value = pp_exp_cost }
 	add_gold = {
@@ -28,7 +29,6 @@ pp_exp_depart = {
 		}
 	}
 	remove_variable = pp_exp_paid
-	stall_expedition = scope:expedition
 }
 
 # Event option: set out for scope:pp_exp_next, paying var:pp_exp_next_cost from the purse.

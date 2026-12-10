@@ -63,6 +63,7 @@ pp_prospecting_expedition = {
 			pp_exp_survey_home_minerals = yes
 		}
 		else = {
+			stall_expedition = scope:expedition
 			trigger_event_non_silently = pp_great_site_expeditions.1
 		}
 	}
@@ -169,6 +170,7 @@ pp_coastal_survey_expedition = {
 			pp_exp_survey_home_coastal = yes
 		}
 		else = {
+			stall_expedition = scope:expedition
 			trigger_event_non_silently = pp_great_site_expeditions.2
 		}
 	}
@@ -281,6 +283,7 @@ pp_botanical_expedition = {
 			pp_exp_survey_home_land = yes
 		}
 		else = {
+			stall_expedition = scope:expedition
 			trigger_event_non_silently = pp_great_site_expeditions.3
 		}
 	}

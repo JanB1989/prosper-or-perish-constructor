@@ -201,35 +201,60 @@ def test_every_hook_leaves_the_expedition_valid(types: dict[str, CList], effects
         assert len(branches) == 2 and all(_resolves(branch, effects) for branch in branches), key
 
 
-def test_every_event_that_holds_the_expedition_lets_it_go(events: dict[str, CList], effects: dict[str, CList]) -> None:
+def _count(body, key: str) -> int:
+    return sum(1 for e in _walk(body) if e.key == key)
+
+
+def test_every_hold_has_exactly_one_release(types: dict[str, CList], events: dict[str, CList],
+                                            effects: dict[str, CList]) -> None:
+    """Since EU5 build 27086590 stalls nest: each stall_expedition adds one, each resume_expedition removes one, and the
+    expedition stays stalled until all are resumed (vanilla expedition_types/readme.txt). So every stall is placed right
+    before the one event it waits for, and that event's after block resumes once (pp_exp_continue): on every path one
+    stall, one resume. Before the fix (two or three stalls, one resume) 1,219 expeditions of run c1778a60 never moved
+    again and blocked their type for the rest of the game."""
+    # nothing else holds the expedition: not the departure, not an event's immediate block
+    assert _count(effects["pp_exp_depart"], "stall_expedition") == 0
     held = 0
     for key, event in events.items():
         immediate = event.first("immediate")
-        stalls = isinstance(immediate, CList) and "stall_expedition" in {e.key for e in _walk(immediate)}
+        if isinstance(immediate, CList):
+            assert _count(immediate, "stall_expedition") == 0, key
         options = [entry.value for entry in event.entries if entry.key == "option"]
         assert options, key
-        if not stalls:
+        after = event.first("after")
+        if not (isinstance(after, CList) and _calls(after) == {"pp_exp_continue"}):
             assert "resume_expedition" not in {e.key for e in _walk(event)}, key
             continue
         held += 1
-        assert _calls(event.first("after")) == {"pp_exp_continue"}, key
         for option in options:
             calls = _calls(option)
             ends = any(e.key == "set_variable" and e.value == "pp_exp_end_now" for e in _walk(option))
             assert ends or calls & {"pp_exp_go_next", "pp_exp_go_home"}, (key, option)
     assert held == 6
-    # the shared pieces do what the options rely on
+    # the release: one resume, or the end
+    cont = effects["pp_exp_continue"]
+    assert _count(cont, "resume_expedition") == 1 and _count(cont, "end_expedition") == 1
     assert "add_new_waypoint" in {e.key for e in _walk(effects["pp_exp_go_next"])}
     go_home = {e.key for e in _walk(effects["pp_exp_go_home"])}
     assert "add_new_waypoint" in go_home and "pp_exp_end_now" in EFFECTS.read_text(encoding="utf-8-sig")
-    cont = {e.key for e in _walk(effects["pp_exp_continue"])}
-    assert {"end_expedition", "resume_expedition"} <= cont
-    # every area survey holds the expedition and asks where to go next
+    # the holds: every area survey, and the start when the capital is already surveyed, stall once right before the event
+    stalls = 0
     for family in gsd.FAMILIES:
         survey = effects[f"pp_exp_survey_area_{family}"]
         keys = [entry.key for entry in survey.entries]
         assert keys[-2:] == ["stall_expedition", "trigger_event_non_silently"], family
+        assert keys.count("stall_expedition") == 1, family
         assert survey.entries[-1].value in events, family
+        stalls += 1
+    for key in FAMILY_OF:
+        start = types[key].first("on_start")
+        assert _count(start, "stall_expedition") == 1, key
+        branch = next(e.value for e in start.entries if e.key == "else")
+        keys = [entry.key for entry in branch.entries]
+        assert keys == ["stall_expedition", "trigger_event_non_silently"], key
+        assert branch.entries[-1].value in events, key
+        stalls += 1
+    assert stalls == held
 
 
 def test_every_event_referenced_exists(events: dict[str, CList]) -> None:

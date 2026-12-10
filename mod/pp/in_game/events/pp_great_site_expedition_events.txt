@@ -15,7 +15,6 @@ pp_great_site_expeditions.1 = {
 	location_backdrop = { backdrop_preset = backdrop_field_survey }
 
 	immediate = {
-		stall_expedition = scope:expedition
 		capital = { save_scope_as = pp_exp_from }
 		pp_exp_candidates_minerals = yes
 		ordered_in_list = {
@@ -117,7 +116,6 @@ pp_great_site_expeditions.2 = {
 	illustration_tags = { 10 = exterior 10 = regular }
 
 	immediate = {
-		stall_expedition = scope:expedition
 		capital = { save_scope_as = pp_exp_from }
 		pp_exp_candidates_coastal = yes
 		ordered_in_list = {
@@ -219,7 +217,6 @@ pp_great_site_expeditions.3 = {
 	location_backdrop = { backdrop_preset = backdrop_field_survey }
 
 	immediate = {
-		stall_expedition = scope:expedition
 		capital = { save_scope_as = pp_exp_from }
 		pp_exp_candidates_land = yes
 		ordered_in_list = {
@@ -334,7 +331,6 @@ pp_great_site_expeditions.11 = {
 	location_backdrop = { backdrop_preset = backdrop_field_survey }
 
 	immediate = {
-		stall_expedition = scope:expedition
 		pp_exp_read_area = yes
 		pp_exp_candidates_minerals = yes
 		ordered_in_list = {
@@ -392,7 +388,6 @@ pp_great_site_expeditions.12 = {
 	illustration_tags = { 10 = exterior 10 = regular }
 
 	immediate = {
-		stall_expedition = scope:expedition
 		pp_exp_read_area = yes
 		pp_exp_candidates_coastal = yes
 		ordered_in_list = {
@@ -450,7 +445,6 @@ pp_great_site_expeditions.13 = {
 	location_backdrop = { backdrop_preset = backdrop_field_survey }
 
 	immediate = {
-		stall_expedition = scope:expedition
 		pp_exp_read_area = yes
 		pp_exp_candidates_land = yes
 		ordered_in_list = {

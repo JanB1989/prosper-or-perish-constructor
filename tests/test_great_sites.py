@@ -145,7 +145,13 @@ def test_triggers_exist_for_every_family_good_and_age() -> None:
     for good in {s.good for s in _sites()}:
         for age in gsd.AGES:
             line = next(l for l in triggers.splitlines() if l.startswith(f"{gsd.allows_trigger(good, age)} = "))
-            assert f"has_variable = {gsd.known_variable(good)}" in line and f"var:{gsd.age_variable(good)} <= {age} }}" in line
+            assert f"has_variable = {gsd.known_variable(good)}" in line and f"var:{gsd.age_variable(good)} <= {age}" in line
+            # 2026-12-10: a good with a site whose history starts later waits for the world's age (open_age)
+            opens = any(s.good == good and s.open_age > 1 for s in _sites())
+            assert (f"has_variable = {gsd.open_variable(good)}" in line) == opens, (good, age)
+            if opens:
+                for world_age, trigger in gs.WORLD_AGE_TRIGGERS.items():
+                    assert f"var:{gsd.open_variable(good)} <= {world_age} {trigger} = yes" in line
 
 
 def test_texts_carry_no_balance_numbers_and_nothing_is_blank() -> None:

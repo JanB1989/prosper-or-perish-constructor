@@ -542,10 +542,16 @@ def write_disease_page(run: Any, out: Path, video: list[dict[str, str]], log: Ca
     esc = html.escape
     figures = disease_figures(run)
     charts = disease_charts(run, figures)
+    from prosper_or_perish_constructor.run_report_war import deaths_chart, largest_wars_table, war_tiles, war_windows
+
+    war = war_windows(run, figures["windows"])
+    cause_chart = deaths_chart(run, figures, war)
+    if cause_chart is not None:
+        charts.insert(1, cause_chart)
     payload = {"charts": charts, "tables": [], "goods": {}, "groups": []}
     data = json.dumps(payload, separators=(",", ":"), allow_nan=False).replace("</", "<\\/")
     tile_html = "".join(f"<div class=tile><div class=label>{esc(a)}</div><div class=value>{esc(b)}</div><div class=sub>{esc(c)}</div></div>"
-                        for a, b, c in tiles(run, figures))
+                        for a, b, c in [*tiles(run, figures), *war_tiles(run, figures, war)])
     rows = [r for r in run.benchmark_rows if r["id"] in disease_benchmark_ids(run)]
     videos = "".join(_video_card(m) for m in video)
     start, end = run.years
@@ -559,12 +565,14 @@ def write_disease_page(run: Any, out: Path, video: list[dict[str, str]], log: Ca
 <style>{PAGE_CSS}
 .vgrid{{display:grid;grid-template-columns:1fr;gap:16px}} .vgrid video{{width:100%;display:block}}</style></head><body><main>
 <p><a href="index.html">← Run report</a></p>
-<h1>Disease</h1>
+<h1>Disease and war</h1>
 <div class=muted>{esc(run.name)} · {start}–{end} · from the save's outbreak records</div>
 <p class=lead style="margin-top:12px">How many people the game's diseases killed, where and when. The save keeps every
 outbreak since the start of the game and each country's deaths in it. The deaths between two saves go to the country's
 locations where that disease's resistance rose (the mark a disease leaves where it passed), by people; a country without
-such a location spreads them over its land. The game's monthly population records never list disease deaths.</p>
+such a location spreads them over its land. The game's monthly population records never list disease deaths. War
+deaths (soldiers killed in battle and by attrition, civilians killed in sieges) come from the wars each save holds;
+how they are estimated is under the chart.</p>
 {late}<div class=tiles>{tile_html}</div>
 {_benchmark_panel(rows) if rows else ''}
 <h2 id=map>Where the deaths fell</h2><p class=lead>One frame per save.</p><div class=vgrid>{videos}</div>
@@ -573,6 +581,7 @@ such a location spreads them over its land. The game's monthly population record
 <h2 id=tables>Totals</h2>
 {region_table(run, figures)}
 {waves_table(run, figures)}
+{largest_wars_table(run)}
 <footer>Generated {datetime.now().strftime('%Y-%m-%d %H:%M')} by <code>ppc report</code>. Charts: Apache ECharts.</footer>
 </main>
 <script id=report-data type="application/json">{data}</script>

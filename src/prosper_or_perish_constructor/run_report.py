@@ -190,6 +190,10 @@ class RunData:
     # empty when no snapshot has the engine tables disease_deaths / disease_outbreak_locations
     disease: pl.DataFrame = field(default_factory=pl.DataFrame)
     disease_locations: pl.DataFrame = field(default_factory=pl.DataFrame)
+    # the wars every save keeps with their losses so far (run_report_war.load_wars); empty without the engine table
+    wars: pl.DataFrame = field(default_factory=pl.DataFrame)
+    # the game rules of the run (game_rules.setting of the last save that has them)
+    game_rules: list[str] = field(default_factory=list)
 
     @property
     def investment_prices(self) -> str:
@@ -372,6 +376,15 @@ def load_run(dataset: Path, playthrough: str | None = None, labels: Labels | Non
     from prosper_or_perish_constructor.run_report_disease import load_disease
 
     run.disease_locations, run.disease = load_disease(dataset, playthrough, wanted, locations)
+    from prosper_or_perish_constructor.run_report_war import load_wars
+
+    run.wars = load_wars(dataset, playthrough, wanted)
+    rules = _scan_optional(dataset, "game_rules", playthrough)
+    if rules is not None:
+        got = rules.filter(pl.col("snapshot_id").is_in(wanted)).select("snapshot_id", "setting").collect()
+        if not got.is_empty():
+            last = [s for s in wanted if s in set(got["snapshot_id"].to_list())][-1]
+            run.game_rules = got.filter(pl.col("snapshot_id") == last)["setting"].to_list()
     return run
 
 
@@ -1926,7 +1939,7 @@ def write_page(run: RunData, out: Path, maps: list[dict[str, str]], payload: dic
              ("budget.html", "Budget: money, buildings, jobs, countries"), ("knowledge.html", "Knowledge and work: population, technology, literacy, jobs, art"),
              ("estates.html", "Estates: satisfaction, wealth, privileges, ledger, what they build"),
              ("society.html", "Societal values and the state of the realms"),
-             ("disease.html", "Disease: deaths by disease, place and time"),
+             ("disease.html", "Disease and war: deaths by disease, place and time; soldiers and civilians killed in wars"),
              ("migration.html", "Migration: people moving, from the countryside to the towns"),
              ("sites.html", "Great sites: sites known, surveys and expeditions"),
              (MAPS_PAGE, "Maps: the run as videos")]

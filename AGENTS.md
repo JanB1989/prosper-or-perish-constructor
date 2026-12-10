@@ -2478,6 +2478,8 @@ https://claude.ai/artifact/VLx8JeBBjhSU5ipB8TCQnw (the first version's before / 
 - Tests: `test_staple_sites.py` (site keys incl. fertility and river size; "It can also be built" sentence),
   `test_building_upgrade_chains.py` (`_has_crop_gate`: no continent or owner term; plantation without allow).
 
+- Same day (ac5c1f11): the Settlement lost its continent and owner rule (any location below 10 % of its capacity), and Resource Sites carry `open_age` (`config/great_sites.csv`): a site whose history starts after its capped `min_age` works only from that world age (`pp_site_open_<good>`, vanilla's `current_later_age_N_trigger` inside `pp_great_site_allows_<good>_age_<a>`; 162 sites, every chili and clove site among them).
+
 ## Slave Trade (2026-11-27, Jan; not tested in game)
 
 - How the game moves people (behaviour, checked against three runs' saves): a traded unit of `slaves_goods` moves people

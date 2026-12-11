@@ -26,17 +26,6 @@ unique_production_methods = {
         category = guild_input
         debug_max_profit = manufactory_profit_margin
     }
-    pp_cloth_manufactory_cotton_cloth_manufactory_maintenance = {
-        icon_type = goods
-        icon = cotton
-        produced = cloth
-        output = 4.841 # 2026-12-11 (Jan): cotton x1.3 (3.724), cotton cloth pulls ahead of wool
-        cotton = 2.37
-        dyes = 0.26
-        manual_labor = 1.55
-        category = guild_input
-        debug_max_profit = 0.177
-    }
     pp_cloth_manufactory_fiber_crops_cloth_manufactory_maintenance = {
         icon_type = goods
         icon = fiber_crops
@@ -47,6 +36,17 @@ unique_production_methods = {
         output = 3.724
         category = guild_input
         debug_max_profit = manufactory_profit_margin
+    }
+    pp_cloth_manufactory_cotton_cloth_manufactory_maintenance = {
+        icon_type = goods
+        icon = cotton
+        produced = cloth
+        output = 4.841 # 2026-12-11 (Jan): cotton x1.3 (3.724), cotton cloth pulls ahead of wool
+        cotton = 2.37
+        dyes = 0.26
+        manual_labor = 1.55
+        category = guild_input
+        debug_max_profit = 0.177
     }
     pp_cloth_manufactory_legacy_fiber_crops_cloth_workshop_maintenance = {
         icon_type = goods
@@ -93,7 +93,7 @@ custom_tags = {
     midgame_manufactory
 }
 construction_demand = guild_construction
-increase_per_level_cost = 0.09
+increase_per_level_cost = 0.06
 raw_modifier = {
     local_pp_cloth_line_levels = 1  # manufacturing tiers 2026-10-06: line levels for the town rights
 }

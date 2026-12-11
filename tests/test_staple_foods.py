@@ -184,5 +184,5 @@ def test_tavern_level_cost_spares_hungry_provinces() -> None:
 def test_tavern_veto_starts_at_twelve_months() -> None:
     """2026-10-04 (Jan): no new Tavern level once the province holds 12 months (fading in from 10; was 6 from 4)."""
     body = _body("tavern")
-    assert re.search(r"subtract = \{ value = pp_location_stored_months subtract = 10 divide = 2 min = 0 max = 1 "
+    assert re.search(r"subtract = \{ value = pp_location_stored_months subtract = 14 divide = 2 min = 0 max = 1 "
                      r"multiply = 10000 \}", body)

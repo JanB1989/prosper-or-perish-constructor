@@ -6,9 +6,11 @@ is_foreign = yes
 stronger_power_projection = yes
 max_levels = 1
 startup_ramp_target = rural_startup_ramp_target
-pop_type = burghers
+# 2026-12-11 (Jan): laborers, not burghers. West African centre sites held about 80 burghers and 1-5k laborers,
+# so the centres ran a third staffed and made a third of their slaves (run 7d32cb7a). 0.25 = the burghers size after the cut.
+pop_type = laborers
 category = colonial_category
-employment_size = 0.25   # [building_scaling.employment_cut] reference 0.3
+employment_size = 0.25
 pop_size_created = foreign_trade_employment
 rural_settlement = yes
 town = yes
@@ -46,8 +48,8 @@ unique_production_methods = {
         paper = 0.42 # factors' ledgers and bills of lading (was 0.19)
         manual_labor = 0.7
         produced = slaves_goods
-        output = 2.0 # vanilla 1; 2026-11-27 (Jan): the sites that hold slaves supply the Atlantic trade
-        debug_max_profit = 0.299
+        output = 3.0 # vanilla 1; 2.0 on 2026-11-27; 2026-12-11 (Jan): West Africa made 13 units a month in 1802 with 1.46 M slaves at its sites
+        debug_max_profit = 0.949
         category = building_maintenance
     }
 }
@@ -63,7 +65,7 @@ unique_production_methods = {
 }
 construction_demand = simple_colony_construction
 modifier = {
-	local_burghers_desired_pop = 1 # job_room
+	local_laborers_desired_pop = 1 # job_room
     building_enslavement_power = 0.3 # vanilla 0.20; 2026-11-27 (Jan): the refill keeps up with the larger trade
     local_slave_pop_satisfaction = -0.05
 	local_slaves_goods_output_modifier = -0.00973 # level scaling (config/level_scaling.toml)
@@ -72,7 +74,7 @@ modifier = {
 raw_modifier = {
     free_building_levels = 1
 }
-increase_per_level_cost = 0.09
+increase_per_level_cost = 0.036
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
 ai_construct_weight = {

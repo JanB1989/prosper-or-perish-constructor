@@ -48,17 +48,6 @@ unique_production_methods = {
         category = guild_input
         debug_max_profit = manufactory_profit_margin
     }
-    pp_cloth_manufactory_cotton_cloth_manufactory_maintenance = {
-        icon_type = goods
-        icon = cotton
-        produced = cloth
-        output = 4.841 # 2026-12-11 (Jan): cotton x1.3 (3.724), cotton cloth pulls ahead of wool
-        cotton = 2.37
-        dyes = 0.26
-        manual_labor = 1.55
-        category = guild_input
-        debug_max_profit = 0.177
-    }
     pp_cloth_manufactory_legacy_fiber_crops_cloth_workshop_maintenance = {
         icon_type = goods
         icon = fiber_crops

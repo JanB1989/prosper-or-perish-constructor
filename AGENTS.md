@@ -1549,6 +1549,16 @@ Jan: "we reduce ship prices. Make them fair, there should be upgrades ... in con
     capital returns. A new owner whose capital it becomes uses it if it has no Society of its own.
   - Twenty staffed levels: research speed +40 % and maximum literacy +10 for every class country-wide (per level
     unchanged: +2 %, +0.5).
+- **Research from literacy and the Society, stronger (2026-12-11, Jan; not tested in game; replaces the numbers for
+  the same things below and above).** Run da027a62: the ten leading countries hold 66 % of the general tree (research
+  points) in 1837, all small states; England, France, Castile 58-61 %. Large countries research about 3 points a month
+  late (flat 1 x about +200 %), of which average literacy (7-16 %) gave +8-19 points and the Society +8 (England: 3
+  University sites, 4 levels, advance held from 1702; France and Brandenburg held it and never had 2,500 gold).
+  Now: `average_literacy` `research_speed_modifier` 2.0 (1.2); the Society +10 % research per staffed level (2 %);
+  its cap two levels per University site, at most forty (2 x floor(2 x sites / 3)). Replay on the run's own literacy
+  and Society levels (no AI response; scratchpad replay.py): England 61 -> 64 % of the tree, Castile 58 -> 61,
+  Venice 65 -> 71, Papal State (12 University sites) 69 -> 82, large Asian countries +1. What keeps large countries
+  slow is outside these numbers: few University sites, the Society's advance arriving after 1700, poor crowns.
 - **Society of Sciences half steps (2026-11-29, Jan; not tested in game; replaces the numbers above).** Run 0f0a5482:
   5 levels in the world at 10,000 x n. Jan's rule: half the effect per level, twice the levels and everything that
   feeds the cap, so each step is half as large and the full build-out gives the same; the price is cut to what the AI

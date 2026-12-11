@@ -37,7 +37,9 @@ TRY_REPLACE:average_literacy = {
 	game_data = {
 		category = country
 	}
-	research_speed_modifier = 1.2
+	# 2026-12-11 (Jan: literacy should speed research more): 2 % per point (1.2 until then). Run da027a62, 1837: large
+	# countries average 7-16 % literacy (+8-19 % research before, +14-31 % now), city states 30-95 %.
+	research_speed_modifier = 2.0
 	monthly_towards_innovative = societal_value_monthly_move
 	skill_of_new_artists = 0.1
 	# 2026-11-28 (Jan: "put disease resistance on a global average literacy ... On average literacy is the best spot"):

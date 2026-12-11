@@ -338,13 +338,13 @@ def test_texts() -> None:
 
 
 def test_average_literacy_research() -> None:
-    """Research stays on the country's average literacy (Jan, 2026-11-26); a point is worth 1.2 % (vanilla 1 %),
+    """Research stays on the country's average literacy (Jan, 2026-11-26); a point is worth 2 % (vanilla 1 %),
     and the two other lines of vanilla's block are kept."""
     import re
 
     text = (MOD / "main_menu/common/static_modifiers/pp_country_modifiers.txt").read_text(encoding="utf-8-sig")
     block = re.search(r"(?s)TRY_REPLACE:average_literacy = \{(.*?)\n\}", text).group(1)
-    assert re.search(r"\bresearch_speed_modifier = 1\.2\b", block)
+    assert re.search(r"\bresearch_speed_modifier = 2\.0\b", block)  # 2026-12-11 (Jan): 2 % a point, 1.2 until then
     assert "monthly_towards_innovative = societal_value_monthly_move" in block and "skill_of_new_artists = 0.1" in block
 
 
@@ -358,7 +358,8 @@ def test_education_pyramid(schools) -> None:
     # 2026-11-28 (Jan): a small country-wide literacy bonus for every class; 2026-11-29 half steps: a quarter point and
     # +2 % research per level (2026-11-30, Jan: 1 % was too little), ten points and +80 % at all forty levels
     assert {k: _num(v) for k, v in _values(academy["capital_country_modifier"]).items()} == {
-        "research_speed_modifier": 0.02, **{f"global_{pop}_max_literacy": 0.25 for pop in
+        # 2026-12-11 (Jan): +10 % research a level, the big countries' lever (0.02 before)
+        "research_speed_modifier": 0.1, **{f"global_{pop}_max_literacy": 0.25 for pop in
                                             ("nobles", "clergy", "burghers", "peasants", "laborers", "soldiers")}}
     assert {k: _num(v) for k, v in _values(academy["modifier"]).items()} == {"local_cultural_influence": 0.125}
     upkeep = _values(_blocks(METHODS)["pp_academy_of_sciences_maintenance"])
@@ -398,13 +399,8 @@ def test_society_cap_is_twice_two_levels_per_three_universities_at_most_forty_on
     walk = _text(VALUES, "pp_academy_university_levels")
     assert "limit = { is_capital = yes }" in walk                       # the walk runs for the capital only
     assert "has_building = building_type:university } add = 2" in walk  # two per University site
-    tail = walk[walk.rindex("divide"):]
-    assert tail == "divide = 3 floor = yes multiply = 2 max = 40 }"     # floored before the doubling
-
-    def cap(sites: int) -> int:
-        return min(40, 2 * ((2 * sites) // 3))
-
-    assert [cap(s) for s in (0, 1, 2, 3, 12, 30, 40)] == [0, 0, 2, 4, 16, 40, 40]  # one site gives no level
+    # 2026-12-11 (Jan): two levels per University site, at most forty (2 x floor(2 x sites / 3) until then)
+    assert "divide" not in walk and "multiply" not in walk and walk.endswith("max = 40 }")
     # one level at a time: the cap is the levels standing + 1 (a level under construction counts against it)
     top = _text(VALUES, "pp_academy_of_sciences_max_level")
     assert 'max = { desc = "PP_BUILDING_LEVEL_ONE_AT_A_TIME" value = this.pp_academy_next_level }' in top

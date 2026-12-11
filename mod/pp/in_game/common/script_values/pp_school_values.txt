@@ -166,9 +166,9 @@ pp_academy_university_levels = {
 			}
 		}
 	}
-	divide = 3
-	floor = yes
-	multiply = 2
+	# 2026-12-11 (Jan: the Society is the big countries' research lever): two levels per University site, at most forty
+	# (2 x floor(2 x sites / 3) until then: 3 sites 4 levels, now 6; one site gives two). Run da027a62: large countries
+	# hold 3-8 University sites.
 	max = 40
 }
 

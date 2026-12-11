@@ -7,7 +7,9 @@
 
 # Tobacco
 pp_tobacco_placement_location = {
-	NOT = {vegetation = desert }
+	# the market tobacco farm land (2026-12-11): warm climates, never old farmland, so a crop transfer cannot plant
+	# tobacco in oceanic, continental or mediterranean Europe or on the Po plain
+	NOR = { vegetation = desert vegetation = farmland }
 	OR = {
 		OR = { topography = flatland topography = ha1300_topo_rolling topography = ha1300_topo_valleys topography = ha1300_topo_floodplains topography = ha1300_topo_deltas }
 		topography = hills
@@ -15,9 +17,7 @@ pp_tobacco_placement_location = {
 	OR = {
 		OR = { climate = tropical climate = ha1300_climate_tropical_monsoon climate = ha1300_climate_savanna }
 		OR = { climate = subtropical climate = ha1300_climate_subtropical_monsoon }
-		climate = mediterranean
-		OR = { climate = oceanic climate = ha1300_climate_highland_monsoon climate = ha1300_climate_subpolar_oceanic }
-		OR = { climate = continental climate = ha1300_climate_dry_summer_continental climate = ha1300_climate_continental_monsoon climate = subpolar }
+		OR = { climate = ha1300_climate_continental_monsoon climate = hot_semi_arid }
 	}
 	NOR = {
 		region = region:scandinavian_region

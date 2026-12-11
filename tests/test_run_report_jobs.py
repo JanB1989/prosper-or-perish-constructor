@@ -92,6 +92,29 @@ def test_idle_people_of_the_class_cover_the_open_jobs_up_to_their_number() -> No
     assert loc[2]["idle_there"] == pytest.approx(2.0)
 
 
+def test_unfilled_jobs_split_by_whether_the_job_would_pay() -> None:
+    # market 1: a staffed workshop with a profit and an empty one (takes the type's profit per worker there: pays);
+    # market 2: a staffed workshop at a loss and an empty one (loses); market 3: an empty workshop alone (unknown);
+    # a temple is no business: none of the three
+    frame = pl.DataFrame(
+        [("workshop", 1, 2.0, 1.0, None, 1, 5.0), ("workshop", 2, 1.0, 0.0, None, 1, 0.0),
+         ("workshop", 3, 2.0, 0.5, None, 2, -1.0), ("workshop", 4, 1.0, None, None, 2, None),
+         ("workshop", 5, 3.0, 0.0, None, 3, 0.0), ("temple", 1, 10.0, 0.0, None, 1, -2.0)],
+        schema={"building_type": pl.String, "location_id": pl.Int64, "level": pl.Float64, "employed": pl.Float64,
+                "open": pl.Boolean, "market_id": pl.Int64, "last_months_profit": pl.Float64}, orient="row")
+    rows = rj.building_jobs(frame, _catalog()).sort("building_type", "location_id")
+    shop = rows.filter(pl.col("building_type") == "workshop")
+    assert shop["pays"].to_list() == pytest.approx([1.0, 1.0, 0.0, 0.0, 0.0])
+    assert shop["losing"].to_list() == pytest.approx([0.0, 0.0, 1.5, 1.0, 0.0])
+    assert shop["unknown"].to_list() == pytest.approx([0.0, 0.0, 0.0, 0.0, 3.0])
+    temple = rows.filter(pl.col("building_type") == "temple")
+    assert temple["unfilled"].item() == pytest.approx(1.0)
+    assert temple.select(pl.sum_horizontal("pays", "losing", "unknown")).item() == 0
+    # without the two columns every production job is unknown
+    plain = rj.building_jobs(_buildings([("workshop", 1, 2.0, 1.0, None)]), _catalog())
+    assert plain["unknown"].item() == pytest.approx(1.0) and plain["pays"].item() == 0
+
+
 def test_regions_outside_the_land_count_as_other() -> None:
     buildings = _buildings([("workshop", 1, 1.0, 0.0, None), ("workshop", 2, 1.0, 0.0, None)])
     locations = _locations({1: {}, 2: {}}).with_columns(pl.Series("super_region", ["europe", "atlantic_ocean_continent"]))
@@ -161,7 +184,7 @@ def test_the_section_over_the_run_lands_on_the_budget_page(tmp_path: Path) -> No
     assert world["jobs"] == pytest.approx([10.203, 10.203]) and world["unfilled"] == pytest.approx([5.503, 4.503])
     assert world["idle_there"] == pytest.approx([1.003, 1.003])  # one idle laborer at the workshop, idle nobles at the tavern
     charts = rj.jobs_charts(run, jobs)
-    assert [c["key"] for c in charts] == ["jobs_unfilled", "jobs_why", "jobs_regions"] and all(c["section"] == rj.SECTION for c in charts)
+    assert [c["key"] for c in charts] == ["jobs_unfilled", "jobs_why", "jobs_pay", "jobs_regions"] and all(c["section"] == rj.SECTION for c in charts)
     table = rj.type_table(run, jobs)
     first = dict(zip([c["key"] for c in table["columns"]], table["rows"][0][0]))
     assert first["building"] == "Workshop" and first["kind"] == "production" and first["unfilled"] == pytest.approx(5.5)

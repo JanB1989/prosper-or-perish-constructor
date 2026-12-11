@@ -352,22 +352,49 @@ pp_gs_age3_cotton__pp_cotton_plantation_site = {
 	OR = {
 		OR = { raw_material = goods:cotton pp_great_site_allows_cotton_age_3 = yes }
 		AND = {
-			NOR = {
-				vegetation = desert
-				vegetation = jungle
-				vegetation = ha1300_veg_coniferous_forest
-				vegetation = ha1300_veg_swamp
-				has_location_modifier = pp_wb_fertility_very_low
+			OR = {
+				has_location_modifier = pp_wb_fertility_moderate
+				has_location_modifier = pp_wb_fertility_high
+				has_location_modifier = pp_wb_fertility_very_high
+			}
+			NOT = {
+				OR = {
+					vegetation = jungle
+					vegetation = ha1300_veg_swamp
+					vegetation = ha1300_veg_tundra
+					vegetation = sparse
+					vegetation = desert
+				}
+			}
+			OR = {
+				climate = subtropical
+				climate = ha1300_climate_subtropical_monsoon
+				climate = ha1300_climate_savanna
+				climate = hot_semi_arid
 			}
 			OR = {
 				AND = {
-					OR = { climate = subtropical climate = ha1300_climate_subtropical_monsoon climate = ha1300_climate_savanna climate = ha1300_climate_tropical_monsoon climate = hot_semi_arid climate = mediterranean }
-					OR = { topography = flatland topography = ha1300_topo_rolling topography = ha1300_topo_valleys topography = ha1300_topo_floodplains topography = ha1300_topo_deltas topography = plateau }
+					OR = {
+						topography = flatland
+						topography = ha1300_topo_rolling
+						topography = ha1300_topo_valleys
+						topography = ha1300_topo_floodplains
+						topography = ha1300_topo_deltas
+					}
 				}
 				AND = {
-					OR = { climate = arid climate = hot_semi_arid }
-					pp_navigation_has_river = yes
-					OR = { topography = flatland topography = ha1300_topo_rolling topography = ha1300_topo_valleys topography = ha1300_topo_floodplains topography = ha1300_topo_deltas }
+					topography = hills
+					OR = {
+						has_location_modifier = pp_wb_fertility_high
+						has_location_modifier = pp_wb_fertility_very_high
+					}
+					NOT = {
+						climate = ha1300_climate_savanna
+					}
+				}
+				AND = {
+					topography = plateau
+					climate = hot_semi_arid
 				}
 			}
 		}
@@ -679,30 +706,73 @@ pp_gs_age3_sugar__pp_sugar_plantation_site = {
 	OR = {
 		OR = { raw_material = goods:sugar pp_great_site_allows_sugar_age_3 = yes }
 		AND = {
-			OR = { topography = flatland topography = ha1300_topo_rolling topography = ha1300_topo_valleys topography = ha1300_topo_floodplains topography = ha1300_topo_deltas topography = wetlands }
-			NOR = {
-				vegetation = desert
-				vegetation = sparse
-				vegetation = ha1300_veg_scrubland
-				vegetation = ha1300_veg_tundra
-				has_location_modifier = pp_wb_fertility_very_low
-			}
 			OR = {
-				is_coastal = yes
-				pp_navigation_has_river = yes
+				has_location_modifier = pp_wb_fertility_moderate
+				has_location_modifier = pp_wb_fertility_high
+				has_location_modifier = pp_wb_fertility_very_high
+			}
+			NOT = {
+				OR = {
+					vegetation = desert
+					vegetation = sparse
+					vegetation = ha1300_veg_scrubland
+					vegetation = ha1300_veg_tundra
+					vegetation = ha1300_veg_coniferous_forest
+					vegetation = ha1300_veg_savanna
+				}
 			}
 			OR = {
 				AND = {
-					OR = { climate = tropical climate = ha1300_climate_tropical_monsoon climate = ha1300_climate_savanna }
 					OR = {
-						NOT = { vegetation = jungle }
-						pp_is_sea_coast = yes
+						climate = tropical
+						climate = ha1300_climate_tropical_monsoon
+						climate = ha1300_climate_savanna
+						climate = ha1300_climate_subtropical_monsoon
+					}
+					OR = {
+						AND = {
+							is_coastal = yes
+							OR = {
+								topography = flatland
+								topography = ha1300_topo_rolling
+								topography = ha1300_topo_valleys
+								topography = ha1300_topo_floodplains
+								topography = ha1300_topo_deltas
+								topography = wetlands
+								topography = hills
+							}
+						}
+						AND = {
+							OR = {
+								pp_navigation_river_level_3 = yes
+								pp_navigation_river_level_4 = yes
+								pp_navigation_river_level_5 = yes
+							}
+							OR = {
+								topography = flatland
+								topography = ha1300_topo_rolling
+								topography = ha1300_topo_valleys
+								topography = ha1300_topo_floodplains
+								topography = ha1300_topo_deltas
+								topography = wetlands
+							}
+							NOT = {
+								vegetation = jungle
+							}
+						}
 					}
 				}
 				AND = {
-					OR = { climate = subtropical climate = ha1300_climate_subtropical_monsoon }
-					OR = { topography = ha1300_topo_floodplains topography = ha1300_topo_deltas topography = wetlands }
-					NOT = { vegetation = jungle }
+					climate = subtropical
+					OR = {
+						topography = ha1300_topo_floodplains
+						topography = ha1300_topo_deltas
+					}
+					OR = {
+						pp_navigation_river_level_3 = yes
+						pp_navigation_river_level_4 = yes
+						pp_navigation_river_level_5 = yes
+					}
 				}
 			}
 		}
@@ -713,21 +783,38 @@ pp_gs_age3_tobacco__pp_tobacco_plantation_site = {
 	OR = {
 		OR = { raw_material = goods:tobacco pp_great_site_allows_tobacco_age_3 = yes }
 		AND = {
-			OR = { climate = tropical climate = ha1300_climate_tropical_monsoon climate = ha1300_climate_savanna climate = subtropical climate = ha1300_climate_subtropical_monsoon climate = mediterranean }
-			OR = { topography = flatland topography = ha1300_topo_rolling topography = ha1300_topo_valleys topography = ha1300_topo_floodplains topography = ha1300_topo_deltas topography = hills }
-			NOR = {
-				vegetation = desert
-				vegetation = sparse
-				vegetation = ha1300_veg_scrubland
-				vegetation = ha1300_veg_tundra
-				vegetation = ha1300_veg_swamp
-				vegetation = ha1300_veg_marsh
-				vegetation = jungle
-			}
 			OR = {
-				has_location_modifier = pp_wb_fertility_moderate
 				has_location_modifier = pp_wb_fertility_high
 				has_location_modifier = pp_wb_fertility_very_high
+			}
+			OR = {
+				climate = subtropical
+				climate = ha1300_climate_subtropical_monsoon
+				climate = tropical
+				climate = ha1300_climate_tropical_monsoon
+				climate = ha1300_climate_savanna
+			}
+			OR = {
+				topography = flatland
+				topography = ha1300_topo_rolling
+				topography = ha1300_topo_valleys
+				topography = ha1300_topo_floodplains
+				topography = hills
+			}
+			NOT = {
+				OR = {
+					vegetation = desert
+					vegetation = sparse
+					vegetation = ha1300_veg_scrubland
+					vegetation = ha1300_veg_tundra
+					vegetation = ha1300_veg_swamp
+					vegetation = jungle
+					vegetation = farmland
+				}
+			}
+			OR = {
+				is_coastal = yes
+				pp_navigation_has_river = yes
 			}
 		}
 	}

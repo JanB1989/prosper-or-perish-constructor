@@ -299,3 +299,7 @@ TRY_INJECT:weaponry = {
 TRY_INJECT:masonry = {
 	ai_rgo_expansion_priority = 0 # vanilla > 0 skips the AI's profit-margin gate for every producer (2026-10-09)
 }
+# Slaves (2026-12-11, Jan): 0.6 capacity a unit (vanilla 1), so the Atlantic crossing takes less merchant capacity
+TRY_INJECT:slaves_goods = {
+	transport_cost = 0.6
+}

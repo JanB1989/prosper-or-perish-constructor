@@ -89,6 +89,12 @@ building:
     modifier = {
         building_enslavement_power = 0.3 # vanilla 0.20; 2026-11-27 (Jan): the refill keeps up with the larger trade
         local_slave_pop_satisfaction = -0.05
+        # 2026-12-11 (Jan): the centre is its owner's trading post. 90 % of the goods imported into the Americas are
+        # shipped by a country with merchant capacity where they are made; Portugal and Castile held none in West Africa
+        # in the test game from 1527 and shipped under one unit of slaves a month at a threefold price gap (in the 1817
+        # test Portugal held 65 there and shipped 12 units).
+        merchant_capacity_from_building = 3
+        merchant_power_from_building = 1
     }
     # foreign building (2026-10-01): each level supports itself
     raw_modifier = {

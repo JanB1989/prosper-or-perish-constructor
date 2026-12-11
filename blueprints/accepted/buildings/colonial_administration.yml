@@ -19,6 +19,6 @@ building:
     # capacity on 971 locations, capacity was full everywhere and earned 1.6-1.8 gold a month per unit in American
     # markets against 1.0 in Spain's home markets.
     modifier = {
-      merchant_capacity_from_building = 0.3
-      merchant_power_from_building = 0.3
+      merchant_capacity_from_building = 0.8 # 1.0 with vanilla 0.2 (0.5 until 2026-12-11, Jan)
+      merchant_power_from_building = 0.8 # 1.0 with vanilla 0.2 (0.5 until 2026-12-11, Jan)
     }

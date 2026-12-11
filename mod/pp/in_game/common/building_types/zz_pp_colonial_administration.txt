@@ -12,8 +12,8 @@ raw_modifier = {
 # markets against 1.0 in Spain's home markets.
 modifier = {
 	local_burghers_desired_pop = 0.4 # job_room
-  merchant_capacity_from_building = 0.3
-  merchant_power_from_building = 0.3
+  merchant_capacity_from_building = 0.8 # 1.0 with vanilla 0.2 (0.5 until 2026-12-11, Jan)
+  merchant_power_from_building = 0.8 # 1.0 with vanilla 0.2 (0.5 until 2026-12-11, Jan)
 }
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown

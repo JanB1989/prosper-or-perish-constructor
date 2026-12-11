@@ -16,7 +16,6 @@ building:
     - pp_tobacco_plantation_base_tobacco
   - name: slot_1
     methods:
-    - pp_tobacco_plantation_field_cutting
     - pp_tobacco_plantation_curing_barns
   - name: slot_2
     methods:
@@ -58,9 +57,6 @@ building:
         }
     }
     unique_production_methods = {
-        pp_tobacco_plantation_field_cutting = {
-            category = building_maintenance
-        }
         pp_tobacco_plantation_curing_barns = {
             # 2026-11-27 (Jan): slaves_goods 0.3 -> 0.1 (demand the West African trade can meet); the other goods carry
             # the cost (x1.73), so the input cost and the margin stay
@@ -98,8 +94,6 @@ localization:
     tobacco_plantation_slot_1: Curing
     pp_tobacco_plantation_base_tobacco: Tobacco Fields
     pp_tobacco_plantation_base_tobacco_desc: "The fields themselves: what the tobacco plants yield with plain cutting before any curing."
-    pp_tobacco_plantation_field_cutting: Field Cutting
-    pp_tobacco_plantation_field_cutting_desc: "No curing barn stands here; the leaves are dried in the open field."
     pp_tobacco_plantation_curing_barns: Curing Barns
     pp_tobacco_plantation_curing_barns_desc: "Enslaved gangs cut the plants, hang them in curing barns and pack the sweated leaf into casks. The great tobacco plantations of the Americas grew on this forced labour."
     pp_tobacco_plantation_market_sales: Market Sales

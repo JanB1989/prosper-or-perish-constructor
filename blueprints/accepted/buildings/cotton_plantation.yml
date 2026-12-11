@@ -16,7 +16,6 @@ building:
     - pp_cotton_plantation_base_cotton
   - name: slot_1
     methods:
-    - pp_cotton_plantation_field_picking
     - pp_cotton_plantation_gin_house
   - name: slot_2
     methods:
@@ -58,9 +57,6 @@ building:
         }
     }
     unique_production_methods = {
-        pp_cotton_plantation_field_picking = {
-            category = building_maintenance
-        }
         pp_cotton_plantation_gin_house = {
             # 2026-11-27 (Jan): slaves_goods 0.3 -> 0.1 (demand the West African trade can meet); the other goods carry
             # the cost (x1.75), so the input cost and the margin stay
@@ -98,8 +94,6 @@ localization:
     cotton_plantation_slot_1: Picking & Ginning
     pp_cotton_plantation_base_cotton: Cotton Fields
     pp_cotton_plantation_base_cotton_desc: "The fields themselves: what the cotton plants yield with plain picking before any ginning."
-    pp_cotton_plantation_field_picking: Field Picking
-    pp_cotton_plantation_field_picking_desc: "No gin house stands here; the bolls go out with their seed still in them."
     pp_cotton_plantation_gin_house: Gin House
     pp_cotton_plantation_gin_house_desc: "Enslaved gangs pick the bolls and feed them through roller gins in the drying sheds, cleaning the lint of its seed. Plantation cotton was raised for distant mills, and the work was forced from the people held on the estate."
     pp_cotton_plantation_market_sales: Market Sales

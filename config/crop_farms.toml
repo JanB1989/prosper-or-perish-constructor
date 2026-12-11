@@ -1319,6 +1319,7 @@ rule = '''
 OR = {
 	climate = tropical
 	climate = ha1300_climate_tropical_monsoon
+	climate = ha1300_climate_savanna
 }
 OR = {
 	topography = hills

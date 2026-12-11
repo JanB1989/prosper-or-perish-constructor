@@ -116,4 +116,26 @@ def _apply_intentional_non_rgo_event_fixes(relative_path: Path, text: str) -> st
             "\t\t\t# Prosper or Perish: keep the Schwaz silver mine event reachable under our RGO setup.\n"
             "\t\t\trgo_workers >= 0",
         )
+    if relative_path == Path("economy") / "prices.txt":
+        # 2026-12-11 (Jan): the pop-scaled demand spikes for coffee, tea, sugar and tobacco never fire; the pops carry
+        # that demand (config/pop_demand*.csv, age/pp_age_adjustments.txt).
+        for event in NO_DEMAND_SPIKE_EVENTS:
+            start = re.search(rf"(?m)^{re.escape(event)} = \{{\n", text).end()
+            at = text.index("\ttrigger = {\n", start) + len("\ttrigger = {\n")
+            text = text[:at] + NO_DEMAND_SPIKE_LINES + text[at:]
     return text
+
+
+NO_DEMAND_SPIKE_EVENTS = ("prices.5", "prices.7", "prices.23", "prices.30")
+NO_DEMAND_SPIKE_LINES = (
+    "\t\t# PP 2026-12-11 (Jan): never fires. Coffee, tea, sugar and tobacco demand comes from the pops and\n"
+    "\t\t# grows with the ages (config/pop_demand*.csv, age/pp_age_adjustments.txt), not from a demand spike in one market.\n"
+    "\t\talways = no\n"
+)
+
+
+def test_no_pop_scaled_demand_spike_for_the_cash_crops() -> None:
+    prices = (EVENT_ROOT / "economy" / "prices.txt").read_text(encoding="utf-8-sig")
+    for event in NO_DEMAND_SPIKE_EVENTS:
+        body = prices[re.search(rf"(?m)^{re.escape(event)} = \{{", prices).end():]
+        assert re.split(r"\r?\n\}\r?\n", body)[0].count("always = no") == 1, event

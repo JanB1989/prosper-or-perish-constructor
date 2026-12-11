@@ -149,6 +149,9 @@ prices.5 = {
 	desc = prices.5.desc
 	outcome = neutral
 	trigger = {
+		# PP 2026-12-11 (Jan): never fires. Coffee, tea, sugar and tobacco demand comes from the pops and
+		# grows with the ages (config/pop_demand*.csv, age/pp_age_adjustments.txt), not from a demand spike in one market.
+		always = no
 		current_year > 1500
 		religion.group = religion_group:christian
 		capital = {
@@ -224,6 +227,9 @@ prices.7 = {
 	}
 
 	trigger = {
+		# PP 2026-12-11 (Jan): never fires. Coffee, tea, sugar and tobacco demand comes from the pops and
+		# grows with the ages (config/pop_demand*.csv, age/pp_age_adjustments.txt), not from a demand spike in one market.
+		always = no
 		capital = {
 			market = {
 				is_traded_in_market = goods:tea
@@ -584,6 +590,9 @@ prices.23 = {
 	outcome = neutral
 
 	trigger = {
+		# PP 2026-12-11 (Jan): never fires. Coffee, tea, sugar and tobacco demand comes from the pops and
+		# grows with the ages (config/pop_demand*.csv, age/pp_age_adjustments.txt), not from a demand spike in one market.
+		always = no
 		has_markets = yes
 		current_year > 1600
 		capital.continent = continent:europe
@@ -722,6 +731,9 @@ prices.30 = {
 	outcome = neutral
 
 	trigger = {
+		# PP 2026-12-11 (Jan): never fires. Coffee, tea, sugar and tobacco demand comes from the pops and
+		# grows with the ages (config/pop_demand*.csv, age/pp_age_adjustments.txt), not from a demand spike in one market.
+		always = no
 		has_markets = yes
 		capital_in_old_world_trigger = yes
 		OR = {

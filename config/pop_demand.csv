@@ -9,7 +9,7 @@ cloth,set,0.04461,0.04217,0.03147,0.00277,0.00375,0.00049,0.00000,0.00038,,,guar
 cloves,set,0.00177,0.00015,0.00013,0.00000,0.00000,0.00000,0.00000,0.00000,0.87000,0.92000,guard rail: shares x0.036; pass floor for nobles/clergy/burghers,
 coal,set,0.00252,0.00066,0.00106,0.00006,0.00009,0.00001,0.00000,0.00000,,,guard rail: shares x0.100; SPEC 'only where the market makes it' not expressible in this CSV: normal good; geography rows own climate/topography/winter,
 cocoa,set,0.02046,0.00171,0.00291,0.00000,0.00000,0.00000,0.00000,0.00000,0.92000,0.97000,guard rail: shares x0.719; pass floor for nobles/clergy/burghers,
-coffee,set,0.00114,0.00009,0.00033,0.00000,0.00000,0.00000,0.00000,0.00000,0.89000,0.82000,"guard rail: shares x0.030; pass floor for nobles/clergy/burghers/laborers/soldiers/peasants; below 0.00001, set 0: laborers/soldiers/peasants",
+coffee,set,0.01140,0.00090,0.00330,0.00000,0.00000,0.00000,0.00000,0.00000,0.89000,0.82000,"2026-12-11 (Jan): x10, the coffee boom event is gone and the pops carry coffee; guard rail: shares x0.300 (was x0.030); pass floor for nobles/clergy/burghers/laborers/soldiers/peasants; below 0.00001, set 0: laborers/soldiers/peasants",
 elephants,set,0.00904,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,0.00000,1.27000,1.32000,guard rail: shares x0.147; pass floor for nobles; geography rows own winter,
 fine_cloth,set,0.00519,0.00040,0.00036,0.00000,0.00000,0.00000,0.00000,0.00000,0.81000,0.86000,guard rail: shares x0.030,
 firearms,set,0.00148,0.00000,0.00004,0.00000,0.00001,0.00000,0.00000,0.00000,0.94000,0.88000,guard rail: shares x0.034; pass floor for soldiers,

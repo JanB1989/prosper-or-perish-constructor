@@ -946,3 +946,54 @@ TRY_REPLACE:bled_makhzen_siba_law = {
 		years = 2
 	}
 }
+
+# Slave conversion (2026-12-11, Jan): force_slave_conversion no longer converts slaves (allow_slave_conversion removed).
+# The engine frees every slave pop that shares its owner s religion, so the law turned slaves into free peasants:
+# run 7d32cb7a, Castile and England held it, their colonies inherited it and freed 1,400-1,600 slaves a month.
+# Vanilla copy otherwise; port it on game updates.
+
+TRY_REPLACE:slave_conversion = {
+	law_category = religious
+	potential = {
+		NOT = { has_policy = slavery_outlawed }
+		OR = {
+			pop_type_population_in_country = {
+				pop_type = pop_type:slaves
+				value > 0
+			}
+			has_law = slave_conversion
+		}
+	}
+
+	allow_slave_religion = {
+		country_modifier = {
+			global_slaves_goods_output_modifier = 0.1
+			global_slaves_max_literacy = 1
+			global_slaves_food_consumption = 0.02
+			global_slave_pop_satisfaction = 0.05
+			clergy_estate_target_satisfaction = small_permanent_target_satisfaction_penalty
+			monthly_towards_humanist = societal_value_monthly_move
+		}
+		estate_preferences = {
+			peasants_estate
+		}
+		years = 2
+	}
+
+	force_slave_conversion = {
+		allow = {
+			NOT = { has_policy = heir_any_religion }
+		}
+		country_modifier = {
+			unemployed_slave_promotion = 0.001
+			monthly_slave_rebel_growth = 0.0005
+
+			monthly_towards_spiritualist = societal_value_monthly_move
+		}
+		estate_preferences = {
+			clergy_estate
+		}
+		years = 2
+	}
+
+}

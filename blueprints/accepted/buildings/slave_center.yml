@@ -23,9 +23,11 @@ building:
     stronger_power_projection = yes
     max_levels = 1
     startup_ramp_target = rural_startup_ramp_target
-    pop_type = burghers
+    # 2026-12-11 (Jan): laborers, not burghers. West African centre sites held about 80 burghers and 1-5k laborers,
+    # so the centres ran a third staffed and made a third of their slaves (run 7d32cb7a). 0.25 = the burghers size after the cut.
+    pop_type = laborers
     category = colonial_category
-    employment_size = 0.3
+    employment_size = 0.25
     pop_size_created = foreign_trade_employment
     rural_settlement = yes
     town = yes
@@ -61,7 +63,7 @@ building:
             paper = 0.42 # factors' ledgers and bills of lading (was 0.19)
             manual_labor = 0.7
             produced = slaves_goods
-            output = 2.0 # vanilla 1; 2026-11-27 (Jan): the sites that hold slaves supply the Atlantic trade
+            output = 3.0 # vanilla 1; 2.0 on 2026-11-27; 2026-12-11 (Jan): West Africa made 13 units a month in 1802 with 1.46 M slaves at its sites
             debug_max_profit = -1
             category = building_maintenance
         }

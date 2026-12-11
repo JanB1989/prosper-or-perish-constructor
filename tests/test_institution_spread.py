@@ -21,8 +21,11 @@ COMMON = ROOT / "mod" / "pp" / "in_game" / "common"
 SPREAD = COMMON / "script_values" / "pp_institution_spread.txt"
 # Channel coefficients PP sets apart from vanilla's (old text -> new text inside the block).
 # Late trade x1.5 (2026-12-03, Jan): later institutions jump between market centres a bit faster.
+# Mid trade x2 (2026-12-11, Jan): the age 3 and 4 institutions reach Asia's market centres about a century sooner.
 TUNED = {"institution_trade_spread_value_late": [("multiply = 0.004", "multiply = 0.006"),
-                                                 ("multiply = 0.01 }", "multiply = 0.015 }")]}
+                                                 ("multiply = 0.01 }", "multiply = 0.015 }")],
+         "institution_trade_spread_value_mid": [("multiply = 0.01 add", "multiply = 0.02 add"),
+                                                ("multiply = 0.025 }", "multiply = 0.05 }")]}
 OLD = "spread_scale_on_control_if_owner_embraced = 2"
 NEW = "spread_scale_on_control_if_owner_embraced = pp_institution_control_spread # PP (vanilla 2)"
 

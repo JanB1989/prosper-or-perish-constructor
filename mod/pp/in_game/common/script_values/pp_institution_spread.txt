@@ -15,7 +15,7 @@
 # Numbers (rank factors 0.1 / 0.6 / 1.5, the control channel) from the forward simulation on run b18a10d6, set R5
 # (pp_workspace/literacy/rank_spread_sim): market centres and towns and cities about twice as fast as before, rural
 # land as slow or slower. Not tested in game.
-# The channel coefficients below are vanilla's, except the late trade value (x1.5, 2026-12-03). Tests:
+# The channel coefficients below are vanilla's, except the mid (x2, 2026-12-11) and late (x1.5, 2026-12-03) trade values. Tests:
 # tests/test_institution_spread.py.
 
 # Location scope. Share of the people who are nobles, clergy or burghers, 0..1.
@@ -146,12 +146,17 @@ REPLACE:institution_spread_to_market_member_early = {
 #########################################
 # Mid factors
 #########################################
+# Trade between market centres x2 of vanilla's (2026-12-11, Jan: the age 3 and 4 institutions reach Asia too late; run
+# da027a62: New World in half of South Asia's market centres 1752, East Asia's 1787, so farmsteads came about 1800).
+# Trade is the channel that tells Asia from Central Africa: market centres only, by development and reading. Sized on
+# that run (pp_workspace/institution_trade_sim, error 6 points): New World in half of the centres' people South Asia
+# 1642, East Asia 1627 (rural 1737 / 1702), sub-Saharan Africa's centres 1672 and its countryside not by 1837.
 REPLACE:institution_trade_spread_value_mid = {
 	value = development
-	multiply = 0.01
+	multiply = 0.02
 	add = {
 		value = pp_institution_reading
-		multiply = 0.025
+		multiply = 0.05
 	}
 
 }

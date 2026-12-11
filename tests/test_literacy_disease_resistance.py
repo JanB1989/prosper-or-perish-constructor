@@ -35,7 +35,7 @@ def _average_literacy() -> dict[str, float]:
 def test_average_literacy_gives_a_small_country_wide_resistance() -> None:
     lines = _average_literacy()
     assert lines["global_disease_resistance"] == LINE <= BOUND
-    assert lines["research_speed_modifier"] == 1.2                       # the research line stays
+    assert lines["research_speed_modifier"] == 2.0                       # the research line stays (2.0 since 2026-12-11)
     assert not [k for k in lines if k.startswith("local_") and "disease" in k]
 
 

@@ -23,7 +23,7 @@ unique_production_methods = {
         dyes = 0.55
         manual_labor = 1.85
         produced = cloth
-        output = 5.577
+        output = 4.618 # 2026-12-11 (Jan): /1.21, cotton cloth stays ahead and no more cloth is made (5.577)
         debug_max_profit = mills_profit_margin
         category = mills_input
     }
@@ -34,7 +34,7 @@ unique_production_methods = {
         dyes = 0.53
         manual_labor = 1.85
         produced = cloth
-        output = 5.577
+        output = 4.618 # 2026-12-11 (Jan): /1.21, cotton cloth stays ahead and no more cloth is made (5.577)
         debug_max_profit = mills_profit_margin
         category = mills_input
     }
@@ -45,8 +45,8 @@ unique_production_methods = {
         dyes = 0.58
         manual_labor = 2.25
         produced = cloth
-        output = 8.087 # 2026-12-11 (Jan): 1.45x the wool mill (6.697 = 1.2x), cotton cloth pulls ahead of wool
-        debug_max_profit = 0.161
+        output = 6.697 # 2026-12-11 (Jan): cotton keeps its output, wool and linen give way (8.087)
+        debug_max_profit = mills_profit_margin
         category = mills_input
     }
     pp_textile_mill_legacy_fiber_crops_cloth_workshop_maintenance = {
@@ -55,7 +55,7 @@ unique_production_methods = {
         fiber_crops = 2.81
         manual_labor = 1.35
         produced = cloth
-        output = 3.23
+        output = 2.68
         debug_max_profit = mills_profit_margin
         category = mills_input
     }
@@ -65,7 +65,7 @@ unique_production_methods = {
         wool = 2.76
         manual_labor = 1.6
         produced = cloth
-        output = 3.96
+        output = 3.28
         debug_max_profit = mills_profit_margin
         category = mills_input
     }
@@ -75,8 +75,8 @@ unique_production_methods = {
         cotton = 2.65
         manual_labor = 1.85
         produced = cloth
-        output = 4.55
-        debug_max_profit = 0.040
+        output = 3.77
+        debug_max_profit = mills_profit_margin
         category = mills_input
     }
 }

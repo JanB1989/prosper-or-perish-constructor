@@ -1742,6 +1742,8 @@ saltpeter_workshop = 300    # 1,023 vs 68, was 600
 # 2026-12-11 (Jan): the slave cotton plantation is the cheap way to grow cotton (it took the age price, about three
 # times the free cotton farm)
 cotton_plantation = 70
+sugar_plantation = 70
+tobacco_plantation = 70
 
 [stockpile_prices]
 # Branch stockpile-prices (2026-10-31, Jan): prices follow the market stockpile. in_game/common/goods/

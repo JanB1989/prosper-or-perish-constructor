@@ -20,6 +20,12 @@ town = yes
 city = yes
 megalopolis = yes
 always_add_demands = yes
+# 2026-12-11 (Jan): the AI adds no plantation where slaves cannot be had (pp_slave_trade_values.txt)
+ai_construct_weight = {
+    value = 0
+    add = pp_slave_supply_weight
+    add = pp_market_short_sugar
+}
 build_time = plantation_build_time
 
 unique_production_methods = {
@@ -76,9 +82,5 @@ modifier = {
 construction_demand = plantation_construction
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-ai_construct_weight = {
-    value = 0
-    add = pp_market_short_sugar
-}
 }
 # <<< eu5-building-pipeline:sugar_plantation:building

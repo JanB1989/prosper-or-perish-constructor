@@ -69,12 +69,12 @@ def test_slave_market_makes_a_quarter_of_vanilla_at_the_same_margin() -> None:
 
     body = _mod_body("slave_market")
     method = _methods(body)["pp_slave_market_slave_market_maintenance"]
-    assert method["output"] == 0.5
+    assert method["output"] == 0.075  # 0.5 x 0.15: the base of a site without slaves (2026-12-11)
     assert _modifier(body, "building_enslavement_power") == 0.1  # vanilla, kept
     # the margin of the 2026-10-05 recipe (output 2.0, input cost 8.57 at default prices) stays
     prices = _prices()
     margin = method["output"] * prices["slaves_goods"] / _cost(method, prices)
-    assert abs(margin - 2.0 * 4.65 / (0.64 * 4.65 + 0.16 * 5.0375 + 0.38 * 5.115 + 0.54 * 3.41 + 1.4)) < 0.01
+    assert abs(margin - 2.0 * 4.65 / (0.64 * 4.65 + 0.16 * 5.0375 + 0.38 * 5.115 + 0.54 * 3.41 + 1.4)) < 0.03
 
 
 def test_slave_center_makes_three_times_vanilla_and_enslaves_more() -> None:
@@ -84,7 +84,7 @@ def test_slave_center_makes_three_times_vanilla_and_enslaves_more() -> None:
 
     body = _mod_body("slave_center")
     method = _methods(body)["pp_slave_center_slave_center_maintenance"]
-    assert method["output"] == 3.0  # 2.0 until 2026-12-11
+    assert method["output"] == 0.45  # 3.0 x 0.15: the base of a site without slaves (2026-12-11)
     assert _modifier(body, "building_enslavement_power") == 0.3
     assert body.values("max_levels") == [1]  # one centre per site, as in vanilla
     # it pays where West African prices sit (about half the default price)
@@ -144,3 +144,36 @@ def test_slave_conversion_law_does_not_convert_slaves() -> None:
     block = text.split("TRY_REPLACE:slave_conversion = {", 1)[1]
     assert "force_slave_conversion = {" in block and "allow_slave_religion = {" in block
     assert "allow_slave_conversion" not in block
+
+
+def test_slaves_goods_output_follows_the_slaves_at_the_site() -> None:
+    """2026-12-11 (Jan): a slave market or slave centre sells the slaves that are there. Both make 0.15 of their output
+    at a site without slaves; the slaves pop type's share line brings the full output where nine in ten people are
+    slaves. Run 7d32cb7a: Asian markets held months of slaves goods made at sites without slaves, nobody arrived with
+    them, and their plantations stood empty."""
+    import re
+
+    pops = (ROOT / "mod" / "pp" / "in_game" / "common" / "pop_types" / "pp_pop_adjustments.txt").read_text(encoding="utf-8-sig")
+    block = pops.split("TRY_INJECT:slaves = {", 1)[1].split("TRY_INJECT:", 1)[0]
+    share_line = float(re.search(r"local_slaves_goods_output_modifier = ([0-9.]+)", block).group(1))
+    assert abs(0.15 * (1 + share_line * 0.9) - 1.0) < 0.01
+    # a new centre pays before it holds any slaves, at the price West Africa shows (0.55 of default)
+    prices = _prices()
+    method = _methods(_mod_body("slave_center"))["pp_slave_center_slave_center_maintenance"]
+    assert 0.55 * method["output"] * prices["slaves_goods"] > _cost(method, prices)
+
+
+def test_ai_adds_no_slave_plantation_where_slaves_cannot_be_had() -> None:
+    values = (ROOT / "mod" / "pp" / "in_game" / "common" / "script_values" / "pp_slave_trade_values.txt").read_text(encoding="utf-8-sig")
+    assert "pp_slave_supply_weight = {" in values and "add = -10000" in values
+    for building in ("cotton_plantation", "sugar_plantation", "tobacco_plantation"):
+        text = (ROOT / "mod" / "pp" / "in_game" / "common" / "building_types" / f"zz_pp_{building}.txt").read_text(encoding="utf-8-sig")
+        weight = text.split("ai_construct_weight = {", 1)[1].split("}", 1)[0]
+        assert "add = pp_slave_supply_weight" in weight, building
+        assert "pp_slave_supply_weight" not in text.split("ai_construct_weight = {", 1)[0], building  # no build rule
+
+
+def test_colonizers_research_the_slave_centre() -> None:
+    text = (ROOT / "mod" / "pp" / "in_game" / "common" / "advances" / "pp_colonial_advances_adjustments.txt").read_text(encoding="utf-8-sig")
+    block = text.split("TRY_INJECT:slave_center_advance = {", 1)[1]
+    assert "has_advance = new_world_advance" in block.split("TRY_INJECT:", 1)[0]

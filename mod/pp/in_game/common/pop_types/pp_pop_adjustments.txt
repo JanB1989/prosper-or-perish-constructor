@@ -269,6 +269,13 @@ REPLACE:peasants = {
 
 TRY_INJECT:slaves = {
 	pop_food_consumption = 0.5 # 1.0
+	# 2026-12-11 (Jan): slaves goods come from where slaves stand. Slave market and slave centre make 0.15 of their
+	# output at a site without slaves; this line, applied at the slaves' share of the location's people, brings the
+	# full output where nine in ten people are slaves (0.15 x (1 + 6.3 x 0.9) = 1). Run 7d32cb7a: Asian markets held
+	# months of slaves goods made at sites without slaves, and their plantations stood empty.
+	pop_percentage_impact = {
+		local_slaves_goods_output_modifier = 6.3
+	}
 }
 
 # Tribesmen (2026-09-26) live off herds, hunting and tribute outside the province food store: they eat nothing and feed

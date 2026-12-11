@@ -51,13 +51,13 @@ building:
         # carries people only from markets with slaves at their slave buildings, which Old World markets rarely hold,
         # so their goods were filling American demand with nobody behind them.
         pp_slave_market_slave_market_maintenance = {
-            leather = 0.16 # fetters and straps (0.64 until 2026-11-27)
-            tools = 0.04 # 0.16 until 2026-11-27
-            weaponry = 0.095 # 0.38 until 2026-11-27
-            paper = 0.135 # bills of sale and ledgers (0.54 until 2026-11-27)
-            manual_labor = 0.35 # 1.4 until 2026-11-27
+            leather = 0.024 # x0.15 2026-12-11; fetters and straps (0.64 until 2026-11-27)
+            tools = 0.006 # x0.15 2026-12-11; 0.16 until 2026-11-27
+            weaponry = 0.014 # x0.15 2026-12-11; 0.38 until 2026-11-27
+            paper = 0.02 # x0.15 2026-12-11; bills of sale and ledgers (0.54 until 2026-11-27)
+            manual_labor = 0.053 # x0.15 2026-12-11; 1.4 until 2026-11-27
             produced = slaves_goods
-            output = 0.5 # vanilla 2.0
+            output = 0.075 # 0.5 where nine in ten people at the site are slaves; vanilla 2.0 # 2026-12-11 (Jan): x0.15, the base of a site without slaves; the slaves' share of the people brings the rest
             debug_max_profit = rural_profit_margin
             category = building_maintenance
         }

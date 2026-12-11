@@ -1,7 +1,7 @@
 ﻿# >>> eu5-building-pipeline:tea_sorting_garden:building
 tea_sorting_garden = {
 is_foreign = no
-increase_per_level_cost = 0.04
+increase_per_level_cost = 0.024
 price = pp_tea_sorting_garden_price
 max_levels = farm_capacity_max_tea_sorting_garden
 # 2026-12-11 (Jan): peasants, like the Tea Garden since 2026-12-09. Test game 51a7e529, 1819: 108 levels in East

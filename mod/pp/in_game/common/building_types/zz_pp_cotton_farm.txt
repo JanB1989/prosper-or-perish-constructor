@@ -1,7 +1,7 @@
 ﻿# >>> eu5-building-pipeline:cotton_farm:building
 cotton_farm = {
 is_foreign = no
-increase_per_level_cost = 0.08
+increase_per_level_cost = 0.17 # 2026-12-11 (Jan): double, the free cotton farm is dear to scale up
 price = pp_cotton_farm_price
 max_levels = farm_capacity_max_cotton_farm
 # 2026-12-04 (Jan): peasants, not laborers. A location promotes only a few peasants to laborers a month, so
@@ -39,6 +39,14 @@ unique_production_methods = {
     pp_cotton_farm_field_picking = {
         icon_type = building_type
         icon = cotton_farm
+        category = building_maintenance
+    }
+    pp_cotton_farm_hand_ginning = {
+        icon_type = building_type
+        icon = cotton_farm
+        manual_labor = 0.558 # Hand Ginning: 0.5 of the gated method, labour only
+        produced = cotton
+        output = 0.309
         category = building_maintenance
     }
     pp_cotton_farm_gin_house = {

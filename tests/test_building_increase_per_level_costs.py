@@ -27,6 +27,9 @@ INTENTIONAL_SOURCE_COST_OVERRIDES = {
     "victualling_yard": "each harbour Yard level costs another full base price, so strong Yards stay rare",
     "purveyors_store": "the Victualling Yard's early tier keeps the Yard's steep repeat cost",
     "pp_alms_kitchen": "clergy kitchen (2026-12-09, Jan): a little gentler than its hidden good would give",
+    "cotton_plantation": "half (2026-12-11, Jan): the slave plantation is the cheap way to scale cotton up",
+    "cotton_farm": "double (2026-12-11, Jan): the free cotton farm is dear to scale up",
+    "market_cotton_farm": "double (2026-12-11, Jan): the free cotton farm is dear to scale up",
 }
 
 

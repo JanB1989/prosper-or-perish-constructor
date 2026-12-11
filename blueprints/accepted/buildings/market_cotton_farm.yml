@@ -34,7 +34,7 @@ building:
   possible_production_methods: []
   body: |-
     is_foreign = no
-    increase_per_level_cost = 0.11
+    increase_per_level_cost = 0.22 # 2026-12-11 (Jan): double, the free cotton farm is dear to scale up
     max_levels = farm_capacity_max_market_cotton_farm
     # 2026-12-04 (Jan): peasants, not laborers. A location promotes only a few peasants to laborers a month, so
     # these farms stood unstaffed for years next to idle peasants. 0.8 = the laborers' size after the employment cut.

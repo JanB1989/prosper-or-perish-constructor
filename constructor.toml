@@ -1739,6 +1739,9 @@ winery_manufactory = 600    # 1,709 vs 32, was 1200
 paper_manufactory = 600     # 4,084 vs 406, was 1200
 dyes_workshop = 300         # 1,428 vs 48, was 600
 saltpeter_workshop = 300    # 1,023 vs 68, was 600
+# 2026-12-11 (Jan): the slave cotton plantation is the cheap way to grow cotton (it took the age price, about three
+# times the free cotton farm)
+cotton_plantation = 70
 
 [stockpile_prices]
 # Branch stockpile-prices (2026-10-31, Jan): prices follow the market stockpile. in_game/common/goods/

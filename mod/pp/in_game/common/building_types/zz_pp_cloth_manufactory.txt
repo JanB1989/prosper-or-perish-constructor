@@ -30,12 +30,12 @@ unique_production_methods = {
         icon_type = goods
         icon = cotton
         produced = cloth
-        output = 3.724
+        output = 4.841 # 2026-12-11 (Jan): cotton x1.3 (3.724), cotton cloth pulls ahead of wool
         cotton = 2.37
         dyes = 0.26
         manual_labor = 1.55
         category = guild_input
-        debug_max_profit = manufactory_profit_margin
+        debug_max_profit = 0.177
     }
     pp_cloth_manufactory_fiber_crops_cloth_manufactory_maintenance = {
         icon_type = goods
@@ -51,11 +51,21 @@ unique_production_methods = {
     pp_cloth_manufactory_legacy_fiber_crops_cloth_workshop_maintenance = {
         icon_type = goods
         icon = fiber_crops
-        fiber_crops = 2.4
-        manual_labor = 1.15
+        fiber_crops = 2.09
+        manual_labor = 1
         produced = cloth
-        output = 2.28
-        debug_max_profit = manufactory_profit_margin
+        output = 2.58
+        debug_max_profit = 0.045
+        category = guild_input
+    }
+    pp_cloth_manufactory_legacy_wool_cloth_workshop_maintenance = {
+        icon_type = goods
+        icon = wool
+        wool = 2.05
+        manual_labor = 1.2
+        produced = cloth
+        output = 3.16
+        debug_max_profit = 0.054
         category = guild_input
     }
     pp_cloth_manufactory_legacy_cotton_cloth_workshop_maintenance = {
@@ -64,18 +74,8 @@ unique_production_methods = {
         cotton = 1.97
         manual_labor = 1.35
         produced = cloth
-        output = 2.79
-        debug_max_profit = manufactory_profit_margin
-        category = guild_input
-    }
-    pp_cloth_manufactory_legacy_wool_cloth_workshop_maintenance = {
-        icon_type = goods
-        icon = wool
-        wool = 2.36
-        manual_labor = 1.4
-        produced = cloth
-        output = 2.79
-        debug_max_profit = manufactory_profit_margin
+        output = 3.63
+        debug_max_profit = 0.126
         category = guild_input
     }
 }
@@ -105,10 +105,11 @@ ai_construct_weight = {
     divide = { value = scope:owner.monthly_income_total add = 10 }
     add = pp_market_short_cloth
 }
+	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	modifier = {
 		local_burghers_desired_pop = 1.3 # job_room
 		local_cloth_output_modifier = 0.018 # level scaling (config/level_scaling.toml)
 	}
-	can_close = no # building_shutdown
 }
 # <<< eu5-building-pipeline:cloth_manufactory:building

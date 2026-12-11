@@ -17,6 +17,11 @@ follows the building's pop type.
   (`unemployed_<class>`; for peasants the subsistence peasants) up to their number, shared over its buildings by
   their unfilled jobs; the rest stands where nobody of the class is idle.
 - Nobody at work: unfilled jobs of open buildings without a single worker; closed: of closed buildings.
+- Would the job pay (production buildings only; Jan, 2026-12-11: a building that pays and lacks people is not a building
+  that loses and laid its people off): a building with workers by last month's profit (`last_months_profit` > 0: pays,
+  short of people; else losing, laying off, exact). A building without a worker has no profit and the save holds no
+  profit at full staffing, so it takes the profit per worker of the staffed buildings of its type in its market (an
+  estimate): above zero it would pay, else it would lose; no staffed building of the type in the market: unknown.
 
 No building type is left out of the totals; the counting rule and why are on the page (`intro_html`).
 """
@@ -56,7 +61,9 @@ MAP_IDLE, MAP_MISSING = (25, 158, 112), (217, 89, 38)
 MAP_FILLED = (96, 102, 112)
 MAP_FLOOR = 0.02  # share unfilled below which a location counts as filled on the map
 
-SUMS = ("jobs", "filled", "unfilled", "idle_there", "empty", "closed")
+PAYS_COLOUR, LOSING_COLOUR, UNKNOWN_COLOUR = "#1baf7a", "#eb6834", "#9a9a96"
+
+SUMS = ("jobs", "filled", "unfilled", "idle_there", "empty", "closed", "pays", "losing", "unknown")
 
 
 # --------------------------------------------------------------------------------------------------------
@@ -112,8 +119,11 @@ def load_job_catalog(repo: Path, project: Path) -> pl.DataFrame:
 def building_jobs(buildings: pl.DataFrame, catalog: pl.DataFrame) -> pl.DataFrame:
     """buildings: building_type, location_id, level, employed (thousands), open (false: closed; null: open). Returns
     the buildings with jobs: + pop_type, production, jobs, filled, unfilled, empty (unfilled jobs of an open building
-    without a worker), closed (unfilled jobs of a closed one). Buildings without jobs are dropped."""
-    return (
+    without a worker), closed (unfilled jobs of a closed one), pays / losing / unknown (`with_profit`). Buildings without
+    jobs are dropped. market_id and last_months_profit are optional (without them every production job is unknown)."""
+    buildings = buildings.with_columns([pl.lit(None, dtype=dtype).alias(name) for name, dtype in
+                                        (("market_id", pl.Int64), ("last_months_profit", pl.Float64)) if name not in buildings.columns])
+    return with_profit(
         buildings.join(catalog.select("building_type", "pop_type", "per_level", "production"), on="building_type", how="inner")
         .with_columns(pl.col("level").cast(pl.Float64).fill_null(0.0).clip(lower_bound=0.0).alias("level"),
                       pl.col("employed").cast(pl.Float64).fill_null(0.0).clip(lower_bound=0.0).alias("employed"),
@@ -125,6 +135,24 @@ def building_jobs(buildings: pl.DataFrame, catalog: pl.DataFrame) -> pl.DataFram
         .with_columns(pl.when(pl.col("is_closed")).then(pl.col("unfilled")).otherwise(0.0).alias("closed"),
                       pl.when(~pl.col("is_closed") & (pl.col("filled") <= 0)).then(pl.col("unfilled")).otherwise(0.0).alias("empty"))
     )
+
+
+def with_profit(rows: pl.DataFrame) -> pl.DataFrame:
+    """rows + pays, losing, unknown: the unfilled jobs of each production building by whether the job would pay (the
+    three sum to its unfilled jobs; other buildings get 0). Staffed: last month's profit. Without a worker (or closed):
+    the profit per worker of the staffed buildings of its type in its market."""
+    profit = pl.col("last_months_profit").cast(pl.Float64)
+    staffed = ~pl.col("is_closed") & (pl.col("filled") > 0)
+    reference = (rows.filter(staffed & profit.is_not_null() & pl.col("market_id").is_not_null())
+                 .group_by("market_id", "building_type")
+                 .agg((profit.sum() / pl.col("filled").sum()).alias("reference")))
+    verdict = pl.when(staffed).then(profit).otherwise(pl.col("reference"))
+    part = pl.when(pl.col("production")).then(pl.col("unfilled")).otherwise(0.0)
+    return (rows.join(reference, on=["market_id", "building_type"], how="left")
+            .with_columns(pl.when(verdict > 0).then(part).otherwise(0.0).alias("pays"),
+                          pl.when(verdict <= 0).then(part).otherwise(0.0).alias("losing"),
+                          pl.when(verdict.is_null()).then(part).otherwise(0.0).alias("unknown"))
+            .drop("reference"))
 
 
 def with_idle(rows: pl.DataFrame, locations: pl.DataFrame) -> pl.DataFrame:
@@ -194,11 +222,12 @@ def load_jobs(dataset: Path, playthrough: str, snapshots: list[str], catalog: pl
     parts: dict[str, list[pl.DataFrame]] = {"types": [], "groups": [], "locations": []}
     loc_columns = ["location_id", "macro_region", "super_region", *[f"unemployed_{p}" for p in POP_TYPES]]
     for snap in snapshots:
-        buildings = _read(dataset, "buildings", playthrough, snap, ["building_type", "location_id", "level", "employed", "open"])
+        buildings = _read(dataset, "buildings", playthrough, snap, ["building_type", "location_id", "level", "employed", "open", "market_id", "last_months_profit"])
         locations = _read(dataset, "locations", playthrough, snap, loc_columns)
         if buildings.is_empty() or locations.is_empty():
             continue
-        buildings = buildings.with_columns(pl.col("location_id").cast(pl.Int64), pl.col("open").cast(pl.Boolean))
+        buildings = buildings.with_columns(pl.col("location_id").cast(pl.Int64), pl.col("open").cast(pl.Boolean),
+                                           pl.col("market_id").cast(pl.Int64), pl.col("last_months_profit").cast(pl.Float64))
         locations = locations.with_columns(pl.col("location_id").cast(pl.Int64), pl.col("macro_region").cast(pl.String),
                                            pl.col("super_region").cast(pl.String),
                                            *[pl.col(f"unemployed_{p}").cast(pl.Float64) for p in POP_TYPES])
@@ -321,6 +350,25 @@ def jobs_charts(run: Any, jobs: JobsData) -> list[dict[str, Any]]:
          view("Nobody idle there, by class", "pct", line_option(xs, missing_share, unit="pct", y_max=100)),
          view("Staffing", "mpeople", line_option(xs, staffing, unit="mpeople", stack=True))], height=420))
 
+    pay_share = [_series("Would pay, short of people", _share(prod["pays"], prod["unfilled"]), PAYS_COLOUR),
+                 _series("Losing, laid off", _share(prod["losing"], prod["unfilled"]), LOSING_COLOUR),
+                 _series("Unknown", _share(prod["unknown"], prod["unfilled"]), UNKNOWN_COLOUR)]
+    pays_class = [_series(_class_label(c), _m(classes[c]["pays"]), colours[c]) for c in shown]
+    losing_class = [_series(_class_label(c), _m(classes[c]["losing"]), colours[c]) for c in shown]
+    charts.append(chart(
+        "jobs_pay", SECTION, "Would the job pay?",
+        "The unfilled jobs of production buildings. Would pay, short of people: the building has workers and made a profit "
+        "last month, or it has none and the staffed buildings of its type in its market make a profit per worker. Losing, laid "
+        "off: it has workers and made a loss, or it has none and its type loses in its market. Unknown: nobody at work and no "
+        "staffed building of the type in the market. For buildings without a worker this is an estimate: the save holds no "
+        "profit at full staffing.",
+        [view("People", "mpeople", line_option(xs, [_series("Would pay, short of people", _m(prod["pays"]), PAYS_COLOUR),
+                                                    _series("Losing, laid off", _m(prod["losing"]), LOSING_COLOUR),
+                                                    _series("Unknown", _m(prod["unknown"]), UNKNOWN_COLOUR)], unit="mpeople", stack=True)),
+         view("Share", "pct", line_option(xs, pay_share, unit="pct", y_max=100)),
+         view("Would pay, by class", "mpeople", line_option(xs, pays_class, unit="mpeople", stack=True)),
+         view("Losing, by class", "mpeople", line_option(xs, losing_class, unit="mpeople", stack=True))], height=420))
+
     palette = region_palette(run)
     labels = x["label"].to_list()
     per = jobs.groups.group_by("snapshot_id", "region", "production").agg(*_sums())
@@ -383,6 +431,10 @@ def type_table(run: Any, jobs: JobsData) -> dict[str, Any] | None:
          "title": "share of its unfilled jobs in locations where nobody of its class is idle"},
         {"key": "empty", "label": "Nobody at work", "kind": "num", "unit": "pct",
          "title": "share of its unfilled jobs in its buildings without a single worker"},
+        {"key": "pays", "label": "Would pay", "kind": "num", "unit": "pct",
+         "title": "share of its unfilled jobs in buildings that make a profit, or without a worker where its type pays in the market"},
+        {"key": "losing", "label": "Losing", "kind": "num", "unit": "pct",
+         "title": "share of its unfilled jobs in buildings that make a loss, or without a worker where its type loses in the market"},
         {"key": "peak", "label": "Peak unfilled", "kind": "num", "unit": "kpeople", "title": "most unfilled jobs in any save of the run"},
         {"key": "peak_year", "label": "Peak year", "kind": "num", "unit": "count"},
     ]
@@ -399,6 +451,8 @@ def type_table(run: Any, jobs: JobsData) -> dict[str, Any] | None:
             out.append([jobs.names.get(r["building_type"]) or titleize(r["building_type"]), "production" if r["production"] else "other",
                         titleize(r["pop_type"]), _r(r["levels"]), _r(j), _r(r["filled"]), _r(u), _r(u / j * 100) if j else None,
                         _r((u - r["idle_there"]) / u * 100) if u > 0 else None, _r(r["empty"] / u * 100) if u > 0 else None,
+                        _r(r["pays"] / u * 100) if u > 0 and r["production"] else None,
+                        _r(r["losing"] / u * 100) if u > 0 and r["production"] else None,
                         _r(r["peak"]), years.get(r["peak_snap"])])
         rows.append(out)
     return {"key": "jobs_types", "section": SECTION, "title": "Building types by unfilled jobs",
@@ -456,6 +510,10 @@ def intro_html(run: Any, jobs: JobsData) -> str:
         ("Nobody of the class idle there", _pct(missing, w["unfilled"]),
          f"of the unfilled jobs ({_people(missing)}); {_pct(missing_first, world['unfilled'][first])} in {years[first]}"),
         ("Nobody at work", _pct(w["empty"], w["unfilled"]), "of the unfilled jobs stand in buildings without a single worker"),
+        ("Would pay, short of people", _pct(prod["pays"], prod["unfilled"]),
+         f"of production's unfilled jobs ({_people(prod['pays'])}); estimated where nobody works"),
+        ("Losing, laid off", _pct(prod["losing"], prod["unfilled"]),
+         f"{_people(prod['losing'])} jobs; unknown {_pct(prod['unknown'], prod['unfilled'])}"),
     ]
     if not top.is_empty():
         r = top.row(0, named=True)

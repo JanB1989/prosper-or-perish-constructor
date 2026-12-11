@@ -372,7 +372,8 @@ def test_education_pyramid(schools) -> None:
     levels = _text(VALUES, "pp_academy_university_levels")
     assert "has_building = building_type:university" in levels
     advance = _values(_blocks(ADVANCES)["pp_academy_of_sciences_advance"])
-    assert advance["requires"] == "scientific_revolution_advance"
+    # 2026-12-11 (Jan): in the Global Trade tree of age 4, about when the first societies stood (age 5 before)
+    assert advance["requires"] == "global_trade_advance" and advance["age"] == "age_4_reformation"
     assert advance["unlock_building"] == "pp_academy_of_sciences"
     text = LOC.read_text(encoding="utf-8-sig")
     for key in ("pp_academy_of_sciences", "pp_academy_of_sciences_desc", "pp_academy_of_sciences_maintenance",

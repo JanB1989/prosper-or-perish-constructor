@@ -34,12 +34,16 @@ pp_common_schooling_advance = {
 	ai_weight = { add = 150 }
 }
 
-# Scientific Revolution: the Academy of Sciences, the capital's learned society on top of the country's Universities
+# Global Trade (age 4) since 2026-12-11 (Jan: where it sat in history, maybe a bit earlier; Lincei 1603, Leopoldina 1652,
+# Royal Society 1660, Paris 1666, Berlin 1700, St Petersburg 1724, Stockholm 1739). Under the Scientific Revolution
+# (age 5) the large countries of run da027a62 held it 1692-1732; they hold the Global Trade root 1617-1627, Brandenburg
+# 1677, Sweden 1712.
+# The Academy of Sciences, the capital's learned society on top of the country's Universities
 # (building_types/pp_school_buildings.txt).
 pp_academy_of_sciences_advance = {
-	age = age_5_absolutism
+	age = age_4_reformation
 	icon = pp_academy_of_sciences_advance
-	requires = scientific_revolution_advance
+	requires = global_trade_advance
 	unlock_building = pp_academy_of_sciences
 	ai_weight = { add = 200 }
 }

@@ -77,14 +77,14 @@ def test_slave_market_makes_a_quarter_of_vanilla_at_the_same_margin() -> None:
     assert abs(margin - 2.0 * 4.65 / (0.64 * 4.65 + 0.16 * 5.0375 + 0.38 * 5.115 + 0.54 * 3.41 + 1.4)) < 0.01
 
 
-def test_slave_center_makes_twice_vanilla_and_enslaves_more() -> None:
+def test_slave_center_makes_three_times_vanilla_and_enslaves_more() -> None:
     vanilla = _vanilla_buildings()["slave_center"]
     assert _methods(vanilla)["slave_center_maintenance"]["output"] == 1.0
     assert _modifier(vanilla, "building_enslavement_power") == 0.2
 
     body = _mod_body("slave_center")
     method = _methods(body)["pp_slave_center_slave_center_maintenance"]
-    assert method["output"] == 2.0
+    assert method["output"] == 3.0  # 2.0 until 2026-12-11
     assert _modifier(body, "building_enslavement_power") == 0.3
     assert body.values("max_levels") == [1]  # one centre per site, as in vanilla
     # it pays where West African prices sit (about half the default price)
@@ -124,3 +124,23 @@ def test_slave_market_is_staffed_by_laborers() -> None:
     assert re.search(r"^\s*employment_size = 0\.25\s*$", text, re.M)
     assert re.search(r"local_laborers_desired_pop = 1 # job_room", text)   # 4 x 0.25
     assert "local_burghers_desired_pop" not in text
+
+
+def test_slave_center_is_staffed_by_laborers() -> None:
+    """2026-12-11 (Jan): West African centre sites held about 80 burghers and 1-5k laborers, so the centres ran a third
+    staffed (run 7d32cb7a, 1802: 1.3k of 4.0k jobs) and West Africa made 13 units a month with 1.46 M slaves at its sites."""
+    import re
+
+    text = (ROOT / "mod" / "pp" / "in_game" / "common" / "building_types" / "zz_pp_slave_center.txt").read_text(encoding="utf-8-sig")
+    assert re.search(r"^\s*pop_type = laborers\s*$", text, re.M)
+    assert re.search(r"^\s*employment_size = 0\.25\s*$", text, re.M)
+    assert "local_burghers_desired_pop" not in text
+
+
+def test_slave_conversion_law_does_not_convert_slaves() -> None:
+    """2026-12-11 (Jan): the engine frees a slave pop that shares its owner's religion, so vanilla's force_slave_conversion
+    turned slaves into free peasants (run 7d32cb7a: colonies under it freed 1,400-1,600 a month, 200 arrived)."""
+    text = (ROOT / "mod" / "pp" / "in_game" / "common" / "laws" / "pp_law_adjustments.txt").read_text(encoding="utf-8-sig")
+    block = text.split("TRY_REPLACE:slave_conversion = {", 1)[1]
+    assert "force_slave_conversion = {" in block and "allow_slave_religion = {" in block
+    assert "allow_slave_conversion" not in block

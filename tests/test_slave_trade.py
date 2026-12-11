@@ -177,3 +177,12 @@ def test_colonizers_research_the_slave_centre() -> None:
     text = (ROOT / "mod" / "pp" / "in_game" / "common" / "advances" / "pp_colonial_advances_adjustments.txt").read_text(encoding="utf-8-sig")
     block = text.split("TRY_INJECT:slave_center_advance = {", 1)[1]
     assert "has_advance = new_world_advance" in block.split("TRY_INJECT:", 1)[0]
+
+
+def test_slave_centre_is_its_owners_trading_post() -> None:
+    """2026-12-11 (Jan): goods reach the Americas on the merchant capacity of whoever holds some where they are made.
+    The centre gives its owner capacity in the West African market it stands in; slaves take 0.6 capacity a unit."""
+    body = (ROOT / "mod" / "pp" / "in_game" / "common" / "building_types" / "zz_pp_slave_center.txt").read_text(encoding="utf-8-sig")
+    assert "merchant_capacity_from_building = 3" in body and "merchant_power_from_building = 1" in body
+    goods = (ROOT / "mod" / "pp" / "in_game" / "common" / "goods" / "pp_goods_adjustments.txt").read_text(encoding="utf-8-sig")
+    assert "transport_cost = 0.6" in goods.split("TRY_INJECT:slaves_goods = {", 1)[1].split("}", 1)[0]

@@ -1559,6 +1559,9 @@ Jan: "we reduce ship prices. Make them fair, there should be upgrades ... in con
   and Society levels (no AI response; scratchpad replay.py): England 61 -> 64 % of the tree, Castile 58 -> 61,
   Venice 65 -> 71, Papal State (12 University sites) 69 -> 82, large Asian countries +1. What keeps large countries
   slow is outside these numbers: few University sites, the Society's advance arriving after 1700, poor crowns.
+  Same day: the Society's advance sits under Global Trade in age 4 (Scientific Revolution, age 5, before): the large
+  countries of that run hold the Global Trade root 1617-1627 (England, France, Castile), Brandenburg 1677, Sweden 1712,
+  against 1692-1732 for the old place; history: Lincei 1603, Royal Society 1660, Paris 1666, Berlin 1700, Stockholm 1739.
 - **Society of Sciences half steps (2026-11-29, Jan; not tested in game; replaces the numbers above).** Run 0f0a5482:
   5 levels in the world at 10,000 x n. Jan's rule: half the effect per level, twice the levels and everything that
   feeds the cap, so each step is half as large and the full build-out gives the same; the price is cut to what the AI

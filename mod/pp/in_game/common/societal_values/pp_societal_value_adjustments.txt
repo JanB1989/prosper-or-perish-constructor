@@ -153,6 +153,9 @@ TRY_INJECT:serfdom_vs_free_subjects = {
 		global_slaves_food_consumption = -0.20
 		global_local_food_output_modifier = 0.05
 		global_tribes_estate_power = -0.5 # 2026-10-11, Jan, after MEIOU and Taxes
+		# 2026-12-11, Jan: serfdom slows people leaving their homes; past -20 peasants and laborers may not move at all
+		# (auto_modifiers/pp_free_movement.txt)
+		global_migration_speed_modifier = -0.9
 	}
 	right_modifier = {
 		global_trades_per_burgher = 0.5

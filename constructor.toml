@@ -1542,6 +1542,10 @@ margin = 1.06
 # move it a little), just above the yards' break-even of 1.5 and below open_share ([production_labour.producers]).
 # 2026-11-30 (Jan: labour profitable a little earlier): break-even 1.35, the leg at 0.74 opens at 1.05 / 0.74 = 1.42 gold.
 margin_by_good = { steel = 1.12, manual_labor = 0.74 }
+# Slave centre (2026-12-11, Jan): it sells overseas, but the leg reads the price where it stands. West African markets
+# sat at 0.26-0.49x the default (slaves nobody shipped) and no centre was built from 1527 to 1617 in the test game,
+# although Portugal, Castile, England and France held the advance. 3.4 opens at 1.05 / (1.55 x 3.4) = 0.2x the default.
+margin_by_building = { slave_center = 3.4 }
 value = 0.01          # gold of the main good per level at base prices; the cost x market access must stay above 0.001
 input = "offset"
 slot_label = "Market"

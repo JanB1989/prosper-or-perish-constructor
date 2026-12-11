@@ -54,6 +54,15 @@ building:
             has_slavery = yes
         }
     }
+    # 2026-12-11 (Jan): the countries that settle the New World want slave centres (the engine values a centre only by
+    # its profit at the local price)
+    ai_construct_weight = {
+        value = 0
+        if = {
+            limit = { scope:builder = { has_advance = new_world_advance } }
+            add = 100
+        }
+    }
     build_time = colonise_build_time
     unique_production_methods = {
         pp_slave_center_slave_center_maintenance = {
@@ -70,9 +79,9 @@ building:
     }
     unique_production_methods = {
         pp_slave_center_market_sales = {
-            offset = 0.017
+            offset = 0.007
             produced = slaves_goods
-            output = 0.006
+            output = 0.008
             category = building_maintenance
         }
     }

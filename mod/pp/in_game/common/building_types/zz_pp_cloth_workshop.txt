@@ -41,7 +41,7 @@ unique_production_methods = {
         cotton = 1.07
         manual_labor = 0.74
         produced = cloth
-        output = 1.496
+        output = 1.72 # 2026-12-11 (Jan): cotton x1.15 (1.496), cotton cloth pulls ahead of wool
         debug_max_profit = workshop_profit_margin
         category = workshop_input
     }

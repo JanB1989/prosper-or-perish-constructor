@@ -45,17 +45,27 @@ unique_production_methods = {
         dyes = 0.58
         manual_labor = 2.25
         produced = cloth
-        output = 6.697
-        debug_max_profit = mills_profit_margin
+        output = 8.087 # 2026-12-11 (Jan): 1.45x the wool mill (6.697 = 1.2x), cotton cloth pulls ahead of wool
+        debug_max_profit = 0.161
         category = mills_input
     }
     pp_textile_mill_legacy_fiber_crops_cloth_workshop_maintenance = {
         icon_type = goods
         icon = fiber_crops
-        fiber_crops = 3.23
-        manual_labor = 1.55
+        fiber_crops = 2.81
+        manual_labor = 1.35
         produced = cloth
-        output = 3.08
+        output = 3.23
+        debug_max_profit = mills_profit_margin
+        category = mills_input
+    }
+    pp_textile_mill_legacy_wool_cloth_workshop_maintenance = {
+        icon_type = goods
+        icon = wool
+        wool = 2.76
+        manual_labor = 1.6
+        produced = cloth
+        output = 3.96
         debug_max_profit = mills_profit_margin
         category = mills_input
     }
@@ -65,18 +75,8 @@ unique_production_methods = {
         cotton = 2.65
         manual_labor = 1.85
         produced = cloth
-        output = 3.77
-        debug_max_profit = mills_profit_margin
-        category = mills_input
-    }
-    pp_textile_mill_legacy_wool_cloth_workshop_maintenance = {
-        icon_type = goods
-        icon = wool
-        wool = 3.17
-        manual_labor = 1.85
-        produced = cloth
-        output = 3.77
-        debug_max_profit = mills_profit_margin
+        output = 4.55
+        debug_max_profit = 0.040
         category = mills_input
     }
 }

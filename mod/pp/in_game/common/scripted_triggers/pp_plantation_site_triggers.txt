@@ -80,7 +80,7 @@ pp_sugar_plantation_site = {
 	}
 }
 
-# Where the raw material is cotton or on a cotton Resource Site, and on the market cotton land of the warm climates with a wet and a dry season; not in dry-summer, cold-winter or desert lands.
+# Where the raw material is cotton or on a cotton Resource Site, and on the market cotton land of the warm climates with a wet and a dry season; not on old farmland, in dry-summer, cold-winter or desert lands.
 pp_cotton_plantation_site = {
 	OR = {
 		raw_material = goods:cotton
@@ -97,6 +97,7 @@ pp_cotton_plantation_site = {
 					vegetation = ha1300_veg_tundra
 					vegetation = sparse
 					vegetation = desert
+					vegetation = farmland
 				}
 			}
 			OR = {

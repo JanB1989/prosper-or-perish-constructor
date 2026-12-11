@@ -280,6 +280,7 @@ tea = {
 	sub_continent_demand_modifier = {
 		east_asia = 1.5
 		south_asia = 0.7
+		western_europe = 1.5
 	}
 }
 
@@ -338,9 +339,9 @@ coffee = {
 	custom_tags = { old_world_goods }
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.00114
-		clergy = 0.00009
-		burghers = 0.00033
+		nobles = 0.0114
+		clergy = 0.0009
+		burghers = 0.0033
 		laborers = 0
 		soldiers = 0
 		peasants = 0
@@ -362,6 +363,10 @@ coffee = {
 		anatolia_region = 3
 		persia_region = 3
 		egypt_region = 3
+	}
+	sub_continent_demand_modifier = {
+		western_europe = 2
+		eastern_europe = 1.5
 	}
 }
 

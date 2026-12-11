@@ -100,10 +100,10 @@ PEASANT_CASH_CROP_FARMS = (
     "sugarcane_farm", "trapiche_sugarcane_farm", "cotton_farm", "market_cotton_farm", "tobacco_farm",
     "market_tobacco_farm", "coffee_grove", "terraced_coffee_grove", "cocoa_grove", "managed_cocoa_grove",
     "dye_plantation", "chili_plantation",
-    "tea_garden",   # 2026-12-09 (Jan): the first tea tier on peasants, the sorting garden stays on laborers
+    "tea_garden", "tea_sorting_garden",   # tea garden 2026-12-09, sorting garden 2026-12-11 (Jan)
 )
 # Old World cash crops that stay laborer farms (they do not stand in colonies)
-LABORER_CASH_CROP_FARMS = ("tea_sorting_garden", "pepper_garden", "managed_pepper_garden", "clove_grove",
+LABORER_CASH_CROP_FARMS = ("pepper_garden", "managed_pepper_garden", "clove_grove",
                            "saffron_croft", "saffron_kiln_croft", "sericulture_farm", "regulated_sericulture_farm",
                            "vineyard_estate")
 

@@ -2373,7 +2373,7 @@ def test_normalized_production_sites_use_unit_employment_and_baseline_prices() -
     PEASANT_CASH_CROP_FARMS = {"sugarcane_farm", "trapiche_sugarcane_farm", "cotton_farm", "market_cotton_farm",
                                "tobacco_farm", "market_tobacco_farm", "coffee_grove", "terraced_coffee_grove", "cocoa_grove",
                                "managed_cocoa_grove", "dye_plantation", "chili_plantation",
-                               "tea_garden"}  # tea garden on peasants since 2026-12-09 (Jan)
+                               "tea_garden", "tea_sorting_garden"}  # tea on peasants since 2026-12-09 / 12-11 (Jan)
 
     def unit(building: str) -> float:
         if building in PEASANT_CASH_CROP_FARMS:

@@ -72,6 +72,15 @@ month's `A` within 0.05 for 96 % of locations.
   (`societal_value:serfdom_vs_free_subjects > 0`, auto modifier `pp_free_movement`); `global_migration_speed_modifier`
   +0.15 Banking, +0.15 Printing Press, +0.3 Global Trade, +0.3 Newspapers (first advance after Scientific Revolution;
   1.9x the base with all four).
+  Since 2026-12-11 (Jan) the gate is `serfdom_vs_free_subjects > -20` and the serfdom side of the value carries
+  `global_migration_speed_modifier` -0.9 at full serfdom (scaled by the value, about -0.18 at the gate): serfdom slows
+  leaving and only deeper serfdom forbids it. The speed is read from the sender, so it slows moves inside the country
+  and abroad alike and does not touch arrivals. It also slows flight from a starving province and Free Peasantry
+  holders on the serfdom side (to a tenth at full serfdom). Sized on runs da027a62 and c1778a60
+  (`pp_workspace/run_da027a62/gate_size2.py`, share of peasants and laborers able to move x speed): Western Europe
+  0.20 -> 0.41 before 1442, 0.50 -> 0.67 in 1547-1642, 0.66 -> 0.77 after 1747; world 0.10 -> 0.22 and 0.43 -> 0.66;
+  expected Western European moves 0.25 / 0.26 / 0.28 / 0.26 / 0.30 % of people a year by century (history 0.23 / 0.23 /
+  0.28 / 0.28 / 0.42). Not tested in game.
   Replay: Western Europe 0.12-0.18 % of people a year moving before 1542, 0.24-0.30 to 1739, 0.34-0.39 after (game
   before: 0.03-0.08; history 0.23 / 0.28 / 0.42). At 0.0001 almost every move was the one-person floor per pop.
   The run report's Migration page reads the saves' `last_months_migrations` (dataset table `migrations`).

@@ -3,9 +3,13 @@
 # PP's starving province lets them flee (static_modifiers/pp_location_modifier_adjustments.txt). Serfdom-leaning countries
 # keep that. Sized in pp_workspace/migration_study/migration_proposal.md (set J): without this gate Western Europe's moves
 # fall back after 1500 as countries drift to free subjects.
+# 2026-12-11 (Jan): the gate sits at -20, not 0, and the serfdom side of the societal value slows leaving instead
+# (societal_values/pp_societal_value_adjustments.txt, global_migration_speed_modifier -0.9 at full serfdom). Sized on
+# runs da027a62 and c1778a60 (pp_workspace/run_da027a62/gate_size2.py): peasants and laborers able to move in Western
+# Europe 0.20 -> 0.41 of them before 1442, 0.66 -> 0.77 after 1747. tests/test_free_movement.py.
 pp_free_movement = {
 	potential_trigger = {
-		societal_value:serfdom_vs_free_subjects > 0
+		societal_value:serfdom_vs_free_subjects > -20
 	}
 	global_peasants_migration_allowed = yes
 	global_laborers_migration_allowed = yes

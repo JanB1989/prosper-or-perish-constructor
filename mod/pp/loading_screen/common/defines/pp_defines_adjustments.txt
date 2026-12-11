@@ -285,6 +285,9 @@ NEstate = {
 	# All vanilla since 2026-10-05 (Jan): COMPARATIVE_WEALTH_POWER_FACTOR (was 0.015) and _CAP (was 1.25, set 2026-10-03 so
 	# rich estates press the crown harder) and POWER_TO_SATISFACTION_PENALTY (was -0.6) left powerful nobles (France)
 	# taxable at only 4-5 %.
+	# 2026-12-12 (Jan): an estate pays 0.75 gold a month per building it owns (vanilla 1.0). Test game 51a7e529: the fee
+	# took 19 % of the nobles income, 11 % of the clergy, and under half of these estates ran a surplus.
+	UPKEEP_PER_BUILDING = -0.75
 }
 
 NCountry = {

@@ -88,3 +88,18 @@ def test_age_doubling_define_left_at_vanilla() -> None:
     defines = MOD / "loading_screen" / "common" / "defines"
     for path in defines.glob("*.txt"):
         assert "BASE_SCALE_SHIP_DOUBLE_PER_AGE" not in path.read_text(encoding="utf-8-sig"), path.name
+
+
+def test_construction_baskets_are_divided_by_the_build_months(ships: list[ship_build_price.Ship]) -> None:
+    """The engine takes the basket every month of the build: the whole ship takes what vanilla lists (2026-12-12)."""
+    text = (MOD / ship_build_price.CONSTRUCTION_DEMANDS).read_text(encoding="utf-8-sig")
+    assert {s.build_months for s in ships if s.category == "navy_heavy_ship"} == {24}
+    assert {s.build_months for s in ships if s.category != "navy_heavy_ship"} == {12}
+    for ship in ships:
+        block = re.search(rf"(?ms)^TRY_REPLACE:{ship.basket_key} = \{{(.*?)^\}}", text)
+        assert block, ship.basket_key
+        written = {good: float(value) for good, value in re.findall(r"(?m)^\t(\w+) = ([0-9.]+) #", block.group(1))}
+        assert set(written) == {good for good, _ in ship.basket}
+        for good, amount in ship.basket:
+            assert written[good] * ship.build_months == pytest.approx(amount, rel=0.01, abs=0.001), (ship.basket_key, good)
+        assert "category = ship_construction" in block.group(1)

@@ -1,0 +1,23 @@
+﻿# Slave trade (2026-12-11, Jan). Location scope.
+# Months of slaves goods in the location's market: stock over monthly demand. 99 while the market asks for fewer than
+# half a unit (the first plantations of a market: the engine sends slaves only to open slave jobs).
+pp_slave_goods_months = {
+    value = 99
+    if = {
+        limit = { market ?= { "goods_demand_in_market(goods:slaves_goods)" > 0.5 } }
+        value = { value = "market.stockpile_in_market(goods:slaves_goods)" divide = "market.goods_demand_in_market(goods:slaves_goods)" }
+    }
+}
+
+# ai_construct_weight of the slave plantations: nothing where no idle slaves live and the market is short of slaves
+# goods. Slaves goods are made only where slaves stand (slaves pop type), so stock in the market means slaves arrive.
+pp_slave_supply_weight = {
+    value = 0
+    if = {
+        limit = {
+            "unemployed_pops_of_pop_type_in_location(pop_type:slaves)" < 0.25
+            pp_slave_goods_months < 0.5
+        }
+        add = -10000
+    }
+}

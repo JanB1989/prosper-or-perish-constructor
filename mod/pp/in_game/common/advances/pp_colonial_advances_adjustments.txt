@@ -38,3 +38,14 @@ TRY_INJECT:colonial_ventures = {
 		}
 	}
 }
+
+# Slave centres (2026-12-11, Jan): Portugal and Castile never researched the slave centre advance in run 7d32cb7a and
+# the first centre stood in 1700. Countries that hold the New World advance get a weight on it.
+TRY_INJECT:slave_center_advance = {
+	ai_weight = {
+		if = {
+			limit = { has_advance = new_world_advance }
+			add = 100
+		}
+	}
+}

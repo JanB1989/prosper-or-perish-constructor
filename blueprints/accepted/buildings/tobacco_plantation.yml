@@ -42,6 +42,11 @@ building:
     city = yes
     megalopolis = yes
     always_add_demands = yes
+    # 2026-12-11 (Jan): the AI adds no plantation where slaves cannot be had (pp_slave_trade_values.txt)
+    ai_construct_weight = {
+        value = 0
+        add = pp_slave_supply_weight
+    }
     build_time = plantation_build_time
 
     unique_production_methods = {

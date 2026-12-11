@@ -4,9 +4,11 @@ audio_tier = 2
 is_foreign = no
 max_levels = slave_market_max_level
 startup_ramp_target = rural_startup_ramp_target
-pop_type = burghers
+# 2026-12-04 (Jan): laborers, not burghers. Inland West African slave market towns had almost no burghers, so
+# their slave markets stood empty and the slaves at them were never sold on. 0.25 = the burghers' size after the cut.
+pop_type = laborers
 category = government_category
-employment_size = 0.25   # [building_scaling.employment_cut] reference 0.3
+employment_size = 0.25
 rural_settlement = no
 town = yes
 city = yes
@@ -34,13 +36,13 @@ unique_production_methods = {
     pp_slave_market_slave_market_maintenance = {
         icon_type = building_type
         icon = slave_market
-        leather = 0.16 # fetters and straps (0.64 until 2026-11-27)
-        tools = 0.04 # 0.16 until 2026-11-27
-        weaponry = 0.095 # 0.38 until 2026-11-27
-        paper = 0.135 # bills of sale and ledgers (0.54 until 2026-11-27)
-        manual_labor = 0.35 # 1.4 until 2026-11-27
+        leather = 0.024 # x0.15 2026-12-11; fetters and straps (0.64 until 2026-11-27)
+        tools = 0.006 # x0.15 2026-12-11; 0.16 until 2026-11-27
+        weaponry = 0.014 # x0.15 2026-12-11; 0.38 until 2026-11-27
+        paper = 0.02 # x0.15 2026-12-11; bills of sale and ledgers (0.54 until 2026-11-27)
+        manual_labor = 0.053 # x0.15 2026-12-11; 1.4 until 2026-11-27
         produced = slaves_goods
-        output = 0.5 # vanilla 2.0
+        output = 0.075 # 0.5 where nine in ten people at the site are slaves; vanilla 2.0 # 2026-12-11 (Jan): x0.15, the base of a site without slaves; the slaves' share of the people brings the rest
         debug_max_profit = rural_profit_margin
         category = building_maintenance
     }
@@ -56,17 +58,18 @@ unique_production_methods = {
     }
 }
 modifier = {
-	local_burghers_desired_pop = 1 # job_room
+	local_laborers_desired_pop = 1 # job_room
     building_enslavement_power = 0.1
     local_slave_pop_satisfaction = -0.025
 	local_slaves_goods_output_modifier = -0.00487 # level scaling (config/level_scaling.toml)
 }
 construction_demand = town_building_construction
 increase_per_level_cost = 0.15
+	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 ai_construct_weight = {
     value = 0
     add = pp_market_short_slaves_goods
 }
-	can_close = no # building_shutdown
 }
 # <<< eu5-building-pipeline:slave_market:building

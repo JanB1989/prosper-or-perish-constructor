@@ -39,11 +39,6 @@ unique_production_methods = {
     }
 }
 unique_production_methods = {
-    pp_tobacco_plantation_field_cutting = {
-        icon_type = building_type
-        icon = tobacco_plantation
-        category = building_maintenance
-    }
     pp_tobacco_plantation_curing_barns = {
         icon_type = building_type
         icon = tobacco_plantation

@@ -1,10 +1,11 @@
 ﻿# Slave trade (2026-12-11, Jan). Location scope.
 # Months of slaves goods in the location's market: stock over monthly demand. 99 while the market asks for fewer than
-# half a unit (the first plantations of a market: the engine sends slaves only to open slave jobs).
+# a quarter of a unit (the first two or three plantation levels of a market: the engine sends slaves only to open
+# slave jobs, and every level asks for slaves goods whether staffed or not).
 pp_slave_goods_months = {
     value = 99
     if = {
-        limit = { market ?= { "goods_demand_in_market(goods:slaves_goods)" > 0.5 } }
+        limit = { market ?= { "goods_demand_in_market(goods:slaves_goods)" > 0.25 } }
         value = { value = "market.stockpile_in_market(goods:slaves_goods)" divide = "market.goods_demand_in_market(goods:slaves_goods)" }
     }
 }

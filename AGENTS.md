@@ -1568,6 +1568,8 @@ Jan: "we reduce ship prices. Make them fair, there should be upgrades ... in con
   can pay.
   - Levels: twice the old cap, 2 x floor(2 x University sites / 3), at most forty (`pp_academy_university_levels`;
     1 site 0, 2 sites 2, 3 sites 4, 12 sites 16), still one at a time; 548 days a level (1,095 before).
+  - Since 2026-12-12 (Jan): 3,000 gold, `increase_per_level_cost = 0.4` (level n = 3,000 + 1,200 x (n - 1), all forty
+    1,056,000), research +6 % per staffed level (10 %). Not tested in game. Before:
   - Price: 2,500 gold (`pp_academy_of_sciences_price`), `increase_per_level_cost = 0.2`: level n costs
     2,500 + 500 x (n - 1), level 16 10,000, level 40 22,000, all forty 490,000 (the old twenty cost 2.1 M). Why: the
     AI can only pay what it holds, about 3 x its tax base.

@@ -3256,9 +3256,14 @@ fixed separately with building buffs. Together with the Purveyor's Store (sectio
   for, the RGO still has its full room then), the start promotes the workers of the new buildings itself; 31 days in
   (`pp_tiny_rgo_trim`, after the first monthly pass, when the RGO's employment follows its size) the setup's laborers
   beyond the rank's flat room go back to the peasants, never more than are idle: 28.5 M in 12,413 locations.
-- Open: RGO expansion. `block_rgo_upgrade` (every raw good in `pp_goods_adjustments.txt`) blocks only at size 1+, so a
-  0.001 RGO can be expanded once to 1.0 at the expand_rgo prices (`prices/pp_rgo_adjustments.txt`: 1,950-4,950 gold);
-  a max size below 1 would block it but the monthly pass then wipes the 0.001. Slaves who worked an RGO stay slaves.
+- RGO expansion priced out (2026-12-12, Jan). `block_rgo_upgrade` (every raw good in `pp_goods_adjustments.txt`)
+  blocks only at size 1+, so a 0.001 RGO could be expanded once to 1.0 at the expand_rgo prices (1,950-4,950 gold);
+  a max size below 1 would block it but the monthly pass then wipes the 0.001. On this branch only,
+  `prices/pp_rgo_adjustments.txt` sets all five `expand_rgo_<category>` prices to 999,000 gold: a country pays that x
+  (0.5 + 0.25 x the good's default price), at least about 624,000; an estate needs 2 x 999,000
+  (`ESTATE_MAX_PRICE_MULTIPLIER`); the cost modifiers are redirected away, and the AI's scorer sees the price as a cost
+  and never queues it (private `rgo_expansion_149.md`). `tests/test_rgo_expansion_price.py`. The 0.11 line keeps
+  1,950-4,950. Slaves who worked an RGO stay slaves.
 
 - **Known Great Sites on another RGO start with buildings too (2026-12-04, Jan; 407cc0d5, synced, not tested in
   game):** a site known in 1337 whose location has another RGO gets the site good's main building, as many levels as

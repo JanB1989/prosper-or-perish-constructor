@@ -16,7 +16,6 @@ city = yes
 megalopolis = yes
 ai_forbid_shutdown = yes
 important_for_AI = yes
-forbidden_for_estates = no
 AI_ignore_available_worker_flag = yes
 build_time = 365
 construction_demand = victuals_trade_construction
@@ -161,5 +160,6 @@ modifier = {
   local_victuals_output_modifier = -0.00555 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 }
 # <<< eu5-building-pipeline:grange:building

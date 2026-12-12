@@ -252,7 +252,7 @@ def test_victuals_trade_templates_split_export_and_import_flows() -> None:
         assert "export_tally" not in text
         assert "pp_tavern_serve_victuals" not in text
         for packing in ("loose_stores", "pottery_jars", "coopered_barrels", "tin_cans"):
-            assert f"pp_victualling_yard_{packing}" not in text
+            assert f"pp_victualling_yard_{packing}" in text  # 2026-12-12 (Jan): the Yard has the packing slot too
 
     assert "tavern: Tavern" in tavern_texts[0]
     for text in tavern_texts:

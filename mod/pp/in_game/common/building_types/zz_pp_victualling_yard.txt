@@ -20,7 +20,6 @@ city = yes
 megalopolis = yes
 ai_forbid_shutdown = yes
 important_for_AI = yes
-forbidden_for_estates = no
 AI_ignore_available_worker_flag = yes
 build_time = 365
 construction_demand = victuals_trade_construction
@@ -46,6 +45,47 @@ location_potential = {
   }
 }
 
+# Packing (2026-12-12, Jan: "the packaging methods should also be on the Victualling Yard"; the Purveyor's Store
+# has none). Better packing lets less of a shipment spoil: each method adds victuals to the level's shipment and
+# pays at the goods prices of test game 51a7e529 (1834: pottery 1.7, furniture 4.9, steel 10.7 gold) with victuals
+# at 2.8 gold, the price at which a Tavern fills its province to 12 stored months: jars +0.08, barrels +0.22, tin
+# cans +0.77 gold a level. Why: victuals stood at 2.7-3.6 gold all game, where a Tavern stops at about 7 stored
+# months; the Yards made 1,816 of 3,168 victuals a month on 2,273 levels and the Tavern levels wanted 7,400.
+# Tin cans come with the Grange's advance (last age, behind the Steel Mill).
+unique_production_methods = {
+  pp_victualling_yard_loose_stores = {
+    icon_type = building_type
+    icon = victualling_yard
+    category = building_maintenance
+  }
+  pp_victualling_yard_pottery_jars = {
+    icon_type = building_type
+    icon = victualling_yard
+    pottery = 0.1
+    manual_labor = 0.02
+    produced = victuals
+    output = 0.1
+    category = building_maintenance
+  }
+  pp_victualling_yard_coopered_barrels = {
+    icon_type = building_type
+    icon = victualling_yard
+    furniture = 0.06
+    manual_labor = 0.03
+    produced = victuals
+    output = 0.2
+    category = building_maintenance
+  }
+  pp_victualling_yard_tin_cans = {
+    icon_type = building_type
+    icon = victualling_yard
+    steel = 0.04
+    manual_labor = 0.04
+    produced = victuals
+    output = 0.45
+    category = building_maintenance
+  }
+}
 # The harbour Yard is the merchants' victualling house: it ships in grain, pulses and salt fish from the wider
 # market and packs them into victuals. Since 2026-10-03 it takes no food from its own province (the great harbours
 # are short of food themselves, and a Yard draining a hungry port made no sense): the Provisions slot that shipped
@@ -56,7 +96,7 @@ location_potential = {
 # breaks even at victuals 3.11 instead of 2.50 and packing costs about a tenth of the food (it was food-neutral
 # at 0.932 and 12 food per gold). The raw_modifier's
 # +1 % victuals per level (2026-10-06, Jan; +3 % since 2026-10-04, -5 % before) makes a big harbour Yard pay better with every level.
-# slot 0: food shipments, the long-distance staples the harbour receives (already packed, so no packing slot): grain,
+# slot 1: food shipments, the long-distance staples the harbour receives (already packed, so no packing slot): grain,
 # dried pulses (ship's pease), salt fish (market fish is already cured, the fisheries buy the salt) and, since
 # 2026-10-04 (Jan), salt beef (livestock: Cork's salt beef, pork and butter for the plantations and the fleets; sheep
 # walked to their markets and stay inland). Every shipment buys 2.332 gold of its staple, which feeds 12 food per
@@ -154,5 +194,6 @@ modifier = {
 	local_victuals_output_modifier = 0.015 # level scaling (config/level_scaling.toml)
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 }
 # <<< eu5-building-pipeline:victualling_yard:building

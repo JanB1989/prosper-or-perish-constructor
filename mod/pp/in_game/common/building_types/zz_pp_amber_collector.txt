@@ -1,7 +1,7 @@
 ﻿# >>> eu5-building-pipeline:amber_collector:building
 amber_collector = {
 is_foreign = no
-increase_per_level_cost = 0.11
+increase_per_level_cost = 0.045
 price = pp_amber_collector_price
 max_levels = rural_building_cap_site_amber_age_1
 pop_type = laborers

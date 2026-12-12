@@ -74,7 +74,8 @@ def scaled_increase_per_level_cost_text(value: Decimal, multiplier: Decimal) -> 
 
 
 def format_increase_per_level_cost(value: Decimal) -> str:
-    return str(value.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+    text = str(value.quantize(Decimal("0.001"), rounding=ROUND_HALF_UP))
+    return text[:-1] if text.endswith("0") else text
 
 
 def apply_increase_per_level_cost_multiplier(
@@ -84,10 +85,11 @@ def apply_increase_per_level_cost_multiplier(
 ) -> IncreasePerLevelCostScalingResult:
     config = load_building_scaling_config(project)
     source_costs = _accepted_blueprint_increase_per_level_costs(repo)
+    group_factor = _level_cost_group_factors(repo, project)
     compiled_costs = {
         building: scaled_increase_per_level_cost_text(
             cost,
-            config.increase_per_level_cost_multiplier,
+            config.increase_per_level_cost_multiplier * group_factor.get(building, Decimal(1)),
         )
         for building, cost in source_costs.items()
     }
@@ -115,6 +117,28 @@ def apply_increase_per_level_cost_multiplier(
         files_changed=files_changed,
         entries_scaled=entries_scaled,
     )
+
+
+def _level_cost_group_factors(repo: Path, project: Path) -> dict[str, Decimal]:
+    """[building_scaling.level_cost_by_group]: a factor on the level cost growth per level scaling group
+    (config/level_scaling.toml: building -> main good -> group)."""
+    raw = tomllib.loads(project.read_text(encoding="utf-8-sig"))
+    table = raw.get(CONFIG_SECTION, {}).get("level_cost_by_group", {})
+    if not table:
+        return {}
+    from prosper_or_perish_constructor import level_scaling
+
+    config = level_scaling.load_config(repo)
+    group_of_good = {good: name for name, group in config.groups.items() for good in group.goods}
+    unknown = sorted(set(table) - set(config.groups))
+    if unknown:
+        raise ValueError(f"{project}: [{CONFIG_SECTION}.level_cost_by_group] unknown groups {unknown}")
+    factors: dict[str, Decimal] = {}
+    for building, entry in config.buildings.items():
+        group = group_of_good.get(entry.good)
+        if group in table:
+            factors[building] = Decimal(str(table[group]))
+    return factors
 
 
 def _decimal_config_value(value: Any, name: str) -> Decimal:

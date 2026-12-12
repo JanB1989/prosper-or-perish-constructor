@@ -75,7 +75,7 @@ unique_production_methods = {
     }
 }
 construction_demand = workshop_construction
-increase_per_level_cost = 0.09
+increase_per_level_cost = 0.066
 modifier = {
 	local_burghers_desired_pop = 1.148 # job_room
     local_monthly_literacy = 0.002  # literacy rework 2026-11-25 (Jan): print shops spread reading where they stand; 0.005 until 2026-11-27

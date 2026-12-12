@@ -1,7 +1,7 @@
 ﻿# >>> eu5-building-pipeline:sand_washery:building
 sand_washery = {
 is_foreign = no
-increase_per_level_cost = 0.06
+increase_per_level_cost = 0.023
 price = pp_sand_washery_price
 max_levels = pp_rural_building_cap_tier_1
 pop_type = laborers

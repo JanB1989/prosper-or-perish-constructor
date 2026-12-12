@@ -63,7 +63,7 @@ custom_tags = {
     guild
 }
 # Non-raw producer: double price and triple level cost (2026-09-30, urbanisation brake).
-increase_per_level_cost = 0.20
+increase_per_level_cost = 0.142
 price = pp_glass_guild_price
 raw_modifier = {
     local_pp_glass_line_levels = 1  # manufacturing tiers 2026-10-06: line levels for the town rights

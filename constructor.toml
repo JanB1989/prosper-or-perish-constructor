@@ -67,6 +67,20 @@ crop_provision_food_per_level = 1.35   # 1.5 until 2026-11-28 (Jan's food set: f
 # Fewer workers per level (2026-10-03, Jan): every building of the pop type whose employment_size is the reference gets
 # the new size at finalize (after the footprint, which keeps the reference, so population capacity stays). Output and
 # profit per level are unchanged; blueprints and the blueprint evaluation keep the reference. building_scaling.py.
+# test set 2026-12-10 (Jan, uncommitted): the cost of the next level rises more slowly, raw producers most, crafts least
+# (specialization and capital count for more there); a factor on top of increase_per_level_cost_multiplier per
+# level scaling group (config/level_scaling.toml).
+[building_scaling.level_cost_by_group]
+ore_mines = 0.4
+quarries = 0.4
+wild = 0.4
+forestry = 0.4
+fish = 0.4
+crops = 0.6
+cash_crops = 0.6
+herds = 0.6
+crafts = 0.7
+
 [building_scaling.employment_cut]
 laborers = { reference = 1.0, employment = 0.8 }
 burghers = { reference = 0.3, employment = 0.25 }
@@ -1558,6 +1572,8 @@ method_desc = "A few hands carry a small share of the produce straight to market
 # (months(settled price) - existing_months) x max(start use, start make), engine factors in start_market_stock.csv.
 existing_months = 2        # stock the engine itself gives a market at game start, in months of supply (day-0 save: 2.1)
 min_amount = 1             # no line for less
+# Test set 2026-12-10 (Jan, uncommitted): every market starts at the stock its producers stop at (price 0.64x), on its own use.
+target_months = 3
 # victuals: no start stock (2026-12-04, Jan, Start food set 3: Taverns lived on it and fed Europe from it); the start
 # food model reads this list (start_simulation.victuals_stock_rule) and counts only the engine's own stock.
 not_goods = ["offset", "logistics", "local_food", "manual_labor", "province_food_sales", "victuals"]

@@ -131,6 +131,31 @@ class Plan:
     # (raw material, building): the building's gate takes a known first-age site of the good in place of the RGO
     # (the finalize pass great_site_buildings.py writes that into the compiled gate; the table's site_gate column)
     site_bound: frozenset[tuple[str, str]] = frozenset()
+    # start goods balance (start_goods_balance.py): raw material -> share of the RGO levels that become building levels
+    scale: dict[str, float] = field(default_factory=dict)
+    _carry: dict[str, float] = field(default_factory=dict)
+
+    def want(self, good: str, level: int) -> int:
+        """The levels a location with ``level`` RGO levels of ``good`` gets: level x the good's scale, the fractions
+        carried from location to location, so the world total fits and a larger RGO still gets more."""
+        share = self.scale.get(good, 1.0)
+        if share == 1.0:
+            return level
+        total = self._carry.get(good, 0.0) + level * share
+        whole = int(total + 1e-9)
+        self._carry[good] = total - whole
+        return whole
+
+
+SCALE_CSV = Path("config/start_rgo_scale.csv")
+
+
+def load_scale(repo: Path) -> dict[str, float]:
+    path = Path(repo) / SCALE_CSV
+    if not path.is_file():
+        return {}
+    with path.open(encoding="utf-8", newline="") as handle:
+        return {row["good"]: float(row["scale"]) for row in csv.DictReader(line for line in handle if not line.startswith("#"))}
 
 
 def rgo_levels(repo: Path) -> dict[str, int]:
@@ -178,7 +203,7 @@ def prepare(*, repo: Path, known: set[str] | frozenset[str]) -> Plan:
             if row.get("site_gate") == "yes":
                 bound.add((row["raw_material"], row["building"]))
     return Plan(levels=rgo_levels(repo), candidates=dict(candidates), later_only=frozenset(later), sites=start_sites(repo),
-                site_bound=frozenset(bound))
+                site_bound=frozenset(bound), scale=load_scale(repo))
 
 
 def mark_sites(sim, plan: Plan) -> int:
@@ -278,6 +303,8 @@ def place_sites(sim, plan: Plan) -> dict[str, Any]:
             if want is None:
                 row["missing"][REASON_LEVEL] += 1   # locations, not levels: the level is unknown
                 continue
+            if site.min_age == 1:
+                want = plan.want(site.good, want)
             row["site_levels"] += want
             if site.min_age > 1:
                 row["missing"][REASON_AGE] += want
@@ -300,6 +327,49 @@ def place_sites(sim, plan: Plan) -> dict[str, Any]:
     }
 
 
+SPILL_REASONS = ("workers", "max levels", "land / capacity")
+
+
+def spill(sim, plan: Plan, goods: dict[str, dict[str, Any]]) -> None:
+    """Start goods balance: a good the start world makes too little of (scale above 1) and whose RGO locations could
+    not take their levels (workers, max levels, land) gets the rest elsewhere: one level per owned location where the
+    good's building may stand (its own gate: stone on hills, clay by water or on clay soil, ...), most populous first,
+    round after round. ``row["spilled"]`` counts them."""
+    import hashlib
+
+    def people(tag: str) -> float:
+        return float(sum((getattr(sim, "est_pops", {}).get(tag) or {}).values()))
+
+    order = sorted(sim.locations, key=lambda t: (-people(t), hashlib.md5(t.encode()).hexdigest()))
+    for good in sorted(goods):
+        row = goods[good]
+        if plan.scale.get(good, 1.0) <= 1.0:
+            continue
+        left = sum(row["missing"].get(reason, 0) for reason in SPILL_REASONS)
+        row["spilled"] = 0
+        for _ in range(2):
+            if left <= 0:
+                break
+            for tag in order:
+                if left <= 0:
+                    break
+                if raw_material(sim.locations[tag]) == good:
+                    continue
+                trial = {"placed": Counter(), "missing": Counter()}
+                _take(sim, plan, tag, good, 1, trial)
+                got = sum(trial["placed"].values())
+                if got:
+                    row["placed"].update(trial["placed"])
+                    row["spilled"] += got
+                    left -= got
+        taken = row["spilled"]
+        for reason in SPILL_REASONS:   # what was placed elsewhere is no longer missing
+            cut = min(taken, row["missing"].get(reason, 0))
+            if cut:
+                row["missing"][reason] -= cut
+                taken -= cut
+
+
 def place(sim, plan: Plan) -> dict[str, Any]:
     """Place the RGO's levels of its main building in every owned RGO location (``Simulation.add``). Returns the report
     (per raw material: locations, RGO levels, levels placed by building, levels not placed by reason)."""
@@ -318,8 +388,10 @@ def place(sim, plan: Plan) -> dict[str, Any]:
         if want is None:
             row["missing"][REASON_LEVEL] += 1   # locations, not levels: the level is unknown
             continue
+        want = plan.want(good, want)   # the start goods balance: the world makes about what it uses
         row["rgo_levels"] += want
         _take(sim, plan, tag, good, want, row)
+    spill(sim, plan, goods)
     unowned = Counter()
     for tag, loc in getattr(sim, "unowned_locations", {}).items():
         if raw_material(loc):

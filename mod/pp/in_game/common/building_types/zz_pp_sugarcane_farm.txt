@@ -1,7 +1,7 @@
 ﻿# >>> eu5-building-pipeline:sugarcane_farm:building
 sugarcane_farm = {
 is_foreign = no
-increase_per_level_cost = 0.05
+increase_per_level_cost = 0.027
 price = pp_sugarcane_farm_price
 max_levels = farm_capacity_max_sugarcane_farm
 # 2026-12-04 (Jan): peasants, not laborers. A location promotes only a few peasants to laborers a month, so
@@ -39,6 +39,14 @@ unique_production_methods = {
     pp_sugarcane_farm_cane_fields = {
         icon_type = building_type
         icon = sugarcane_farm
+        category = building_maintenance
+    }
+    pp_sugarcane_farm_jaggery_pans = {
+        icon_type = building_type
+        icon = sugarcane_farm
+        manual_labor = 0.669 # Jaggery Pans: 0.6 of the gated method, labour only
+        produced = sugar
+        output = 0.371
         category = building_maintenance
     }
     pp_sugarcane_farm_boiling_house = {

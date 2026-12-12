@@ -3,7 +3,7 @@ REPLACE:saltpeter_guild = {
 startup_ramp_target = guild_startup_ramp_target
 is_foreign = no
 # Non-raw producer: double price and triple level cost (2026-09-30, urbanisation brake).
-increase_per_level_cost = 0.24
+increase_per_level_cost = 0.097
 price = pp_saltpeter_guild_price
 pop_type = burghers
 max_levels = guild_max_level

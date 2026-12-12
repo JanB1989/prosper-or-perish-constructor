@@ -40,7 +40,7 @@ unique_production_methods = {
 }
 construction_demand = guild_construction
 # Non-raw producer: double price and triple level cost (2026-09-30, urbanisation brake).
-increase_per_level_cost = 0.34
+increase_per_level_cost = 0.236
 price = pp_furniture_guild_price
 modifier = {
 	local_burghers_desired_pop = 1 # job_room

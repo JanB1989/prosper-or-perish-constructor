@@ -9,5 +9,19 @@ building:
   possible_production_methods: []
   body: |2-
         rural_settlement = yes
+        # test set 2026-12-10 (Jan, uncommitted): the AI builds one where constructions wait for a free slot
+        # (num_civil_constructions counts everything started in the location, queued ones included)
+        ai_construct_weight = {
+            value = 0
+            if = {
+                limit = { num_civil_constructions > pp_cplan_site_slots }
+                add = {
+                    value = num_civil_constructions
+                    subtract = pp_cplan_site_slots
+                    multiply = 100
+                    max = 1000
+                }
+            }
+        }
         raw_modifier = {
         }

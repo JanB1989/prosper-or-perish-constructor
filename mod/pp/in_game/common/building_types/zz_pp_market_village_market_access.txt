@@ -24,7 +24,7 @@ raw_modifier = {
     local_laborers_desired_pop = 0.1
     local_soldiers_desired_pop = 0.05
 }
-increase_per_level_cost = 0.09
+increase_per_level_cost = 0.066
 unique_production_methods = {
     pp_market_village_rural_pottery_maker = {
         icon_type = building_type

@@ -1,7 +1,7 @@
 ﻿# >>> eu5-building-pipeline:olive_farmstead:building
 olive_farmstead = {
 is_foreign = no
-increase_per_level_cost = 0.05
+increase_per_level_cost = 0.027
 price = pp_olive_farmstead_price
 max_levels = farm_capacity_max_olive_farmstead
 pop_type = peasants

@@ -1,7 +1,7 @@
 ﻿# >>> eu5-building-pipeline:cinnabar_pit:building
 cinnabar_pit = {
 is_foreign = no
-increase_per_level_cost = 0.08
+increase_per_level_cost = 0.032
 price = pp_cinnabar_pit_price
 max_levels = rural_building_cap_site_mercury_age_1
 pop_type = laborers
@@ -74,6 +74,14 @@ unique_production_methods = {
     pp_cinnabar_pit_no_primary = {
         icon_type = building_type
         icon = cinnabar_pit
+        category = building_maintenance
+    }
+    pp_cinnabar_pit_surface_digging = {
+        icon_type = building_type
+        icon = cinnabar_pit
+        manual_labor = 0.686 # Surface Digging: 0.6 of the gated method, labour only
+        produced = mercury
+        output = 0.254
         category = building_maintenance
     }
     pp_cinnabar_pit_mercury = {

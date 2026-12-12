@@ -1421,3 +1421,27 @@ pp_settlement_building_price_cost_modifier={
 		category=country
 	}
 }
+
+pp_cotton_plantation_price_cost_modifier={
+	color=bad
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+pp_sugar_plantation_price_cost_modifier={
+	color=bad
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+pp_tobacco_plantation_price_cost_modifier={
+	color=bad
+	percent=yes
+	game_data={
+		category=country
+	}
+}

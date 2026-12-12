@@ -25,7 +25,7 @@ building:
 
     category = trade_category
 
-    employment_size = 0.1 # trade_employment
+    employment_size = 0.2 # trade_employment 0.1; test set 2026-12-10 (Jan, uncommitted)
 
     town = yes
     city = yes
@@ -57,19 +57,20 @@ building:
     	local_market_access = 0.01
 
     	local_merchant_power = 4.0
-    	local_trades_per_burgher = 1
-    	local_merchant_capacity = 5.76 # 7.2; 2026-12-03 (Jan): Marketplace line x0.8, capacity moves to Good Natural Harbor
+    	local_trades_per_burgher = -0.1 # test set 2026-12-11 (Jan, uncommitted): each staffed level takes burgher trade capacity off its location, the merchants pull the trade off the burghers
+    	local_merchant_capacity = 5.76 # back from 8.64, 200 burghers a level (Jan, evening); test set 2026-12-10 (Jan, uncommitted): no burgher trade capacity from trade buildings, merchant capacity x1.5; 7.2; 2026-12-03 (Jan): Marketplace line x0.8, capacity moves to Good Natural Harbor
     }
 
     obsolete = grand_marketplace
 
     # trade buildings 2026-10-06: the engine scores a replacement with AI_UPGRADE_BUILDING_UTILITY 0.001; build the upgrade where its
     # predecessor stands and at the market centre, like the farm upgrades (/ (owner income + 10))
+    # test set 2026-12-11 (Jan, uncommitted): the AI builds the Marketplace line where its merchants in this market are fully
+    # booked and a level earns more than it costs (pp_merchant_level_weight_commerce_center); not divided by income, because the old weight / (owner income + 10) was near zero for
+    # every larger country and the Marketplace had none
     ai_construct_weight = {
     	value = 0
-    	if = { limit = { has_building = building_type:grand_marketplace } add = 200 }
-    	if = { limit = { is_market_center = yes } add = 100 }
-    	divide = { value = scope:owner.monthly_income_total add = 10 }
+    	if = { limit = { has_building = building_type:grand_marketplace } add = pp_merchant_level_weight_commerce_center }
     }
 localization:
   entries:

@@ -1,7 +1,7 @@
 ﻿# >>> eu5-building-pipeline:coffee_grove:building
 coffee_grove = {
 is_foreign = no
-increase_per_level_cost = 0.04
+increase_per_level_cost = 0.024
 price = pp_coffee_grove_price
 max_levels = farm_capacity_max_coffee_grove
 # 2026-12-04 (Jan): peasants, not laborers. A location promotes only a few peasants to laborers a month, so
@@ -60,6 +60,14 @@ unique_production_methods = {
     pp_coffee_grove_no_washing = {
         icon_type = building_type
         icon = coffee_grove
+        category = building_maintenance
+    }
+    pp_coffee_grove_sun_dried_cherries = {
+        icon_type = building_type
+        icon = coffee_grove
+        manual_labor = 0.732 # Sun-Dried Cherries: 0.7 of the gated method, labour only
+        produced = coffee
+        output = 0.407
         category = building_maintenance
     }
     pp_coffee_grove_washing_stations = {

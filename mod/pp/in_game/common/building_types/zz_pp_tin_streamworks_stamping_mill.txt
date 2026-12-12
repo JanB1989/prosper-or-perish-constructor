@@ -1,7 +1,7 @@
 ﻿# >>> eu5-building-pipeline:tin_stamping_mill:building
 tin_stamping_mill = {
 is_foreign = no
-increase_per_level_cost = 0.11
+increase_per_level_cost = 0.045
 price = pp_tin_stamping_mill_price
 max_levels = pp_rural_building_cap_tier_1_site_tin_age_3
 pop_type = laborers

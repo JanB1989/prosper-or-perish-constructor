@@ -61,3 +61,54 @@ TRY_REPLACE:average_literacy = {
 	global_paper_pop_demand = 0.5
 	global_glass_pop_demand = 0.5
 }
+
+# test set 2026-12-10 (Jan, uncommitted): every estate's tax costs 1.5 satisfaction per point of tax rate (vanilla 1):
+# taxing an estate hard makes it unhappy, so the crown taxes less and the estates keep more of their money.
+TRY_REPLACE:crown_estate_tax_impact = {
+	game_data = {
+		category = country
+	}
+	crown_estate_target_satisfaction = -1.3
+}
+TRY_REPLACE:nobles_estate_tax_impact = {
+	game_data = {
+		category = country
+	}
+	nobles_estate_target_satisfaction = -1.3
+}
+TRY_REPLACE:clergy_estate_tax_impact = {
+	game_data = {
+		category = country
+	}
+	clergy_estate_target_satisfaction = -1.3
+}
+TRY_REPLACE:burghers_estate_tax_impact = {
+	game_data = {
+		category = country
+	}
+	burghers_estate_target_satisfaction = -1.3
+}
+TRY_REPLACE:peasants_estate_tax_impact = {
+	game_data = {
+		category = country
+	}
+	peasants_estate_target_satisfaction = -1.3
+}
+TRY_REPLACE:dhimmi_estate_tax_impact = {
+	game_data = {
+		category = country
+	}
+	dhimmi_estate_target_satisfaction = -1.3
+}
+TRY_REPLACE:tribes_estate_tax_impact = {
+	game_data = {
+		category = country
+	}
+	tribes_estate_target_satisfaction = -1.3
+}
+TRY_REPLACE:cossacks_estate_tax_impact = {
+	game_data = {
+		category = country
+	}
+	cossacks_estate_target_satisfaction = -1.3
+}

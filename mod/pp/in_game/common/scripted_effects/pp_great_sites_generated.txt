@@ -10584,6 +10584,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_chili_chengdu_plain_chili_of_pixian days = -1 mode = replace }
 			set_variable = { name = pp_site_chili value = 1 }
 			set_variable = { name = pp_site_age_chili value = 1 }
+			set_variable = { name = pp_site_open_chili value = 6 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -10600,6 +10601,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_chili_huerta_de_murcia_pimenton days = -1 mode = replace }
 			set_variable = { name = pp_site_chili value = 1 }
 			set_variable = { name = pp_site_age_chili value = 1 }
+			set_variable = { name = pp_site_open_chili value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -10616,6 +10618,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_chili_hunan_chili_belt_of_baoqing days = -1 mode = replace }
 			set_variable = { name = pp_site_chili value = 1 }
 			set_variable = { name = pp_site_age_chili value = 1 }
+			set_variable = { name = pp_site_open_chili value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -10632,6 +10635,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_chili_la_vera_smoked_pimenton days = -1 mode = replace }
 			set_variable = { name = pp_site_chili value = 1 }
 			set_variable = { name = pp_site_age_chili value = 1 }
+			set_variable = { name = pp_site_open_chili value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -10648,6 +10652,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_chili_sizhou_chili_hills_of_guizhou days = -1 mode = replace }
 			set_variable = { name = pp_site_chili value = 1 }
 			set_variable = { name = pp_site_age_chili value = 1 }
+			set_variable = { name = pp_site_open_chili value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -10664,6 +10669,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_chili_szeged_paprika_fields days = -1 mode = replace }
 			set_variable = { name = pp_site_chili value = 1 }
 			set_variable = { name = pp_site_age_chili value = 1 }
+			set_variable = { name = pp_site_open_chili value = 6 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -10699,6 +10705,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_cloves_clove_gardens_of_the_lease_islands days = -1 mode = replace }
 			set_variable = { name = pp_site_cloves value = 3 }
 			set_variable = { name = pp_site_age_cloves value = 1 }
+			set_variable = { name = pp_site_open_cloves value = 2 }
 			set_variable = { name = pp_site_levels_cloves value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -10717,6 +10724,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_cloves_hoamoal_clove_gardens days = -1 mode = replace }
 			set_variable = { name = pp_site_cloves value = 3 }
 			set_variable = { name = pp_site_age_cloves value = 1 }
+			set_variable = { name = pp_site_open_cloves value = 2 }
 			set_variable = { name = pp_site_levels_cloves value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -10735,6 +10743,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_cloves_zanzibar_clove_plantations days = -1 mode = replace }
 			set_variable = { name = pp_site_cloves value = 3 }
 			set_variable = { name = pp_site_age_cloves value = 1 }
+			set_variable = { name = pp_site_open_cloves value = 6 }
 			set_variable = { name = pp_site_levels_cloves value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -10753,6 +10762,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_cloves_bourbon_clove_plantations days = -1 mode = replace }
 			set_variable = { name = pp_site_cloves value = 3 }
 			set_variable = { name = pp_site_age_cloves value = 1 }
+			set_variable = { name = pp_site_open_cloves value = 6 }
 			set_variable = { name = pp_site_levels_cloves value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -10771,6 +10781,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_cloves_la_gabrielle_spice_plantation days = -1 mode = replace }
 			set_variable = { name = pp_site_cloves value = 2 }
 			set_variable = { name = pp_site_age_cloves value = 1 }
+			set_variable = { name = pp_site_open_cloves value = 6 }
 			set_variable = { name = pp_site_levels_cloves value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -10789,6 +10800,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_cloves_bencoolen_spice_gardens days = -1 mode = replace }
 			set_variable = { name = pp_site_cloves value = 2 }
 			set_variable = { name = pp_site_age_cloves value = 1 }
+			set_variable = { name = pp_site_open_cloves value = 6 }
 			set_variable = { name = pp_site_levels_cloves value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -10807,6 +10819,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_cloves_penang_spice_gardens days = -1 mode = replace }
 			set_variable = { name = pp_site_cloves value = 2 }
 			set_variable = { name = pp_site_age_cloves value = 1 }
+			set_variable = { name = pp_site_open_cloves value = 6 }
 			set_variable = { name = pp_site_levels_cloves value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -10842,6 +10855,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_cloves_monplaisir_garden_of_pamplemousses days = -1 mode = replace }
 			set_variable = { name = pp_site_cloves value = 1 }
 			set_variable = { name = pp_site_age_cloves value = 1 }
+			set_variable = { name = pp_site_open_cloves value = 6 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -10859,6 +10873,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_cocoa_cacao_de_arriba_of_guayaquil days = -1 mode = replace }
 			set_variable = { name = pp_site_cocoa value = 3 }
 			set_variable = { name = pp_site_age_cocoa value = 3 }
+			set_variable = { name = pp_site_open_cocoa value = 4 }
 			set_variable = { name = pp_site_levels_cocoa value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -10877,6 +10892,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_cocoa_barlovento_cacao_valleys days = -1 mode = replace }
 			set_variable = { name = pp_site_cocoa value = 3 }
 			set_variable = { name = pp_site_age_cocoa value = 3 }
+			set_variable = { name = pp_site_open_cocoa value = 5 }
 			set_variable = { name = pp_site_levels_cocoa value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -10895,6 +10911,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_cocoa_cacao_de_abajo_of_guayaquil days = -1 mode = replace }
 			set_variable = { name = pp_site_cocoa value = 2 }
 			set_variable = { name = pp_site_age_cocoa value = 3 }
+			set_variable = { name = pp_site_open_cocoa value = 4 }
 			set_variable = { name = pp_site_levels_cocoa value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -10913,6 +10930,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_cocoa_cacao_groves_of_cameta days = -1 mode = replace }
 			set_variable = { name = pp_site_cocoa value = 2 }
 			set_variable = { name = pp_site_age_cocoa value = 3 }
+			set_variable = { name = pp_site_open_cocoa value = 5 }
 			set_variable = { name = pp_site_levels_cocoa value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -10931,6 +10949,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_cocoa_trinidad_cocoa_valleys days = -1 mode = replace }
 			set_variable = { name = pp_site_cocoa value = 2 }
 			set_variable = { name = pp_site_age_cocoa value = 3 }
+			set_variable = { name = pp_site_open_cocoa value = 5 }
 			set_variable = { name = pp_site_levels_cocoa value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -10949,6 +10968,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_cocoa_wild_cacao_of_the_solimoes days = -1 mode = replace }
 			set_variable = { name = pp_site_cocoa value = 2 }
 			set_variable = { name = pp_site_age_cocoa value = 3 }
+			set_variable = { name = pp_site_open_cocoa value = 5 }
 			set_variable = { name = pp_site_levels_cocoa value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -10967,6 +10987,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_cocoa_cacao_plantations_of_martinique days = -1 mode = replace }
 			set_variable = { name = pp_site_cocoa value = 2 }
 			set_variable = { name = pp_site_age_cocoa value = 3 }
+			set_variable = { name = pp_site_open_cocoa value = 5 }
 			set_variable = { name = pp_site_levels_cocoa value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -10985,6 +11006,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_cocoa_chuao_cacao_valleys days = -1 mode = replace }
 			set_variable = { name = pp_site_cocoa value = 2 }
 			set_variable = { name = pp_site_age_cocoa value = 3 }
+			set_variable = { name = pp_site_open_cocoa value = 4 }
 			set_variable = { name = pp_site_levels_cocoa value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -11003,6 +11025,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_cocoa_gibraltar_cacao_haciendas days = -1 mode = replace }
 			set_variable = { name = pp_site_cocoa value = 2 }
 			set_variable = { name = pp_site_age_cocoa value = 3 }
+			set_variable = { name = pp_site_open_cocoa value = 4 }
 			set_variable = { name = pp_site_levels_cocoa value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -11020,6 +11043,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_cocoa_yaracuy_cacao_valley days = -1 mode = replace }
 			set_variable = { name = pp_site_cocoa value = 1 }
 			set_variable = { name = pp_site_age_cocoa value = 3 }
+			set_variable = { name = pp_site_open_cocoa value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -11036,6 +11060,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_cocoa_cacao_haciendas_of_cucuta days = -1 mode = replace }
 			set_variable = { name = pp_site_cocoa value = 1 }
 			set_variable = { name = pp_site_age_cocoa value = 3 }
+			set_variable = { name = pp_site_open_cocoa value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -11052,6 +11077,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_cocoa_cocoa_walks_of_jamaica days = -1 mode = replace }
 			set_variable = { name = pp_site_cocoa value = 1 }
 			set_variable = { name = pp_site_age_cocoa value = 3 }
+			set_variable = { name = pp_site_open_cocoa value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -11068,6 +11094,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_cocoa_suriname_cacao_plantations days = -1 mode = replace }
 			set_variable = { name = pp_site_cocoa value = 1 }
 			set_variable = { name = pp_site_age_cocoa value = 3 }
+			set_variable = { name = pp_site_open_cocoa value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -11084,6 +11111,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_cocoa_matina_cacao_haciendas days = -1 mode = replace }
 			set_variable = { name = pp_site_cocoa value = 1 }
 			set_variable = { name = pp_site_age_cocoa value = 3 }
+			set_variable = { name = pp_site_open_cocoa value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -11100,6 +11128,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_cocoa_paria_cacao_coast days = -1 mode = replace }
 			set_variable = { name = pp_site_cocoa value = 1 }
 			set_variable = { name = pp_site_age_cocoa value = 3 }
+			set_variable = { name = pp_site_open_cocoa value = 6 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -11135,6 +11164,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_coffee_paraiba_valley_of_rio_de_janeiro days = -1 mode = replace }
 			set_variable = { name = pp_site_coffee value = 3 }
 			set_variable = { name = pp_site_age_coffee value = 3 }
+			set_variable = { name = pp_site_open_coffee value = 6 }
 			set_variable = { name = pp_site_levels_coffee value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -11153,6 +11183,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_coffee_mornes_of_western_saint_domingue days = -1 mode = replace }
 			set_variable = { name = pp_site_coffee value = 3 }
 			set_variable = { name = pp_site_age_coffee value = 3 }
+			set_variable = { name = pp_site_open_coffee value = 6 }
 			set_variable = { name = pp_site_levels_coffee value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -11171,6 +11202,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_coffee_udayn_coffee_terraces days = -1 mode = replace }
 			set_variable = { name = pp_site_coffee value = 3 }
 			set_variable = { name = pp_site_age_coffee value = 3 }
+			set_variable = { name = pp_site_open_coffee value = 4 }
 			set_variable = { name = pp_site_levels_coffee value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -11189,6 +11221,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_coffee_mornes_of_dondon_and_marmelade days = -1 mode = replace }
 			set_variable = { name = pp_site_coffee value = 2 }
 			set_variable = { name = pp_site_age_coffee value = 3 }
+			set_variable = { name = pp_site_open_coffee value = 6 }
 			set_variable = { name = pp_site_levels_coffee value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -11207,6 +11240,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_coffee_priangan_coffee_regencies days = -1 mode = replace }
 			set_variable = { name = pp_site_coffee value = 2 }
 			set_variable = { name = pp_site_age_coffee value = 3 }
+			set_variable = { name = pp_site_open_coffee value = 5 }
 			set_variable = { name = pp_site_levels_coffee value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -11225,6 +11259,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_coffee_grand_anse_coffee_mornes days = -1 mode = replace }
 			set_variable = { name = pp_site_coffee value = 2 }
 			set_variable = { name = pp_site_age_coffee value = 3 }
+			set_variable = { name = pp_site_open_coffee value = 6 }
 			set_variable = { name = pp_site_levels_coffee value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -11243,6 +11278,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_coffee_suriname_river_plantations days = -1 mode = replace }
 			set_variable = { name = pp_site_coffee value = 2 }
 			set_variable = { name = pp_site_age_coffee value = 3 }
+			set_variable = { name = pp_site_open_coffee value = 5 }
 			set_variable = { name = pp_site_levels_coffee value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -11261,6 +11297,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_coffee_blue_mountain_coffee_estates days = -1 mode = replace }
 			set_variable = { name = pp_site_coffee value = 2 }
 			set_variable = { name = pp_site_age_coffee value = 3 }
+			set_variable = { name = pp_site_open_coffee value = 6 }
 			set_variable = { name = pp_site_levels_coffee value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -11279,6 +11316,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_coffee_yafi_coffee_highlands days = -1 mode = replace }
 			set_variable = { name = pp_site_coffee value = 2 }
 			set_variable = { name = pp_site_age_coffee value = 3 }
+			set_variable = { name = pp_site_open_coffee value = 4 }
 			set_variable = { name = pp_site_levels_coffee value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -11297,6 +11335,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_coffee_coffee_belt_of_western_cuba days = -1 mode = replace }
 			set_variable = { name = pp_site_coffee value = 2 }
 			set_variable = { name = pp_site_age_coffee value = 3 }
+			set_variable = { name = pp_site_open_coffee value = 6 }
 			set_variable = { name = pp_site_levels_coffee value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -11315,6 +11354,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_coffee_java_cultivation_system_coffee days = -1 mode = replace }
 			set_variable = { name = pp_site_coffee value = 2 }
 			set_variable = { name = pp_site_age_coffee value = 3 }
+			set_variable = { name = pp_site_open_coffee value = 6 }
 			set_variable = { name = pp_site_levels_coffee value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -11333,6 +11373,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_coffee_coffee_slopes_of_mont_pelee days = -1 mode = replace }
 			set_variable = { name = pp_site_coffee value = 2 }
 			set_variable = { name = pp_site_age_coffee value = 3 }
+			set_variable = { name = pp_site_open_coffee value = 5 }
 			set_variable = { name = pp_site_levels_coffee value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -11351,6 +11392,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_coffee_coffee_of_bourbon_at_saint_paul days = -1 mode = replace }
 			set_variable = { name = pp_site_coffee value = 2 }
 			set_variable = { name = pp_site_age_coffee value = 3 }
+			set_variable = { name = pp_site_open_coffee value = 5 }
 			set_variable = { name = pp_site_levels_coffee value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -11369,6 +11411,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_coffee_demerara_and_essequibo_coast days = -1 mode = replace }
 			set_variable = { name = pp_site_coffee value = 2 }
 			set_variable = { name = pp_site_age_coffee value = 3 }
+			set_variable = { name = pp_site_open_coffee value = 6 }
 			set_variable = { name = pp_site_levels_coffee value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -11386,6 +11429,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_coffee_bananal_and_the_paulista_paraiba days = -1 mode = replace }
 			set_variable = { name = pp_site_coffee value = 1 }
 			set_variable = { name = pp_site_age_coffee value = 3 }
+			set_variable = { name = pp_site_open_coffee value = 6 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -11402,6 +11446,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_coffee_coffee_haciendas_of_caracas days = -1 mode = replace }
 			set_variable = { name = pp_site_coffee value = 1 }
 			set_variable = { name = pp_site_age_coffee value = 3 }
+			set_variable = { name = pp_site_open_coffee value = 6 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -11418,6 +11463,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_coffee_french_coffee_estates_of_oriente days = -1 mode = replace }
 			set_variable = { name = pp_site_coffee value = 1 }
 			set_variable = { name = pp_site_age_coffee value = 3 }
+			set_variable = { name = pp_site_open_coffee value = 6 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -11434,6 +11480,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_coffee_manchester_plateau_coffee days = -1 mode = replace }
 			set_variable = { name = pp_site_coffee value = 1 }
 			set_variable = { name = pp_site_age_coffee value = 3 }
+			set_variable = { name = pp_site_open_coffee value = 6 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -11450,6 +11497,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_coffee_basse_terre_coffee_estates days = -1 mode = replace }
 			set_variable = { name = pp_site_coffee value = 1 }
 			set_variable = { name = pp_site_age_coffee value = 3 }
+			set_variable = { name = pp_site_open_coffee value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -11466,6 +11514,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_coffee_harar_coffee_highlands days = -1 mode = replace }
 			set_variable = { name = pp_site_coffee value = 1 }
 			set_variable = { name = pp_site_age_coffee value = 3 }
+			set_variable = { name = pp_site_open_coffee value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -11482,6 +11531,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_coffee_tijuca_coffee_hills days = -1 mode = replace }
 			set_variable = { name = pp_site_coffee value = 1 }
 			set_variable = { name = pp_site_age_coffee value = 3 }
+			set_variable = { name = pp_site_open_coffee value = 6 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -11498,6 +11548,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_coffee_lares_and_utuado_coffee_highlands days = -1 mode = replace }
 			set_variable = { name = pp_site_coffee value = 1 }
 			set_variable = { name = pp_site_age_coffee value = 3 }
+			set_variable = { name = pp_site_open_coffee value = 6 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -11514,6 +11565,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_coffee_coffee_frontier_of_the_zona_da_mata days = -1 mode = replace }
 			set_variable = { name = pp_site_coffee value = 1 }
 			set_variable = { name = pp_site_age_coffee value = 3 }
+			set_variable = { name = pp_site_open_coffee value = 6 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -11530,6 +11582,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_coffee_padang_highlands_coffee days = -1 mode = replace }
 			set_variable = { name = pp_site_coffee value = 1 }
 			set_variable = { name = pp_site_age_coffee value = 3 }
+			set_variable = { name = pp_site_open_coffee value = 6 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -11546,6 +11599,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_coffee_kandyan_highland_coffee days = -1 mode = replace }
 			set_variable = { name = pp_site_coffee value = 1 }
 			set_variable = { name = pp_site_age_coffee value = 3 }
+			set_variable = { name = pp_site_open_coffee value = 6 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -11563,6 +11617,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_cotton_natchez_cotton_district days = -1 mode = replace }
 			set_variable = { name = pp_site_cotton value = 2 }
 			set_variable = { name = pp_site_age_cotton value = 3 }
+			set_variable = { name = pp_site_open_cotton value = 6 }
 			set_variable = { name = pp_site_levels_cotton value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -11580,6 +11635,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_cotton_alabama_black_belt days = -1 mode = replace }
 			set_variable = { name = pp_site_cotton value = 1 }
 			set_variable = { name = pp_site_age_cotton value = 3 }
+			set_variable = { name = pp_site_open_cotton value = 6 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -11596,6 +11652,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_cotton_georgia_carolina_piedmont days = -1 mode = replace }
 			set_variable = { name = pp_site_cotton value = 1 }
 			set_variable = { name = pp_site_age_cotton value = 3 }
+			set_variable = { name = pp_site_open_cotton value = 6 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -11644,6 +11701,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_cotton_central_zhili_cotton_plain days = -1 mode = replace }
 			set_variable = { name = pp_site_cotton value = 1 }
 			set_variable = { name = pp_site_age_cotton value = 3 }
+			set_variable = { name = pp_site_open_cotton value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -11660,6 +11718,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_cotton_tongzhou_and_haimen_sand_flats days = -1 mode = replace }
 			set_variable = { name = pp_site_cotton value = 1 }
 			set_variable = { name = pp_site_age_cotton value = 3 }
+			set_variable = { name = pp_site_open_cotton value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -11708,6 +11767,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_cotton_kawachi_cotton_fields days = -1 mode = replace }
 			set_variable = { name = pp_site_cotton value = 1 }
 			set_variable = { name = pp_site_age_cotton value = 3 }
+			set_variable = { name = pp_site_open_cotton value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -12166,6 +12226,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_fiber_crops_orel_hemp_belt days = -1 mode = replace }
 			set_variable = { name = pp_site_fiber_crops value = 1 }
 			set_variable = { name = pp_site_age_fiber_crops value = 3 }
+			set_variable = { name = pp_site_open_fiber_crops value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -12198,6 +12259,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_fiber_crops_kentucky_bluegrass_hemp days = -1 mode = replace }
 			set_variable = { name = pp_site_fiber_crops value = 1 }
 			set_variable = { name = pp_site_age_fiber_crops value = 3 }
+			set_variable = { name = pp_site_open_fiber_crops value = 6 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -12823,6 +12885,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_incense_hawaii_island_sandalwood days = -1 mode = replace }
 			set_variable = { name = pp_site_incense value = 2 }
 			set_variable = { name = pp_site_age_incense value = 5 }
+			set_variable = { name = pp_site_open_incense value = 6 }
 			set_variable = { name = pp_site_levels_incense value = 2 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -12841,6 +12904,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_incense_oahu_kauai_and_molokai_sandalwood days = -1 mode = replace }
 			set_variable = { name = pp_site_incense value = 2 }
 			set_variable = { name = pp_site_age_incense value = 5 }
+			set_variable = { name = pp_site_open_incense value = 6 }
 			set_variable = { name = pp_site_levels_incense value = 2 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -12858,6 +12922,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_incense_sandalwood_bay_of_vanua_levu days = -1 mode = replace }
 			set_variable = { name = pp_site_incense value = 1 }
 			set_variable = { name = pp_site_age_incense value = 5 }
+			set_variable = { name = pp_site_open_incense value = 6 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -13741,6 +13806,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_medicaments_balsam_of_tolu_forests days = -1 mode = replace }
 			set_variable = { name = pp_site_medicaments value = 3 }
 			set_variable = { name = pp_site_age_medicaments value = 1 }
+			set_variable = { name = pp_site_open_medicaments value = 4 }
 			set_variable = { name = pp_site_levels_medicaments value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -13759,6 +13825,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_medicaments_jalap_root_of_xalapa days = -1 mode = replace }
 			set_variable = { name = pp_site_medicaments value = 3 }
 			set_variable = { name = pp_site_age_medicaments value = 1 }
+			set_variable = { name = pp_site_open_medicaments value = 4 }
 			set_variable = { name = pp_site_levels_medicaments value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -13777,6 +13844,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_medicaments_holy_wood_of_hispaniola days = -1 mode = replace }
 			set_variable = { name = pp_site_medicaments value = 3 }
 			set_variable = { name = pp_site_age_medicaments value = 1 }
+			set_variable = { name = pp_site_open_medicaments value = 3 }
 			set_variable = { name = pp_site_levels_medicaments value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -13795,6 +13863,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_medicaments_manna_groves_of_the_madonie days = -1 mode = replace }
 			set_variable = { name = pp_site_medicaments value = 3 }
 			set_variable = { name = pp_site_age_medicaments value = 1 }
+			set_variable = { name = pp_site_open_medicaments value = 4 }
 			set_variable = { name = pp_site_levels_medicaments value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -13813,6 +13882,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_medicaments_loja_cinchona_forests days = -1 mode = replace }
 			set_variable = { name = pp_site_medicaments value = 3 }
 			set_variable = { name = pp_site_age_medicaments value = 1 }
+			set_variable = { name = pp_site_open_medicaments value = 4 }
 			set_variable = { name = pp_site_levels_medicaments value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -13849,6 +13919,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_medicaments_appalachian_ginseng_country days = -1 mode = replace }
 			set_variable = { name = pp_site_medicaments value = 3 }
 			set_variable = { name = pp_site_age_medicaments value = 1 }
+			set_variable = { name = pp_site_open_medicaments value = 6 }
 			set_variable = { name = pp_site_levels_medicaments value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -13867,6 +13938,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_medicaments_calisaya_bark_of_apolobamba days = -1 mode = replace }
 			set_variable = { name = pp_site_medicaments value = 3 }
 			set_variable = { name = pp_site_age_medicaments value = 1 }
+			set_variable = { name = pp_site_open_medicaments value = 6 }
 			set_variable = { name = pp_site_levels_medicaments value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -13885,6 +13957,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_medicaments_honduras_sarsaparilla days = -1 mode = replace }
 			set_variable = { name = pp_site_medicaments value = 3 }
 			set_variable = { name = pp_site_age_medicaments value = 1 }
+			set_variable = { name = pp_site_open_medicaments value = 3 }
 			set_variable = { name = pp_site_levels_medicaments value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -13903,6 +13976,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_medicaments_mandsaur_opium_fields_of_malwa days = -1 mode = replace }
 			set_variable = { name = pp_site_medicaments value = 3 }
 			set_variable = { name = pp_site_age_medicaments value = 1 }
+			set_variable = { name = pp_site_open_medicaments value = 4 }
 			set_variable = { name = pp_site_levels_medicaments value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -13921,6 +13995,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_medicaments_patna_opium_agency_of_bihar days = -1 mode = replace }
 			set_variable = { name = pp_site_medicaments value = 3 }
 			set_variable = { name = pp_site_age_medicaments value = 1 }
+			set_variable = { name = pp_site_open_medicaments value = 4 }
 			set_variable = { name = pp_site_levels_medicaments value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -13939,6 +14014,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_medicaments_huanuco_cinchona_montana days = -1 mode = replace }
 			set_variable = { name = pp_site_medicaments value = 3 }
 			set_variable = { name = pp_site_age_medicaments value = 1 }
+			set_variable = { name = pp_site_open_medicaments value = 6 }
 			set_variable = { name = pp_site_levels_medicaments value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -13957,6 +14033,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_medicaments_mariquita_cinchona_of_new_granad days = -1 mode = replace }
 			set_variable = { name = pp_site_medicaments value = 3 }
 			set_variable = { name = pp_site_age_medicaments value = 1 }
+			set_variable = { name = pp_site_open_medicaments value = 6 }
 			set_variable = { name = pp_site_levels_medicaments value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -13975,6 +14052,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_medicaments_indore_and_ujjain_opium_country days = -1 mode = replace }
 			set_variable = { name = pp_site_medicaments value = 2 }
 			set_variable = { name = pp_site_age_medicaments value = 1 }
+			set_variable = { name = pp_site_open_medicaments value = 4 }
 			set_variable = { name = pp_site_levels_medicaments value = 2 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -13993,6 +14071,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_medicaments_cuenca_red_bark_forests days = -1 mode = replace }
 			set_variable = { name = pp_site_medicaments value = 2 }
 			set_variable = { name = pp_site_age_medicaments value = 1 }
+			set_variable = { name = pp_site_open_medicaments value = 6 }
 			set_variable = { name = pp_site_levels_medicaments value = 2 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -14011,6 +14090,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_medicaments_kaesong_red_ginseng days = -1 mode = replace }
 			set_variable = { name = pp_site_medicaments value = 2 }
 			set_variable = { name = pp_site_age_medicaments value = 1 }
+			set_variable = { name = pp_site_open_medicaments value = 6 }
 			set_variable = { name = pp_site_levels_medicaments value = 2 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -14029,6 +14109,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_medicaments_ghazipur_opium_factory days = -1 mode = replace }
 			set_variable = { name = pp_site_medicaments value = 2 }
 			set_variable = { name = pp_site_age_medicaments value = 1 }
+			set_variable = { name = pp_site_open_medicaments value = 4 }
 			set_variable = { name = pp_site_levels_medicaments value = 2 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -14047,6 +14128,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_medicaments_jaen_de_bracamoros_cinchona days = -1 mode = replace }
 			set_variable = { name = pp_site_medicaments value = 2 }
 			set_variable = { name = pp_site_age_medicaments value = 1 }
+			set_variable = { name = pp_site_open_medicaments value = 6 }
 			set_variable = { name = pp_site_levels_medicaments value = 2 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -14065,6 +14147,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_medicaments_kahnawake_ginseng_of_new_france days = -1 mode = replace }
 			set_variable = { name = pp_site_medicaments value = 2 }
 			set_variable = { name = pp_site_age_medicaments value = 1 }
+			set_variable = { name = pp_site_open_medicaments value = 5 }
 			set_variable = { name = pp_site_levels_medicaments value = 2 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -14083,6 +14166,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_medicaments_afyonkarahisar_opium_fields days = -1 mode = replace }
 			set_variable = { name = pp_site_medicaments value = 2 }
 			set_variable = { name = pp_site_age_medicaments value = 1 }
+			set_variable = { name = pp_site_open_medicaments value = 3 }
 			set_variable = { name = pp_site_levels_medicaments value = 2 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -14101,6 +14185,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_medicaments_aizu_otane_ginseng_gardens days = -1 mode = replace }
 			set_variable = { name = pp_site_medicaments value = 2 }
 			set_variable = { name = pp_site_age_medicaments value = 1 }
+			set_variable = { name = pp_site_open_medicaments value = 6 }
 			set_variable = { name = pp_site_levels_medicaments value = 2 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -14167,6 +14252,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_pepper_aceh_pepper_coast days = -1 mode = replace }
 			set_variable = { name = pp_site_pepper value = 3 }
 			set_variable = { name = pp_site_age_pepper value = 3 }
+			set_variable = { name = pp_site_open_pepper value = 6 }
 			set_variable = { name = pp_site_levels_pepper value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -14239,6 +14325,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_pepper_jambi_pepper_gardens days = -1 mode = replace }
 			set_variable = { name = pp_site_pepper value = 2 }
 			set_variable = { name = pp_site_age_pepper value = 3 }
+			set_variable = { name = pp_site_open_pepper value = 4 }
 			set_variable = { name = pp_site_levels_pepper value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -14257,6 +14344,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_pepper_tiku_and_pariaman days = -1 mode = replace }
 			set_variable = { name = pp_site_pepper value = 2 }
 			set_variable = { name = pp_site_age_pepper value = 3 }
+			set_variable = { name = pp_site_open_pepper value = 4 }
 			set_variable = { name = pp_site_levels_pepper value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -14275,6 +14363,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_pepper_banjarmasin_pepper_gardens days = -1 mode = replace }
 			set_variable = { name = pp_site_pepper value = 2 }
 			set_variable = { name = pp_site_age_pepper value = 3 }
+			set_variable = { name = pp_site_open_pepper value = 4 }
 			set_variable = { name = pp_site_levels_pepper value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -14293,6 +14382,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_pepper_chanthaburi_pepper_gardens days = -1 mode = replace }
 			set_variable = { name = pp_site_pepper value = 2 }
 			set_variable = { name = pp_site_age_pepper value = 3 }
+			set_variable = { name = pp_site_open_pepper value = 6 }
 			set_variable = { name = pp_site_levels_pepper value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -14311,6 +14401,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_pepper_palembang_pepper_uplands days = -1 mode = replace }
 			set_variable = { name = pp_site_pepper value = 2 }
 			set_variable = { name = pp_site_age_pepper value = 3 }
+			set_variable = { name = pp_site_open_pepper value = 4 }
 			set_variable = { name = pp_site_levels_pepper value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -14347,6 +14438,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_pepper_bencoolen_pepper_coast days = -1 mode = replace }
 			set_variable = { name = pp_site_pepper value = 2 }
 			set_variable = { name = pp_site_age_pepper value = 3 }
+			set_variable = { name = pp_site_open_pepper value = 4 }
 			set_variable = { name = pp_site_levels_pepper value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -14365,6 +14457,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_pepper_penang_pepper_gardens days = -1 mode = replace }
 			set_variable = { name = pp_site_pepper value = 2 }
 			set_variable = { name = pp_site_age_pepper value = 3 }
+			set_variable = { name = pp_site_open_pepper value = 6 }
 			set_variable = { name = pp_site_levels_pepper value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -14383,6 +14476,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_pepper_indrapura_pepper_sultanate days = -1 mode = replace }
 			set_variable = { name = pp_site_pepper value = 2 }
 			set_variable = { name = pp_site_age_pepper value = 3 }
+			set_variable = { name = pp_site_open_pepper value = 4 }
 			set_variable = { name = pp_site_levels_pepper value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -14401,6 +14495,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_pepper_trengganu_pepper_gardens days = -1 mode = replace }
 			set_variable = { name = pp_site_pepper value = 2 }
 			set_variable = { name = pp_site_age_pepper value = 3 }
+			set_variable = { name = pp_site_open_pepper value = 5 }
 			set_variable = { name = pp_site_levels_pepper value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -14434,6 +14529,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_pepper_riau_gambier_and_pepper_gardens days = -1 mode = replace }
 			set_variable = { name = pp_site_pepper value = 1 }
 			set_variable = { name = pp_site_age_pepper value = 3 }
+			set_variable = { name = pp_site_open_pepper value = 6 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -14667,6 +14763,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_saffron_gatinais_saffron_of_boynes days = -1 mode = replace }
 			set_variable = { name = pp_site_saffron value = 3 }
 			set_variable = { name = pp_site_age_saffron value = 3 }
+			set_variable = { name = pp_site_open_saffron value = 4 }
 			set_variable = { name = pp_site_levels_saffron value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -14685,6 +14782,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_saffron_saffron_fields_of_consuegra days = -1 mode = replace }
 			set_variable = { name = pp_site_saffron value = 3 }
 			set_variable = { name = pp_site_age_saffron value = 3 }
+			set_variable = { name = pp_site_open_saffron value = 5 }
 			set_variable = { name = pp_site_levels_saffron value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -14703,6 +14801,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_saffron_saffron_fields_of_la_roda days = -1 mode = replace }
 			set_variable = { name = pp_site_saffron value = 2 }
 			set_variable = { name = pp_site_age_saffron value = 3 }
+			set_variable = { name = pp_site_open_saffron value = 5 }
 			set_variable = { name = pp_site_levels_saffron value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -14769,6 +14868,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_silk_kasimbazar_silk_district days = -1 mode = replace }
 			set_variable = { name = pp_site_silk value = 2 }
 			set_variable = { name = pp_site_age_silk value = 3 }
+			set_variable = { name = pp_site_open_silk value = 4 }
 			set_variable = { name = pp_site_levels_silk value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -14802,6 +14902,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_silk_shunde_and_nanhai_mulberry_dykes days = -1 mode = replace }
 			set_variable = { name = pp_site_silk value = 1 }
 			set_variable = { name = pp_site_age_silk value = 3 }
+			set_variable = { name = pp_site_open_silk value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -14818,6 +14919,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_silk_bursa_and_the_bithynian_valleys days = -1 mode = replace }
 			set_variable = { name = pp_site_silk value = 1 }
 			set_variable = { name = pp_site_age_silk value = 3 }
+			set_variable = { name = pp_site_open_silk value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -14834,6 +14936,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_silk_piedmont_organzine_country days = -1 mode = replace }
 			set_variable = { name = pp_site_silk value = 1 }
 			set_variable = { name = pp_site_age_silk value = 3 }
+			set_variable = { name = pp_site_open_silk value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -14898,6 +15001,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_silk_shandong_tussah_silk days = -1 mode = replace }
 			set_variable = { name = pp_site_silk value = 1 }
 			set_variable = { name = pp_site_age_silk value = 3 }
+			set_variable = { name = pp_site_open_silk value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -14914,6 +15018,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_silk_vivarais_throwing_mills days = -1 mode = replace }
 			set_variable = { name = pp_site_silk value = 1 }
 			set_variable = { name = pp_site_age_silk value = 3 }
+			set_variable = { name = pp_site_open_silk value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -14930,6 +15035,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_silk_malda_and_english_bazar_silk days = -1 mode = replace }
 			set_variable = { name = pp_site_silk value = 1 }
 			set_variable = { name = pp_site_age_silk value = 3 }
+			set_variable = { name = pp_site_open_silk value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -14946,6 +15052,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_silk_shinobu_date_silk days = -1 mode = replace }
 			set_variable = { name = pp_site_silk value = 1 }
 			set_variable = { name = pp_site_age_silk value = 3 }
+			set_variable = { name = pp_site_open_silk value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -14962,6 +15069,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_silk_kozuke_silk_and_kiryu_looms days = -1 mode = replace }
 			set_variable = { name = pp_site_silk value = 1 }
 			set_variable = { name = pp_site_age_silk value = 3 }
+			set_variable = { name = pp_site_open_silk value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -14978,6 +15086,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_silk_rajshahi_silk_aurung days = -1 mode = replace }
 			set_variable = { name = pp_site_silk value = 1 }
 			set_variable = { name = pp_site_age_silk value = 3 }
+			set_variable = { name = pp_site_open_silk value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -14994,6 +15103,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_silk_rovereto_throwing_mills days = -1 mode = replace }
 			set_variable = { name = pp_site_silk value = 1 }
 			set_variable = { name = pp_site_age_silk value = 3 }
+			set_variable = { name = pp_site_open_silk value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15027,6 +15137,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_sugar_north_and_west_jamaica_estates days = -1 mode = replace }
 			set_variable = { name = pp_site_sugar value = 2 }
 			set_variable = { name = pp_site_age_sugar value = 3 }
+			set_variable = { name = pp_site_open_sugar value = 6 }
 			set_variable = { name = pp_site_levels_sugar value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -15045,6 +15156,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_sugar_south_and_east_jamaica_estates days = -1 mode = replace }
 			set_variable = { name = pp_site_sugar value = 2 }
 			set_variable = { name = pp_site_age_sugar value = 3 }
+			set_variable = { name = pp_site_open_sugar value = 5 }
 			set_variable = { name = pp_site_levels_sugar value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -15062,6 +15174,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_sugar_havana_guines_sugar_plain days = -1 mode = replace }
 			set_variable = { name = pp_site_sugar value = 1 }
 			set_variable = { name = pp_site_age_sugar value = 3 }
+			set_variable = { name = pp_site_open_sugar value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15078,6 +15191,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_sugar_plaine_du_nord_cap_francais days = -1 mode = replace }
 			set_variable = { name = pp_site_sugar value = 1 }
 			set_variable = { name = pp_site_age_sugar value = 3 }
+			set_variable = { name = pp_site_open_sugar value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15094,6 +15208,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_sugar_louisiana_river_parishes days = -1 mode = replace }
 			set_variable = { name = pp_site_sugar value = 1 }
 			set_variable = { name = pp_site_age_sugar value = 3 }
+			set_variable = { name = pp_site_open_sugar value = 6 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15110,6 +15225,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_sugar_matanzas_cardenas_sugar_plain days = -1 mode = replace }
 			set_variable = { name = pp_site_sugar value = 1 }
 			set_variable = { name = pp_site_age_sugar value = 3 }
+			set_variable = { name = pp_site_open_sugar value = 6 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15142,6 +15258,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_sugar_demerara_and_essequibo_polders days = -1 mode = replace }
 			set_variable = { name = pp_site_sugar value = 1 }
 			set_variable = { name = pp_site_age_sugar value = 3 }
+			set_variable = { name = pp_site_open_sugar value = 6 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15158,6 +15275,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_sugar_barbados_sugar_estates days = -1 mode = replace }
 			set_variable = { name = pp_site_sugar value = 1 }
 			set_variable = { name = pp_site_age_sugar value = 3 }
+			set_variable = { name = pp_site_open_sugar value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15174,6 +15292,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_sugar_grande_terre_of_guadeloupe days = -1 mode = replace }
 			set_variable = { name = pp_site_sugar value = 1 }
 			set_variable = { name = pp_site_age_sugar value = 3 }
+			set_variable = { name = pp_site_open_sugar value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15190,6 +15309,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_sugar_cul_de_sac_plain_sucreries days = -1 mode = replace }
 			set_variable = { name = pp_site_sugar value = 1 }
 			set_variable = { name = pp_site_age_sugar value = 3 }
+			set_variable = { name = pp_site_open_sugar value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15206,6 +15326,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_sugar_mauritius_sugar_estates days = -1 mode = replace }
 			set_variable = { name = pp_site_sugar value = 1 }
 			set_variable = { name = pp_site_age_sugar value = 3 }
+			set_variable = { name = pp_site_open_sugar value = 6 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15222,6 +15343,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_sugar_tainan_plain_cane_fields days = -1 mode = replace }
 			set_variable = { name = pp_site_sugar value = 1 }
 			set_variable = { name = pp_site_age_sugar value = 3 }
+			set_variable = { name = pp_site_open_sugar value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15238,6 +15360,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_sugar_bahia_reconcavo days = -1 mode = replace }
 			set_variable = { name = pp_site_sugar value = 1 }
 			set_variable = { name = pp_site_age_sugar value = 3 }
+			set_variable = { name = pp_site_open_sugar value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15254,6 +15377,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_sugar_martinique_sugar_estates days = -1 mode = replace }
 			set_variable = { name = pp_site_sugar value = 1 }
 			set_variable = { name = pp_site_age_sugar value = 3 }
+			set_variable = { name = pp_site_open_sugar value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15270,6 +15394,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_sugar_suriname_river_plantations days = -1 mode = replace }
 			set_variable = { name = pp_site_sugar value = 1 }
 			set_variable = { name = pp_site_age_sugar value = 3 }
+			set_variable = { name = pp_site_open_sugar value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15286,6 +15411,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_sugar_chaozhou_cane_fields days = -1 mode = replace }
 			set_variable = { name = pp_site_sugar value = 1 }
 			set_variable = { name = pp_site_age_sugar value = 3 }
+			set_variable = { name = pp_site_open_sugar value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15302,6 +15428,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_sugar_east_java_sugar_factories days = -1 mode = replace }
 			set_variable = { name = pp_site_sugar value = 1 }
 			set_variable = { name = pp_site_age_sugar value = 3 }
+			set_variable = { name = pp_site_open_sugar value = 6 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15318,6 +15445,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_sugar_antigua_sugar_estates days = -1 mode = replace }
 			set_variable = { name = pp_site_sugar value = 1 }
 			set_variable = { name = pp_site_age_sugar value = 3 }
+			set_variable = { name = pp_site_open_sugar value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15334,6 +15462,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_sugar_guanabara_bay_engenhos days = -1 mode = replace }
 			set_variable = { name = pp_site_sugar value = 1 }
 			set_variable = { name = pp_site_age_sugar value = 3 }
+			set_variable = { name = pp_site_open_sugar value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15350,6 +15479,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_sugar_nord_beet_sugar_district days = -1 mode = replace }
 			set_variable = { name = pp_site_sugar value = 1 }
 			set_variable = { name = pp_site_age_sugar value = 3 }
+			set_variable = { name = pp_site_open_sugar value = 6 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15366,6 +15496,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_sugar_st_kitts_and_nevis_estates days = -1 mode = replace }
 			set_variable = { name = pp_site_sugar value = 1 }
 			set_variable = { name = pp_site_age_sugar value = 3 }
+			set_variable = { name = pp_site_open_sugar value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15382,6 +15513,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_sugar_st_croix_sugar_estates days = -1 mode = replace }
 			set_variable = { name = pp_site_sugar value = 1 }
 			set_variable = { name = pp_site_age_sugar value = 3 }
+			set_variable = { name = pp_site_open_sugar value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15398,6 +15530,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_sugar_batavia_ommelanden_mills days = -1 mode = replace }
 			set_variable = { name = pp_site_sugar value = 1 }
 			set_variable = { name = pp_site_age_sugar value = 3 }
+			set_variable = { name = pp_site_open_sugar value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15414,6 +15547,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_sugar_bourbon_cane_fields days = -1 mode = replace }
 			set_variable = { name = pp_site_sugar value = 1 }
 			set_variable = { name = pp_site_age_sugar value = 3 }
+			set_variable = { name = pp_site_open_sugar value = 6 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15446,6 +15580,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_sugar_neijiang_sugar_country days = -1 mode = replace }
 			set_variable = { name = pp_site_sugar value = 1 }
 			set_variable = { name = pp_site_age_sugar value = 3 }
+			set_variable = { name = pp_site_open_sugar value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15462,6 +15597,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_sugar_ponce_and_guayama_sugar_coast days = -1 mode = replace }
 			set_variable = { name = pp_site_sugar value = 1 }
 			set_variable = { name = pp_site_age_sugar value = 3 }
+			set_variable = { name = pp_site_open_sugar value = 6 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15478,6 +15614,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_sugar_trinidad_sugar_estates days = -1 mode = replace }
 			set_variable = { name = pp_site_sugar value = 1 }
 			set_variable = { name = pp_site_age_sugar value = 3 }
+			set_variable = { name = pp_site_open_sugar value = 6 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15510,6 +15647,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_tea_yangloudong_brick_tea_town days = -1 mode = replace }
 			set_variable = { name = pp_site_tea value = 1 }
 			set_variable = { name = pp_site_age_tea value = 3 }
+			set_variable = { name = pp_site_open_tea value = 6 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15527,6 +15665,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_tobacco_virginia_piedmont_and_southside days = -1 mode = replace }
 			set_variable = { name = pp_site_tobacco value = 2 }
 			set_variable = { name = pp_site_age_tobacco value = 3 }
+			set_variable = { name = pp_site_open_tobacco value = 5 }
 			set_variable = { name = pp_site_levels_tobacco value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -15545,6 +15684,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_tobacco_tidewater_virginia_sweet_scented days = -1 mode = replace }
 			set_variable = { name = pp_site_tobacco value = 2 }
 			set_variable = { name = pp_site_age_tobacco value = 3 }
+			set_variable = { name = pp_site_open_tobacco value = 4 }
 			set_variable = { name = pp_site_levels_tobacco value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -15563,6 +15703,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_tobacco_port_tobacco_and_the_potomac days = -1 mode = replace }
 			set_variable = { name = pp_site_tobacco value = 2 }
 			set_variable = { name = pp_site_age_tobacco value = 3 }
+			set_variable = { name = pp_site_open_tobacco value = 4 }
 			set_variable = { name = pp_site_levels_tobacco value = 3 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
@@ -15580,6 +15721,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_tobacco_black_patch_of_clarksville days = -1 mode = replace }
 			set_variable = { name = pp_site_tobacco value = 1 }
 			set_variable = { name = pp_site_age_tobacco value = 3 }
+			set_variable = { name = pp_site_open_tobacco value = 6 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15596,6 +15738,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_tobacco_amersfoort_tobacco_fields days = -1 mode = replace }
 			set_variable = { name = pp_site_tobacco value = 1 }
 			set_variable = { name = pp_site_age_tobacco value = 3 }
+			set_variable = { name = pp_site_open_tobacco value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15612,6 +15755,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_tobacco_kentucky_green_river_and_bluegrass days = -1 mode = replace }
 			set_variable = { name = pp_site_tobacco value = 1 }
 			set_variable = { name = pp_site_age_tobacco value = 3 }
+			set_variable = { name = pp_site_open_tobacco value = 6 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15628,6 +15772,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_tobacco_reconcavo_of_bahia days = -1 mode = replace }
 			set_variable = { name = pp_site_tobacco value = 1 }
 			set_variable = { name = pp_site_age_tobacco value = 3 }
+			set_variable = { name = pp_site_open_tobacco value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15644,6 +15789,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_tobacco_rangpur_tobacco days = -1 mode = replace }
 			set_variable = { name = pp_site_tobacco value = 1 }
 			set_variable = { name = pp_site_age_tobacco value = 3 }
+			set_variable = { name = pp_site_open_tobacco value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15660,6 +15806,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_tobacco_tisza_plain_tobacco_gardens_szeged days = -1 mode = replace }
 			set_variable = { name = pp_site_tobacco value = 1 }
 			set_variable = { name = pp_site_age_tobacco value = 3 }
+			set_variable = { name = pp_site_open_tobacco value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15676,6 +15823,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_tobacco_zhangzhou_and_shima_tobacco days = -1 mode = replace }
 			set_variable = { name = pp_site_tobacco value = 1 }
 			set_variable = { name = pp_site_age_tobacco value = 3 }
+			set_variable = { name = pp_site_open_tobacco value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15692,6 +15840,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_tobacco_charotar_tobacco_lands_kaira days = -1 mode = replace }
 			set_variable = { name = pp_site_tobacco value = 1 }
 			set_variable = { name = pp_site_age_tobacco value = 3 }
+			set_variable = { name = pp_site_open_tobacco value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15708,6 +15857,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_tobacco_havana_vegas_and_the_partido days = -1 mode = replace }
 			set_variable = { name = pp_site_tobacco value = 1 }
 			set_variable = { name = pp_site_age_tobacco value = 3 }
+			set_variable = { name = pp_site_open_tobacco value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15724,6 +15874,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_tobacco_palatinate_and_hardt_tobacco_fields days = -1 mode = replace }
 			set_variable = { name = pp_site_tobacco value = 1 }
 			set_variable = { name = pp_site_age_tobacco value = 3 }
+			set_variable = { name = pp_site_open_tobacco value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15740,6 +15891,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_tobacco_alsatian_tobacco days = -1 mode = replace }
 			set_variable = { name = pp_site_tobacco value = 1 }
 			set_variable = { name = pp_site_age_tobacco value = 3 }
+			set_variable = { name = pp_site_open_tobacco value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15756,6 +15908,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_tobacco_debrecen_and_the_nyirseg days = -1 mode = replace }
 			set_variable = { name = pp_site_tobacco value = 1 }
 			set_variable = { name = pp_site_age_tobacco value = 3 }
+			set_variable = { name = pp_site_open_tobacco value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15772,6 +15925,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_tobacco_left_bank_ukraine_tobacco_belt days = -1 mode = replace }
 			set_variable = { name = pp_site_tobacco value = 1 }
 			set_variable = { name = pp_site_age_tobacco value = 3 }
+			set_variable = { name = pp_site_open_tobacco value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15788,6 +15942,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_tobacco_uckermark_tobacco days = -1 mode = replace }
 			set_variable = { name = pp_site_tobacco value = 1 }
 			set_variable = { name = pp_site_age_tobacco value = 3 }
+			set_variable = { name = pp_site_open_tobacco value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15804,6 +15959,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_tobacco_bhilsa_tobacco_of_malwa days = -1 mode = replace }
 			set_variable = { name = pp_site_tobacco value = 1 }
 			set_variable = { name = pp_site_age_tobacco value = 3 }
+			set_variable = { name = pp_site_open_tobacco value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15820,6 +15976,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_tobacco_clairac_tobacco_of_the_agenais days = -1 mode = replace }
 			set_variable = { name = pp_site_tobacco value = 1 }
 			set_variable = { name = pp_site_age_tobacco value = 3 }
+			set_variable = { name = pp_site_open_tobacco value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15836,6 +15993,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_tobacco_hengyang_tobacco days = -1 mode = replace }
 			set_variable = { name = pp_site_tobacco value = 1 }
 			set_variable = { name = pp_site_age_tobacco value = 3 }
+			set_variable = { name = pp_site_open_tobacco value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15852,6 +16010,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_tobacco_lanzhou_water_pipe_tobacco days = -1 mode = replace }
 			set_variable = { name = pp_site_tobacco value = 1 }
 			set_variable = { name = pp_site_age_tobacco value = 3 }
+			set_variable = { name = pp_site_open_tobacco value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15868,6 +16027,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_tobacco_yenice_i_vardar_tobacco days = -1 mode = replace }
 			set_variable = { name = pp_site_tobacco value = 1 }
 			set_variable = { name = pp_site_age_tobacco value = 3 }
+			set_variable = { name = pp_site_open_tobacco value = 4 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15884,6 +16044,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_tobacco_yongding_thread_tobacco days = -1 mode = replace }
 			set_variable = { name = pp_site_tobacco value = 1 }
 			set_variable = { name = pp_site_age_tobacco value = 3 }
+			set_variable = { name = pp_site_open_tobacco value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }
@@ -15900,6 +16061,7 @@ pp_reveal_great_sites_land = {
 			add_location_modifier = { modifier = pp_site_tobacco_vuelta_abajo days = -1 mode = replace }
 			set_variable = { name = pp_site_tobacco value = 1 }
 			set_variable = { name = pp_site_age_tobacco value = 3 }
+			set_variable = { name = pp_site_open_tobacco value = 5 }
 			if = { limit = { has_variable = pp_site_known } change_variable = { name = pp_site_known add = 1 } }
 			else = { set_variable = { name = pp_site_known value = 1 } }
 			if = { limit = { NOT = { has_variable = pp_site_top_tier } } set_variable = { name = pp_site_top_tier value = 1 } }

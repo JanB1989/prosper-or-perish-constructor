@@ -1,7 +1,7 @@
 ﻿# >>> eu5-building-pipeline:dye_plantation:building
 dye_plantation = {
 is_foreign = no
-increase_per_level_cost = 0.04
+increase_per_level_cost = 0.022
 max_levels = farm_capacity_max_dye_plantation
 # 2026-12-04 (Jan): peasants, not laborers. A location promotes only a few peasants to laborers a month, so
 # these farms stood unstaffed for years next to idle peasants. 0.8 = the laborers' size after the employment cut.
@@ -38,6 +38,14 @@ unique_production_methods = {
     pp_dye_plantation_no_curing = {
         icon_type = building_type
         icon = dye_plantation
+        category = building_maintenance
+    }
+    pp_dye_plantation_dye_cakes = {
+        icon_type = building_type
+        icon = dye_plantation
+        manual_labor = 0.813 # Dye Cakes: 0.6 of the gated method, labour only
+        produced = dyes
+        output = 0.338
         category = building_maintenance
     }
     pp_dye_plantation_vat_curing = {

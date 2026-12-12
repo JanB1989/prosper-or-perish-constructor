@@ -2,7 +2,7 @@
 victualling_yard = {
 is_foreign = no
 # 2026-12-09 (Jan): a quarter of the base price per further level (was a full base price), so harbours grow their Yard
-increase_per_level_cost = 0.11
+increase_per_level_cost = 0.079
 max_levels = victualling_yard_max_level
 pop_type = burghers
 # about 400 burghers per level (2026-12-09, Jan: doubled from 0.2)

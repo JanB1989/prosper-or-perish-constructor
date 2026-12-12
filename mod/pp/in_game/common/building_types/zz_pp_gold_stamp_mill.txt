@@ -1,7 +1,7 @@
 ﻿# >>> eu5-building-pipeline:gold_stamp_mill:building
 gold_stamp_mill = {
 is_foreign = no
-increase_per_level_cost = 0.13
+increase_per_level_cost = 0.05
 price = pp_gold_stamp_mill_price
 max_levels = pp_rural_building_cap_tier_1_site_goods_gold_age_4
 pop_type = laborers

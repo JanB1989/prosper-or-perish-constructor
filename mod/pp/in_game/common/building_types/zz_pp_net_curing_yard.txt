@@ -1,7 +1,7 @@
 ﻿# >>> eu5-building-pipeline:net_curing_yard:building
 net_curing_yard = {
 is_foreign = no
-increase_per_level_cost = 0.11
+increase_per_level_cost = 0.043
 price = pp_net_curing_yard_price
 max_levels = fish_capacity_max_net_curing_yard
 pop_type = peasants

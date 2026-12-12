@@ -1,0 +1,73 @@
+﻿# Test set 2026-12-11 (Jan, uncommitted). Location scope, in a building's ai_construct_weight (scope:owner = the builder).
+# The Marketplace line sells nothing; the engine scores a level far below the mod's producers, so the line stood at 2,000
+# levels all game (run 7d32cb7a) on room for 7,400-22,300. Jan: build by the money the merchants make.
+# Weight = 30 x the gold a month one more level earns its owner:
+#   capacity the level adds x the owner's trade income per point of merchant capacity (less the merchant upkeep 0.25)
+#   - the level's own upkeep (late-game goods prices), never below 0, at most 60;
+# only while the owner's merchants in this market are booked out (less than one point free), so capacity nobody uses
+# stops the next level. An owner without any merchant capacity gets 10 for a first Marketplace.
+# As a country adds levels its income per capacity falls (the best trades are taken first) and the weight fades.
+pp_merchant_income_per_capacity = {
+	value = 0
+	if = {
+		limit = { scope:owner = { total_merchant_capacity >= 1 } }
+		value = scope:owner.monthly_trade_income
+		divide = scope:owner.total_merchant_capacity
+		subtract = 0.25
+		min = 0
+	}
+}
+pp_merchant_capacity_booked = {
+	value = 0
+	if = {
+		limit = {
+			market ?= {
+				available_merchant_capacity = {
+					country = scope:owner
+					value < 1
+				}
+			}
+		}
+		value = 1
+	}
+}
+pp_merchant_level_weight_marketplace = {
+	value = pp_merchant_income_per_capacity
+	multiply = 0.8
+	subtract = 0.4
+	multiply = 30
+	min = 0
+	max = 60
+	if = {
+		limit = { scope:owner = { total_merchant_capacity < 1 } }
+		value = 10
+	}
+	multiply = pp_merchant_capacity_booked
+}
+pp_merchant_level_weight_merchants_quarters = {
+	value = pp_merchant_income_per_capacity
+	multiply = 0.64
+	subtract = 0.25
+	multiply = 30
+	min = 0
+	max = 60
+	multiply = pp_merchant_capacity_booked
+}
+pp_merchant_level_weight_grand_marketplace = {
+	value = pp_merchant_income_per_capacity
+	multiply = 0.96
+	subtract = 0.25
+	multiply = 30
+	min = 0
+	max = 60
+	multiply = pp_merchant_capacity_booked
+}
+pp_merchant_level_weight_commerce_center = {
+	value = pp_merchant_income_per_capacity
+	multiply = 3.36
+	subtract = 0.15
+	multiply = 30
+	min = 0
+	max = 60
+	multiply = pp_merchant_capacity_booked
+}

@@ -2,7 +2,7 @@
 grange = {
 is_foreign = no
 # Steep level cost: most provinces should keep one or two, only market centres grow large.
-increase_per_level_cost = 0.16
+increase_per_level_cost = 0.11
 max_levels = grange_max_level
 pop_type = nobles
 employment_size = 0.001

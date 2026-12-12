@@ -45,7 +45,7 @@ unique_production_methods = {
     }
 }
 construction_demand = basic_construction_needs
-increase_per_level_cost = 0.07
+increase_per_level_cost = 0.047
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
 	modifier = {

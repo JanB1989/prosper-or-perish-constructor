@@ -75,7 +75,7 @@ unique_production_methods = {
     }
 }
 construction_demand = manufactory_construction
-increase_per_level_cost = 0.09
+increase_per_level_cost = 0.066
 raw_modifier = {
     local_pp_books_line_levels = 1  # manufacturing tiers 2026-10-06: line levels for the town rights
 }

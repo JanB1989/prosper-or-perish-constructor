@@ -1,7 +1,7 @@
 ﻿# >>> eu5-building-pipeline:gem_gravel_pit:building
 gem_gravel_pit = {
 is_foreign = no
-increase_per_level_cost = 0.13
+increase_per_level_cost = 0.05
 price = pp_gem_gravel_pit_price
 max_levels = rural_building_cap_site_gems_age_1
 pop_type = laborers

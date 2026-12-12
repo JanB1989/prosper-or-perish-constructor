@@ -1,7 +1,7 @@
 ﻿# >>> eu5-building-pipeline:saltpeter_beds:building
 saltpeter_beds = {
 is_foreign = no
-increase_per_level_cost = 0.08
+increase_per_level_cost = 0.032
 max_levels = rural_building_cap_site_saltpeter_age_1
 pop_type = laborers
 employment_size = 0.8   # [building_scaling.employment_cut] reference 1

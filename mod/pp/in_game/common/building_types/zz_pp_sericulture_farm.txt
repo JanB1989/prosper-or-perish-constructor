@@ -1,7 +1,7 @@
 ﻿# >>> eu5-building-pipeline:sericulture_farm:building
 sericulture_farm = {
 is_foreign = no
-increase_per_level_cost = 0.03
+increase_per_level_cost = 0.019
 price = pp_sericulture_farm_price
 max_levels = farm_capacity_max_sericulture_farm
 pop_type = laborers
@@ -37,6 +37,14 @@ unique_production_methods = {
     pp_sericulture_farm_no_reeling = {
         icon_type = building_type
         icon = sericulture_farm
+        category = building_maintenance
+    }
+    pp_sericulture_farm_wild_cocoon_spinning = {
+        icon_type = building_type
+        icon = sericulture_farm
+        manual_labor = 0.169 # Wild Cocoon Spinning: 0.5 of the gated method, labour only
+        produced = silk
+        output = 0.069
         category = building_maintenance
     }
     pp_sericulture_farm_cocoon_reeling = {

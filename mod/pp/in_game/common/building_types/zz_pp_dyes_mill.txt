@@ -51,7 +51,7 @@ construction_demand = manufactory_construction
 raw_modifier = {
     local_burghers_desired_pop = 0.05
 }
-increase_per_level_cost = 0.09
+increase_per_level_cost = 0.054
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
 	modifier = {

@@ -86,7 +86,7 @@ unique_production_methods = {
 }
 construction_demand = japanese_clan_building_construction
 # Non-raw producer: double price and triple level cost (2026-09-30, urbanisation brake).
-increase_per_level_cost = 0.28
+increase_per_level_cost = 0.198
 price = pp_tatara_price
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown

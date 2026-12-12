@@ -22,7 +22,7 @@ building:
 
     category = trade_category
 
-    employment_size = 0.1 # trade_employment
+    employment_size = 0.2 # trade_employment 0.1; test set 2026-12-10 (Jan, uncommitted)
 
     town = yes
     city = yes
@@ -52,8 +52,15 @@ building:
     	local_market_access = 0.005
 
     	local_merchant_power = 1
-    	local_trades_per_burgher = 0.7
-    	local_merchant_capacity = 0.8 # 1; 2026-12-03 (Jan): Marketplace line x0.8, capacity moves to Good Natural Harbor
+    	local_trades_per_burgher = -0.1 # test set 2026-12-11 (Jan, uncommitted): each staffed level takes burgher trade capacity off its location, the merchants pull the trade off the burghers
+    	local_merchant_capacity = 0.8 # back from 1.2, 200 burghers a level (Jan, evening); test set 2026-12-10 (Jan, uncommitted): no burgher trade capacity from trade buildings, merchant capacity x1.5; 1; 2026-12-03 (Jan): Marketplace line x0.8, capacity moves to Good Natural Harbor
+    }
+
+    # test set 2026-12-11 (Jan, uncommitted): the AI builds the Marketplace line where its merchants in this market are fully
+    # booked and a level earns more than it costs (pp_merchant_level_weight_marketplace); not divided by income, because the old weight / (owner income + 10) was near zero for
+    # every larger country and the Marketplace had none
+    ai_construct_weight = {
+    	value = pp_merchant_level_weight_marketplace
     }
 localization:
   entries:

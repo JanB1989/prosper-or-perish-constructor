@@ -55,7 +55,7 @@ custom_tags = {
 }
 construction_demand = guild_construction
 # Non-raw producer: double price and triple level cost (2026-09-30, urbanisation brake).
-increase_per_level_cost = 0.26
+increase_per_level_cost = 0.18
 price = pp_tannery_price
 modifier = {
 	local_burghers_desired_pop = 1 # job_room

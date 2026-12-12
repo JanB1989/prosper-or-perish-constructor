@@ -1,7 +1,7 @@
 ﻿# >>> eu5-building-pipeline:tobacco_farm:building
 tobacco_farm = {
 is_foreign = no
-increase_per_level_cost = 0.04
+increase_per_level_cost = 0.022
 price = pp_tobacco_farm_price
 max_levels = farm_capacity_max_tobacco_farm
 # 2026-12-04 (Jan): peasants, not laborers. A location promotes only a few peasants to laborers a month, so
@@ -39,6 +39,14 @@ unique_production_methods = {
     pp_tobacco_farm_field_cutting = {
         icon_type = building_type
         icon = tobacco_farm
+        category = building_maintenance
+    }
+    pp_tobacco_farm_sun_air_curing = {
+        icon_type = building_type
+        icon = tobacco_farm
+        manual_labor = 0.692 # Sun and Air Curing: 0.6 of the gated method, labour only
+        produced = tobacco
+        output = 0.385
         category = building_maintenance
     }
     pp_tobacco_farm_curing_barns = {

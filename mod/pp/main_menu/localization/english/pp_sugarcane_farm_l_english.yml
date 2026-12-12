@@ -3,6 +3,7 @@
 # >>> eu5-building-pipeline:sugarcane_farm:localization
   sugarcane_farm_slot_0: "Cane Fields"
   sugarcane_farm_slot_1: "Pressing & Boiling"
+  sugarcane_farm_slot_2: "Market"
   sugarcane_farm: "Sugarcane Farm"
   sugarcane_farm_desc: "Cane farms grow sugarcane where the soil and climate suit it. Presses and boiling houses turn fresh cane juice into marketable sugar before it spoils."
   pp_sugarcane_farm_base_sugar: "Cane Fields"
@@ -13,5 +14,8 @@
   pp_sugarcane_farm_boiling_house_desc: "Rollers crush the cut cane and the juice is boiled down in a row of pans, then poured into clay molds where the sugar drains and hardens into loaves. The cane must be pressed within a day or two of cutting."
   pp_sugarcane_farm_market_sales: "Market Sales"
   pp_sugarcane_farm_market_sales_desc: "A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price."
-  sugarcane_farm_slot_2: "Market"
+  pp_sugarcane_farm_jaggery_pans: "Jaggery Pans"
+  pp_sugarcane_farm_jaggery_pans_desc: "The cane juice is boiled down in open pans over a field fire until it sets in dark lumps of jaggery or panela. Unrefined and quick to make, it was the sugar of most villages that grew cane."
+  pp_boiling_houses: "Boiling Houses"
+  pp_boiling_houses_desc: "Rows of copper cauldrons boil the cane juice down in stages to a sugar that keeps and travels, and steeping vats cure indigo and other dyes to a strong, even colour. Both are the work of skilled masters and much fuel."
 # <<< eu5-building-pipeline:sugarcane_farm:localization

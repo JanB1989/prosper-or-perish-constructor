@@ -1,7 +1,7 @@
 ﻿# >>> eu5-building-pipeline:legume_farmstead:building
 legume_farmstead = {
 is_foreign = no
-increase_per_level_cost = 0.03
+increase_per_level_cost = 0.016
 price = pp_legume_farmstead_price
 max_levels = farm_capacity_max_legume_farmstead
 pop_type = peasants

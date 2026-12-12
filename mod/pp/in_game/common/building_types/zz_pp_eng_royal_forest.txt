@@ -96,7 +96,7 @@ modifier = {
     cannot_upgrade_location = yes
     local_wild_game_output_modifier = -0.00875 # level scaling (config/level_scaling.toml)
 }
-increase_per_level_cost = 0.04
+increase_per_level_cost = 0.016
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
 }

@@ -1,7 +1,7 @@
 ﻿# >>> eu5-building-pipeline:managed_forest_village:building
 managed_forest_village = {
 is_foreign = no
-increase_per_level_cost = 0.09
+increase_per_level_cost = 0.06
 price = pp_managed_forest_village_price
 max_levels = forest_capacity_max_managed_forest_village
 pop_type = laborers

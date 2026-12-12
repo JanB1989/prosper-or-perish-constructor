@@ -1,7 +1,7 @@
 ﻿# >>> eu5-building-pipeline:quicksilver_retort:building
 quicksilver_retort = {
 is_foreign = no
-increase_per_level_cost = 0.08
+increase_per_level_cost = 0.032
 price = pp_quicksilver_retort_price
 max_levels = pp_rural_building_cap_tier_1_site_mercury_age_4
 pop_type = laborers

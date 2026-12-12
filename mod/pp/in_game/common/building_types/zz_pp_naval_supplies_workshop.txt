@@ -43,7 +43,7 @@ custom_tags = {
     workshop
 }
 construction_demand = workshop_construction
-increase_per_level_cost = 0.12
+increase_per_level_cost = 0.082
 modifier = {
 	local_burghers_desired_pop = 1.148 # job_room
 	local_naval_supplies_output_modifier = 0.012 # level scaling (config/level_scaling.toml)

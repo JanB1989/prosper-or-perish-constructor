@@ -1,7 +1,7 @@
 ﻿# >>> eu5-building-pipeline:cocoa_grove:building
 cocoa_grove = {
 is_foreign = no
-increase_per_level_cost = 0.04
+increase_per_level_cost = 0.024
 price = pp_cocoa_grove_price
 max_levels = farm_capacity_max_cocoa_grove
 # 2026-12-04 (Jan): peasants, not laborers. A location promotes only a few peasants to laborers a month, so
@@ -60,6 +60,14 @@ unique_production_methods = {
     pp_cocoa_grove_no_fermentation = {
         icon_type = building_type
         icon = cocoa_grove
+        category = building_maintenance
+    }
+    pp_cocoa_grove_heap_fermentation = {
+        icon_type = building_type
+        icon = cocoa_grove
+        manual_labor = 0.816 # Heap Fermentation: 0.6 of the gated method, labour only
+        produced = cocoa
+        output = 0.34
         category = building_maintenance
     }
     pp_cocoa_grove_fermentation_houses = {

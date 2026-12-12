@@ -5,7 +5,7 @@ is_foreign = no
 # available from the start. The Yard (advance pp_victualling_yard, Banking tree) replaces it. Same sites, staff,
 # price and level cost as the Yard; three quarters of its levels (purveyors_store_max_level), half its victuals per
 # level, about 17 % less victuals per staple.
-increase_per_level_cost = 0.45
+increase_per_level_cost = 0.315
 max_levels = purveyors_store_max_level
 pop_type = burghers
 employment_size = 0.2

@@ -1,7 +1,7 @@
 ﻿# >>> eu5-building-pipeline:ivory_hunting_camp:building
 ivory_hunting_camp = {
 is_foreign = no
-increase_per_level_cost = 0.12
+increase_per_level_cost = 0.047
 max_levels = rural_building_cap_site_ivory_age_1
 pop_type = laborers
 employment_size = 0.8   # [building_scaling.employment_cut] reference 1

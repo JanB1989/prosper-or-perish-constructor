@@ -3,6 +3,7 @@
 # >>> eu5-building-pipeline:cotton_farm:localization
   cotton_farm_slot_0: "Cotton Fields"
   cotton_farm_slot_1: "Picking & Ginning"
+  cotton_farm_slot_2: "Market"
   cotton_farm: "Cotton Farm"
   cotton_farm_desc: "Cotton farms raise fiber crops in suitable fields and prepare picked bolls for market. Gin houses separate lint from seed with rollers, bags, and drying sheds."
   pp_cotton_farm_base_cotton: "Cotton Fields"
@@ -13,5 +14,8 @@
   pp_cotton_farm_gin_house_desc: "Workers dry the picked bolls in sheds and feed them through a pair of wooden rollers that hold back the seeds and let the lint pass. The roller gin is an old device of India that spread across the cotton lands of Asia."
   pp_cotton_farm_market_sales: "Market Sales"
   pp_cotton_farm_market_sales_desc: "A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price."
-  cotton_farm_slot_2: "Market"
+  pp_cotton_farm_hand_ginning: "Hand Ginning"
+  pp_cotton_farm_hand_ginning_desc: "The seeds are picked from the bolls by hand or rolled out on a flat stone, a slow work done in every household between the harvests. It cleans far less fibre a day than a gin house with its roller gins."
+  pp_roller_gins: "Roller Gins and Reels"
+  pp_roller_gins_desc: "Roller gins strip the seeds from the cotton bolls, and reels draw the silk from the cocoon in one unbroken thread. Both came from the workshops of India and China and spread along the trade routes."
 # <<< eu5-building-pipeline:cotton_farm:localization

@@ -85,6 +85,7 @@ class Config:
     existing_months: float
     min_amount: float
     not_goods: frozenset[str]
+    target_months: float | None = None  # stock every market starts with, in months of its own use; None = the settled price rule
 
 
 @dataclass(frozen=True)
@@ -125,7 +126,9 @@ class Result:
 
 def load_project_config(project: Path) -> Config:
     raw = tomllib.loads(project.read_text(encoding="utf-8"))["start_market_stock"]
-    return Config(float(raw["existing_months"]), float(raw["min_amount"]), frozenset(raw["not_goods"]))
+    target = raw.get("target_months")
+    return Config(float(raw["existing_months"]), float(raw["min_amount"]), frozenset(raw["not_goods"]),
+                  float(target) if target is not None else None)
 
 
 def stock_months(settled_price: float) -> float:
@@ -375,9 +378,13 @@ def plan(
             key = (market, good)
             use = flows.pop[key] * row.pop_factor + flows.inputs[key] * row.input_factor + flows.people[market] * row.rest_per_k
             make = flows.rgo[key] * row.rgo_factor + flows.outputs[key] * row.output_factor
-            flow = max(use, make)
-            total = min(stock_months(row.settled_price) * flow, CEILING_SHARE * flows.ceiling.get(market, math.inf))
-            amount = total - config.existing_months * flow
+            ceiling = CEILING_SHARE * flows.ceiling.get(market, math.inf)
+            if config.target_months is not None:
+                # the stock producers stop at, on the market's own use; the engine's own start stock follows what it makes
+                amount = min(config.target_months * use, ceiling) - config.existing_months * make
+            else:
+                flow = max(use, make)
+                amount = min(stock_months(row.settled_price) * flow, ceiling) - config.existing_months * flow
             if amount >= config.min_amount:
                 out[key] = round(amount, 1)
     return out
@@ -555,6 +562,7 @@ def calibrate(repo: Path, project: Path, mod_root: Path, vanilla_root: Path, *, 
     config = load_project_config(project)
     flows = model_flows(repo, project, mod_root, vanilla_root)
     start = _start_flows(_save_tables(save, repo), config)
+    # a month in, the RGOs of a Zero RGO start still worked their first month: the RGO flow of the save is real and is taken off
     settled = _settled_prices(repo / "graphs/dataset", runs, year, config)
     world = start.group_by("good_id").agg(pl.col("demanded_Pops", "use", "make", "rgo").sum())
     people = sum(flows.people.values())

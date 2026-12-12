@@ -252,7 +252,8 @@ TRY_REPLACE:development = {
 	local_migration_attraction = 0.0025
 	local_trade_center_power = 0.002
 	local_institution_growth_modifier = 0.001
-	local_construction_speed = 0.01
+	local_construction_speed = 0.015 # 0.01; test set 2026-12-10 (Jan, uncommitted)
+	max_constructions_at_same_time = 0.025 # test set 2026-12-10 (Jan, uncommitted): one more construction at the same time per 40 development
 
 	local_food_capacity = 2 # 2026-10-06 (Jan): was 30, which gave sparse rural provinces 40+ months of free storage
 

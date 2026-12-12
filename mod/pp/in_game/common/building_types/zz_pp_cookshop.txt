@@ -9,7 +9,7 @@ cookshop = {
 # farm levels' throughput per level. Its recipes buy a little staple and drink and sell meals for offset at a thin
 # margin (dish 1.08, drink 1.2, at any store); its food is the flat local_monthly_food in its modifier, which
 # follows staffing and the inputs it gets, not the store.
-increase_per_level_cost = 0.06
+increase_per_level_cost = 0.059
 price = pp_cookshop_price
 	max_levels = cookshop_max_level
 	pop_type = laborers

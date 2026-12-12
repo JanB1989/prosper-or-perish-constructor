@@ -603,7 +603,7 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     start_stock.add_argument(
         "action",
-        choices=("apply", "check", "calibrate", "presence"),
+        choices=("apply", "check", "calibrate", "presence", "balance", "settled"),
         help="apply writes the on_action (the finalize pass does this at every build); check says whether it is current and, "
         "with --save, how far a day-0 save's targets sit from the settled prices; calibrate rewrites the table; presence rewrites "
         "start_market_goods.csv (the goods each market produces) from saves of a new game, day 0 and about a month in.",
@@ -1905,6 +1905,22 @@ def _start_stock(args: argparse.Namespace, extra: Sequence[str], repo: Path, pro
             raise SystemExit("start-stock presence needs --save (saves of a new game: day 0 and about a month in).")
         markets, rows = start_market_stock.write_presence(repo, project, args.save)
         print(f"{start_market_stock.PRESENCE}: {markets} markets, {rows} goods produced.")
+        return 0
+    if args.action == "settled":
+        from prosper_or_perish_constructor import start_goods_balance
+
+        if len(args.save) != 2:
+            raise SystemExit("start-stock settled needs two --save of one game: a month in, then about five years in.")
+        print(f"{start_goods_balance.SETTLED}: {start_goods_balance.write_settled(repo, project, args.save)} goods.")
+        return 0
+    if args.action == "balance":
+        from prosper_or_perish_constructor import start_goods_balance
+
+        rows = start_goods_balance.balance(repo, project, mod_root, game)
+        for row in sorted(rows, key=lambda r: -(r["make_per_use"] or 0)):
+            print(f"{row['good']:<14} made / used {row['make_per_use']}  scale {row['before']} -> {row['scale']}")
+        moved = sum(1 for r in rows if abs(r["scale"] - r["before"]) > 0.1 * r["before"])
+        print(f"{start_goods_balance.SCALE_CSV}: {len(rows)} raw materials, {moved} moved by more than a tenth (build again).")
         return 0
     if len(args.save) > 1:
         raise SystemExit(f"start-stock {args.action} takes one --save (a day-0 save).")

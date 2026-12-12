@@ -47,7 +47,7 @@ unique_production_methods = {
     }
 }
 construction_demand = workshop_construction
-increase_per_level_cost = 0.09
+increase_per_level_cost = 0.054
 price = pp_dyes_workshop_price
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown

@@ -1,5 +1,6 @@
 ﻿# Global base values applied automatically to all real countries
 TRY_INJECT:country_base_values = {
+	global_trades_per_burgher = -0.875 # test set 2026-12-11 (Jan, uncommitted): burgher trade capacity base 1 -> 0.125 per 1,000 burghers (0.25 that morning, 0.7 on 12-10), before the societal value lines
 	raw_material_in_province_impact = 0.075 # 0.1
 	# RGOs yield about a third (-0.5 from 2026-10-03, Jan: the starting RGOs were too strong; Mini World run 5 grew real output
 	# per head about 40 % in 1352-1522. -0.65 from 2026-11-03, Jan: raw goods too abundant at the start; run 16fe282a made 1.9x the

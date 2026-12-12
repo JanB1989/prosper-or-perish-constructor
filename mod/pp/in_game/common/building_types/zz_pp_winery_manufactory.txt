@@ -88,7 +88,7 @@ unique_production_methods = {
     }
 }
 construction_demand = manufactory_construction
-increase_per_level_cost = 0.11
+increase_per_level_cost = 0.068
 price = pp_winery_manufactory_price
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown

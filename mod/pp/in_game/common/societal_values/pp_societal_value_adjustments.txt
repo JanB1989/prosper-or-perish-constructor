@@ -91,6 +91,7 @@ TRY_INJECT:mercantilism_vs_free_trade = {
 	}
 	right_modifier = {
 		global_victuals_output_modifier = 0.10 # victuals are the traded food
+		global_trades_per_burgher = -1.0 # test set 2026-12-11 (Jan, uncommitted): cancels vanilla +1.0; free trade gave a third of all burgher trade capacity by 1837
 	}
 }
 

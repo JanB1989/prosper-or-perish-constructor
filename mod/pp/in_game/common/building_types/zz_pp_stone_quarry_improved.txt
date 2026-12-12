@@ -1,7 +1,7 @@
 ﻿# >>> eu5-building-pipeline:stone_quarry_improved:building
 stone_quarry_improved = {
 is_foreign = no
-increase_per_level_cost = 0.06
+increase_per_level_cost = 0.023
 price = pp_stone_quarry_improved_price
 max_levels = pp_rural_building_cap_tier_1
 pop_type = laborers

@@ -4685,7 +4685,7 @@ pp_cplan_imp_bund = {
 	value = 5000
 	divide = {
 		value = "location_building_level(building_type:bund)"
-		multiply = 0.03
+		multiply = 0.032
 		add = 1
 		multiply = building_type:bund.building_base_cost_in_gold
 		min = 1
@@ -4695,7 +4695,7 @@ pp_cplan_imp_field_drainage = {
 	value = 5000
 	divide = {
 		value = "location_building_level(building_type:field_drainage)"
-		multiply = 0.03
+		multiply = 0.032
 		add = 1
 		multiply = building_type:field_drainage.building_base_cost_in_gold
 		min = 1
@@ -4705,7 +4705,7 @@ pp_cplan_imp_field_management = {
 	value = 10000
 	divide = {
 		value = "location_building_level(building_type:field_management)"
-		multiply = 0.06
+		multiply = 0.059
 		add = 1
 		multiply = building_type:field_management.building_base_cost_in_gold
 		min = 1
@@ -4715,7 +4715,7 @@ pp_cplan_imp_field_management_convertible = {
 	value = 15000
 	divide = {
 		value = "location_building_level(building_type:field_management_convertible)"
-		multiply = 0.06
+		multiply = 0.059
 		add = 1
 		multiply = building_type:field_management_convertible.building_base_cost_in_gold
 		min = 1
@@ -4725,7 +4725,7 @@ pp_cplan_imp_field_management_improved = {
 	value = 20000
 	divide = {
 		value = "location_building_level(building_type:field_management_improved)"
-		multiply = 0.06
+		multiply = 0.059
 		add = 1
 		multiply = building_type:field_management_improved.building_base_cost_in_gold
 		min = 1
@@ -4735,7 +4735,7 @@ pp_cplan_imp_incamisana = {
 	value = 7500
 	divide = {
 		value = "location_building_level(building_type:incamisana)"
-		multiply = 0.03
+		multiply = 0.032
 		add = 1
 		multiply = building_type:incamisana.building_base_cost_in_gold
 		min = 1
@@ -4745,7 +4745,7 @@ pp_cplan_imp_irrigated_fields = {
 	value = 10000
 	divide = {
 		value = "location_building_level(building_type:irrigated_fields)"
-		multiply = 0.06
+		multiply = 0.059
 		add = 1
 		multiply = building_type:irrigated_fields.building_base_cost_in_gold
 		min = 1
@@ -4755,7 +4755,7 @@ pp_cplan_imp_irrigation_systems = {
 	value = 5000
 	divide = {
 		value = "location_building_level(building_type:irrigation_systems)"
-		multiply = 0.03
+		multiply = 0.032
 		add = 1
 		multiply = building_type:irrigation_systems.building_base_cost_in_gold
 		min = 1
@@ -4765,7 +4765,7 @@ pp_cplan_imp_jiangnan_canal_network = {
 	value = 25000
 	divide = {
 		value = "location_building_level(building_type:jiangnan_canal_network)"
-		multiply = 0.06
+		multiply = 0.059
 		add = 1
 		multiply = building_type:jiangnan_canal_network.building_base_cost_in_gold
 		min = 1
@@ -4775,7 +4775,7 @@ pp_cplan_imp_jiangnan_hill_terraces = {
 	value = 30000
 	divide = {
 		value = "location_building_level(building_type:jiangnan_hill_terraces)"
-		multiply = 0.06
+		multiply = 0.059
 		add = 1
 		multiply = building_type:jiangnan_hill_terraces.building_base_cost_in_gold
 		min = 1
@@ -4785,7 +4785,7 @@ pp_cplan_imp_khmer_baray = {
 	value = 7500
 	divide = {
 		value = "location_building_level(building_type:khmer_baray)"
-		multiply = 0.03
+		multiply = 0.032
 		add = 1
 		multiply = building_type:khmer_baray.building_base_cost_in_gold
 		min = 1
@@ -4795,7 +4795,7 @@ pp_cplan_imp_land_clearance = {
 	value = 10000
 	divide = {
 		value = "location_building_level(building_type:land_clearance)"
-		multiply = 0.06
+		multiply = 0.059
 		add = 1
 		multiply = building_type:land_clearance.building_base_cost_in_gold
 		min = 1
@@ -4805,7 +4805,7 @@ pp_cplan_imp_paddy_water_control = {
 	value = 10000
 	divide = {
 		value = "location_building_level(building_type:paddy_water_control)"
-		multiply = 0.06
+		multiply = 0.059
 		add = 1
 		multiply = building_type:paddy_water_control.building_base_cost_in_gold
 		min = 1
@@ -4815,7 +4815,7 @@ pp_cplan_imp_polders = {
 	value = 5000
 	divide = {
 		value = "location_building_level(building_type:polders)"
-		multiply = 0.03
+		multiply = 0.032
 		add = 1
 		multiply = building_type:polders.building_base_cost_in_gold
 		min = 1
@@ -4825,7 +4825,7 @@ pp_cplan_imp_qanats = {
 	value = 5000
 	divide = {
 		value = "location_building_level(building_type:qanats)"
-		multiply = 0.03
+		multiply = 0.032
 		add = 1
 		multiply = building_type:qanats.building_base_cost_in_gold
 		min = 1
@@ -6363,6 +6363,11 @@ pp_cplan_bs_cinnabar_pit_3 = {
 }
 pp_cplan_bm_cinnabar_pit_4_1 = {
 	value = 0
+	add = { value = "market.market_price(goods:mercury)" multiply = { value = modifier:local_mercury_output_modifier add = 1 min = 0 } multiply = 0.254 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.686 }
+}
+pp_cplan_bm_cinnabar_pit_4_2 = {
+	value = 0
 	add = { value = "market.market_price(goods:mercury)" multiply = { value = modifier:local_mercury_output_modifier add = 1 min = 0 } multiply = 0.423 }
 	subtract = { value = "market.market_price(goods:beeswax)" multiply = 0.065 }
 	subtract = { value = "market.market_price(goods:coal)" multiply = 0.088 }
@@ -6372,6 +6377,7 @@ pp_cplan_bm_cinnabar_pit_4_1 = {
 }
 pp_cplan_bs_cinnabar_pit_4 = {
 	value = pp_cplan_bm_cinnabar_pit_4_1
+	min = pp_cplan_bm_cinnabar_pit_4_2
 	min = 0
 }
 pp_cplan_bm_cinnabar_pit_5_1 = {
@@ -6536,42 +6542,42 @@ pp_cplan_bz_roi_cloth_guild = {
 
 pp_cplan_bm_cloth_manufactory_1_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:cloth)" multiply = { value = modifier:local_cloth_output_modifier add = 1 min = 0 } multiply = 3.723 }
+	add = { value = "market.market_price(goods:cloth)" multiply = { value = modifier:local_cloth_output_modifier add = 1 min = 0 } multiply = 2.864 }
 	subtract = { value = "market.market_price(goods:dyes)" multiply = 0.26 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 1.55 }
 	subtract = { value = "market.market_price(goods:wool)" multiply = 2.84 }
 }
 pp_cplan_bm_cloth_manufactory_1_2 = {
 	value = 0
-	add = { value = "market.market_price(goods:cloth)" multiply = { value = modifier:local_cloth_output_modifier add = 1 min = 0 } multiply = 3.724 }
-	subtract = { value = "market.market_price(goods:cotton)" multiply = 2.37 }
-	subtract = { value = "market.market_price(goods:dyes)" multiply = 0.26 }
+	add = { value = "market.market_price(goods:cloth)" multiply = { value = modifier:local_cloth_output_modifier add = 1 min = 0 } multiply = 2.865 }
+	subtract = { value = "market.market_price(goods:dyes)" multiply = 0.11 }
+	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 3.86 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 1.55 }
 }
 pp_cplan_bm_cloth_manufactory_1_3 = {
 	value = 0
 	add = { value = "market.market_price(goods:cloth)" multiply = { value = modifier:local_cloth_output_modifier add = 1 min = 0 } multiply = 3.724 }
-	subtract = { value = "market.market_price(goods:dyes)" multiply = 0.11 }
-	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 3.86 }
+	subtract = { value = "market.market_price(goods:cotton)" multiply = 2.37 }
+	subtract = { value = "market.market_price(goods:dyes)" multiply = 0.26 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 1.55 }
 }
 pp_cplan_bm_cloth_manufactory_1_4 = {
 	value = 0
-	add = { value = "market.market_price(goods:cloth)" multiply = { value = modifier:local_cloth_output_modifier add = 1 min = 0 } multiply = 2.28 }
-	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 2.4 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 1.15 }
+	add = { value = "market.market_price(goods:cloth)" multiply = { value = modifier:local_cloth_output_modifier add = 1 min = 0 } multiply = 1.98 }
+	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 2.09 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.99 }
 }
 pp_cplan_bm_cloth_manufactory_1_5 = {
 	value = 0
-	add = { value = "market.market_price(goods:cloth)" multiply = { value = modifier:local_cloth_output_modifier add = 1 min = 0 } multiply = 2.79 }
-	subtract = { value = "market.market_price(goods:cotton)" multiply = 1.97 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 1.35 }
+	add = { value = "market.market_price(goods:cloth)" multiply = { value = modifier:local_cloth_output_modifier add = 1 min = 0 } multiply = 2.43 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 1.2 }
+	subtract = { value = "market.market_price(goods:wool)" multiply = 2.05 }
 }
 pp_cplan_bm_cloth_manufactory_1_6 = {
 	value = 0
 	add = { value = "market.market_price(goods:cloth)" multiply = { value = modifier:local_cloth_output_modifier add = 1 min = 0 } multiply = 2.79 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 1.4 }
-	subtract = { value = "market.market_price(goods:wool)" multiply = 2.36 }
+	subtract = { value = "market.market_price(goods:cotton)" multiply = 1.97 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 1.35 }
 }
 pp_cplan_bs_cloth_manufactory_1 = {
 	value = pp_cplan_bm_cloth_manufactory_1_1
@@ -6602,13 +6608,13 @@ pp_cplan_bz_roi_cloth_manufactory = {
 
 pp_cplan_bm_cloth_workshop_1_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:cloth)" multiply = { value = modifier:local_cloth_output_modifier add = 1 min = 0 } multiply = 1.223 }
+	add = { value = "market.market_price(goods:cloth)" multiply = { value = modifier:local_cloth_output_modifier add = 1 min = 0 } multiply = 1.063 }
 	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 1.28 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.61 }
 }
 pp_cplan_bm_cloth_workshop_1_2 = {
 	value = 0
-	add = { value = "market.market_price(goods:cloth)" multiply = { value = modifier:local_cloth_output_modifier add = 1 min = 0 } multiply = 1.496 }
+	add = { value = "market.market_price(goods:cloth)" multiply = { value = modifier:local_cloth_output_modifier add = 1 min = 0 } multiply = 1.301 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.75 }
 	subtract = { value = "market.market_price(goods:wool)" multiply = 1.28 }
 }
@@ -6664,6 +6670,11 @@ pp_cplan_bs_clove_grove_2 = {
 }
 pp_cplan_bm_clove_grove_3_1 = {
 	value = 0
+	add = { value = "market.market_price(goods:cloves)" multiply = { value = modifier:local_cloves_output_modifier add = 1 subtract = scope:pp_cplan_hv_cloves min = 0 } multiply = 0.353 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 1.06 }
+}
+pp_cplan_bm_clove_grove_3_2 = {
+	value = 0
 	add = { value = "market.market_price(goods:cloves)" multiply = { value = modifier:local_cloves_output_modifier add = 1 subtract = scope:pp_cplan_hv_cloves min = 0 } multiply = 0.504 }
 	subtract = { value = "market.market_price(goods:coal)" multiply = 0.15 }
 	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.46 }
@@ -6671,6 +6682,7 @@ pp_cplan_bm_clove_grove_3_1 = {
 }
 pp_cplan_bs_clove_grove_3 = {
 	value = pp_cplan_bm_clove_grove_3_1
+	min = pp_cplan_bm_clove_grove_3_2
 	min = 0
 }
 pp_cplan_bm_clove_grove_4_1 = {
@@ -6883,6 +6895,11 @@ pp_cplan_bs_cocoa_grove_2 = {
 }
 pp_cplan_bm_cocoa_grove_3_1 = {
 	value = 0
+	add = { value = "market.market_price(goods:cocoa)" multiply = { value = modifier:local_cocoa_output_modifier add = 1 subtract = scope:pp_cplan_hv_cocoa min = 0 } multiply = 0.34 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.816 }
+}
+pp_cplan_bm_cocoa_grove_3_2 = {
+	value = 0
 	add = { value = "market.market_price(goods:cocoa)" multiply = { value = modifier:local_cocoa_output_modifier add = 1 subtract = scope:pp_cplan_hv_cocoa min = 0 } multiply = 0.567 }
 	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.1 }
 	subtract = { value = "market.market_price(goods:furniture)" multiply = 0.26 }
@@ -6890,6 +6907,7 @@ pp_cplan_bm_cocoa_grove_3_1 = {
 }
 pp_cplan_bs_cocoa_grove_3 = {
 	value = pp_cplan_bm_cocoa_grove_3_1
+	min = pp_cplan_bm_cocoa_grove_3_2
 	min = 0
 }
 pp_cplan_bm_cocoa_grove_4_1 = {
@@ -6944,6 +6962,11 @@ pp_cplan_bs_coffee_grove_2 = {
 }
 pp_cplan_bm_coffee_grove_3_1 = {
 	value = 0
+	add = { value = "market.market_price(goods:coffee)" multiply = { value = modifier:local_coffee_output_modifier add = 1 subtract = scope:pp_cplan_hv_coffee min = 0 } multiply = 0.407 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.732 }
+}
+pp_cplan_bm_coffee_grove_3_2 = {
+	value = 0
 	add = { value = "market.market_price(goods:coffee)" multiply = { value = modifier:local_coffee_output_modifier add = 1 subtract = scope:pp_cplan_hv_coffee min = 0 } multiply = 0.581 }
 	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.34 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.28 }
@@ -6951,6 +6974,7 @@ pp_cplan_bm_coffee_grove_3_1 = {
 }
 pp_cplan_bs_coffee_grove_3 = {
 	value = pp_cplan_bm_coffee_grove_3_1
+	min = pp_cplan_bm_coffee_grove_3_2
 	min = 0
 }
 pp_cplan_bm_coffee_grove_4_1 = {
@@ -7281,6 +7305,11 @@ pp_cplan_bs_cotton_farm_1 = {
 }
 pp_cplan_bm_cotton_farm_2_1 = {
 	value = 0
+	add = { value = "market.market_price(goods:cotton)" multiply = { value = modifier:local_cotton_output_modifier add = 1 subtract = scope:pp_cplan_hv_cotton min = 0 } multiply = 0.309 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.558 }
+}
+pp_cplan_bm_cotton_farm_2_2 = {
+	value = 0
 	add = { value = "market.market_price(goods:cotton)" multiply = { value = modifier:local_cotton_output_modifier add = 1 subtract = scope:pp_cplan_hv_cotton min = 0 } multiply = 0.619 }
 	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.12 }
 	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.27 }
@@ -7289,6 +7318,7 @@ pp_cplan_bm_cotton_farm_2_1 = {
 }
 pp_cplan_bs_cotton_farm_2 = {
 	value = pp_cplan_bm_cotton_farm_2_1
+	min = pp_cplan_bm_cotton_farm_2_2
 	min = 0
 }
 pp_cplan_bm_cotton_farm_3_1 = {
@@ -7339,7 +7369,6 @@ pp_cplan_bm_cotton_plantation_2_1 = {
 }
 pp_cplan_bs_cotton_plantation_2 = {
 	value = pp_cplan_bm_cotton_plantation_2_1
-	min = 0
 }
 pp_cplan_bm_cotton_plantation_3_1 = {
 	value = 0
@@ -7713,6 +7742,11 @@ pp_cplan_bs_dye_plantation_1 = {
 }
 pp_cplan_bm_dye_plantation_2_1 = {
 	value = 0
+	add = { value = "market.market_price(goods:dyes)" multiply = { value = modifier:local_dyes_output_modifier add = 1 subtract = scope:pp_cplan_hv_dyes min = 0 } multiply = 0.338 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.813 }
+}
+pp_cplan_bm_dye_plantation_2_2 = {
+	value = 0
 	add = { value = "market.market_price(goods:dyes)" multiply = { value = modifier:local_dyes_output_modifier add = 1 subtract = scope:pp_cplan_hv_dyes min = 0 } multiply = 0.563 }
 	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.42 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.36 }
@@ -7721,6 +7755,7 @@ pp_cplan_bm_dye_plantation_2_1 = {
 }
 pp_cplan_bs_dye_plantation_2 = {
 	value = pp_cplan_bm_dye_plantation_2_1
+	min = pp_cplan_bm_dye_plantation_2_2
 	min = 0
 }
 pp_cplan_bm_dye_plantation_3_1 = {
@@ -11009,19 +11044,24 @@ pp_cplan_bs_lumber_mill_3 = {
 }
 pp_cplan_bm_lumber_mill_4_1 = {
 	value = 0
+	add = { value = "market.market_price(goods:lumber)" multiply = { value = modifier:local_lumber_output_modifier add = 1 min = 0 } multiply = 0.509 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.724 }
+}
+pp_cplan_bm_lumber_mill_4_2 = {
+	value = 0
 	add = { value = "market.market_price(goods:lumber)" multiply = { value = modifier:local_lumber_output_modifier add = 1 min = 0 } multiply = 0.712 }
 	subtract = { value = "market.market_price(goods:livestock)" multiply = 0.25 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.39 }
 	subtract = { value = "market.market_price(goods:victuals)" multiply = 0.21 }
 }
-pp_cplan_bm_lumber_mill_4_2 = {
+pp_cplan_bm_lumber_mill_4_3 = {
 	value = 0
 	add = { value = "market.market_price(goods:lumber)" multiply = { value = modifier:local_lumber_output_modifier add = 1 min = 0 } multiply = 0.73 }
 	subtract = { value = "market.market_price(goods:horses)" multiply = 0.12 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.41 }
 	subtract = { value = "market.market_price(goods:victuals)" multiply = 0.22 }
 }
-pp_cplan_bm_lumber_mill_4_3 = {
+pp_cplan_bm_lumber_mill_4_4 = {
 	value = 0
 	add = { value = "market.market_price(goods:lumber)" multiply = { value = modifier:local_lumber_output_modifier add = 1 min = 0 } multiply = 0.926 }
 	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.07 }
@@ -11030,7 +11070,7 @@ pp_cplan_bm_lumber_mill_4_3 = {
 	subtract = { value = "market.market_price(goods:tar)" multiply = 0.079 }
 	subtract = { value = "market.market_price(goods:tools)" multiply = 0.035 }
 }
-pp_cplan_bm_lumber_mill_4_4 = {
+pp_cplan_bm_lumber_mill_4_5 = {
 	value = 0
 	add = { value = "market.market_price(goods:lumber)" multiply = { value = modifier:local_lumber_output_modifier add = 1 min = 0 } multiply = 0.983 }
 	subtract = { value = "market.market_price(goods:horses)" multiply = 0.12 }
@@ -11044,6 +11084,7 @@ pp_cplan_bs_lumber_mill_4 = {
 	min = pp_cplan_bm_lumber_mill_4_2
 	min = pp_cplan_bm_lumber_mill_4_3
 	min = pp_cplan_bm_lumber_mill_4_4
+	min = pp_cplan_bm_lumber_mill_4_5
 	min = 0
 }
 pp_cplan_bm_lumber_mill_5_1 = {
@@ -13183,6 +13224,11 @@ pp_cplan_bs_pepper_garden_2 = {
 }
 pp_cplan_bm_pepper_garden_3_1 = {
 	value = 0
+	add = { value = "market.market_price(goods:pepper)" multiply = { value = modifier:local_pepper_output_modifier add = 1 subtract = scope:pp_cplan_hv_pepper min = 0 } multiply = 0.291 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.875 }
+}
+pp_cplan_bm_pepper_garden_3_2 = {
+	value = 0
 	add = { value = "market.market_price(goods:pepper)" multiply = { value = modifier:local_pepper_output_modifier add = 1 subtract = scope:pp_cplan_hv_pepper min = 0 } multiply = 0.416 }
 	subtract = { value = "market.market_price(goods:coal)" multiply = 0.23 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.33 }
@@ -13190,6 +13236,7 @@ pp_cplan_bm_pepper_garden_3_1 = {
 }
 pp_cplan_bs_pepper_garden_3 = {
 	value = pp_cplan_bm_pepper_garden_3_1
+	min = pp_cplan_bm_pepper_garden_3_2
 	min = 0
 }
 pp_cplan_bm_pepper_garden_4_1 = {
@@ -14972,6 +15019,11 @@ pp_cplan_bs_sericulture_farm_1 = {
 }
 pp_cplan_bm_sericulture_farm_2_1 = {
 	value = 0
+	add = { value = "market.market_price(goods:silk)" multiply = { value = modifier:local_silk_output_modifier add = 1 subtract = scope:pp_cplan_hv_silk min = 0 } multiply = 0.069 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.169 }
+}
+pp_cplan_bm_sericulture_farm_2_2 = {
+	value = 0
 	add = { value = "market.market_price(goods:silk)" multiply = { value = modifier:local_silk_output_modifier add = 1 subtract = scope:pp_cplan_hv_silk min = 0 } multiply = 0.138 }
 	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.11 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.085 }
@@ -14980,6 +15032,7 @@ pp_cplan_bm_sericulture_farm_2_1 = {
 }
 pp_cplan_bs_sericulture_farm_2 = {
 	value = pp_cplan_bm_sericulture_farm_2_1
+	min = pp_cplan_bm_sericulture_farm_2_2
 	min = 0
 }
 pp_cplan_bm_sericulture_farm_3_1 = {
@@ -15377,20 +15430,20 @@ pp_cplan_bz_roi_simplers_grove = {
 
 pp_cplan_bm_slave_center_1_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:slaves_goods)" multiply = { value = modifier:local_slaves_goods_output_modifier add = 1 min = 0 } multiply = 2 }
-	subtract = { value = "market.market_price(goods:firearms)" multiply = 0.17 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.7 }
-	subtract = { value = "market.market_price(goods:paper)" multiply = 0.42 }
-	subtract = { value = "market.market_price(goods:stone)" multiply = 0.72 }
-	subtract = { value = "market.market_price(goods:tools)" multiply = 0.081 }
+	add = { value = "market.market_price(goods:slaves_goods)" multiply = { value = modifier:local_slaves_goods_output_modifier add = 1 min = 0 } multiply = 0.45 }
+	subtract = { value = "market.market_price(goods:firearms)" multiply = 0.026 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.105 }
+	subtract = { value = "market.market_price(goods:paper)" multiply = 0.063 }
+	subtract = { value = "market.market_price(goods:stone)" multiply = 0.108 }
+	subtract = { value = "market.market_price(goods:tools)" multiply = 0.012 }
 }
 pp_cplan_bs_slave_center_1 = {
 	value = pp_cplan_bm_slave_center_1_1
 }
 pp_cplan_bm_slave_center_2_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:slaves_goods)" multiply = { value = modifier:local_slaves_goods_output_modifier add = 1 min = 0 } multiply = 0.006 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+	add = { value = "market.market_price(goods:slaves_goods)" multiply = { value = modifier:local_slaves_goods_output_modifier add = 1 min = 0 } multiply = 0.008 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.007 }
 }
 pp_cplan_bs_slave_center_2 = {
 	value = pp_cplan_bm_slave_center_2_1
@@ -15408,12 +15461,12 @@ pp_cplan_bz_roi_slave_center = {
 
 pp_cplan_bm_slave_market_1_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:slaves_goods)" multiply = { value = modifier:local_slaves_goods_output_modifier add = 1 min = 0 } multiply = 0.5 }
-	subtract = { value = "market.market_price(goods:leather)" multiply = 0.16 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.35 }
-	subtract = { value = "market.market_price(goods:paper)" multiply = 0.135 }
-	subtract = { value = "market.market_price(goods:tools)" multiply = 0.04 }
-	subtract = { value = "market.market_price(goods:weaponry)" multiply = 0.095 }
+	add = { value = "market.market_price(goods:slaves_goods)" multiply = { value = modifier:local_slaves_goods_output_modifier add = 1 min = 0 } multiply = 0.075 }
+	subtract = { value = "market.market_price(goods:leather)" multiply = 0.024 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.053 }
+	subtract = { value = "market.market_price(goods:paper)" multiply = 0.02 }
+	subtract = { value = "market.market_price(goods:tools)" multiply = 0.006 }
+	subtract = { value = "market.market_price(goods:weaponry)" multiply = 0.014 }
 }
 pp_cplan_bs_slave_market_1 = {
 	value = pp_cplan_bm_slave_market_1_1
@@ -15639,7 +15692,6 @@ pp_cplan_bm_sugar_plantation_2_1 = {
 }
 pp_cplan_bs_sugar_plantation_2 = {
 	value = pp_cplan_bm_sugar_plantation_2_1
-	min = 0
 }
 pp_cplan_bm_sugar_plantation_3_1 = {
 	value = 0
@@ -15671,6 +15723,11 @@ pp_cplan_bs_sugarcane_farm_1 = {
 }
 pp_cplan_bm_sugarcane_farm_2_1 = {
 	value = 0
+	add = { value = "market.market_price(goods:sugar)" multiply = { value = modifier:local_sugar_output_modifier add = 1 subtract = scope:pp_cplan_hv_sugar min = 0 } multiply = 0.371 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.669 }
+}
+pp_cplan_bm_sugarcane_farm_2_2 = {
+	value = 0
 	add = { value = "market.market_price(goods:sugar)" multiply = { value = modifier:local_sugar_output_modifier add = 1 subtract = scope:pp_cplan_hv_sugar min = 0 } multiply = 0.618 }
 	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.24 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.31 }
@@ -15679,6 +15736,7 @@ pp_cplan_bm_sugarcane_farm_2_1 = {
 }
 pp_cplan_bs_sugarcane_farm_2 = {
 	value = pp_cplan_bm_sugarcane_farm_2_1
+	min = pp_cplan_bm_sugarcane_farm_2_2
 	min = 0
 }
 pp_cplan_bm_sugarcane_farm_3_1 = {
@@ -15956,6 +16014,11 @@ pp_cplan_bs_tea_garden_1 = {
 }
 pp_cplan_bm_tea_garden_2_1 = {
 	value = 0
+	add = { value = "market.market_price(goods:tea)" multiply = { value = modifier:local_tea_output_modifier add = 1 subtract = scope:pp_cplan_hv_tea min = 0 } multiply = 0.262 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.472 }
+}
+pp_cplan_bm_tea_garden_2_2 = {
+	value = 0
 	add = { value = "market.market_price(goods:tea)" multiply = { value = modifier:local_tea_output_modifier add = 1 subtract = scope:pp_cplan_hv_tea min = 0 } multiply = 0.523 }
 	subtract = { value = "market.market_price(goods:clay)" multiply = 0.23 }
 	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.29 }
@@ -15963,6 +16026,7 @@ pp_cplan_bm_tea_garden_2_1 = {
 }
 pp_cplan_bs_tea_garden_2 = {
 	value = pp_cplan_bm_tea_garden_2_1
+	min = pp_cplan_bm_tea_garden_2_2
 	min = 0
 }
 pp_cplan_bm_tea_garden_3_1 = {
@@ -16028,11 +16092,19 @@ pp_cplan_bs_tea_sorting_garden_3 = {
 }
 pp_cplan_bm_tea_sorting_garden_4_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:tea)" multiply = { value = modifier:local_tea_output_modifier add = 1 subtract = scope:pp_cplan_hv_tea min = 0 } multiply = 0.006 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 min = 0 } multiply = 0.21 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.183 }
 }
 pp_cplan_bs_tea_sorting_garden_4 = {
 	value = pp_cplan_bm_tea_sorting_garden_4_1
+}
+pp_cplan_bm_tea_sorting_garden_5_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:tea)" multiply = { value = modifier:local_tea_output_modifier add = 1 subtract = scope:pp_cplan_hv_tea min = 0 } multiply = 0.006 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.017 }
+}
+pp_cplan_bs_tea_sorting_garden_5 = {
+	value = pp_cplan_bm_tea_sorting_garden_5_1
 }
 pp_cplan_bz_est_tea_sorting_garden = {
 	value = 0
@@ -16040,6 +16112,7 @@ pp_cplan_bz_est_tea_sorting_garden = {
 	add = pp_cplan_bs_tea_sorting_garden_2
 	add = pp_cplan_bs_tea_sorting_garden_3
 	add = pp_cplan_bs_tea_sorting_garden_4
+	add = pp_cplan_bs_tea_sorting_garden_5
 }
 pp_cplan_bz_roi_tea_sorting_garden = {
 	value = pp_cplan_bz_est_tea_sorting_garden
@@ -16123,14 +16196,14 @@ pp_cplan_bz_roi_terraced_coffee_grove = {
 
 pp_cplan_bm_textile_mill_1_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:cloth)" multiply = { value = modifier:local_cloth_output_modifier add = 1 min = 0 } multiply = 5.577 }
+	add = { value = "market.market_price(goods:cloth)" multiply = { value = modifier:local_cloth_output_modifier add = 1 min = 0 } multiply = 4.618 }
 	subtract = { value = "market.market_price(goods:dyes)" multiply = 0.55 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 1.85 }
 	subtract = { value = "market.market_price(goods:wool)" multiply = 4.15 }
 }
 pp_cplan_bm_textile_mill_1_2 = {
 	value = 0
-	add = { value = "market.market_price(goods:cloth)" multiply = { value = modifier:local_cloth_output_modifier add = 1 min = 0 } multiply = 5.577 }
+	add = { value = "market.market_price(goods:cloth)" multiply = { value = modifier:local_cloth_output_modifier add = 1 min = 0 } multiply = 4.618 }
 	subtract = { value = "market.market_price(goods:dyes)" multiply = 0.53 }
 	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 5.22 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 1.85 }
@@ -16144,21 +16217,21 @@ pp_cplan_bm_textile_mill_1_3 = {
 }
 pp_cplan_bm_textile_mill_1_4 = {
 	value = 0
-	add = { value = "market.market_price(goods:cloth)" multiply = { value = modifier:local_cloth_output_modifier add = 1 min = 0 } multiply = 3.08 }
-	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 3.23 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 1.55 }
+	add = { value = "market.market_price(goods:cloth)" multiply = { value = modifier:local_cloth_output_modifier add = 1 min = 0 } multiply = 2.68 }
+	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 2.81 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 1.35 }
 }
 pp_cplan_bm_textile_mill_1_5 = {
 	value = 0
-	add = { value = "market.market_price(goods:cloth)" multiply = { value = modifier:local_cloth_output_modifier add = 1 min = 0 } multiply = 3.77 }
-	subtract = { value = "market.market_price(goods:cotton)" multiply = 2.65 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 1.85 }
+	add = { value = "market.market_price(goods:cloth)" multiply = { value = modifier:local_cloth_output_modifier add = 1 min = 0 } multiply = 3.28 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 1.6 }
+	subtract = { value = "market.market_price(goods:wool)" multiply = 2.76 }
 }
 pp_cplan_bm_textile_mill_1_6 = {
 	value = 0
 	add = { value = "market.market_price(goods:cloth)" multiply = { value = modifier:local_cloth_output_modifier add = 1 min = 0 } multiply = 3.77 }
+	subtract = { value = "market.market_price(goods:cotton)" multiply = 2.65 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 1.85 }
-	subtract = { value = "market.market_price(goods:wool)" multiply = 3.17 }
 }
 pp_cplan_bs_textile_mill_1 = {
 	value = pp_cplan_bm_textile_mill_1_1
@@ -16354,6 +16427,11 @@ pp_cplan_bs_tobacco_farm_1 = {
 }
 pp_cplan_bm_tobacco_farm_2_1 = {
 	value = 0
+	add = { value = "market.market_price(goods:tobacco)" multiply = { value = modifier:local_tobacco_output_modifier add = 1 subtract = scope:pp_cplan_hv_tobacco min = 0 } multiply = 0.385 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.692 }
+}
+pp_cplan_bm_tobacco_farm_2_2 = {
+	value = 0
 	add = { value = "market.market_price(goods:tobacco)" multiply = { value = modifier:local_tobacco_output_modifier add = 1 subtract = scope:pp_cplan_hv_tobacco min = 0 } multiply = 0.641 }
 	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.069 }
 	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.34 }
@@ -16362,6 +16440,7 @@ pp_cplan_bm_tobacco_farm_2_1 = {
 }
 pp_cplan_bs_tobacco_farm_2 = {
 	value = pp_cplan_bm_tobacco_farm_2_1
+	min = pp_cplan_bm_tobacco_farm_2_2
 	min = 0
 }
 pp_cplan_bm_tobacco_farm_3_1 = {
@@ -16412,7 +16491,6 @@ pp_cplan_bm_tobacco_plantation_2_1 = {
 }
 pp_cplan_bs_tobacco_plantation_2 = {
 	value = pp_cplan_bm_tobacco_plantation_2_1
-	min = 0
 }
 pp_cplan_bm_tobacco_plantation_3_1 = {
 	value = 0
@@ -19111,11 +19189,11 @@ pp_cplan_uc_here_slaves_goods = {
 	value = 0
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction > 0 building_type = building_type:slave_market }
-		add = { value = building_levels_under_construction multiply = 0.506 }
+		add = { value = building_levels_under_construction multiply = 0.081 }
 	}
 	every_buildings_in_location = {
 		limit = { building_levels_under_construction > 0 building_type = building_type:slave_center }
-		add = { value = building_levels_under_construction multiply = 2.006 }
+		add = { value = building_levels_under_construction multiply = 0.458 }
 	}
 }
 pp_cplan_uc_market_slaves_goods = {

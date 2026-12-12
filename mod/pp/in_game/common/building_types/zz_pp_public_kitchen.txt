@@ -1,7 +1,7 @@
 ﻿# >>> eu5-building-pipeline:public_kitchen:building
 public_kitchen = {
 	is_foreign = no
-increase_per_level_cost = 0.06
+increase_per_level_cost = 0.059
 price = pp_public_kitchen_price
 	max_levels = cookshop_max_level
 	pop_type = laborers

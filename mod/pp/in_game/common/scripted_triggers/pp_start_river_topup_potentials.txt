@@ -38,10 +38,6 @@ pp_start_topup_bund_potential = {
 	}
 }
 
-pp_start_topup_cinnabar_pit_potential = {
-	raw_material = goods:mercury
-}
-
 pp_start_topup_clay_pit_potential = {
 	OR = {
 		is_coastal = yes
@@ -190,10 +186,6 @@ pp_start_topup_irrigation_systems_potential = {
 	}
 }
 
-pp_start_topup_ivory_hunting_camp_potential = {
-	raw_material = goods:ivory
-}
-
 pp_start_topup_jiangnan_canal_network_potential = {
 	OR = {
 		climate = subtropical
@@ -301,8 +293,8 @@ pp_start_topup_jiangnan_canal_network_potential = {
 	}
 }
 
-pp_start_topup_marble_quarry_potential = {
-	raw_material = goods:marble
+pp_start_topup_lead_mine_potential = {
+	raw_material = goods:lead
 }
 
 pp_start_topup_market_village_potential = {
@@ -315,10 +307,6 @@ pp_start_topup_ocean_fishery_potential = {
 
 pp_start_topup_olive_farm_potential = {
 	pp_olive_farm_location_potential = yes
-}
-
-pp_start_topup_pearl_fishery_potential = {
-	raw_material = goods:pearls
 }
 
 pp_start_topup_purveyors_store_potential = {
@@ -449,20 +437,12 @@ pp_start_topup_tavern_potential = {
 	always = yes
 }
 
-pp_start_topup_tin_streamworks_potential = {
-	raw_material = goods:tin
-}
-
 pp_start_topup_site_amber__amber_collector_potential = {
 	OR = { raw_material = goods:amber pp_great_site_allows_amber_age_1 = yes }
 }
 
 pp_start_topup_site_camels__camel_herders_potential = {
 	OR = { raw_material = goods:camels pp_great_site_allows_camels_age_1 = yes }
-}
-
-pp_start_topup_site_mercury__cinnabar_pit_potential = {
-	OR = { raw_material = goods:mercury pp_great_site_allows_mercury_age_1 = yes }
 }
 
 pp_start_topup_site_clay__clay_pit_potential = {
@@ -514,12 +494,82 @@ pp_start_topup_site_incense__incense_grove_potential = {
 	}
 }
 
-pp_start_topup_site_iron__iron_mine_potential = {
-	OR = { raw_material = goods:iron pp_great_site_allows_iron_age_1 = yes }
+pp_start_topup_site_salt__inland_saltworks_potential = {
+	OR = { raw_material = goods:salt pp_great_site_allows_salt_age_1 = yes }
+	NOT = {
+		pp_is_sea_coast = yes
+	}
+	NOT = {
+		OR = {
+			has_location_modifier = sahara_salt_mines_base
+			has_location_modifier = turda_salt_mines_base
+			this = location:wieliczka
+			this = location:khewra
+			this = location:dina
+			this = location:khushab
+			this = location:dinkot
+			this = location:cardona
+			this = location:hallein
+			this = location:salzburg
+			this = location:chicaquicha
+			AND = {
+				OR = {
+					topography = hills
+					topography = mountains
+					topography = plateau
+				}
+				OR = {
+					OR = {
+						climate = continental
+						climate = ha1300_climate_dry_summer_continental
+						climate = ha1300_climate_continental_monsoon
+						climate = subpolar
+					}
+					OR = {
+						climate = oceanic
+						climate = ha1300_climate_highland_monsoon
+						climate = ha1300_climate_subpolar_oceanic
+					}
+					climate = mediterranean
+				}
+				OR = {
+					OR = {
+						vegetation = forest
+						vegetation = ha1300_veg_coniferous_forest
+						vegetation = ha1300_veg_mixed_forest
+						vegetation = ha1300_veg_swamp
+					}
+					OR = {
+						vegetation = woods
+						vegetation = ha1300_veg_thicket
+						vegetation = ha1300_veg_dry_forest
+					}
+					OR = {
+						vegetation = grasslands
+						vegetation = ha1300_veg_savanna
+						vegetation = ha1300_veg_marsh
+					}
+					vegetation = farmland
+				}
+				NOT = {
+					OR = {
+						this = location:salins_les_bains
+						this = location:moutiers
+						this = location:anana
+						this = location:hall
+						region = region:south_china_region
+						region = region:west_china_region
+						region = region:tibet_region
+						region = region:xinjiang_region
+					}
+				}
+			}
+		}
+	}
 }
 
-pp_start_topup_site_ivory__ivory_hunting_camp_potential = {
-	OR = { raw_material = goods:ivory pp_great_site_allows_ivory_age_1 = yes }
+pp_start_topup_site_iron__iron_mine_potential = {
+	OR = { raw_material = goods:iron pp_great_site_allows_iron_age_1 = yes }
 }
 
 pp_start_topup_site_lead__lead_mine_potential = {
@@ -541,6 +591,78 @@ pp_start_topup_site_saffron__saffron_croft_potential = {
 pp_start_topup_site_salt__salt_collector_potential = {
 	OR = { raw_material = goods:salt pp_great_site_allows_salt_age_1 = yes }
 	pp_is_sea_coast = yes
+}
+
+pp_start_topup_site_salt__salt_mine_potential = {
+	OR = { raw_material = goods:salt pp_great_site_allows_salt_age_1 = yes }
+	NOT = {
+		pp_is_sea_coast = yes
+	}
+	OR = {
+		has_location_modifier = sahara_salt_mines_base
+		has_location_modifier = turda_salt_mines_base
+		this = location:wieliczka
+		this = location:khewra
+		this = location:dina
+		this = location:khushab
+		this = location:dinkot
+		this = location:cardona
+		this = location:hallein
+		this = location:salzburg
+		this = location:chicaquicha
+		AND = {
+			OR = {
+				topography = hills
+				topography = mountains
+				topography = plateau
+			}
+			OR = {
+				OR = {
+					climate = continental
+					climate = ha1300_climate_dry_summer_continental
+					climate = ha1300_climate_continental_monsoon
+					climate = subpolar
+				}
+				OR = {
+					climate = oceanic
+					climate = ha1300_climate_highland_monsoon
+					climate = ha1300_climate_subpolar_oceanic
+				}
+				climate = mediterranean
+			}
+			OR = {
+				OR = {
+					vegetation = forest
+					vegetation = ha1300_veg_coniferous_forest
+					vegetation = ha1300_veg_mixed_forest
+					vegetation = ha1300_veg_swamp
+				}
+				OR = {
+					vegetation = woods
+					vegetation = ha1300_veg_thicket
+					vegetation = ha1300_veg_dry_forest
+				}
+				OR = {
+					vegetation = grasslands
+					vegetation = ha1300_veg_savanna
+					vegetation = ha1300_veg_marsh
+				}
+				vegetation = farmland
+			}
+			NOT = {
+				OR = {
+					this = location:salins_les_bains
+					this = location:moutiers
+					this = location:anana
+					this = location:hall
+					region = region:south_china_region
+					region = region:west_china_region
+					region = region:tibet_region
+					region = region:xinjiang_region
+				}
+			}
+		}
+	}
 }
 
 pp_start_topup_site_silk__sericulture_farm_potential = {

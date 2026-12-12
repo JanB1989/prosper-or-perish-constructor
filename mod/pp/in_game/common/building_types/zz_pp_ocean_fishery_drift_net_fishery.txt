@@ -100,5 +100,6 @@ modifier = {
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
+	price = pp_cp_nobles_p_building_age_3_discovery_price # estate_copay
 }
 # <<< eu5-building-pipeline:drift_net_fishery:building

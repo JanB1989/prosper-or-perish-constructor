@@ -5,5 +5,7 @@ INJECT:mercury_patio = {
 	modifier = {
 		local_laborers_desired_pop = 2 # job_room
 	}
+	price = pp_cp_nobles_p_building_age_3_discovery_price # estate_copay
+	forbidden_for_estates = yes # estate_copay
 }
 # <<< eu5-building-pipeline:mercury_patio:building

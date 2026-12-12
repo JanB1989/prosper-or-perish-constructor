@@ -2,5 +2,7 @@
 INJECT:panaqa_building = {
 # Vanilla building; ppc build fills in raw_modifier local_population_capacity from the footprint class.
 	ai_forbid_shutdown = yes # building_shutdown
+	price = pp_cp_nobles_p_building_age_1_traditions_price # estate_copay
+	forbidden_for_estates = yes # estate_copay
 }
 # <<< eu5-building-pipeline:panaqa_building:building

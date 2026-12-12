@@ -84,6 +84,7 @@ construction_demand = manufactory_construction
 		local_laborers_desired_pop = 3.2 # job_room
 		local_iron_output_modifier = -0.00667 # level scaling (config/level_scaling.toml)
 	}
+	price = pp_cp_nobles_p_building_age_5_absolutism_price # estate_copay
 ai_construct_weight = {
     value = 0
     add = pp_market_short_iron

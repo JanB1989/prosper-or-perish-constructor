@@ -7,5 +7,6 @@ INJECT:sawmill = {
 	modifier = {
 		local_laborers_desired_pop = 1 # job_room
 	}
+	price = pp_cp_nobles_p_building_age_1_traditions_price # estate_copay
 }
 # <<< eu5-building-pipeline:sawmill:building

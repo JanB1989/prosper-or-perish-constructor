@@ -73,6 +73,7 @@ raw_modifier = {
 		local_burghers_desired_pop = 1 # job_room
 		local_paper_output_modifier = 0.012 # level scaling (config/level_scaling.toml)
 	}
+	price = pp_cp_burghers_p_building_age_3_discovery_price # estate_copay
 ai_construct_weight = {
     value = 0
     add = pp_market_short_paper

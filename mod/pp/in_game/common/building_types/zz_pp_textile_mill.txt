@@ -113,5 +113,6 @@ ai_construct_weight = {
 		local_laborers_desired_pop = 4.64 # job_room
 		local_cloth_output_modifier = 0.027 # level scaling (config/level_scaling.toml)
 	}
+	price = pp_cp_nobles_p_building_age_6_revolutions_price # estate_copay
 }
 # <<< eu5-building-pipeline:textile_mill:building

@@ -6,5 +6,7 @@ INJECT:fra_louvre_museum = {
 	modifier = {
 		local_burghers_desired_pop = 0.2 # job_room
 	}
+	price = pp_cp_burghers_p_building_age_1_traditions_price # estate_copay
+	forbidden_for_estates = yes # estate_copay
 }
 # <<< eu5-building-pipeline:fra_louvre_museum:building

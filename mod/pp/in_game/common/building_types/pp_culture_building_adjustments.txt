@@ -206,4 +206,5 @@ REPLACE:gymnasium_building = {
 	construction_demand = university_construction
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	price = pp_cp_clergy_p_building_age_1_traditions_price # estate_copay
 }

@@ -127,5 +127,6 @@ ai_construct_weight = {
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
+	price = pp_cp_burghers_p_building_age_4_reformation_price # estate_copay
 }
 # <<< eu5-building-pipeline:fine_cloth_workshop:building

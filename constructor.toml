@@ -2089,3 +2089,11 @@ cut = 0.5
 # list stays empty (a test); switch an overlay on for this machine in constructor.local.toml, same section.
 [debug_overlay]
 enabled = []
+
+# Estate co-payment of crown constructions (test branch estate-copay, 2026-12-12; estate_copay.py): the estates pay
+# max_cut x (1 - crown power) of the price of the buildings their people work in; none while an estate holds less
+# than reserve gold.
+[estate_copay]
+max_cut = 0.5
+reserve = 50
+upgrade_term = -0.4

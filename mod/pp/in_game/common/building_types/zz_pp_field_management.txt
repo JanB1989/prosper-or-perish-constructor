@@ -42,7 +42,7 @@ raw_modifier = {
 modifier = {
 }
 
-forbidden_for_estates = no
+forbidden_for_estates = yes # estate_copay was no
 ai_forbid_shutdown = yes
 	can_close = no # building_shutdown
 }

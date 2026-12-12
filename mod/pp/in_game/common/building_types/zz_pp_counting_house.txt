@@ -6,5 +6,6 @@ INJECT:counting_house = {
 	modifier = {
 		local_burghers_desired_pop = 0.4 # job_room
 	}
+	price = pp_cp_burghers_p_building_age_2_renaissance_price # estate_copay
 }
 # <<< eu5-building-pipeline:counting_house:building

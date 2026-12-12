@@ -59,7 +59,7 @@ REPLACE:polders = {
   construction_demand = polders_construction
 
   ai_forbid_shutdown = yes
-  forbidden_for_estates = no
+  forbidden_for_estates = yes # estate_copay was no
     can_close = no # building_shutdown
 }
 # <<< eu5-building-pipeline:polders:building

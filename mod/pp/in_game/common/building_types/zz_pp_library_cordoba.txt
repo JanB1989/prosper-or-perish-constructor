@@ -4,5 +4,6 @@ TRY_INJECT:library_cordoba = {
 # ppc build fills in raw_modifier local_population_capacity from the footprint class.
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	forbidden_for_estates = yes # estate_copay
 }
 # <<< eu5-building-pipeline:library_cordoba:building

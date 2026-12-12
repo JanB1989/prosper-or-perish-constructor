@@ -6,5 +6,7 @@ INJECT:art_school = {
 	modifier = {
 		local_burghers_desired_pop = 0.4 # job_room
 	}
+	price = pp_cp_burghers_p_building_age_2_renaissance_price # estate_copay
+	forbidden_for_estates = yes # estate_copay
 }
 # <<< eu5-building-pipeline:art_school:building

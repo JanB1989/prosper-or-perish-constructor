@@ -86,6 +86,7 @@ modifier = {
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
+	price = pp_cp_nobles_p_building_age_1_traditions_price # estate_copay
 ai_construct_weight = {
     value = 0
     add = pp_market_short_chili

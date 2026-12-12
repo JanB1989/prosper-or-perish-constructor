@@ -9,5 +9,6 @@ foreign_country_modifier = {
 }
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	forbidden_for_estates = yes # estate_copay
 }
 # <<< eu5-building-pipeline:hanseatic_town_hall:building

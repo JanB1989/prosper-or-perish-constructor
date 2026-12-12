@@ -6,7 +6,8 @@ modifier = {
   local_fish_output_modifier = 0.025
 }
 ai_forbid_shutdown = yes
-forbidden_for_estates = no
+forbidden_for_estates = yes # estate_copay was no
 	can_close = no # building_shutdown
+	price = pp_cp_nobles_p_building_age_2_renaissance_price # estate_copay
 }
 # <<< eu5-building-pipeline:pound_lock_canal_infrastructure:building

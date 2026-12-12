@@ -2355,6 +2355,9 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
     from prosper_or_perish_constructor import profit_margins
 
     mod_root = _project_mod_root(repo, project)
+    from prosper_or_perish_constructor import estate_copay as _estate_copay
+
+    _estate_copay.strip_all(mod_root)  # its price copies come back at the end; the passes below read the real keys
     increase_cost_result = apply_increase_per_level_cost_multiplier(repo, mod_root, project)
     print(
         "Applied increase_per_level_cost multiplier "
@@ -2388,6 +2391,10 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
             f"and {len(redirect_result.classification.unpriced_buildings)} unpriced classified buildings.",
             flush=True,
         )
+    from prosper_or_perish_constructor import estate_copay
+    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root as _copay_vanilla_root
+
+    print(estate_copay.summary(estate_copay.apply(repo, project, mod_root, _copay_vanilla_root(repo, project))), flush=True)
     _ensure_price_cost_modifier_assets(mod_root)
     _install_good_icons(repo, project, mod_root)
     from prosper_or_perish_constructor import cap_tooltips, stored_food

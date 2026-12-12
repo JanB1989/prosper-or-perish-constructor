@@ -8,6 +8,7 @@ from eu5gameparser.clausewitz.parser import parse_text
 from eu5gameparser.clausewitz.syntax import CList
 from eu5gameparser.domain.building_types import load_building_type_data
 from prosper_or_perish_constructor.building_scaling import (
+    _level_cost_group_factors,
     load_building_scaling_config,
     scaled_increase_per_level_cost_text,
 )
@@ -72,6 +73,7 @@ def test_rendered_goods_producers_have_final_scaled_increase_per_level_cost() ->
     assignments = building_increase_cost_assignments(ROOT, PROJECT)
     paths_by_building = accepted_blueprint_paths_by_building(ROOT)
     scaling = load_building_scaling_config(PROJECT)
+    group_factor = _level_cost_group_factors(ROOT, PROJECT)  # [building_scaling.level_cost_by_group], 2026-12-10
     building_types = load_building_type_data(
         profile="constructor",
         load_order_path=ROOT / "constructor.load_order.toml",
@@ -86,7 +88,7 @@ def test_rendered_goods_producers_have_final_scaled_increase_per_level_cost() ->
             continue
         expected = scaled_increase_per_level_cost_text(
             Decimal(source_cost),
-            scaling.increase_per_level_cost_multiplier,
+            scaling.increase_per_level_cost_multiplier * group_factor.get(assignment.building, Decimal(1)),
         )
         actual = building_types.modifier_baseline(
             assignment.building,

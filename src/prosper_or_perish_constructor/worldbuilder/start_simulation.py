@@ -2856,9 +2856,15 @@ def victuals_stock_rule(repo: Path, project: Path) -> dict | None:
     if not (repo / sms.TABLE).is_file():
         return None
     row = sms.load_table(repo).get(VICTUALS_GOOD)
-    if row is None:
-        return None
     config = sms.load_project_config(project)
+    if row is None:
+        if VICTUALS_GOOD not in config.not_goods:
+            return None
+        # a calibration leaves the goods of not_goods out of the table: nothing is injected, the engine's own stock stays
+        return {"inject": False, "months": 0.0, "existing_months": config.existing_months,
+                "min_amount": config.min_amount, "input_factor": 0.0, "pop_factor": 0.0, "output_factor": 0.0,
+                "ceiling_base": sms.CEILING_BASE, "ceiling_per_development": sms.CEILING_PER_DEVELOPMENT,
+                "ceiling_share": sms.CEILING_SHARE}
     return {"inject": VICTUALS_GOOD not in config.not_goods,
             "months": sms.stock_months(row.settled_price), "existing_months": config.existing_months,
             "min_amount": config.min_amount, "input_factor": row.input_factor, "pop_factor": row.pop_factor,

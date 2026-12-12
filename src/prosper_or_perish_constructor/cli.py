@@ -54,6 +54,8 @@ WORLDBUILDER_CODE_AND_DATA = (
     "src/prosper_or_perish_constructor/building_footprint.py",
     "src/prosper_or_perish_constructor/building_investment.py",    # worldbuilder/start_investment values the start buildings
     "src/prosper_or_perish_constructor/building_scaling.py",
+    "src/prosper_or_perish_constructor/level_scaling.py",        # building_scaling: level cost by level scaling group
+    "src/prosper_or_perish_constructor/market_short_weight.py",  # level_scaling takes each building's main good from it
     "src/prosper_or_perish_constructor/crop_farms.py",
     "src/prosper_or_perish_constructor/free_building_levels.py",
     "src/prosper_or_perish_constructor/goods_categories.py",      # crop_farms (start crop allocation) imports these

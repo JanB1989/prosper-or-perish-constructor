@@ -124,7 +124,7 @@ def test_generated_file_matches_the_build() -> None:
     assert not result.missing_goods, "run ppc start-stock calibrate"
     assert not result.unlisted_markets, "run ppc start-stock presence --save <day-0 save> --save <month-1 save>"
     assert result.markets > 100
-    assert result.lines > 3000
+    assert result.lines > 1500  # about 1,900 since target_months (2026-12-10): stock on each market's own use
 
 
 def test_the_game_file_adds_no_good_a_market_does_not_produce() -> None:
@@ -136,7 +136,7 @@ def test_the_game_file_adds_no_good_a_market_does_not_produce() -> None:
     rows = []
     for block in re.finditer(r"location:(\w+)\.market = \{(.*?)\n\t\t\}", text, re.S):
         rows += [(block.group(1), good) for good in re.findall(r"goods:(\w+)", block.group(2))]
-    assert len(rows) > 3000
+    assert len(rows) > 1500
     wrong = [(market, good) for market, good in rows if good in native and good not in produced.get(market, ())]
     assert not wrong, wrong[:20]
     import polars as pl
@@ -146,7 +146,7 @@ def test_the_game_file_adds_no_good_a_market_does_not_produce() -> None:
     new_world = set(goods.filter(pl.col("origin_in_new_world").fill_null(False))["name"])
     assert {"chili", "maize", "potato"} <= new_world
     super_region = dict(pl.read_parquet(ROOT / sms.LOCATIONS, columns=["location_tag", "super_region"]).iter_rows())
-    assert sum(super_region.get(market) == "america" for market in {m for m, _ in rows}) >= 10
+    assert sum(super_region.get(market) == "america" for market in {m for m, _ in rows}) >= 5  # 8 since target_months (2026-12-10)
     assert not [(m, g) for m, g in rows if g in new_world and super_region.get(m) != "america"]
 
 

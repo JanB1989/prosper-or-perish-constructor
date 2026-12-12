@@ -222,7 +222,7 @@ def test_committed_local_free_building_levels_copy_loads_via_polars() -> None:
     fixed_construction_speed = weights.filter(
         pl.col(LOCAL_CONSTRUCTION_SPEED_COLUMN).is_not_null()
     )
-    assert fixed_construction_speed.height == 29
+    assert fixed_construction_speed.height == 25  # the four rank rows carry none since the test set of 2026-12-10
     assert (
         fixed_construction_speed.filter(pl.col("factor") == "topography", pl.col("value") == "mountains")[
             LOCAL_CONSTRUCTION_SPEED_COLUMN
@@ -639,7 +639,7 @@ def test_river_level_zero_is_baseline_and_positive_levels_match_old_totals() -> 
     )
 
     expected_capacity = {0: 37.0, 1: 40.0, 5: 49.0}
-    expected_speed = {0: -0.13, 1: -0.03, 5: 0.17}
+    expected_speed = {0: 0.17, 1: 0.27, 5: 0.47}  # no rank -0.3 since the test set of 2026-12-10
     expected_efficiency = {0: 0.17, 1: 0.27, 5: 0.47}  # no rank -0.3 since 2026-11-06 (it is in the building prices)
     for river_level, capacity_total in expected_capacity.items():
         frame = location.with_columns(pl.lit(river_level).alias("river_level"))
@@ -745,7 +745,7 @@ def test_compile_free_building_level_modifiers_updates_without_clobbering(tmp_pa
     assert "free_building_levels = -58" in ranks_text
     assert "local_population_capacity = -100" in ranks_text
     assert "local_build_buildings_efficiency" not in ranks_text  # in the building prices since 2026-11-06
-    assert "local_construction_speed = -0.55" in ranks_text
+    assert "local_construction_speed" not in ranks_text  # no rank construction speed since the test set of 2026-12-10
 
     static_text = static_path.read_text(encoding="utf-8-sig")
     assert "local_monthly_food_modifier = -0.05" in static_text

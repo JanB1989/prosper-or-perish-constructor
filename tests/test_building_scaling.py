@@ -72,10 +72,12 @@ def test_burgher_buildings_do_not_exceed_configured_employment_baseline() -> Non
     assert not offenders
 
 
-def test_increase_per_level_cost_multiplier_rounds_to_two_decimals() -> None:
-    assert scaled_increase_per_level_cost_text(Decimal("0.13"), Decimal("0.75")) == "0.10"
-    assert scaled_increase_per_level_cost_text(Decimal("0.30"), Decimal("0.75")) == "0.23"
-    assert format_increase_per_level_cost(Decimal("0.225")) == "0.23"
+def test_increase_per_level_cost_multiplier_rounds_to_three_decimals() -> None:
+    # three decimals since the test set of 2026-12-10 (the group factors make small steps), a trailing zero dropped
+    assert scaled_increase_per_level_cost_text(Decimal("0.13"), Decimal("0.75")) == "0.098"
+    assert scaled_increase_per_level_cost_text(Decimal("0.30"), Decimal("0.75")) == "0.225"
+    assert format_increase_per_level_cost(Decimal("0.2254")) == "0.225"
+    assert format_increase_per_level_cost(Decimal("0.1")) == "0.10"
 
 
 def test_increase_per_level_cost_compilation_is_idempotent(tmp_path: Path) -> None:
@@ -125,7 +127,7 @@ def test_increase_per_level_cost_compilation_is_idempotent(tmp_path: Path) -> No
     assert second.entries_scaled == 1
     assert building_type.read_text(encoding="utf-8-sig") == (
         "test_market = {\n"
-        "\tincrease_per_level_cost = 0.10\n"
+        "\tincrease_per_level_cost = 0.098\n"
         "\tmodifier = {\n"
         "\t\tlocal_monthly_food = 1\n"
         "\t}\n"

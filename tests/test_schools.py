@@ -160,7 +160,13 @@ def test_school_caps_and_weights() -> None:
         v = _values(values[key])
         return str(v["value"]), _num(v["multiply"]), _num(v["add"]), _num(v["max"])
 
-    assert weight("pp_village_school_ai_weight") == ("population", 2, 30, 150)
+    # the Village School adds a second term after its maximum (2026-12-09): free jobs next to idle peasants
+    village = values["pp_village_school_ai_weight"].entries
+    assert [(e.key, str(e.value)) for e in village[:4]] == [("value", "population"), ("multiply", "2"), ("add", "30"),
+                                                             ("max", "150")]
+    signal = _values(village[4].value)
+    assert village[4].key == "add" and len(village) == 5
+    assert (str(signal["value"]), _num(signal["multiply"])) == ("pp_promotion_signal", 60)
     assert weight("pp_trade_school_ai_weight") == ("num_pop_type:burghers", 10, 30, 150)
 
 
@@ -306,7 +312,8 @@ def test_pop_literacy_impact(vanilla) -> None:
     # nobles and burghers keep vanilla's lines and add the number institution spread reads (2026-11-27)
     assert impact["nobles"] == {"local_cultural_tradition": 0.2, "local_monthly_control": 0.01,
                                 "local_pp_nobles_literacy": 1}
-    assert impact["burghers"] == {"local_monthly_development_modifier": 0.5, "local_trades_per_burgher": 0.5,
+    # no local_trades_per_burgher since 2026-12-11 (Jan): burgher trade capacity does not grow with literacy
+    assert impact["burghers"] == {"local_monthly_development_modifier": 0.5,
                                   "local_building_establishment_speed": 0.5, "local_pp_burghers_literacy": 1}
     for estate in ("nobles", "clergy", "burghers"):
         share = _values(_values(pops[f"REPLACE:{estate}"])["pop_percentage_impact"])

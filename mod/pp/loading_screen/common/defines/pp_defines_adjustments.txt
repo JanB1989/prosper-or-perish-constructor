@@ -312,7 +312,7 @@ NCountry = {
 	# a charter runs and ends when the location is taken, so each new colony starts with half again the settlers and new
 	# colonies come at about two thirds of the pace per charter. The target still rises to MAX (15,000) with the location's own
 	# people, and power projection against a rival moves it (private notes expedition_ai_140.md section 5).
-	COLONIAL_CHARTER_MIN_POPS_TO_TAKE_LOCATION = 1.5 # 1 (thousand)
+	COLONIAL_CHARTER_MIN_POPS_TO_TAKE_LOCATION = 1.25 # vanilla 1 (thousand); 1.5 from 2026-12-09 to 12-12: three runs on it owned 2,939-3,174 American locations in 1837, four runs before 3,346-3,971 (Canada, Plains, West Coast thin)
 }
 
 NUnit = {

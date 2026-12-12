@@ -143,8 +143,11 @@ def test_the_harbour_yard_ships_grain_and_takes_no_store_food() -> None:
     assert "local_food_capacity" not in text and "local_sailors = 0.002" in text
     assert "increase_per_level_cost = 0.25" in text and "{gold = 40}" in text   # 2026-12-09 (Jan)
     assert "free_building_levels" not in text   # supported levels come only from attributes and rank (2026-09-30)
-    assert "tin_cans" not in text and "pottery_jars" not in text
+    # 2026-12-12 (Jan): the packing slot is on the Yard too; every packing adds victuals and takes no store food
+    for packing, good in (("pottery_jars", "pottery"), ("coopered_barrels", "furniture"), ("tin_cans", "steel")):
+        assert re.search(rf"pp_victualling_yard_{packing} = \{{[^}}]*{good} = [0-9.]+[^}}]*produced = victuals", text, re.S)
     grange = (BLUEPRINTS / "grange.yml").read_text(encoding="utf-8-sig")
+    assert "unlock_production_method = pp_victualling_yard_tin_cans" in grange
     assert "unlock_production_method = pp_grange_tin_cans" in grange   # the advance moved with the packing slot
 
 

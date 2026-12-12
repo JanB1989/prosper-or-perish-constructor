@@ -2470,6 +2470,19 @@ Jan: "we need more population in North America earlier so that they can start th
 
 ## Cash-Crop Sites by Location Attributes (2026-12-10, Jan; not tested in game)
 
+**Narrowed 2026-12-12 (Jan: the first rules opened land where a crop could grow, not where it was grown; "less is more
+in the Old World", trade is the gameplay; not tested in game).** The upgrade tiers' rules are rewritten against a
+historic mask from the research notes (`pp_workspace/cash_crop_sites/oldworld_check/<good>_v2.md`, old specs in
+`specs_live_20261212`, applied with `apply_v2_20261212.py` then `apply_sites.py`). Own land (raw material + Resource
+Sites) -> with the tier's rule, share of rule land in historic growing zones: market tobacco 59 -> 185 (82 %),
+terraced coffee 39 -> 121 (88 %), trapiche sugar 153 -> 286 (93 %), market cotton 450 -> 990 (88 %), tea sorting
+garden 94 -> 223 (95 %), regulated sericulture 148 -> 277 (96 %), vineyard estate 215 -> 352 (90 %). No rule land in
+Europe for sugar, cotton, tobacco, coffee, tea; silk 106 (Italy 93), wine 116. Slave plantations: own land or the
+same rule, a little narrower (sugar 270, cotton 915, tobacco 148 locations). Known gaps: no attribute separates the
+Caribbean, Brazil's coast, Cuba or Bahia from Guinea and Borneo, so sugar and tobacco get no rule land there and
+stand on their raw material and Resource Sites only (watch American sugar and tobacco levels in the next run; the
+answer there is more Resource Sites, not a wider rule). The numbers in the list below are the 12-10 ones.
+
 Jan: where a cash crop stands is decided by the location's lasting attributes (climate, topography, vegetation,
 soil, fertility, river, coast, lake, raw material), never by region or continent and never by who owns it; researched
 with sources; an upgrade tier may stand on more locations than the tier before it. One Opus research agent per crop

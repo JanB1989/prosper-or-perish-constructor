@@ -2,177 +2,70 @@
 # no region and no owner rule; written by pp_workspace/cash_crop_sites/apply_sites.py from specs/<crop>.json,
 # research in pp_workspace/cash_crop_sites/research). Location scope, static classes only.
 
-# Where the raw material is sugar or on a sugar Resource Site, and on the same hot, wet land as the trapiche farms, but not in the irrigated deserts.
+# Where the raw material is sugar or on a sugar Resource Site, and on the same river plains as the trapiche farms, but not in the irrigated deserts.
 pp_sugar_plantation_site = {
 	OR = {
 		raw_material = goods:sugar
 		AND = {
+			climate = ha1300_climate_subtropical_monsoon
 			OR = {
-				has_location_modifier = pp_wb_fertility_moderate
-				has_location_modifier = pp_wb_fertility_high
-				has_location_modifier = pp_wb_fertility_very_high
-			}
-			NOT = {
-				OR = {
-					vegetation = desert
-					vegetation = sparse
-					vegetation = ha1300_veg_scrubland
-					vegetation = ha1300_veg_tundra
-					vegetation = ha1300_veg_coniferous_forest
-					vegetation = ha1300_veg_savanna
-				}
+				topography = ha1300_topo_floodplains
+				topography = ha1300_topo_deltas
 			}
 			OR = {
-				AND = {
-					OR = {
-						climate = tropical
-						climate = ha1300_climate_tropical_monsoon
-						climate = ha1300_climate_savanna
-						climate = ha1300_climate_subtropical_monsoon
-					}
-					OR = {
-						AND = {
-							is_coastal = yes
-							OR = {
-								topography = flatland
-								topography = ha1300_topo_rolling
-								topography = ha1300_topo_valleys
-								topography = ha1300_topo_floodplains
-								topography = ha1300_topo_deltas
-								topography = wetlands
-								topography = hills
-							}
-						}
-						AND = {
-							OR = {
-								pp_navigation_river_level_3 = yes
-								pp_navigation_river_level_4 = yes
-								pp_navigation_river_level_5 = yes
-							}
-							OR = {
-								topography = flatland
-								topography = ha1300_topo_rolling
-								topography = ha1300_topo_valleys
-								topography = ha1300_topo_floodplains
-								topography = ha1300_topo_deltas
-								topography = wetlands
-							}
-							NOT = {
-								vegetation = jungle
-							}
-						}
-					}
-				}
-				AND = {
-					climate = subtropical
-					OR = {
-						topography = ha1300_topo_floodplains
-						topography = ha1300_topo_deltas
-					}
-					OR = {
-						pp_navigation_river_level_3 = yes
-						pp_navigation_river_level_4 = yes
-						pp_navigation_river_level_5 = yes
-					}
-				}
+				pp_navigation_river_level_2 = yes
+				pp_navigation_river_level_3 = yes
+				pp_navigation_river_level_4 = yes
+				pp_navigation_river_level_5 = yes
 			}
+			has_location_modifier = pp_wb_fertility_very_high
+		}
+		AND = {
+			climate = subtropical
+			topography = ha1300_topo_deltas
 		}
 	}
 }
 
-# Where the raw material is cotton or on a cotton Resource Site, and on the market cotton land of the warm climates with a wet and a dry season; not on old farmland, in dry-summer, cold-winter or desert lands.
+# Where the raw material is cotton or on a cotton Resource Site, and on sandy forest or marsh land in the humid subtropics and stony scrub and forest land in the tropical savanna.
 pp_cotton_plantation_site = {
 	OR = {
 		raw_material = goods:cotton
 		AND = {
+			climate = subtropical
+			has_location_modifier = pp_wb_soil_sand
 			OR = {
-				has_location_modifier = pp_wb_fertility_moderate
-				has_location_modifier = pp_wb_fertility_high
-				has_location_modifier = pp_wb_fertility_very_high
+				vegetation = ha1300_veg_marsh
+				vegetation = ha1300_veg_coniferous_forest
+				vegetation = ha1300_veg_mixed_forest
+				vegetation = forest
+				vegetation = woods
 			}
-			NOT = {
-				OR = {
-					vegetation = jungle
-					vegetation = ha1300_veg_swamp
-					vegetation = ha1300_veg_tundra
-					vegetation = sparse
-					vegetation = desert
-					vegetation = farmland
-				}
-			}
+		}
+		AND = {
+			climate = ha1300_climate_savanna
+			has_location_modifier = pp_wb_soil_stony
 			OR = {
-				climate = subtropical
-				climate = ha1300_climate_subtropical_monsoon
-				climate = ha1300_climate_savanna
-				climate = hot_semi_arid
-			}
-			OR = {
-				AND = {
-					OR = {
-						topography = flatland
-						topography = ha1300_topo_rolling
-						topography = ha1300_topo_valleys
-						topography = ha1300_topo_floodplains
-						topography = ha1300_topo_deltas
-					}
-				}
-				AND = {
-					topography = hills
-					OR = {
-						has_location_modifier = pp_wb_fertility_high
-						has_location_modifier = pp_wb_fertility_very_high
-					}
-					NOT = {
-						climate = ha1300_climate_savanna
-					}
-				}
-				AND = {
-					topography = plateau
-					climate = hot_semi_arid
-				}
+				vegetation = ha1300_veg_thicket
+				vegetation = ha1300_veg_dry_forest
+				vegetation = jungle
 			}
 		}
 	}
 }
 
-# Where the raw material is tobacco or on a tobacco Resource Site, and on the market tobacco land of the humid warm climates by the sea or a river.
+# Where the raw material is tobacco or on a tobacco Resource Site, and on the market tobacco land by a river.
 pp_tobacco_plantation_site = {
 	OR = {
 		raw_material = goods:tobacco
 		AND = {
+			climate = subtropical
 			OR = {
-				has_location_modifier = pp_wb_fertility_high
-				has_location_modifier = pp_wb_fertility_very_high
+				vegetation = forest
+				vegetation = ha1300_veg_mixed_forest
 			}
-			OR = {
-				climate = subtropical
-				climate = ha1300_climate_subtropical_monsoon
-				climate = tropical
-				climate = ha1300_climate_tropical_monsoon
-				climate = ha1300_climate_savanna
-			}
-			OR = {
-				topography = flatland
-				topography = ha1300_topo_rolling
-				topography = ha1300_topo_valleys
-				topography = ha1300_topo_floodplains
-				topography = hills
-			}
-			NOT = {
-				OR = {
-					vegetation = desert
-					vegetation = sparse
-					vegetation = ha1300_veg_scrubland
-					vegetation = ha1300_veg_tundra
-					vegetation = ha1300_veg_swamp
-					vegetation = jungle
-					vegetation = farmland
-				}
-			}
-			OR = {
-				is_coastal = yes
-				pp_navigation_has_river = yes
-			}
+			has_location_modifier = pp_wb_soil_sand
+			pp_navigation_has_river = yes
 		}
 	}
 }

@@ -10,7 +10,9 @@
 # about 3 x its tax base (a replay of each country's gold in runs 0f0a5482 and 2ae8dd7a; pp_school_values.txt).
 # Final gold: zz_pp_building_price_stockpile.txt does not touch this key. The engine divides it by the construction
 # efficiency like every price.
-pp_academy_of_sciences_price = { gold = 2500 }
+# 2026-12-12 (Jan: more cost scaling, a dearer first level): 3,000 gold, +1,200 per level standing
+# (increase_per_level_cost 0.4): level 10 13,800, level 40 49,800, all forty 1,056,000.
+pp_academy_of_sciences_price = { gold = 3000 }
 
 # Education buildings in half steps (2026-11-29, Jan, after run 0f0a5482; AGENTS.md "Education buildings in half
 # steps"): a cheap first level, +25 % of it per level standing (increase_per_level_cost 0.25 on the building), half the

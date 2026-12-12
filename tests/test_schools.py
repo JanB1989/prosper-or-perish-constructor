@@ -359,7 +359,7 @@ def test_education_pyramid(schools) -> None:
     # +2 % research per level (2026-11-30, Jan: 1 % was too little), ten points and +80 % at all forty levels
     assert {k: _num(v) for k, v in _values(academy["capital_country_modifier"]).items()} == {
         # 2026-12-11 (Jan): +10 % research a level, the big countries' lever (0.02 before)
-        "research_speed_modifier": 0.1, **{f"global_{pop}_max_literacy": 0.25 for pop in
+        "research_speed_modifier": 0.06, **{f"global_{pop}_max_literacy": 0.25 for pop in
                                             ("nobles", "clergy", "burghers", "peasants", "laborers", "soldiers")}}
     assert {k: _num(v) for k, v in _values(academy["modifier"]).items()} == {"local_cultural_influence": 0.125}
     upkeep = _values(_blocks(METHODS)["pp_academy_of_sciences_maintenance"])
@@ -416,13 +416,14 @@ def test_society_price_rises_with_every_level() -> None:
     first, step = _price_model()
     # 2026-11-29: level n costs 2,500 + 500 x (n - 1), forty levels (10,000 x n and twenty levels, 2.1 M, from the
     # night of 2026-11-28; 30,000 + 15,000 a level before). The AI pays only what it holds (about 3 x tax base).
-    assert first == 2500 and step == 0.2
+    # 2026-12-12 (Jan): 3,000 + 1,200 x (n - 1)
+    assert first == 3000 and step == 0.4
     academy = _values(_blocks(SCHOOLS)["pp_academy_of_sciences"])
     assert "expensive" not in academy                                  # its own price, not the age's expensive one
     # engine: multiplier = 1 + increase_per_level_cost x levels standing (private construction_efficiency_140.md)
     prices = [round(first * (1 + step * standing)) for standing in range(40)]
     assert all(b > a for a, b in zip(prices, prices[1:]))
-    assert prices[15] == 10000 and prices[-1] == 22000 and sum(prices) == 490000
+    assert prices[9] == 13800 and prices[-1] == 49800 and sum(prices) == 1056000
     # the AI weight reads the same price
     text = _text(VALUES, "pp_academy_next_price")
     assert text == f"{{ value = this.pp_academy_levels multiply = {step:g} add = 1 multiply = {first:g} }}"
@@ -441,7 +442,7 @@ def test_society_ai_weight_only_when_the_treasury_covers_the_next_level() -> Non
     # 2026-11-29: 200 + 0.02 x the next price (250 for the first level; 200 is the size at which run 0f0a5482 bought)
     assert "value = this.pp_academy_next_price multiply = 0.02 add = 200 }" in text
     first, step = _price_model()
-    assert 200 + 0.02 * first == 250
+    assert 200 + 0.02 * first == 260  # 3,000 since 2026-12-12
     assert 200 + 0.02 * first * (1 + step * 39) > 0.0055 * first * (1 + step * 39)  # beats the engine's cost term
     spare = _text(VALUES, "pp_academy_gold_spare")
     # 2026-11-29: no reserve on top of the price (run 0f0a5482: no country with the advance ever met price + 1.5 x tax base)

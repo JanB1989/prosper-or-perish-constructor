@@ -1,0 +1,24 @@
+﻿# Debug (estate co-payment test, 2026-12-12): the clergy pay a share of every Library level the crown orders.
+# The price cut is the country modifier pp_clergy_library_endowment_cut, the payment runs from the construction hooks.
+pp_clergy_library_endowment = {
+	estate = clergy_estate
+
+	potential = {
+	}
+	allow = {
+	}
+	can_revoke = {
+	}
+
+	on_fully_activated = {
+		pp_copay_refresh = yes
+	}
+	on_deactivate = {
+		pp_copay_cut_off = yes
+	}
+
+	country_modifier = {
+		clergy_estate_target_satisfaction = medium_privilege_target_satisfaction
+		global_clergy_estate_power = 0.1
+	}
+}

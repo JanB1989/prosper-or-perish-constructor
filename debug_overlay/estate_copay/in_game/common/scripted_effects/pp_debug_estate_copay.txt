@@ -1,0 +1,187 @@
+﻿# Debug (estate co-payment test). All three run in building scope, from on_action/pp_debug_estate_copay.txt.
+#
+# The game calls the start block once per ordered level, after it checked that the owner can pay the (cut) price and
+# before it takes that price. So the cut the owner is about to get is the one in force now: the clergy pay exactly
+# that gold, and what their purse cannot cover the owner pays on top. Nothing is created.
+# Per location we keep what is under way (levels, the clergy gold and the crown gold in them, who paid), because the
+# end block also runs when a construction is cancelled: the game then gives the owner back only what it took itself.
+pp_copay_library_started = {
+	location = {
+		if = { limit = { has_variable = pp_copay_lib_back_estate } remove_variable = pp_copay_lib_back_estate }
+		if = { limit = { has_variable = pp_copay_lib_back_crown } remove_variable = pp_copay_lib_back_crown }
+		if = {
+			limit = { NOT = { has_variable = pp_copay_lib_n } }
+			set_variable = { name = pp_copay_lib_n value = 0 }
+			set_variable = { name = pp_copay_lib_estate value = 0 }
+			set_variable = { name = pp_copay_lib_crown value = 0 }
+		}
+		change_variable = { name = pp_copay_lib_n add = 1 }
+	}
+	if = {
+		limit = {
+			exists = owner
+			pp_copay_library_share > 0.001
+		}
+		save_temporary_scope_value_as = { name = pp_copay_share value = pp_copay_library_share }
+		owner = {
+			save_temporary_scope_value_as = {
+				name = pp_copay_from_estate
+				value = {
+					value = pp_copay_clergy_gold
+					max = scope:pp_copay_share
+					min = 0
+				}
+			}
+			save_temporary_scope_value_as = {
+				name = pp_copay_from_crown
+				value = {
+					value = scope:pp_copay_share
+					subtract = scope:pp_copay_from_estate
+					min = 0
+				}
+			}
+			if = {
+				limit = { scope:pp_copay_from_estate > 0.001 }
+				add_gold_to_estate = {
+					estate_type = estate_type:clergy_estate
+					value = {
+						value = scope:pp_copay_from_estate
+						multiply = -1
+					}
+				}
+			}
+			if = {
+				limit = { scope:pp_copay_from_crown > 0.001 }
+				add_gold = {
+					value = scope:pp_copay_from_crown
+					multiply = -1
+				}
+			}
+			save_temporary_scope_as = pp_copay_payer
+		}
+		location = {
+			change_variable = { name = pp_copay_lib_estate add = scope:pp_copay_from_estate }
+			change_variable = { name = pp_copay_lib_crown add = scope:pp_copay_from_crown }
+			set_variable = { name = pp_copay_lib_payer value = scope:pp_copay_payer }
+		}
+	}
+}
+
+# The end block runs when a level is finished AND when its construction is cancelled, and nothing tells the two
+# apart. So it hands the level its part back as if cancelled; a finished level calls the built block right after,
+# which takes the same gold again.
+pp_copay_library_ended = {
+	location = {
+		if = { limit = { has_variable = pp_copay_lib_back_estate } remove_variable = pp_copay_lib_back_estate }
+		if = { limit = { has_variable = pp_copay_lib_back_crown } remove_variable = pp_copay_lib_back_crown }
+		if = {
+			limit = {
+				has_variable = pp_copay_lib_n
+				var:pp_copay_lib_n >= 1
+			}
+			save_temporary_scope_value_as = {
+				name = pp_copay_back_estate
+				value = {
+					value = var:pp_copay_lib_estate
+					divide = var:pp_copay_lib_n
+				}
+			}
+			save_temporary_scope_value_as = {
+				name = pp_copay_back_crown
+				value = {
+					value = var:pp_copay_lib_crown
+					divide = var:pp_copay_lib_n
+				}
+			}
+			change_variable = { name = pp_copay_lib_n add = -1 }
+			change_variable = { name = pp_copay_lib_estate subtract = scope:pp_copay_back_estate }
+			change_variable = { name = pp_copay_lib_crown subtract = scope:pp_copay_back_crown }
+			if = {
+				limit = { exists = var:pp_copay_lib_payer }
+				set_variable = { name = pp_copay_lib_back_estate value = scope:pp_copay_back_estate }
+				set_variable = { name = pp_copay_lib_back_crown value = scope:pp_copay_back_crown }
+				var:pp_copay_lib_payer = {
+					if = {
+						limit = {
+							scope:pp_copay_back_estate > 0.001
+							country_has_estate = estate_type:clergy_estate
+						}
+						add_gold_to_estate = {
+							estate_type = estate_type:clergy_estate
+							value = scope:pp_copay_back_estate
+						}
+					}
+					if = {
+						limit = { scope:pp_copay_back_crown > 0.001 }
+						add_gold = scope:pp_copay_back_crown
+					}
+				}
+			}
+		}
+	}
+}
+
+# A finished level: take back what the end block handed out a moment ago.
+pp_copay_library_built = {
+	location = {
+		if = {
+			limit = {
+				has_variable = pp_copay_lib_back_estate
+				exists = var:pp_copay_lib_payer
+			}
+			save_temporary_scope_value_as = { name = pp_copay_take_estate value = var:pp_copay_lib_back_estate }
+			save_temporary_scope_value_as = { name = pp_copay_take_crown value = var:pp_copay_lib_back_crown }
+			var:pp_copay_lib_payer = {
+				if = {
+					limit = {
+						scope:pp_copay_take_estate > 0.001
+						country_has_estate = estate_type:clergy_estate
+					}
+					add_gold_to_estate = {
+						estate_type = estate_type:clergy_estate
+						value = {
+							value = scope:pp_copay_take_estate
+							multiply = -1
+						}
+					}
+				}
+				if = {
+					limit = { scope:pp_copay_take_crown > 0.001 }
+					add_gold = {
+						value = scope:pp_copay_take_crown
+						multiply = -1
+					}
+				}
+			}
+		}
+		if = { limit = { has_variable = pp_copay_lib_back_estate } remove_variable = pp_copay_lib_back_estate }
+		if = { limit = { has_variable = pp_copay_lib_back_crown } remove_variable = pp_copay_lib_back_crown }
+	}
+}
+
+# Country scope: set the price cut from the privilege and the clergy purse. Called when the privilege is granted and
+# at every construction the country starts.
+pp_copay_refresh = {
+	if = {
+		limit = {
+			has_estate_privilege = estate_privilege:pp_clergy_library_endowment
+			pp_copay_clergy_gold >= pp_copay_clergy_reserve
+		}
+		if = {
+			limit = { NOT = { has_country_modifier = pp_clergy_library_endowment_cut } }
+			add_country_modifier = { modifier = pp_clergy_library_endowment_cut years = -1 }
+		}
+	}
+	else = {
+		pp_copay_cut_off = yes
+	}
+}
+
+# Country scope: the cut ends (purse below the reserve, or the privilege is revoked: it may still count as held while
+# its own block runs, so that block calls this one).
+pp_copay_cut_off = {
+	if = {
+		limit = { has_country_modifier = pp_clergy_library_endowment_cut }
+		remove_country_modifier = pp_clergy_library_endowment_cut
+	}
+}

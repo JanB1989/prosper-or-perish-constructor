@@ -1,0 +1,52 @@
+﻿# Debug (estate co-payment test). The game calls these for every construction a country orders, once per level
+# (root = the building; not for an estate building on its own). A hook injected into one building type is not called
+# (in game 2026-12-12), so the Library is picked out here. No script of ours runs on a schedule.
+# Start: the Library payment first, then the price cut is set again from the clergy purse (any building).
+on_building_construction_started = {
+	on_actions = {
+		pp_copay_on_construction_started
+	}
+}
+
+pp_copay_on_construction_started = {
+	effect = {
+		if = {
+			limit = { building_type = building_type:library }
+			pp_copay_library_started = yes
+		}
+		if = {
+			limit = { exists = owner }
+			owner = { pp_copay_refresh = yes }
+		}
+	}
+}
+
+on_building_construction_ended = {
+	on_actions = {
+		pp_copay_on_construction_ended
+	}
+}
+
+pp_copay_on_construction_ended = {
+	effect = {
+		if = {
+			limit = { building_type = building_type:library }
+			pp_copay_library_ended = yes
+		}
+	}
+}
+
+on_building_built = {
+	on_actions = {
+		pp_copay_on_built
+	}
+}
+
+pp_copay_on_built = {
+	effect = {
+		if = {
+			limit = { building_type = building_type:library }
+			pp_copay_library_built = yes
+		}
+	}
+}

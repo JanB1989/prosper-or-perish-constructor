@@ -1,0 +1,5 @@
+﻿l_english:
+ pp_clergy_library_endowment: "Library Endowments (debug)"
+ pp_clergy_library_endowment_desc: "The clergy endow the libraries the crown founds: while they hold a reserve of their own, they pay a part of every [ShowBuildingTypeName('library')|e] level we order."
+ STATIC_MODIFIER_NAME_pp_clergy_library_endowment_cut: "Library Endowments"
+ STATIC_MODIFIER_DESC_pp_clergy_library_endowment_cut: "The clergy pay this part of every [ShowBuildingTypeName('library')|e] level we order out of their own gold. It ends while their purse is below their reserve."

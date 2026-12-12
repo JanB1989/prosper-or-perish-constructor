@@ -1,0 +1,66 @@
+﻿# Debug (estate co-payment test).
+
+# Country scope: the gold the clergy estate holds (0 without the estate).
+pp_copay_clergy_gold = {
+	value = 0
+	if = {
+		limit = { country_has_estate = estate_type:clergy_estate }
+		add = "estate(estate_type:clergy_estate).estate_gold"
+	}
+}
+
+# Country scope: the purse below which the clergy stop offering the cut.
+pp_copay_clergy_reserve = {
+	value = 50
+}
+
+# Location scope: 1 + construction efficiency of a building of the urban / rural bucket here (the engine floors it).
+pp_copay_efficiency = {
+	value = 1
+	add = modifier:local_build_buildings_efficiency
+	owner ?= { add = modifier:global_build_buildings_efficiency }
+	if = {
+		limit = { is_city = yes }
+		owner ?= { add = modifier:global_urban_build_buildings_efficiency }
+	}
+	else = {
+		owner ?= { add = modifier:global_rural_build_buildings_efficiency }
+	}
+	min = 0.5
+}
+
+# Building scope (a Library): the gold one more level costs its owner without any price cut. The engine formula:
+# base x (1 + 0.25 per level standing or under way) x (1 + inflation) x construction goods prices / construction efficiency.
+pp_copay_library_full_price = {
+	value = building_type:library.building_base_cost_in_gold
+	multiply = {
+		value = building_level
+		add = building_levels_under_construction # the engine counts the levels already under way (in game 2026-12-12)
+		multiply = 0.25
+		add = 1
+	}
+	owner ?= {
+		multiply = {
+			value = inflation
+			add = 1
+		}
+	}
+	location = {
+		multiply = pp_cplan_cd_library_construction
+		divide = pp_copay_efficiency
+	}
+}
+
+# Building scope: the share of the full price the cut in force takes off for the owner (0..1).
+pp_copay_library_cut = {
+	value = 0
+	owner ?= { subtract = modifier:pp_library_price_cost_modifier }
+	min = 0
+	max = 1
+}
+
+# Building scope: the gold the cut in force takes off this level.
+pp_copay_library_share = {
+	value = pp_copay_library_full_price
+	multiply = pp_copay_library_cut
+}

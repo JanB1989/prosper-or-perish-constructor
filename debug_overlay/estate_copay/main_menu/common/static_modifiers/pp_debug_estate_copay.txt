@@ -1,0 +1,9 @@
+﻿# Debug (estate co-payment test): the price cut the crown sees. Script adds it while the privilege is granted and the
+# clergy hold their reserve, and takes it away when they do not (scripted_effects/pp_debug_estate_copay.txt). The
+# payment reads the cut that is in force at the moment of the order, so a late switch never creates or destroys gold.
+pp_clergy_library_endowment_cut = {
+	game_data = {
+		category = country
+	}
+	pp_library_price_cost_modifier = -0.25
+}

@@ -4,6 +4,5 @@ INJECT:tibetan_great_monastery = {
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
 	price = pp_cg_temples_2_price # estate_copay
-	forbidden_for_estates = yes # estate_copay
 }
 # <<< eu5-building-pipeline:tibetan_great_monastery:building

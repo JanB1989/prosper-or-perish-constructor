@@ -121,6 +121,7 @@ modifier = {
     local_population_growth = -0.00015
     local_migration_attraction = 0.010
 	local_lead_output_modifier = -0.00667 # level scaling (config/level_scaling.toml)
+	local_nobles_estate_power = 0.00575 # estate power (config/estate_power.toml)
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown

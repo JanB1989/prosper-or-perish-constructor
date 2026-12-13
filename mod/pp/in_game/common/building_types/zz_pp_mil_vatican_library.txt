@@ -4,6 +4,5 @@ INJECT:mil_vatican_library = {
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
 	price = pp_cg_schools_3_price # estate_copay
-	forbidden_for_estates = yes # estate_copay
 }
 # <<< eu5-building-pipeline:mil_vatican_library:building

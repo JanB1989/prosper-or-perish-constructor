@@ -101,6 +101,8 @@ modifier = {
     local_maize_output_modifier = 0.0075
     local_potato_output_modifier = 0.0075
 	local_wool_output_modifier = -0.00111 # level scaling (config/level_scaling.toml)
+	local_nobles_estate_power = 0.00225 # estate power (config/estate_power.toml)
+	local_peasants_estate_power = 0.00275 # estate power (config/estate_power.toml)
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown

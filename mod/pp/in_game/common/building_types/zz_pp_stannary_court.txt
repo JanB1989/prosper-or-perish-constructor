@@ -5,6 +5,5 @@ INJECT:stannary_court = {
 	modifier = {
 		local_laborers_desired_pop = 1 # job_room
 	}
-	forbidden_for_estates = yes # estate_copay
 }
 # <<< eu5-building-pipeline:stannary_court:building

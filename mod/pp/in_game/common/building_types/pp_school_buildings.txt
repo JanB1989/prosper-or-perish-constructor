@@ -28,7 +28,7 @@ pp_village_school = {
 	city = yes
 	megalopolis = yes
 
-	forbidden_for_estates = yes # estate_copay was no
+	forbidden_for_estates = no
 
 	build_time = cultural_building_time
 
@@ -81,7 +81,7 @@ pp_trade_school = {
 	city = yes
 	megalopolis = yes
 
-	forbidden_for_estates = yes # estate_copay was no
+	forbidden_for_estates = no
 
 	build_time = cultural_building_time
 

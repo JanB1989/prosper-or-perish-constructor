@@ -2445,3 +2445,19 @@ pp_cg_wares_3_price_cost_modifier={
 		category=country
 	}
 }
+
+pp_cg_settlements_1_price_cost_modifier={
+	color=bad
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+pp_cg_settlements_2_price_cost_modifier={
+	color=bad
+	percent=yes
+	game_data={
+		category=country
+	}
+}

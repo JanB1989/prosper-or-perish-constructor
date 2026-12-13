@@ -80,6 +80,7 @@ modifier = {
 	local_burghers_desired_pop = 1.148 # job_room
     local_monthly_literacy = 0.002  # literacy rework 2026-11-25 (Jan): print shops spread reading where they stand; 0.005 until 2026-11-27
 	local_books_output_modifier = 0.015 # level scaling (config/level_scaling.toml)
+	local_burghers_estate_power = 0.00574 # estate power (config/estate_power.toml)
 }
 raw_modifier = {
     local_pp_books_line_levels = 1  # manufacturing tiers 2026-10-06: line levels for the town rights

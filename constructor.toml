@@ -2096,4 +2096,10 @@ enabled = []
 [estate_copay]
 max_cut = 0.75
 reserve = 50
+# A cut is in the price only as far as its estate stands behind it: nothing at satisfaction_zero or below and while the
+# purse is at the reserve, all of it from satisfaction_full (the AI holds its estates at 0.5, at 0.4 when it saves) and
+# a purse of purse_full.
+satisfaction_zero = 0.30
+satisfaction_full = 0.45
+purse_full = 150
 upgrade_term = -0.4

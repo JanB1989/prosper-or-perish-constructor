@@ -7,6 +7,5 @@ INJECT:doges_palace = {
 		local_burghers_desired_pop = 0.4 # job_room
 	}
 	price = pp_cg_town_culture_2_price # estate_copay
-	forbidden_for_estates = yes # estate_copay
 }
 # <<< eu5-building-pipeline:doges_palace:building

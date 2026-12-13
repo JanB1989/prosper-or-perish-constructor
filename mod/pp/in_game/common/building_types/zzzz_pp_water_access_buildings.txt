@@ -51,7 +51,6 @@ REPLACE:pirate_stronghold = {
 	}
 
 	capital_country_modifier = { monthly_gold_income = 20 }
-	forbidden_for_estates = yes # estate_copay
 }
 
 REPLACE:pirate_haven = {
@@ -148,7 +147,6 @@ REPLACE:black_market = {
 	}
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
-	forbidden_for_estates = yes # estate_copay
 }
 
 REPLACE:smuggler_cove = {
@@ -184,7 +182,6 @@ REPLACE:smuggler_cove = {
 	}
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
-	forbidden_for_estates = yes # estate_copay
 }
 
 REPLACE:brothel = {
@@ -221,7 +218,6 @@ REPLACE:brothel = {
 	}
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
-	forbidden_for_estates = yes # estate_copay
 }
 
 REPLACE:pirate_tavern = {
@@ -258,7 +254,6 @@ REPLACE:pirate_tavern = {
 		local_pop_join_rebel_threshold = -0.02
 	}
 	price = pp_cg_military_1_price # estate_copay
-	forbidden_for_estates = yes # estate_copay
 }
 
 REPLACE:lazaretto = {
@@ -294,7 +289,6 @@ REPLACE:lazaretto = {
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
 	price = pp_cg_hospitals_3_price # estate_copay
-	forbidden_for_estates = yes # estate_copay
 }
 
 REPLACE:trade_company_harbor = {
@@ -378,7 +372,6 @@ REPLACE:trade_company_harbor = {
 	}
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
-	forbidden_for_estates = yes # estate_copay
 }
 
 REPLACE:por_feitoria = {
@@ -437,7 +430,6 @@ REPLACE:por_feitoria = {
 	}
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
-	forbidden_for_estates = yes # estate_copay
 }
 
 REPLACE:cinque_port = {  
@@ -540,7 +532,6 @@ REPLACE:north_sea_shipyards = {
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
 	price = pp_cg_military_4_price # estate_copay
-	forbidden_for_estates = yes # estate_copay
 }
 
 REPLACE:kilwan_shipwrights = {
@@ -579,7 +570,6 @@ REPLACE:kilwan_shipwrights = {
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
 	price = pp_cg_ports_1_price # estate_copay
-	forbidden_for_estates = yes # estate_copay
 }
 
 REPLACE:brethren_marsh = {
@@ -646,7 +636,6 @@ REPLACE:brethren_marsh = {
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
 	price = pp_cg_ports_1_price # estate_copay
-	forbidden_for_estates = yes # estate_copay
 }
 
 REPLACE:korean_gunnery_coastal_defense = {
@@ -677,7 +666,6 @@ REPLACE:korean_gunnery_coastal_defense = {
 		building_owner_maritime_presence = 0.025
 	}
 	price = pp_cg_forts_2_price # estate_copay
-	forbidden_for_estates = yes # estate_copay
 }
 
 REPLACE:coastal_settlements = {
@@ -729,5 +717,5 @@ REPLACE:coastal_settlements = {
 	}
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
-	forbidden_for_estates = yes # estate_copay
+	price = pp_cg_settlements_2_price # estate_copay
 }

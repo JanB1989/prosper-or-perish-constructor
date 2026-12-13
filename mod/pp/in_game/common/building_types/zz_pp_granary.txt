@@ -44,7 +44,7 @@ REPLACE:granary = {
         local_food_capacity_modifier = 0.15
     }
     ai_forbid_shutdown = yes
-    forbidden_for_estates = yes # estate_copay was no
+    forbidden_for_estates = no
     # AI (2026-10-06, Jan): the engine scores a Granary at about 0.3 against a queue median of 20-30, so the AI
     # built 56 levels in 20 years while 27 % of provinces sat full below 24 months (run 5c0e4d06). Flat, positive
     # only, where a level would fill: store full and under 24 months; bigger locations first (pp_food_building_values.txt)

@@ -2,11 +2,13 @@
 #
 # [groups.<key>]: a set of buildings whose price a country's choices can cut, and the estate that pays the cut.
 #   name   = how the cost line reads in tooltips ("<name> Cost")
-#   estate = nobles | clergy | burghers (the estate the buildings' workers belong to or are handed to)
+#   estate = nobles | clergy | burghers | peasants (the estate that pays the group's cuts)
 #   match  = pops / categories / goods (all given lists must hit; good = the building's main output), names (always in),
 #            not_names (never in). A building joins the FIRST group that matches, so narrow groups stand first.
 # [[tool]]: what gives which group which cut (share of the price, paid by the group's estate) and, optionally, a term
 #   on the builder's score for the group's buildings. kind = societal_value (key, side) | privilege (key, estate, ...).
+#   payer = another estate that pays this tool's cuts in place of the groups' own (one such estate per group at most).
+# Every cut is scaled by how far its payer stands behind it (satisfaction and purse, [estate_copay] in constructor.toml).
 
 # ---------------------------------------------------------------- nobles pay (peasant, laborer and noble buildings)
 
@@ -133,6 +135,13 @@ match = { pops = ["clergy"], categories = ["infrastructure", "defense"] }
 name = "Houses of Faith"
 estate = "clergy"
 match = { pops = ["clergy"], categories = ["religious", "government"] }
+
+# ---------------------------------------------------------------- peasants pay
+
+[groups.settlements]
+name = "Village Founding"
+estate = "peasants"
+match = { names = ["settlement_building", "coastal_settlements"] }
 
 # ---------------------------------------------------------------- tools
 # cut_scale multiplies every cut below; weight_per_cut x cut is added to the builder's score for the group's buildings
@@ -685,3 +694,46 @@ desc = "While this industry is promoted, the estate pays part of the price of so
 trigger = "has_industry_promotion = industry_type:land_reclamation"
 axis = "industry_land"
 cuts = { land_works = 0.10 }
+
+# The peasants (2026-12-13, Jan: what feeds them is their concern). Their purse is small (the typical one holds under a
+# gold until late in the game), so these cuts are in force in few countries early and in more of them later; they stand
+# on top of what the nobles pay for the same buildings. The farms are at their cap already.
+[[tool]]
+key = "communal_lands"
+name = "Communal Lands: the Estate Helps Pay"
+desc = "While this holds, the estate pays part of the price of some buildings."
+trigger = "has_estate_privilege = estate_privilege:communal_lands"
+payer = "peasants"
+cuts = { food_stores = 0.08, settlements = 0.10 }
+
+[[tool]]
+key = "partial_yield"
+name = "Partial Yield: the Estate Helps Pay"
+desc = "While this holds, the estate pays part of the price of some buildings."
+trigger = "has_estate_privilege = estate_privilege:partial_yield"
+payer = "peasants"
+cuts = { food_stores = 0.08 }
+
+[[tool]]
+key = "peasant_owns_their_food"
+name = "Peasants Own Their Food: the Estate Helps Pay"
+desc = "While this holds, the estate pays part of the price of some buildings."
+trigger = "has_estate_privilege = estate_privilege:peasant_owns_their_food"
+payer = "peasants"
+cuts = { food_stores = 0.04 }
+
+[[tool]]
+key = "peasants_free_peasantry"
+name = "Free Peasantry: the Estate Helps Pay"
+desc = "While this holds, the estate pays part of the price of some buildings."
+trigger = "has_estate_privilege = estate_privilege:peasants_free_peasantry"
+payer = "peasants"
+cuts = { settlements = 0.15 }
+
+[[tool]]
+key = "peasants_autonomous_villages"
+name = "Autonomous Villages: the Estate Helps Pay"
+desc = "While this holds, the estate pays part of the price of some buildings."
+trigger = "has_estate_privilege = estate_privilege:peasants_autonomous_villages"
+payer = "peasants"
+cuts = { settlements = 0.10 }

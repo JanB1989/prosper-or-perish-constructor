@@ -105,6 +105,8 @@ modifier = {
     # subsistence peasants (tests/test_land_farm_food.py)
     local_monthly_food = 0.73
 	local_camels_output_modifier = -0.00111 # level scaling (config/level_scaling.toml)
+	local_nobles_estate_power = 0.00547 # estate power (config/estate_power.toml)
+	local_peasants_estate_power = 0.00234 # estate power (config/estate_power.toml)
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown

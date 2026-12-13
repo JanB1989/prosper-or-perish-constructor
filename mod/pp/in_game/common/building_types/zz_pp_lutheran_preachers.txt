@@ -2,6 +2,5 @@
 INJECT:lutheran_preachers = {
 # Vanilla building; ppc build fills in raw_modifier local_population_capacity from the footprint class.
 	ai_forbid_shutdown = yes # building_shutdown
-	forbidden_for_estates = yes # estate_copay
 }
 # <<< eu5-building-pipeline:lutheran_preachers:building

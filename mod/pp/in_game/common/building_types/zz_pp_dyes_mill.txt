@@ -57,6 +57,8 @@ increase_per_level_cost = 0.054
 	modifier = {
 		local_laborers_desired_pop = 3.2 # job_room
 		local_dyes_output_modifier = 0.0144 # level scaling (config/level_scaling.toml)
+		local_nobles_estate_power = 0.0015 # estate power (config/estate_power.toml)
+		local_burghers_estate_power = 0.0035 # estate power (config/estate_power.toml)
 	}
 	price = pp_cg_mills_4_price # estate_copay
 	ai_construct_weight = { value = 0 add = pp_cg_weight_mills_at_dyes  add = pp_market_short_dyes } # estate_copay

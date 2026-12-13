@@ -72,6 +72,7 @@ raw_modifier = {
 	modifier = {
 		local_burghers_desired_pop = 1 # job_room
 		local_paper_output_modifier = 0.012 # level scaling (config/level_scaling.toml)
+		local_burghers_estate_power = 0.005 # estate power (config/estate_power.toml)
 	}
 	price = pp_cg_learned_crafts_2_price # estate_copay
 	ai_construct_weight = { value = 0 add = pp_cg_weight_learned_crafts_at_paper  add = pp_market_short_paper } # estate_copay

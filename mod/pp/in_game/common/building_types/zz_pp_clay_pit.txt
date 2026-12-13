@@ -65,6 +65,7 @@ unique_production_methods = {
     modifier = {
       local_laborers_desired_pop = 3.2 # job_room
       local_clay_output_modifier = -0.00834 # level scaling (config/level_scaling.toml)
+      local_nobles_estate_power = 0.005 # estate power (config/estate_power.toml)
     }
 	ai_construct_weight = { value = 0 add = pp_cg_weight_mines_at_clay  add = pp_market_short_clay } # estate_copay
 }

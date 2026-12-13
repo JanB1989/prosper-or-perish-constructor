@@ -46,6 +46,7 @@ increase_per_level_cost = 0.066
 	modifier = {
 		local_laborers_desired_pop = 4.64 # job_room
 		local_steel_output_modifier = 0.018 # level scaling (config/level_scaling.toml)
+		local_nobles_estate_power = 0.00725 # estate power (config/estate_power.toml)
 	}
 	price = pp_cg_mills_4_price # estate_copay
 	ai_construct_weight = { value = 0 add = pp_cg_weight_mills_at_steel  add = pp_market_short_steel } # estate_copay

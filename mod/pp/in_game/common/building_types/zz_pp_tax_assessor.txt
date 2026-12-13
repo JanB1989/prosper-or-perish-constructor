@@ -7,6 +7,5 @@ INJECT:tax_assessor = {
 		local_burghers_desired_pop = 1.2 # job_room
 	}
 	price = pp_cg_offices_5_price # estate_copay
-	forbidden_for_estates = yes # estate_copay
 }
 # <<< eu5-building-pipeline:tax_assessor:building

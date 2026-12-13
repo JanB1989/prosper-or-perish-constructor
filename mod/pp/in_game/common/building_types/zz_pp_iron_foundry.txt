@@ -97,6 +97,8 @@ ai_construct_weight = {
 	modifier = {
 		local_laborers_desired_pop = 4.16 # job_room
 		local_tools_output_modifier = 0.0165 # level scaling (config/level_scaling.toml)
+		local_nobles_estate_power = 0.00195 # estate power (config/estate_power.toml)
+		local_burghers_estate_power = 0.00455 # estate power (config/estate_power.toml)
 	}
 	price = pp_cg_mills_3_price # estate_copay
 }

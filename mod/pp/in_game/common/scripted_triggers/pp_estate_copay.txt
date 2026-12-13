@@ -104,6 +104,8 @@ pp_cg_on_pp_cg_schools_4 = { OR = { building_type = building_type:scriptorium } 
 pp_cg_on_pp_cg_schools_5 = { OR = { building_type = building_type:university } }
 pp_cg_on_pp_cg_schools_6 = { OR = { building_type = building_type:ibadat_khana } }
 pp_cg_on_pp_cg_schools_7 = { OR = { building_type = building_type:pp_academy_of_sciences } }
+pp_cg_on_pp_cg_settlements_1 = { OR = { building_type = building_type:settlement_building } }
+pp_cg_on_pp_cg_settlements_2 = { OR = { building_type = building_type:coastal_settlements } }
 pp_cg_on_pp_cg_temples_1 = { OR = { building_type = building_type:sufi_mosque building_type = building_type:wali_songo_shrine } }
 pp_cg_on_pp_cg_temples_2 = { OR = { building_type = building_type:calmecac building_type = building_type:charite_of_berlin building_type = building_type:great_hill_complex building_type = building_type:great_madrasa building_type = building_type:great_temple_of_tenochtitlan building_type = building_type:madrasa building_type = building_type:magistrato_alla_sanita building_type = building_type:monastery building_type = building_type:monument_bou_inania_madrasa building_type = building_type:monument_great_mosque_algiers building_type = building_type:monument_kairouan_mosque building_type = building_type:monument_qarawiyyin building_type = building_type:order_headquarters building_type = building_type:papal_archives building_type = building_type:ranganathaswamy_temple_building building_type = building_type:sacred_council building_type = building_type:seat_of_cardinal building_type = building_type:sufi_lodge building_type = building_type:temple building_type = building_type:tibetan_great_monastery building_type = building_type:venkateswara_temple building_type = building_type:wat_chaiwatthanaram_temple_building } }
 pp_cg_on_pp_cg_temples_3 = { OR = { building_type = building_type:bajang_ratu } }
@@ -269,6 +271,17 @@ pp_cp_is_burghers_building = {
 		pp_cg_on_pp_cg_wares_3 = yes
 	}
 }
+
+# Building scope: a building the peasants help pay for.
+pp_cp_is_peasants_building = {
+	OR = {
+		pp_cg_on_pp_cg_settlements_1 = yes
+		pp_cg_on_pp_cg_settlements_2 = yes
+	}
+}
+
+# Building scope: a building of the group food_stores.
+pp_cg_in_food_stores = { OR = { pp_cg_on_pp_cg_food_stores_1 = yes pp_cg_on_pp_cg_food_stores_2 = yes pp_cg_on_pp_cg_food_stores_3 = yes pp_cg_on_pp_cg_food_stores_4 = yes pp_cg_on_pp_cg_food_stores_5 = yes pp_cg_on_pp_cg_food_stores_6 = yes } }
 
 # Building scope: the building replaces an older one that stands here (the engine's upgrade price term).
 pp_cp_is_upgrade_here = {

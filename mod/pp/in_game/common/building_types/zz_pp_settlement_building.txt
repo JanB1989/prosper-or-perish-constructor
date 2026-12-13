@@ -14,7 +14,7 @@ employment_size = tiny_rural_peasant_produce_employment
 rural_settlement = yes
 town = no
 city = no
-price = pp_settlement_building_price
+price = pp_cg_settlements_1_price # estate_copay was pp_settlement_building_price
 location_potential = {
     location_population_percentage < 0.1
 }
@@ -37,6 +37,5 @@ modifier = {
 }
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
-	forbidden_for_estates = yes # estate_copay
 }
 # <<< eu5-building-pipeline:settlement_building:building

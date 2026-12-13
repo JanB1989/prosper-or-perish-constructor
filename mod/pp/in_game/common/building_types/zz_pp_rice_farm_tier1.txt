@@ -128,6 +128,7 @@ modifier = {
     local_peasant_enfranchisment = 0.002
     local_laborers_desired_pop = 0
     local_rice_output_modifier = -0.00289 # level scaling (config/level_scaling.toml)
+    local_nobles_estate_power = 0.00448 # estate power (config/estate_power.toml)
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown

@@ -61,6 +61,5 @@ ai_construct_weight = {
 	if = { limit = { has_building = building_type:merchants_quarters } add = pp_merchant_level_weight_grand_marketplace }
 }
 	price = pp_cg_trade_5_price # estate_copay
-	forbidden_for_estates = yes # estate_copay
 }
 # <<< eu5-building-pipeline:grand_marketplace:building

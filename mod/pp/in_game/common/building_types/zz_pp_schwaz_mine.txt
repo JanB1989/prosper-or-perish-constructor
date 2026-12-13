@@ -47,6 +47,7 @@ unique_production_methods = {
 modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
     local_silver_output_modifier = 2.0
+	local_nobles_estate_power = 0.005 # estate power (config/estate_power.toml)
 }
 construction_demand = basic_construction_needs
 increase_per_level_cost = 0.126

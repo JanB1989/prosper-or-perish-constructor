@@ -49,6 +49,7 @@ increase_per_level_cost = 0.041
 	modifier = {
 		local_laborers_desired_pop = 3.2 # job_room
 		local_tar_output_modifier = -0.012 # level scaling (config/level_scaling.toml)
+		local_nobles_estate_power = 0.005 # estate power (config/estate_power.toml)
 	}
 	price = pp_cg_forest_works_1_price # estate_copay
 	ai_construct_weight = { value = 0 add = pp_cg_weight_forest_works_at_tar  add = pp_market_short_tar } # estate_copay

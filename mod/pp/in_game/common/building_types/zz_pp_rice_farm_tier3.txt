@@ -130,6 +130,8 @@ modifier = {
     local_food_capacity = 50
     local_laborers_desired_pop = 0
     local_rice_output_modifier = -0.00073 # level scaling (config/level_scaling.toml)
+    local_nobles_estate_power = 0.00176 # estate power (config/estate_power.toml)
+    local_peasants_estate_power = 0.00704 # estate power (config/estate_power.toml)
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown

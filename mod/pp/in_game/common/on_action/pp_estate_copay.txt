@@ -15,6 +15,7 @@ pp_cp_on_construction_started = {
 			if = { limit = { pp_cp_is_nobles_building = yes } pp_cp_pay_nobles = yes }
 			else_if = { limit = { pp_cp_is_clergy_building = yes } pp_cp_pay_clergy = yes }
 			else_if = { limit = { pp_cp_is_burghers_building = yes } pp_cp_pay_burghers = yes }
+			else_if = { limit = { pp_cp_is_peasants_building = yes } pp_cp_pay_peasants = yes }
 		}
 	}
 }

@@ -47,7 +47,7 @@ REPLACE:terraces = {
     local_horses_output_modifier = 0.0075
   }
   ai_forbid_shutdown = yes
-  forbidden_for_estates = yes # estate_copay was no
+  forbidden_for_estates = no
   can_close = no # building_shutdown
 }
 # <<< eu5-building-pipeline:terraces:building

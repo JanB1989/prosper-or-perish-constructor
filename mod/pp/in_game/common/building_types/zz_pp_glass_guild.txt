@@ -58,6 +58,7 @@ construction_demand = guild_construction
 modifier = {
 	local_burghers_desired_pop = 1 # job_room
 	local_glass_output_modifier = 0.0105 # level scaling (config/level_scaling.toml)
+	local_burghers_estate_power = 0.005 # estate power (config/estate_power.toml)
 }
 custom_tags = {
     guild

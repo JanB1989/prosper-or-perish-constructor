@@ -112,8 +112,9 @@ def test_school_buildings(schools, key) -> None:
     body = _values(schools[key])
     assert body["pop_type"] == rule["pop_type"]
     assert body["max_levels"] == rule["max_levels"]
-    # estates build nothing since the estate co-payment (2026-12-12): the crown builds, the clergy pay their share
-    assert body["forbidden_for_estates"] is True
+    # open to the estate whose people work there (an estate pays only for buildings of its own pop type); the estate
+    # co-payment closes nothing since 2026-12-13
+    assert body["forbidden_for_estates"] is False
     assert {r for r in ("rural_settlement", "town", "city", "megalopolis") if body.get(r) is True} == rule["ranks"]
     # never an owner- or capital-dependent location_potential (the engine re-checks it on owner change)
     assert "location_potential" not in body

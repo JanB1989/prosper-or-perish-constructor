@@ -189,6 +189,7 @@ REPLACE:fishing_village = {
         local_laborers_desired_pop = 0.020
         local_soldiers_desired_pop = 0.010
         local_fish_output_modifier = -0.01 # level scaling (config/level_scaling.toml)
+        local_nobles_estate_power = 0.005 # estate power (config/estate_power.toml)
     }
     can_close = no # building_shutdown
     forbidden_for_estates = yes # building_shutdown

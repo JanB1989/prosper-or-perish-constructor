@@ -1,0 +1,61 @@
+# Estate power from production buildings (estate_power.py; Jan 2026-12-13, test branch estate-copay).
+#
+# Every staffed level of a production building gives local_<estate>_estate_power to the estate behind its group
+# (the groups of config/estate_copay.toml). The engine reads the line as a share of that estate's own power in the
+# location, so 0.005 a level means: twenty staffed levels give the estate a tenth more power there.
+#
+#   value = per_level x the level's workers / [reference] workers of its pop type x the tier's share for the estate
+#
+# [groups.<group>] tiers: one table per tier of an upgrade line (a building's depth in its `obsolete` chain; the last
+# table holds for every later tier). Shares add up to 1. Early tiers stand with the nobles; as a line is upgraded its
+# power moves to the people who work it (Jan: the peasants gain power over the game).
+# Sized on run f79aaf52 (pp_workspace/ai_econ_study/estate_power_sizing.py): a town with 20 staffed craft levels gives
+# its burghers +10 %, a rural location with 7 staffed farm levels its nobles +3.5 %; at the 99th percentile of stacks
+# about +35 % (crafts) and +31 % (rural works). Large countries' noble share of estate power +0.4 points in 1402 and
+# about +2 in 1702 before the tier shift.
+# No line here: land improvements (no workers), kitchens and stores, the Victualling Yard and Marketplace lines (they
+# carry lines of their own), and every building without goods output (forts, ports, armories, courts, offices,
+# schools, temples: an armory's soldiers belong to the peasants' estate, so "the nobles" is not clear-cut there).
+
+[settings]
+per_level = 0.005
+
+# Workers (thousands) of a first-tier level after the employment cut.
+[reference]
+peasants = 1.25
+laborers = 0.8
+burghers = 0.25
+slaves = 0.8
+
+[groups.farms]
+tiers = [{ nobles = 1.0 }, { nobles = 0.7, peasants = 0.3 }, { nobles = 0.45, peasants = 0.55 }, { nobles = 0.2, peasants = 0.8 }]
+
+[groups.plantations]
+tiers = [{ nobles = 1.0 }, { nobles = 0.7, peasants = 0.3 }, { nobles = 0.45, peasants = 0.55 }]
+
+[groups.mines]
+tiers = [{ nobles = 1.0 }]
+
+[groups.forest_works]
+tiers = [{ nobles = 1.0 }]
+
+[groups.mills]
+tiers = [{ nobles = 1.0 }, { nobles = 0.6, burghers = 0.4 }, { nobles = 0.3, burghers = 0.7 }]
+
+[groups.carriers]
+tiers = [{ burghers = 1.0 }]
+
+[groups.textiles]
+tiers = [{ burghers = 1.0 }]
+
+[groups.wares]
+tiers = [{ burghers = 1.0 }]
+
+[groups.drink]
+tiers = [{ burghers = 1.0 }]
+
+[groups.learned_crafts]
+tiers = [{ burghers = 1.0 }]
+
+[groups.arms]
+tiers = [{ burghers = 1.0 }]

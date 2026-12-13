@@ -6,6 +6,5 @@ INJECT:seljuk_mint = {
 		local_burghers_desired_pop = 0.8 # job_room
 	}
 	price = pp_cg_offices_1_price # estate_copay
-	forbidden_for_estates = yes # estate_copay
 }
 # <<< eu5-building-pipeline:seljuk_mint:building

@@ -4,6 +4,5 @@ INJECT:munich_residenz_baroque_expansion = {
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
 	price = pp_cg_courts_1_price # estate_copay
-	forbidden_for_estates = yes # estate_copay
 }
 # <<< eu5-building-pipeline:munich_residenz_baroque_expansion:building

@@ -54,6 +54,7 @@ price = pp_cg_learned_crafts_3_price # estate_copay was pp_dyes_workshop_price
 	modifier = {
 		local_burghers_desired_pop = 1.168 # job_room
 		local_dyes_output_modifier = 0.0096 # level scaling (config/level_scaling.toml)
+		local_burghers_estate_power = 0.00584 # estate power (config/estate_power.toml)
 	}
 	ai_construct_weight = { value = 0 add = pp_cg_weight_learned_crafts_at_dyes  add = pp_market_short_dyes } # estate_copay
 }

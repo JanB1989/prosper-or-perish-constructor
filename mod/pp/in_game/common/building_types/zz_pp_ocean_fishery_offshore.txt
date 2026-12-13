@@ -122,6 +122,8 @@ modifier = {
     harbor_suitability = 0.006
     local_sailors = 0.002
 	local_fish_output_modifier = 0.003 # level scaling (config/level_scaling.toml)
+	local_nobles_estate_power = 0.00225 # estate power (config/estate_power.toml)
+	local_peasants_estate_power = 0.00275 # estate power (config/estate_power.toml)
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown

@@ -7,6 +7,5 @@ INJECT:llotja_seda = {
 		local_burghers_desired_pop = 0.4 # job_room
 	}
 	price = pp_cg_trade_1_price # estate_copay
-	forbidden_for_estates = yes # estate_copay
 }
 # <<< eu5-building-pipeline:llotja_seda:building

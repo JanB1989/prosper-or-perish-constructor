@@ -86,8 +86,10 @@ def test_cut_lines_only_name_group_keys(config):
     assert used and used <= keys
     for tool in config.tools:
         if not tool.privilege and tool.cuts:
-            assert f"pp_cg_{tool.key} = {{" in auto, tool.key
-            assert f"AUTO_MODIFIER_NAME_pp_cg_{tool.key}:" in _mod_text(ec.LOC_FILE), tool.key
+            for estate in config.payers(tool):  # one modifier per estate that pays part of the tool's cuts
+                key = ec.auto_key(tool, estate, config)
+                assert f"{key} = {{" in auto, key
+                assert f"AUTO_MODIFIER_NAME_{key}:" in _mod_text(ec.LOC_FILE), key
 
 
 def test_nothing_runs_on_a_schedule_and_no_gold_is_created():
@@ -97,30 +99,57 @@ def test_nothing_runs_on_a_schedule_and_no_gold_is_created():
     effects = _mod_text(ec.EFFECT_FILE)
     # the estate's share leaves its purse; what it cannot cover leaves the owner's
     assert effects.count("multiply = -1") == len(ec.ESTATES)
-    assert effects.count("subtract = scope:pp_cp_share") == len(ec.ESTATES)
+    assert effects.count("subtract = $AMOUNT$") == len(ec.ESTATES)
     assert "add_gold = {" in effects and "add_gold_to_estate" in effects
+    # what the crown pays on top is counted, so a run shows how often a cut ran ahead of the purse
+    for estate in ec.ESTATES:
+        assert f"name = pp_cp_topup_{estate}" in effects
+    assert '"$' not in effects and "$\"" not in effects  # no argument inside a quoted value
 
 
-def test_estates_build_nothing_but_their_own_buildings():
-    from prosper_or_perish_constructor import construction_plan as cp
-    from prosper_or_perish_constructor.building_footprint import owner_blocks
-    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
+def test_estates_build_again_what_the_mod_leaves_open():
+    """2026-12-13 (Jan): the co-payment closes nothing; no production building is open to estates (building_shutdown)."""
+    for path in sorted((MOD / "in_game/common/building_types").glob("*.txt")):
+        text = path.read_text(encoding="utf-8-sig")
+        assert "forbidden_for_estates = yes # estate_copay" not in text, path.name
+    assert "forbidden_for_estates" not in _mod_text(ec.BUILDING_FILE)
+    assert "forbidden_for_estates = yes # building_shutdown" in (MOD / "in_game/common/building_types/zz_pp_iron_mine.txt").read_text(encoding="utf-8-sig")
 
-    vanilla = vanilla_root(REPO, PROJECT)
-    database = cp._database(MOD, vanilla, cp.BUILDING_TYPES)
-    owners = owner_blocks(MOD, vanilla)
-    rest = _mod_text(ec.BUILDING_FILE)
-    open_to_estates = []
-    for name, (keys, _body) in database.items():
-        if "estate" in keys or keys.get("forbidden_for_estates") == "yes":
-            continue
-        # the game reads the mod's own block whatever the file names; the database view may hold vanilla's
-        block = owners.get(name)
-        text = block.path.read_text(encoding="utf-8-sig")[block.open: block.close] if block else ""
-        if "forbidden_for_estates = yes" in text or re.search(rf"TRY_INJECT:{name} = \{{[^\n]*forbidden_for_estates = yes", rest):
-            continue
-        open_to_estates.append(name)
-    assert not open_to_estates, open_to_estates[:10]
+
+def test_a_cut_is_in_the_price_only_as_far_as_its_estate_stands_behind_it(config):
+    """Every price cut is scaled by its payer's factor: satisfaction x purse, both 0..1."""
+    values = _mod_text(ec.VALUE_FILE)
+    for estate in ec.ESTATES:
+        block = re.search(rf"^pp_cp_{estate}_factor = \{{.*?^\}}", values, re.S | re.M).group(0)
+        assert f'"estate_satisfaction(estate_type:{estate}_estate)"' in block
+        assert f"value = pp_cp_{estate}_gold" in block and block.count("max = 1") == 2
+    auto = _mod_text(ec.AUTO_FILE)
+    blocks = re.findall(r"^(pp_cg_\w+) = \{(.*?)^\}", auto, re.S | re.M)
+    assert len(blocks) >= len(config.tools)
+    for key, body in blocks:
+        scale = re.search(r"scales_with = (pp_cg_scale_\w+)", body)
+        assert scale, key
+        line = re.search(rf"^{scale.group(1)} = \{{[^\n]*\}}", values, re.M).group(0)
+        assert re.search(r"= pp_cp_(nobles|clergy|burghers|peasants)_factor \}", line), line
+    assert config.satisfaction_zero < config.satisfaction_full <= 0.5  # the AI holds its estates at 0.5
+    assert config.purse_full > config.reserve
+
+
+def test_a_second_payer_pays_only_its_own_part(config):
+    sides = config.side_payers()
+    assert sides == {"food_stores": "peasants"}
+    values, effects = _mod_text(ec.VALUE_FILE), _mod_text(ec.EFFECT_FILE)
+    for group, estate in sides.items():
+        part = re.search(rf"^pp_cg_part_{group}_{estate} = \{{.*?^\}}", values, re.S | re.M).group(0)
+        tools = [tool for tool in config.tools if tool.payer == estate and group in dict(tool.cuts)]
+        assert part.count("add = {") == len(tools) >= 1
+        assert f"pp_cg_in_{group} = " in _mod_text(ec.TRIGGER_FILE)
+        owner = config.estate_of(group)
+        pay = re.search(rf"^pp_cp_pay_{owner} = \{{.*?^\}}", effects, re.S | re.M).group(0)
+        # the side payer's part is capped by the cut in force and taken off what the group's own estate pays
+        assert f"pp_cp_take_{estate} = {{ AMOUNT = scope:pp_cp_side_{estate} }}" in pay
+        assert f"subtract = scope:pp_cp_side_{estate}" in pay
+        assert "max = scope:pp_cp_cut_now" in re.search(rf"^pp_cp_side_cut_{estate} = \{{.*?^\}}", values, re.S | re.M).group(0)
 
 
 def _groups() -> list[dict[str, str]]:

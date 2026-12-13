@@ -177,6 +177,7 @@ build_time = rural_build_time
     modifier = {
       local_laborers_desired_pop = 3.2 # job_room
       local_lumber_output_modifier = -0.01466 # level scaling (config/level_scaling.toml)
+      local_nobles_estate_power = 0.005 # estate power (config/estate_power.toml)
     }
     construction_demand = basic_construction_needs
 	can_close = no # building_shutdown

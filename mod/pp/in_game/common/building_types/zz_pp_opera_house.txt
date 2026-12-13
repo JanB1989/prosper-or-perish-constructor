@@ -7,6 +7,5 @@ INJECT:opera_house = {
 		local_burghers_desired_pop = 0.8 # job_room
 	}
 	price = pp_cg_town_culture_5_price # estate_copay
-	forbidden_for_estates = yes # estate_copay
 }
 # <<< eu5-building-pipeline:opera_house:building

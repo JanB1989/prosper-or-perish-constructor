@@ -6,6 +6,5 @@ INJECT:bubu_building = {
 	modifier = {
 		local_laborers_desired_pop = 1 # job_room
 	}
-	forbidden_for_estates = yes # estate_copay
 }
 # <<< eu5-building-pipeline:bubu_building:building

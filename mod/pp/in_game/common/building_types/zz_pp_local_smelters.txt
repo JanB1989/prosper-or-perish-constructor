@@ -9,6 +9,5 @@ INJECT:local_smelters = {
 	}
 	price = pp_cg_mines_1_price # estate_copay
 	ai_construct_weight = { value = 0 add = pp_cg_weight_mines } # estate_copay
-	forbidden_for_estates = yes # estate_copay
 }
 # <<< eu5-building-pipeline:local_smelters:building

@@ -150,6 +150,7 @@ modifier = {
     local_maize_output_modifier = 0.02
     local_livestock_output_modifier = 0.01
     local_legumes_output_modifier = -0.00506 # level scaling (config/level_scaling.toml)
+    local_nobles_estate_power = 0.005 # estate power (config/estate_power.toml)
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown

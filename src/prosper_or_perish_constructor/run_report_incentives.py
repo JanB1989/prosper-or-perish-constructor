@@ -45,7 +45,8 @@ CONFIG = Path("config/estate_copay.toml")
 SCOPES: tuple[tuple[str, str, int, int], ...] = (  # id, name, locations from, to
     ("all", "All countries", 1, 10**9), ("s4", "100 and more locations", 100, 10**9), ("s3", "30 to 99 locations", 30, 99),
     ("s2", "5 to 29 locations", 5, 29), ("s1", "Under 5 locations", 1, 4))
-ESTATES = (("nobles", "Nobles", "#b23a3a"), ("burghers", "Burghers", "#2a78d6"), ("clergy", "Clergy", "#eda100"))
+ESTATES = (("nobles", "Nobles", "#b23a3a"), ("burghers", "Burghers", "#2a78d6"), ("clergy", "Clergy", "#eda100"),
+           ("peasants", "Peasants", "#3a8f4a"))
 SMALL_CUT, LARGE_CUT = 0.005, 0.15  # a group's cut in a country: none below the first, large from the second
 MIN_REST = 0.02  # the countries compared against must have built this part of a step's building gold
 HOLDER = 0.25  # a country holds a source for the comparison from this strength (a quarter of a societal value's side)
@@ -332,7 +333,7 @@ def build_incentives_data(run: RunData, dataset: Path, repo: Path, project: Path
             last_size[cid] = max(last_size.get(cid, 0), int(locations))
     per_country = pl.concat(country_rows).group_by("country_id").agg(pl.col("gold_all").sum(), pl.col("paid").sum())
     countries = []
-    for cid, gold_sum, paid_sum in per_country.sort("gold_all", descending=True).head(TOP_COUNTRIES).iter_rows():
+    for cid, gold_sum, paid_sum in per_country.sort(["gold_all", "country_id"], descending=[True, False]).head(TOP_COUNTRIES).iter_rows():
         tag, name = names.get(cid, (None, None))
         countries.append({"name": labels.country(tag, name), "gold": round(gold_sum), "paid": round(paid_sum), "locations": last_size.get(cid, 0)})
 

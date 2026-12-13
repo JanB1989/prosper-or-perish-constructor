@@ -6,6 +6,5 @@ INJECT:moscow_orphanage = {
 	modifier = {
 		local_laborers_desired_pop = 2 # job_room
 	}
-	forbidden_for_estates = yes # estate_copay
 }
 # <<< eu5-building-pipeline:moscow_orphanage:building

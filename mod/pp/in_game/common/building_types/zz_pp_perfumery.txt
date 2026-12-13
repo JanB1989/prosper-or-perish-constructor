@@ -48,6 +48,7 @@ construction_demand = mill_construction
 	modifier = {
 		local_burghers_desired_pop = 0.8 # job_room
 		local_incense_output_modifier = 0.012 # level scaling (config/level_scaling.toml)
+		local_burghers_estate_power = 0.004 # estate power (config/estate_power.toml)
 	}
 	price = pp_cg_learned_crafts_5_price # estate_copay
 	ai_construct_weight = { value = 0 add = pp_cg_weight_learned_crafts_at_incense  add = pp_market_short_incense } # estate_copay

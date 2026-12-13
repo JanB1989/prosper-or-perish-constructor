@@ -6,6 +6,5 @@ INJECT:trans_saharan_trade_outposts = {
 	modifier = {
 		local_burghers_desired_pop = 0.4 # job_room
 	}
-	forbidden_for_estates = yes # estate_copay
 }
 # <<< eu5-building-pipeline:trans_saharan_trade_outposts:building

@@ -85,6 +85,7 @@ construction_demand = village_construction
 modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
 	local_cloth_output_modifier = 0.006 # level scaling (config/level_scaling.toml)
+	local_nobles_estate_power = 0.005 # estate power (config/estate_power.toml)
 }
 # Non-raw producer: double price and triple level cost (2026-09-30, urbanisation brake).
 increase_per_level_cost = 0.18

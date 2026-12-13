@@ -6,6 +6,5 @@ INJECT:trade_company_governance = {
 	modifier = {
 		local_burghers_desired_pop = 0.8 # job_room
 	}
-	forbidden_for_estates = yes # estate_copay
 }
 # <<< eu5-building-pipeline:trade_company_governance:building

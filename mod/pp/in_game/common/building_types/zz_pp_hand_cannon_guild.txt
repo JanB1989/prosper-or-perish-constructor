@@ -40,6 +40,7 @@ construction_demand = guild_construction
 modifier = {
 	local_burghers_desired_pop = 1 # job_room
 	local_firearms_output_modifier = 0.006 # level scaling (config/level_scaling.toml)
+	local_burghers_estate_power = 0.005 # estate power (config/estate_power.toml)
 }
 # Non-raw producer: double price and triple level cost (2026-09-30, urbanisation brake).
 increase_per_level_cost = 0.236

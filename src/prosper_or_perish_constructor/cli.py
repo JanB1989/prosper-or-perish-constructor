@@ -2395,6 +2395,12 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
     from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root as _copay_vanilla_root
 
     print(estate_copay.summary(estate_copay.apply(repo, project, mod_root, _copay_vanilla_root(repo, project))), flush=True)
+    from prosper_or_perish_constructor import estate_power
+
+    power = estate_power.apply(repo, mod_root, _copay_vanilla_root(repo, project))  # reads the co-payment's group table
+    if power.problems:
+        raise SystemExit("estate power (config/estate_power.toml):\n" + "\n".join(f"- {p}" for p in power.problems))
+    print(estate_power.summary(power), flush=True)
     _ensure_price_cost_modifier_assets(mod_root)
     _install_good_icons(repo, project, mod_root)
     from prosper_or_perish_constructor import cap_tooltips, stored_food

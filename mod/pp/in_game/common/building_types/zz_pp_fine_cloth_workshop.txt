@@ -113,6 +113,7 @@ increase_per_level_cost = 0.06
 modifier = {
 	local_burghers_desired_pop = 1.148 # job_room
 	local_fine_cloth_output_modifier = 0.015 # level scaling (config/level_scaling.toml)
+	local_burghers_estate_power = 0.00574 # estate power (config/estate_power.toml)
 }
 raw_modifier = {
     local_pp_fine_cloth_line_levels = 1  # manufacturing tiers 2026-10-06: line levels for the town rights

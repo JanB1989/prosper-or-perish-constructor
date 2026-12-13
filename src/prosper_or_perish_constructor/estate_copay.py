@@ -571,7 +571,7 @@ pp_cp_{estate}_factor = {{
 	value = 0
 	if = {{
 		limit = {{ country_has_estate = estate_type:{estate}_estate }}
-		value = "estate_satisfaction(estate_type:{estate}_estate)"
+		value = "estate_satisfaction:{estate}_estate"
 		subtract = {_num(config.satisfaction_zero)}
 		multiply = {_num(sat_slope)}
 		min = 0

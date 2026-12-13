@@ -46,7 +46,7 @@ pp_cp_nobles_factor = {
 	value = 0
 	if = {
 		limit = { country_has_estate = estate_type:nobles_estate }
-		value = "estate_satisfaction(estate_type:nobles_estate)"
+		value = "estate_satisfaction:nobles_estate"
 		subtract = 0.3
 		multiply = 6.66667
 		min = 0
@@ -83,7 +83,7 @@ pp_cp_clergy_factor = {
 	value = 0
 	if = {
 		limit = { country_has_estate = estate_type:clergy_estate }
-		value = "estate_satisfaction(estate_type:clergy_estate)"
+		value = "estate_satisfaction:clergy_estate"
 		subtract = 0.3
 		multiply = 6.66667
 		min = 0
@@ -120,7 +120,7 @@ pp_cp_burghers_factor = {
 	value = 0
 	if = {
 		limit = { country_has_estate = estate_type:burghers_estate }
-		value = "estate_satisfaction(estate_type:burghers_estate)"
+		value = "estate_satisfaction:burghers_estate"
 		subtract = 0.3
 		multiply = 6.66667
 		min = 0
@@ -157,7 +157,7 @@ pp_cp_peasants_factor = {
 	value = 0
 	if = {
 		limit = { country_has_estate = estate_type:peasants_estate }
-		value = "estate_satisfaction(estate_type:peasants_estate)"
+		value = "estate_satisfaction:peasants_estate"
 		subtract = 0.3
 		multiply = 6.66667
 		min = 0

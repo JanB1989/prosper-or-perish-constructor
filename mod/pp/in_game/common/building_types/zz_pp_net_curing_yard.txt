@@ -2,7 +2,7 @@
 net_curing_yard = {
 is_foreign = no
 increase_per_level_cost = 0.043
-price = pp_net_curing_yard_price
+price = pp_cg_farms_2_price # estate_copay was pp_net_curing_yard_price
 max_levels = fish_capacity_max_net_curing_yard
 pop_type = peasants
 category = village_category

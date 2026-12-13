@@ -6,7 +6,7 @@ INJECT:arts_academy = {
 	modifier = {
 		local_burghers_desired_pop = 0.4 # job_room
 	}
-	price = pp_cp_burghers_p_building_age_3_discovery_price # estate_copay
+	price = pp_cg_town_culture_4_price # estate_copay
 	forbidden_for_estates = yes # estate_copay
 }
 # <<< eu5-building-pipeline:arts_academy:building

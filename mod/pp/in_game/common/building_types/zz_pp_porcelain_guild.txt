@@ -42,7 +42,7 @@ custom_tags = {
 construction_demand = guild_construction
 # Non-raw producer: double price and triple level cost (2026-09-30, urbanisation brake).
 increase_per_level_cost = 0.236
-price = pp_porcelain_guild_price
+price = pp_cg_wares_1_price # estate_copay was pp_porcelain_guild_price
 modifier = {
 	local_burghers_desired_pop = 1 # job_room
 	local_porcelain_output_modifier = 0.03 # level scaling (config/level_scaling.toml)
@@ -52,9 +52,6 @@ raw_modifier = {
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-ai_construct_weight = {
-    value = 0
-    add = pp_market_short_porcelain
-}
+	ai_construct_weight = { value = 0 add = pp_cg_weight_wares_at_porcelain  add = pp_market_short_porcelain } # estate_copay
 }
 # <<< eu5-building-pipeline:porcelain_guild:building

@@ -21,7 +21,7 @@ REPLACE:terraces = {
       category = building_maintenance
     }
   }
-  price = pp_terraces_price
+  price = pp_cg_land_works_2_price # estate_copay was pp_terraces_price
   location_potential = {
     OR = {
       topography = mountains

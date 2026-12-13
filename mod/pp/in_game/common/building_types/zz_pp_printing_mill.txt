@@ -87,6 +87,7 @@ ai_construct_weight = {
     value = 0
     if = { limit = { has_building = building_type:printing_manufactory } add = 200 }
     divide = { value = scope:owner.monthly_income_total add = 10 }
+	add = pp_cg_weight_mills_at_books # estate_copay
     add = pp_market_short_books
 }
 	can_close = no # building_shutdown
@@ -95,6 +96,6 @@ ai_construct_weight = {
 		local_laborers_desired_pop = 4.64 # job_room
 		local_books_output_modifier = 0.021 # level scaling (config/level_scaling.toml)
 	}
-	price = pp_cp_nobles_p_building_age_6_revolutions_price # estate_copay
+	price = pp_cg_mills_4_price # estate_copay
 }
 # <<< eu5-building-pipeline:printing_mill:building

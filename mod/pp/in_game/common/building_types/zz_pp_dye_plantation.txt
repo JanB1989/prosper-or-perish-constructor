@@ -94,10 +94,7 @@ modifier = {
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-	price = pp_cp_nobles_p_building_age_1_traditions_price # estate_copay
-ai_construct_weight = {
-    value = 0
-    add = pp_market_short_dyes
-}
+	price = pp_cg_plantations_1_price # estate_copay
+	ai_construct_weight = { value = 0 add = pp_cg_weight_plantations_at_dyes  add = pp_market_short_dyes } # estate_copay
 }
 # <<< eu5-building-pipeline:dye_plantation:building

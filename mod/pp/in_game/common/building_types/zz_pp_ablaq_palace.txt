@@ -40,7 +40,7 @@ custom_tags = {
 }
 # Non-raw producer: double price and triple level cost (2026-09-30, urbanisation brake).
 increase_per_level_cost = 0.146
-price = pp_ablaq_palace_price
+price = pp_cg_textiles_1_price # estate_copay was pp_ablaq_palace_price
 unique_production_methods = {
     pp_ablaq_palace_ablaq_palace_maintenance = {
         icon_type = building_type
@@ -66,9 +66,6 @@ unique_production_methods = {
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-ai_construct_weight = {
-    value = 0
-    add = pp_market_short_silk
-}
+	ai_construct_weight = { value = 0 add = pp_cg_weight_textiles_at_silk  add = pp_market_short_silk } # estate_copay
 }
 # <<< eu5-building-pipeline:ablaq_palace:building

@@ -41,6 +41,24 @@ def _stockpile_building_gold(gold: float) -> float:
 
     return float(tier_lines.final_gold(gold * 1.5, tier_lines.load_config(ROOT / "constructor.toml")))
 MOD_ROOT = ROOT / "mod" / "pp"
+
+
+def _own_price(buildings: dict, building: str) -> str | None:
+    """The building's own price key (None = the age price): the estate co-payment (estate_copay.py) writes its
+    group's key, with the same gold, into the building's block."""
+    from prosper_or_perish_constructor.estate_copay import own_price_keys
+
+    own = own_price_keys(MOD_ROOT)
+    return own[building] if building in own else buildings[building]["price"]
+
+
+def _own_price_kind(buildings: dict, building: str) -> str:
+    from prosper_or_perish_constructor.estate_copay import own_price_keys
+
+    own = own_price_keys(MOD_ROOT)
+    if building in own:
+        return "explicit" if own[building] else "baseline_age"
+    return buildings[building]["price_kind"]
 ESTATE_PRIVILEGE_ADJUSTMENTS = (
     MOD_ROOT / "in_game" / "common" / "estate_privileges" / "pp_estate_privilege_adjustments.txt"
 )
@@ -1627,7 +1645,7 @@ def test_water_control_capacity_buildings_use_scaled_gold_prices() -> None:
     }
 
     for building, (price_key, gold) in expected_prices.items():
-        assert buildings[building]["price"] == price_key
+        assert _own_price(buildings, building) == price_key
         # branch stockpile-prices: every building price x1.5 x1.30, rounded to 5 (prices/zz_pp_building_price_stockpile.txt)
         assert buildings[building]["price_gold"] == _stockpile_building_gold(gold)
 
@@ -2333,19 +2351,16 @@ def test_cookshop_building_line_has_resolved_prices() -> None:
 
     # [building_price_brake]: the Cookshop pays its own price key, 40 gold since 2026-10-01 (75 on 2026-09-30, the brake's 100)
     # Branch stockpile-prices: every building price x1.5 x1.30, rounded to 5 (prices/zz_pp_building_price_stockpile.txt).
-    assert buildings["cookshop"]["price"] == "pp_cookshop_price"
-    assert buildings["cookshop"]["effective_price"] == "pp_cookshop_price"
+    assert _own_price(buildings, "cookshop") == "pp_cookshop_price"
     assert buildings["cookshop"]["effective_price_gold"] == _stockpile_building_gold(40.0)
     assert buildings["cookshop"]["price_kind"] == "explicit"
 
-    assert buildings["public_kitchen"]["price"] == "pp_public_kitchen_price"
-    assert buildings["public_kitchen"]["effective_price"] == "pp_public_kitchen_price"
+    assert _own_price(buildings, "public_kitchen") == "pp_public_kitchen_price"
     assert buildings["public_kitchen"]["effective_price_gold"] == 140.0   # [tier_lines.price_overrides] 100 x price_factor (farm set 2026-12-08)
     assert buildings["public_kitchen"]["price_kind"] == "explicit"
 
-    assert buildings["tavern"]["price"] == "pp_tavern_price"
+    assert _own_price(buildings, "tavern") == "pp_tavern_price"
     assert buildings["tavern"]["price_gold"] == _stockpile_building_gold(70.0)  # doubled 2026-10-01: the expensive urban option
-    assert buildings["tavern"]["effective_price"] == "pp_tavern_price"
     assert buildings["tavern"]["effective_price_gold"] == _stockpile_building_gold(70.0)  # doubled 2026-10-01: the expensive urban option
     assert buildings["tavern"]["price_kind"] == "explicit"
 
@@ -2410,11 +2425,11 @@ def test_normalized_production_sites_use_unit_employment_and_baseline_prices() -
         expected = _rendered_employment(buildings[building]["pop_type"], unit(building))
         assert buildings[building]["employment_size"] == expected, building
         if building in braked or building in tiered:
-            assert buildings[building]["price"] == f"pp_{building}_price", building
-            assert buildings[building]["price_kind"] == "explicit", building
+            assert _own_price(buildings, building) == f"pp_{building}_price", building
+            assert _own_price_kind(buildings, building) == "explicit", building
         else:
-            assert buildings[building]["price"] is None, building
-            assert buildings[building]["price_kind"] == "baseline_age", building
+            assert _own_price(buildings, building) is None, building
+            assert _own_price_kind(buildings, building) == "baseline_age", building
 
     # the Tavern stays a one-pop market; the harbour Yard employs about 200 burghers per level (test value 2026-09-26)
     for building, price, employment in (
@@ -2423,8 +2438,8 @@ def test_normalized_production_sites_use_unit_employment_and_baseline_prices() -
     ):
         victualling_yard = buildings[building]
         assert victualling_yard["employment_size"] == employment
-        assert victualling_yard["price"] == price
-        assert victualling_yard["price_kind"] == "explicit"
+        assert _own_price(buildings, building) == price
+        assert _own_price_kind(buildings, building) == "explicit"
 
 
 def test_victuals_have_no_pop_demand() -> None:

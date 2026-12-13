@@ -4,7 +4,7 @@ REPLACE:clay_pit = {
     startup_ramp_target = rural_startup_ramp_target
     is_foreign = no
 increase_per_level_cost = 0.023
-price = pp_clay_pit_price
+price = pp_cg_mines_1_price # estate_copay was pp_clay_pit_price
     max_levels = rural_building_cap
     pop_type = laborers
 
@@ -66,9 +66,6 @@ unique_production_methods = {
       local_laborers_desired_pop = 3.2 # job_room
       local_clay_output_modifier = -0.00834 # level scaling (config/level_scaling.toml)
     }
-ai_construct_weight = {
-    value = 0
-    add = pp_market_short_clay
-}
+	ai_construct_weight = { value = 0 add = pp_cg_weight_mines_at_clay  add = pp_market_short_clay } # estate_copay
 }
 # <<< eu5-building-pipeline:clay_pit:building

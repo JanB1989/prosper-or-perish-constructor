@@ -3,7 +3,7 @@ REPLACE:granary = {
     audio_tier = 2
     is_foreign = no
     max_levels = pp_granary_cap
-    price = pp_granary_price
+    price = pp_cg_food_stores_6_price # estate_copay was pp_granary_price
     pop_type = laborers
     # 2026-12-02 (Jan): 50 laborers a level (was 0.25): 3-14 % of Granary levels stood unstaffed where no laborer was
     # idle, and an unstaffed Granary gives no capacity (its capacity sits in modifier, scaled by staffing)

@@ -89,16 +89,13 @@ unique_production_methods = {
 }
 construction_demand = manufactory_construction
 increase_per_level_cost = 0.068
-price = pp_winery_manufactory_price
+price = pp_cg_drink_3_price # estate_copay was pp_winery_manufactory_price
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
 	modifier = {
 		local_burghers_desired_pop = 1.168 # job_room
 		local_wine_output_modifier = 0.0108 # level scaling (config/level_scaling.toml)
 	}
-ai_construct_weight = {
-    value = 0
-    add = pp_market_short_wine
-}
+	ai_construct_weight = { value = 0 add = pp_cg_weight_drink_at_wine  add = pp_market_short_wine } # estate_copay
 }
 # <<< eu5-building-pipeline:winery_manufactory:building

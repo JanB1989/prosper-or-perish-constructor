@@ -2090,10 +2090,10 @@ cut = 0.5
 [debug_overlay]
 enabled = []
 
-# Estate co-payment of crown constructions (test branch estate-copay, 2026-12-12; estate_copay.py): the estates pay
-# max_cut x (1 - crown power) of the price of the buildings their people work in; none while an estate holds less
-# than reserve gold.
+# Estate co-payment of crown constructions (test branch estate-copay, 2026-12-12; estate_copay.py): an estate pays the
+# price cut a country's choices give on a group of buildings (groups and tools: config/estate_copay.toml). max_cut =
+# the most all cuts on one group may add up to; an estate keeps reserve gold (the crown pays what it cannot cover).
 [estate_copay]
-max_cut = 0.5
+max_cut = 0.75
 reserve = 50
 upgrade_term = -0.4

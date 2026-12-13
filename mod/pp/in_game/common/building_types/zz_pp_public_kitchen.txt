@@ -2,7 +2,7 @@
 public_kitchen = {
 	is_foreign = no
 increase_per_level_cost = 0.059
-price = pp_public_kitchen_price
+price = pp_cg_food_stores_4_price # estate_copay was pp_public_kitchen_price
 	max_levels = cookshop_max_level
 	pop_type = laborers
     employment_size = 0.8   # [building_scaling.employment_cut] reference 1

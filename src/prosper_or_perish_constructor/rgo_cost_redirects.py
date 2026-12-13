@@ -234,6 +234,9 @@ def classify_pop_rgo_building_cost_targets(
     raw_material_methods = _raw_material_methods(profile)
     priced_keys = _pp_price_keys(mod_root)
     non_rgo = _non_rgo_priced_buildings(mod_root)
+    from prosper_or_perish_constructor.estate_copay import own_price_keys
+
+    own_keys = own_price_keys(mod_root)
     targets: list[RgoBuildingCostTarget] = []
     unpriced: dict[str, tuple[str, ...]] = {}
     unclassified_priced: dict[str, str] = {}
@@ -243,6 +246,8 @@ def classify_pop_rgo_building_cost_targets(
             continue
         methods = _classify_building_methods(entry.key, entry.value, raw_material_methods)
         price_key = _scalar_string(_last_value(entry.value, "price"))
+        if entry.key in own_keys:
+            price_key = own_keys[entry.key]
         if methods and price_key and price_key in priced_keys and entry.key not in non_rgo:
             targets.append(
                 RgoBuildingCostTarget(
@@ -763,7 +768,11 @@ def _pp_price_keys(mod_root: Path) -> set[str]:
     if not prices_root.is_dir():
         return set()
     keys: set[str] = set()
+    from prosper_or_perish_constructor.estate_copay import PRICE_FILE
+
     for path in sorted(prices_root.glob("pp_*.txt")):
+        if path.name == PRICE_FILE.name:
+            continue  # the co-payment's group keys copy other keys' gold; the redirects read each building's own key
         text = path.read_text(encoding="utf-8-sig", errors="replace")
         for match in re.finditer(r"(?m)^\s*(pp_[A-Za-z0-9_]+_price)\s*=", text):
             keys.add(match.group(1))

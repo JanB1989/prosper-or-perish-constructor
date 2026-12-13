@@ -6,7 +6,6 @@ INJECT:monument_torre_de_hercules = {
 	modifier = {
 		local_burghers_desired_pop = 0.4 # job_room
 	}
-	price = pp_cp_burghers_p_building_age_1_traditions_price # estate_copay
 	forbidden_for_estates = yes # estate_copay
 }
 # <<< eu5-building-pipeline:monument_torre_de_hercules:building

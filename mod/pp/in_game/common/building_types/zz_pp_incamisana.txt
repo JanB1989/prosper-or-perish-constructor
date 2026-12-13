@@ -1,7 +1,7 @@
 ﻿# >>> eu5-building-pipeline:incamisana:building
 REPLACE:incamisana = {
 audio_tier = 3
-price = pp_incamisana_price
+price = pp_cg_hospitals_4_price # estate_copay was pp_incamisana_price
 is_special = yes
 is_foreign = no
 is_indestructible = yes

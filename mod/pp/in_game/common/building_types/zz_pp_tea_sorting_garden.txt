@@ -2,7 +2,7 @@
 tea_sorting_garden = {
 is_foreign = no
 increase_per_level_cost = 0.024
-price = pp_tea_sorting_garden_price
+price = pp_cg_plantations_4_price # estate_copay was pp_tea_sorting_garden_price
 max_levels = farm_capacity_max_tea_sorting_garden
 # 2026-12-11 (Jan): peasants, like the Tea Garden since 2026-12-09. Test game 51a7e529, 1819: 108 levels in East
 # Asia, 43 staffed, a handful of idle laborers and thousands of idle peasants at their sites. 0.8 = the laborers'
@@ -113,9 +113,6 @@ modifier = {
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-ai_construct_weight = {
-    value = 0
-    add = pp_market_short_tea
-}
+	ai_construct_weight = { value = 0 add = pp_cg_weight_plantations_at_tea  add = pp_market_short_tea } # estate_copay
 }
 # <<< eu5-building-pipeline:tea_sorting_garden:building

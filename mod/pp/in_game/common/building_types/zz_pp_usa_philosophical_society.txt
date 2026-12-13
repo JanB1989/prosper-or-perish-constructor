@@ -6,7 +6,7 @@ INJECT:usa_philosophical_society = {
 	modifier = {
 		local_burghers_desired_pop = 0.4 # job_room
 	}
-	price = pp_cp_burghers_p_building_age_1_traditions_price # estate_copay
+	price = pp_cg_town_culture_2_price # estate_copay
 	forbidden_for_estates = yes # estate_copay
 }
 # <<< eu5-building-pipeline:usa_philosophical_society:building

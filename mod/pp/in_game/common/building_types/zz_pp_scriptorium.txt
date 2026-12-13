@@ -51,7 +51,7 @@ unique_production_methods = {
 construction_demand = guild_construction
 # Non-raw producer: double price and triple level cost (2026-09-30, urbanisation brake).
 increase_per_level_cost = 0.198
-price = pp_scriptorium_price
+price = pp_cg_schools_4_price # estate_copay was pp_scriptorium_price
 modifier = {
 	local_books_output_modifier = 0.0075 # level scaling (config/level_scaling.toml)
 }

@@ -58,10 +58,7 @@ increase_per_level_cost = 0.054
 		local_laborers_desired_pop = 3.2 # job_room
 		local_dyes_output_modifier = 0.0144 # level scaling (config/level_scaling.toml)
 	}
-	price = pp_cp_nobles_p_building_age_6_revolutions_price # estate_copay
-ai_construct_weight = {
-    value = 0
-    add = pp_market_short_dyes
-}
+	price = pp_cg_mills_4_price # estate_copay
+	ai_construct_weight = { value = 0 add = pp_cg_weight_mills_at_dyes  add = pp_market_short_dyes } # estate_copay
 }
 # <<< eu5-building-pipeline:dyes_mill:building

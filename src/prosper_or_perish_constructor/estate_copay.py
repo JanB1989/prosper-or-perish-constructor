@@ -1,21 +1,22 @@
-"""Estate co-payment of crown constructions (test branch ``estate-copay``, Jan 2026-12-12).
+"""Estate co-payment of crown constructions (test branch ``estate-copay``; Jan 2026-12-12, groups 2026-12-13).
 
-Estates build nothing themselves. Instead the crown (AI or player) sees a lower price for the buildings of an estate's
-people, and that estate pays exactly the cut out of its purse when a level is ordered:
+Estates build nothing themselves. Instead a country's choices (societal values, estate privileges, ...) can make a
+group of buildings cheaper for the crown, and the estate behind that group pays exactly the cut out of its purse when a
+level is ordered. The AI's builder and a player's automatic builder see the cut price and need nothing else.
 
-- clergy buildings: the clergy; burgher buildings: the burghers; noble, laborer and peasant buildings: the nobles.
-  Buildings without workers, soldier and slave buildings, foreign buildings and the estates' own buildings get no help.
-- The cut grows as crown power falls: ``max_cut`` x (1 - crown power), in ``STEPS`` steps. An estate below
-  ``reserve`` gold gives none.
-- The cut is a country modifier on price keys, so each estate's buildings need price keys nobody else uses: a
-  building keeps its own key where all its users belong to one estate, else it gets a copy
-  ``pp_cp_<estate>_<key>_price`` with the same gold. The lines go into the building's own mod block (the engine
-  ignores an inject into a block the mod replaces); buildings the mod does not touch get a TRY_INJECT in one
-  generated file.
+- ``config/estate_copay.toml`` names the **groups** (a set of buildings and the estate that pays for it: farms, mines,
+  glass and pottery works, schools ...) and the **tools** (what gives which group which cut). A building is in the
+  first group whose rule matches it; buildings in no group get no help. The estates' own buildings, foreign buildings
+  and buildings whose price is not gold alone are never covered.
+- A cut is a country modifier on a price key, so every group has price keys of its own: one per gold price found in
+  the group (``pp_cg_<group>_<n>_price``). The pass writes the key into each building's own mod block (the engine
+  ignores an inject into a block the mod replaces); buildings the mod does not touch get a TRY_INJECT in one file.
 - The payment runs on the game's construction hook (once per ordered level, before the engine takes the price). It
-  rebuilds the full price in script and takes full x the cut in force; what the purse cannot cover the crown pays on
-  top, so no gold is created. The modifiers are set again at every construction start of the country and once at game
-  start; nothing runs on a schedule.
+  rebuilds the full price in script, reads the cut in force from the building's price key and takes full x cut from
+  the estate; what the purse cannot cover (it keeps ``reserve`` gold) the crown pays on top, so no gold is created.
+  Nothing runs on a schedule and nothing is set at game start.
+- A tool may also add a term to the group's ``ai_construct_weight`` (script value ``pp_cg_weight_<group>``, location
+  scope), for cases where the cut alone does not move the builder.
 - A cancelled construction gives the estate nothing back (the crown gets the engine's refund of its own part).
 
 Engine facts behind it: memory ``estate-copay-construction``; private ``construction_hook_1410.md``,
@@ -26,51 +27,171 @@ from __future__ import annotations
 
 import re
 import tomllib
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from prosper_or_perish_constructor import construction_plan as cp
 from prosper_or_perish_constructor.building_footprint import BUILDING_TYPES_RELATIVE, owner_blocks
 
+CONFIG = Path("config/estate_copay.toml")
 BUILDING_FILE = Path("in_game/common/building_types/zzz_pp_estate_copay.txt")
 PRICE_FILE = Path("in_game/common/prices/pp_estate_copay_prices.txt")
-MODIFIER_FILE = Path("main_menu/common/static_modifiers/pp_estate_copay.txt")
 VALUE_FILE = Path("in_game/common/script_values/pp_estate_copay.txt")
 TRIGGER_FILE = Path("in_game/common/scripted_triggers/pp_estate_copay.txt")
 EFFECT_FILE = Path("in_game/common/scripted_effects/pp_estate_copay.txt")
 ON_ACTION_FILE = Path("in_game/common/on_action/pp_estate_copay.txt")
+AUTO_FILE = Path("in_game/common/auto_modifiers/pp_estate_copay.txt")
+PRIVILEGE_FILE = Path("in_game/common/estate_privileges/zz_pp_estate_copay.txt")
 LOC_FILE = Path("main_menu/localization/english/pp_estate_copay_l_english.yml")
-GENERATED = (BUILDING_FILE, PRICE_FILE, MODIFIER_FILE, VALUE_FILE, TRIGGER_FILE, EFFECT_FILE, ON_ACTION_FILE, LOC_FILE)
+OLD_FILES = (Path("main_menu/common/static_modifiers/pp_estate_copay.txt"),
+             Path("in_game/common/societal_values/zz_pp_estate_copay.txt"))
+GENERATED = (BUILDING_FILE, PRICE_FILE, VALUE_FILE, TRIGGER_FILE, EFFECT_FILE, ON_ACTION_FILE, AUTO_FILE,
+             PRIVILEGE_FILE, LOC_FILE)
 
 PRICES = Path("in_game/common/prices")
-ESTATE_OF_POP = {"clergy": "clergy", "burghers": "burghers", "nobles": "nobles", "laborers": "nobles", "peasants": "nobles"}
+# pop types whose buildings a group may hold (the group names the estate that pays)
+COVERED_POPS = ("clergy", "burghers", "nobles", "laborers", "peasants", "soldiers")
 ESTATES = ("nobles", "clergy", "burghers")
 ESTATE_NAME = {"nobles": "Nobles", "clergy": "Clergy", "burghers": "Burghers"}
-STEPS = 10
-HEADER = "# Generated by estate_copay.py (ppc build). Do not edit.\n"
+ROMAN = ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI")
+HEADER = "# Generated by estate_copay.py (ppc build) from config/estate_copay.toml. Do not edit.\n"
+
+
+@dataclass(frozen=True)
+class Group:
+    key: str
+    name: str
+    estate: str
+    pops: tuple[str, ...] = ()
+    categories: tuple[str, ...] = ()
+    goods: tuple[str, ...] = ()
+    names: tuple[str, ...] = ()
+    not_names: tuple[str, ...] = ()
+
+    def matches(self, name: str, pop: str, category: str, good: str) -> bool:
+        if name in self.not_names:
+            return False
+        if name in self.names:
+            return True
+        if not (self.pops or self.categories or self.goods):
+            return False
+        if self.pops and pop not in self.pops:
+            return False
+        if self.categories and category not in self.categories:
+            return False
+        if self.goods and good not in self.goods:
+            return False
+        return True
+
+
+@dataclass(frozen=True)
+class Tool:
+    """One source of cuts and score terms: an automatic country modifier (``privilege`` False) or a new estate
+    privilege that carries the lines itself (``privilege`` True)."""
+
+    key: str
+    name: str
+    desc: str = ""
+    trigger: str = ""  # country scope; empty = always
+    societal: tuple[str, str] | None = None  # (societal value, side): scales 0..1 with how far the country stands there
+    axis: str = ""  # tools on one axis never hold together (the two sides of a societal value)
+    cuts: tuple[tuple[str, float], ...] = ()
+    weights: tuple[tuple[str, float], ...] = ()
+    privilege: bool = False
+    estate: str = ""
+    modifiers: tuple[tuple[str, str], ...] = ()
+    potential: str = ""
+    allow: str = ""
+
+    @property
+    def condition(self) -> str:
+        if self.privilege:
+            return f"has_estate_privilege = estate_privilege:{self.key}"
+        if self.societal:
+            value, side = self.societal
+            # a value the country does not hold yet (later ages) reads as a large negative number
+            return (f"has_societal_value = societal_value_type:{value} "
+                    f"societal_value:{value} {'<' if side == 'left' else '>'} 0")
+        return self.trigger
+
+    @property
+    def scale(self) -> str:
+        return f"pp_cg_scale_{self.key}" if self.societal else ""
 
 
 @dataclass(frozen=True)
 class Config:
-    max_cut: float = 0.5
-    reserve: float = 50.0
-    upgrade_term: float = -0.4
+    reserve: float
+    upgrade_term: float
+    max_cut: float
+    groups: tuple[Group, ...]
+    tools: tuple[Tool, ...]
+    no_weight: frozenset[str] = frozenset()
 
 
 @dataclass
 class Result:
     covered: dict[str, list[str]] = field(default_factory=dict)
-    copies: int = 0
+    keys: int = 0
     skipped: dict[str, str] = field(default_factory=dict)
+    ungrouped: list[str] = field(default_factory=list)
     forbidden: int = 0
     files_changed: int = 0
     blocks_written: int = 0
+    tools: int = 0
+    weights_skipped: list[str] = field(default_factory=list)
 
 
-def load_config(project: Path) -> Config:
-    data = tomllib.loads(project.read_text(encoding="utf-8")).get("estate_copay", {})
-    return Config(max_cut=float(data.get("max_cut", 0.5)), reserve=float(data.get("reserve", 50.0)),
-                  upgrade_term=float(data.get("upgrade_term", -0.4)))
+def load_config(repo: Path, project: Path) -> Config:
+    settings = tomllib.loads(project.read_text(encoding="utf-8")).get("estate_copay", {})
+    data = tomllib.loads((repo / CONFIG).read_text(encoding="utf-8"))
+    groups = []
+    for key, raw in data.get("groups", {}).items():
+        match = raw.get("match", {})
+        groups.append(Group(key=key, name=raw["name"], estate=raw["estate"], pops=tuple(match.get("pops", ())),
+                            categories=tuple(match.get("categories", ())), goods=tuple(match.get("goods", ())),
+                            names=tuple(match.get("names", ())), not_names=tuple(match.get("not_names", ()))))
+    known = {group.key for group in groups}
+    tools = []
+    for kind in ("tool", "privilege"):
+        for raw in data.get(kind, []):
+            cuts = tuple(sorted((str(k), float(v)) for k, v in raw.get("cuts", {}).items()))
+            weights = tuple(sorted((str(k), float(v)) for k, v in raw.get("weights", {}).items()))
+            unknown = [k for k, _v in cuts + weights if k not in known]
+            if unknown:
+                raise ValueError(f"estate_copay {kind} {raw['key']}: unknown group(s) {unknown}")
+            societal = raw.get("societal")
+            tools.append(Tool(key=raw["key"], name=raw["name"], desc=raw.get("desc", ""), trigger=raw.get("trigger", ""),
+                              societal=(societal["value"], societal["side"]) if societal else None,
+                              axis=raw.get("axis", societal["value"] if societal else ""), cuts=cuts, weights=weights,
+                              privilege=kind == "privilege", estate=raw.get("estate", ""),
+                              modifiers=tuple((str(k), str(v)) for k, v in raw.get("modifiers", {}).items()),
+                              potential=raw.get("potential", ""), allow=raw.get("allow", "")))
+    max_cut = float(settings.get("max_cut", 0.6))
+    cut_scale = float(data.get("settings", {}).get("cut_scale", 1.0))
+    weight_per_cut = float(data.get("settings", {}).get("weight_per_cut", 0.0))
+    weight_groups = set(data.get("settings", {}).get("weight_groups", ()))
+    if weight_groups - known:
+        raise ValueError(f"estate_copay settings: unknown weight_groups {sorted(weight_groups - known)}")
+    scaled = []
+    for tool in tools:
+        cuts = tuple((group, round(cut * cut_scale, 3)) for group, cut in tool.cuts)
+        weights = dict((group, round(cut * weight_per_cut, 3)) for group, cut in cuts
+                       if weight_per_cut and (not weight_groups or group in weight_groups))
+        weights.update(dict(tool.weights))
+        scaled.append(replace(tool, cuts=cuts, weights=tuple(sorted(weights.items()))))
+    tools = scaled
+    for group in known:
+        worst: dict[str, float] = {}
+        for tool in tools:
+            cut = dict(tool.cuts).get(group, 0.0)
+            axis = tool.axis or tool.key
+            worst[axis] = max(worst.get(axis, 0.0), cut)
+        if sum(worst.values()) > max_cut + 1e-9:
+            raise ValueError(f"estate_copay: cuts on group {group} can add up to {sum(worst.values()):.2f}, above max_cut {max_cut}")
+    return Config(reserve=float(settings.get("reserve", 50.0)), upgrade_term=float(settings.get("upgrade_term", -0.4)),
+                  max_cut=max_cut, groups=tuple(groups), tools=tuple(tools),
+                  no_weight=frozenset(data.get("settings", {}).get("no_weight_buildings", ())))
 
 
 def _num(value: float) -> str:
@@ -102,39 +223,68 @@ def _gold_only(price_keys: dict[str, str]) -> float | None:
         return None
 
 
-def plan(repo: Path, project: Path, mod_root: Path, vanilla_root: Path):
-    """(building -> (estate, price key), copies: new key -> gold, skipped, obsolete: building -> predecessors,
-    costs, all building keys that may get forbidden_for_estates)."""
+def _main_good(body: str) -> str:
+    goods = re.findall(r"\bproduced\s*=\s*([A-Za-z0-9_]+)", body)
+    if not goods:
+        return ""
+    counts: dict[str, int] = {}
+    for good in goods:
+        counts[good] = counts.get(good, 0) + 1
+    return max(counts, key=lambda good: (counts[good], -goods.index(good)))
+
+
+@dataclass
+class Plan:
+    assigned: dict[str, tuple[str, str]]  # building -> (group, price key)
+    keys: dict[str, float]  # price key -> gold
+    group_keys: dict[str, list[str]]  # group -> its price keys, rising gold
+    skipped: dict[str, str]
+    ungrouped: list[str]
+    obsolete: dict[str, list[str]]
+    open_to_estates: list[str]
+    rows: list[dict]
+
+
+def plan(repo: Path, project: Path, mod_root: Path, vanilla_root: Path, config: Config) -> Plan:
     database = cp._database(mod_root, vanilla_root, cp.BUILDING_TYPES)
     prices = cp._database(mod_root, vanilla_root, PRICES)
-    costs, _used = cp.building_costs(mod_root, vanilla_root, database)
     baseline = _baseline_keys(repo, project)
-    wanted: dict[str, tuple[str, str]] = {}
     skipped: dict[str, str] = {}
-    users: dict[str, set[str]] = {}
-    for name, (keys, _body) in database.items():
-        key = keys.get("price") or baseline.get(name) or ""
-        estate = ESTATE_OF_POP.get(keys.get("pop_type", ""), "")
-        owner = "own" if "estate" in keys else "foreign" if keys.get("is_foreign") == "yes" else estate or "crown"
-        users.setdefault(key, set()).add(owner)
-        if owner not in ESTATES:
+    ungrouped: list[str] = []
+    members: dict[str, list[tuple[str, float]]] = {group.key: [] for group in config.groups}
+    rows: list[dict] = []
+    for name, (keys, body) in sorted(database.items()):
+        pop = keys.get("pop_type", "")
+        if "estate" in keys or keys.get("is_foreign") == "yes" or pop not in COVERED_POPS:
             continue
+        key = keys.get("price") or baseline.get(name) or ""
         if not key or key not in prices:
             skipped[name] = "no price key"
-        elif _gold_only(prices[key][0]) is None:
-            skipped[name] = "price is not gold alone"
-        else:
-            wanted[name] = (estate, key)
-    assigned: dict[str, tuple[str, str]] = {}
-    copies: dict[str, float] = {}
-    for name, (estate, key) in sorted(wanted.items()):
-        if users[key] == {estate} and "price" in database[name][0]:
-            assigned[name] = (estate, key)
             continue
-        stem = key[:-6] if key.endswith("_price") else key
-        copy = f"pp_cp_{estate}_{stem}_price"
-        copies[copy] = _gold_only(prices[key][0])
-        assigned[name] = (estate, copy)
+        gold = _gold_only(prices[key][0])
+        if gold is None:
+            skipped[name] = "price is not gold alone"
+            continue
+        good = _main_good(body)
+        category = keys.get("category", "").removesuffix("_category")
+        group = next((g for g in config.groups if g.matches(name, pop, category, good)), None)
+        rows.append({"building": name, "pop": pop, "category": category, "good": good, "gold": gold,
+                     "group": group.key if group else ""})
+        if group is None:
+            ungrouped.append(name)
+            continue
+        members[group.key].append((name, gold))
+    assigned: dict[str, tuple[str, str]] = {}
+    all_keys: dict[str, float] = {}
+    group_keys: dict[str, list[str]] = {}
+    for group in config.groups:
+        golds = sorted({gold for _name, gold in members[group.key]})
+        key_of = {gold: f"pp_cg_{group.key}_{index + 1}_price" for index, gold in enumerate(golds)}
+        group_keys[group.key] = [key_of[gold] for gold in golds]
+        for gold in golds:
+            all_keys[key_of[gold]] = gold
+        for name, gold in members[group.key]:
+            assigned[name] = (group.key, key_of[gold])
     obsolete: dict[str, list[str]] = {}
     for name in assigned:
         found = re.findall(r"^\s*obsolete\s*=\s*([A-Za-z0-9_]+)", database[name][1], re.MULTILINE)
@@ -143,22 +293,23 @@ def plan(repo: Path, project: Path, mod_root: Path, vanilla_root: Path):
             obsolete[name] = found
     open_to_estates = sorted(name for name, (keys, _b) in database.items()
                              if "estate" not in keys and keys.get("forbidden_for_estates") != "yes")
-    return assigned, copies, skipped, obsolete, costs, open_to_estates
-
-
-def _probe(estate: str) -> str:
-    return f"pp_cp_{estate}_probe_price"
+    return Plan(assigned, all_keys, group_keys, skipped, ungrouped, obsolete, open_to_estates, rows)
 
 
 MARKER = "# estate_copay"
 _ADDED_RE = re.compile(r"^[ \t]*(?:price|forbidden_for_estates)[ \t]*=[ \t]*\S+[ \t]*# estate_copay[ \t]*\n", re.MULTILINE)
 _CHANGED_RE = re.compile(r"^(?P<head>[ \t]*(?:price|forbidden_for_estates)[ \t]*=[ \t]*)\S+[ \t]*# estate_copay was (?P<old>\S+)[ \t]*$",
                          re.MULTILINE)
+_WEIGHT_LINE_RE = re.compile(r"^[ \t]*add = pp_cg_weight_\w+[ \t]*# estate_copay[ \t]*\n", re.MULTILINE)
+_WEIGHT_BLOCK_RE = re.compile(r"^[ \t]*ai_construct_weight = \{ value = 0 add = pp_cg_weight_\w+ \}[ \t]*# estate_copay[ \t]*\n",
+                              re.MULTILINE)
 
 
 def strip(text: str) -> str:
     """The building file without this pass's lines (added lines removed, changed lines back to their value)."""
     text = _ADDED_RE.sub("", text)
+    text = _WEIGHT_LINE_RE.sub("", text)
+    text = _WEIGHT_BLOCK_RE.sub("", text)
     return _CHANGED_RE.sub(lambda m: m.group("head") + m.group("old"), text)
 
 
@@ -186,9 +337,53 @@ def _set_top_level(body: str, key: str, value: str) -> str:
     return head + ("" if head.endswith("\n") or not head else "\n") + f"\t{key} = {value} {MARKER}\n"
 
 
+def _add_weight(body: str, value: str) -> str:
+    """Ends the block's ``ai_construct_weight`` with ``add = value`` (a new block when the building has none)."""
+    depth = 0
+    offset = 0
+    start = None
+    for line in body.splitlines(keepends=True):
+        code = line.split("#", 1)[0]
+        if start is None and depth == 0 and re.match(r"^[ \t]*ai_construct_weight[ \t]*=[ \t]*\{", code):
+            start = depth
+            inner = depth + code.count("{") - code.count("}")
+            if inner == depth:  # a one-line block
+                close = offset + line.rindex("}")
+                return body[:close] + f"add = {value} " + body[close:]
+        elif start is not None and depth + code.count("{") - code.count("}") == start:
+            close = offset + code.rindex("}")
+            line_start = offset
+            return body[:line_start] + f"\tadd = {value} {MARKER}\n" + body[line_start:close] + body[close:]
+        depth += code.count("{") - code.count("}")
+        offset += len(line)
+    head = body.rstrip(" \t")
+    return head + ("" if head.endswith("\n") or not head else "\n") + \
+        f"\tai_construct_weight = {{ value = 0 add = {value} }} {MARKER}\n"
+
+
+def own_price_keys(mod_root: Path) -> dict[str, str | None]:
+    """building -> the price key its own mod block carries without this pass (None = none of its own, the age price).
+    Only buildings whose price line this pass wrote."""
+    found: dict[str, str | None] = {}
+    for path in _mod_building_files(mod_root):
+        name = ""
+        depth = 0
+        for line in path.read_text(encoding="utf-8-sig").splitlines():
+            code = line.split("#", 1)[0]
+            if depth == 0:
+                head = re.match(r"^(?:[A-Z_]+:)?([A-Za-z0-9_]+)[ \t]*=[ \t]*\{", code)
+                if head:
+                    name = head.group(1)
+            elif depth == 1 and MARKER in line and re.match(r"^[ \t]*price[ \t]*=", code):
+                changed = _CHANGED_RE.match(line)
+                found[name] = changed.group("old") if changed else None
+            depth += code.count("{") - code.count("}")
+    return found
+
+
 def strip_all(mod_root: Path) -> None:
-    """Takes this pass's lines and price copies out of the build, so the passes before it see every building with its
-    own price (the RGO cost redirects would otherwise aim at the shared copies). Called first in finalize."""
+    """Takes this pass's lines and price keys out of the build, so the passes before it see every building with its
+    own price. Called first in finalize."""
     for relative in (BUILDING_FILE, PRICE_FILE):
         (mod_root / relative).unlink(missing_ok=True)
     for path in _mod_building_files(mod_root):
@@ -198,30 +393,42 @@ def strip_all(mod_root: Path) -> None:
             path.write_text(clean, encoding="utf-8-sig", newline="\n")
 
 
-def building_lines(assigned, copies, open_to_estates) -> dict[str, list[tuple[str, str]]]:
+def weight_value(group: str, good: str) -> str:
+    """The script value a building of the group adds to its weight: priced by its main good where it has one."""
+    return f"pp_cg_weight_{group}_at_{good}" if good else f"pp_cg_weight_{group}"
+
+
+def building_lines(found: Plan, weighted: set[str], no_weight: frozenset[str] = frozenset()) -> dict[str, list[tuple[str, str]]]:
     lines: dict[str, list[tuple[str, str]]] = {}
-    for name in sorted(set(assigned) | set(open_to_estates)):
+    goods = {row["building"]: row["good"] for row in found.rows}
+    for name in sorted(set(found.assigned) | set(found.open_to_estates)):
         wanted = []
-        if name in assigned and assigned[name][1] in copies:
-            wanted.append(("price", assigned[name][1]))
-        if name in open_to_estates:
+        if name in found.assigned:
+            wanted.append(("price", found.assigned[name][1]))
+            if found.assigned[name][0] in weighted and name not in no_weight:
+                wanted.append(("__weight__", weight_value(found.assigned[name][0], goods.get(name, ""))))
+        if name in found.open_to_estates:
             wanted.append(("forbidden_for_estates", "yes"))
         if wanted:
             lines[name] = wanted
     return lines
 
 
-def write_buildings(mod_root: Path, vanilla_root: Path, lines: dict[str, list[tuple[str, str]]]) -> tuple[str, int]:
-    """Writes the lines into the buildings' own mod blocks; returns the TRY_INJECT file for the rest and the number of
-    mod blocks written."""
+def write_buildings(mod_root: Path, vanilla_root: Path, lines: dict[str, list[tuple[str, str]]]) -> tuple[str, int, list[str]]:
+    """Writes the lines into the buildings' own mod blocks; returns the TRY_INJECT file for the rest, the number of
+    mod blocks written and the buildings whose weight term could not be written (not a mod block)."""
     owners = owner_blocks(mod_root, vanilla_root)
     edits: dict[Path, list] = {}
-    rest = [HEADER, "# Buildings the mod does not touch: estates build none of them; each estate's buildings carry a price\n"
-            "# key only that estate's cut touches. The mod's own buildings carry these lines in their blocks.\n"]
+    no_weight: list[str] = []
+    rest = [HEADER, "# Buildings the mod does not touch: estates build none of them; a grouped building carries its group's\n"
+            "# price key. The mod's own buildings carry these lines in their blocks.\n"]
     for name, wanted in lines.items():
         block = owners.get(name)
         if block is None or block.path.name == BUILDING_FILE.name:
-            rest.append(f"TRY_INJECT:{name} = {{ {' '.join(f'{k} = {v}' for k, v in wanted)} }}\n")
+            plain = [(k, v) for k, v in wanted if k != "__weight__"]
+            if len(plain) != len(wanted):
+                no_weight.append(name)
+            rest.append(f"TRY_INJECT:{name} = {{ {' '.join(f'{k} = {v}' for k, v in plain)} }}\n")
         else:
             edits.setdefault(block.path, []).append((block, wanted))
     written = 0
@@ -230,46 +437,26 @@ def write_buildings(mod_root: Path, vanilla_root: Path, lines: dict[str, list[tu
         for block, wanted in sorted(items, key=lambda item: -item[0].open):
             body = text[block.open + 1: block.close]
             for key, value in wanted:
-                body = _set_top_level(body, key, value)
+                body = _add_weight(body, value) if key == "__weight__" else _set_top_level(body, key, value)
             text = text[: block.open + 1] + body + text[block.close:]
             written += 1
         path.write_text(text, encoding="utf-8-sig", newline="\n")
-    return "".join(rest), written
+    return "".join(rest), written, no_weight
 
 
-def render_prices(copies: dict[str, float]) -> str:
-    lines = [HEADER, "# Copies of shared price keys, one per estate, and one probe key per estate that no building uses\n"
-             "# (the payment reads the cut in force from it).\n"]
-    for estate in ESTATES:
-        lines.append(f"{_probe(estate)} = {{ gold = 1 }}\n")
-    for key, gold in sorted(copies.items()):
+def render_prices(found: Plan) -> str:
+    lines = [HEADER, "# One price key per group and gold price: a cut on it touches that group's buildings only.\n"]
+    for key, gold in sorted(found.keys.items()):
         lines.append(f"{key} = {{ gold = {_num(gold)} }}\n")
     return "".join(lines)
 
 
-def render_modifiers(assigned, config: Config) -> str:
-    lines = [HEADER]
-    for estate in ESTATES:
-        keys = sorted({key for owner, key in assigned.values() if owner == estate} | {_probe(estate)})
-        for step in range(1, STEPS + 1):
-            cut = _num(-config.max_cut * step / STEPS)
-            lines.append(f"pp_cp_{estate}_{step} = {{\n\tgame_data = {{ category = country }}\n")
-            lines.extend(f"\t{key}_cost_modifier = {cut}\n" for key in keys)
-            lines.append("}\n")
-    return "".join(lines)
+def _key_trigger(key: str) -> str:
+    return f"pp_cg_on_{key.removesuffix('_price')}"
 
 
-def render_values(config: Config) -> str:
+def render_values(found: Plan, config: Config) -> str:
     out = [HEADER, f"""
-# Country scope: the step of the price cut the estates offer, 0..{STEPS}: the lower crown power, the more they pay.
-pp_cp_step = {{
-	value = 1
-	subtract = "estate_power(estate_type:crown_estate)"
-	multiply = {STEPS}
-	round = yes
-	min = 0
-	max = {STEPS}
-}}
 pp_cp_reserve = {{ value = {_num(config.reserve)} }}
 
 # Building scope: the full gold price of the level being ordered, as the engine works it out before any price cut.
@@ -299,44 +486,74 @@ pp_cp_full_price = {{
 """]
     for estate in ESTATES:
         out.append(f"""
+# Country scope: what the {estate} can give right now (their purse above the reserve).
 pp_cp_{estate}_gold = {{
 	value = 0
 	if = {{
 		limit = {{ country_has_estate = estate_type:{estate}_estate }}
 		value = "estate(estate_type:{estate}_estate).estate_gold"
-	}}
-}}
-# The cut in force for the {estate}' buildings (what the engine applies to today's orders).
-pp_cp_{estate}_cut = {{
-	value = 0
-	subtract = modifier:{_probe(estate)}_cost_modifier
-	min = 0
-	max = 1
-}}
-pp_cp_{estate}_wanted_step = {{
-	value = 0
-	if = {{
-		limit = {{
-			country_has_estate = estate_type:{estate}_estate
-			pp_cp_{estate}_gold >= pp_cp_reserve
-		}}
-		value = pp_cp_step
+		subtract = pp_cp_reserve
+		min = 0
 	}}
 }}
 """)
+    out.append("\n# Country scope, one per price key: the cut in force on it (what the engine applies to today's orders).\n")
+    for key in sorted(found.keys):
+        out.append(f"pp_cg_cut_{key.removesuffix('_price')} = {{ value = 0 subtract = modifier:{key}_cost_modifier min = 0 max = {_num(config.max_cut)} }}\n")
+    out.append("\n# Building scope: the cut in force for this building.\npp_cp_cut = {\n\tvalue = 0\n")
+    for index, key in enumerate(sorted(found.keys)):
+        stem = key.removesuffix("_price")
+        out.append(f"\t{'if' if index == 0 else 'else_if'} = {{ limit = {{ {_key_trigger(key)} = yes }} owner ?= {{ add = pp_cg_cut_{stem} }} }}\n")
+    out.append("}\n")
+    scaled = [tool for tool in config.tools if tool.societal]
+    if scaled:
+        out.append("\n# Country scope, one per societal value side: 0..1, how far the country stands on that side.\n")
+    for tool in scaled:
+        value, side = tool.societal
+        out.append(f"{tool.scale} = {{ value = societal_value:{value} multiply = {'-0.01' if side == 'left' else '0.01'} min = 0 max = 1 }}\n")
+    weighted = sorted({group for tool in config.tools for group, _v in tool.weights})
+    if weighted:
+        out.append("\n# Location scope, one per group: what the owner's choices add to the builder's score for the group's buildings.\n")
+    for group in weighted:
+        out.append(f"pp_cg_weight_{group} = {{\n\tvalue = 0\n\tif = {{\n\t\tlimit = {{ exists = owner }}\n\t\towner = {{\n")
+        for tool in config.tools:
+            amount = dict(tool.weights).get(group)
+            if amount is None:
+                continue
+            add = f"add = {{ value = {_num(amount)} multiply = {tool.scale} }}" if tool.scale else f"add = {_num(amount)}"
+            out.append(f"\t\t\tif = {{ limit = {{ {tool.condition or 'always = yes'} }} {add} }}\n")
+        out.append("\t\t}\n\t}\n}\n")
+    priced = sorted({(group, row["good"]) for row in found.rows for group in [row["group"]]
+                     if group in weighted and row["good"] and row["building"] not in config.no_weight})
+    if priced:
+        out.append("\n# Location scope, one per group and main good: the group's term x the good's price in the location's market\n"
+                   "# against its default price (0 to 2). A good that sells dear pulls the builder, a glutted one does not.\n")
+    for group, good in priced:
+        out.append(f"pp_cg_weight_{group}_at_{good} = {{\n\tvalue = 0\n\tif = {{\n\t\tlimit = {{ exists = market }}\n"
+                   f"\t\tadd = pp_cg_weight_{group}\n"
+                   f"\t\tmultiply = {{ value = \"market.market_price(goods:{good})\" divide = \"default_price(goods:{good})\" min = 0 max = 2 }}\n"
+                   "\t}\n}\n")
     return "".join(out)
 
 
-def render_triggers(assigned, obsolete) -> str:
+def render_triggers(found: Plan, config: Config) -> str:
     out = [HEADER]
+    by_key: dict[str, list[str]] = {}
+    for name, (_group, key) in found.assigned.items():
+        by_key.setdefault(key, []).append(name)
+    out.append("\n# Building scope, one per price key: the building is charged on that key.\n")
+    for key in sorted(by_key):
+        tests = " ".join(f"building_type = building_type:{name}" for name in sorted(by_key[key]))
+        out.append(f"{_key_trigger(key)} = {{ OR = {{ {tests} }} }}\n")
+    estate_of = {group.key: group.estate for group in config.groups}
     for estate in ESTATES:
-        names = sorted(name for name, (owner, _key) in assigned.items() if owner == estate)
-        tests = "\n".join(f"\t\tbuilding_type = building_type:{name}" for name in names)
+        keys = sorted(key for key in by_key if estate_of[next(g for n, (g, k) in found.assigned.items() if k == key)] == estate)
+        tests = "\n".join(f"\t\t{_key_trigger(key)} = yes" for key in keys) or "\t\talways = no"
         out.append(f"\n# Building scope: a building the {estate} help pay for.\npp_cp_is_{estate}_building = {{\n\tOR = {{\n{tests}\n\t}}\n}}\n")
     out.append("\n# Building scope: the building replaces an older one that stands here (the engine's upgrade price term).\n"
                "pp_cp_is_upgrade_here = {\n\tOR = {\n\t\talways = no\n")
-    for name in sorted(obsolete):
-        olds = " ".join(f"building_type = building_type:{old}" for old in obsolete[name])
+    for name in sorted(found.obsolete):
+        olds = " ".join(f"building_type = building_type:{old}" for old in found.obsolete[name])
         out.append(f"\t\tAND = {{ building_type = building_type:{name} location = {{ any_buildings_in_location = {{ "
                    f"OR = {{ {olds} }} building_level >= 1 }} }} }}\n")
     out.append("\t}\n}\n")
@@ -348,17 +565,18 @@ def _pay(estate: str) -> str:
 # Building scope, once per ordered level: the {estate} pay the cut the owner is about to get; the owner pays what
 # their purse cannot cover.
 pp_cp_pay_{estate} = {{
-	building_type = {{ save_temporary_scope_as = pp_cplan_btype }}
-	location = {{ pp_cplan_btype_data = yes }}
-	save_temporary_scope_value_as = {{
-		name = pp_cp_share
-		value = {{
-			value = pp_cp_full_price
-			owner ?= {{ multiply = pp_cp_{estate}_cut }}
-		}}
-	}}
+	save_temporary_scope_value_as = {{ name = pp_cp_cut_now value = pp_cp_cut }}
 	if = {{
-		limit = {{ scope:pp_cp_share > 0.001 }}
+		limit = {{ scope:pp_cp_cut_now > 0.001 }}
+		building_type = {{ save_temporary_scope_as = pp_cplan_btype }}
+		location = {{ pp_cplan_btype_data = yes }}
+		save_temporary_scope_value_as = {{
+			name = pp_cp_share
+			value = {{
+				value = pp_cp_full_price
+				multiply = scope:pp_cp_cut_now
+			}}
+		}}
 		owner = {{
 			save_temporary_scope_value_as = {{
 				name = pp_cp_from_estate
@@ -385,6 +603,11 @@ pp_cp_pay_{estate} = {{
 					subtract = scope:pp_cp_share
 				}}
 			}}
+			if = {{
+				limit = {{ NOT = {{ has_variable = pp_cp_paid_{estate} }} }}
+				set_variable = {{ name = pp_cp_paid_{estate} value = 0 }}
+				set_variable = {{ name = pp_cp_orders_{estate} value = 0 }}
+			}}
 			change_variable = {{ name = pp_cp_paid_{estate} add = scope:pp_cp_from_estate }}
 			change_variable = {{ name = pp_cp_orders_{estate} add = 1 }}
 		}}
@@ -393,42 +616,8 @@ pp_cp_pay_{estate} = {{
 """
 
 
-def _refresh(estate: str) -> str:
-    removes = "".join(
-        f"\t\t\tif = {{ limit = {{ has_country_modifier = pp_cp_{estate}_{step} }} remove_country_modifier = pp_cp_{estate}_{step} }}\n"
-        for step in range(1, STEPS + 1))
-    adds = "".join(
-        f"\t\t\t{'if' if step == 1 else 'else_if'} = {{ limit = {{ scope:pp_cp_new = {step} }} "
-        f"add_country_modifier = {{ modifier = pp_cp_{estate}_{step} years = -1 }} }}\n"
-        for step in range(1, STEPS + 1))
-    return f"""
-	save_temporary_scope_value_as = {{ name = pp_cp_new value = pp_cp_{estate}_wanted_step }}
-	if = {{
-		limit = {{ NOT = {{ var:pp_cp_step_{estate} = scope:pp_cp_new }} }}
-		if = {{
-			limit = {{ var:pp_cp_step_{estate} > 0 }}
-{removes}		}}
-		if = {{
-			limit = {{ scope:pp_cp_new > 0 }}
-{adds}		}}
-		set_variable = {{ name = pp_cp_step_{estate} value = scope:pp_cp_new }}
-	}}
-"""
-
-
 def render_effects() -> str:
-    out = [HEADER]
-    out.extend(_pay(estate) for estate in ESTATES)
-    init = "".join(
-        f"\tif = {{ limit = {{ NOT = {{ has_variable = pp_cp_step_{estate} }} }} "
-        f"set_variable = {{ name = pp_cp_step_{estate} value = 0 }} "
-        f"set_variable = {{ name = pp_cp_paid_{estate} value = 0 }} "
-        f"set_variable = {{ name = pp_cp_orders_{estate} value = 0 }} }}\n" for estate in ESTATES)
-    out.append("\n# Country scope: set each estate's price cut from crown power and its purse. Called at every construction\n"
-               "# the country starts and once at game start.\npp_cp_refresh = {\n" + init)
-    out.extend(_refresh(estate) for estate in ESTATES)
-    out.append("}\n")
-    return "".join(out)
+    return HEADER + "".join(_pay(estate) for estate in ESTATES)
 
 
 def render_on_actions() -> str:
@@ -437,7 +626,7 @@ def render_on_actions() -> str:
         for index, estate in enumerate(ESTATES))
     return HEADER + f"""
 # The game calls this for every construction a country orders, once per level (root = the building), before it takes
-# the price. The owner's variables exist from its first call of pp_cp_refresh.
+# the price.
 on_building_construction_started = {{
 	on_actions = {{
 		pp_cp_on_construction_started
@@ -448,73 +637,120 @@ pp_cp_on_construction_started = {{
 	effect = {{
 		if = {{
 			limit = {{ exists = owner }}
-			owner = {{
-				if = {{ limit = {{ NOT = {{ has_variable = pp_cp_step_nobles }} }} pp_cp_refresh = yes }}
-			}}
-{pays}			owner = {{ pp_cp_refresh = yes }}
-		}}
-	}}
-}}
-
-on_game_start = {{
-	on_actions = {{
-		delay = {{ days = 2 }}
-		pp_cp_game_start
-	}}
-}}
-
-pp_cp_game_start = {{
-	effect = {{
-		every_country = {{
-			pp_cp_refresh = yes
-		}}
+{pays}		}}
 	}}
 }}
 """
 
 
-def render_loc() -> str:
+def _cut_lines(tool: Tool, found: Plan, indent: str) -> str:
+    lines = []
+    for group, cut in tool.cuts:
+        for key in found.group_keys.get(group, []):
+            lines.append(f"{indent}{key}_cost_modifier = {_num(-cut)}\n")
+    for key, value in tool.modifiers:
+        lines.append(f"{indent}{key} = {value}\n")
+    return "".join(lines)
+
+
+def render_auto(found: Plan, config: Config) -> str:
+    out = [HEADER, "# Price cuts a country's choices give; the estate behind each group pays them (estate_copay.py).\n"]
+    for tool in config.tools:
+        if tool.privilege or not _cut_lines(tool, found, ""):
+            continue
+        out.append(f"\npp_cg_{tool.key} = {{\n")
+        if tool.condition:
+            out.append(f"\tpotential_trigger = {{ {tool.condition} }}\n")
+        if tool.scale:
+            out.append(f"\tscales_with = {tool.scale}\n")
+        out.append(_cut_lines(tool, found, "\t") + "}\n")
+    return "".join(out)
+
+
+def render_privileges(found: Plan, config: Config) -> str:
+    out = [HEADER, "# Privileges under which an estate pays part of the price of a group of buildings (estate_copay.py).\n"]
+    for tool in config.tools:
+        if not tool.privilege:
+            continue
+        out.append(f"\n{tool.key} = {{\n\testate = {tool.estate}_estate\n")
+        if tool.potential:
+            out.append(f"\tpotential = {{ {tool.potential} }}\n")
+        if tool.allow:
+            out.append(f"\tallow = {{ {tool.allow} }}\n")
+        out.append(f"\tcountry_modifier = {{\n{_cut_lines(tool, found, chr(9) * 2)}\t}}\n}}\n")
+    return "".join(out)
+
+
+def render_loc(found: Plan, config: Config) -> str:
     lines = ["l_english:\n"]
-    for estate in ESTATES:
-        for step in range(1, STEPS + 1):
-            lines.append(f' STATIC_MODIFIER_NAME_pp_cp_{estate}_{step}: "{ESTATE_NAME[estate]} Help Pay for Buildings"\n')
-            lines.append(f' STATIC_MODIFIER_DESC_pp_cp_{estate}_{step}: "The {ESTATE_NAME[estate]} pay part of the price of '
-                         f'buildings their people work in. The weaker the crown, the more they pay. They stop while their purse is nearly empty."\n')
+    members: dict[str, list[str]] = {}
+    for name, (_group, key) in found.assigned.items():
+        members.setdefault(key, []).append(name)
+    for group in config.groups:
+        keys = found.group_keys.get(group.key, [])
+        for index, key in enumerate(keys):
+            step = f" {ROMAN[index]}" if len(keys) > 1 and index < len(ROMAN) else ""
+            names = ", ".join(f"[ShowBuildingTypeName('{name}')|e]" for name in sorted(members.get(key, []))[:12])
+            more = " and others" if len(members.get(key, [])) > 12 else ""
+            lines.append(f' {key}: "{group.name}{step}"\n')
+            lines.append(f' MODIFIER_TYPE_NAME_{key}_cost_modifier: "{group.name} Cost{step}"\n')
+            lines.append(f' MODIFIER_TYPE_DESC_{key}_cost_modifier: "Changes the price of {names}{more}. The '
+                         f'{ESTATE_NAME[group.estate]} pay what the crown saves."\n')
+    for tool in config.tools:
+        if tool.privilege:
+            lines.append(f' {tool.key}: "{tool.name}"\n')
+            lines.append(f' {tool.key}_desc: "{tool.desc}"\n')
+        else:
+            lines.append(f' STATIC_MODIFIER_NAME_pp_cg_{tool.key}: "{tool.name}"\n')
+            lines.append(f' STATIC_MODIFIER_DESC_pp_cg_{tool.key}: "{tool.desc}"\n')
     return "".join(lines)
 
 
 def apply(repo: Path, project: Path, mod_root: Path, vanilla_root: Path) -> Result:
-    config = load_config(project)
+    config = load_config(repo, project)
     kept = {relative: (mod_root / relative).read_text(encoding="utf-8-sig") for relative in GENERATED
             if (mod_root / relative).is_file()}
-    # the plan reads the build as it is without this pass (else the copies would look like the buildings' own keys)
+    for relative in OLD_FILES:
+        (mod_root / relative).unlink(missing_ok=True)
+    # the plan reads the build as it is without this pass (else the group keys would look like the buildings' own)
     strip_all(mod_root)
-    assigned, copies, skipped, obsolete, _costs, open_to_estates = plan(repo, project, mod_root, vanilla_root)
-    rest, written = write_buildings(mod_root, vanilla_root, building_lines(assigned, copies, open_to_estates))
+    found = plan(repo, project, mod_root, vanilla_root, config)
+    weighted = {group for tool in config.tools for group, _v in tool.weights}
+    rest, written, no_weight = write_buildings(mod_root, vanilla_root, building_lines(found, weighted, config.no_weight))
     texts = {
         BUILDING_FILE: rest,
-        PRICE_FILE: render_prices(copies),
-        MODIFIER_FILE: render_modifiers(assigned, config),
-        VALUE_FILE: render_values(config),
-        TRIGGER_FILE: render_triggers(assigned, obsolete),
+        PRICE_FILE: render_prices(found),
+        VALUE_FILE: render_values(found, config),
+        TRIGGER_FILE: render_triggers(found, config),
         EFFECT_FILE: render_effects(),
         ON_ACTION_FILE: render_on_actions(),
-        LOC_FILE: render_loc(),
+        AUTO_FILE: render_auto(found, config),
+        PRIVILEGE_FILE: render_privileges(found, config),
+        LOC_FILE: render_loc(found, config),
     }
-    result = Result(copies=len(copies), skipped=skipped, forbidden=len(open_to_estates), blocks_written=written)
-    for estate in ESTATES:
-        result.covered[estate] = sorted(name for name, (owner, _k) in assigned.items() if owner == estate)
+    result = Result(keys=len(found.keys), skipped=found.skipped, ungrouped=found.ungrouped,
+                    forbidden=len(found.open_to_estates), blocks_written=written, tools=len(config.tools),
+                    weights_skipped=no_weight)
+    for group in config.groups:
+        result.covered[group.key] = sorted(name for name, (owner, _k) in found.assigned.items() if owner == group.key)
     for relative, text in texts.items():
         path = mod_root / relative
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8-sig", newline="\n")
         if kept.get(relative) != text:
             result.files_changed += 1
+    table = repo / "artifacts" / "data" / "estate_copay" / "groups.csv"
+    table.parent.mkdir(parents=True, exist_ok=True)
+    table.write_text("building,pop,category,good,gold,group\n" + "".join(
+        f"{row['building']},{row['pop']},{row['category']},{row['good']},{_num(row['gold'])},{row['group']}\n"
+        for row in found.rows), encoding="utf-8")
     return result
 
 
 def summary(result: Result) -> str:
-    covered = ", ".join(f"{estate} {len(names)}" for estate, names in result.covered.items())
-    return (f"Estate co-payment: buildings covered: {covered}; {result.copies} price key copies; "
-            f"{result.forbidden} more buildings closed to estates; {result.blocks_written} mod blocks written; {len(result.skipped)} skipped "
+    covered = ", ".join(f"{group} {len(names)}" for group, names in result.covered.items())
+    return (f"Estate co-payment: {sum(len(n) for n in result.covered.values())} buildings in {len(result.covered)} groups "
+            f"({covered}); {result.keys} price keys; {result.tools} tools; {len(result.ungrouped)} in no group; "
+            f"{result.forbidden} more buildings closed to estates; {result.blocks_written} mod blocks written; "
+            f"{len(result.skipped)} skipped; {len(result.weights_skipped)} weight terms not written "
             f"({result.files_changed} files changed).")

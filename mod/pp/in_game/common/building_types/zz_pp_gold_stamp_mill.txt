@@ -2,7 +2,7 @@
 gold_stamp_mill = {
 is_foreign = no
 increase_per_level_cost = 0.05
-price = pp_gold_stamp_mill_price
+price = pp_cg_mines_5_price # estate_copay was pp_gold_stamp_mill_price
 max_levels = pp_rural_building_cap_tier_1_site_goods_gold_age_4
 pop_type = laborers
 employment_size = 0.88   # [building_scaling.employment_cut] reference 1.1
@@ -103,9 +103,6 @@ modifier = {
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-ai_construct_weight = {
-    value = 0
-    add = pp_market_short_goods_gold
-}
+	ai_construct_weight = { value = 0 add = pp_cg_weight_mines_at_goods_gold  add = pp_market_short_goods_gold } # estate_copay
 }
 # <<< eu5-building-pipeline:gold_stamp_mill:building

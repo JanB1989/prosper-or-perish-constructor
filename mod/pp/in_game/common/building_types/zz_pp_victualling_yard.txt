@@ -7,7 +7,7 @@ max_levels = victualling_yard_max_level
 pop_type = burghers
 # about 400 burghers per level (2026-12-09, Jan: doubled from 0.2)
 employment_size = 0.4
-price = pp_victualling_yard_price
+price = pp_cg_victualling_2_price # estate_copay was pp_victualling_yard_price
 category = consumer_goods_category
 custom_tags = { pp_food_security_priority pp_food_distribution_priority }
 icon = victualling_yard
@@ -30,6 +30,7 @@ ai_construct_weight = {
   value = 0
   if = { limit = { has_building = building_type:purveyors_store } add = 200 }
   divide = { value = scope:owner.monthly_income_total add = 10 }
+	add = pp_cg_weight_victualling_at_victuals # estate_copay
     add = pp_market_short_victuals
 }
 # Harbour sites (pp_victuals_site_triggers.txt, generated from config/victuals_logistics.json) and, since

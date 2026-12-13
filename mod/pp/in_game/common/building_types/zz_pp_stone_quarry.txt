@@ -4,7 +4,7 @@ audio_tier = 1
 startup_ramp_target = rural_startup_ramp_target
 is_foreign = no
 increase_per_level_cost = 0.023
-price = pp_stone_quarry_price
+price = pp_cg_mines_1_price # estate_copay was pp_stone_quarry_price
 max_levels = rural_building_cap
 pop_type = laborers
 employment_size = 0.8   # [building_scaling.employment_cut] reference 1
@@ -70,9 +70,6 @@ construction_demand = basic_construction_needs
 		local_laborers_desired_pop = 3.2 # job_room
 		local_stone_output_modifier = -0.00834 # level scaling (config/level_scaling.toml)
 	}
-ai_construct_weight = {
-    value = 0
-    add = pp_market_short_stone
-}
+	ai_construct_weight = { value = 0 add = pp_cg_weight_mines_at_stone  add = pp_market_short_stone } # estate_copay
 }
 # <<< eu5-building-pipeline:stone_quarry:building

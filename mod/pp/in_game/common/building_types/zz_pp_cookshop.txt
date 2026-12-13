@@ -10,7 +10,7 @@ cookshop = {
 # margin (dish 1.08, drink 1.2, at any store); its food is the flat local_monthly_food in its modifier, which
 # follows staffing and the inputs it gets, not the store.
 increase_per_level_cost = 0.059
-price = pp_cookshop_price
+price = pp_cg_food_stores_2_price # estate_copay was pp_cookshop_price
 	max_levels = cookshop_max_level
 	pop_type = laborers
 	employment_size = 0.8   # [building_scaling.employment_cut] reference 1

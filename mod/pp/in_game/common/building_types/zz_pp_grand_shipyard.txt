@@ -50,5 +50,6 @@ REPLACE:grand_shipyard = {
     }
     can_close = no # building_shutdown
     ai_forbid_shutdown = yes # building_shutdown
+	price = pp_cg_ports_5_price # estate_copay
 }
 # <<< eu5-building-pipeline:grand_shipyard:building

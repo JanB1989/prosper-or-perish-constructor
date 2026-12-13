@@ -70,15 +70,12 @@ modifier = {
 }
 # Non-raw producer: double price and triple level cost (2026-09-30, urbanisation brake).
 increase_per_level_cost = 0.142
-price = pp_rural_glassmaker_price
+price = pp_cg_mills_2_price # estate_copay was pp_rural_glassmaker_price
 raw_modifier = {
     local_pp_glass_line_levels = 1  # manufacturing tiers 2026-10-06: line levels for the town rights
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-ai_construct_weight = {
-    value = 0
-    add = pp_market_short_glass
-}
+	ai_construct_weight = { value = 0 add = pp_cg_weight_mills_at_glass  add = pp_market_short_glass } # estate_copay
 }
 # <<< eu5-building-pipeline:rural_glassmaker:building

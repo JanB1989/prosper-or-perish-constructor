@@ -117,9 +117,10 @@ modifier = {
 ai_construct_weight = {
   # heavily built locations at low market access first (flat, ppc logistics)
   value = pp_logistics_urgency_weight
+	add = pp_cg_weight_carriers_at_logistics # estate_copay
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-	price = pp_cp_nobles_p_building_age_1_traditions_price # estate_copay
+	price = pp_cg_carriers_1_price # estate_copay
 }
 # <<< eu5-building-pipeline:river_boatmen_yard:building

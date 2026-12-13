@@ -7,7 +7,8 @@ INJECT:local_smelters = {
 	modifier = {
 		local_laborers_desired_pop = 1 # job_room
 	}
-	price = pp_cp_nobles_p_building_age_1_traditions_price # estate_copay
+	price = pp_cg_mines_1_price # estate_copay
+	ai_construct_weight = { value = 0 add = pp_cg_weight_mines } # estate_copay
 	forbidden_for_estates = yes # estate_copay
 }
 # <<< eu5-building-pipeline:local_smelters:building

@@ -2,7 +2,7 @@
 gold_diggings = {
 is_foreign = no
 increase_per_level_cost = 0.05
-price = pp_gold_diggings_price
+price = pp_cg_mines_2_price # estate_copay was pp_gold_diggings_price
 max_levels = rural_building_cap_site_goods_gold_age_1
 pop_type = laborers
 employment_size = 0.8   # [building_scaling.employment_cut] reference 1
@@ -108,9 +108,6 @@ modifier = {
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-ai_construct_weight = {
-    value = 0
-    add = pp_market_short_goods_gold
-}
+	ai_construct_weight = { value = 0 add = pp_cg_weight_mines_at_goods_gold  add = pp_market_short_goods_gold } # estate_copay
 }
 # <<< eu5-building-pipeline:gold_diggings:building

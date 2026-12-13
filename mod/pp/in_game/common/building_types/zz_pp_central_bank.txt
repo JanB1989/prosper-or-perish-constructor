@@ -6,6 +6,6 @@ INJECT:central_bank = {
 	modifier = {
 		local_burghers_desired_pop = 1.2 # job_room
 	}
-	price = pp_cp_burghers_p_building_age_5_absolutism_price # estate_copay
+	price = pp_cg_offices_4_price # estate_copay
 }
 # <<< eu5-building-pipeline:central_bank:building

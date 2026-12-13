@@ -66,7 +66,7 @@ custom_tags = {
 construction_demand = guild_construction
 # Non-raw producer: double price and triple level cost (2026-09-30, urbanisation brake).
 increase_per_level_cost = 0.236
-price = pp_weapon_guild_price
+price = pp_cg_arms_1_price # estate_copay was pp_weapon_guild_price
 modifier = {
 	local_burghers_desired_pop = 1 # job_room
 	local_weaponry_output_modifier = 0.0105 # level scaling (config/level_scaling.toml)
@@ -76,9 +76,6 @@ raw_modifier = {
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-ai_construct_weight = {
-    value = 0
-    add = pp_market_short_weaponry
-}
+	ai_construct_weight = { value = 0 add = pp_cg_weight_arms_at_weaponry  add = pp_market_short_weaponry } # estate_copay
 }
 # <<< eu5-building-pipeline:weapon_guild:building

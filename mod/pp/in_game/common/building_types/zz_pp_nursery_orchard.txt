@@ -2,7 +2,7 @@
 nursery_orchard = {
 is_foreign = no
 increase_per_level_cost = 0.027
-price = pp_nursery_orchard_price
+price = pp_cg_farms_2_price # estate_copay was pp_nursery_orchard_price
 pop_type = peasants
 max_levels = farm_capacity_max_nursery_orchard
 employment_size = 1.25

@@ -70,10 +70,11 @@ ai_construct_weight = {
     value = 0
     if = { limit = { has_building = building_type:glass_guild } add = 200 }
     divide = { value = scope:owner.monthly_income_total add = 10 }
+	add = pp_cg_weight_wares_at_glass # estate_copay
     add = pp_market_short_glass
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-	price = pp_cp_burghers_p_building_age_4_reformation_price # estate_copay
+	price = pp_cg_wares_2_price # estate_copay
 }
 # <<< eu5-building-pipeline:glass_workshop:building

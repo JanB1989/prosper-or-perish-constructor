@@ -106,6 +106,6 @@ unique_production_methods = {
 increase_per_level_cost = 0.068
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-	price = pp_cp_nobles_p_building_age_1_traditions_price # estate_copay
+	price = pp_cg_farms_1_price # estate_copay
 }
 # <<< eu5-building-pipeline:maghreb_palm_irrigation:building

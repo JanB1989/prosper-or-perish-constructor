@@ -2,7 +2,7 @@
 enclosed_sheep_walks = {
 is_foreign = no
 increase_per_level_cost = 0.016
-price = pp_enclosed_sheep_walks_price
+price = pp_cg_farms_4_price # estate_copay was pp_enclosed_sheep_walks_price
 pop_type = laborers
 max_levels = farm_capacity_max_enclosed_sheep_walks
 employment_size = 0.8   # [building_scaling.employment_cut] reference 1

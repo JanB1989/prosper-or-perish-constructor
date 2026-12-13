@@ -47,5 +47,6 @@ REPLACE:dock = {
     }
     can_close = no # building_shutdown
     ai_forbid_shutdown = yes # building_shutdown
+	price = pp_cg_ports_2_price # estate_copay
 }
 # <<< eu5-building-pipeline:dock:building

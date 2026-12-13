@@ -1,6 +1,7 @@
 ﻿# >>> eu5-building-pipeline:monument_kasbah_udayas:building
 INJECT:monument_kasbah_udayas = {
 # Vanilla building; ppc build fills in raw_modifier local_population_capacity from the footprint class.
+	price = pp_cg_forts_1_price # estate_copay
 	forbidden_for_estates = yes # estate_copay
 }
 # <<< eu5-building-pipeline:monument_kasbah_udayas:building

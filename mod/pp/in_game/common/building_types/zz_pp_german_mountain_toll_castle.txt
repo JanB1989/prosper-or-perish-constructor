@@ -6,7 +6,7 @@ INJECT:german_mountain_toll_castle = {
 	modifier = {
 		local_burghers_desired_pop = 0.2 # job_room
 	}
-	price = pp_cp_burghers_p_building_age_2_renaissance_price # estate_copay
+	price = pp_cg_trade_2_price # estate_copay
 	forbidden_for_estates = yes # estate_copay
 }
 # <<< eu5-building-pipeline:german_mountain_toll_castle:building

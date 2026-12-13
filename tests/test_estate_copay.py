@@ -1,0 +1,155 @@
+"""Estate co-payment (estate_copay.py, config/estate_copay.toml): the groups, the cuts and what the build carries."""
+
+from __future__ import annotations
+
+import csv
+import re
+from pathlib import Path
+
+import pytest
+
+from prosper_or_perish_constructor import estate_copay as ec
+
+REPO = Path(__file__).resolve().parents[1]
+PROJECT = REPO / "constructor.toml"
+MOD = REPO / "mod" / "pp"
+
+
+@pytest.fixture(scope="module")
+def config() -> ec.Config:
+    return ec.load_config(REPO, PROJECT)
+
+
+def _mod_text(relative: Path) -> str:
+    return (MOD / relative).read_text(encoding="utf-8-sig")
+
+
+def test_every_group_has_a_payer_and_a_name(config):
+    for group in config.groups:
+        assert group.estate in ec.ESTATES, group.key
+        assert group.name, group.key
+
+
+def test_cuts_on_one_group_never_exceed_the_cap(config):
+    # load_config raises when they do; this states the rule and checks the numbers it worked with
+    for group in config.groups:
+        worst: dict[str, float] = {}
+        for tool in config.tools:
+            cut = dict(tool.cuts).get(group.key, 0.0)
+            assert 0.0 <= cut <= config.max_cut
+            axis = tool.axis or tool.key
+            worst[axis] = max(worst.get(axis, 0.0), cut)
+        assert sum(worst.values()) <= config.max_cut + 1e-9, group.key
+
+
+def test_the_two_sides_of_a_societal_value_share_an_axis(config):
+    sides: dict[str, set[str]] = {}
+    for tool in config.tools:
+        if tool.societal:
+            sides.setdefault(tool.societal[0], set()).add(tool.societal[1])
+            assert tool.axis == tool.societal[0]
+    for value, found in sides.items():
+        assert found <= {"left", "right"}, value
+
+
+def test_group_price_keys_keep_each_buildings_gold():
+    """A grouped building is charged on its group's key; that key holds the same gold as the key it replaced."""
+    from prosper_or_perish_constructor import construction_plan as cp
+    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
+
+    prices = cp._database(MOD, vanilla_root(REPO, PROJECT), ec.PRICES)
+    changed = 0
+    for path in ec._mod_building_files(MOD):
+        for new, old in re.findall(r"price\s*=\s*(pp_cg_\w+_price)\s*# estate_copay was (\S+)", path.read_text(encoding="utf-8-sig")):
+            assert ec._gold_only(prices[new][0]) == pytest.approx(ec._gold_only(prices[old][0])), (path.name, new, old)
+            changed += 1
+    assert changed > 100
+
+
+def test_every_group_key_has_a_cut_reader_and_a_name():
+    keys = re.findall(r"^(pp_cg_\w+_price)\s*=", _mod_text(ec.PRICE_FILE), re.M)
+    assert keys
+    values = _mod_text(ec.VALUE_FILE)
+    triggers = _mod_text(ec.TRIGGER_FILE)
+    loc = _mod_text(ec.LOC_FILE)
+    for key in keys:
+        stem = key.removesuffix("_price")
+        assert f"pp_cg_cut_{stem} = " in values, key
+        assert f"pp_cg_on_{stem} = " in triggers, key
+        assert f"MODIFIER_TYPE_NAME_{key}_cost_modifier:" in loc, key
+
+
+def test_cut_lines_only_name_group_keys(config):
+    keys = set(re.findall(r"^(pp_cg_\w+_price)\s*=", _mod_text(ec.PRICE_FILE), re.M))
+    auto = _mod_text(ec.AUTO_FILE)
+    used = set(re.findall(r"(pp_cg_\w+_price)_cost_modifier\s*=\s*-[0-9.]+", auto))
+    assert used and used <= keys
+    for tool in config.tools:
+        if not tool.privilege and tool.cuts:
+            assert f"pp_cg_{tool.key} = {{" in auto, tool.key
+            assert f"STATIC_MODIFIER_NAME_pp_cg_{tool.key}:" in _mod_text(ec.LOC_FILE), tool.key
+
+
+def test_nothing_runs_on_a_schedule_and_no_gold_is_created():
+    actions = _mod_text(ec.ON_ACTION_FILE)
+    assert "on_building_construction_started" in actions
+    assert not re.search(r"\b(monthly|yearly|daily|pulse|on_game_start)\b", actions.split("\n", 1)[1])
+    effects = _mod_text(ec.EFFECT_FILE)
+    # the estate's share leaves its purse; what it cannot cover leaves the owner's
+    assert effects.count("multiply = -1") == len(ec.ESTATES)
+    assert effects.count("subtract = scope:pp_cp_share") == len(ec.ESTATES)
+    assert "add_gold = {" in effects and "add_gold_to_estate" in effects
+
+
+def test_estates_build_nothing_but_their_own_buildings():
+    from prosper_or_perish_constructor import construction_plan as cp
+    from prosper_or_perish_constructor.building_footprint import owner_blocks
+    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
+
+    vanilla = vanilla_root(REPO, PROJECT)
+    database = cp._database(MOD, vanilla, cp.BUILDING_TYPES)
+    owners = owner_blocks(MOD, vanilla)
+    rest = _mod_text(ec.BUILDING_FILE)
+    open_to_estates = []
+    for name, (keys, _body) in database.items():
+        if "estate" in keys or keys.get("forbidden_for_estates") == "yes":
+            continue
+        # the game reads the mod's own block whatever the file names; the database view may hold vanilla's
+        block = owners.get(name)
+        text = block.path.read_text(encoding="utf-8-sig")[block.open: block.close] if block else ""
+        if "forbidden_for_estates = yes" in text or re.search(rf"TRY_INJECT:{name} = \{{[^\n]*forbidden_for_estates = yes", rest):
+            continue
+        open_to_estates.append(name)
+    assert not open_to_estates, open_to_estates[:10]
+
+
+def _groups() -> list[dict[str, str]]:
+    with (REPO / "artifacts/data/estate_copay/groups.csv").open(encoding="utf-8") as handle:
+        return list(csv.DictReader(handle))
+
+
+def test_the_score_term_stands_only_on_goods_producers_and_follows_the_goods_price(config):
+    """The builder scores a producer below the profit margin stop at zero before any script term, so a term on a
+    producer re-orders buildings that pay; on a building without goods output nothing would hold it back."""
+    values = _mod_text(ec.VALUE_FILE)
+    rows = {row["building"]: row for row in _groups()}
+    names = [m.group(1) for path in (MOD / ec.BUILDING_TYPES_RELATIVE).glob("*.txt")
+             for m in re.finditer(r"add = (pp_cg_weight_\w+)", path.read_text(encoding="utf-8-sig"))]
+    assert len(names) > 150
+    weighted_groups = {group for tool in config.tools for group, _amount in tool.weights}
+    for name in names:
+        assert re.search(rf"^{name} = \{{", values, re.MULTILINE), name
+        assert name.removeprefix("pp_cg_weight_").split("_at_")[0] in weighted_groups, name
+    for group in weighted_groups:  # the groups with a term are groups of goods producers
+        without = [name for name, row in rows.items() if row["group"] == group and not row["good"]]
+        assert len(without) <= 2, (group, without)
+    for good in ("glass", "iron", "cloth"):
+        block = re.search(rf"^pp_cg_weight_\w+_at_{good} = \{{.*?^\}}", values, re.MULTILINE | re.DOTALL).group(0)
+        price = f'"market.market_price(goods:{good})" divide = "default_price(goods:{good})" min = 0 max = 2'
+        assert price in block, block
+    schools = _mod_text(Path("in_game/common/building_types/pp_school_buildings.txt"))
+    society = schools[schools.index("pp_academy_of_sciences = {"):]
+    society = society[: society.index("\n}\n")]
+    assert "pp_cg_weight" not in society  # its own weight is zero until the treasury covers the next level
+    for name in config.no_weight:
+        assert rows[name]["group"]  # it still gets the price cut

@@ -6,6 +6,5 @@ INJECT:mercury_patio = {
 		local_laborers_desired_pop = 2 # job_room
 	}
 	price = pp_cg_mines_7_price # estate_copay
-	ai_construct_weight = { value = 0 add = pp_cg_weight_mines } # estate_copay
 }
 # <<< eu5-building-pipeline:mercury_patio:building

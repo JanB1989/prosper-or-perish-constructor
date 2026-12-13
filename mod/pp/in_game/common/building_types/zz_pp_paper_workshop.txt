@@ -75,6 +75,6 @@ raw_modifier = {
 		local_burghers_estate_power = 0.005 # estate power (config/estate_power.toml)
 	}
 	price = pp_cg_learned_crafts_2_price # estate_copay
-	ai_construct_weight = { value = 0 add = pp_cg_weight_learned_crafts_at_paper  add = pp_market_short_paper } # estate_copay
+	ai_construct_weight = { value = 0 add = pp_pb_paper_workshop  add = pp_market_short_paper } # estate_copay
 }
 # <<< eu5-building-pipeline:paper_workshop:building

@@ -51,6 +51,6 @@ construction_demand = mill_construction
 		local_burghers_estate_power = 0.004 # estate power (config/estate_power.toml)
 	}
 	price = pp_cg_learned_crafts_5_price # estate_copay
-	ai_construct_weight = { value = 0 add = pp_cg_weight_learned_crafts_at_incense  add = pp_market_short_incense } # estate_copay
+	ai_construct_weight = { value = 0 add = pp_pb_perfumery  add = pp_market_short_incense } # estate_copay
 }
 # <<< eu5-building-pipeline:perfumery:building

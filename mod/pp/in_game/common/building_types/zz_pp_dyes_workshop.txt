@@ -56,6 +56,6 @@ price = pp_cg_learned_crafts_3_price # estate_copay was pp_dyes_workshop_price
 		local_dyes_output_modifier = 0.0096 # level scaling (config/level_scaling.toml)
 		local_burghers_estate_power = 0.00584 # estate power (config/estate_power.toml)
 	}
-	ai_construct_weight = { value = 0 add = pp_cg_weight_learned_crafts_at_dyes  add = pp_market_short_dyes } # estate_copay
+	ai_construct_weight = { value = 0 add = pp_pb_dyes_workshop  add = pp_market_short_dyes } # estate_copay
 }
 # <<< eu5-building-pipeline:dyes_workshop:building

@@ -159,29 +159,23 @@ def _groups() -> list[dict[str, str]]:
         return list(csv.DictReader(handle))
 
 
-def test_the_score_term_stands_only_on_goods_producers_and_follows_the_goods_price(config):
+def test_the_score_term_stands_only_on_goods_producers(config):
     """The builder scores a producer below the profit margin stop at zero before any script term, so a term on a
-    producer re-orders buildings that pay; on a building without goods output nothing would hold it back."""
+    producer re-orders buildings that pay; on a building without goods output nothing would hold it back. The term is
+    the payback weight (tests/test_payback_weight.py): a cut shortens the payback, so no tool has a weight of its own."""
+    assert config.payback
     values = _mod_text(ec.VALUE_FILE)
+    assert "pp_cg_weight" not in values
     rows = {row["building"]: row for row in _groups()}
     names = [m.group(1) for path in (MOD / ec.BUILDING_TYPES_RELATIVE).glob("*.txt")
-             for m in re.finditer(r"add = (pp_cg_weight_\w+)", path.read_text(encoding="utf-8-sig"))]
-    assert len(names) > 150
-    weighted_groups = {group for tool in config.tools for group, _amount in tool.weights}
+             for m in re.finditer(r"add = pp_pb_(\w+)", path.read_text(encoding="utf-8-sig"))]
+    assert len(names) > 200 and len(names) == len(set(names))
     for name in names:
-        assert re.search(rf"^{name} = \{{", values, re.MULTILINE), name
-        assert name.removeprefix("pp_cg_weight_").split("_at_")[0] in weighted_groups, name
-    for group in weighted_groups:  # the groups with a term are groups of goods producers
-        without = [name for name, row in rows.items() if row["group"] == group and not row["good"]]
-        assert len(without) <= 2, (group, without)
-    for good in ("glass", "iron", "cloth"):
-        block = re.search(rf"^pp_cg_weight_\w+_at_{good} = \{{.*?^\}}", values, re.MULTILINE | re.DOTALL).group(0)
-        price = f'"market.market_price(goods:{good})" divide = "default_price(goods:{good})" subtract = 0.6 multiply = 2.5 min = 0 max = 2'
-        assert price in block, block
+        assert rows[name]["good"], name
     schools = _mod_text(Path("in_game/common/building_types/pp_school_buildings.txt"))
     society = schools[schools.index("pp_academy_of_sciences = {"):]
     society = society[: society.index("\n}\n")]
-    assert "pp_cg_weight" not in society  # its own weight is zero until the treasury covers the next level
+    assert "pp_pb_" not in society and "pp_cg_weight" not in society  # its own weight is zero until the treasury covers the next level
     for name in config.no_weight:
         assert rows[name]["group"]  # it still gets the price cut
 

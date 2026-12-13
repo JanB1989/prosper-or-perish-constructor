@@ -53,6 +53,7 @@ ai_construct_weight = {
     add = pp_market_short_livestock
     # no hands: where no subsistence peasants are left the AI adds no farm level (an upgrade is judged above)
     if = { limit = { pp_subsistence_peasants < 0.25 NOR = { has_building = building_type:cattle_farm } } multiply = 0 subtract = 10000 }
+	add = pp_pb_cattle_farmstead # estate_copay
 }
 
 unique_production_methods = {

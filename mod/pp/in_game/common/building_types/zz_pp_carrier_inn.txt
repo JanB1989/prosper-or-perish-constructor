@@ -117,7 +117,7 @@ modifier = {
 ai_construct_weight = {
   # heavily built locations at low market access first (flat, ppc logistics)
   value = pp_logistics_urgency_weight
-	add = pp_cg_weight_carriers_at_logistics # estate_copay
+	add = pp_pb_carrier_inn # estate_copay
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown

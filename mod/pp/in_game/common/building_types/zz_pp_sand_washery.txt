@@ -88,6 +88,6 @@ modifier = {
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-	ai_construct_weight = { value = 0 add = pp_cg_weight_mines_at_sand  add = pp_market_short_sand } # estate_copay
+	ai_construct_weight = { value = 0 add = pp_pb_sand_washery  add = pp_market_short_sand } # estate_copay
 }
 # <<< eu5-building-pipeline:sand_washery:building

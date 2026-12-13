@@ -123,7 +123,7 @@ ai_construct_weight = {
     value = 0
     if = { limit = { has_building = building_type:cannon_foundry } add = 200 }
     divide = { value = scope:owner.monthly_income_total add = 10 }
-	add = pp_cg_weight_mills_at_cannons # estate_copay
+	add = pp_pb_cannons_factory # estate_copay
     add = pp_market_short_cannons
 }
 	can_close = no # building_shutdown

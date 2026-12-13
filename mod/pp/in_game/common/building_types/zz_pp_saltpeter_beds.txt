@@ -73,6 +73,6 @@ modifier = {
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
 	price = pp_cg_mines_1_price # estate_copay
-	ai_construct_weight = { value = 0 add = pp_cg_weight_mines_at_saltpeter  add = pp_market_short_saltpeter } # estate_copay
+	ai_construct_weight = { value = 0 add = pp_pb_saltpeter_beds  add = pp_market_short_saltpeter } # estate_copay
 }
 # <<< eu5-building-pipeline:saltpeter_beds:building

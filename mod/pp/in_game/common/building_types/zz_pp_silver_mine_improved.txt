@@ -123,6 +123,6 @@ modifier = {
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-	ai_construct_weight = { value = 0 add = pp_cg_weight_mines_at_silver  add = pp_market_short_silver } # estate_copay
+	ai_construct_weight = { value = 0 add = pp_pb_silver_mine_improved  add = pp_market_short_silver } # estate_copay
 }
 # <<< eu5-building-pipeline:silver_mine_improved:building

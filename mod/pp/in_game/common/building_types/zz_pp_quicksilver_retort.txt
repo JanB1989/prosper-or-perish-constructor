@@ -111,6 +111,6 @@ modifier = {
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-	ai_construct_weight = { value = 0 add = pp_cg_weight_mines_at_mercury  add = pp_market_short_mercury } # estate_copay
+	ai_construct_weight = { value = 0 add = pp_pb_quicksilver_retort  add = pp_market_short_mercury } # estate_copay
 }
 # <<< eu5-building-pipeline:quicksilver_retort:building

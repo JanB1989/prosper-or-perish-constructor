@@ -91,7 +91,7 @@ ai_construct_weight = {
     value = 0
     if = { limit = { has_building = building_type:weapon_manufactory } add = 200 }
     divide = { value = scope:owner.monthly_income_total add = 10 }
-	add = pp_cg_weight_mills_at_weaponry # estate_copay
+	add = pp_pb_weapon_factory # estate_copay
     add = pp_market_short_weaponry
 }
 	can_close = no # building_shutdown

@@ -160,6 +160,10 @@ cut_scale = 1.25
 # (trade, schools, land improvements, forts, ports, military, courts, offices, culture, hospitals, temples): nothing
 # would stop the term from buying upkeep that does not pay. They get the price cut only.
 weight_per_cut = 40.0
+# Payback (2026-12-14, Jan): every goods producer of the groups ends its weight in pp_pb_<building>
+# (payback_weight.py, [payback_weight] in constructor.toml) and the price-factor term above is not written. A cut
+# shortens the payback, so a tool needs no weight of its own on a producer.
+payback = true
 # Run f8dec246 (2026-12-13) had the factor as plain price / default price. Raw goods sell at about half their default
 # price in a normal market, so the term stayed at half size in a glut: countries with the nobles' mining law
 # (term 10, most of the world) built twice the mines per head of three other runs, mine goods fell to 0.5 of

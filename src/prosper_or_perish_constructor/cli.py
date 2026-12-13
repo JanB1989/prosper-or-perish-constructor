@@ -2394,7 +2394,8 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
     from prosper_or_perish_constructor import estate_copay
     from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root as _copay_vanilla_root
 
-    print(estate_copay.summary(estate_copay.apply(repo, project, mod_root, _copay_vanilla_root(repo, project))), flush=True)
+    copay = estate_copay.apply(repo, project, mod_root, _copay_vanilla_root(repo, project))
+    print(estate_copay.summary(copay), flush=True)
     from prosper_or_perish_constructor import estate_power
 
     power = estate_power.apply(repo, mod_root, _copay_vanilla_root(repo, project))  # reads the co-payment's group table
@@ -2542,6 +2543,9 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
         + (f"; UNKNOWN buildings: {', '.join(plan.missing)}." if plan.missing else "."),
         flush=True,
     )
+    from prosper_or_perish_constructor import payback_weight  # after the last pass that rewrites methods
+
+    print(payback_weight.summary(payback_weight.apply(project, mod_root, vanilla_root(repo, project), copay.payback)), flush=True)
     from prosper_or_perish_constructor import construction_plan_country
 
     print(construction_plan_country.summary(

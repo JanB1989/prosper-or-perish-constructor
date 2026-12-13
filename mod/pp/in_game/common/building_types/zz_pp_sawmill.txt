@@ -8,6 +8,5 @@ INJECT:sawmill = {
 		local_laborers_desired_pop = 1 # job_room
 	}
 	price = pp_cg_forest_works_1_price # estate_copay
-	ai_construct_weight = { value = 0 add = pp_cg_weight_forest_works } # estate_copay
 }
 # <<< eu5-building-pipeline:sawmill:building

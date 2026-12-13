@@ -114,6 +114,6 @@ modifier = {
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-	ai_construct_weight = { value = 0 add = pp_cg_weight_plantations_at_pepper  add = pp_market_short_pepper } # estate_copay
+	ai_construct_weight = { value = 0 add = pp_pb_managed_pepper_garden  add = pp_market_short_pepper } # estate_copay
 }
 # <<< eu5-building-pipeline:managed_pepper_garden:building

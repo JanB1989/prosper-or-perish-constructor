@@ -49,6 +49,6 @@ increase_per_level_cost = 0.066
 		local_nobles_estate_power = 0.00725 # estate power (config/estate_power.toml)
 	}
 	price = pp_cg_mills_4_price # estate_copay
-	ai_construct_weight = { value = 0 add = pp_cg_weight_mills_at_steel  add = pp_market_short_steel } # estate_copay
+	ai_construct_weight = { value = 0 add = pp_pb_steel_mill  add = pp_market_short_steel } # estate_copay
 }
 # <<< eu5-building-pipeline:steel_mill:building

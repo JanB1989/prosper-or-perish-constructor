@@ -48,6 +48,7 @@ ai_construct_weight = {
   }
   # the AI answers a low province store (pp_food_urgency_weight, flat)
   add = pp_food_urgency_weight
+	add = pp_pb_tavern # estate_copay
 }
 ai_forbid_shutdown = yes
 important_for_AI = yes

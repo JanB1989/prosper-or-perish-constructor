@@ -126,6 +126,6 @@ modifier = {
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-	ai_construct_weight = { value = 0 add = pp_cg_weight_mines_at_lead  add = pp_market_short_lead } # estate_copay
+	ai_construct_weight = { value = 0 add = pp_pb_lead_mine_cupola_smelting  add = pp_market_short_lead } # estate_copay
 }
 # <<< eu5-building-pipeline:lead_mine_cupola_smelting:building

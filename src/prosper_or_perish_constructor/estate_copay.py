@@ -136,6 +136,7 @@ class Config:
     groups: tuple[Group, ...]
     tools: tuple[Tool, ...]
     no_weight: frozenset[str] = frozenset()
+    payback: bool = False  # goods producers get the payback term (payback_weight.py) in place of the tools' weights
     price_zero: float = 0.0
     price_full: float = 1.0
     satisfaction_zero: float = 0.30
@@ -175,6 +176,8 @@ class Result:
     blocks_written: int = 0
     tools: int = 0
     weights_skipped: list[str] = field(default_factory=list)
+    # building -> (group, price key, gold of the key, main good): the producers whose weight ends in pp_pb_<building>
+    payback: dict[str, tuple[str, str, float, str]] = field(default_factory=dict)
 
 
 def load_config(repo: Path, project: Path) -> Config:
@@ -228,6 +231,7 @@ def load_config(repo: Path, project: Path) -> Config:
     return Config(reserve=float(settings.get("reserve", 50.0)), upgrade_term=float(settings.get("upgrade_term", -0.4)),
                   max_cut=max_cut, groups=tuple(groups), tools=tuple(tools),
                   no_weight=frozenset(data.get("settings", {}).get("no_weight_buildings", ())),
+                  payback=bool(data.get("settings", {}).get("payback", False)),
                   price_zero=float(data.get("settings", {}).get("weight_price_zero", 0.0)),
                   price_full=float(data.get("settings", {}).get("weight_price_full", 1.0)),
                   satisfaction_zero=float(settings.get("satisfaction_zero", 0.30)),
@@ -343,8 +347,8 @@ MARKER = "# estate_copay"
 _ADDED_RE = re.compile(r"^[ \t]*(?:price|forbidden_for_estates)[ \t]*=[ \t]*\S+[ \t]*# estate_copay[ \t]*\n", re.MULTILINE)
 _CHANGED_RE = re.compile(r"^(?P<head>[ \t]*(?:price|forbidden_for_estates)[ \t]*=[ \t]*)\S+[ \t]*# estate_copay was (?P<old>\S+)[ \t]*$",
                          re.MULTILINE)
-_WEIGHT_LINE_RE = re.compile(r"^[ \t]*add = pp_cg_weight_\w+[ \t]*# estate_copay[ \t]*\n", re.MULTILINE)
-_WEIGHT_BLOCK_RE = re.compile(r"^[ \t]*ai_construct_weight = \{ value = 0 add = pp_cg_weight_\w+ \}[ \t]*# estate_copay[ \t]*\n",
+_WEIGHT_LINE_RE = re.compile(r"^[ \t]*add = (?:pp_cg_weight|pp_pb)_\w+[ \t]*# estate_copay[ \t]*\n", re.MULTILINE)
+_WEIGHT_BLOCK_RE = re.compile(r"^[ \t]*ai_construct_weight = \{ value = 0 add = (?:pp_cg_weight|pp_pb)_\w+ \}[ \t]*# estate_copay[ \t]*\n",
                               re.MULTILINE)
 
 
@@ -441,14 +445,29 @@ def weight_value(group: str, good: str) -> str:
     return f"pp_cg_weight_{group}_at_{good}" if good else f"pp_cg_weight_{group}"
 
 
-def building_lines(found: Plan, weighted: set[str], no_weight: frozenset[str] = frozenset()) -> dict[str, list[tuple[str, str]]]:
+PAYBACK_PREFIX = "pp_pb_"
+
+
+def payback_buildings(found: Plan, config: Config) -> dict[str, tuple[str, str, float, str]]:
+    """The goods producers of the groups: building -> (group, price key, the key's gold, main good)."""
+    if not config.payback:
+        return {}
+    goods = {row["building"]: row["good"] for row in found.rows}
+    return {name: (group, key, found.keys[key], goods[name]) for name, (group, key) in sorted(found.assigned.items())
+            if goods.get(name) and name not in config.no_weight}
+
+
+def building_lines(found: Plan, weighted: set[str], no_weight: frozenset[str] = frozenset(),
+                   payback: dict | None = None) -> dict[str, list[tuple[str, str]]]:
     lines: dict[str, list[tuple[str, str]]] = {}
     goods = {row["building"]: row["good"] for row in found.rows}
     for name in sorted(set(found.assigned) | set(found.open_to_estates)):
         wanted = []
         if name in found.assigned:
             wanted.append(("price", found.assigned[name][1]))
-            if found.assigned[name][0] in weighted and name not in no_weight:
+            if payback and name in payback:
+                wanted.append(("__weight__", f"{PAYBACK_PREFIX}{name}"))
+            elif not payback and found.assigned[name][0] in weighted and name not in no_weight:
                 wanted.append(("__weight__", weight_value(found.assigned[name][0], goods.get(name, ""))))
         if name in found.open_to_estates:
             wanted.append(("forbidden_for_estates", "yes"))
@@ -606,7 +625,7 @@ pp_cp_{estate}_factor = {{
         for index, group in enumerate(sorted(g for g, e in sides.items() if e == estate)):
             out.append(f"\t{'if' if index == 0 else 'else_if'} = {{ limit = {{ pp_cg_in_{group} = yes }} owner ?= {{ add = pp_cg_part_{group}_{estate} }} }}\n")
         out.append("\tmax = scope:pp_cp_cut_now\n\tmin = 0\n}\n")
-    weighted = sorted({group for tool in config.tools for group, _v in tool.weights})
+    weighted = [] if config.payback else sorted({group for tool in config.tools for group, _v in tool.weights})
     if weighted:
         out.append("\n# Location scope, one per group: what the owner's choices add to the builder's score for the group's buildings.\n")
     for group in weighted:
@@ -886,7 +905,8 @@ def apply(repo: Path, project: Path, mod_root: Path, vanilla_root: Path) -> Resu
     strip_all(mod_root)
     found = plan(repo, project, mod_root, vanilla_root, config)
     weighted = {group for tool in config.tools for group, _v in tool.weights}
-    rest, written, no_weight = write_buildings(mod_root, vanilla_root, building_lines(found, weighted, config.no_weight))
+    payback = payback_buildings(found, config)
+    rest, written, no_weight = write_buildings(mod_root, vanilla_root, building_lines(found, weighted, config.no_weight, payback))
     texts = {
         BUILDING_FILE: rest,
         PRICE_FILE: render_prices(found),
@@ -900,7 +920,7 @@ def apply(repo: Path, project: Path, mod_root: Path, vanilla_root: Path) -> Resu
     }
     result = Result(keys=len(found.keys), skipped=found.skipped, ungrouped=found.ungrouped,
                     forbidden=len(found.open_to_estates), blocks_written=written, tools=len(config.tools),
-                    weights_skipped=no_weight)
+                    weights_skipped=no_weight, payback={name: row for name, row in payback.items() if name not in no_weight})
     for group in config.groups:
         result.covered[group.key] = sorted(name for name, (owner, _k) in found.assigned.items() if owner == group.key)
     for relative, text in texts.items():

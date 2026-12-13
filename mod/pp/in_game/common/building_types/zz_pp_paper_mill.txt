@@ -99,6 +99,6 @@ increase_per_level_cost = 0.066
 		local_burghers_estate_power = 0.0035 # estate power (config/estate_power.toml)
 	}
 	price = pp_cg_mills_4_price # estate_copay
-	ai_construct_weight = { value = 0 add = pp_cg_weight_mills_at_paper  add = pp_market_short_paper } # estate_copay
+	ai_construct_weight = { value = 0 add = pp_pb_paper_mill  add = pp_market_short_paper } # estate_copay
 }
 # <<< eu5-building-pipeline:paper_mill:building

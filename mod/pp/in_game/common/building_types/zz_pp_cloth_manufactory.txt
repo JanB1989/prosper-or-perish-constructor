@@ -103,7 +103,7 @@ ai_construct_weight = {
     value = 0
     if = { limit = { has_building = building_type:cloth_workshop } add = 200 }
     divide = { value = scope:owner.monthly_income_total add = 10 }
-	add = pp_cg_weight_textiles_at_cloth # estate_copay
+	add = pp_pb_cloth_manufactory # estate_copay
     add = pp_market_short_cloth
 }
 	can_close = no # building_shutdown

@@ -52,6 +52,6 @@ construction_demand = manufactory_construction
 		local_burghers_estate_power = 0.004 # estate power (config/estate_power.toml)
 	}
 	price = pp_cg_arms_5_price # estate_copay
-	ai_construct_weight = { value = 0 add = pp_cg_weight_arms_at_saltpeter  add = pp_market_short_saltpeter } # estate_copay
+	ai_construct_weight = { value = 0 add = pp_pb_putrefaction_works  add = pp_market_short_saltpeter } # estate_copay
 }
 # <<< eu5-building-pipeline:putrefaction_works:building

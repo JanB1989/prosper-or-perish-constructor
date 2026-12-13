@@ -3596,3 +3596,27 @@ Tested in game on the test layer (2026-12-09, pp_workspace/art_works/README.md):
 retyped, event retype 5/5, 193 commissions at historic places -> 111 historic works, 172 interaction commissions all
 finished by the event, no error. `tests/test_art_works.py`; `test_building_links.py` treats the art text as historic
 prose (real titles name castles and cathedrals).
+
+## Payback Weight (2026-12-14, Jan; branch `estate-copay`, not tested in game)
+
+Goal: large AI countries decide better with the same economy. The builder's score barely follows what a level earns for
+its price (replay of the saved build lists of runs f79aaf52 and f8dec246: the game's order earns 0.8 % a year on the
+building gold of countries with 100+ locations, a random order 0.7 %).
+
+- `payback_weight.py` (finalize, after the Construction Plan), `[payback_weight]` in `constructor.toml`, output
+  `script_values/pp_payback_weight.txt`. The co-payment pass ends the `ai_construct_weight` of every goods producer of
+  its groups (229) with `add = pp_pb_<building>` (`payback = true` in `config/estate_copay.toml`; the older price-factor
+  term `pp_cg_weight_*` is not written any more).
+- `pp_pb_<building>` = weight x clamp(12 x monthly profit of a level / the crown's price, 0, cap). Profit: the standing
+  building's own (`building_profit` / levels) where it stands, else the recipe at the market's prices x idle people of
+  its class (floor `hands_floor`). Food makers add `food_worth` gold per unit of Province Food, fading to nothing at
+  `food_months` stored months; the groups in `food_only` (farms) get that part alone. The crown's price is the price
+  key's gold x (1 - the cut in force), so a cut the estates pay steers through the payback.
+- It is a weight for AI and nothing else reads it; no veto, no schedule. A losing or idle building gives 0.
+- Simulated (pp_workspace/ai_econ_study/rp_sim.py; picks beyond the game's order move market prices, input demand
+  counted, estates pay only while their gold lasts): return on building gold 0.8 % -> 2.0-2.7 %, losing picks 8-12 %
+  (game 6-8, random 15), food added to provinces under six stored months 140-147 % of the game's. A 50 % cut on one
+  group raises its share of building gold by about a third to a half (under the game's score alone by a quarter or
+  less); all groups at a 75 % cut still return more than the game's order without any cut.
+- Not measured: script time per candidate (the value walks the location's buildings; profile in the first game), and
+  the AI's reaction over decades (the replay holds each country's gold at the run's).

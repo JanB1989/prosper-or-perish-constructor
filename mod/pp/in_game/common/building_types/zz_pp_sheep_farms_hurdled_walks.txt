@@ -19,6 +19,7 @@ obsolete = sheep_farms
 ai_construct_weight = {
     value = 0
     add = pp_food_urgency_weight
+	add = pp_pb_enclosed_sheep_walks # estate_copay
     add = pp_market_short_wool
 }
 ai_forbid_shutdown = no

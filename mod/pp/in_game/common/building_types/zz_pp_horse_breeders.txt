@@ -102,6 +102,6 @@ raw_modifier = {
 		local_horses_output_modifier = -0.00278 # level scaling (config/level_scaling.toml)
 		local_nobles_estate_power = 0.005 # estate power (config/estate_power.toml)
 	}
-	ai_construct_weight = { value = 0 add = pp_cg_weight_forest_works_at_horses  add = pp_market_short_horses } # estate_copay
+	ai_construct_weight = { value = 0 add = pp_pb_horse_breeders  add = pp_market_short_horses } # estate_copay
 }
 # <<< eu5-building-pipeline:horse_breeders:building

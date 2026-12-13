@@ -77,6 +77,6 @@ raw_modifier = {
 		local_nobles_estate_power = 0.00403 # estate power (config/estate_power.toml)
 		local_peasants_estate_power = 0.00173 # estate power (config/estate_power.toml)
 	}
-	ai_construct_weight = { value = 0 add = pp_cg_weight_plantations_at_fiber_crops  add = pp_market_short_fiber_crops } # estate_copay
+	ai_construct_weight = { value = 0 add = pp_pb_fiber_dressing_yard  add = pp_market_short_fiber_crops } # estate_copay
 }
 # <<< eu5-building-pipeline:fiber_dressing_yard:building

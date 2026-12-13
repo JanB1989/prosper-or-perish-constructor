@@ -74,6 +74,6 @@ modifier = {
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
 	price = pp_cg_forest_works_1_price # estate_copay
-	ai_construct_weight = { value = 0 add = pp_cg_weight_forest_works_at_elephants  add = pp_market_short_elephants } # estate_copay
+	ai_construct_weight = { value = 0 add = pp_pb_elephant_kraal  add = pp_market_short_elephants } # estate_copay
 }
 # <<< eu5-building-pipeline:elephant_kraal:building

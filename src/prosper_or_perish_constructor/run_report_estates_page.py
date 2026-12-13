@@ -427,7 +427,8 @@ def estates_page_html(run_name: str, years: tuple[int, int]) -> str:
     Gold a month: an estate's ledger lines for constructions and roads and for investment in buildings (what it really paid, its price
     multiplier included), split in proportion to the constructions it has running at the save; the crown: the gold its running constructions
     paid, spread over their build time. Constructions: those running at each save. Saves are five years apart and a construction takes about
-    a year, so these are samples of the building going on, not every level built.</p>
+    a year, so these are samples of the building going on, not every level built. What an estate paid towards the crown's own
+    buildings is not in its ledger; it is on the <a href="incentives.html">Incentives</a> page.</p>
     <h4>Built most over the run</h4><div id=buildtop class=chart style="height:300px"></div>
     <p class=caption>Constructions of each building seen running at the saves, summed over the run; colour: its kind.</p>
     <h4>Under construction at the chosen save</h4><div class=table-wrap id=underway></div><p class=caption id=underwaynote></p></section>

@@ -19,6 +19,7 @@ PAGES: tuple[tuple[str, str, str], ...] = (
     ("Economy", "towns.html", "Towns and industry"),
     ("Economy", "budget.html", "Budget"),
     ("Economy", "estates.html", "Estates"),
+    ("Economy", "incentives.html", "Incentives"),
     ("People", "food.html", "Food"),
     ("People", "knowledge.html", "Knowledge and work"),
     ("People", "migration.html", "Migration"),

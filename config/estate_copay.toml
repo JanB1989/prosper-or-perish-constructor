@@ -468,7 +468,7 @@ cuts = { courts = 0.15 }
 key = "nobles_mining_law"
 name = "Mining Rights of the Nobility: the Estate Helps Pay"
 desc = "While this holds, the estate pays part of the price of some buildings."
-trigger = "has_policy = policy:nobles_mining_law"
+trigger = "has_policy = nobles_mining_law"
 cuts = { mines = 0.20 }
 
 [[tool]]

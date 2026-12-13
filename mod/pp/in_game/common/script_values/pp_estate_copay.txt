@@ -431,7 +431,7 @@ pp_cg_weight_mines = {
 		limit = { exists = owner }
 		owner = {
 			if = { limit = { has_societal_value = societal_value_type:aristocracy_vs_plutocracy societal_value:aristocracy_vs_plutocracy < 0 } add = { value = 5 multiply = pp_cg_scale_sv_aristocracy } }
-			if = { limit = { has_policy = policy:nobles_mining_law } add = 10 }
+			if = { limit = { has_policy = nobles_mining_law } add = 10 }
 			if = { limit = { has_industry_promotion = industry_type:mines_and_smelters } add = 5 }
 		}
 	}

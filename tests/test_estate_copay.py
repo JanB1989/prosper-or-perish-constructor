@@ -87,7 +87,7 @@ def test_cut_lines_only_name_group_keys(config):
     for tool in config.tools:
         if not tool.privilege and tool.cuts:
             assert f"pp_cg_{tool.key} = {{" in auto, tool.key
-            assert f"STATIC_MODIFIER_NAME_pp_cg_{tool.key}:" in _mod_text(ec.LOC_FILE), tool.key
+            assert f"AUTO_MODIFIER_NAME_pp_cg_{tool.key}:" in _mod_text(ec.LOC_FILE), tool.key
 
 
 def test_nothing_runs_on_a_schedule_and_no_gold_is_created():
@@ -153,3 +153,13 @@ def test_the_score_term_stands_only_on_goods_producers_and_follows_the_goods_pri
     assert "pp_cg_weight" not in society  # its own weight is zero until the treasury covers the next level
     for name in config.no_weight:
         assert rows[name]["group"]  # it still gets the price cut
+
+
+def test_a_law_policy_is_named_without_a_prefix(config):
+    """In game 2026-12-13: ``has_policy = policy:nobles_mining_law`` is an invalid database object, and a trigger the
+    game cannot resolve reads true for every country (London, Prague, Paris, Venice and Kyoto all held the cut). The
+    policies of a law are named bare, as vanilla names them."""
+    for relative in (ec.AUTO_FILE, ec.VALUE_FILE):
+        assert "has_policy = policy:" not in _mod_text(relative), relative
+    for tool in config.tools:
+        assert "has_policy = policy:" not in tool.condition, tool.key

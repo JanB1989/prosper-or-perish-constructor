@@ -701,8 +701,8 @@ def render_loc(found: Plan, config: Config) -> str:
             lines.append(f' {tool.key}: "{tool.name}"\n')
             lines.append(f' {tool.key}_desc: "{tool.desc}"\n')
         else:
-            lines.append(f' STATIC_MODIFIER_NAME_pp_cg_{tool.key}: "{tool.name}"\n')
-            lines.append(f' STATIC_MODIFIER_DESC_pp_cg_{tool.key}: "{tool.desc}"\n')
+            lines.append(f' AUTO_MODIFIER_NAME_pp_cg_{tool.key}: "{tool.name}"\n')
+            lines.append(f' AUTO_MODIFIER_DESC_pp_cg_{tool.key}: "{tool.desc}"\n')
     return "".join(lines)
 
 

@@ -666,7 +666,7 @@ pp_cg_elaborate_court_ceremonies = {
 }
 
 pp_cg_nobles_mining_law = {
-	potential_trigger = { has_policy = policy:nobles_mining_law }
+	potential_trigger = { has_policy = nobles_mining_law }
 	pp_cg_mines_1_price_cost_modifier = -0.25
 	pp_cg_mines_2_price_cost_modifier = -0.25
 	pp_cg_mines_3_price_cost_modifier = -0.25

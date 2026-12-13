@@ -140,7 +140,8 @@ match = { pops = ["clergy"], categories = ["religious", "government"] }
 [settings]
 cut_scale = 1.25
 # Score term for the group's buildings while a tool holds: weight_per_cut x the tool's cut (a tool's own `weights` win),
-# times the price of the building's main good in the location's market against its default price (0 to 2).
+# times a price factor for the building's main good in the location's market: 0 at weight_price_zero x its default
+# price, 1 at weight_price_full, 2 at most.
 # Only goods producers get it: the engine scores a producer whose best method returns under 1.05 x its inputs at
 # zero before any script term, so the term re-orders buildings that pay and never opens one that does not; the price
 # factor sends it to the goods that sell dear. Sized on the saved lists of run 379993b6: the builder orders only the
@@ -150,6 +151,14 @@ cut_scale = 1.25
 # (trade, schools, land improvements, forts, ports, military, courts, offices, culture, hospitals, temples): nothing
 # would stop the term from buying upkeep that does not pay. They get the price cut only.
 weight_per_cut = 40.0
+# Run f8dec246 (2026-12-13) had the factor as plain price / default price. Raw goods sell at about half their default
+# price in a normal market, so the term stayed at half size in a glut: countries with the nobles' mining law
+# (term 10, most of the world) built twice the mines per head of three other runs, mine goods fell to 0.5 of
+# default (0.75-0.92 in the others), a mine level earned a third, world tax in 1837 was 12-29 % lower. With the
+# zero point at 0.6 the term is gone in a normal or glutted market and reaches full size where the good sells
+# at its default price, i.e. where it is short.
+weight_price_zero = 0.6
+weight_price_full = 1.0
 # Their own weight is zero by design until a condition holds (the Society: the treasury covers the next level).
 no_weight_buildings = ["pp_academy_of_sciences"]
 weight_groups = ["mines", "forest_works", "plantations", "mills", "carriers", "victualling", "textiles", "wares", "drink", "learned_crafts", "arms"]

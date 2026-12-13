@@ -496,14 +496,15 @@ pp_cg_weight_wares = {
 	}
 }
 
-# Location scope, one per group and main good: the group's term x the good's price in the location's market
-# against its default price (0 to 2). A good that sells dear pulls the builder, a glutted one does not.
+# Location scope, one per group and main good: the group's term x a price factor. The factor is 0 while the
+# good sells at or below weight_price_zero x its default price in the location's market, 1 at
+# weight_price_full, 2 at most. A good that sells dear pulls the builder, a glutted one gets no term.
 pp_cg_weight_arms_at_cannons = {
 	value = 0
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_arms
-		multiply = { value = "market.market_price(goods:cannons)" divide = "default_price(goods:cannons)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:cannons)" divide = "default_price(goods:cannons)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_arms_at_firearms = {
@@ -511,7 +512,7 @@ pp_cg_weight_arms_at_firearms = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_arms
-		multiply = { value = "market.market_price(goods:firearms)" divide = "default_price(goods:firearms)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:firearms)" divide = "default_price(goods:firearms)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_arms_at_naval_supplies = {
@@ -519,7 +520,7 @@ pp_cg_weight_arms_at_naval_supplies = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_arms
-		multiply = { value = "market.market_price(goods:naval_supplies)" divide = "default_price(goods:naval_supplies)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:naval_supplies)" divide = "default_price(goods:naval_supplies)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_arms_at_saltpeter = {
@@ -527,7 +528,7 @@ pp_cg_weight_arms_at_saltpeter = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_arms
-		multiply = { value = "market.market_price(goods:saltpeter)" divide = "default_price(goods:saltpeter)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:saltpeter)" divide = "default_price(goods:saltpeter)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_arms_at_tools = {
@@ -535,7 +536,7 @@ pp_cg_weight_arms_at_tools = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_arms
-		multiply = { value = "market.market_price(goods:tools)" divide = "default_price(goods:tools)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:tools)" divide = "default_price(goods:tools)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_arms_at_weaponry = {
@@ -543,7 +544,7 @@ pp_cg_weight_arms_at_weaponry = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_arms
-		multiply = { value = "market.market_price(goods:weaponry)" divide = "default_price(goods:weaponry)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:weaponry)" divide = "default_price(goods:weaponry)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_carriers_at_logistics = {
@@ -551,7 +552,7 @@ pp_cg_weight_carriers_at_logistics = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_carriers
-		multiply = { value = "market.market_price(goods:logistics)" divide = "default_price(goods:logistics)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:logistics)" divide = "default_price(goods:logistics)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_drink_at_beer = {
@@ -559,7 +560,7 @@ pp_cg_weight_drink_at_beer = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_drink
-		multiply = { value = "market.market_price(goods:beer)" divide = "default_price(goods:beer)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:beer)" divide = "default_price(goods:beer)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_drink_at_liquor = {
@@ -567,7 +568,7 @@ pp_cg_weight_drink_at_liquor = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_drink
-		multiply = { value = "market.market_price(goods:liquor)" divide = "default_price(goods:liquor)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:liquor)" divide = "default_price(goods:liquor)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_drink_at_wine = {
@@ -575,7 +576,7 @@ pp_cg_weight_drink_at_wine = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_drink
-		multiply = { value = "market.market_price(goods:wine)" divide = "default_price(goods:wine)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:wine)" divide = "default_price(goods:wine)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_forest_works_at_elephants = {
@@ -583,7 +584,7 @@ pp_cg_weight_forest_works_at_elephants = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_forest_works
-		multiply = { value = "market.market_price(goods:elephants)" divide = "default_price(goods:elephants)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:elephants)" divide = "default_price(goods:elephants)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_forest_works_at_horses = {
@@ -591,7 +592,7 @@ pp_cg_weight_forest_works_at_horses = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_forest_works
-		multiply = { value = "market.market_price(goods:horses)" divide = "default_price(goods:horses)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:horses)" divide = "default_price(goods:horses)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_forest_works_at_ivory = {
@@ -599,7 +600,7 @@ pp_cg_weight_forest_works_at_ivory = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_forest_works
-		multiply = { value = "market.market_price(goods:ivory)" divide = "default_price(goods:ivory)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:ivory)" divide = "default_price(goods:ivory)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_forest_works_at_leather = {
@@ -607,7 +608,7 @@ pp_cg_weight_forest_works_at_leather = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_forest_works
-		multiply = { value = "market.market_price(goods:leather)" divide = "default_price(goods:leather)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:leather)" divide = "default_price(goods:leather)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_forest_works_at_lumber = {
@@ -615,7 +616,7 @@ pp_cg_weight_forest_works_at_lumber = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_forest_works
-		multiply = { value = "market.market_price(goods:lumber)" divide = "default_price(goods:lumber)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:lumber)" divide = "default_price(goods:lumber)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_forest_works_at_tar = {
@@ -623,7 +624,7 @@ pp_cg_weight_forest_works_at_tar = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_forest_works
-		multiply = { value = "market.market_price(goods:tar)" divide = "default_price(goods:tar)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:tar)" divide = "default_price(goods:tar)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_learned_crafts_at_books = {
@@ -631,7 +632,7 @@ pp_cg_weight_learned_crafts_at_books = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_learned_crafts
-		multiply = { value = "market.market_price(goods:books)" divide = "default_price(goods:books)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:books)" divide = "default_price(goods:books)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_learned_crafts_at_dyes = {
@@ -639,7 +640,7 @@ pp_cg_weight_learned_crafts_at_dyes = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_learned_crafts
-		multiply = { value = "market.market_price(goods:dyes)" divide = "default_price(goods:dyes)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:dyes)" divide = "default_price(goods:dyes)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_learned_crafts_at_incense = {
@@ -647,7 +648,7 @@ pp_cg_weight_learned_crafts_at_incense = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_learned_crafts
-		multiply = { value = "market.market_price(goods:incense)" divide = "default_price(goods:incense)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:incense)" divide = "default_price(goods:incense)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_learned_crafts_at_medicaments = {
@@ -655,7 +656,7 @@ pp_cg_weight_learned_crafts_at_medicaments = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_learned_crafts
-		multiply = { value = "market.market_price(goods:medicaments)" divide = "default_price(goods:medicaments)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:medicaments)" divide = "default_price(goods:medicaments)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_learned_crafts_at_paper = {
@@ -663,7 +664,7 @@ pp_cg_weight_learned_crafts_at_paper = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_learned_crafts
-		multiply = { value = "market.market_price(goods:paper)" divide = "default_price(goods:paper)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:paper)" divide = "default_price(goods:paper)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mills_at_beer = {
@@ -671,7 +672,7 @@ pp_cg_weight_mills_at_beer = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mills
-		multiply = { value = "market.market_price(goods:beer)" divide = "default_price(goods:beer)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:beer)" divide = "default_price(goods:beer)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mills_at_books = {
@@ -679,7 +680,7 @@ pp_cg_weight_mills_at_books = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mills
-		multiply = { value = "market.market_price(goods:books)" divide = "default_price(goods:books)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:books)" divide = "default_price(goods:books)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mills_at_cannons = {
@@ -687,7 +688,7 @@ pp_cg_weight_mills_at_cannons = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mills
-		multiply = { value = "market.market_price(goods:cannons)" divide = "default_price(goods:cannons)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:cannons)" divide = "default_price(goods:cannons)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mills_at_cloth = {
@@ -695,7 +696,7 @@ pp_cg_weight_mills_at_cloth = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mills
-		multiply = { value = "market.market_price(goods:cloth)" divide = "default_price(goods:cloth)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:cloth)" divide = "default_price(goods:cloth)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mills_at_dyes = {
@@ -703,7 +704,7 @@ pp_cg_weight_mills_at_dyes = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mills
-		multiply = { value = "market.market_price(goods:dyes)" divide = "default_price(goods:dyes)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:dyes)" divide = "default_price(goods:dyes)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mills_at_fine_cloth = {
@@ -711,7 +712,7 @@ pp_cg_weight_mills_at_fine_cloth = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mills
-		multiply = { value = "market.market_price(goods:fine_cloth)" divide = "default_price(goods:fine_cloth)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:fine_cloth)" divide = "default_price(goods:fine_cloth)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mills_at_firearms = {
@@ -719,7 +720,7 @@ pp_cg_weight_mills_at_firearms = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mills
-		multiply = { value = "market.market_price(goods:firearms)" divide = "default_price(goods:firearms)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:firearms)" divide = "default_price(goods:firearms)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mills_at_furniture = {
@@ -727,7 +728,7 @@ pp_cg_weight_mills_at_furniture = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mills
-		multiply = { value = "market.market_price(goods:furniture)" divide = "default_price(goods:furniture)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:furniture)" divide = "default_price(goods:furniture)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mills_at_glass = {
@@ -735,7 +736,7 @@ pp_cg_weight_mills_at_glass = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mills
-		multiply = { value = "market.market_price(goods:glass)" divide = "default_price(goods:glass)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:glass)" divide = "default_price(goods:glass)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mills_at_liquor = {
@@ -743,7 +744,7 @@ pp_cg_weight_mills_at_liquor = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mills
-		multiply = { value = "market.market_price(goods:liquor)" divide = "default_price(goods:liquor)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:liquor)" divide = "default_price(goods:liquor)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mills_at_masonry = {
@@ -751,7 +752,7 @@ pp_cg_weight_mills_at_masonry = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mills
-		multiply = { value = "market.market_price(goods:masonry)" divide = "default_price(goods:masonry)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:masonry)" divide = "default_price(goods:masonry)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mills_at_naval_supplies = {
@@ -759,7 +760,7 @@ pp_cg_weight_mills_at_naval_supplies = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mills
-		multiply = { value = "market.market_price(goods:naval_supplies)" divide = "default_price(goods:naval_supplies)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:naval_supplies)" divide = "default_price(goods:naval_supplies)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mills_at_paper = {
@@ -767,7 +768,7 @@ pp_cg_weight_mills_at_paper = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mills
-		multiply = { value = "market.market_price(goods:paper)" divide = "default_price(goods:paper)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:paper)" divide = "default_price(goods:paper)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mills_at_pottery = {
@@ -775,7 +776,7 @@ pp_cg_weight_mills_at_pottery = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mills
-		multiply = { value = "market.market_price(goods:pottery)" divide = "default_price(goods:pottery)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:pottery)" divide = "default_price(goods:pottery)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mills_at_saltpeter = {
@@ -783,7 +784,7 @@ pp_cg_weight_mills_at_saltpeter = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mills
-		multiply = { value = "market.market_price(goods:saltpeter)" divide = "default_price(goods:saltpeter)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:saltpeter)" divide = "default_price(goods:saltpeter)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mills_at_steel = {
@@ -791,7 +792,7 @@ pp_cg_weight_mills_at_steel = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mills
-		multiply = { value = "market.market_price(goods:steel)" divide = "default_price(goods:steel)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:steel)" divide = "default_price(goods:steel)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mills_at_tools = {
@@ -799,7 +800,7 @@ pp_cg_weight_mills_at_tools = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mills
-		multiply = { value = "market.market_price(goods:tools)" divide = "default_price(goods:tools)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:tools)" divide = "default_price(goods:tools)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mills_at_weaponry = {
@@ -807,7 +808,7 @@ pp_cg_weight_mills_at_weaponry = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mills
-		multiply = { value = "market.market_price(goods:weaponry)" divide = "default_price(goods:weaponry)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:weaponry)" divide = "default_price(goods:weaponry)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mines_at_alum = {
@@ -815,7 +816,7 @@ pp_cg_weight_mines_at_alum = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mines
-		multiply = { value = "market.market_price(goods:alum)" divide = "default_price(goods:alum)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:alum)" divide = "default_price(goods:alum)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mines_at_amber = {
@@ -823,7 +824,7 @@ pp_cg_weight_mines_at_amber = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mines
-		multiply = { value = "market.market_price(goods:amber)" divide = "default_price(goods:amber)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:amber)" divide = "default_price(goods:amber)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mines_at_clay = {
@@ -831,7 +832,7 @@ pp_cg_weight_mines_at_clay = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mines
-		multiply = { value = "market.market_price(goods:clay)" divide = "default_price(goods:clay)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:clay)" divide = "default_price(goods:clay)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mines_at_coal = {
@@ -839,7 +840,7 @@ pp_cg_weight_mines_at_coal = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mines
-		multiply = { value = "market.market_price(goods:coal)" divide = "default_price(goods:coal)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:coal)" divide = "default_price(goods:coal)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mines_at_copper = {
@@ -847,7 +848,7 @@ pp_cg_weight_mines_at_copper = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mines
-		multiply = { value = "market.market_price(goods:copper)" divide = "default_price(goods:copper)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:copper)" divide = "default_price(goods:copper)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mines_at_gems = {
@@ -855,7 +856,7 @@ pp_cg_weight_mines_at_gems = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mines
-		multiply = { value = "market.market_price(goods:gems)" divide = "default_price(goods:gems)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:gems)" divide = "default_price(goods:gems)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mines_at_goods_gold = {
@@ -863,7 +864,7 @@ pp_cg_weight_mines_at_goods_gold = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mines
-		multiply = { value = "market.market_price(goods:goods_gold)" divide = "default_price(goods:goods_gold)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:goods_gold)" divide = "default_price(goods:goods_gold)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mines_at_iron = {
@@ -871,7 +872,7 @@ pp_cg_weight_mines_at_iron = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mines
-		multiply = { value = "market.market_price(goods:iron)" divide = "default_price(goods:iron)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:iron)" divide = "default_price(goods:iron)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mines_at_lead = {
@@ -879,7 +880,7 @@ pp_cg_weight_mines_at_lead = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mines
-		multiply = { value = "market.market_price(goods:lead)" divide = "default_price(goods:lead)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:lead)" divide = "default_price(goods:lead)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mines_at_marble = {
@@ -887,7 +888,7 @@ pp_cg_weight_mines_at_marble = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mines
-		multiply = { value = "market.market_price(goods:marble)" divide = "default_price(goods:marble)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:marble)" divide = "default_price(goods:marble)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mines_at_mercury = {
@@ -895,7 +896,7 @@ pp_cg_weight_mines_at_mercury = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mines
-		multiply = { value = "market.market_price(goods:mercury)" divide = "default_price(goods:mercury)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:mercury)" divide = "default_price(goods:mercury)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mines_at_pearls = {
@@ -903,7 +904,7 @@ pp_cg_weight_mines_at_pearls = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mines
-		multiply = { value = "market.market_price(goods:pearls)" divide = "default_price(goods:pearls)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:pearls)" divide = "default_price(goods:pearls)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mines_at_salt = {
@@ -911,7 +912,7 @@ pp_cg_weight_mines_at_salt = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mines
-		multiply = { value = "market.market_price(goods:salt)" divide = "default_price(goods:salt)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:salt)" divide = "default_price(goods:salt)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mines_at_saltpeter = {
@@ -919,7 +920,7 @@ pp_cg_weight_mines_at_saltpeter = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mines
-		multiply = { value = "market.market_price(goods:saltpeter)" divide = "default_price(goods:saltpeter)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:saltpeter)" divide = "default_price(goods:saltpeter)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mines_at_sand = {
@@ -927,7 +928,7 @@ pp_cg_weight_mines_at_sand = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mines
-		multiply = { value = "market.market_price(goods:sand)" divide = "default_price(goods:sand)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:sand)" divide = "default_price(goods:sand)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mines_at_silver = {
@@ -935,7 +936,7 @@ pp_cg_weight_mines_at_silver = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mines
-		multiply = { value = "market.market_price(goods:silver)" divide = "default_price(goods:silver)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:silver)" divide = "default_price(goods:silver)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mines_at_stone = {
@@ -943,7 +944,7 @@ pp_cg_weight_mines_at_stone = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mines
-		multiply = { value = "market.market_price(goods:stone)" divide = "default_price(goods:stone)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:stone)" divide = "default_price(goods:stone)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_mines_at_tin = {
@@ -951,7 +952,7 @@ pp_cg_weight_mines_at_tin = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_mines
-		multiply = { value = "market.market_price(goods:tin)" divide = "default_price(goods:tin)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:tin)" divide = "default_price(goods:tin)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_plantations_at_chili = {
@@ -959,7 +960,7 @@ pp_cg_weight_plantations_at_chili = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_plantations
-		multiply = { value = "market.market_price(goods:chili)" divide = "default_price(goods:chili)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:chili)" divide = "default_price(goods:chili)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_plantations_at_cloves = {
@@ -967,7 +968,7 @@ pp_cg_weight_plantations_at_cloves = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_plantations
-		multiply = { value = "market.market_price(goods:cloves)" divide = "default_price(goods:cloves)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:cloves)" divide = "default_price(goods:cloves)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_plantations_at_cocoa = {
@@ -975,7 +976,7 @@ pp_cg_weight_plantations_at_cocoa = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_plantations
-		multiply = { value = "market.market_price(goods:cocoa)" divide = "default_price(goods:cocoa)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:cocoa)" divide = "default_price(goods:cocoa)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_plantations_at_coffee = {
@@ -983,7 +984,7 @@ pp_cg_weight_plantations_at_coffee = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_plantations
-		multiply = { value = "market.market_price(goods:coffee)" divide = "default_price(goods:coffee)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:coffee)" divide = "default_price(goods:coffee)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_plantations_at_cotton = {
@@ -991,7 +992,7 @@ pp_cg_weight_plantations_at_cotton = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_plantations
-		multiply = { value = "market.market_price(goods:cotton)" divide = "default_price(goods:cotton)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:cotton)" divide = "default_price(goods:cotton)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_plantations_at_dyes = {
@@ -999,7 +1000,7 @@ pp_cg_weight_plantations_at_dyes = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_plantations
-		multiply = { value = "market.market_price(goods:dyes)" divide = "default_price(goods:dyes)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:dyes)" divide = "default_price(goods:dyes)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_plantations_at_fiber_crops = {
@@ -1007,7 +1008,7 @@ pp_cg_weight_plantations_at_fiber_crops = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_plantations
-		multiply = { value = "market.market_price(goods:fiber_crops)" divide = "default_price(goods:fiber_crops)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:fiber_crops)" divide = "default_price(goods:fiber_crops)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_plantations_at_incense = {
@@ -1015,7 +1016,7 @@ pp_cg_weight_plantations_at_incense = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_plantations
-		multiply = { value = "market.market_price(goods:incense)" divide = "default_price(goods:incense)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:incense)" divide = "default_price(goods:incense)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_plantations_at_medicaments = {
@@ -1023,7 +1024,7 @@ pp_cg_weight_plantations_at_medicaments = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_plantations
-		multiply = { value = "market.market_price(goods:medicaments)" divide = "default_price(goods:medicaments)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:medicaments)" divide = "default_price(goods:medicaments)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_plantations_at_pepper = {
@@ -1031,7 +1032,7 @@ pp_cg_weight_plantations_at_pepper = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_plantations
-		multiply = { value = "market.market_price(goods:pepper)" divide = "default_price(goods:pepper)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:pepper)" divide = "default_price(goods:pepper)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_plantations_at_saffron = {
@@ -1039,7 +1040,7 @@ pp_cg_weight_plantations_at_saffron = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_plantations
-		multiply = { value = "market.market_price(goods:saffron)" divide = "default_price(goods:saffron)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:saffron)" divide = "default_price(goods:saffron)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_plantations_at_silk = {
@@ -1047,7 +1048,7 @@ pp_cg_weight_plantations_at_silk = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_plantations
-		multiply = { value = "market.market_price(goods:silk)" divide = "default_price(goods:silk)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:silk)" divide = "default_price(goods:silk)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_plantations_at_sugar = {
@@ -1055,7 +1056,7 @@ pp_cg_weight_plantations_at_sugar = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_plantations
-		multiply = { value = "market.market_price(goods:sugar)" divide = "default_price(goods:sugar)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:sugar)" divide = "default_price(goods:sugar)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_plantations_at_tea = {
@@ -1063,7 +1064,7 @@ pp_cg_weight_plantations_at_tea = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_plantations
-		multiply = { value = "market.market_price(goods:tea)" divide = "default_price(goods:tea)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:tea)" divide = "default_price(goods:tea)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_plantations_at_tobacco = {
@@ -1071,7 +1072,7 @@ pp_cg_weight_plantations_at_tobacco = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_plantations
-		multiply = { value = "market.market_price(goods:tobacco)" divide = "default_price(goods:tobacco)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:tobacco)" divide = "default_price(goods:tobacco)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_plantations_at_wine = {
@@ -1079,7 +1080,7 @@ pp_cg_weight_plantations_at_wine = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_plantations
-		multiply = { value = "market.market_price(goods:wine)" divide = "default_price(goods:wine)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:wine)" divide = "default_price(goods:wine)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_textiles_at_cloth = {
@@ -1087,7 +1088,7 @@ pp_cg_weight_textiles_at_cloth = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_textiles
-		multiply = { value = "market.market_price(goods:cloth)" divide = "default_price(goods:cloth)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:cloth)" divide = "default_price(goods:cloth)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_textiles_at_fine_cloth = {
@@ -1095,7 +1096,7 @@ pp_cg_weight_textiles_at_fine_cloth = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_textiles
-		multiply = { value = "market.market_price(goods:fine_cloth)" divide = "default_price(goods:fine_cloth)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:fine_cloth)" divide = "default_price(goods:fine_cloth)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_textiles_at_leather = {
@@ -1103,7 +1104,7 @@ pp_cg_weight_textiles_at_leather = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_textiles
-		multiply = { value = "market.market_price(goods:leather)" divide = "default_price(goods:leather)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:leather)" divide = "default_price(goods:leather)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_textiles_at_silk = {
@@ -1111,7 +1112,7 @@ pp_cg_weight_textiles_at_silk = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_textiles
-		multiply = { value = "market.market_price(goods:silk)" divide = "default_price(goods:silk)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:silk)" divide = "default_price(goods:silk)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_victualling_at_victuals = {
@@ -1119,7 +1120,7 @@ pp_cg_weight_victualling_at_victuals = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_victualling
-		multiply = { value = "market.market_price(goods:victuals)" divide = "default_price(goods:victuals)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:victuals)" divide = "default_price(goods:victuals)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_wares_at_furniture = {
@@ -1127,7 +1128,7 @@ pp_cg_weight_wares_at_furniture = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_wares
-		multiply = { value = "market.market_price(goods:furniture)" divide = "default_price(goods:furniture)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:furniture)" divide = "default_price(goods:furniture)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_wares_at_glass = {
@@ -1135,7 +1136,7 @@ pp_cg_weight_wares_at_glass = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_wares
-		multiply = { value = "market.market_price(goods:glass)" divide = "default_price(goods:glass)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:glass)" divide = "default_price(goods:glass)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_wares_at_jewelry = {
@@ -1143,7 +1144,7 @@ pp_cg_weight_wares_at_jewelry = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_wares
-		multiply = { value = "market.market_price(goods:jewelry)" divide = "default_price(goods:jewelry)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:jewelry)" divide = "default_price(goods:jewelry)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_wares_at_lacquerware = {
@@ -1151,7 +1152,7 @@ pp_cg_weight_wares_at_lacquerware = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_wares
-		multiply = { value = "market.market_price(goods:lacquerware)" divide = "default_price(goods:lacquerware)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:lacquerware)" divide = "default_price(goods:lacquerware)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_wares_at_porcelain = {
@@ -1159,7 +1160,7 @@ pp_cg_weight_wares_at_porcelain = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_wares
-		multiply = { value = "market.market_price(goods:porcelain)" divide = "default_price(goods:porcelain)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:porcelain)" divide = "default_price(goods:porcelain)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }
 pp_cg_weight_wares_at_pottery = {
@@ -1167,6 +1168,6 @@ pp_cg_weight_wares_at_pottery = {
 	if = {
 		limit = { exists = market }
 		add = pp_cg_weight_wares
-		multiply = { value = "market.market_price(goods:pottery)" divide = "default_price(goods:pottery)" min = 0 max = 2 }
+		multiply = { value = "market.market_price(goods:pottery)" divide = "default_price(goods:pottery)" subtract = 0.6 multiply = 2.5 min = 0 max = 2 }
 	}
 }

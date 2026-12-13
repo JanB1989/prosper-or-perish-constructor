@@ -127,6 +127,8 @@ class Config:
     groups: tuple[Group, ...]
     tools: tuple[Tool, ...]
     no_weight: frozenset[str] = frozenset()
+    price_zero: float = 0.0
+    price_full: float = 1.0
 
 
 @dataclass
@@ -191,7 +193,9 @@ def load_config(repo: Path, project: Path) -> Config:
             raise ValueError(f"estate_copay: cuts on group {group} can add up to {sum(worst.values()):.2f}, above max_cut {max_cut}")
     return Config(reserve=float(settings.get("reserve", 50.0)), upgrade_term=float(settings.get("upgrade_term", -0.4)),
                   max_cut=max_cut, groups=tuple(groups), tools=tuple(tools),
-                  no_weight=frozenset(data.get("settings", {}).get("no_weight_buildings", ())))
+                  no_weight=frozenset(data.get("settings", {}).get("no_weight_buildings", ())),
+                  price_zero=float(data.get("settings", {}).get("weight_price_zero", 0.0)),
+                  price_full=float(data.get("settings", {}).get("weight_price_full", 1.0)))
 
 
 def _num(value: float) -> str:
@@ -526,14 +530,28 @@ pp_cp_{estate}_gold = {{
     priced = sorted({(group, row["good"]) for row in found.rows for group in [row["group"]]
                      if group in weighted and row["good"] and row["building"] not in config.no_weight})
     if priced:
-        out.append("\n# Location scope, one per group and main good: the group's term x the good's price in the location's market\n"
-                   "# against its default price (0 to 2). A good that sells dear pulls the builder, a glutted one does not.\n")
+        out.append("\n# Location scope, one per group and main good: the group's term x a price factor. The factor is 0 while the\n"
+                   "# good sells at or below weight_price_zero x its default price in the location's market, 1 at\n"
+                   "# weight_price_full, 2 at most. A good that sells dear pulls the builder, a glutted one gets no term.\n")
     for group, good in priced:
         out.append(f"pp_cg_weight_{group}_at_{good} = {{\n\tvalue = 0\n\tif = {{\n\t\tlimit = {{ exists = market }}\n"
                    f"\t\tadd = pp_cg_weight_{group}\n"
-                   f"\t\tmultiply = {{ value = \"market.market_price(goods:{good})\" divide = \"default_price(goods:{good})\" min = 0 max = 2 }}\n"
+                   f"\t\tmultiply = {{ {price_factor(good, config)} }}\n"
                    "\t}\n}\n")
     return "".join(out)
+
+
+def price_factor(good: str, config: Config) -> str:
+    """The body of the price factor: 0 at ``price_zero`` x default price, 1 at ``price_full``, clamped to 0..2."""
+    if config.price_full <= config.price_zero:
+        raise ValueError("estate_copay settings: weight_price_full must lie above weight_price_zero")
+    text = f'value = "market.market_price(goods:{good})" divide = "default_price(goods:{good})"'
+    if config.price_zero:
+        text += f" subtract = {_num(config.price_zero)}"
+    slope = 1.0 / (config.price_full - config.price_zero)
+    if abs(slope - 1.0) > 1e-9:
+        text += f" multiply = {_num(slope)}"
+    return text + " min = 0 max = 2"
 
 
 def render_triggers(found: Plan, config: Config) -> str:

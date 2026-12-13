@@ -145,7 +145,7 @@ def test_the_score_term_stands_only_on_goods_producers_and_follows_the_goods_pri
         assert len(without) <= 2, (group, without)
     for good in ("glass", "iron", "cloth"):
         block = re.search(rf"^pp_cg_weight_\w+_at_{good} = \{{.*?^\}}", values, re.MULTILINE | re.DOTALL).group(0)
-        price = f'"market.market_price(goods:{good})" divide = "default_price(goods:{good})" min = 0 max = 2'
+        price = f'"market.market_price(goods:{good})" divide = "default_price(goods:{good})" subtract = 0.6 multiply = 2.5 min = 0 max = 2'
         assert price in block, block
     schools = _mod_text(Path("in_game/common/building_types/pp_school_buildings.txt"))
     society = schools[schools.index("pp_academy_of_sciences = {"):]
@@ -163,3 +163,14 @@ def test_a_law_policy_is_named_without_a_prefix(config):
         assert "has_policy = policy:" not in _mod_text(relative), relative
     for tool in config.tools:
         assert "has_policy = policy:" not in tool.condition, tool.key
+
+
+def test_the_score_term_is_gone_in_a_normal_or_glutted_market(config):
+    """Run f8dec246: with the factor as plain price / default price the term kept half its size while mine goods sold at
+    half their default price, and the world built twice the mines. The factor is 0 up to the zero point."""
+    assert config.price_zero >= 0.6
+    assert config.price_full > config.price_zero
+    slope = 1.0 / (config.price_full - config.price_zero)
+    for ratio, low, high in ((0.5, 0.0, 0.0), (0.6, 0.0, 0.0), (1.0, 1.0, 1.0), (3.0, 2.0, 2.0)):
+        factor = min(2.0, max(0.0, (ratio - config.price_zero) * slope))
+        assert low - 1e-9 <= factor <= high + 1e-9, ratio

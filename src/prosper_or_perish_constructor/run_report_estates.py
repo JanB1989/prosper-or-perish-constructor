@@ -13,6 +13,8 @@ Data per save (`save_estates`, cached as parquet per save):
   on a construction, they pay through their ledger (constructions and roads, investment; with their price multiplier),
   split here by the constructions they have running; the crown's constructions hold the gold paid at their start,
   spread over their build time as gold a month.
+- `location_estate_tax` + the locations' people: the commoners' part of the tax base, what the peasants estate keeps of it
+  (peasant enfranchisement, which the save does not store) and what is booked to the nobles (`commoners_split`).
 - Wealth gates: each estate's largest pop type and every good with a `wealth_impact_threshold` for that pop type in
   the built game; "gated goods it may buy" = the share of those gates its Wealth Impact reaches.
 
@@ -44,7 +46,7 @@ from prosper_or_perish_constructor.run_report_society import (MIN_COUNTRIES, QUA
 if TYPE_CHECKING:
     from prosper_or_perish_constructor.run_report import RunData
 
-CACHE_VERSION = "estates-2"
+CACHE_VERSION = "estates-3"
 OTHER_REGION = "other"
 TOP_COUNTRIES = 20  # countries of each save with lines of their own (by people)
 TOP_BUILDINGS = 20  # buildings per scope and estate in the "most built" bars
@@ -89,7 +91,39 @@ MEASURES: tuple[tuple[str, str, str, str, float | None, float | None, str], ...]
     ("needs_share", "Pop needs, share of its spending", "pct", "band", 0.0, None, "money"),
     ("build_share", "Buildings and roads, share of its spending", "pct", "band", 0.0, None, "money"),
     ("building", "Estates with a construction running", "pct", "mean", 0.0, None, "money"),
+    ("commoners_kept", "Commoners' share of the tax base the peasants estate keeps", "pct", "band", 0.0, 100.0, "split"),
+    ("commoners_passed", "Commoners' share passed to the nobles, against the estate's own taxable income", "pct", "band", 0.0, None, "split"),
 )
+# The engine splits a location's tax base between the estates by the wealth of their people: people x a weight per pop
+# type (fitted on the per-location estate tax of three saves, r2 0.998-1.0: nobles 2.5 x a burgher, clergy 0.625 x,
+# a peasant, laborer or soldier 0.025 x, slaves nothing). Of the commoners' part the peasants estate keeps the
+# location's peasant enfranchisement; the rest is booked to the nobles (`disenfranchise_to`).
+WEALTH_WEIGHT_NOBLES = 10.0
+WEALTH_WEIGHT_COMMONERS = 0.1
+COMMONERS = ("peasants", "laborers", "soldiers")
+
+
+def commoners_split(estate_tax: pl.DataFrame, locations: pl.DataFrame) -> pl.DataFrame:
+    """Per country: `kept` (taxable income the peasants estate has), `passed` (the commoners' part booked to the
+    nobles), `nobles` (the nobles' taxable income, that part included). Gold a month, controlled tax."""
+    schema = {"country_id": pl.Int64, "kept": pl.Float64, "passed": pl.Float64, "nobles": pl.Float64}
+    if estate_tax.is_empty() or locations.is_empty():
+        return pl.DataFrame(schema=schema)
+    tax = (estate_tax.filter(pl.col("estate").is_in(["nobles_estate", "peasants_estate"]))
+           .with_columns(pl.col("location_id").cast(pl.Int64), pl.col("tax").cast(pl.Float64).fill_null(0.0))
+           .group_by("location_id").agg(pl.col("tax").filter(pl.col("estate") == "nobles_estate").sum().alias("n"),
+                                        pl.col("tax").filter(pl.col("estate") == "peasants_estate").sum().alias("p")))
+    common = pl.sum_horizontal(*[pl.col(f"population_{c}").cast(pl.Float64).fill_null(0.0) for c in COMMONERS]) * WEALTH_WEIGHT_COMMONERS
+    noble = pl.col("population_nobles").cast(pl.Float64).fill_null(0.0) * WEALTH_WEIGHT_NOBLES
+    frame = (locations.filter(pl.col("owner_country_id").is_not_null())
+             .select(pl.col("location_id").cast(pl.Int64), pl.col("owner_country_id").cast(pl.Int64).alias("country_id"),
+                     common.alias("cw"), noble.alias("nw"))
+             .join(tax, on="location_id", how="inner")
+             .with_columns(pl.when(pl.col("cw") + pl.col("nw") > 0)
+                           .then((pl.col("n") + pl.col("p")) * pl.col("cw") / (pl.col("cw") + pl.col("nw"))).otherwise(pl.col("p")).alias("full")))
+    return frame.group_by("country_id").agg(pl.col("p").sum().alias("kept"),
+                                            (pl.col("full") - pl.col("p")).clip(lower_bound=0.0).sum().alias("passed"),
+                                            pl.col("n").sum().alias("nobles")).cast(schema)
 
 
 # --------------------------------------------------------------------------------------------------------
@@ -178,7 +212,9 @@ def save_estates(dataset: Path, playthrough: str, snapshot: str, game: dict[str,
 
     ledger = _read(dataset, "estate_ledger", playthrough, snapshot,
                    ["country_id", "estate_type", "gold", "balance", "wealth_impact", "satisfaction", "planned_building", *ESTATE_IN, *ESTATE_OUT])
-    locations = _read(dataset, "locations", playthrough, snapshot, ["location_id", "owner_country_id", "total_population", "macro_region", "super_region"])
+    locations = _read(dataset, "locations", playthrough, snapshot, ["location_id", "owner_country_id", "total_population", "macro_region", "super_region",
+                                                                    "population_nobles", *[f"population_{c}" for c in COMMONERS]])
+    split = commoners_split(_read(dataset, "location_estate_tax", playthrough, snapshot, ["location_id", "estate", "tax"]), locations)
     if ledger.is_empty() or locations.is_empty():
         return None
     num = [c for c in ("gold", "balance", "wealth_impact", "satisfaction", *ESTATE_IN, *ESTATE_OUT)]
@@ -250,6 +286,11 @@ def save_estates(dataset: Path, playthrough: str, snapshot: str, game: dict[str,
             .join(countries, on="country_id", how="inner"))
     total_income = rows.group_by("country_id").agg(pl.col("income").sum().alias("all_income"))
     rows = rows.join(total_income, on="country_id", how="left")
+    pair = pl.col("estate_type").is_in(["peasants_estate", "nobles_estate"])
+    own = pl.when(pl.col("estate_type") == "nobles_estate").then(pl.col("nobles")).otherwise(pl.col("kept"))
+    rows = rows.join(split, on="country_id", how="left").with_columns(
+        pl.when(pair & (pl.col("kept") + pl.col("passed") > 0)).then(pl.col("kept") / (pl.col("kept") + pl.col("passed")) * 100).alias("commoners_kept"),
+        pl.when(pair & (own > 0)).then(pl.col("passed") / own * 100).alias("commoners_passed"))
 
     # the share of its pop type's wealth gates an estate's Wealth Impact reaches
     gates = game.get("gates") or {}

@@ -7,7 +7,7 @@ building, building_shutdown.py); the engine does not call the construction hook 
 
 - **A cut is in the price only as far as its estate stands behind it** (2026-12-13): every cut is scaled by the paying
   estate's factor, 0..1 = its satisfaction (nothing at ``satisfaction_zero``, all from ``satisfaction_full``) x its purse
-  (nothing at ``reserve``, all from ``purse_full``). So the builder decides on a price that will be paid. The price
+  (nothing at ``reserve``, all from ``purse_months`` of its taxable income, ``purse_full`` gold at least). So the builder decides on a price that will be paid. The price
   follows a change a month or two late (auto modifiers); in that window the crown pays what the purse cannot cover,
   counted in ``pp_cp_topup_<estate>``.
 - A tool may name a ``payer``: that estate pays the tool's cuts in place of the group's own estate (the peasants on
@@ -141,6 +141,7 @@ class Config:
     satisfaction_zero: float = 0.30
     satisfaction_full: float = 0.45
     purse_full: float = 150.0
+    purse_months: float = 12.0
 
     def estate_of(self, group: str) -> str:
         return next(g.estate for g in self.groups if g.key == group)
@@ -231,7 +232,8 @@ def load_config(repo: Path, project: Path) -> Config:
                   price_full=float(data.get("settings", {}).get("weight_price_full", 1.0)),
                   satisfaction_zero=float(settings.get("satisfaction_zero", 0.30)),
                   satisfaction_full=float(settings.get("satisfaction_full", 0.45)),
-                  purse_full=float(settings.get("purse_full", 150.0)))
+                  purse_full=float(settings.get("purse_full", 150.0)),
+                  purse_months=float(settings.get("purse_months", 12.0)))
 
 
 def _num(value: float) -> str:
@@ -543,8 +545,9 @@ pp_cp_{estate}_gold = {{
 }}
 
 # Country scope, 0..1: how much of their cuts the {estate} stand behind. Nothing while they are discontent
-# (satisfaction_zero) or their purse is at the reserve, everything from satisfaction_full and purse_full on. It scales
-# the price cut itself, so the builder never sees a cut nobody will pay.
+# (satisfaction_zero) or their purse is at the reserve, everything from satisfaction_full and a purse of purse_months
+# of their taxable income (where the engine lets an estate start buildings of its own; purse_full gold at least). It
+# scales the price cut itself, so the builder never sees a cut nobody will pay.
 pp_cp_{estate}_factor = {{
 	value = 0
 	if = {{
@@ -556,7 +559,11 @@ pp_cp_{estate}_factor = {{
 		max = 1
 		multiply = {{
 			value = pp_cp_{estate}_gold
-			divide = {_num(purse_span)}
+			divide = {{
+				value = "estate(estate_type:{estate}_estate).estate_taxable_income"
+				multiply = {_num(config.purse_months)}
+				min = {_num(purse_span)}
+			}}
 			min = 0
 			max = 1
 		}}

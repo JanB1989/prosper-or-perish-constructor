@@ -123,6 +123,8 @@ def test_a_cut_is_in_the_price_only_as_far_as_its_estate_stands_behind_it(config
         block = re.search(rf"^pp_cp_{estate}_factor = \{{.*?^\}}", values, re.S | re.M).group(0)
         assert f'"estate_satisfaction(estate_type:{estate}_estate)"' in block
         assert f"value = pp_cp_{estate}_gold" in block and block.count("max = 1") == 2
+        # the purse is full at the months of taxable income from which the engine lets the estate build on its own
+        assert f'"estate(estate_type:{estate}_estate).estate_taxable_income"' in block and "multiply = 12" in block
     auto = _mod_text(ec.AUTO_FILE)
     blocks = re.findall(r"^(pp_cg_\w+) = \{(.*?)^\}", auto, re.S | re.M)
     assert len(blocks) >= len(config.tools)

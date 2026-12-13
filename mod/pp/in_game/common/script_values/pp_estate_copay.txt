@@ -39,8 +39,9 @@ pp_cp_nobles_gold = {
 }
 
 # Country scope, 0..1: how much of their cuts the nobles stand behind. Nothing while they are discontent
-# (satisfaction_zero) or their purse is at the reserve, everything from satisfaction_full and purse_full on. It scales
-# the price cut itself, so the builder never sees a cut nobody will pay.
+# (satisfaction_zero) or their purse is at the reserve, everything from satisfaction_full and a purse of purse_months
+# of their taxable income (where the engine lets an estate start buildings of its own; purse_full gold at least). It
+# scales the price cut itself, so the builder never sees a cut nobody will pay.
 pp_cp_nobles_factor = {
 	value = 0
 	if = {
@@ -52,7 +53,11 @@ pp_cp_nobles_factor = {
 		max = 1
 		multiply = {
 			value = pp_cp_nobles_gold
-			divide = 100
+			divide = {
+				value = "estate(estate_type:nobles_estate).estate_taxable_income"
+				multiply = 12
+				min = 100
+			}
 			min = 0
 			max = 1
 		}
@@ -71,8 +76,9 @@ pp_cp_clergy_gold = {
 }
 
 # Country scope, 0..1: how much of their cuts the clergy stand behind. Nothing while they are discontent
-# (satisfaction_zero) or their purse is at the reserve, everything from satisfaction_full and purse_full on. It scales
-# the price cut itself, so the builder never sees a cut nobody will pay.
+# (satisfaction_zero) or their purse is at the reserve, everything from satisfaction_full and a purse of purse_months
+# of their taxable income (where the engine lets an estate start buildings of its own; purse_full gold at least). It
+# scales the price cut itself, so the builder never sees a cut nobody will pay.
 pp_cp_clergy_factor = {
 	value = 0
 	if = {
@@ -84,7 +90,11 @@ pp_cp_clergy_factor = {
 		max = 1
 		multiply = {
 			value = pp_cp_clergy_gold
-			divide = 100
+			divide = {
+				value = "estate(estate_type:clergy_estate).estate_taxable_income"
+				multiply = 12
+				min = 100
+			}
 			min = 0
 			max = 1
 		}
@@ -103,8 +113,9 @@ pp_cp_burghers_gold = {
 }
 
 # Country scope, 0..1: how much of their cuts the burghers stand behind. Nothing while they are discontent
-# (satisfaction_zero) or their purse is at the reserve, everything from satisfaction_full and purse_full on. It scales
-# the price cut itself, so the builder never sees a cut nobody will pay.
+# (satisfaction_zero) or their purse is at the reserve, everything from satisfaction_full and a purse of purse_months
+# of their taxable income (where the engine lets an estate start buildings of its own; purse_full gold at least). It
+# scales the price cut itself, so the builder never sees a cut nobody will pay.
 pp_cp_burghers_factor = {
 	value = 0
 	if = {
@@ -116,7 +127,11 @@ pp_cp_burghers_factor = {
 		max = 1
 		multiply = {
 			value = pp_cp_burghers_gold
-			divide = 100
+			divide = {
+				value = "estate(estate_type:burghers_estate).estate_taxable_income"
+				multiply = 12
+				min = 100
+			}
 			min = 0
 			max = 1
 		}
@@ -135,8 +150,9 @@ pp_cp_peasants_gold = {
 }
 
 # Country scope, 0..1: how much of their cuts the peasants stand behind. Nothing while they are discontent
-# (satisfaction_zero) or their purse is at the reserve, everything from satisfaction_full and purse_full on. It scales
-# the price cut itself, so the builder never sees a cut nobody will pay.
+# (satisfaction_zero) or their purse is at the reserve, everything from satisfaction_full and a purse of purse_months
+# of their taxable income (where the engine lets an estate start buildings of its own; purse_full gold at least). It
+# scales the price cut itself, so the builder never sees a cut nobody will pay.
 pp_cp_peasants_factor = {
 	value = 0
 	if = {
@@ -148,7 +164,11 @@ pp_cp_peasants_factor = {
 		max = 1
 		multiply = {
 			value = pp_cp_peasants_gold
-			divide = 100
+			divide = {
+				value = "estate(estate_type:peasants_estate).estate_taxable_income"
+				multiply = 12
+				min = 100
+			}
 			min = 0
 			max = 1
 		}

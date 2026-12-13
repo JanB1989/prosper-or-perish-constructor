@@ -137,6 +137,7 @@ class Config:
     tools: tuple[Tool, ...]
     no_weight: frozenset[str] = frozenset()
     payback: bool = False  # goods producers get the payback term (payback_weight.py) in place of the tools' weights
+    payback_groups: frozenset[str] = frozenset()  # groups whose buildings get the term though they make no goods
     price_zero: float = 0.0
     price_full: float = 1.0
     satisfaction_zero: float = 0.30
@@ -232,6 +233,7 @@ def load_config(repo: Path, project: Path) -> Config:
                   max_cut=max_cut, groups=tuple(groups), tools=tuple(tools),
                   no_weight=frozenset(data.get("settings", {}).get("no_weight_buildings", ())),
                   payback=bool(data.get("settings", {}).get("payback", False)),
+                  payback_groups=frozenset(data.get("settings", {}).get("payback_groups", ())),
                   price_zero=float(data.get("settings", {}).get("weight_price_zero", 0.0)),
                   price_full=float(data.get("settings", {}).get("weight_price_full", 1.0)),
                   satisfaction_zero=float(settings.get("satisfaction_zero", 0.30)),
@@ -449,12 +451,14 @@ PAYBACK_PREFIX = "pp_pb_"
 
 
 def payback_buildings(found: Plan, config: Config) -> dict[str, tuple[str, str, float, str]]:
-    """The goods producers of the groups: building -> (group, price key, the key's gold, main good)."""
+    """The goods producers of the groups, and every building of the groups in ``payback_groups``:
+    building -> (group, price key, the key's gold, main good)."""
     if not config.payback:
         return {}
     goods = {row["building"]: row["good"] for row in found.rows}
-    return {name: (group, key, found.keys[key], goods[name]) for name, (group, key) in sorted(found.assigned.items())
-            if goods.get(name) and name not in config.no_weight}
+    return {name: (group, key, found.keys[key], goods.get(name) or "")
+            for name, (group, key) in sorted(found.assigned.items())
+            if (goods.get(name) or group in config.payback_groups) and name not in config.no_weight}
 
 
 def building_lines(found: Plan, weighted: set[str], no_weight: frozenset[str] = frozenset(),

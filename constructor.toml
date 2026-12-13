@@ -2111,6 +2111,12 @@ food_months = 24
 # Groups whose buildings get the food worth alone: farm weights follow the crop price already, and with the profit
 # part farms in provinces with full stores nearly quadrupled.
 food_only = ["farms"]
+# A land improvement level (arable land for 10,000 people) counts as this much Province Food a month, by the food worth
+# alone: what its subsistence peasants grow on it (10 x SUBSISTENCE_AGRICULTURE). Run 80411dfa had no term here and put
+# half the gold into land improvements. Simulator with people (rp_sim.py, land 13): food worth 0.3 / 24 months alone
+# still ends 5 % below the old runs' people, with this term 3-6 % above, return 1.9-2.2 % (2.1-2.3 without).
+land_groups = ["land_works"]
+land_food = 13
 # A recipe counts as far as idle people of the building's class live in the location, never below this.
 hands_floor = 0.3
 # The crown's price never counts as less than this share of the list price.

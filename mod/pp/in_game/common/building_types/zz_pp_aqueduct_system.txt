@@ -14,5 +14,6 @@ modifier = {
 }
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	ai_construct_weight = { value = 0 add = pp_pb_aqueduct_system } # estate_copay
 }
 # <<< eu5-building-pipeline:aqueduct_system:building

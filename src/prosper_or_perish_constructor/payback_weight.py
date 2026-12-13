@@ -47,6 +47,8 @@ class Config:
     hands_floor: float
     min_price_share: float
     food_only: frozenset[str]
+    land_groups: frozenset[str] = frozenset()
+    land_food: float = 0.0
 
 
 @dataclass
@@ -55,6 +57,7 @@ class Result:
     with_recipe: int = 0
     food_makers: int = 0
     food_only: int = 0
+    land: int = 0
     changed: bool = False
     no_recipe: list[str] = field(default_factory=list)
 
@@ -63,7 +66,8 @@ def load_config(project: Path) -> Config:
     section = tomllib.loads(Path(project).read_text(encoding="utf-8-sig"))["payback_weight"]
     return Config(float(section["weight"]), float(section["cap"]), float(section["food_worth"]),
                   float(section["food_months"]), float(section["hands_floor"]), float(section["min_price_share"]),
-                  frozenset(section.get("food_only", ())))
+                  frozenset(section.get("food_only", ())), frozenset(section.get("land_groups", ())),
+                  float(section.get("land_food", 0.0)))
 
 
 def _n(value: float) -> str:
@@ -147,6 +151,9 @@ def render(payback: dict[str, tuple[str, str, float, str]], recipes: dict[str, l
         body = database[name][1] if name in database else ""
         food = food_per_level(slots, body)
         food_only = group in config.food_only
+        if group in config.land_groups:  # a level of arable land counts as the food its people grow on it
+            food, food_only = config.land_food, True
+            result.land += 1
         result.buildings += 1
         result.food_makers += food > 0
         result.food_only += food_only
@@ -182,6 +189,6 @@ def apply(project: Path, mod_root: Path, vanilla_root: Path, payback: dict[str, 
 
 def summary(result: Result) -> str:
     return (f"Payback weight: {result.buildings} producers ({result.with_recipe} by profit, {result.food_only} by food "
-            f"worth alone, {result.food_makers} make Province Food)"
+            f"worth alone, {result.land} of them land improvements, {result.food_makers} make Province Food)"
             + (f"; no recipe: {', '.join(result.no_recipe)}" if result.no_recipe else "")
             + (" (rewritten)." if result.changed else " (unchanged)."))

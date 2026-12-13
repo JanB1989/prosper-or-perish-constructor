@@ -164,6 +164,9 @@ weight_per_cut = 40.0
 # (payback_weight.py, [payback_weight] in constructor.toml) and the price-factor term above is not written. A cut
 # shortens the payback, so a tool needs no weight of its own on a producer.
 payback = true
+# Groups whose buildings get the term though they make no goods: land improvements count as food ([payback_weight]
+# land_food). Run 80411dfa: with every producer raised and land improvements not, their gold halved.
+payback_groups = ["land_works"]
 # Run f8dec246 (2026-12-13) had the factor as plain price / default price. Raw goods sell at about half their default
 # price in a normal market, so the term stayed at half size in a glut: countries with the nobles' mining law
 # (term 10, most of the world) built twice the mines per head of three other runs, mine goods fell to 0.5 of

@@ -533,6 +533,24 @@ pp_pb_apothecary = {
 	}
 }
 
+pp_pb_aqueduct_system = {
+	value = 0
+	if = {
+		limit = { exists = market exists = owner }
+		add = { value = 13 multiply = pp_pb_food_worth }
+		multiply = 12
+		divide = {
+			value = 1
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_11 }
+			min = 0.25
+			multiply = 2100
+		}
+		min = 0
+		max = 0.1
+		multiply = 2000
+	}
+}
+
 pp_pb_m_beer_workshop_1_1 = {
 	value = 0
 	add = { value = "market.market_price(goods:beer)" multiply = { value = modifier:local_beer_output_modifier add = 1 min = 0 } multiply = 1.493 }
@@ -1127,6 +1145,24 @@ pp_pb_brewery_mill = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mills_4 }
 			min = 0.25
 			multiply = 1550
+		}
+		min = 0
+		max = 0.1
+		multiply = 2000
+	}
+}
+
+pp_pb_bund = {
+	value = 0
+	if = {
+		limit = { exists = market exists = owner }
+		add = { value = 13 multiply = pp_pb_food_worth }
+		multiply = 12
+		divide = {
+			value = 1
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_4 }
+			min = 0.25
+			multiply = 605
 		}
 		min = 0
 		max = 0.1
@@ -4751,6 +4787,78 @@ pp_pb_fiber_dressing_yard = {
 	}
 }
 
+pp_pb_field_drainage = {
+	value = 0
+	if = {
+		limit = { exists = market exists = owner }
+		add = { value = 13 multiply = pp_pb_food_worth }
+		multiply = 12
+		divide = {
+			value = 1
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_3 }
+			min = 0.25
+			multiply = 535
+		}
+		min = 0
+		max = 0.1
+		multiply = 2000
+	}
+}
+
+pp_pb_field_management = {
+	value = 0
+	if = {
+		limit = { exists = market exists = owner }
+		add = { value = 13 multiply = pp_pb_food_worth }
+		multiply = 12
+		divide = {
+			value = 1
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_8 }
+			min = 0.25
+			multiply = 1470
+		}
+		min = 0
+		max = 0.1
+		multiply = 2000
+	}
+}
+
+pp_pb_field_management_convertible = {
+	value = 0
+	if = {
+		limit = { exists = market exists = owner }
+		add = { value = 13 multiply = pp_pb_food_worth }
+		multiply = 12
+		divide = {
+			value = 1
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_9 }
+			min = 0.25
+			multiply = 1680
+		}
+		min = 0
+		max = 0.1
+		multiply = 2000
+	}
+}
+
+pp_pb_field_management_improved = {
+	value = 0
+	if = {
+		limit = { exists = market exists = owner }
+		add = { value = 13 multiply = pp_pb_food_worth }
+		multiply = 12
+		divide = {
+			value = 1
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_12 }
+			min = 0.25
+			multiply = 2430
+		}
+		min = 0
+		max = 0.1
+		multiply = 2000
+	}
+}
+
 pp_pb_m_fine_cloth_guild_1_1 = {
 	value = 0
 	add = { value = "market.market_price(goods:fine_cloth)" multiply = { value = modifier:local_fine_cloth_output_modifier add = 1 min = 0 } multiply = 0.07 }
@@ -7495,6 +7603,42 @@ pp_pb_iron_mine_improved = {
 	}
 }
 
+pp_pb_irrigated_fields = {
+	value = 0
+	if = {
+		limit = { exists = market exists = owner }
+		add = { value = 13 multiply = pp_pb_food_worth }
+		multiply = 12
+		divide = {
+			value = 1
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_8 }
+			min = 0.25
+			multiply = 1470
+		}
+		min = 0
+		max = 0.1
+		multiply = 2000
+	}
+}
+
+pp_pb_irrigation_systems = {
+	value = 0
+	if = {
+		limit = { exists = market exists = owner }
+		add = { value = 13 multiply = pp_pb_food_worth }
+		multiply = 12
+		divide = {
+			value = 1
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_5 }
+			min = 0.25
+			multiply = 675
+		}
+		min = 0
+		max = 0.1
+		multiply = 2000
+	}
+}
+
 pp_pb_m_ivory_hunting_camp_1_1 = {
 	value = 0
 	add = { value = "market.market_price(goods:ivory)" multiply = { value = modifier:local_ivory_output_modifier add = 1 min = 0 } multiply = 0.1 }
@@ -7671,6 +7815,60 @@ pp_pb_jewelry_guild = {
 	}
 }
 
+pp_pb_jiangnan_canal_network = {
+	value = 0
+	if = {
+		limit = { exists = market exists = owner }
+		add = { value = 13 multiply = pp_pb_food_worth }
+		multiply = 12
+		divide = {
+			value = 1
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_10 }
+			min = 0.25
+			multiply = 1720
+		}
+		min = 0
+		max = 0.1
+		multiply = 2000
+	}
+}
+
+pp_pb_jiangnan_hill_terraces = {
+	value = 0
+	if = {
+		limit = { exists = market exists = owner }
+		add = { value = 13 multiply = pp_pb_food_worth }
+		multiply = 12
+		divide = {
+			value = 1
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_13 }
+			min = 0.25
+			multiply = 3735
+		}
+		min = 0
+		max = 0.1
+		multiply = 2000
+	}
+}
+
+pp_pb_khmer_baray = {
+	value = 0
+	if = {
+		limit = { exists = market exists = owner }
+		add = { value = 13 multiply = pp_pb_food_worth }
+		multiply = 12
+		divide = {
+			value = 1
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_12 }
+			min = 0.25
+			multiply = 2430
+		}
+		min = 0
+		max = 0.1
+		multiply = 2000
+	}
+}
+
 pp_pb_m_lacquerware_guild_1_1 = {
 	value = 0
 	add = { value = "market.market_price(goods:lacquerware)" multiply = { value = modifier:local_lacquerware_output_modifier add = 1 min = 0 } multiply = 0.7 }
@@ -7780,6 +7978,24 @@ pp_pb_lacquerware_manufactory = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_wares_3 }
 			min = 0.25
 			multiply = 1030
+		}
+		min = 0
+		max = 0.1
+		multiply = 2000
+	}
+}
+
+pp_pb_land_clearance = {
+	value = 0
+	if = {
+		limit = { exists = market exists = owner }
+		add = { value = 13 multiply = pp_pb_food_worth }
+		multiply = 12
+		divide = {
+			value = 1
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_7 }
+			min = 0.25
+			multiply = 935
 		}
 		min = 0
 		max = 0.1
@@ -9749,6 +9965,24 @@ pp_pb_olive_rotations = {
 	}
 }
 
+pp_pb_paddy_water_control = {
+	value = 0
+	if = {
+		limit = { exists = market exists = owner }
+		add = { value = 13 multiply = pp_pb_food_worth }
+		multiply = 12
+		divide = {
+			value = 1
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_8 }
+			min = 0.25
+			multiply = 1470
+		}
+		min = 0
+		max = 0.1
+		multiply = 2000
+	}
+}
+
 pp_pb_m_paper_guild_1_1 = {
 	value = 0
 	add = { value = "market.market_price(goods:paper)" multiply = { value = modifier:local_paper_output_modifier add = 1 min = 0 } multiply = 0.5 }
@@ -10288,6 +10522,24 @@ pp_pb_perfumery = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_learned_crafts_5 }
 			min = 0.25
 			multiply = 1030
+		}
+		min = 0
+		max = 0.1
+		multiply = 2000
+	}
+}
+
+pp_pb_polders = {
+	value = 0
+	if = {
+		limit = { exists = market exists = owner }
+		add = { value = 13 multiply = pp_pb_food_worth }
+		multiply = 12
+		divide = {
+			value = 1
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_6 }
+			min = 0.25
+			multiply = 795
 		}
 		min = 0
 		max = 0.1
@@ -11892,6 +12144,24 @@ pp_pb_putrefaction_works = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_arms_5 }
 			min = 0.25
 			multiply = 1030
+		}
+		min = 0
+		max = 0.1
+		multiply = 2000
+	}
+}
+
+pp_pb_qanats = {
+	value = 0
+	if = {
+		limit = { exists = market exists = owner }
+		add = { value = 13 multiply = pp_pb_food_worth }
+		multiply = 12
+		divide = {
+			value = 1
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_4 }
+			min = 0.25
+			multiply = 605
 		}
 		min = 0
 		max = 0.1
@@ -14749,6 +15019,24 @@ pp_pb_terraced_coffee_grove = {
 	}
 }
 
+pp_pb_terraces = {
+	value = 0
+	if = {
+		limit = { exists = market exists = owner }
+		add = { value = 13 multiply = pp_pb_food_worth }
+		multiply = 12
+		divide = {
+			value = 1
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_2 }
+			min = 0.25
+			multiply = 210
+		}
+		min = 0
+		max = 0.1
+		multiply = 2000
+	}
+}
+
 pp_pb_m_textile_mill_1_1 = {
 	value = 0
 	add = { value = "market.market_price(goods:cloth)" multiply = { value = modifier:local_cloth_output_modifier add = 1 min = 0 } multiply = 4.618 }
@@ -16152,6 +16440,24 @@ pp_pb_wheat_rotations = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_3 }
 			min = 0.25
 			multiply = 280
+		}
+		min = 0
+		max = 0.1
+		multiply = 2000
+	}
+}
+
+pp_pb_windmill = {
+	value = 0
+	if = {
+		limit = { exists = market exists = owner }
+		add = { value = 13 multiply = pp_pb_food_worth }
+		multiply = 12
+		divide = {
+			value = 1
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_1 }
+			min = 0.25
+			multiply = 105
 		}
 		min = 0
 		max = 0.1

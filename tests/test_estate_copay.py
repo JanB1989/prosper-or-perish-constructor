@@ -162,7 +162,9 @@ def _groups() -> list[dict[str, str]]:
 def test_the_score_term_stands_only_on_goods_producers(config):
     """The builder scores a producer below the profit margin stop at zero before any script term, so a term on a
     producer re-orders buildings that pay; on a building without goods output nothing would hold it back. The term is
-    the payback weight (tests/test_payback_weight.py): a cut shortens the payback, so no tool has a weight of its own."""
+    the payback weight (tests/test_payback_weight.py): a cut shortens the payback, so no tool has a weight of its own.
+    The one exception are the groups in ``payback_groups`` (land improvements): their term is the food worth alone,
+    which is nothing at a full province store, and their levels are capped by the land."""
     assert config.payback
     values = _mod_text(ec.VALUE_FILE)
     assert "pp_cg_weight" not in values
@@ -170,8 +172,14 @@ def test_the_score_term_stands_only_on_goods_producers(config):
     names = [m.group(1) for path in (MOD / ec.BUILDING_TYPES_RELATIVE).glob("*.txt")
              for m in re.finditer(r"add = pp_pb_(\w+)", path.read_text(encoding="utf-8-sig"))]
     assert len(names) > 200 and len(names) == len(set(names))
+    assert config.payback_groups == {"land_works"}
     for name in names:
-        assert rows[name]["good"], name
+        assert rows[name]["good"] or rows[name]["group"] in config.payback_groups, name
+    values_pb = _mod_text(Path("in_game/common/script_values/pp_payback_weight.txt"))
+    for name in (n for n in names if not rows[n]["good"]):
+        block = values_pb[values_pb.index(f"pp_pb_{name} = {{"):]
+        block = block[: block.index("\n}\n")]
+        assert "pp_pb_now_" not in block and "multiply = pp_pb_food_worth" in block, name
     schools = _mod_text(Path("in_game/common/building_types/pp_school_buildings.txt"))
     society = schools[schools.index("pp_academy_of_sciences = {"):]
     society = society[: society.index("\n}\n")]

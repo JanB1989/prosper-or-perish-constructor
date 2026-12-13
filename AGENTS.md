@@ -3623,7 +3623,16 @@ building gold of countries with 100+ locations, a random order 0.7 %).
   gold -10-21 %, farm levels 77k (102k / 98k) and the world 649 M people (809 / 800), nearly all of the gap in Asia
   from 1500 on; stored food 1-2.5 months lower all game. So `food_worth` 0.3 and `food_months` 24 (growth from stored
   food rises up to 24 months): in the replay food buildings take 41-46 % of building gold (game 45-46 %, 27-30 % on
-  the old numbers) at the same return. Land improvements carry no term: their levels per head were not lower in the
-  run. Not tested in game.
+  the old numbers) at the same return.
+- Land improvements get the term too (same day; `payback_groups` in `config/estate_copay.toml`, `land_groups` and
+  `land_food` 13 in `[payback_weight]`): a level counts as 13 Province Food by the food worth alone, the only
+  non-producers with a term. Why: the replay (`pp_workspace/ai_econ_study/rp_sim.py`) had missed the run's population
+  loss for three reasons, all fixed: (1) a list is one look per save, about an eighth of the gold the run spends in the
+  five years after it, so supply and food effects were an eighth of their size (now scaled to the run's building gold,
+  `rp_scale_prep.py`); (2) no people step (now: food built -> province store -> growth law -> people -> eating,
+  `rp_pop_prep.py`); (3) a Tavern's food counted as new food, and land improvements as none. With these the replay of
+  the run's own numbers ends 12-13 % below the old runs' people (game: 19 %); food worth 0.3 / 24 months alone still
+  5 % below (land stays crowded out); with the land term 3-6 % above, return on building gold 1.9-2.2 % a year at a
+  weak price response and 1.2-1.3 % at a strong one (game's own order 0.8 %). Not tested in game.
 - Not measured: script time per candidate (the value walks the location's buildings; profile in the first game), and
   the AI's reaction over decades (the replay holds each country's gold at the run's).

@@ -51,5 +51,6 @@ REPLACE:irrigation_systems = {
   forbidden_for_estates = no
   ai_forbid_shutdown = yes
   can_close = no # building_shutdown
+	ai_construct_weight = { value = 0 add = pp_pb_irrigation_systems } # estate_copay
 }
 # <<< eu5-building-pipeline:irrigation_systems:building

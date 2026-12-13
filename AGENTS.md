@@ -3634,5 +3634,15 @@ building gold of countries with 100+ locations, a random order 0.7 %).
   the run's own numbers ends 12-13 % below the old runs' people (game: 19 %); food worth 0.3 / 24 months alone still
   5 % below (land stays crowded out); with the land term 3-6 % above, return on building gold 1.9-2.2 % a year at a
   weak price response and 1.2-1.3 % at a strong one (game's own order 0.8 %). Not tested in game.
+- The food worth is scaled by what the next person in the location is worth (2026-12-14, Jan: an extra subsistence
+  peasant in a land full of them is worth far less than a person in a town with work): `pp_pb_people_worth` = 0.3 +
+  0.7 x (share of the location's people who are not subsistence peasants / 0.4), at most 1.7; `food_worth` 0.4
+  (`work_floor`, `work_ref`, `work_max`). So food counts 0.12 gold where everyone is idle, 0.4 at the world's average,
+  0.68 in a working town. Never zero. Simulator against the flat 0.3: people +4-7 % (flat +3-6), people weighted by
+  local tax per head +16-22 % (+9-14), same return. Tried and dropped: labour price as the signal (80 % of markets sit
+  at 0.21-0.31 of default, correlation with the idle share -0.35), tax per head (best score, but it grades itself and
+  takes mines to 6 % of the gold). The flat build in a test game from run 80411dfa's 1452 save to 1522: farm levels
+  +16.1k (old term +8.0k, older runs +10.1-10.6k), people +2 %, tax +8 %, mines +2.1k (old term +3.6k). Not tested in
+  game.
 - Not measured: script time per candidate (the value walks the location's buildings; profile in the first game), and
   the AI's reaction over decades (the replay holds each country's gold at the run's).

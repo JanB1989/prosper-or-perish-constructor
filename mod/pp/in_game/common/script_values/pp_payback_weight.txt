@@ -7,7 +7,23 @@ pp_pb_food_worth = {
 	subtract = { value = pp_location_stored_months divide = 24 }
 	min = 0
 	max = 1
-	multiply = 0.3
+	multiply = 0.4
+	multiply = pp_pb_people_worth
+}
+
+# What the next person here is worth: the share of the location's people who are not subsistence peasants,
+# against the reference share; never below the floor, so food counts everywhere.
+pp_pb_people_worth = {
+	value = 1
+	if = {
+		limit = { pp_land_bar_population > 0 }
+		subtract = { value = pp_subsistence_peasants divide = pp_land_bar_population }
+	}
+	min = 0
+	divide = 0.4
+	max = 2
+	multiply = 0.7
+	add = 0.3
 }
 
 pp_pb_m_ablaq_palace_1_1 = {

@@ -2106,8 +2106,16 @@ cap = 0.1
 # 2026-12-14, after run 80411dfa (0.1 gold, nothing from 12 months): farm levels a fifth lower, world 649 M people
 # against about 800 M, Asia first. Growth from stored food rises up to 24 months. Simulator: food buildings back at the
 # old runs share of building gold (46 %, was 30 %), same return, food to provinces under six months 156-165 %.
-food_worth = 0.3
+food_worth = 0.4
 food_months = 24
+# The food worth is scaled by what the next person in the location is worth (2026-12-14, Jan: an extra subsistence
+# peasant in a land full of them is worth far less than a person in a town with work): work_floor where everyone is a
+# subsistence peasant, 1 at work_ref (share of people who are not), at most work_floor + (1 - work_floor) x work_max.
+# Simulator against the flat 0.3: people +4-7 % (flat +3-6), people weighted by local tax per head +16-22 % (+9-14),
+# same return. Labour price was tried as the signal: it sits at its floor in 80 % of markets and says nothing.
+work_floor = 0.3
+work_ref = 0.4
+work_max = 2
 # Groups whose buildings get the food worth alone: farm weights follow the crop price already, and with the profit
 # part farms in provinces with full stores nearly quadrupled.
 food_only = ["farms"]

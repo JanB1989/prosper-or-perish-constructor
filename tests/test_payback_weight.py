@@ -73,6 +73,11 @@ def test_farms_count_by_food_worth_alone_and_food_makers_add_it(text, config):
     assert "add = pp_pb_now_cookshop" in kitchen and "multiply = pp_pb_food_worth" in kitchen
     worth = _block(text, "pp_pb_food_worth")
     assert f"divide = {pw._n(config.food_months)}" in worth and f"multiply = {pw._n(config.food_worth)}" in worth
+    assert "multiply = pp_pb_people_worth" in worth
+    people = _block(text, "pp_pb_people_worth")
+    # never zero: a location of subsistence peasants alone still counts its food at the floor
+    assert 0 < config.work_floor < 1 and people.rstrip().rstrip("}").rstrip().endswith(f"add = {pw._n(config.work_floor)}")
+    assert "pp_subsistence_peasants" in people and f"divide = {pw._n(config.work_ref)}" in people
     assert "pp_location_stored_months" in worth
 
 

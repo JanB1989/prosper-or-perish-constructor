@@ -49,6 +49,9 @@ class Config:
     food_only: frozenset[str]
     land_groups: frozenset[str] = frozenset()
     land_food: float = 0.0
+    work_floor: float = 1.0
+    work_ref: float = 1.0
+    work_max: float = 1.0
 
 
 @dataclass
@@ -67,7 +70,8 @@ def load_config(project: Path) -> Config:
     return Config(float(section["weight"]), float(section["cap"]), float(section["food_worth"]),
                   float(section["food_months"]), float(section["hands_floor"]), float(section["min_price_share"]),
                   frozenset(section.get("food_only", ())), frozenset(section.get("land_groups", ())),
-                  float(section.get("land_food", 0.0)))
+                  float(section.get("land_food", 0.0)), float(section.get("work_floor", 1.0)),
+                  float(section.get("work_ref", 1.0)), float(section.get("work_max", 1.0)))
 
 
 def _n(value: float) -> str:
@@ -145,7 +149,14 @@ def render(payback: dict[str, tuple[str, str, float, str]], recipes: dict[str, l
            "# What a unit of Province Food a month is worth here, in gold: all of it at an empty store.\n"
            f"{PREFIX}food_worth = {{\n\tvalue = 1\n"
            f"\tsubtract = {{ value = pp_location_stored_months divide = {_n(config.food_months)} }}\n"
-           f"\tmin = 0\n\tmax = 1\n\tmultiply = {_n(config.food_worth)}\n}}\n\n"]
+           f"\tmin = 0\n\tmax = 1\n\tmultiply = {_n(config.food_worth)}\n\tmultiply = {PREFIX}people_worth\n}}\n\n"
+           "# What the next person here is worth: the share of the location's people who are not subsistence peasants,\n"
+           "# against the reference share; never below the floor, so food counts everywhere.\n"
+           f"{PREFIX}people_worth = {{\n\tvalue = 1\n"
+           "\tif = {\n\t\tlimit = { pp_land_bar_population > 0 }\n"
+           "\t\tsubtract = { value = pp_subsistence_peasants divide = pp_land_bar_population }\n\t}\n"
+           f"\tmin = 0\n\tdivide = {_n(config.work_ref)}\n\tmax = {_n(config.work_max)}\n"
+           f"\tmultiply = {_n(1 - config.work_floor)}\n\tadd = {_n(config.work_floor)}\n}}\n\n"]
     for name, (group, key, gold, _good) in sorted(payback.items()):
         slots = recipes.get(name, [])
         body = database[name][1] if name in database else ""

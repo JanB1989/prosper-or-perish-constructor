@@ -65,10 +65,13 @@ class Benchmark:
         return bool(self.points)
 
     def band(self, year: float) -> tuple[float, float] | None:
-        """The band at a year (linear between the points); None outside the points' years."""
+        """The band at a year (linear between the points); None outside the points' years. The last point holds for
+        the whole of its year: a run's last save is dated 1 April 1837, a little after the point 1837."""
         pts = self.points
-        if not pts or year < pts[0][0] or year > pts[-1][0]:
+        if not pts or year < pts[0][0] or year >= pts[-1][0] + 1:
             return None
+        if year > pts[-1][0]:
+            return pts[-1][1], pts[-1][2]
         for (y0, l0, h0), (y1, l1, h1) in zip(pts, pts[1:]):
             if y0 <= year <= y1:
                 f = 0.0 if y1 == y0 else (year - y0) / (y1 - y0)

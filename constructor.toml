@@ -2103,8 +2103,11 @@ weight = 2000
 cap = 0.1
 # A unit of Province Food a month counts as this much gold of profit at an empty province store, nothing from
 # food_months stored months. Without it the term took 40 % of the food out of provinces under six stored months.
-food_worth = 0.1
-food_months = 12
+# 2026-12-14, after run 80411dfa (0.1 gold, nothing from 12 months): farm levels a fifth lower, world 649 M people
+# against about 800 M, Asia first. Growth from stored food rises up to 24 months. Simulator: food buildings back at the
+# old runs share of building gold (46 %, was 30 %), same return, food to provinces under six months 156-165 %.
+food_worth = 0.3
+food_months = 24
 # Groups whose buildings get the food worth alone: farm weights follow the crop price already, and with the profit
 # part farms in provinces with full stores nearly quadrupled.
 food_only = ["farms"]

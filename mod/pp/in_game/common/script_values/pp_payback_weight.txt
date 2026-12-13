@@ -4,10 +4,10 @@
 # What a unit of Province Food a month is worth here, in gold: all of it at an empty store.
 pp_pb_food_worth = {
 	value = 1
-	subtract = { value = pp_location_stored_months divide = 12 }
+	subtract = { value = pp_location_stored_months divide = 24 }
 	min = 0
 	max = 1
-	multiply = 0.1
+	multiply = 0.3
 }
 
 pp_pb_m_ablaq_palace_1_1 = {

@@ -3618,5 +3618,12 @@ building gold of countries with 100+ locations, a random order 0.7 %).
   (game 6-8, random 15), food added to provinces under six stored months 140-147 % of the game's. A 50 % cut on one
   group raises its share of building gold by about a third to a half (under the game's score alone by a quarter or
   less); all groups at a 75 % cut still return more than the game's order without any cut.
+- Run 80411dfa (2026-12-13, food worth 0.1 gold fading out at 12 stored months, against f79aaf52 / f8dec246): gold of
+  new levels 89 % of location tax (84 / 78), laborers 13.7 % of people (10.4 / 9.9), crafts +12-53 % of gold, but farm
+  gold -10-21 %, farm levels 77k (102k / 98k) and the world 649 M people (809 / 800), nearly all of the gap in Asia
+  from 1500 on; stored food 1-2.5 months lower all game. So `food_worth` 0.3 and `food_months` 24 (growth from stored
+  food rises up to 24 months): in the replay food buildings take 41-46 % of building gold (game 45-46 %, 27-30 % on
+  the old numbers) at the same return. Land improvements carry no term: their levels per head were not lower in the
+  run. Not tested in game.
 - Not measured: script time per candidate (the value walks the location's buildings; profile in the first game), and
   the AI's reaction over decades (the replay holds each country's gold at the run's).

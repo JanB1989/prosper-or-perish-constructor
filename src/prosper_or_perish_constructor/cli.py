@@ -5481,7 +5481,23 @@ def _deploy_built_mod(repo: Path, project: Path, *, force: bool, while_running: 
     result = _run(command, repo)
     if result == 0:
         _apply_debug_overlay(repo, project)
+        _log_deploy(repo, project)
     return result
+
+
+def _log_deploy(repo: Path, project: Path) -> None:
+    """One line per live deploy in the machine's sync log (sync_log.py): the run report names its build from it."""
+    from eu5_mod_orchestrator.config import load_project_config
+
+    from prosper_or_perish_constructor import debug_overlay, sync_log
+
+    try:
+        entry = sync_log.record(repo, load_project_config(project).deploy_target, debug_overlay.enabled(repo))
+    except OSError as error:  # the deploy itself succeeded; a missing log line must not fail it
+        print(f"Sync log not written ({error}).", flush=True)
+        return
+    dirty = f", {entry['dirty_sources']} uncommitted source file(s)" if entry["dirty_sources"] else ""
+    print(f"Sync log: {entry['branch'] or 'detached'} {entry['commit'][:9]}{dirty} -> {sync_log.log_path()}", flush=True)
 
 
 def _apply_debug_overlay(repo: Path, project: Path) -> None:

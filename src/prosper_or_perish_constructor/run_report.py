@@ -1578,7 +1578,7 @@ PAGE_CSS = """
 *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:1320px;margin:0 auto;padding:28px 16px 48px} h1{margin:0 0 4px;font-size:28px;line-height:1.2}
 h2{margin:48px 0 4px;font-size:22px} .lead{margin:0 0 16px;color:var(--muted);font-size:14px;max-width:80ch} h3{margin:0;font-size:16px}
-.muted{color:var(--muted)} .settings{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.muted{color:var(--muted)} .build-row{margin-top:6px;font-size:14px} .warn{color:#c0392b} .settings{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .setting{font-size:12px;border:1px solid var(--line, #8883);border-radius:12px;padding:2px 9px 2px 3px}
 .setting .src{font-size:10px;font-weight:600;border-radius:9px;padding:1px 6px;margin-right:6px;background:#8a8f9833}
 .setting[data-source=pp] .src{background:#1baf7a;color:#fff} nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
@@ -1905,6 +1905,46 @@ def _key_figures(figures: list[tuple[str, str, str, str]]) -> str:
     return f"<section class='card keyfig'><div class=kf-grid>{columns}</div></section>"
 
 
+def build_row(run: RunData, entries: list[dict] | None = None) -> str:
+    """When the run was played and the mod build it ran on: the last live deploy before its first save (sync_log)."""
+    from prosper_or_perish_constructor import sync_log
+
+    esc = html.escape
+    times = run.snapshots["mtime"].to_list() if "mtime" in run.snapshots.columns else []
+    found = sync_log.run_build(times, sync_log.load() if entries is None else entries)
+    if found is None:
+        return ""
+    fmt = lambda s, f: datetime.fromtimestamp(s).strftime(f)  # noqa: E731
+    same_day = fmt(found.played_from, "%Y-%m-%d") == fmt(found.played_to, "%Y-%m-%d")
+    played = (f"{fmt(found.played_from, '%d %b %Y, %H:%M')}–{fmt(found.played_to, '%H:%M')}" if same_day
+              else f"{fmt(found.played_from, '%d %b %Y %H:%M')} – {fmt(found.played_to, '%d %b %Y %H:%M')}")
+
+    def commit(entry: dict) -> str:
+        sha = esc(str(entry.get("commit", ""))[:9]) or "unknown commit"
+        url = sync_log.commit_url(entry)
+        link = f"<a href='{esc(url)}'><code>{sha}</code></a>" if url else f"<code>{sha}</code>"
+        branch = esc(entry.get("branch") or "detached")
+        notes = []
+        if entry.get("dirty_sources"):
+            notes.append(f"{entry['dirty_sources']} uncommitted source file(s)")
+        if entry.get("debug_overlays"):
+            notes.append("debug overlay " + ", ".join(entry["debug_overlays"]))
+        warn = f" <b class=warn>({esc('; '.join(notes))})</b>" if notes else ""
+        return (f"{link} on <code>{branch}</code>, synced {esc(fmt(entry['time'], '%d %b %H:%M'))}"
+                f"{' · ' + esc(entry['subject']) if entry.get('subject') else ''}{warn}")
+
+    if found.build:
+        build = f"Build {commit(found.build)}"
+    elif found.log_starts is not None and found.log_starts > found.played_from:
+        build = f"Build not recorded (the sync log starts {esc(fmt(found.log_starts, '%d %b %Y'))})"
+    else:
+        build = "Build not recorded (no sync logged before the first save)"
+    during = "".join(f"<li>{commit(e)}</li>" for e in found.during)
+    during_html = (f"<details class=muted><summary><b class=warn>{len(found.during)} more sync(s) during the run</b>"
+                   f"</summary><ul>{during}</ul></details>") if found.during else ""
+    return f"<div class=build-row>Played {esc(played)} · {build}</div>{during_html}"
+
+
 def write_page(run: RunData, out: Path, maps: list[dict[str, str]], payload: dict[str, Any],
                placed: Mapping[str, str] | None = None, intros: Mapping[str, str] | None = None,
                extra_videos: list[dict[str, str]] | None = None) -> Path:
@@ -1985,6 +2025,7 @@ def write_page(run: RunData, out: Path, maps: list[dict[str, str]], payload: dic
 <style>{PAGE_CSS}</style></head><body><main>
 <h1>{esc(run.name)}</h1>
 <div class=muted>Prosper or Perish · observer run {start}–{end} · {run.snapshots.height} saves{f" · {speed:.1f} s per game year" if speed is not None else ""}</div>
+{build_row(run)}
 {settings_row(run.game_rules)}
 {tile_html}
 {_benchmark_panel(run.benchmark_rows)}

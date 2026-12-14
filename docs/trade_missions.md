@@ -160,3 +160,15 @@ fever, becalmed, raiders), `backdrop_wilderness_landing` (wreck). Expedition pic
 - Whether the mission should give `trade_access` or a truce with the host as well.
 - The Americas.
 - The run report has no page for missions yet: the save engine's `expeditions` table carries them like any other type.
+
+## In-game test, 2026-12-14
+
+A copy of the 1457 save of the observer game of 13.12. 23:43, five years as observer, AI only.
+
+- First version (ten ships and a heavy ship or transport): no mission. In 1462 only 48 countries in the world held any
+  ship and six held ten; 28 countries passed every other gate and 22 of them held no ship.
+- Ships as a charter surcharge (two ships, one more per mission done, at most eight; a smaller navy pays 1.5 times the
+  gold): seven missions in five years, none failed or stuck. Four houses stand (Holland in Genoa, holding 5.9 merchant
+  capacity there with 4.9 in use; Korea in Nanchang; two Japanese clans in Hangzhou and Jinjiang); three missions went
+  home after refusals. No script error from the mission files.
+- Not tested: a second step on a mission house, the voyage events as a player sees them, chains past the second coast.

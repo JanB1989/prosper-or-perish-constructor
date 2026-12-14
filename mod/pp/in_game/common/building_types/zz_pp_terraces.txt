@@ -49,6 +49,5 @@ REPLACE:terraces = {
   ai_forbid_shutdown = yes
   forbidden_for_estates = no
   can_close = no # building_shutdown
-	ai_construct_weight = { value = 0 add = pp_pb_terraces } # estate_copay
 }
 # <<< eu5-building-pipeline:terraces:building

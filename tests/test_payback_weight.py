@@ -55,7 +55,9 @@ def test_a_term_is_the_yearly_return_on_the_crowns_price_capped(text, config):
 
 def test_a_standing_building_counts_by_its_own_profit_a_new_one_by_its_recipe_and_hands(text, config):
     block = _block(text, "pp_pb_now_furniture_guild")
-    assert "add = building_profit" in block and "add = building_level" in block
+    assert "add = building_profit" in block
+    assert 'divide = { value = "location_building_level(building_type:furniture_guild)" min = 1 }' in block
+    assert "has_building = building_type:furniture_guild" in block  # a lookup, not a walk of the location's buildings
     assert "add = pp_pb_est_furniture_guild" in block
     assert f"min = {pw._n(config.hands_floor)} max = 1" in block
     assert "pop_type:burghers" in block
@@ -69,6 +71,11 @@ def test_farms_count_by_food_worth_alone_and_food_makers_add_it(text, config):
     farm = _block(text, "pp_pb_wheat_farm")
     assert "pp_pb_now_" not in farm and "multiply = pp_pb_food_worth" in farm
     assert "pp_pb_now_wheat_farm" not in text
+    # a farm whose own weight does not follow its good's price sells by profit too (2026-12-14)
+    fish = _block(text, "pp_pb_fishing_village")
+    assert "add = pp_pb_now_fishing_village" in fish and "multiply = pp_pb_food_worth" in fish
+    # the Tavern's food is victuals unpacked, not new food
+    assert "pp_pb_food_worth" not in _block(text, "pp_pb_tavern")
     kitchen = _block(text, "pp_pb_cookshop")
     assert "add = pp_pb_now_cookshop" in kitchen and "multiply = pp_pb_food_worth" in kitchen
     worth = _block(text, "pp_pb_food_worth")

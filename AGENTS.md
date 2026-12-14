@@ -3644,5 +3644,42 @@ building gold of countries with 100+ locations, a random order 0.7 %).
   takes mines to 6 % of the gold). The flat build in a test game from run 80411dfa's 1452 save to 1522: farm levels
   +16.1k (old term +8.0k, older runs +10.1-10.6k), people +2 %, tax +8 %, mines +2.1k (old term +3.6k). Not tested in
   game.
+- The Marketplace line is on the same scale (2026-12-14, Jan; `[payback_weight.trade]`, `render_trade`, generated
+  `script_values/pp_trade_building_values.txt`, was hand-written at 30 x monthly gold, max 60, while producers reached
+  200): `pp_merchant_level_weight_<building>` = weight x clamp(12 x (the tier's merchant capacity x (owner's trade
+  income per capacity - 0.25) - the tier's maintenance goods at the market's prices) / the crown's price of that tier,
+  0, cap), only where the owner's merchants in the market are booked out; 10 (`first_return` 0.005) for a first
+  Marketplace of an owner without merchants. Capacity, goods and price key come from the compiled building. Like a
+  producer's upgrade (next bullet), where the tier below stands a tier counts its capacity and upkeep gain over it at
+  the upgrade price. The old constants were the capacity gain over the predecessor and a guessed
+  upkeep; at default prices the upkeep is 1.26 / 1.78 / 2.37 / 2.32 gold a level, so a Marketplace pays only above about
+  1.8 gold per capacity at default prices, 0.9 at 0.4 x default. `tests/test_trade_payback_weight.py`. Not tested in
+  game.
+- Every tier of every line scored by its own numbers (2026-12-14, Jan: "every tier of every upgrade line must be scored
+  correctly"; audit `pp_workspace/ai_econ_study/tier_audit/`, `tests/test_payback_weight_tiers.py`; not tested in game):
+  (1) a land improvement counts `land_food` x its own arable land (local_population_capacity / 10: field drainage 6.5,
+  Jiangnan hill terraces 39); windmill, terraces and the aqueduct system give no arable land, only crop output and food
+  percentages the pass cannot value, so they carry no term (`no_weight_buildings` in `config/estate_copay.toml`; the
+  game's own score values a `local_<good>_output_modifier`). (2) Food worth alone only for a line whose first tier is in
+  `food_only` AND whose own weight reads its main good's price (the 8 crop lines x 4 tiers); fishing, sheep, camel,
+  orchard, palm and forest lines count profit + food. (3) One reading per line, from its first tier. (4, 5) Upgrades:
+  where a predecessor of the line stands (first standing one in the building's `obsolete` order), the term counts the
+  gain: its profit less the standing predecessor's own (`pp_pb_now_<pred>`), its food less the predecessor's, the
+  recipe without the idle-hands scaling where the predecessor employs the same class, over the upgrade price list x
+  (1 + increase_per_level_cost x (own + predecessor levels) + UPGRADE_PRICE_MODIFIER); elsewhere like a new building.
+  Engine: the upgrade price term is BUILDING_UPGRADE_COST ("Upgrading from <building>: -40%", private
+  `price_cost_modifier_1410.md`); an upgrade replaces a predecessor level (the player command builds one level per
+  predecessor level, `construction_hook_1410.md`; the AI utility counts "removal of obsolete upkeep" and subtracts the
+  predecessor's modifier blocks, `utility_terms_143.md`, `modifier_currencies_149.md`); upgrades skip the worker margin
+  (`ai_building_rulebook_full.md` rule 5); an upgrade can be built fresh where no predecessor stands (empty sites offer
+  only the newest tier, same file). Inferred, not decoded: one predecessor level removed per upgrade level, the workers
+  carry over (pops are not tied to a building), which levels the price's level term counts (taken as own + predecessor,
+  the reading that scores lower). (6) The price is that of the NEXT level: x (1 + increase_per_level_cost x the levels
+  standing, `"location_building_level(building_type:<b>)"` behind `has_building`); levels under construction are not
+  counted (no location-scope reader). (7) A building that makes its Province Food out of victuals (the Tavern) counts
+  no food: it moves food the farms made and the market priced. The Grange's opposite (it takes 24 Province Food a level
+  from the store, a flat `local_monthly_food`, and sells it as victuals) is not charged: noted, not changed.
+  `pp_pb_now_<b>` reads the standing level count with `has_building` / `location_building_level` instead of walking the
+  location's buildings twice.
 - Not measured: script time per candidate (the value walks the location's buildings; profile in the first game), and
   the AI's reaction over decades (the replay holds each country's gold at the run's).

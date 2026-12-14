@@ -176,7 +176,10 @@ payback_groups = ["land_works"]
 weight_price_zero = 0.6
 weight_price_full = 1.0
 # Their own weight is zero by design until a condition holds (the Society: the treasury covers the next level).
-no_weight_buildings = ["pp_academy_of_sciences"]
+# Windmill, terraces and the aqueduct system (land improvements) give no arable land, only crop output (and food)
+# percentages, which the pass cannot value without the location's crop output; the game's own builder score values a
+# local_<good>_output_modifier itself (2026-12-14, payback weight per tier). No payback term on them.
+no_weight_buildings = ["pp_academy_of_sciences", "windmill", "terraces", "aqueduct_system"]
 weight_groups = ["mines", "forest_works", "plantations", "mills", "carriers", "victualling", "textiles", "wares", "drink", "learned_crafts", "arms"]
 
 # Societal values: the cut grows with how far the country stands on that side (full size at the end of the scale).

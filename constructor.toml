@@ -2118,9 +2118,12 @@ work_ref = 0.4
 work_max = 2
 # Groups whose buildings get the food worth alone: farm weights follow the crop price already, and with the profit
 # part farms in provinces with full stores nearly quadrupled.
+# Only lines whose first tier is in such a group AND whose own weight reads its main good's price (the eight crop
+# lines, all tiers); fishing, sheep, camel, orchard, palm and forest lines count profit + food (2026-12-14).
 food_only = ["farms"]
-# A land improvement level (arable land for 10,000 people) counts as this much Province Food a month, by the food worth
-# alone: what its subsistence peasants grow on it (10 x SUBSISTENCE_AGRICULTURE). Run 80411dfa had no term here and put
+# A land improvement level of arable land for 10,000 people counts as this much Province Food a month (a tier counts
+# land_food x its own local_population_capacity / 10), by the food worth alone: what its subsistence peasants grow on
+# it (10 x SUBSISTENCE_AGRICULTURE). Run 80411dfa had no term here and put
 # half the gold into land improvements. Simulator with people (rp_sim.py, land 13): food worth 0.3 / 24 months alone
 # still ends 5 % below the old runs' people, with this term 3-6 % above, return 1.9-2.2 % (2.1-2.3 without).
 land_groups = ["land_works"]
@@ -2129,6 +2132,21 @@ land_food = 13
 hands_floor = 0.3
 # The crown's price never counts as less than this share of the list price.
 min_price_share = 0.25
+
+[payback_weight.trade]
+# The Marketplace line sells no goods (2026-12-14, Jan: score its levels on the same scale as everything else). Its
+# term pp_merchant_level_weight_<building> (written by payback_weight.py into pp_trade_building_values.txt) is the
+# producers' weight x clamp(12 x a level's monthly earnings / the crown's price of a level of that tier, 0, cap), with
+# earnings = the tier's merchant capacity x (the owner's trade income per capacity - merchant_upkeep) - the tier's
+# maintenance goods at the market's prices. Capacity, goods and price key are read from the compiled building. Only
+# where the owner's merchants in the market are booked out (as before, 2026-12-11).
+buildings = ["marketplace", "merchants_quarters", "grand_marketplace", "commerce_center"]
+# What a point of merchant capacity costs its owner a month, taken off the trade income per capacity (as before).
+merchant_upkeep = 0.25
+# An owner without any merchant capacity gets this yearly return for a first level of this building (x weight 2000 =
+# 10, the old fixed score).
+first_building = "marketplace"
+first_return = 0.005
 
 [estate_copay]
 max_cut = 0.75

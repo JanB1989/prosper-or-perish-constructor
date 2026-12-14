@@ -27,13 +27,12 @@ pp_tm_cost = {
 # Country scope: ships the navy must hold for a mission.
 pp_tm_ships_needed = {
 	value = pp_tm_missions_done
-	multiply = 0.25
-	add = 0.5
-	max = 2
+	multiply = 0.5
+	add = 2
+	max = 6
 }
 
-pp_tm_naval_rank = { value = 25 }
-pp_tm_maritime_reach_floor = { value = 0.25 }
+pp_tm_maritime_reach_floor = { value = 1 }
 pp_tm_trade_reach_floor = { value = 0.15 }
 pp_tm_ai_chance_to_check = { value = 0.5 }
 pp_tm_utility = { value = 5 }

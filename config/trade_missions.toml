@@ -27,17 +27,16 @@ edges = [
 years_of_income = 0.3
 min_gold = 150
 per_mission_done = 0.25
-# Only the leading naval states (Jan, 2026-12-14: no small states): the country is among the naval_rank countries of
-# the world with the most sailors (max_sailors; a rank, so it follows the world as navies grow), and its navy holds
-# base + ships_per_mission x missions done ships, at most ships_cap. Run of 14.12. 05:55 with a gold surcharge instead
-# of both: 599 missions, mostly by small states (Quanzhou, Cyprus, Frisia, Greenland).
-# navy_size is not a ship count: in the 1502 save of that game all 25 leading states read 0.5 or more, 12 read 1, 8 read 2
-naval_rank = 25
-ships_base = 0.5
-ships_per_mission = 0.25
-ships_cap = 2
+# Only large naval states (Jan, 2026-12-14: no small states, and no rule without a historical reason; a world rank
+# by sailors was tried and thrown out the same day): the country has full maritime reach (many open-sea town ports
+# with shipyards, maritime_reach_floor below) and a standing navy of ships_base + ships_per_mission x missions done,
+# at most ships_cap, in the game navy_size measure. In game on saves of the 14.12. 05:55 run: 16 countries pass both
+# in 1502 (Portugal, Spain, Venice, Genoa, the Ottomans, Great Britain, Korea ...), 36 in 1702.
+ships_base = 2
+ships_per_mission = 0.5
+ships_cap = 6
 # floors on the mod's own reach values (pp_maritime_reach 0..1; pp_trade_reach_raw 0..1)
-maritime_reach_floor = 0.25
+maritime_reach_floor = 1
 trade_reach_floor = 0.15
 # a second-age advance of the institution-free tree (a seafaring line: blockade tactics -> naval initiative)
 advance = "naval_initiative_ren"

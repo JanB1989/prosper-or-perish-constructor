@@ -244,7 +244,6 @@ def render_values(plan: Plan) -> str:
            "# Country scope: ships the navy must hold for a mission.",
            "pp_tm_ships_needed = {", "\tvalue = pp_tm_missions_done", f"\tmultiply = {_num(m['ships_per_mission'])}",
            f"\tadd = {_num(m['ships_base'])}", f"\tmax = {_num(m['ships_cap'])}", "}", "",
-           f"pp_tm_naval_rank = {{ value = {_num(m['naval_rank'])} }}",
            f"pp_tm_maritime_reach_floor = {{ value = {_num(m['maritime_reach_floor'])} }}",
            f"pp_tm_trade_reach_floor = {{ value = {_num(m['trade_reach_floor'])} }}",
            f"pp_tm_ai_chance_to_check = {{ value = {_num(m['ai_chance_to_check'])} }}",

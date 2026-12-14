@@ -49,10 +49,6 @@ pp_trade_mission_expedition = {
 		NOT = { has_cooldown = pp_trade_mission_cooldown }
 		has_advance = naval_initiative_ren
 		custom_tooltip = {
-			text = pp_tm_naval_rank_tt
-			pp_tm_leading_naval_state = yes
-		}
-		custom_tooltip = {
 			text = pp_tm_ships_tt
 			navy_size >= pp_tm_ships_needed
 		}

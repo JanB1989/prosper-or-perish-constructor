@@ -135,8 +135,8 @@ modifier = {
 	local_salt_output_modifier = -0.006 # level scaling (config/level_scaling.toml)
 	local_nobles_estate_power = 0.005 # estate power (config/estate_power.toml)
 }
-	ai_construct_weight = { value = 0 add = pp_pb_inland_saltworks add = pp_pb_inland_saltworks  add = pp_market_short_salt } # estate_copay
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
+	ai_construct_weight = { value = 0 add = pp_pb_inland_saltworks  add = pp_market_short_salt } # estate_copay
 }
 # <<< eu5-building-pipeline:inland_saltworks:building

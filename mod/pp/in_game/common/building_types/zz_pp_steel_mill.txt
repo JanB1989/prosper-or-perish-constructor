@@ -41,14 +41,14 @@ unique_production_methods = {
 }
 construction_demand = mill_construction
 increase_per_level_cost = 0.066
+	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	modifier = {
 		local_laborers_desired_pop = 4.64 # job_room
 		local_steel_output_modifier = 0.018 # level scaling (config/level_scaling.toml)
 		local_nobles_estate_power = 0.00725 # estate power (config/estate_power.toml)
 	}
-	ai_construct_weight = { value = 0 add = pp_pb_steel_mill add = pp_pb_steel_mill  add = pp_market_short_steel } # estate_copay
-	can_close = no # building_shutdown
-	forbidden_for_estates = yes # building_shutdown
 	price = pp_cg_mills_4_price # estate_copay
+	ai_construct_weight = { value = 0 add = pp_pb_steel_mill  add = pp_market_short_steel } # estate_copay
 }
 # <<< eu5-building-pipeline:steel_mill:building

@@ -94,8 +94,8 @@ modifier = {
     local_sugar_output_modifier = -0.00603 # level scaling (config/level_scaling.toml)
     local_nobles_estate_power = 0.0032 # estate power (config/estate_power.toml)
 }
-	ai_construct_weight = { value = 0 add = pp_pb_sugarcane_farm add = pp_pb_sugarcane_farm  add = pp_market_short_sugar } # estate_copay
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
+	ai_construct_weight = { value = 0 add = pp_pb_sugarcane_farm  add = pp_market_short_sugar } # estate_copay
 }
 # <<< eu5-building-pipeline:sugarcane_farm:building

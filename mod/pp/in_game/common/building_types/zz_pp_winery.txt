@@ -62,13 +62,13 @@ unique_production_methods = {
 # Non-raw producer: double price and triple level cost (2026-09-30, urbanisation brake).
 increase_per_level_cost = 0.203
 price = pp_cg_drink_1_price # estate_copay was pp_winery_price
+	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	modifier = {
 		local_burghers_desired_pop = 1 # job_room
 		local_wine_output_modifier = 0.0048 # level scaling (config/level_scaling.toml)
 		local_burghers_estate_power = 0.005 # estate power (config/estate_power.toml)
 	}
-	ai_construct_weight = { value = 0 add = pp_pb_winery add = pp_pb_winery  add = pp_market_short_wine } # estate_copay
-	can_close = no # building_shutdown
-	forbidden_for_estates = yes # building_shutdown
+	ai_construct_weight = { value = 0 add = pp_pb_winery  add = pp_market_short_wine } # estate_copay
 }
 # <<< eu5-building-pipeline:winery:building

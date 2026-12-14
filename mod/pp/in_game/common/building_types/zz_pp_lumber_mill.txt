@@ -180,8 +180,8 @@ build_time = rural_build_time
       local_nobles_estate_power = 0.005 # estate power (config/estate_power.toml)
     }
     construction_demand = basic_construction_needs
-	ai_construct_weight = { value = 0 add = pp_pb_lumber_mill add = pp_pb_lumber_mill  add = pp_market_short_lumber } # estate_copay
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
+	ai_construct_weight = { value = 0 add = pp_pb_lumber_mill  add = pp_market_short_lumber } # estate_copay
 }
 # <<< eu5-building-pipeline:lumber_mill:building

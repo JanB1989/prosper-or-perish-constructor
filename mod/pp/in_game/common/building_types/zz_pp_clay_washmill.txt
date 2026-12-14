@@ -105,8 +105,8 @@ modifier = {
     local_population_growth = -0.0000
 	local_nobles_estate_power = 0.005 # estate power (config/estate_power.toml)
 }
-	ai_construct_weight = { value = 0 add = pp_pb_clay_washmill add = pp_pb_clay_washmill  add = pp_market_short_clay } # estate_copay
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
+	ai_construct_weight = { value = 0 add = pp_pb_clay_washmill  add = pp_market_short_clay } # estate_copay
 }
 # <<< eu5-building-pipeline:clay_washmill:building

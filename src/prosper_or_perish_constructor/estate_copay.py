@@ -350,15 +350,27 @@ _ADDED_RE = re.compile(r"^[ \t]*(?:price|forbidden_for_estates)[ \t]*=[ \t]*\S+[
 _CHANGED_RE = re.compile(r"^(?P<head>[ \t]*(?:price|forbidden_for_estates)[ \t]*=[ \t]*)\S+[ \t]*# estate_copay was (?P<old>\S+)[ \t]*$",
                          re.MULTILINE)
 _WEIGHT_LINE_RE = re.compile(r"^[ \t]*add = (?:pp_cg_weight|pp_pb)_\w+[ \t]*# estate_copay[ \t]*\n", re.MULTILINE)
-_WEIGHT_BLOCK_RE = re.compile(r"^[ \t]*ai_construct_weight = \{ value = 0 add = (?:pp_cg_weight|pp_pb)_\w+ \}[ \t]*# estate_copay[ \t]*\n",
-                              re.MULTILINE)
+_WEIGHT_ONE_LINE_RE = re.compile(r"^(?P<head>[ \t]*ai_construct_weight[ \t]*=[ \t]*\{)(?P<body>[^{}\n]*)\}(?P<tail>[^\n]*)\n", re.MULTILINE)
+_WEIGHT_TERM_RE = re.compile(r"add = (?:pp_cg_weight|pp_pb)_\w+[ \t]*")
+
+
+def _strip_one_line_weight(match: re.Match) -> str:
+    # A one-line weight block: every term of this pass goes, however many there are and whatever another pass (the
+    # short-market term) wrote behind them. 2026-12-14: the old pattern matched only the block as this pass wrote it,
+    # so a second finalize on a finalized mod added the term again (123 producers carried it twice in run 14.12. 05:55).
+    body = _WEIGHT_TERM_RE.sub("", match.group("body"))
+    if body == match.group("body"):
+        return match.group(0)
+    if MARKER in match.group("tail") and body.split() == ["value", "=", "0"]:
+        return ""
+    return match.group("head") + body + "}" + match.group("tail") + "\n"
 
 
 def strip(text: str) -> str:
-    """The building file without this pass's lines (added lines removed, changed lines back to their value)."""
+    """The building file without the lines of this pass (added lines removed, changed lines back to their value)."""
     text = _ADDED_RE.sub("", text)
     text = _WEIGHT_LINE_RE.sub("", text)
-    text = _WEIGHT_BLOCK_RE.sub("", text)
+    text = _WEIGHT_ONE_LINE_RE.sub(_strip_one_line_weight, text)
     return _CHANGED_RE.sub(lambda m: m.group("head") + m.group("old"), text)
 
 

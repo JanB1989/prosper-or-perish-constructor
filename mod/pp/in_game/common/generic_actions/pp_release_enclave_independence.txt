@@ -58,7 +58,7 @@ pp_release_enclave_independence = {
 	}
 
 	ai_tick = monthly
-	ai_tick_frequency = 12
+	ai_tick_frequency = 60 # every five years (2026-12-15, Jan: it costs 0.66 s a game year; rare is fine)
 	maximum_targets_in_one_tick = 5
 	disallowed_duplicates_of_targets_for_ai = { target_province }
 	ai_will_do = {

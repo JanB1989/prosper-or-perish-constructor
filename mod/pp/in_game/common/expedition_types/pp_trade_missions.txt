@@ -84,6 +84,7 @@ pp_trade_mission_expedition = {
 		}
 		else_if = {
 			limit = { pp_tm_at_target = yes }
+			scope:expedition = { set_variable = pp_tm_arrived }
 			stall_expedition = scope:expedition
 			trigger_event_non_silently = pp_trade_mission_arrival.1
 		}
@@ -94,7 +95,7 @@ pp_trade_mission_expedition = {
 	}
 
 	on_fail = {
-		pp_tm_end = yes
+		pp_tm_fail = yes
 	}
 
 	ai_chance_to_check = {

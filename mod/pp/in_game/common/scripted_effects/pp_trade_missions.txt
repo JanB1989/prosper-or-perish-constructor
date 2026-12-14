@@ -357,6 +357,25 @@ pp_tm_release = {
 }
 
 # on_end / on_fail: the cooldown (a short one when no target was found at the start) and nothing left on the country.
+# The engine failed the mission (a port its ships cannot reach, a lost leader). A fleet that never reached its port
+# gets its gold back and may sail again after a year.
+pp_tm_fail = {
+	if = {
+		limit = {
+			scope:expedition = {
+				NOT = { has_variable = pp_tm_arrived }
+				NOT = { has_variable = pp_tm_no_target }
+				has_variable = pp_tm_paid
+			}
+		}
+		add_gold = {
+			value = scope:expedition.var:pp_tm_paid
+		}
+		scope:expedition = { set_variable = pp_tm_no_target }
+	}
+	pp_tm_end = yes
+}
+
 pp_tm_end = {
 	if = {
 		limit = { scope:expedition = { has_variable = pp_tm_no_target } }

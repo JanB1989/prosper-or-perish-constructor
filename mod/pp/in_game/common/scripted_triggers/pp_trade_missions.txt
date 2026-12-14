@@ -7,6 +7,11 @@
 pp_tm_host_site = {
 	is_market_center = yes
 	is_port = yes
+	# the northern Caspian shore: ports no fleet from the open sea reaches
+	NOR = {
+		area = area:astrakhan_area
+		area = area:lower_yik_area
+	}
 	NOT = { location_rank = location_rank:rural_settlement }
 	has_owner = yes
 	owner = {

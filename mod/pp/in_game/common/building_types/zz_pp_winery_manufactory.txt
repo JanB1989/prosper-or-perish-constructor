@@ -97,6 +97,10 @@ price = pp_cg_drink_3_price # estate_copay was pp_winery_manufactory_price
 		local_wine_output_modifier = 0.0108 # level scaling (config/level_scaling.toml)
 		local_burghers_estate_power = 0.00584 # estate power (config/estate_power.toml)
 	}
-	ai_construct_weight = { value = 0 add = pp_pb_winery_manufactory  add = pp_market_short_wine } # estate_copay
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_winery_manufactory
+		add = pp_market_short_wine
+	}
 }
 # <<< eu5-building-pipeline:winery_manufactory:building

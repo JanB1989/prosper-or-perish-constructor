@@ -54,6 +54,10 @@ increase_per_level_cost = 0.047
 		local_nobles_estate_power = 0.005 # estate power (config/estate_power.toml)
 	}
 	price = pp_cg_mills_1_price # estate_copay
-	ai_construct_weight = { value = 0 add = pp_pb_mason  add = pp_market_short_masonry } # estate_copay
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_mason
+		add = pp_market_short_masonry
+	}
 }
 # <<< eu5-building-pipeline:mason:building

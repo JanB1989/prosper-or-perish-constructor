@@ -49,9 +49,9 @@ modifier = {
   local_peasants_estate_unrest = -0.02
 }
 	can_close = no # building_shutdown
-ai_construct_weight = {
-    value = 0
-    add = pp_market_short_pp_alms
-}
+	ai_construct_weight = {
+		value = 0
+		add = pp_market_short_pp_alms
+	}
 }
 # <<< eu5-building-pipeline:pp_alms_kitchen:building

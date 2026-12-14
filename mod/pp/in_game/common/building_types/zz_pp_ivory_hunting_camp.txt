@@ -69,6 +69,10 @@ modifier = {
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
 	price = pp_cg_forest_works_1_price # estate_copay
-	ai_construct_weight = { value = 0 add = pp_pb_ivory_hunting_camp  add = pp_market_short_ivory } # estate_copay
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_ivory_hunting_camp
+		add = pp_market_short_ivory
+	}
 }
 # <<< eu5-building-pipeline:ivory_hunting_camp:building

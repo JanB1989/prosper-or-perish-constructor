@@ -24,7 +24,8 @@ building, building_shutdown.py); the engine does not call the construction hook 
   the estate; what the purse cannot cover (it keeps ``reserve`` gold) the crown pays on top, so no gold is created.
   Nothing runs on a schedule and nothing is set at game start.
 - A tool may also add a term to the group's ``ai_construct_weight`` (script value ``pp_cg_weight_<group>``, location
-  scope), for cases where the cut alone does not move the builder.
+  scope), for cases where the cut alone does not move the builder; with ``payback`` on, a goods producer's term is
+  ``pp_pb_<building>`` (payback_weight.py). This pass writes no weight: it hands the terms to construct_weight.py.
 - A cancelled construction gives the estate nothing back (the crown gets the engine's refund of its own part).
 
 Engine facts behind it: memory ``estate-copay-construction``; private ``construction_hook_1410.md``,
@@ -37,6 +38,8 @@ import re
 import tomllib
 from dataclasses import dataclass, field, replace
 from pathlib import Path
+
+from prosper_or_perish_constructor.construct_weight import Ledger
 
 from prosper_or_perish_constructor import construction_plan as cp
 from prosper_or_perish_constructor.building_footprint import BUILDING_TYPES_RELATIVE, owner_blocks
@@ -176,7 +179,6 @@ class Result:
     files_changed: int = 0
     blocks_written: int = 0
     tools: int = 0
-    weights_skipped: list[str] = field(default_factory=list)
     # building -> (group, price key, gold of the key, main good): the producers whose weight ends in pp_pb_<building>
     payback: dict[str, tuple[str, str, float, str]] = field(default_factory=dict)
 
@@ -349,31 +351,10 @@ MARKER = "# estate_copay"
 _ADDED_RE = re.compile(r"^[ \t]*(?:price|forbidden_for_estates)[ \t]*=[ \t]*\S+[ \t]*# estate_copay[ \t]*\n", re.MULTILINE)
 _CHANGED_RE = re.compile(r"^(?P<head>[ \t]*(?:price|forbidden_for_estates)[ \t]*=[ \t]*)\S+[ \t]*# estate_copay was (?P<old>\S+)[ \t]*$",
                          re.MULTILINE)
-_WEIGHT_LINE_RE = re.compile(r"^[ \t]*add = (?:pp_cg_weight|pp_pb)_\w+[ \t]*# estate_copay[ \t]*\n", re.MULTILINE)
-_WEIGHT_ONE_LINE_RE = re.compile(r"^(?P<head>[ \t]*ai_construct_weight[ \t]*=[ \t]*\{)(?P<body>[^{}\n]*)\}(?P<tail>[^\n]*)\n", re.MULTILINE)
-_WEIGHT_TERM_RE = re.compile(r"add = (?:pp_cg_weight|pp_pb)_\w+[ \t]*")
-
-
-_OTHER_PASS_TERM_RE = re.compile(r"add = pp_market_short_\w+[ \t]*")
-
-
-def _strip_one_line_weight(match: re.Match) -> str:
-    # A one-line weight block: every term of this pass goes, however many there are and whatever another pass (the
-    # short-market term) wrote behind them. 2026-12-14: the old pattern matched only the block as this pass wrote it,
-    # so a second finalize on a finalized mod added the term again (123 producers carried it twice in run 14.12. 05:55).
-    body = _WEIGHT_TERM_RE.sub("", match.group("body"))
-    if body == match.group("body"):
-        return match.group(0)
-    if MARKER in match.group("tail") and _OTHER_PASS_TERM_RE.sub("", body).split() == ["value", "=", "0"]:
-        return ""  # the block was written by this pass: the short-market pass, which runs after it, adds its term again
-    return match.group("head") + body + "}" + match.group("tail") + "\n"
-
 
 def strip(text: str) -> str:
     """The building file without the lines of this pass (added lines removed, changed lines back to their value)."""
     text = _ADDED_RE.sub("", text)
-    text = _WEIGHT_LINE_RE.sub("", text)
-    text = _WEIGHT_ONE_LINE_RE.sub(_strip_one_line_weight, text)
     return _CHANGED_RE.sub(lambda m: m.group("head") + m.group("old"), text)
 
 
@@ -399,30 +380,6 @@ def _set_top_level(body: str, key: str, value: str) -> str:
         offset += len(line)
     head = body.rstrip(" \t")
     return head + ("" if head.endswith("\n") or not head else "\n") + f"\t{key} = {value} {MARKER}\n"
-
-
-def _add_weight(body: str, value: str) -> str:
-    """Ends the block's ``ai_construct_weight`` with ``add = value`` (a new block when the building has none)."""
-    depth = 0
-    offset = 0
-    start = None
-    for line in body.splitlines(keepends=True):
-        code = line.split("#", 1)[0]
-        if start is None and depth == 0 and re.match(r"^[ \t]*ai_construct_weight[ \t]*=[ \t]*\{", code):
-            start = depth
-            inner = depth + code.count("{") - code.count("}")
-            if inner == depth:  # a one-line block
-                close = offset + line.rindex("}")
-                return body[:close] + f"add = {value} " + body[close:]
-        elif start is not None and depth + code.count("{") - code.count("}") == start:
-            close = offset + code.rindex("}")
-            line_start = offset
-            return body[:line_start] + f"\tadd = {value} {MARKER}\n" + body[line_start:close] + body[close:]
-        depth += code.count("{") - code.count("}")
-        offset += len(line)
-    head = body.rstrip(" \t")
-    return head + ("" if head.endswith("\n") or not head else "\n") + \
-        f"\tai_construct_weight = {{ value = 0 add = {value} }} {MARKER}\n"
 
 
 def own_price_keys(mod_root: Path) -> dict[str, str | None]:
@@ -463,6 +420,7 @@ def weight_value(group: str, good: str) -> str:
 
 
 PAYBACK_PREFIX = "pp_pb_"
+WEIGHT_SOURCE = "estate_copay"  # its name in construct_weight.SOURCES
 
 
 def payback_buildings(found: Plan, config: Config) -> dict[str, tuple[str, str, float, str]]:
@@ -476,18 +434,27 @@ def payback_buildings(found: Plan, config: Config) -> dict[str, tuple[str, str, 
             if (goods.get(name) or group in config.payback_groups) and name not in config.no_weight}
 
 
-def building_lines(found: Plan, weighted: set[str], no_weight: frozenset[str] = frozenset(),
-                   payback: dict | None = None) -> dict[str, list[tuple[str, str]]]:
-    lines: dict[str, list[tuple[str, str]]] = {}
+def weight_terms(found: Plan, weighted: set[str], no_weight: frozenset[str] = frozenset(),
+                 payback: dict | None = None) -> dict[str, str]:
+    """building -> the term this pass adds to its ai_construct_weight (written by construct_weight.py)."""
     goods = {row["building"]: row["good"] for row in found.rows}
+    terms: dict[str, str] = {}
+    for name, (group, _key) in sorted(found.assigned.items()):
+        if payback:
+            if name in payback:
+                terms[name] = f"{PAYBACK_PREFIX}{name}"
+        elif group in weighted and name not in no_weight:
+            terms[name] = weight_value(group, goods.get(name, ""))
+    return terms
+
+
+def building_lines(found: Plan) -> dict[str, list[tuple[str, str]]]:
+    """building -> the top-level lines this pass sets in its block (its group's price key, estates closed)."""
+    lines: dict[str, list[tuple[str, str]]] = {}
     for name in sorted(set(found.assigned) | set(found.open_to_estates)):
         wanted = []
         if name in found.assigned:
             wanted.append(("price", found.assigned[name][1]))
-            if payback and name in payback:
-                wanted.append(("__weight__", f"{PAYBACK_PREFIX}{name}"))
-            elif not payback and found.assigned[name][0] in weighted and name not in no_weight:
-                wanted.append(("__weight__", weight_value(found.assigned[name][0], goods.get(name, ""))))
         if name in found.open_to_estates:
             wanted.append(("forbidden_for_estates", "yes"))
         if wanted:
@@ -495,21 +462,17 @@ def building_lines(found: Plan, weighted: set[str], no_weight: frozenset[str] = 
     return lines
 
 
-def write_buildings(mod_root: Path, vanilla_root: Path, lines: dict[str, list[tuple[str, str]]]) -> tuple[str, int, list[str]]:
-    """Writes the lines into the buildings' own mod blocks; returns the TRY_INJECT file for the rest, the number of
-    mod blocks written and the buildings whose weight term could not be written (not a mod block)."""
+def write_buildings(mod_root: Path, vanilla_root: Path, lines: dict[str, list[tuple[str, str]]]) -> tuple[str, int]:
+    """Writes the lines into the buildings' own mod blocks; returns the TRY_INJECT file for the rest and the number of
+    mod blocks written."""
     owners = owner_blocks(mod_root, vanilla_root)
     edits: dict[Path, list] = {}
-    no_weight: list[str] = []
     rest = [HEADER, "# Buildings the mod does not touch: estates build none of them; a grouped building carries its group's\n"
             "# price key. The mod's own buildings carry these lines in their blocks.\n"]
     for name, wanted in lines.items():
         block = owners.get(name)
         if block is None or block.path.name == BUILDING_FILE.name:
-            plain = [(k, v) for k, v in wanted if k != "__weight__"]
-            if len(plain) != len(wanted):
-                no_weight.append(name)
-            rest.append(f"TRY_INJECT:{name} = {{ {' '.join(f'{k} = {v}' for k, v in plain)} }}\n")
+            rest.append(f"TRY_INJECT:{name} = {{ {' '.join(f'{k} = {v}' for k, v in wanted)} }}\n")
         else:
             edits.setdefault(block.path, []).append((block, wanted))
     written = 0
@@ -518,11 +481,11 @@ def write_buildings(mod_root: Path, vanilla_root: Path, lines: dict[str, list[tu
         for block, wanted in sorted(items, key=lambda item: -item[0].open):
             body = text[block.open + 1: block.close]
             for key, value in wanted:
-                body = _add_weight(body, value) if key == "__weight__" else _set_top_level(body, key, value)
+                body = _set_top_level(body, key, value)
             text = text[: block.open + 1] + body + text[block.close:]
             written += 1
         path.write_text(text, encoding="utf-8-sig", newline="\n")
-    return "".join(rest), written, no_weight
+    return "".join(rest), written
 
 
 def render_prices(found: Plan) -> str:
@@ -914,7 +877,9 @@ def render_loc(found: Plan, config: Config) -> str:
     return "".join(lines)
 
 
-def apply(repo: Path, project: Path, mod_root: Path, vanilla_root: Path) -> Result:
+def apply(repo: Path, project: Path, mod_root: Path, vanilla_root: Path, weights: Ledger) -> Result:
+    """Writes the price keys and the rest of the co-payment; the weight terms go to ``weights`` (construct_weight.py).
+    ``Result.payback`` lists every building that was handed a payback term; the writer may skip one without a mod block."""
     config = load_config(repo, project)
     kept = {relative: (mod_root / relative).read_text(encoding="utf-8-sig") for relative in GENERATED
             if (mod_root / relative).is_file()}
@@ -925,7 +890,9 @@ def apply(repo: Path, project: Path, mod_root: Path, vanilla_root: Path) -> Resu
     found = plan(repo, project, mod_root, vanilla_root, config)
     weighted = {group for tool in config.tools for group, _v in tool.weights}
     payback = payback_buildings(found, config)
-    rest, written, no_weight = write_buildings(mod_root, vanilla_root, building_lines(found, weighted, config.no_weight, payback))
+    rest, written = write_buildings(mod_root, vanilla_root, building_lines(found))
+    for name, value in weight_terms(found, weighted, config.no_weight, payback).items():
+        weights.add(name, WEIGHT_SOURCE, value)
     texts = {
         BUILDING_FILE: rest,
         PRICE_FILE: render_prices(found),
@@ -939,7 +906,7 @@ def apply(repo: Path, project: Path, mod_root: Path, vanilla_root: Path) -> Resu
     }
     result = Result(keys=len(found.keys), skipped=found.skipped, ungrouped=found.ungrouped,
                     forbidden=len(found.open_to_estates), blocks_written=written, tools=len(config.tools),
-                    weights_skipped=no_weight, payback={name: row for name, row in payback.items() if name not in no_weight})
+                    payback=payback)
     for group in config.groups:
         result.covered[group.key] = sorted(name for name, (owner, _k) in found.assigned.items() if owner == group.key)
     for relative, text in texts.items():
@@ -961,5 +928,4 @@ def summary(result: Result) -> str:
     return (f"Estate co-payment: {sum(len(n) for n in result.covered.values())} buildings in {len(result.covered)} groups "
             f"({covered}); {result.keys} price keys; {result.tools} tools; {len(result.ungrouped)} in no group; "
             f"{result.forbidden} more buildings closed to estates; {result.blocks_written} mod blocks written; "
-            f"{len(result.skipped)} skipped; {len(result.weights_skipped)} weight terms not written "
-            f"({result.files_changed} files changed).")
+            f"{len(result.skipped)} skipped ({result.files_changed} files changed).")

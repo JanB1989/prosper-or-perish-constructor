@@ -74,6 +74,10 @@ raw_modifier = {
 		local_fiber_crops_output_modifier = -0.00506 # level scaling (config/level_scaling.toml)
 		local_nobles_estate_power = 0.005 # estate power (config/estate_power.toml)
 	}
-	ai_construct_weight = { value = 0 add = pp_pb_fiber_crops_farm  add = pp_market_short_fiber_crops } # estate_copay
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_fiber_crops_farm
+		add = pp_market_short_fiber_crops
+	}
 }
 # <<< eu5-building-pipeline:fiber_crops_farm:building

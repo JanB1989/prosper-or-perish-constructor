@@ -56,6 +56,10 @@ price = pp_cg_wares_1_price # estate_copay was pp_pounamou_carver_price
 		local_jewelry_output_modifier = 0.006 # level scaling (config/level_scaling.toml)
 		local_burghers_estate_power = 0.005 # estate power (config/estate_power.toml)
 	}
-	ai_construct_weight = { value = 0 add = pp_pb_pounamou_carver  add = pp_market_short_jewelry } # estate_copay
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_pounamou_carver
+		add = pp_market_short_jewelry
+	}
 }
 # <<< eu5-building-pipeline:pounamou_carver:building

@@ -121,6 +121,10 @@ modifier = {
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-	ai_construct_weight = { value = 0 add = pp_pb_marble_saw_yard  add = pp_market_short_marble } # estate_copay
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_marble_saw_yard
+		add = pp_market_short_marble
+	}
 }
 # <<< eu5-building-pipeline:marble_saw_yard:building

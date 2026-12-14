@@ -18,8 +18,8 @@ REPLACE:fruit_orchard = {
     ai_construct_weight = {
         value = 0
         add = pp_food_urgency_weight
-	add = pp_pb_fruit_orchard # estate_copay
-    add = pp_market_short_fruit
+        add = pp_pb_fruit_orchard
+        add = pp_market_short_fruit
     }
     ai_forbid_shutdown = no
     location_potential = {

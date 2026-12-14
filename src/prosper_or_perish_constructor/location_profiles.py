@@ -269,7 +269,7 @@ def _read_targets(repo: Path, project: Path, mod_root: Path, vanilla_root: Path)
     staff = cp.staffing(database, cp.script_value_numbers(mod_root, vanilla_root))
     depths = tier_depths(database)
     defined = {name for name, (keys, _) in database.items() if "category" in keys}  # DLC-only types carry none here
-    short = market_short_weight.apply(project, mod_root, vanilla_root, write=False)
+    short = market_short_weight.main_goods(project, mod_root, vanilla_root)
     estimated = business_types(plan, short.main_good, mod_root, vanilla_root)
 
     def candidate(name: str) -> Candidate:
@@ -531,7 +531,7 @@ def start_rules(repo: Path, project: Path, mod_root: Path, vanilla_root: Path,
     """The targets whose start picks by the return here (START_ROI; only where the food rule has that return for every
     one of their buildings, else the cheapest), and the start order of START_FIRST (the trade plan's configured list)."""
     plan = cp.load_config(project)
-    short = market_short_weight.apply(project, mod_root, vanilla_root, write=False)
+    short = market_short_weight.main_goods(project, mod_root, vanilla_root)
     with_roi = farm_roi_types(repo, plan, mod_root, short.main_good)
     roi = tuple(key for key in START_ROI if found.get(key) and {c.name for c in found[key]} <= with_roi)
     first: dict[str, list[str]] = {}

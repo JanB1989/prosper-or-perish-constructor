@@ -65,6 +65,9 @@ modifier = {
 forbidden_for_estates = no
 ai_forbid_shutdown = yes
 	can_close = no # building_shutdown
-	ai_construct_weight = { value = 0 add = pp_pb_khmer_baray } # estate_copay
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_khmer_baray
+	}
 }
 # <<< eu5-building-pipeline:khmer_baray:building

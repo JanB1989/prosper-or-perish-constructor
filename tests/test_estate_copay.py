@@ -209,16 +209,13 @@ def test_the_score_term_is_gone_in_a_normal_or_glutted_market(config):
         assert low - 1e-9 <= factor <= high + 1e-9, ratio
 
 
-def test_a_weight_term_stands_once_however_often_the_mod_is_finalized():
-    """2026-12-14: a second finalize on a finalized mod wrote the payback term again behind the first (the short-market
-    term on the same line hid it from the strip); run 14.12. 05:55 had it twice on 123 first-tier producers."""
-    line = "\tai_construct_weight = { value = 0 add = pp_pb_weapon_guild add = pp_pb_weapon_guild  add = pp_market_short_weaponry } # estate_copay\n"
-    bare = ec.strip("weapon_guild = {\n" + line + "}\n")
-    assert bare == "weapon_guild = {\n}\n"
-    assert ec.strip("x = {\n\tai_construct_weight = { value = 0 add = pp_pb_x } # estate_copay\n}\n") == "x = {\n}\n"
-    own = "x = {\n\tai_construct_weight = { value = 5 add = pp_cg_weight_trade add = pp_pb_x }\n}\n"
-    assert ec.strip(own) == "x = {\n\tai_construct_weight = { value = 5 }\n}\n"
-    doubled = re.compile(r"add = ((?:pp_pb|pp_cg_weight)_\w+)\b.*add = \1\b")
-    for path in sorted((MOD / "in_game/common/building_types").glob("*.txt")):
-        for row in path.read_text(encoding="utf-8-sig").splitlines():
-            assert not doubled.search(row), f"{path.name}: {row.strip()}"
+def test_the_pass_writes_no_weight_it_hands_its_terms_over(config):
+    """2026-12-14: the payback term stood twice on 123 producers after a finalize on finalized output. The pass no longer
+    edits ai_construct_weight at all; construct_weight.py writes and checks it (tests/test_construct_weight.py)."""
+    code = (Path(ec.__file__)).read_text(encoding="utf-8")
+    assert "ai_construct_weight = {" not in code and "__weight__" not in code
+    found = ec.Plan(assigned={"mine": ("mines", "k"), "school": ("schools", "k2")}, keys={}, group_keys={}, skipped={},
+                    ungrouped=[], obsolete={}, open_to_estates=[], rows=[{"building": "mine", "good": "iron"},
+                                                                          {"building": "school", "good": ""}])
+    assert ec.weight_terms(found, set(), payback={"mine": ("mines", "k", 1.0, "iron")}) == {"mine": "pp_pb_mine"}
+    assert all(key != "__weight__" for lines in ec.building_lines(found).values() for key, _ in lines)

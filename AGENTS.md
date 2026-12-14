@@ -3732,9 +3732,20 @@ payback weight twice on 123 first-tier producers (later builds seven times), and
 
 Rules for new work:
 - A pass gets its input from the render output and its config, never from what an earlier finalize left.
-- Never run a single `ppc <pass> apply` on the built mod and deploy that; run `ppc build` or `ppc sync`.
-- Still open (Jan wants one writer): the building passes (footprint, shutdown, employment cut, job room, tier lines,
-  level scaling, great sites, co-payment, estate power, short-market weight) each still edit the building text in
-  turn inside one finalize. The target is that they hand their lines to one writer that renders each building block
+- Never run a single `ppc <pass> apply` on the built mod and deploy that; run `ppc build` or `ppc sync`. A finalize
+  without a recorded render stops (`Finalize needs the render output`).
+- **`ai_construct_weight` has one writer (`construct_weight.py`, 2026-12-14, Jan: one responsibility, nothing silent).**
+  The render writes each building's weight from its blueprint. In finalize no pass edits a weight: a pass hands a term
+  (one script value) to the `Ledger` (`estate_copay.py`: `pp_pb_<building>` / `pp_cg_weight_*`; `market_short_weight.py`:
+  `pp_market_short_<good>`), and `construct_weight.write` puts every term in once, in `SOURCES` order, before a veto
+  (a top-level `if` that multiplies by 0: the farms' "no hands" rule). The build stops when a weight changed since the
+  render, a term is there before the writer, a source gives two terms, a term stands twice, out of order or after the
+  veto, a building has two weight blocks, or a pass after the writer changes a weight (checked at the end of finalize).
+  A new weight term: add its source and prefix to `SOURCES` and call `weights.add(...)`; never insert text.
+  Before this, the payback term stood after the veto on the 32 crop farms (fixed by the move). Tests
+  `tests/test_construct_weight.py`.
+- Still open: the other building passes (footprint, shutdown, employment cut, job room, tier lines, level scaling,
+  great sites, co-payment prices, estate power) each still edit their own lines of the building text in turn inside
+  one finalize. The target is that they hand their lines to one writer that renders each building block
   once; their strip code is dead weight since this change and goes with that step.
-- `tests/test_render_snapshot.py`, `tests/test_estate_copay.py::test_a_weight_term_stands_once_however_often_the_mod_is_finalized`.
+- `tests/test_render_snapshot.py`, `tests/test_construct_weight.py`, `tests/test_estate_copay.py::test_the_pass_writes_no_weight_it_hands_its_terms_over`.

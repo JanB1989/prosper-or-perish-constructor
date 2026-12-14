@@ -111,6 +111,10 @@ raw_modifier = {
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-	ai_construct_weight = { value = 0 add = pp_pb_cannon_maker  add = pp_market_short_cannons } # estate_copay
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_cannon_maker
+		add = pp_market_short_cannons
+	}
 }
 # <<< eu5-building-pipeline:cannon_maker:building

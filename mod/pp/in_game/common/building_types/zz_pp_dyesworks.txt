@@ -56,6 +56,10 @@ increase_per_level_cost = 0.054
 		local_burghers_estate_power = 0.00666 # estate power (config/estate_power.toml)
 	}
 	price = pp_cg_learned_crafts_5_price # estate_copay
-	ai_construct_weight = { value = 0 add = pp_pb_dyesworks  add = pp_market_short_dyes } # estate_copay
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_dyesworks
+		add = pp_market_short_dyes
+	}
 }
 # <<< eu5-building-pipeline:dyesworks:building

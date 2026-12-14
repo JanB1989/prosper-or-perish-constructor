@@ -56,10 +56,10 @@ ai_construct_weight = {
     divide = { value = scope:owner.monthly_income_total add = 10 }
     # the AI answers a low province store (pp_food_urgency_weight, flat)
     add = pp_food_urgency_weight
+    add = pp_pb_rice_farmstead
     add = pp_market_short_rice
     # no hands: where no subsistence peasants are left the AI adds no farm level (an upgrade is judged above)
     if = { limit = { pp_subsistence_peasants < 0.25 NOR = { has_building = building_type:rice_farm } } multiply = 0 subtract = 10000 }
-	add = pp_pb_rice_farmstead # estate_copay
 }
 
 unique_production_methods = {

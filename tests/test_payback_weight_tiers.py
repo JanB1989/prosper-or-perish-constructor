@@ -157,13 +157,15 @@ def test_every_grouped_producer_and_every_tier_of_its_line_has_the_term(db, term
 
 
 def test_the_term_is_last_in_the_weight_after_any_divide(db, terms):
-    """Only plain adds may follow (the short-market term, market_short_weight.py, runs after the co-payment pass);
-    nothing that multiplies or divides the term."""
+    """Only plain adds may follow (the short-market term, written after it by construct_weight.py) and the farms'
+    veto (a top-level if that multiplies by 0, which must zero the term too); nothing else that multiplies or divides."""
     wrong = {}
     for name in terms:
         weight = _weight(db[name][1]) or ""
         index = weight.find(f"add = {pw.PREFIX}{name}")
-        rest = re.sub(r"add = pp_market_short_\w+", "", weight[index + len(f"add = {pw.PREFIX}{name}"):]).strip()
+        rest = re.sub(r"add = pp_market_short_\w+", "", weight[index + len(f"add = {pw.PREFIX}{name}"):])
+        rest = re.sub(r"#[^\n]*", "", rest)
+        rest = re.sub(r"if = \{ limit = \{[^\n]*\} multiply = 0 subtract = 10000 \}", "", rest).strip()
         if index < 0 or rest:
             wrong[name] = rest[:80] or "term missing"
     assert not wrong, f"something other than a plain add follows the term: {wrong}"

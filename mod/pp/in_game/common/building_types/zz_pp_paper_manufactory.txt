@@ -88,6 +88,10 @@ raw_modifier = {
 		local_paper_output_modifier = 0.015 # level scaling (config/level_scaling.toml)
 		local_burghers_estate_power = 0.00584 # estate power (config/estate_power.toml)
 	}
-	ai_construct_weight = { value = 0 add = pp_pb_paper_manufactory  add = pp_market_short_paper } # estate_copay
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_paper_manufactory
+		add = pp_market_short_paper
+	}
 }
 # <<< eu5-building-pipeline:paper_manufactory:building

@@ -53,7 +53,7 @@ ai_construct_weight = {
     value = 0
     if = { limit = { has_building = building_type:naval_supplies_workshop } add = 200 }
     divide = { value = scope:owner.monthly_income_total add = 10 }
-	add = pp_pb_naval_supplies_manufactory # estate_copay
+    add = pp_pb_naval_supplies_manufactory
     add = pp_market_short_naval_supplies
 }
 	can_close = no # building_shutdown

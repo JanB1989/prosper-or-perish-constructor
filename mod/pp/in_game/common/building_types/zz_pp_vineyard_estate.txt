@@ -78,6 +78,10 @@ modifier = {
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
 	price = pp_cg_plantations_1_price # estate_copay
-	ai_construct_weight = { value = 0 add = pp_pb_vineyard_estate  add = pp_market_short_wine } # estate_copay
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_vineyard_estate
+		add = pp_market_short_wine
+	}
 }
 # <<< eu5-building-pipeline:vineyard_estate:building

@@ -44,6 +44,11 @@ def _manifest(store: Path) -> list[str]:
     return list(json.loads(path.read_text(encoding="utf-8")))
 
 
+def kept(store: Path) -> list[str]:
+    """The mod-relative paths of the render files on record."""
+    return _manifest(store)
+
+
 def record(mod_root: Path, store: Path, before: dict[str, str]) -> int:
     """After a render: keeps every text file the render changed or created (``before`` = ``tree_hashes`` taken before
     it). Files it kept earlier and did not change this time stay as they are: the render wrote the same text again

@@ -63,6 +63,10 @@ construction_demand = basic_construction_needs
 		local_sand_output_modifier = -0.00501 # level scaling (config/level_scaling.toml)
 		local_nobles_estate_power = 0.005 # estate power (config/estate_power.toml)
 	}
-	ai_construct_weight = { value = 0 add = pp_pb_sand_pit  add = pp_market_short_sand } # estate_copay
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_sand_pit
+		add = pp_market_short_sand
+	}
 }
 # <<< eu5-building-pipeline:sand_pit:building

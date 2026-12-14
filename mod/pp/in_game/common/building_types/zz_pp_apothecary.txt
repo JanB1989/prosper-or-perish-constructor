@@ -57,6 +57,10 @@ price = pp_cg_learned_crafts_1_price # estate_copay was pp_apothecary_price
 		local_medicaments_output_modifier = 0.0105 # level scaling (config/level_scaling.toml)
 		local_burghers_estate_power = 0.005 # estate power (config/estate_power.toml)
 	}
-	ai_construct_weight = { value = 0 add = pp_pb_apothecary  add = pp_market_short_medicaments } # estate_copay
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_apothecary
+		add = pp_market_short_medicaments
+	}
 }
 # <<< eu5-building-pipeline:apothecary:building

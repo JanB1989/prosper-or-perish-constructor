@@ -120,6 +120,10 @@ raw_modifier = {
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-	ai_construct_weight = { value = 0 add = pp_pb_fine_cloth_guild  add = pp_market_short_fine_cloth } # estate_copay
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_fine_cloth_guild
+		add = pp_market_short_fine_cloth
+	}
 }
 # <<< eu5-building-pipeline:fine_cloth_guild:building

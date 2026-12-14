@@ -39,7 +39,7 @@ price = pp_cg_food_stores_2_price # estate_copay was pp_cookshop_price
 		divide = { value = scope:owner.monthly_income_total add = 10 }
 		# the AI answers a low province store (pp_food_urgency_weight, flat)
 		add = pp_food_urgency_weight
-	add = pp_pb_cookshop # estate_copay
+		add = pp_pb_cookshop
 	}
 	build_time = workshop_build_time
 	construction_demand = workshop_construction

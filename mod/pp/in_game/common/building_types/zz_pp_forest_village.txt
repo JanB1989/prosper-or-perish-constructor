@@ -18,8 +18,8 @@ REPLACE:forest_village = {
     ai_construct_weight = {
         value = 0
         add = pp_food_urgency_weight
-	add = pp_pb_forest_village # estate_copay
-    add = pp_market_short_beeswax
+        add = pp_pb_forest_village
+        add = pp_market_short_beeswax
     }
     ai_forbid_shutdown = no
     location_potential = {

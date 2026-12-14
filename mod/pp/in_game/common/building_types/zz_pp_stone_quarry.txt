@@ -71,6 +71,10 @@ construction_demand = basic_construction_needs
 		local_stone_output_modifier = -0.00834 # level scaling (config/level_scaling.toml)
 		local_nobles_estate_power = 0.005 # estate power (config/estate_power.toml)
 	}
-	ai_construct_weight = { value = 0 add = pp_pb_stone_quarry  add = pp_market_short_stone } # estate_copay
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_stone_quarry
+		add = pp_market_short_stone
+	}
 }
 # <<< eu5-building-pipeline:stone_quarry:building

@@ -115,6 +115,10 @@ modifier = {
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-	ai_construct_weight = { value = 0 add = pp_pb_amber_collector  add = pp_market_short_amber } # estate_copay
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_amber_collector
+		add = pp_market_short_amber
+	}
 }
 # <<< eu5-building-pipeline:amber_collector:building

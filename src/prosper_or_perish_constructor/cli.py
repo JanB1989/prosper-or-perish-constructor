@@ -56,6 +56,7 @@ WORLDBUILDER_CODE_AND_DATA = (
     "src/prosper_or_perish_constructor/building_scaling.py",
     "src/prosper_or_perish_constructor/level_scaling.py",        # building_scaling: level cost by level scaling group
     "src/prosper_or_perish_constructor/market_short_weight.py",  # level_scaling takes each building's main good from it
+    "src/prosper_or_perish_constructor/script_text.py",          # market_short_weight reads the building files with it
     "src/prosper_or_perish_constructor/crop_farms.py",
     "src/prosper_or_perish_constructor/free_building_levels.py",
     "src/prosper_or_perish_constructor/goods_categories.py",      # crop_farms (start crop allocation) imports these
@@ -2416,9 +2417,12 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
     # their own earlier output.
     restored = render_snapshot.restore(mod_root, render_snapshot.store_dir(repo))
     if restored is None:
-        print("Finalize: no render recorded yet (run ppc build once); the passes run on the mod as it stands.", flush=True)
-    else:
-        print(f"Finalize starts from the render output: {restored} files put back.", flush=True)
+        raise SystemExit("Finalize needs the render output: run `uv run ppc build` (a finalize never runs on its own "
+                         "earlier output, render_snapshot.py).")
+    print(f"Finalize starts from the render output: {restored} files put back.", flush=True)
+    from prosper_or_perish_constructor import construct_weight
+
+    weights = construct_weight.Ledger()  # every AI weight term of the passes below; written once, by construct_weight
     _estate_copay.strip_all(mod_root)  # its price copies come back at the end; the passes below read the real keys
     increase_cost_result = apply_increase_per_level_cost_multiplier(repo, mod_root, project)
     print(
@@ -2457,7 +2461,7 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
     from prosper_or_perish_constructor import estate_copay
     from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root as _copay_vanilla_root
 
-    copay = estate_copay.apply(repo, project, mod_root, _copay_vanilla_root(repo, project))
+    copay = estate_copay.apply(repo, project, mod_root, _copay_vanilla_root(repo, project), weights)
     print(estate_copay.summary(copay), flush=True)
     from prosper_or_perish_constructor import estate_power
 
@@ -2572,12 +2576,18 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
     from prosper_or_perish_constructor import market_short_weight
     from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
 
-    short = market_short_weight.apply(project, mod_root, vanilla_root(repo, project))
-    print(
-        f"Short market weight: {short.producers} producers of {short.goods} goods, {short.new_blocks} new weight blocks, "
-        f"{short.files_changed} files changed" + (f"; not in the mod: {', '.join(short.not_in_mod)}." if short.not_in_mod else "."),
-        flush=True,
-    )
+    short = market_short_weight.apply(project, mod_root, vanilla_root(repo, project), weights)
+    print(f"Short market weight: {short.producers} producers of {short.goods} goods ({short.files_changed} files changed).",
+          flush=True)
+    # the one writer of ai_construct_weight: after the last pass that hands it a term, before any pass that reads weights
+    try:
+        written = construct_weight.write(mod_root, vanilla_root(repo, project), weights, render_snapshot.store_dir(repo))
+    except construct_weight.WeightError as error:
+        raise SystemExit(str(error)) from error
+    print(construct_weight.summary(written), flush=True)
+    weights_written = construct_weight.weights_now(mod_root)
+    payback_written = {name: row for name, row in copay.payback.items()
+                       if name in written.written_for(estate_copay.WEIGHT_SOURCE)}
     from prosper_or_perish_constructor import town_plans  # the plan rights: before construction_plan_country reads them
 
     print(town_plans.summary(town_plans.apply(repo, project, mod_root, vanilla_root(repo, project))), flush=True)
@@ -2608,7 +2618,7 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
     )
     from prosper_or_perish_constructor import payback_weight  # after the last pass that rewrites methods
 
-    print(payback_weight.summary(payback_weight.apply(project, mod_root, vanilla_root(repo, project), copay.payback)), flush=True)
+    print(payback_weight.summary(payback_weight.apply(project, mod_root, vanilla_root(repo, project), payback_written)), flush=True)
     from prosper_or_perish_constructor import construction_plan_country
 
     print(construction_plan_country.summary(
@@ -2653,6 +2663,10 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
     print(loc_languages.summary({"main mod": loc_languages.apply(mod_root)}), flush=True)
     _normalize_interface_dds(mod_root)
     _ensure_constructor_text_boms(mod_root)
+    touched = construct_weight.changed_since(mod_root, weights_written)
+    if touched:
+        raise SystemExit("A pass after construct_weight.write changed ai_construct_weight in: " + ", ".join(touched)
+                         + ". Hand the term to the Ledger instead (construct_weight.py).")
 
 
 def _apply_text_formats(mod_root: Path, vanilla: Path) -> None:

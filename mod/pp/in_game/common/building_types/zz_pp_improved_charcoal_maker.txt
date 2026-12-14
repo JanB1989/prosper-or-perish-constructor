@@ -81,6 +81,10 @@ increase_per_level_cost = 0.043
       local_nobles_estate_power = 0.00575 # estate power (config/estate_power.toml)
     }
 	price = pp_cg_mines_9_price # estate_copay
-	ai_construct_weight = { value = 0 add = pp_pb_improved_charcoal_maker  add = pp_market_short_coal } # estate_copay
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_improved_charcoal_maker
+		add = pp_market_short_coal
+	}
 }
 # <<< eu5-building-pipeline:improved_charcoal_maker:building

@@ -107,6 +107,10 @@ modifier = {
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-	ai_construct_weight = { value = 0 add = pp_pb_stone_quarry_improved  add = pp_market_short_stone } # estate_copay
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_stone_quarry_improved
+		add = pp_market_short_stone
+	}
 }
 # <<< eu5-building-pipeline:stone_quarry_improved:building

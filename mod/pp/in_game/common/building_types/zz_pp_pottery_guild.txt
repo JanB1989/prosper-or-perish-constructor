@@ -50,6 +50,10 @@ raw_modifier = {
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-	ai_construct_weight = { value = 0 add = pp_pb_pottery_guild  add = pp_market_short_pottery } # estate_copay
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_pottery_guild
+		add = pp_market_short_pottery
+	}
 }
 # <<< eu5-building-pipeline:pottery_guild:building

@@ -281,6 +281,12 @@ pp_merchant_house_cap = {
 	multiply = 7
 	add = 1
 	add = modifier:pp_merchant_houses
+	# one more per Trade Mission completed (2026-12-14, Jan): the mission's house comes on top of the reach
+	# (AGENTS.md "Trade Missions")
+	if = {
+		limit = { has_variable = pp_tm_done }
+		add = var:pp_tm_done
+	}
 }
 
 # The highest Kontor step the country's network allows, for the tooltip: two steps are always open, one more per whole

@@ -2732,6 +2732,43 @@ traditional method beside it that anyone can run.
   Africa +5 %, Asia -11 % (-14 % in 1702); gainers Norway, England, Castile, Portugal, Brittany, Denmark, losers the
   inland Chinese and Indian realms. Capacity is ~98 % used, so trade moves with it.
 
+## Trade Missions (2026-12-14, Jan; branch `estate-copay`, not tested in game)
+
+A fourth expedition, **Trade Mission** (`pp_trade_mission_expedition`, commercial, by sea; players see "Merchant Voyage",
+because Mission and Embassy are building names): a fleet sails to a trading
+port on a coast next to one where the country is already present, asks one of a few rulers of that coast for a charter,
+and on success gets one step of its own merchant house there (Trade Office, Fondaco for its builders, Hanseatic Kontor
+for the Hansa) built at once, a trade agreement opinion both ways (+150 for 40 years, so the engine good-relation rule
+holds for later steps), presence on the coast, prestige and ten years of merchant power. Why: Europeans hold no merchant
+capacity in Indian and East Asian markets and Asians none in Europe, because a house needs the host opinion of 100 and
+the AI never works for it. Same rules for every country; no country names, dates, scripted wars or AI-only gates.
+
+- Coasts and sea legs: `config/trade_missions.toml` (11 coasts of game regions, 14 legs; Atlantic Europe to Japan is
+  seven legs either way, round Africa or through the Levant). `trade_missions.py` writes the coast triggers, effects,
+  values, the arrival event (one text per coast), its texts and the opinion (`ppc trade-missions apply|check`, part of
+  `ppc build` after the Great Sites pass; region names are checked against the game map).
+- Presence: own or a subject port on the coast, any building of ours in a foreign location there, or a mission house
+  there (country variable `pp_tm_at_<coast>`, kept for good). Target: a random host port (market centre, port, town or
+  more, owner not us, our subject or overlord, not at war or rivalry with us) of a next-step coast, far coasts weigh
+  more (1 + 2 x legs from the capital coast). Departure from our own port nearest to it; both waypoints are ports.
+- Host decides: a player host gets an event; an AI host agrees with 55 + 0.2 x its opinion of us, -20 great power vs a
+  non-great power, +10 per point of the mission standing (voyage events), 10..95. Refused: richer gift (AI hosts),
+  another court of the coast, or home; a refuser is skipped for five years.
+- Voyage events `.10`-`.18`, at most two a mission, never holding the fleet; a ship is lost only while the navy keeps
+  more than three, else its worth in gold.
+- Price and gate: 0.3 years of income (at least 150) x (1 + 0.25 x missions done), the game political influence, 10 + 5
+  per mission ships (at most 30) with a heavy ship or transport, maritime reach 0.25, trade reach 0.15, the age-2
+  institution-free advance Naval Initiative, peace, one at a time, 8 years cooldown.
+- House cap: every completed mission raises `pp_merchant_house_cap` by one (`add = var:pp_tm_done`), so the mission
+  house never blocks a hand-built one. A house already ours in the port gets a step up to 4, else the gold comes back.
+- Holds: one stall before each event that holds the fleet (arrival, a player host answer, a refusal, another court), one
+  release in its after block (`pp_tm_release`); `tests/test_trade_missions.py` counts them.
+- Same day: the Botanical Expedition costs 0.6 of the other two (`botanical_cost_factor` in `config/great_sites.toml`,
+  `pp_exp_cost_botanical`).
+
+Design, coast table, unverified engine assumptions and open questions: `docs/trade_missions.md`. Console test:
+`pp_workspace/trade_missions_test/`.
+
 ## Trade Reach (2026-11-24, Jan)
 
 - Rule (Jan: nations that invest in trade and are built for it get better at it over time; a nation that is not trade

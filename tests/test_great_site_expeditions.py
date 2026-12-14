@@ -178,6 +178,15 @@ def test_the_numbers_are_the_config_numbers() -> None:
     values = _blocks(VALUES)
     assert values["pp_exp_cost"].first("multiply") == pytest.approx(cfg["years_of_income"])
     assert values["pp_exp_cost"].first("min") == pytest.approx(cfg["min_gold"])
+    # the Botanical Expedition costs a share of the others (2026-12-14, Jan), at the gate and at the start
+    assert values["pp_exp_cost_botanical"].first("multiply") == pytest.approx(cfg["botanical_cost_factor"])
+    assert cfg["botanical_cost_factor"] < 1
+    botanical = _blocks(TYPES)["pp_botanical_expedition"]
+    assert botanical.first("can_start").first("gold") == "pp_exp_cost_botanical"
+    paid = [e.value.first("value") for e in botanical.first("on_start").entries if e.key == "set_variable"]
+    assert paid == ["pp_exp_cost_botanical"]
+    for key in ("pp_prospecting_expedition", "pp_coastal_survey_expedition"):
+        assert _blocks(TYPES)[key].first("can_start").first("gold") == "pp_exp_cost"
     assert values["pp_exp_leg_cost"].first("max") == pytest.approx(cfg["areas_per_purse"])
     assert values["pp_exp_ai_chance_to_check"].first("value") == pytest.approx(cfg["ai_chance_to_check"])
     depart = _blocks(EFFECTS)["pp_exp_depart"]

@@ -568,6 +568,13 @@ def _build_parser() -> argparse.ArgumentParser:
         _great_sites,
     )
     great_sites_command.add_argument("action", choices=("apply", "check"), help="apply writes the files; check reports what is off.")
+    trade_missions_command = _add_command(
+        subcommands,
+        "trade-missions",
+        "Trade Missions: the coasts and sea legs of config/trade_missions.toml as script (triggers, effects, values, arrival event, texts).",
+        _trade_missions,
+    )
+    trade_missions_command.add_argument("action", choices=("apply", "check"), help="apply writes the files; check reports what is off.")
     stockpile.add_argument("action", choices=("apply", "check"), help="apply writes the goods file; check reports it off.")
     blockade = _add_command(
         subcommands,
@@ -2186,6 +2193,36 @@ def _apply_great_sites(repo: Path, project: Path, mod_root: Path) -> None:
     print(buildings, flush=True)
 
 
+def _trade_missions_result(repo: Path, project: Path, write: bool):
+    from prosper_or_perish_constructor import trade_missions
+    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
+
+    return trade_missions.apply(repo, vanilla_root(repo, project), write=write)
+
+
+def _apply_trade_missions(repo: Path, project: Path) -> None:
+    from prosper_or_perish_constructor import trade_missions
+
+    result = _trade_missions_result(repo, project, write=True)
+    if result.problems:
+        raise SystemExit("trade missions (config/trade_missions.toml):\n" + "\n".join(f"- {p}" for p in result.problems))
+    print(f"{trade_missions.summary(result)}.", flush=True)
+
+
+def _trade_missions(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
+    if extra:
+        raise SystemExit("trade-missions does not accept extra arguments.")
+    from prosper_or_perish_constructor import trade_missions
+
+    result = _trade_missions_result(repo, project, write=args.action == "apply")
+    print(trade_missions.summary(result))
+    for problem in result.problems:
+        print(f"- {problem}")
+    off = result.files_changed if args.action == "check" else 0
+    print(f"trade missions: {len(result.problems)} problems, {off} files off.")
+    return 1 if result.problems or off else 0
+
+
 def _great_sites(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
     if extra:
         raise SystemExit("great-sites does not accept extra arguments.")
@@ -2372,6 +2409,7 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
     _apply_tier_lines(repo, project, mod_root)
     _apply_level_scaling(repo, project, mod_root)
     _apply_great_sites(repo, project, mod_root)  # after level scaling; before the cap tooltips, the plan and the languages
+    _apply_trade_missions(repo, project)  # its text is English; the languages pass below copies it
     _apply_labour_threshold(repo, project, mod_root)  # after the tier prices: they are worked out from the real methods
     if local_free_building_levels_sheet_csv_path(repo).is_file():
         compile_free_building_level_modifiers(repo, mod_root)

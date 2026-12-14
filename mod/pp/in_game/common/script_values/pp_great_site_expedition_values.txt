@@ -9,6 +9,13 @@ pp_exp_cost = {
 	min = 40
 }
 
+# Country scope: the Botanical Expedition costs a share of that (2026-12-14, Jan: a bit cheaper; botanists need no
+# shafts, boats or camps).
+pp_exp_cost_botanical = {
+	value = pp_exp_cost
+	multiply = 0.6
+}
+
 # Any scope: what one area draws from the purse = the purse's share for one area near home (pp_exp_area_base on the
 # expedition, the gold paid / areas_per_purse) x (1 + distance / 1000 map pixels), at most a full purse.
 # Reads scope:pp_exp_leg_to (the next location), scope:pp_exp_from (where the expedition stands), scope:expedition.

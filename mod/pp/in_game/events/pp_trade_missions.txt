@@ -1,0 +1,271 @@
+﻿namespace = pp_trade_missions
+
+# Trade Missions (expedition_types/pp_trade_missions.txt; the arrival event is generated:
+# events/pp_trade_mission_arrival.txt). .3 a player host decides, .5 the host refused, .10-.18 voyage events.
+# Events that hold the fleet (.3, .5) were preceded by exactly one stall_expedition and let it go in their after block
+# (pp_tm_release); the voyage events never hold it.
+
+# A player rules the port: the mission of scope:pp_tm_sender asks for a charter in scope:pp_tm_host. Root = the host.
+pp_trade_missions.3 = {
+	type = country_event
+	title = pp_trade_missions.3.title
+	desc = pp_trade_missions.3.desc
+	outcome = neutral
+	location_backdrop = { backdrop_preset = backdrop_foreign_court_audience }
+
+	option = {
+		name = pp_trade_missions.3.a
+		pp_tm_conclude = yes
+		ai_chance = { factor = 100 }
+	}
+
+	option = {
+		name = pp_trade_missions.3.b
+		pp_tm_refuse = yes
+		ai_chance = { factor = 0 }
+	}
+
+	after = {
+		pp_tm_release = yes
+	}
+}
+
+# The host turned the mission away. A gift may still win an AI ruler over; or ask another court of the coast (the
+# arrival event again), or sail home.
+pp_trade_missions.5 = {
+	type = country_event
+	title = pp_trade_missions.5.title
+	desc = pp_trade_missions.5.desc
+	outcome = negative
+	location_backdrop = { backdrop_preset = backdrop_foreign_court_audience }
+
+	option = {
+		name = pp_trade_missions.5.a
+		trigger = {
+			scope:pp_tm_host_country = { is_ai = yes }
+			gold >= pp_tm_gift_cost
+		}
+		pp_tm_gift = yes
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = pp_trade_missions.5.b
+		stall_expedition = scope:expedition
+		trigger_event_non_silently = pp_trade_mission_arrival.1
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = pp_trade_missions.5.c
+		pp_tm_go_home = yes
+		ai_chance = { factor = 20 }
+	}
+
+	after = {
+		pp_tm_release = yes
+	}
+}
+
+# Voyage: a storm off a cape.
+pp_trade_missions.10 = {
+	type = country_event
+	title = pp_trade_missions.10.title
+	desc = pp_trade_missions.10.desc
+	outcome = negative
+	location_backdrop = { backdrop_preset = backdrop_at_sea }
+
+	option = {
+		name = pp_trade_missions.10.a
+		pp_tm_lose_ship = yes
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = pp_trade_missions.10.b
+		pp_tm_pay_ship_gold = yes
+		pp_tm_favour_down = yes
+		ai_chance = { factor = 50 }
+	}
+}
+
+# Voyage: fever and scurvy in the crews.
+pp_trade_missions.11 = {
+	type = country_event
+	title = pp_trade_missions.11.title
+	desc = pp_trade_missions.11.desc
+	outcome = negative
+	location_backdrop = { backdrop_preset = backdrop_at_sea }
+
+	option = {
+		name = pp_trade_missions.11.a
+		pp_tm_pay_ship_gold = yes
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = pp_trade_missions.11.b
+		pp_tm_lose_ship = yes
+		add_prestige = prestige_weak_penalty
+		ai_chance = { factor = 40 }
+	}
+}
+
+# Voyage: a pilot in a port of call who knows the seasonal winds.
+pp_trade_missions.12 = {
+	type = country_event
+	title = pp_trade_missions.12.title
+	desc = pp_trade_missions.12.desc
+	outcome = positive
+	location_backdrop = { backdrop_preset = backdrop_foreign_port_arrival }
+
+	option = {
+		name = pp_trade_missions.12.a
+		pp_tm_pay_ship_gold = yes
+		pp_tm_favour_up = yes
+		ai_chance = { factor = 70 }
+	}
+
+	option = {
+		name = pp_trade_missions.12.b
+		add_prestige = prestige_weak_bonus
+		ai_chance = { factor = 30 }
+	}
+}
+
+# Voyage: becalmed.
+pp_trade_missions.13 = {
+	type = country_event
+	title = pp_trade_missions.13.title
+	desc = pp_trade_missions.13.desc
+	outcome = negative
+	location_backdrop = { backdrop_preset = backdrop_at_sea }
+
+	option = {
+		name = pp_trade_missions.13.a
+		pp_tm_favour_down = yes
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = pp_trade_missions.13.b
+		pp_tm_pay_ship_gold = yes
+		ai_chance = { factor = 50 }
+	}
+}
+
+# Voyage: rival traders work against us at the host's court.
+pp_trade_missions.14 = {
+	type = country_event
+	title = pp_trade_missions.14.title
+	desc = pp_trade_missions.14.desc
+	outcome = negative
+	location_backdrop = { backdrop_preset = backdrop_foreign_court_audience }
+
+	option = {
+		name = pp_trade_missions.14.a
+		pp_tm_pay_ship_gold = yes
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = pp_trade_missions.14.b
+		add_political_influence = political_influence_mild_penalty
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = pp_trade_missions.14.c
+		pp_tm_favour_down = yes
+		ai_chance = { factor = 20 }
+	}
+}
+
+# Voyage: a profitable side cargo.
+pp_trade_missions.15 = {
+	type = country_event
+	title = pp_trade_missions.15.title
+	desc = pp_trade_missions.15.desc
+	outcome = positive
+	location_backdrop = { backdrop_preset = backdrop_foreign_port_arrival }
+
+	option = {
+		name = pp_trade_missions.15.a
+		pp_tm_gain_ship_gold = yes
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = pp_trade_missions.15.b
+		pp_tm_favour_up = yes
+		ai_chance = { factor = 40 }
+	}
+}
+
+# Voyage: a wreck on the reef.
+pp_trade_missions.16 = {
+	type = country_event
+	title = pp_trade_missions.16.title
+	desc = pp_trade_missions.16.desc
+	outcome = neutral
+	location_backdrop = { backdrop_preset = backdrop_wilderness_landing }
+
+	option = {
+		name = pp_trade_missions.16.a
+		pp_tm_gain_ship_gold = yes
+		add_prestige = prestige_weak_penalty
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = pp_trade_missions.16.b
+		add_prestige = prestige_weak_bonus
+		pp_tm_favour_up = yes
+		ai_chance = { factor = 50 }
+	}
+}
+
+# Voyage: a local ruler's welcome in a port of call.
+pp_trade_missions.17 = {
+	type = country_event
+	title = pp_trade_missions.17.title
+	desc = pp_trade_missions.17.desc
+	outcome = positive
+	location_backdrop = { backdrop_preset = backdrop_foreign_court_audience }
+
+	option = {
+		name = pp_trade_missions.17.a
+		pp_tm_pay_ship_gold = yes
+		add_prestige = prestige_mild_bonus
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = pp_trade_missions.17.b
+		pp_tm_favour_down = yes
+		ai_chance = { factor = 50 }
+	}
+}
+
+# Voyage: sea raiders.
+pp_trade_missions.18 = {
+	type = country_event
+	title = pp_trade_missions.18.title
+	desc = pp_trade_missions.18.desc
+	outcome = negative
+	location_backdrop = { backdrop_preset = backdrop_at_sea }
+
+	option = {
+		name = pp_trade_missions.18.a
+		pp_tm_lose_ship = yes
+		add_prestige = prestige_mild_bonus
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = pp_trade_missions.18.b
+		pp_tm_pay_ship_gold = yes
+		add_prestige = prestige_weak_penalty
+		ai_chance = { factor = 60 }
+	}
+}

@@ -35,7 +35,7 @@ Numbers are in `config/great_sites.toml`.
 | output of the good in the location (RGO and every building) | +10 / +20 / +35 % by tier |
 | extra levels on the capped mining and quarry lines | 0.5 / 1.0 x the good group's deep stack for tier 2 / 3, none for tier 1 |
 | site-only method on legendary sites | 16 % of the building's output value, labour only |
-| expedition cost | a quarter of a year's income, at least 40 gold |
+| expedition cost | a quarter of a year's income, at least 40 gold; the Botanical Expedition 0.6 of that (2026-12-14, Jan: a bit cheaper) |
 | areas one purse pays for | 4 near areas; a far area draws more, up to a full purse |
 | cooldown per expedition type | 5 years |
 

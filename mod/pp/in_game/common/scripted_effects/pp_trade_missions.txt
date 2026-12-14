@@ -1,0 +1,463 @@
+﻿# Trade Missions: effects (expedition_types/pp_trade_missions.txt, events/pp_trade_missions.txt and the generated
+# events/pp_trade_mission_arrival.txt). Root = the mission's country unless said otherwise; scope:expedition = the
+# mission. The mission keeps its own variables: pp_tm_paid (gold paid), pp_tm_target (the port it sails for),
+# pp_tm_home_port, pp_tm_node (the target's coast, 1..n), pp_tm_favour (shown: the voyage's standing with the hosts),
+# pp_tm_hazards (voyage events met), and the flags pp_tm_homeward, pp_tm_yes, pp_tm_concluded, pp_tm_end_now,
+# pp_tm_no_target. The country keeps pp_tm_done (missions completed), pp_tm_at_<coast> (coasts reached) and, while a
+# mission picks its target, pp_tm_hop_<coast> and pp_tm_n_<coast>. A host that refused keeps pp_tm_refused (who) for a
+# few years. Hold rule (EU5 build 27086590: stalls nest): one stall_expedition right before each event that holds the
+# fleet, one resume in that event's after block (pp_tm_release).
+
+# on_start: pay, pick the target among the host ports of every coast that is the next step (far coasts weigh more),
+# and sail from our port nearest to it. No target (the hosts went away since the start was allowed): the gold comes
+# back and the mission ends at once.
+pp_tm_depart = {
+	set_variable = { name = pp_tm_paid value = pp_tm_cost }
+	add_gold = {
+		value = root.var:pp_tm_paid
+		multiply = -1
+	}
+	scope:expedition = {
+		if = {
+			limit = { exists = expedition_leader }
+			remove_commander = expedition_leader
+		}
+		set_variable = { name = pp_tm_paid value = root.var:pp_tm_paid }
+	}
+	remove_variable = pp_tm_paid
+	pp_tm_store_hops = yes
+	pp_tm_collect_targets = yes
+	random_in_list = {
+		list = pp_tm_targets
+		weight = {
+			factor = 1
+			modifier = {
+				add = pp_tm_target_weight
+			}
+		}
+		save_scope_as = pp_tm_target
+	}
+	if = {
+		limit = { exists = scope:pp_tm_target }
+		ordered_owned_location = {
+			limit = { is_port = yes }
+			order_by = pp_tm_nearness
+			max = 1
+			check_range_bounds = no
+			save_scope_as = pp_tm_departure
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:pp_tm_target
+			exists = scope:pp_tm_departure
+		}
+		scope:expedition = {
+			set_variable = { name = pp_tm_target value = scope:pp_tm_target }
+			set_variable = { name = pp_tm_home_port value = scope:pp_tm_departure }
+			add_new_waypoint = scope:pp_tm_departure
+			add_new_waypoint = scope:pp_tm_target
+		}
+		pp_tm_set_node = yes
+	}
+	else = {
+		add_gold = {
+			value = scope:expedition.var:pp_tm_paid
+		}
+		scope:expedition = { set_variable = pp_tm_no_target }
+		end_expedition = scope:expedition
+	}
+}
+
+# Arrival event immediate: where we are (scope:pp_tm_arrived), and up to three hosts of the coast with different rulers:
+# the port we sailed for first while it still hosts, then two others drawn at random.
+pp_tm_choose_hosts = {
+	# a second look (after a refusal) starts clean: saved scopes travel with the events
+	clear_saved_scope = pp_tm_host_a
+	clear_saved_scope = pp_tm_host_b
+	clear_saved_scope = pp_tm_host_c
+	clear_saved_scope = pp_tm_owner_a
+	clear_saved_scope = pp_tm_owner_b
+	clear_saved_scope = pp_tm_owner_c
+	root = { save_scope_as = pp_tm_sender }
+	scope:expedition = {
+		var:pp_tm_target = { save_scope_as = pp_tm_arrived }
+	}
+	pp_tm_collect_hosts = yes
+	if = {
+		limit = {
+			scope:pp_tm_arrived = {
+				pp_tm_host_site = yes
+				pp_tm_not_refused = yes
+			}
+		}
+		scope:pp_tm_arrived = { save_scope_as = pp_tm_host_a }
+	}
+	else = {
+		random_in_list = {
+			list = pp_tm_hosts
+			save_scope_as = pp_tm_host_a
+		}
+	}
+	if = {
+		limit = { exists = scope:pp_tm_host_a }
+		scope:pp_tm_host_a = {
+			owner = { save_scope_as = pp_tm_owner_a }
+		}
+		random_in_list = {
+			list = pp_tm_hosts
+			limit = { NOT = { owner = scope:pp_tm_owner_a } }
+			save_scope_as = pp_tm_host_b
+		}
+	}
+	if = {
+		limit = { exists = scope:pp_tm_host_b }
+		scope:pp_tm_host_b = {
+			owner = { save_scope_as = pp_tm_owner_b }
+		}
+		random_in_list = {
+			list = pp_tm_hosts
+			limit = {
+				NOT = { owner = scope:pp_tm_owner_a }
+				NOT = { owner = scope:pp_tm_owner_b }
+			}
+			save_scope_as = pp_tm_host_c
+		}
+	}
+	if = {
+		limit = { exists = scope:pp_tm_host_c }
+		scope:pp_tm_host_c = {
+			owner = { save_scope_as = pp_tm_owner_c }
+		}
+	}
+}
+
+# Event option: ask the ruler of scope:pp_tm_host. A player decides in an event of their own (the fleet is held once
+# more until they answer); an AI ruler answers at once by pp_tm_accept_chance.
+pp_tm_propose = {
+	root = { save_scope_as = pp_tm_sender }
+	scope:pp_tm_host = {
+		owner = { save_scope_as = pp_tm_host_country }
+	}
+	if = {
+		limit = { scope:pp_tm_host_country = { is_ai = no } }
+		stall_expedition = scope:expedition
+		scope:pp_tm_host_country = { trigger_event_non_silently = pp_trade_missions.3 }
+	}
+	else = {
+		scope:pp_tm_host_country = {
+			random = {
+				chance = { value = pp_tm_accept_chance }
+				scope:expedition = { set_variable = pp_tm_yes }
+			}
+		}
+		if = {
+			limit = { scope:expedition = { has_variable = pp_tm_yes } }
+			pp_tm_conclude = yes
+		}
+		else = {
+			pp_tm_refuse = yes
+		}
+	}
+}
+
+# Any scope (scope:pp_tm_sender, scope:pp_tm_host_country, scope:expedition): the host turned us away. It remembers for
+# a few years; the mission's country decides what next (pp_trade_missions.5, which holds the fleet once).
+pp_tm_refuse = {
+	scope:pp_tm_host_country = {
+		set_variable = {
+			name = pp_tm_refused
+			value = scope:pp_tm_sender
+			days = 1825
+		}
+	}
+	stall_expedition = scope:expedition
+	scope:pp_tm_sender = { trigger_event_non_silently = pp_trade_missions.5 }
+}
+
+# Any scope (scope:pp_tm_sender, scope:pp_tm_host, scope:pp_tm_host_country, scope:expedition): the charter is granted.
+# A lasting trade agreement both ways, one step of our merchant house in the port, presence on the coast, prestige and
+# a charter modifier; the after block ends the mission (pp_tm_release).
+pp_tm_conclude = {
+	scope:pp_tm_host_country = {
+		add_opinion = {
+			target = scope:pp_tm_sender
+			modifier = pp_opinion_trade_agreement
+		}
+	}
+	scope:pp_tm_sender = {
+		add_opinion = {
+			target = scope:pp_tm_host_country
+			modifier = pp_opinion_trade_agreement
+		}
+	}
+	scope:pp_tm_host = { pp_tm_build_house = yes }
+	pp_tm_mark_present = yes
+	scope:pp_tm_sender = {
+		if = {
+			limit = { NOT = { has_variable = pp_tm_done } }
+			set_variable = { name = pp_tm_done value = 0 }
+		}
+		change_variable = { name = pp_tm_done add = 1 }
+		add_prestige = prestige_mild_bonus
+		add_country_modifier = {
+			modifier = pp_trade_mission_charter
+			years = 10
+			mode = replace
+		}
+	}
+	scope:expedition = { set_variable = pp_tm_concluded }
+}
+
+# Location scope (the host port; scope:pp_tm_sender, scope:expedition): one step of the sender's merchant house. A house
+# of ours already there gets one step more while its type allows; else the gold paid for the mission comes back.
+# Which house: the Hanseatic Kontor for the Hansa's builders, the Fondaco for its builders (Italian merchant republics,
+# the Consulate of the Sea), the Trade Office for everyone else (the buildings' own country_potential).
+pp_tm_build_house = {
+	if = {
+		limit = { location_building_level = { building_type = building_type:hanseatic_kontor owner = scope:pp_tm_sender value >= 1 } }
+		if = {
+			limit = { location_building_level = { building_type = building_type:hanseatic_kontor owner = scope:pp_tm_sender value < 4 } }
+			construct_building = {
+				building_type = building_type:hanseatic_kontor
+				owner = scope:pp_tm_sender
+				instant = yes
+				cost_multiplier = 0
+				cost_multiplier_reason = "game_concept_event"
+			}
+		}
+		else = { pp_tm_refund = yes }
+	}
+	else_if = {
+		limit = { location_building_level = { building_type = building_type:fondaco owner = scope:pp_tm_sender value >= 1 } }
+		if = {
+			limit = { location_building_level = { building_type = building_type:fondaco owner = scope:pp_tm_sender value < 4 } }
+			construct_building = {
+				building_type = building_type:fondaco
+				owner = scope:pp_tm_sender
+				instant = yes
+				cost_multiplier = 0
+				cost_multiplier_reason = "game_concept_event"
+			}
+		}
+		else = { pp_tm_refund = yes }
+	}
+	else_if = {
+		limit = { location_building_level = { building_type = building_type:trade_office owner = scope:pp_tm_sender value >= 1 } }
+		if = {
+			limit = { location_building_level = { building_type = building_type:trade_office owner = scope:pp_tm_sender value < 4 } }
+			construct_building = {
+				building_type = building_type:trade_office
+				owner = scope:pp_tm_sender
+				instant = yes
+				cost_multiplier = 0
+				cost_multiplier_reason = "game_concept_event"
+			}
+		}
+		else = { pp_tm_refund = yes }
+	}
+	else_if = {
+		limit = { scope:pp_tm_sender = { modifier:allows_hanseatic_federation_buildings = yes } }
+		construct_building = {
+			building_type = building_type:hanseatic_kontor
+			owner = scope:pp_tm_sender
+			instant = yes
+			cost_multiplier = 0
+			cost_multiplier_reason = "game_concept_event"
+		}
+	}
+	else_if = {
+		limit = {
+			scope:pp_tm_sender = {
+				OR = {
+					AND = {
+						is_merchant_republic = yes
+						culture = { has_culture_group = culture_group:italian_group }
+					}
+					has_policy = ara_consulate_sea
+				}
+			}
+		}
+		construct_building = {
+			building_type = building_type:fondaco
+			owner = scope:pp_tm_sender
+			instant = yes
+			cost_multiplier = 0
+			cost_multiplier_reason = "game_concept_event"
+		}
+	}
+	else = {
+		construct_building = {
+			building_type = building_type:trade_office
+			owner = scope:pp_tm_sender
+			instant = yes
+			cost_multiplier = 0
+			cost_multiplier_reason = "game_concept_event"
+		}
+	}
+}
+
+# Any scope: the gold paid for the mission goes back to scope:pp_tm_sender.
+pp_tm_refund = {
+	scope:pp_tm_sender = {
+		add_gold = {
+			value = scope:expedition.var:pp_tm_paid
+		}
+	}
+}
+
+# Refusal event option: a gift wins the host over (an AI host; a player has given an answer).
+pp_tm_gift = {
+	set_variable = { name = pp_tm_gift value = pp_tm_gift_cost }
+	add_gold = {
+		value = root.var:pp_tm_gift
+		multiply = -1
+	}
+	scope:pp_tm_host_country = {
+		add_gold = {
+			value = root.var:pp_tm_gift
+		}
+	}
+	remove_variable = pp_tm_gift
+	pp_tm_conclude = yes
+}
+
+# Event option: turn for home, to the port we set out from.
+pp_tm_go_home = {
+	scope:expedition = {
+		set_variable = pp_tm_homeward
+		if = {
+			limit = { has_variable = pp_tm_home_port }
+			add_new_waypoint = var:pp_tm_home_port
+		}
+		else = {
+			set_variable = pp_tm_end_now
+		}
+	}
+}
+
+# Event after block: the one release of the hold this event stood for. Concluded or nowhere to go: the mission ends.
+pp_tm_release = {
+	if = {
+		limit = {
+			exists = scope:expedition
+			scope:expedition = {
+				OR = {
+					has_variable = pp_tm_concluded
+					has_variable = pp_tm_end_now
+				}
+			}
+		}
+		end_expedition = scope:expedition
+	}
+	else_if = {
+		limit = { exists = scope:expedition }
+		resume_expedition = scope:expedition
+	}
+}
+
+# on_end / on_fail: the cooldown (a short one when no target was found at the start) and nothing left on the country.
+pp_tm_end = {
+	if = {
+		limit = { scope:expedition = { has_variable = pp_tm_no_target } }
+		add_cooldown = {
+			type = pp_trade_mission_cooldown
+			years = 1
+		}
+	}
+	else = {
+		add_cooldown = {
+			type = pp_trade_mission_cooldown
+			years = 8
+		}
+	}
+	if = {
+		limit = { has_variable = pp_tm_paid }
+		remove_variable = pp_tm_paid
+	}
+}
+
+# on_monthly: now and then a voyage event while the fleet is under way (never on the way home, at most
+# pp_tm_hazard_max per mission). The events never hold the fleet.
+pp_tm_voyage = {
+	if = {
+		limit = {
+			scope:expedition = {
+				expedition_is_traveling = yes
+				NOT = { expedition_is_stalled = yes }
+				NOT = { expedition_is_paused = yes }
+				NOT = { has_variable = pp_tm_homeward }
+				var:pp_tm_hazards < pp_tm_hazard_max
+			}
+		}
+		random = {
+			chance = { value = pp_tm_hazard_chance }
+			scope:expedition = { change_variable = { name = pp_tm_hazards add = 1 } }
+			random_list = {
+				10 = { trigger_event_non_silently = pp_trade_missions.10 }
+				10 = { trigger_event_non_silently = pp_trade_missions.11 }
+				10 = { trigger_event_non_silently = pp_trade_missions.12 }
+				10 = { trigger_event_non_silently = pp_trade_missions.13 }
+				10 = { trigger_event_non_silently = pp_trade_missions.14 }
+				10 = { trigger_event_non_silently = pp_trade_missions.15 }
+				10 = { trigger_event_non_silently = pp_trade_missions.16 }
+				10 = { trigger_event_non_silently = pp_trade_missions.17 }
+				10 = { trigger_event_non_silently = pp_trade_missions.18 }
+			}
+		}
+	}
+}
+
+# Voyage option: a ship goes down. A ship of the navy where one can be spared (pp_tm_can_lose_ship: never the last
+# ones, never one in battle); otherwise its worth in gold.
+pp_tm_lose_ship = {
+	if = {
+		limit = { pp_tm_can_lose_ship = yes }
+		random_unit = {
+			limit = {
+				is_navy = yes
+				in_combat = no
+				any_sub_unit = { count >= 2 }
+			}
+			random_sub_unit = {
+				destroy_subunit = yes
+			}
+		}
+	}
+	else = {
+		add_gold = {
+			value = pp_tm_ship_gold
+			multiply = -1
+		}
+	}
+}
+
+# Voyage option: a cost in gold the size of a ship's worth.
+pp_tm_pay_ship_gold = {
+	add_gold = {
+		value = pp_tm_ship_gold
+		multiply = -1
+	}
+}
+
+# Voyage option: a gain in gold the size of a ship's worth.
+pp_tm_gain_ship_gold = {
+	add_gold = {
+		value = pp_tm_ship_gold
+	}
+}
+
+# Voyage options: the mission's standing with the hosts rises or falls (pp_tm_accept_chance reads it).
+pp_tm_favour_up = {
+	if = {
+		limit = { exists = scope:expedition }
+		scope:expedition = { change_variable = { name = pp_tm_favour add = 1 } }
+	}
+}
+
+pp_tm_favour_down = {
+	if = {
+		limit = { exists = scope:expedition }
+		scope:expedition = { change_variable = { name = pp_tm_favour add = -1 } }
+	}
+}

@@ -1,0 +1,131 @@
+﻿# Trade Mission (2026-12-14, Jan; docs/trade_missions.md, AGENTS.md "Trade Missions"). A fleet sails to a foreign trading
+# port on a coast next to one where we are present (config/trade_missions.toml: coasts and sea legs) and asks for a
+# charter: a lasting trade agreement and one step of our merchant house in that market centre. One rule for player and
+# AI; no scripted war, no country or date in any rule.
+# Flow: on_start pays, picks the target (pp_tm_depart) and sets two waypoints (our nearest port, the target). At sea,
+# voyage events now and then (on_monthly, they never hold the fleet). On arrival the fleet is held once and the arrival
+# event (pp_trade_mission_arrival.1) offers up to three hosts or the way home; every event that holds the fleet lets it
+# go in its after block (pp_tm_release): one stall per pending event, one resume.
+# Effects: scripted_effects/pp_trade_missions.txt (+ generated pp_trade_mission_coasts.txt); events:
+# events/pp_trade_missions.txt (+ generated pp_trade_mission_arrival.txt).
+
+pp_trade_mission_expedition = {
+	unique = yes
+	repeatable = yes
+	travel_speed = 1
+	dynamic_first_waypoint = yes
+	origin = none
+	travel_mode = sea
+	category = commercial
+	should_end_at_last_waypoint = no
+	show_start_message = no
+	stalled_status_text = pp_tm_stalled_status
+
+	variables = {
+		pp_tm_favour = {
+			icon = "gfx/interface/icons/flat_icons/prestige.dds"
+			start = 0
+		}
+		pp_tm_hazards = {
+			start = 0
+			min = 0
+			hidden = yes
+		}
+	}
+
+	potential = {
+		has_ports = yes
+		NOR = {
+			AND = {
+				has_reform = government_reform:japanese_imperial_family
+				country_type = building
+			}
+			has_reform = government_reform:japanese_clan
+		}
+	}
+
+	can_start = {
+		at_war = no
+		NOT = { has_cooldown = pp_trade_mission_cooldown }
+		has_advance = naval_initiative_ren
+		custom_tooltip = {
+			text = pp_tm_ships_tt
+			navy_size >= pp_tm_ships_needed
+		}
+		custom_tooltip = {
+			text = pp_tm_seagoing_tt
+			any_unit = {
+				is_navy = yes
+				any_sub_unit = {
+					OR = {
+						sub_unit_category = sub_unit_category:navy_heavy_ship
+						sub_unit_category = sub_unit_category:navy_transport
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			text = pp_tm_maritime_reach_tt
+			pp_maritime_reach >= pp_tm_maritime_reach_floor
+		}
+		custom_tooltip = {
+			text = pp_tm_trade_reach_tt
+			pp_trade_reach_raw >= pp_tm_trade_reach_floor
+		}
+		gold >= pp_tm_cost
+		custom_tooltip = {
+			text = pp_tm_frontier_tt
+			pp_tm_has_frontier = yes
+		}
+	}
+
+	leader = {
+		is_adult = yes
+		is_expedition_leader = no
+		has_exploration = no
+	}
+
+	on_start = {
+		pp_tm_depart = yes
+	}
+
+	on_monthly = {
+		pp_tm_voyage = yes
+	}
+
+	on_arrive_to_waypoint = {
+		if = {
+			limit = { pp_tm_home_again = yes }
+			end_expedition = scope:expedition
+		}
+		else_if = {
+			limit = { pp_tm_at_target = yes }
+			stall_expedition = scope:expedition
+			trigger_event_non_silently = pp_trade_mission_arrival.1
+		}
+	}
+
+	on_end = {
+		pp_tm_end = yes
+	}
+
+	on_fail = {
+		pp_tm_end = yes
+	}
+
+	ai_chance_to_check = {
+		value = pp_tm_ai_chance_to_check
+	}
+
+	utility = {
+		value = pp_tm_utility
+	}
+
+	leader_utility = {
+		value = 1
+		if = {
+			limit = { has_trait = navigator }
+			add = 5
+		}
+	}
+}

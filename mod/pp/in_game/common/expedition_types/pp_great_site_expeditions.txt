@@ -259,7 +259,7 @@ pp_botanical_expedition = {
 	can_start = {
 		at_war = no
 		NOT = { has_cooldown = pp_botanical_expedition_cooldown }
-		gold >= pp_exp_cost
+		gold >= pp_exp_cost_botanical
 		custom_tooltip = {
 			text = pp_exp_unsurveyed_land_tt
 			pp_exp_has_unsurveyed_land = yes
@@ -277,6 +277,7 @@ pp_botanical_expedition = {
 			type = pp_botanical_expedition_cooldown
 			years = 5
 		}
+		set_variable = { name = pp_exp_paid value = pp_exp_cost_botanical }
 		pp_exp_depart = yes
 		if = {
 			limit = { capital = { pp_exp_unsurveyed_land = yes } }

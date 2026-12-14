@@ -293,7 +293,8 @@ NEstate = {
 	# 2026-12-13 (Jan: estates must hold more gold, so they can pay their part of the crown's buildings): 0.25. In run
 	# f79aaf52 the fee took nine tenths of a large country's noble income in 1342 and a third in 1502; the typical noble
 	# purse held 11 gold in 1342 and 58 in 1502 against a share of 25 to 400 gold in one building level.
-	UPKEEP_PER_BUILDING = -0.25
+	# 2026-12-14 (Jan: see what happens): 1.0 a building again, as vanilla; first run headless.
+	UPKEEP_PER_BUILDING = -1.0
 }
 
 NCountry = {

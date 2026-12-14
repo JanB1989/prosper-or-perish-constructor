@@ -104,14 +104,14 @@ ai_construct_weight = {
 	add = pp_pb_brewery_mill # estate_copay
     add = pp_market_short_beer
 }
-	can_close = no # building_shutdown
-	forbidden_for_estates = yes # building_shutdown
 	modifier = {
 		local_laborers_desired_pop = 4.64 # job_room
 		local_beer_output_modifier = 0.0165 # level scaling (config/level_scaling.toml)
 		local_nobles_estate_power = 0.00218 # estate power (config/estate_power.toml)
 		local_burghers_estate_power = 0.00508 # estate power (config/estate_power.toml)
 	}
+	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	price = pp_cg_mills_4_price # estate_copay
 }
 # <<< eu5-building-pipeline:brewery_mill:building

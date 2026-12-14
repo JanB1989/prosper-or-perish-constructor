@@ -64,13 +64,13 @@ unique_production_methods = {
 
 build_time = rural_build_time
 construction_demand = basic_construction_needs
-	can_close = no # building_shutdown
-	forbidden_for_estates = yes # building_shutdown
 	modifier = {
 		local_laborers_desired_pop = 3.2 # job_room
 		local_stone_output_modifier = -0.00834 # level scaling (config/level_scaling.toml)
 		local_nobles_estate_power = 0.005 # estate power (config/estate_power.toml)
 	}
-	ai_construct_weight = { value = 0 add = pp_pb_stone_quarry  add = pp_market_short_stone } # estate_copay
+	ai_construct_weight = { value = 0 add = pp_pb_stone_quarry add = pp_pb_stone_quarry  add = pp_market_short_stone } # estate_copay
+	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 }
 # <<< eu5-building-pipeline:stone_quarry:building

@@ -49,22 +49,6 @@ pp_trade_mission_expedition = {
 		NOT = { has_cooldown = pp_trade_mission_cooldown }
 		has_advance = naval_initiative_ren
 		custom_tooltip = {
-			text = pp_tm_ships_tt
-			navy_size >= pp_tm_ships_needed
-		}
-		custom_tooltip = {
-			text = pp_tm_seagoing_tt
-			any_unit = {
-				is_navy = yes
-				any_sub_unit = {
-					OR = {
-						sub_unit_category = sub_unit_category:navy_heavy_ship
-						sub_unit_category = sub_unit_category:navy_transport
-					}
-				}
-			}
-		}
-		custom_tooltip = {
 			text = pp_tm_maritime_reach_tt
 			pp_maritime_reach >= pp_tm_maritime_reach_floor
 		}

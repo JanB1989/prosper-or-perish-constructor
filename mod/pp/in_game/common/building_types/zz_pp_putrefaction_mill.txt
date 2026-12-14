@@ -44,15 +44,15 @@ unique_production_methods = {
 
 custom_tags = { lategame_manufactory }
 construction_demand = mill_construction
-	can_close = no # building_shutdown
-	forbidden_for_estates = yes # building_shutdown
 	modifier = {
 		local_laborers_desired_pop = 2 # job_room
 		local_saltpeter_output_modifier = 0.003 # level scaling (config/level_scaling.toml)
 		local_nobles_estate_power = 0.00094 # estate power (config/estate_power.toml)
 		local_burghers_estate_power = 0.00219 # estate power (config/estate_power.toml)
 	}
+	ai_construct_weight = { value = 0 add = pp_pb_putrefaction_mill add = pp_pb_putrefaction_mill  add = pp_market_short_saltpeter } # estate_copay
+	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	price = pp_cg_mills_4_price # estate_copay
-	ai_construct_weight = { value = 0 add = pp_pb_putrefaction_mill  add = pp_market_short_saltpeter } # estate_copay
 }
 # <<< eu5-building-pipeline:putrefaction_mill:building

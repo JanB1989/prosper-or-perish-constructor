@@ -114,8 +114,8 @@ modifier = {
 	local_amber_output_modifier = -0.00875 # level scaling (config/level_scaling.toml)
 	local_nobles_estate_power = 0.00575 # estate power (config/estate_power.toml)
 }
+	ai_construct_weight = { value = 0 add = pp_pb_amber_diggings add = pp_pb_amber_diggings  add = pp_market_short_amber } # estate_copay
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-	ai_construct_weight = { value = 0 add = pp_pb_amber_diggings  add = pp_market_short_amber } # estate_copay
 }
 # <<< eu5-building-pipeline:amber_diggings:building

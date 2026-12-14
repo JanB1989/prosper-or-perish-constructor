@@ -117,8 +117,8 @@ modifier = {
   local_sailors = 0.001   # engine cap: 0.0125 sailors per employed (0.2) = 0.0025, three decimals
 	local_victuals_output_modifier = 0.006 # level scaling (config/level_scaling.toml)
 }
+	ai_construct_weight = { value = 0 add = pp_pb_purveyors_store add = pp_pb_purveyors_store  add = pp_market_short_victuals } # estate_copay
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-	ai_construct_weight = { value = 0 add = pp_pb_purveyors_store  add = pp_market_short_victuals } # estate_copay
 }
 # <<< eu5-building-pipeline:purveyors_store:building

@@ -22,14 +22,18 @@ pp_tm_cost = {
 	multiply = 0.3
 	min = 150
 	multiply = pp_tm_cost_factor
+	if = {
+		limit = { navy_size < pp_tm_ships_needed }
+		multiply = 1.5
+	}
 }
 
-# Country scope: ships the navy must hold.
+# Country scope: ships a mission takes; a smaller navy charters hulls (the price above).
 pp_tm_ships_needed = {
 	value = pp_tm_missions_done
-	multiply = 5
-	add = 10
-	max = 30
+	multiply = 1
+	add = 2
+	max = 8
 }
 
 pp_tm_maritime_reach_floor = { value = 0.25 }

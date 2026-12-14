@@ -27,10 +27,13 @@ edges = [
 years_of_income = 0.3
 min_gold = 150
 per_mission_done = 0.25
-# ships in the navy: base + per_mission_done_ships x missions done, at most ships_cap
-ships_base = 10
-ships_per_mission = 5
-ships_cap = 30
+# ships: base + ships_per_mission x missions done, at most ships_cap. A country whose navy is smaller charters hulls:
+# its gold price x charter_factor (in the 1462 test save only 34 countries in the world held two ships, and 22 of the 28
+# that passed every other gate held none)
+charter_factor = 1.5
+ships_base = 2
+ships_per_mission = 1
+ships_cap = 8
 # floors on the mod's own reach values (pp_maritime_reach 0..1; pp_trade_reach_raw 0..1)
 maritime_reach_floor = 0.25
 trade_reach_floor = 0.15

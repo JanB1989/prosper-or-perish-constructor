@@ -1231,7 +1231,8 @@ def _orchestrator(action: str):
 
 def _blueprint(action: str):
     def handler(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
-        result = _run(["eu5-orchestrator", "blueprint", action, "--project", project, *extra], repo)
+        command = ["eu5-orchestrator", "blueprint", action, "--project", project, *extra]
+        result = _render_and_record(command, repo, project) if action == "build" else _run(command, repo)
         if result == 0 and action == "build":
             _finalize_constructor_mod(repo, project)
         return result
@@ -2270,7 +2271,7 @@ def _build_stages(clock: "_StageClock", extra: Sequence[str], repo: Path, projec
         if crop_code != 0:
             return crop_code
     build_code = clock.run(
-        "render", _run, ["eu5-orchestrator", "build", "--project", project, "--overwrite", *extra], repo
+        "render", _render_and_record, ["eu5-orchestrator", "build", "--project", project, "--overwrite", *extra], repo, project
     )
     if build_code != 0:
         return build_code
@@ -2375,6 +2376,22 @@ def _has_crop_farm_table(repo: Path) -> bool:
     return (repo / TABLE_RELATIVE_PATH).is_file()
 
 
+def _render_and_record(command: Sequence[object], repo: Path, project: Path) -> int:
+    """Runs a render command and keeps the text files it wrote (render_snapshot.py), for every later finalize."""
+    from prosper_or_perish_constructor import render_snapshot
+
+    try:
+        mod_root = _project_mod_root(repo, project)
+    except SystemExit:  # a project without a mod folder: nothing to keep
+        return _run(command, repo)
+    before = render_snapshot.tree_hashes(mod_root)
+    code = _run(command, repo)
+    if code == 0:
+        kept = render_snapshot.record(mod_root, render_snapshot.store_dir(repo), before)
+        print(f"Render output recorded: {kept} files written by this render.", flush=True)
+    return code
+
+
 def _finalize_constructor_mod(repo: Path, project: Path) -> None:
     from prosper_or_perish_constructor.building_scaling import (
         apply_increase_per_level_cost_multiplier,
@@ -2393,7 +2410,15 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
 
     mod_root = _project_mod_root(repo, project)
     from prosper_or_perish_constructor import estate_copay as _estate_copay
+    from prosper_or_perish_constructor import render_snapshot
 
+    # One direction only: render output -> finalize passes -> mod (render_snapshot.py). The passes below never run on
+    # their own earlier output.
+    restored = render_snapshot.restore(mod_root, render_snapshot.store_dir(repo))
+    if restored is None:
+        print("Finalize: no render recorded yet (run ppc build once); the passes run on the mod as it stands.", flush=True)
+    else:
+        print(f"Finalize starts from the render output: {restored} files put back.", flush=True)
     _estate_copay.strip_all(mod_root)  # its price copies come back at the end; the passes below read the real keys
     increase_cost_result = apply_increase_per_level_cost_multiplier(repo, mod_root, project)
     print(
@@ -5573,7 +5598,9 @@ def _smart_sync(args: argparse.Namespace, repo: Path, project: Path, clock: "_St
             print(f"Smart sync: worldbuilder (start setup) RERUNS, {reason}.", flush=True)
             clock.run("worldbuilder", _worldbuilder_apply, repo, project)
         else:
-            result = clock.run("render", _run, ["eu5-orchestrator", "render", "--project", project, "--overwrite"], repo)
+            result = clock.run(
+                "render", _render_and_record, ["eu5-orchestrator", "render", "--project", project, "--overwrite"], repo, project
+            )
             if result != 0:
                 return result
         ran_generator = True

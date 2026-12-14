@@ -3720,3 +3720,22 @@ building gold of countries with 100+ locations, a random order 0.7 %).
   location's buildings twice.
 - Not measured: script time per candidate (the value walks the location's buildings; profile in the first game), and
   the AI's reaction over decades (the replay holds each country's gold at the run's).
+
+## One Direction: Render Output -> Finalize -> Mod (2026-12-14, Jan)
+
+Jan: no stack of passes writing on top of each other. The finalize passes never run on their own earlier output:
+right after every render (`ppc build`, the render stage of `ppc sync`, `ppc blueprint build`) the text files it wrote
+are kept in `artifacts/build/render_snapshot/` (`render_snapshot.py`, `_render_and_record`), and
+`_finalize_constructor_mod` first puts them back and then runs its passes. Build, finalize, finalize give the same
+bytes (checked 2026-12-14). Why: a finalize on a finalized mod made every pass strip its own lines first; the
+co-payment pass missed its weight term once the short-market term stood on the same line, so run 14.12. 05:55 had the
+payback weight twice on 123 first-tier producers (later builds seven times), and lines changed order between syncs.
+
+Rules for new work:
+- A pass gets its input from the render output and its config, never from what an earlier finalize left.
+- Never run a single `ppc <pass> apply` on the built mod and deploy that; run `ppc build` or `ppc sync`.
+- Still open (Jan wants one writer): the building passes (footprint, shutdown, employment cut, job room, tier lines,
+  level scaling, great sites, co-payment, estate power, short-market weight) each still edit the building text in
+  turn inside one finalize. The target is that they hand their lines to one writer that renders each building block
+  once; their strip code is dead weight since this change and goes with that step.
+- `tests/test_render_snapshot.py`, `tests/test_estate_copay.py::test_a_weight_term_stands_once_however_often_the_mod_is_finalized`.

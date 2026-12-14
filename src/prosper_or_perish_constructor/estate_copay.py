@@ -354,6 +354,9 @@ _WEIGHT_ONE_LINE_RE = re.compile(r"^(?P<head>[ \t]*ai_construct_weight[ \t]*=[ \
 _WEIGHT_TERM_RE = re.compile(r"add = (?:pp_cg_weight|pp_pb)_\w+[ \t]*")
 
 
+_OTHER_PASS_TERM_RE = re.compile(r"add = pp_market_short_\w+[ \t]*")
+
+
 def _strip_one_line_weight(match: re.Match) -> str:
     # A one-line weight block: every term of this pass goes, however many there are and whatever another pass (the
     # short-market term) wrote behind them. 2026-12-14: the old pattern matched only the block as this pass wrote it,
@@ -361,8 +364,8 @@ def _strip_one_line_weight(match: re.Match) -> str:
     body = _WEIGHT_TERM_RE.sub("", match.group("body"))
     if body == match.group("body"):
         return match.group(0)
-    if MARKER in match.group("tail") and body.split() == ["value", "=", "0"]:
-        return ""
+    if MARKER in match.group("tail") and _OTHER_PASS_TERM_RE.sub("", body).split() == ["value", "=", "0"]:
+        return ""  # the block was written by this pass: the short-market pass, which runs after it, adds its term again
     return match.group("head") + body + "}" + match.group("tail") + "\n"
 
 

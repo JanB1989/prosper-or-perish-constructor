@@ -214,8 +214,7 @@ def test_a_weight_term_stands_once_however_often_the_mod_is_finalized():
     term on the same line hid it from the strip); run 14.12. 05:55 had it twice on 123 first-tier producers."""
     line = "\tai_construct_weight = { value = 0 add = pp_pb_weapon_guild add = pp_pb_weapon_guild  add = pp_market_short_weaponry } # estate_copay\n"
     bare = ec.strip("weapon_guild = {\n" + line + "}\n")
-    assert "pp_pb_" not in bare
-    assert "pp_market_short_weaponry" in bare
+    assert bare == "weapon_guild = {\n}\n"
     assert ec.strip("x = {\n\tai_construct_weight = { value = 0 add = pp_pb_x } # estate_copay\n}\n") == "x = {\n}\n"
     own = "x = {\n\tai_construct_weight = { value = 5 add = pp_cg_weight_trade add = pp_pb_x }\n}\n"
     assert ec.strip(own) == "x = {\n\tai_construct_weight = { value = 5 }\n}\n"

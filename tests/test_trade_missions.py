@@ -256,6 +256,7 @@ def test_the_numbers_are_the_config_numbers(plan: tm.Plan) -> None:
     assert values["pp_tm_cost"].first("multiply") == pytest.approx(m["years_of_income"])
     assert values["pp_tm_cost"].first("min") == pytest.approx(m["min_gold"])
     assert values["pp_tm_ships_needed"].first("max") == pytest.approx(m["ships_cap"])
+    assert values["pp_tm_naval_rank"].first("value") == pytest.approx(m["naval_rank"])
     end = _blocks(EFFECTS)["pp_tm_end"]
     years = [e.value for e in _walk(end) if e.key == "years"]
     assert m["cooldown_years"] in years
@@ -281,3 +282,17 @@ def test_art_and_path_budget() -> None:
     for path in (*SCRIPT, LOC, GEN_LOC, ART, ROOT / tm.CONFIG):
         relative = path.relative_to(ROOT).as_posix()
         assert len(relative) <= 109 and re.fullmatch(r"[A-Za-z0-9._/-]+", relative), relative
+
+
+def test_only_leading_naval_states_with_ships_may_sail(plan: tm.Plan) -> None:
+    """Jan, 2026-12-14: no small states. The gate is a rank by sailors plus real ships, and no gold buys past it."""
+    text = TYPES.read_text(encoding="utf-8-sig")
+    can_start = text[text.index("can_start = {"):text.index("leader = {")]
+    assert "pp_tm_leading_naval_state = yes" in can_start
+    assert "navy_size >= pp_tm_ships_needed" in can_start
+    trigger = TRIGGERS.read_text(encoding="utf-8-sig")
+    body = trigger[trigger.index("pp_tm_leading_naval_state = {"):]
+    body = body[:body.index("\n}\n")]
+    assert f"count >= {int(plan.mission["naval_rank"])}\n" in body.replace("\r\n", "\n")
+    assert "max_sailors > prev.max_sailors" in body
+    assert "navy_size" not in GEN_VALUES.read_text(encoding="utf-8-sig")

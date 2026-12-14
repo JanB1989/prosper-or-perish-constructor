@@ -43,6 +43,18 @@ pp_tm_at_target = {
 	scope:location = scope:expedition.var:pp_tm_target
 }
 
+# Country scope: one of the leading naval states of the world: fewer than naval_rank countries (config/trade_missions.toml;
+# the count below is that number, a test keeps them equal) have more sailors than we do.
+pp_tm_leading_naval_state = {
+	max_sailors > 0
+	NOT = {
+		any_country = {
+			count >= 25
+			max_sailors > prev.max_sailors
+		}
+	}
+}
+
 # Arrival hook: the fleet is back in the home port it set out from.
 pp_tm_home_again = {
 	scope:expedition = {

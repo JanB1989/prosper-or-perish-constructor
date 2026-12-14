@@ -1,0 +1,6 @@
+# Debug overlay estate_upkeep_plus10 (2026-12-14): test of the sign of NEstate.UPKEEP_PER_BUILDING.
+# Positive = each estate-only building pays its estate this much gold a month (1.4.9 code, 0x2fcd5a2).
+# Loads after pp_defines_adjustments.txt (-0.75) and overrides it.
+NEstate = {
+	UPKEEP_PER_BUILDING = 10.0
+}

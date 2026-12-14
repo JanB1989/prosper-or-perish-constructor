@@ -55,7 +55,6 @@ ship_min_gold = 20
 # the host's answer (AI host; a player host decides in an event): chance in percent
 accept_base = 55
 accept_per_opinion = 0.2      # per point of the host's opinion of us
-accept_great_power = -20      # the host is a great power and we are not
 accept_favour = 10            # per point of the mission's favour (voyage events raise or lower it)
 accept_min = 10
 accept_max = 95

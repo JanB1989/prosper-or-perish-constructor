@@ -2751,8 +2751,7 @@ the AI never works for it. Same rules for every country; no country names, dates
   there (country variable `pp_tm_at_<coast>`, kept for good). Target: a random host port (market centre, port, town or
   more, owner not us, our subject or overlord, not at war or rivalry with us) of a next-step coast, far coasts weigh
   more (1 + 2 x legs from the capital coast). Departure from our own port nearest to it; both waypoints are ports.
-- Host decides: a player host gets an event; an AI host agrees with 55 + 0.2 x its opinion of us, -20 great power vs a
-  non-great power, +10 per point of the mission standing (voyage events), 10..95. Refused: richer gift (AI hosts),
+- Host decides: a player host gets an event; an AI host agrees with 55 + 0.2 x its opinion of us, +10 per point of the mission standing (voyage events), 10..95. Refused: richer gift (AI hosts),
   another court of the coast, or home; a refuser is skipped for five years.
 - Voyage events `.10`-`.18`, at most two a mission, never holding the fleet; a ship is lost only while the navy keeps
   more than three, else its worth in gold.

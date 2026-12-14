@@ -85,8 +85,7 @@ you sometimes get a wrong one"): up to three hosts of the coast with different r
 two drawn at random) and "set course for home". A host that turned us away in the last five years is not offered.
 
 **The host decides** (Jan: "some diplomatic thing, like if the other side agrees"): a player host gets an event
-(grant / send away); an AI host agrees with `pp_tm_accept_chance` = 55 + 0.2 x its opinion of us, -20 when it is a
-great power and we are not, +10 per point of the mission's standing (voyage events), clamped 10..95. On refusal: a
+(grant / send away); an AI host agrees with `pp_tm_accept_chance` = 55 + 0.2 x its opinion of us, +10 per point of the mission's standing (voyage events), clamped 10..95. On refusal: a
 richer gift (0.1 years of income, at least 50 gold, paid to the host; AI hosts only, a player host has answered), another
 court of the coast (the arrival event again), or home.
 

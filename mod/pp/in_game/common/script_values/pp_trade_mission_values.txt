@@ -58,10 +58,6 @@ pp_tm_accept_chance = {
 	value = 55
 	add = { value = "opinion(scope:pp_tm_sender)" multiply = 0.2 }
 	if = {
-		limit = { is_great_power = yes scope:pp_tm_sender = { is_great_power = no } }
-		add = -20
-	}
-	if = {
 		limit = { exists = scope:expedition scope:expedition = { has_variable = pp_tm_favour } }
 		add = { value = scope:expedition.var:pp_tm_favour multiply = 10 }
 	}

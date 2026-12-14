@@ -2570,8 +2570,10 @@ def test_jewelry_guild_cuts_gems_in_its_base_slot() -> None:
 
 
 def test_staple_and_victuals_transport_costs() -> None:
-    """2026-10-14 (Jan): staples are cheap to move between markets (price-1 grains/fish/olives 0.7, legumes/fruit 1.0,
-    wild game 0.7, wool 1.25, livestock vanilla 1) and victuals 1.0."""
+    """Merchant capacity per traded unit. 2026-12-14 (Jan): set per good by how far it travelled in history against
+    how far it travels in the games, with its price in view (default price / transport cost = value one capacity
+    carries): staples dearer to carry (they crossed regions three to four times as much as in history), bullion,
+    spices, gems and tea cheaper. A good is only offered for export while default price / transport cost >= 1."""
     goods = MOD_ROOT / "in_game" / "common" / "goods"
     merged: dict[str, str] = {}
     for path in (goods / "pp_goods_adjustments.txt", goods / "pp_goods_victuals.txt"):
@@ -2580,15 +2582,20 @@ def test_staple_and_victuals_transport_costs() -> None:
                 values = _entry_values(entry.value)
                 if "transport_cost" in values:
                     merged[entry.key.split(":")[-1]] = str(values["transport_cost"])
-    expected = {good: 0.7 for good in ("wheat", "rice", "millet", "maize", "potato", "fish", "olives", "wild_game")}
-    expected |= {"legumes": 1.0, "fruit": 1.0, "wool": 1.25, "victuals": 1.0}
-    # 2026-11-27 (Jan): the three plantation crops at half the merchant capacity per unit
-    expected |= {"sugar": 0.5, "cotton": 0.5, "tobacco": 0.5}
-    # the same day: cocoa and coffee too (short in Europe, stock piled up in the Americas)
-    expected |= {"cocoa": 0.5, "coffee": 0.5}
+    expected = {good: 1.0 for good in ("wheat", "rice", "millet", "maize", "potato", "fish", "olives", "wild_game")}
+    expected |= {"legumes": 1.5, "fruit": 1.5, "livestock": 1.5, "beer": 1.0, "pottery": 1.0, "wool": 1.25, "victuals": 1.0}
+    # 2026-11-27 (Jan): the plantation crops at half the merchant capacity per unit; tea joins them
+    expected |= {"sugar": 0.5, "cotton": 0.5, "tobacco": 0.5, "cocoa": 0.5, "coffee": 0.5, "tea": 0.5}
+    expected |= {"silver": 1.0, "goods_gold": 1.0, "pepper": 0.5, "cloves": 0.5, "gems": 0.5, "pearls": 0.5, "ivory": 0.5,
+                 "saltpeter": 0.5, "medicaments": 0.5, "steel": 0.75, "copper": 0.75, "tin": 0.75, "tar": 0.75, "incense": 0.75}
     assert {good: float(merged[good]) for good in expected} == expected
-    assert "livestock" not in merged
     assert "dyes" in merged and float(merged["dyes"]) == 1.0  # the 2026-10-06 floor stays
+    prices = {}
+    for line in (goods / "zz_pp_goods_stockpile_prices.txt").read_text(encoding="utf-8-sig").splitlines():
+        match = re.match(r"TRY_INJECT:(\w+) = \{ default_market_price = ([\d.]+)", line)
+        if match:
+            prices[match.group(1)] = float(match.group(2))
+    assert not {good: (prices[good], cost) for good, cost in expected.items() if good in prices and prices[good] < cost}
 
 
 def test_staple_and_horse_pop_demand_cut() -> None:

@@ -1,7 +1,8 @@
 ﻿# Prosper or Perish - the Tavern sponsorship card in the Economy view, above the maintenance sliders (food among them).
 # Inserted by tools/port_vanilla_gui.py (port_economy_view); buttons: scripted GUI pp_tavern_sponsor; figures: country
-# variables kept by the monthly store refresh (script values pp_tavern_country_target, pp_tavern_subsidy_last,
-# pp_tavern_sponsored_last), so nothing here runs script beyond reading them.
+# variables kept by the monthly store refresh (script values pp_tavern_country_target, pp_tavern_sponsored_last), so
+# nothing here runs script beyond reading them; the cost is the engine's own subsidy expense
+# (EconomyView.GetExpense('subsidize'), the budget line Building Subsidies), with its per-building list as tooltip.
 template pp_tavern_sponsor_card {
 	layoutpolicy_horizontal = expanding
 	margin = { 8 6 }
@@ -52,7 +53,24 @@ template pp_tavern_sponsor_card {
 			layoutpolicy_horizontal = expanding
 			align = left|nobaseline
 			text = "PP_TAVERN_SPONSOR_COST"
-			tooltip = "PP_TAVERN_SPONSOR_COST_TT"
+			tooltipwidget = {
+				ContextualTooltipType = {
+					blockoverride "title_text" { text = "SUBSIDIZE_EXPENSES_H" }
+					blockoverride "title_icon" {
+						icon = {
+							using = tooltip_title_icon_size
+							texture = "gfx/interface/icons/flat_icons/building_subsidize.dds"
+						}
+					}
+					blockoverride "concept_link" { text = "PP_TAVERN_SPONSOR_COST_TT" }
+					blockoverride "tooltip_content" {
+						TooltipScrolledStringPairList = {
+							blockoverride "block_scrollarea" { maximumsize = { -1 400 } }
+							lowpriotextcontext = "[EconomyView.GetExpenseInfo('subsidize')]"
+						}
+					}
+				}
+			}
 		}
 		button_regular = {
 			size = { 100 24 }

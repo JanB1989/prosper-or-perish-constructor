@@ -131,67 +131,7 @@ pp_tavern_base_speed = {
 }
 pp_tavern_service_size = { value = pp_tavern_step divide = pp_tavern_base_speed subtract = 1 }
 
-# The Tavern's throughput as the controller moved it (location variable pp_tav_thr, kept + 100; full while unset, as
-# most Taverns start): the engine keeps the real one and offers no script value for it. A fully staffed Tavern takes
-# 0.9999 of the asked step (1-year test); a part-staffed one less, so this runs ahead of the engine while a Tavern
-# winds down and meets it again at 0 or 1. Only the sponsorship figure below reads it; a sponsored Tavern that loses
-# money is one serving short of its target, at full throughput, where the figure is exact.
-pp_tavern_thr = {
-	value = 1
-	if = {
-		limit = { has_variable = pp_tav_thr }
-		value = var:pp_tav_thr
-		subtract = 100
-	}
-	min = 0
-	max = 1
-}
-# The share of its victuals a Tavern gets: the engine fills a method's input up to the market's stock
-# (min(1, stock / need), input_fulfilment_149.md), so with an empty market it buys and serves next to nothing.
-pp_tavern_victuals_fill = {
-	value = 1
-	if = {
-		limit = { market ?= { always = yes } }
-		value = "market.stockpile_in_market(goods:victuals)"
-		divide = {
-			value = "location_building_level(building_type:tavern)"
-			multiply = pp_tavern_thr
-			multiply = 0.8
-			min = 0.001
-		}
-	}
-	min = 0
-	max = 1
-}
-# What the crown pays a sponsored Tavern here in a month: its loss at today's throughput, prices and victuals (the
-# engine pays max(0, cost - revenue) for a subsidised building, every method scaled by throughput): the Takings
-# (positive whenever the store is not full) against the victuals bill, which follows the market's stock; 0 when not
-# sponsored.
-pp_tavern_subsidy = {
-	value = 0
-	if = {
-		limit = {
-			market ?= { always = yes }
-			any_buildings_in_location = { building_type = building_type:tavern is_subsidized = yes }
-		}
-		add = { value = "market.market_price(goods:victuals)" multiply = 0.8 multiply = pp_tavern_victuals_fill }
-		subtract = { value = "market.market_price(goods:pp_tavern_sales)" multiply = 2.55 multiply = pp_tavern_takings_mult }
-		add = { value = "market.market_price(goods:manual_labor)" multiply = 0.08 }
-		add = { value = "market.market_price(goods:offset)" multiply = 0.91 }
-		min = 0
-		multiply = pp_tavern_thr
-		multiply = "location_building_level(building_type:tavern)"
-	}
-}
-# Country scope, for the Economy view: last month's sponsorship (rolled over at the start of each monthly store refresh)
-pp_tavern_subsidy_last = {
-	value = 0
-	if = {
-		limit = { has_variable = pp_tav_sub_last }
-		value = var:pp_tav_sub_last
-		subtract = 100
-	}
-}
+# Country scope, for the Economy view: last month's number of sponsored Taverns
 pp_tavern_sponsored_last = {
 	value = 0
 	if = {

@@ -1,7 +1,7 @@
 ﻿l_english:
   # Status chips at the top of the location view (location_status.py in the constructor).
   PP_FOOD_CHIP_TITLE: "Stored Food"
-  PP_FOOD_CHIP_STORED: "This [province|e] has #V [Location.MakeScope.ScriptValue('pp_province_food_storage_months')|1]#! months of food in storage. Over the last few years its food balance averaged #V [Location.MakeScope.ScriptValue('pp_food_balance_avg_share')|1%+]#! of what it eats; below zero it eats into its store. Its Stored Food modifier grows with the store, up to a cap, and follows it from month to month; it gives:"
+  PP_FOOD_CHIP_STORED: "This [province|e] has #V [Location.MakeScope.ScriptValue('pp_province_food_storage_months')|1]#! months of food in storage. Over the last few years its store changed by #V [Location.MakeScope.ScriptValue('pp_food_balance_avg_share')|1%+]#! of what it eats each month, spoilage and losses included. Its Stored Food modifier grows with the store, up to a cap, and follows it from month to month; it gives:"
   PP_FOOD_CHIP_NO_TIER: "No stored food effects: the store is empty."
   PP_FOOD_CHIP_STARVING_TITLE: "Starving"
   PP_FOOD_CHIP_STARVING: "This [province|e] has run out of stored food and cannot feed its people. Until food comes back:"

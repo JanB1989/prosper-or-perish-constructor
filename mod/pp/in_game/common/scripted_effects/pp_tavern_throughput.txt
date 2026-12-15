@@ -3,13 +3,35 @@
 # pp_tav_on (province) marks a province that carries pp_tavern_service. The location variables pp_tav_* (+100) are
 # for test runs only.
 pp_tavern_throughput = {
-	# the food balance's running average (Jan's averaging trick; 24 months since 2026-12-15, 36 before: a 36-month average took 22 months to flag a new deficit of a tenth, 24 kills the winter swing just as well), in every province: the AI's Tavern build rule
-	# (pp_tavern_build_open) reads it, so a one-month dip does not start a Tavern
+	# the store's real change, averaged over 24 months (Jan's averaging trick): what the store gained or lost from one
+	# refresh to the next, so decay, occupation and everything else count (2026-12-15 evening; until then production +
+	# consumption, which left out decay and read +9 % of eating where stores stood still: London at 1.7 months never
+	# qualified). A one-off loss or gain (occupation, the game-start cut) counts at most a month of eating. The AI's
+	# Tavern build rule (pp_tavern_build_open) reads it, so a one-month dip does not start a Tavern.
 	if = {
-		limit = { has_variable = pp_tav_bal_avg }
-		set_variable = { name = pp_tav_bal_avg value = { value = pp_province_food_balance subtract = var:pp_tav_bal_avg divide = 24 add = var:pp_tav_bal_avg } }
+		limit = { has_variable = pp_tav_store_last }
+		if = {
+			limit = { NOT = { has_variable = pp_tav_bal_avg } }
+			set_variable = { name = pp_tav_bal_avg value = 0 }
+		}
+		# this month's real change (the Food Balance map mode shows it too)
+		set_variable = {
+			name = pp_tav_store_chg
+			value = {
+				value = province_food
+				subtract = var:pp_tav_store_last
+				max = pp_stored_food_province_consumption
+				min = { value = pp_stored_food_province_consumption multiply = -1 }
+			}
+		}
+		set_variable = { name = pp_tav_bal_avg value = { value = var:pp_tav_store_chg subtract = var:pp_tav_bal_avg divide = 24 add = var:pp_tav_bal_avg } }
 	}
-	else = { set_variable = { name = pp_tav_bal_avg value = pp_province_food_balance } }
+	else = {
+		# first refresh (new game, or a save from before 2026-12-15 evening, whose average read production + consumption)
+		set_variable = { name = pp_tav_bal_avg value = 0 }
+		set_variable = { name = pp_tav_store_chg value = 0 }
+	}
+	set_variable = { name = pp_tav_store_last value = province_food }
 	if = {
 		limit = { any_location_in_province = { has_building = building_type:tavern } }
 		every_location_in_province = {

@@ -1,13 +1,23 @@
-﻿# Food Balance map mode (2026-12-15, Jan). Location scope: the province's food balance (food made - food eaten a month)
-# as a share of the province's monthly consumption (pp_tavern_cons, script_values/pp_tavern_throughput.txt).
+﻿# Food Balance map mode (2026-12-15, Jan). Location scope: the province store's real change a month (made - eaten -
+# spoiled - lost; since 2026-12-15 evening, made - eaten before) as a share of the province's monthly consumption
+# (pp_tavern_cons, script_values/pp_tavern_throughput.txt).
 # The running average the Tavern keeps in every province (province variable pp_tav_bal_avg, 24 months; 0 without it,
 # the map mode shows those provinces grey)
 pp_food_balance_avg_share = {
 	value = pp_tavern_avg_balance
 	divide = pp_tavern_cons
 }
-# this month's balance (pp_province_food_balance, the number the average follows)
+# this month's change (province variable pp_tav_store_chg, the number the average follows)
+pp_food_balance_month = {
+	value = 0
+	province ?= {
+		if = {
+			limit = { has_variable = pp_tav_store_chg }
+			add = var:pp_tav_store_chg
+		}
+	}
+}
 pp_food_balance_month_share = {
-	value = pp_location_province_food_balance
+	value = pp_food_balance_month
 	divide = pp_tavern_cons
 }

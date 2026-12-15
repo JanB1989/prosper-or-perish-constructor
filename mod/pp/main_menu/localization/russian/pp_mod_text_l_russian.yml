@@ -5634,8 +5634,8 @@ PP_EU_LABOR_WHERE_DESC: "$BULLET$ #T The map:#! the $mapmode_pp_manual_labor_mar
   MAPMODE_PP_FOOD_BALANCE_SURPLUS: "A tenth to spare"
   MAPMODE_PP_FOOD_BALANCE_SURPLUS_HIGH: "Three tenths or more to spare"
   MAPMODE_PP_FOOD_BALANCE_NONE: "No average yet, or no owner"
-  MAPMODE_PP_FOOD_BALANCE_TT_LAND: "#T $mapmode_pp_food_balance_name$#!\n@province! [ROOT.GetLocation.GetProvince.GetName]\nAveraged over several years: #V [ROOT.GetLocation.MakeScope.ScriptValue('pp_food_balance_avg_share')|1%+]#! of its [pop_food_consumption|e] (#V [ROOT.GetLocation.MakeScope.ScriptValue('pp_tavern_avg_balance')|1+]#!@food! a month)\nThis month: #V [ROOT.GetLocation.MakeScope.ScriptValue('pp_food_balance_month_share')|1%+]#! (#V [ROOT.GetLocation.MakeScope.ScriptValue('pp_location_province_food_balance')|1+]#!@food!)\n[food_stockpile|e]: #V [ROOT.GetLocation.GetProvince.GetFood|0] / [ROOT.GetLocation.GetProvince.GetFoodCapacity|0]#!@food!"
-  MAPMODE_PP_FOOD_BALANCE_TT_NO_AVERAGE: "#T $mapmode_pp_food_balance_name$#!\n@province! [ROOT.GetLocation.GetProvince.GetName]\nNo average yet\nThis month: #V [ROOT.GetLocation.MakeScope.ScriptValue('pp_food_balance_month_share')|1%+]#! (#V [ROOT.GetLocation.MakeScope.ScriptValue('pp_location_province_food_balance')|1+]#!@food!)\n[food_stockpile|e]: #V [ROOT.GetLocation.GetProvince.GetFood|0] / [ROOT.GetLocation.GetProvince.GetFoodCapacity|0]#!@food!"
+  MAPMODE_PP_FOOD_BALANCE_TT_LAND: "#T $mapmode_pp_food_balance_name$#!\n@province! [ROOT.GetLocation.GetProvince.GetName]\nStore change, averaged over several years: #V [ROOT.GetLocation.MakeScope.ScriptValue('pp_food_balance_avg_share')|1%+]#! of its [pop_food_consumption|e] (#V [ROOT.GetLocation.MakeScope.ScriptValue('pp_tavern_avg_balance')|1+]#!@food! a month)\nThis month: #V [ROOT.GetLocation.MakeScope.ScriptValue('pp_food_balance_month_share')|1%+]#! (#V [ROOT.GetLocation.MakeScope.ScriptValue('pp_food_balance_month')|1+]#!@food!)\n[food_stockpile|e]: #V [ROOT.GetLocation.GetProvince.GetFood|0] / [ROOT.GetLocation.GetProvince.GetFoodCapacity|0]#!@food!"
+  MAPMODE_PP_FOOD_BALANCE_TT_NO_AVERAGE: "#T $mapmode_pp_food_balance_name$#!\n@province! [ROOT.GetLocation.GetProvince.GetName]\nNo average yet\nThis month: #V [ROOT.GetLocation.MakeScope.ScriptValue('pp_food_balance_month_share')|1%+]#! (#V [ROOT.GetLocation.MakeScope.ScriptValue('pp_food_balance_month')|1+]#!@food!)\n[food_stockpile|e]: #V [ROOT.GetLocation.GetProvince.GetFood|0] / [ROOT.GetLocation.GetProvince.GetFoodCapacity|0]#!@food!"
   MAPMODE_PP_FOOD_BALANCE_TT_WATER: "Unowned Land, Sea or Lake (No Food Balance)"
  # pp_food_building_modifier_types_l_english.yml
   MODIFIER_TYPE_NAME_local_pp_farm_levels: "Farm Levels"
@@ -14504,7 +14504,7 @@ PP_BUILDING_MAINTENANCE_RULE_ACTIVE: ""
  # pp_location_status_l_english.yml
   # Status chips at the top of the location view (location_status.py in the constructor).
   PP_FOOD_CHIP_TITLE: "Stored Food"
-  PP_FOOD_CHIP_STORED: "This [province|e] has #V [Location.MakeScope.ScriptValue('pp_province_food_storage_months')|1]#! months of food in storage. Over the last few years its food balance averaged #V [Location.MakeScope.ScriptValue('pp_food_balance_avg_share')|1%+]#! of what it eats; below zero it eats into its store. Its Stored Food modifier grows with the store, up to a cap, and follows it from month to month; it gives:"
+  PP_FOOD_CHIP_STORED: "This [province|e] has #V [Location.MakeScope.ScriptValue('pp_province_food_storage_months')|1]#! months of food in storage. Over the last few years its store changed by #V [Location.MakeScope.ScriptValue('pp_food_balance_avg_share')|1%+]#! of what it eats each month, spoilage and losses included. Its Stored Food modifier grows with the store, up to a cap, and follows it from month to month; it gives:"
   PP_FOOD_CHIP_NO_TIER: "No stored food effects: the store is empty."
   PP_FOOD_CHIP_STARVING_TITLE: "Starving"
   PP_FOOD_CHIP_STARVING: "This [province|e] has run out of stored food and cannot feed its people. Until food comes back:"
@@ -19193,9 +19193,9 @@ PP_RGO_CHIP_HELP: "The raw material this [location|e] produces. Its natural [rgo
   MODIFIER_TYPE_DESC_pp_tavern_fare_impacts_inflation: "Hot Meals impacts inflation"
   MODIFIER_TYPE_NAME_pp_tavern_fare_used_for_minting: "Hot Meals used for minting"
   MODIFIER_TYPE_DESC_pp_tavern_fare_used_for_minting: "Hot Meals used for minting"
-  MODIFIER_TYPE_NAME_local_pp_tavern_fare_establishment_speed: "Tavern Serving Pace"
+  MODIFIER_TYPE_NAME_local_pp_tavern_fare_establishment_speed: "Serving Pace"
   MODIFIER_TYPE_DESC_local_pp_tavern_fare_establishment_speed: "How quickly a [ShowBuildingTypeName('tavern')|e] in this [location|e] changes how much it serves, set each month by its province's [provincial_food|e]."
-  MODIFIER_TYPE_NAME_global_pp_tavern_fare_establishment_speed: "Tavern Serving Pace"
+  MODIFIER_TYPE_NAME_global_pp_tavern_fare_establishment_speed: "Serving Pace"
   MODIFIER_TYPE_DESC_global_pp_tavern_fare_establishment_speed: "How quickly every [ShowBuildingTypeName('tavern')|e] in the entire [country|e] changes how much it serves."
  # pp_tavern_l_english.yml
 

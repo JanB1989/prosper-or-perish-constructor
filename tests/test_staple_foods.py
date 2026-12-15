@@ -197,9 +197,10 @@ def test_tavern_weight_has_no_cost_per_standing_level() -> None:
 
 
 def test_tavern_veto_follows_the_build_rule() -> None:
-    """2026-12-15 (Jan, c00c41fed): a flat veto wherever the province's Taverns are not short: a level only where the
-    province's food balance is negative over 24 months and now, a Tavern there would serve, and none is under
-    construction (pp_tavern_build_open)."""
+    """2026-12-15 (Jan): a flat veto wherever the province's Taverns are not short (pp_tavern_build_open). Evening (Jan:
+    London at 1.7 stored months never qualified): a level where a Tavern would serve, the store will still be short of
+    that point in 24 months at its averaged REAL change (spoilage included), a further level would be at least half used,
+    and none is under construction."""
     weight = _tavern_weight()
     assert re.search(r"subtract = \{ value = 1 subtract = pp_tavern_build_open multiply = 10000 \}", weight)
     # the veto comes after the food urgency, so no urgency can lift a closed province above zero
@@ -207,7 +208,16 @@ def test_tavern_veto_follows_the_build_rule() -> None:
     values = (MOD_ROOT / "in_game/common/script_values/pp_tavern_throughput.txt").read_text(encoding="utf-8-sig")
     rule = values[values.index("pp_tavern_build_open = {"):]
     rule = rule[:rule.index("\n}")]
-    for condition in ("pp_tavern_avg_balance < 0", "pp_location_province_food_balance < 0", "pp_tavern_working_gap > 0",
-                      "building_levels_under_construction >= 1"):
+    for condition in ("pp_tavern_working_gap > 0", "pp_tavern_build_gap > 0", "NOT = { has_building = building_type:tavern }",
+                      "pp_tavern_build_levels >= 0.5", "building_levels_under_construction >= 1"):
         assert condition in rule, condition
-    assert re.search(r"value = 0\s+if = \{", rule) and "value = 1" in rule
+    # the old sign test on made - eaten is gone: it left out spoilage and read +9 % of eating where stores stood still
+    assert "pp_location_province_food_balance" not in rule and "pp_tavern_avg_balance < 0" not in rule
+    gap = values[values.index("pp_tavern_build_gap = {"):]
+    gap = gap[:gap.index("\n}")]
+    assert "value = pp_tavern_working_gap" in gap and "multiply = 24" in gap
+    # the average follows the store's real change, a month of eating at most per month
+    effect = (MOD_ROOT / "in_game/common/scripted_effects/pp_tavern_throughput.txt").read_text(encoding="utf-8-sig")
+    assert "subtract = var:pp_tav_store_last" in effect and "divide = 24" in effect
+    assert "value = pp_province_food_balance" not in effect
+

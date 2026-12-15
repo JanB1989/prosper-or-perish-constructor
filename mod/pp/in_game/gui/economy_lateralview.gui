@@ -2699,8 +2699,26 @@ lateralview = {
 												}
 											}
 
-											vbox = { ### PP: Tavern sponsorship
-												using = pp_tavern_sponsor_card
+											adjustable_budget_card = { ### PP: Tavern sponsorship
+												layoutpolicy_horizontal = expanding
+												size = { -1 55 }
+												blockoverride "header_color" {
+													using = color_economy_texture
+												}
+
+												visible = "[GetPlayer.IsValid]"
+
+												blockoverride "top_widget" {
+													hbox = {
+														using = pp_tavern_sponsor_top
+													}
+												}
+
+												blockoverride "bottom_widget" {
+													hbox = {
+														using = pp_tavern_sponsor_bottom
+													}
+												}
 											}
 
 											#remaining maintenance settings (cultural, diplomatic, food, colonial, exploration, building maintenance, IO, bureaucracies)

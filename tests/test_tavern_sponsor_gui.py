@@ -1,0 +1,104 @@
+"""The Tavern sponsorship card of the Economy view is one of vanilla's budget cards (tools/port_vanilla_gui.py).
+
+Jan, 2026-12-15: the first card was loose text and buttons that did not line up with the rows around it; it is an
+``adjustable_budget_card`` like the stability row now, with a months slider put together from vanilla's slider parts.
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import re
+from pathlib import Path
+
+import pytest
+
+REPO = Path(__file__).resolve().parents[1]
+MOD_ROOT = REPO / "mod" / "pp"
+LOC = MOD_ROOT / "main_menu/localization/english/pp_tavern_throughput_l_english.yml"
+SCRIPTED_GUI = MOD_ROOT / "in_game/common/scripted_guis/pp_tavern_sponsor.txt"
+SCRIPT_VALUES = MOD_ROOT / "in_game/common/script_values/pp_tavern_throughput.txt"
+
+
+def _tool():
+    spec = importlib.util.spec_from_file_location("port_vanilla_gui", REPO / "tools" / "port_vanilla_gui.py")
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(module)
+    return module
+
+
+def _vanilla() -> Path:
+    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
+
+    root = vanilla_root(REPO, REPO / "constructor.toml") / "game"
+    if not root.is_dir():
+        pytest.skip("no vanilla game files")
+    return root
+
+
+def test_the_economy_view_is_vanilla_plus_the_card() -> None:
+    tool = _tool()
+    vanilla = tool._read(_vanilla() / tool.GUI / tool.ECONOMY_VIEW)
+    mod = tool._read(MOD_ROOT / tool.GUI / tool.ECONOMY_VIEW)
+    assert mod == tool.port_economy_view(vanilla), "run tools/port_vanilla_gui.py"
+    at = mod.index(tool.TAVERN_CARD_MARK)
+    # the card is of the same type and size as vanilla's stability card, and stands right after it
+    line = mod[mod.rfind("\n", 0, at) + 1:at]
+    assert line.strip() == "adjustable_budget_card = {"
+    card = mod[at:tool._block_end(mod, mod.rfind("{", 0, at))]
+    stability = mod[mod.index("#stability investment"):at]
+    for shared in ("layoutpolicy_horizontal = expanding", "size = { -1 55 }", "using = color_economy_texture"):
+        assert shared in card and shared in stability
+    assert "using = pp_tavern_sponsor_top" in card and "using = pp_tavern_sponsor_bottom" in card
+    assert mod.index("#stability investment") < at < mod.index("#remaining maintenance settings")
+
+
+def test_the_rows_are_generated_and_well_formed() -> None:
+    tool = _tool()
+    gui = tool._read(MOD_ROOT / tool.GUI / tool.TAVERN_SPONSOR_GUI)
+    assert gui == tool.tavern_sponsor_gui(), "run tools/port_vanilla_gui.py"
+    assert gui.count("{") == gui.count("}")
+    for template in ("pp_tavern_sponsor_top", "pp_tavern_sponsor_bottom"):
+        assert gui.count(f"template {template} {{") == 1
+
+
+def test_the_slider_stands_where_vanillas_parts_stand() -> None:
+    """Track between the knob's end positions, one knob per month, the lowest touching the minus button and the
+    highest the plus button, as in vanilla's 110-wide economy_slider."""
+    tool = _tool()
+    gui = tool.tavern_sponsor_gui()
+    width = tool.TAVERN_SLIDER_SIZE[0]
+    button, knob = tool.TAVERN_SLIDER_BUTTON, tool.TAVERN_SLIDER_KNOB
+    months = [int(m) for m in re.findall(r"visible = \"\[EqualTo_CFixedPoint\([^\n]*'\(CFixedPoint\)(\d+)'\)\]\"", gui)]
+    assert months == list(range(tool.TAVERN_MONTHS_MAX + 1))
+    knobs = [int(x) for x in re.findall(r"EconomySlider_Slider = \{\n\t+position = \{ (\d+) 0 \}", gui)]
+    assert len(knobs) == tool.TAVERN_MONTHS_MAX + 1
+    assert knobs[0] == button and knobs[-1] + knob == width - button
+    assert knobs == sorted(set(knobs))                      # every month moves the knob
+    highlights = [int(x) for x in re.findall(r"EconomySlider_TrackHighlight = \{\n\t+position = \{ \d+ 0 \}\n\t+size = \{ (\d+) 10 \}", gui)]
+    # the highlight ends under the knob's centre
+    assert highlights == [x - button for x in knobs[1:]]
+    assert f"position = {{ {tool.TAVERN_TRACK_X} 0 }}\n\t\t\tsize = {{ {tool.TAVERN_TRACK_WIDTH} 10 }}" in gui
+    assert tool.TAVERN_TRACK_X + tool.TAVERN_TRACK_WIDTH == width - button - knob // 2
+
+
+def test_the_buttons_use_what_the_scripted_gui_knows() -> None:
+    tool = _tool()
+    gui = tool.tavern_sponsor_gui()
+    script = SCRIPTED_GUI.read_text(encoding="utf-8-sig")
+    used = set(re.findall(r"MakeScopeFlag\('(\w+)'\)", gui))
+    known = set(re.findall(r"flag:(\w+) = \{", script))
+    assert used == known == {"up", "down", "up6", "down6", "all", "none"}
+    values = SCRIPT_VALUES.read_text(encoding="utf-8-sig")
+    target = values[values.index("pp_tavern_country_target = {"):]
+    target = target[:target.index("\n}")]
+    assert f"max = {tool.TAVERN_MONTHS_MAX}" in target and "min = 0" in target
+
+
+def test_every_text_key_of_the_card_exists_and_none_is_left_over() -> None:
+    tool = _tool()
+    gui = tool.tavern_sponsor_gui()
+    loc = LOC.read_text(encoding="utf-8-sig")
+    defined = set(re.findall(r"(?m)^\s+(PP_TAVERN_SPONSOR_\w+):", loc))
+    used = set(re.findall(r'"(PP_TAVERN_SPONSOR_\w+)"', gui))
+    assert used == defined

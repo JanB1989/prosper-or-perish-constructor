@@ -44,13 +44,13 @@ import numpy as np
 import polars as pl
 
 from prosper_or_perish_constructor.run_report_data import write_data
-from prosper_or_perish_constructor.run_report_charts import DUMMY_GOODS, land_region_expr, titleize
+from prosper_or_perish_constructor.run_report_charts import COUNTED_GOODS, land_region_expr, titleize
 
 if TYPE_CHECKING:
     from prosper_or_perish_constructor.run_report import MapCanvas, RunData
     from prosper_or_perish_constructor.run_report_goods import Index, Recipes
 
-CACHE_VERSION = "food-5"
+CACHE_VERSION = "food-6"
 FOOD_GOOD = "local_food"
 SUBSISTENCE_RATE = 1.289  # food per month per 1,000 idle peasants or slaves at SUBSISTENCE_AGRICULTURE 1.30 (2026-11-28 night, after run b46dfe26: the define x 0.9915; 1.388 at 1.40 from the food set that day, the decompiled ratio of the rates before; 1.20 at 1.21 from 2026-11-27, 1.19 at 1.20 from 2026-10-14, 1.487 at 1.50 before, decompiled)
 FACTOR_LIMITS = (0.25, 4.0)
@@ -97,7 +97,7 @@ class FoodRecipes:
                                repo / str(config.get("load_order") or "constructor.load_order.toml"))
         self.methods = recipes.outputs.filter(pl.col("good_id") == FOOD_GOOD).select("method", "per_level")
         # market inputs of every method (the dummy goods are always there)
-        self.inputs = recipes.inputs.filter(~pl.col("good_id").is_in(sorted(DUMMY_GOODS)))
+        self.inputs = recipes.inputs.filter(pl.col("good_id").is_in(sorted(COUNTED_GOODS)))
         self.workers = recipes.workers
         flat: dict[str, float] = {}
         for entry in load_merged_directory(profile, "building_types", scope="in_game").entries:

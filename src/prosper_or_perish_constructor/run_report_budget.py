@@ -31,14 +31,14 @@ from typing import TYPE_CHECKING, Any, Callable
 
 import polars as pl
 
-from prosper_or_perish_constructor.run_report_charts import DUMMY_GOODS, land_region_expr, region_palette, titleize
+from prosper_or_perish_constructor.run_report_charts import COUNTED_GOODS, land_region_expr, region_palette, titleize
 from prosper_or_perish_constructor.run_report_data import write_data
 from prosper_or_perish_constructor.run_report_goods import OTHER_REGION, PAGE_GROUPS, RGO, _read, _sig, page_groups
 
 if TYPE_CHECKING:
     from prosper_or_perish_constructor.run_report import RunData
 
-CACHE_VERSION = "budget-1"
+CACHE_VERSION = "budget-2"
 TABLES = ("country", "estates", "sources", "trade", "stock")
 TOP_COUNTRIES = 40  # countries of each save with figures of their own on the page
 SMALL_SOURCE = 0.0003  # a scope's sources below this share of its tax base are summed up
@@ -89,7 +89,7 @@ def _numbers(frame: pl.DataFrame, columns: tuple[str, ...] | list[str]) -> pl.Da
 def good_shares(flows: pl.DataFrame, prices: pl.DataFrame) -> pl.DataFrame:
     """building_id, good_id, share: the real goods a building makes, by output value at market price."""
     made = (
-        flows.filter((pl.col("direction") == "output") & ~pl.col("good_id").is_in(sorted(DUMMY_GOODS)))
+        flows.filter((pl.col("direction") == "output") & pl.col("good_id").is_in(sorted(COUNTED_GOODS)))
         .join(prices, on=["market_id", "good_id"], how="inner")
         .with_columns((pl.col("nominal_amount") * pl.col("price")).alias("value"))
         .group_by("building_id", "good_id").agg(pl.col("value").sum())
@@ -156,7 +156,7 @@ def trade_by_good(trades: pl.DataFrame, prices: pl.DataFrame, booked: pl.DataFra
     frm = prices.select(pl.col("market_id").alias("from_market"), "good_id", pl.col("price").alias("price_from"))
     to = prices.select(pl.col("market_id").alias("to_market"), "good_id", pl.col("price").alias("price_to"))
     gross = (
-        trades.filter((pl.col("happened") == "yes") & ~pl.col("good_id").is_in(sorted(DUMMY_GOODS)))
+        trades.filter((pl.col("happened") == "yes") & pl.col("good_id").is_in(sorted(COUNTED_GOODS)))
         .join(frm, on=["from_market", "good_id"]).join(to, on=["to_market", "good_id"])
         .with_columns(((pl.col("price_to") - pl.col("price_from")) * pl.col("size")).clip(lower_bound=0.0).alias("gross"))
         .group_by("country_id", "good_id").agg(pl.col("gross").sum())
@@ -249,7 +249,7 @@ def save_budget(dataset: Path, playthrough: str, snapshot: str, previous: str | 
     region_of_market = read("markets", ["market_id", "center_location_id"]).join(
         locations.select(pl.col("location_id").alias("center_location_id"), "region"), on="center_location_id", how="left").select("market_id", pl.col("region").fill_null(OTHER_REGION))
     stock = (
-        goods.filter(~pl.col("good_id").is_in(sorted(DUMMY_GOODS)))
+        goods.filter(pl.col("good_id").is_in(sorted(COUNTED_GOODS)))
         .join(region_of_market, on="market_id", how="left")
         .with_columns((pl.col("stockpile").cast(pl.Float64).fill_null(0.0) * pl.col("price").cast(pl.Float64).fill_null(0.0)).alias("value"), pl.col("region").fill_null(OTHER_REGION))
         .group_by("region").agg(pl.col("value").sum())

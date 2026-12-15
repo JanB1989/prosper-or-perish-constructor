@@ -57,6 +57,7 @@ import polars as pl
 from PIL import Image, ImageDraw, ImageFont
 
 from prosper_or_perish_constructor.run_report_charts import (
+    COUNTED_GOODS,
     DUMMY_GOODS,
     LABOUR_GOOD,
     GOODS_GROUPS,
@@ -330,7 +331,7 @@ def load_run(dataset: Path, playthrough: str | None = None, labels: Labels | Non
             .collect()
         )
 
-    market_goods = goods_rows(~pl.col("good_id").is_in(sorted(DUMMY_GOODS)))
+    market_goods = goods_rows(pl.col("good_id").is_in(sorted(COUNTED_GOODS)))
     labour = goods_rows(pl.col("good_id") == LABOUR_GOOD)  # the labour chart and the goods page's labour entry
     markets = (
         _scan(dataset, "markets", playthrough)
@@ -341,7 +342,7 @@ def load_run(dataset: Path, playthrough: str | None = None, labels: Labels | Non
     trades_scan = _scan_optional(dataset, "trades", playthrough)
     trades = (
         trades_scan.filter(pl.col("snapshot_id").is_in(wanted) & (pl.col("happened") == "yes")
-                           & ~pl.col("good_id").is_in(sorted(DUMMY_GOODS)))
+                           & pl.col("good_id").is_in(sorted(COUNTED_GOODS)))
         .select("snapshot_id", "from_market", "to_market", "good_id", pl.col("cached").fill_null(0.0).alias("amount"), "country_id")
         .collect()
         if trades_scan is not None else pl.DataFrame()

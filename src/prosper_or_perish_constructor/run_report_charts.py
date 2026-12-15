@@ -27,13 +27,20 @@ from datetime import datetime
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
+import tomllib
+
 import polars as pl
 
 if TYPE_CHECKING:
     from prosper_or_perish_constructor.run_report import RunData
 
-# Mod bookkeeping goods without a real market (pinned 1-gold offsets, province food accounting, labour, logistics).
-DUMMY_GOODS = frozenset({"offset", "logistics", "local_food", "manual_labor", "province_food_sales", "pp_alms"})
+# The goods the report counts (output, shares, trade, prices) are a whitelist in config/report_goods.toml: a good the mod
+# adds counts only once it is put on its "counted" list. Not counted: the mod's bookkeeping goods without a real market
+# (pinned offsets, Province Food accounting, Tavern Fare and Takings, alms, logistics) and labour.
+REPORT_GOODS = Path(__file__).resolve().parents[2] / "config" / "report_goods.toml"
+_REPORT_GOODS = tomllib.loads(REPORT_GOODS.read_text(encoding="utf-8"))
+COUNTED_GOODS = frozenset(_REPORT_GOODS["counted"])
+DUMMY_GOODS = frozenset(_REPORT_GOODS["not_counted"])
 # The labour good production methods buy: out of the price heatmap and the world sums, but it has its own chart
 # (labour_charts) and is a good of its own on the goods page.
 LABOUR_GOOD = "manual_labor"
@@ -776,7 +783,7 @@ def region_trade(run: RunData) -> pl.DataFrame:
         region_of, on=["snapshot_id", "center_slug"], how="inner").select("snapshot_id", "market_id", "region")
     prices = run.market_goods.group_by("snapshot_id", "good_id").agg(pl.col("default_price").first(), pl.col("group").first())
     return (
-        run.trades.filter(~pl.col("good_id").is_in(list(DUMMY_GOODS)))
+        run.trades.filter(pl.col("good_id").is_in(sorted(COUNTED_GOODS)))
         .join(prices, on=["snapshot_id", "good_id"], how="left")
         .with_columns((pl.col("amount") * pl.col("default_price").fill_null(1.0)).alias("value"), pl.col("group").fill_null("produced"))
         .join(market_region.rename({"market_id": "from_market", "region": "from_region"}), on=["snapshot_id", "from_market"], how="inner")

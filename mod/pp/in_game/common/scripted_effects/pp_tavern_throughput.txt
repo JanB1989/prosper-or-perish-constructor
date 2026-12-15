@@ -1,0 +1,25 @@
+﻿# Province scope, called at the end of every Stored Food refresh (pp_refresh_stored_food, [stored_food] after_refresh):
+# moves the province's Tavern throughput (script_values/pp_tavern_throughput.txt). No pulse of its own.
+# pp_tav_on (province) marks a province that carries pp_tavern_service. The location variables pp_tav_* (+100) are
+# for test runs only.
+pp_tavern_throughput = {
+	if = {
+		limit = { any_location_in_province = { has_building = building_type:tavern } }
+		every_location_in_province = {
+			limit = { has_building = building_type:tavern }
+			set_local_variable = { name = pp_tav_size value = pp_tavern_service_size }
+			set_variable = { name = pp_tav_g value = { value = pp_tavern_gap add = 100 } }
+			set_variable = { name = pp_tav_d value = { value = pp_tavern_step add = 100 } }
+			set_variable = { name = pp_tav_p value = { value = pp_tavern_profit add = 100 } }
+			province = {
+				add_province_modifier = { modifier = pp_tavern_service years = -1 mode = replace size = local_var:pp_tav_size }
+				set_variable = pp_tav_on
+			}
+		}
+	}
+	else_if = {
+		limit = { has_variable = pp_tav_on }
+		remove_province_modifier = pp_tavern_service
+		remove_variable = pp_tav_on
+	}
+}

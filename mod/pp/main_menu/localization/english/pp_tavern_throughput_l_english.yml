@@ -1,0 +1,7 @@
+﻿l_english:
+  pp_tavern_fare: "Hot Meals"
+  pp_tavern_fare_desc: "Hot meals a [ShowBuildingTypeName('tavern')|e] serves from bought-in [ShowGoodsName('victuals')|e]. It feeds the province it is served in and is never traded: you can ignore it."
+  pp_tavern_sales: "House Takings"
+  pp_tavern_sales_desc: "What a [ShowBuildingTypeName('tavern')|e] earns from its guests. The emptier the province's store, the more its meals bring in. It is never traded: you can ignore it."
+  STATIC_MODIFIER_NAME_pp_tavern_service: "Serving Pace"
+  STATIC_MODIFIER_DESC_pp_tavern_service: "How fast the province's [ShowBuildingTypeName('tavern')|e] serves more or less this month: it serves more while the store is short and serving still pays, and less as the store fills. A subsidised [ShowBuildingTypeName('tavern')|e] fills the store to the months its owner chose."

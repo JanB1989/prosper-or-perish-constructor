@@ -244,7 +244,8 @@ def test_no_legacy_method_and_no_market_leg_is_read_in_place_of_the_tiers_own_me
 
 
 def _unpacks_victuals(db, name: str) -> bool:
-    return any(m.produced == pw.FOOD_GOOD and "victuals" in m.inputs for slot in _slots(db, name) for m in slot.methods)
+    return any(m.produced in (pw.FOOD_GOOD, "pp_tavern_fare") and "victuals" in m.inputs  # Tavern Fare since 2026-12-15
+               for slot in _slots(db, name) for m in slot.methods)
 
 
 def test_the_term_reads_the_tiers_own_province_food(db, terms, config, groups):

@@ -1,0 +1,21 @@
+﻿# Tavern goods (2026-12-15, Jan's throughput Tavern). Both are internal goods like offset and Province Food: held at
+# their price floor by a huge base supply, never traded in practice (transport cost 100), hidden in the market panels.
+# Tavern Fare: the food a Tavern serves, 1 food per unit at the lowest price, so it adds nothing to a Tavern's profit.
+# The Tavern's food per victual is fixed: no store curve or output modifier of the mod touches this good.
+pp_tavern_fare = {
+	category = produced
+	color = goods_pp_tavern_fare
+	default_market_price = 0.01
+	transport_cost = 100.0
+	food = 1
+	base_production = 1000.0
+}
+# Tavern Takings: what the house earns. The store curve moves its output (the Stored Food steps), so a Tavern earns
+# more where the province store is low; priced like offset, so a Tavern's money follows the store and the victuals price.
+pp_tavern_sales = {
+	category = produced
+	color = goods_pp_tavern_sales
+	default_market_price = 5
+	transport_cost = 100.0
+	base_production = 1000.0
+}

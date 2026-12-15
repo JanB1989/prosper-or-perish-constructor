@@ -16560,9 +16560,7 @@ pp_pb_tar_kiln = {
 
 pp_pb_m_tavern_1_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 25.5 }
-	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.08 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.91 }
+	add = { value = "market.market_price(goods:pp_tavern_fare)" multiply = { value = modifier:local_pp_tavern_fare_output_modifier add = 1 min = 0 } multiply = 32 }
 	subtract = { value = "market.market_price(goods:victuals)" multiply = 0.8 }
 }
 pp_pb_s_tavern_1 = {
@@ -16570,8 +16568,9 @@ pp_pb_s_tavern_1 = {
 }
 pp_pb_m_tavern_2_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:local_food)" multiply = { value = modifier:local_local_food_output_modifier add = 1 min = 0 } multiply = 0.852 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.1 }
+	add = { value = "market.market_price(goods:pp_tavern_sales)" multiply = { value = modifier:local_pp_tavern_sales_output_modifier add = 1 min = 0 } multiply = 2.55 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.08 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.91 }
 }
 pp_pb_s_tavern_2 = {
 	value = pp_pb_m_tavern_2_1

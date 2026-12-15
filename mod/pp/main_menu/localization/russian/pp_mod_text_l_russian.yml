@@ -19166,15 +19166,22 @@ PP_RGO_CHIP_HELP: "The raw material this [location|e] produces. Its natural [rgo
 
 # >>> eu5-building-pipeline:tavern:localization
   tavern: "Tavern"
-  tavern_desc: "Brings the trade good [ShowGoodsName('victuals')|e] into the province and turns them into [ShowGoodsName('local_food')|e]; every [province_capital|e] can build one. It works best where the province cannot grow enough food itself and victuals are cheap. It serves for as long as that pays, so the cheaper victuals are in its market, the fuller it keeps the province's store and the faster the province grows. With a [subsidy|e] it keeps serving where victuals no longer pay, up to the fastest growth the store has room for."
+  tavern_desc: "Brings the trade good [ShowGoodsName('victuals')|e] into the province and turns them into [ShowGoodsName('pp_tavern_fare')|e]; every [province_capital|e] can build one. It works best where the province cannot grow enough food itself and victuals are cheap. It serves for as long as that pays, so the cheaper victuals are in its market, the fuller it keeps the province's store and the faster the province grows. With a [subsidy|e] it keeps serving where victuals no longer pay, up to the fastest growth the store has room for."
   tavern_slot_0: "Serving"
-  tavern_slot_1: "Common Table"
+  tavern_slot_1: "Takings"
   pp_tavern_serve_victuals: "Serve Victuals"
-  pp_tavern_serve_victuals_desc: "The innkeeper buys packed victuals, opens the casks of biscuit, salt meat and dried peas and serves them as hot meals. Food grown far away comes to feed the province."
-  pp_tavern_common_table: "Common Table"
-  pp_tavern_common_table_desc: "The innkeeper sets a plain table for the regulars from whatever the house can scrape together. It is little food, but the tavern stays open while no victuals come in."
+  pp_tavern_serve_victuals_desc: "The innkeeper buys packed victuals, opens the casks of biscuit, salt meat and dried peas and serves them as hot meals. Food grown far away comes to feed the province, the same meals from every cask."
+  pp_tavern_takings: "Takings"
+  pp_tavern_takings_desc: "What the guests pay for their meals and their beer. The emptier the province's granaries, the more a hot meal is worth to them."
   pp_tavern_price: "[ShowBuildingTypeName('tavern')|e] Price"
 # <<< eu5-building-pipeline:tavern:localization
+ # pp_tavern_throughput_l_english.yml
+  pp_tavern_fare: "Hot Meals"
+  pp_tavern_fare_desc: "Hot meals a [ShowBuildingTypeName('tavern')|e] serves from bought-in [ShowGoodsName('victuals')|e]. It feeds the province it is served in and is never traded: you can ignore it."
+  pp_tavern_sales: "House Takings"
+  pp_tavern_sales_desc: "What a [ShowBuildingTypeName('tavern')|e] earns from its guests. The emptier the province's store, the more its meals bring in. It is never traded: you can ignore it."
+  STATIC_MODIFIER_NAME_pp_tavern_service: "Serving Pace"
+  STATIC_MODIFIER_DESC_pp_tavern_service: "How fast the province's [ShowBuildingTypeName('tavern')|e] serves more or less this month: it serves more while the store is short and serving still pays, and less as the store fills. A subsidised [ShowBuildingTypeName('tavern')|e] fills the store to the months its owner chose."
  # pp_tea_garden_l_english.yml
 
 # >>> eu5-building-pipeline:tea_garden:localization

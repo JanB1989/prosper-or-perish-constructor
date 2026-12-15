@@ -1,0 +1,113 @@
+﻿# Tavern throughput controller (2026-12-15, Jan's throughput Tavern). Location scope: the Tavern's location.
+# The Tavern's establishment progress (0..1, startup_ramp_target 1, threshold 1) is its throughput. Each month the
+# province's Stored Food refresh calls pp_tavern_throughput, which sets the province modifier pp_tavern_service to
+# move that throughput by pp_tavern_step:
+#   gain per month = base speed x (1 + size), base speed = market access (engine floor 0.01), so size = step / base - 1.
+# The AI's own estimate of a new Tavern's ramp reads only that base speed (about a month for a target of 1).
+#
+# Where it steers: a working Tavern holds the store pp_tavern_margin months short of the point where it stops paying
+# (its profit gap in months of store, from the store curve on its Takings); a subsidised Tavern holds its owner's
+# chosen months (pp_tavern_target_months, 18 while unset), whatever victuals cost.
+# The step: half of (the gap spread over 12 months - the months the province gained last month), in throughput,
+# at most 10 % a month. Gaining food already damps the step, so the store settles instead of overshooting.
+
+pp_tavern_margin = 1.0
+pp_tavern_default_target = 18
+
+pp_tavern_cons = { value = 0 province ?= { add = pp_stored_food_province_consumption } min = 0.001 }
+pp_tavern_months = { value = 0 province ?= { add = province_food } divide = pp_tavern_cons min = 0 max = 24 }
+# the Takings' output factor at this store (the store curve and every other output line of the good)
+pp_tavern_takings_mult = { value = modifier:local_pp_tavern_sales_output_modifier add = 1 min = 0.05 }
+# the house's profit per staffed level at full throughput, at this month's prices (the engine's hire check sees the same
+# sign at any throughput; production efficiency left out, so this errs on the side of a loss)
+pp_tavern_profit = {
+	value = 0
+	if = {
+		limit = { market ?= { always = yes } }
+		add = { value = "market.market_price(goods:pp_tavern_sales)" multiply = 2.55 multiply = pp_tavern_takings_mult }
+		subtract = { value = "market.market_price(goods:victuals)" multiply = 0.8 }
+		subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.08 }
+		subtract = { value = "market.market_price(goods:offset)" multiply = 0.91 }
+	}
+}
+# gold of profit one more stored month takes away (the store curve's slope in its band)
+pp_tavern_slope = {
+	value = 0
+	if = {
+		limit = { market ?= { always = yes } }
+		add = "market.market_price(goods:pp_tavern_sales)"
+		multiply = 2.55
+		if = { limit = { pp_tavern_months < 6 } multiply = 0.0513 }
+		else_if = { limit = { pp_tavern_months < 18 } multiply = 0.0385 }
+		else = { multiply = 0.0256 }
+	}
+	min = 0.001
+}
+pp_tavern_target_months = {
+	value = pp_tavern_default_target
+	if = {
+		limit = { owner ?= { has_variable = pp_tavern_target_months } }
+		value = owner.var:pp_tavern_target_months
+	}
+	min = 1
+	max = 24
+}
+# the store above which a Grange packs victuals at today's price (grange.yml, floor prices: 34.8 - 8 x price above
+# the 12-month pivot, 13.71 - 0.6 x price below it, where its Surplus Sales fall 300 % a year); a working Tavern stops
+# a month below it, so the two never pass the same food round in a circle
+pp_tavern_victuals_price = {
+	value = 0
+	if = {
+		limit = { market ?= { always = yes } }
+		add = "market.market_price(goods:victuals)"
+	}
+}
+pp_tavern_grange_line_low = { value = 13.71 subtract = { value = pp_tavern_victuals_price multiply = 0.6 } }
+pp_tavern_grange_line = {
+	value = 34.8
+	subtract = { value = pp_tavern_victuals_price multiply = 8 }
+	min = pp_tavern_grange_line_low
+}
+# months of store to go: + fill, - draw down
+pp_tavern_gap = {
+	value = 0
+	if = {
+		limit = { any_buildings_in_location = { building_type = building_type:tavern is_subsidized = yes } }
+		add = pp_tavern_target_months
+		subtract = pp_tavern_months
+	}
+	else = {
+		add = pp_tavern_profit
+		divide = pp_tavern_slope
+		subtract = pp_tavern_margin
+		max = { value = pp_tavern_grange_line subtract = 1 subtract = pp_tavern_months }
+	}
+	min = -12
+	max = 12
+}
+pp_tavern_step = {
+	value = pp_tavern_gap
+	divide = 12
+	subtract = { value = pp_location_province_food_balance divide = pp_tavern_cons }
+	multiply = 0.5
+	multiply = pp_tavern_cons
+	divide = { value = "location_building_level(building_type:tavern)" multiply = 32 min = 0.01 }
+	min = -0.1
+	max = 0.1
+}
+# the engine's base establishment speed here: market access (at most 1) x (1 + local + global building establishment
+# speed), at least 0.01, minus the establishment reduction (occupation, devastation); the per-good line multiplies it
+pp_tavern_base_speed = {
+	value = market_access
+	min = 0
+	max = 1
+	multiply = {
+		value = 1
+		add = modifier:local_building_establishment_speed
+		owner ?= { add = modifier:global_building_establishment_speed }
+	}
+	min = 0.01
+	subtract = modifier:local_building_establishment_reduction
+	min = 0.002
+}
+pp_tavern_service_size = { value = pp_tavern_step divide = pp_tavern_base_speed subtract = 1 }

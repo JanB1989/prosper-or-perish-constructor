@@ -469,6 +469,8 @@ def summed(block):
 
 
 PROVINCE_FOOD_GOOD = "local_food"
+# goods that are food for the province (1 food per unit): Province Food and, since 2026-12-15, the Tavern's Tavern Fare
+PROVINCE_FOOD_GOODS = (PROVINCE_FOOD_GOOD, "pp_tavern_fare")
 
 
 def has_method(body, method):
@@ -479,11 +481,13 @@ def has_method(body, method):
     )
 
 
-def method_output(body, method, good=PROVINCE_FOOD_GOOD):
-    """Output of the building's unique production method ``method`` when it produces ``good`` (else 0)."""
+def method_output(body, method, good=PROVINCE_FOOD_GOODS):
+    """Output of the building's unique production method ``method`` when it produces ``good`` (one good or a tuple
+    of goods; else 0)."""
+    goods = (good,) if isinstance(good, str) else tuple(good)
     for block in body.values("unique_production_methods") if isinstance(body, CList) else []:
         node = first(block, method)
-        if isinstance(node, CList) and str(first(node, "produced", "")) == good:
+        if isinstance(node, CList) and str(first(node, "produced", "")) in goods:
             return float(first(node, "output", 0) or 0)
     return 0.0
 

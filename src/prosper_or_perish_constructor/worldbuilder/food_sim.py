@@ -174,7 +174,9 @@ class SimRules:
     consumption_drift: float = 0.0015
     noble_hazard: float = 0.09
     ramp: float = 0.15                  # staffing change per month (defines LAID_OFF / REHIRED_PERCENTAGE = 15)
-    tavern_food: float = 25.5            # Province Food per staffed Tavern level at 12 stored months (Serve Victuals)
+    tavern_food: float = 32.0            # Tavern Fare per staffed Tavern level (Serve Victuals): food, fixed per victual
+    tavern_takings: float = 2.55         # Tavern Takings per staffed level at the pivot, 1 gold each (the store curve)
+    starving_takings: float = 1.0        # Takings output modifier of a starving province
     yard_food: float = 24.0              # food per staffed Grange level (-local_monthly_food)
     harbor_yard_food: float = 0.0        # food per staffed harbour Victualling Yard level (none since 2026-10-03)
     provision_month: int = 0             # Provisioning always runs (one method since the store lever)
@@ -221,7 +223,7 @@ class SimRules:
     # Tavern (per level; blueprints/accepted/buildings/tavern.yml)
     tavern_victuals: float = 0.8
     tavern_fixed: float = 0.99          # labour 0.08 + offset 0.91
-    tavern_sales_cut: float = -5.0      # Surplus Sales output per staffed Tavern level in the location
+    tavern_sales_cut: float = 0.0       # Surplus Sales output per staffed Tavern level (none since 2026-12-15)
     # harbour Victualling Yard (per level; blueprints/accepted/buildings/victualling_yard.yml): 8 food and shipped
     # grain for 1.2 victuals, no storage leg; its grain is bought at grain_price, the shipping goods cost about 0.32
     harbor_yard_victuals: float = 0.75  # a Grain Shipment (the Provisions slot is gone since 2026-10-03); 0.932 until 2026-11-28 (Jan's food set)
@@ -261,6 +263,7 @@ class SimRules:
             pivot_months=d.pivot, food_curve=d.food_curve, sales_low=d.sales_low,
             sales_full=d.sales_full, starving_food=d.starving_food, starving_victuals=d.starving_victuals,
             food_price=store_lever.FOOD_PRICE, tavern_food=d.tavern_food, tavern_victuals=d.tavern_victuals,
+            tavern_takings=d.tavern_takings, starving_takings=d.starving_takings,
             tavern_fixed=d.tavern_fixed, tavern_sales_cut=d.tavern_sales_cut, yard_food=d.grange_food,
             yard_victuals=d.grange_victuals, yard_sales=d.grange_sales, yard_fixed=d.grange_fixed,
         )
@@ -288,8 +291,9 @@ class SimRules:
         return max(0.0, 1.0 + line + (self.starving_food if starving else 0.0))
 
     def tavern_profit(self, months: float, starving: bool) -> float:
-        return (self.tavern_food * self.food_price * self.food_modifier(months, starving)
-                - self.tavern_victuals * self.victuals_price - self.tavern_fixed)
+        line = self._curve_share(months) / self._curve_share(self.pivot_months) - 1.0
+        takings = max(0.0, 1.0 + line + (self.starving_takings if starving else 0.0))
+        return self.tavern_takings * takings - self.tavern_victuals * self.victuals_price - self.tavern_fixed
 
     def cookshop_profit(self, months: float, starving: bool) -> float:
         """Per gold of Province Food revenue at the pivot."""
@@ -578,7 +582,7 @@ def simulate(pools: list[Pool], rules: SimRules) -> list[dict[str, Any]]:
             L = p.taverns * s_tav[i]
             E = p.yards * s_yard[i]
             H = p.harbor_yards * s_harbor[i]
-            inflow = rules.tavern_food * (food_mod + p.food_output) * L * fill[i]
+            inflow = rules.tavern_food * L * fill[i]   # Tavern Fare: fixed per victual, off the store curve
             outflow = rules.yard_food * E + rules.harbor_yard_food * H
             prod = (p.yield_ * jobless + p.flat_food + (p.provision_food * (food_mod + p.food_output) if prov else 0.0)
                     + (p.serve_food * s_cook[i] * food_mod if serving else 0.0) + forage[i] + inflow - outflow)

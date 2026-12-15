@@ -258,13 +258,16 @@ def test_victuals_trade_templates_split_export_and_import_flows() -> None:
     assert "tavern: Tavern" in tavern_texts[0]
     for text in tavern_texts:
         assert "pp_tavern_serve_victuals" in text
-        # 2026-10-01: the Tavern's food is Serve Victuals' Province Food (follows the victuals it bought), no flat food
-        assert re.search(r"pp_tavern_serve_victuals = \{[^}]*produced = local_food[^}]*victuals = 0\.8[^}]*output = 25\.5", text, re.S)
+        # 2026-12-15 (the throughput Tavern): Serve Victuals makes Tavern Fare at a fixed 40 food per victual, no flat food;
+        # its money is the Takings method's, on the store curve
+        assert re.search(r"pp_tavern_serve_victuals = \{[^}]*produced = pp_tavern_fare[^}]*victuals = 0\.8[^}]*output = 32\b", text, re.S)
+        assert re.search(r"pp_tavern_takings = \{[^}]*produced = pp_tavern_sales[^}]*output = 2\.55", text, re.S)
         assert "victuals = 0.8" in text
         # store lever (2026-10-02): no Scarcity Premium slot and no droop; the Tavern earns by the Province Food
         # output of its Serve method, and a working Tavern takes a Grange's Surplus Sales in the location away
         assert "province_food_purchase" not in text and "scarcity_premium" not in text
-        assert "local_province_food_sales_output_modifier = -5.0" in text
+        # 2026-12-15: no Grange cut (it followed staffing, not throughput); the controller stops below the Grange line
+        assert "local_province_food_sales_output_modifier" not in text
         assert "pp_victualling_yard_merchantmen" not in text
 
     for text in yard_texts:
@@ -279,9 +282,9 @@ def test_victuals_trade_templates_split_export_and_import_flows() -> None:
         assert "max_levels = tavern_max_level" in text
         # every province capital, whatever its rank (2026-10-04, Jan; towns and larger 2026-10-01 to 10-04)
         assert "rural_settlement = yes" in text
-        # the AI's profit check reads the Common Table (one-method last slot): 0.1 offset -> 0.852 Province Food, margin
-        # 0.852 x (1 + store curve) at floor prices, so it passes 1.05 up to 6 stored months whatever victuals cost
-        assert re.search(r"pp_tavern_common_table = \{[^}]*produced = local_food[^}]*offset = 0\.1\b[^}]*output = 0\.852", text, re.S)
+        # the AI's profit check reads the Takings (one-method last slot): labour and offset -> House Takings, margin
+        # 2.55 x (1 + store curve) / (0.91 + 0.08 x labour / offset) at floor prices
+        assert re.search(r"pp_tavern_takings = \{[^}]*manual_labor = 0\.08[^}]*offset = 0\.91[^}]*output = 2\.55", text, re.S)
         # the capital test sits in allow (2026-10-06): a failing location_potential removes the building on conquest
         assert re.search(r"allow = \{\s*is_province_capital = yes\s*\}", text)
         assert "local_nobles_estate_power" not in text

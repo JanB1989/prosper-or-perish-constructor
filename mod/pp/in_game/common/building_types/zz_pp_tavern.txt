@@ -6,6 +6,10 @@ increase_per_level_cost = 0.00
 max_levels = tavern_max_level
 pop_type = nobles
 employment_size = 0.001
+# Throughput (2026-12-15, Jan): the Tavern is the one building with an establishment ramp. Its progress (0..1) is
+# its throughput: victuals in, food and takings out, all scaled together. The province's Tavern controller
+# (scripted_effects/pp_tavern_throughput.txt, run by the monthly Stored Food refresh) moves it each month.
+startup_ramp_target = 1
 price = pp_cg_food_stores_5_price # estate_copay was pp_tavern_price
 category = consumer_goods_category
 custom_tags = { pp_food_security_priority pp_food_distribution_priority }
@@ -49,6 +53,7 @@ ai_construct_weight = {
   # the AI answers a low province store (pp_food_urgency_weight, flat)
   add = pp_food_urgency_weight
   add = pp_pb_tavern
+  add = pp_market_short_pp_tavern_sales
 }
 ai_forbid_shutdown = yes
 important_for_AI = yes
@@ -56,51 +61,46 @@ AI_ignore_available_worker_flag = yes
 build_time = 365
 construction_demand = victuals_trade_construction
 
-# The Tavern serves bought-in victuals to the province: 0.8 victuals -> 25.5 Province Food per staffed level
-# (1 victual = 32 food). The food is the Serve method's Province Food, so it follows the victuals actually bought:
-# a Tavern only feeds its province as far as Granges and Victualling Yards supply the market.
-# Store curve (2026-10-03, [stored_food.curve] in constructor.toml): Province Food output runs from +53.8 % at an
-# empty store over +23.1 % at 6 months and 0 at 12 to -38.5 % at 24, so the Tavern earns 25.5 x 0.10 x (1 + that)
-# and stops where the recipe stops paying. Per level at floor prices (dummy goods and labour 1 gold, Province Food
-# 0.10): profit = 2.55 x (1 + curve) - 0.8 p - 0.08 - 0.91
-# -> at victuals p = 2.7 it fills the store to 5.9 months, at 2.0 to 11.6, at 3.5 to 1.0, above 3.7 never.
-# 25.5 (was 24 on the +-75 % line) keeps it near its old stop points and below the 12-month pivot at p = 2.0.
-# Gate (2026-10-04, Jan): the AI's profit check reads the one-method last slot, the Common Table, not Serve Victuals.
-# Serve Victuals passed the 1.05 margin only near an empty store at real victuals prices (save 1757, hungry capitals
-# 1707-1757: 65 % passed at 0 stored months, 34 % at 1, 20 % at 2, 4 % at 3; median victuals 3.4), so the Tavern
-# never entered the AI's queue where it was needed. The Common Table turns 0.1 offset into 0.852 Province Food:
-# margin = 0.852 x (1 + store curve), so it passes 1.05 up to 6 stored months (+23.1 %) and fails above, whatever
-# victuals cost. Its food is small (0.852 per level vs 25.5); Serve Victuals and the store curve are unchanged,
-# so where a standing Tavern fills the store still follows the victuals price as above.
+# The throughput Tavern (2026-12-15, Jan): food at a fixed ratio, money on its own good, throughput as the throttle.
+# Serve Victuals: 0.8 victuals -> 32 Tavern Fare per staffed level, 40 food per victual whatever the store: what a Grange
+# packs into one victual (24 food -> 0.6), so food crosses provinces without loss and none is made from nothing (the
+# old Serve gave 32 x the store curve: 49 at an empty store, 39 at 6 months, 20 at 24). Tavern Fare carries no store
+# curve and sits at the lowest price. It is the
+# first method, so its good names the establishment speed modifier the controller uses
+# (local_pp_tavern_fare_establishment_speed). All of the victuals sit here, so the food follows the victuals bought.
+# Takings: labour and offset -> Tavern Takings, whose output carries the store curve (the Stored Food steps:
+# +53.8 % at an empty store, 0 at 12 months, -38.5 % at 24). At floor prices the house earns
+# 2.55 x offset price x (1 + curve) - 0.8 victuals - 0.08 labour - 0.91 offset, the old Tavern's money exactly; it
+# stops paying where the old one did. It is the AI's gate (one-method last slot): margin 2.55 x (1 + curve) /
+# (0.91 + 0.08 x labour / offset), so it passes below about 6 stored months as the Common Table did.
 unique_production_methods = {
   pp_tavern_serve_victuals = {
     icon_type = building_type
     icon = tavern
-    produced = local_food
+    produced = pp_tavern_fare
     victuals = 0.8
-    manual_labor = 0.08
-    offset = 0.91
-    output = 25.5
+    output = 32
     category = building_maintenance
   }
 }
 unique_production_methods = {
-  pp_tavern_common_table = {
+  pp_tavern_takings = {
     icon_type = building_type
     icon = tavern
-    produced = local_food
-    offset = 0.1
-    output = 0.852
+    produced = pp_tavern_sales
+    manual_labor = 0.08
+    offset = 0.91
+    output = 2.55
     category = building_maintenance
   }
 }
 
 
 modifier = {
-  # a working Tavern means the province has no surplus to sell: each staffed level takes the Surplus Sales of a
-  # Grange in the same location away, so a Grange and a Tavern never pass the same food round in a circle
-  # (they could in a country with high production efficiency, where both would pay at the same store)
-  local_province_food_sales_output_modifier = -5.0
+  # No Grange cut since 2026-12-15: this block follows staffing, not throughput, and a throughput Tavern stays
+  # staffed while it serves little, so the cut (-5.0 Surplus Sales per staffed level) shut nearly every Grange in a
+  # province capital (10-year test: victuals made 500 -> 385 a month). The controller keeps the two apart instead:
+  # a Tavern never fills past a month below the Grange's packing line (pp_tavern_grange_line).
   # victuals keep: the food it brings in is packed, so a little less food spoils in store (as the Cookshop,
   # 2026-10-04, Jan: towns hold smaller stores because their surplus is thin, the Tavern lets them keep more)
   local_food_preservation_efficiency_modifier = 0.04

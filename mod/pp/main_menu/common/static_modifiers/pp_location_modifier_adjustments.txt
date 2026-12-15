@@ -27,6 +27,9 @@ TRY_REPLACE:province_starving = {
 	# Starving people pay more for food: Province Food output +100 % on top of the Low Stores bonus, so Taverns keep
 	# serving up to a victuals price of about 7 (4 at a merely empty store), and Cookshops and farms cook more.
 	local_local_food_output_modifier = 1.0
+	# The Tavern's Takings the same (2026-12-15, the throughput Tavern: its food per victual is fixed, its money
+	# follows the store), so a Tavern keeps serving a starving province where the old one did.
+	local_pp_tavern_sales_output_modifier = 1.0
 
 	local_migration_speed = 0.015
     local_monthly_prosperity = -0.05

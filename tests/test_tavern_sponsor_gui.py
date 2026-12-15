@@ -115,5 +115,10 @@ def test_the_tavern_texts_link_only_concepts_that_exist() -> None:
             for aliases in re.findall(r"alias\s*=\s*\{([^}]*)\}", text):
                 concepts |= set(aliases.split())
     for path in (LOC, LOC.with_name("pp_tavern_fare_modifier_types_l_english.yml")):
-        links = set(re.findall(r"\[(\w+)\|[eE]\]", path.read_text(encoding="utf-8-sig")))
+        text = path.read_text(encoding="utf-8-sig")
+        links = set(re.findall(r"\[(\w+)\|[eE]\]", text))
         assert links and links <= concepts, sorted(links - concepts)
+        # a raw line break inside a text ends it there (error.log: Missing colon separator): every line is a key line
+        for number, line in enumerate(text.splitlines()[1:], 2):
+            assert re.match(r'\s+[\w.]+: ".*"\s*$', line) or not line.strip() or line.lstrip().startswith("#"), \
+                f"{path.name}:{number}"

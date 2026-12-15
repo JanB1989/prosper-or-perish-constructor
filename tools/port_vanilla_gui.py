@@ -1313,6 +1313,8 @@ TAVERN_SLIDER_BUTTON = 15
 TAVERN_SLIDER_KNOB = 14
 TAVERN_TRACK_X = TAVERN_SLIDER_BUTTON + TAVERN_SLIDER_KNOB // 2
 TAVERN_TRACK_WIDTH = TAVERN_SLIDER_SIZE[0] - 2 * TAVERN_TRACK_X
+TAVERN_TOGGLE_SIZE = (24, 20)     # the sponsor-all button (vanilla's subsidy checkbox is 20 x 16 in a building row)
+TAVERN_ROW_WIDTH = 262            # the expense column at its narrowest (a played country's Economy view)
 TAVERN_TARGET = "GetPlayer.MakeScope.ScriptValue('pp_tavern_country_target')"
 TAVERN_ICON = "gfx/interface/icons/flat_icons/balance/cost_of_food.dds"   # the hidden food slider's icon
 
@@ -1465,16 +1467,47 @@ def tavern_sponsor_gui() -> str:
         "\t}",
         "\texpand = {}",
     ]
-    for width, key, direction in ((84, "ALL", "all"), (62, "NONE", "none")):
+    # Sponsor all / end all: vanilla's own subsidy button (the square checkbox with the subsidy icon that every
+    # building row of the build panel carries; there too the right click acts on all). Two text buttons did not fit:
+    # the expense column is TAVERN_ROW_WIDTH wide when the tax rows show their satisfaction figures (Jan's
+    # screenshot of a played country, 2026-12-15), and the hbox pushed them out of the card. The icon is lit while
+    # the country had a sponsored Tavern at the last monthly count.
+    sponsored = "GreaterThan_CFixedPoint(GetPlayer.MakeScope.ScriptValue('pp_tavern_sponsored_last'), '(CFixedPoint)0')"
+    lines += [
+        "\tbutton_square_checkbox = {",
+        f"\t\tsize = {{ {TAVERN_TOGGLE_SIZE[0]} {TAVERN_TOGGLE_SIZE[1]} }}",
+        '\t\tblockoverride "check_texture" {',
+        '\t\t\ttexture = "gfx/interface/icons/flat_icons/building_panel/subsidized.dds"',
+        "\t\t}",
+        '\t\tblockoverride "checked_icon_size" { size = { 16 16 } }',
+        '\t\tblockoverride "unchecked_icon_size" { size = { 16 16 } }',
+        f'\t\tblockoverride "checked_visible" {{ visible = "[{sponsored}]" }}',
+        f'\t\tblockoverride "unchecked_visible" {{ visible = "[Not({sponsored})]" }}',
+        "\t\tbackground = {",
+        '\t\t\ttexture = "gfx/interface/buttons/checkbox_bg_square.dds"',
+        "\t\t\ttexture_density = 2",
+        "\t\t\tmodify_texture = {",
+        "\t\t\t\tusing = color_market_grey_texture",
+        "\t\t\t\tblend_mode = add",
+        "\t\t\t\talpha = 0.5",
+        "\t\t\t}",
+        "\t\t}",
+    ]
+    for click, key, direction in (("left", "ALL", "all"), ("right", "NONE", "none")):
         lines += [
-            "\tbutton_regular = {",
-            f"\t\tsize = {{ {width} 22 }}",
-            f'\t\ttext = "PP_TAVERN_SPONSOR_{key}"',
-            f'\t\ttooltip = "PP_TAVERN_SPONSOR_{key}_TT"',
-            f'\t\tonclick = "{_tavern_sponsor_click(direction)}"',
-            "\t}",
+            "\t\taction_tooltip = {",
+            f"\t\t\tclick_type = {click}",
+            f'\t\t\ttitle = "PP_TAVERN_SPONSOR_{key}"',
+            f'\t\t\tdescription = "PP_TAVERN_SPONSOR_{key}_TT"',
+            f'\t\t\ton_action = "{_tavern_sponsor_click(direction)}"',
+            "\t\t}",
         ]
-    lines += ["}", ""]
+    lines += [
+        "\t\ttooltipwidget = { BasicFunctionalTooltip = {} }",
+        "\t}",
+        "}",
+        "",
+    ]
     return "\n".join(lines)
 
 

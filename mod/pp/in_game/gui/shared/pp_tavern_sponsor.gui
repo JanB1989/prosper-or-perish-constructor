@@ -462,16 +462,36 @@ template pp_tavern_sponsor_bottom {
 		tooltip = "PP_TAVERN_SPONSOR_MONTHS_TT"
 	}
 	expand = {}
-	button_regular = {
-		size = { 84 22 }
-		text = "PP_TAVERN_SPONSOR_ALL"
-		tooltip = "PP_TAVERN_SPONSOR_ALL_TT"
-		onclick = "[GetScriptedGui('pp_tavern_sponsor').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('pp_dir', MakeScopeFlag('all')).End)]"
-	}
-	button_regular = {
-		size = { 62 22 }
-		text = "PP_TAVERN_SPONSOR_NONE"
-		tooltip = "PP_TAVERN_SPONSOR_NONE_TT"
-		onclick = "[GetScriptedGui('pp_tavern_sponsor').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('pp_dir', MakeScopeFlag('none')).End)]"
+	button_square_checkbox = {
+		size = { 24 20 }
+		blockoverride "check_texture" {
+			texture = "gfx/interface/icons/flat_icons/building_panel/subsidized.dds"
+		}
+		blockoverride "checked_icon_size" { size = { 16 16 } }
+		blockoverride "unchecked_icon_size" { size = { 16 16 } }
+		blockoverride "checked_visible" { visible = "[GreaterThan_CFixedPoint(GetPlayer.MakeScope.ScriptValue('pp_tavern_sponsored_last'), '(CFixedPoint)0')]" }
+		blockoverride "unchecked_visible" { visible = "[Not(GreaterThan_CFixedPoint(GetPlayer.MakeScope.ScriptValue('pp_tavern_sponsored_last'), '(CFixedPoint)0'))]" }
+		background = {
+			texture = "gfx/interface/buttons/checkbox_bg_square.dds"
+			texture_density = 2
+			modify_texture = {
+				using = color_market_grey_texture
+				blend_mode = add
+				alpha = 0.5
+			}
+		}
+		action_tooltip = {
+			click_type = left
+			title = "PP_TAVERN_SPONSOR_ALL"
+			description = "PP_TAVERN_SPONSOR_ALL_TT"
+			on_action = "[GetScriptedGui('pp_tavern_sponsor').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('pp_dir', MakeScopeFlag('all')).End)]"
+		}
+		action_tooltip = {
+			click_type = right
+			title = "PP_TAVERN_SPONSOR_NONE"
+			description = "PP_TAVERN_SPONSOR_NONE_TT"
+			on_action = "[GetScriptedGui('pp_tavern_sponsor').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('pp_dir', MakeScopeFlag('none')).End)]"
+		}
+		tooltipwidget = { BasicFunctionalTooltip = {} }
 	}
 }

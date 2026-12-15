@@ -82,6 +82,25 @@ def test_the_slider_stands_where_vanillas_parts_stand() -> None:
     assert tool.TAVERN_TRACK_X + tool.TAVERN_TRACK_WIDTH == width - button - knob // 2
 
 
+def test_the_bottom_row_fits_the_narrow_expense_column() -> None:
+    """Jan, 2026-12-15: two text buttons ran out of the card to the right. An hbox does not shrink fixed children, so
+    the row's fixed widths plus room for the months text must fit the column at its narrowest."""
+    tool = _tool()
+    gui = tool.tavern_sponsor_gui()
+    row = gui[gui.index("template pp_tavern_sponsor_bottom {"):]
+    assert "button_regular" not in row
+    margin = spacing = 5
+    assert f"margin = {{ {margin} 0 }}" in row and f"spacing = {spacing}" in row
+    months_text = 90   # "18 months" is about 70 px at the row's font
+    fixed = 2 * margin + tool.TAVERN_SLIDER_SIZE[0] + spacing + months_text + spacing + tool.TAVERN_TOGGLE_SIZE[0]
+    assert fixed <= tool.TAVERN_ROW_WIDTH
+    assert tool.TAVERN_TOGGLE_SIZE[1] <= tool.TAVERN_SLIDER_SIZE[1]   # no taller than the slider's row
+    # one button, vanilla's subsidy checkbox: left click sponsors all, right click ends all
+    assert row.count("button_square_checkbox = {") == 1
+    assert re.search(r"click_type = left\n\t+title = \"PP_TAVERN_SPONSOR_ALL\"", row)
+    assert re.search(r"click_type = right\n\t+title = \"PP_TAVERN_SPONSOR_NONE\"", row)
+
+
 def test_the_buttons_use_what_the_scripted_gui_knows() -> None:
     tool = _tool()
     gui = tool.tavern_sponsor_gui()

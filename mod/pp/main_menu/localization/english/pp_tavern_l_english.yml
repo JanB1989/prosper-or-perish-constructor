@@ -5,6 +5,7 @@
   tavern_desc: "Brings the trade good [ShowGoodsName('victuals')|e] into the province and turns them into [ShowGoodsName('pp_tavern_fare')|e]; every [province_capital|e] can build one. It works best where the province cannot grow enough food itself and victuals are cheap. It serves for as long as that pays, so the cheaper victuals are in its market, the fuller it keeps the province's store and the faster the province grows. With a [subsidy|e] it keeps serving where victuals no longer pay, up to the fastest growth the store has room for."
   tavern_slot_0: "Serving"
   tavern_slot_1: "Takings"
+  tavern_slot_2: "House Table"
   pp_tavern_serve_victuals: "Serve Victuals"
   pp_tavern_serve_victuals_desc: "The innkeeper buys packed victuals, opens the casks of biscuit, salt meat and dried peas and serves them as hot meals. Food grown far away comes to feed the province, the same meals from every cask."
   pp_tavern_takings: "Takings"

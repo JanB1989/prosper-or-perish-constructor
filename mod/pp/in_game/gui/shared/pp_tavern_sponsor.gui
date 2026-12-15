@@ -46,10 +46,7 @@ template pp_tavern_sponsor_card {
 			onclick = "[GetScriptedGui('pp_tavern_sponsor').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('pp_dir', MakeScopeFlag('up6')).End)]"
 		}
 	}
-	hbox = {
-		layoutpolicy_horizontal = expanding
-		spacing = 6
-		text_single = {
+	text_single = {
 			layoutpolicy_horizontal = expanding
 			align = left|nobaseline
 			text = "PP_TAVERN_SPONSOR_COST"
@@ -72,6 +69,10 @@ template pp_tavern_sponsor_card {
 				}
 			}
 		}
+	hbox = {
+		layoutpolicy_horizontal = expanding
+		spacing = 6
+		expand = {}
 		button_regular = {
 			size = { 100 24 }
 			text = "PP_TAVERN_SPONSOR_ALL"

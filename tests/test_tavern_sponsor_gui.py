@@ -102,3 +102,18 @@ def test_every_text_key_of_the_card_exists_and_none_is_left_over() -> None:
     defined = set(re.findall(r"(?m)^\s+(PP_TAVERN_SPONSOR_\w+):", loc))
     used = set(re.findall(r'"(PP_TAVERN_SPONSOR_\w+)"', gui))
     assert used == defined
+
+
+def test_the_tavern_texts_link_only_concepts_that_exist() -> None:
+    """A text with a link to a concept the game does not know fails to parse as a whole: the first card's tooltip
+    linked ``stored_food`` and never showed (error.log: Could not find data system function 'stored_food')."""
+    concepts: set[str] = set()
+    for root in (MOD_ROOT, _vanilla()):
+        for path in (root / "main_menu/common/game_concepts").glob("*.txt"):
+            text = path.read_text(encoding="utf-8-sig")
+            concepts |= set(re.findall(r"(?m)^(\w+)\s*=\s*\{", text))
+            for aliases in re.findall(r"alias\s*=\s*\{([^}]*)\}", text):
+                concepts |= set(aliases.split())
+    for path in (LOC, LOC.with_name("pp_tavern_fare_modifier_types_l_english.yml")):
+        links = set(re.findall(r"\[(\w+)\|[eE]\]", path.read_text(encoding="utf-8-sig")))
+        assert links and links <= concepts, sorted(links - concepts)

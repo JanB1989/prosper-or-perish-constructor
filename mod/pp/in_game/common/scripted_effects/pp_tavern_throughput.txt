@@ -10,6 +10,16 @@ pp_tavern_throughput = {
 	# Tavern build rule (pp_tavern_build_open) reads it, so a one-month dip does not start a Tavern.
 	if = {
 		limit = { has_variable = pp_tav_store_last }
+		# months in the average so far, 24 at most: until the window is full the average is the plain mean of the months
+		# seen (Jan, 2026-12-15: it fits from the first month instead of creeping up from 0 over two years)
+		if = {
+			limit = { NOT = { has_variable = pp_tav_bal_n } }
+			set_variable = { name = pp_tav_bal_n value = 0 }
+		}
+		if = {
+			limit = { var:pp_tav_bal_n < 24 }
+			set_variable = { name = pp_tav_bal_n value = { value = var:pp_tav_bal_n add = 1 } }
+		}
 		if = {
 			limit = { NOT = { has_variable = pp_tav_bal_avg } }
 			set_variable = { name = pp_tav_bal_avg value = 0 }
@@ -24,11 +34,14 @@ pp_tavern_throughput = {
 				min = { value = pp_stored_food_province_consumption multiply = -1 }
 			}
 		}
-		set_variable = { name = pp_tav_bal_avg value = { value = var:pp_tav_store_chg subtract = var:pp_tav_bal_avg divide = 24 add = var:pp_tav_bal_avg } }
+		set_variable = { name = pp_tav_bal_avg value = { value = var:pp_tav_store_chg subtract = var:pp_tav_bal_avg divide = var:pp_tav_bal_n add = var:pp_tav_bal_avg } }
 	}
 	else = {
-		# first refresh (new game, or a save from before 2026-12-15 evening, whose average read production + consumption)
-		set_variable = { name = pp_tav_bal_avg value = 0 }
+		# first refresh (new game, or a save from before 2026-12-15 evening, whose average read production + consumption):
+		# no change is known yet, so there is no average (the map mode shows grey, the build rule reads 0) and the count
+		# starts over
+		if = { limit = { has_variable = pp_tav_bal_avg } remove_variable = pp_tav_bal_avg }
+		set_variable = { name = pp_tav_bal_n value = 0 }
 		set_variable = { name = pp_tav_store_chg value = 0 }
 	}
 	set_variable = { name = pp_tav_store_last value = province_food }

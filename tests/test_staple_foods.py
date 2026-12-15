@@ -218,6 +218,8 @@ def test_tavern_veto_follows_the_build_rule() -> None:
     assert "value = pp_tavern_working_gap" in gap and "multiply = 24" in gap
     # the average follows the store's real change, a month of eating at most per month
     effect = (MOD_ROOT / "in_game/common/scripted_effects/pp_tavern_throughput.txt").read_text(encoding="utf-8-sig")
-    assert "subtract = var:pp_tav_store_last" in effect and "divide = 24" in effect
+    # a plain mean of the months seen until 24 are in (Jan: it fits from the first month), a 24-month average after
+    assert "subtract = var:pp_tav_store_last" in effect and "divide = var:pp_tav_bal_n" in effect
+    assert "limit = { var:pp_tav_bal_n < 24 }" in effect
     assert "value = pp_province_food_balance" not in effect
 

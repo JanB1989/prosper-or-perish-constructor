@@ -2,7 +2,7 @@
 saffron_croft = {
 is_foreign = no
 increase_per_level_cost = 0.03
-price = pp_saffron_croft_price
+price = pp_cg_plantations_2_price # estate_copay was pp_saffron_croft_price
 max_levels = farm_capacity_max_saffron_croft
 pop_type = laborers
 employment_size = 0.8   # [building_scaling.employment_cut] reference 1
@@ -91,12 +91,14 @@ modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
     local_migration_attraction = 0.003
 	local_saffron_output_modifier = -0.00688 # level scaling (config/level_scaling.toml)
+	local_nobles_estate_power = 0.005 # estate power (config/estate_power.toml)
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-ai_construct_weight = {
-    value = 0
-    add = pp_market_short_saffron
-}
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_saffron_croft
+		add = pp_market_short_saffron
+	}
 }
 # <<< eu5-building-pipeline:saffron_croft:building

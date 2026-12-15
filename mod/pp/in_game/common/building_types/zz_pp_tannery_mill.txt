@@ -68,6 +68,7 @@ ai_construct_weight = {
     value = 0
     if = { limit = { has_building = building_type:tannery_manufactory } add = 200 }
     divide = { value = scope:owner.monthly_income_total add = 10 }
+    add = pp_pb_tannery_mill
     add = pp_market_short_leather
 }
 	can_close = no # building_shutdown
@@ -75,6 +76,8 @@ ai_construct_weight = {
 	modifier = {
 		local_laborers_desired_pop = 4.64 # job_room
 		local_leather_output_modifier = 0.009 # level scaling (config/level_scaling.toml)
+		local_nobles_estate_power = 0.00725 # estate power (config/estate_power.toml)
 	}
+	price = pp_cg_forest_works_6_price # estate_copay
 }
 # <<< eu5-building-pipeline:tannery_mill:building

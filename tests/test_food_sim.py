@@ -44,7 +44,9 @@ def test_validator_reports_collapse_pinning_and_world_change(tmp_path):
 def test_tavern_rescues_the_short_pool_when_the_market_has_victuals(tmp_path):
     rules = fs.SimRules(harvest=False, starving_growth=-0.04)
     ps = pools()
-    ps[0].taverns = 1.0
+    # two levels: a Tavern's food is fixed per victual since 2026-12-15 (32 a level, 40 per victual); the old Serve's
+    # Province Food doubled in a starving province, so one level covered this pool's deficit of 40 a month
+    ps[0].taverns = 2.0
     ps[2].victuals_other_supply = 10.0
     rows = {r["province"]: r for r in fs.simulate(ps, rules)}
     assert not rows["short"]["collapsing"] and rows["short"]["tavern_food"] > 0
@@ -130,8 +132,7 @@ def test_tavern_fills_a_low_store_and_the_grange_packs_a_full_one():
     assert dear_grange.yard_profit(12.5, False) > 0 > dear_grange.yard_profit(11, False)
     for months in range(25):
         assert not (rules.tavern_profit(months, False) > 0 and rules.yard_profit(months, False) > 0), months
-    # a staffed Tavern takes the Grange's Surplus Sales away, and a starving province packs no victuals
-    assert rules.yard_profit(24, False, staffed_taverns=1.0) < 0
+    # a starving province packs no victuals (the staffed Tavern's Grange cut is gone since 2026-12-15)
     assert rules.yard_profit(0, True) == -rules.yard_fixed
     # 2026-11-28 (Jan: a weaker Yard, 0.932 -> 0.75 victuals a shipment): with the staples at their default price the
     # Yard needs victuals above 3.11 (2.50 before), so at the validator's 2.7 it no longer pays; in the runs it works

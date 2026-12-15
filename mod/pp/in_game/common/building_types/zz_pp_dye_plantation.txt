@@ -91,12 +91,15 @@ raw_modifier = {
 modifier = {
     local_migration_attraction = 0.003
     local_dyes_output_modifier = -0.00688 # level scaling (config/level_scaling.toml)
+    local_nobles_estate_power = 0.0032 # estate power (config/estate_power.toml)
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-ai_construct_weight = {
-    value = 0
-    add = pp_market_short_dyes
-}
+	price = pp_cg_plantations_1_price # estate_copay
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_dye_plantation
+		add = pp_market_short_dyes
+	}
 }
 # <<< eu5-building-pipeline:dye_plantation:building

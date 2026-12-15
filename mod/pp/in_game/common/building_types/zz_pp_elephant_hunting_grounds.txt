@@ -79,9 +79,9 @@ increase_per_level_cost = 0.018
 	modifier = {
 		local_ivory_output_modifier = -0.00973 # level scaling (config/level_scaling.toml)
 	}
-ai_construct_weight = {
-    value = 0
-    add = pp_market_short_ivory
-}
+	ai_construct_weight = {
+		value = 0
+		add = pp_market_short_ivory
+	}
 }
 # <<< eu5-building-pipeline:elephant_hunting_grounds:building

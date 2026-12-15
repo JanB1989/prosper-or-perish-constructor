@@ -4,7 +4,7 @@ REPLACE:fishing_village = {
     startup_ramp_target = rural_startup_ramp_target
     is_foreign = no
     increase_per_level_cost = 0.043
-    price = pp_fishing_village_price
+    price = pp_cg_farms_1_price # estate_copay was pp_fishing_village_price
     max_levels = fish_capacity_max_fishing_village
     pop_type = peasants
     category = village_category
@@ -18,7 +18,8 @@ REPLACE:fishing_village = {
     ai_construct_weight = {
         value = 0
         add = pp_food_urgency_weight
-    add = pp_market_short_fish
+        add = pp_pb_fishing_village
+        add = pp_market_short_fish
     }
     ai_forbid_shutdown = no
     location_potential = {
@@ -189,6 +190,7 @@ REPLACE:fishing_village = {
         local_laborers_desired_pop = 0.020
         local_soldiers_desired_pop = 0.010
         local_fish_output_modifier = -0.01 # level scaling (config/level_scaling.toml)
+        local_nobles_estate_power = 0.005 # estate power (config/estate_power.toml)
     }
     can_close = no # building_shutdown
     forbidden_for_estates = yes # building_shutdown

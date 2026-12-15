@@ -9,7 +9,8 @@ header (``port_building_view``), and
 for the market, the goods and markets ledgers and the trade-order goods picker the internal goods hidden
 (``port_internal_goods``), and in the market's goods rows a readable stockpile column (``port_market_stockpile``),
 and the Construction Plan's tab at the end of the top-left panel's tab row (``port_left_panel``), and in the advance
-tree a chip on every advance not yet researched that shows its research time in years (``port_technology_view``).
+tree a chip on every advance not yet researched that shows its research time in years (``port_technology_view``),
+and in the Economy view the Tavern sponsorship card above the maintenance sliders (``port_economy_view``).
 Everything else is vanilla, so whatever the game adds to these windows stays visible.
 
 ``location_window.gui`` is not handled here: it is generated from the World Builder export by the finalize step of
@@ -108,7 +109,7 @@ BUILD_PAYBACK_MIN_PROFIT = 0.05   # profit per level per month counted at least 
 # the mod's internal goods: accounting goods pinned at their price floor that no one trades or consumes (in_game/common/
 # goods/pp_goods_*.txt). The market, the goods ledger, the markets ledger's surplus/demand icons and the trade-order
 # goods picker skip them; tooltips, building panels and production methods still show them.
-INTERNAL_GOODS = ("offset", "logistics", "local_food", "province_food_sales", "pp_alms")
+INTERNAL_GOODS = ("offset", "logistics", "local_food", "province_food_sales", "pp_alms", "pp_tavern_fare", "pp_tavern_sales")
 INTERNAL_GOODS_TEMPLATE = "pp_hide_internal_goods"
 INTERNAL_GOODS_GUI = "shared/pp_internal_goods.gui"
 MARKET_GOODS = "panels/market/market_goods.gui"
@@ -1285,6 +1286,35 @@ def port_left_panel(t: str) -> str:
     return t[:end] + "\n\n" + m.group(1) + plan_tab(m.group(1)) + t[end:]
 
 
+# the Economy view: the Tavern sponsorship card above vanilla's remaining maintenance sliders (food among them; Jan,
+# 2026-12-15: the player's Tavern control sits next to the food slider). The card is the template pp_tavern_sponsor_card
+# (shared/pp_tavern_sponsor.gui, hand-kept). Vanilla's food slider is hidden (Jan, 2026-12-15: PP does not use it;
+# hidden, not removed, so it can come back by dropping FOOD_SLIDER_HIDE): the maintenance settings have no IsFood, so the
+# card is matched by its name against the food setting's own text key. Everything else stays vanilla.
+ECONOMY_VIEW = "economy_lateralview.gui"
+TAVERN_CARD_MARK = "### PP: Tavern sponsorship"
+MAINTENANCE_VISIBLE = ('visible = "[And3( MaintenanceSetting.ShowSlider, Or(MaintenanceSetting.IsVisible, '
+                       'EconomyView.UnusedMaintenanceSettingsVisible), Not(Or4(MaintenanceSetting.IsArmy, '
+                       'MaintenanceSetting.IsNavy, MaintenanceSetting.IsFort, MaintenanceSetting.IsCourt)))]"')
+FOOD_SLIDER_HIDE = ("Not(EqualTo_string(MaintenanceSetting.GetNameWithNoTooltip, "
+                    "Localize('FoodMaintenance_eco_view_no_tt')))")
+
+
+def port_economy_view(t: str) -> str:
+    what = f"vanilla {ECONOMY_VIEW}"
+    found = list(re.finditer(r"(?m)^([ \t]*)#remaining maintenance settings[^\n]*\n", t))
+    if len(found) != 1:
+        raise ValueError(f"{what}: expected 1 '#remaining maintenance settings' comment, found {len(found)}")
+    ind = found[0].group(1)
+    card = f"{ind}vbox = {{ {TAVERN_CARD_MARK}\n{ind}\tusing = pp_tavern_sponsor_card\n{ind}}}\n\n"
+    t = t[:found[0].start()] + card + t[found[0].start():]
+    if t.count(MAINTENANCE_VISIBLE) != 1:
+        raise ValueError(f"{what}: expected 1 maintenance slider visible line, found {t.count(MAINTENANCE_VISIBLE)}")
+    hidden = MAINTENANCE_VISIBLE.replace('visible = "[And3(', 'visible = "[And(And3(', 1).replace(
+        ')))]"', f'))), {FOOD_SLIDER_HIDE})]" # PP: food slider hidden', 1)
+    return t.replace(MAINTENANCE_VISIBLE, hidden)
+
+
 # the advance tree: research time at a glance (Jan, 2026-11-25). A line in the card of every advance the country has not
 # researched: years = the advance's research cost / (12 x the country's monthly research), green under FAST years (a plain 25-point advance at one research point a month takes 2.1),
 # yellow up to SLOW, red from SLOW. The cost comes from two global variable maps keyed by the advance that advance_research_cost.py
@@ -1527,6 +1557,7 @@ def ported(vanilla_game: Path, mod_root: Path) -> dict[str, str | None]:
     out[INTERNAL_GOODS_GUI] = internal_goods_gui(_read(vanilla_game / COOLTIP_TYPES))
     out[LEFT_PANEL] = port_left_panel(_read(vanilla_game / GUI / LEFT_PANEL))
     out[TECH_VIEW] = port_technology_view(_read(vanilla_game / GUI / TECH_VIEW))
+    out[ECONOMY_VIEW] = port_economy_view(_read(vanilla_game / GUI / ECONOMY_VIEW))
     out[ADVANCE_TIME_GUI] = advance_time_gui()
     for rel in RETIRED:
         out[rel] = None

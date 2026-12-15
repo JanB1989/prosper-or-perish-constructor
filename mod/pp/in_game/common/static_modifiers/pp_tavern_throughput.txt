@@ -1,0 +1,6 @@
+﻿# Tavern Service (2026-12-15): the province's Tavern controller sets it each month with a size
+# (scripted_effects/pp_tavern_throughput.txt). Only the Tavern has an establishment ramp, so the line moves nothing else.
+pp_tavern_service = {
+	game_data = { category = province }
+	local_pp_tavern_fare_establishment_speed = 1
+}

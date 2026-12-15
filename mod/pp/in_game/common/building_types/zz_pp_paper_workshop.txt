@@ -72,10 +72,13 @@ raw_modifier = {
 	modifier = {
 		local_burghers_desired_pop = 1 # job_room
 		local_paper_output_modifier = 0.012 # level scaling (config/level_scaling.toml)
+		local_burghers_estate_power = 0.005 # estate power (config/estate_power.toml)
 	}
-ai_construct_weight = {
-    value = 0
-    add = pp_market_short_paper
-}
+	price = pp_cg_learned_crafts_2_price # estate_copay
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_paper_workshop
+		add = pp_market_short_paper
+	}
 }
 # <<< eu5-building-pipeline:paper_workshop:building

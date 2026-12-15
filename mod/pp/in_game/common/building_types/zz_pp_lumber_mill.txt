@@ -4,7 +4,7 @@ audio_tier = 1
 startup_ramp_target = rural_startup_ramp_target
 is_foreign = no
 increase_per_level_cost = 0.047
-price = pp_lumber_mill_price
+price = pp_cg_forest_works_2_price # estate_copay was pp_lumber_mill_price
 max_levels = forest_capacity_max_lumber_mill
 pop_type = laborers
 
@@ -177,13 +177,15 @@ build_time = rural_build_time
     modifier = {
       local_laborers_desired_pop = 3.2 # job_room
       local_lumber_output_modifier = -0.01466 # level scaling (config/level_scaling.toml)
+      local_nobles_estate_power = 0.005 # estate power (config/estate_power.toml)
     }
     construction_demand = basic_construction_needs
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-ai_construct_weight = {
-    value = 0
-    add = pp_market_short_lumber
-}
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_lumber_mill
+		add = pp_market_short_lumber
+	}
 }
 # <<< eu5-building-pipeline:lumber_mill:building

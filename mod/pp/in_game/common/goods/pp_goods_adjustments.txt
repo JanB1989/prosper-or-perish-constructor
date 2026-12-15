@@ -10,7 +10,7 @@ TRY_INJECT:wool = {
 TRY_INJECT:wild_game = {
 	block_rgo_upgrade = yes
 	food = 0
-	transport_cost = 0.7 # 0.5; 2026-10-14, Jan: staples move between markets
+	transport_cost = 1 # 0.7; 2026-12-14, Jan: capacity per unit set by history against the games (pp_workspace/goods_trade_sim)
 }
 # Fur: winter, climate and topography demand come from config/pop_demand_regions.csv (pop_demand.py, 2026-12-08).
 # Importer markets (no own fur production) demand more, so fur travels. Ages 1-3 add demand (pp_age_adjustments.txt).
@@ -22,52 +22,53 @@ TRY_INJECT:fur = {
 TRY_INJECT:fish = {
 	block_rgo_upgrade = yes
 	food = 0
-	transport_cost = 0.7 # 1; 2026-10-14, Jan: staples move between markets
+	transport_cost = 1 # 0.7; 2026-12-14, Jan: capacity per unit set by history against the games (pp_workspace/goods_trade_sim)
 }
 TRY_INJECT:wheat = {
 	block_rgo_upgrade = yes
 	food = 0
-	transport_cost = 0.7 # 1; 2026-10-14, Jan: staples move between markets
+	transport_cost = 1 # 0.7; 2026-12-14, Jan: capacity per unit set by history against the games (pp_workspace/goods_trade_sim)
 }
 TRY_INJECT:maize = {
 	block_rgo_upgrade = yes
 	food = 0
-	transport_cost = 0.7 # 1; 2026-10-14, Jan: staples move between markets
+	transport_cost = 1 # 0.7; 2026-12-14, Jan: capacity per unit set by history against the games (pp_workspace/goods_trade_sim)
 }
 TRY_INJECT:rice = {
 	block_rgo_upgrade = yes
 	food = 0
-	transport_cost = 0.7 # 1; 2026-10-14, Jan: staples move between markets
+	transport_cost = 1 # 0.7; 2026-12-14, Jan: capacity per unit set by history against the games (pp_workspace/goods_trade_sim)
 }
 TRY_INJECT:millet = {
 	block_rgo_upgrade = yes
 	food = 0
-	transport_cost = 0.7 # 1; 2026-10-14, Jan: staples move between markets
+	transport_cost = 1 # 0.7; 2026-12-14, Jan: capacity per unit set by history against the games (pp_workspace/goods_trade_sim)
 }
 TRY_INJECT:legumes = {
 	block_rgo_upgrade = yes
 	food = 0
-	transport_cost = 1.0 # 2; 2026-10-14, Jan: staples move between markets
+	transport_cost = 1.5 # 1.0; 2026-12-14, Jan: capacity per unit set by history against the games (pp_workspace/goods_trade_sim)
 }
 # I need to check what i do with potato RGOs and see how they work out in NA
 TRY_INJECT:potato = {
 	block_rgo_upgrade = yes
 	food = 0
-	transport_cost = 0.7 # 1; 2026-10-14, Jan: staples move between markets
+	transport_cost = 1 # 0.7; 2026-12-14, Jan: capacity per unit set by history against the games (pp_workspace/goods_trade_sim)
 }
 TRY_INJECT:livestock = {
 	block_rgo_upgrade = yes
 	food = 0
+	transport_cost = 1.5 # vanilla value before; 2026-12-14, Jan: capacity per unit set by history against the games (pp_workspace/goods_trade_sim)
 }
 TRY_INJECT:olives = {
 	block_rgo_upgrade = yes
 	food = 0
-	transport_cost = 0.7 # 1; 2026-10-14, Jan: staples move between markets
+	transport_cost = 1 # 0.7; 2026-12-14, Jan: capacity per unit set by history against the games (pp_workspace/goods_trade_sim)
 }
 TRY_INJECT:fruit = {
 	block_rgo_upgrade = yes
 	food = 0
-	transport_cost = 1.0 # 2; 2026-10-14, Jan: staples move between markets
+	transport_cost = 1.5 # 1.0; 2026-12-14, Jan: capacity per unit set by history against the games (pp_workspace/goods_trade_sim)
 }
 TRY_INJECT:beeswax = {
 	block_rgo_upgrade = yes
@@ -79,11 +80,11 @@ TRY_INJECT:beeswax = {
 # crafts lost most slots to raw goods (establishment test run E: crafts traded between markets +52 %).
 TRY_INJECT:pepper = {
 	block_rgo_upgrade = yes
-	transport_cost = 1
+	transport_cost = 0.5 # 1; 2026-12-14, Jan: capacity per unit set by history against the games (pp_workspace/goods_trade_sim)
 }
 TRY_INJECT:incense = {
 	block_rgo_upgrade = yes
-	transport_cost = 1
+	transport_cost = 0.75 # 1; 2026-12-14, Jan: capacity per unit set by history against the games (pp_workspace/goods_trade_sim)
 }
 TRY_INJECT:saffron = {
 	block_rgo_upgrade = yes
@@ -109,7 +110,7 @@ TRY_INJECT:liquor = {
 	transport_cost = 0.5
 }
 TRY_INJECT:beer = {
-	transport_cost = 0.5
+	transport_cost = 1 # 0.5; 2026-12-14, Jan: capacity per unit set by history against the games (pp_workspace/goods_trade_sim)
 }
 TRY_INJECT:paper = {
 	transport_cost = 1
@@ -128,7 +129,7 @@ TRY_INJECT:lacquerware = {
 	transport_cost = 0.5
 }
 TRY_INJECT:pottery = {
-	transport_cost = 0.5
+	transport_cost = 1 # 0.5; 2026-12-14, Jan: capacity per unit set by history against the games (pp_workspace/goods_trade_sim)
 }
 TRY_INJECT:furniture = {
 	transport_cost = 0.5
@@ -160,6 +161,7 @@ TRY_INJECT:lumber = {
 }
 TRY_INJECT:saltpeter = {
 	block_rgo_upgrade = yes
+	transport_cost = 0.5 # vanilla value before; 2026-12-14, Jan: capacity per unit set by history against the games (pp_workspace/goods_trade_sim)
 }
 TRY_INJECT:coal = {
 	block_rgo_upgrade = yes
@@ -180,15 +182,16 @@ TRY_INJECT:fiber_crops = {
 }
 TRY_INJECT:gems = {
 	block_rgo_upgrade = yes
-	transport_cost = 1
+	transport_cost = 0.5 # 1; 2026-12-14, Jan: capacity per unit set by history against the games (pp_workspace/goods_trade_sim)
 }
 TRY_INJECT:medicaments = {
 	block_rgo_upgrade = yes
-	transport_cost = 1
+	transport_cost = 0.5 # 1; 2026-12-14, Jan: capacity per unit set by history against the games (pp_workspace/goods_trade_sim)
 }
 TRY_INJECT:silver = {
 	ai_rgo_expansion_priority = 0 # vanilla > 0 skips the AI's profit-margin gate for every producer (2026-10-09)
 	block_rgo_upgrade = yes
+	transport_cost = 1 # vanilla value before; 2026-12-14, Jan: capacity per unit set by history against the games (pp_workspace/goods_trade_sim)
 }
 TRY_INJECT:alum = {
 	block_rgo_upgrade = yes
@@ -200,6 +203,7 @@ TRY_INJECT:clay = {
 }
 TRY_INJECT:copper = {
 	block_rgo_upgrade = yes
+	transport_cost = 0.75 # vanilla value before; 2026-12-14, Jan: capacity per unit set by history against the games (pp_workspace/goods_trade_sim)
 }
 TRY_INJECT:cotton = {
 	block_rgo_upgrade = yes
@@ -209,6 +213,7 @@ TRY_INJECT:goods_gold = {
 	ai_rgo_expansion_priority = 0 # vanilla > 0 skips the AI's profit-margin gate for every producer (2026-10-09)
 	block_rgo_upgrade = yes
 	default_market_price = 9 # 8
+	transport_cost = 1 # vanilla value before; 2026-12-14, Jan: capacity per unit set by history against the games (pp_workspace/goods_trade_sim)
 }
 TRY_INJECT:horses = {
 	block_rgo_upgrade = yes
@@ -217,6 +222,7 @@ TRY_INJECT:horses = {
 }
 TRY_INJECT:ivory = {
 	block_rgo_upgrade = yes
+	transport_cost = 0.5 # vanilla value before; 2026-12-14, Jan: capacity per unit set by history against the games (pp_workspace/goods_trade_sim)
 }
 TRY_INJECT:lead = {
 	block_rgo_upgrade = yes
@@ -246,6 +252,7 @@ TRY_INJECT:sugar = {
 }
 TRY_INJECT:tin = {
 	block_rgo_upgrade = yes
+	transport_cost = 0.75 # vanilla value before; 2026-12-14, Jan: capacity per unit set by history against the games (pp_workspace/goods_trade_sim)
 }
 TRY_INJECT:tobacco = {
 	block_rgo_upgrade = yes
@@ -256,7 +263,7 @@ TRY_INJECT:amber = {
 }
 TRY_INJECT:cloves = {
 	block_rgo_upgrade = yes
-	transport_cost = 1
+	transport_cost = 0.5 # 1; 2026-12-14, Jan: capacity per unit set by history against the games (pp_workspace/goods_trade_sim)
 }
 TRY_INJECT:cocoa = {
 	block_rgo_upgrade = yes
@@ -280,9 +287,11 @@ TRY_INJECT:camels = {
 }
 TRY_INJECT:pearls = {
 	block_rgo_upgrade = yes
+	transport_cost = 0.5 # vanilla value before; 2026-12-14, Jan: capacity per unit set by history against the games (pp_workspace/goods_trade_sim)
 }
 TRY_INJECT:tea = {
 	block_rgo_upgrade = yes
+	transport_cost = 0.5 # vanilla value before; 2026-12-14, Jan: capacity per unit set by history against the games (pp_workspace/goods_trade_sim)
 }
 
 # Final craft goods without another adjustment: transport cost 0.5 (2026-10-06, see above).
@@ -307,4 +316,11 @@ TRY_INJECT:masonry = {
 # Slaves (2026-12-11, Jan): 0.6 capacity a unit (vanilla 1), so the Atlantic crossing takes less merchant capacity
 TRY_INJECT:slaves_goods = {
 	transport_cost = 0.6
+}
+# 2026-12-14, Jan: capacity per unit set by history against the games (pp_workspace/goods_trade_sim)
+TRY_INJECT:tar = {
+	transport_cost = 0.75 # 1
+}
+TRY_INJECT:steel = {
+	transport_cost = 0.75 # 1
 }

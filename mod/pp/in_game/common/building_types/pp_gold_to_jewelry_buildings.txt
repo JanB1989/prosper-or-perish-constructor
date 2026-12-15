@@ -47,6 +47,7 @@ REPLACE:urban_parliament_seat = {
 	}
 	construction_demand = pp_capital_jewelry_construction
 	ai_forbid_shutdown = yes # building_shutdown
+	price = pp_cg_offices_1_price # estate_copay
 }
 
 REPLACE:chancery = {
@@ -115,6 +116,7 @@ REPLACE:chancery = {
 	}
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	price = pp_cg_offices_1_price # estate_copay
 }
 
 REPLACE:provincial_chancery = {
@@ -149,6 +151,7 @@ REPLACE:provincial_chancery = {
 	construction_demand = town_building_construction
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	price = pp_cg_offices_1_price # estate_copay
 }
 
 REPLACE:house_of_parliament = {
@@ -206,6 +209,7 @@ REPLACE:house_of_parliament = {
 	construction_demand = pp_early_capital_jewelry_construction
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	price = pp_cg_courts_3_price # estate_copay
 }
 
 REPLACE:royal_court = {
@@ -260,6 +264,7 @@ REPLACE:royal_court = {
 	construction_demand = pp_early_capital_jewelry_construction
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	price = pp_cg_courts_1_price # estate_copay
 }
 
 REPLACE:royal_garden = {
@@ -309,6 +314,7 @@ REPLACE:royal_garden = {
 	construction_demand = pp_prestige_jewelry_construction
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	price = pp_cg_courts_1_price # estate_copay
 }
 
 REPLACE:local_governor = {
@@ -387,6 +393,7 @@ REPLACE:local_governor = {
 		local_proximity_source = 80
 	}
 	can_close = no # building_shutdown
+	price = pp_cg_courts_1_price # estate_copay
 }
 
 REPLACE:naval_governor = {
@@ -461,6 +468,7 @@ REPLACE:naval_governor = {
 		local_proximity_source = 80
 	}
 	can_close = no # building_shutdown
+	price = pp_cg_courts_1_price # estate_copay
 }
 
 REPLACE:funduq = {
@@ -514,6 +522,7 @@ REPLACE:funduq = {
 	}
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	price = pp_cg_trade_1_price # estate_copay
 }
 
 REPLACE:republican_assembly = {
@@ -569,6 +578,7 @@ REPLACE:republican_assembly = {
 	construction_demand = pp_early_capital_jewelry_construction
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	price = pp_cg_courts_1_price # estate_copay
 }
 
 REPLACE:caravan_stop = {
@@ -684,6 +694,7 @@ REPLACE:chieftain_hall = {
 	construction_demand = pp_early_capital_jewelry_construction
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	price = pp_cg_courts_1_price # estate_copay
 }
 
 REPLACE:khan_ordu = {
@@ -747,6 +758,7 @@ REPLACE:khan_ordu = {
 	construction_demand = pp_early_capital_jewelry_construction
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	price = pp_cg_courts_1_price # estate_copay
 }
 
 REPLACE:patrician_hall = {
@@ -814,6 +826,7 @@ REPLACE:patrician_hall = {
 	}
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	price = pp_cg_offices_1_price # estate_copay
 }
 
 REPLACE:sacred_council = {
@@ -878,6 +891,7 @@ REPLACE:sacred_council = {
 	construction_demand = pp_early_capital_jewelry_construction
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	price = pp_cg_temples_2_price # estate_copay
 }
 
 REPLACE:itinerant_court_seat = {
@@ -947,4 +961,5 @@ REPLACE:itinerant_court_seat = {
 		}
 	}
 	construction_demand = pp_early_capital_jewelry_construction
+	price = pp_cg_courts_1_price # estate_copay
 }

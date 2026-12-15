@@ -34,13 +34,14 @@ modifier = {
 	local_burghers_desired_pop = 1 # job_room
     local_cloth_output_modifier = 0.05
 	local_silk_output_modifier = 0.0048 # level scaling (config/level_scaling.toml)
+	local_burghers_estate_power = 0.005 # estate power (config/estate_power.toml)
 }
 custom_tags = {
     unique_palace
 }
 # Non-raw producer: double price and triple level cost (2026-09-30, urbanisation brake).
 increase_per_level_cost = 0.146
-price = pp_ablaq_palace_price
+price = pp_cg_textiles_1_price # estate_copay was pp_ablaq_palace_price
 unique_production_methods = {
     pp_ablaq_palace_ablaq_palace_maintenance = {
         icon_type = building_type
@@ -66,9 +67,10 @@ unique_production_methods = {
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-ai_construct_weight = {
-    value = 0
-    add = pp_market_short_silk
-}
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_ablaq_palace
+		add = pp_market_short_silk
+	}
 }
 # <<< eu5-building-pipeline:ablaq_palace:building

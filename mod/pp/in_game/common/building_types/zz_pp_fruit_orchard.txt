@@ -4,7 +4,7 @@ REPLACE:fruit_orchard = {
     startup_ramp_target = rural_startup_ramp_target
     is_foreign = no
     increase_per_level_cost = 0.027
-    price = pp_fruit_orchard_price
+    price = pp_cg_farms_1_price # estate_copay was pp_fruit_orchard_price
     pop_type = peasants
     max_levels = farm_capacity_max_fruit_orchard
     employment_size = 1.25
@@ -18,7 +18,8 @@ REPLACE:fruit_orchard = {
     ai_construct_weight = {
         value = 0
         add = pp_food_urgency_weight
-    add = pp_market_short_fruit
+        add = pp_pb_fruit_orchard
+        add = pp_market_short_fruit
     }
     ai_forbid_shutdown = no
     location_potential = {
@@ -126,6 +127,7 @@ REPLACE:fruit_orchard = {
         local_monthly_food = 1.228   # 2026-11-28 (Jan's food set): x0.9, was 1.75
         local_food_capacity = 50
         local_fruit_output_modifier = -0.00289 # level scaling (config/level_scaling.toml)
+        local_nobles_estate_power = 0.005 # estate power (config/estate_power.toml)
     }
     can_close = no # building_shutdown
     forbidden_for_estates = yes # building_shutdown

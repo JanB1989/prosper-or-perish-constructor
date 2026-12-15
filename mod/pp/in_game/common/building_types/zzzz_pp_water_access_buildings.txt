@@ -253,6 +253,7 @@ REPLACE:pirate_tavern = {
 		local_manpower = 0.001
 		local_pop_join_rebel_threshold = -0.02
 	}
+	price = pp_cg_military_1_price # estate_copay
 }
 
 REPLACE:lazaretto = {
@@ -287,6 +288,7 @@ REPLACE:lazaretto = {
 	}
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	price = pp_cg_hospitals_3_price # estate_copay
 }
 
 REPLACE:trade_company_harbor = {
@@ -529,6 +531,7 @@ REPLACE:north_sea_shipyards = {
 	construction_demand = port_building_construction
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	price = pp_cg_military_4_price # estate_copay
 }
 
 REPLACE:kilwan_shipwrights = {
@@ -566,6 +569,7 @@ REPLACE:kilwan_shipwrights = {
 	}
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	price = pp_cg_ports_1_price # estate_copay
 }
 
 REPLACE:brethren_marsh = {
@@ -631,6 +635,7 @@ REPLACE:brethren_marsh = {
 	construction_demand = port_building_construction
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	price = pp_cg_ports_1_price # estate_copay
 }
 
 REPLACE:korean_gunnery_coastal_defense = {
@@ -660,6 +665,7 @@ REPLACE:korean_gunnery_coastal_defense = {
 		hostile_fleet_attrition = 1
 		building_owner_maritime_presence = 0.025
 	}
+	price = pp_cg_forts_2_price # estate_copay
 }
 
 REPLACE:coastal_settlements = {
@@ -711,4 +717,5 @@ REPLACE:coastal_settlements = {
 	}
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	price = pp_cg_settlements_2_price # estate_copay
 }

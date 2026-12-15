@@ -1,0 +1,64 @@
+﻿# Trade Missions: triggers (expedition_types/pp_trade_missions.txt). Root = the mission's country. The coast triggers
+# (pp_tm_loc_<coast>, pp_tm_present_<coast>, pp_tm_frontier_<coast>, pp_tm_has_frontier) are generated:
+# scripted_triggers/pp_trade_mission_coasts.txt.
+
+# Location scope: a port where a mission may ask for a charter: a market centre with a harbour, town rank or more,
+# owned by a country that is not us, not our subject or overlord, not at war or rivalry with us.
+pp_tm_host_site = {
+	is_market_center = yes
+	is_port = yes
+	# the northern Caspian shore: ports no fleet from the open sea reaches
+	NOR = {
+		area = area:astrakhan_area
+		area = area:lower_yik_area
+	}
+	NOT = { location_rank = location_rank:rural_settlement }
+	has_owner = yes
+	owner = {
+		NOT = { this = root }
+		NOT = { is_subject_of = root }
+		NOT = { ROOT = { is_subject_of = prev } }
+		NOT = { is_at_war_with = root }
+		NOT = { is_rival_of = root }
+		NOT = { ROOT = { is_rival_of = prev } }
+	}
+}
+
+# Location scope: the owner has not turned a mission of ours away in the last years (pp_tm_refuse sets the mark).
+pp_tm_not_refused = {
+	owner = {
+		trigger_if = {
+			limit = { has_variable = pp_tm_refused }
+			NOT = { var:pp_tm_refused = root }
+		}
+	}
+}
+
+# Arrival hook (scope:location, scope:expedition): the fleet stands on the port it sailed for.
+pp_tm_at_target = {
+	scope:expedition = {
+		has_variable = pp_tm_target
+		NOT = { has_variable = pp_tm_homeward }
+	}
+	scope:location = scope:expedition.var:pp_tm_target
+}
+
+# Arrival hook: the fleet is back in the home port it set out from.
+pp_tm_home_again = {
+	scope:expedition = {
+		has_variable = pp_tm_homeward
+		has_variable = pp_tm_home_port
+	}
+	scope:location = scope:expedition.var:pp_tm_home_port
+}
+
+# Country scope: a ship of the navy can be given up to the sea without leaving us without ships (at least four ships,
+# a fleet of two or more ships that is not in battle).
+pp_tm_can_lose_ship = {
+	navy_size > 3
+	any_unit = {
+		is_navy = yes
+		in_combat = no
+		any_sub_unit = { count >= 2 }
+	}
+}

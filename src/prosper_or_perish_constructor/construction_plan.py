@@ -1898,7 +1898,7 @@ def apply(repo: Path, project: Path, mod_root: Path, vanilla_root: Path, write: 
     result.farm_lines = lines
     result.logistics = list(config.logistics_order)
 
-    short = market_short_weight.apply(project, mod_root, vanilla_root, write=False)
+    short = market_short_weight.main_goods(project, mod_root, vanilla_root)
     # the hunger rule's candidates: crop farm lines and every other staple food maker (orchards, fisheries, herds,
     # forest villages), one bucket ranked by payback (Jan 2026-11-08)
     food_lines, _ = staple_food_lines(repo, mod_root, lines, farm_goods, short.main_good,

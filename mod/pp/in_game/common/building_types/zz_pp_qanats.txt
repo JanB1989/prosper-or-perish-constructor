@@ -9,7 +9,7 @@ max_levels = pp_wb_cap_qanats
 increase_per_level_cost = 0.032
 pop_type = laborers
 employment_size = 0
-price = pp_qanats_price
+price = pp_cg_land_works_4_price # estate_copay was pp_qanats_price
 category = infrastructure_category
 custom_tags = { pp_food_security_priority pp_water_control_priority }
 icon = qanats
@@ -58,5 +58,9 @@ modifier = {
 forbidden_for_estates = no
 ai_forbid_shutdown = yes
 	can_close = no # building_shutdown
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_qanats
+	}
 }
 # <<< eu5-building-pipeline:qanats:building

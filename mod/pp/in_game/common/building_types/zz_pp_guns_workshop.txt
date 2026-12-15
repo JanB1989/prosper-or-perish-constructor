@@ -105,6 +105,7 @@ construction_demand = workshop_construction
 modifier = {
 	local_burghers_desired_pop = 1.148 # job_room
 	local_firearms_output_modifier = 0.015 # level scaling (config/level_scaling.toml)
+	local_burghers_estate_power = 0.00574 # estate power (config/estate_power.toml)
 }
 custom_tags = {
     workshop
@@ -119,9 +120,11 @@ ai_construct_weight = {
     value = 0
     if = { limit = { has_building = building_type:gun_smith } add = 200 }
     divide = { value = scope:owner.monthly_income_total add = 10 }
+    add = pp_pb_guns_workshop
     add = pp_market_short_firearms
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
+	price = pp_cg_arms_4_price # estate_copay
 }
 # <<< eu5-building-pipeline:guns_workshop:building

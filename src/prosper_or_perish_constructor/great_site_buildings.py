@@ -284,7 +284,7 @@ def apply(repo: Path, project: Path, mod_root: Path, vanilla_root: Path, write: 
     site_goods = {site.good for site in sites}
     level_goods = {site.good for site in sites if gsd.extra_levels(site, config, stacks) > 0}
     legendary = {site.good for site in sites if site.tier == LEGENDARY}
-    main = market_short_weight.apply(project, mod_root, vanilla_root, write=False).main_good
+    main = market_short_weight.main_goods(project, mod_root, vanilla_root).main_good
     ages = gsd.building_ages(mod_root, vanilla_root)
     owners = bf.owner_blocks(mod_root, vanilla_root)
     triggers = Triggers(mod_root)

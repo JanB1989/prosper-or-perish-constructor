@@ -2,7 +2,7 @@
 nursery_orchard = {
 is_foreign = no
 increase_per_level_cost = 0.027
-price = pp_nursery_orchard_price
+price = pp_cg_farms_2_price # estate_copay was pp_nursery_orchard_price
 pop_type = peasants
 max_levels = farm_capacity_max_nursery_orchard
 employment_size = 1.25
@@ -22,6 +22,7 @@ ai_construct_weight = {
     divide = { value = scope:owner.monthly_income_total add = 10 }
     # the AI answers a low province store (pp_food_urgency_weight, flat)
     add = pp_food_urgency_weight
+    add = pp_pb_nursery_orchard
     add = pp_market_short_fruit
 }
 ai_forbid_shutdown = no
@@ -138,6 +139,8 @@ modifier = {
     local_monthly_food = 3.15
     local_food_capacity = 50
     local_fruit_output_modifier = 0.00075 # level scaling (config/level_scaling.toml)
+    local_nobles_estate_power = 0.0035 # estate power (config/estate_power.toml)
+    local_peasants_estate_power = 0.0015 # estate power (config/estate_power.toml)
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown

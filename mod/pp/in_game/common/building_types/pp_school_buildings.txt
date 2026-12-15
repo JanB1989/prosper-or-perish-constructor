@@ -34,7 +34,7 @@ pp_village_school = {
 
 	# 2026-11-29: its own price, 60 gold for the first level, +25 % of that (15) per level standing: 60, 75 ... 165
 	# (prices/pp_school_prices.txt; the age-2 price 225 for every level until then). Estates pay twice the base, 120.
-	price = pp_village_school_price
+	price = pp_cg_schools_2_price # estate_copay was pp_village_school_price
 	increase_per_level_cost = 0.25
 
 	ai_construct_weight = {
@@ -87,7 +87,7 @@ pp_trade_school = {
 
 	# 2026-11-29 half steps: its own price, 60 gold for the first level, +25 % (15) per level standing (the age-2 price
 	# 225 for every level until then).
-	price = pp_trade_school_price
+	price = pp_cg_town_culture_1_price # estate_copay was pp_trade_school_price
 	increase_per_level_cost = 0.25
 
 	# education pyramid 2026-11-27 (Jan): the burghers' school stands on the commoners' school.
@@ -160,7 +160,7 @@ pp_academy_of_sciences = {
 
 	# 2026-11-28 (Jan): its own price, rising with every level (was expensive = yes: the age's expensive price, 7,200 in
 	# age 5 and 11,250 in age 6, the same for every level)
-	price = pp_academy_of_sciences_price
+	price = pp_cg_schools_7_price # estate_copay was pp_academy_of_sciences_price
 	increase_per_level_cost = 0.4 # 2026-12-12 (Jan: more cost scaling, a dearer first level): level n costs 3,000 + 1,200 x (n - 1) (0.2 from 2026-11-29: 2,500 + 500 x (n - 1); (1.0 from the night of 2026-11-28, 10,000 x n; 0.5 before)
 
 	forbidden_for_estates = yes

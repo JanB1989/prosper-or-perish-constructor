@@ -1,0 +1,432 @@
+"""Payback weight per tier: every tier of every upgrade line (``obsolete = <predecessor>``) is scored by its own numbers.
+
+Reads the compiled mod (building_types, script_values/pp_payback_weight.txt, prices) and the pass's own inputs
+(constructor.toml [payback_weight], config/estate_copay.toml, artifacts/data/estate_copay/groups.csv). For every
+building with a term it checks that the term exists, is the last thing in the builder's weight, reads that tier's own
+methods, its own price and its own Province Food. The second half holds the defects found in the audit of 2026-12-14
+(land food per tier, food alone only where the weight follows the price, one reading per line, upgrades at the upgrade
+price and by their gain, the price of the next level, the Tavern's food), fixed the same day; they stay as regression
+tests and two of them evaluate the generated script.
+"""
+
+from __future__ import annotations
+
+import csv
+import re
+from functools import lru_cache
+from pathlib import Path
+
+import pytest
+
+from prosper_or_perish_constructor import construction_plan as cp
+from prosper_or_perish_constructor import estate_copay as ec
+from prosper_or_perish_constructor import payback_weight as pw
+from prosper_or_perish_constructor import production_gate as pg
+
+REPO = Path(__file__).resolve().parents[1]
+PROJECT = REPO / "constructor.toml"
+MOD = REPO / "mod" / "pp"
+VALUES = MOD / pw.OUTPUT
+GROUPS = REPO / "artifacts" / "data" / "estate_copay" / "groups.csv"
+HELPERS = ("now_", "est_", "s_", "m_", "food_worth", "people_worth")
+
+pytestmark = pytest.mark.skipif(not VALUES.is_file() or not GROUPS.is_file(), reason="mod not built")
+
+
+# ---------------------------------------------------------------------------------------------------------- inputs
+
+
+@lru_cache(maxsize=1)
+def _vanilla() -> Path:
+    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
+
+    return vanilla_root(REPO, PROJECT)
+
+
+@pytest.fixture(scope="module")
+def db() -> dict[str, tuple[dict[str, str], str]]:
+    if not (_vanilla() / "game").is_dir():
+        pytest.skip("no vanilla game copy")
+    return cp._database(MOD, _vanilla(), cp.BUILDING_TYPES)
+
+
+@pytest.fixture(scope="module")
+def prices() -> dict[str, tuple[dict[str, str], str]]:
+    return cp._database(MOD, _vanilla(), ec.PRICES)
+
+
+@pytest.fixture(scope="module")
+def config() -> pw.Config:
+    return pw.load_config(PROJECT)
+
+
+@pytest.fixture(scope="module")
+def text() -> str:
+    return VALUES.read_text(encoding="utf-8-sig")
+
+
+@pytest.fixture(scope="module")
+def blocks(text) -> dict[str, str]:
+    return {m.group(1): m.group(2) for m in re.finditer(r"^(pp_pb_\w+) = \{\n(.*?)^\}", text, re.M | re.S)}
+
+
+@pytest.fixture(scope="module")
+def terms(blocks) -> dict[str, str]:
+    """building -> its term block (pp_pb_<building>)."""
+    return {name[len(pw.PREFIX):]: body for name, body in blocks.items() if not name[len(pw.PREFIX):].startswith(HELPERS)}
+
+
+@pytest.fixture(scope="module")
+def groups() -> dict[str, dict[str, str]]:
+    return {row["building"]: row for row in csv.DictReader(GROUPS.open(encoding="utf-8"))}
+
+
+@pytest.fixture(scope="module")
+def chains(db) -> list[tuple[str, str]]:
+    """(predecessor, upgrade) for every top-level ``obsolete`` line of a compiled building."""
+    return [(old, name) for name, (_keys, body) in sorted(db.items()) for old in _obsolete(body) if old in db]
+
+
+def _obsolete(body: str) -> list[str]:
+    found, depth = [], 0
+    for line in cp._strip_comments(body).splitlines():
+        if depth == 0:
+            match = re.match(r"\s*obsolete\s*=\s*(\w+)", line)
+            if match:
+                found.append(match.group(1))
+        depth += line.count("{") - line.count("}")
+    return found
+
+
+def _weight(body: str) -> str | None:
+    """The effective (last top-level) ai_construct_weight block of a merged building body."""
+    clean = cp._strip_comments(body)
+    found = None
+    for match in re.finditer(r"(?m)^\s*ai_construct_weight\s*=\s*\{", clean):
+        head = clean[:match.start()]
+        if head.count("{") != head.count("}"):
+            continue
+        depth, index = 1, match.end()
+        while depth:
+            depth += {"{": 1, "}": -1}.get(clean[index], 0)
+            index += 1
+        found = clean[match.end():index - 1]
+    return found
+
+
+def _names(text: str, ref: str) -> bool:
+    return re.search(rf"{re.escape(ref)}\b", text) is not None
+
+
+def _gold(term: str) -> float:
+    return float(re.search(r"multiply = ([0-9.]+)\n\t\t\}", term).group(1))
+
+
+def _food(term: str) -> float:
+    found = re.search(r"add = \{ value = ([0-9.]+) multiply = pp_pb_food_worth \}", term)
+    return float(found.group(1)) if found else 0.0
+
+
+def _food_only(name: str, term: str) -> bool:
+    return f"add = {pw.PREFIX}now_{name}" not in term
+
+
+def _sum_flat(body: str, key: str) -> float:
+    return sum(float(x) for x in re.findall(rf"\b{key}\s*=\s*(-?[0-9.]+)", cp._strip_comments(body)))
+
+
+def _slots(db, name: str) -> list[pg.Slot]:
+    return pg.body_slots(db[name][1], name)[0]
+
+
+# ------------------------------------------------------------------------------------------- what is correct today
+
+
+def test_every_grouped_producer_and_every_tier_of_its_line_has_the_term(db, terms, groups, chains):
+    copay = ec.load_config(REPO, PROJECT)
+    missing = sorted(name for name, row in groups.items()
+                     if row["group"] and (row["good"] or row["group"] in copay.payback_groups)
+                     and name not in copay.no_weight and name not in terms)
+    assert not missing, f"grouped producers without a payback term: {missing}"
+    # a line is scored whole: an upgrade of a scored building (and the predecessor of a scored upgrade) is scored too
+    split = sorted((old, new) for old, new in chains if (old in terms) != (new in terms))
+    assert not split, f"upgrade lines with a term on one tier only: {split}"
+    # and the building names the term in its weight
+    unnamed = sorted(name for name in terms if f"add = {pw.PREFIX}{name}" not in (_weight(db[name][1]) or ""))
+    assert not unnamed, f"terms no building weight reads: {unnamed}"
+
+
+def test_the_term_is_last_in_the_weight_after_any_divide(db, terms):
+    """Only plain adds may follow (the short-market term, written after it by construct_weight.py) and the farms'
+    veto (a top-level if that multiplies by 0, which must zero the term too); nothing else that multiplies or divides."""
+    wrong = {}
+    for name in terms:
+        weight = _weight(db[name][1]) or ""
+        index = weight.find(f"add = {pw.PREFIX}{name}")
+        rest = re.sub(r"add = pp_market_short_\w+", "", weight[index + len(f"add = {pw.PREFIX}{name}"):])
+        rest = re.sub(r"#[^\n]*", "", rest)
+        rest = re.sub(r"if = \{ limit = \{[^\n]*\} multiply = 0 subtract = 10000 \}", "", rest).strip()
+        if index < 0 or rest:
+            wrong[name] = rest[:80] or "term missing"
+    assert not wrong, f"something other than a plain add follows the term: {wrong}"
+
+
+def test_the_term_reads_the_tiers_own_list_price(db, prices, terms):
+    wrong = {}
+    for name, term in terms.items():
+        key = db[name][0].get("price", "")
+        gold = float(prices[key][0]["gold"]) if key in prices and "gold" in prices[key][0] else None
+        if gold is None or abs(gold - _gold(term)) > 1e-6:
+            wrong[name] = (key, gold, _gold(term))
+    assert not wrong, f"term gold is not the building's own price key gold: {wrong}"
+
+
+def test_the_estimate_reads_the_tiers_own_methods_slot_by_slot(db, blocks, terms):
+    """pp_pb_m_<b>_<slot>_<n> are exactly the building's own producing methods (good, output, inputs, gate) in that
+    slot, a slot with an empty method floors at 0, and the estimate adds every slot (all slots run)."""
+    wrong: list[str] = []
+    for name, term in terms.items():
+        if _food_only(name, term):
+            assert f"{pw.PREFIX}est_{name}" not in blocks, name
+            continue
+        est = blocks.get(f"{pw.PREFIX}est_{name}", "")
+        added = re.findall(rf"add = {pw.PREFIX}s_{name}_(\d+)", est)
+        for s_index, slot in enumerate(_slots(db, name), 1):
+            producing = [m for m in slot.methods if m.produced or m.inputs]
+            if not producing:
+                continue
+            if str(s_index) not in added:
+                wrong.append(f"{name} slot {s_index} not added")
+            slot_block = blocks.get(f"{pw.PREFIX}s_{name}_{s_index}", "")
+            if ("min = 0" in slot_block) != (len(producing) < len(slot.methods)):
+                wrong.append(f"{name} slot {s_index}: empty-method floor wrong")
+            for m_index, method in enumerate(producing, 1):
+                body = blocks.get(f"{pw.PREFIX}m_{name}_{s_index}_{m_index}")
+                if body is None:
+                    wrong.append(f"{name} {method.name}: no method value")
+                    continue
+                made = re.search(r'goods:(\w+)\)" multiply = \{[^}]*\} multiply = ([0-9.e-]+) \}', body)
+                if method.produced:
+                    if not made or made.group(1) != method.produced or abs(float(made.group(2)) - (method.output or 0)) > 1e-4:
+                        wrong.append(f"{name} {method.name}: output {made and made.groups()} vs {method.produced} {method.output}")
+                inputs = {g: float(a) for g, a in re.findall(r'subtract = \{ value = "market.market_price\(goods:(\w+)\)" multiply = ([0-9.e-]+) \}', body)}
+                own = {g: a for g, a in method.inputs.items()}
+                if set(inputs) != set(own) or any(abs(inputs[g] - own[g]) > 1e-4 for g in own):
+                    wrong.append(f"{name} {method.name}: inputs {inputs} vs {own}")
+                if (method.location_allow is not None) != ("limit = {" in body):
+                    wrong.append(f"{name} {method.name}: location gate not carried")
+    assert not wrong, "\n".join(wrong[:30])
+
+
+def test_no_legacy_method_and_no_market_leg_is_read_in_place_of_the_tiers_own_method(db, terms):
+    """Old Ways (pp_<b>_legacy_*) sit in the same slot as the tier's own methods: the slot's best at a normal price set
+    (goods at default, labour at a quarter of default, where 80 % of markets sit) must be an own method. The Market leg
+    is its own one-method slot, which always runs, so counting it is right."""
+    goods = cp._database(MOD, _vanilla(), Path("in_game/common/goods"))
+    price = {g: float(k["default_market_price"]) for g, (k, _b) in goods.items() if "default_market_price" in k}
+    price["manual_labor"] = price.get("manual_labor", 5.0) * 0.25
+    legacy, mixed_leg = [], []
+    for name, term in terms.items():
+        if _food_only(name, term):
+            continue
+        for slot in _slots(db, name):
+            names = [m.name for m in slot.methods]
+            if any(n.endswith("_market_sales") for n in names) and len(names) > 1:
+                mixed_leg.append(name)
+            best = max(((price.get(m.produced, 0.0) * (m.output or 0.0) if m.produced else 0.0)
+                        - sum(price.get(g, 0.0) * a for g, a in m.inputs.items()), m.name)
+                       for m in slot.methods if (m.produced or m.inputs) and m.location_allow is None) if any(
+                (m.produced or m.inputs) and m.location_allow is None for m in slot.methods) else (0, "")
+            if "_legacy_" in best[1]:
+                legacy.append((name, best[1]))
+    assert not legacy, f"an Old Ways method is the slot's best: {legacy}"
+    assert not mixed_leg, f"a Market leg shares a slot with other methods: {mixed_leg}"
+
+
+def _unpacks_victuals(db, name: str) -> bool:
+    return any(m.produced in (pw.FOOD_GOOD, "pp_tavern_fare") and "victuals" in m.inputs  # Tavern Fare since 2026-12-15
+               for slot in _slots(db, name) for m in slot.methods)
+
+
+def test_the_term_reads_the_tiers_own_province_food(db, terms, config, groups):
+    """Food = each slot's best Province Food method (no gate) + every flat local_monthly_food line of that tier. A
+    building that makes its Province Food out of victuals (the Tavern) counts none: test_the_tavern_counts_no_food."""
+    wrong = {}
+    for name, term in terms.items():
+        if groups.get(name, {}).get("group") in config.land_groups or _unpacks_victuals(db, name):
+            continue
+        own = sum(max(((m.output or 0.0) for m in slot.methods if m.produced == pw.FOOD_GOOD and m.location_allow is None),
+                      default=0.0) for slot in _slots(db, name))
+        own += max(_sum_flat(db[name][1], "local_monthly_food"), 0.0)
+        if abs(own - _food(term)) > 1e-3:
+            wrong[name] = (round(own, 4), _food(term))
+    assert not wrong, f"term food is not the tier's own Province Food (own, term): {wrong}"
+
+
+def test_a_standing_tier_counts_its_own_building_only(blocks, terms):
+    for name, term in terms.items():
+        if _food_only(name, term):
+            continue
+        now = blocks[f"{pw.PREFIX}now_{name}"]
+        assert set(re.findall(r"building_type:(\w+)", now)) == {name}, name
+
+
+# ------------------------------------------------------------------------------- the audit's defects, fixed 2026-12-14
+
+
+def _upgrade() -> float:
+    return pw.upgrade_price_modifier(MOD, _vanilla())
+
+
+def test_land_improvement_food_follows_its_own_land(db, terms, config, groups):
+    """Every land_works term counts land_food (13 = the food of arable land for 10,000 people) x the tier's own
+    local_population_capacity / 10: a level of 15 / 20 / 25 / 30 is worth 1.5-3x, a level of 5 half. Windmill, terraces
+    and the aqueduct system give no arable land (crop output and food percentages): they carry no term
+    (no_weight_buildings), so the game's own score values their output lines."""
+    copay = ec.load_config(REPO, PROJECT)
+    wrong = {}
+    for name, term in terms.items():
+        if groups.get(name, {}).get("group") not in config.land_groups:
+            continue
+        land = _sum_flat(db[name][1], "local_population_capacity")
+        expected = config.land_food * land / 10
+        if land <= 0 or abs(expected - _food(term)) > 1e-3:
+            wrong[name] = f"land {land:g}k people -> food {expected:g}, term {_food(term):g}"
+    assert not wrong, "land_food is not per tier: " + "; ".join(f"{k}: {v}" for k, v in sorted(wrong.items()))
+    for name in ("windmill", "terraces", "aqueduct_system"):
+        assert name in copay.no_weight and name not in terms, name
+        assert _sum_flat(db[name][1], "local_population_capacity") == 0, name
+
+
+def test_food_only_buildings_have_a_weight_that_follows_their_goods_price(db, terms, groups):
+    """Food worth alone only for buildings whose own weight follows their main good's price (the eight crop lines, all
+    four tiers); fishing, sheep, camel, orchard, palm and forest lines are scored by profit + food like any producer."""
+    wrong, food_only = [], []
+    for name, term in terms.items():
+        if not _food_only(name, term) or groups.get(name, {}).get("group") != "farms":
+            continue
+        food_only.append(name)
+        good = groups[name]["good"]
+        if f"market_price(goods:{good})" not in (_weight(db[name][1]) or ""):
+            wrong.append(f"{name} ({good})")
+    assert not wrong, f"scored by food alone, but its weight ignores its good's price: {sorted(wrong)}"
+    assert len(food_only) == 32, sorted(food_only)
+    for name in ("fishing_village", "sheep_farms", "camel_herders", "fruit_orchard", "forest_village", "ocean_fishery"):
+        assert not _food_only(name, terms[name]), name
+
+
+def test_food_only_is_the_same_along_an_upgrade_line(terms, chains):
+    """One line is judged one way, decided at its first tier (forest_village and managed_forest_village: by profit)."""
+    wrong = sorted((old, new) for old, new in chains if old in terms and new in terms
+                   and _food_only(old, terms[old]) != _food_only(new, terms[new]))
+    assert not wrong, f"lines scored by food alone on one tier and by profit on another: {wrong}"
+
+
+def _limited(term: str, old: str) -> list[str]:
+    """The one-line branches of a term that run where ``old`` stands."""
+    return [line for line in term.splitlines() if f"limit = {{ has_building = building_type:{old} }}" in line]
+
+
+def test_an_upgrade_is_priced_at_the_upgrade_price(db, terms, chains):
+    """Where the predecessor stands the engine charges (1 + increase_per_level_cost x levels + UPGRADE_PRICE_MODIFIER) x
+    the list price (BUILDING_UPGRADE_COST, "Upgrading from <building>: -40%"); the term adds the define to the price
+    factor in that branch."""
+    upgrade = _upgrade()
+    assert upgrade < 0
+    wrong = sorted({new for old, new in chains if new in terms and old in terms
+                    and not any(f"add = {pw._n(upgrade)} }}" in line for line in _limited(terms[new], old))})
+    assert not wrong, f"{len(wrong)} upgrades priced at the full list price where the predecessor stands: {wrong}"
+
+
+def test_an_upgrade_counts_its_gain_over_the_level_it_replaces(db, terms, chains):
+    """An upgrade level replaces a predecessor level: where it stands the term takes off the predecessor's own profit
+    (its pp_pb_now) and its food."""
+    wrong = set()
+    for old, new in chains:
+        if new not in terms or old not in terms:
+            continue
+        lines = " ".join(_limited(terms[new], old))
+        if not _food_only(new, terms[new]) and f"subtract = {pw.PREFIX}now_{old}" not in lines:
+            wrong.add(new)
+        if _food(terms[old]) and f"subtract = {{ value = {pw._n(_food(terms[old]))} multiply = {pw.PREFIX}food_worth }}" not in lines:
+            wrong.add(new)
+    assert not wrong, f"{len(wrong)} upgrades scored by their full return, not the gain over the replaced level: {sorted(wrong)}"
+
+
+def test_the_price_counts_the_cost_growth_per_level(db, terms):
+    """The engine charges a level list price x (1 + increase_per_level_cost x levels): the term divides by that price of
+    the next level, reading the levels standing with location_building_level."""
+    wrong = {}
+    for name, term in terms.items():
+        try:
+            growth = float(db[name][0].get("increase_per_level_cost", "0"))
+        except ValueError:
+            growth = 0.0
+        own = f'add = {{ value = "location_building_level(building_type:{name})" multiply = {pw._n(growth)} }}'
+        if growth > 0 and own not in term:
+            wrong[name] = growth
+    assert not wrong, f"{len(wrong)} terms ignore increase_per_level_cost: {wrong}"
+
+
+def test_the_tavern_counts_no_food(terms, db):
+    """The Tavern's Province Food is victuals unpacked: food the farms made and the market priced, not new food."""
+    assert _unpacks_victuals(db, "tavern")
+    assert _food(terms["tavern"]) == 0 and "pp_pb_food_worth" not in terms["tavern"]
+    assert not _food_only("tavern", terms["tavern"])
+
+
+# ---------------------------------------------------------------------------------- the generated script, evaluated
+
+
+@pytest.fixture(scope="module")
+def ev():
+    from test_trade_payback_weight import TradeEval
+
+    return TradeEval(MOD)
+
+
+def _ctx(buildings: dict[str, tuple[int, float]], stored: float = 12.0) -> dict:
+    """A location with a market and an owner, everyone at work (people worth at its maximum share), the given standing
+    buildings as (levels, monthly profit of the whole building)."""
+    return {"market": {}, "owner": {"modifiers": {}}, "booked": True, "builder": {},
+            "game": {"pp_location_stored_months": stored, "pp_land_bar_population": 10.0, "pp_subsistence_peasants": 0.0},
+            "modifiers": {},
+            "buildings": {name: {"level": levels, "game": {"building_profit": profit, "building_level": levels}}
+                          for name, (levels, profit) in buildings.items()}}
+
+
+def _worth(config, stored: float) -> float:
+    people = config.work_floor + (1 - config.work_floor) * min(1 / config.work_ref, config.work_max)
+    return config.food_worth * max(0.0, 1 - stored / config.food_months) * people
+
+
+def _score(config, gain: float, gold: float, factor: float) -> float:
+    return config.weight * min(max(12 * gain / factor / gold, 0.0), config.cap)
+
+
+def test_a_profit_upgrade_scores_its_gain_at_the_upgrade_price_and_the_next_levels_price(ev, config, terms, db):
+    """net_curing_yard over a standing fishing_village: (its profit a level - the village's + (its food - the village's)
+    x food worth) over list price x (1 + growth x levels standing + the upgrade term); fresh: its own return over the
+    price of its next level."""
+    new, old = "net_curing_yard", "fishing_village"
+    gold, growth = _gold(terms[new]), float(db[new][0]["increase_per_level_cost"])
+    fw = _worth(config, 12.0)
+    ctx = _ctx({new: (2, 0.4), old: (3, 0.3)})  # 0.2 a level here, 0.1 a level for the village
+    got = ev.value(f"pp_pb_{new}", ctx)
+    gain = 0.2 - 0.1 + (_food(terms[new]) - _food(terms[old])) * fw
+    assert got == pytest.approx(_score(config, gain, gold, 1 + growth * (2 + 3) + _upgrade()), rel=1e-6)
+    alone = ev.value(f"pp_pb_{new}", _ctx({new: (2, 0.4)}))
+    assert alone == pytest.approx(_score(config, 0.2 + _food(terms[new]) * fw, gold, 1 + growth * 2), rel=1e-6)
+
+
+def test_a_crop_tier_scores_its_food_gain_only(ev, config, terms, db):
+    """wheat_farmstead over standing wheat farms: the food gain alone, at the upgrade price; fresh: all its food."""
+    new, old = "wheat_farmstead", "wheat_farm"
+    gold, growth = _gold(terms[new]), float(db[new][0]["increase_per_level_cost"])
+    fw = _worth(config, 6.0)
+    got = ev.value(f"pp_pb_{new}", _ctx({old: (4, 1.0)}, 6.0))
+    gain = (_food(terms[new]) - _food(terms[old])) * fw
+    assert 0 < got == pytest.approx(_score(config, gain, gold, 1 + growth * 4 + _upgrade()), rel=1e-6)
+    fresh = ev.value(f"pp_pb_{new}", _ctx({}, 6.0))
+    assert fresh == pytest.approx(_score(config, _food(terms[new]) * fw, gold, 1.0), rel=1e-6)
+    assert got < fresh

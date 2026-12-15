@@ -3,5 +3,6 @@ INJECT:monument_palau_generalitat = {
 # Vanilla building; ppc build fills in raw_modifier local_population_capacity from the footprint class.
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	price = pp_cg_courts_2_price # estate_copay
 }
 # <<< eu5-building-pipeline:monument_palau_generalitat:building

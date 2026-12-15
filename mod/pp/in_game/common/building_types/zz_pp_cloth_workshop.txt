@@ -63,6 +63,7 @@ custom_tags = {
 modifier = {
 	local_burghers_desired_pop = 1.148 # job_room
 	local_cloth_output_modifier = 0.015 # level scaling (config/level_scaling.toml)
+	local_burghers_estate_power = 0.00574 # estate power (config/estate_power.toml)
 }
 increase_per_level_cost = 0.06
 raw_modifier = {
@@ -74,9 +75,11 @@ ai_construct_weight = {
     value = 0
     if = { limit = { has_building = building_type:cloth_guild } add = 200 }
     divide = { value = scope:owner.monthly_income_total add = 10 }
+    add = pp_pb_cloth_workshop
     add = pp_market_short_cloth
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
+	price = pp_cg_textiles_2_price # estate_copay
 }
 # <<< eu5-building-pipeline:cloth_workshop:building

@@ -132,6 +132,12 @@ class StoredFoodConfig:
     growth_curve: tuple[tuple[float, float], ...] = ()
     # once at the start of a new game, every store above this many months of its consumption is cut to it; 0 = off
     start_store_months: float = 0.0
+    # goods whose output carries the Province Food line itself ([stored_food.curve] province_food_line_goods; 2026-12-15:
+    # the Tavern's Takings, so the Tavern's money follows the store while its food, Tavern Fare, stays fixed)
+    line_goods: tuple[str, ...] = ()
+    # province-scope scripted effects called at the end of every refresh ([stored_food] after_refresh; 2026-12-15:
+    # the Tavern throughput controller)
+    after_refresh: tuple[str, ...] = ()
 
     def factor(self, good: str) -> float:
         """The store curve factor of a staple food: its own, else ``staple_factor``."""
@@ -162,7 +168,9 @@ def load_config(project: Path) -> StoredFoodConfig:
     if not 0 <= start_months <= 24 or round(start_months, DECIMALS) != start_months:
         raise ValueError(f"{project}: [{CONFIG_SECTION}] start_store_months must be in [0, 24] with at most "
                          f"{DECIMALS} decimals")
-    food_curve, staple_factor, staple_goods_, by_good = _curve(section.get(CURVE_SECTION, {}), pivot,
+    curve_table = dict(section.get(CURVE_SECTION, {}))
+    line_goods = tuple(str(g) for g in curve_table.pop("province_food_line_goods", []))
+    food_curve, staple_factor, staple_goods_, by_good = _curve(curve_table, pivot,
                                                                f"{project}: [{CONFIG_SECTION}.{CURVE_SECTION}]")
     return StoredFoodConfig(
         deadband_months=deadband,
@@ -176,6 +184,8 @@ def load_config(project: Path) -> StoredFoodConfig:
         staple_factor_by_good=by_good,
         growth_curve=_growth_curve(section.get("growth_by_month"), per_year, f"{project}: [{CONFIG_SECTION}]"),
         start_store_months=start_months,
+        line_goods=line_goods,
+        after_refresh=tuple(str(e) for e in section.get("after_refresh", [])),
     )
 
 
@@ -268,6 +278,7 @@ def curve_lines(config: StoredFoodConfig, months: float | Decimal) -> dict[str, 
     months = Decimal(repr(float(months))) if not isinstance(months, Decimal) else months
     food = _curve_share(config, months) / _curve_share(config, Decimal(repr(config.pivot_months))) - 1
     lines = {FOOD_KEY: food}
+    lines.update({f"local_{good}_output_modifier": food for good in config.line_goods})
     if config.staple_factor:
         lines.update({f"local_{good}_output_modifier": Decimal(repr(config.factor(good))) * food
                       for good in config.staple_goods})
@@ -591,6 +602,7 @@ def render_scripted_effects(config: StoredFoodConfig) -> str:
         f"\t\tset_variable = {{ name = {STEP_VARIABLE} value = {NO_STEP} }}",
         "\t}",
     ]
+    lines += [f"\t{effect} = yes" for effect in config.after_refresh]
     lines.append("}")
     lines += render_start_cut_effect(config)
     return "\n".join(lines) + "\n"

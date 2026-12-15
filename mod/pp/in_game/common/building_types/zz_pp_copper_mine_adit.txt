@@ -2,7 +2,7 @@
 copper_mine_adit = {
 is_foreign = no
 increase_per_level_cost = 0.045
-price = pp_copper_mine_adit_price
+price = pp_cg_mines_3_price # estate_copay was pp_copper_mine_adit_price
 max_levels = pp_rural_building_cap_tier_1_site_copper_age_3
 pop_type = laborers
 employment_size = 0.92   # [building_scaling.employment_cut] reference 1.15
@@ -132,12 +132,14 @@ modifier = {
     local_population_growth = -0.00015
     local_migration_attraction = 0.010
 	local_copper_output_modifier = -0.00667 # level scaling (config/level_scaling.toml)
+	local_nobles_estate_power = 0.00575 # estate power (config/estate_power.toml)
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-ai_construct_weight = {
-    value = 0
-    add = pp_market_short_copper
-}
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_copper_mine_adit
+		add = pp_market_short_copper
+	}
 }
 # <<< eu5-building-pipeline:copper_mine_adit:building

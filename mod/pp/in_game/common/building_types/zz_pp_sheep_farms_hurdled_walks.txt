@@ -2,7 +2,7 @@
 enclosed_sheep_walks = {
 is_foreign = no
 increase_per_level_cost = 0.016
-price = pp_enclosed_sheep_walks_price
+price = pp_cg_farms_4_price # estate_copay was pp_enclosed_sheep_walks_price
 pop_type = laborers
 max_levels = farm_capacity_max_enclosed_sheep_walks
 employment_size = 0.8   # [building_scaling.employment_cut] reference 1
@@ -19,6 +19,7 @@ obsolete = sheep_farms
 ai_construct_weight = {
     value = 0
     add = pp_food_urgency_weight
+    add = pp_pb_enclosed_sheep_walks
     add = pp_market_short_wool
 }
 ai_forbid_shutdown = no
@@ -101,6 +102,8 @@ modifier = {
     local_maize_output_modifier = 0.0075
     local_potato_output_modifier = 0.0075
 	local_wool_output_modifier = -0.00111 # level scaling (config/level_scaling.toml)
+	local_nobles_estate_power = 0.00225 # estate power (config/estate_power.toml)
+	local_peasants_estate_power = 0.00275 # estate power (config/estate_power.toml)
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown

@@ -9,7 +9,7 @@ increase_per_level_cost = 0.315
 max_levels = purveyors_store_max_level
 pop_type = burghers
 employment_size = 0.2
-price = pp_purveyors_store_price
+price = pp_cg_victualling_1_price # estate_copay was pp_purveyors_store_price
 category = consumer_goods_category
 custom_tags = { pp_food_security_priority pp_food_distribution_priority }
 icon = purveyors_store
@@ -119,9 +119,10 @@ modifier = {
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-ai_construct_weight = {
-    value = 0
-    add = pp_market_short_victuals
-}
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_purveyors_store
+		add = pp_market_short_victuals
+	}
 }
 # <<< eu5-building-pipeline:purveyors_store:building

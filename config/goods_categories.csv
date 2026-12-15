@@ -63,6 +63,8 @@ naval_supplies,manufactured,naval_goods,0.85,Naval stores need mature timber rop
 local_food,manufactured,prepared_food,0.30,Local food scales through nearby preparation and distribution,
 offset,manufactured,prepared_food,0.30,Internal balancing value used to adjust production-method economics,
 pp_alms,manufactured,prepared_food,0.30,The Alms Kitchen's hidden output held at its maximum price,
+pp_tavern_fare,manufactured,prepared_food,0.30,The Tavern food at a fixed ratio per victual and the lowest price,
+pp_tavern_sales,manufactured,prepared_food,0.30,The Tavern takings that follow the province store,
 province_food_sales,manufactured,prepared_food,0.30,Sale value follows local food distribution and market capacity,
 victuals,manufactured,prepared_food,0.30,Prepared food scales through simple processing and broad local inputs,
 cloth,manufactured,textiles_and_leather,0.55,Cloth expands with fiber spinning weaving and fulling capacity,

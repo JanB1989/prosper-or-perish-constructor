@@ -105,13 +105,16 @@ modifier = {
   local_institution_growth_modifier = 0.05
   local_supply_limit_modifier = 0.05
   local_disease_resistance = -0.05
+	local_burghers_estate_power = 0.005 # estate power (config/estate_power.toml)
 }
 
 ai_construct_weight = {
   # heavily built locations at low market access first (flat, ppc logistics)
   value = pp_logistics_urgency_weight
+  add = pp_pb_pp_oasis_caravan_station
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
+	price = pp_cg_carriers_1_price # estate_copay
 }
 # <<< eu5-building-pipeline:pp_oasis_caravan_station:building

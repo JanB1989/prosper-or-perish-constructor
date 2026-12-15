@@ -14,7 +14,7 @@ employment_size = tiny_rural_peasant_produce_employment
 rural_settlement = yes
 town = no
 city = no
-price = pp_settlement_building_price
+price = pp_cg_settlements_1_price # estate_copay was pp_settlement_building_price
 location_potential = {
     location_population_percentage < 0.1
 }

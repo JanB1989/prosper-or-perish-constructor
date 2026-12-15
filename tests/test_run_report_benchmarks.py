@@ -36,6 +36,7 @@ def _population() -> rb.Benchmark:
 def test_the_band_is_interpolated_and_a_series_is_judged_inside_below_above() -> None:
     b = _population()
     assert b.band(1500) == (200, 300) and b.band(1300) is None and b.band(1600) == (300, 400)
+    assert b.band(1600.25) == (300, 400) and b.band(1601) is None  # the last point holds for its whole year
     inside = rb.evaluate(b, {"series": [(1400, 150), (1500, 250), (1600, 350)]})
     assert inside["status"] == "inside" and inside["worst"] is None
     low = rb.evaluate(b, {"series": [(1400, 150), (1450, 120), (1500, 180), (1550, 300), (1600, 350), (1700, 10)]})

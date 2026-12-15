@@ -1,7 +1,7 @@
 ﻿# >>> eu5-building-pipeline:polders:building
 REPLACE:polders = {
     audio_tier = 3
-    price = pp_polders_price
+    price = pp_cg_land_works_6_price # estate_copay was pp_polders_price
   custom_tags = { pp_food_security_priority pp_water_control_priority }
   is_special = yes
   is_foreign = no
@@ -61,5 +61,9 @@ REPLACE:polders = {
   ai_forbid_shutdown = yes
   forbidden_for_estates = no
     can_close = no # building_shutdown
+    ai_construct_weight = {
+        value = 0
+        add = pp_pb_polders
+    }
 }
 # <<< eu5-building-pipeline:polders:building

@@ -2,7 +2,7 @@
 public_kitchen = {
 	is_foreign = no
 increase_per_level_cost = 0.059
-price = pp_public_kitchen_price
+price = pp_cg_food_stores_4_price # estate_copay was pp_public_kitchen_price
 	max_levels = cookshop_max_level
 	pop_type = laborers
     employment_size = 0.8   # [building_scaling.employment_cut] reference 1
@@ -29,6 +29,7 @@ price = pp_public_kitchen_price
 		divide = { value = scope:owner.monthly_income_total add = 10 }
 		# the AI answers a low province store (pp_food_urgency_weight, flat)
 		add = pp_food_urgency_weight
+		add = pp_pb_public_kitchen
 	}
 	build_time = workshop_build_time
 	construction_demand = workshop_construction

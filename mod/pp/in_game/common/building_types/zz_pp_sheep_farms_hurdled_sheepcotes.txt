@@ -2,7 +2,7 @@
 hurdled_sheepcotes = {
 is_foreign = no
 increase_per_level_cost = 0.016
-price = pp_hurdled_sheepcotes_price
+price = pp_cg_farms_2_price # estate_copay was pp_hurdled_sheepcotes_price
 pop_type = peasants
 max_levels = farm_capacity_max_hurdled_sheepcotes
 employment_size = 1.25
@@ -18,6 +18,7 @@ obsolete = sheep_farms
 ai_construct_weight = {
     value = 0
     add = pp_food_urgency_weight
+    add = pp_pb_hurdled_sheepcotes
     add = pp_market_short_wool
 }
 ai_forbid_shutdown = no
@@ -111,6 +112,8 @@ modifier = {
     local_maize_output_modifier = 0.0075
     local_potato_output_modifier = 0.0075
     local_wool_output_modifier = -0.00278 # level scaling (config/level_scaling.toml)
+    local_nobles_estate_power = 0.0035 # estate power (config/estate_power.toml)
+    local_peasants_estate_power = 0.0015 # estate power (config/estate_power.toml)
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown

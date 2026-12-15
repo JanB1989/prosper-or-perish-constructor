@@ -7,5 +7,6 @@ INJECT:windmill = {
 	modifier = {
 		local_laborers_desired_pop = 1 # job_room
 	}
+	price = pp_cg_land_works_1_price # estate_copay
 }
 # <<< eu5-building-pipeline:windmill:building

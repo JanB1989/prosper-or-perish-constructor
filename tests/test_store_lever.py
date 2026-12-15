@@ -33,10 +33,10 @@ def _margin_threshold() -> float:
 
 def test_design_is_read_from_the_blueprints_and_the_config(design: store_lever.Design) -> None:
     assert design.pivot == 12
-    assert design.tavern_food == 25.5 and design.tavern_victuals == 0.8        # 1 victual = 32 food
+    assert design.tavern_food == 32 and design.tavern_victuals == 0.8 and design.tavern_takings == 2.55   # 40 food per victual
     assert design.grange_food == 24.0 and design.grange_victuals == 0.6       # 1 victual = 40 food
     assert design.tavern_fixed > 0 and design.grange_fixed > design.grange_gate_cost > 0
-    assert design.tavern_sales_cut < 0 and design.starving_victuals <= -2 and design.starving_food > 0
+    assert design.tavern_sales_cut == 0 and design.starving_victuals <= -2 and design.starving_food > 0
 
 
 def test_province_food_is_worth_more_below_the_pivot_and_less_above(design: store_lever.Design) -> None:
@@ -88,10 +88,12 @@ def test_grange_packs_a_full_store_and_never_a_lean_one(design: store_lever.Desi
 def test_tavern_and_grange_never_pay_at_the_same_store(design: store_lever.Design) -> None:
     for price in PRICES:
         assert design.grange_dig(price) - design.tavern_fill(price) >= 4.0, price          # a quiet band between them
-    # with high production efficiency both would pay at once; a staffed Tavern takes the Grange's Surplus Sales away
-    assert design.tavern_fill(VICTUALS, efficiency=0.5) > design.grange_dig(VICTUALS, efficiency=0.5)
-    for months in range(25):
-        assert design.grange_profit(months, VICTUALS, staffed_taverns=1.0, efficiency=0.5) < 0, months
+    # 2026-12-15 (throughput Tavern): no Grange cut on the Tavern; its controller stops a month below the Grange's
+    # packing line, which pp_tavern_grange_line writes as max(34.8 - 8 x price, 13.71 - 0.6 x price): the model's line at
+    # normal efficiency. (With +50 % production efficiency both still pay at once: the script line has no efficiency.)
+    assert design.tavern_sales_cut == 0
+    for price in PRICES:
+        assert max(13.71 - 0.6 * price, 34.8 - 8 * price) == pytest.approx(design.grange_dig(price), abs=0.05), price
 
 
 def test_ai_builds_a_new_grange_only_at_a_well_filled_store(design: store_lever.Design) -> None:

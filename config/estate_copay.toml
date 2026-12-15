@@ -1,0 +1,749 @@
+# Estate co-payment (estate_copay.py, test branch estate-copay, Jan 2026-12-13).
+#
+# [groups.<key>]: a set of buildings whose price a country's choices can cut, and the estate that pays the cut.
+#   name   = how the cost line reads in tooltips ("<name> Cost")
+#   estate = nobles | clergy | burghers | peasants (the estate that pays the group's cuts)
+#   match  = pops / categories / goods (all given lists must hit; good = the building's main output), names (always in),
+#            not_names (never in). A building joins the FIRST group that matches, so narrow groups stand first.
+# [[tool]]: what gives which group which cut (share of the price, paid by the group's estate) and, optionally, a term
+#   on the builder's score for the group's buildings. kind = societal_value (key, side) | privilege (key, estate, ...).
+#   payer = another estate that pays this tool's cuts in place of the groups' own (one such estate per group at most).
+# Every cut is scaled by how far its payer stands behind it (satisfaction and purse, [estate_copay] in constructor.toml).
+
+# ---------------------------------------------------------------- nobles pay (peasant, laborer and noble buildings)
+
+[groups.food_stores]
+name = "Kitchen and Store"
+estate = "nobles"
+match = { names = ["cookshop", "public_kitchen", "tavern", "grange", "granary", "village_granary", "grain_house", "fortress_granary"] }
+
+[groups.farms]
+name = "Farm and Fishery"
+estate = "nobles"
+match = { pops = ["peasants", "laborers"], goods = ["wheat", "rice", "millet", "maize", "potato", "legumes", "livestock", "fish", "wild_game", "wool", "camels", "fruit", "olives", "beeswax"], not_names = ["eng_royal_forest"] }
+
+[groups.plantations]
+name = "Plantation"
+estate = "nobles"
+match = { pops = ["peasants", "laborers"], categories = ["rgo_building"], goods = ["cotton", "sugar", "tobacco", "coffee", "cocoa", "tea", "dyes", "chili", "pepper", "cloves", "saffron", "silk", "incense", "wine", "medicaments", "fiber_crops"] }
+
+[groups.mines]
+name = "Mine and Quarry"
+estate = "nobles"
+match = { pops = ["laborers"], categories = ["rgo_building", "rgo_enhancement"], goods = ["iron", "copper", "tin", "lead", "goods_gold", "silver", "coal", "mercury", "alum", "salt", "stone", "marble", "clay", "sand", "gems", "saltpeter", "amber", "pearls"], names = ["local_smelters", "mercury_patio"] }
+
+[groups.forest_works]
+name = "Forest and Herd Works"
+estate = "nobles"
+match = { pops = ["laborers"], goods = ["lumber", "tar", "fur", "ivory", "horses", "elephants", "leather"], categories = ["rgo_building", "rgo_enhancement", "village", "basic_industry"], names = ["sawmill"] }
+
+[groups.land_works]
+name = "Land Improvement"
+estate = "nobles"
+match = { names = ["field_drainage", "field_management", "field_management_convertible", "field_management_improved", "irrigated_fields", "irrigation_systems", "jiangnan_canal_network", "jiangnan_hill_terraces", "land_clearance", "paddy_water_control", "aqueduct_system", "bund", "polders", "qanats", "terraces", "khmer_baray", "windmill"] }
+
+[groups.carriers]
+name = "Carrier"
+estate = "burghers"
+match = { pops = ["laborers"], goods = ["logistics"] }
+
+[groups.mills]
+name = "Mill and Rural Works"
+estate = "nobles"
+match = { pops = ["laborers"], categories = ["basic_industry", "consumer_goods", "weapons_industry"] }
+
+[groups.forts]
+name = "Fortification"
+estate = "nobles"
+match = { pops = ["soldiers"], categories = ["defense"] }
+
+[groups.ports]
+name = "Harbour Works"
+estate = "nobles"
+match = { pops = ["soldiers"], categories = ["naval"] }
+
+[groups.military]
+name = "Army Works"
+estate = "nobles"
+match = { pops = ["soldiers"], categories = ["military"] }
+
+[groups.courts]
+name = "Court and Palace"
+estate = "nobles"
+match = { pops = ["nobles"], categories = ["government", "cultural"] }
+
+# ---------------------------------------------------------------- burghers pay (burgher buildings)
+
+[groups.victualling]
+name = "Victualling"
+estate = "burghers"
+match = { names = ["purveyors_store", "victualling_yard"] }
+
+[groups.textiles]
+name = "Textile Works"
+estate = "burghers"
+match = { pops = ["burghers"], goods = ["cloth", "fine_cloth", "silk", "leather"] }
+
+[groups.wares]
+name = "Household Wares Works"
+estate = "burghers"
+match = { pops = ["burghers"], goods = ["pottery", "glass", "furniture", "porcelain", "lacquerware", "jewelry"] }
+
+[groups.drink]
+name = "Drink Trades"
+estate = "burghers"
+match = { pops = ["burghers"], goods = ["beer", "wine", "liquor"] }
+
+[groups.learned_crafts]
+name = "Paper, Print and Dye Works"
+estate = "burghers"
+match = { pops = ["burghers"], goods = ["paper", "books", "dyes", "medicaments", "incense"] }
+
+[groups.arms]
+name = "Arms and Tool Works"
+estate = "burghers"
+match = { pops = ["burghers"], goods = ["weaponry", "firearms", "cannons", "naval_supplies", "tools", "saltpeter"] }
+
+[groups.trade]
+name = "Trade Building"
+estate = "burghers"
+match = { pops = ["burghers"], categories = ["trade"] }
+
+[groups.town_culture]
+name = "Theatre and Academy"
+estate = "burghers"
+match = { pops = ["burghers"], categories = ["cultural"] }
+
+[groups.offices]
+name = "Office"
+estate = "burghers"
+match = { pops = ["burghers"], categories = ["government"] }
+
+# ---------------------------------------------------------------- clergy pay (clergy buildings)
+
+[groups.schools]
+name = "Schooling"
+estate = "clergy"
+match = { pops = ["clergy"], categories = ["cultural", "consumer_goods"] }
+
+[groups.hospitals]
+name = "Care of the Sick"
+estate = "clergy"
+match = { pops = ["clergy"], categories = ["infrastructure", "defense"] }
+
+[groups.temples]
+name = "Houses of Faith"
+estate = "clergy"
+match = { pops = ["clergy"], categories = ["religious", "government"] }
+
+# ---------------------------------------------------------------- peasants pay
+
+[groups.settlements]
+name = "Village Founding"
+estate = "peasants"
+match = { names = ["settlement_building", "coastal_settlements"] }
+
+# ---------------------------------------------------------------- tools
+# cut_scale multiplies every cut below; weight_per_cut x cut is added to the builder's score for the group's buildings
+# while the tool holds (0 = cuts only; a tool's own `weights` win).
+[settings]
+cut_scale = 1.25
+# Score term for the group's buildings while a tool holds: weight_per_cut x the tool's cut (a tool's own `weights` win),
+# times a price factor for the building's main good in the location's market: 0 at weight_price_zero x its default
+# price, 1 at weight_price_full, 2 at most.
+# Only goods producers get it: the engine scores a producer whose best method returns under 1.05 x its inputs at
+# zero before any script term, so the term re-orders buildings that pay and never opens one that does not; the price
+# factor sends it to the goods that sell dear. Sized on the saved lists of run 379993b6: the builder orders only the
+# top of its list (large countries: 38 % of the top three get a level within five years, 5 % of places 11-30), a
+# group's best entry is a median 3-18 below third place, a price cut alone moves a score by less than 1.
+# No term for farms and food stores (they hold the top of most lists) and none for buildings without goods output
+# (trade, schools, land improvements, forts, ports, military, courts, offices, culture, hospitals, temples): nothing
+# would stop the term from buying upkeep that does not pay. They get the price cut only.
+weight_per_cut = 40.0
+# Payback (2026-12-14, Jan): every goods producer of the groups ends its weight in pp_pb_<building>
+# (payback_weight.py, [payback_weight] in constructor.toml) and the price-factor term above is not written. A cut
+# shortens the payback, so a tool needs no weight of its own on a producer.
+payback = true
+# Groups whose buildings get the term though they make no goods: land improvements count as food ([payback_weight]
+# land_food). Run 80411dfa: with every producer raised and land improvements not, their gold halved.
+payback_groups = ["land_works"]
+# Run f8dec246 (2026-12-13) had the factor as plain price / default price. Raw goods sell at about half their default
+# price in a normal market, so the term stayed at half size in a glut: countries with the nobles' mining law
+# (term 10, most of the world) built twice the mines per head of three other runs, mine goods fell to 0.5 of
+# default (0.75-0.92 in the others), a mine level earned a third, world tax in 1837 was 12-29 % lower. With the
+# zero point at 0.6 the term is gone in a normal or glutted market and reaches full size where the good sells
+# at its default price, i.e. where it is short.
+weight_price_zero = 0.6
+weight_price_full = 1.0
+# Their own weight is zero by design until a condition holds (the Society: the treasury covers the next level).
+# Windmill, terraces and the aqueduct system (land improvements) give no arable land, only crop output (and food)
+# percentages, which the pass cannot value without the location's crop output; the game's own builder score values a
+# local_<good>_output_modifier itself (2026-12-14, payback weight per tier). No payback term on them.
+no_weight_buildings = ["pp_academy_of_sciences", "windmill", "terraces", "aqueduct_system"]
+weight_groups = ["mines", "forest_works", "plantations", "mills", "carriers", "victualling", "textiles", "wares", "drink", "learned_crafts", "arms"]
+
+# Societal values: the cut grows with how far the country stands on that side (full size at the end of the scale).
+[[tool]]
+key = "sv_serfdom"
+name = "Serfdom: the Estates Help Pay"
+desc = "Where a country leans this way its estates pay part of the price of some buildings."
+societal = { value = "serfdom_vs_free_subjects", side = "left" }
+cuts = { farms = 0.10, plantations = 0.10 }
+
+[[tool]]
+key = "sv_free_subjects"
+name = "Free Subjects: the Estates Help Pay"
+desc = "Where a country leans this way its estates pay part of the price of some buildings."
+societal = { value = "serfdom_vs_free_subjects", side = "right" }
+cuts = { mills = 0.10, wares = 0.05, textiles = 0.05 }
+
+[[tool]]
+key = "sv_aristocracy"
+name = "Aristocracy: the Estates Help Pay"
+desc = "Where a country leans this way its estates pay part of the price of some buildings."
+societal = { value = "aristocracy_vs_plutocracy", side = "left" }
+cuts = { mines = 0.10, forest_works = 0.10, courts = 0.10 }
+
+[[tool]]
+key = "sv_plutocracy"
+name = "Plutocracy: the Estates Help Pay"
+desc = "Where a country leans this way its estates pay part of the price of some buildings."
+societal = { value = "aristocracy_vs_plutocracy", side = "right" }
+cuts = { trade = 0.10, textiles = 0.05, wares = 0.05, offices = 0.10 }
+
+[[tool]]
+key = "sv_capital_economy"
+name = "Capital Economy: the Estates Help Pay"
+desc = "Where a country leans this way its estates pay part of the price of some buildings."
+societal = { value = "capital_economy_vs_traditional_economy", side = "left" }
+cuts = { mills = 0.10, learned_crafts = 0.10, drink = 0.10, trade = 0.05 }
+
+[[tool]]
+key = "sv_traditional_economy"
+name = "Traditional Economy: the Estates Help Pay"
+desc = "Where a country leans this way its estates pay part of the price of some buildings."
+societal = { value = "capital_economy_vs_traditional_economy", side = "right" }
+cuts = { farms = 0.10, food_stores = 0.10, land_works = 0.10 }
+
+[[tool]]
+key = "sv_spiritualist"
+name = "Spiritualist: the Estates Help Pay"
+desc = "Where a country leans this way its estates pay part of the price of some buildings."
+societal = { value = "spiritualist_vs_humanist", side = "left" }
+cuts = { temples = 0.15, hospitals = 0.10 }
+
+[[tool]]
+key = "sv_humanist"
+name = "Humanist: the Estates Help Pay"
+desc = "Where a country leans this way its estates pay part of the price of some buildings."
+societal = { value = "spiritualist_vs_humanist", side = "right" }
+cuts = { schools = 0.15, town_culture = 0.15, learned_crafts = 0.05 }
+
+[[tool]]
+key = "sv_centralization"
+name = "Centralization: the Estates Help Pay"
+desc = "Where a country leans this way its estates pay part of the price of some buildings."
+societal = { value = "centralization_vs_decentralization", side = "left" }
+cuts = { offices = 0.10, courts = 0.10 }
+
+[[tool]]
+key = "sv_decentralization"
+name = "Decentralization: the Estates Help Pay"
+desc = "Where a country leans this way its estates pay part of the price of some buildings."
+societal = { value = "centralization_vs_decentralization", side = "right" }
+cuts = { land_works = 0.10, carriers = 0.10, food_stores = 0.05 }
+
+[[tool]]
+key = "sv_mercantilism"
+name = "Mercantilism: the Estates Help Pay"
+desc = "Where a country leans this way its estates pay part of the price of some buildings."
+societal = { value = "mercantilism_vs_free_trade", side = "left" }
+cuts = { textiles = 0.10, wares = 0.10, drink = 0.05 }
+
+[[tool]]
+key = "sv_free_trade"
+name = "Free Trade: the Estates Help Pay"
+desc = "Where a country leans this way its estates pay part of the price of some buildings."
+societal = { value = "mercantilism_vs_free_trade", side = "right" }
+cuts = { trade = 0.10, victualling = 0.15 }
+
+[[tool]]
+key = "sv_land"
+name = "Land: the Estates Help Pay"
+desc = "Where a country leans this way its estates pay part of the price of some buildings."
+societal = { value = "land_vs_naval", side = "left" }
+cuts = { military = 0.15, forts = 0.10 }
+
+[[tool]]
+key = "sv_naval"
+name = "Naval: the Estates Help Pay"
+desc = "Where a country leans this way its estates pay part of the price of some buildings."
+societal = { value = "land_vs_naval", side = "right" }
+cuts = { ports = 0.15, victualling = 0.10, arms = 0.05 }
+
+[[tool]]
+key = "sv_belligerent"
+name = "Belligerent: the Estates Help Pay"
+desc = "Where a country leans this way its estates pay part of the price of some buildings."
+societal = { value = "belligerent_vs_conciliatory", side = "left" }
+cuts = { arms = 0.15, military = 0.10 }
+
+[[tool]]
+key = "sv_conciliatory"
+name = "Conciliatory: the Estates Help Pay"
+desc = "Where a country leans this way its estates pay part of the price of some buildings."
+societal = { value = "belligerent_vs_conciliatory", side = "right" }
+cuts = { town_culture = 0.05 }
+
+[[tool]]
+key = "sv_traditionalist"
+name = "Traditionalist: the Estates Help Pay"
+desc = "Where a country leans this way its estates pay part of the price of some buildings."
+societal = { value = "traditionalist_vs_innovative", side = "left" }
+cuts = { temples = 0.10 }
+
+[[tool]]
+key = "sv_innovative"
+name = "Innovative: the Estates Help Pay"
+desc = "Where a country leans this way its estates pay part of the price of some buildings."
+societal = { value = "traditionalist_vs_innovative", side = "right" }
+cuts = { schools = 0.10, learned_crafts = 0.10 }
+
+[[tool]]
+key = "sv_quality"
+name = "Quality: the Estates Help Pay"
+desc = "Where a country leans this way its estates pay part of the price of some buildings."
+societal = { value = "quality_vs_quantity", side = "left" }
+cuts = { arms = 0.10 }
+
+[[tool]]
+key = "sv_quantity"
+name = "Quantity: the Estates Help Pay"
+desc = "Where a country leans this way its estates pay part of the price of some buildings."
+societal = { value = "quality_vs_quantity", side = "right" }
+cuts = { farms = 0.05, military = 0.05 }
+
+[[tool]]
+key = "sv_individualism"
+name = "Individualism: the Estates Help Pay"
+desc = "Where a country leans this way its estates pay part of the price of some buildings."
+societal = { value = "individualism_vs_communalism", side = "left" }
+cuts = { drink = 0.05, wares = 0.05 }
+
+[[tool]]
+key = "sv_communalism"
+name = "Communalism: the Estates Help Pay"
+desc = "Where a country leans this way its estates pay part of the price of some buildings."
+societal = { value = "individualism_vs_communalism", side = "right" }
+cuts = { food_stores = 0.10, hospitals = 0.10 }
+
+[[tool]]
+key = "sv_outward"
+name = "Outward: the Estates Help Pay"
+desc = "Where a country leans this way its estates pay part of the price of some buildings."
+societal = { value = "outward_vs_inward", side = "left" }
+cuts = { trade = 0.05, ports = 0.10 }
+
+[[tool]]
+key = "sv_inward"
+name = "Inward: the Estates Help Pay"
+desc = "Where a country leans this way its estates pay part of the price of some buildings."
+societal = { value = "outward_vs_inward", side = "right" }
+cuts = { land_works = 0.05, carriers = 0.10 }
+
+[[tool]]
+key = "sv_offensive"
+name = "Offensive: the Estates Help Pay"
+desc = "Where a country leans this way its estates pay part of the price of some buildings."
+societal = { value = "offensive_vs_defensive", side = "left" }
+cuts = { military = 0.05 }
+
+[[tool]]
+key = "sv_defensive"
+name = "Defensive: the Estates Help Pay"
+desc = "Where a country leans this way its estates pay part of the price of some buildings."
+societal = { value = "offensive_vs_defensive", side = "right" }
+cuts = { forts = 0.15 }
+
+# Privileges and policies a country holds.
+[[tool]]
+key = "market_fairs"
+name = "Market Fairs: the Estate Helps Pay"
+desc = "While this holds, the estate pays part of the price of some buildings."
+trigger = "has_estate_privilege = estate_privilege:market_fairs"
+cuts = { trade = 0.15 }
+
+[[tool]]
+key = "building_rights"
+name = "Building Rights: the Estate Helps Pay"
+desc = "While this holds, the estate pays part of the price of some buildings."
+trigger = "has_estate_privilege = estate_privilege:building_rights"
+cuts = { textiles = 0.10, wares = 0.10, drink = 0.10, learned_crafts = 0.10 }
+
+[[tool]]
+key = "formal_guilds"
+name = "Formal Guilds: the Estate Helps Pay"
+desc = "While this holds, the estate pays part of the price of some buildings."
+trigger = "has_estate_privilege = estate_privilege:formal_guilds"
+cuts = { textiles = 0.10, wares = 0.10, arms = 0.10 }
+
+[[tool]]
+key = "allow_trade_center_sponsorship"
+name = "Trade Centre Sponsorship: the Estate Helps Pay"
+desc = "While this holds, the estate pays part of the price of some buildings."
+trigger = "has_estate_privilege = estate_privilege:allow_trade_center_sponsorship"
+cuts = { trade = 0.10, victualling = 0.10 }
+
+[[tool]]
+key = "treasury_rights"
+name = "Treasury Rights: the Estate Helps Pay"
+desc = "While this holds, the estate pays part of the price of some buildings."
+trigger = "has_estate_privilege = estate_privilege:treasury_rights"
+cuts = { offices = 0.15 }
+
+[[tool]]
+key = "building_roads_rights"
+name = "Road Rights: the Estate Helps Pay"
+desc = "While this holds, the estate pays part of the price of some buildings."
+trigger = "has_estate_privilege = estate_privilege:building_roads_rights"
+cuts = { carriers = 0.15 }
+
+[[tool]]
+key = "commercial_advisory_council"
+name = "Commercial Council: the Estate Helps Pay"
+desc = "While this holds, the estate pays part of the price of some buildings."
+trigger = "has_estate_privilege = estate_privilege:commercial_advisory_council"
+cuts = { trade = 0.05, offices = 0.05 }
+
+[[tool]]
+key = "urban_development_grants"
+name = "Urban Development Grants: the Estate Helps Pay"
+desc = "While this holds, the estate pays part of the price of some buildings."
+trigger = "has_estate_privilege = estate_privilege:urban_development_grants"
+cuts = { town_culture = 0.15 }
+
+[[tool]]
+key = "sponsor_maritime_contracts"
+name = "Maritime Contracts: the Estate Helps Pay"
+desc = "While this holds, the estate pays part of the price of some buildings."
+trigger = "has_estate_privilege = estate_privilege:sponsor_maritime_contracts"
+cuts = { arms = 0.10, victualling = 0.10 }
+
+[[tool]]
+key = "shipwright_contracts"
+name = "Shipwright Contracts: the Estate Helps Pay"
+desc = "While this holds, the estate pays part of the price of some buildings."
+trigger = "has_estate_privilege = estate_privilege:shipwright_contracts"
+cuts = { victualling = 0.10 }
+
+[[tool]]
+key = "nobles_land_rights"
+name = "Land Rights of the Nobility: the Estate Helps Pay"
+desc = "While this holds, the estate pays part of the price of some buildings."
+trigger = "has_estate_privilege = estate_privilege:nobles_land_rights"
+cuts = { farms = 0.15, land_works = 0.15 }
+
+[[tool]]
+key = "noble_serfdom_rights"
+name = "Serfdom Rights: the Estate Helps Pay"
+desc = "While this holds, the estate pays part of the price of some buildings."
+trigger = "has_estate_privilege = estate_privilege:noble_serfdom_rights"
+cuts = { farms = 0.15, plantations = 0.15 }
+
+[[tool]]
+key = "manorial_courts"
+name = "Manorial Courts: the Estate Helps Pay"
+desc = "While this holds, the estate pays part of the price of some buildings."
+trigger = "has_estate_privilege = estate_privilege:manorial_courts"
+cuts = { mills = 0.15, forest_works = 0.15 }
+
+[[tool]]
+key = "banal_lordship"
+name = "Banal Lordship: the Estate Helps Pay"
+desc = "While this holds, the estate pays part of the price of some buildings."
+trigger = "has_estate_privilege = estate_privilege:banal_lordship"
+cuts = { mills = 0.10, food_stores = 0.15 }
+
+[[tool]]
+key = "auxilium_et_consilium"
+name = "Aid and Counsel: the Estate Helps Pay"
+desc = "While this holds, the estate pays part of the price of some buildings."
+trigger = "has_estate_privilege = estate_privilege:auxilium_et_consilium"
+cuts = { military = 0.15, courts = 0.10 }
+
+[[tool]]
+key = "noble_fortification_licenses"
+name = "Fortification Licences: the Estate Helps Pay"
+desc = "While this holds, the estate pays part of the price of some buildings."
+trigger = "has_estate_privilege = estate_privilege:noble_fortification_licenses"
+cuts = { forts = 0.20, military = 0.05 }
+
+[[tool]]
+key = "noble_sponsored_navy"
+name = "Noble Sponsored Navy: the Estate Helps Pay"
+desc = "While this holds, the estate pays part of the price of some buildings."
+trigger = "has_estate_privilege = estate_privilege:noble_sponsored_navy"
+cuts = { ports = 0.20 }
+
+[[tool]]
+key = "elaborate_court_ceremonies"
+name = "Court Ceremonies: the Estate Helps Pay"
+desc = "While this holds, the estate pays part of the price of some buildings."
+trigger = "has_estate_privilege = estate_privilege:elaborate_court_ceremonies"
+cuts = { courts = 0.15 }
+
+[[tool]]
+key = "nobles_mining_law"
+name = "Mining Rights of the Nobility: the Estate Helps Pay"
+desc = "While this holds, the estate pays part of the price of some buildings."
+trigger = "has_policy = nobles_mining_law"
+cuts = { mines = 0.20 }
+
+[[tool]]
+key = "clergy_literacy_rights"
+name = "Literacy Rights of the Clergy: the Estate Helps Pay"
+desc = "While this holds, the estate pays part of the price of some buildings."
+trigger = "has_estate_privilege = estate_privilege:clergy_literacy_rights"
+cuts = { schools = 0.20 }
+
+[[tool]]
+key = "embellish_great_works_of_faith"
+name = "Great Works of Faith: the Estate Helps Pay"
+desc = "While this holds, the estate pays part of the price of some buildings."
+trigger = "has_estate_privilege = estate_privilege:embellish_great_works_of_faith"
+cuts = { temples = 0.15 }
+
+[[tool]]
+key = "clergy_land_rights"
+name = "Land Rights of the Clergy: the Estate Helps Pay"
+desc = "While this holds, the estate pays part of the price of some buildings."
+trigger = "has_estate_privilege = estate_privilege:clergy_land_rights"
+cuts = { temples = 0.05, hospitals = 0.15 }
+
+[[tool]]
+key = "clerical_advisory_council"
+name = "Clerical Council: the Estate Helps Pay"
+desc = "While this holds, the estate pays part of the price of some buildings."
+trigger = "has_estate_privilege = estate_privilege:clerical_advisory_council"
+cuts = { schools = 0.05, hospitals = 0.05 }
+
+# Promoted industries (config/industries.csv): the industry's buildings, while the promotion stands.
+
+[[tool]]
+key = "industry_textiles"
+name = "Woollens and Linens: the Estate Helps Pay"
+desc = "While this industry is promoted, the estate pays part of the price of some buildings."
+trigger = "has_industry_promotion = industry_type:textiles"
+axis = "industry_textiles"
+cuts = { textiles = 0.10 }
+
+[[tool]]
+key = "industry_silks"
+name = "Silks and Fine Cloth: the Estate Helps Pay"
+desc = "While this industry is promoted, the estate pays part of the price of some buildings."
+trigger = "has_industry_promotion = industry_type:silks"
+axis = "industry_textiles"
+cuts = { textiles = 0.10 }
+
+[[tool]]
+key = "industry_crafts"
+name = "Guild Crafts: the Estate Helps Pay"
+desc = "While this industry is promoted, the estate pays part of the price of some buildings."
+trigger = "has_industry_promotion = industry_type:crafts"
+axis = "industry_mills"
+cuts = { mills = 0.10 }
+
+[[tool]]
+key = "industry_metalwork"
+name = "Ironworks and Smithing: the Estate Helps Pay"
+desc = "While this industry is promoted, the estate pays part of the price of some buildings."
+trigger = "has_industry_promotion = industry_type:metalwork"
+axis = "industry_mills"
+cuts = { mills = 0.10 }
+
+[[tool]]
+key = "industry_arms"
+name = "Arms Manufacture: the Estate Helps Pay"
+desc = "While this industry is promoted, the estate pays part of the price of some buildings."
+trigger = "has_industry_promotion = industry_type:arms"
+axis = "industry_arms"
+cuts = { arms = 0.10 }
+
+[[tool]]
+key = "industry_glassmaking"
+name = "Glass and Goldsmiths: the Estate Helps Pay"
+desc = "While this industry is promoted, the estate pays part of the price of some buildings."
+trigger = "has_industry_promotion = industry_type:glassmaking"
+axis = "industry_wares"
+cuts = { wares = 0.10 }
+
+[[tool]]
+key = "industry_fine_ceramics"
+name = "Porcelain and Lacquer: the Estate Helps Pay"
+desc = "While this industry is promoted, the estate pays part of the price of some buildings."
+trigger = "has_industry_promotion = industry_type:fine_ceramics"
+axis = "industry_wares"
+cuts = { wares = 0.10 }
+
+[[tool]]
+key = "industry_furnishings"
+name = "Furnishings: the Estate Helps Pay"
+desc = "While this industry is promoted, the estate pays part of the price of some buildings."
+trigger = "has_industry_promotion = industry_type:furnishings"
+axis = "industry_wares"
+cuts = { wares = 0.10 }
+
+[[tool]]
+key = "industry_paper_goods"
+name = "Paper and Printing: the Estate Helps Pay"
+desc = "While this industry is promoted, the estate pays part of the price of some buildings."
+trigger = "has_industry_promotion = industry_type:paper_goods"
+axis = "industry_learned"
+cuts = { learned_crafts = 0.10 }
+
+[[tool]]
+key = "industry_apothecaries"
+name = "Apothecaries and Incense: the Estate Helps Pay"
+desc = "While this industry is promoted, the estate pays part of the price of some buildings."
+trigger = "has_industry_promotion = industry_type:apothecaries"
+axis = "industry_learned"
+cuts = { learned_crafts = 0.10, hospitals = 0.10 }
+
+[[tool]]
+key = "industry_naval"
+name = "Naval Stores: the Estate Helps Pay"
+desc = "While this industry is promoted, the estate pays part of the price of some buildings."
+trigger = "has_industry_promotion = industry_type:naval"
+axis = "industry_ports"
+cuts = { ports = 0.10 }
+
+[[tool]]
+key = "industry_brewing"
+name = "Breweries and Distilleries: the Estate Helps Pay"
+desc = "While this industry is promoted, the estate pays part of the price of some buildings."
+trigger = "has_industry_promotion = industry_type:brewing"
+axis = "industry_drink"
+cuts = { drink = 0.10 }
+
+[[tool]]
+key = "industry_viticulture"
+name = "Vineyards: the Estate Helps Pay"
+desc = "While this industry is promoted, the estate pays part of the price of some buildings."
+trigger = "has_industry_promotion = industry_type:viticulture"
+axis = "industry_drink"
+cuts = { drink = 0.10 }
+
+[[tool]]
+key = "industry_sugar_refining"
+name = "Sugar Works: the Estate Helps Pay"
+desc = "While this industry is promoted, the estate pays part of the price of some buildings."
+trigger = "has_industry_promotion = industry_type:sugar_refining"
+axis = "industry_plantations"
+cuts = { plantations = 0.10 }
+
+[[tool]]
+key = "industry_stimulants"
+name = "Tea, Coffee and Chocolate: the Estate Helps Pay"
+desc = "While this industry is promoted, the estate pays part of the price of some buildings."
+trigger = "has_industry_promotion = industry_type:stimulants"
+axis = "industry_plantations"
+cuts = { plantations = 0.10 }
+
+[[tool]]
+key = "industry_tobacco_monopoly"
+name = "Tobacco Monopoly: the Estate Helps Pay"
+desc = "While this industry is promoted, the estate pays part of the price of some buildings."
+trigger = "has_industry_promotion = industry_type:tobacco_monopoly"
+axis = "industry_plantations"
+cuts = { plantations = 0.10 }
+
+[[tool]]
+key = "industry_spices"
+name = "Spice Gardens: the Estate Helps Pay"
+desc = "While this industry is promoted, the estate pays part of the price of some buildings."
+trigger = "has_industry_promotion = industry_type:spices"
+axis = "industry_plantations"
+cuts = { plantations = 0.10 }
+
+[[tool]]
+key = "industry_horse_breeding"
+name = "Royal Studs: the Estate Helps Pay"
+desc = "While this industry is promoted, the estate pays part of the price of some buildings."
+trigger = "has_industry_promotion = industry_type:horse_breeding"
+axis = "industry_forest"
+cuts = { forest_works = 0.10 }
+
+[[tool]]
+key = "industry_managed_forests"
+name = "Managed Forests: the Estate Helps Pay"
+desc = "While this industry is promoted, the estate pays part of the price of some buildings."
+trigger = "has_industry_promotion = industry_type:managed_forests"
+axis = "industry_forest"
+cuts = { forest_works = 0.10 }
+
+[[tool]]
+key = "industry_mines_and_smelters"
+name = "Mines and Smelters: the Estate Helps Pay"
+desc = "While this industry is promoted, the estate pays part of the price of some buildings."
+trigger = "has_industry_promotion = industry_type:mines_and_smelters"
+axis = "industry_mines"
+cuts = { mines = 0.10 }
+
+[[tool]]
+key = "industry_agrarian_improvement"
+name = "Improved Husbandry: the Estate Helps Pay"
+desc = "While this industry is promoted, the estate pays part of the price of some buildings."
+trigger = "has_industry_promotion = industry_type:agrarian_improvement"
+axis = "industry_farms"
+cuts = { farms = 0.05 }
+
+[[tool]]
+key = "industry_land_reclamation"
+name = "Land Reclamation: the Estate Helps Pay"
+desc = "While this industry is promoted, the estate pays part of the price of some buildings."
+trigger = "has_industry_promotion = industry_type:land_reclamation"
+axis = "industry_land"
+cuts = { land_works = 0.10 }
+
+# The peasants (2026-12-13, Jan: what feeds them is their concern). Their purse is small (the typical one holds under a
+# gold until late in the game), so these cuts are in force in few countries early and in more of them later; they stand
+# on top of what the nobles pay for the same buildings. The farms are at their cap already.
+[[tool]]
+key = "communal_lands"
+name = "Communal Lands: the Estate Helps Pay"
+desc = "While this holds, the estate pays part of the price of some buildings."
+trigger = "has_estate_privilege = estate_privilege:communal_lands"
+payer = "peasants"
+cuts = { food_stores = 0.08, settlements = 0.10 }
+
+[[tool]]
+key = "partial_yield"
+name = "Partial Yield: the Estate Helps Pay"
+desc = "While this holds, the estate pays part of the price of some buildings."
+trigger = "has_estate_privilege = estate_privilege:partial_yield"
+payer = "peasants"
+cuts = { food_stores = 0.08 }
+
+[[tool]]
+key = "peasant_owns_their_food"
+name = "Peasants Own Their Food: the Estate Helps Pay"
+desc = "While this holds, the estate pays part of the price of some buildings."
+trigger = "has_estate_privilege = estate_privilege:peasant_owns_their_food"
+payer = "peasants"
+cuts = { food_stores = 0.04 }
+
+[[tool]]
+key = "peasants_free_peasantry"
+name = "Free Peasantry: the Estate Helps Pay"
+desc = "While this holds, the estate pays part of the price of some buildings."
+trigger = "has_estate_privilege = estate_privilege:peasants_free_peasantry"
+payer = "peasants"
+cuts = { settlements = 0.15 }
+
+[[tool]]
+key = "peasants_autonomous_villages"
+name = "Autonomous Villages: the Estate Helps Pay"
+desc = "While this holds, the estate pays part of the price of some buildings."
+trigger = "has_estate_privilege = estate_privilege:peasants_autonomous_villages"
+payer = "peasants"
+cuts = { settlements = 0.10 }

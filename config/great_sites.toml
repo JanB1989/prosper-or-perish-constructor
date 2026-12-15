@@ -35,6 +35,7 @@ shows_hidden = true
 # gold paid up front = years_of_income x the country's yearly income, at least min_gold (AI treasuries hold 0.2-0.5 years)
 years_of_income = 0.25
 min_gold = 40
+botanical_cost_factor = 0.6   # the Botanical Expedition costs this share of the others (2026-12-14, Jan: a bit cheaper)
 areas_per_purse = 4          # areas one full purse covers near home; farther areas draw more
 cooldown_years = 5
 ai_chance_to_check = 0.15    # about one expedition per eligible country and type in ten years

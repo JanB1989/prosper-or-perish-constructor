@@ -41,7 +41,7 @@ import polars as pl
 
 from prosper_or_perish_constructor.run_report_data import write_data
 from prosper_or_perish_constructor.run_report_charts import (
-    DUMMY_GOODS,
+    COUNTED_GOODS,
     LABOUR_GOOD,
     OTHER_GREY,
     land_region_expr,
@@ -52,10 +52,10 @@ from prosper_or_perish_constructor.run_report_charts import (
 if TYPE_CHECKING:
     from prosper_or_perish_constructor.run_report import RunData
 
-CACHE_VERSION = "goods-10"
-# What the goods page leaves out: the bookkeeping goods except labour, which it lists as a good of its own (what
-# makes it, which buildings buy it, its price over the markets).
-HIDDEN_GOODS = DUMMY_GOODS - {LABOUR_GOOD}
+CACHE_VERSION = "goods-11"
+# What the goods page shows: the counted goods and labour, which it lists as a good of its own (what makes it, which
+# buildings buy it, its price over the markets).
+SHOWN_GOODS = COUNTED_GOODS | {LABOUR_GOOD}
 RGO = "rgo"  # pseudo building of the RGO rows
 OTHER = "_other"  # pseudo building for market totals no recipe explains
 IDLE = "_idle"  # pseudo building of the goods' base production by idle peasants
@@ -214,7 +214,7 @@ def save_flows(dataset: Path, playthrough: str, snapshot: str, recipes: Recipes)
         "market_id", "good_id", "price", "default_price", "supply", "demand", "stockpile", "supplied_Production",
         "demanded_Building", "taken_Building", *[f"demanded_{b}" for b in buckets], *[f"taken_{b}" for b in buckets],
         *[f"supplied_{b}" for b in supplies]])
-    goods = goods.filter(~pl.col("good_id").is_in(sorted(HIDDEN_GOODS)) & (pl.col("default_price") > 0)).with_columns(
+    goods = goods.filter(pl.col("good_id").is_in(sorted(SHOWN_GOODS)) & (pl.col("default_price") > 0)).with_columns(
         pl.exclude("market_id", "good_id").cast(pl.Float64).fill_null(0.0))
     locations = read("locations", ["location_id", "slug", "market_id", "raw_material", "rgo_employed", "macro_region",
                                    "super_region", "unemployed_peasants"])
@@ -273,7 +273,7 @@ def save_flows(dataset: Path, playthrough: str, snapshot: str, recipes: Recipes)
         .join(made.group_by(keys).agg(pl.col("recipe").sum().alias("b")), on=keys, how="full", coalesce=True)
         .join(rgo.group_by(keys).agg(pl.col("recipe").sum().alias("r")), on=keys, how="full", coalesce=True)
         .with_columns(pl.col("actual", "b", "r").fill_null(0.0))
-        .filter(~pl.col("good_id").is_in(sorted(HIDDEN_GOODS)))
+        .filter(pl.col("good_id").is_in(sorted(SHOWN_GOODS)))
     )
     factors = {}
     for (good,), part in nominal.partition_by("good_id", as_dict=True).items():
@@ -343,7 +343,7 @@ def save_flows(dataset: Path, playthrough: str, snapshot: str, recipes: Recipes)
     trade = pl.DataFrame(schema={"good_id": pl.String, "region": pl.String, "imports": pl.Float64, "exports": pl.Float64})
     if routes.height:
         ran = (
-            routes.filter((pl.col("happened") == "yes") & ~pl.col("good_id").is_in(sorted(HIDDEN_GOODS)))
+            routes.filter((pl.col("happened") == "yes") & pl.col("good_id").is_in(sorted(SHOWN_GOODS)))
             .join(markets.rename({"market_id": "from_market", "region": "from_region"}), on="from_market", how="left")
             .join(markets.rename({"market_id": "to_market", "region": "to_region"}), on="to_market", how="left")
             .with_columns(pl.col("from_region", "to_region").fill_null(OTHER_REGION), pl.col("cached").cast(pl.Float64).fill_null(0.0))

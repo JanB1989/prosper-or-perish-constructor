@@ -1,0 +1,20 @@
+# Goods the run report counts (2026-12-15, Jan: a whitelist, so a new good is not counted until it is put on one of
+# the two lists). Counted goods make up the report's output, output shares, trade, price and goods charts.
+# not_counted: the mod's bookkeeping goods (pinned offsets, Province Food accounting, Tavern Fare and Takings, alms,
+# logistics); labour (manual_labor) is not counted but keeps its own chart and goods-page entry.
+# tests/test_report_goods.py fails when a good defined in the game or the mod is on neither list.
+
+counted = [
+    "alum", "amber", "beer", "beeswax", "books", "camels", "cannons", "chili",
+    "clay", "cloth", "cloves", "coal", "cocoa", "coffee", "copper", "cotton",
+    "dyes", "elephants", "fiber_crops", "fine_cloth", "firearms", "fish", "fruit", "fur",
+    "furniture", "gems", "glass", "goods_gold", "horses", "incense", "iron", "ivory",
+    "jewelry", "lacquerware", "lead", "leather", "legumes", "liquor", "livestock", "lumber",
+    "maize", "marble", "masonry", "medicaments", "mercury", "millet", "naval_supplies", "olives",
+    "paper", "pearls", "pepper", "porcelain", "potato", "pottery", "rice", "saffron",
+    "salt", "saltpeter", "sand", "silk", "silver", "slaves_goods", "steel", "stone",
+    "sugar", "tar", "tea", "tin", "tobacco", "tools", "victuals", "weaponry",
+    "wheat", "wild_game", "wine", "wool",
+]
+
+not_counted = ["offset", "logistics", "local_food", "manual_labor", "province_food_sales", "pp_alms", "pp_tavern_fare", "pp_tavern_sales"]

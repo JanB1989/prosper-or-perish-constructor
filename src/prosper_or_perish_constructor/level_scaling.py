@@ -157,7 +157,7 @@ def set_line(body: str, good: str, number: str) -> str:
 
 def apply(repo: Path, project: Path, mod_root: Path, vanilla_root: Path, write: bool = True) -> Result:
     config = load_config(repo)
-    main = market_short_weight.apply(project, mod_root, vanilla_root, write=False).main_good
+    main = market_short_weight.main_goods(project, mod_root, vanilla_root).main_good
     owners = bf.owner_blocks(mod_root, vanilla_root)
     result = Result()
     result.unknown = sorted(set(config.buildings) - set(main) - config.keep)

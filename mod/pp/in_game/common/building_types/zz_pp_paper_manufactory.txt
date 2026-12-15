@@ -77,7 +77,7 @@ custom_tags = {
 }
 construction_demand = manufactory_construction
 increase_per_level_cost = 0.066
-price = pp_paper_manufactory_price
+price = pp_cg_learned_crafts_4_price # estate_copay was pp_paper_manufactory_price
 raw_modifier = {
     local_pp_paper_line_levels = 1  # paper rights 2026-11-18: line levels for the town rights
 }
@@ -86,10 +86,12 @@ raw_modifier = {
 	modifier = {
 		local_burghers_desired_pop = 1.168 # job_room
 		local_paper_output_modifier = 0.015 # level scaling (config/level_scaling.toml)
+		local_burghers_estate_power = 0.00584 # estate power (config/estate_power.toml)
 	}
-ai_construct_weight = {
-    value = 0
-    add = pp_market_short_paper
-}
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_paper_manufactory
+		add = pp_market_short_paper
+	}
 }
 # <<< eu5-building-pipeline:paper_manufactory:building

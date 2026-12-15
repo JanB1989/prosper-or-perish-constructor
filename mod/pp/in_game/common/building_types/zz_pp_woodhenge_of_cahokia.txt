@@ -3,5 +3,6 @@ INJECT:woodhenge_of_cahokia = {
 # Vanilla building; ppc build fills in raw_modifier local_population_capacity from the footprint class.
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	price = pp_cg_schools_3_price # estate_copay
 }
 # <<< eu5-building-pipeline:woodhenge_of_cahokia:building

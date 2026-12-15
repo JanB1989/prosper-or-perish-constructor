@@ -1,0 +1,123 @@
+# Trade Missions (2026-12-14, Jan): an expedition that opens a merchant house in a foreign trading port one step further
+# along the Old World's sea routes. Read by src/prosper_or_perish_constructor/trade_missions.py (`ppc trade-missions
+# apply|check`, part of `ppc build`), which writes the coast triggers, effects and the arrival event from this file.
+# docs/trade_missions.md, AGENTS.md "Trade Missions". A coast is one [coasts.<key>] block; an edge is one line in
+# `edges`. The Americas are out of scope for now.
+
+# the sea legs between coasts (both ways)
+edges = [
+    ["atlantic_europe", "mediterranean"],
+    ["atlantic_europe", "west_africa"],
+    ["atlantic_europe", "maghreb"],
+    ["mediterranean", "maghreb"],
+    ["mediterranean", "levant_egypt"],
+    ["maghreb", "west_africa"],
+    ["levant_egypt", "arabia_gulf"],
+    ["west_africa", "east_africa"],
+    ["east_africa", "arabia_gulf"],
+    ["east_africa", "india"],
+    ["arabia_gulf", "india"],
+    ["india", "southeast_asia"],
+    ["southeast_asia", "china"],
+    ["china", "japan_korea"],
+]
+
+[mission]
+# gold paid at the start = years_of_income x yearly income, at least min_gold, x (1 + per_mission_done x missions done)
+years_of_income = 0.3
+min_gold = 150
+per_mission_done = 0.25
+# Only large naval states (Jan, 2026-12-14: no small states, and no rule without a historical reason; a world rank
+# by sailors was tried and thrown out the same day): the country has full maritime reach (many open-sea town ports
+# with shipyards, maritime_reach_floor below) and a standing navy of ships_base + ships_per_mission x missions done,
+# at most ships_cap, in the game navy_size measure. In game on saves of the 14.12. 05:55 run: 16 countries pass both
+# in 1502 (Portugal, Spain, Venice, Genoa, the Ottomans, Great Britain, Korea ...), 36 in 1702.
+ships_base = 2
+ships_per_mission = 0.5
+ships_cap = 6
+# floors on the mod's own reach values (pp_maritime_reach 0..1; pp_trade_reach_raw 0..1)
+maritime_reach_floor = 1
+trade_reach_floor = 0.15
+# a second-age advance of the institution-free tree (a seafaring line: blockade tactics -> naval initiative)
+advance = "naval_initiative_ren"
+cooldown_years = 8
+ai_chance_to_check = 0.5
+utility = 5
+# per month at sea: chance of a voyage event, and the most of them one mission meets
+hazard_chance = 8
+hazard_max = 2
+# a gift that wins over a host who refused = gift_years_of_income x yearly income, at least gift_min_gold
+gift_years_of_income = 0.1
+gift_min_gold = 50
+# a ship lost at sea when no ship can be spared: this much gold instead (x yearly income, at least ship_min_gold)
+ship_years_of_income = 0.03
+ship_min_gold = 20
+# the host's answer (AI host; a player host decides in an event): chance in percent
+accept_base = 55
+accept_per_opinion = 0.2      # per point of the host's opinion of us
+accept_favour = 10            # per point of the mission's favour (voyage events raise or lower it)
+accept_min = 10
+accept_max = 95
+# the lasting trade agreement, both ways (biases/pp_trade_mission_opinions.txt)
+opinion_value = 150
+opinion_years = 40
+# far coasts are chosen more often: a coast's weight = 1 + far_weight x hops from the capital's coast
+far_weight = 2
+
+
+[coasts.atlantic_europe]
+name = "the Atlantic and Northern Seas"
+regions = ["scandinavian_region", "north_atlantic_islands_region", "north_german_region", "great_britain_region",
+           "ireland_region", "france_region", "iberia_region", "baltic_region", "macaronesia_region"]
+arrival = "Grey water, tall tides and a harbour crowded with cogs and hulks: salt, wool, timber and cloth go out by the shipload, and the merchants here count in bills of exchange as readily as in coin. The town's guild masters watch every newcomer from the quay."
+
+[coasts.mediterranean]
+name = "the Mediterranean and the Black Sea"
+regions = ["italy_region", "balkan_region", "anatolia_region", "steppes_region", "caucasus_region"]
+arrival = "Galleys rest under the walls and the quays smell of pitch, wine and alum. Notaries draw up contracts beside the customs house, and every great trading house of the inner sea already keeps a loggia somewhere in this town."
+
+[coasts.maghreb]
+name = "the Maghreb"
+regions = ["maghreb_region"]
+arrival = "White walls rise above the harbour and the caravans from the desert unload gold dust, ostrich feathers and leather beside bales of cloth from across the sea. The customs officers are courteous, careful and expensive."
+
+[coasts.levant_egypt]
+name = "the Levant and Egypt"
+regions = ["crescent_region", "egypt_region"]
+arrival = "The great entrepot of spices and sugar: warehouses around a courtyard, interpreters at every door, and the pepper of the east weighed out under the eye of the sultan's officials. Foreign merchants live here by leave, behind gates closed at night."
+
+[coasts.west_africa]
+name = "the Guinea Coast"
+regions = ["guinea_region", "sahel_region", "kongo_region", "central_africa_region"]
+arrival = "Surf breaks on the bar and canoes come out to meet the ships. Gold, ivory, pepper and cloth are traded on the beach under the eye of the ruler's broker, who expects gifts before any word of business."
+
+[coasts.east_africa]
+name = "the Cape and the Swahili Coast"
+regions = ["southern_africa_region", "southern_africa_islands_region", "zimbabwe_region", "swahili_coast_region",
+           "madagascar_region", "somalia_region"]
+arrival = "Coral-stone houses and mosques line the shore, and dhows lie beached waiting for the monsoon to turn. Gold from the interior, ivory and mangrove poles go out; cloth and beads from India come in, and the sultan's town lives on the toll between them."
+
+[coasts.arabia_gulf]
+name = "Arabia, the Red Sea and the Gulf"
+regions = ["arabia_region", "persia_region", "nubia_region", "ethiopia_region"]
+arrival = "A harbour of sun-baked walls where ships from India, Africa and Egypt meet. Horses, pearls, coffee and incense change hands, and the governor's officers take their share of every cargo that passes the strait."
+
+[coasts.india]
+name = "the Coasts of India"
+regions = ["hindustan_region", "bengal_region", "central_india_region", "western_india_region", "deccan_region"]
+arrival = "Pepper, cotton cloth and indigo fill the warehouses, and merchants of a dozen nations already keep houses in the town. The harbour master's scribes write everything down, and nothing is bought before the broker has been paid."
+
+[coasts.southeast_asia]
+name = "the Straits and the Spice Islands"
+regions = ["indochina_region", "indonesia_region"]
+arrival = "The narrows where the monsoons meet: junks from the north, ships from India and praus from the islands trade cloves, nutmeg, tin and silk under the harbour master's rule, each nation with its own quarter and its own headman."
+
+[coasts.china]
+name = "the Coasts of China"
+regions = ["south_china_region", "east_china_region", "north_china_region"]
+arrival = "A great river mouth crowded with junks, and behind it a city larger than any the crews have seen. Silk, porcelain and tea wait in the warehouses, but foreigners may trade only through licensed merchants and only where the officials permit."
+
+[coasts.japan_korea]
+name = "Japan and Korea"
+regions = ["japan_region", "korea_region", "manchuria_region"]
+arrival = "A sheltered bay below wooded hills, where the local lord's officers inspect every ship before a single crate comes ashore. Silver and copper are plentiful here, and silk and fine wares from the mainland fetch high prices."

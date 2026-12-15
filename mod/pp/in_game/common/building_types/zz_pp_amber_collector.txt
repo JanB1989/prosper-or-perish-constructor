@@ -2,7 +2,7 @@
 amber_collector = {
 is_foreign = no
 increase_per_level_cost = 0.045
-price = pp_amber_collector_price
+price = pp_cg_mines_1_price # estate_copay was pp_amber_collector_price
 max_levels = rural_building_cap_site_amber_age_1
 pop_type = laborers
 employment_size = 0.8   # [building_scaling.employment_cut] reference 1
@@ -111,12 +111,14 @@ modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
     local_migration_attraction = 0.003
 	local_amber_output_modifier = -0.01362 # level scaling (config/level_scaling.toml)
+	local_nobles_estate_power = 0.005 # estate power (config/estate_power.toml)
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-ai_construct_weight = {
-    value = 0
-    add = pp_market_short_amber
-}
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_amber_collector
+		add = pp_market_short_amber
+	}
 }
 # <<< eu5-building-pipeline:amber_collector:building

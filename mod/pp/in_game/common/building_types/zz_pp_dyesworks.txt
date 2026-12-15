@@ -53,10 +53,13 @@ increase_per_level_cost = 0.054
 	modifier = {
 		local_burghers_desired_pop = 1.332 # job_room
 		local_dyes_output_modifier = 0.0108 # level scaling (config/level_scaling.toml)
+		local_burghers_estate_power = 0.00666 # estate power (config/estate_power.toml)
 	}
-ai_construct_weight = {
-    value = 0
-    add = pp_market_short_dyes
-}
+	price = pp_cg_learned_crafts_5_price # estate_copay
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_dyesworks
+		add = pp_market_short_dyes
+	}
 }
 # <<< eu5-building-pipeline:dyesworks:building

@@ -94,6 +94,7 @@ def _curve_exact(config: stored_food.StoredFoodConfig, months: float) -> dict[st
     food = share(months) / share(config.pivot_months) - 1
     lines = {FOOD: food}
     lines.update({f"local_{good}_output_modifier": config.factor(good) * food for good in config.staple_goods})
+    lines.update({f"local_{good}_output_modifier": food for good in config.line_goods})  # the Tavern's Takings (2026-12-15)
     return lines
 
 

@@ -93,9 +93,9 @@ price = pp_tatara_price
 	modifier = {
 		local_tools_output_modifier = 0.006 # level scaling (config/level_scaling.toml)
 	}
-ai_construct_weight = {
-    value = 0
-    add = pp_market_short_tools
-}
+	ai_construct_weight = {
+		value = 0
+		add = pp_market_short_tools
+	}
 }
 # <<< eu5-building-pipeline:tatara:building

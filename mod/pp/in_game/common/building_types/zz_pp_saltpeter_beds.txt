@@ -68,12 +68,15 @@ modifier = {
 	local_laborers_desired_pop = 3.2 # job_room
     local_migration_attraction = 0.003
 	local_saltpeter_output_modifier = -0.00777 # level scaling (config/level_scaling.toml)
+	local_nobles_estate_power = 0.005 # estate power (config/estate_power.toml)
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-ai_construct_weight = {
-    value = 0
-    add = pp_market_short_saltpeter
-}
+	price = pp_cg_mines_1_price # estate_copay
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_saltpeter_beds
+		add = pp_market_short_saltpeter
+	}
 }
 # <<< eu5-building-pipeline:saltpeter_beds:building

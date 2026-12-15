@@ -199,20 +199,20 @@ def test_market_figures_carry_the_months_stored(tmp_path: Path) -> None:
     dataset = _dataset(tmp_path)
     path = dataset / "tables" / "market_goods" / "playthrough_id=run" / "s1.parquet"
     goods = pl.read_parquet(path)
-    # linen: Paris uses 10 and holds 20 (2 months), London uses 0.1 and sits on 500; hemp: nobody wants it
+    # fine_cloth: Paris uses 10 and holds 20 (2 months), London uses 0.1 and sits on 500; silk: nobody wants it
     extra = pl.concat([
-        goods.filter(pl.col("good_id") == "cloth").with_columns(pl.lit("linen").alias("good_id"), pl.Series("demand", [10.0, 0.1]), pl.Series("stockpile", [20.0, 500.0])),
-        goods.head(1).with_columns(pl.lit("hemp").alias("good_id"), pl.lit(0.0).alias("demand"), pl.lit(9.0).alias("stockpile")),
+        goods.filter(pl.col("good_id") == "cloth").with_columns(pl.lit("fine_cloth").alias("good_id"), pl.Series("demand", [10.0, 0.1]), pl.Series("stockpile", [20.0, 500.0])),
+        goods.head(1).with_columns(pl.lit("silk").alias("good_id"), pl.lit(0.0).alias("demand"), pl.lit(9.0).alias("stockpile")),
     ])
     pl.concat([goods, extra]).write_parquet(path)
     flows = rg.save_flows(dataset, "run", "s1", _recipes())
     region = {(r["good_id"], r["region"]): r["months"] for r in flows["market"].iter_rows(named=True)}
     assert region[("cloth", "western_europe")] == pytest.approx(2.5)  # Paris: 5 cloth, demand 2
     assert region[("cloth", "british_isles")] == 0
-    assert region[("hemp", "western_europe")] is None
+    assert region[("silk", "western_europe")] is None
     world = dict(flows["stock_months"].iter_rows())
-    assert world["linen"] == pytest.approx(2.0)  # world stock ÷ world demand would read 51
-    assert world["cloth"] == pytest.approx(2.5) and "hemp" not in world
+    assert world["fine_cloth"] == pytest.approx(2.0)  # world stock ÷ world demand would read 51
+    assert world["cloth"] == pytest.approx(2.5) and "silk" not in world
     encoded = rg.encode_save(flows, rg.Index())
     assert all(len(row) == 11 for row in encoded["m"]) and len(encoded["w"]) == len(world)
 

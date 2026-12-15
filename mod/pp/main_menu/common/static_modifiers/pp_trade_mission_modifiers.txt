@@ -1,0 +1,8 @@
+﻿# Trade Missions (2026-12-14, Jan; AGENTS.md "Trade Missions"): ten years after a charter is granted the merchants of the
+# country carry its news from port to port (pp_tm_conclude).
+pp_trade_mission_charter = {
+	game_data = {
+		category = country
+	}
+	global_merchant_power = 0.05
+}

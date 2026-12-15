@@ -2,7 +2,7 @@
 marble_quarry = {
 is_foreign = no
 increase_per_level_cost = 0.023
-price = pp_marble_quarry_price
+price = pp_cg_mines_1_price # estate_copay was pp_marble_quarry_price
 max_levels = rural_building_cap_site_marble_age_1
 pop_type = laborers
 employment_size = 0.8   # [building_scaling.employment_cut] reference 1
@@ -116,12 +116,14 @@ modifier = {
     local_population_growth = -0.00015
     local_migration_attraction = 0.010
 	local_marble_output_modifier = -0.00666 # level scaling (config/level_scaling.toml)
+	local_nobles_estate_power = 0.005 # estate power (config/estate_power.toml)
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-ai_construct_weight = {
-    value = 0
-    add = pp_market_short_marble
-}
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_marble_quarry
+		add = pp_market_short_marble
+	}
 }
 # <<< eu5-building-pipeline:marble_quarry:building

@@ -41,6 +41,7 @@ can_destroy = {
 ai_construct_weight = {
     value = 0
     add = pp_food_urgency_weight
+    add = pp_pb_maghreb_palm_irrigation
     add = pp_market_short_fruit
 }
 build_time = trade_post_build_time
@@ -53,6 +54,7 @@ modifier = {
     local_life_expectancy = 2
     supply_limit = 2.5
     local_fruit_output_modifier = -0.0065 # level scaling (config/level_scaling.toml)
+    local_nobles_estate_power = 0.005 # estate power (config/estate_power.toml)
 }
 construction_demand = maghreb_palm_irrigation_building_construction
 unique_production_methods = {
@@ -106,5 +108,6 @@ unique_production_methods = {
 increase_per_level_cost = 0.068
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
+	price = pp_cg_farms_1_price # estate_copay
 }
 # <<< eu5-building-pipeline:maghreb_palm_irrigation:building

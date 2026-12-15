@@ -57,6 +57,7 @@ import polars as pl
 from PIL import Image, ImageDraw, ImageFont
 
 from prosper_or_perish_constructor.run_report_charts import (
+    COUNTED_GOODS,
     DUMMY_GOODS,
     LABOUR_GOOD,
     GOODS_GROUPS,
@@ -330,7 +331,7 @@ def load_run(dataset: Path, playthrough: str | None = None, labels: Labels | Non
             .collect()
         )
 
-    market_goods = goods_rows(~pl.col("good_id").is_in(sorted(DUMMY_GOODS)))
+    market_goods = goods_rows(pl.col("good_id").is_in(sorted(COUNTED_GOODS)))
     labour = goods_rows(pl.col("good_id") == LABOUR_GOOD)  # the labour chart and the goods page's labour entry
     markets = (
         _scan(dataset, "markets", playthrough)
@@ -341,7 +342,7 @@ def load_run(dataset: Path, playthrough: str | None = None, labels: Labels | Non
     trades_scan = _scan_optional(dataset, "trades", playthrough)
     trades = (
         trades_scan.filter(pl.col("snapshot_id").is_in(wanted) & (pl.col("happened") == "yes")
-                           & ~pl.col("good_id").is_in(sorted(DUMMY_GOODS)))
+                           & pl.col("good_id").is_in(sorted(COUNTED_GOODS)))
         .select("snapshot_id", "from_market", "to_market", "good_id", pl.col("cached").fill_null(0.0).alias("amount"), "country_id")
         .collect()
         if trades_scan is not None else pl.DataFrame()
@@ -2335,6 +2336,7 @@ def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, pl
     from prosper_or_perish_constructor.run_report_knowledge import write_knowledge_page
     from prosper_or_perish_constructor.run_report_sites import write_great_sites_page
     from prosper_or_perish_constructor.run_report_estates import write_estates_page
+    from prosper_or_perish_constructor.run_report_incentives import write_incentives_page
     from prosper_or_perish_constructor.run_report_society import write_society_page
 
     run.benchmarks = load_benchmarks(repo)
@@ -2346,6 +2348,7 @@ def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, pl
         society_page = pool.submit(write_society_page, run, out, dataset=dataset, cache=out_root / ".society_cache" / playthrough, log=log)
         estates_page = pool.submit(write_estates_page, run, out, repo=repo, project=project, dataset=dataset,
                                    cache=out_root / ".estates_cache" / playthrough, log=log)
+        incentives_page = pool.submit(write_incentives_page, run, out, repo=repo, project=project, dataset=dataset, log=log)
         pages = pool.submit(write_goods_page, run, out, repo=repo, project=project, dataset=dataset, cache=goods_cache,
                             canvas=canvas, fps=fps, prepared=prepared, log=log)
         location_maps = pool.submit(render_maps, run, canvas, out / "maps", repo=repo, project=project, fps=fps, log=log)
@@ -2362,6 +2365,7 @@ def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, pl
         knowledge_page.result()
         society_page.result()
         estates_page.result()
+        incentives_page.result()
         jobs = jobs_part.result()
     intros: dict[str, str] = {}
     if jobs is not None:  # the budget page's section on unfilled building jobs (run_report_jobs)
@@ -2400,6 +2404,7 @@ def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, pl
         "knowledge_page": (out / "knowledge.html").is_file(),
         "society_page": (out / "society.html").is_file(),
         "estates_page": (out / "estates.html").is_file(),
+        "incentives_page": (out / "incentives.html").is_file(),
         "disease_page": (out / "disease.html").is_file(),
         "sites_page": (out / "sites.html").is_file(),
         "migration_page": (out / "migration.html").is_file(),

@@ -41,6 +41,24 @@ def _stockpile_building_gold(gold: float) -> float:
 
     return float(tier_lines.final_gold(gold * 1.5, tier_lines.load_config(ROOT / "constructor.toml")))
 MOD_ROOT = ROOT / "mod" / "pp"
+
+
+def _own_price(buildings: dict, building: str) -> str | None:
+    """The building's own price key (None = the age price): the estate co-payment (estate_copay.py) writes its
+    group's key, with the same gold, into the building's block."""
+    from prosper_or_perish_constructor.estate_copay import own_price_keys
+
+    own = own_price_keys(MOD_ROOT)
+    return own[building] if building in own else buildings[building]["price"]
+
+
+def _own_price_kind(buildings: dict, building: str) -> str:
+    from prosper_or_perish_constructor.estate_copay import own_price_keys
+
+    own = own_price_keys(MOD_ROOT)
+    if building in own:
+        return "explicit" if own[building] else "baseline_age"
+    return buildings[building]["price_kind"]
 ESTATE_PRIVILEGE_ADJUSTMENTS = (
     MOD_ROOT / "in_game" / "common" / "estate_privileges" / "pp_estate_privilege_adjustments.txt"
 )
@@ -1627,7 +1645,7 @@ def test_water_control_capacity_buildings_use_scaled_gold_prices() -> None:
     }
 
     for building, (price_key, gold) in expected_prices.items():
-        assert buildings[building]["price"] == price_key
+        assert _own_price(buildings, building) == price_key
         # branch stockpile-prices: every building price x1.5 x1.30, rounded to 5 (prices/zz_pp_building_price_stockpile.txt)
         assert buildings[building]["price_gold"] == _stockpile_building_gold(gold)
 
@@ -2333,19 +2351,16 @@ def test_cookshop_building_line_has_resolved_prices() -> None:
 
     # [building_price_brake]: the Cookshop pays its own price key, 40 gold since 2026-10-01 (75 on 2026-09-30, the brake's 100)
     # Branch stockpile-prices: every building price x1.5 x1.30, rounded to 5 (prices/zz_pp_building_price_stockpile.txt).
-    assert buildings["cookshop"]["price"] == "pp_cookshop_price"
-    assert buildings["cookshop"]["effective_price"] == "pp_cookshop_price"
+    assert _own_price(buildings, "cookshop") == "pp_cookshop_price"
     assert buildings["cookshop"]["effective_price_gold"] == _stockpile_building_gold(40.0)
     assert buildings["cookshop"]["price_kind"] == "explicit"
 
-    assert buildings["public_kitchen"]["price"] == "pp_public_kitchen_price"
-    assert buildings["public_kitchen"]["effective_price"] == "pp_public_kitchen_price"
+    assert _own_price(buildings, "public_kitchen") == "pp_public_kitchen_price"
     assert buildings["public_kitchen"]["effective_price_gold"] == 140.0   # [tier_lines.price_overrides] 100 x price_factor (farm set 2026-12-08)
     assert buildings["public_kitchen"]["price_kind"] == "explicit"
 
-    assert buildings["tavern"]["price"] == "pp_tavern_price"
+    assert _own_price(buildings, "tavern") == "pp_tavern_price"
     assert buildings["tavern"]["price_gold"] == _stockpile_building_gold(70.0)  # doubled 2026-10-01: the expensive urban option
-    assert buildings["tavern"]["effective_price"] == "pp_tavern_price"
     assert buildings["tavern"]["effective_price_gold"] == _stockpile_building_gold(70.0)  # doubled 2026-10-01: the expensive urban option
     assert buildings["tavern"]["price_kind"] == "explicit"
 
@@ -2410,11 +2425,11 @@ def test_normalized_production_sites_use_unit_employment_and_baseline_prices() -
         expected = _rendered_employment(buildings[building]["pop_type"], unit(building))
         assert buildings[building]["employment_size"] == expected, building
         if building in braked or building in tiered:
-            assert buildings[building]["price"] == f"pp_{building}_price", building
-            assert buildings[building]["price_kind"] == "explicit", building
+            assert _own_price(buildings, building) == f"pp_{building}_price", building
+            assert _own_price_kind(buildings, building) == "explicit", building
         else:
-            assert buildings[building]["price"] is None, building
-            assert buildings[building]["price_kind"] == "baseline_age", building
+            assert _own_price(buildings, building) is None, building
+            assert _own_price_kind(buildings, building) == "baseline_age", building
 
     # the Tavern stays a one-pop market; the harbour Yard employs about 200 burghers per level (test value 2026-09-26)
     for building, price, employment in (
@@ -2423,8 +2438,8 @@ def test_normalized_production_sites_use_unit_employment_and_baseline_prices() -
     ):
         victualling_yard = buildings[building]
         assert victualling_yard["employment_size"] == employment
-        assert victualling_yard["price"] == price
-        assert victualling_yard["price_kind"] == "explicit"
+        assert _own_price(buildings, building) == price
+        assert _own_price_kind(buildings, building) == "explicit"
 
 
 def test_victuals_have_no_pop_demand() -> None:
@@ -2555,8 +2570,10 @@ def test_jewelry_guild_cuts_gems_in_its_base_slot() -> None:
 
 
 def test_staple_and_victuals_transport_costs() -> None:
-    """2026-10-14 (Jan): staples are cheap to move between markets (price-1 grains/fish/olives 0.7, legumes/fruit 1.0,
-    wild game 0.7, wool 1.25, livestock vanilla 1) and victuals 1.0."""
+    """Merchant capacity per traded unit. 2026-12-14 (Jan): set per good by how far it travelled in history against
+    how far it travels in the games, with its price in view (default price / transport cost = value one capacity
+    carries): staples dearer to carry (they crossed regions three to four times as much as in history), bullion,
+    spices, gems and tea cheaper. A good is only offered for export while default price / transport cost >= 1."""
     goods = MOD_ROOT / "in_game" / "common" / "goods"
     merged: dict[str, str] = {}
     for path in (goods / "pp_goods_adjustments.txt", goods / "pp_goods_victuals.txt"):
@@ -2565,15 +2582,20 @@ def test_staple_and_victuals_transport_costs() -> None:
                 values = _entry_values(entry.value)
                 if "transport_cost" in values:
                     merged[entry.key.split(":")[-1]] = str(values["transport_cost"])
-    expected = {good: 0.7 for good in ("wheat", "rice", "millet", "maize", "potato", "fish", "olives", "wild_game")}
-    expected |= {"legumes": 1.0, "fruit": 1.0, "wool": 1.25, "victuals": 1.0}
-    # 2026-11-27 (Jan): the three plantation crops at half the merchant capacity per unit
-    expected |= {"sugar": 0.5, "cotton": 0.5, "tobacco": 0.5}
-    # the same day: cocoa and coffee too (short in Europe, stock piled up in the Americas)
-    expected |= {"cocoa": 0.5, "coffee": 0.5}
+    expected = {good: 1.0 for good in ("wheat", "rice", "millet", "maize", "potato", "fish", "olives", "wild_game")}
+    expected |= {"legumes": 1.5, "fruit": 1.5, "livestock": 1.5, "beer": 1.0, "pottery": 1.0, "wool": 1.25, "victuals": 1.0}
+    # 2026-11-27 (Jan): the plantation crops at half the merchant capacity per unit; tea joins them
+    expected |= {"sugar": 0.5, "cotton": 0.5, "tobacco": 0.5, "cocoa": 0.5, "coffee": 0.5, "tea": 0.5}
+    expected |= {"silver": 1.0, "goods_gold": 1.0, "pepper": 0.5, "cloves": 0.5, "gems": 0.5, "pearls": 0.5, "ivory": 0.5,
+                 "saltpeter": 0.5, "medicaments": 0.5, "steel": 0.75, "copper": 0.75, "tin": 0.75, "tar": 0.75, "incense": 0.75}
     assert {good: float(merged[good]) for good in expected} == expected
-    assert "livestock" not in merged
     assert "dyes" in merged and float(merged["dyes"]) == 1.0  # the 2026-10-06 floor stays
+    prices = {}
+    for line in (goods / "zz_pp_goods_stockpile_prices.txt").read_text(encoding="utf-8-sig").splitlines():
+        match = re.match(r"TRY_INJECT:(\w+) = \{ default_market_price = ([\d.]+)", line)
+        if match:
+            prices[match.group(1)] = float(match.group(2))
+    assert not {good: (prices[good], cost) for good, cost in expected.items() if good in prices and prices[good] < cost}
 
 
 def test_staple_and_horse_pop_demand_cut() -> None:

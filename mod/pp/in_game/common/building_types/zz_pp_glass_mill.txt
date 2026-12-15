@@ -81,6 +81,7 @@ ai_construct_weight = {
     value = 0
     if = { limit = { has_building = building_type:glassworks } add = 200 }
     divide = { value = scope:owner.monthly_income_total add = 10 }
+    add = pp_pb_glass_mill
     add = pp_market_short_glass
 }
 	can_close = no # building_shutdown
@@ -88,6 +89,9 @@ ai_construct_weight = {
 	modifier = {
 		local_laborers_desired_pop = 4.64 # job_room
 		local_glass_output_modifier = 0.021 # level scaling (config/level_scaling.toml)
+		local_nobles_estate_power = 0.00218 # estate power (config/estate_power.toml)
+		local_burghers_estate_power = 0.00508 # estate power (config/estate_power.toml)
 	}
+	price = pp_cg_mills_4_price # estate_copay
 }
 # <<< eu5-building-pipeline:glass_mill:building

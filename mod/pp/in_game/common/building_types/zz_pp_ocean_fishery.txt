@@ -16,6 +16,7 @@ megalopolis = yes
 ai_construct_weight = {
     value = 0
     add = pp_food_urgency_weight
+    add = pp_pb_ocean_fishery
     add = pp_market_short_fish
 }
 build_time = village_build_time
@@ -90,8 +91,10 @@ modifier = {
     harbor_suitability = 0.003
     local_sailors = 0.0015
 	local_fish_output_modifier = -0.00888 # level scaling (config/level_scaling.toml)
+	local_nobles_estate_power = 0.00781 # estate power (config/estate_power.toml)
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
+	price = pp_cg_farms_1_price # estate_copay
 }
 # <<< eu5-building-pipeline:ocean_fishery:building

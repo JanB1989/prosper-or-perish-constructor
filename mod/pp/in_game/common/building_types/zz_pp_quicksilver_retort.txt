@@ -2,7 +2,7 @@
 quicksilver_retort = {
 is_foreign = no
 increase_per_level_cost = 0.032
-price = pp_quicksilver_retort_price
+price = pp_cg_mines_3_price # estate_copay was pp_quicksilver_retort_price
 max_levels = pp_rural_building_cap_tier_1_site_mercury_age_4
 pop_type = laborers
 employment_size = 0.92   # [building_scaling.employment_cut] reference 1.15
@@ -107,12 +107,14 @@ modifier = {
     local_population_growth = -0.00015
     local_migration_attraction = 0.010
 	local_mercury_output_modifier = -0.00533 # level scaling (config/level_scaling.toml)
+	local_nobles_estate_power = 0.00575 # estate power (config/estate_power.toml)
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-ai_construct_weight = {
-    value = 0
-    add = pp_market_short_mercury
-}
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_quicksilver_retort
+		add = pp_market_short_mercury
+	}
 }
 # <<< eu5-building-pipeline:quicksilver_retort:building

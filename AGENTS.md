@@ -2732,6 +2732,42 @@ traditional method beside it that anyone can run.
   Africa +5 %, Asia -11 % (-14 % in 1702); gainers Norway, England, Castile, Portugal, Brittany, Denmark, losers the
   inland Chinese and Indian realms. Capacity is ~98 % used, so trade moves with it.
 
+## Trade Missions (2026-12-14, Jan; branch `estate-copay`, not tested in game)
+
+A fourth expedition, **Trade Mission** (`pp_trade_mission_expedition`, commercial, by sea; players see "Merchant Voyage",
+because Mission and Embassy are building names): a fleet sails to a trading
+port on a coast next to one where the country is already present, asks one of a few rulers of that coast for a charter,
+and on success gets one step of its own merchant house there (Trade Office, Fondaco for its builders, Hanseatic Kontor
+for the Hansa) built at once, a trade agreement opinion both ways (+150 for 40 years, so the engine good-relation rule
+holds for later steps), presence on the coast, prestige and ten years of merchant power. Why: Europeans hold no merchant
+capacity in Indian and East Asian markets and Asians none in Europe, because a house needs the host opinion of 100 and
+the AI never works for it. Same rules for every country; no country names, dates, scripted wars or AI-only gates.
+
+- Coasts and sea legs: `config/trade_missions.toml` (11 coasts of game regions, 14 legs; Atlantic Europe to Japan is
+  seven legs either way, round Africa or through the Levant). `trade_missions.py` writes the coast triggers, effects,
+  values, the arrival event (one text per coast), its texts and the opinion (`ppc trade-missions apply|check`, part of
+  `ppc build` after the Great Sites pass; region names are checked against the game map).
+- Presence: own or a subject port on the coast, any building of ours in a foreign location there, or a mission house
+  there (country variable `pp_tm_at_<coast>`, kept for good). Target: a random host port (market centre, port, town or
+  more, owner not us, our subject or overlord, not at war or rivalry with us) of a next-step coast, far coasts weigh
+  more (1 + 2 x legs from the capital coast). Departure from our own port nearest to it; both waypoints are ports.
+- Host decides: a player host gets an event; an AI host agrees with 55 + 0.2 x its opinion of us, +10 per point of the mission standing (voyage events), 10..95. Refused: richer gift (AI hosts),
+  another court of the coast, or home; a refuser is skipped for five years.
+- Voyage events `.10`-`.18`, at most two a mission, never holding the fleet; a ship is lost only while the navy keeps
+  more than three, else its worth in gold.
+- Price and gate: 0.3 years of income (at least 150) x (1 + 0.25 x missions done), the game political influence, 10 + 5
+  per mission ships (at most 30) with a heavy ship or transport, maritime reach 0.25, trade reach 0.15, the age-2
+  institution-free advance Naval Initiative, peace, one at a time, 8 years cooldown.
+- House cap: every completed mission raises `pp_merchant_house_cap` by one (`add = var:pp_tm_done`), so the mission
+  house never blocks a hand-built one. A house already ours in the port gets a step up to 4, else the gold comes back.
+- Holds: one stall before each event that holds the fleet (arrival, a player host answer, a refusal, another court), one
+  release in its after block (`pp_tm_release`); `tests/test_trade_missions.py` counts them.
+- Same day: the Botanical Expedition costs 0.6 of the other two (`botanical_cost_factor` in `config/great_sites.toml`,
+  `pp_exp_cost_botanical`).
+
+Design, coast table, unverified engine assumptions and open questions: `docs/trade_missions.md`. Console test:
+`pp_workspace/trade_missions_test/`.
+
 ## Trade Reach (2026-11-24, Jan)
 
 - Rule (Jan: nations that invest in trade and are built for it get better at it over time; a nation that is not trade
@@ -3596,3 +3632,120 @@ Tested in game on the test layer (2026-12-09, pp_workspace/art_works/README.md):
 retyped, event retype 5/5, 193 commissions at historic places -> 111 historic works, 172 interaction commissions all
 finished by the event, no error. `tests/test_art_works.py`; `test_building_links.py` treats the art text as historic
 prose (real titles name castles and cathedrals).
+
+## Payback Weight (2026-12-14, Jan; branch `estate-copay`, not tested in game)
+
+Goal: large AI countries decide better with the same economy. The builder's score barely follows what a level earns for
+its price (replay of the saved build lists of runs f79aaf52 and f8dec246: the game's order earns 0.8 % a year on the
+building gold of countries with 100+ locations, a random order 0.7 %).
+
+- `payback_weight.py` (finalize, after the Construction Plan), `[payback_weight]` in `constructor.toml`, output
+  `script_values/pp_payback_weight.txt`. The co-payment pass ends the `ai_construct_weight` of every goods producer of
+  its groups (229) with `add = pp_pb_<building>` (`payback = true` in `config/estate_copay.toml`; the older price-factor
+  term `pp_cg_weight_*` is not written any more).
+- `pp_pb_<building>` = weight x clamp(12 x monthly profit of a level / the crown's price, 0, cap). Profit: the standing
+  building's own (`building_profit` / levels) where it stands, else the recipe at the market's prices x idle people of
+  its class (floor `hands_floor`). Food makers add `food_worth` gold per unit of Province Food, fading to nothing at
+  `food_months` stored months; the groups in `food_only` (farms) get that part alone. The crown's price is the price
+  key's gold x (1 - the cut in force), so a cut the estates pay steers through the payback.
+- It is a weight for AI and nothing else reads it; no veto, no schedule. A losing or idle building gives 0.
+- Simulated (pp_workspace/ai_econ_study/rp_sim.py; picks beyond the game's order move market prices, input demand
+  counted, estates pay only while their gold lasts): return on building gold 0.8 % -> 2.0-2.7 %, losing picks 8-12 %
+  (game 6-8, random 15), food added to provinces under six stored months 140-147 % of the game's. A 50 % cut on one
+  group raises its share of building gold by about a third to a half (under the game's score alone by a quarter or
+  less); all groups at a 75 % cut still return more than the game's order without any cut.
+- Run 80411dfa (2026-12-13, food worth 0.1 gold fading out at 12 stored months, against f79aaf52 / f8dec246): gold of
+  new levels 89 % of location tax (84 / 78), laborers 13.7 % of people (10.4 / 9.9), crafts +12-53 % of gold, but farm
+  gold -10-21 %, farm levels 77k (102k / 98k) and the world 649 M people (809 / 800), nearly all of the gap in Asia
+  from 1500 on; stored food 1-2.5 months lower all game. So `food_worth` 0.3 and `food_months` 24 (growth from stored
+  food rises up to 24 months): in the replay food buildings take 41-46 % of building gold (game 45-46 %, 27-30 % on
+  the old numbers) at the same return.
+- Land improvements get the term too (same day; `payback_groups` in `config/estate_copay.toml`, `land_groups` and
+  `land_food` 13 in `[payback_weight]`): a level counts as 13 Province Food by the food worth alone, the only
+  non-producers with a term. Why: the replay (`pp_workspace/ai_econ_study/rp_sim.py`) had missed the run's population
+  loss for three reasons, all fixed: (1) a list is one look per save, about an eighth of the gold the run spends in the
+  five years after it, so supply and food effects were an eighth of their size (now scaled to the run's building gold,
+  `rp_scale_prep.py`); (2) no people step (now: food built -> province store -> growth law -> people -> eating,
+  `rp_pop_prep.py`); (3) a Tavern's food counted as new food, and land improvements as none. With these the replay of
+  the run's own numbers ends 12-13 % below the old runs' people (game: 19 %); food worth 0.3 / 24 months alone still
+  5 % below (land stays crowded out); with the land term 3-6 % above, return on building gold 1.9-2.2 % a year at a
+  weak price response and 1.2-1.3 % at a strong one (game's own order 0.8 %). Not tested in game.
+- The food worth is scaled by what the next person in the location is worth (2026-12-14, Jan: an extra subsistence
+  peasant in a land full of them is worth far less than a person in a town with work): `pp_pb_people_worth` = 0.3 +
+  0.7 x (share of the location's people who are not subsistence peasants / 0.4), at most 1.7; `food_worth` 0.4
+  (`work_floor`, `work_ref`, `work_max`). So food counts 0.12 gold where everyone is idle, 0.4 at the world's average,
+  0.68 in a working town. Never zero. Simulator against the flat 0.3: people +4-7 % (flat +3-6), people weighted by
+  local tax per head +16-22 % (+9-14), same return. Tried and dropped: labour price as the signal (80 % of markets sit
+  at 0.21-0.31 of default, correlation with the idle share -0.35), tax per head (best score, but it grades itself and
+  takes mines to 6 % of the gold). The flat build in a test game from run 80411dfa's 1452 save to 1522: farm levels
+  +16.1k (old term +8.0k, older runs +10.1-10.6k), people +2 %, tax +8 %, mines +2.1k (old term +3.6k). Not tested in
+  game.
+- The Marketplace line is on the same scale (2026-12-14, Jan; `[payback_weight.trade]`, `render_trade`, generated
+  `script_values/pp_trade_building_values.txt`, was hand-written at 30 x monthly gold, max 60, while producers reached
+  200): `pp_merchant_level_weight_<building>` = weight x clamp(12 x (the tier's merchant capacity x (owner's trade
+  income per capacity - 0.25) - the tier's maintenance goods at the market's prices) / the crown's price of that tier,
+  0, cap), only where the owner's merchants in the market are booked out; 10 (`first_return` 0.005) for a first
+  Marketplace of an owner without merchants. Capacity, goods and price key come from the compiled building. Like a
+  producer's upgrade (next bullet), where the tier below stands a tier counts its capacity and upkeep gain over it at
+  the upgrade price. The old constants were the capacity gain over the predecessor and a guessed
+  upkeep; at default prices the upkeep is 1.26 / 1.78 / 2.37 / 2.32 gold a level, so a Marketplace pays only above about
+  1.8 gold per capacity at default prices, 0.9 at 0.4 x default. `tests/test_trade_payback_weight.py`. Not tested in
+  game.
+- Every tier of every line scored by its own numbers (2026-12-14, Jan: "every tier of every upgrade line must be scored
+  correctly"; audit `pp_workspace/ai_econ_study/tier_audit/`, `tests/test_payback_weight_tiers.py`; not tested in game):
+  (1) a land improvement counts `land_food` x its own arable land (local_population_capacity / 10: field drainage 6.5,
+  Jiangnan hill terraces 39); windmill, terraces and the aqueduct system give no arable land, only crop output and food
+  percentages the pass cannot value, so they carry no term (`no_weight_buildings` in `config/estate_copay.toml`; the
+  game's own score values a `local_<good>_output_modifier`). (2) Food worth alone only for a line whose first tier is in
+  `food_only` AND whose own weight reads its main good's price (the 8 crop lines x 4 tiers); fishing, sheep, camel,
+  orchard, palm and forest lines count profit + food. (3) One reading per line, from its first tier. (4, 5) Upgrades:
+  where a predecessor of the line stands (first standing one in the building's `obsolete` order), the term counts the
+  gain: its profit less the standing predecessor's own (`pp_pb_now_<pred>`), its food less the predecessor's, the
+  recipe without the idle-hands scaling where the predecessor employs the same class, over the upgrade price list x
+  (1 + increase_per_level_cost x (own + predecessor levels) + UPGRADE_PRICE_MODIFIER); elsewhere like a new building.
+  Engine: the upgrade price term is BUILDING_UPGRADE_COST ("Upgrading from <building>: -40%", private
+  `price_cost_modifier_1410.md`); an upgrade replaces a predecessor level (the player command builds one level per
+  predecessor level, `construction_hook_1410.md`; the AI utility counts "removal of obsolete upkeep" and subtracts the
+  predecessor's modifier blocks, `utility_terms_143.md`, `modifier_currencies_149.md`); upgrades skip the worker margin
+  (`ai_building_rulebook_full.md` rule 5); an upgrade can be built fresh where no predecessor stands (empty sites offer
+  only the newest tier, same file). Inferred, not decoded: one predecessor level removed per upgrade level, the workers
+  carry over (pops are not tied to a building), which levels the price's level term counts (taken as own + predecessor,
+  the reading that scores lower). (6) The price is that of the NEXT level: x (1 + increase_per_level_cost x the levels
+  standing, `"location_building_level(building_type:<b>)"` behind `has_building`); levels under construction are not
+  counted (no location-scope reader). (7) A building that makes its Province Food out of victuals (the Tavern) counts
+  no food: it moves food the farms made and the market priced. The Grange's opposite (it takes 24 Province Food a level
+  from the store, a flat `local_monthly_food`, and sells it as victuals) is not charged: noted, not changed.
+  `pp_pb_now_<b>` reads the standing level count with `has_building` / `location_building_level` instead of walking the
+  location's buildings twice.
+- Not measured: script time per candidate (the value walks the location's buildings; profile in the first game), and
+  the AI's reaction over decades (the replay holds each country's gold at the run's).
+
+## One Direction: Render Output -> Finalize -> Mod (2026-12-14, Jan)
+
+Jan: no stack of passes writing on top of each other. The finalize passes never run on their own earlier output:
+right after every render (`ppc build`, the render stage of `ppc sync`, `ppc blueprint build`) the text files it wrote
+are kept in `artifacts/build/render_snapshot/` (`render_snapshot.py`, `_render_and_record`), and
+`_finalize_constructor_mod` first puts them back and then runs its passes. Build, finalize, finalize give the same
+bytes (checked 2026-12-14). Why: a finalize on a finalized mod made every pass strip its own lines first; the
+co-payment pass missed its weight term once the short-market term stood on the same line, so run 14.12. 05:55 had the
+payback weight twice on 123 first-tier producers (later builds seven times), and lines changed order between syncs.
+
+Rules for new work:
+- A pass gets its input from the render output and its config, never from what an earlier finalize left.
+- Never run a single `ppc <pass> apply` on the built mod and deploy that; run `ppc build` or `ppc sync`. A finalize
+  without a recorded render stops (`Finalize needs the render output`).
+- **`ai_construct_weight` has one writer (`construct_weight.py`, 2026-12-14, Jan: one responsibility, nothing silent).**
+  The render writes each building's weight from its blueprint. In finalize no pass edits a weight: a pass hands a term
+  (one script value) to the `Ledger` (`estate_copay.py`: `pp_pb_<building>` / `pp_cg_weight_*`; `market_short_weight.py`:
+  `pp_market_short_<good>`), and `construct_weight.write` puts every term in once, in `SOURCES` order, before a veto
+  (a top-level `if` that multiplies by 0: the farms' "no hands" rule). The build stops when a weight changed since the
+  render, a term is there before the writer, a source gives two terms, a term stands twice, out of order or after the
+  veto, a building has two weight blocks, or a pass after the writer changes a weight (checked at the end of finalize).
+  A new weight term: add its source and prefix to `SOURCES` and call `weights.add(...)`; never insert text.
+  Before this, the payback term stood after the veto on the 32 crop farms (fixed by the move). Tests
+  `tests/test_construct_weight.py`.
+- Still open: the other building passes (footprint, shutdown, employment cut, job room, tier lines, level scaling,
+  great sites, co-payment prices, estate power) each still edit their own lines of the building text in turn inside
+  one finalize. The target is that they hand their lines to one writer that renders each building block
+  once; their strip code is dead weight since this change and goes with that step.
+- `tests/test_render_snapshot.py`, `tests/test_construct_weight.py`, `tests/test_estate_copay.py::test_the_pass_writes_no_weight_it_hands_its_terms_over`.

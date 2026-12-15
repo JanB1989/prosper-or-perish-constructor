@@ -9,7 +9,7 @@ max_levels = pp_wb_cap_jiangnan_canal_network
 increase_per_level_cost = 0.059
 pop_type = peasants
 employment_size = 0.30
-price = pp_jiangnan_canal_network_price
+price = pp_cg_land_works_10_price # estate_copay was pp_jiangnan_canal_network_price
 category = infrastructure_category
 custom_tags = { pp_food_security_priority pp_water_control_priority }
 icon = jiangnan_canal_network
@@ -64,5 +64,9 @@ raw_modifier = {
 forbidden_for_estates = no
 ai_forbid_shutdown = yes
 	can_close = no # building_shutdown
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_jiangnan_canal_network
+	}
 }
 # <<< eu5-building-pipeline:jiangnan_canal_network:building

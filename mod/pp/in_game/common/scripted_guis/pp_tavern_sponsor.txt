@@ -1,0 +1,17 @@
+﻿# Prosper or Perish - Tavern sponsorship (the Economy view's card, gui/shared/pp_tavern_sponsor.gui).
+# A sponsored (subsidised) Tavern serves until its province's store holds the country's chosen months, whatever
+# victuals cost; the crown pays its loss. scope:pp_dir = up / down / up6 / down6 (months), all / none (sponsorship).
+pp_tavern_sponsor = {
+	scope = country
+	effect = {
+		switch = {
+			trigger = scope:pp_dir
+			flag:up = { set_variable = { name = pp_tavern_target_months value = { value = pp_tavern_country_target add = 1 max = 24 add = 100 } } }
+			flag:down = { set_variable = { name = pp_tavern_target_months value = { value = pp_tavern_country_target subtract = 1 min = 0 add = 100 } } }
+			flag:up6 = { set_variable = { name = pp_tavern_target_months value = { value = pp_tavern_country_target add = 6 max = 24 add = 100 } } }
+			flag:down6 = { set_variable = { name = pp_tavern_target_months value = { value = pp_tavern_country_target subtract = 6 min = 0 add = 100 } } }
+			flag:all = { pp_tavern_sponsor_all = yes }
+			flag:none = { pp_tavern_sponsor_none = yes }
+		}
+	}
+}

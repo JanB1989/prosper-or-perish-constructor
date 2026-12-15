@@ -2,5 +2,6 @@
 INJECT:italian_administration_center = {
 # Vanilla building; ppc build fills in raw_modifier local_population_capacity from the footprint class.
 	can_close = no # building_shutdown
+	price = pp_cg_courts_1_price # estate_copay
 }
 # <<< eu5-building-pipeline:italian_administration_center:building

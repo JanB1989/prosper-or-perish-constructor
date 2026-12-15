@@ -1,0 +1,67 @@
+﻿# Province scope, called at the end of every Stored Food refresh (pp_refresh_stored_food, [stored_food] after_refresh):
+# moves the province's Tavern throughput (script_values/pp_tavern_throughput.txt). No pulse of its own.
+# pp_tav_on (province) marks a province that carries pp_tavern_service. The location variables pp_tav_* (+100) are
+# for test runs only.
+pp_tavern_throughput = {
+	# the food balance's 36-month running average (Jan's averaging trick), in every province: the AI's Tavern build rule
+	# (pp_tavern_build_open) reads it, so a one-month dip does not start a Tavern
+	if = {
+		limit = { has_variable = pp_tav_bal_avg }
+		set_variable = { name = pp_tav_bal_avg value = { value = pp_province_food_balance subtract = var:pp_tav_bal_avg divide = 36 add = var:pp_tav_bal_avg } }
+	}
+	else = { set_variable = { name = pp_tav_bal_avg value = pp_province_food_balance } }
+	if = {
+		limit = { any_location_in_province = { has_building = building_type:tavern } }
+		every_location_in_province = {
+			limit = { has_building = building_type:tavern }
+			set_local_variable = { name = pp_tav_size value = pp_tavern_service_size }
+			set_local_variable = { name = pp_tav_m value = pp_tavern_months }
+			# a sponsored Tavern: its owner's count of them (rolled over by pp_tavern_country_month); what they cost is the
+			# engine's own subsidy expense, which the Economy view reads
+			if = {
+				limit = { any_buildings_in_location = { building_type = building_type:tavern is_subsidized = yes } }
+				owner ?= {
+					# change_variable does not create an unset variable
+					if = {
+						limit = { has_variable = pp_tav_sub_n }
+						change_variable = { name = pp_tav_sub_n add = 1 }
+					}
+					else = { set_variable = { name = pp_tav_sub_n value = 1 } }
+				}
+			}
+			set_variable = { name = pp_tav_g value = { value = pp_tavern_gap add = 100 } }
+			set_variable = { name = pp_tav_d value = { value = pp_tavern_step add = 100 } }
+			set_variable = { name = pp_tav_p value = { value = pp_tavern_profit add = 100 } }
+			province = {
+				add_province_modifier = { modifier = pp_tavern_service years = -1 mode = replace size = local_var:pp_tav_size }
+				set_variable = pp_tav_on
+			}
+		}
+	}
+	else_if = {
+		limit = { has_variable = pp_tav_on }
+		remove_province_modifier = pp_tavern_service
+		remove_variable = pp_tav_on
+	}
+}
+
+# Country scope, at the start of each monthly store refresh (on_action pp_stored_food_country_refresh; no pulse of its
+# own): last month's number of sponsored Taverns becomes the Economy view's figure (+ 100).
+pp_tavern_country_month = {
+	set_variable = { name = pp_tav_sub_n_last value = { value = 100 if = { limit = { has_variable = pp_tav_sub_n } add = var:pp_tav_sub_n } } }
+	remove_variable = pp_tav_sub_n
+}
+# Country scope: sponsor every Tavern of the country, or none (the Economy view's buttons; the game's own button on a
+# Tavern sponsors one)
+pp_tavern_sponsor_all = {
+	every_owned_location = {
+		limit = { has_building = building_type:tavern }
+		every_buildings_in_location = { limit = { building_type = building_type:tavern } set_subsidized = yes }
+	}
+}
+pp_tavern_sponsor_none = {
+	every_owned_location = {
+		limit = { has_building = building_type:tavern }
+		every_buildings_in_location = { limit = { building_type = building_type:tavern } set_subsidized = no }
+	}
+}

@@ -2,7 +2,7 @@
 coal_mine = {
 is_foreign = no
 increase_per_level_cost = 0.043
-price = pp_coal_mine_price
+price = pp_cg_mines_2_price # estate_copay was pp_coal_mine_price
 max_levels = rural_building_cap_site_coal_age_1
 pop_type = laborers
 employment_size = 0.8   # [building_scaling.employment_cut] reference 1
@@ -96,12 +96,14 @@ modifier = {
     local_population_growth = -0.00015
     local_migration_attraction = 0.010
 	local_coal_output_modifier = -0.00667 # level scaling (config/level_scaling.toml)
+	local_nobles_estate_power = 0.005 # estate power (config/estate_power.toml)
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-ai_construct_weight = {
-    value = 0
-    add = pp_market_short_coal
-}
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_coal_mine
+		add = pp_market_short_coal
+	}
 }
 # <<< eu5-building-pipeline:coal_mine:building

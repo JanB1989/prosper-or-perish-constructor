@@ -11,5 +11,6 @@ market_center_modifier = {
 	modifier = {
 		local_burghers_desired_pop = 0.4 # job_room
 	}
+	price = pp_cg_trade_5_price # estate_copay
 }
 # <<< eu5-building-pipeline:stock_exchange:building

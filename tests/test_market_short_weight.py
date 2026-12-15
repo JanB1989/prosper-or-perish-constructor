@@ -1,10 +1,12 @@
-"""[market_short_weight] -> the last line of every producer's ai_construct_weight (src/prosper_or_perish_constructor/market_short_weight.py)."""
+"""[market_short_weight] -> every producer's main good and its short-market term (market_short_weight.py); the term is
+written by construct_weight.py (tests/test_construct_weight.py)."""
 
 from __future__ import annotations
 
 from pathlib import Path
 
 from prosper_or_perish_constructor import market_short_weight as msw
+from prosper_or_perish_constructor.construct_weight import Ledger
 from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,12 +20,14 @@ def method(name: str, produced: str | None, output: float) -> msw.Method:
     return msw.Method(name, produced, output)
 
 
-def test_built_mod_is_in_step() -> None:
-    result = msw.apply(PROJECT, MOD, vanilla_root(ROOT, PROJECT), write=False)
-    assert result.files_changed == 0, "run ppc finalize"
-    assert result.not_in_mod == []
+def test_built_mod_names_every_producer_by_its_main_good() -> None:
+    result = msw.main_goods(PROJECT, MOD, vanilla_root(ROOT, PROJECT))
     assert result.producers > 200
     assert result.main_good["iron_mine"] == "iron"
+    text = "".join(path.read_text(encoding="utf-8-sig") for path in (MOD / msw.BUILDING_TYPES).glob("*.txt"))
+    for name, good in result.main_good.items():
+        if f"{name} = {{" in text:
+            assert f"add = {msw.VALUE_PREFIX}{good}" in text, name
 
 
 def test_main_good_is_the_market_leg_else_the_largest_output_by_value() -> None:
@@ -48,60 +52,21 @@ def test_value_reads_stock_against_demand_and_the_owner_tax_base() -> None:
     assert msw.parse(text)[0].key == "pp_market_short_iron"
 
 
-def _mod(tmp_path: Path, building: str) -> Path:
+def test_apply_hands_one_term_per_producer_to_the_writer(tmp_path: Path) -> None:
     (tmp_path / "game").mkdir()
     mod = tmp_path / "mod"
     for folder in (msw.GOODS, msw.PRODUCTION_METHODS, msw.BUILDING_TYPES):
         (mod / folder).mkdir(parents=True)
     (mod / msw.GOODS / "goods.txt").write_text("iron = { default_market_price = 3 }\n", encoding="utf-8")
-    (mod / msw.BUILDING_TYPES / "b.txt").write_text(building, encoding="utf-8")
-    return mod
-
-
-def _config(tmp_path: Path) -> Path:
+    (mod / msw.BUILDING_TYPES / "b.txt").write_text(
+        "mine = {\nunique_production_methods = { m = { produced = iron output = 1 } }\n}\nfort = {\nprice = x\n}\n",
+        encoding="utf-8")
     project = tmp_path / "constructor.toml"
-    project.write_text('[market_short_weight]\namount = 20\ndemand_floor = 1\ntax_base_full = 2000\nnot_goods = ["offset"]\n', encoding="utf-8")
-    return project
-
-
-METHODS = "unique_production_methods = { m = { produced = iron output = 1 } }"
-
-
-def test_term_goes_last_in_the_weight_and_a_rerun_changes_nothing(tmp_path: Path) -> None:
-    mod = _mod(tmp_path, f"mine = {{\n{METHODS}\nai_construct_weight = {{\n    value = 5\n    divide = 2\n}}\n}}\n")
-    project = _config(tmp_path)
-    assert msw.apply(project, mod, tmp_path).new_blocks == 0
-    text = (mod / msw.BUILDING_TYPES / "b.txt").read_text(encoding="utf-8")
-    assert "    divide = 2\n    add = pp_market_short_iron\n}" in text
-    assert msw.apply(project, mod, tmp_path).files_changed == 0
-    assert (mod / msw.BUILDING_TYPES / "b.txt").read_text(encoding="utf-8") == text
-
-
-def test_weight_on_one_line_keeps_the_line(tmp_path: Path) -> None:
-    mod = _mod(tmp_path, f"mine = {{\n{METHODS}\nai_construct_weight = {{ value = 5 }}\n}}\n")
-    msw.apply(_config(tmp_path), mod, tmp_path)
-    assert "ai_construct_weight = { value = 5  add = pp_market_short_iron }" in (mod / msw.BUILDING_TYPES / "b.txt").read_text(encoding="utf-8")
-
-
-def test_producer_without_a_weight_gets_a_block_and_others_nothing(tmp_path: Path) -> None:
-    mod = _mod(tmp_path, f"mine = {{\n{METHODS}\n}}\nfort = {{\nprice = x\n}}\n")
-    result = msw.apply(_config(tmp_path), mod, tmp_path)
-    assert result.new_blocks == 1 and result.main_good == {"mine": "iron"}
-    text = (mod / msw.BUILDING_TYPES / "b.txt").read_text(encoding="utf-8")
-    assert "ai_construct_weight = {\n    value = 0\n    add = pp_market_short_iron\n}\n}\nfort = {\nprice = x\n}" in text
+    project.write_text('[market_short_weight]\namount = 20\ndemand_floor = 1\ntax_base_full = 2000\nnot_goods = ["offset"]\n',
+                       encoding="utf-8")
+    before = (mod / msw.BUILDING_TYPES / "b.txt").read_text(encoding="utf-8")
+    weights = Ledger()
+    result = msw.apply(project, mod, tmp_path, weights)
+    assert result.main_good == {"mine": "iron"} and weights.terms == {"mine": {"market_short": "pp_market_short_iron"}}
+    assert (mod / msw.BUILDING_TYPES / "b.txt").read_text(encoding="utf-8") == before  # it writes no building
     assert (mod / msw.OUTPUT).read_text(encoding="utf-8").count("pp_market_short_iron = {") == 1
-
-
-def test_a_bom_is_not_part_of_the_first_key(tmp_path: Path) -> None:
-    mod = _mod(tmp_path, "")
-    (mod / msw.BUILDING_TYPES / "b.txt").write_bytes(("﻿" + f"REPLACE:mine = {{\n{METHODS}\n}}\n").encode("utf-8"))
-    result = msw.apply(_config(tmp_path), mod, tmp_path)
-    assert result.main_good == {"mine": "iron"}
-    assert (mod / msw.BUILDING_TYPES / "b.txt").read_bytes().startswith("﻿".encode("utf-8") + b"REPLACE:mine")
-
-
-def test_crlf_files_stay_crlf(tmp_path: Path) -> None:
-    mod = _mod(tmp_path, "")
-    (mod / msw.BUILDING_TYPES / "b.txt").write_bytes(f"mine = {{\r\n{METHODS}\r\nai_construct_weight = {{\r\n    value = 5\r\n}}\r\n}}\r\n".encode())
-    msw.apply(_config(tmp_path), mod, tmp_path)
-    assert b"    add = pp_market_short_iron\r\n}" in (mod / msw.BUILDING_TYPES / "b.txt").read_bytes()

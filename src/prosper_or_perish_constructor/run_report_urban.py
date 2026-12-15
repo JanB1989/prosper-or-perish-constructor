@@ -25,7 +25,7 @@ import polars as pl
 
 from prosper_or_perish_constructor.run_report_charts import (
     CATEGORICAL,
-    DUMMY_GOODS,
+    COUNTED_GOODS,
     OTHER_GREY,
     PRICE_HEAT,
     SEQUENTIAL_HEAT,
@@ -112,7 +112,7 @@ def load_urban_catalog(repo: Path, project: Path) -> UrbanCatalog:
         goods: list[str] = []
         for key in modifiers:
             match = GOOD_MODIFIER.match(key)
-            if match and match.group(1) not in DUMMY_GOODS and match.group(1) not in goods:
+            if match and match.group(1) in COUNTED_GOODS and match.group(1) not in goods:
                 goods.append(match.group(1))
         specialization = block.first("is_specialization") in (True, "yes")
         upgrades = block.first("upgrades_to")

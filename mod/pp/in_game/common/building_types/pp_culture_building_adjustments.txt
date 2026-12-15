@@ -25,7 +25,7 @@ REPLACE:library = {
 
 	# 2026-11-29 half steps (AGENTS.md "Education buildings in half steps"): its own price, 35 gold for the first level,
 	# +25 % per level standing (the age-1 price 115 for every level until then; prices/pp_school_prices.txt).
-	price = pp_library_price
+	price = pp_cg_schools_1_price # estate_copay was pp_library_price
 	increase_per_level_cost = 0.25
 
 	# AI (literacy rework 2026-11-25): the literacy cap of nobles, burghers and clergy (pp_library_ai_weight, more of
@@ -87,7 +87,7 @@ REPLACE:university = {
 
 	# 2026-11-29 half steps: its own price, 450 gold a level, flat (expensive = yes until then: the expensive age-2
 	# price 900; prices/pp_school_prices.txt)
-	price = pp_university_price
+	price = pp_cg_schools_5_price # estate_copay was pp_university_price
 
 	build_time = large_cultural_building_time
 
@@ -206,4 +206,5 @@ REPLACE:gymnasium_building = {
 	construction_demand = university_construction
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	price = pp_cg_schools_3_price # estate_copay
 }

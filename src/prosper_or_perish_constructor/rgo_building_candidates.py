@@ -33,7 +33,7 @@ def main_good_producers(repo: Path, project: Path, mod_root: Path, vanilla_root:
     from prosper_or_perish_constructor import market_short_weight
     from prosper_or_perish_constructor.location_profiles import _player_buildable, tier_depths
 
-    main_good = market_short_weight.apply(Path(project), Path(mod_root), Path(vanilla_root), write=False).main_good
+    main_good = market_short_weight.main_goods(Path(project), Path(mod_root), Path(vanilla_root)).main_good
     database = cp._database(Path(mod_root), Path(vanilla_root), cp.BUILDING_TYPES)
     depths = tier_depths(database)
     classes = labour_classes(repo)

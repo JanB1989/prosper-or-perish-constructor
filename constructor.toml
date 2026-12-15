@@ -1528,10 +1528,10 @@ logistics_hand = { share = 0.45, max_goods = 6, min_good_share = 0.0 }  # porter
 threshold = 1.2               # fallback only: the gate reads NAI.AI_BUILDING_PROFIT_MARGIN_THRESHOLD (EU5 1.4 name) from the mod defines (else vanilla)
 # goods whose output follows the province store (Province Food: the Provisioning, Serve and Cookshop slots; the
 # Grange's Surplus Sales): their slots go last, and a gate flagged on one keeps it (no Market leg)
-dynamic_goods = ["province_food_sales", "local_food"]
+dynamic_goods = ["province_food_sales", "local_food", "pp_tavern_sales"]
 # floor-pinned dummy goods: their price never moves, so they are never a building's main (market) good
 # pp_alms (2026-12-09): the Alms Kitchen's output, held at its maximum price by a sink; never a Market leg
-pinned_goods = ["local_food", "offset", "logistics", "pp_alms"]
+pinned_goods = ["local_food", "offset", "logistics", "pp_alms", "pp_tavern_fare", "pp_tavern_sales"]
 # No good may carry ai_rgo_expansion_priority > 0: a building that outputs one skips the margin check (and gets a
 # construction-shortage bonus), so masons and quarries were built against the price. pp_goods_adjustments.txt sets the
 # seven vanilla goods to 0 (2026-10-09); every market-good building gets the Market leg.
@@ -1585,7 +1585,7 @@ not_goods = ["offset", "logistics", "local_food", "manual_labor", "province_food
 # engine; Location Profiles and the building marks are gone). location_plan.py writes the picker, the toggles and the
 # map marker at finalize.
 # Goods never offered (dummy goods nobody plans for).
-hidden_goods = ["offset", "logistics", "local_food", "manual_labor", "province_food_sales", "pp_alms"]
+hidden_goods = ["offset", "logistics", "local_food", "manual_labor", "province_food_sales", "pp_alms", "pp_tavern_fare", "pp_tavern_sales"]
 # Icons per row in the picker.
 per_row = 11
 
@@ -1669,7 +1669,7 @@ yards = ["victualling_yard", "purveyors_store"]
 # Logistics buildings, first that can be built wins (their zones never overlap; river and coast before roads).
 logistics_order = ["river_boatmen_yard", "coastal_shipping_office", "transport_office", "carrier_inn", "pp_caravanserai", "pp_oasis_caravan_station", "pp_yam_station", "pp_banjara_tanda", "pp_llama_caravan_post"]
 # Goods no business is built for (not traded, or another rule makes them).
-hidden_goods = ["offset", "logistics", "local_food", "manual_labor", "province_food_sales", "pp_alms"]
+hidden_goods = ["offset", "logistics", "local_food", "manual_labor", "province_food_sales", "pp_alms", "pp_tavern_fare", "pp_tavern_sales"]
 # Payback (Jan 2026-11-06: the one money number the plan decides on, not cost or profit): a level's build cost (the
 # engine's own formula, calibrated in game: base x (1 + increase_per_level_cost x levels) / max(0.5, 1 + build
 # efficiency) x the construction goods' clamped price factor) over its monthly profit x 12. A business's profit: each
@@ -1806,7 +1806,7 @@ tobacco_plantation = 70
 # (pinned) offset the labour bill (pinned); per building median -4 %, thin workshops -10 %, food and logistics buildings up.
 # The Market legs keep their amounts, so they open at the same gold price, a higher price / default (see [production_gate.leg]).
 base_price_mult = 1.55  # 1.6 until 2026-11-02
-keep_base_price = ["offset", "logistics", "local_food", "manual_labor", "province_food_sales", "pp_alms"]  # pp_alms: held at its cap by a sink, priced at 1 x 3
+keep_base_price = ["offset", "logistics", "local_food", "manual_labor", "province_food_sales", "pp_alms", "pp_tavern_fare", "pp_tavern_sales"]  # pp_alms: held at its cap by a sink, priced at 1 x 3
 
 [stockpile_prices.report_price_scale]
 # The run report's price colours, as price / default (2026-11-01, Jan): 1x is an empty stock here, not a normal price. Where
@@ -1988,6 +1988,9 @@ pp_banjara_tanda = { slot = "Clan Network", method = "Tanda Network", desc = "Ki
 pp_llama_caravan_post = { slot = "Mountain Network", method = "Chasqui Relay", desc = "Runners and storekeepers of the tambos pass loads along the mountain roads from one post to the next, even when the post's own llama trains are wanting." }
 
 [stored_food]
+# 2026-12-15 (Jan's throughput Tavern): after every refresh, the Tavern controller of the province (in_game/common/
+# scripted_effects/pp_tavern_throughput.txt) moves its Tavern's throughput; no pulse of its own
+after_refresh = ["pp_tavern_throughput"]
 # Stored-food effect carrier (EU5 1.4, stored_food.py; docs/historical_growth_calibration.md 6.2). EU5 1.4 deleted the
 # engine-scaled positive_province_food_growth modifier; its effects ride one province modifier per whole stored month,
 # pp_food_store_0 .. _24 (the monthly country pulse picks the step, in_game/common/on_action/pp_stored_food.txt). Step
@@ -2061,6 +2064,8 @@ local_defensive = 0.24     # defensiveness: +24 % at 24 months, 2 % per month ab
 # The line also moves every RGO and every other producer of these goods. The crop farms' ai_construct_weight
 # takes the line out of the crop output modifier it reads as land quality (pp_stored_food_staple_line).
 province_food_share = { 0 = 1.0, 6 = 0.8, 12 = 0.65, 18 = 0.5, 24 = 0.4 }
+# goods whose output follows the Province Food line exactly (2026-12-15: the Tavern's Takings; its food, Tavern Fare, is fixed)
+province_food_line_goods = ["pp_tavern_sales"]
 staple_per_province_food = -0.40
 staple_per_province_food_by_good = { fish = -0.23, fruit = -0.21, wild_game = -0.14, wool = -0.23, camels = -0.16 }
 
@@ -2089,3 +2094,74 @@ cut = 0.5
 # list stays empty (a test); switch an overlay on for this machine in constructor.local.toml, same section.
 [debug_overlay]
 enabled = []
+
+# Estate co-payment of crown constructions (test branch estate-copay, 2026-12-12; estate_copay.py): an estate pays the
+# price cut a country's choices give on a group of buildings (groups and tools: config/estate_copay.toml). max_cut =
+# the most all cuts on one group may add up to; an estate keeps reserve gold (the crown pays what it cannot cover).
+[payback_weight]
+# The builder prefers what earns its price back (payback_weight.py; 2026-12-14, Jan). Added to the builder's score of
+# every goods producer in a co-payment group: weight x the yearly return of a level on the crown's price, at most cap.
+# Sized on the saved build lists of runs f79aaf52 and f8dec246 (pp_workspace/ai_econ_study/rp_sim.py): a list's median
+# score is 18, its top three 56; a level's median return is 1.3 % a year. Below 1000 the term moves little, above 4000
+# nothing more. Countries with 100+ locations: return on building gold 0.8 % -> 2.3-2.7 % a year.
+weight = 2000
+cap = 0.1
+# A unit of Province Food a month counts as this much gold of profit at an empty province store, nothing from
+# food_months stored months. Without it the term took 40 % of the food out of provinces under six stored months.
+# 2026-12-14, after run 80411dfa (0.1 gold, nothing from 12 months): farm levels a fifth lower, world 649 M people
+# against about 800 M, Asia first. Growth from stored food rises up to 24 months. Simulator: food buildings back at the
+# old runs share of building gold (46 %, was 30 %), same return, food to provinces under six months 156-165 %.
+food_worth = 0.4
+food_months = 24
+# The food worth is scaled by what the next person in the location is worth (2026-12-14, Jan: an extra subsistence
+# peasant in a land full of them is worth far less than a person in a town with work): work_floor where everyone is a
+# subsistence peasant, 1 at work_ref (share of people who are not), at most work_floor + (1 - work_floor) x work_max.
+# Simulator against the flat 0.3: people +4-7 % (flat +3-6), people weighted by local tax per head +16-22 % (+9-14),
+# same return. Labour price was tried as the signal: it sits at its floor in 80 % of markets and says nothing.
+work_floor = 0.3
+work_ref = 0.4
+work_max = 2
+# Groups whose buildings get the food worth alone: farm weights follow the crop price already, and with the profit
+# part farms in provinces with full stores nearly quadrupled.
+# Only lines whose first tier is in such a group AND whose own weight reads its main good's price (the eight crop
+# lines, all tiers); fishing, sheep, camel, orchard, palm and forest lines count profit + food (2026-12-14).
+food_only = ["farms"]
+# A land improvement level of arable land for 10,000 people counts as this much Province Food a month (a tier counts
+# land_food x its own local_population_capacity / 10), by the food worth alone: what its subsistence peasants grow on
+# it (10 x SUBSISTENCE_AGRICULTURE). Run 80411dfa had no term here and put
+# half the gold into land improvements. Simulator with people (rp_sim.py, land 13): food worth 0.3 / 24 months alone
+# still ends 5 % below the old runs' people, with this term 3-6 % above, return 1.9-2.2 % (2.1-2.3 without).
+land_groups = ["land_works"]
+land_food = 13
+# A recipe counts as far as idle people of the building's class live in the location, never below this.
+hands_floor = 0.3
+# The crown's price never counts as less than this share of the list price.
+min_price_share = 0.25
+
+[payback_weight.trade]
+# The Marketplace line sells no goods (2026-12-14, Jan: score its levels on the same scale as everything else). Its
+# term pp_merchant_level_weight_<building> (written by payback_weight.py into pp_trade_building_values.txt) is the
+# producers' weight x clamp(12 x a level's monthly earnings / the crown's price of a level of that tier, 0, cap), with
+# earnings = the tier's merchant capacity x (the owner's trade income per capacity - merchant_upkeep) - the tier's
+# maintenance goods at the market's prices. Capacity, goods and price key are read from the compiled building. Only
+# where the owner's merchants in the market are booked out (as before, 2026-12-11).
+buildings = ["marketplace", "merchants_quarters", "grand_marketplace", "commerce_center"]
+# What a point of merchant capacity costs its owner a month, taken off the trade income per capacity (as before).
+merchant_upkeep = 0.25
+# An owner without any merchant capacity gets this yearly return for a first level of this building (x weight 2000 =
+# 10, the old fixed score).
+first_building = "marketplace"
+first_return = 0.005
+
+[estate_copay]
+max_cut = 0.75
+reserve = 50
+# A cut is in the price only as far as its estate stands behind it: nothing at satisfaction_zero or below and while the
+# purse is at the reserve, all of it from satisfaction_full (the AI holds its estates at 0.5, at 0.4 when it saves) and
+# a purse of purse_months of the estate's taxable income (purse_full gold at least). 12 months is the engine's own line:
+# above it an estate starts buildings of its own, below it its gold goes into the crown's buildings (Jan 2026-12-13).
+satisfaction_zero = 0.30
+satisfaction_full = 0.45
+purse_full = 150
+purse_months = 12
+upgrade_term = -0.4

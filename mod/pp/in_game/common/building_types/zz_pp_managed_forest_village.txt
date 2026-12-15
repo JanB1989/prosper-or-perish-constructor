@@ -2,7 +2,7 @@
 managed_forest_village = {
 is_foreign = no
 increase_per_level_cost = 0.06
-price = pp_managed_forest_village_price
+price = pp_cg_forest_works_3_price # estate_copay was pp_managed_forest_village_price
 max_levels = forest_capacity_max_managed_forest_village
 pop_type = laborers
 employment_size = 0.8   # [building_scaling.employment_cut] reference 1
@@ -22,6 +22,7 @@ ai_construct_weight = {
     divide = { value = scope:owner.monthly_income_total add = 10 }
     # the AI answers a low province store (pp_food_urgency_weight, flat)
     add = pp_food_urgency_weight
+    add = pp_pb_managed_forest_village
     add = pp_market_short_leather
 }
 ai_forbid_shutdown = no
@@ -163,6 +164,7 @@ modifier = {
     local_food_capacity = 50
     local_peasants_estate_power = 0.014
 	local_leather_output_modifier = -0.00973 # level scaling (config/level_scaling.toml)
+	local_nobles_estate_power = 0.005 # estate power (config/estate_power.toml)
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown

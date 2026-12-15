@@ -2,7 +2,7 @@
 water_sawmill = {
 is_foreign = no
 increase_per_level_cost = 0.047
-price = pp_water_sawmill_price
+price = pp_cg_forest_works_4_price # estate_copay was pp_water_sawmill_price
 max_levels = forest_capacity_max_water_sawmill
 pop_type = laborers
 employment_size = 0.92   # [building_scaling.employment_cut] reference 1.15
@@ -168,12 +168,14 @@ modifier = {
     local_migration_attraction = 0.005
     local_population_growth = -0.00001
 	local_lumber_output_modifier = -0.00934 # level scaling (config/level_scaling.toml)
+	local_nobles_estate_power = 0.00575 # estate power (config/estate_power.toml)
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-ai_construct_weight = {
-    value = 0
-    add = pp_market_short_lumber
-}
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_water_sawmill
+		add = pp_market_short_lumber
+	}
 }
 # <<< eu5-building-pipeline:water_sawmill:building

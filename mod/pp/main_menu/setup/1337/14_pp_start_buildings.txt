@@ -11407,7 +11407,6 @@ building_manager = {
 	lumber_mill = { tag = ARA level = 3 location = alcoy }
 	lumber_mill = { tag = MOS level = 2 location = alexandrovskaya_sloboda }
 	lumber_mill = { tag = GRG level = 2 location = aliabad_katul }
-	lumber_mill = { tag = CAS level = 1 location = almodovar_del_campo }
 	lumber_mill = { tag = LIT level = 2 location = alytus }
 	lumber_mill = { tag = DAJ level = 1 location = am_dam }
 	lumber_mill = { tag = CHA level = 2 location = amaravati }
@@ -11425,7 +11424,6 @@ building_manager = {
 	lumber_mill = { tag = CAS level = 3 location = arevalo }
 	lumber_mill = { tag = HLG level = 2 location = arkvaz }
 	lumber_mill = { tag = BUR level = 2 location = arnay }
-	lumber_mill = { tag = KRM level = 2 location = arzu }
 	lumber_mill = { tag = ORI level = 3 location = asika }
 	lumber_mill = { tag = COM level = 2 location = aspet }
 	lumber_mill = { tag = GLH level = 2 location = atach }
@@ -11447,6 +11445,7 @@ building_manager = {
 	lumber_mill = { tag = MAJ level = 4 location = bangkalan }
 	lumber_mill = { tag = NSR level = 3 location = bangkalan_borneo }
 	lumber_mill = { tag = KHM level = 3 location = banon }
+	lumber_mill = { tag = DGR level = 1 location = banswara }
 	lumber_mill = { tag = CHI level = 4 location = baochang_nanxiong }
 	lumber_mill = { tag = TSK level = 2 location = baoning_maozhou }
 	lumber_mill = { tag = BQA level = 2 location = barca }
@@ -11527,12 +11526,10 @@ building_manager = {
 	lumber_mill = { tag = CHT level = 3 location = chiquimula }
 	lumber_mill = { tag = TLE level = 2 location = chlef }
 	lumber_mill = { tag = CPN level = 2 location = choapan }
-	lumber_mill = { tag = MYM level = 1 location = choccalpata }
 	lumber_mill = { tag = NYA level = 2 location = chodrak_kham }
 	lumber_mill = { tag = CRS level = 3 location = choigan }
 	lumber_mill = { tag = OTC level = 1 location = chol }
 	lumber_mill = { tag = NOV level = 2 location = chudovo }
-	lumber_mill = { tag = POO level = 1 location = chumdo }
 	lumber_mill = { tag = PTC level = 3 location = chumphon }
 	lumber_mill = { tag = CHI level = 4 location = chunan }
 	lumber_mill = { tag = KOR level = 3 location = chungju }
@@ -11541,7 +11538,6 @@ building_manager = {
 	lumber_mill = { tag = TRI level = 3 location = coblenz }
 	lumber_mill = { tag = CAS level = 3 location = colmenar }
 	lumber_mill = { tag = VLN level = 2 location = condorcet }
-	lumber_mill = { tag = GEO level = 1 location = costa }
 	lumber_mill = { tag = WAL level = 2 location = cozia }
 	lumber_mill = { tag = HUN level = 2 location = crasna }
 	lumber_mill = { tag = CCN level = 2 location = cuicatlan }
@@ -11579,6 +11575,7 @@ building_manager = {
 	lumber_mill = { tag = BYZ level = 2 location = dospat }
 	lumber_mill = { tag = DRU level = 2 location = drutsk }
 	lumber_mill = { tag = IHB level = 2 location = dulab }
+	lumber_mill = { tag = DGR level = 2 location = dungarpur }
 	lumber_mill = { tag = LGK level = 2 location = dungun }
 	lumber_mill = { tag = BUL level = 3 location = dupnitsa }
 	lumber_mill = { tag = LUR level = 2 location = dura }
@@ -11954,7 +11951,7 @@ building_manager = {
 	lumber_mill = { tag = MUS level = 2 location = mus }
 	lumber_mill = { tag = JAP level = 3 location = musa }
 	lumber_mill = { tag = TSM level = 2 location = myitta }
-	lumber_mill = { tag = KHN level = 2 location = naalbandin }
+	lumber_mill = { tag = KHN level = 1 location = naalbandin }
 	lumber_mill = { tag = ITZ level = 2 location = nadzcaan }
 	lumber_mill = { tag = IBL level = 2 location = naga_bikol }
 	lumber_mill = { tag = NSR level = 3 location = nagara_borneo }
@@ -11962,7 +11959,7 @@ building_manager = {
 	lumber_mill = { tag = VYT level = 1 location = nagorsk }
 	lumber_mill = { tag = SUK level = 2 location = nakhon_sawan }
 	lumber_mill = { tag = POL level = 3 location = naklo }
-	lumber_mill = { tag = MOR level = 2 location = namalata }
+	lumber_mill = { tag = MOR level = 1 location = namalata }
 	lumber_mill = { tag = PUA level = 2 location = nan }
 	lumber_mill = { tag = CHI level = 3 location = nanchuan }
 	lumber_mill = { tag = MMA level = 2 location = nandan_tengcheng }
@@ -11994,7 +11991,6 @@ building_manager = {
 	lumber_mill = { tag = XOL level = 2 location = ocosingo }
 	lumber_mill = { tag = NSL level = 3 location = odoyev }
 	lumber_mill = { tag = OYO level = 3 location = ogbomosho }
-	lumber_mill = { tag = OKE level = 1 location = oke_ila }
 	lumber_mill = { tag = NOV level = 2 location = okhona }
 	lumber_mill = { tag = KIE level = 2 location = okhtyrka }
 	lumber_mill = { tag = OPL level = 3 location = olesno }
@@ -12012,6 +12008,7 @@ building_manager = {
 	lumber_mill = { tag = SGT level = 3 location = pagaruyung }
 	lumber_mill = { tag = SUR level = 3 location = paititi }
 	lumber_mill = { tag = ARU level = 2 location = pakpak }
+	lumber_mill = { tag = PLT level = 1 location = palitana }
 	lumber_mill = { tag = NAP level = 3 location = palmi }
 	lumber_mill = { tag = GEO level = 2 location = panaskerti }
 	lumber_mill = { tag = BGK level = 2 location = panna }
@@ -12252,7 +12249,7 @@ building_manager = {
 	lumber_mill = { tag = THP level = 3 location = tirana }
 	lumber_mill = { tag = SWE level = 2 location = tiveden }
 	lumber_mill = { tag = ZAP level = 3 location = tlacolula }
-	lumber_mill = { tag = AQU level = 2 location = tolmezzo }
+	lumber_mill = { tag = AQU level = 1 location = tolmezzo }
 	lumber_mill = { tag = ERE level = 2 location = tomarza }
 	lumber_mill = { tag = PJT level = 1 location = tomini }
 	lumber_mill = { tag = JAP level = 4 location = tone }
@@ -12514,15 +12511,13 @@ building_manager = {
 	market_village = { tag = JAL level = 1 location = aghkand }
 	market_village = { tag = AAI level = 2 location = akhalkalaki }
 	market_village = { tag = ALO level = 2 location = al_matamma }
-	market_village = { tag = ALO level = 2 location = alays }
 	market_village = { tag = GEO level = 1 location = anaklia }
 	market_village = { tag = TAR level = 2 location = angamacutiro }
 	market_village = { tag = KHM level = 2 location = angkor_borei }
-	market_village = { tag = DWS level = 1 location = aqiq_banu_uqayi }
 	market_village = { tag = YEM level = 2 location = as_salif }
 	market_village = { tag = LIT level = 1 location = ashmyany }
 	market_village = { tag = CHI level = 1 location = avraga }
-	market_village = { tag = XOL level = 2 location = baak }
+	market_village = { tag = XOL level = 1 location = baak }
 	market_village = { tag = SRV level = 2 location = baku }
 	market_village = { tag = BGT level = 1 location = baldan_bereeven }
 	market_village = { tag = BND level = 1 location = banda }
@@ -12530,7 +12525,6 @@ building_manager = {
 	market_village = { tag = DLH level = 2 location = baran }
 	market_village = { tag = ETH level = 2 location = barara }
 	market_village = { tag = BGT level = 1 location = bars_khot }
-	market_village = { tag = GEO level = 1 location = batumi }
 	market_village = { tag = BGT level = 2 location = bayan_tumen }
 	market_village = { tag = OTC level = 1 location = bayan_ula }
 	market_village = { tag = SGN level = 2 location = belabo }
@@ -12584,7 +12578,7 @@ building_manager = {
 	market_village = { tag = VOL level = 1 location = dubno }
 	market_village = { tag = ENG level = 2 location = dunstable }
 	market_village = { tag = GBH level = 2 location = einbeck }
-	market_village = { tag = BRB level = 2 location = eindhoven }
+	market_village = { tag = BRB level = 1 location = eindhoven }
 	market_village = { tag = TEU level = 1 location = elblag }
 	market_village = { tag = DLH level = 2 location = eminabad }
 	market_village = { tag = DLH level = 2 location = etawah }
@@ -12609,12 +12603,11 @@ building_manager = {
 	market_village = { tag = TEU level = 1 location = grudziadz }
 	market_village = { tag = DLH level = 2 location = gurgaon }
 	market_village = { tag = MKR level = 1 location = gwatar }
-	market_village = { tag = TIB level = 1 location = gyantse }
 	market_village = { tag = CHI level = 2 location = haiyan }
 	market_village = { tag = VBK level = 1 location = haradok }
 	market_village = { tag = GEL level = 2 location = harderwijk }
 	market_village = { tag = ENG level = 2 location = hertford }
-	market_village = { tag = HUN level = 2 location = heves }
+	market_village = { tag = HUN level = 1 location = heves }
 	market_village = { tag = HUN level = 1 location = hlohovec }
 	market_village = { tag = CHR level = 2 location = horodnia }
 	market_village = { tag = DLH level = 2 location = ibrahimabad }
@@ -12624,27 +12617,22 @@ building_manager = {
 	market_village = { tag = IZO level = 2 location = itzocan }
 	market_village = { tag = MAT level = 2 location = ixtlahuaca }
 	market_village = { tag = SYG level = 1 location = jabiyan }
-	market_village = { tag = DLH level = 2 location = jalesar_doab }
+	market_village = { tag = DLH level = 1 location = jalesar_doab }
 	market_village = { tag = MMM level = 1 location = jaltenango }
 	market_village = { tag = DLH level = 2 location = jansath }
 	market_village = { tag = SRV level = 1 location = javad }
 	market_village = { tag = STN level = 2 location = jessore }
-	market_village = { tag = ONW level = 1 location = jhanjharpur }
 	market_village = { tag = KIE level = 2 location = kaharlyk }
 	market_village = { tag = SYG level = 2 location = kaiyuan_jurchen }
 	market_village = { tag = CZK level = 2 location = kamieniec }
-	market_village = { tag = NGD level = 1 location = kandahar }
 	market_village = { tag = SGN level = 2 location = kapasia }
-	market_village = { tag = LST level = 2 location = kariyan }
 	market_village = { tag = GNJ level = 1 location = karma_densa }
 	market_village = { tag = PRK level = 1 location = karniki }
 	market_village = { tag = ONW level = 2 location = katihar }
 	market_village = { tag = DRG level = 2 location = katok }
 	market_village = { tag = SMO level = 1 location = katyn }
-	market_village = { tag = KTZ level = 1 location = katzenelnbogen }
 	market_village = { tag = RYA level = 1 location = kazari }
-	market_village = { tag = MOS level = 1 location = khatun }
-	market_village = { tag = KRT level = 2 location = khaysar }
+	market_village = { tag = KRT level = 1 location = khaysar }
 	market_village = { tag = HDN level = 2 location = khondab }
 	market_village = { tag = HOR level = 1 location = khordong }
 	market_village = { tag = NOV level = 1 location = khotchino }
@@ -12674,7 +12662,7 @@ building_manager = {
 	market_village = { tag = POO level = 1 location = lhari }
 	market_village = { tag = LTN level = 2 location = litang }
 	market_village = { tag = LAN level = 2 location = liverpool }
-	market_village = { tag = HZP level = 2 location = lordegan }
+	market_village = { tag = HZP level = 1 location = lordegan }
 	market_village = { tag = ZUB level = 1 location = lotoshino }
 	market_village = { tag = VOL level = 1 location = lutsk }
 	market_village = { tag = KIE level = 2 location = lypova_dolyna }
@@ -12687,7 +12675,6 @@ building_manager = {
 	market_village = { tag = MAJ level = 2 location = mataram }
 	market_village = { tag = MUI level = 1 location = maui }
 	market_village = { tag = NSU level = 1 location = mbanza_nsundi }
-	market_village = { tag = LOR level = 1 location = merzig }
 	market_village = { tag = MET level = 2 location = metztitlan }
 	market_village = { tag = MDN level = 2 location = minden }
 	market_village = { tag = JUL level = 1 location = monchengladbach }
@@ -12698,21 +12685,18 @@ building_manager = {
 	market_village = { tag = LAC level = 1 location = napinaica }
 	market_village = { tag = CHI level = 2 location = ningchang }
 	market_village = { tag = MAT level = 2 location = ninil }
-	market_village = { tag = SRV level = 1 location = niyazabad }
 	market_village = { tag = CHR level = 1 location = nizhyn }
 	market_village = { tag = NVS level = 1 location = novhorod_siverskyi }
 	market_village = { tag = NYA level = 2 location = nyarong }
 	market_village = { tag = MOS level = 1 location = odintsovo }
 	market_village = { tag = OPV level = 2 location = opava }
 	market_village = { tag = PAL level = 1 location = oppenheim }
-	market_village = { tag = KHM level = 1 location = or_keo }
 	market_village = { tag = CHI level = 1 location = orkhon }
 	market_village = { tag = VOL level = 1 location = ostroh }
 	market_village = { tag = OSW level = 2 location = oswiecim }
 	market_village = { tag = GEO level = 2 location = ozurgeti }
 	market_village = { tag = MAJ level = 2 location = pajang }
 	market_village = { tag = GAU level = 2 location = pandua_adina }
-	market_village = { tag = DLH level = 2 location = panipat }
 	market_village = { tag = RYA level = 1 location = perevitska }
 	market_village = { tag = KHM level = 2 location = phnom_penh }
 	market_village = { tag = PNK level = 2 location = pinsk }
@@ -12721,7 +12705,6 @@ building_manager = {
 	market_village = { tag = TDO level = 2 location = pulilan }
 	market_village = { tag = ONW level = 2 location = purnia }
 	market_village = { tag = MAJ level = 2 location = purwalingga }
-	market_village = { tag = KRT level = 1 location = qala_naw }
 	market_village = { tag = CHG level = 2 location = quva }
 	market_village = { tag = RCB level = 2 location = raciborz }
 	market_village = { tag = CHI level = 1 location = rahsaan_khad }
@@ -12744,8 +12727,7 @@ building_manager = {
 	market_village = { tag = LAL level = 1 location = shulan }
 	market_village = { tag = SDZ level = 1 location = sieradz }
 	market_village = { tag = SIZ level = 2 location = siewierz }
-	market_village = { tag = ALO level = 2 location = singa }
-	market_village = { tag = KRM level = 1 location = sirjan }
+	market_village = { tag = ALO level = 1 location = singa }
 	market_village = { tag = BOH level = 2 location = slany }
 	market_village = { tag = LIT level = 1 location = smalyavichy }
 	market_village = { tag = SER level = 2 location = smederevo }
@@ -12754,7 +12736,6 @@ building_manager = {
 	market_village = { tag = WRC level = 1 location = sroda_slaska }
 	market_village = { tag = ZAQ level = 1 location = suamox }
 	market_village = { tag = KOS level = 1 location = sudislavl }
-	market_village = { tag = TEU level = 1 location = swiecie }
 	market_village = { tag = OTC level = 2 location = talaha }
 	market_village = { tag = PIN level = 2 location = talok }
 	market_village = { tag = TTC level = 2 location = tamtoc }
@@ -12803,7 +12784,6 @@ building_manager = {
 	market_village = { tag = VTN level = 1 location = yasothon }
 	market_village = { tag = CHI level = 2 location = yehe }
 	market_village = { tag = ARM level = 2 location = yerevan }
-	market_village = { tag = MIH level = 1 location = zabol }
 	market_village = { tag = GLH level = 2 location = zainsk }
 	market_village = { tag = SRV level = 2 location = zardab }
 	market_village = { tag = OTC level = 1 location = zhaozhou_jurchen }
@@ -12819,7 +12799,7 @@ building_manager = {
 	mason = { tag = DLH level = 2 location = alwar }
 	mason = { tag = DHU level = 2 location = amber_loc }
 	mason = { tag = CHG level = 1 location = andijan }
-	mason = { tag = ANJ level = 2 location = angers }
+	mason = { tag = ANJ level = 1 location = angers }
 	mason = { tag = KHM level = 2 location = angkor }
 	mason = { tag = CHI level = 2 location = anji }
 	mason = { tag = UJJ level = 2 location = arrah }
@@ -12856,7 +12836,7 @@ building_manager = {
 	mason = { tag = CHR level = 2 location = chernihiv }
 	mason = { tag = CTL level = 2 location = chiautla }
 	mason = { tag = JAP level = 2 location = chiba }
-	mason = { tag = MEW level = 1 location = chittor }
+	mason = { tag = MEW level = 2 location = chittor }
 	mason = { tag = CLL level = 2 location = cholollan }
 	mason = { tag = CHI level = 2 location = chongde }
 	mason = { tag = KIE level = 2 location = chornobyl }
@@ -12868,6 +12848,7 @@ building_manager = {
 	mason = { tag = ARU level = 1 location = deli }
 	mason = { tag = KHR level = 1 location = devgarh }
 	mason = { tag = YEM level = 2 location = dhamar }
+	mason = { tag = JLW level = 1 location = dhrangadhra }
 	mason = { tag = DOM level = 1 location = dompu }
 	mason = { tag = MAK level = 2 location = dongola }
 	mason = { tag = CHI level = 2 location = dongyang }
@@ -12875,7 +12856,6 @@ building_manager = {
 	mason = { tag = SBL level = 1 location = dumfries }
 	mason = { tag = KIE level = 2 location = dymer }
 	mason = { tag = CHI level = 2 location = erenkhot }
-	mason = { tag = ERF level = 1 location = erfurt }
 	mason = { tag = DLH level = 2 location = etawah }
 	mason = { tag = KIE level = 2 location = fastiv }
 	mason = { tag = FRT level = 2 location = ferrette }
@@ -12897,7 +12877,7 @@ building_manager = {
 	mason = { tag = DLH level = 2 location = jalandhar }
 	mason = { tag = MMM level = 2 location = jaltenango }
 	mason = { tag = DLH level = 2 location = jansath }
-	mason = { tag = MEC level = 2 location = jeddah }
+	mason = { tag = MEC level = 1 location = jeddah }
 	mason = { tag = CHI level = 2 location = jiaxing }
 	mason = { tag = JAP level = 2 location = kamakura }
 	mason = { tag = KMA level = 1 location = kamatapur }
@@ -12907,7 +12887,6 @@ building_manager = {
 	mason = { tag = RKL level = 1 location = kermanshah }
 	mason = { tag = CRS level = 1 location = khar_balgas }
 	mason = { tag = HOR level = 2 location = khordong }
-	mason = { tag = KHU level = 1 location = khunj }
 	mason = { tag = HCN level = 1 location = khuuchid }
 	mason = { tag = DLH level = 2 location = kishi }
 	mason = { tag = AJU level = 2 location = kismayo }
@@ -12932,7 +12911,6 @@ building_manager = {
 	mason = { tag = MAG level = 1 location = magdeburg }
 	mason = { tag = JJK level = 2 location = mahoba }
 	mason = { tag = MAI level = 2 location = mainz }
-	mason = { tag = MIH level = 1 location = maiwand }
 	mason = { tag = DLH level = 2 location = makanpur }
 	mason = { tag = XIU level = 2 location = mani }
 	mason = { tag = MNJ level = 2 location = manjung }
@@ -12946,7 +12924,6 @@ building_manager = {
 	mason = { tag = DLH level = 2 location = nawakot }
 	mason = { tag = JAP level = 2 location = niihari }
 	mason = { tag = MAT level = 2 location = ninil }
-	mason = { tag = NZH level = 1 location = nizhny_novgorod }
 	mason = { tag = ENG level = 2 location = norwich }
 	mason = { tag = OAH level = 1 location = o_ahu }
 	mason = { tag = OPV level = 2 location = opava }
@@ -12956,7 +12933,7 @@ building_manager = {
 	mason = { tag = SUN level = 2 location = pangguyangan }
 	mason = { tag = FRA level = 2 location = paris }
 	mason = { tag = HUN level = 2 location = pest }
-	mason = { tag = DLH level = 2 location = pindi_gheb }
+	mason = { tag = DLH level = 1 location = pindi_gheb }
 	mason = { tag = PIN level = 2 location = pinya }
 	mason = { tag = LUP level = 2 location = pomata }
 	mason = { tag = BOH level = 2 location = prague }
@@ -13022,7 +12999,6 @@ building_manager = {
 	mason = { tag = KHM level = 1 location = vyadhapura }
 	mason = { tag = WRG level = 2 location = wairagarh }
 	mason = { tag = CZK level = 2 location = warsaw }
-	mason = { tag = ALO level = 1 location = waylula }
 	mason = { tag = POL level = 2 location = wieliczka }
 	mason = { tag = WRC level = 2 location = wroclaw }
 	mason = { tag = CHI level = 2 location = wujiang }
@@ -18587,7 +18563,7 @@ building_manager = {
 	tavern = { tag = ZIB level = 1 location = al_ghrabah }
 	tavern = { tag = KLB level = 1 location = al_hajr }
 	tavern = { tag = YEM level = 1 location = al_hirda }
-	tavern = { tag = JRW level = 2 location = al_qatif }
+	tavern = { tag = JRW level = 1 location = al_qatif }
 	tavern = { tag = JAL level = 1 location = al_sinn }
 	tavern = { tag = MDA level = 1 location = al_thamad }
 	tavern = { tag = FDL level = 1 location = al_thulayma }
@@ -18622,7 +18598,7 @@ building_manager = {
 	tavern = { tag = MZN level = 1 location = amol }
 	tavern = { tag = BRL level = 1 location = amol_turkmenabad }
 	tavern = { tag = AML level = 1 location = amollan }
-	tavern = { tag = HOL level = 2 location = amsterdam }
+	tavern = { tag = HOL level = 1 location = amsterdam }
 	tavern = { tag = GEO level = 1 location = anaklia }
 	tavern = { tag = ANC level = 1 location = ancona }
 	tavern = { tag = APD level = 1 location = andkhoy }
@@ -18636,11 +18612,11 @@ building_manager = {
 	tavern = { tag = SME level = 1 location = ani }
 	tavern = { tag = AHI level = 1 location = ankara }
 	tavern = { tag = ETH level = 1 location = ankober }
-	tavern = { tag = BIJ level = 4 location = annaba }
+	tavern = { tag = BIJ level = 3 location = annaba }
 	tavern = { tag = ANS level = 1 location = ansbach }
 	tavern = { tag = TEK level = 1 location = antalya }
 	tavern = { tag = BRB level = 1 location = antwerp }
-	tavern = { tag = CHI level = 5 location = anyang }
+	tavern = { tag = CHI level = 4 location = anyang }
 	tavern = { tag = AOS level = 1 location = aosta }
 	tavern = { tag = ENG level = 1 location = appleby }
 	tavern = { tag = KHM level = 1 location = apui }
@@ -18669,7 +18645,7 @@ building_manager = {
 	tavern = { tag = ASR level = 1 location = astarabad }
 	tavern = { tag = ATI level = 1 location = asti }
 	tavern = { tag = GLH level = 1 location = astrakhan }
-	tavern = { tag = ALO level = 1 location = atbara }
+	tavern = { tag = ALO level = 2 location = atbara }
 	tavern = { tag = ATP level = 1 location = atepec }
 	tavern = { tag = ATT level = 1 location = atitlan }
 	tavern = { tag = ATO level = 1 location = atocpan }
@@ -18714,7 +18690,7 @@ building_manager = {
 	tavern = { tag = BGK level = 1 location = bandogarh }
 	tavern = { tag = BTL level = 1 location = bani_walid }
 	tavern = { tag = NSR level = 1 location = banua_lawas }
-	tavern = { tag = CHI level = 1 location = baoan_baoan }
+	tavern = { tag = CHI level = 2 location = baoan_baoan }
 	tavern = { tag = CHI level = 1 location = baochang_nanxiong }
 	tavern = { tag = TSK level = 1 location = baoning_maozhou }
 	tavern = { tag = BAR level = 1 location = bar_le_duc }
@@ -18840,11 +18816,11 @@ building_manager = {
 	tavern = { tag = BUD level = 1 location = budingen }
 	tavern = { tag = BUG level = 1 location = buganda }
 	tavern = { tag = HCN level = 1 location = buir_nuur }
-	tavern = { tag = YSU level = 1 location = bukhara }
+	tavern = { tag = YSU level = 3 location = bukhara }
 	tavern = { tag = KYB level = 1 location = burgdorf_emmental }
 	tavern = { tag = UBV level = 1 location = burglengenfeld }
 	tavern = { tag = TUR level = 1 location = bursa }
-	tavern = { tag = UJJ level = 1 location = buxar }
+	tavern = { tag = UJJ level = 2 location = buxar }
 	tavern = { tag = WAL level = 1 location = buzau }
 	tavern = { tag = BYM level = 1 location = bytom }
 	tavern = { tag = CAS level = 1 location = caceres }
@@ -18854,7 +18830,7 @@ building_manager = {
 	tavern = { tag = CHK level = 1 location = cahokia }
 	tavern = { tag = FRA level = 1 location = cahors }
 	tavern = { tag = BLD level = 1 location = cahul }
-	tavern = { tag = MAM level = 3 location = cairo }
+	tavern = { tag = MAM level = 2 location = cairo }
 	tavern = { tag = CRR level = 1 location = cairo_montenotte }
 	tavern = { tag = ARA level = 1 location = calatayud }
 	tavern = { tag = CNL level = 1 location = calkini }
@@ -18906,7 +18882,7 @@ building_manager = {
 	tavern = { tag = CHI level = 1 location = chengdu }
 	tavern = { tag = CHI level = 1 location = chengji }
 	tavern = { tag = NRM level = 1 location = cherbourg }
-	tavern = { tag = TLE level = 1 location = cherchell }
+	tavern = { tag = TLE level = 2 location = cherchell }
 	tavern = { tag = PRM level = 1 location = cherdyn }
 	tavern = { tag = BLO level = 1 location = cherepoves }
 	tavern = { tag = HUN level = 1 location = cheresig }
@@ -18938,7 +18914,7 @@ building_manager = {
 	tavern = { tag = ZAQ level = 1 location = chunsua }
 	tavern = { tag = CHI level = 1 location = chuqiu }
 	tavern = { tag = BCH level = 1 location = chur }
-	tavern = { tag = SHR level = 2 location = churu }
+	tavern = { tag = SHR level = 1 location = churu }
 	tavern = { tag = CRK level = 1 location = churumekua }
 	tavern = { tag = RAW level = 1 location = ciechanow }
 	tavern = { tag = CAS level = 1 location = cieza }
@@ -19163,7 +19139,7 @@ building_manager = {
 	tavern = { tag = GLA level = 1 location = glauchau }
 	tavern = { tag = GLO level = 1 location = glogow }
 	tavern = { tag = KIE level = 1 location = glushkovo }
-	tavern = { tag = GOA level = 5 location = goa }
+	tavern = { tag = GOA level = 4 location = goa }
 	tavern = { tag = SWE level = 1 location = goksholm }
 	tavern = { tag = KRM level = 1 location = golashkerd }
 	tavern = { tag = HMD level = 1 location = golhisar }
@@ -19195,7 +19171,7 @@ building_manager = {
 	tavern = { tag = FRI level = 1 location = groningen }
 	tavern = { tag = GRY level = 1 location = gruyere }
 	tavern = { tag = STE level = 1 location = gryfow }
-	tavern = { tag = JLR level = 5 location = gudamalani }
+	tavern = { tag = JLR level = 2 location = gudamalani }
 	tavern = { tag = BIR level = 1 location = guide }
 	tavern = { tag = CHI level = 1 location = guishan }
 	tavern = { tag = SYN level = 1 location = gummersbach }
@@ -19203,7 +19179,7 @@ building_manager = {
 	tavern = { tag = CHI level = 1 location = guozhou }
 	tavern = { tag = GSW level = 1 location = gustrow }
 	tavern = { tag = VIJ level = 1 location = gutti }
-	tavern = { tag = GWA level = 8 location = gwalior }
+	tavern = { tag = GWA level = 2 location = gwalior }
 	tavern = { tag = RAN level = 1 location = gwaram }
 	tavern = { tag = GUG level = 1 location = gyanema }
 	tavern = { tag = TIB level = 1 location = gyantse }
@@ -19345,7 +19321,7 @@ building_manager = {
 	tavern = { tag = SYG level = 1 location = kaicheng }
 	tavern = { tag = CHI level = 1 location = kaifeng }
 	tavern = { tag = CNT level = 1 location = kainta }
-	tavern = { tag = TUN level = 3 location = kairouan }
+	tavern = { tag = TUN level = 2 location = kairouan }
 	tavern = { tag = SYG level = 1 location = kaiyuan_jurchen }
 	tavern = { tag = ACH level = 1 location = kalamata }
 	tavern = { tag = JJK level = 1 location = kalinjar }
@@ -19433,9 +19409,9 @@ building_manager = {
 	tavern = { tag = CRO level = 1 location = knin }
 	tavern = { tag = LIT level = 1 location = kobryn }
 	tavern = { tag = ORT level = 1 location = kocevje }
-	tavern = { tag = GDA level = 2 location = kolasar }
-	tavern = { tag = GDA level = 2 location = kolayat }
-	tavern = { tag = VND level = 5 location = kollam }
+	tavern = { tag = GDA level = 1 location = kolasar }
+	tavern = { tag = GDA level = 1 location = kolayat }
+	tavern = { tag = VND level = 4 location = kollam }
 	tavern = { tag = MOS level = 1 location = kolomna }
 	tavern = { tag = HAL level = 1 location = kolomyia }
 	tavern = { tag = BYZ level = 1 location = komotini }
@@ -19460,7 +19436,7 @@ building_manager = {
 	tavern = { tag = MAL level = 1 location = kouroussa }
 	tavern = { tag = BOS level = 1 location = kozara }
 	tavern = { tag = KZK level = 1 location = kozelsk }
-	tavern = { tag = ZMR level = 7 location = kozhikode }
+	tavern = { tag = ZMR level = 6 location = kozhikode }
 	tavern = { tag = DIL level = 1 location = kozluk }
 	tavern = { tag = POL level = 1 location = kozmin }
 	tavern = { tag = POL level = 1 location = krakow }
@@ -19531,7 +19507,7 @@ building_manager = {
 	tavern = { tag = TIB level = 1 location = lho_taklung }
 	tavern = { tag = CHI level = 1 location = liangquan }
 	tavern = { tag = CHI level = 1 location = liangxian_ruzhou }
-	tavern = { tag = CHI level = 3 location = liaocheng }
+	tavern = { tag = CHI level = 2 location = liaocheng }
 	tavern = { tag = VEL level = 1 location = lichtenberg_veldenz }
 	tavern = { tag = LIT level = 1 location = lida }
 	tavern = { tag = MNZ level = 1 location = lidian }
@@ -19599,7 +19575,7 @@ building_manager = {
 	tavern = { tag = TSK level = 1 location = maerkang }
 	tavern = { tag = MAG level = 1 location = magdeburg }
 	tavern = { tag = TUN level = 1 location = mahdia }
-	tavern = { tag = JJK level = 9 location = mahoba }
+	tavern = { tag = JJK level = 7 location = mahoba }
 	tavern = { tag = MAI level = 1 location = mainz }
 	tavern = { tag = HUN level = 1 location = mako }
 	tavern = { tag = MLT level = 1 location = malacatos }
@@ -19672,7 +19648,7 @@ building_manager = {
 	tavern = { tag = CHI level = 1 location = miangu }
 	tavern = { tag = CHI level = 1 location = mianzhou }
 	tavern = { tag = NND level = 1 location = mictlan }
-	tavern = { tag = ZEE level = 4 location = middelburg }
+	tavern = { tag = ZEE level = 3 location = middelburg }
 	tavern = { tag = FRE level = 1 location = miesbach }
 	tavern = { tag = MLO level = 1 location = milano }
 	tavern = { tag = MEN level = 1 location = milas }
@@ -19725,7 +19701,7 @@ building_manager = {
 	tavern = { tag = KIE level = 1 location = mychesk }
 	tavern = { tag = HSL level = 2 location = mysore }
 	tavern = { tag = BYZ level = 1 location = mystras }
-	tavern = { tag = TLE level = 2 location = naama }
+	tavern = { tag = TLE level = 1 location = naama }
 	tavern = { tag = LUR level = 1 location = nabagram }
 	tavern = { tag = ACH level = 1 location = nafpaktos }
 	tavern = { tag = NAG level = 1 location = nagar }
@@ -19857,7 +19833,7 @@ building_manager = {
 	tavern = { tag = JLR level = 1 location = palanpur }
 	tavern = { tag = PLB level = 1 location = palembang }
 	tavern = { tag = SIC level = 1 location = palermo }
-	tavern = { tag = KPL level = 6 location = pallakolu }
+	tavern = { tag = KPL level = 5 location = pallakolu }
 	tavern = { tag = MLL level = 1 location = palma }
 	tavern = { tag = SUT level = 1 location = palu }
 	tavern = { tag = NAV level = 1 location = pamplona }
@@ -19890,7 +19866,7 @@ building_manager = {
 	tavern = { tag = PES level = 1 location = pesaro }
 	tavern = { tag = HUN level = 1 location = pest }
 	tavern = { tag = UBV level = 1 location = pfaffenhofen }
-	tavern = { tag = PRT level = 5 location = phalvardhika }
+	tavern = { tag = PRT level = 2 location = phalvardhika }
 	tavern = { tag = TIB level = 1 location = phari }
 	tavern = { tag = PHY level = 1 location = phayao }
 	tavern = { tag = PTC level = 1 location = phetchaburi }
@@ -19967,7 +19943,7 @@ building_manager = {
 	tavern = { tag = QLL level = 1 location = quauhquechollan }
 	tavern = { tag = TZE level = 1 location = quechula }
 	tavern = { tag = NGD level = 2 location = quetta }
-	tavern = { tag = CHI level = 5 location = qufu }
+	tavern = { tag = CHI level = 4 location = qufu }
 	tavern = { tag = CSU level = 1 location = qusqu }
 	tavern = { tag = CHG level = 1 location = quva }
 	tavern = { tag = DAI level = 1 location = quy_chau }
@@ -20052,7 +20028,7 @@ building_manager = {
 	tavern = { tag = TIB level = 1 location = sakya }
 	tavern = { tag = KHF level = 1 location = salameh }
 	tavern = { tag = HUN level = 1 location = salgotarjan }
-	tavern = { tag = KHS level = 2 location = salianah }
+	tavern = { tag = KHS level = 1 location = salianah }
 	tavern = { tag = ENG level = 1 location = salisbury }
 	tavern = { tag = SLM level = 1 location = salm }
 	tavern = { tag = SAO level = 1 location = salona }
@@ -20109,7 +20085,7 @@ building_manager = {
 	tavern = { tag = WAL level = 1 location = severin }
 	tavern = { tag = CAS level = 1 location = sevilla }
 	tavern = { tag = INJ level = 1 location = shahr_meyan }
-	tavern = { tag = CHI level = 1 location = shansu }
+	tavern = { tag = CHI level = 2 location = shansu }
 	tavern = { tag = CHI level = 1 location = shaowu }
 	tavern = { tag = CHI level = 1 location = shayang }
 	tavern = { tag = MAK level = 1 location = shemkhiya }
@@ -20127,7 +20103,7 @@ building_manager = {
 	tavern = { tag = CHI level = 1 location = shizhao }
 	tavern = { tag = CHI level = 1 location = shizhou }
 	tavern = { tag = SER level = 1 location = shkoder }
-	tavern = { tag = CHI level = 2 location = shouchun }
+	tavern = { tag = CHI level = 1 location = shouchun }
 	tavern = { tag = HZP level = 1 location = shush }
 	tavern = { tag = SZL level = 1 location = shuya }
 	tavern = { tag = RSO level = 1 location = shuyskoye }
@@ -20231,7 +20207,7 @@ building_manager = {
 	tavern = { tag = SPN level = 1 location = suphanburi }
 	tavern = { tag = SUR level = 1 location = sura }
 	tavern = { tag = MAJ level = 1 location = surabaya }
-	tavern = { tag = JHI level = 1 location = suratgarh }
+	tavern = { tag = JHI level = 2 location = suratgarh }
 	tavern = { tag = ATZ level = 1 location = surmali }
 	tavern = { tag = BBK level = 1 location = sutuko }
 	tavern = { tag = KHM level = 1 location = suwannaphum }
@@ -20313,7 +20289,7 @@ building_manager = {
 	tavern = { tag = LIG level = 1 location = thammarat }
 	tavern = { tag = DAI level = 1 location = thang_long }
 	tavern = { tag = PIN level = 1 location = thayet }
-	tavern = { tag = HOL level = 1 location = the_hague }
+	tavern = { tag = HOL level = 4 location = the_hague }
 	tavern = { tag = ATH level = 1 location = thebes }
 	tavern = { tag = FEO level = 1 location = theodoro }
 	tavern = { tag = BYZ level = 1 location = thessaloniki }
@@ -20322,7 +20298,7 @@ building_manager = {
 	tavern = { tag = FRA level = 1 location = thiviers }
 	tavern = { tag = VTN level = 1 location = thoulakhom }
 	tavern = { tag = KHM level = 1 location = thuan_binh }
-	tavern = { tag = CHI level = 2 location = tiaoxian }
+	tavern = { tag = CHI level = 1 location = tiaoxian }
 	tavern = { tag = DFN level = 1 location = tidjikja }
 	tavern = { tag = GHA level = 1 location = timbuktu }
 	tavern = { tag = TAT level = 1 location = timimoun }
@@ -20379,7 +20355,7 @@ building_manager = {
 	tavern = { tag = BTG level = 1 location = tsakhalkho }
 	tavern = { tag = PCO level = 1 location = tucssa }
 	tavern = { tag = MRM level = 1 location = tuma }
-	tavern = { tag = TUN level = 3 location = tunis }
+	tavern = { tag = TUN level = 2 location = tunis }
 	tavern = { tag = KRT level = 1 location = turaythith }
 	tavern = { tag = MKR level = 1 location = turbat }
 	tavern = { tag = FRA level = 1 location = turenne }
@@ -20438,7 +20414,7 @@ building_manager = {
 	tavern = { tag = SAV level = 1 location = vienne }
 	tavern = { tag = VTN level = 1 location = vientiane }
 	tavern = { tag = CHA level = 1 location = vijaya }
-	tavern = { tag = VIJ level = 6 location = vijayanagar }
+	tavern = { tag = VIJ level = 5 location = vijayanagar }
 	tavern = { tag = LWA level = 2 location = vijayapur }
 	tavern = { tag = BAM level = 1 location = villach }
 	tavern = { tag = DAU level = 1 location = villars }
@@ -20494,12 +20470,12 @@ building_manager = {
 	tavern = { tag = ENG level = 1 location = worcester }
 	tavern = { tag = WRM level = 1 location = worms }
 	tavern = { tag = WRC level = 1 location = wroclaw }
-	tavern = { tag = CHI level = 3 location = wuan }
+	tavern = { tag = CHI level = 2 location = wuan }
 	tavern = { tag = CHI level = 1 location = wudi }
 	tavern = { tag = ANS level = 1 location = wunsiedel }
 	tavern = { tag = WBG level = 1 location = wurzburg }
 	tavern = { tag = BMS level = 1 location = wurzen }
-	tavern = { tag = CHI level = 3 location = wuwei }
+	tavern = { tag = CHI level = 2 location = wuwei }
 	tavern = { tag = CHI level = 1 location = wuxiang }
 	tavern = { tag = POL level = 1 location = wyrzysk }
 	tavern = { tag = TAR level = 1 location = xacona }
@@ -20512,7 +20488,7 @@ building_manager = {
 	tavern = { tag = PTP level = 1 location = xicotepec }
 	tavern = { tag = XIL level = 1 location = xilotepec }
 	tavern = { tag = TZM level = 1 location = xilotlan }
-	tavern = { tag = CHI level = 3 location = xingzhong }
+	tavern = { tag = CHI level = 2 location = xingzhong }
 	tavern = { tag = CHI level = 1 location = xiurong }
 	tavern = { tag = XCH level = 1 location = xochimilco }
 	tavern = { tag = KOW level = 1 location = xpaicheil }
@@ -20697,8 +20673,8 @@ building_manager = {
 	tobacco_farm = { tag = TAR level = 1 location = puruaran }
 	tools_guild = { tag = AAC level = 2 location = aachen }
 	tools_guild = { tag = PRO level = 2 location = aix_en_provence }
-	tools_guild = { tag = FRA level = 2 location = albi }
 	tools_guild = { tag = CHG level = 1 location = almaty }
+	tools_guild = { tag = DHU level = 2 location = amber_loc }
 	tools_guild = { tag = FRA level = 2 location = amiens }
 	tools_guild = { tag = ANJ level = 2 location = angers }
 	tools_guild = { tag = CHI level = 2 location = anji }
@@ -20719,6 +20695,7 @@ building_manager = {
 	tools_guild = { tag = AQN level = 2 location = bordeaux }
 	tools_guild = { tag = HUN level = 2 location = bratislava }
 	tools_guild = { tag = BRM level = 2 location = bremen }
+	tools_guild = { tag = DLH level = 2 location = broach }
 	tools_guild = { tag = WAL level = 1 location = bucharest }
 	tools_guild = { tag = HUN level = 2 location = buda }
 	tools_guild = { tag = DLH level = 2 location = budaun }
@@ -20728,8 +20705,7 @@ building_manager = {
 	tools_guild = { tag = NRM level = 2 location = cherbourg }
 	tools_guild = { tag = LUP level = 2 location = chucuito }
 	tools_guild = { tag = CFC level = 2 location = colmar }
-	tools_guild = { tag = BIJ level = 1 location = constantine_ALG }
-	tools_guild = { tag = BUR level = 2 location = dijon }
+	tools_guild = { tag = BUR level = 1 location = dijon }
 	tools_guild = { tag = MAK level = 2 location = dongola }
 	tools_guild = { tag = CHI level = 2 location = dongyang }
 	tools_guild = { tag = PLE level = 2 location = dublin }
@@ -20739,16 +20715,16 @@ building_manager = {
 	tools_guild = { tag = FBG level = 2 location = freiburg }
 	tools_guild = { tag = BRU level = 2 location = gottingen }
 	tools_guild = { tag = HAB level = 2 location = graz }
+	tools_guild = { tag = GWA level = 1 location = gwalior }
 	tools_guild = { tag = KOR level = 2 location = gyeongju }
 	tools_guild = { tag = HBS level = 2 location = halberstadt }
 	tools_guild = { tag = MAG level = 2 location = halle_an_der_saale }
 	tools_guild = { tag = HDN level = 2 location = hamadan }
 	tools_guild = { tag = PAL level = 2 location = heidelberg }
 	tools_guild = { tag = IAS level = 1 location = iasi }
-	tools_guild = { tag = IFE level = 2 location = ife }
+	tools_guild = { tag = IFE level = 1 location = ife }
 	tools_guild = { tag = TIR level = 2 location = innsbruck }
 	tools_guild = { tag = INJ level = 2 location = isfahan }
-	tools_guild = { tag = TUR level = 2 location = izmit }
 	tools_guild = { tag = CHI level = 2 location = jiaxing }
 	tools_guild = { tag = ACH level = 2 location = kalamata }
 	tools_guild = { tag = LIT level = 1 location = kaunas }
@@ -20786,7 +20762,6 @@ building_manager = {
 	tools_guild = { tag = FRA level = 1 location = orleans }
 	tools_guild = { tag = OYO level = 2 location = oyo_ile }
 	tools_guild = { tag = PIN level = 2 location = pagan }
-	tools_guild = { tag = PEG level = 1 location = pegu }
 	tools_guild = { tag = DLH level = 1 location = peshawar }
 	tools_guild = { tag = HUN level = 2 location = pest }
 	tools_guild = { tag = PIN level = 2 location = pinya }
@@ -20799,7 +20774,6 @@ building_manager = {
 	tools_guild = { tag = QOM level = 2 location = qom }
 	tools_guild = { tag = RVA level = 2 location = ravensburg }
 	tools_guild = { tag = REG level = 2 location = regensburg }
-	tools_guild = { tag = FRA level = 1 location = reims }
 	tools_guild = { tag = BRI level = 2 location = rennes }
 	tools_guild = { tag = BDS level = 2 location = rey }
 	tools_guild = { tag = AQU level = 1 location = rijeka }
@@ -20823,7 +20797,6 @@ building_manager = {
 	tools_guild = { tag = WAL level = 1 location = targoviste }
 	tools_guild = { tag = TNC level = 2 location = tenochtitlan }
 	tools_guild = { tag = TTZ level = 2 location = tetzcoco }
-	tools_guild = { tag = DAI level = 1 location = thang_long }
 	tools_guild = { tag = FRA level = 2 location = toulouse }
 	tools_guild = { tag = TTE level = 2 location = trieste }
 	tools_guild = { tag = MAJ level = 2 location = trowulan }

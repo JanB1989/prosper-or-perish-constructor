@@ -65,10 +65,13 @@ class Benchmark:
         return bool(self.points)
 
     def band(self, year: float) -> tuple[float, float] | None:
-        """The band at a year (linear between the points); None outside the points' years."""
+        """The band at a year (linear between the points); None outside the points' years. The last point holds for
+        the whole of its year: a run's last save is dated 1 April 1837, a little after the point 1837."""
         pts = self.points
-        if not pts or year < pts[0][0] or year > pts[-1][0]:
+        if not pts or year < pts[0][0] or year >= pts[-1][0] + 1:
             return None
+        if year > pts[-1][0]:
+            return pts[-1][1], pts[-1][2]
         for (y0, l0, h0), (y1, l1, h1) in zip(pts, pts[1:]):
             if y0 <= year <= y1:
                 f = 0.0 if y1 == y0 else (year - y0) / (y1 - y0)
@@ -171,11 +174,11 @@ def economy_series(market_goods: pl.DataFrame, locations: pl.DataFrame, xs: dict
     """The economy as an index, the first save = 1 (no gold amounts: the game's units have no meaning outside it):
     output_index = every market's production of every real good x its default price (constant prices; the mod's
     bookkeeping goods left out), tax_index = the locations' possible tax (nominal, a cross-check), each also per head."""
-    from prosper_or_perish_constructor.run_report_charts import DUMMY_GOODS
+    from prosper_or_perish_constructor.run_report_charts import COUNTED_GOODS
 
     if market_goods.is_empty() or locations.is_empty():
         return {}
-    output = (market_goods.filter(~pl.col("good_id").is_in(sorted(DUMMY_GOODS)) & (pl.col("default_price") > 0))
+    output = (market_goods.filter(pl.col("good_id").is_in(sorted(COUNTED_GOODS)) & (pl.col("default_price") > 0))
               .group_by("snapshot_id").agg((pl.col("production").fill_null(0.0) * pl.col("default_price")).sum().alias("output")))
     people = locations.group_by("snapshot_id").agg(pl.col("total_population").sum().alias("people"),
                                                    pl.col("possible_tax").fill_null(0.0).sum().alias("tax"))

@@ -17,6 +17,14 @@ from eu5gameparser.load_order import LoadOrderConfig
 
 ROOT = Path(__file__).resolve().parents[1]
 MOD = ROOT / "mod" / "pp"
+
+
+def _own_price(name: str, body: dict) -> str:
+    """The building's own price key: the estate co-payment (estate_copay.py) puts its group's key in its place."""
+    from prosper_or_perish_constructor.estate_copay import own_price_keys
+
+    own = own_price_keys(MOD)
+    return str(own[name]) if name in own else str(body["price"])
 COMMON = MOD / "in_game" / "common"
 SCHOOLS = COMMON / "building_types" / "pp_school_buildings.txt"
 VALUES = COMMON / "script_values" / "pp_school_values.txt"
@@ -104,7 +112,8 @@ def test_school_buildings(schools, key) -> None:
     body = _values(schools[key])
     assert body["pop_type"] == rule["pop_type"]
     assert body["max_levels"] == rule["max_levels"]
-    # open to the estate whose people work there (an estate pays only for buildings of its own pop type)
+    # open to the estate whose people work there (an estate pays only for buildings of its own pop type); the estate
+    # co-payment closes nothing since 2026-12-13
     assert body["forbidden_for_estates"] is False
     assert {r for r in ("rural_settlement", "town", "city", "megalopolis") if body.get(r) is True} == rule["ranks"]
     # never an owner- or capital-dependent location_potential (the engine re-checks it on owner change)
@@ -115,7 +124,7 @@ def test_school_buildings(schools, key) -> None:
     # small staff: half of religious_building_employment per level since the half steps of 2026-11-29
     assert _num(body["employment_size"]) == 0.025
     # own price: a cheap first level, +25 % of it per level standing (2026-11-29)
-    assert body["price"] == f"{key}_price" and _num(body["increase_per_level_cost"]) == 0.25
+    assert _own_price(key, body) == f"{key}_price" and _num(body["increase_per_level_cost"]) == 0.25
     assert _num(_values(_blocks(PRICES)[f"{key}_price"])["gold"]) == 60
 
 
@@ -229,9 +238,9 @@ def test_library_and_university(vanilla) -> None:
     assert "pp_library_levels >= 4" in _text(CULTURE, "REPLACE:university")  # 2 until the half steps of 2026-11-29
     lib, uni = _values(culture["REPLACE:library"]), _values(culture["REPLACE:university"])
     # half steps 2026-11-29: own prices (Library 35 + 25 % a level, University 450 flat), half the staff
-    assert lib["price"] == "pp_library_price" and _num(lib["increase_per_level_cost"]) == 0.25
+    assert _own_price("library", lib) == "pp_library_price" and _num(lib["increase_per_level_cost"]) == 0.25
     assert lib["employment_size"] == "religious_building_employment"
-    assert uni["price"] == "pp_university_price" and "expensive" not in uni and "increase_per_level_cost" not in uni
+    assert _own_price("university", uni) == "pp_university_price" and "expensive" not in uni and "increase_per_level_cost" not in uni
     assert _num(uni["max_levels"]) == 2 and _num(uni["employment_size"]) == 0.025
     prices = _blocks(PRICES)
     assert {k: _num(_values(prices[f"pp_{k}_price"])["gold"]) for k in ("library", "university")} == {"library": 35, "university": 450}
@@ -397,7 +406,7 @@ def test_education_pyramid(schools) -> None:
 def _price_model() -> tuple[float, float]:
     """(price of the first level, increase_per_level_cost) as the building and the price file give them."""
     academy = _values(_blocks(SCHOOLS)["pp_academy_of_sciences"])
-    gold = _num(_values(_blocks(PRICES)[str(academy["price"])])["gold"])
+    gold = _num(_values(_blocks(PRICES)[_own_price("pp_academy_of_sciences", academy)])["gold"])
     return gold, _num(academy["increase_per_level_cost"])
 
 

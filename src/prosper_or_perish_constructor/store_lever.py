@@ -7,8 +7,10 @@ curve ``[stored_food.curve]``; the Grange's
 Surplus Sales follow ``[stored_food.low]`` / ``[stored_food.full]`` linearly. Every maker of Province Food stops where
 its own recipe stops paying, so the store rests there:
 
-* the Tavern (``pp_tavern_serve_victuals``): 25.5 Province Food from 0.8 victuals; it fills the store up to the months
-  where 25.5 x 0.10 x (1 + Province Food output) = victuals + labour + offset;
+* the Tavern (since 2026-12-15 the throughput Tavern): Serve Victuals makes 32 Tavern Fare (food, 40 per victual)
+  from 0.8 victuals, and its Takings (``pp_tavern_takings``: 2.55 Tavern Takings at the 1 gold floor) follow the store
+  curve; it fills the store up to the months where 2.55 x (1 + Takings output) = victuals + labour + offset, the old
+  Tavern's money exactly (25.5 Province Food x 0.10);
 * the Cookshop is off the lever since 2026-10-03: its meals sell for offset and it feeds by flat food;
 * the farms' Provisioning: always on, the modifier scales what it yields;
 * the Grange (``pp_grange_surplus_sales`` + Haulage): takes 24 food per staffed level and packs victuals; its Surplus
@@ -39,6 +41,8 @@ VICTUALS_KEY = "local_victuals_output_modifier"
 
 TAVERN_BLUEPRINT = Path("blueprints/accepted/buildings/tavern.yml")
 GRANGE_BLUEPRINT = Path("blueprints/accepted/buildings/grange.yml")
+TAKINGS_PRICE = 1.0  # Tavern Takings at its price floor (default 5), like offset
+TAKINGS_KEY = "local_pp_tavern_sales_output_modifier"
 STARVING_FILE = Path("main_menu/common/static_modifiers/pp_location_modifier_adjustments.txt")
 
 
@@ -50,7 +54,8 @@ class Design:
     sales_low: float         # Surplus Sales output per year below the pivot (-)
     sales_full: float
     tavern_victuals: float
-    tavern_food: float
+    tavern_food: float       # Tavern Fare per staffed level at full throughput: food, fixed per victual
+    tavern_takings: float    # Tavern Takings per staffed level at the pivot (the house's money, on the store curve)
     tavern_fixed: float      # labour + offset per level
     tavern_sales_cut: float  # Surplus Sales output per staffed Tavern level in the location (-)
     grange_victuals: float
@@ -60,6 +65,7 @@ class Design:
     grange_gate_cost: float  # the Surplus Sales method's own offset: the AI gate margin is sales x modifier / this
     starving_victuals: float # victuals output modifier of a starving province (-)
     starving_food: float     # Province Food output modifier of a starving province (+)
+    starving_takings: float = 0.0  # Tavern Takings output modifier of a starving province (+)
 
     # ---- modifiers at a store
     def sizes(self, months: float) -> tuple[float, float]:
@@ -89,8 +95,8 @@ class Design:
 
     # ---- profit per level at floor prices
     def tavern_profit(self, months: float, victuals: float, starving: bool = False, efficiency: float = 0.0) -> float:
-        return (self.tavern_food * FOOD_PRICE * self.food_modifier(months, starving, efficiency)
-                - self.tavern_victuals * victuals - self.tavern_fixed)
+        takings = max(0.0, 1.0 + efficiency + self.food_line(months) + (self.starving_takings if starving else 0.0))
+        return self.tavern_takings * TAKINGS_PRICE * takings - self.tavern_victuals * victuals - self.tavern_fixed
 
     def grange_profit(self, months: float, victuals: float, starving: bool = False, staffed_taverns: float = 0.0,
                       efficiency: float = 0.0) -> float:
@@ -172,14 +178,15 @@ def load_design(root: Path = ROOT) -> Design:
     tavern = (root / TAVERN_BLUEPRINT).read_text(encoding="utf-8-sig")
     grange = (root / GRANGE_BLUEPRINT).read_text(encoding="utf-8-sig")
     serve = _method(tavern, "pp_tavern_serve_victuals")
+    takings = _method(tavern, "pp_tavern_takings")
     porters = _method(grange, "pp_grange_porters")
     sales = _method(grange, "pp_grange_surplus_sales")
     return Design(
         pivot=float(raw.get("pivot_months", 12)),
         food_curve=config.food_curve, staple_factor=config.staple_factor,
         sales_low=float(low[SALES_KEY]), sales_full=float(full[SALES_KEY]),
-        tavern_victuals=serve["victuals"], tavern_food=serve["output"],
-        tavern_fixed=serve.get("manual_labor", 0.0) + serve.get("offset", 0.0),
+        tavern_victuals=serve["victuals"], tavern_food=serve["output"], tavern_takings=takings["output"],
+        tavern_fixed=sum(m.get(k, 0.0) for m in (serve, takings) for k in ("manual_labor", "offset")),
         tavern_sales_cut=_modifier(tavern, SALES_KEY),
         grange_victuals=porters["output"], grange_food=-_modifier(grange, "local_monthly_food"),
         grange_sales=sales["output"],
@@ -187,4 +194,5 @@ def load_design(root: Path = ROOT) -> Design:
         grange_gate_cost=sales.get("offset", 0.0),
         starving_victuals=_starving(root, VICTUALS_KEY),
         starving_food=_starving(root, FOOD_KEY),
+        starving_takings=_starving(root, TAKINGS_KEY),
     )

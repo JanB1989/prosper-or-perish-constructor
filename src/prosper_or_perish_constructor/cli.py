@@ -56,6 +56,7 @@ WORLDBUILDER_CODE_AND_DATA = (
     "src/prosper_or_perish_constructor/building_scaling.py",
     "src/prosper_or_perish_constructor/level_scaling.py",        # building_scaling: level cost by level scaling group
     "src/prosper_or_perish_constructor/market_short_weight.py",  # level_scaling takes each building's main good from it
+    "src/prosper_or_perish_constructor/script_text.py",          # market_short_weight reads the building files with it
     "src/prosper_or_perish_constructor/crop_farms.py",
     "src/prosper_or_perish_constructor/free_building_levels.py",
     "src/prosper_or_perish_constructor/goods_categories.py",      # crop_farms (start crop allocation) imports these
@@ -568,6 +569,13 @@ def _build_parser() -> argparse.ArgumentParser:
         _great_sites,
     )
     great_sites_command.add_argument("action", choices=("apply", "check"), help="apply writes the files; check reports what is off.")
+    trade_missions_command = _add_command(
+        subcommands,
+        "trade-missions",
+        "Trade Missions: the coasts and sea legs of config/trade_missions.toml as script (triggers, effects, values, arrival event, texts).",
+        _trade_missions,
+    )
+    trade_missions_command.add_argument("action", choices=("apply", "check"), help="apply writes the files; check reports what is off.")
     stockpile.add_argument("action", choices=("apply", "check"), help="apply writes the goods file; check reports it off.")
     blockade = _add_command(
         subcommands,
@@ -1224,7 +1232,8 @@ def _orchestrator(action: str):
 
 def _blueprint(action: str):
     def handler(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
-        result = _run(["eu5-orchestrator", "blueprint", action, "--project", project, *extra], repo)
+        command = ["eu5-orchestrator", "blueprint", action, "--project", project, *extra]
+        result = _render_and_record(command, repo, project) if action == "build" else _run(command, repo)
         if result == 0 and action == "build":
             _finalize_constructor_mod(repo, project)
         return result
@@ -2015,7 +2024,7 @@ def _install_good_icons(repo: Path, project: Path, mod_root: Path) -> None:
     illustration of every good that has one there."""
     from prosper_or_perish_constructor import good_icons, logistics
 
-    result = good_icons.install(repo, mod_root, [logistics.load_config(project).good, "pp_alms"])
+    result = good_icons.install(repo, mod_root, [logistics.load_config(project).good, "pp_alms", "pp_tavern_fare", "pp_tavern_sales"])
     pictures = good_icons.install(repo, mod_root, good_icons.illustration_goods(repo), illustrations_only=True)
     missing = f"; missing art {', '.join(str(p) for p in result.missing)}" if result.missing else ""
     print(f"Internal good icons: {len(result.written) + len(pictures.written)} DDS written{missing}.", flush=True)
@@ -2186,6 +2195,36 @@ def _apply_great_sites(repo: Path, project: Path, mod_root: Path) -> None:
     print(buildings, flush=True)
 
 
+def _trade_missions_result(repo: Path, project: Path, write: bool):
+    from prosper_or_perish_constructor import trade_missions
+    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
+
+    return trade_missions.apply(repo, vanilla_root(repo, project), write=write)
+
+
+def _apply_trade_missions(repo: Path, project: Path) -> None:
+    from prosper_or_perish_constructor import trade_missions
+
+    result = _trade_missions_result(repo, project, write=True)
+    if result.problems:
+        raise SystemExit("trade missions (config/trade_missions.toml):\n" + "\n".join(f"- {p}" for p in result.problems))
+    print(f"{trade_missions.summary(result)}.", flush=True)
+
+
+def _trade_missions(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
+    if extra:
+        raise SystemExit("trade-missions does not accept extra arguments.")
+    from prosper_or_perish_constructor import trade_missions
+
+    result = _trade_missions_result(repo, project, write=args.action == "apply")
+    print(trade_missions.summary(result))
+    for problem in result.problems:
+        print(f"- {problem}")
+    off = result.files_changed if args.action == "check" else 0
+    print(f"trade missions: {len(result.problems)} problems, {off} files off.")
+    return 1 if result.problems or off else 0
+
+
 def _great_sites(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
     if extra:
         raise SystemExit("great-sites does not accept extra arguments.")
@@ -2233,7 +2272,7 @@ def _build_stages(clock: "_StageClock", extra: Sequence[str], repo: Path, projec
         if crop_code != 0:
             return crop_code
     build_code = clock.run(
-        "render", _run, ["eu5-orchestrator", "build", "--project", project, "--overwrite", *extra], repo
+        "render", _render_and_record, ["eu5-orchestrator", "build", "--project", project, "--overwrite", *extra], repo, project
     )
     if build_code != 0:
         return build_code
@@ -2338,6 +2377,22 @@ def _has_crop_farm_table(repo: Path) -> bool:
     return (repo / TABLE_RELATIVE_PATH).is_file()
 
 
+def _render_and_record(command: Sequence[object], repo: Path, project: Path) -> int:
+    """Runs a render command and keeps the text files it wrote (render_snapshot.py), for every later finalize."""
+    from prosper_or_perish_constructor import render_snapshot
+
+    try:
+        mod_root = _project_mod_root(repo, project)
+    except SystemExit:  # a project without a mod folder: nothing to keep
+        return _run(command, repo)
+    before = render_snapshot.tree_hashes(mod_root)
+    code = _run(command, repo)
+    if code == 0:
+        kept = render_snapshot.record(mod_root, render_snapshot.store_dir(repo), before)
+        print(f"Render output recorded: {kept} files written by this render.", flush=True)
+    return code
+
+
 def _finalize_constructor_mod(repo: Path, project: Path) -> None:
     from prosper_or_perish_constructor.building_scaling import (
         apply_increase_per_level_cost_multiplier,
@@ -2355,6 +2410,20 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
     from prosper_or_perish_constructor import profit_margins
 
     mod_root = _project_mod_root(repo, project)
+    from prosper_or_perish_constructor import estate_copay as _estate_copay
+    from prosper_or_perish_constructor import render_snapshot
+
+    # One direction only: render output -> finalize passes -> mod (render_snapshot.py). The passes below never run on
+    # their own earlier output.
+    restored = render_snapshot.restore(mod_root, render_snapshot.store_dir(repo))
+    if restored is None:
+        raise SystemExit("Finalize needs the render output: run `uv run ppc build` (a finalize never runs on its own "
+                         "earlier output, render_snapshot.py).")
+    print(f"Finalize starts from the render output: {restored} files put back.", flush=True)
+    from prosper_or_perish_constructor import construct_weight
+
+    weights = construct_weight.Ledger()  # every AI weight term of the passes below; written once, by construct_weight
+    _estate_copay.strip_all(mod_root)  # its price copies come back at the end; the passes below read the real keys
     increase_cost_result = apply_increase_per_level_cost_multiplier(repo, mod_root, project)
     print(
         "Applied increase_per_level_cost multiplier "
@@ -2369,6 +2438,7 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
     _apply_tier_lines(repo, project, mod_root)
     _apply_level_scaling(repo, project, mod_root)
     _apply_great_sites(repo, project, mod_root)  # after level scaling; before the cap tooltips, the plan and the languages
+    _apply_trade_missions(repo, project)  # its text is English; the languages pass below copies it
     _apply_labour_threshold(repo, project, mod_root)  # after the tier prices: they are worked out from the real methods
     if local_free_building_levels_sheet_csv_path(repo).is_file():
         compile_free_building_level_modifiers(repo, mod_root)
@@ -2388,6 +2458,17 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
             f"and {len(redirect_result.classification.unpriced_buildings)} unpriced classified buildings.",
             flush=True,
         )
+    from prosper_or_perish_constructor import estate_copay
+    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root as _copay_vanilla_root
+
+    copay = estate_copay.apply(repo, project, mod_root, _copay_vanilla_root(repo, project), weights)
+    print(estate_copay.summary(copay), flush=True)
+    from prosper_or_perish_constructor import estate_power
+
+    power = estate_power.apply(repo, mod_root, _copay_vanilla_root(repo, project))  # reads the co-payment's group table
+    if power.problems:
+        raise SystemExit("estate power (config/estate_power.toml):\n" + "\n".join(f"- {p}" for p in power.problems))
+    print(estate_power.summary(power), flush=True)
     _ensure_price_cost_modifier_assets(mod_root)
     _install_good_icons(repo, project, mod_root)
     from prosper_or_perish_constructor import cap_tooltips, stored_food
@@ -2495,12 +2576,18 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
     from prosper_or_perish_constructor import market_short_weight
     from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
 
-    short = market_short_weight.apply(project, mod_root, vanilla_root(repo, project))
-    print(
-        f"Short market weight: {short.producers} producers of {short.goods} goods, {short.new_blocks} new weight blocks, "
-        f"{short.files_changed} files changed" + (f"; not in the mod: {', '.join(short.not_in_mod)}." if short.not_in_mod else "."),
-        flush=True,
-    )
+    short = market_short_weight.apply(project, mod_root, vanilla_root(repo, project), weights)
+    print(f"Short market weight: {short.producers} producers of {short.goods} goods ({short.files_changed} files changed).",
+          flush=True)
+    # the one writer of ai_construct_weight: after the last pass that hands it a term, before any pass that reads weights
+    try:
+        written = construct_weight.write(mod_root, vanilla_root(repo, project), weights, render_snapshot.store_dir(repo))
+    except construct_weight.WeightError as error:
+        raise SystemExit(str(error)) from error
+    print(construct_weight.summary(written), flush=True)
+    weights_written = construct_weight.weights_now(mod_root)
+    payback_written = {name: row for name, row in copay.payback.items()
+                       if name in written.written_for(estate_copay.WEIGHT_SOURCE)}
     from prosper_or_perish_constructor import town_plans  # the plan rights: before construction_plan_country reads them
 
     print(town_plans.summary(town_plans.apply(repo, project, mod_root, vanilla_root(repo, project))), flush=True)
@@ -2529,6 +2616,9 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
         + (f"; UNKNOWN buildings: {', '.join(plan.missing)}." if plan.missing else "."),
         flush=True,
     )
+    from prosper_or_perish_constructor import payback_weight  # after the last pass that rewrites methods
+
+    print(payback_weight.summary(payback_weight.apply(project, mod_root, vanilla_root(repo, project), payback_written)), flush=True)
     from prosper_or_perish_constructor import construction_plan_country
 
     print(construction_plan_country.summary(
@@ -2573,6 +2663,10 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
     print(loc_languages.summary({"main mod": loc_languages.apply(mod_root)}), flush=True)
     _normalize_interface_dds(mod_root)
     _ensure_constructor_text_boms(mod_root)
+    touched = construct_weight.changed_since(mod_root, weights_written)
+    if touched:
+        raise SystemExit("A pass after construct_weight.write changed ai_construct_weight in: " + ", ".join(touched)
+                         + ". Hand the term to the Ledger instead (construct_weight.py).")
 
 
 def _apply_text_formats(mod_root: Path, vanilla: Path) -> None:
@@ -5534,7 +5628,9 @@ def _smart_sync(args: argparse.Namespace, repo: Path, project: Path, clock: "_St
             print(f"Smart sync: worldbuilder (start setup) RERUNS, {reason}.", flush=True)
             clock.run("worldbuilder", _worldbuilder_apply, repo, project)
         else:
-            result = clock.run("render", _run, ["eu5-orchestrator", "render", "--project", project, "--overwrite"], repo)
+            result = clock.run(
+                "render", _render_and_record, ["eu5-orchestrator", "render", "--project", project, "--overwrite"], repo, project
+            )
             if result != 0:
                 return result
         ran_generator = True

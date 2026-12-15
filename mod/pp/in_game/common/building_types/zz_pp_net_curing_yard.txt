@@ -2,7 +2,7 @@
 net_curing_yard = {
 is_foreign = no
 increase_per_level_cost = 0.043
-price = pp_net_curing_yard_price
+price = pp_cg_farms_2_price # estate_copay was pp_net_curing_yard_price
 max_levels = fish_capacity_max_net_curing_yard
 pop_type = peasants
 category = village_category
@@ -22,6 +22,7 @@ ai_construct_weight = {
     divide = { value = scope:owner.monthly_income_total add = 10 }
     # the AI answers a low province store (pp_food_urgency_weight, flat)
     add = pp_food_urgency_weight
+    add = pp_pb_net_curing_yard
     add = pp_market_short_fish
 }
 ai_forbid_shutdown = no
@@ -196,6 +197,7 @@ modifier = {
     local_laborers_desired_pop = 0.020
     local_soldiers_desired_pop = 0.010
     local_fish_output_modifier = -0.00666 # level scaling (config/level_scaling.toml)
+    local_nobles_estate_power = 0.0035 # estate power (config/estate_power.toml)
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown

@@ -102,8 +102,11 @@ def test_ladders(tiers: dict[str, tier_lines.Tier], line: tuple[str, ...], price
 
 
 def test_compiled_buildings_carry_the_plan(tiers: dict[str, tier_lines.Tier], compiled: dict[str, dict]) -> None:
+    from prosper_or_perish_constructor.estate_copay import own_price_keys
+
+    own = own_price_keys(MOD)  # the estate co-payment puts its group's key (same gold) in the building's block
     for tag, tier in tiers.items():
-        assert compiled[tag]["price"] == f"pp_{tag}_price", tag
+        assert own.get(tag, compiled[tag]["price"]) == f"pp_{tag}_price", tag
         assert compiled[tag]["effective_price_gold"] == tier.price, tag
         if tier.deepens:
             # a line bound to a Great Site's raw material reads its tier cap through its site cap (great_site_buildings.py)

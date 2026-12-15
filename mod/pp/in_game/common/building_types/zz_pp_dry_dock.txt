@@ -50,5 +50,6 @@ REPLACE:dry_dock = {
     }
     can_close = no # building_shutdown
     ai_forbid_shutdown = yes # building_shutdown
+	price = pp_cg_ports_3_price # estate_copay
 }
 # <<< eu5-building-pipeline:dry_dock:building

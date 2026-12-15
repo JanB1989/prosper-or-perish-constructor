@@ -9,7 +9,7 @@ max_levels = pp_wb_cap_field_drainage
 increase_per_level_cost = 0.032
 pop_type = peasants
 employment_size = 0
-price = pp_field_drainage_price
+price = pp_cg_land_works_3_price # estate_copay was pp_field_drainage_price
 category = infrastructure_category
 custom_tags = { pp_food_security_priority pp_water_control_priority }
 icon = field_drainage
@@ -53,5 +53,9 @@ modifier = {
 forbidden_for_estates = no
 ai_forbid_shutdown = yes
 	can_close = no # building_shutdown
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_field_drainage
+	}
 }
 # <<< eu5-building-pipeline:field_drainage:building

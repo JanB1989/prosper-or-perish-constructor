@@ -3215,7 +3215,7 @@ lateralview = {
 											budget_card = {
 												layoutpolicy_horizontal = expanding
 												size = { -1 30 }
-												visible = "[Or(Not(EqualTo_CFixedPoint(EconomyView.GetExpense('subsidize'), '(CFixedPoint)0')), EconomyView.UnusedMaintenanceSettingsVisible)]"
+												visible = "[Or(Not(EqualTo_CFixedPoint(Min_CFixedPoint(Add_CFixedPoint(EconomyView.GetExpense('subsidize'), GetPlayer.MakeScope.ScriptValue('pp_tavern_subsidy_last')), '(CFixedPoint)0'), '(CFixedPoint)0')), EconomyView.UnusedMaintenanceSettingsVisible)]"
 
 												tooltipwidget = {
 													ContextualTooltipType = {
@@ -3233,6 +3233,10 @@ lateralview = {
 															text = "[subsidy_expense|e]"
 														}
 														blockoverride "tooltip_content" {
+															TooltipTextBlock = { ### PP: the sponsored Taverns have their own card
+																visible = "[GreaterThan_CFixedPoint(GetPlayer.MakeScope.ScriptValue('pp_tavern_subsidy_last'), '(CFixedPoint)0')]"
+																blockoverride "text" { text = "PP_TAVERN_SPONSOR_OTHER" }
+															}
 															TooltipScrolledStringPairList = {
 																blockoverride "block_scrollarea" { maximumsize = { -1 400 } }
 																lowpriotextcontext = "[EconomyView.GetExpenseInfo('subsidize')]"
@@ -3251,7 +3255,7 @@ lateralview = {
 												}
 
 												blockoverride "income_text" {
-													raw_text = "[EconomyView.GetExpense('subsidize')|2+=]@expense!"
+													raw_text = "[Min_CFixedPoint(Add_CFixedPoint(EconomyView.GetExpense('subsidize'), GetPlayer.MakeScope.ScriptValue('pp_tavern_subsidy_last')), '(CFixedPoint)0')|2+=]@expense!"
 												}
 											}
 

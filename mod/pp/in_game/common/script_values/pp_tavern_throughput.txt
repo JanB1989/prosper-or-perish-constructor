@@ -165,13 +165,3 @@ pp_tavern_base_speed = {
 	min = 0.002
 }
 pp_tavern_service_size = { value = pp_tavern_step divide = pp_tavern_base_speed subtract = 1 }
-
-# Country scope, for the Economy view: last month's number of sponsored Taverns
-pp_tavern_sponsored_last = {
-	value = 0
-	if = {
-		limit = { has_variable = pp_tav_sub_n_last }
-		value = var:pp_tav_sub_n_last
-		subtract = 100
-	}
-}

@@ -16,19 +16,6 @@ pp_tavern_throughput = {
 			limit = { has_building = building_type:tavern }
 			set_local_variable = { name = pp_tav_size value = pp_tavern_service_size }
 			set_local_variable = { name = pp_tav_m value = pp_tavern_months }
-			# a sponsored Tavern: its owner's count of them (rolled over by pp_tavern_country_month); what they cost is the
-			# engine's own subsidy expense, which the Economy view reads
-			if = {
-				limit = { any_buildings_in_location = { building_type = building_type:tavern is_subsidized = yes } }
-				owner ?= {
-					# change_variable does not create an unset variable
-					if = {
-						limit = { has_variable = pp_tav_sub_n }
-						change_variable = { name = pp_tav_sub_n add = 1 }
-					}
-					else = { set_variable = { name = pp_tav_sub_n value = 1 } }
-				}
-			}
 			set_variable = { name = pp_tav_g value = { value = pp_tavern_gap add = 100 } }
 			set_variable = { name = pp_tav_d value = { value = pp_tavern_step add = 100 } }
 			set_variable = { name = pp_tav_p value = { value = pp_tavern_profit add = 100 } }
@@ -45,12 +32,6 @@ pp_tavern_throughput = {
 	}
 }
 
-# Country scope, at the start of each monthly store refresh (on_action pp_stored_food_country_refresh; no pulse of its
-# own): last month's number of sponsored Taverns becomes the Economy view's figure (+ 100).
-pp_tavern_country_month = {
-	set_variable = { name = pp_tav_sub_n_last value = { value = 100 if = { limit = { has_variable = pp_tav_sub_n } add = var:pp_tav_sub_n } } }
-	remove_variable = pp_tav_sub_n
-}
 # Country scope: sponsor every Tavern of the country, or none (the Economy view's buttons; the game's own button on a
 # Tavern sponsors one)
 pp_tavern_sponsor_all = {

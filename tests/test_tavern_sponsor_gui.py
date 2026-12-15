@@ -114,12 +114,67 @@ def test_the_buttons_use_what_the_scripted_gui_knows() -> None:
     assert f"max = {tool.TAVERN_MONTHS_MAX}" in target and "min = 0" in target
 
 
+def _script(folder: str) -> str:
+    return "\n".join(path.read_text(encoding="utf-8-sig")
+                     for path in sorted((MOD_ROOT / "in_game/common" / folder).glob("*.txt")))
+
+
+def test_the_card_shows_what_the_taverns_cost_and_building_subsidies_the_rest() -> None:
+    """Jan, 2026-12-15: the card showed the country's whole subsidy bill, the same gold as Building Subsidies below it,
+    and its tooltip listed every subsidised building. The card reads the Taverns' own cost, the tooltip lists the
+    Taverns, and Building Subsidies shows the engine's figure less the Taverns'."""
+    tool = _tool()
+    rows = tool.tavern_sponsor_gui()
+    view = tool._read(MOD_ROOT / tool.GUI / tool.ECONOMY_VIEW)
+    assert tool.SUBSIDY_EXPENSE not in rows and "GetExpenseInfo" not in rows
+    assert f"[Negate_CFixedPoint({tool.TAVERN_COST})|2+=]@expense!" in rows
+    assert f"GetList('{tool.TAVERN_LIST}')" in rows
+    # Building Subsidies: figure and visibility read the rest, nothing reads the whole expense any more
+    assert view.count(tool.SUBSIDY_OTHER) == 2 == view.count(tool.SUBSIDY_EXPENSE)
+    assert f"[{tool.SUBSIDY_OTHER}|2+=]@expense!" in view
+    note = view.index('text = "PP_TAVERN_SPONSOR_OTHER"')
+    assert view.count(tool.SUBSIDY_LIST) == 1 and note < view.index(tool.SUBSIDY_LIST)
+    # every figure the interface reads is a script value that exists once; the list is the one the count fills
+    values = _script("script_values")
+    read = set(re.findall(r"ScriptValue\('(pp_tavern_\w+)'\)", rows + view))
+    assert read == {"pp_tavern_country_target", "pp_tavern_sponsored_last", "pp_tavern_subsidy_last", "pp_tavern_subsidy_here"}
+    for name in read | {"pp_tavern_subsidy_now"}:
+        assert len(re.findall(rf"(?m)^{name} = \{{", values)) == 1, name
+    effects = _script("scripted_effects")
+    count = effects[effects.index("pp_tavern_sponsor_month = {"):]
+    count = count[:count.index("\n}")]
+    assert f"add_to_variable_list = {{ name = {tool.TAVERN_LIST} " in count
+    assert "is_subsidized = yes" in count and "pp_tavern_subsidy_now" in count
+    for variable in ("pp_tav_sub_n_last", "pp_tav_sub_g_last", "pp_tav_sub_cost"):
+        assert f"name = {variable} " in count and f"var:{variable}" in values
+    # the cost is the loss of the subsidised Taverns only
+    now = values[values.index("pp_tavern_subsidy_now = {"):]
+    now = now[:now.index("\n}")]
+    for part in ("building_type = building_type:tavern", "is_subsidized = yes", "building_profit < 0", "subtract = building_profit"):
+        assert part in now
+
+
+def test_the_count_runs_on_the_monthly_refresh_and_on_the_buttons() -> None:
+    """No pulse of its own: after the played country's monthly store refresh, and when Sponsor All Current / End All
+    change the sponsorship, so the card answers a click at once. The old per-province count is gone."""
+    refresh = (MOD_ROOT / "in_game/common/on_action/pp_stored_food.txt").read_text(encoding="utf-8-sig")
+    body = refresh[refresh.index("pp_stored_food_country_refresh = {"):]
+    assert body.index("pp_refresh_stored_food = yes") < body.index("pp_tavern_sponsor_month = yes")
+    assert re.search(r"limit = \{ is_ai = no \}\s+pp_tavern_sponsor_month = yes", body)
+    script = SCRIPTED_GUI.read_text(encoding="utf-8-sig")
+    for flag, effect in (("all", "pp_tavern_sponsor_all"), ("none", "pp_tavern_sponsor_none")):
+        assert f"flag:{flag} = {{ {effect} = yes pp_tavern_sponsor_month = yes }}" in script
+    everything = _script("scripted_effects") + _script("on_action") + _script("script_values")
+    assert "pp_tavern_country_month" not in everything
+    assert not re.search(r"pp_tav_sub_n\b", everything)
+
+
 def test_every_text_key_of_the_card_exists_and_none_is_left_over() -> None:
     tool = _tool()
-    gui = tool.tavern_sponsor_gui()
+    gui = tool.tavern_sponsor_gui() + tool._read(MOD_ROOT / tool.GUI / tool.ECONOMY_VIEW)
     loc = LOC.read_text(encoding="utf-8-sig")
     defined = set(re.findall(r"(?m)^\s+(PP_TAVERN_SPONSOR_\w+):", loc))
-    used = set(re.findall(r'"(PP_TAVERN_SPONSOR_\w+)"', gui))
+    used = set(re.findall(r'"(PP_TAVERN_SPONSOR_\w+)"', gui)) | set(re.findall(r"\$(PP_TAVERN_SPONSOR_\w+)\$", loc))
     assert used == defined
 
 

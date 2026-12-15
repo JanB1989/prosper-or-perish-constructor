@@ -10,8 +10,8 @@ pp_tavern_sponsor = {
 			flag:down = { set_variable = { name = pp_tavern_target_months value = { value = pp_tavern_country_target subtract = 1 min = 0 add = 100 } } }
 			flag:up6 = { set_variable = { name = pp_tavern_target_months value = { value = pp_tavern_country_target add = 6 max = 24 add = 100 } } }
 			flag:down6 = { set_variable = { name = pp_tavern_target_months value = { value = pp_tavern_country_target subtract = 6 min = 0 add = 100 } } }
-			flag:all = { pp_tavern_sponsor_all = yes }
-			flag:none = { pp_tavern_sponsor_none = yes }
+			flag:all = { pp_tavern_sponsor_all = yes pp_tavern_sponsor_month = yes }
+			flag:none = { pp_tavern_sponsor_none = yes pp_tavern_sponsor_month = yes }
 		}
 	}
 }

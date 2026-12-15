@@ -1,0 +1,41 @@
+﻿# Prosper or Perish - Tavern sponsorship: the Economy view's figures (scripted_effects/pp_tavern_sponsor.txt).
+
+# Location scope: what the crown pays this month for the sponsored Tavern here, the loss of each subsidised Tavern
+pp_tavern_subsidy_now = {
+	value = 0
+	every_buildings_in_location = {
+		limit = {
+			building_type = building_type:tavern
+			is_subsidized = yes
+			building_profit < 0
+		}
+		subtract = building_profit
+	}
+}
+# Location scope, for the Economy view's list: that cost at the last monthly count
+pp_tavern_subsidy_here = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_tav_sub_cost }
+		value = var:pp_tav_sub_cost
+		subtract = 100
+	}
+}
+# Country scope, for the Economy view: the number of sponsored Taverns at the last monthly count
+pp_tavern_sponsored_last = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_tav_sub_n_last }
+		value = var:pp_tav_sub_n_last
+		subtract = 100
+	}
+}
+# Country scope, for the Economy view: what they cost the crown, in gold a month
+pp_tavern_subsidy_last = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_tav_sub_g_last }
+		value = var:pp_tav_sub_g_last
+		subtract = 100
+	}
+}

@@ -24,10 +24,13 @@ monthly_country_pulse = {
 # Country scope: every_province = the country's provinces.
 pp_stored_food_country_refresh = {
 	effect = {
-		# last month's Tavern sponsorship, for the Economy view (pp_tavern_throughput.txt)
-		pp_tavern_country_month = yes
 		every_province = {
 			pp_refresh_stored_food = yes
+		}
+		# a played country's Tavern sponsorship, for the Economy view (scripted_effects/pp_tavern_sponsor.txt)
+		if = {
+			limit = { is_ai = no }
+			pp_tavern_sponsor_month = yes
 		}
 	}
 }

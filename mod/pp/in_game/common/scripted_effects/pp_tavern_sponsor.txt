@@ -1,0 +1,32 @@
+﻿# Prosper or Perish - Tavern sponsorship: the Economy view's figures (gui/shared/pp_tavern_sponsor.gui).
+# Country scope. Counts the country's sponsored (subsidised) Taverns and what they cost the crown. The crown pays a
+# subsidised building's loss, max(0, input cost - revenue) a month (EU5 1.4.9), and a subsidised building's profit
+# stays negative (Jan's save of 2026-12-15: the subsidised buildings the game's own list showed above 0 were the ones
+# with last month's profit below 0), so the cost is the loss building_profit reads.
+# Kept on the country (pp_tav_sub_n_last, pp_tav_sub_g_last, both + 100; list pp_tav_sub_locs of the Tavern locations)
+# and on each of those locations (pp_tav_sub_cost, + 100), because the Economy view reads them every frame.
+# Run after the monthly store refresh of a played country (on_action pp_stored_food_country_refresh, no pulse of its
+# own) and by the card's Sponsor All Current / End All. Played countries only: the AI never subsidises a Tavern
+# (ai_forbid_shutdown), and nothing but the Economy view reads these.
+pp_tavern_sponsor_month = {
+	save_temporary_scope_as = pp_tav_c
+	if = {
+		limit = { has_variable_list = pp_tav_sub_locs }
+		clear_variable_list = pp_tav_sub_locs
+	}
+	set_local_variable = { name = pp_tav_cnt value = 0 }
+	set_local_variable = { name = pp_tav_sum value = 0 }
+	every_owned_location = {
+		limit = {
+			has_building = building_type:tavern
+			any_buildings_in_location = { building_type = building_type:tavern is_subsidized = yes }
+		}
+		save_temporary_scope_as = pp_tav_l
+		set_variable = { name = pp_tav_sub_cost value = { value = pp_tavern_subsidy_now add = 100 } }
+		set_local_variable = { name = pp_tav_cnt value = { value = local_var:pp_tav_cnt add = 1 } }
+		set_local_variable = { name = pp_tav_sum value = { value = local_var:pp_tav_sum add = pp_tavern_subsidy_now } }
+		scope:pp_tav_c = { add_to_variable_list = { name = pp_tav_sub_locs target = scope:pp_tav_l } }
+	}
+	set_variable = { name = pp_tav_sub_n_last value = { value = local_var:pp_tav_cnt add = 100 } }
+	set_variable = { name = pp_tav_sub_g_last value = { value = local_var:pp_tav_sum add = 100 } }
+}

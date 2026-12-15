@@ -1,0 +1,13 @@
+﻿# Food Balance map mode (2026-12-15, Jan). Location scope: the province's food balance (food made - food eaten a month)
+# as a share of the province's monthly consumption (pp_tavern_cons, script_values/pp_tavern_throughput.txt).
+# The running average the Tavern keeps in every province (province variable pp_tav_bal_avg, 36 months; 0 without it,
+# the map mode shows those provinces grey)
+pp_food_balance_avg_share = {
+	value = pp_tavern_avg_balance
+	divide = pp_tavern_cons
+}
+# this month's balance (pp_province_food_balance, the number the average follows)
+pp_food_balance_month_share = {
+	value = pp_location_province_food_balance
+	divide = pp_tavern_cons
+}

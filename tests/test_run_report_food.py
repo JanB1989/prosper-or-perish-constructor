@@ -22,10 +22,14 @@ def _food() -> rf.FoodRecipes:
     return food
 
 
-def _dataset(root: Path, made: float, wheat_taken: float | None = None) -> Path:
+_NO_COLUMN = object()
+
+
+def _dataset(root: Path, made: float, wheat_taken: float | None = None, average: object = _NO_COLUMN) -> Path:
     """One pool (province 7, two locations in Paris): 10k idle peasants, 2 RGO levels, a wheat farm (2 levels, full
     staff, Provisioning buys 0.5 wheat per level), a Cookshop (1 level, half staffed) and a Grange (1 level); with
-    `wheat_taken` the market's buildings received that much wheat."""
+    `wheat_taken` the market's buildings received that much wheat; `average` = the province_food column pp_tav_bal_avg
+    (left out by default, as in saves read before the engine had it)."""
     pops = {f"population_{p}": [0.0, 0.0] for p in rf.POP_TYPES}
     pops["population_peasants"] = [10.0, 5.0]
     pops["population_nobles"] = [0.5, 0.0]
@@ -41,6 +45,8 @@ def _dataset(root: Path, made: float, wheat_taken: float | None = None) -> Path:
                       "market_id": [1, 1, 1], "level": [2.0, 1.0, 1.0], "employed": [2.0, 0.25, 0.1], "last_months_profit": [1.0, 0.5, -0.2]},
         "building_methods": {"building_id": [1, 2], "production_method": ["provision_wheat", "serve_stew"]},
     }
+    if average is not _NO_COLUMN:
+        tables["province_food"]["pp_tav_bal_avg"] = pl.Series([average], dtype=pl.Float64)
     if wheat_taken is not None:
         tables["market_goods"] = {"market_id": [1], "good_id": ["wheat"], "taken_Building": [wheat_taken]}
     dataset = root / "dataset"
@@ -107,3 +113,27 @@ def test_food_page_reads_its_data_files() -> None:
 
     page = food_page_html("Run x", (1337, 1400))
     assert "food/index.js" in page and "goods/index.js" in page and "type: 'sankey'" in page and "data-v=recipes" in page
+
+
+@pytest.mark.parametrize(("average", "balance", "averaged"), [(_NO_COLUMN, 10.0, 0), (None, 10.0, 0), (-3.5, -3.5, 1)])
+def test_the_food_balance_is_the_taverns_average_where_the_save_has_it(tmp_path: Path, average: object, balance: float,
+                                                                       averaged: int) -> None:
+    """2026-12-15, Jan: the report shows the province's food balance as the Tavern averages it (36 months, province
+    variable pp_tav_bal_avg); a save without it shows this month's made - eaten (structural 10 in the fixture)."""
+    estimate = 10 * rf.SUBSISTENCE_RATE + 3.5 + 4.0 + 7.5 - 24.0
+    flows = rf.save_food(_dataset(tmp_path, estimate, average=average), "run", "s1", _food())
+    pool = flows["pools"].row(0, named=True)
+    assert pool["balance"] == pytest.approx(balance) and pool["bal_avg"] == averaged
+    assert pool["structural"] == pytest.approx(10.0)  # the monthly figure stays as it was
+    index, provinces = Index(), Index()
+    provinces.lists.update({"province": [], "country": []})
+    provinces.maps.update({"province": {}, "country": {}})
+    row = rf.encode_food(flows, index, provinces)["pools"][0]
+    assert row[rf.POOL_COLUMNS.index("balance")] == pytest.approx(balance) and row[rf.POOL_COLUMNS.index("bal_avg")] == averaged
+
+
+def test_food_page_labels_which_balance_it_shows() -> None:
+    from prosper_or_perish_constructor.run_report_food_page import food_page_html
+
+    page = food_page_html("Run x", (1337, 1400))
+    assert "Balance · 36-mo avg" in page and "Balance · this month" in page and "th('balance'" in page

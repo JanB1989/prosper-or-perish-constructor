@@ -53,6 +53,7 @@ VALUE_SOURCE_MODES = {
     "pp_pop_delta_macro_region": "pp_pop_delta_macro_region_pct",
     "pp_pop_delta_super_region": "pp_pop_delta_super_region_pct",
     "pp_positive_province_food_growth": "pp_province_food_storage_months",
+    "pp_food_balance": "pp_food_balance_avg_share",
     "pp_fishing_village_capacity": "fish_capacity",
     "pp_farming_village_capacity": "farm_capacity",
     "pp_forest_village_capacity": "forest_capacity",
@@ -177,6 +178,17 @@ STRUCTURE_SNIPPETS = {
         "MAPMODE_PP_POSITIVE_PROVINCE_FOOD_GROWTH_STRIPED",
         "MAPMODE_PP_POSITIVE_PROVINCE_FOOD_GROWTH_STARVING",
         "MAPMODE_PP_POSITIVE_PROVINCE_FOOD_GROWTH_TT_LAND",
+        "color_refresh_counters = { Month }",
+        "color_and_names_refresh_counters = { LocationOwnerChanged CountryStatus }",
+    ),
+    "pp_food_balance": (
+        "category = economy",
+        "index = 3",
+        "small_map_names = province",
+        "small_tooltip_context = location",
+        "province ?= { has_variable = pp_tav_bal_avg }",
+        "MAPMODE_PP_FOOD_BALANCE_TT_LAND",
+        "MAPMODE_PP_FOOD_BALANCE_TT_NO_AVERAGE",
         "color_refresh_counters = { Month }",
         "color_and_names_refresh_counters = { LocationOwnerChanged CountryStatus }",
     ),
@@ -673,6 +685,56 @@ def test_positive_province_food_growth_map_mode_reads_months_from_script_value()
     assert "ROOT.GetLocation.GetProvince.GetFoodModifierEffect" in localization
     assert "ROOT.GetLocation.GetProvince.GetFoodCapacity" in localization
     assert icon.is_file()
+
+
+def test_food_balance_map_mode_shows_the_taverns_average_as_a_share_of_consumption() -> None:
+    """Food Balance (2026-12-15, Jan): the province's food balance as the Tavern averages it (province variable
+    pp_tav_bal_avg), over its monthly consumption; red below 0, yellow at 0, green above, grey without the variable."""
+    block = _all_blocks()["pp_food_balance"]
+    values = (MOD_ROOT / "in_game" / "common" / "script_values" / "pp_food_balance_map_mode.txt").read_text(encoding="utf-8-sig")
+    tavern = (MOD_ROOT / "in_game" / "common" / "script_values" / "pp_tavern_throughput.txt").read_text(encoding="utf-8-sig")
+    effect = (MOD_ROOT / "in_game" / "common" / "scripted_effects" / "pp_tavern_throughput.txt").read_text(encoding="utf-8-sig")
+    loc = (
+        MOD_ROOT / "main_menu" / "localization" / "english" / "pp_food_balance_map_mode_l_english.yml"
+    ).read_text(encoding="utf-8-sig")
+    icon = MOD_ROOT / "main_menu" / "gfx" / "interface" / "icons" / "map_modes" / "pp_food_balance.dds"
+
+    # the share: the average the Tavern keeps (and its build rule reads) over the consumption the Tavern uses
+    assert "set_variable = { name = pp_tav_bal_avg" in effect
+    avg_value = tavern.split("\npp_tavern_avg_balance = {", 1)[1].split("\n}", 1)[0]
+    assert "add = var:pp_tav_bal_avg" in avg_value
+    share = values.split("\npp_food_balance_avg_share = {", 1)[1].split("\n}", 1)[0]
+    assert "value = pp_tavern_avg_balance" in share and "divide = pp_tavern_cons" in share
+    month = values.split("\npp_food_balance_month_share = {", 1)[1].split("\n}", 1)[0]
+    assert "value = pp_location_province_food_balance" in month and "divide = pp_tavern_cons" in month
+
+    # deficit red, even yellow (0), surplus green; grey first where the province has no average or no owner
+    assert _thresholds(block, "pp_food_balance_avg_share") == [-0.2, -0.05, 0.0, 0.1, 0.3]
+    assert block.count("lerp = {") == 4
+    grey = block.index("value = rgb { 128 128 128 }")
+    assert block.index("NOT = { province ?= { has_variable = pp_tav_bal_avg } }") < grey
+    assert grey < block.index("pp_food_balance_avg_share <")
+    order = [block.index(f"desc = \"MAPMODE_PP_FOOD_BALANCE_{k}\" color = define:NMapColors|MAP_COLOR_{c}")
+             for k, c in (("DEFICIT_SEVERE", "MIN"), ("DEFICIT", "LOW"), ("EVEN", "MID"), ("SURPLUS", "HIGH"),
+                          ("SURPLUS_HIGH", "MAX"))]
+    assert order == sorted(order)
+    # the even anchor sits at 0, where the AI's Tavern build rule needs the average below
+    assert "pp_tavern_avg_balance < 0" in tavern
+    assert re.search(r"^@pp_food_balance_even = 0$", _food_map_mode_text(), flags=re.MULTILINE)
+
+    for key in set(re.findall(r'(MAPMODE_PP_FOOD_BALANCE\w*)', block)) | {"MAPMODE_PP_FOOD_BALANCE"}:
+        assert f"  {key}:" in loc, key
+    assert "mapmode_pp_food_balance_name:" in loc
+    for value in ("pp_food_balance_avg_share", "pp_tavern_avg_balance", "pp_food_balance_month_share",
+                  "pp_location_province_food_balance"):
+        assert f"ScriptValue('{value}')" in loc, value
+    assert "[pop_food_consumption|e]" in loc and "[ShowBuildingTypeName('tavern')|e]" in loc
+    assert "36" not in loc  # the averaging window is a tuning number, not player text
+    assert icon.is_file()
+
+
+def _food_map_mode_text() -> str:
+    return (MAP_MODE_ROOT / "pp_food_map_modes.txt").read_text(encoding="utf-8-sig")
 
 
 def test_building_levels_stripes_locations_above_supported_levels() -> None:

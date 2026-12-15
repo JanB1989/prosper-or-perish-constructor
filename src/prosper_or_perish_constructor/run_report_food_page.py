@@ -105,7 +105,7 @@ FOOD_JS = r"""
   const inScope = reg => S.r < 0 || reg === S.r;
   const poolsInScope = D => S.p >= 0 ? D.pools.filter(r => r[P.province] === S.p) : D.pools.filter(r => inScope(r[P.region]));
   const SUMS = ['pop', 'stock', 'cap', 'change', 'structural', 'base', 'spoil', 'sub', 'rgos', 'farms_pf', 'farms_flat', 'kitchens', 'taverns',
-                'other', 'taken', 'unexplained', 'need', 'cook_saving'];
+                'other', 'taken', 'unexplained', 'need', 'cook_saving', 'balance', 'bal_avg'];
   function totals(rows) {
     const t = {};
     for (const k of SUMS) t[k] = 0;
@@ -118,6 +118,13 @@ FOOD_JS = r"""
     t.months = t.base > 0 ? t.stock / t.base : null;
     t.pools = rows.length;
     return t;
+  }
+  // the food balance a set of stores shows: the 36-month average (province variable pp_tav_bal_avg) where the save has
+  // it, this month's made - eaten where not; `averaged` = how many of them carry the average
+  function balanceKind(averaged, count) {
+    if (!count || averaged >= count) return {head: 'Balance · 36-mo avg', note: 'made − eaten per month, averaged over 36 months'};
+    if (!averaged) return {head: 'Balance · this month', note: 'made − eaten this month (the save has no 36-month average)'};
+    return {head: 'Balance · 36-mo avg*', note: `36-month average in ${averaged} of ${count} stores; this month's in the rest (italic)`};
   }
   // a building's inputs (non-bookkeeping goods) in scope, as shares of their value: [[good, share, amount]]
   function inputShares(rows) {
@@ -353,19 +360,21 @@ FOOD_JS = r"""
     const q = S.query.trim().toLowerCase();
     if (q) rows = rows.filter(x => FI.provinces[x.r[P.province]].toLowerCase().includes(q) || (FI.countries[x.r[P.country]] || '').toLowerCase().includes(q));
     const key = {months: x => x.m, people: x => x.r[P.pop], made: x => x.r[P.structural] + x.r[P.base], eaten: x => x.r[P.base],
-                 net: x => x.r[P.change], fill: x => x.r[P.cap] > 0 ? x.r[P.stock] / x.r[P.cap] : 0, taken: x => x.r[P.taken], factor: x => x.r[P.factor],
+                 net: x => x.r[P.change], balance: x => x.r[P.base] > 0 ? x.r[P.balance] / x.r[P.base] : 0, fill: x => x.r[P.cap] > 0 ? x.r[P.stock] / x.r[P.cap] : 0, taken: x => x.r[P.taken], factor: x => x.r[P.factor],
                  province: x => FI.provinces[x.r[P.province]]}[S.sort] || (x => x.m);
     rows.sort((a, b) => { const x = key(a), y = key(b); const c = typeof x === 'string' ? x.localeCompare(y) : (x || 0) - (y || 0); return S.asc ? c : -c; });
     const total = rows.length;
     if (!S.all) rows = rows.slice(0, 40);
+    const kind = balanceKind(rows.reduce((a, x) => a + (x.r[P.bal_avg] || 0), 0), rows.length);
     const th = (k, text, isNum, tip) => `<th class="sortable${isNum ? ' num' : ''}${S.sort === k ? ' sorted' + (S.asc ? ' asc' : '') : ''}" data-sort="${k}"${tip ? ` title="${esc(tip)}"` : ''}>${text}</th>`;
     let h = `<table class=gt><thead><tr>${th('province', 'Province')}<th>Owner</th>${th('people', 'People', 1)}${th('months', 'Months', 1, 'stock ÷ monthly consumption')}${th('fill', 'Store', 1, 'stock ÷ capacity')}` +
-      `${th('made', 'Made', 1)}${th('eaten', 'Eaten', 1)}${th('net', 'Net', 1, 'change of the store per month (after spoilage)')}<th>Main source</th>${th('taken', 'Granges', 1, 'food the Granges take to pack victuals')}${th('factor', 'Food modifier', 1, 'fitted: actual ÷ estimate (climate, arid rows, store lever, other modifiers)')}</tr></thead><tbody>`;
+      `${th('made', 'Made', 1)}${th('eaten', 'Eaten', 1)}${th('net', 'Net', 1, 'change of the store per month (after spoilage)')}${th('balance', kind.head, 1, kind.note + '; the share is of what the province eats')}<th>Main source</th>${th('taken', 'Granges', 1, 'food the Granges take to pack victuals')}${th('factor', 'Food modifier', 1, 'fitted: actual ÷ estimate (climate, arid rows, store lever, other modifiers)')}</tr></thead><tbody>`;
     for (const {r, m} of rows) {
       const src = mainSource(r), fill = r[P.cap] > 0 ? r[P.stock] / r[P.cap] : 0;
       h += `<tr class=click data-province="${r[P.province]}"><td>${esc(FI.provinces[r[P.province]])}</td><td>${esc(FI.countries[r[P.country]] || '')}</td><td class=num>${people(r[P.pop])}</td>` +
         `<td class="num months ${mClass(m)}">${months(m)}</td><td class=num><span class=fill><i style="width:${(Math.min(1, fill) * 100).toFixed(0)}%"></i></span>${pct(fill)}</td>` +
         `<td class=num>${num(r[P.structural] + r[P.base])}</td><td class=num>${num(r[P.base])}</td><td class="num ${r[P.change] < 0 ? 'neg' : 'pos'}">${signed(r[P.change])}</td>` +
+        `<td class="num ${r[P.balance] < 0 ? 'neg' : 'pos'}"${r[P.bal_avg] ? '' : ' style="font-style:italic" title="this month (no 36-month average)"'}>${signed(r[P.balance])} <small class=muted>${pct(r[P.base] > 0 ? r[P.balance] / r[P.base] : null)}</small></td>` +
         `<td>${src ? `<i class=dot style="background:${src[2]}"></i>${esc(src[0])}` : ''}</td><td class=num>${num(r[P.taken])}</td><td class=num>${r[P.factor] == null ? '–' : r[P.factor].toFixed(2) + '×'}</td></tr>`;
     }
     h += '</tbody></table>';
@@ -413,7 +422,8 @@ FOOD_JS = r"""
       views = [
         {...base, yAxis: {type: 'value', name: 'months'}, series: [line('Months stored', e.months, '#1baf7a'), line('Capacity in months', capMonths, MUTED, {lineStyle: {type: 'dashed', width: 1.5}})]},
         {...base, series: [line('Stock', e.stock, '#8c6d3f'), line('Capacity', e.cap, MUTED, {lineStyle: {type: 'dashed', width: 1.5}})]},
-        {...base, series: [line('Made', e.made, '#2a78d6'), line('Eaten', e.eaten, '#eb6834')]},
+        {...base, series: [line('Made', e.made, '#2a78d6'), line('Eaten', e.eaten, '#eb6834'),
+                           line('Food balance (36-mo avg; this month in older saves)', e.balance || [], '#1baf7a', {lineStyle: {type: 'dashed', width: 1.5}})]},
       ];
     } else {
       const e = S.r >= 0 ? FS.regions[String(S.r)] : FS.world;
@@ -427,7 +437,8 @@ FOOD_JS = r"""
         {...base, yAxis: {type: 'value', name: 'months'}, series: [line('Months stored', e.months, '#1baf7a'), line('Capacity in months', capMonths, MUTED, {lineStyle: {type: 'dashed', width: 1.5}})]},
         {...base, series: FI.categories.map(c => area(c.name, e[c.id === 'subsistence' ? 'sub' : c.id], c.color))},
         {...base, series: [line('Made', e.made, '#2a78d6'), line('Eaten', e.base, '#eb6834'), line('Need (pops × food rate)', e.need, MUTED, {lineStyle: {type: 'dashed', width: 1.5}}),
-                           line('Spoiled', e.spoil, '#9a9a96'), line('Taken by Granges', e.taken, '#a0522d')]},
+                           line('Spoiled', e.spoil, '#9a9a96'), line('Taken by Granges', e.taken, '#a0522d'),
+                           line('Food balance (36-mo avg; this month in older saves)', e.balance || [], '#1baf7a', {lineStyle: {type: 'dashed', width: 1.5}})]},
       ];
     }
     const option = views[Math.min(S.tv, views.length - 1)];
@@ -489,6 +500,7 @@ FOOD_JS = r"""
       ['Spoilage & overflow', num(T.spoil) + ' / mo', `${pct(T.stock > 0 ? T.spoil / T.stock : null)} of the stock`],
       ['Granges', num(T.taken) + ' / mo', 'food packed into victuals'],
       ['Store change', signed(T.change) + ' / mo', 'made − eaten − spoiled − Granges'],
+      ['Food balance', signed(T.balance) + ' / mo', `${pct(T.base > 0 ? T.balance / T.base : null)} of eaten · ${balanceKind(T.bal_avg, T.pools).note}`],
       ['Stock', num(T.stock), `${pct(T.cap > 0 ? T.stock / T.cap : null)} of ${num(T.cap)} capacity`],
       ['Months stored', months(T.months), `${people(T.pop)} people`],
       ['Food modifier', T.factor == null ? '–' : T.factor.toFixed(2) + '×', 'fitted on the sources, people-weighted'],
@@ -568,7 +580,7 @@ FOOD_JS = r"""
       const pr = e.target.closest('[data-province]');
       if (pr) { e.preventDefault(); $('#psearch').value = ''; setScope(S.r, Number(pr.dataset.province)); return; }
       const so = e.target.closest('th[data-sort]');
-      if (so) { const k = so.dataset.sort; if (S.sort === k) S.asc = !S.asc; else { S.sort = k; S.asc = ['months', 'province', 'fill', 'net'].includes(k); } loadSave(S.s).then(D => { if (D) $('#ptable').innerHTML = provinceTable(D); }); return; }
+      if (so) { const k = so.dataset.sort; if (S.sort === k) S.asc = !S.asc; else { S.sort = k; S.asc = ['months', 'province', 'fill', 'net', 'balance'].includes(k); } loadSave(S.s).then(D => { if (D) $('#ptable').innerHTML = provinceTable(D); }); return; }
       if (e.target.closest('[data-all]')) { S.all = !S.all; loadSave(S.s).then(D => { if (D) $('#ptable').innerHTML = provinceTable(D); }); return; }
       const tv = e.target.closest('[data-tv]');
       if (tv) { S.tv = Number(tv.dataset.tv); timeButtons(); const opt = FS ? timeOption() : null; if (opt) chart('time').setOption(opt, true); }
@@ -630,8 +642,10 @@ def food_page_html(run_name: str, years: tuple[int, int]) -> str:
     The dashed line marks the chosen save.</p></section>
   <section class=card id=pcard><header><h3>Provinces</h3><div class=controls><input id=pfilter type=search placeholder="Filter" aria-label="Filter provinces"></div></header>
     <div class=table-wrap id=ptable></div>
-    <p class=caption>One row per province store (a province split between owners has one store per owner). Click a column to sort, a
-    row to open the province.</p></section>
+    <p class=caption>One row per province store (a province split between owners has one store per owner). Balance: food made minus
+    food eaten per month, averaged over 36 months as the Taverns keep it (the AI starts a Tavern only where it is below zero); saves
+    from before that average show this month's figure, and a store without an average yet shows it in italics. The small figure is
+    the balance as a share of what the province eats. Click a column to sort, a row to open the province.</p></section>
   <section class=card id=bcard><header><h3>Food buildings</h3></header><div class=table-wrap id=btable></div>
     <p class=caption>Buildings that add food to the stores or take it (Granges), and the Victualling Yards and Granaries. Buys and
     makes come from the goods page (per month; click a good to open it there).</p></section>

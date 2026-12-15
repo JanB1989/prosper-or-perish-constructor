@@ -27,6 +27,11 @@ The save's consumption already holds the consumption modifiers. It is split by p
 difference is their `local_<pop>_food_consumption` x staffed levels x the location's pops (the rest is land,
 overpopulation, devastation and country modifiers).
 
+Food balance (2026-12-15, Jan: show the averaged number): made - eaten a month as the mod's Tavern averages it over 36
+months (province variable `pp_tav_bal_avg`, column `pp_tav_bal_avg` of `province_food` since eu5-game-parser 2026-12-15);
+a store without it (saves before, a province the average has not reached yet) shows this month's structural change.
+`bal_avg` says which one a pool carries.
+
 Written next to the goods data (the page reads both; building, method, region and good indices are the goods
 page's): `food/index.js`, `food/<n>.js` per save (pools, makers per world region, consumption per pop type,
 food buildings), `food/summary.js` (world and region series over the run) and `food/provinces.js` (series per
@@ -50,10 +55,11 @@ if TYPE_CHECKING:
     from prosper_or_perish_constructor.run_report import MapCanvas, RunData
     from prosper_or_perish_constructor.run_report_goods import Index, Recipes
 
-CACHE_VERSION = "food-6"
+CACHE_VERSION = "food-7"
 FOOD_GOOD = "local_food"
 SUBSISTENCE_RATE = 1.289  # food per month per 1,000 idle peasants or slaves at SUBSISTENCE_AGRICULTURE 1.30 (2026-11-28 night, after run b46dfe26: the define x 0.9915; 1.388 at 1.40 from the food set that day, the decompiled ratio of the rates before; 1.20 at 1.21 from 2026-11-27, 1.19 at 1.20 from 2026-10-14, 1.487 at 1.50 before, decompiled)
 FACTOR_LIMITS = (0.25, 4.0)
+AVERAGE_BALANCE = "pp_tav_bal_avg"  # province_food column: the Tavern's 36-month average of the province's food balance
 POP_TYPES = ("nobles", "clergy", "burghers", "laborers", "soldiers", "peasants", "slaves", "tribesmen")
 # where food comes from (display order): key, label, colour
 CATEGORIES: tuple[tuple[str, str, str], ...] = (
@@ -71,7 +77,7 @@ FOOD_BUILDINGS_EXTRA = frozenset({"victualling_yard", "purveyors_store", "granar
 MONTH_BANDS = (0.0, 3.0, 6.0, 12.0, 18.0, 24.0)  # people by months stored: [0,3) [3,6) [6,12) [12,18) [18,24) [24,..)
 POOL_COLUMNS = ("province", "country", "region", "pop", "stock", "cap", "change", "structural", "base", "spoil", "sub",
                 "rgos", "farms_pf", "farms_flat", "kitchens", "taverns", "other", "taken", "unexplained", "factor", "growth_storage",
-                "growth_surplus", "need", "cook_saving")
+                "growth_surplus", "need", "cook_saving", "balance", "bal_avg")
 FLOW_TABLES = ("pools", "makers", "takers", "eat", "buildings", "locations")
 
 
@@ -162,10 +168,12 @@ def save_food(dataset: Path, playthrough: str, snapshot: str, food: FoodRecipes)
 
     pf = read("province_food", ["province_id", "max_food_value", "food_current", "cached_food_change",
                                 "cached_structural_food_change", "base_food_consumption", "food_storage_growth_term",
-                                "food_surplus_growth_term"])
+                                "food_surplus_growth_term", AVERAGE_BALANCE])
     if pf.is_empty():
         return None
-    pf = pf.with_columns(pl.exclude("province_id").cast(pl.Float64).fill_null(0.0))
+    # the average stays null where the save has none (the fallback below needs to see it)
+    pf = pf.with_columns(pl.exclude("province_id", AVERAGE_BALANCE).cast(pl.Float64).fill_null(0.0),
+                         pl.col(AVERAGE_BALANCE).cast(pl.Float64))
     locations = read("locations", ["location_id", "slug", "province", "province_slug", "country_tag", "macro_region",
                                    "super_region", "total_population", "unemployed_peasants", "unemployed_slaves", "max_raw_material_workers",
                                    *[f"population_{p}" for p in POP_TYPES]])
@@ -262,7 +270,9 @@ def save_food(dataset: Path, playthrough: str, snapshot: str, food: FoodRecipes)
             (pl.col("rgo_est") * pl.col("factor")).alias("rgos"),
             pl.col("residual").clip(lower_bound=0.0).alias("other"),
             (-pl.col("residual")).clip(lower_bound=0.0).alias("unexplained"),
-            (pl.col("cached_structural_food_change") - pl.col("cached_food_change")).clip(lower_bound=0.0).alias("spoil"))
+            (pl.col("cached_structural_food_change") - pl.col("cached_food_change")).clip(lower_bound=0.0).alias("spoil"),
+            pl.coalesce(AVERAGE_BALANCE, "cached_structural_food_change").alias("balance"),
+            pl.col(AVERAGE_BALANCE).is_not_null().cast(pl.Int8).alias("bal_avg"))
         .rename({"food_current": "stock", "max_food_value": "cap", "cached_food_change": "change",
                  "cached_structural_food_change": "structural", "base_food_consumption": "base",
                  "food_storage_growth_term": "growth_storage", "food_surplus_growth_term": "growth_surplus"})
@@ -319,7 +329,7 @@ def save_food(dataset: Path, playthrough: str, snapshot: str, food: FoodRecipes)
     location_months = locations.select("slug", pl.col("province").alias("province_id")).join(months, on="province_id").select("slug", "months")
     keep = ["province_id", "slug", "tag", "region", "pop", "stock", "cap", "change", "structural", "base", "spoil", "made", "sub",
             "rgos", "farms_pf", "farms_flat", "kitchens", "taverns", "other", "taken", "unexplained", "factor", "growth_storage",
-            "growth_surplus", "need", "cook_saving"]
+            "growth_surplus", "need", "cook_saving", "balance", "bal_avg"]
     return {"pools": pools.select(keep), "makers": makers, "takers": takers, "eat": eat, "buildings": food_buildings,
             "locations": location_months}
 
@@ -343,7 +353,7 @@ def encode_food(flows: dict[str, pl.DataFrame], index: Index, provinces: Index) 
     pools = [[provinces.of("province", r["slug"]), provinces.of("country", r["tag"]), of("region", r["region"]), _sig(r["pop"]),
               *[_sig(r[c]) for c in ("stock", "cap", "change", "structural", "base", "spoil", "sub", "rgos", "farms_pf", "farms_flat",
                                     "kitchens", "taverns", "other", "taken", "unexplained")], _sig(r["factor"], 3), _sig(r["growth_storage"], 3),
-              _sig(r["growth_surplus"], 3), _sig(r["need"]), _sig(r["cook_saving"])]
+              _sig(r["growth_surplus"], 3), _sig(r["need"]), _sig(r["cook_saving"]), _sig(r["balance"]), int(r["bal_avg"] or 0)]
              for r in flows["pools"].iter_rows(named=True)]
     makers = [[of("region", r["region"]), categories[r["category"]], of("building", r["building_type"]), of("method", r["method"]), _sig(r["food"])]
               for r in flows["makers"].iter_rows(named=True)]
@@ -358,7 +368,7 @@ def _series_row(pools: pl.DataFrame) -> dict[str, Any]:
     """World or region figures of one save for the charts over the run."""
     sums = pools.with_columns((pl.col("farms_pf") + pl.col("farms_flat")).alias("farms")).select(
         pl.col("pop", "stock", "cap", "made", "base", "spoil", "taken", "change", "sub", "rgos", "farms", "kitchens", "taverns", "other",
-               "need", "cook_saving").sum()).row(0, named=True)
+               "need", "cook_saving", "balance").sum()).row(0, named=True)
     months = pools.with_columns(pl.when(pl.col("base") > 0).then(pl.col("stock") / pl.col("base")).alias("months"))
     bands = [0.0] * len(MONTH_BANDS)
     for value, people in months.select("months", "pop").iter_rows():
@@ -410,7 +420,7 @@ def build_food_data(run: RunData, dataset: Path, out: Path, food: FoodRecipes, i
         for (region,), part in pools.partition_by("region", as_dict=True).items():
             regions.setdefault(region, {})[n] = _series_row(part)
         # one grouped query per save (a select per province was ~80,000 tiny queries over a run)
-        for row in pools.group_by("slug").agg(pl.col("stock", "cap", "made", "base").sum()).iter_rows(named=True):
+        for row in pools.group_by("slug").agg(pl.col("stock", "cap", "made", "base", "balance").sum()).iter_rows(named=True):
             per_province.setdefault(row.pop("slug"), {})[n] = row
         map_frames.append(flows["locations"])
     have = [i for i, s in enumerate(saves) if s]
@@ -423,7 +433,7 @@ def build_food_data(run: RunData, dataset: Path, out: Path, food: FoodRecipes, i
     def series(rows: list[dict[str, Any] | None]) -> dict[str, Any]:
         out_rows: dict[str, Any] = {}
         for key in ("pop", "stock", "cap", "made", "base", "spoil", "taken", "change", "sub", "rgos", "farms", "kitchens", "taverns", "other",
-                    "months", "need", "cook_saving"):
+                    "months", "need", "cook_saving", "balance"):
             out_rows[key] = [None if r is None else _sig(r[key]) for r in rows]
         out_rows["bands"] = [[None if r is None else _sig(r["bands"][b]) for r in rows] for b in range(len(MONTH_BANDS))]
         return out_rows
@@ -438,7 +448,8 @@ def build_food_data(run: RunData, dataset: Path, out: Path, food: FoodRecipes, i
             return [None if i not in rows else _sig(rows[i][key]) for i in range(count)]
         months = [None if i not in rows or not rows[i]["base"] else _sig(rows[i]["stock"] / rows[i]["base"], 3) for i in range(count)]
         province_series[str(provinces.of("province", slug))] = {"months": months, "stock": col("stock"), "cap": col("cap"),
-                                                                "made": col("made"), "eaten": col("base")}
+                                                                "made": col("made"), "eaten": col("base"),
+                                                                "balance": col("balance")}
     write_data(out, "food/provinces.js", province_series)
     for region in regions:
         index.of("region", region)

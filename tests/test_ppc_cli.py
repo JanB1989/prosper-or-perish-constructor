@@ -237,6 +237,9 @@ def test_sync_full_build_and_force_deploy_use_recovery_path(
     monkeypatch.setattr(cli, "_check_blank_effects", lambda repo_arg: 0)
     monkeypatch.setattr(cli, "_record_current_sync_state", lambda repo_arg, project_arg: recorded.append(project_arg))
     monkeypatch.setattr(cli, "_game_running", lambda: False)
+    # a successful deploy logs its commit (sync_log.py); the fake deploy must not write the machine's real sync log
+    logged: list[Path] = []
+    monkeypatch.setattr(cli, "_log_deploy", lambda repo_arg, project_arg: logged.append(project_arg))
 
     def fake_run(command, cwd):
         calls.append([str(part) for part in command])
@@ -246,6 +249,7 @@ def test_sync_full_build_and_force_deploy_use_recovery_path(
     monkeypatch.setattr(cli, "_run", fake_run)
 
     assert cli.main(["--repo", str(repo), "sync", "--yes", "--full-build", "--force-deploy"]) == 0
+    assert logged == [repo / "constructor.toml"]
 
     assert calls == [
         ["eu5-orchestrator", "build", "--project", str(repo / "constructor.toml"), "--overwrite"],
@@ -277,9 +281,13 @@ def test_sync_does_not_deploy_while_the_game_runs(tmp_path: Path, monkeypatch: p
     monkeypatch.setattr(cli, "_record_current_sync_state", lambda repo_arg, project_arg: None)
     monkeypatch.setattr(cli, "_run", lambda command, cwd: calls.append(str(command[1])) or 0)
     monkeypatch.setattr(cli, "_game_running", lambda: True)
+    # every deploy that went through is logged (sync_log.py); the fake one must not write the machine's real sync log
+    logged: list[Path] = []
+    monkeypatch.setattr(cli, "_log_deploy", lambda repo_arg, project_arg: logged.append(project_arg))
 
     assert cli.main(["--repo", str(repo), "sync", "--yes", "--full-build"]) == 3
     assert calls == ["build"]
+    assert logged == []
 
     # --while-running deploys interface/text/graphics, never changed game data (2026-10-18: a hot reload of
     # building types corrupted the running game's saves)
@@ -294,6 +302,7 @@ def test_sync_does_not_deploy_while_the_game_runs(tmp_path: Path, monkeypatch: p
     assert cli.main(["--repo", str(repo), "sync", "--yes", "--full-build", "--while-running",
                      "--reload-game-data"]) == 0
     assert calls == ["build", "build", "deploy", "build", "build", "deploy"]
+    assert len(logged) == 2
 
 
 def test_smart_sync_reruns_world_builder_only_when_its_inputs_change(

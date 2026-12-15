@@ -1574,9 +1574,10 @@ existing_months = 2        # stock the engine itself gives a market at game star
 min_amount = 1             # no line for less
 # Test set 2026-12-10 (Jan, uncommitted): every market starts at the stock its producers stop at (price 0.64x), on its own use.
 target_months = 3
+# pp_tavern_fare, pp_tavern_sales: the Tavern's internal goods (never traded, like offset), no stock.
 # victuals: no start stock (2026-12-04, Jan, Start food set 3: Taverns lived on it and fed Europe from it); the start
 # food model reads this list (start_simulation.victuals_stock_rule) and counts only the engine's own stock.
-not_goods = ["offset", "logistics", "local_food", "manual_labor", "province_food_sales", "victuals"]
+not_goods = ["offset", "logistics", "local_food", "manual_labor", "province_food_sales", "victuals", "pp_tavern_fare", "pp_tavern_sales"]
 
 [location_plan]
 # Location plan (2026-11-07, Jan; plans as town rights since 2026-11-19): the player decides what a location is for.

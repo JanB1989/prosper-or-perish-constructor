@@ -1122,11 +1122,11 @@ special_medium_peasant_building = 		1.0
 ############################
 #Building Ramp Targets
 ############################
-guild_startup_ramp_target =				240
-workshop_startup_ramp_target =			240
-manufactory_startup_ramp_target =		120
-mills_startup_ramp_target =				60
-rural_startup_ramp_target =				100
+guild_startup_ramp_target =				0 # 0: only the Tavern ramps (its own target); the establishment system is on for the Tavern alone
+workshop_startup_ramp_target =			0 # 0: only the Tavern ramps (its own target); the establishment system is on for the Tavern alone
+manufactory_startup_ramp_target =		0 # 0: only the Tavern ramps (its own target); the establishment system is on for the Tavern alone
+mills_startup_ramp_target =				0 # 0: only the Tavern ramps (its own target); the establishment system is on for the Tavern alone
+rural_startup_ramp_target =				0 # 0: only the Tavern ramps (its own target); the establishment system is on for the Tavern alone
 
 ############################
 #Building times

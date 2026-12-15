@@ -1290,7 +1290,8 @@ def port_left_panel(t: str) -> str:
 # 2026-12-15: the player's Tavern control sits next to the food slider). The card is the template pp_tavern_sponsor_card
 # (shared/pp_tavern_sponsor.gui, hand-kept). Vanilla's food slider is hidden (Jan, 2026-12-15: PP does not use it;
 # hidden, not removed, so it can come back by dropping FOOD_SLIDER_HIDE): the maintenance settings have no IsFood, so the
-# card is matched by its name against the food setting's own text key. Everything else stays vanilla.
+# card is matched by its name against the food setting's own text key. Everything else stays vanilla, but for one undefined
+# formatting tag of vanilla's (below).
 ECONOMY_VIEW = "economy_lateralview.gui"
 TAVERN_CARD_MARK = "### PP: Tavern sponsorship"
 MAINTENANCE_VISIBLE = ('visible = "[And3( MaintenanceSetting.ShowSlider, Or(MaintenanceSetting.IsVisible, '
@@ -1312,7 +1313,10 @@ def port_economy_view(t: str) -> str:
         raise ValueError(f"{what}: expected 1 maintenance slider visible line, found {t.count(MAINTENANCE_VISIBLE)}")
     hidden = MAINTENANCE_VISIBLE.replace('visible = "[And3(', 'visible = "[And(And3(', 1).replace(
         ')))]"', f'))), {FOOD_SLIDER_HIDE})]" # PP: food slider hidden', 1)
-    return t.replace(MAINTENANCE_VISIBLE, hidden)
+    t = t.replace(MAINTENANCE_VISIBLE, hidden)
+    # vanilla's estate tax plot marker sets default_format = "#t", a tag nothing defines (logs "Unknown formatting tag"
+    # whenever it is drawn); the line goes, so the number renders as it did (an unknown tag applies no format)
+    return _once(r'^[ \t]*default_format = "#t"\n', "", t, what)
 
 
 # the advance tree: research time at a glance (Jan, 2026-11-25). A line in the card of every advance the country has not

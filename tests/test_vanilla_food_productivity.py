@@ -15,12 +15,14 @@ from prosper_or_perish_constructor.vanilla_food_productivity import (
     FOOD_SCRIPT_VALUE_PREFIX,
     LEGACY_NIL_PATHS,
     NIL_SCRIPT_VALUES_PATH,
+    RAMP_TARGET_COMMENT,
     food_productivity_rows,
     nil_bytes,
     nil_script_value_files,
     script_value_files,
     script_values,
     write_nil_script_values,
+    zero_ramp_targets,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -81,6 +83,15 @@ def test_nil_copy_changes_only_the_food_values() -> None:
     assert out == "﻿# tiers\r\nstability_weak_bonus = 2.5\r\nmonthly_food_productivity_weak_penalty = 0 # note\r\n\tmonthly_food_productivity_unique_bonus=0\r\n".encode()
 
 
+def test_ramp_targets_are_zeroed_and_marked() -> None:
+    """Vanilla's building ramp targets go to 0 (establishment is on for the Tavern alone, test_establishment_ramp.py)."""
+    data = "guild_startup_ramp_target =\t\t240\r\nrural_startup_ramp_target = 100 # rural\r\nother = 5\r\n".encode()
+    out, zeroed = zero_ramp_targets("x.txt", data)
+    assert zeroed == 2
+    assert out == (f"guild_startup_ramp_target =\t\t0 {RAMP_TARGET_COMMENT}\r\n"
+                   f"rural_startup_ramp_target = 0 {RAMP_TARGET_COMMENT}\r\nother = 5\r\n").encode()
+
+
 def test_every_vanilla_food_productivity_script_value_is_zero_in_game() -> None:
     vanilla = _vanilla_food_script_values()
     assert vanilla, "vanilla defines no monthly_food_productivity_* script values any more: revisit the nil"
@@ -89,7 +100,8 @@ def test_every_vanilla_food_productivity_script_value_is_zero_in_game() -> None:
 
 
 def test_mod_copy_of_vanilla_script_values_matches_the_game() -> None:
-    """The mod's same-name copy is vanilla's file byte for byte except the food values (0); after a game update this
+    """The mod's same-name copy is vanilla's file byte for byte except the food values and the building ramp targets
+    (0); after a game update this
     fails until `ppc build` regenerates the copy from the new game files."""
     wanted = nil_script_value_files(_vanilla_game())
     assert NIL_SCRIPT_VALUES_PATH in wanted

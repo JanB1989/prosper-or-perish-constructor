@@ -2552,7 +2552,7 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
         nil = vanilla_food_productivity.write_nil_script_values(mod_root, vanilla_root(repo, project) / "game")
         print(
             f"No vanilla food productivity: {nil.zeroed} monthly_food_productivity_* script values set to 0 in the "
-            f"same-name copies of {', '.join(nil.files)} ({nil.files_changed} files changed"
+            f"same-name copies of {', '.join(nil.files)}, building ramp targets 0 there ({nil.files_changed} files changed"
             f"{'; removed ' + ', '.join(nil.removed) if nil.removed else ''}).",
             flush=True,
         )

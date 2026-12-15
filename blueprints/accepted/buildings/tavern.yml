@@ -89,7 +89,7 @@ building:
     # 2.55 x offset price x (1 + curve) - 0.8 victuals - 0.08 labour - 0.91 offset, the old Tavern's money exactly; it
     # stops paying where the old one did.
     # Common Table: the AI's gate (one-method last slot), the old Tavern's Common Table in House Takings (0.852 Province
-    # Food at 0.1 gold -> 0.0852 Takings at 1 gold): margin 0.852 x (1 + curve), so a new Tavern passes the AI's profit
+    # Food at 0.1 gold -> 0.085 Takings at 1 gold, three decimals): margin 0.85 x (1 + curve), so a new Tavern passes the AI's profit
     # check (1.05) below about 6 stored months. The Takings alone passed at every store (margin 2.55 x (1 + curve) /
     # 0.99, never below 1.6), and the 50-year test (2026-12-15) ended with 2,047 Tavern levels against 1,707.
     unique_production_methods = {
@@ -113,7 +113,7 @@ building:
       pp_tavern_common_table = {
         produced = pp_tavern_sales
         offset = 0.1
-        output = 0.0852
+        output = 0.085
         category = building_maintenance
       }
     }

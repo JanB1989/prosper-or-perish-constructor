@@ -317,7 +317,6 @@ template EstateIncomeBreakdownTooltip {
 							margin_top = 4
 							align = left|nobaseline
 							using = bg_number_container_bckg
-							default_format = "#t"
 
 							text = "[Estate.GetTaxDataPointValue(PlotLine.GetSnappedIndexNearMouse)]"
 						}

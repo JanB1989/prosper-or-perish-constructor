@@ -173,16 +173,41 @@ def test_victualling_yard_ships_salt_beef_and_raises_the_cookshop_cap() -> None:
     assert "local_pp_victualling_yard_levels = {" in types
 
 
-def test_tavern_level_cost_spares_hungry_provinces() -> None:
-    """2026-10-04 (Jan): standing Taverns cost 100 each only from 8 stored months (fading in from 6, where the Common
-    Table gate closes), so a hungry capital can add levels while the store is low."""
+def _tavern_weight() -> str:
     body = _body("tavern")
-    assert re.search(r'value = "location_building_level\(building_type:tavern\)"\s+multiply = 100\s+'
-                     r"multiply = \{ value = pp_location_stored_months subtract = 6 divide = 2 min = 0 max = 1 \}", body)
+    start = body.index("ai_construct_weight = {")
+    i, depth = body.index("{", start) + 1, 1
+    while depth:
+        depth += (body[i] == "{") - (body[i] == "}")
+        i += 1
+    return body[start:i]
 
 
-def test_tavern_veto_starts_at_twelve_months() -> None:
-    """2026-10-04 (Jan): no new Tavern level once the province holds 12 months (fading in from 10; was 6 from 4)."""
-    body = _body("tavern")
-    assert re.search(r"subtract = \{ value = pp_location_stored_months subtract = 14 divide = 2 min = 0 max = 1 "
-                     r"multiply = 10000 \}", body)
+def test_tavern_weight_has_no_cost_per_standing_level() -> None:
+    """2026-12-15 (Jan, c00c41fed): the build rule replaced the cost of 100 per standing Tavern level (from 8 stored
+    months) and the 14-16 month store veto; the weight reads neither the Tavern's levels nor a store-month veto."""
+    weight = _tavern_weight()
+    assert "location_building_level(building_type:tavern)" not in weight
+    assert not re.search(r"subtract = \{ value = pp_location_stored_months subtract = \d+ divide = 2", weight)
+    # what stays: the base, the store term per income, the food urgency
+    assert "value = -60" in weight
+    assert re.search(r"add = \{ value = 6 subtract = pp_location_stored_months divide = 6 min = 0 max = 1 "
+                     r"multiply = 120 \}\s+divide = \{ value = scope:owner.monthly_income_total add = 10 \}", weight)
+    assert "add = pp_food_urgency_weight" in weight
+
+
+def test_tavern_veto_follows_the_build_rule() -> None:
+    """2026-12-15 (Jan, c00c41fed): a flat veto wherever the province's Taverns are not short: a level only where the
+    province's food balance is negative over 36 months and now, a Tavern there would serve, and none is under
+    construction (pp_tavern_build_open)."""
+    weight = _tavern_weight()
+    assert re.search(r"subtract = \{ value = 1 subtract = pp_tavern_build_open multiply = 10000 \}", weight)
+    # the veto comes after the food urgency, so no urgency can lift a closed province above zero
+    assert weight.index("add = pp_food_urgency_weight") < weight.index("subtract = pp_tavern_build_open")
+    values = (MOD_ROOT / "in_game/common/script_values/pp_tavern_throughput.txt").read_text(encoding="utf-8-sig")
+    rule = values[values.index("pp_tavern_build_open = {"):]
+    rule = rule[:rule.index("\n}")]
+    for condition in ("pp_tavern_avg_balance < 0", "pp_location_province_food_balance < 0", "pp_tavern_working_gap > 0",
+                      "building_levels_under_construction >= 1"):
+        assert condition in rule, condition
+    assert re.search(r"value = 0\s+if = \{", rule) and "value = 1" in rule

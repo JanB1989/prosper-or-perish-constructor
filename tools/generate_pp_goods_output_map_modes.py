@@ -35,6 +35,8 @@ GOODS_WITHOUT_OUTPUT_MAP_MODES = {
     "logistics",
     "manual_labor",
     "pp_alms",  # the Alms Kitchen's hidden output, held at its maximum price
+    "pp_tavern_fare",  # the Tavern's food (internal, never traded)
+    "pp_tavern_sales",  # the Tavern's takings (internal, never traded)
 }
 
 

@@ -19,6 +19,12 @@ wins. The mod therefore replaces the vanilla file by its name, which holds whate
 script value file that defines a food value) into the mod, byte for byte, with those values set to 0, and
 ``script_values`` resolves names by the rule above.
 
+The same copy sets vanilla's building ramp targets (``*_startup_ramp_target``: guilds, workshops, manufactories, mills,
+rural buildings) to 0 (2026-12-15, Jan's throughput Tavern): the engine's establishment system is on
+(``ESTABLISHMENT_SYSTEM_ENABLED``) for the Tavern alone, which carries its own literal target; with vanilla's targets
+every new level of those buildings sat ramping at about 30 % throughput (4-11 % of all levels in the Tavern observer
+runs, the economy 30-40 % smaller).
+
 ``food_productivity_rows`` merges every database folder over vanilla and the mod the way the engine does
 (``eu5gameparser.load_order.load_merged_directory``; the mod's ``in_game/common/static_modifiers`` patch the same
 static modifiers as ``main_menu``) and sums each food key per modifier block, resolving script values.
@@ -45,6 +51,13 @@ _FOOD_VALUE_LINE = re.compile(
     rf"^(?P<head>\ufeff?[ \t]*{FOOD_SCRIPT_VALUE_PREFIX}[A-Za-z0-9_]*[ \t]*=[ \t]*)(?P<value>[-+]?\d+(?:\.\d+)?)(?P<tail>[ \t]*(?:#[^\r\n]*)?\r?)$",
     re.M,
 )
+RAMP_TARGET_SUFFIX = "_startup_ramp_target"
+RAMP_TARGET_COMMENT = "# 0: only the Tavern ramps (its own target); the establishment system is on for the Tavern alone"
+_RAMP_LINE = re.compile(
+    rf"^(?P<head>\ufeff?[ \t]*[A-Za-z0-9_]+{RAMP_TARGET_SUFFIX}[ \t]*=[ \t]*)[-+]?\d+(?:\.\d+)?[ \t]*(?:#[^\r\n]*)?(?P<cr>\r?)$",
+    re.M,
+)
+_RAMP_KEY = re.compile(rf"(?<![A-Za-z0-9_:.])[A-Za-z0-9_]+{RAMP_TARGET_SUFFIX}\s*=")
 _FOOD_KEY = re.compile(rf"(?<![A-Za-z0-9_:.]){FOOD_SCRIPT_VALUE_PREFIX}[A-Za-z0-9_]*\s*=")
 
 
@@ -137,16 +150,31 @@ def nil_bytes(name: str, data: bytes) -> tuple[bytes, int]:
     return out.encode("utf-8"), zeroed
 
 
+def zero_ramp_targets(name: str, data: bytes) -> tuple[bytes, int]:
+    """A script value file with every plain-number ``*_startup_ramp_target`` set to 0 and marked, and how many."""
+    text = data.decode("utf-8")
+    out, zeroed = _RAMP_LINE.subn(lambda m: f"{m['head']}0 {RAMP_TARGET_COMMENT}{m['cr']}", text)
+    defined = sum(len(_RAMP_KEY.findall(line.split("#", 1)[0])) for line in text.splitlines())
+    if defined != zeroed:
+        raise ValueError(
+            f"{name}: {defined} *{RAMP_TARGET_SUFFIX} definitions but {zeroed} plain-number lines; "
+            "vanilla changed their form, extend vanilla_food_productivity.zero_ramp_targets"
+        )
+    return out.encode("utf-8"), zeroed
+
+
 def nil_script_value_files(vanilla_game: Path) -> dict[Path, tuple[bytes, int]]:
-    """{mod-relative path: (bytes, zeroed)}: a same-name copy of every vanilla script value file that defines a food
-    productivity value (EU5 1.4: ``main_menu/common/script_values/default_values.txt``)."""
+    """{mod-relative path: (bytes, zeroed food values)}: a same-name copy of every vanilla script value file that
+    defines a food productivity value or a building ramp target, with both set to 0
+    (EU5 1.4: ``main_menu/common/script_values/default_values.txt``)."""
     out: dict[Path, tuple[bytes, int]] = {}
     for scope in SCRIPT_VALUE_SCOPES:
         folder = Path(vanilla_game) / scope / "common" / "script_values"
         for path in sorted(folder.glob("*.txt")) if folder.is_dir() else ():
             data = path.read_bytes()
-            if FOOD_SCRIPT_VALUE_PREFIX.encode() in data:
-                out[Path(scope) / "common" / "script_values" / path.name] = nil_bytes(path.name, data)
+            if FOOD_SCRIPT_VALUE_PREFIX.encode() in data or RAMP_TARGET_SUFFIX.encode() in data:
+                food, zeroed = nil_bytes(path.name, data)
+                out[Path(scope) / "common" / "script_values" / path.name] = (zero_ramp_targets(path.name, food)[0], zeroed)
     return out
 
 

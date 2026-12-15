@@ -198,7 +198,7 @@ def test_tavern_weight_has_no_cost_per_standing_level() -> None:
 
 def test_tavern_veto_follows_the_build_rule() -> None:
     """2026-12-15 (Jan, c00c41fed): a flat veto wherever the province's Taverns are not short: a level only where the
-    province's food balance is negative over 36 months and now, a Tavern there would serve, and none is under
+    province's food balance is negative over 24 months and now, a Tavern there would serve, and none is under
     construction (pp_tavern_build_open)."""
     weight = _tavern_weight()
     assert re.search(r"subtract = \{ value = 1 subtract = pp_tavern_build_open multiply = 10000 \}", weight)

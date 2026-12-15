@@ -118,7 +118,7 @@ def test_food_page_reads_its_data_files() -> None:
 @pytest.mark.parametrize(("average", "balance", "averaged"), [(_NO_COLUMN, 10.0, 0), (None, 10.0, 0), (-3.5, -3.5, 1)])
 def test_the_food_balance_is_the_taverns_average_where_the_save_has_it(tmp_path: Path, average: object, balance: float,
                                                                        averaged: int) -> None:
-    """2026-12-15, Jan: the report shows the province's food balance as the Tavern averages it (36 months, province
+    """2026-12-15, Jan: the report shows the province's food balance as the Tavern averages it (24 months, 36 before 2026-12-15; province
     variable pp_tav_bal_avg); a save without it shows this month's made - eaten (structural 10 in the fixture)."""
     estimate = 10 * rf.SUBSISTENCE_RATE + 3.5 + 4.0 + 7.5 - 24.0
     flows = rf.save_food(_dataset(tmp_path, estimate, average=average), "run", "s1", _food())
@@ -136,4 +136,4 @@ def test_food_page_labels_which_balance_it_shows() -> None:
     from prosper_or_perish_constructor.run_report_food_page import food_page_html
 
     page = food_page_html("Run x", (1337, 1400))
-    assert "Balance · 36-mo avg" in page and "Balance · this month" in page and "th('balance'" in page
+    assert "Balance · avg" in page and "Balance · this month" in page and "th('balance'" in page

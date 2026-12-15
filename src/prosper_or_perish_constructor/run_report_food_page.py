@@ -122,9 +122,9 @@ FOOD_JS = r"""
   // the food balance a set of stores shows: the 36-month average (province variable pp_tav_bal_avg) where the save has
   // it, this month's made - eaten where not; `averaged` = how many of them carry the average
   function balanceKind(averaged, count) {
-    if (!count || averaged >= count) return {head: 'Balance · 36-mo avg', note: 'made − eaten per month, averaged over 36 months'};
-    if (!averaged) return {head: 'Balance · this month', note: 'made − eaten this month (the save has no 36-month average)'};
-    return {head: 'Balance · 36-mo avg*', note: `36-month average in ${averaged} of ${count} stores; this month's in the rest (italic)`};
+    if (!count || averaged >= count) return {head: 'Balance · avg', note: 'made − eaten per month, the Tavern'"'"'s running average (24 months; 36 in runs before 2026-12-15)'};
+    if (!averaged) return {head: 'Balance · this month', note: 'made − eaten this month (the save has no running average)'};
+    return {head: 'Balance · avg*', note: `running average in ${averaged} of ${count} stores; this month's in the rest (italic)`};
   }
   // a building's inputs (non-bookkeeping goods) in scope, as shares of their value: [[good, share, amount]]
   function inputShares(rows) {
@@ -374,7 +374,7 @@ FOOD_JS = r"""
       h += `<tr class=click data-province="${r[P.province]}"><td>${esc(FI.provinces[r[P.province]])}</td><td>${esc(FI.countries[r[P.country]] || '')}</td><td class=num>${people(r[P.pop])}</td>` +
         `<td class="num months ${mClass(m)}">${months(m)}</td><td class=num><span class=fill><i style="width:${(Math.min(1, fill) * 100).toFixed(0)}%"></i></span>${pct(fill)}</td>` +
         `<td class=num>${num(r[P.structural] + r[P.base])}</td><td class=num>${num(r[P.base])}</td><td class="num ${r[P.change] < 0 ? 'neg' : 'pos'}">${signed(r[P.change])}</td>` +
-        `<td class="num ${r[P.balance] < 0 ? 'neg' : 'pos'}"${r[P.bal_avg] ? '' : ' style="font-style:italic" title="this month (no 36-month average)"'}>${signed(r[P.balance])} <small class=muted>${pct(r[P.base] > 0 ? r[P.balance] / r[P.base] : null)}</small></td>` +
+        `<td class="num ${r[P.balance] < 0 ? 'neg' : 'pos'}"${r[P.bal_avg] ? '' : ' style="font-style:italic" title="this month (no running average)"'}>${signed(r[P.balance])} <small class=muted>${pct(r[P.base] > 0 ? r[P.balance] / r[P.base] : null)}</small></td>` +
         `<td>${src ? `<i class=dot style="background:${src[2]}"></i>${esc(src[0])}` : ''}</td><td class=num>${num(r[P.taken])}</td><td class=num>${r[P.factor] == null ? '–' : r[P.factor].toFixed(2) + '×'}</td></tr>`;
     }
     h += '</tbody></table>';
@@ -423,7 +423,7 @@ FOOD_JS = r"""
         {...base, yAxis: {type: 'value', name: 'months'}, series: [line('Months stored', e.months, '#1baf7a'), line('Capacity in months', capMonths, MUTED, {lineStyle: {type: 'dashed', width: 1.5}})]},
         {...base, series: [line('Stock', e.stock, '#8c6d3f'), line('Capacity', e.cap, MUTED, {lineStyle: {type: 'dashed', width: 1.5}})]},
         {...base, series: [line('Made', e.made, '#2a78d6'), line('Eaten', e.eaten, '#eb6834'),
-                           line('Food balance (36-mo avg; this month in older saves)', e.balance || [], '#1baf7a', {lineStyle: {type: 'dashed', width: 1.5}})]},
+                           line('Food balance (running avg; this month in older saves)', e.balance || [], '#1baf7a', {lineStyle: {type: 'dashed', width: 1.5}})]},
       ];
     } else {
       const e = S.r >= 0 ? FS.regions[String(S.r)] : FS.world;
@@ -438,7 +438,7 @@ FOOD_JS = r"""
         {...base, series: FI.categories.map(c => area(c.name, e[c.id === 'subsistence' ? 'sub' : c.id], c.color))},
         {...base, series: [line('Made', e.made, '#2a78d6'), line('Eaten', e.base, '#eb6834'), line('Need (pops × food rate)', e.need, MUTED, {lineStyle: {type: 'dashed', width: 1.5}}),
                            line('Spoiled', e.spoil, '#9a9a96'), line('Taken by Granges', e.taken, '#a0522d'),
-                           line('Food balance (36-mo avg; this month in older saves)', e.balance || [], '#1baf7a', {lineStyle: {type: 'dashed', width: 1.5}})]},
+                           line('Food balance (running avg; this month in older saves)', e.balance || [], '#1baf7a', {lineStyle: {type: 'dashed', width: 1.5}})]},
       ];
     }
     const option = views[Math.min(S.tv, views.length - 1)];
@@ -643,7 +643,7 @@ def food_page_html(run_name: str, years: tuple[int, int]) -> str:
   <section class=card id=pcard><header><h3>Provinces</h3><div class=controls><input id=pfilter type=search placeholder="Filter" aria-label="Filter provinces"></div></header>
     <div class=table-wrap id=ptable></div>
     <p class=caption>One row per province store (a province split between owners has one store per owner). Balance: food made minus
-    food eaten per month, averaged over 36 months as the Taverns keep it (the AI starts a Tavern only where it is below zero); saves
+    food eaten per month, averaged as the Taverns keep it (24 months; 36 in runs before 2026-12-15) (the AI starts a Tavern only where it is below zero); saves
     from before that average show this month's figure, and a store without an average yet shows it in italics. The small figure is
     the balance as a share of what the province eats. Click a column to sort, a row to open the province.</p></section>
   <section class=card id=bcard><header><h3>Food buildings</h3></header><div class=table-wrap id=btable></div>

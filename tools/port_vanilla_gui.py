@@ -1288,9 +1288,16 @@ def port_left_panel(t: str) -> str:
 
 # the Economy view: the Tavern sponsorship card above vanilla's remaining maintenance sliders (food among them; Jan,
 # 2026-12-15: the player's Tavern control sits next to the food slider). The card is the template pp_tavern_sponsor_card
-# (shared/pp_tavern_sponsor.gui, hand-kept); everything else stays vanilla.
+# (shared/pp_tavern_sponsor.gui, hand-kept). Vanilla's food slider is hidden (Jan, 2026-12-15: PP does not use it;
+# hidden, not removed, so it can come back by dropping FOOD_SLIDER_HIDE): the maintenance settings have no IsFood, so the
+# card is matched by its name against the food setting's own text key. Everything else stays vanilla.
 ECONOMY_VIEW = "economy_lateralview.gui"
 TAVERN_CARD_MARK = "### PP: Tavern sponsorship"
+MAINTENANCE_VISIBLE = ('visible = "[And3( MaintenanceSetting.ShowSlider, Or(MaintenanceSetting.IsVisible, '
+                       'EconomyView.UnusedMaintenanceSettingsVisible), Not(Or4(MaintenanceSetting.IsArmy, '
+                       'MaintenanceSetting.IsNavy, MaintenanceSetting.IsFort, MaintenanceSetting.IsCourt)))]"')
+FOOD_SLIDER_HIDE = ("Not(EqualTo_string(MaintenanceSetting.GetNameWithNoTooltip, "
+                    "Localize('FoodMaintenance_eco_view_no_tt')))")
 
 
 def port_economy_view(t: str) -> str:
@@ -1300,7 +1307,12 @@ def port_economy_view(t: str) -> str:
         raise ValueError(f"{what}: expected 1 '#remaining maintenance settings' comment, found {len(found)}")
     ind = found[0].group(1)
     card = f"{ind}vbox = {{ {TAVERN_CARD_MARK}\n{ind}\tusing = pp_tavern_sponsor_card\n{ind}}}\n\n"
-    return t[:found[0].start()] + card + t[found[0].start():]
+    t = t[:found[0].start()] + card + t[found[0].start():]
+    if t.count(MAINTENANCE_VISIBLE) != 1:
+        raise ValueError(f"{what}: expected 1 maintenance slider visible line, found {t.count(MAINTENANCE_VISIBLE)}")
+    hidden = MAINTENANCE_VISIBLE.replace('visible = "[And3(', 'visible = "[And(And3(', 1).replace(
+        ')))]"', f'))), {FOOD_SLIDER_HIDE})]" # PP: food slider hidden', 1)
+    return t.replace(MAINTENANCE_VISIBLE, hidden)
 
 
 # the advance tree: research time at a glance (Jan, 2026-11-25). A line in the card of every advance the country has not

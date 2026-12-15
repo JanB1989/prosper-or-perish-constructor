@@ -2718,7 +2718,7 @@ lateralview = {
 															using = color_economy_texture
 														}
 														
-														visible = "[And3( MaintenanceSetting.ShowSlider, Or(MaintenanceSetting.IsVisible, EconomyView.UnusedMaintenanceSettingsVisible), Not(Or4(MaintenanceSetting.IsArmy, MaintenanceSetting.IsNavy, MaintenanceSetting.IsFort, MaintenanceSetting.IsCourt)))]"
+														visible = "[And(And3( MaintenanceSetting.ShowSlider, Or(MaintenanceSetting.IsVisible, EconomyView.UnusedMaintenanceSettingsVisible), Not(Or4(MaintenanceSetting.IsArmy, MaintenanceSetting.IsNavy, MaintenanceSetting.IsFort, MaintenanceSetting.IsCourt))), Not(EqualTo_string(MaintenanceSetting.GetNameWithNoTooltip, Localize('FoodMaintenance_eco_view_no_tt'))))]" # PP: food slider hidden
 														enabled = "[MaintenanceSetting.IsEnabled]"
 
 														blockoverride "top_widget" {

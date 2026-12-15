@@ -3,7 +3,7 @@ tag: tavern
 footprint: trade
 labour:
   class: keep
-gate_method: pp_tavern_takings
+gate_method: pp_tavern_common_table
 building:
   key: tavern
   mode: CREATE
@@ -15,6 +15,9 @@ building:
     - name: slot_1
       methods:
         - pp_tavern_takings
+    - name: slot_2
+      methods:
+        - pp_tavern_common_table
   possible_production_methods: []
   body: |2-
     is_foreign = no
@@ -88,8 +91,11 @@ building:
     # Takings: labour and offset -> Tavern Takings, whose output carries the store curve (the Stored Food steps:
     # +53.8 % at an empty store, 0 at 12 months, -38.5 % at 24). At floor prices the house earns
     # 2.55 x offset price x (1 + curve) - 0.8 victuals - 0.08 labour - 0.91 offset, the old Tavern's money exactly; it
-    # stops paying where the old one did. It is the AI's gate (one-method last slot): margin 2.55 x (1 + curve) /
-    # (0.91 + 0.08 x labour / offset), so it passes below about 6 stored months as the Common Table did.
+    # stops paying where the old one did.
+    # Common Table: the AI's gate (one-method last slot), the old Tavern's Common Table in House Takings (0.852 Province
+    # Food at 0.1 gold -> 0.0852 Takings at 1 gold): margin 0.852 x (1 + curve), so a new Tavern passes the AI's profit
+    # check (1.05) below about 6 stored months. The Takings alone passed at every store (margin 2.55 x (1 + curve) /
+    # 0.99, never below 1.6), and the 50-year test (2026-12-15) ended with 2,047 Tavern levels against 1,707.
     unique_production_methods = {
       pp_tavern_serve_victuals = {
         produced = pp_tavern_fare
@@ -104,6 +110,14 @@ building:
         manual_labor = 0.08
         offset = 0.91
         output = 2.55
+        category = building_maintenance
+      }
+    }
+    unique_production_methods = {
+      pp_tavern_common_table = {
+        produced = pp_tavern_sales
+        offset = 0.1
+        output = 0.0852
         category = building_maintenance
       }
     }
@@ -135,6 +149,8 @@ localization:
     pp_tavern_serve_victuals: Serve Victuals
     pp_tavern_serve_victuals_desc: "The innkeeper buys packed victuals, opens the casks of biscuit, salt meat and dried peas and serves them as hot meals. Food grown far away comes to feed the province, the same meals from every cask."
     pp_tavern_takings: Takings
+    pp_tavern_common_table: Common Table
+    pp_tavern_common_table_desc: "The innkeeper keeps a plain table for the regulars, a few coins a month whatever comes in. Where the granaries run low, even that table fills."
     pp_tavern_takings_desc: "What the guests pay for their meals and their beer. The emptier the province's granaries, the more a hot meal is worth to them."
     pp_tavern_price: "[ShowBuildingTypeName('tavern')|e] Price"
 icon:

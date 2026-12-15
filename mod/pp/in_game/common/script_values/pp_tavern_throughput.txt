@@ -16,10 +16,19 @@ pp_tavern_default_target = 18
 
 pp_tavern_cons = { value = 0 province ?= { add = pp_stored_food_province_consumption } min = 0.001 }
 pp_tavern_months = { value = 0 province ?= { add = province_food } divide = pp_tavern_cons min = 0 max = 24 }
-# the Takings' output factor at this store (the store curve and every other output line of the good)
-pp_tavern_takings_mult = { value = modifier:local_pp_tavern_sales_output_modifier add = 1 min = 0.05 }
+# production efficiency here (the location's and the owner's): the engine raises every output by it, Takings and Hot
+# Meals alike (left out until 2026-12-15 evening, which stopped working Taverns ~1.5 months per +10 % early)
+pp_tavern_pe_factor = {
+	value = 1
+	add = modifier:local_production_efficiency
+	owner ?= { add = modifier:global_production_efficiency }
+	min = 0.1
+}
+# the Takings' output factor at this store (the store curve and every other output line of the good, and production
+# efficiency)
+pp_tavern_takings_mult = { value = modifier:local_pp_tavern_sales_output_modifier add = 1 min = 0.05 multiply = pp_tavern_pe_factor }
 # the house's profit per staffed level at full throughput, at this month's prices (the engine's hire check sees the same
-# sign at any throughput; production efficiency left out, so this errs on the side of a loss)
+# sign at any throughput)
 pp_tavern_profit = {
 	value = 0
 	if = {
@@ -37,19 +46,29 @@ pp_tavern_slope = {
 		limit = { market ?= { always = yes } }
 		add = "market.market_price(goods:pp_tavern_sales)"
 		multiply = 2.55
+		multiply = pp_tavern_pe_factor
 		if = { limit = { pp_tavern_months < 6 } multiply = 0.0513 }
 		else_if = { limit = { pp_tavern_months < 18 } multiply = 0.0385 }
 		else = { multiply = 0.0256 }
 	}
 	min = 0.001
 }
-pp_tavern_target_months = {
+# Country scope: the months a sponsored Tavern holds, the player's setting in the Economy view (country variable
+# pp_tavern_target_months, kept + 100 because a variable at 0 reads as unset); pp_tavern_default_target while unset.
+pp_tavern_country_target = {
 	value = pp_tavern_default_target
 	if = {
-		limit = { owner ?= { has_variable = pp_tavern_target_months } }
-		value = owner.var:pp_tavern_target_months
+		limit = { has_variable = pp_tavern_target_months }
+		value = var:pp_tavern_target_months
+		subtract = 100
 	}
-	min = 1
+	min = 0
+	max = 24
+}
+pp_tavern_target_months = {
+	value = 0
+	owner ?= { add = pp_tavern_country_target }
+	min = 0
 	max = 24
 }
 # the store above which a Grange packs victuals at today's price (grange.yml, floor prices: 34.8 - 8 x price above
@@ -91,7 +110,7 @@ pp_tavern_step = {
 	subtract = { value = pp_location_province_food_balance divide = pp_tavern_cons }
 	multiply = 0.5
 	multiply = pp_tavern_cons
-	divide = { value = "location_building_level(building_type:tavern)" multiply = 32 min = 0.01 }
+	divide = { value = "location_building_level(building_type:tavern)" multiply = 32 multiply = pp_tavern_pe_factor min = 0.01 }
 	min = -0.1
 	max = 0.1
 }
@@ -111,3 +130,73 @@ pp_tavern_base_speed = {
 	min = 0.002
 }
 pp_tavern_service_size = { value = pp_tavern_step divide = pp_tavern_base_speed subtract = 1 }
+
+# The Tavern's throughput as the controller moved it (location variable pp_tav_thr, kept + 100; full while unset, as
+# most Taverns start): the engine keeps the real one and offers no script value for it. A fully staffed Tavern takes
+# 0.9999 of the asked step (1-year test); a part-staffed one less, so this runs ahead of the engine while a Tavern
+# winds down and meets it again at 0 or 1. Only the sponsorship figure below reads it; a sponsored Tavern that loses
+# money is one serving short of its target, at full throughput, where the figure is exact.
+pp_tavern_thr = {
+	value = 1
+	if = {
+		limit = { has_variable = pp_tav_thr }
+		value = var:pp_tav_thr
+		subtract = 100
+	}
+	min = 0
+	max = 1
+}
+# The share of its victuals a Tavern gets: the engine fills a method's input up to the market's stock
+# (min(1, stock / need), input_fulfilment_149.md), so with an empty market it buys and serves next to nothing.
+pp_tavern_victuals_fill = {
+	value = 1
+	if = {
+		limit = { market ?= { always = yes } }
+		value = "market.stockpile_in_market(goods:victuals)"
+		divide = {
+			value = "location_building_level(building_type:tavern)"
+			multiply = pp_tavern_thr
+			multiply = 0.8
+			min = 0.001
+		}
+	}
+	min = 0
+	max = 1
+}
+# What the crown pays a sponsored Tavern here in a month: its loss at today's throughput, prices and victuals (the
+# engine pays max(0, cost - revenue) for a subsidised building, every method scaled by throughput): the Takings
+# (positive whenever the store is not full) against the victuals bill, which follows the market's stock; 0 when not
+# sponsored.
+pp_tavern_subsidy = {
+	value = 0
+	if = {
+		limit = {
+			market ?= { always = yes }
+			any_buildings_in_location = { building_type = building_type:tavern is_subsidized = yes }
+		}
+		add = { value = "market.market_price(goods:victuals)" multiply = 0.8 multiply = pp_tavern_victuals_fill }
+		subtract = { value = "market.market_price(goods:pp_tavern_sales)" multiply = 2.55 multiply = pp_tavern_takings_mult }
+		add = { value = "market.market_price(goods:manual_labor)" multiply = 0.08 }
+		add = { value = "market.market_price(goods:offset)" multiply = 0.91 }
+		min = 0
+		multiply = pp_tavern_thr
+		multiply = "location_building_level(building_type:tavern)"
+	}
+}
+# Country scope, for the Economy view: last month's sponsorship (rolled over at the start of each monthly store refresh)
+pp_tavern_subsidy_last = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_tav_sub_last }
+		value = var:pp_tav_sub_last
+		subtract = 100
+	}
+}
+pp_tavern_sponsored_last = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_tav_sub_n_last }
+		value = var:pp_tav_sub_n_last
+		subtract = 100
+	}
+}

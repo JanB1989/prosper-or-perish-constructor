@@ -71,8 +71,11 @@ construction_demand = victuals_trade_construction
 # Takings: labour and offset -> Tavern Takings, whose output carries the store curve (the Stored Food steps:
 # +53.8 % at an empty store, 0 at 12 months, -38.5 % at 24). At floor prices the house earns
 # 2.55 x offset price x (1 + curve) - 0.8 victuals - 0.08 labour - 0.91 offset, the old Tavern's money exactly; it
-# stops paying where the old one did. It is the AI's gate (one-method last slot): margin 2.55 x (1 + curve) /
-# (0.91 + 0.08 x labour / offset), so it passes below about 6 stored months as the Common Table did.
+# stops paying where the old one did.
+# Common Table: the AI's gate (one-method last slot), the old Tavern's Common Table in House Takings (0.852 Province
+# Food at 0.1 gold -> 0.0852 Takings at 1 gold): margin 0.852 x (1 + curve), so a new Tavern passes the AI's profit
+# check (1.05) below about 6 stored months. The Takings alone passed at every store (margin 2.55 x (1 + curve) /
+# 0.99, never below 1.6), and the 50-year test (2026-12-15) ended with 2,047 Tavern levels against 1,707.
 unique_production_methods = {
   pp_tavern_serve_victuals = {
     icon_type = building_type
@@ -91,6 +94,16 @@ unique_production_methods = {
     manual_labor = 0.08
     offset = 0.91
     output = 2.55
+    category = building_maintenance
+  }
+}
+unique_production_methods = {
+  pp_tavern_common_table = {
+    icon_type = building_type
+    icon = tavern
+    produced = pp_tavern_sales
+    offset = 0.1
+    output = 0.0852
     category = building_maintenance
   }
 }

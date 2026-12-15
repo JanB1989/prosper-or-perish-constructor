@@ -16575,10 +16575,19 @@ pp_pb_m_tavern_2_1 = {
 pp_pb_s_tavern_2 = {
 	value = pp_pb_m_tavern_2_1
 }
+pp_pb_m_tavern_3_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:pp_tavern_sales)" multiply = { value = modifier:local_pp_tavern_sales_output_modifier add = 1 min = 0 } multiply = 0.0852 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.1 }
+}
+pp_pb_s_tavern_3 = {
+	value = pp_pb_m_tavern_3_1
+}
 pp_pb_est_tavern = {
 	value = 0
 	add = pp_pb_s_tavern_1
 	add = pp_pb_s_tavern_2
+	add = pp_pb_s_tavern_3
 }
 pp_pb_now_tavern = {
 	value = 0

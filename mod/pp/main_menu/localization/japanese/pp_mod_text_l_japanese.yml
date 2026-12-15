@@ -19172,6 +19172,8 @@ PP_RGO_CHIP_HELP: "The raw material this [location|e] produces. Its natural [rgo
   pp_tavern_serve_victuals: "Serve Victuals"
   pp_tavern_serve_victuals_desc: "The innkeeper buys packed victuals, opens the casks of biscuit, salt meat and dried peas and serves them as hot meals. Food grown far away comes to feed the province, the same meals from every cask."
   pp_tavern_takings: "Takings"
+  pp_tavern_common_table: "Common Table"
+  pp_tavern_common_table_desc: "The innkeeper keeps a plain table for the regulars, a few coins a month whatever comes in. Where the granaries run low, even that table fills."
   pp_tavern_takings_desc: "What the guests pay for their meals and their beer. The emptier the province's granaries, the more a hot meal is worth to them."
   pp_tavern_price: "[ShowBuildingTypeName('tavern')|e] Price"
 # <<< eu5-building-pipeline:tavern:localization
@@ -19182,6 +19184,19 @@ PP_RGO_CHIP_HELP: "The raw material this [location|e] produces. Its natural [rgo
   pp_tavern_sales_desc: "What a [ShowBuildingTypeName('tavern')|e] earns from its guests. The emptier the province's store, the more its meals bring in. It is never traded: you can ignore it."
   STATIC_MODIFIER_NAME_pp_tavern_service: "Serving Pace"
   STATIC_MODIFIER_DESC_pp_tavern_service: "How fast the province's [ShowBuildingTypeName('tavern')|e] serves more or less this month: it serves more while the store is short and serving still pays, and less as the store fills. A subsidised [ShowBuildingTypeName('tavern')|e] fills the store to the months its owner chose."
+  PP_TAVERN_SPONSOR_TITLE: "[ShowBuildingTypeName('tavern')|e] Sponsorship"
+  PP_TAVERN_SPONSOR_TT: "A sponsored [ShowBuildingTypeName('tavern')|e] keeps serving until its province's [stored_food|e] holds the months chosen here, whatever victuals cost, and the crown pays whatever it loses. An unsponsored one serves only while it pays. Sponsor one with the button on the building, or all of them here."
+  PP_TAVERN_SPONSOR_TARGET: "Serve until the store holds #V [GetPlayer.MakeScope.ScriptValue('pp_tavern_country_target')|0]#! months"
+  PP_TAVERN_SPONSOR_UP_TT: "One month more"
+  PP_TAVERN_SPONSOR_DOWN_TT: "One month less"
+  PP_TAVERN_SPONSOR_UP6_TT: "Six months more"
+  PP_TAVERN_SPONSOR_DOWN6_TT: "Six months less"
+  PP_TAVERN_SPONSOR_COST: "Last month: #V [GetPlayer.MakeScope.ScriptValue('pp_tavern_sponsored_last')|0]#! sponsored, about [GetPlayer.MakeScope.ScriptValue('pp_tavern_subsidy_last')|1]@gold!"
+  PP_TAVERN_SPONSOR_COST_TT: "What the crown paid last month to keep its sponsored [ShowBuildingTypeName('tavern')|e]s serving: their losses at the prices of that month, worked out from the throughput each was asked to serve at."
+  PP_TAVERN_SPONSOR_ALL: "Sponsor All"
+  PP_TAVERN_SPONSOR_ALL_TT: "Sponsor every [ShowBuildingTypeName('tavern')|e] of the country. New ones are not sponsored until you press this again or use their own button."
+  PP_TAVERN_SPONSOR_NONE: "End All"
+  PP_TAVERN_SPONSOR_NONE_TT: "End the sponsorship of every [ShowBuildingTypeName('tavern')|e] of the country."
  # pp_tea_garden_l_english.yml
 
 # >>> eu5-building-pipeline:tea_garden:localization

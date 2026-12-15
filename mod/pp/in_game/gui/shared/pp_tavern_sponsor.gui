@@ -1,0 +1,70 @@
+﻿# Prosper or Perish - the Tavern sponsorship card in the Economy view, above the maintenance sliders (food among them).
+# Inserted by tools/port_vanilla_gui.py (port_economy_view); buttons: scripted GUI pp_tavern_sponsor; figures: country
+# variables kept by the monthly store refresh (script values pp_tavern_country_target, pp_tavern_subsidy_last,
+# pp_tavern_sponsored_last), so nothing here runs script beyond reading them.
+template pp_tavern_sponsor_card {
+	layoutpolicy_horizontal = expanding
+	margin = { 8 6 }
+	spacing = 4
+	visible = "[GetPlayer.IsValid]"
+
+	text_single = {
+		layoutpolicy_horizontal = expanding
+		align = left|nobaseline
+		default_format = "#explanation_link"
+		text = "PP_TAVERN_SPONSOR_TITLE"
+		tooltip = "PP_TAVERN_SPONSOR_TT"
+	}
+	hbox = {
+		layoutpolicy_horizontal = expanding
+		spacing = 4
+		button_square_minus = {
+			size = { 15 15 }
+			tooltip = "PP_TAVERN_SPONSOR_DOWN6_TT"
+			onclick = "[GetScriptedGui('pp_tavern_sponsor').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('pp_dir', MakeScopeFlag('down6')).End)]"
+		}
+		button_square_minus = {
+			size = { 15 15 }
+			tooltip = "PP_TAVERN_SPONSOR_DOWN_TT"
+			onclick = "[GetScriptedGui('pp_tavern_sponsor').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('pp_dir', MakeScopeFlag('down')).End)]"
+		}
+		text_single = {
+			layoutpolicy_horizontal = expanding
+			align = left|nobaseline
+			text = "PP_TAVERN_SPONSOR_TARGET"
+			tooltip = "PP_TAVERN_SPONSOR_TT"
+		}
+		button_square_plus = {
+			size = { 15 15 }
+			tooltip = "PP_TAVERN_SPONSOR_UP_TT"
+			onclick = "[GetScriptedGui('pp_tavern_sponsor').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('pp_dir', MakeScopeFlag('up')).End)]"
+		}
+		button_square_plus = {
+			size = { 15 15 }
+			tooltip = "PP_TAVERN_SPONSOR_UP6_TT"
+			onclick = "[GetScriptedGui('pp_tavern_sponsor').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('pp_dir', MakeScopeFlag('up6')).End)]"
+		}
+	}
+	hbox = {
+		layoutpolicy_horizontal = expanding
+		spacing = 6
+		text_single = {
+			layoutpolicy_horizontal = expanding
+			align = left|nobaseline
+			text = "PP_TAVERN_SPONSOR_COST"
+			tooltip = "PP_TAVERN_SPONSOR_COST_TT"
+		}
+		button_regular = {
+			size = { 100 24 }
+			text = "PP_TAVERN_SPONSOR_ALL"
+			tooltip = "PP_TAVERN_SPONSOR_ALL_TT"
+			onclick = "[GetScriptedGui('pp_tavern_sponsor').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('pp_dir', MakeScopeFlag('all')).End)]"
+		}
+		button_regular = {
+			size = { 80 24 }
+			text = "PP_TAVERN_SPONSOR_NONE"
+			tooltip = "PP_TAVERN_SPONSOR_NONE_TT"
+			onclick = "[GetScriptedGui('pp_tavern_sponsor').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('pp_dir', MakeScopeFlag('none')).End)]"
+		}
+	}
+}

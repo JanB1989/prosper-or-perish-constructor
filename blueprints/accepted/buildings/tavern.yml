@@ -63,15 +63,11 @@ building:
       value = -60
       add = { value = 6 subtract = pp_location_stored_months divide = 6 min = 0 max = 1 multiply = 120 }
       divide = { value = scope:owner.monthly_income_total add = 10 }
-      # 2026-12-12 (Jan): the flat veto fades in from 14 to 16 stored months (10 to 12 before)
-      subtract = { value = pp_location_stored_months subtract = 14 divide = 2 min = 0 max = 1 multiply = 10000 }
-      subtract = {
-        value = "location_building_level(building_type:tavern)"
-        multiply = 100
-        multiply = { value = pp_location_stored_months subtract = 6 divide = 2 min = 0 max = 1 }
-      }
       # the AI answers a low province store (pp_food_urgency_weight, flat)
       add = pp_food_urgency_weight
+      # 2026-12-15 (Jan): the build rule replaces the store veto (14-16 months) and the cost per standing level: a flat
+      # veto wherever the province's Taverns are not short (pp_tavern_build_open, pp_tavern_throughput.txt)
+      subtract = { value = 1 subtract = pp_tavern_build_open multiply = 10000 }
     }
     ai_forbid_shutdown = yes
     important_for_AI = yes

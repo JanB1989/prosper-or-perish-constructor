@@ -95,14 +95,49 @@ pp_tavern_gap = {
 		add = pp_tavern_target_months
 		subtract = pp_tavern_months
 	}
-	else = {
-		add = pp_tavern_profit
-		divide = pp_tavern_slope
-		subtract = pp_tavern_margin
-		max = { value = pp_tavern_grange_line subtract = 1 subtract = pp_tavern_months }
-	}
+	else = { add = pp_tavern_working_gap }
 	min = -12
 	max = 12
+}
+# months of store a working (not sponsored) Tavern here would fill: > 0 where one would serve
+pp_tavern_working_gap = {
+	value = pp_tavern_profit
+	divide = pp_tavern_slope
+	subtract = pp_tavern_margin
+	max = { value = pp_tavern_grange_line subtract = 1 subtract = pp_tavern_months }
+}
+# the province's food balance, averaged over 36 months (province variable pp_tav_bal_avg, kept by pp_tavern_throughput
+# in every province on the monthly store refresh)
+pp_tavern_avg_balance = {
+	value = 0
+	province ?= {
+		if = {
+			limit = { has_variable = pp_tav_bal_avg }
+			add = var:pp_tav_bal_avg
+		}
+	}
+}
+# The AI's Tavern build rule (2026-12-15, Jan: Taverns were overbuilt; replay on run tavobs-1: 98 % of the AI's new
+# levels 1447-1462 went where the standing Taverns already covered the province's deficit, most where the store was
+# low but rising). 1 where the AI may start a Tavern level here, else 0: the province has eaten more than it made over
+# the last 36 months and still does this month (so the standing Taverns, which ramp up within months wherever they pay,
+# cannot hold it), a working Tavern here would serve, and no Tavern level is being built here already (one at a time).
+pp_tavern_build_open = {
+	value = 0
+	if = {
+		limit = {
+			pp_tavern_avg_balance < 0
+			pp_location_province_food_balance < 0
+			pp_tavern_working_gap > 0
+			NOT = {
+				any_buildings_in_location = {
+					building_type = building_type:tavern
+					building_levels_under_construction >= 1
+				}
+			}
+		}
+		value = 1
+	}
 }
 pp_tavern_step = {
 	value = pp_tavern_gap

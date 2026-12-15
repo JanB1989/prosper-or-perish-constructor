@@ -3,6 +3,13 @@
 # pp_tav_on (province) marks a province that carries pp_tavern_service. The location variables pp_tav_* (+100) are
 # for test runs only.
 pp_tavern_throughput = {
+	# the food balance's 36-month running average (Jan's averaging trick), in every province: the AI's Tavern build rule
+	# (pp_tavern_build_open) reads it, so a one-month dip does not start a Tavern
+	if = {
+		limit = { has_variable = pp_tav_bal_avg }
+		set_variable = { name = pp_tav_bal_avg value = { value = pp_province_food_balance subtract = var:pp_tav_bal_avg divide = 36 add = var:pp_tav_bal_avg } }
+	}
+	else = { set_variable = { name = pp_tav_bal_avg value = pp_province_food_balance } }
 	if = {
 		limit = { any_location_in_province = { has_building = building_type:tavern } }
 		every_location_in_province = {
@@ -28,13 +35,6 @@ pp_tavern_throughput = {
 			province = {
 				add_province_modifier = { modifier = pp_tavern_service years = -1 mode = replace size = local_var:pp_tav_size }
 				set_variable = pp_tav_on
-				# the store's 36-month running average (Jan's averaging trick, 2026-12-15): one step a month towards today's
-				# stored months, so a slow drift shows apart from the month-to-month swing; read by no rule yet
-				if = {
-					limit = { has_variable = pp_tav_avg }
-					set_variable = { name = pp_tav_avg value = { value = local_var:pp_tav_m subtract = var:pp_tav_avg divide = 36 add = var:pp_tav_avg } }
-				}
-				else = { set_variable = { name = pp_tav_avg value = local_var:pp_tav_m } }
 			}
 		}
 	}
@@ -42,7 +42,6 @@ pp_tavern_throughput = {
 		limit = { has_variable = pp_tav_on }
 		remove_province_modifier = pp_tavern_service
 		remove_variable = pp_tav_on
-		remove_variable = pp_tav_avg
 	}
 }
 

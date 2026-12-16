@@ -16,21 +16,32 @@
 
 monthly_country_pulse = {
 	on_actions = {
+		pp_stored_food_player_refresh
 		delay = { days = { 0 29 } }
 		pp_stored_food_country_refresh
 	}
 }
 
-# Country scope: every_province = the country's provinces.
-pp_stored_food_country_refresh = {
+# A played country refreshes on its pulse day itself, so exactly one monthly budget lies between two refreshes: the
+# Food Subsidies refund (scripted_effects/pp_tavern_sponsor.txt) is sized for the next bill and settled after it.
+pp_stored_food_player_refresh = {
+	trigger = { is_ai = no }
 	effect = {
 		every_province = {
 			pp_refresh_stored_food = yes
 		}
-		# a played country's Tavern sponsorship, for the Economy view (scripted_effects/pp_tavern_sponsor.txt)
-		if = {
-			limit = { is_ai = no }
-			pp_tavern_sponsor_month = yes
+		pp_tavern_refund_settle = yes
+		pp_tavern_sponsor_month = yes
+	}
+}
+
+# Country scope: every_province = the country's provinces.
+pp_stored_food_country_refresh = {
+	trigger = { is_ai = yes }
+	effect = {
+		every_province = {
+			pp_refresh_stored_food = yes
 		}
+		pp_tavern_refund_clear = yes
 	}
 }

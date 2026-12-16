@@ -39,3 +39,12 @@ pp_tavern_subsidy_last = {
 		subtract = 100
 	}
 }
+# Country scope, for the Economy view: the refund that stands in the budget (country modifier pp_tavern_refund)
+pp_tavern_refund_last = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_tav_ref_last }
+		value = var:pp_tav_ref_last
+		subtract = 100
+	}
+}

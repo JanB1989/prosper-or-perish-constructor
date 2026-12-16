@@ -137,12 +137,13 @@ def test_the_card_shows_what_the_taverns_cost_and_building_subsidies_the_rest() 
     # every figure the interface reads is a script value that exists once; the list is the one the count fills
     values = _script("script_values")
     read = set(re.findall(r"ScriptValue\('(pp_tavern_\w+)'\)", rows + view))
-    assert read == {"pp_tavern_country_target", "pp_tavern_sponsored_last", "pp_tavern_subsidy_last", "pp_tavern_subsidy_here"}
+    assert read == {"pp_tavern_country_target", "pp_tavern_sponsored_last", "pp_tavern_subsidy_last", "pp_tavern_subsidy_here",
+                    "pp_tavern_refund_last"}
     for name in read | {"pp_tavern_subsidy_now"}:
         assert len(re.findall(rf"(?m)^{name} = \{{", values)) == 1, name
     effects = _script("scripted_effects")
     count = effects[effects.index("pp_tavern_sponsor_month = {"):]
-    count = count[:count.index("\n}")]
+    count = count[:count.index("\n}\n")]
     assert f"add_to_variable_list = {{ name = {tool.TAVERN_LIST} " in count
     assert "is_subsidized = yes" in count and "pp_tavern_subsidy_now" in count
     for variable in ("pp_tav_sub_n_last", "pp_tav_sub_g_last", "pp_tav_sub_cost"):
@@ -158,9 +159,11 @@ def test_the_count_runs_on_the_monthly_refresh_and_on_the_buttons() -> None:
     """No pulse of its own: after the played country's monthly store refresh, and when Sponsor All Current / End All
     change the sponsorship, so the card answers a click at once. The old per-province count is gone."""
     refresh = (MOD_ROOT / "in_game/common/on_action/pp_stored_food.txt").read_text(encoding="utf-8-sig")
-    body = refresh[refresh.index("pp_stored_food_country_refresh = {"):]
-    assert body.index("pp_refresh_stored_food = yes") < body.index("pp_tavern_sponsor_month = yes")
-    assert re.search(r"limit = \{ is_ai = no \}\s+pp_tavern_sponsor_month = yes", body)
+    body = refresh[refresh.index("pp_stored_food_player_refresh = {"):]
+    body = body[:body.index("\n}\n")]
+    assert "trigger = { is_ai = no }" in body
+    assert body.index("pp_refresh_stored_food = yes") < body.index("pp_tavern_refund_settle = yes") < body.index(
+        "pp_tavern_sponsor_month = yes")
     script = SCRIPTED_GUI.read_text(encoding="utf-8-sig")
     for flag, effect in (("all", "pp_tavern_sponsor_all"), ("none", "pp_tavern_sponsor_none")):
         assert f"flag:{flag} = {{ {effect} = yes pp_tavern_sponsor_month = yes }}" in script
@@ -196,3 +199,34 @@ def test_the_tavern_texts_link_only_concepts_that_exist() -> None:
         for number, line in enumerate(text.splitlines()[1:], 2):
             assert re.match(r'\s+[\w.]+: ".*"\s*$', line) or not line.strip() or line.lstrip().startswith("#"), \
                 f"{path.name}:{number}"
+
+
+def test_the_refund_pays_back_what_the_bill_charges_above_the_loss() -> None:
+    """Jan, 2026-12-16 (Discord, Amodii's screenshots): the game bills a sponsored Tavern for its inputs at full
+    service less the revenue of what it serves, so one that serves little costs several times its loss. The country
+    modifier pp_tavern_refund pays the difference back in the same monthly budget: sized for the next bill (service
+    after the controller's step, victuals a month further on their last change) plus what the last refund missed.
+    Building Subsidies and Other Income show without it, so the card's cost is the only Tavern figure."""
+    tool = _tool()
+    view = tool._read(MOD_ROOT / tool.GUI / tool.ECONOMY_VIEW)
+    assert view.count(tool.OTHER_INCOME_REST) == 2 == view.count(tool.OTHER_INCOME)
+    assert tool.TAVERN_REFUND in tool.SUBSIDY_OTHER
+    modifier = (MOD_ROOT / "in_game/common/static_modifiers/pp_tavern_throughput.txt").read_text(encoding="utf-8-sig")
+    block = modifier[modifier.index("pp_tavern_refund = {"):]
+    assert "category = country" in block and "monthly_gold_income = 1" in block
+    effects = _script("scripted_effects")
+    month = effects[effects.index("pp_tavern_sponsor_month = {"):]
+    assert "add_country_modifier = { modifier = pp_tavern_refund years = -1 mode = replace size = local_var:pp_tav_next }" in month
+    assert "var:pp_tav_ref_debt" in month and "pp_tavern_refund_read = yes" in month
+    settle = effects[effects.index("pp_tavern_refund_settle = {"):effects.index("pp_tavern_refund_clear = {")]
+    assert "add = local_var:pp_tav_now subtract = var:pp_tav_ref_given add = 100" in settle
+    read = effects[effects.index("pp_tavern_refund_read = {"):effects.index("pp_tavern_refund_settle = {")]
+    for part in ("building_goods_input(goods:victuals)", "building_potential_profit", "var:pp_tav_d", "var:pp_tav_pv1",
+                 "var:pp_tav_pv0", "building_employed_amount", "scope:pp_tav_b.building_profit"):
+        assert part in read, part
+    # an AI country keeps none, and only the played country's own refresh sets one
+    refresh = (MOD_ROOT / "in_game/common/on_action/pp_stored_food.txt").read_text(encoding="utf-8-sig")
+    ai = refresh[refresh.index("pp_stored_food_country_refresh = {"):]
+    assert "trigger = { is_ai = yes }" in ai and "pp_tavern_refund_clear = yes" in ai
+    loc = LOC.read_text(encoding="utf-8-sig")
+    assert "STATIC_MODIFIER_NAME_pp_tavern_refund:" in loc and "STATIC_MODIFIER_DESC_pp_tavern_refund:" in loc

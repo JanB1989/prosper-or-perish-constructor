@@ -1324,7 +1324,14 @@ TAVERN_LIST = "pp_tav_sub_locs"
 # vanilla's budget line Building Subsidies shows the engine's subsidy expense (negative) less the Taverns' share, which
 # has its own card; never above zero (the two are read at different moments of the month)
 SUBSIDY_EXPENSE = "EconomyView.GetExpense('subsidize')"
-SUBSIDY_OTHER = f"Min_CFixedPoint(Add_CFixedPoint({SUBSIDY_EXPENSE}, {TAVERN_COST}), '(CFixedPoint)0')"
+# the Food Subsidies refund in force (country modifier pp_tavern_refund, gold a month): the game bills a sponsored Tavern
+# for full service and the refund pays the difference back, so the bill less cost and refund is the other buildings'
+# subsidies, and Other Income shows without the refund
+TAVERN_REFUND = "GetPlayer.MakeScope.ScriptValue('pp_tavern_refund_last')"
+SUBSIDY_OTHER = (f"Min_CFixedPoint(Add_CFixedPoint(Add_CFixedPoint({SUBSIDY_EXPENSE}, {TAVERN_COST}), {TAVERN_REFUND}), "
+                 "'(CFixedPoint)0')")
+OTHER_INCOME = "EconomyView.GetIncome('other')"
+OTHER_INCOME_REST = f"Add_CFixedPoint({OTHER_INCOME}, Negate_CFixedPoint({TAVERN_REFUND}))"
 SUBSIDY_LIST = "lowpriotextcontext = \"[EconomyView.GetExpenseInfo('subsidize')]\""
 TAVERN_ICON = "gfx/interface/icons/flat_icons/balance/cost_of_food.dds"   # the hidden food slider's icon
 
@@ -1595,6 +1602,9 @@ def port_economy_view(t: str) -> str:
     if t.count(SUBSIDY_EXPENSE) != 2:
         raise ValueError(f"{what}: expected 2 reads of the subsidy expense, found {t.count(SUBSIDY_EXPENSE)}")
     t = t.replace(SUBSIDY_EXPENSE, SUBSIDY_OTHER)
+    if t.count(OTHER_INCOME) != 2:
+        raise ValueError(f"{what}: expected 2 reads of the other income, found {t.count(OTHER_INCOME)}")
+    t = t.replace(OTHER_INCOME, OTHER_INCOME_REST)
     listed = list(re.finditer(
         r"(?m)^([ \t]*)TooltipScrolledStringPairList = \{\n(?:[^\n]*\n)??[ \t]*" + re.escape(SUBSIDY_LIST), t))
     if len(listed) != 1:

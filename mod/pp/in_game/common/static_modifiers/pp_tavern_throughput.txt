@@ -4,3 +4,11 @@ pp_tavern_service = {
 	game_data = { category = province }
 	local_pp_tavern_fare_establishment_speed = 1
 }
+
+# Food Subsidies settlement (2026-12-16): the game bills a sponsored Tavern for its inputs at full service, whatever it
+# serves. This line pays the difference back in the same monthly budget, with size = the gold
+# (scripted_effects/pp_tavern_sponsor.txt, played countries only).
+pp_tavern_refund = {
+	game_data = { category = country }
+	monthly_gold_income = 1
+}

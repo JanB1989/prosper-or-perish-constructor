@@ -3,11 +3,151 @@
 # subsidised building's loss, max(0, input cost - revenue) a month (EU5 1.4.9), and a subsidised building's profit
 # stays negative (Jan's save of 2026-12-15: the subsidised buildings the game's own list showed above 0 were the ones
 # with last month's profit below 0), so the cost is the loss building_profit reads.
+# The game's bill is another figure: full-service input cost less the revenue of what is served (private notes
+# subsidy_bill_exact_1410.md), so a Tavern serving little is billed far above its loss. The country modifier
+# pp_tavern_refund (monthly_gold_income, size = gold) pays the difference back in the same monthly budget. Its size is
+# set here for the NEXT bill: service after the controller's stored step (location variable pp_tav_d), victuals price
+# moved on by its last monthly change, and what the last bill's refund missed (country variable pp_tav_ref_debt; the
+# country variable pp_tav_ref_given is the refund in force, + 100; the
+# monthly pass pp_tavern_refund_settle works that out from this month's figures, which are the ones the bill used).
 # Kept on the country (pp_tav_sub_n_last, pp_tav_sub_g_last, both + 100; list pp_tav_sub_locs of the Tavern locations)
 # and on each of those locations (pp_tav_sub_cost, + 100), because the Economy view reads them every frame.
 # Run after the monthly store refresh of a played country (on_action pp_stored_food_country_refresh, no pulse of its
 # own) and by the card's Sponsor All Current / End All. Played countries only: the AI never subsidises a Tavern
 # (ai_forbid_shutdown), and nothing but the Economy view reads these.
+# Building scope, with scope:pp_tav_l = its location. Local variables: pp_r_now = what the last bill charged above
+# the Tavern's loss (this month's service and prices), pp_r_next = the same for the next bill.
+pp_tavern_refund_read = {
+	save_temporary_scope_as = pp_tav_b
+	set_local_variable = { name = pp_r_a value = { value = scope:pp_tav_b.building_level multiply = { value = scope:pp_tav_l.market_access min = 0 max = 1 } } }
+	set_local_variable = { name = pp_r_s value = 0 }
+	if = {
+		limit = { scope:pp_tav_b.building_employment_size_amount > 0 }
+		set_local_variable = { name = pp_r_s value = { value = scope:pp_tav_b.building_employed_amount divide = scope:pp_tav_b.building_employment_size_amount min = 0 max = 1 } }
+	}
+	set_local_variable = { name = pp_r_pv value = "scope:pp_tav_l.market.market_price(goods:victuals)" }
+	set_local_variable = {
+		name = pp_r_cin
+		value = {
+			value = local_var:pp_r_pv multiply = 0.8
+			add = { value = "scope:pp_tav_l.market.market_price(goods:manual_labor)" multiply = 0.08 }
+			add = { value = "scope:pp_tav_l.market.market_price(goods:offset)" multiply = 1.01 }
+		}
+	}
+	# service now: from the victuals the Tavern takes; an unstaffed one reads nothing, so the last forecast stands in
+	set_local_variable = { name = pp_r_t value = 0 }
+	if = {
+		limit = { scope:pp_tav_l = { has_variable = pp_tav_t } }
+		set_local_variable = { name = pp_r_t value = { value = scope:pp_tav_l.var:pp_tav_t subtract = 100 } }
+	}
+	set_local_variable = { name = pp_r_as value = { value = local_var:pp_r_a multiply = local_var:pp_r_s multiply = 0.8 } }
+	if = {
+		limit = { local_var:pp_r_as > 0.001 }
+		set_local_variable = { name = pp_r_t value = { value = "scope:pp_tav_b.building_goods_input(goods:victuals)" divide = local_var:pp_r_as min = 0 max = 1 } }
+	}
+	# profit per level at full service (takings less inputs): from the game's own figure where the Tavern serves
+	# enough to read it, else the controller's
+	set_local_variable = { name = pp_r_m value = scope:pp_tav_l.pp_tavern_profit }
+	set_local_variable = { name = pp_r_at value = { value = local_var:pp_r_a multiply = local_var:pp_r_t } }
+	if = {
+		limit = { local_var:pp_r_at > 0.05 }
+		set_local_variable = { name = pp_r_m value = { value = scope:pp_tav_b.building_potential_profit divide = local_var:pp_r_at } }
+	}
+	# what the Tavern really lost: the game's own figure (a Tavern the market cannot supply pays for no victuals,
+	# the bill charges them all the same)
+	set_local_variable = { name = pp_r_loss value = { value = scope:pp_tav_b.building_profit multiply = -1 min = 0 } }
+	# the last bill above the loss
+	set_local_variable = {
+		name = pp_r_now
+		value = {
+			value = 1 subtract = local_var:pp_r_t multiply = local_var:pp_r_cin
+			subtract = { value = local_var:pp_r_t multiply = local_var:pp_r_m }
+			multiply = local_var:pp_r_a
+			min = 0
+			subtract = local_var:pp_r_loss
+			min = 0
+		}
+	}
+	# the next bill: service after the controller's step, victuals a month further on their last change
+	set_local_variable = { name = pp_r_t1 value = local_var:pp_r_t }
+	if = {
+		limit = { scope:pp_tav_l = { has_variable = pp_tav_d } }
+		set_local_variable = { name = pp_r_t1 value = { value = scope:pp_tav_l.var:pp_tav_d subtract = 100 add = local_var:pp_r_t min = 0 max = 1 } }
+	}
+	set_local_variable = { name = pp_r_dp value = 0 }
+	if = {
+		limit = { scope:pp_tav_l = { has_variable = pp_tav_pv0 has_variable = pp_tav_pv1 } }
+		set_local_variable = { name = pp_r_dp value = { value = scope:pp_tav_l.var:pp_tav_pv1 subtract = scope:pp_tav_l.var:pp_tav_pv0 multiply = 0.8 } }
+	}
+	set_local_variable = { name = pp_r_cin1 value = { value = local_var:pp_r_cin add = local_var:pp_r_dp min = 0 } }
+	set_local_variable = { name = pp_r_m1 value = { value = local_var:pp_r_m subtract = local_var:pp_r_dp } }
+	# its loss a month on: moved on by its last monthly change (early on the market delivers only part of the victuals,
+	# so the loss follows the deliveries, not the service)
+	set_local_variable = { name = pp_r_loss1 value = local_var:pp_r_loss }
+	if = {
+		limit = { scope:pp_tav_l = { has_variable = pp_tav_ls0 has_variable = pp_tav_ls1 } }
+		set_local_variable = { name = pp_r_loss1 value = { value = scope:pp_tav_l.var:pp_tav_ls1 subtract = scope:pp_tav_l.var:pp_tav_ls0 add = local_var:pp_r_loss min = 0 } }
+	}
+	set_local_variable = {
+		name = pp_r_next
+		value = {
+			value = 1 subtract = local_var:pp_r_t1 multiply = local_var:pp_r_cin1
+			subtract = { value = local_var:pp_r_t1 multiply = local_var:pp_r_m1 }
+			multiply = local_var:pp_r_a
+			min = 0
+			subtract = local_var:pp_r_loss1
+			min = 0
+		}
+	}
+}
+# Country scope, once a month for a played country, before pp_tavern_sponsor_month: what the last bill charged above
+# the sponsored Taverns' loss, against what the refund paid; the difference is carried into the next refund.
+pp_tavern_refund_settle = {
+	set_local_variable = { name = pp_tav_now value = 0 }
+	every_owned_location = {
+		limit = { has_building = building_type:tavern }
+		save_temporary_scope_as = pp_tav_l
+		# the victuals price of the last two months, for the forecast
+		if = {
+			limit = { has_variable = pp_tav_pv1 }
+			set_variable = { name = pp_tav_pv0 value = var:pp_tav_pv1 }
+		}
+		if = {
+			limit = { market ?= { always = yes } }
+			set_variable = { name = pp_tav_pv1 value = "market.market_price(goods:victuals)" }
+		}
+		every_buildings_in_location = {
+			limit = { building_type = building_type:tavern is_subsidized = yes }
+			pp_tavern_refund_read = yes
+			set_local_variable = { name = pp_tav_now value = { value = local_var:pp_tav_now add = local_var:pp_r_now } }
+			scope:pp_tav_l = {
+				if = {
+					limit = { has_variable = pp_tav_ls1 }
+					set_variable = { name = pp_tav_ls0 value = var:pp_tav_ls1 }
+				}
+				set_variable = { name = pp_tav_ls1 value = local_var:pp_r_loss }
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = pp_tav_ref_given }
+		if = {
+			limit = { NOT = { has_variable = pp_tav_ref_debt } }
+			set_variable = { name = pp_tav_ref_debt value = 0 }
+		}
+		set_variable = { name = pp_tav_ref_debt value = { value = var:pp_tav_ref_debt add = local_var:pp_tav_now subtract = var:pp_tav_ref_given add = 100 } }
+	}
+}
+# Country scope: an AI country keeps no refund (a country the player left)
+pp_tavern_refund_clear = {
+	if = {
+		limit = { has_variable = pp_tav_ref_given }
+		remove_country_modifier = pp_tavern_refund
+		remove_variable = pp_tav_ref_given
+		if = { limit = { has_variable = pp_tav_ref_debt } remove_variable = pp_tav_ref_debt }
+		if = { limit = { has_variable = pp_tav_ref_last } remove_variable = pp_tav_ref_last }
+	}
+}
 pp_tavern_sponsor_month = {
 	save_temporary_scope_as = pp_tav_c
 	if = {
@@ -16,6 +156,7 @@ pp_tavern_sponsor_month = {
 	}
 	set_local_variable = { name = pp_tav_cnt value = 0 }
 	set_local_variable = { name = pp_tav_sum value = 0 }
+	set_local_variable = { name = pp_tav_next value = 0 }
 	every_owned_location = {
 		limit = {
 			has_building = building_type:tavern
@@ -26,7 +167,31 @@ pp_tavern_sponsor_month = {
 		set_local_variable = { name = pp_tav_cnt value = { value = local_var:pp_tav_cnt add = 1 } }
 		set_local_variable = { name = pp_tav_sum value = { value = local_var:pp_tav_sum add = pp_tavern_subsidy_now } }
 		scope:pp_tav_c = { add_to_variable_list = { name = pp_tav_sub_locs target = scope:pp_tav_l } }
+		every_buildings_in_location = {
+			limit = { building_type = building_type:tavern is_subsidized = yes }
+			pp_tavern_refund_read = yes
+			set_local_variable = { name = pp_tav_next value = { value = local_var:pp_tav_next add = local_var:pp_r_next } }
+			scope:pp_tav_l = { set_variable = { name = pp_tav_t value = { value = local_var:pp_r_t1 add = 100 } } }
+		}
 	}
 	set_variable = { name = pp_tav_sub_n_last value = { value = local_var:pp_tav_cnt add = 100 } }
 	set_variable = { name = pp_tav_sub_g_last value = { value = local_var:pp_tav_sum add = 100 } }
+	# the refund that stands at the next bill
+	if = {
+		limit = { has_variable = pp_tav_ref_debt }
+		set_local_variable = { name = pp_tav_next value = { value = local_var:pp_tav_next add = var:pp_tav_ref_debt } }
+	}
+	set_local_variable = { name = pp_tav_next value = { value = local_var:pp_tav_next min = 0 } }
+	if = {
+		limit = { local_var:pp_tav_next > 0 }
+		add_country_modifier = { modifier = pp_tavern_refund years = -1 mode = replace size = local_var:pp_tav_next }
+		set_variable = { name = pp_tav_ref_given value = { value = local_var:pp_tav_next add = 100 } }
+		set_variable = { name = pp_tav_ref_last value = { value = local_var:pp_tav_next add = 100 } }
+	}
+	else_if = {
+		limit = { has_variable = pp_tav_ref_last }
+		remove_country_modifier = pp_tavern_refund
+		set_variable = { name = pp_tav_ref_given value = 100 }
+		remove_variable = pp_tav_ref_last
+	}
 }

@@ -390,10 +390,11 @@ def test_consumption_is_sign_flipped_and_both_scopes_agree() -> None:
 def test_monthly_country_pulse_hook_is_staggered() -> None:
     text = _read(ON_ACTION)
     entries = {entry.key: entry.value for entry in parse_file(ON_ACTION).entries}
-    assert set(entries) == {"monthly_country_pulse", "pp_stored_food_country_refresh"}
+    assert set(entries) == {"monthly_country_pulse", "pp_stored_food_country_refresh", "pp_stored_food_player_refresh"}
     pulse = _block("\n" + text, "monthly_country_pulse")
     assert re.search(
-        r"on_actions = \{\s*delay = \{ days = \{ 0 29 \} \}\s*pp_stored_food_country_refresh\s*\}", pulse
+        r"on_actions = \{\s*pp_stored_food_player_refresh\s*delay = \{ days = \{ 0 29 \} \}\s*pp_stored_food_country_refresh\s*\}",
+        pulse
     )
     assert "effect" not in pulse   # merged into vanilla's pulse: on_actions only
     refresh = _block("\n" + text, "pp_stored_food_country_refresh")

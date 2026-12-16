@@ -2334,7 +2334,7 @@ lateralview = {
 											budget_card = {
 												layoutpolicy_horizontal = expanding
 												size = { -1 30 }
-												visible = "[Or(Not(EqualTo_CFixedPoint(EconomyView.GetIncome('other'), '(CFixedPoint)0')), EconomyView.UnusedMaintenanceSettingsVisible)]"
+												visible = "[Or(Not(EqualTo_CFixedPoint(Add_CFixedPoint(EconomyView.GetIncome('other'), Negate_CFixedPoint(GetPlayer.MakeScope.ScriptValue('pp_tavern_refund_last'))), '(CFixedPoint)0')), EconomyView.UnusedMaintenanceSettingsVisible)]"
 
 
 												tooltipwidget = {
@@ -2371,7 +2371,7 @@ lateralview = {
 												}
 
 												blockoverride "income_text" {
-													raw_text = "[EconomyView.GetIncome('other')|2+=]@income!"
+													raw_text = "[Add_CFixedPoint(EconomyView.GetIncome('other'), Negate_CFixedPoint(GetPlayer.MakeScope.ScriptValue('pp_tavern_refund_last')))|2+=]@income!"
 												}
 											}
 
@@ -3215,7 +3215,7 @@ lateralview = {
 											budget_card = {
 												layoutpolicy_horizontal = expanding
 												size = { -1 30 }
-												visible = "[Or(Not(EqualTo_CFixedPoint(Min_CFixedPoint(Add_CFixedPoint(EconomyView.GetExpense('subsidize'), GetPlayer.MakeScope.ScriptValue('pp_tavern_subsidy_last')), '(CFixedPoint)0'), '(CFixedPoint)0')), EconomyView.UnusedMaintenanceSettingsVisible)]"
+												visible = "[Or(Not(EqualTo_CFixedPoint(Min_CFixedPoint(Add_CFixedPoint(Add_CFixedPoint(EconomyView.GetExpense('subsidize'), GetPlayer.MakeScope.ScriptValue('pp_tavern_subsidy_last')), GetPlayer.MakeScope.ScriptValue('pp_tavern_refund_last')), '(CFixedPoint)0'), '(CFixedPoint)0')), EconomyView.UnusedMaintenanceSettingsVisible)]"
 
 												tooltipwidget = {
 													ContextualTooltipType = {
@@ -3255,7 +3255,7 @@ lateralview = {
 												}
 
 												blockoverride "income_text" {
-													raw_text = "[Min_CFixedPoint(Add_CFixedPoint(EconomyView.GetExpense('subsidize'), GetPlayer.MakeScope.ScriptValue('pp_tavern_subsidy_last')), '(CFixedPoint)0')|2+=]@expense!"
+													raw_text = "[Min_CFixedPoint(Add_CFixedPoint(Add_CFixedPoint(EconomyView.GetExpense('subsidize'), GetPlayer.MakeScope.ScriptValue('pp_tavern_subsidy_last')), GetPlayer.MakeScope.ScriptValue('pp_tavern_refund_last')), '(CFixedPoint)0')|2+=]@expense!"
 												}
 											}
 

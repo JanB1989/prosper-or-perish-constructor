@@ -19258,6 +19258,8 @@ PP_RGO_CHIP_HELP: "The raw material this [location|e] produces. Its natural [rgo
   PP_TAVERN_SPONSOR_ALL_TT: "Sponsor every [ShowBuildingTypeName('tavern')|e] of the country. New ones are not sponsored until you press this again or use their own button."
   PP_TAVERN_SPONSOR_NONE: "End All"
   PP_TAVERN_SPONSOR_NONE_TT: "End the sponsorship of every [ShowBuildingTypeName('tavern')|e] of the country."
+  STATIC_MODIFIER_NAME_pp_tavern_refund: "Food Subsidies Balance"
+  STATIC_MODIFIER_DESC_pp_tavern_refund: "A sponsored [ShowBuildingTypeName('tavern')|e] is charged for a full month of supplies, even in a month it serves little. This pays back what it did not use, so the crown pays only the real loss. The Economy view shows that cost under $PP_TAVERN_SPONSOR_TITLE$."
  # pp_tea_garden_l_english.yml
 
 # >>> eu5-building-pipeline:tea_garden:localization

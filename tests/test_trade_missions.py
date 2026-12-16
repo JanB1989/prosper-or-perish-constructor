@@ -316,3 +316,17 @@ def test_only_large_naval_states_may_sail(plan: tm.Plan) -> None:
     assert "any_country" not in can_start
     assert "any_country" not in TRIGGERS.read_text(encoding="utf-8-sig")
     assert "navy_size" not in GEN_VALUES.read_text(encoding="utf-8-sig").split("pp_tm_ships_needed")[0]
+
+
+def test_presence_counts_only_merchant_houses_abroad():
+    """A foreign building counts as presence on a coast only if it is a merchant house (run 589c5242: the Papal
+    State's missionary building in Dadu made it present in China, its first mission went to Japan in 1414)."""
+    assert set(tm.MERCHANT_HOUSES) == set(HOUSES)
+    blocks = _blocks(GEN_TRIGGERS)
+    present = [k for k in blocks if k.startswith("pp_tm_present_")]
+    assert present
+    for key in present:
+        foreign = [e.value for e in _walk(blocks[key]) if e.key == "any_owned_foreign_building_location"]
+        assert len(foreign) == 1, key
+        types = {e.value for e in _walk(foreign[0]) if e.key == "building_type"}
+        assert types == {f"building_type:{h}" for h in HOUSES}, key

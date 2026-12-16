@@ -112,13 +112,20 @@ pp_tm_loc_japan_korea = {
 }
 
 # Country scope: present on the Atlantic and Northern Seas: an own or a subject's port there, a building of ours in a foreign
-# town there (merchant houses), or a mission that opened a house there (the variable stays).
+# town there (merchant houses only), or a mission that opened a house there (the variable stays).
 pp_tm_present_atlantic_europe = {
 	OR = {
 		has_variable = pp_tm_at_atlantic_europe
 		any_owned_location = { is_port = yes pp_tm_loc_atlantic_europe = yes }
 		any_subject = { any_owned_location = { is_port = yes pp_tm_loc_atlantic_europe = yes } }
-		any_owned_foreign_building_location = { pp_tm_loc_atlantic_europe = yes }
+		any_owned_foreign_building_location = {
+			pp_tm_loc_atlantic_europe = yes
+			OR = {
+				location_building_level = { building_type = building_type:trade_office owner = root value >= 1 }
+				location_building_level = { building_type = building_type:fondaco owner = root value >= 1 }
+				location_building_level = { building_type = building_type:hanseatic_kontor owner = root value >= 1 }
+			}
+		}
 	}
 }
 
@@ -158,13 +165,20 @@ pp_tm_frontier_atlantic_europe = {
 }
 
 # Country scope: present on the Mediterranean and the Black Sea: an own or a subject's port there, a building of ours in a foreign
-# town there (merchant houses), or a mission that opened a house there (the variable stays).
+# town there (merchant houses only), or a mission that opened a house there (the variable stays).
 pp_tm_present_mediterranean = {
 	OR = {
 		has_variable = pp_tm_at_mediterranean
 		any_owned_location = { is_port = yes pp_tm_loc_mediterranean = yes }
 		any_subject = { any_owned_location = { is_port = yes pp_tm_loc_mediterranean = yes } }
-		any_owned_foreign_building_location = { pp_tm_loc_mediterranean = yes }
+		any_owned_foreign_building_location = {
+			pp_tm_loc_mediterranean = yes
+			OR = {
+				location_building_level = { building_type = building_type:trade_office owner = root value >= 1 }
+				location_building_level = { building_type = building_type:fondaco owner = root value >= 1 }
+				location_building_level = { building_type = building_type:hanseatic_kontor owner = root value >= 1 }
+			}
+		}
 	}
 }
 
@@ -199,13 +213,20 @@ pp_tm_frontier_mediterranean = {
 }
 
 # Country scope: present on the Maghreb: an own or a subject's port there, a building of ours in a foreign
-# town there (merchant houses), or a mission that opened a house there (the variable stays).
+# town there (merchant houses only), or a mission that opened a house there (the variable stays).
 pp_tm_present_maghreb = {
 	OR = {
 		has_variable = pp_tm_at_maghreb
 		any_owned_location = { is_port = yes pp_tm_loc_maghreb = yes }
 		any_subject = { any_owned_location = { is_port = yes pp_tm_loc_maghreb = yes } }
-		any_owned_foreign_building_location = { pp_tm_loc_maghreb = yes }
+		any_owned_foreign_building_location = {
+			pp_tm_loc_maghreb = yes
+			OR = {
+				location_building_level = { building_type = building_type:trade_office owner = root value >= 1 }
+				location_building_level = { building_type = building_type:fondaco owner = root value >= 1 }
+				location_building_level = { building_type = building_type:hanseatic_kontor owner = root value >= 1 }
+			}
+		}
 	}
 }
 
@@ -235,13 +256,20 @@ pp_tm_frontier_maghreb = {
 }
 
 # Country scope: present on the Levant and Egypt: an own or a subject's port there, a building of ours in a foreign
-# town there (merchant houses), or a mission that opened a house there (the variable stays).
+# town there (merchant houses only), or a mission that opened a house there (the variable stays).
 pp_tm_present_levant_egypt = {
 	OR = {
 		has_variable = pp_tm_at_levant_egypt
 		any_owned_location = { is_port = yes pp_tm_loc_levant_egypt = yes }
 		any_subject = { any_owned_location = { is_port = yes pp_tm_loc_levant_egypt = yes } }
-		any_owned_foreign_building_location = { pp_tm_loc_levant_egypt = yes }
+		any_owned_foreign_building_location = {
+			pp_tm_loc_levant_egypt = yes
+			OR = {
+				location_building_level = { building_type = building_type:trade_office owner = root value >= 1 }
+				location_building_level = { building_type = building_type:fondaco owner = root value >= 1 }
+				location_building_level = { building_type = building_type:hanseatic_kontor owner = root value >= 1 }
+			}
+		}
 	}
 }
 
@@ -271,13 +299,20 @@ pp_tm_frontier_levant_egypt = {
 }
 
 # Country scope: present on the Guinea Coast: an own or a subject's port there, a building of ours in a foreign
-# town there (merchant houses), or a mission that opened a house there (the variable stays).
+# town there (merchant houses only), or a mission that opened a house there (the variable stays).
 pp_tm_present_west_africa = {
 	OR = {
 		has_variable = pp_tm_at_west_africa
 		any_owned_location = { is_port = yes pp_tm_loc_west_africa = yes }
 		any_subject = { any_owned_location = { is_port = yes pp_tm_loc_west_africa = yes } }
-		any_owned_foreign_building_location = { pp_tm_loc_west_africa = yes }
+		any_owned_foreign_building_location = {
+			pp_tm_loc_west_africa = yes
+			OR = {
+				location_building_level = { building_type = building_type:trade_office owner = root value >= 1 }
+				location_building_level = { building_type = building_type:fondaco owner = root value >= 1 }
+				location_building_level = { building_type = building_type:hanseatic_kontor owner = root value >= 1 }
+			}
+		}
 	}
 }
 
@@ -310,13 +345,20 @@ pp_tm_frontier_west_africa = {
 }
 
 # Country scope: present on the Cape and the Swahili Coast: an own or a subject's port there, a building of ours in a foreign
-# town there (merchant houses), or a mission that opened a house there (the variable stays).
+# town there (merchant houses only), or a mission that opened a house there (the variable stays).
 pp_tm_present_east_africa = {
 	OR = {
 		has_variable = pp_tm_at_east_africa
 		any_owned_location = { is_port = yes pp_tm_loc_east_africa = yes }
 		any_subject = { any_owned_location = { is_port = yes pp_tm_loc_east_africa = yes } }
-		any_owned_foreign_building_location = { pp_tm_loc_east_africa = yes }
+		any_owned_foreign_building_location = {
+			pp_tm_loc_east_africa = yes
+			OR = {
+				location_building_level = { building_type = building_type:trade_office owner = root value >= 1 }
+				location_building_level = { building_type = building_type:fondaco owner = root value >= 1 }
+				location_building_level = { building_type = building_type:hanseatic_kontor owner = root value >= 1 }
+			}
+		}
 	}
 }
 
@@ -353,13 +395,20 @@ pp_tm_frontier_east_africa = {
 }
 
 # Country scope: present on Arabia, the Red Sea and the Gulf: an own or a subject's port there, a building of ours in a foreign
-# town there (merchant houses), or a mission that opened a house there (the variable stays).
+# town there (merchant houses only), or a mission that opened a house there (the variable stays).
 pp_tm_present_arabia_gulf = {
 	OR = {
 		has_variable = pp_tm_at_arabia_gulf
 		any_owned_location = { is_port = yes pp_tm_loc_arabia_gulf = yes }
 		any_subject = { any_owned_location = { is_port = yes pp_tm_loc_arabia_gulf = yes } }
-		any_owned_foreign_building_location = { pp_tm_loc_arabia_gulf = yes }
+		any_owned_foreign_building_location = {
+			pp_tm_loc_arabia_gulf = yes
+			OR = {
+				location_building_level = { building_type = building_type:trade_office owner = root value >= 1 }
+				location_building_level = { building_type = building_type:fondaco owner = root value >= 1 }
+				location_building_level = { building_type = building_type:hanseatic_kontor owner = root value >= 1 }
+			}
+		}
 	}
 }
 
@@ -392,13 +441,20 @@ pp_tm_frontier_arabia_gulf = {
 }
 
 # Country scope: present on the Coasts of India: an own or a subject's port there, a building of ours in a foreign
-# town there (merchant houses), or a mission that opened a house there (the variable stays).
+# town there (merchant houses only), or a mission that opened a house there (the variable stays).
 pp_tm_present_india = {
 	OR = {
 		has_variable = pp_tm_at_india
 		any_owned_location = { is_port = yes pp_tm_loc_india = yes }
 		any_subject = { any_owned_location = { is_port = yes pp_tm_loc_india = yes } }
-		any_owned_foreign_building_location = { pp_tm_loc_india = yes }
+		any_owned_foreign_building_location = {
+			pp_tm_loc_india = yes
+			OR = {
+				location_building_level = { building_type = building_type:trade_office owner = root value >= 1 }
+				location_building_level = { building_type = building_type:fondaco owner = root value >= 1 }
+				location_building_level = { building_type = building_type:hanseatic_kontor owner = root value >= 1 }
+			}
+		}
 	}
 }
 
@@ -433,13 +489,20 @@ pp_tm_frontier_india = {
 }
 
 # Country scope: present on the Straits and the Spice Islands: an own or a subject's port there, a building of ours in a foreign
-# town there (merchant houses), or a mission that opened a house there (the variable stays).
+# town there (merchant houses only), or a mission that opened a house there (the variable stays).
 pp_tm_present_southeast_asia = {
 	OR = {
 		has_variable = pp_tm_at_southeast_asia
 		any_owned_location = { is_port = yes pp_tm_loc_southeast_asia = yes }
 		any_subject = { any_owned_location = { is_port = yes pp_tm_loc_southeast_asia = yes } }
-		any_owned_foreign_building_location = { pp_tm_loc_southeast_asia = yes }
+		any_owned_foreign_building_location = {
+			pp_tm_loc_southeast_asia = yes
+			OR = {
+				location_building_level = { building_type = building_type:trade_office owner = root value >= 1 }
+				location_building_level = { building_type = building_type:fondaco owner = root value >= 1 }
+				location_building_level = { building_type = building_type:hanseatic_kontor owner = root value >= 1 }
+			}
+		}
 	}
 }
 
@@ -470,13 +533,20 @@ pp_tm_frontier_southeast_asia = {
 }
 
 # Country scope: present on the Coasts of China: an own or a subject's port there, a building of ours in a foreign
-# town there (merchant houses), or a mission that opened a house there (the variable stays).
+# town there (merchant houses only), or a mission that opened a house there (the variable stays).
 pp_tm_present_china = {
 	OR = {
 		has_variable = pp_tm_at_china
 		any_owned_location = { is_port = yes pp_tm_loc_china = yes }
 		any_subject = { any_owned_location = { is_port = yes pp_tm_loc_china = yes } }
-		any_owned_foreign_building_location = { pp_tm_loc_china = yes }
+		any_owned_foreign_building_location = {
+			pp_tm_loc_china = yes
+			OR = {
+				location_building_level = { building_type = building_type:trade_office owner = root value >= 1 }
+				location_building_level = { building_type = building_type:fondaco owner = root value >= 1 }
+				location_building_level = { building_type = building_type:hanseatic_kontor owner = root value >= 1 }
+			}
+		}
 	}
 }
 
@@ -508,13 +578,20 @@ pp_tm_frontier_china = {
 }
 
 # Country scope: present on Japan and Korea: an own or a subject's port there, a building of ours in a foreign
-# town there (merchant houses), or a mission that opened a house there (the variable stays).
+# town there (merchant houses only), or a mission that opened a house there (the variable stays).
 pp_tm_present_japan_korea = {
 	OR = {
 		has_variable = pp_tm_at_japan_korea
 		any_owned_location = { is_port = yes pp_tm_loc_japan_korea = yes }
 		any_subject = { any_owned_location = { is_port = yes pp_tm_loc_japan_korea = yes } }
-		any_owned_foreign_building_location = { pp_tm_loc_japan_korea = yes }
+		any_owned_foreign_building_location = {
+			pp_tm_loc_japan_korea = yes
+			OR = {
+				location_building_level = { building_type = building_type:trade_office owner = root value >= 1 }
+				location_building_level = { building_type = building_type:fondaco owner = root value >= 1 }
+				location_building_level = { building_type = building_type:hanseatic_kontor owner = root value >= 1 }
+			}
+		}
 	}
 }
 

@@ -138,6 +138,10 @@ def vanilla_regions(vanilla: Path) -> set[str]:
     return names
 
 
+# Only these foreign buildings count as presence on a coast (a missionary building or an embassy does not).
+MERCHANT_HOUSES = ("trade_office", "fondaco", "hanseatic_kontor")
+
+
 def _num(value: float) -> str:
     text = f"{float(value):.{DECIMALS}f}".rstrip("0").rstrip(".")
     return text if text not in ("", "-0") else "0"
@@ -152,13 +156,21 @@ def render_triggers(plan: Plan) -> str:
     for c in plan.coasts:
         out += [
             f"# Country scope: present on {c.name}: an own or a subject's port there, a building of ours in a foreign",
-            "# town there (merchant houses), or a mission that opened a house there (the variable stays).",
+            "# town there (merchant houses only), or a mission that opened a house there (the variable stays).",
             f"pp_tm_present_{c.key} = {{",
             "\tOR = {",
             f"\t\thas_variable = pp_tm_at_{c.key}",
             f"\t\tany_owned_location = {{ is_port = yes pp_tm_loc_{c.key} = yes }}",
             f"\t\tany_subject = {{ any_owned_location = {{ is_port = yes pp_tm_loc_{c.key} = yes }} }}",
-            f"\t\tany_owned_foreign_building_location = {{ pp_tm_loc_{c.key} = yes }}",
+            "\t\tany_owned_foreign_building_location = {",
+            f"\t\t\tpp_tm_loc_{c.key} = yes",
+            "\t\t\tOR = {",
+            *[
+                f"\t\t\t\tlocation_building_level = {{ building_type = building_type:{h} owner = root value >= 1 }}"
+                for h in MERCHANT_HOUSES
+            ],
+            "\t\t\t}",
+            "\t\t}",
             "\t}",
             "}",
             "",

@@ -1,0 +1,521 @@
+﻿# PP: written by `uv run ppc little-ice-age apply` (src/prosper_or_perish_constructor/little_ice_age.py) from config/little_ice_age.toml; do not edit.
+
+pp_lia_far_north = {
+	game_data = {
+		category = location
+	}
+	local_wheat_output_modifier = -0.208 # 16 % of output x 1.3
+	local_millet_output_modifier = -0.2 # 16 % of output x 1.25
+	local_legumes_output_modifier = -0.115 # 10 % of output x 1.15
+	local_fruit_output_modifier = -0.125 # 10 % of output x 1.25
+	local_livestock_output_modifier = -0.06 # 8 % of output x 0.75
+	local_wool_output_modifier = -0.075 # 6 % of output x 1.25
+	local_fiber_crops_output_modifier = -0.125 # 10 % of output x 1.25
+	local_beeswax_output_modifier = -0.095 # 10 % of output x 0.95
+}
+
+pp_lia_scandinavia = {
+	game_data = {
+		category = location
+	}
+	local_wheat_output_modifier = -0.078 # 6 % of output x 1.3
+	local_millet_output_modifier = -0.075 # 6 % of output x 1.25
+	local_legumes_output_modifier = -0.057 # 5 % of output x 1.15
+	local_fruit_output_modifier = -0.075 # 6 % of output x 1.25
+	local_livestock_output_modifier = -0.03 # 4 % of output x 0.75
+	local_wool_output_modifier = -0.05 # 4 % of output x 1.25
+	local_fiber_crops_output_modifier = -0.075 # 6 % of output x 1.25
+	local_beeswax_output_modifier = -0.057 # 6 % of output x 0.95
+	local_fish_output_modifier = 0.037 # -3 % of output x 1.25
+}
+
+pp_lia_north_atlantic = {
+	game_data = {
+		category = location
+	}
+	local_wheat_output_modifier = -0.12 # 15 % of output x 0.8
+	local_livestock_output_modifier = -0.096 # 12 % of output x 0.8
+	local_wool_output_modifier = -0.08 # 10 % of output x 0.8
+	local_fish_output_modifier = -0.12 # 15 % of output x 0.8
+}
+
+pp_lia_scotland = {
+	game_data = {
+		category = location
+	}
+	local_wheat_output_modifier = -0.156 # 12 % of output x 1.3
+	local_millet_output_modifier = -0.15 # 12 % of output x 1.25
+	local_legumes_output_modifier = -0.092 # 8 % of output x 1.15
+	local_livestock_output_modifier = -0.1 # 8 % of output x 1.25
+	local_wool_output_modifier = -0.075 # 6 % of output x 1.25
+	local_fish_output_modifier = -0.037 # 3 % of output x 1.25
+}
+
+pp_lia_atlantic_isles = {
+	game_data = {
+		category = location
+	}
+	local_wheat_output_modifier = -0.052 # 4 % of output x 1.3
+	local_millet_output_modifier = -0.05 # 4 % of output x 1.25
+	local_legumes_output_modifier = -0.046 # 4 % of output x 1.15
+	local_potato_output_modifier = -0.037 # 3 % of output x 1.25
+	local_fruit_output_modifier = -0.062 # 5 % of output x 1.25
+	local_livestock_output_modifier = -0.05 # 4 % of output x 1.25
+	local_wool_output_modifier = -0.05 # 4 % of output x 1.25
+	local_fish_output_modifier = -0.037 # 3 % of output x 1.25
+}
+
+pp_lia_alps = {
+	game_data = {
+		category = location
+	}
+	local_wheat_output_modifier = -0.195 # 15 % of output x 1.3
+	local_millet_output_modifier = -0.188 # 15 % of output x 1.25
+	local_legumes_output_modifier = -0.115 # 10 % of output x 1.15
+	local_fruit_output_modifier = -0.125 # 10 % of output x 1.25
+	local_wine_output_modifier = -0.24 # 20 % of output x 1.2
+	local_livestock_output_modifier = -0.125 # 10 % of output x 1.25
+	local_wool_output_modifier = -0.075 # 6 % of output x 1.25
+}
+
+pp_lia_central_europe = {
+	game_data = {
+		category = location
+	}
+	local_wheat_output_modifier = -0.078 # 6 % of output x 1.3
+	local_millet_output_modifier = -0.075 # 6 % of output x 1.25
+	local_legumes_output_modifier = -0.057 # 5 % of output x 1.15
+	local_fruit_output_modifier = -0.088 # 7 % of output x 1.25
+	local_wine_output_modifier = -0.216 # 18 % of output x 1.2
+	local_livestock_output_modifier = -0.062 # 5 % of output x 1.25
+	local_wool_output_modifier = -0.037 # 3 % of output x 1.25
+	local_fiber_crops_output_modifier = -0.062 # 5 % of output x 1.25
+	local_beeswax_output_modifier = -0.038 # 4 % of output x 0.95
+}
+
+pp_lia_france = {
+	game_data = {
+		category = location
+	}
+	local_wheat_output_modifier = -0.105 # 7 % of output x 1.5
+	local_millet_output_modifier = -0.105 # 7 % of output x 1.5
+	local_legumes_output_modifier = -0.069 # 6 % of output x 1.15
+	local_maize_output_modifier = -0.084 # 6 % of output x 1.4
+	local_fruit_output_modifier = -0.1 # 8 % of output x 1.25
+	local_wine_output_modifier = -0.186 # 12 % of output x 1.55
+	local_olives_output_modifier = -0.225 # 15 % of output x 1.5
+	local_livestock_output_modifier = -0.062 # 5 % of output x 1.25
+	local_wool_output_modifier = -0.037 # 3 % of output x 1.25
+	local_fiber_crops_output_modifier = -0.062 # 5 % of output x 1.25
+	local_salt_output_modifier = -0.075 # 6 % of output x 1.25
+}
+
+pp_lia_baltic = {
+	game_data = {
+		category = location
+	}
+	local_wheat_output_modifier = -0.074 # 7 % of output x 1.05
+	local_millet_output_modifier = -0.074 # 7 % of output x 1.05
+	local_legumes_output_modifier = -0.063 # 6 % of output x 1.05
+	local_fruit_output_modifier = -0.063 # 6 % of output x 1.05
+	local_livestock_output_modifier = -0.053 # 5 % of output x 1.05
+	local_wool_output_modifier = -0.042 # 4 % of output x 1.05
+	local_fiber_crops_output_modifier = -0.063 # 6 % of output x 1.05
+	local_beeswax_output_modifier = -0.063 # 6 % of output x 1.05
+}
+
+pp_lia_russia_north = {
+	game_data = {
+		category = location
+	}
+	local_wheat_output_modifier = -0.169 # 13 % of output x 1.3
+	local_millet_output_modifier = -0.163 # 13 % of output x 1.25
+	local_legumes_output_modifier = -0.115 # 10 % of output x 1.15
+	local_livestock_output_modifier = -0.075 # 6 % of output x 1.25
+	local_wool_output_modifier = -0.062 # 5 % of output x 1.25
+}
+
+pp_lia_russia = {
+	game_data = {
+		category = location
+	}
+	local_wheat_output_modifier = -0.117 # 9 % of output x 1.3
+	local_millet_output_modifier = -0.112 # 9 % of output x 1.25
+	local_legumes_output_modifier = -0.081 # 7 % of output x 1.15
+	local_livestock_output_modifier = -0.062 # 5 % of output x 1.25
+	local_wool_output_modifier = -0.05 # 4 % of output x 1.25
+	local_fish_output_modifier = -0.025 # 2 % of output x 1.25
+}
+
+pp_lia_east_europe = {
+	game_data = {
+		category = location
+	}
+	local_wheat_output_modifier = -0.053 # 5 % of output x 1.05
+	local_millet_output_modifier = -0.053 # 5 % of output x 1.05
+	local_legumes_output_modifier = -0.053 # 5 % of output x 1.05
+	local_fruit_output_modifier = -0.053 # 5 % of output x 1.05
+	local_wine_output_modifier = -0.105 # 10 % of output x 1.05
+	local_livestock_output_modifier = -0.042 # 4 % of output x 1.05
+	local_wool_output_modifier = -0.032 # 3 % of output x 1.05
+	local_beeswax_output_modifier = -0.042 # 4 % of output x 1.05
+}
+
+pp_lia_steppes = {
+	game_data = {
+		category = location
+	}
+	local_wheat_output_modifier = -0.052 # 4 % of output x 1.3
+	local_millet_output_modifier = -0.05 # 4 % of output x 1.25
+	local_livestock_output_modifier = -0.075 # 6 % of output x 1.25
+	local_wool_output_modifier = -0.075 # 6 % of output x 1.25
+}
+
+pp_lia_balkans_caucasus = {
+	game_data = {
+		category = location
+	}
+	local_wheat_output_modifier = -0.052 # 4 % of output x 1.3
+	local_millet_output_modifier = -0.05 # 4 % of output x 1.25
+	local_legumes_output_modifier = -0.046 # 4 % of output x 1.15
+	local_fruit_output_modifier = -0.05 # 4 % of output x 1.25
+	local_wine_output_modifier = -0.06 # 5 % of output x 1.2
+	local_olives_output_modifier = -0.03 # 2 % of output x 1.5
+	local_livestock_output_modifier = -0.062 # 5 % of output x 1.25
+	local_wool_output_modifier = -0.062 # 5 % of output x 1.25
+	local_silk_output_modifier = -0.05 # 4 % of output x 1.25
+}
+
+pp_lia_italy = {
+	game_data = {
+		category = location
+	}
+	local_wheat_output_modifier = -0.039 # 3 % of output x 1.3
+	local_millet_output_modifier = -0.037 # 3 % of output x 1.25
+	local_rice_output_modifier = -0.042 # 3 % of output x 1.4
+	local_maize_output_modifier = -0.042 # 3 % of output x 1.4
+	local_fruit_output_modifier = -0.075 # 6 % of output x 1.25
+	local_wine_output_modifier = -0.06 # 5 % of output x 1.2
+	local_olives_output_modifier = -0.12 # 8 % of output x 1.5
+	local_livestock_output_modifier = -0.037 # 3 % of output x 1.25
+	local_wool_output_modifier = -0.025 # 2 % of output x 1.25
+}
+
+pp_lia_iberia = {
+	game_data = {
+		category = location
+	}
+	local_wheat_output_modifier = -0.026 # 2 % of output x 1.3
+	local_olives_output_modifier = -0.06 # 4 % of output x 1.5
+	local_wine_output_modifier = -0.036 # 3 % of output x 1.2
+	local_livestock_output_modifier = -0.025 # 2 % of output x 1.25
+	local_salt_output_modifier = -0.037 # 3 % of output x 1.25
+}
+
+pp_lia_anatolia = {
+	game_data = {
+		category = location
+	}
+	local_wheat_output_modifier = -0.117 # 9 % of output x 1.3
+	local_millet_output_modifier = -0.1 # 8 % of output x 1.25
+	local_rice_output_modifier = -0.056 # 4 % of output x 1.4
+	local_legumes_output_modifier = -0.069 # 6 % of output x 1.15
+	local_fruit_output_modifier = -0.075 # 6 % of output x 1.25
+	local_olives_output_modifier = -0.12 # 8 % of output x 1.5
+	local_livestock_output_modifier = -0.1 # 8 % of output x 1.25
+	local_wool_output_modifier = -0.1 # 8 % of output x 1.25
+	local_silk_output_modifier = -0.05 # 4 % of output x 1.25
+	local_cotton_output_modifier = -0.052 # 4 % of output x 1.3
+}
+
+pp_lia_levant = {
+	game_data = {
+		category = location
+	}
+	local_wheat_output_modifier = -0.13 # 10 % of output x 1.3
+	local_millet_output_modifier = -0.1 # 8 % of output x 1.25
+	local_rice_output_modifier = -0.056 # 4 % of output x 1.4
+	local_legumes_output_modifier = -0.069 # 6 % of output x 1.15
+	local_fruit_output_modifier = -0.037 # 3 % of output x 1.25
+	local_olives_output_modifier = -0.09 # 6 % of output x 1.5
+	local_livestock_output_modifier = -0.1 # 8 % of output x 1.25
+	local_wool_output_modifier = -0.1 # 8 % of output x 1.25
+	local_cotton_output_modifier = -0.052 # 4 % of output x 1.3
+}
+
+pp_lia_persia = {
+	game_data = {
+		category = location
+	}
+	local_wheat_output_modifier = -0.104 # 8 % of output x 1.3
+	local_millet_output_modifier = -0.075 # 6 % of output x 1.25
+	local_rice_output_modifier = -0.056 # 4 % of output x 1.4
+	local_legumes_output_modifier = -0.057 # 5 % of output x 1.15
+	local_fruit_output_modifier = -0.075 # 6 % of output x 1.25
+	local_livestock_output_modifier = -0.1 # 8 % of output x 1.25
+	local_wool_output_modifier = -0.1 # 8 % of output x 1.25
+	local_silk_output_modifier = -0.075 # 6 % of output x 1.25
+	local_cotton_output_modifier = -0.052 # 4 % of output x 1.3
+}
+
+pp_lia_egypt = {
+	game_data = {
+		category = location
+	}
+	local_wheat_output_modifier = -0.065 # 5 % of output x 1.3
+	local_millet_output_modifier = -0.062 # 5 % of output x 1.25
+	local_rice_output_modifier = -0.07 # 5 % of output x 1.4
+	local_legumes_output_modifier = -0.057 # 5 % of output x 1.15
+	local_sugar_output_modifier = -0.05 # 4 % of output x 1.25
+	local_livestock_output_modifier = -0.037 # 3 % of output x 1.25
+	local_cotton_output_modifier = -0.039 # 3 % of output x 1.3
+}
+
+pp_lia_southern_africa = {
+	game_data = {
+		category = location
+	}
+	local_millet_output_modifier = -0.1 # 8 % of output x 1.25
+	local_maize_output_modifier = -0.112 # 8 % of output x 1.4
+	local_wheat_output_modifier = -0.091 # 7 % of output x 1.3
+	local_legumes_output_modifier = -0.069 # 6 % of output x 1.15
+	local_livestock_output_modifier = -0.075 # 6 % of output x 1.25
+	local_wool_output_modifier = -0.075 # 6 % of output x 1.25
+}
+
+pp_lia_guinea = {
+	game_data = {
+		category = location
+	}
+	local_millet_output_modifier = -0.05 # 4 % of output x 1.25
+	local_maize_output_modifier = -0.056 # 4 % of output x 1.4
+	local_rice_output_modifier = -0.042 # 3 % of output x 1.4
+	local_legumes_output_modifier = -0.034 # 3 % of output x 1.15
+	local_livestock_output_modifier = -0.025 # 2 % of output x 1.25
+}
+
+pp_lia_western_india = {
+	game_data = {
+		category = location
+	}
+	local_millet_output_modifier = -0.05 # 4 % of output x 1.25
+	local_wheat_output_modifier = -0.052 # 4 % of output x 1.3
+	local_rice_output_modifier = -0.042 # 3 % of output x 1.4
+	local_legumes_output_modifier = -0.034 # 3 % of output x 1.15
+	local_cotton_output_modifier = -0.052 # 4 % of output x 1.3
+	local_livestock_output_modifier = -0.037 # 3 % of output x 1.25
+}
+
+pp_lia_indonesia = {
+	game_data = {
+		category = location
+	}
+	local_rice_output_modifier = -0.056 # 4 % of output x 1.4
+	local_millet_output_modifier = -0.037 # 3 % of output x 1.25
+	local_maize_output_modifier = -0.042 # 3 % of output x 1.4
+	local_livestock_output_modifier = -0.025 # 2 % of output x 1.25
+}
+
+pp_lia_korea = {
+	game_data = {
+		category = location
+	}
+	local_wheat_output_modifier = -0.096 # 12 % of output x 0.8
+	local_millet_output_modifier = -0.096 # 12 % of output x 0.8
+	local_rice_output_modifier = -0.08 # 10 % of output x 0.8
+	local_legumes_output_modifier = -0.08 # 10 % of output x 0.8
+	local_fruit_output_modifier = -0.064 # 8 % of output x 0.8
+	local_livestock_output_modifier = -0.096 # 12 % of output x 0.8
+	local_wool_output_modifier = -0.08 # 10 % of output x 0.8
+	local_cotton_output_modifier = -0.064 # 8 % of output x 0.8
+	local_silk_output_modifier = -0.04 # 5 % of output x 0.8
+}
+
+pp_lia_north_asia = {
+	game_data = {
+		category = location
+	}
+	local_wheat_output_modifier = -0.12 # 12 % of output x 1
+	local_millet_output_modifier = -0.1 # 10 % of output x 1
+	local_rice_output_modifier = -0.08 # 8 % of output x 1
+	local_legumes_output_modifier = -0.1 # 10 % of output x 1
+	local_fruit_output_modifier = -0.08 # 8 % of output x 1
+	local_livestock_output_modifier = -0.07 # 7 % of output x 1
+	local_wool_output_modifier = -0.07 # 7 % of output x 1
+	local_fur_output_modifier = 0.04 # -4 % of output x 1
+}
+
+pp_lia_north_china = {
+	game_data = {
+		category = location
+	}
+	local_wheat_output_modifier = -0.07 # 7 % of output x 1
+	local_millet_output_modifier = -0.06 # 6 % of output x 1
+	local_rice_output_modifier = -0.02 # 2 % of output x 1
+	local_maize_output_modifier = -0.05 # 5 % of output x 1
+	local_legumes_output_modifier = -0.05 # 5 % of output x 1
+	local_fruit_output_modifier = -0.08 # 8 % of output x 1
+	local_livestock_output_modifier = -0.03 # 3 % of output x 1
+	local_wool_output_modifier = -0.03 # 3 % of output x 1
+	local_cotton_output_modifier = -0.06 # 6 % of output x 1
+	local_silk_output_modifier = -0.05 # 5 % of output x 1
+	local_fish_output_modifier = -0.03 # 3 % of output x 1
+}
+
+pp_lia_east_china = {
+	game_data = {
+		category = location
+	}
+	local_wheat_output_modifier = -0.098 # 7 % of output x 1.4
+	local_millet_output_modifier = -0.05 # 4 % of output x 1.25
+	local_rice_output_modifier = -0.064 # 4 % of output x 1.6
+	local_legumes_output_modifier = -0.046 # 4 % of output x 1.15
+	local_fruit_output_modifier = -0.312 # 25 % of output x 1.25
+	local_tea_output_modifier = -0.075 # 6 % of output x 1.25
+	local_silk_output_modifier = -0.05 # 4 % of output x 1.25
+	local_sugar_output_modifier = -0.1 # 8 % of output x 1.25
+	local_cotton_output_modifier = -0.065 # 5 % of output x 1.3
+	local_livestock_output_modifier = -0.032 # 2 % of output x 1.6
+	local_wool_output_modifier = -0.025 # 2 % of output x 1.25
+	local_fish_output_modifier = -0.025 # 2 % of output x 1.25
+}
+
+pp_lia_south_china = {
+	game_data = {
+		category = location
+	}
+	local_rice_output_modifier = -0.056 # 4 % of output x 1.4
+	local_wheat_output_modifier = -0.039 # 3 % of output x 1.3
+	local_millet_output_modifier = -0.037 # 3 % of output x 1.25
+	local_maize_output_modifier = -0.056 # 4 % of output x 1.4
+	local_fruit_output_modifier = -0.15 # 12 % of output x 1.25
+	local_sugar_output_modifier = -0.1 # 8 % of output x 1.25
+	local_tea_output_modifier = -0.05 # 4 % of output x 1.25
+	local_silk_output_modifier = -0.037 # 3 % of output x 1.25
+	local_cotton_output_modifier = -0.039 # 3 % of output x 1.3
+}
+
+pp_lia_inner_asia = {
+	game_data = {
+		category = location
+	}
+	local_wheat_output_modifier = -0.052 # 4 % of output x 1.3
+	local_millet_output_modifier = -0.05 # 4 % of output x 1.25
+	local_rice_output_modifier = -0.042 # 3 % of output x 1.4
+	local_maize_output_modifier = -0.07 # 5 % of output x 1.4
+	local_legumes_output_modifier = -0.034 # 3 % of output x 1.15
+	local_fruit_output_modifier = -0.05 # 4 % of output x 1.25
+	local_tea_output_modifier = -0.037 # 3 % of output x 1.25
+	local_silk_output_modifier = -0.037 # 3 % of output x 1.25
+	local_cotton_output_modifier = -0.039 # 3 % of output x 1.3
+	local_livestock_output_modifier = -0.05 # 4 % of output x 1.25
+	local_wool_output_modifier = -0.05 # 4 % of output x 1.25
+}
+
+pp_lia_tohoku = {
+	game_data = {
+		category = location
+	}
+	local_rice_output_modifier = -0.151 # 12 % of output x 1.26
+	local_wheat_output_modifier = -0.064 # 6 % of output x 1.06
+	local_millet_output_modifier = -0.1 # 8 % of output x 1.25
+	local_legumes_output_modifier = -0.069 # 6 % of output x 1.15
+	local_livestock_output_modifier = -0.025 # 2 % of output x 1.25
+}
+
+pp_lia_japan = {
+	game_data = {
+		category = location
+	}
+	local_rice_output_modifier = -0.025 # 2 % of output x 1.26
+	local_wheat_output_modifier = -0.021 # 2 % of output x 1.06
+	local_millet_output_modifier = -0.025 # 2 % of output x 1.25
+	local_fruit_output_modifier = -0.037 # 3 % of output x 1.25
+	local_silk_output_modifier = -0.037 # 3 % of output x 1.25
+	local_tea_output_modifier = -0.025 # 2 % of output x 1.25
+	local_cotton_output_modifier = -0.026 # 2 % of output x 1.3
+}
+
+pp_lia_canada = {
+	game_data = {
+		category = location
+	}
+	local_maize_output_modifier = -0.168 # 12 % of output x 1.4
+	local_wheat_output_modifier = -0.104 # 8 % of output x 1.3
+	local_legumes_output_modifier = -0.092 # 8 % of output x 1.15
+	local_fruit_output_modifier = -0.125 # 10 % of output x 1.25
+	local_livestock_output_modifier = -0.062 # 5 % of output x 1.25
+	local_fish_output_modifier = -0.062 # 5 % of output x 1.25
+	local_fur_output_modifier = 0.062 # -5 % of output x 1.25
+}
+
+pp_lia_east_coast = {
+	game_data = {
+		category = location
+	}
+	local_maize_output_modifier = -0.07 # 5 % of output x 1.4
+	local_wheat_output_modifier = -0.065 # 5 % of output x 1.3
+	local_legumes_output_modifier = -0.046 # 4 % of output x 1.15
+	local_livestock_output_modifier = -0.037 # 3 % of output x 1.25
+	local_fish_output_modifier = -0.037 # 3 % of output x 1.25
+	local_tobacco_output_modifier = -0.037 # 3 % of output x 1.25
+	local_fur_output_modifier = 0.037 # -3 % of output x 1.25
+}
+
+pp_lia_aridoamerica = {
+	game_data = {
+		category = location
+	}
+	local_maize_output_modifier = -0.14 # 10 % of output x 1.4
+	local_wheat_output_modifier = -0.065 # 5 % of output x 1.3
+	local_legumes_output_modifier = -0.092 # 8 % of output x 1.15
+	local_livestock_output_modifier = -0.062 # 5 % of output x 1.25
+	local_cotton_output_modifier = -0.065 # 5 % of output x 1.3
+}
+
+pp_lia_great_plains = {
+	game_data = {
+		category = location
+	}
+	local_maize_output_modifier = -0.112 # 8 % of output x 1.4
+	local_fur_output_modifier = 0.037 # -3 % of output x 1.25
+}
+
+pp_lia_alaska = {
+	game_data = {
+		category = location
+	}
+	local_wild_game_output_modifier = -0.062 # 5 % of output x 1.25
+	local_fur_output_modifier = 0.062 # -5 % of output x 1.25
+}
+
+pp_lia_mesoamerica = {
+	game_data = {
+		category = location
+	}
+	local_maize_output_modifier = -0.098 # 7 % of output x 1.4
+	local_wheat_output_modifier = -0.104 # 8 % of output x 1.3
+	local_legumes_output_modifier = -0.069 # 6 % of output x 1.15
+	local_livestock_output_modifier = -0.037 # 3 % of output x 1.25
+	local_sugar_output_modifier = -0.037 # 3 % of output x 1.25
+}
+
+pp_lia_andes = {
+	game_data = {
+		category = location
+	}
+	local_maize_output_modifier = -0.112 # 8 % of output x 1.4
+	local_potato_output_modifier = -0.05 # 4 % of output x 1.25
+	local_wheat_output_modifier = -0.065 # 5 % of output x 1.3
+	local_legumes_output_modifier = -0.046 # 4 % of output x 1.15
+	local_livestock_output_modifier = -0.037 # 3 % of output x 1.25
+	local_wine_output_modifier = -0.06 # 5 % of output x 1.2
+}
+
+pp_lia_colombia = {
+	game_data = {
+		category = location
+	}
+	local_maize_output_modifier = -0.056 # 4 % of output x 1.4
+	local_potato_output_modifier = -0.062 # 5 % of output x 1.25
+}

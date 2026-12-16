@@ -532,6 +532,20 @@ def _build_parser() -> argparse.ArgumentParser:
         "current and vanilla matches the pins; pin records the vanilla files read (tests/disaster_vanilla_pins.csv).",
     )
     disasters.add_argument("--verbose", action="store_true", help="also print every disaster's class and reason.")
+    lia = _add_command(
+        subcommands,
+        "little-ice-age",
+        "Little Ice Age by region and good: a same-path copy of vanilla's situation that gives each location its zone's "
+        "output modifier (config/little_ice_age.toml, little_ice_age.py).",
+        _little_ice_age,
+    )
+    lia.add_argument(
+        "action",
+        choices=("apply", "check", "pin"),
+        help="apply writes the situation copy, the zone modifiers, trigger and text; check reports whether they are "
+        "current and vanilla matches the pin; pin records vanilla's file (tests/little_ice_age_vanilla_pins.csv).",
+    )
+    lia.add_argument("--verbose", action="store_true", help="also print every zone's lines.")
     advance_cost = _add_command(
         subcommands,
         "advance-cost",
@@ -1767,6 +1781,32 @@ def _disasters(args: argparse.Namespace, extra: Sequence[str], repo: Path, proje
     return 1 if check and (result.changed or result.removed or moved) else 0
 
 
+def _little_ice_age(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
+    if extra:
+        raise SystemExit("little-ice-age does not accept extra arguments.")
+    from prosper_or_perish_constructor import little_ice_age as lia
+
+    if args.action == "pin":
+        print(f"Little Ice Age pin: {lia.write_pin(repo, project)} recorded in {lia.PINS_PATH}.")
+        return 0
+    check = args.action == "check"
+    result = lia.apply(repo, project, _project_mod_root(repo, project), write=not check)
+    if args.verbose:
+        config = lia.load(repo)
+        for zone in config.zones:
+            lines = ", ".join(f"{good} {value:g}" for good, value in zone.lines(config.multiplier))
+            print(f"{zone.key} ({zone.name}{', cold' if zone.cold else ''}): {lines}")
+    print(lia.summary(result, check=check))
+    from prosper_or_perish_constructor.cap_tooltips import game_root
+    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
+
+    moved = lia.read_pin(repo) != lia.current_pin(game_root(vanilla_root(repo, project)))
+    if moved:
+        print("Vanilla's situations/little_ice_age.txt changed since the review: port it (little_ice_age.replacements), "
+              "then ppc little-ice-age apply and ppc little-ice-age pin.")
+    return 1 if check and (result.changed or moved) else 0
+
+
 def _blockade(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
     if extra:
         raise SystemExit("blockade does not accept extra arguments.")
@@ -2639,6 +2679,9 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
 
     print(disaster_growing_pain.summary(
         disaster_growing_pain.apply(repo, project, mod_root, vanilla_root(repo, project))), flush=True)
+    from prosper_or_perish_constructor import little_ice_age  # writes text: before loc_replace and loc_languages
+
+    print(little_ice_age.summary(little_ice_age.apply(repo, project, mod_root, vanilla_root(repo, project))), flush=True)
     from prosper_or_perish_constructor import advance_research_cost  # after the ladder: it reads the ladder's costs
 
     print(advance_research_cost.summary(*advance_research_cost.apply(repo, project, mod_root, vanilla_root(repo, project))),

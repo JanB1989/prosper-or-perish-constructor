@@ -3758,7 +3758,7 @@ Rules for new work:
 
 ## Population Report in the Console (2026-12-16, Jan: the pop data command never gives him the sums)
 
-Observer mode has no country, so an event popup never shows there. The command for an observer is
+Observer mode has no country, so an event popup never shows there. The command for an observer is (rewritten the same evening, see the last paragraph of this section)
 the console run file `run pp_pop.txt`: it writes the same table to the error log, one line per
 region prefixed `PPPOP` (filter it with `grep PPPOP error.log`), and is self-contained -- it carries
 the start values as literals and uses no mod scripted effect, so it runs in any build and in a
@@ -3786,3 +3786,5 @@ moment the baseline instead. Population counts every location of the geography, 
   `main_menu/localization/english/pp_population_report_l_english.yml`.
 - The report uses the game's own geography scopes, so it does not touch the `pp_pop_baseline`
   variables the population-delta map modes read.
+
+Same evening (Jan: it should just show in the console): `run pp_pop.txt` now prints the table in the console itself. The console prints a run file's effect description before it executes it, so the file holds only `custom_tooltip` lines; each number is computed live in the text (`sContinent` / `sSubContinent` .MakeScope.ScriptValue of the vanilla script value `best_capital_for_colony`, which is `value = population`, with `Divide_/Subtract_/Multiply_CFixedPoint` and literal `(CFixedPoint)` arguments). Nothing is stored or logged; `pp_pop_base.txt` is gone. The start values are the 1337 reference sums.

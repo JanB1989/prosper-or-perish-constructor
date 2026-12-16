@@ -463,3 +463,26 @@ def test_staple_farms_keep_their_crews_at_low_stores(table: crop_farms.CropTable
                         worst.append((round(profit, 4), building, land, harvest, months))
     losing = [row for row in worst if row[0] < 0]
     assert losing == [], losing[:10]
+
+
+def test_upper_tiers_stop_where_the_line_has_no_hands(table: crop_farms.CropTable) -> None:
+    """2026-12-16 (Jan): the engine skips its worker check while a predecessor stands, so an upgrade line could stack
+    levels nobody works (Venice 1832: model farms 7.6 M places, 1.7 M workers). Every tier above the first carries a
+    veto on its staffing value, the value counts the whole line's workers and the tier's places with what is under
+    construction, and the upgrade bonus needs the same room."""
+    values = crop_farms.render_staffing_values(table)
+    for crop in table.crops:
+        line = [table.building(crop, tier) for tier in crop_farms.TIERS]
+        for tier in crop_farms.TIERS[1:]:
+            building = table.building(crop, tier)
+            name = crop_farms.staffing_value(building)
+            body = _blueprint(building)["building"]["body"]
+            assert f"if = {{ limit = {{ {name} <= 0 }} multiply = 0 subtract = " in body
+            assert f"{name} > 0 }} add = " in body
+            block = values.split(f"\n{name} = {{\n", 1)[1].split("\n}\n", 1)[0]
+            assert block.startswith("\tvalue = pp_subsistence_peasants\n")
+            assert all(f"building_type = building_type:{other}" in block.split("\n")[1] for other in line)
+            size = crop_farms._num(float(table.tier_value("tier_employment_size", tier)))
+            assert f"limit = {{ building_type = building_type:{building} }}" in block
+            assert f"subtract = {{ value = building_levels_under_construction multiply = {size} }}" in block
+        assert f"\n{crop_farms.staffing_value(line[0])} = {{" not in values   # the first tier keeps the plain no-hands rule

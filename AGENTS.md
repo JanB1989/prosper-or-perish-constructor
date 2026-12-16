@@ -3822,3 +3822,23 @@ also working with establishment, so that we can have it stable").
   and the profit floor). `script_eval.py` reads `province ?=`, `var:`, `has_variable`, market prices and
   `any_buildings_in_location`.
 - Measurements: `pp_workspace/grange_controller_2026-12-16` (`measure.py`, `capacity_bind.py`).
+
+## Farm Upgrades Need Hands (2026-12-16, Jan; build and touched suites pass, not tested in game)
+
+Why: in run 5587f7ce Venice held 3,474 model farm levels in 1832 (7.6 M peasant places, 1.7 M workers, 6.0 M people in
+the country); world-wide model farms stood 49 % empty, the lower tiers 17-24 %. Simontornya 1822: 4.7k peasants, none
+idle, 35 model farm levels queued while the old wheat farm stood. The engine's worker check (1,000 idle peasants and
+laborers) is skipped whole while an `obsolete` predecessor of the type stands in the location, so during an upgrade the
+AI can stack levels of the new tier; the farm weight's "no hands" veto had the same exemption; queued orders are never
+re-checked.
+
+Rule (Jan: an upgrade moves the line's workers into the new tier; once the new tier holds them all, the next one makes
+no sense, one at most): `crop_farms.py` writes `script_values/pp_crop_farm_staffing.txt`, location-scope
+`pp_cf_spare_<tier 1-3 building>` = subsistence peasants + `building_employed_amount` of every tier of the crop line -
+this tier's `building_employment_size_amount` - its `building_levels_under_construction` x the tier's employment size
+(thousands). Every tier above the first: veto (x0, -10000, after the finalize terms) at `pp_cf_spare <= 0`, and the
+upgrade weight (+200) only at `> 0` (was: 250 subsistence peasants). The first tier keeps the plain no-hands rule. Replay
+on the run's 1822 save: 388 of Venice's 425 upper-tier farm buildings and 98 of its 140 queued levels on them fall under
+the veto; Sremska Mitrovica (41.7k idle) passes. Orders already queued in a running game are still built. The veto is
+-10000 on the engine's scale (score / 2^30; farm candidates median 42, 90th percentile 196, starving provinces up to
+1e8, where it does not hold). `tests/test_crop_farms.py::test_upper_tiers_stop_where_the_line_has_no_hands`.

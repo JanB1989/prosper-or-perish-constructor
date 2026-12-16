@@ -44,16 +44,19 @@ ai_construct_weight = {
     # hands: the more subsistence peasants live here, the more a farm is wanted
     add = { value = pp_subsistence_peasants divide = 5 max = 1 multiply = 100 }
     # upgrade where a lower tier of the line stands ([age_food] upgrade_weight): the engine scores a replacement
-    # with a near-zero upgrade utility, so the weight carries it; only where subsistence peasants can take the
-    # places the upgrade adds
-    if = { limit = { OR = { has_building = building_type:millet_farm } pp_subsistence_peasants >= 0.25 } add = 200 }
+    # with a near-zero upgrade utility, so the weight carries it; only while the line's workers and the
+    # subsistence peasants can fill this tier's places (staffing_value)
+    if = { limit = { OR = { has_building = building_type:millet_farm } pp_cf_spare_millet_farmstead > 0 } add = 200 }
     divide = { value = scope:owner.monthly_income_total add = 10 }
     # the AI answers a low province store (pp_food_urgency_weight, flat)
     add = pp_food_urgency_weight
     add = pp_pb_millet_farmstead
     add = pp_market_short_millet
-    # no hands: where no subsistence peasants are left the AI adds no farm level (an upgrade is judged above)
+    # no hands: where no subsistence peasants are left the AI adds no farm level (an upgrade: the next rule)
     if = { limit = { pp_subsistence_peasants < 0.25 NOR = { has_building = building_type:millet_farm } } multiply = 0 subtract = 10000 }
+    # no hands for the upgrade: once this tier's places (built and under construction) reach the workers of the
+    # whole line plus the subsistence peasants, no further level or upgrade of the tier
+    if = { limit = { pp_cf_spare_millet_farmstead <= 0 } multiply = 0 subtract = 10000 }
 }
 
 unique_production_methods = {

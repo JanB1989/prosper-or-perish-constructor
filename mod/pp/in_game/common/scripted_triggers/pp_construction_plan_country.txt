@@ -327,7 +327,7 @@ pp_cplan_right_allow_constantinopolitan_silk_monopoly_rights = {
 		custom_tooltip = {
 			text = constantinopolitan_silk_monopoly_rights_tt
 			this = location:constantinople
-			is_full_expanded_rgo = yes
+			goods_output = { goods = goods:silk value >= 0.15 }
 		}
 	}
 }

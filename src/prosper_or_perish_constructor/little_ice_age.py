@@ -99,6 +99,9 @@ class Crisis:
     weather: dict[str, tuple[float, float]]   # kind -> (weight of a fresh roll, factor on every area's chance)
     weather_repeat: float                      # chance (%) that a hard or terrible year repeats
     region: tuple[float, float]                # spared / exposed factor, even odds
+    store_low: float = 6.0                     # remedies: stored months below which a struck province may be helped
+    aid_taker: float = 3.0                     # food aid: the receiver's store is below this many months
+    aid_giver: float = 12.0                    # food aid: the giver's store is above this many months
 
 
 @dataclass
@@ -132,7 +135,9 @@ def load(repo: Path) -> Config:
     crisis = Crisis(month=int(c["month"]), drought_year_loss=float(c["drought_year_loss"]), frost_years=int(c["frost_years"]),
                     frost_year_cap=float(raw["method"]["cold_temperate_cap"]), sea_years=int(c["sea_years"]),
                     weather={k: (float(v["weight"]), float(v["factor"])) for k, v in c["weather"].items()},
-                    weather_repeat=float(c["weather_repeat"]), region=(float(c["region"][0]), float(c["region"][1])))
+                    weather_repeat=float(c["weather_repeat"]), region=(float(c["region"][0]), float(c["region"][1])),
+                    store_low=float(raw["remedies"]["store_low_months"]), aid_taker=float(raw["remedies"]["aid_taker_months"]),
+                    aid_giver=float(raw["remedies"]["aid_giver_months"]))
     if tuple(crisis.weather) != KINDS:
         raise LiaError(f"[crisis.weather] must be {KINDS} in this order")
     return Config(goods=goods, multiplier=read_multipliers(repo), locations=read_locations(repo, float(mod["round"])),
@@ -317,7 +322,7 @@ def simulate(config: Config, regions: dict[str, str], years: int, seed: int) -> 
         if not (kind != "mild" and rng.random() < c.weather_repeat / 100):
             kind = rng.choices(KINDS, weights)[0]
         w = c.weather[kind][1]
-        luck = {r: rng.choice(c.region) for r in set(regions.values()) | {""}}
+        luck = {r: rng.choice(c.region) for r in sorted(set(regions.values()) | {""})}
         for area, (pc, pd) in chances.items():
             f = w * luck[regions.get(area, "")]
             counts[area][0] += rng.random() * 100 < min(100.0, pc * f)
@@ -377,7 +382,14 @@ def triggers_text(config: Config) -> str:
             "# A location the Little Ice Age can strike.\n"
             f"{RISK} = {{\n\tOR = {{\n\t\thas_variable = {BITTER}\n\t\thas_variable = {DRY}\n\t}}\n}}\n\n"
             "# A province with a failed harvest this year (province scope; the remedies read it).\n"
-            f"pp_lia_failed_province = {{\n\tany_location_in_province = {{ {TRIGGER} = yes }}\n}}\n")
+f"pp_lia_failed_province = {{\n\tany_location_in_province = {{ {TRIGGER} = yes }}\n}}\n\n"
+            "# The province's store in stored months, as the player sees it (province variable pp_stored_food_months =\n"
+            "# months + 100, kept by the monthly store refresh). Province scope; [remedies] in config/little_ice_age.toml.\n"
+            + "".join(f"{name} = {{\n\thas_variable = pp_stored_food_months\n\tvar:pp_stored_food_months {op} "
+                      f"{_fmt(100 + months, 2)}\n}}\n"
+                      for name, op, months in (("pp_lia_store_low", "<", config.crisis.store_low),
+                                               ("pp_lia_store_empty", "<", config.crisis.aid_taker),
+                                               ("pp_lia_store_full", ">", config.crisis.aid_giver))))
 
 
 def values_text(config: Config) -> str:
@@ -498,11 +510,11 @@ def replacements(config: Config, vanilla: str) -> list[tuple[str, str]]:
          "\t\t\tcustom_tooltip = pp_lia_risk_tt"),
         ("\t\telse_if = {\n\t\t\tlimit = {\t\n\t\t\t\tarea = {\n\t\t\t\t\thas_extended_winter = yes\n\t\t\t\t}\n\t\t\t}\n"
          "\t\t\tvalue = define:NMapColors|MAP_COLOR_HIGH",
-         f"\t\telse_if = {{\n\t\t\tlimit = {{ {TRIGGER} = yes }}\n\t\t\tvalue = define:NMapColors|MAP_COLOR_HIGH\n\t\t}}\n"
-         f"\t\telse_if = {{\n\t\t\tlimit = {{ {RISK} = yes }}\n\t\t\tvalue = define:NMapColors|MAP_COLOR_LOW"),
+         f"\t\telse_if = {{\n\t\t\tlimit = {{ {TRIGGER} = yes }}\n\t\t\tvalue = define:NMapColors|MAP_COLOR_LOW\n\t\t}}\n"
+         f"\t\telse_if = {{\n\t\t\tlimit = {{ {RISK} = yes }}\n\t\t\tvalue = define:NMapColors|MAP_COLOR_MID"),
         ('\tlegend_key = { \n\t\tdesc = "STATIC_MODIFIER_NAME_harsh_winters_modifier"\n\t\tcolor = define:NMapColors|MAP_COLOR_HIGH\n\t}',
-         '\tlegend_key = { \n\t\tdesc = "PP_LIA_LEGEND"\n\t\tcolor = define:NMapColors|MAP_COLOR_HIGH\n\t}\n'
-         '\tlegend_key = { \n\t\tdesc = "PP_LIA_LEGEND_RISK"\n\t\tcolor = define:NMapColors|MAP_COLOR_LOW\n\t}'),
+         '\tlegend_key = { \n\t\tdesc = "PP_LIA_LEGEND"\n\t\tcolor = define:NMapColors|MAP_COLOR_LOW\n\t}\n'
+         '\tlegend_key = { \n\t\tdesc = "PP_LIA_LEGEND_RISK"\n\t\tcolor = define:NMapColors|MAP_COLOR_MID\n\t}'),
         ("\ton_monthly = {\n", "\ton_monthly = {\n\t\t# PP: the year's weather and failed harvests, once a year\n"
          f"\t\tif = {{\n\t\t\tlimit = {{ current_month = {config.crisis.month} }}\n\t\t\t{YEAR} = yes\n\t\t}}\n"),
     ]

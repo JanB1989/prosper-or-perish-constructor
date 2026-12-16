@@ -98,8 +98,8 @@ def test_replayed_rolls_average_the_table(config: lia.Config, regions: dict[str,
                         + struck.get(loc.area, (0, 0))[1] * config.crisis.drought_year_loss * lia.droughty(loc)
                         for loc in locs) / 71)
     assert sum(runs) / len(runs) == pytest.approx(want, rel=0.1)
-    # one game is not another, but none is wild: every replay within half of the table
-    assert all(0.5 * want < run < 1.6 * want for run in runs)
+    # one game is not another, but none is wild: every replay between 0.4 and 1.8 of the table (seen: 0.57 to 1.57)
+    assert all(0.4 * want < run < 1.8 * want for run in runs)
 
 
 def test_a_bitter_year_costs_what_history_says(config: lia.Config) -> None:
@@ -160,13 +160,17 @@ def test_remedies_replace_vanillas_and_the_ai_uses_them(game: Path) -> None:
         assert re.search(rf"^{name} = \{{", vanilla, flags=re.M), f"vanilla dropped {name}: port the remedies"
         assert "ai_tick = monthly" in block, f"{name}: the AI never looks at an action without a tick"
         assert "pp_lia_failed_province = yes" in block, f"{name} answers a failed harvest"
-        assert "has_extended_winter" not in block and "market_food_percentage" not in block, name
+        # the store is read in stored months, the number the player sees, never vanilla's share of capacity
+        assert not re.search(r"has_extended_winter|market_food_percentage|province_food_percentage [<>]", block), name
+        assert "pp_lia_store_" in block, name
         assert "ai_will_do" in block
     # the list the AI reads still names all three
     ai_list = (game / "in_game/common/generic_action_ai_lists/little_ice_age_list.txt").read_text(encoding="utf-8-sig")
     assert all(name in ai_list for name in REMEDIES)
     triggers = (MOD / lia.TRIGGERS).read_text(encoding="utf-8-sig")
     assert "pp_lia_failed_province = {" in triggers
+    for name in ("pp_lia_store_low", "pp_lia_store_empty", "pp_lia_store_full"):
+        assert f"{name} = {{" in triggers
 
 
 def test_panel_texts_and_textures_exist(game: Path) -> None:

@@ -2,7 +2,8 @@
 # docstring, AGENTS.md "Little Ice Age"). REPLACE copies of vanilla's three situation actions
 # (generic_actions/little_ice_age_actions.txt; port them on game updates). What changed:
 # - they answer a FAILED HARVEST (pp_lia_failed_province) and a low province store, not vanilla's extended winter and
-#   market food (PP's food is the province store);
+#   market food, and they read the store in stored months, the number PP shows the player
+#   (pp_lia_store_low / _empty / _full, scripted_triggers/pp_little_ice_age_triggers.txt);
 # - Ration the Stores targets one province (vanilla: a market) for two years at government power (vanilla: stability);
 # - Send Food Aid moves food between any two of our provinces of one region and the AI looks for it (vanilla gave the
 #   AI no tick, so it never sent any);
@@ -18,7 +19,7 @@ REPLACE:enforce_rationing_policies = {
 		scope:actor = {
 			any_province = {
 				pp_lia_failed_province = yes
-				province_food_percentage < 0.5
+				pp_lia_store_low = yes
 				NOT = { any_location_in_province = { has_location_modifier = enforced_rationing_policy } }
 			}
 		}
@@ -56,7 +57,7 @@ REPLACE:enforce_rationing_policies = {
 		column = { data = province_food }
 		visible = {
 			pp_lia_failed_province = yes
-			province_food_percentage < 0.5
+			pp_lia_store_low = yes
 			NOT = { any_location_in_province = { has_location_modifier = enforced_rationing_policy } }
 		}
 	}
@@ -83,9 +84,10 @@ REPLACE:enforce_rationing_policies = {
 			limit = { exists = scope:target_province }
 			# the emptier the store, the more it is worth the unrest
 			add = {
-				value = scope:target_province.province_food_percentage
-				multiply = -100
-				add = 40
+				value = scope:target_province.var:pp_stored_food_months
+				subtract = 100
+				multiply = -10
+				add = 75
 			}
 		}
 	}
@@ -101,7 +103,7 @@ REPLACE:expand_provincial_food_production = {
 		scope:actor = {
 			any_province = {
 				pp_lia_failed_province = yes
-				province_food_percentage < 0.5
+				pp_lia_store_low = yes
 				NOT = { has_province_modifier = expanded_food_production_modifier }
 			}
 		}
@@ -140,7 +142,7 @@ REPLACE:expand_provincial_food_production = {
 		visible = {
 			pp_lia_failed_province = yes
 			NOT = { has_province_modifier = expanded_food_production_modifier }
-			province_food_percentage < 0.5
+			pp_lia_store_low = yes
 		}
 		map_color = {
 			if = {
@@ -182,9 +184,10 @@ REPLACE:expand_provincial_food_production = {
 		if = {
 			limit = { exists = scope:target_province }
 			add = {
-				value = scope:target_province.province_food_percentage
-				multiply = -100
-				add = 45
+				value = scope:target_province.var:pp_stored_food_months
+				subtract = 100
+				multiply = -10
+				add = 80
 			}
 		}
 	}
@@ -200,14 +203,14 @@ REPLACE:send_food_aid = {
 		scope:actor = {
 			any_province = {
 				pp_lia_failed_province = yes
-				province_food_percentage < 0.25
+				pp_lia_store_empty = yes
 			}
 			any_province = {
 				custom_tooltip = {
 					text = has_not_recently_given_food_tt
 					NOT = { has_variable = recently_gave_food_variable }
 				}
-				province_food_percentage > 0.6
+				pp_lia_store_full = yes
 			}
 		}
 	}
@@ -242,7 +245,7 @@ REPLACE:send_food_aid = {
 		column = { data = province_food }
 		visible = {
 			pp_lia_failed_province = yes
-			province_food_percentage < 0.25
+			pp_lia_store_empty = yes
 			population > 0
 		}
 	}
@@ -259,7 +262,7 @@ REPLACE:send_food_aid = {
 		visible = {
 			this != scope:target_province_taker
 			population > 0
-			province_food_percentage > 0.6
+			pp_lia_store_full = yes
 			NOT = { has_variable = recently_gave_food_variable }
 			region = scope:target_province_taker.region
 		}
@@ -314,9 +317,9 @@ REPLACE:send_food_aid = {
 			}
 			# the fuller the giver and the emptier the taker, the better
 			add = {
-				value = scope:target_province_giver.province_food_percentage
-				subtract = scope:target_province_taker.province_food_percentage
-				multiply = 40
+				value = scope:target_province_giver.var:pp_stored_food_months
+				subtract = scope:target_province_taker.var:pp_stored_food_months
+				multiply = 2
 			}
 			if = {
 				limit = {

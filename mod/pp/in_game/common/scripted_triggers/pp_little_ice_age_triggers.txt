@@ -20,3 +20,18 @@ pp_lia_at_risk_location = {
 pp_lia_failed_province = {
 	any_location_in_province = { pp_lia_affected_location = yes }
 }
+
+# The province's store in stored months, as the player sees it (province variable pp_stored_food_months =
+# months + 100, kept by the monthly store refresh). Province scope; [remedies] in config/little_ice_age.toml.
+pp_lia_store_low = {
+	has_variable = pp_stored_food_months
+	var:pp_stored_food_months < 106
+}
+pp_lia_store_empty = {
+	has_variable = pp_stored_food_months
+	var:pp_stored_food_months < 103
+}
+pp_lia_store_full = {
+	has_variable = pp_stored_food_months
+	var:pp_stored_food_months > 112
+}

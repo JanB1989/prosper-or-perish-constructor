@@ -2177,7 +2177,7 @@ no AI condition.
   value as a ratio of today's vanilla (a game update that changes one fails) and that every tribes privilege, DLC ones
   included, carries the -0.075 research row exactly once.
 
-## Little Ice Age: Failed Harvests by Place and Year (2026-12-16, Jan; not tested in game, no run)
+## Little Ice Age: Failed Harvests by Place and Year (2026-12-16, Jan; tested in game, no full run)
 
 - Why: vanilla's situation `little_ice_age` (starts from 1645, ends after 1715: the Maunder Minimum) gives
   `harsh_winters_modifier` to every location of 38 regions; PP had put flat crop lines on it (wheat and millet -0.38 ...).
@@ -2236,6 +2236,16 @@ no AI condition.
   `pp_lia_province_state`, nothing computed per frame beyond those triggers); map: struck locations strong, places that
   can be struck faint; event `pp_lia.1` for human countries in a year their land is struck; texts in
   `pp_little_ice_age_panel_l_english.yml` and `replace/english/pp_little_ice_age_replace_l_english.yml`.
+- In game (2026-12-16, synced, two loads of run 5587f7ce's 1642 save run to September 1646): the situation starts,
+  the August roll runs (one game a mild year with 9 areas struck, the other a hard year with 47 areas, 646 locations
+  with a bitter year and 502 with drought), frost carries over from the year before, the AI rationed 1 and 4 provinces
+  and sowed hardy crops in 2; event, panel, province list, map and the remedies' pickers work as Bohemia; no script
+  error names a Little Ice Age file. Found there and fixed: the remedies read stored months (`pp_lia_store_low` under
+  6, `_empty` under 3, `_full` over 12, `[remedies]`), the number PP's store column shows (vanilla's
+  `province_food_percentage` is the share of capacity); map colours struck red, can be struck yellow. Screenshots
+  `pp_workspace/little_ice_age/ingame`. Not seen: Sow Hardy Crops and Send Food Aid clicked through by a player, a
+  year passing for a played country, the 70 years as a whole. Every sync reruns the start setup (about 140 s) since
+  these files came in: not looked into.
 - Code: `little_ice_age.py` (finalize, `uv run ppc little-ice-age apply|check|pin`) writes the same-path situation copy
   (vanilla pinned in `tests/little_ice_age_vanilla_pins.csv`), modifiers, effects, script values, triggers and the
   modifier texts; `simulate` replays the rolls. `tests/test_little_ice_age.py`: chances reproduce the table, replays

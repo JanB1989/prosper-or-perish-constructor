@@ -330,11 +330,11 @@ little_ice_age = {
 		}
 		else_if = {
 			limit = { pp_lia_affected_location = yes }
-			value = define:NMapColors|MAP_COLOR_HIGH
+			value = define:NMapColors|MAP_COLOR_LOW
 		}
 		else_if = {
 			limit = { pp_lia_at_risk_location = yes }
-			value = define:NMapColors|MAP_COLOR_LOW
+			value = define:NMapColors|MAP_COLOR_MID
 		}
 		else = {
 			value = define:NMapColors|DEFAULT_COLOR
@@ -351,10 +351,10 @@ little_ice_age = {
 	}
 	legend_key = { 
 		desc = "PP_LIA_LEGEND"
-		color = define:NMapColors|MAP_COLOR_HIGH
+		color = define:NMapColors|MAP_COLOR_LOW
 	}
 	legend_key = { 
 		desc = "PP_LIA_LEGEND_RISK"
-		color = define:NMapColors|MAP_COLOR_LOW
+		color = define:NMapColors|MAP_COLOR_MID
 	}
 }

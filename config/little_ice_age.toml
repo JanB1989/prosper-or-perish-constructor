@@ -110,6 +110,14 @@ factor = 1.5
 weight = 6
 factor = 3.2
 
+# The remedies (generic_actions/pp_little_ice_age_actions.txt) read the province store in stored months, the number
+# the player sees. A struck province may be rationed or sown with hardy crops below store_low_months; food aid goes
+# from a province above aid_giver_months to a struck one below aid_taker_months.
+[remedies]
+store_low_months = 6
+aid_taker_months = 3
+aid_giver_months = 12
+
 [mod]
 # a location's terms are rounded to this (percent)
 round = 0.05

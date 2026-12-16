@@ -396,8 +396,12 @@ def step_payload(config: StoredFoodConfig, step: int) -> dict[str, float]:
 
 
 def step_label(step: int) -> str:
+    # 2026-12-16 (Jan): the steps from the growth cap up (24, 25, 26) read the same, "24+ months": 25 and 26 exist only
+    # for the Grange, the player sees one full store
     if step == 0:
         return "almost empty"
+    if step >= CURVE_MONTHS:
+        return f"{CURVE_MONTHS}+ months"
     return "1 month" if step == 1 else f"{step} months"
 
 

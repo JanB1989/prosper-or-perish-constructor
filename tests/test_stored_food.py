@@ -226,7 +226,9 @@ def test_localization_names_each_step_without_numbers_in_the_description() -> No
     loc = _read(MOD_ROOT / stored_food.LOCALIZATION)
     assert '  STATIC_MODIFIER_NAME_pp_food_store_0: "Stored Food: almost empty"' in loc
     assert '  STATIC_MODIFIER_NAME_pp_food_store_1: "Stored Food: 1 month"' in loc
-    assert '  STATIC_MODIFIER_NAME_pp_food_store_24: "Stored Food: 24 months"' in loc
+    assert '  STATIC_MODIFIER_NAME_pp_food_store_23: "Stored Food: 23 months"' in loc
+    for step in (24, 25, 26):  # from the growth cap up the player sees one full store
+        assert f'  STATIC_MODIFIER_NAME_pp_food_store_{step}: "Stored Food: 24+ months"' in loc
     for step in range(stored_food.STEPS + 1):
         assert f'\n  STATIC_MODIFIER_DESC_pp_food_store_{step}: "{stored_food.DESCRIPTION}"' in loc
     assert not re.search(r"\d", stored_food.DESCRIPTION)

@@ -47,6 +47,7 @@ REPLACE:urban_parliament_seat = {
 	}
 	construction_demand = pp_capital_jewelry_construction
 	ai_forbid_shutdown = yes # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	price = pp_cg_offices_1_price # estate_copay
 }
 
@@ -116,6 +117,7 @@ REPLACE:chancery = {
 	}
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	price = pp_cg_offices_1_price # estate_copay
 }
 
@@ -151,6 +153,7 @@ REPLACE:provincial_chancery = {
 	construction_demand = town_building_construction
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	price = pp_cg_offices_1_price # estate_copay
 }
 
@@ -209,6 +212,7 @@ REPLACE:house_of_parliament = {
 	construction_demand = pp_early_capital_jewelry_construction
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	price = pp_cg_courts_3_price # estate_copay
 }
 
@@ -264,6 +268,7 @@ REPLACE:royal_court = {
 	construction_demand = pp_early_capital_jewelry_construction
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	price = pp_cg_courts_1_price # estate_copay
 }
 
@@ -314,6 +319,7 @@ REPLACE:royal_garden = {
 	construction_demand = pp_prestige_jewelry_construction
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	price = pp_cg_courts_1_price # estate_copay
 }
 
@@ -522,6 +528,7 @@ REPLACE:funduq = {
 	}
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	price = pp_cg_trade_1_price # estate_copay
 }
 
@@ -578,6 +585,7 @@ REPLACE:republican_assembly = {
 	construction_demand = pp_early_capital_jewelry_construction
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	price = pp_cg_courts_1_price # estate_copay
 }
 
@@ -631,6 +639,7 @@ REPLACE:caravan_stop = {
 	}
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 }
 
 # EU5 1.4 government palaces of tribes, hordes, republics and theocracies (chancery-like capital buildings).
@@ -694,6 +703,7 @@ REPLACE:chieftain_hall = {
 	construction_demand = pp_early_capital_jewelry_construction
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	price = pp_cg_courts_1_price # estate_copay
 }
 
@@ -758,6 +768,7 @@ REPLACE:khan_ordu = {
 	construction_demand = pp_early_capital_jewelry_construction
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	price = pp_cg_courts_1_price # estate_copay
 }
 
@@ -826,6 +837,7 @@ REPLACE:patrician_hall = {
 	}
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	price = pp_cg_offices_1_price # estate_copay
 }
 
@@ -891,6 +903,7 @@ REPLACE:sacred_council = {
 	construction_demand = pp_early_capital_jewelry_construction
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	price = pp_cg_temples_2_price # estate_copay
 }
 

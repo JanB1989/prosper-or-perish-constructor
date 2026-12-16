@@ -40,6 +40,7 @@ REPLACE:grain_house = {
 	}
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	price = pp_cg_food_stores_3_price # estate_copay
 }
 # <<< eu5-building-pipeline:grain_house:building

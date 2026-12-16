@@ -61,8 +61,8 @@ unique_production_methods = {
 modifier = {
 }
 
-forbidden_for_estates = no
 ai_forbid_shutdown = yes
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 }
 # <<< eu5-building-pipeline:incamisana:building

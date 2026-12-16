@@ -42,9 +42,9 @@ raw_modifier = {
 modifier = {
 }
 
-forbidden_for_estates = no
 ai_forbid_shutdown = yes
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	ai_construct_weight = {
 		value = 0
 		add = pp_pb_field_management

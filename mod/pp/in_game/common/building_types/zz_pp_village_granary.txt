@@ -7,6 +7,7 @@ location_potential = {
   always = no
 }
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	modifier = {
 		local_laborers_desired_pop = 0.2 # job_room
 	}

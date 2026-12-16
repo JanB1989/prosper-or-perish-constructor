@@ -87,3 +87,23 @@ def test_every_footprint_class_has_a_shutdown_rule() -> None:
     # only military buildings stay closable (2026-10-05, Jan)
     assert {name for name, value in config.classes.items() if value == bs.KEEP} == {
         "farm_land", "technical", "barracks", "fortification", "military_grounds"}
+
+
+def test_estates_build_nothing_the_crown_can_build() -> None:
+    """2026-12-16 (Jan): an estate picks a building type at random and never reads the AI weight, so every type the
+    crown can build is closed to estates; estate-only buildings (a top-level estate =) and the alms kitchen stay
+    open."""
+    import pytest
+    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
+
+    repo = Path(__file__).resolve().parents[1]
+    vanilla = vanilla_root(repo, repo / "constructor.toml")
+    if not (vanilla / "game").is_dir():
+        pytest.skip("no vanilla files")
+    mod = repo / "mod" / "pp"
+    assert bs.estate_problems(mod, vanilla) == []
+    state = {key: tops for key, _block, tops, _inherited in bs._estate_state(mod, vanilla)}
+    for key in ("granary", "pp_village_school", "temple", "hospital", "marketplace", "windmill", "naval_battery", "irrigated_fields"):
+        assert bs._banned(state[key]) or key in {b.key for b in bs.blocks(mod / bs.ESTATE_BAN_FILE)}, key
+    for key in ("nobles_mansion", "noble_courts", "burgher_mansion", "local_shrine", "pp_alms_kitchen"):
+        assert bs.estate_open(key, state[key]) and not bs._banned(state[key]), key

@@ -37,5 +37,6 @@ modifier = {
 }
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 }
 # <<< eu5-building-pipeline:settlement_building:building

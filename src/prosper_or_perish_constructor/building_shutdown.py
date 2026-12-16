@@ -22,6 +22,14 @@ Estates build no production building (2026-12-09, Jan: keep the estates' gold, t
 producer also gets ``forbidden_for_estates = yes`` (its own line, whatever it says, is replaced), except the buildings in
 ``ESTATES_MAY_BUILD`` and estate-only buildings (a top-level ``estate =``, which nobody else may build). Non-producers
 (schools, temples, kitchens without a goods output) keep their own flag.
+
+Estates build nothing the crown can build (2026-12-16, Jan: an estate picks a building type at random and never reads
+``ai_construct_weight``; in runs 589c5242 / a3a021fe 79-92 % of their Granary orders went where capacity already held
+24 months of eating, and Granaries and Village Schools were two thirds of their building gold): after the passes above,
+``ban_estates`` gives EVERY building type of vanilla, its DLC folders and the mod ``forbidden_for_estates = yes``, in
+the mod's owning block or, for a building the mod does not touch, by an inject in ``ESTATE_BAN_FILE``. Only
+estate-only buildings (a top-level ``estate =``: mansions, noble courts, shrines, ...) and ``ESTATES_MAY_BUILD`` stay
+open. The estates still pay their share of the crown's constructions (estate_copay.py).
 """
 
 from __future__ import annotations
@@ -53,6 +61,8 @@ ESTATES_MAY_BUILD = frozenset({"pp_alms_kitchen"})
 _ESTATE_ONLY_RE = re.compile(r"^[ \t]*estate\s*=\s*\w+", re.MULTILINE)
 PRODUCTION_METHOD_DIRS = (Path("in_game/common/production_methods"),)
 _INJECT = {"INJECT", "TRY_INJECT", "INJECT_OR_CREATE"}
+ESTATE_BAN_FILE = Path("in_game/common/building_types/zzz_pp_estates_build_none.txt")
+ESTATE_FLAG = "forbidden_for_estates"
 
 _FLAG_LINE_RE = re.compile(r"^[ \t]*(?:can_close|ai_forbid_shutdown|forbidden_for_estates)\s*=\s*\S+[ \t]*#\s*building_shutdown[^\n]*\n?", re.MULTILINE)
 _ANY_FLAG_RE = {key: re.compile(rf"^[ \t]*{key}\s*=\s*(?P<value>\S+)", re.MULTILINE) for key in ("can_close", "ai_forbid_shutdown", "forbidden_for_estates")}
@@ -220,7 +230,91 @@ def apply(repo: Path, mod_root: Path, project: Path, vanilla_root: Path) -> Shut
         if text != original:
             path.write_text(text, encoding="utf-8-sig", newline="\n")
             result.files_changed += 1
+    result.files_changed += ban_estates(mod_root, vanilla_root)
     return result
+
+
+def estate_open(key: str, tops: str) -> bool:
+    """Estates may build this type: an estate-only building or a named exception."""
+    return key in ESTATES_MAY_BUILD or bool(_ESTATE_ONLY_RE.search(tops))
+
+
+def _estate_state(mod_root: Path, vanilla_root: Path):
+    """(key, owning mod block or None, the type's top-level text over the mod block and vanilla, vanilla's own
+    top-level text where the mod block only injects or there is none) for every building type."""
+    vanilla = vanilla_definitions(vanilla_root)
+    # a vanilla file the mod ships under the same name is replaced whole: a building the mod's copy leaves out is gone
+    shipped = {path.name: _read(path) for path in (mod_root / ESTATE_BAN_FILE.parent).glob("*.txt")}
+    for path in vanilla_files(vanilla_root, ESTATE_BAN_FILE.parent):
+        if path.name in shipped:
+            kept = {block.key for block in blocks(path, shipped[path.name])}
+            for block in blocks(path):
+                if not block.mode and block.key not in kept:
+                    vanilla.pop(block.key, None)
+    owners = {key: block for key, block in owner_blocks(mod_root, vanilla_root).items() if block.path.name != ESTATE_BAN_FILE.name}
+    for key in sorted(set(vanilla) | set(owners)):
+        block = owners.get(key)
+        inherited = _depth_zero_text(vanilla.get(key, "")) if block is None or block.mode in _INJECT else ""
+        own = ""
+        if block is not None:
+            text = _read(block.path)
+            own = _depth_zero_text(text[block.open + 1: block.close])
+        yield key, block, own + "\n" + inherited, inherited
+
+
+def _banned(tops: str) -> bool:
+    match = _ANY_FLAG_RE[ESTATE_FLAG].search(tops)
+    return bool(match) and match.group("value") == "yes"
+
+
+def ban_estates(mod_root: Path, vanilla_root: Path) -> int:
+    """Write forbidden_for_estates = yes for every building type an estate could otherwise pick; returns files changed."""
+    edits: dict[Path, list] = {}
+    injects: list[str] = []
+    for key, block, tops, inherited in _estate_state(mod_root, vanilla_root):
+        if estate_open(key, tops):
+            continue
+        if block is None:
+            if not _banned(inherited):
+                injects.append(key)
+        elif not _banned(tops):
+            edits.setdefault(block.path, []).append(block)
+    changed = 0
+    for path, items in edits.items():
+        original = _read(path)
+        text = original
+        for block in sorted(items, key=lambda b: -b.open):
+            body = _drop_top_level(text[block.open + 1: block.close], ESTATE_FLAG)
+            indent = "\t"
+            for line in body.splitlines():
+                if line.strip() and not line.strip().startswith("#"):
+                    indent = line[: len(line) - len(line.lstrip())] or "\t"
+                    break
+            head = body.rstrip(" \t")
+            body = head + ("" if head.endswith("\n") or not head else "\n") + f"{indent}{ESTATE_FLAG} = yes {MARKER}\n"
+            text = text[: block.open + 1] + body + text[block.close:]
+        if text != original:
+            path.write_text(text, encoding="utf-8-sig", newline="\n")
+            changed += 1
+    target = mod_root / ESTATE_BAN_FILE
+    content = ("# Generated by building_shutdown.py (ppc build / sync). Estates build nothing the crown can build (2026-12-16,\n"
+               "# Jan): they pick a type at random and never read the AI weight. These are the buildings the mod does not\n"
+               "# otherwise touch; every other type carries the line in its own block. Estate-only buildings stay open.\n"
+               + "".join(f"TRY_INJECT:{key} = {{ {ESTATE_FLAG} = yes }}\n" for key in injects))
+    if not target.exists() or _read(target) != content:
+        target.write_text(content, encoding="utf-8-sig", newline="\n")
+        changed += 1
+    return changed
+
+
+def estate_problems(mod_root: Path, vanilla_root: Path) -> list[str]:
+    """Building types an estate could still pick although the crown can build them."""
+    listed = set()
+    target = mod_root / ESTATE_BAN_FILE
+    if target.exists():
+        listed = {block.key for block in blocks(target)}
+    return [f"{key}: estates may still build it (run ppc build)" for key, _block, tops, _inherited in _estate_state(mod_root, vanilla_root)
+            if not estate_open(key, tops) and not _banned(tops) and key not in listed]
 
 
 def producers(repo: Path, mod_root: Path, vanilla_root: Path) -> list[str]:
@@ -269,5 +363,5 @@ def check(repo: Path, mod_root: Path, project: Path, vanilla_root: Path) -> list
         missing = [k for k, v in flags if not (m := _ANY_FLAG_RE[k].search(tops)) or m.group("value") != v]
         if missing:
             problems.append(f"{key} ({path.name}): {', '.join(missing)} not written (run ppc build)")
-    return problems
+    return problems + estate_problems(mod_root, vanilla_root)
 

@@ -61,9 +61,9 @@ raw_modifier = {
   free_building_levels = 1
   local_monthly_development = 0.0007
 }
-forbidden_for_estates = no
 ai_forbid_shutdown = yes
 	can_close = no # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 	ai_construct_weight = {
 		value = 0
 		add = pp_pb_jiangnan_canal_network

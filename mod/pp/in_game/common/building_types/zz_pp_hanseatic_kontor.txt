@@ -165,5 +165,6 @@ unique_production_methods = {
 construction_demand = kontor_construction
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 }
 # <<< eu5-building-pipeline:hanseatic_kontor:building

@@ -28,7 +28,6 @@ pp_village_school = {
 	city = yes
 	megalopolis = yes
 
-	forbidden_for_estates = no
 
 	build_time = cultural_building_time
 
@@ -63,6 +62,7 @@ pp_village_school = {
 	construction_demand = library_construction
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 }
 
 pp_trade_school = {
@@ -81,7 +81,6 @@ pp_trade_school = {
 	city = yes
 	megalopolis = yes
 
-	forbidden_for_estates = no
 
 	build_time = cultural_building_time
 
@@ -117,6 +116,7 @@ pp_trade_school = {
 	construction_demand = library_construction
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
+	forbidden_for_estates = yes # building_shutdown
 }
 
 # Academy of Sciences (education pyramid 2026-11-27, Jan): the top of the pyramid, in the capital. Shown to the player as the

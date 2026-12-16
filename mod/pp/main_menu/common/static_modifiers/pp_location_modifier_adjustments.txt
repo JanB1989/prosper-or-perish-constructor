@@ -521,3 +521,6 @@ TRY_INJECT:possible_promotion_percentage = {
 	local_nobles_estate_power = 1
 	local_clergy_estate_power = 1
 }
+TRY_INJECT:harsh_winters_modifier = {
+	local_food_production_mult = 0.25 # vanilla -0.25 (EU5 1.4 food multiplier after everything else); the Little Ice Age no longer gives this modifier (pp_lia_* zones), vanilla content still may
+}

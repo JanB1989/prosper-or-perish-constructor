@@ -11,12 +11,12 @@ pp_tm_store_hops = {
 		set_variable = { name = pp_tm_hop_maghreb value = 1 }
 		set_variable = { name = pp_tm_hop_levant_egypt value = 2 }
 		set_variable = { name = pp_tm_hop_west_africa value = 1 }
-		set_variable = { name = pp_tm_hop_east_africa value = 2 }
-		set_variable = { name = pp_tm_hop_arabia_gulf value = 3 }
-		set_variable = { name = pp_tm_hop_india value = 3 }
-		set_variable = { name = pp_tm_hop_southeast_asia value = 4 }
-		set_variable = { name = pp_tm_hop_china value = 5 }
-		set_variable = { name = pp_tm_hop_japan_korea value = 6 }
+		set_variable = { name = pp_tm_hop_east_africa value = 1 }
+		set_variable = { name = pp_tm_hop_arabia_gulf value = 2 }
+		set_variable = { name = pp_tm_hop_india value = 2 }
+		set_variable = { name = pp_tm_hop_southeast_asia value = 3 }
+		set_variable = { name = pp_tm_hop_china value = 4 }
+		set_variable = { name = pp_tm_hop_japan_korea value = 5 }
 	}
 	else_if = {
 		limit = { capital ?= { pp_tm_loc_mediterranean = yes } }
@@ -25,8 +25,8 @@ pp_tm_store_hops = {
 		set_variable = { name = pp_tm_hop_maghreb value = 1 }
 		set_variable = { name = pp_tm_hop_levant_egypt value = 1 }
 		set_variable = { name = pp_tm_hop_west_africa value = 2 }
-		set_variable = { name = pp_tm_hop_east_africa value = 3 }
-		set_variable = { name = pp_tm_hop_arabia_gulf value = 2 }
+		set_variable = { name = pp_tm_hop_east_africa value = 2 }
+		set_variable = { name = pp_tm_hop_arabia_gulf value = 3 }
 		set_variable = { name = pp_tm_hop_india value = 3 }
 		set_variable = { name = pp_tm_hop_southeast_asia value = 4 }
 		set_variable = { name = pp_tm_hop_china value = 5 }
@@ -38,7 +38,7 @@ pp_tm_store_hops = {
 		set_variable = { name = pp_tm_hop_mediterranean value = 1 }
 		set_variable = { name = pp_tm_hop_maghreb value = 0 }
 		set_variable = { name = pp_tm_hop_levant_egypt value = 2 }
-		set_variable = { name = pp_tm_hop_west_africa value = 1 }
+		set_variable = { name = pp_tm_hop_west_africa value = 2 }
 		set_variable = { name = pp_tm_hop_east_africa value = 2 }
 		set_variable = { name = pp_tm_hop_arabia_gulf value = 3 }
 		set_variable = { name = pp_tm_hop_india value = 3 }
@@ -53,18 +53,18 @@ pp_tm_store_hops = {
 		set_variable = { name = pp_tm_hop_maghreb value = 2 }
 		set_variable = { name = pp_tm_hop_levant_egypt value = 0 }
 		set_variable = { name = pp_tm_hop_west_africa value = 3 }
-		set_variable = { name = pp_tm_hop_east_africa value = 2 }
-		set_variable = { name = pp_tm_hop_arabia_gulf value = 1 }
-		set_variable = { name = pp_tm_hop_india value = 2 }
-		set_variable = { name = pp_tm_hop_southeast_asia value = 3 }
-		set_variable = { name = pp_tm_hop_china value = 4 }
-		set_variable = { name = pp_tm_hop_japan_korea value = 5 }
+		set_variable = { name = pp_tm_hop_east_africa value = 3 }
+		set_variable = { name = pp_tm_hop_arabia_gulf value = 4 }
+		set_variable = { name = pp_tm_hop_india value = 4 }
+		set_variable = { name = pp_tm_hop_southeast_asia value = 5 }
+		set_variable = { name = pp_tm_hop_china value = 6 }
+		set_variable = { name = pp_tm_hop_japan_korea value = 7 }
 	}
 	else_if = {
 		limit = { capital ?= { pp_tm_loc_west_africa = yes } }
 		set_variable = { name = pp_tm_hop_atlantic_europe value = 1 }
 		set_variable = { name = pp_tm_hop_mediterranean value = 2 }
-		set_variable = { name = pp_tm_hop_maghreb value = 1 }
+		set_variable = { name = pp_tm_hop_maghreb value = 2 }
 		set_variable = { name = pp_tm_hop_levant_egypt value = 3 }
 		set_variable = { name = pp_tm_hop_west_africa value = 0 }
 		set_variable = { name = pp_tm_hop_east_africa value = 1 }
@@ -76,10 +76,10 @@ pp_tm_store_hops = {
 	}
 	else_if = {
 		limit = { capital ?= { pp_tm_loc_east_africa = yes } }
-		set_variable = { name = pp_tm_hop_atlantic_europe value = 2 }
-		set_variable = { name = pp_tm_hop_mediterranean value = 3 }
+		set_variable = { name = pp_tm_hop_atlantic_europe value = 1 }
+		set_variable = { name = pp_tm_hop_mediterranean value = 2 }
 		set_variable = { name = pp_tm_hop_maghreb value = 2 }
-		set_variable = { name = pp_tm_hop_levant_egypt value = 2 }
+		set_variable = { name = pp_tm_hop_levant_egypt value = 3 }
 		set_variable = { name = pp_tm_hop_west_africa value = 1 }
 		set_variable = { name = pp_tm_hop_east_africa value = 0 }
 		set_variable = { name = pp_tm_hop_arabia_gulf value = 1 }
@@ -90,10 +90,10 @@ pp_tm_store_hops = {
 	}
 	else_if = {
 		limit = { capital ?= { pp_tm_loc_arabia_gulf = yes } }
-		set_variable = { name = pp_tm_hop_atlantic_europe value = 3 }
-		set_variable = { name = pp_tm_hop_mediterranean value = 2 }
+		set_variable = { name = pp_tm_hop_atlantic_europe value = 2 }
+		set_variable = { name = pp_tm_hop_mediterranean value = 3 }
 		set_variable = { name = pp_tm_hop_maghreb value = 3 }
-		set_variable = { name = pp_tm_hop_levant_egypt value = 1 }
+		set_variable = { name = pp_tm_hop_levant_egypt value = 4 }
 		set_variable = { name = pp_tm_hop_west_africa value = 2 }
 		set_variable = { name = pp_tm_hop_east_africa value = 1 }
 		set_variable = { name = pp_tm_hop_arabia_gulf value = 0 }
@@ -104,10 +104,10 @@ pp_tm_store_hops = {
 	}
 	else_if = {
 		limit = { capital ?= { pp_tm_loc_india = yes } }
-		set_variable = { name = pp_tm_hop_atlantic_europe value = 3 }
+		set_variable = { name = pp_tm_hop_atlantic_europe value = 2 }
 		set_variable = { name = pp_tm_hop_mediterranean value = 3 }
 		set_variable = { name = pp_tm_hop_maghreb value = 3 }
-		set_variable = { name = pp_tm_hop_levant_egypt value = 2 }
+		set_variable = { name = pp_tm_hop_levant_egypt value = 4 }
 		set_variable = { name = pp_tm_hop_west_africa value = 2 }
 		set_variable = { name = pp_tm_hop_east_africa value = 1 }
 		set_variable = { name = pp_tm_hop_arabia_gulf value = 1 }
@@ -118,10 +118,10 @@ pp_tm_store_hops = {
 	}
 	else_if = {
 		limit = { capital ?= { pp_tm_loc_southeast_asia = yes } }
-		set_variable = { name = pp_tm_hop_atlantic_europe value = 4 }
+		set_variable = { name = pp_tm_hop_atlantic_europe value = 3 }
 		set_variable = { name = pp_tm_hop_mediterranean value = 4 }
 		set_variable = { name = pp_tm_hop_maghreb value = 4 }
-		set_variable = { name = pp_tm_hop_levant_egypt value = 3 }
+		set_variable = { name = pp_tm_hop_levant_egypt value = 5 }
 		set_variable = { name = pp_tm_hop_west_africa value = 3 }
 		set_variable = { name = pp_tm_hop_east_africa value = 2 }
 		set_variable = { name = pp_tm_hop_arabia_gulf value = 2 }
@@ -132,10 +132,10 @@ pp_tm_store_hops = {
 	}
 	else_if = {
 		limit = { capital ?= { pp_tm_loc_china = yes } }
-		set_variable = { name = pp_tm_hop_atlantic_europe value = 5 }
+		set_variable = { name = pp_tm_hop_atlantic_europe value = 4 }
 		set_variable = { name = pp_tm_hop_mediterranean value = 5 }
 		set_variable = { name = pp_tm_hop_maghreb value = 5 }
-		set_variable = { name = pp_tm_hop_levant_egypt value = 4 }
+		set_variable = { name = pp_tm_hop_levant_egypt value = 6 }
 		set_variable = { name = pp_tm_hop_west_africa value = 4 }
 		set_variable = { name = pp_tm_hop_east_africa value = 3 }
 		set_variable = { name = pp_tm_hop_arabia_gulf value = 3 }
@@ -146,10 +146,10 @@ pp_tm_store_hops = {
 	}
 	else_if = {
 		limit = { capital ?= { pp_tm_loc_japan_korea = yes } }
-		set_variable = { name = pp_tm_hop_atlantic_europe value = 6 }
+		set_variable = { name = pp_tm_hop_atlantic_europe value = 5 }
 		set_variable = { name = pp_tm_hop_mediterranean value = 6 }
 		set_variable = { name = pp_tm_hop_maghreb value = 6 }
-		set_variable = { name = pp_tm_hop_levant_egypt value = 5 }
+		set_variable = { name = pp_tm_hop_levant_egypt value = 7 }
 		set_variable = { name = pp_tm_hop_west_africa value = 5 }
 		set_variable = { name = pp_tm_hop_east_africa value = 4 }
 		set_variable = { name = pp_tm_hop_arabia_gulf value = 4 }

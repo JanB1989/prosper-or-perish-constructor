@@ -52,7 +52,12 @@ class Plan:
     mission: dict
     coasts: list[Coast]
     edges: list[tuple[str, str]]
+    ocean: set[frozenset[str]] = field(default_factory=set)
+    ocean_advance: str = ""
     problems: list[str] = field(default_factory=list)
+
+    def is_ocean(self, a: str, b: str) -> bool:
+        return frozenset((a, b)) in self.ocean
 
     def neighbours(self, key: str) -> list[str]:
         out = [b for a, b in self.edges if a == key] + [a for a, b in self.edges if b == key]
@@ -83,8 +88,14 @@ def load(repo: Path) -> Plan:
     coasts = [Coast(key, i + 1, str(body["name"]), tuple(body["regions"]), str(body["arrival"]))
               for i, (key, body) in enumerate(raw["coasts"].items())]
     edges = [(str(a), str(b)) for a, b in raw["edges"]]
-    plan = Plan(dict(raw["mission"]), coasts, edges)
+    ocean = {frozenset((str(a), str(b))) for a, b in raw.get("ocean_edges", [])}
+    plan = Plan(dict(raw["mission"]), coasts, edges, ocean, str(raw.get("ocean_advance", "")))
     keys = {c.key for c in coasts}
+    for leg in ocean:
+        if leg not in {frozenset(e) for e in edges}:
+            plan.problems.append(f"ocean leg {'-'.join(sorted(leg))} is not a sea leg")
+    if ocean and not plan.ocean_advance:
+        plan.problems.append("ocean legs need ocean_advance")
     for a, b in edges:
         for k in (a, b):
             if k not in keys:
@@ -151,6 +162,14 @@ def render_triggers(plan: Plan) -> str:
             "\t}",
             "}",
             "",
+            f"# Country scope: a port of our own or a subject's on {c.name}, the base an ocean leg is sailed from.",
+            f"pp_tm_port_{c.key} = {{",
+            "\tOR = {",
+            f"\t\tany_owned_location = {{ is_port = yes pp_tm_loc_{c.key} = yes }}",
+            f"\t\tany_subject = {{ any_owned_location = {{ is_port = yes pp_tm_loc_{c.key} = yes }} }}",
+            "\t}",
+            "}",
+            "",
             f"pp_tm_has_host_{c.key} = {{",
             "\tOR = {",
         ]
@@ -158,12 +177,17 @@ def render_triggers(plan: Plan) -> str:
         out += ["\t}", "}", ""]
         near = plan.neighbours(c.key)
         out += [
-            f"# Country scope: {c.name} is the next step: not present there, present on a coast next to it, and a host.",
+            f"# Country scope: {c.name} is the next step: not present there, present on a coast next to it (across an",
+            "# ocean leg: a port of our own there and the ocean advance), and a host.",
             f"pp_tm_frontier_{c.key} = {{",
             f"\tNOT = {{ pp_tm_present_{c.key} = yes }}",
             "\tOR = {",
         ]
-        out += [f"\t\tpp_tm_present_{n} = yes" for n in near]
+        for n in near:
+            if plan.is_ocean(n, c.key):
+                out += [f"\t\tAND = {{ has_advance = {plan.ocean_advance} pp_tm_port_{n} = yes }}"]
+            else:
+                out += [f"\t\tpp_tm_present_{n} = yes"]
         out += ["\t}", f"\tpp_tm_has_host_{c.key} = yes", "}", ""]
     out += ["# Country scope: a coast waits for a mission.", "pp_tm_has_frontier = {", "\tOR = {"]
     out += [f"\t\tpp_tm_frontier_{c.key} = yes" for c in plan.coasts]
@@ -321,8 +345,9 @@ def render_loc(plan: Plan) -> str:
 
 def render_biases(plan: Plan) -> str:
     m = plan.mission
-    return "\n".join([HEADER, "# The trade agreement of a Trade Mission, given both ways when a charter is granted: flat for its years, then",
-                      "# gone. A merchant house step needs the host's opinion of 100 (need_good_relation), so further steps stay open.",
+    return "\n".join([HEADER, "# The trade agreement of a Trade Mission: the host's opinion of the sender when a charter is granted, flat for",
+                      "# its years, gone earlier when the two go to war (on_action/pp_trade_mission_war.txt). A merchant house step needs",
+                      "# the host's opinion of 100 (need_good_relation), so further steps stay open; the sender's opinion is untouched.",
                       "pp_opinion_trade_agreement = {", f"\tvalue = {_num(m['opinion_value'])}",
                       f"\tyears = {_num(m['opinion_years'])}", "}", ""])
 
@@ -364,4 +389,5 @@ def apply(repo: Path, vanilla: Path | None, *, write: bool = True) -> Result:
 
 def summary(result: Result) -> str:
     plan = result.plan
-    return f"Trade Missions: {len(plan.coasts)} coasts, {len(plan.edges)} sea legs, {result.files_changed} files changed"
+    return (f"Trade Missions: {len(plan.coasts)} coasts, {len(plan.edges)} sea legs ({len(plan.ocean)} ocean), "
+            f"{result.files_changed} files changed")

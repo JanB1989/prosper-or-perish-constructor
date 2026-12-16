@@ -12,7 +12,7 @@ pp_tm_missions_done = {
 
 pp_tm_cost_factor = {
 	value = pp_tm_missions_done
-	multiply = 0.25
+	multiply = 0.1
 	add = 1
 }
 

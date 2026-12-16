@@ -176,18 +176,12 @@ pp_tm_refuse = {
 }
 
 # Any scope (scope:pp_tm_sender, scope:pp_tm_host, scope:pp_tm_host_country, scope:expedition): the charter is granted.
-# A lasting trade agreement both ways, one step of our merchant house in the port, presence on the coast, prestige and
+# A lasting trade agreement (the host's opinion of us; it ends at war), one step of our merchant house in the port, presence on the coast, prestige and
 # a charter modifier; the after block ends the mission (pp_tm_release).
 pp_tm_conclude = {
 	scope:pp_tm_host_country = {
 		add_opinion = {
 			target = scope:pp_tm_sender
-			modifier = pp_opinion_trade_agreement
-		}
-	}
-	scope:pp_tm_sender = {
-		add_opinion = {
-			target = scope:pp_tm_host_country
 			modifier = pp_opinion_trade_agreement
 		}
 	}
@@ -387,7 +381,7 @@ pp_tm_end = {
 	else = {
 		add_cooldown = {
 			type = pp_trade_mission_cooldown
-			years = 8
+			years = 6
 		}
 	}
 	if = {
@@ -478,5 +472,32 @@ pp_tm_favour_down = {
 	if = {
 		limit = { exists = scope:expedition }
 		scope:expedition = { change_variable = { name = pp_tm_favour add = -1 } }
+	}
+}
+
+# Country scope: every trade agreement between this country and a country it is at war with is gone, both ways
+# (on_action/pp_trade_mission_war.txt; on_war_declared and on_join_war, never on a schedule).
+pp_tm_end_agreements_at_war = {
+	save_scope_as = pp_tm_war_side
+	every_country = {
+		limit = {
+			OR = {
+				has_opinion = {
+					target = scope:pp_tm_war_side
+					modifier = pp_opinion_trade_agreement
+				}
+				scope:pp_tm_war_side = {
+					has_opinion = {
+						target = prev
+						modifier = pp_opinion_trade_agreement
+					}
+				}
+			}
+			is_at_war_with = scope:pp_tm_war_side
+		}
+		remove_opinion_mutual_effect = {
+			target = scope:pp_tm_war_side
+			modifier = pp_opinion_trade_agreement
+		}
 	}
 }

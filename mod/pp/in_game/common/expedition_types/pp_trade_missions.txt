@@ -44,10 +44,12 @@ pp_trade_mission_expedition = {
 		}
 	}
 
+	# 2026-12-16 (Jan, after run a3a021fe): no advance and no peace gate. Naval Initiative was never researched by Venice,
+	# Genoa, the Ottomans, Denmark or Aragon in 500 years; large powers are at war half the time. The ocean legs carry
+	# their own gate (pp_tm_frontier_<coast>: the ocean advance and a port of our own on the coast we sail from); a host
+	# at war with us is never asked (pp_tm_host_site).
 	can_start = {
-		at_war = no
 		NOT = { has_cooldown = pp_trade_mission_cooldown }
-		has_advance = naval_initiative_ren
 		custom_tooltip = {
 			text = pp_tm_ships_tt
 			navy_size >= pp_tm_ships_needed

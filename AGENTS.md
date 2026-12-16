@@ -2768,6 +2768,12 @@ the AI never works for it. Same rules for every country; no country names, dates
 Design, coast table, unverified engine assumptions and open questions: `docs/trade_missions.md`. Console test:
 `pp_workspace/trade_missions_test/`.
 
+- 2026-12-16 (Jan, after run a3a021fe: Europe first in India 1679, Venice, Genoa, Ottomans, England never sailed): no
+  Naval Initiative and no peace gate; ocean legs (Atlantic-Guinea, Atlantic-Cape, Guinea-Cape) need New World and an
+  own port on the coast left; no Levant-Red Sea or Maghreb-Guinea leg; price +10 % per mission (25), cooldown 6 years
+  (8); the agreement is the host's opinion only and ends at war (`on_action/pp_trade_mission_war.txt`). Study
+  `pp_workspace/trade_missions_study`. Not tested in game.
+
 ## Trade Reach (2026-11-24, Jan)
 
 - Rule (Jan: nations that invest in trade and are built for it get better at it over time; a nation that is not trade

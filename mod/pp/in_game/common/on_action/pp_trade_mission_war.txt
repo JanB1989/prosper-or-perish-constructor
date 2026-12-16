@@ -1,0 +1,49 @@
+﻿# Prosper or Perish - a Trade Mission's agreement ends at war (2026-12-16, Jan).
+# The agreement is the host's opinion of the sender (pp_opinion_trade_agreement, scripted_effects/pp_trade_missions.txt
+# pp_tm_conclude): it keeps the merchant house's further steps open (need_good_relation reads only the host's opinion
+# of the builder). When the two go to war, by declaration or by joining one, it is taken away both ways, so a charter
+# never keeps anyone out of a war and never outlasts one. The game calls both on_actions itself: nothing runs on a
+# schedule. The same rule for players and the AI.
+
+# root = country, scope:actor = who declares, scope:recipient = who is declared on, scope:war = the war.
+on_war_declared = {
+	on_actions = {
+		pp_tm_war_declared
+	}
+}
+
+pp_tm_war_declared = {
+	effect = {
+		if = {
+			limit = {
+				exists = scope:actor
+				exists = scope:recipient
+			}
+			scope:actor = {
+				remove_opinion_mutual_effect = {
+					target = scope:recipient
+					modifier = pp_opinion_trade_agreement
+				}
+			}
+		}
+		if = {
+			limit = { exists = scope:war }
+			scope:war = {
+				every_war_participant = { pp_tm_end_agreements_at_war = yes }
+			}
+		}
+	}
+}
+
+# root = the country that joins a war.
+on_join_war = {
+	on_actions = {
+		pp_tm_join_war
+	}
+}
+
+pp_tm_join_war = {
+	effect = {
+		pp_tm_end_agreements_at_war = yes
+	}
+}

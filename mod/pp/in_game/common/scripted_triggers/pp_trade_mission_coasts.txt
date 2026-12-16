@@ -122,6 +122,14 @@ pp_tm_present_atlantic_europe = {
 	}
 }
 
+# Country scope: a port of our own or a subject's on the Atlantic and Northern Seas, the base an ocean leg is sailed from.
+pp_tm_port_atlantic_europe = {
+	OR = {
+		any_owned_location = { is_port = yes pp_tm_loc_atlantic_europe = yes }
+		any_subject = { any_owned_location = { is_port = yes pp_tm_loc_atlantic_europe = yes } }
+	}
+}
+
 pp_tm_has_host_atlantic_europe = {
 	OR = {
 		region:scandinavian_region = { any_location_in_region = { pp_tm_host_site = yes } }
@@ -136,13 +144,15 @@ pp_tm_has_host_atlantic_europe = {
 	}
 }
 
-# Country scope: the Atlantic and Northern Seas is the next step: not present there, present on a coast next to it, and a host.
+# Country scope: the Atlantic and Northern Seas is the next step: not present there, present on a coast next to it (across an
+# ocean leg: a port of our own there and the ocean advance), and a host.
 pp_tm_frontier_atlantic_europe = {
 	NOT = { pp_tm_present_atlantic_europe = yes }
 	OR = {
 		pp_tm_present_mediterranean = yes
 		pp_tm_present_maghreb = yes
-		pp_tm_present_west_africa = yes
+		AND = { has_advance = new_world_advance pp_tm_port_west_africa = yes }
+		AND = { has_advance = new_world_advance pp_tm_port_east_africa = yes }
 	}
 	pp_tm_has_host_atlantic_europe = yes
 }
@@ -158,6 +168,14 @@ pp_tm_present_mediterranean = {
 	}
 }
 
+# Country scope: a port of our own or a subject's on the Mediterranean and the Black Sea, the base an ocean leg is sailed from.
+pp_tm_port_mediterranean = {
+	OR = {
+		any_owned_location = { is_port = yes pp_tm_loc_mediterranean = yes }
+		any_subject = { any_owned_location = { is_port = yes pp_tm_loc_mediterranean = yes } }
+	}
+}
+
 pp_tm_has_host_mediterranean = {
 	OR = {
 		region:italy_region = { any_location_in_region = { pp_tm_host_site = yes } }
@@ -168,7 +186,8 @@ pp_tm_has_host_mediterranean = {
 	}
 }
 
-# Country scope: the Mediterranean and the Black Sea is the next step: not present there, present on a coast next to it, and a host.
+# Country scope: the Mediterranean and the Black Sea is the next step: not present there, present on a coast next to it (across an
+# ocean leg: a port of our own there and the ocean advance), and a host.
 pp_tm_frontier_mediterranean = {
 	NOT = { pp_tm_present_mediterranean = yes }
 	OR = {
@@ -190,19 +209,27 @@ pp_tm_present_maghreb = {
 	}
 }
 
+# Country scope: a port of our own or a subject's on the Maghreb, the base an ocean leg is sailed from.
+pp_tm_port_maghreb = {
+	OR = {
+		any_owned_location = { is_port = yes pp_tm_loc_maghreb = yes }
+		any_subject = { any_owned_location = { is_port = yes pp_tm_loc_maghreb = yes } }
+	}
+}
+
 pp_tm_has_host_maghreb = {
 	OR = {
 		region:maghreb_region = { any_location_in_region = { pp_tm_host_site = yes } }
 	}
 }
 
-# Country scope: the Maghreb is the next step: not present there, present on a coast next to it, and a host.
+# Country scope: the Maghreb is the next step: not present there, present on a coast next to it (across an
+# ocean leg: a port of our own there and the ocean advance), and a host.
 pp_tm_frontier_maghreb = {
 	NOT = { pp_tm_present_maghreb = yes }
 	OR = {
 		pp_tm_present_atlantic_europe = yes
 		pp_tm_present_mediterranean = yes
-		pp_tm_present_west_africa = yes
 	}
 	pp_tm_has_host_maghreb = yes
 }
@@ -218,6 +245,14 @@ pp_tm_present_levant_egypt = {
 	}
 }
 
+# Country scope: a port of our own or a subject's on the Levant and Egypt, the base an ocean leg is sailed from.
+pp_tm_port_levant_egypt = {
+	OR = {
+		any_owned_location = { is_port = yes pp_tm_loc_levant_egypt = yes }
+		any_subject = { any_owned_location = { is_port = yes pp_tm_loc_levant_egypt = yes } }
+	}
+}
+
 pp_tm_has_host_levant_egypt = {
 	OR = {
 		region:crescent_region = { any_location_in_region = { pp_tm_host_site = yes } }
@@ -225,12 +260,12 @@ pp_tm_has_host_levant_egypt = {
 	}
 }
 
-# Country scope: the Levant and Egypt is the next step: not present there, present on a coast next to it, and a host.
+# Country scope: the Levant and Egypt is the next step: not present there, present on a coast next to it (across an
+# ocean leg: a port of our own there and the ocean advance), and a host.
 pp_tm_frontier_levant_egypt = {
 	NOT = { pp_tm_present_levant_egypt = yes }
 	OR = {
 		pp_tm_present_mediterranean = yes
-		pp_tm_present_arabia_gulf = yes
 	}
 	pp_tm_has_host_levant_egypt = yes
 }
@@ -246,6 +281,14 @@ pp_tm_present_west_africa = {
 	}
 }
 
+# Country scope: a port of our own or a subject's on the Guinea Coast, the base an ocean leg is sailed from.
+pp_tm_port_west_africa = {
+	OR = {
+		any_owned_location = { is_port = yes pp_tm_loc_west_africa = yes }
+		any_subject = { any_owned_location = { is_port = yes pp_tm_loc_west_africa = yes } }
+	}
+}
+
 pp_tm_has_host_west_africa = {
 	OR = {
 		region:guinea_region = { any_location_in_region = { pp_tm_host_site = yes } }
@@ -255,13 +298,13 @@ pp_tm_has_host_west_africa = {
 	}
 }
 
-# Country scope: the Guinea Coast is the next step: not present there, present on a coast next to it, and a host.
+# Country scope: the Guinea Coast is the next step: not present there, present on a coast next to it (across an
+# ocean leg: a port of our own there and the ocean advance), and a host.
 pp_tm_frontier_west_africa = {
 	NOT = { pp_tm_present_west_africa = yes }
 	OR = {
-		pp_tm_present_atlantic_europe = yes
-		pp_tm_present_maghreb = yes
-		pp_tm_present_east_africa = yes
+		AND = { has_advance = new_world_advance pp_tm_port_atlantic_europe = yes }
+		AND = { has_advance = new_world_advance pp_tm_port_east_africa = yes }
 	}
 	pp_tm_has_host_west_africa = yes
 }
@@ -277,6 +320,14 @@ pp_tm_present_east_africa = {
 	}
 }
 
+# Country scope: a port of our own or a subject's on the Cape and the Swahili Coast, the base an ocean leg is sailed from.
+pp_tm_port_east_africa = {
+	OR = {
+		any_owned_location = { is_port = yes pp_tm_loc_east_africa = yes }
+		any_subject = { any_owned_location = { is_port = yes pp_tm_loc_east_africa = yes } }
+	}
+}
+
 pp_tm_has_host_east_africa = {
 	OR = {
 		region:southern_africa_region = { any_location_in_region = { pp_tm_host_site = yes } }
@@ -288,11 +339,13 @@ pp_tm_has_host_east_africa = {
 	}
 }
 
-# Country scope: the Cape and the Swahili Coast is the next step: not present there, present on a coast next to it, and a host.
+# Country scope: the Cape and the Swahili Coast is the next step: not present there, present on a coast next to it (across an
+# ocean leg: a port of our own there and the ocean advance), and a host.
 pp_tm_frontier_east_africa = {
 	NOT = { pp_tm_present_east_africa = yes }
 	OR = {
-		pp_tm_present_west_africa = yes
+		AND = { has_advance = new_world_advance pp_tm_port_atlantic_europe = yes }
+		AND = { has_advance = new_world_advance pp_tm_port_west_africa = yes }
 		pp_tm_present_arabia_gulf = yes
 		pp_tm_present_india = yes
 	}
@@ -310,6 +363,14 @@ pp_tm_present_arabia_gulf = {
 	}
 }
 
+# Country scope: a port of our own or a subject's on Arabia, the Red Sea and the Gulf, the base an ocean leg is sailed from.
+pp_tm_port_arabia_gulf = {
+	OR = {
+		any_owned_location = { is_port = yes pp_tm_loc_arabia_gulf = yes }
+		any_subject = { any_owned_location = { is_port = yes pp_tm_loc_arabia_gulf = yes } }
+	}
+}
+
 pp_tm_has_host_arabia_gulf = {
 	OR = {
 		region:arabia_region = { any_location_in_region = { pp_tm_host_site = yes } }
@@ -319,11 +380,11 @@ pp_tm_has_host_arabia_gulf = {
 	}
 }
 
-# Country scope: Arabia, the Red Sea and the Gulf is the next step: not present there, present on a coast next to it, and a host.
+# Country scope: Arabia, the Red Sea and the Gulf is the next step: not present there, present on a coast next to it (across an
+# ocean leg: a port of our own there and the ocean advance), and a host.
 pp_tm_frontier_arabia_gulf = {
 	NOT = { pp_tm_present_arabia_gulf = yes }
 	OR = {
-		pp_tm_present_levant_egypt = yes
 		pp_tm_present_east_africa = yes
 		pp_tm_present_india = yes
 	}
@@ -341,6 +402,14 @@ pp_tm_present_india = {
 	}
 }
 
+# Country scope: a port of our own or a subject's on the Coasts of India, the base an ocean leg is sailed from.
+pp_tm_port_india = {
+	OR = {
+		any_owned_location = { is_port = yes pp_tm_loc_india = yes }
+		any_subject = { any_owned_location = { is_port = yes pp_tm_loc_india = yes } }
+	}
+}
+
 pp_tm_has_host_india = {
 	OR = {
 		region:hindustan_region = { any_location_in_region = { pp_tm_host_site = yes } }
@@ -351,7 +420,8 @@ pp_tm_has_host_india = {
 	}
 }
 
-# Country scope: the Coasts of India is the next step: not present there, present on a coast next to it, and a host.
+# Country scope: the Coasts of India is the next step: not present there, present on a coast next to it (across an
+# ocean leg: a port of our own there and the ocean advance), and a host.
 pp_tm_frontier_india = {
 	NOT = { pp_tm_present_india = yes }
 	OR = {
@@ -373,6 +443,14 @@ pp_tm_present_southeast_asia = {
 	}
 }
 
+# Country scope: a port of our own or a subject's on the Straits and the Spice Islands, the base an ocean leg is sailed from.
+pp_tm_port_southeast_asia = {
+	OR = {
+		any_owned_location = { is_port = yes pp_tm_loc_southeast_asia = yes }
+		any_subject = { any_owned_location = { is_port = yes pp_tm_loc_southeast_asia = yes } }
+	}
+}
+
 pp_tm_has_host_southeast_asia = {
 	OR = {
 		region:indochina_region = { any_location_in_region = { pp_tm_host_site = yes } }
@@ -380,7 +458,8 @@ pp_tm_has_host_southeast_asia = {
 	}
 }
 
-# Country scope: the Straits and the Spice Islands is the next step: not present there, present on a coast next to it, and a host.
+# Country scope: the Straits and the Spice Islands is the next step: not present there, present on a coast next to it (across an
+# ocean leg: a port of our own there and the ocean advance), and a host.
 pp_tm_frontier_southeast_asia = {
 	NOT = { pp_tm_present_southeast_asia = yes }
 	OR = {
@@ -401,6 +480,14 @@ pp_tm_present_china = {
 	}
 }
 
+# Country scope: a port of our own or a subject's on the Coasts of China, the base an ocean leg is sailed from.
+pp_tm_port_china = {
+	OR = {
+		any_owned_location = { is_port = yes pp_tm_loc_china = yes }
+		any_subject = { any_owned_location = { is_port = yes pp_tm_loc_china = yes } }
+	}
+}
+
 pp_tm_has_host_china = {
 	OR = {
 		region:south_china_region = { any_location_in_region = { pp_tm_host_site = yes } }
@@ -409,7 +496,8 @@ pp_tm_has_host_china = {
 	}
 }
 
-# Country scope: the Coasts of China is the next step: not present there, present on a coast next to it, and a host.
+# Country scope: the Coasts of China is the next step: not present there, present on a coast next to it (across an
+# ocean leg: a port of our own there and the ocean advance), and a host.
 pp_tm_frontier_china = {
 	NOT = { pp_tm_present_china = yes }
 	OR = {
@@ -430,6 +518,14 @@ pp_tm_present_japan_korea = {
 	}
 }
 
+# Country scope: a port of our own or a subject's on Japan and Korea, the base an ocean leg is sailed from.
+pp_tm_port_japan_korea = {
+	OR = {
+		any_owned_location = { is_port = yes pp_tm_loc_japan_korea = yes }
+		any_subject = { any_owned_location = { is_port = yes pp_tm_loc_japan_korea = yes } }
+	}
+}
+
 pp_tm_has_host_japan_korea = {
 	OR = {
 		region:japan_region = { any_location_in_region = { pp_tm_host_site = yes } }
@@ -438,7 +534,8 @@ pp_tm_has_host_japan_korea = {
 	}
 }
 
-# Country scope: Japan and Korea is the next step: not present there, present on a coast next to it, and a host.
+# Country scope: Japan and Korea is the next step: not present there, present on a coast next to it (across an
+# ocean leg: a port of our own there and the ocean advance), and a host.
 pp_tm_frontier_japan_korea = {
 	NOT = { pp_tm_present_japan_korea = yes }
 	OR = {

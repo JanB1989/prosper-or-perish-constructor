@@ -102,7 +102,10 @@ def test_the_coast_graph_is_connected_symmetric_and_without_doubles(plan: tm.Pla
     assert all(d < len(keys) for row in hops.values() for d in row.values())
     # the chain the design asks for: Europe to Japan by sea, both ways round Africa or through the Levant
     assert hops["atlantic_europe"]["japan_korea"] == hops["japan_korea"]["atlantic_europe"]
-    assert "east_africa" in plan.neighbours("west_africa") and "arabia_gulf" in plan.neighbours("levant_egypt")
+    assert "east_africa" in plan.neighbours("west_africa") and "east_africa" in plan.neighbours("atlantic_europe")
+    # no canal: the Levant does not reach the Red Sea, the Maghreb not Guinea (2026-12-16)
+    assert "arabia_gulf" not in plan.neighbours("levant_egypt")
+    assert "west_africa" not in plan.neighbours("maghreb")
 
 
 def test_every_coast_has_regions_and_a_name_and_an_arrival_text(plan: tm.Plan, loc: dict[str, str]) -> None:
@@ -260,20 +263,38 @@ def test_the_numbers_are_the_config_numbers(plan: tm.Plan) -> None:
     years = [e.value for e in _walk(end) if e.key == "years"]
     assert m["cooldown_years"] in years
     mission = _blocks(TYPES)["pp_trade_mission_expedition"]
-    assert mission.first("can_start").first("has_advance") == m["advance"]
+    assert mission.first("can_start").first("has_advance") is None
+    assert mission.first("can_start").first("at_war") is None
     biases = _blocks(GEN_BIASES)["pp_opinion_trade_agreement"]
     assert biases.first("value") == pytest.approx(m["opinion_value"]) and biases.first("years") == pytest.approx(m["opinion_years"])
 
 
-def test_the_gate_advance_is_a_second_age_advance_outside_the_institution_trees(plan: tm.Plan) -> None:
-    advance = plan.mission["advance"]
+def test_ocean_legs_need_the_advance_and_an_own_port(plan: tm.Plan) -> None:
+    """2026-12-16 (Jan): the ocean legs are sailed from a port of our own with the ocean advance; the monsoon and
+    inner-sea legs need neither, and no advance gates the mission itself."""
+    assert plan.ocean and plan.ocean <= {frozenset(e) for e in plan.edges}
     vanilla = _vanilla()
     game = vanilla / "game" if (vanilla / "game").is_dir() else vanilla
     text = "".join(p.read_text(encoding="utf-8-sig") for p in (game / "in_game/common/advances").glob("*.txt"))
-    block = re.search(rf"^{advance} = \{{(.*?)^\}}", text, re.M | re.S)
-    assert block and "age_2_renaissance" in block.group(1) and "potential" not in block.group(1)
-    trees = tomllib.loads((ROOT / "config/institution_trees.toml").read_text(encoding="utf-8"))
-    assert advance in trees["keep"]["advances"]
+    assert re.search(rf"^{plan.ocean_advance} = \{{", text, re.M)
+    triggers = GEN_TRIGGERS.read_text(encoding="utf-8-sig")
+    for leg in plan.ocean:
+        a, b = sorted(leg)
+        for here, there in ((a, b), (b, a)):
+            block = triggers[triggers.index(f"pp_tm_frontier_{there} = {{"):]
+            block = block[:block.index("\n}\n")]
+            assert f"has_advance = {plan.ocean_advance} pp_tm_port_{here} = yes" in block
+            assert f"pp_tm_present_{here} = yes" not in block
+
+
+def test_the_agreement_is_one_way_and_ends_at_war() -> None:
+    conclude = EFFECTS.read_text(encoding="utf-8-sig")
+    body = conclude[conclude.index("pp_tm_conclude = {"):conclude.index("scope:pp_tm_host = { pp_tm_build_house = yes }")]
+    assert body.count("modifier = pp_opinion_trade_agreement") == 1
+    assert "scope:pp_tm_host_country = {" in body
+    war = (ROOT / "mod/pp/in_game/common/on_action/pp_trade_mission_war.txt").read_text(encoding="utf-8-sig")
+    assert "on_war_declared = {" in war and "on_join_war = {" in war
+    assert "pp_tm_end_agreements_at_war = {" in conclude
 
 
 def test_art_and_path_budget() -> None:

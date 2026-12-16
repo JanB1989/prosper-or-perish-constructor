@@ -52,10 +52,14 @@ Coasts are lists of game regions (the map's continent > subcontinent > region le
 | `china` the Coasts of China | south_china, east_china, north_china |
 | `japan_korea` Japan and Korea | japan, korea, manchuria |
 
-Sea legs (both ways): Atlantic-Mediterranean, Atlantic-West Africa, Atlantic-Maghreb, Mediterranean-Maghreb,
-Mediterranean-Levant, Maghreb-West Africa, Levant-Arabia, West Africa-East Africa, East Africa-Arabia, East
-Africa-India, Arabia-India, India-South-East Asia, South-East Asia-China, China-Japan. Atlantic Europe to Japan is
-seven legs either way.
+Sea legs (both ways): Atlantic-Mediterranean, Atlantic-West Africa, Atlantic-Maghreb, Atlantic-East Africa (round the
+Cape), Mediterranean-Maghreb, Mediterranean-Levant, West Africa-East Africa, East Africa-Arabia, East Africa-India,
+Arabia-India, India-South-East Asia, South-East Asia-China, China-Japan. **Ocean legs** (2026-12-16, Jan, after run
+a3a021fe): Atlantic-West Africa, Atlantic-East Africa and West Africa-East Africa are sailed only from a port of our own
+or a subject's on the coast we leave, with the advance New World (`ocean_edges`, `ocean_advance`); a merchant house is
+no base for an ocean crossing. No Levant-Arabia leg (no canal: the Ottomans enter the Indian Ocean from Red Sea or Gulf
+ports of their own, as from Suez in 1538) and no Maghreb-West Africa leg (that trade went over the Sahara). The monsoon
+legs need no advance: the Indian Ocean network ran long before 1337.
 
 Region-level choices written down: France and Iberia are wholly "Atlantic" (Marseille and Barcelona too: the graph has
 an Atlantic-Mediterranean leg, so this only shifts which coast a Mediterranean French port counts for); the Black Sea
@@ -89,7 +93,9 @@ two drawn at random) and "set course for home". A host that turned us away in th
 richer gift (0.1 years of income, at least 50 gold, paid to the host; AI hosts only, a player host has answered), another
 court of the coast (the arrival event again), or home.
 
-**Outcome** of a charter: the opinion modifier `pp_opinion_trade_agreement` both ways, +150 flat for 40 years (vanilla's
+**Outcome** of a charter: the opinion modifier `pp_opinion_trade_agreement`, the HOST's opinion of the sender only
+(since 2026-12-16; the sender's opinion was never read by the house rule), taken away both ways when the two go to war
+(`on_action/pp_trade_mission_war.txt`: on_war_declared, on_join_war), +150 flat for 40 years (vanilla's
 `years` form, as `pp_opinion_iberian_concord`), so the engine's good-relation rule holds for the further steps the
 country builds itself; one step of the country's merchant house built at once in the host port, owned by the mission's
 country (`construct_building` with `owner`, `instant`, `cost_multiplier = 0`): the Hanseatic Kontor for countries with
@@ -110,11 +116,12 @@ host's court, a profitable side cargo, a wreck on the reef, a local ruler's welc
 differ per coast (in the config).
 
 **Price and gate** (Jan: "expensive enough ... a couple of ships ... it can't be done from the game start ... ships
-and advancement"): gold = 0.3 years of income, at least 150, x (1 + 0.25 x missions done); the game's 25 political
+and advancement"): gold = 0.3 years of income, at least 150, x (1 + 0.1 x missions done; 0.25 until 2026-12-16); the game's 25 political
 influence; a navy of 10 + 5 per mission done ships (at most 30) with at least one heavy ship or transport; own ports
-(`has_ports`); `pp_maritime_reach` >= 0.25; `pp_trade_reach_raw` >= 0.15; the advance **Naval Initiative**
-(`naval_initiative_ren`, age 2, institution-free tree, after blockade tactics; nobody holds it in 1337); at peace; one
-mission at a time (`unique`); 8 years cooldown after a mission ends (1 year when no target was left at the start, the
+(`has_ports`); `pp_maritime_reach` >= 0.25; `pp_trade_reach_raw` >= 0.15; no advance and no peace gate since 2026-12-16 (Jan, after run
+a3a021fe: Naval Initiative, the old gate, was never researched by Venice, Genoa, the Ottomans, Denmark or Aragon in 500
+years; large powers were at war half the time; a host at war with us is never asked); one mission at a time (`unique`);
+6 years cooldown (8 until 2026-12-16) after a mission ends (1 year when no target was left at the start, the
 gold then comes back). AI: `ai_chance_to_check` 0.5, `utility` 5 (`can_start` already holds the target, the gold and
 the ships, since the engine ignores gold in its own choice).
 

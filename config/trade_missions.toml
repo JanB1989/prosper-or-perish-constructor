@@ -4,15 +4,16 @@
 # docs/trade_missions.md, AGENTS.md "Trade Missions". A coast is one [coasts.<key>] block; an edge is one line in
 # `edges`. The Americas are out of scope for now.
 
-# the sea legs between coasts (both ways)
+# the sea legs between coasts (both ways). 2026-12-16 (Jan, after run a3a021fe): no leg from the Levant into the Red Sea
+# (no canal: a fleet enters the Indian Ocean from a port of its own there, as the Ottomans did from Suez in 1538) and none
+# from the Maghreb to Guinea (that trade went over the Sahara); a direct Atlantic - Cape leg (Lisbon - Mozambique 1498).
 edges = [
     ["atlantic_europe", "mediterranean"],
     ["atlantic_europe", "west_africa"],
     ["atlantic_europe", "maghreb"],
+    ["atlantic_europe", "east_africa"],
     ["mediterranean", "maghreb"],
     ["mediterranean", "levant_egypt"],
-    ["maghreb", "west_africa"],
-    ["levant_egypt", "arabia_gulf"],
     ["west_africa", "east_africa"],
     ["east_africa", "arabia_gulf"],
     ["east_africa", "india"],
@@ -22,11 +23,21 @@ edges = [
     ["china", "japan_korea"],
 ]
 
+# Ocean legs (both ways): sailed only from a port of our own or a subject's on the coast we leave, with the ocean
+# advance. A merchant house is no base for an ocean crossing. The monsoon and inner-sea legs need neither: the Indian
+# Ocean network of Gujaratis, Arabs, Malays and Chinese ran long before 1337.
+ocean_edges = [
+    ["atlantic_europe", "west_africa"],
+    ["atlantic_europe", "east_africa"],
+    ["west_africa", "east_africa"],
+]
+ocean_advance = "new_world_advance"
+
 [mission]
 # gold paid at the start = years_of_income x yearly income, at least min_gold, x (1 + per_mission_done x missions done)
 years_of_income = 0.3
 min_gold = 150
-per_mission_done = 0.25
+per_mission_done = 0.1
 # Only large naval states (Jan, 2026-12-14: no small states, and no rule without a historical reason; a world rank
 # by sailors was tried and thrown out the same day): the country has full maritime reach (many open-sea town ports
 # with shipyards, maritime_reach_floor below) and a standing navy of ships_base + ships_per_mission x missions done,
@@ -38,9 +49,7 @@ ships_cap = 6
 # floors on the mod's own reach values (pp_maritime_reach 0..1; pp_trade_reach_raw 0..1)
 maritime_reach_floor = 1
 trade_reach_floor = 0.15
-# a second-age advance of the institution-free tree (a seafaring line: blockade tactics -> naval initiative)
-advance = "naval_initiative_ren"
-cooldown_years = 8
+cooldown_years = 6
 ai_chance_to_check = 0.5
 utility = 5
 # per month at sea: chance of a voyage event, and the most of them one mission meets

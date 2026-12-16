@@ -32,149 +32,175 @@ little_ice_age = {
 		# PP: extended winter where the zone is a cold one (config/little_ice_age.toml, cold = true)
 		area:finland_area = { add_extended_winter = this }
 		area:norrland_area = { add_extended_winter = this }
-		area:nord_norge_area = { add_extended_winter = this }
-		area:syd_norge_area = { add_extended_winter = this }
 		area:karelia_area = { add_extended_winter = this }
-		area:kola_area = { add_extended_winter = this }
-		region:scandinavian_region = { every_area_in_region = { add_extended_winter = this } }
+		area:syd_norge_area = { add_extended_winter = this }
+		area:svealand_area = { add_extended_winter = this }
+		area:gotaland_area = { add_extended_winter = this }
+		area:denmark_area = { add_extended_winter = this }
+		area:skaneland_area = { add_extended_winter = this }
 		region:north_atlantic_islands_region = { every_area_in_region = { add_extended_winter = this } }
 		area:scottish_highlands_area = { add_extended_winter = this }
-		area:hebrides_area = { add_extended_winter = this }
 		area:scottish_lowlands_area = { add_extended_winter = this }
-		region:great_britain_region = { every_area_in_region = { add_extended_winter = this } }
-		region:ireland_region = { every_area_in_region = { add_extended_winter = this } }
-		region:south_german_region = { every_area_in_region = { add_extended_winter = this } }
-		region:north_german_region = { every_area_in_region = { add_extended_winter = this } }
+		area:lorraine_area = { add_extended_winter = this }
+		area:rhineland_area = { add_extended_winter = this }
+		area:provence_area = { add_extended_winter = this }
+		area:languedoc_area = { add_extended_winter = this }
 		region:france_region = { every_area_in_region = { add_extended_winter = this } }
+		region:south_german_region = { every_area_in_region = { add_extended_winter = this } }
+		area:western_switzerland_area = { add_extended_winter = this }
+		area:central_switzerland_area = { add_extended_winter = this }
+		area:eastern_switzerland_area = { add_extended_winter = this }
+		area:bohemia_area = { add_extended_winter = this }
+		area:moravia_area = { add_extended_winter = this }
+		region:north_german_region = { every_area_in_region = { add_extended_winter = this } }
+		area:valencia_area = { add_extended_winter = this }
+		area:emilia_area = { add_extended_winter = this }
+		area:baltic_area = { add_extended_winter = this }
 		region:baltic_region = { every_area_in_region = { add_extended_winter = this } }
+		area:west_novgorod_area = { add_extended_winter = this }
+		area:east_novgorod_area = { add_extended_winter = this }
+		area:beloozero_area = { add_extended_winter = this }
+		area:totma_area = { add_extended_winter = this }
+		area:arkhangelsk_area = { add_extended_winter = this }
+		area:pomorye_area = { add_extended_winter = this }
 		region:russian_region = { every_area_in_region = { add_extended_winter = this } }
-		region:ural_region = { every_area_in_region = { add_extended_winter = this } }
-		region:carpathia_region = { every_area_in_region = { add_extended_winter = this } }
-		region:ruthenia_region = { every_area_in_region = { add_extended_winter = this } }
-		region:steppes_region = { every_area_in_region = { add_extended_winter = this } }
-		region:balkan_region = { every_area_in_region = { add_extended_winter = this } }
 		region:caucasus_region = { every_area_in_region = { add_extended_winter = this } }
 		region:anatolia_region = { every_area_in_region = { add_extended_winter = this } }
+		region:zimbabwe_region = { every_area_in_region = { add_extended_winter = this } }
+		area:thaba_bosiu_area = { add_extended_winter = this }
+		area:tzaneen_area = { add_extended_winter = this }
+		area:ou_area = { add_extended_winter = this }
 		region:korea_region = { every_area_in_region = { add_extended_winter = this } }
 		region:manchuria_region = { every_area_in_region = { add_extended_winter = this } }
 		region:mongolia_region = { every_area_in_region = { add_extended_winter = this } }
-		region:west_siberia_region = { every_area_in_region = { add_extended_winter = this } }
-		region:east_siberia_region = { every_area_in_region = { add_extended_winter = this } }
 		region:north_china_region = { every_area_in_region = { add_extended_winter = this } }
 		region:east_china_region = { every_area_in_region = { add_extended_winter = this } }
-		region:west_china_region = { every_area_in_region = { add_extended_winter = this } }
-		region:xinjiang_region = { every_area_in_region = { add_extended_winter = this } }
 		region:tibet_region = { every_area_in_region = { add_extended_winter = this } }
-		area:ou_area = { add_extended_winter = this }
-		area:ezo_area = { add_extended_winter = this }
-		region:japan_region = { every_area_in_region = { add_extended_winter = this } }
 		region:canada_region = { every_area_in_region = { add_extended_winter = this } }
 		region:east_coast_region = { every_area_in_region = { add_extended_winter = this } }
-		region:aridoamerica_region = { every_area_in_region = { add_extended_winter = this } }
-		region:great_plains_region = { every_area_in_region = { add_extended_winter = this } }
-		region:alaska_region = { every_area_in_region = { add_extended_winter = this } }
 		# PP: each location its zone's modifier (first zone that matches)
 		# Little Ice Age: Failing Northern Harvests
-		area:finland_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_far_north mode = add_and_extend years = -1 } } }
-		area:norrland_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_far_north mode = add_and_extend years = -1 } } }
-		area:nord_norge_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_far_north mode = add_and_extend years = -1 } } }
-		area:syd_norge_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_far_north mode = add_and_extend years = -1 } } }
-		area:karelia_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_far_north mode = add_and_extend years = -1 } } }
-		area:kola_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_far_north mode = add_and_extend years = -1 } } }
+		area:finland_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_finland mode = add_and_extend years = -1 } } }
+		area:norrland_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_finland mode = add_and_extend years = -1 } } }
+		area:karelia_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_finland mode = add_and_extend years = -1 } } }
+		# Little Ice Age: Frozen Harvests
+		area:syd_norge_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_norway mode = add_and_extend years = -1 } } }
 		# Little Ice Age: Cold Springs
-		region:scandinavian_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_scandinavia mode = add_and_extend years = -1 } } } }
+		area:svealand_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_sweden mode = add_and_extend years = -1 } } }
+		area:gotaland_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_sweden mode = add_and_extend years = -1 } } }
+		# Little Ice Age: Cold Springs
+		area:denmark_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_denmark mode = add_and_extend years = -1 } } }
+		area:skaneland_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_denmark mode = add_and_extend years = -1 } } }
 		# Little Ice Age: The Sea Ice
 		region:north_atlantic_islands_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_north_atlantic mode = add_and_extend years = -1 } } } }
-		# Little Ice Age: The Ill Years
-		area:scottish_highlands_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_scotland mode = add_and_extend years = -1 } } }
-		area:hebrides_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_scotland mode = add_and_extend years = -1 } } }
+		# Little Ice Age: The Seven Ill Years
+		area:scottish_highlands_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_scottish_highlands mode = add_and_extend years = -1 } } }
+		# Little Ice Age: The Seven Ill Years
 		area:scottish_lowlands_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_scotland mode = add_and_extend years = -1 } } }
-		# Little Ice Age: Wet Harvests
-		region:great_britain_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_atlantic_isles mode = add_and_extend years = -1 } } } }
-		region:ireland_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_atlantic_isles mode = add_and_extend years = -1 } } } }
-		# Little Ice Age: The Advancing Glaciers
-		region:south_german_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes OR = { climate = subpolar climate = arctic } NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_alps mode = add_and_extend years = -1 } } } }
-		# Little Ice Age: Hard Winters
-		region:north_german_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_central_europe mode = add_and_extend years = -1 } } } }
-		region:south_german_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_central_europe mode = add_and_extend years = -1 } } } }
-		# Little Ice Age: The Great Frost
-		region:france_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_france mode = add_and_extend years = -1 } } } }
-		# Little Ice Age: Baltic Famine
-		region:baltic_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_baltic mode = add_and_extend years = -1 } } } }
-		# Little Ice Age: Failing Northern Harvests
-		region:russian_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes OR = { climate = subpolar climate = arctic } NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_russia_north mode = add_and_extend years = -1 } } } }
-		region:ural_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes OR = { climate = subpolar climate = arctic } NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_russia_north mode = add_and_extend years = -1 } } } }
-		# Little Ice Age: Hard Winters
-		region:russian_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_russia mode = add_and_extend years = -1 } } } }
-		region:ural_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_russia mode = add_and_extend years = -1 } } } }
-		# Little Ice Age: Hard Winters
-		region:carpathia_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_east_europe mode = add_and_extend years = -1 } } } }
-		region:ruthenia_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_east_europe mode = add_and_extend years = -1 } } } }
-		# Little Ice Age: Steppe Winters
-		region:steppes_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_steppes mode = add_and_extend years = -1 } } } }
 		# Little Ice Age: Cold Winters
-		region:balkan_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_balkans_caucasus mode = add_and_extend years = -1 } } } }
-		region:caucasus_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_balkans_caucasus mode = add_and_extend years = -1 } } } }
-		# Little Ice Age: Mediterranean Frosts
-		region:italy_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_italy mode = add_and_extend years = -1 } } } }
-		# Little Ice Age: Mediterranean Frosts
-		region:iberia_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_iberia mode = add_and_extend years = -1 } } } }
+		area:lorraine_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_lorraine mode = add_and_extend years = -1 } } }
+		# Little Ice Age: Cold Winters
+		area:rhineland_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_moselle mode = add_and_extend years = -1 } } }
+		# Little Ice Age: The Great Frost
+		area:provence_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_provence mode = add_and_extend years = -1 } } }
+		area:languedoc_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_provence mode = add_and_extend years = -1 } } }
+		# Little Ice Age: Cold Winters
+		region:france_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_france mode = add_and_extend years = -1 } } } }
+		# Little Ice Age: Advancing Glaciers
+		region:south_german_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes OR = { climate = subpolar climate = arctic } NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_alps mode = add_and_extend years = -1 } } } }
+		# Little Ice Age: Cold Winters
+		area:western_switzerland_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_switzerland mode = add_and_extend years = -1 } } }
+		area:central_switzerland_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_switzerland mode = add_and_extend years = -1 } } }
+		area:eastern_switzerland_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_switzerland mode = add_and_extend years = -1 } } }
+		# Little Ice Age: Cold Winters
+		area:bohemia_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_bohemia mode = add_and_extend years = -1 } } }
+		area:moravia_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_bohemia mode = add_and_extend years = -1 } } }
+		# Little Ice Age: Cold Winters
+		region:south_german_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_south_germany mode = add_and_extend years = -1 } } } }
+		# Little Ice Age: Cold Winters
+		region:north_german_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_north_germany mode = add_and_extend years = -1 } } } }
+		# Little Ice Age: Drought and Frost
+		area:catalonia_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_catalonia mode = add_and_extend years = -1 } } }
+		# Little Ice Age: The Great Frost
+		area:valencia_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_valencia mode = add_and_extend years = -1 } } }
+		# Little Ice Age: Hard Winters
+		area:emilia_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_emilia mode = add_and_extend years = -1 } } }
+		# Little Ice Age: The Great Famine
+		area:baltic_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_livonia mode = add_and_extend years = -1 } } }
+		# Little Ice Age: Cold Springs
+		region:baltic_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_poland_lithuania mode = add_and_extend years = -1 } } } }
+		# Little Ice Age: Cold Springs
+		area:west_novgorod_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_russia_north mode = add_and_extend years = -1 } } }
+		area:east_novgorod_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_russia_north mode = add_and_extend years = -1 } } }
+		area:beloozero_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_russia_north mode = add_and_extend years = -1 } } }
+		area:totma_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_russia_north mode = add_and_extend years = -1 } } }
+		area:arkhangelsk_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_russia_north mode = add_and_extend years = -1 } } }
+		area:pomorye_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_russia_north mode = add_and_extend years = -1 } } }
+		# Little Ice Age: Cold Springs
+		region:russian_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_russia mode = add_and_extend years = -1 } } } }
+		# Little Ice Age: Wetter Summers
+		region:ruthenia_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_ruthenia mode = add_and_extend years = -1 } } } }
+		# Little Ice Age: Wetter Summers
+		region:steppes_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_steppes mode = add_and_extend years = -1 } } } }
+		# Little Ice Age: Drought and Frost
+		region:caucasus_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_caucasus mode = add_and_extend years = -1 } } } }
 		# Little Ice Age: Drought and Frost
 		region:anatolia_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_anatolia mode = add_and_extend years = -1 } } } }
 		# Little Ice Age: Drought
 		region:crescent_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_levant mode = add_and_extend years = -1 } } } }
 		# Little Ice Age: Drought
 		region:persia_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_persia mode = add_and_extend years = -1 } } } }
+		# Little Ice Age: Drought
+		area:north_yemen_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_yemen mode = add_and_extend years = -1 } } }
+		area:south_yemen_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_yemen mode = add_and_extend years = -1 } } }
+		# Little Ice Age: Wetter Mountains
+		area:transoxiana_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_transoxiana mode = add_and_extend years = -1 } } }
+		area:badakhshan_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_transoxiana mode = add_and_extend years = -1 } } }
+		# Little Ice Age: Drought
+		area:eastern_khorasan_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_khorasan mode = add_and_extend years = -1 } } }
+		area:western_khorasan_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_khorasan mode = add_and_extend years = -1 } } }
 		# Little Ice Age: Low Niles
 		region:egypt_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_egypt mode = add_and_extend years = -1 } } } }
-		# Little Ice Age: Southern Drought
-		region:zimbabwe_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes OR = { climate = ha1300_climate_highland_monsoon climate = hot_semi_arid climate = cold_semi_arid climate = arid climate = cold_arid climate = subtropical climate = ha1300_climate_subtropical_monsoon climate = ha1300_climate_savanna } NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_southern_africa mode = add_and_extend years = -1 } } } }
-		region:southern_africa_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes OR = { climate = ha1300_climate_highland_monsoon climate = hot_semi_arid climate = cold_semi_arid climate = arid climate = cold_arid climate = subtropical climate = ha1300_climate_subtropical_monsoon climate = ha1300_climate_savanna } NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_southern_africa mode = add_and_extend years = -1 } } } }
+		# Little Ice Age: Drought
+		area:algiers_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_algeria_tunisia mode = add_and_extend years = -1 } } }
+		area:tunis_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_algeria_tunisia mode = add_and_extend years = -1 } } }
 		# Little Ice Age: The Long Dry
-		region:guinea_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_guinea mode = add_and_extend years = -1 } } } }
-		# Little Ice Age: Failing Rains
-		region:western_india_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_western_india mode = add_and_extend years = -1 } } } }
-		region:deccan_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_western_india mode = add_and_extend years = -1 } } } }
-		# Little Ice Age: Failing Rains
-		region:indonesia_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_indonesia mode = add_and_extend years = -1 } } } }
-		# Little Ice Age: Frost in Summer
+		area:gold_coast_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_gold_coast mode = add_and_extend years = -1 } } }
+		area:akan_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_gold_coast mode = add_and_extend years = -1 } } }
+		# Little Ice Age: The Rains
+		area:rift_valley_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_kenya_highlands mode = add_and_extend years = -1 } } }
+		area:egaso_ngiro_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_kenya_highlands mode = add_and_extend years = -1 } } }
+		# Little Ice Age: Southern Drought
+		area:mozambique_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_mozambique mode = add_and_extend years = -1 } } }
+		# Little Ice Age: Southern Drought
+		region:zimbabwe_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_zimbabwe mode = add_and_extend years = -1 } } } }
+		# Little Ice Age: Southern Drought
+		area:thaba_bosiu_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_highveld mode = add_and_extend years = -1 } } }
+		area:tzaneen_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_highveld mode = add_and_extend years = -1 } } }
+		# Little Ice Age: Cool Summers
+		area:ou_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_tohoku mode = add_and_extend years = -1 } } }
+		# Little Ice Age: The Great Famines
 		region:korea_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_korea mode = add_and_extend years = -1 } } } }
-		# Little Ice Age: Failing Northern Harvests
-		region:manchuria_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_north_asia mode = add_and_extend years = -1 } } } }
-		region:mongolia_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_north_asia mode = add_and_extend years = -1 } } } }
-		region:west_siberia_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_north_asia mode = add_and_extend years = -1 } } } }
-		region:east_siberia_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_north_asia mode = add_and_extend years = -1 } } } }
+		# Little Ice Age: Dry Summers
+		region:manchuria_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_manchuria mode = add_and_extend years = -1 } } } }
+		# Little Ice Age: Dzud
+		region:mongolia_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_mongolia mode = add_and_extend years = -1 } } } }
 		# Little Ice Age: Cold Winters
 		region:north_china_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_north_china mode = add_and_extend years = -1 } } } }
-		# Little Ice Age: The Frozen Groves
+		# Little Ice Age: Cold Winters
 		region:east_china_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_east_china mode = add_and_extend years = -1 } } } }
-		# Little Ice Age: Southern Frosts
-		region:south_china_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_south_china mode = add_and_extend years = -1 } } } }
-		# Little Ice Age: Cold Highlands
-		region:west_china_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_inner_asia mode = add_and_extend years = -1 } } } }
-		region:xinjiang_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_inner_asia mode = add_and_extend years = -1 } } } }
-		region:tibet_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_inner_asia mode = add_and_extend years = -1 } } } }
-		# Little Ice Age: Cold Summers
-		area:ou_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_tohoku mode = add_and_extend years = -1 } } }
-		area:ezo_area = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_tohoku mode = add_and_extend years = -1 } } }
 		# Little Ice Age: Cool Summers
-		region:japan_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_japan mode = add_and_extend years = -1 } } } }
-		# Little Ice Age: Short Seasons
+		region:tibet_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_tibet mode = add_and_extend years = -1 } } } }
+		# Little Ice Age: Short Summers
 		region:canada_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_canada mode = add_and_extend years = -1 } } } }
-		# Little Ice Age: Cold Years
+		# Little Ice Age: Cold Winters
 		region:east_coast_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_east_coast mode = add_and_extend years = -1 } } } }
 		# Little Ice Age: Drought
-		region:aridoamerica_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_aridoamerica mode = add_and_extend years = -1 } } } }
-		# Little Ice Age: Dry Years
 		region:great_plains_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_great_plains mode = add_and_extend years = -1 } } } }
-		# Little Ice Age: The Sea Ice
-		region:alaska_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_alaska mode = add_and_extend years = -1 } } } }
-		# Little Ice Age: Frost and Drought
-		region:mesoamerica_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_mesoamerica mode = add_and_extend years = -1 } } } }
-		# Little Ice Age: High Frosts
-		region:andes_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_andes mode = add_and_extend years = -1 } } } }
-		# Little Ice Age: Dry Years
-		region:colombia_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_colombia mode = add_and_extend years = -1 } } } }
+		# Little Ice Age: Cold Summers
+		region:la_plata_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_la_plata mode = add_and_extend years = -1 } } } }
+		# Little Ice Age: Calm Seas
+		region:caribbean_region = { every_area_in_region = { every_location_in_area = { limit = { is_ownable = yes NOT = { pp_lia_affected_location = yes } } add_location_modifier = { modifier = pp_lia_caribbean mode = add_and_extend years = -1 } } } }
 
 		# vanilla: winter events for countries whose capital lies in an extended winter area
 		every_country = {
@@ -287,46 +313,57 @@ little_ice_age = {
 	
 		every_area = {
 			every_location_in_area = {
-				remove_location_modifier = pp_lia_far_north
-				remove_location_modifier = pp_lia_scandinavia
+				remove_location_modifier = pp_lia_finland
+				remove_location_modifier = pp_lia_norway
+				remove_location_modifier = pp_lia_sweden
+				remove_location_modifier = pp_lia_denmark
 				remove_location_modifier = pp_lia_north_atlantic
+				remove_location_modifier = pp_lia_scottish_highlands
 				remove_location_modifier = pp_lia_scotland
-				remove_location_modifier = pp_lia_atlantic_isles
-				remove_location_modifier = pp_lia_alps
-				remove_location_modifier = pp_lia_central_europe
+				remove_location_modifier = pp_lia_lorraine
+				remove_location_modifier = pp_lia_moselle
+				remove_location_modifier = pp_lia_provence
 				remove_location_modifier = pp_lia_france
-				remove_location_modifier = pp_lia_baltic
+				remove_location_modifier = pp_lia_alps
+				remove_location_modifier = pp_lia_switzerland
+				remove_location_modifier = pp_lia_bohemia
+				remove_location_modifier = pp_lia_south_germany
+				remove_location_modifier = pp_lia_north_germany
+				remove_location_modifier = pp_lia_catalonia
+				remove_location_modifier = pp_lia_valencia
+				remove_location_modifier = pp_lia_emilia
+				remove_location_modifier = pp_lia_livonia
+				remove_location_modifier = pp_lia_poland_lithuania
 				remove_location_modifier = pp_lia_russia_north
 				remove_location_modifier = pp_lia_russia
-				remove_location_modifier = pp_lia_east_europe
+				remove_location_modifier = pp_lia_ruthenia
 				remove_location_modifier = pp_lia_steppes
-				remove_location_modifier = pp_lia_balkans_caucasus
-				remove_location_modifier = pp_lia_italy
-				remove_location_modifier = pp_lia_iberia
+				remove_location_modifier = pp_lia_caucasus
 				remove_location_modifier = pp_lia_anatolia
 				remove_location_modifier = pp_lia_levant
 				remove_location_modifier = pp_lia_persia
+				remove_location_modifier = pp_lia_yemen
+				remove_location_modifier = pp_lia_transoxiana
+				remove_location_modifier = pp_lia_khorasan
 				remove_location_modifier = pp_lia_egypt
-				remove_location_modifier = pp_lia_southern_africa
-				remove_location_modifier = pp_lia_guinea
-				remove_location_modifier = pp_lia_western_india
-				remove_location_modifier = pp_lia_indonesia
+				remove_location_modifier = pp_lia_algeria_tunisia
+				remove_location_modifier = pp_lia_gold_coast
+				remove_location_modifier = pp_lia_kenya_highlands
+				remove_location_modifier = pp_lia_mozambique
+				remove_location_modifier = pp_lia_zimbabwe
+				remove_location_modifier = pp_lia_highveld
+				remove_location_modifier = pp_lia_tohoku
 				remove_location_modifier = pp_lia_korea
-				remove_location_modifier = pp_lia_north_asia
+				remove_location_modifier = pp_lia_manchuria
+				remove_location_modifier = pp_lia_mongolia
 				remove_location_modifier = pp_lia_north_china
 				remove_location_modifier = pp_lia_east_china
-				remove_location_modifier = pp_lia_south_china
-				remove_location_modifier = pp_lia_inner_asia
-				remove_location_modifier = pp_lia_tohoku
-				remove_location_modifier = pp_lia_japan
+				remove_location_modifier = pp_lia_tibet
 				remove_location_modifier = pp_lia_canada
 				remove_location_modifier = pp_lia_east_coast
-				remove_location_modifier = pp_lia_aridoamerica
 				remove_location_modifier = pp_lia_great_plains
-				remove_location_modifier = pp_lia_alaska
-				remove_location_modifier = pp_lia_mesoamerica
-				remove_location_modifier = pp_lia_andes
-				remove_location_modifier = pp_lia_colombia
+				remove_location_modifier = pp_lia_la_plata
+				remove_location_modifier = pp_lia_caribbean
 				remove_location_modifier = harsh_winters_modifier # saves started on vanilla's rule
 			}
 			remove_extended_winter = this 

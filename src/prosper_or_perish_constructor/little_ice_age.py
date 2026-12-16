@@ -14,11 +14,12 @@ climates, with the average share of each good's output the period cost there (``
 research in ``pp_workspace/little_ice_age/research``). A location takes the first zone in file order that matches it.
 
 A goods output modifier adds to the location's other output modifiers (raw material bonus, World Builder climate rows,
-level scaling, sites, advances), so the same -0.30 costs more where the land already makes little. The share a line
-takes is line / (1 + those modifiers); ``[multiplier]`` holds that sum + 1 per good as measured on run 606e3392
-(vanilla's cut in and out of the window, per region, ``pp_workspace/little_ice_age/run606_cut_by_region.csv``), and a
-zone may set its own (``multiplier``) where the land is poorer or richer than the good's average. Line = loss x
-multiplier. Within a zone the poorer locations still lose a larger share, as they did.
+level scaling, store curve, sites, advances), so a line L takes L / (1 + S) of the output. 1 + S per zone and good is
+MEASURED (``config/little_ice_age_multipliers.csv``, written by ``tools/little_ice_age_multipliers.py``): until
+2026-12-16 every location of vanilla's 38 regions had the same lines for the 70 years, so the runs show the cut each
+line really made per zone (5-year saves, market output against the recipes' output, trend plus a step inside the
+window), and 1 + S = old line / cut; zones the old rule did not reach, and noisy ones, lean on the good's pooled value.
+Line = loss / 100 x that multiplier, so the zone loses its researched share in the game.
 
 Timing stays vanilla's (the situation's start and end are the historical Maunder Minimum, not a date the run decides).
 Zones with ``cold = true`` get vanilla's extended winter on their regions' areas: the engine's winter, vanilla's
@@ -39,6 +40,7 @@ from pathlib import Path
 
 MOD_FOLDER = "pp"
 CONFIG = Path("config") / "little_ice_age.toml"
+MULTIPLIERS = Path("config") / "little_ice_age_multipliers.csv"
 VANILLA = Path("in_game/common/situations/little_ice_age.txt")
 SITUATION = VANILLA  # same-path copy
 MODIFIERS = Path("main_menu/common/static_modifiers/pp_little_ice_age_modifiers.txt")
@@ -65,26 +67,31 @@ class Zone:
     climates: tuple[str, ...]
     cold: bool
     loss: dict[str, float]
-    multiplier: dict[str, float]
 
     @property
     def modifier(self) -> str:
         return f"pp_lia_{self.key}"
 
-    def lines(self, default_multiplier: dict[str, float]) -> list[tuple[str, float]]:
+    def lines(self, multipliers: dict[tuple[str, str], float]) -> list[tuple[str, float]]:
         out = []
         for good, loss in self.loss.items():
-            m = self.multiplier.get(good, self.multiplier.get("all", default_multiplier.get(good, 1.25)))
-            value = round(-loss / 100 * m, DECIMALS)
+            value = round(-loss / 100 * factor(multipliers, self.key, good), DECIMALS)
             if value:
                 out.append((good, value))
         return out
 
 
+def factor(multipliers: dict[tuple[str, str], float], zone: str, good: str) -> float:
+    try:
+        return multipliers[(zone, good)]
+    except KeyError:
+        raise LiaError(f"no measured multiplier for {zone} / {good}: run uv run python tools/little_ice_age_multipliers.py") from None
+
+
 @dataclass
 class Config:
     zones: list[Zone]
-    multiplier: dict[str, float]
+    multiplier: dict[tuple[str, str], float]
 
 
 @dataclass
@@ -97,20 +104,27 @@ class Result:
 def load(repo: Path) -> Config:
     with (Path(repo) / CONFIG).open("rb") as handle:
         raw = tomllib.load(handle)
-    multiplier = {k: float(v) for k, v in raw.get("multiplier", {}).items()}
     zones = []
     for key, z in raw.get("zones", {}).items():
-        mult = z.get("multiplier", {})
-        if isinstance(mult, (int, float)):
-            mult = {"all": mult}
         zone = Zone(
             key=key, name=z["name"], desc=z["desc"], regions=tuple(z.get("regions", ())), areas=tuple(z.get("areas", ())),
             climates=tuple(z.get("climates", ())), cold=bool(z.get("cold", False)),
-            loss={g: float(v) for g, v in z.get("loss", {}).items()}, multiplier={g: float(v) for g, v in mult.items()})
+            loss={g: float(v) for g, v in z.get("loss", {}).items()})
         if not zone.regions and not zone.areas:
             raise LiaError(f"zone {key}: no regions and no areas")
         zones.append(zone)
-    return Config(zones=zones, multiplier=multiplier)
+    return Config(zones=zones, multiplier=read_multipliers(repo))
+
+
+def read_multipliers(repo: Path) -> dict[tuple[str, str], float]:
+    """``config/little_ice_age_multipliers.csv`` (tools/little_ice_age_multipliers.py): 1 + the location's other
+    output modifiers of the good, as the zone's old cut in the runs measured it; empty before the tool first ran."""
+    path = Path(repo) / MULTIPLIERS
+    if not path.is_file():
+        return {}
+    with path.open(encoding="utf-8") as handle:
+        rows = csv.DictReader(line for line in handle if not line.startswith("#"))
+        return {(r["zone"], r["good"]): float(r["multiplier"]) for r in rows}
 
 
 # ------------------------------------------------------------------------------------------------------- the text
@@ -118,6 +132,13 @@ def load(repo: Path) -> Config:
 def _fmt(value: float) -> str:
     return f"{value:.{DECIMALS}f}".rstrip("0").rstrip(".")
 
+
+def zone_of(config: Config, area: str, region: str, climate: str | None) -> str | None:
+    """The zone a location takes: the first in file order whose regions or areas hold it (and climates, if set)."""
+    for zone in config.zones:
+        if (region in zone.regions or area in zone.areas) and (not zone.climates or climate in zone.climates):
+            return zone.key
+    return None
 
 def modifiers_text(config: Config) -> str:
     out = [HEADER, ""]
@@ -128,7 +149,7 @@ def modifiers_text(config: Config) -> str:
         out.append("\t}")
         for good, value in zone.lines(config.multiplier):
             out.append(f"\tlocal_{good}_output_modifier = {_fmt(value)}"
-                       f" # {zone.loss[good]:g} % of output x {zone.multiplier.get(good, zone.multiplier.get('all', config.multiplier.get(good, 1.25))):g}")
+                       f" # {zone.loss[good]:g} % of output x {factor(config.multiplier, zone.key, good):g}")
         out.append("}")
         out.append("")
     return "\n".join(out)

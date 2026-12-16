@@ -66,7 +66,7 @@ def test_goods_exist(game: Path, config: lia.Config) -> None:
 def test_lines_are_loss_times_multiplier(config: lia.Config) -> None:
     for zone in config.zones:
         for good, value in zone.lines(config.multiplier):
-            m = zone.multiplier.get(good, zone.multiplier.get("all", config.multiplier.get(good, 1.25)))
+            m = lia.factor(config.multiplier, zone.key, good)
             assert value == pytest.approx(-zone.loss[good] / 100 * m, abs=0.0006)
             # a zone cuts at most half of a good's output on average over the 70 years: no region lost more
             assert -0.5 <= value / m <= 0.1, f"{zone.key} {good}: {value}"
@@ -79,3 +79,9 @@ def test_no_harsh_winters_and_every_zone_applied(config: lia.Config) -> None:
     for zone in config.zones:
         assert f"modifier = {zone.modifier} " in text, zone.key
         assert f"remove_location_modifier = {zone.modifier}" in text, zone.key
+
+
+def test_every_line_has_a_measured_multiplier(config: lia.Config) -> None:
+    missing = [f"{zone.key} / {good}" for zone in config.zones for good in zone.loss
+               if (zone.key, good) not in config.multiplier]
+    assert not missing, f"run uv run python tools/little_ice_age_multipliers.py: {missing}"

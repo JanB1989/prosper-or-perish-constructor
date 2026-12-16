@@ -1,0 +1,2493 @@
+# written by tools/little_ice_age_multipliers.py from runs 606e3392_da93_4e9c_9a72_bc2e33aa7f5e 09e2dc7e_af02_42e3_9ebe_34764225332b; do not edit
+zone,good,multiplier,source,runs,measured_M,measured_M_se,old_cut,old_cut_se,hit_share,value
+algeria_tunisia,alum,0.963,pool_all,0,,,-0.7019,1.6689,1.0,1.1
+algeria_tunisia,beer,0.963,pool_all,0,,,0.0841,0.3259,1.0,25.9
+algeria_tunisia,beeswax,0.571,pool,0,,,-0.1357,0.1334,1.0,66.8
+algeria_tunisia,books,0.963,pool_all,0,,,0.1404,0.2695,1.0,135.7
+algeria_tunisia,cannons,0.963,pool_all,0,,,-0.6648,0.6014,1.0,29.8
+algeria_tunisia,clay,0.963,pool_all,0,,,-0.2544,0.1696,1.0,90.5
+algeria_tunisia,cloth,0.963,pool_all,0,,,-0.1391,0.1208,1.0,383.9
+algeria_tunisia,coal,0.963,pool_all,0,,,-0.3845,0.4716,1.0,56.0
+algeria_tunisia,copper,0.963,pool_all,0,,,0.6092,0.2534,1.0,8.1
+algeria_tunisia,cotton,0.816,pool,0,,,-0.0751,0.088,1.0,117.2
+algeria_tunisia,dyes,0.963,pool_all,0,,,0.1091,0.1638,1.0,32.2
+algeria_tunisia,fiber_crops,0.455,measured (weight 0.97),1,0.441,0.052,-0.3644,0.1647,1.0,153.8
+algeria_tunisia,fine_cloth,0.963,pool_all,0,,,-0.342,0.3149,1.0,56.1
+algeria_tunisia,firearms,0.963,pool_all,0,,,1.4326,0.4934,1.0,103.0
+algeria_tunisia,fish,0.963,pool_all,0,,,-0.245,0.1398,1.0,341.1
+algeria_tunisia,fruit,0.947,pool,0,,,-0.1077,0.1437,1.0,98.8
+algeria_tunisia,fur,0.963,pool_all,0,,,0.2492,0.4627,1.0,6.8
+algeria_tunisia,furniture,0.963,pool_all,0,,,-0.0764,0.1827,1.0,77.0
+algeria_tunisia,gems,0.963,pool_all,0,,,-0.0294,0.116,1.0,18.2
+algeria_tunisia,glass,0.963,pool_all,0,,,1.4736,0.3116,1.0,85.2
+algeria_tunisia,goods_gold,0.963,pool_all,0,,,,,1.0,7.4
+algeria_tunisia,horses,0.963,pool_all,0,,,-0.2871,0.1955,1.0,252.9
+algeria_tunisia,iron,0.963,pool_all,0,,,-0.0439,0.1794,1.0,211.4
+algeria_tunisia,jewelry,0.963,pool_all,0,,,0.1941,0.4035,1.0,23.2
+algeria_tunisia,lead,0.963,pool_all,0,,,2.477,0.8962,1.0,10.0
+algeria_tunisia,leather,0.963,pool_all,0,,,-0.3613,0.3499,1.0,203.2
+algeria_tunisia,legumes,0.755,measured (weight 0.88),1,0.721,0.088,-0.2313,0.1073,1.0,88.5
+algeria_tunisia,liquor,0.963,pool_all,0,,,-0.2052,0.3177,1.0,49.2
+algeria_tunisia,livestock,1.836,measured (weight 0.97),1,1.869,0.057,-0.1144,0.0896,1.0,258.5
+algeria_tunisia,local_food,0.963,pool_all,0,,,-0.1363,0.1187,1.0,2984357.9
+algeria_tunisia,logistics,0.963,pool_all,0,,,-0.0204,0.1442,1.0,19451259.2
+algeria_tunisia,lumber,0.963,pool_all,0,,,0.064,0.1951,1.0,303.8
+algeria_tunisia,maize,0.91,measured (weight 0.79),1,0.891,0.093,-0.3368,0.1039,1.0,8.1
+algeria_tunisia,manual_labor,0.963,pool_all,0,,,0.1319,0.115,1.0,33430.3
+algeria_tunisia,marble,0.963,pool_all,0,,,-0.2604,0.2048,1.0,3.3
+algeria_tunisia,masonry,0.963,pool_all,0,,,0.0727,0.5682,1.0,22.7
+algeria_tunisia,medicaments,0.963,pool_all,0,,,0.0404,0.3992,1.0,2.3
+algeria_tunisia,mercury,0.963,pool_all,0,,,-0.0151,0.0146,1.0,1.1
+algeria_tunisia,millet,1.055,measured (weight 0.92),2,1.044,0.047,-0.3552,0.0829,1.0,121.1
+algeria_tunisia,naval_supplies,0.963,pool_all,0,,,-0.1413,0.5199,1.0,134.6
+algeria_tunisia,offset,0.963,pool_all,0,,,0.0102,0.065,1.0,31610342.0
+algeria_tunisia,olives,0.853,measured (weight 0.97),2,0.85,0.044,-0.2882,0.0884,1.0,43.5
+algeria_tunisia,paper,0.963,pool_all,0,,,0.1287,0.1221,1.0,194.7
+algeria_tunisia,potato,0.963,pool_all,0,,,,,1.0,32.2
+algeria_tunisia,pottery,0.963,pool_all,0,,,0.2437,0.1553,1.0,75.9
+algeria_tunisia,pp_alms,0.963,pool_all,0,,,-0.0591,0.1674,1.0,5.7
+algeria_tunisia,province_food_sales,0.963,pool_all,0,,,0.4434,0.2145,1.0,31582.5
+algeria_tunisia,rice,0.952,pool,0,,,,,1.0,4.0
+algeria_tunisia,salt,0.963,pool_all,0,,,0.0765,0.1856,1.0,160.1
+algeria_tunisia,sand,0.963,pool_all,0,,,-0.3121,0.1147,1.0,13.6
+algeria_tunisia,silk,0.963,pool_all,0,,,-0.3782,2.4756,1.0,7.8
+algeria_tunisia,silver,0.963,pool_all,0,,,,,1.0,3.0
+algeria_tunisia,slaves_goods,0.963,pool_all,0,,,0.6541,0.5959,1.0,4.5
+algeria_tunisia,stone,0.963,pool_all,0,,,0.114,0.4208,1.0,17.9
+algeria_tunisia,sugar,0.963,pool_all,0,,,0.0032,0.0929,1.0,69.7
+algeria_tunisia,tar,0.963,pool_all,0,,,-0.1147,0.4304,1.0,47.0
+algeria_tunisia,tobacco,0.963,pool_all,0,,,,,1.0,66.7
+algeria_tunisia,tools,0.963,pool_all,0,,,-0.0621,0.1582,1.0,237.8
+algeria_tunisia,victuals,0.963,pool_all,0,,,-0.0114,0.1365,1.0,627.0
+algeria_tunisia,weaponry,0.963,pool_all,0,,,-0.0999,0.4584,1.0,123.3
+algeria_tunisia,wheat,1.446,measured (weight 0.90),2,1.471,0.087,-0.2799,0.0956,1.0,122.7
+algeria_tunisia,wild_game,0.963,pool_all,0,,,0.0853,0.2684,1.0,99.1
+algeria_tunisia,wine,0.613,measured (weight 0.79),1,0.547,0.132,-0.5625,0.2848,1.0,86.4
+algeria_tunisia,wool,0.461,measured (weight 0.99),1,0.457,0.047,-0.2296,0.1274,1.0,125.2
+alps,beer,0.963,pool_all,0,,,0.982,0.2558,1.0,13.4
+alps,beeswax,0.571,pool,0,,,-0.2111,0.2065,1.0,2.7
+alps,cannons,0.963,pool_all,0,,,-0.0794,0.6455,1.0,51.3
+alps,clay,0.963,pool_all,0,,,0.0071,0.1452,1.0,20.6
+alps,cloth,0.963,pool_all,0,,,-0.0216,0.2827,1.0,74.4
+alps,coal,0.963,pool_all,0,,,0.1839,0.1996,1.0,13.8
+alps,copper,0.963,pool_all,0,,,0.2886,0.6555,1.0,52.2
+alps,firearms,0.963,pool_all,0,,,-0.6058,0.5695,1.0,65.8
+alps,fish,0.963,pool_all,0,,,-0.0637,0.1448,1.0,21.0
+alps,fruit,0.947,pool,0,,,nan,nan,1.0,0.5
+alps,fur,0.963,pool_all,0,,,0.0556,0.086,1.0,166.3
+alps,gems,0.963,pool_all,0,,,-0.0073,0.182,1.0,3.8
+alps,glass,0.963,pool_all,0,,,,,1.0,110.5
+alps,goods_gold,0.963,pool_all,0,,,0.4612,0.2819,1.0,16.4
+alps,horses,0.963,pool_all,0,,,-0.1346,0.1649,1.0,31.6
+alps,iron,0.963,pool_all,0,,,0.0772,0.1076,1.0,151.7
+alps,jewelry,0.963,pool_all,0,,,2.3678,0.7573,1.0,11.5
+alps,lead,0.963,pool_all,0,,,0.2445,0.1795,1.0,20.5
+alps,leather,0.963,pool_all,0,,,0.072,0.2102,1.0,88.2
+alps,legumes,1.003,pool,0,,,0.1486,0.2385,1.0,2.5
+alps,liquor,0.963,pool_all,0,,,,,1.0,13.7
+alps,livestock,0.625,measured (weight 0.99),2,0.624,0.027,-0.193,0.0603,1.0,43.5
+alps,local_food,0.963,pool_all,0,,,0.1592,0.1691,1.0,278458.7
+alps,logistics,0.963,pool_all,0,,,0.0019,0.1189,1.0,4987436.2
+alps,lumber,0.963,pool_all,0,,,0.239,0.1074,1.0,41.8
+alps,manual_labor,0.963,pool_all,0,,,0.1889,0.4214,1.0,15161.7
+alps,marble,0.963,pool_all,0,,,-0.3084,0.481,1.0,6.1
+alps,masonry,0.963,pool_all,0,,,-0.0009,0.6924,1.0,4.6
+alps,millet,1.18,measured (weight 0.44),1,1.161,0.184,0.0761,0.2082,1.0,1.8
+alps,naval_supplies,0.963,pool_all,0,,,nan,nan,1.0,68.3
+alps,offset,0.963,pool_all,0,,,-0.0602,0.087,1.0,1410545.7
+alps,paper,0.963,pool_all,0,,,0.4364,0.1807,1.0,6.1
+alps,porcelain,0.963,pool_all,0,,,,,1.0,18.7
+alps,potato,0.963,pool_all,0,,,,,1.0,17.4
+alps,pottery,0.963,pool_all,0,,,0.181,0.1469,1.0,29.9
+alps,pp_alms,0.963,pool_all,0,,,-0.1278,0.0598,1.0,1.1
+alps,province_food_sales,0.963,pool_all,0,,,-0.2369,0.2291,1.0,9801.1
+alps,salt,0.963,pool_all,0,,,0.1952,0.0837,1.0,73.7
+alps,saltpeter,0.963,pool_all,0,,,,,1.0,9.7
+alps,sand,0.963,pool_all,0,,,0.0542,0.1413,1.0,4.5
+alps,silver,0.963,pool_all,0,,,0.0161,0.1811,1.0,95.4
+alps,stone,0.963,pool_all,0,,,-0.0147,0.2569,1.0,18.5
+alps,tar,0.963,pool_all,0,,,-0.193,0.2283,1.0,37.6
+alps,tin,0.963,pool_all,0,,,-0.3061,0.9044,1.0,4.3
+alps,tools,0.963,pool_all,0,,,0.1,0.209,1.0,38.2
+alps,victuals,0.963,pool_all,0,,,-0.198,0.1879,1.0,194.9
+alps,weaponry,0.963,pool_all,0,,,0.695,0.7577,1.0,32.5
+alps,wheat,1.326,measured (weight 0.91),2,1.337,0.083,-0.2824,0.0874,1.0,3.2
+alps,wild_game,0.963,pool_all,0,,,-0.1159,0.101,1.0,181.5
+alps,wine,0.565,measured (weight 0.80),1,0.492,0.128,-0.6092,0.2591,1.0,4.0
+alps,wool,0.966,pool,0,,,-0.1569,0.0921,1.0,4.9
+anatolia,alum,0.963,pool_all,0,,,-0.1073,0.1109,1.0,11.8
+anatolia,beer,0.963,pool_all,0,,,-0.0674,0.2767,1.0,30.4
+anatolia,beeswax,0.571,pool,0,,,-0.0577,0.1523,1.0,77.6
+anatolia,books,0.963,pool_all,0,,,-0.2351,0.5223,1.0,85.0
+anatolia,camels,0.963,pool_all,0,,,0.0159,0.1394,1.0,17.8
+anatolia,cannons,0.963,pool_all,0,,,0.367,0.3367,1.0,290.9
+anatolia,clay,0.963,pool_all,0,,,-0.0022,0.1045,1.0,94.4
+anatolia,cloth,0.963,pool_all,0,,,0.1078,0.0939,1.0,261.6
+anatolia,coal,0.963,pool_all,0,,,-0.3169,0.684,1.0,48.0
+anatolia,copper,0.963,pool_all,0,,,-0.0612,0.169,1.0,21.0
+anatolia,cotton,1.165,measured (weight 0.99),1,1.167,0.03,-0.1491,0.0702,1.0,82.4
+anatolia,dyes,0.963,pool_all,0,,,-0.3228,0.4286,1.0,35.2
+anatolia,fiber_crops,0.571,measured (weight 0.95),1,0.557,0.064,-0.1688,0.1028,1.0,152.0
+anatolia,fine_cloth,0.963,pool_all,0,,,-0.3366,0.4297,1.0,47.3
+anatolia,firearms,0.963,pool_all,0,,,0.1526,0.3968,1.0,74.2
+anatolia,fish,0.963,pool_all,0,,,-0.1628,0.237,1.0,319.2
+anatolia,fruit,1.716,measured (weight 0.84),1,1.859,0.098,-0.2022,0.1447,1.0,95.2
+anatolia,fur,0.963,pool_all,0,,,1.3993,0.8686,1.0,18.2
+anatolia,furniture,0.963,pool_all,0,,,0.1137,0.1632,1.0,73.5
+anatolia,glass,0.963,pool_all,0,,,0.1826,0.2298,1.0,149.2
+anatolia,goods_gold,0.963,pool_all,0,,,,,1.0,13.2
+anatolia,horses,0.963,pool_all,0,,,-0.1763,0.1063,1.0,175.9
+anatolia,incense,0.963,pool_all,0,,,-0.0114,0.1002,1.0,5.1
+anatolia,iron,0.963,pool_all,0,,,-0.0466,0.064,1.0,218.8
+anatolia,jewelry,0.963,pool_all,0,,,-0.6729,0.7276,1.0,13.0
+anatolia,lead,0.963,pool_all,0,,,0.0643,0.1745,1.0,1.2
+anatolia,leather,0.963,pool_all,0,,,0.4725,0.2933,1.0,154.7
+anatolia,legumes,1.47,measured (weight 0.95),1,1.493,0.053,-0.2186,0.177,1.0,54.0
+anatolia,liquor,0.963,pool_all,0,,,0.4526,0.2583,1.0,39.4
+anatolia,livestock,0.874,pool,0,,,-0.0225,0.1305,1.0,141.5
+anatolia,local_food,0.963,pool_all,0,,,-0.1727,0.1286,1.0,3145798.0
+anatolia,logistics,0.963,pool_all,0,,,-0.1058,0.0767,1.0,26775303.4
+anatolia,lumber,0.963,pool_all,0,,,0.0498,0.2086,1.0,739.2
+anatolia,manual_labor,0.963,pool_all,0,,,0.2652,0.2332,1.0,7432.9
+anatolia,marble,0.963,pool_all,0,,,-0.0401,0.084,1.0,5.7
+anatolia,masonry,0.963,pool_all,0,,,0.2138,0.4686,1.0,16.5
+anatolia,medicaments,0.963,pool_all,0,,,-0.1065,0.1316,1.0,10.9
+anatolia,mercury,0.963,pool_all,0,,,-0.0073,0.0195,1.0,6.8
+anatolia,millet,1.239,measured (weight 0.86),2,1.246,0.065,-0.3518,0.1437,1.0,57.4
+anatolia,naval_supplies,0.963,pool_all,0,,,-0.2633,0.2788,1.0,102.5
+anatolia,offset,0.963,pool_all,0,,,-0.0525,0.0688,1.0,32003664.1
+anatolia,olives,1.343,measured (weight 0.90),1,1.385,0.084,0.1478,0.1712,1.0,23.8
+anatolia,paper,0.963,pool_all,0,,,-0.2108,0.1365,1.0,97.6
+anatolia,pottery,0.963,pool_all,0,,,-0.0205,0.1187,1.0,76.7
+anatolia,pp_alms,0.963,pool_all,0,,,-0.1605,0.1047,1.0,3.5
+anatolia,province_food_sales,0.963,pool_all,0,,,-0.2481,0.1833,1.0,30524.5
+anatolia,rice,1.385,measured (weight 0.97),2,1.401,0.07,-0.2097,0.0713,1.0,23.5
+anatolia,saffron,0.963,pool_all,0,,,0.1288,0.1537,1.0,26.1
+anatolia,salt,0.963,pool_all,0,,,-0.1428,0.0872,1.0,214.8
+anatolia,saltpeter,0.963,pool_all,0,,,-0.0149,0.0362,1.0,0.7
+anatolia,sand,0.963,pool_all,0,,,-0.0777,0.0961,1.0,24.1
+anatolia,silk,0.963,pool_all,0,,,-0.1399,0.1348,1.0,56.1
+anatolia,silver,0.963,pool_all,0,,,-0.1025,0.119,1.0,11.7
+anatolia,slaves_goods,0.963,pool_all,0,,,-0.4527,0.4349,1.0,4.4
+anatolia,stone,0.963,pool_all,0,,,-0.1083,0.1964,1.0,30.5
+anatolia,sugar,0.963,pool_all,0,,,0.197,0.1581,1.0,8.8
+anatolia,tar,0.963,pool_all,0,,,-0.0766,0.2538,1.0,107.8
+anatolia,tin,0.963,pool_all,0,,,-0.0365,0.121,1.0,2.1
+anatolia,tools,0.963,pool_all,0,,,0.0261,0.2348,1.0,241.9
+anatolia,victuals,0.963,pool_all,0,,,-0.1769,0.238,1.0,326.8
+anatolia,weaponry,0.963,pool_all,0,,,0.0998,0.3641,1.0,134.1
+anatolia,wheat,1.351,measured (weight 0.94),2,1.359,0.067,-0.3739,0.1252,1.0,115.8
+anatolia,wild_game,0.963,pool_all,0,,,0.1474,0.1473,1.0,69.7
+anatolia,wine,0.729,measured (weight 0.95),1,0.723,0.057,-0.3311,0.2574,1.0,76.6
+anatolia,wool,0.966,pool,0,,,-0.1948,0.169,1.0,85.6
+bohemia,beer,0.963,pool_all,0,,,-0.042,0.2318,1.0,30.6
+bohemia,beeswax,0.531,measured (weight 0.99),2,0.531,0.017,-0.2129,0.0879,1.0,14.2
+bohemia,books,0.963,pool_all,0,,,0.9375,0.3011,1.0,21.2
+bohemia,cannons,0.963,pool_all,0,,,4.1868,0.7434,1.0,11.7
+bohemia,clay,0.963,pool_all,0,,,0.0553,0.0932,1.0,6.2
+bohemia,cloth,0.963,pool_all,0,,,-0.0862,0.1453,1.0,69.6
+bohemia,coal,0.963,pool_all,0,,,-0.2529,0.1939,1.0,20.3
+bohemia,copper,0.963,pool_all,0,,,-0.1005,0.1036,1.0,9.1
+bohemia,dyes,0.963,pool_all,0,,,-0.2862,0.1562,1.0,2.1
+bohemia,fine_cloth,0.963,pool_all,0,,,,,1.0,3.0
+bohemia,firearms,0.963,pool_all,0,,,6.551,0.9133,1.0,6.8
+bohemia,fish,0.963,pool_all,0,,,-0.0832,0.0855,1.0,16.5
+bohemia,fruit,0.693,measured (weight 0.96),2,0.682,0.046,-0.4372,0.111,1.0,9.5
+bohemia,fur,0.963,pool_all,0,,,0.4755,0.2192,1.0,5.4
+bohemia,furniture,0.963,pool_all,0,,,0.3631,0.6217,1.0,6.7
+bohemia,gems,0.963,pool_all,0,,,-0.036,0.0215,1.0,2.5
+bohemia,glass,0.963,pool_all,0,,,0.7485,0.2302,1.0,78.6
+bohemia,goods_gold,0.963,pool_all,0,,,0.0382,0.0316,1.0,31.0
+bohemia,horses,0.963,pool_all,0,,,-0.1657,0.0992,1.0,46.6
+bohemia,iron,0.963,pool_all,0,,,0.0778,0.0662,1.0,61.9
+bohemia,jewelry,0.963,pool_all,0,,,0.3,0.6855,1.0,4.7
+bohemia,lead,0.963,pool_all,0,,,0.1185,0.0667,1.0,2.2
+bohemia,leather,0.963,pool_all,0,,,-0.076,0.3382,1.0,36.8
+bohemia,legumes,0.871,measured (weight 0.98),2,0.868,0.034,-0.3351,0.1358,1.0,17.5
+bohemia,liquor,0.963,pool_all,0,,,0.0499,0.2858,1.0,4.2
+bohemia,livestock,0.733,measured (weight 1.00),1,0.733,0.013,-0.1381,0.0652,1.0,39.4
+bohemia,local_food,0.963,pool_all,0,,,-0.1654,0.1578,1.0,653811.6
+bohemia,logistics,0.963,pool_all,0,,,0.0176,0.145,1.0,3958917.7
+bohemia,lumber,0.963,pool_all,0,,,-0.0036,0.0499,1.0,117.6
+bohemia,maize,0.984,pool,0,,,-0.1448,0.1964,1.0,7.0
+bohemia,marble,0.963,pool_all,0,,,0.4125,0.1576,1.0,4.5
+bohemia,masonry,0.963,pool_all,0,,,2274.3191,1.8586,1.0,3.3
+bohemia,medicaments,0.963,pool_all,0,,,0.0459,0.1325,1.0,4.8
+bohemia,millet,1.014,measured (weight 0.96),2,1.007,0.033,-0.3453,0.0911,1.0,24.2
+bohemia,naval_supplies,0.963,pool_all,0,,,0.8987,0.3428,1.0,8.3
+bohemia,offset,0.963,pool_all,0,,,-0.0521,0.0442,1.0,7742866.6
+bohemia,paper,0.963,pool_all,0,,,0.057,0.2805,1.0,27.4
+bohemia,pottery,0.963,pool_all,0,,,0.1319,0.1008,1.0,12.0
+bohemia,pp_alms,0.963,pool_all,0,,,1.1052,0.9283,1.0,1.0
+bohemia,province_food_sales,0.963,pool_all,0,,,0.0813,0.2695,1.0,6613.1
+bohemia,sand,0.963,pool_all,0,,,-0.0228,0.0359,1.0,5.6
+bohemia,silver,0.963,pool_all,0,,,-0.1356,0.1352,1.0,48.5
+bohemia,stone,0.963,pool_all,0,,,0.1058,0.0891,1.0,4.5
+bohemia,tar,0.963,pool_all,0,,,-0.5967,0.4756,1.0,11.5
+bohemia,tin,0.963,pool_all,0,,,0.1665,0.1284,1.0,4.0
+bohemia,tools,0.963,pool_all,0,,,-0.2018,0.1532,1.0,41.2
+bohemia,victuals,0.963,pool_all,0,,,0.0027,0.3229,1.0,23.1
+bohemia,weaponry,0.963,pool_all,0,,,0.2011,0.4672,1.0,15.2
+bohemia,wheat,1.023,measured (weight 0.98),1,1.02,0.034,-0.302,0.1013,1.0,37.6
+bohemia,wild_game,0.963,pool_all,0,,,0.0333,0.2314,1.0,15.5
+bohemia,wine,1.41,measured (weight 0.93),1,1.449,0.069,0.08,0.1409,1.0,16.5
+bohemia,wool,0.694,measured (weight 1.00),2,0.693,0.034,-0.1915,0.0789,1.0,23.3
+canada,beer,0.963,pool_all,0,,,0.5203,0.2834,1.0,1.2
+canada,beeswax,0.571,pool,0,,,0.749,0.2626,1.0,11.3
+canada,clay,0.963,pool_all,0,,,0.2876,0.2165,1.0,6.5
+canada,cloth,0.963,pool_all,0,,,-0.0716,0.0398,1.0,15.4
+canada,coal,0.963,pool_all,0,,,nan,nan,1.0,6.7
+canada,fiber_crops,0.878,pool,0,,,nan,nan,1.0,18.1
+canada,fish,0.963,pool_all,0,,,,,1.0,21.2
+canada,fruit,0.947,pool,0,,,,,1.0,1.9
+canada,fur,0.963,pool_all,0,,,,,1.0,13.2
+canada,glass,0.963,pool_all,0,,,,,1.0,8.7
+canada,horses,0.963,pool_all,0,,,-0.144,0.0715,1.0,24.4
+canada,iron,0.963,pool_all,0,,,0.1236,0.2198,1.0,6.1
+canada,jewelry,0.963,pool_all,0,,,,,1.0,1.1
+canada,leather,0.963,pool_all,0,,,0.0477,0.1688,1.0,6.1
+canada,legumes,1.003,pool,0,,,0.3692,0.4043,1.0,6.6
+canada,liquor,0.963,pool_all,0,,,,,1.0,0.3
+canada,livestock,0.874,pool,0,,,-0.0282,0.0502,1.0,11.2
+canada,local_food,0.963,pool_all,0,,,0.6349,0.2373,1.0,114552.9
+canada,logistics,0.963,pool_all,0,,,,,1.0,2517624.1
+canada,lumber,0.963,pool_all,0,,,0.5407,0.2127,1.0,39.9
+canada,maize,0.862,measured (weight 0.93),1,0.852,0.051,-0.3519,0.0598,1.0,9.8
+canada,masonry,0.963,pool_all,0,,,0.5569,0.6431,1.0,4.2
+canada,millet,1.195,pool,0,,,-0.2454,0.1262,1.0,2.7
+canada,naval_supplies,0.963,pool_all,0,,,,,1.0,1.6
+canada,offset,0.963,pool_all,0,,,-0.2229,0.1266,1.0,1178829.4
+canada,paper,0.963,pool_all,0,,,,,1.0,6.9
+canada,potato,0.963,pool_all,0,,,,,1.0,3.8
+canada,pottery,0.963,pool_all,0,,,0.1599,0.1914,1.0,1.5
+canada,province_food_sales,0.963,pool_all,0,,,nan,nan,1.0,705.1
+canada,salt,0.963,pool_all,0,,,,,1.0,4.6
+canada,saltpeter,0.963,pool_all,0,,,,,1.0,2.0
+canada,sand,0.963,pool_all,0,,,,,1.0,3.0
+canada,stone,0.963,pool_all,0,,,1.3098,0.3663,1.0,4.4
+canada,tar,0.963,pool_all,0,,,,,1.0,13.0
+canada,tobacco,0.963,pool_all,0,,,0.1779,0.1411,1.0,17.3
+canada,tools,0.963,pool_all,0,,,0.3002,0.2006,1.0,3.4
+canada,victuals,0.963,pool_all,0,,,-0.1247,0.3432,1.0,26.7
+canada,weaponry,0.963,pool_all,0,,,nan,nan,1.0,3.5
+canada,wheat,1.049,measured (weight 0.98),1,1.045,0.042,-0.3635,0.0399,1.0,1.3
+canada,wild_game,0.963,pool_all,0,,,,,1.0,4.8
+canada,wool,0.966,pool,0,,,,,1.0,14.8
+caribbean,amber,0.963,pool_all,0,,,-0.0969,0.1185,0.0,2.5
+caribbean,beer,0.963,pool_all,0,,,,,0.0,11.2
+caribbean,beeswax,0.571,pool,0,,,0.2912,0.2353,0.0,23.0
+caribbean,cannons,0.963,pool_all,0,,,,,0.0,3.3
+caribbean,chili,0.963,pool_all,0,,,,,0.0,60.6
+caribbean,clay,0.963,pool_all,0,,,0.4003,0.1951,0.0,20.8
+caribbean,cloth,0.963,pool_all,0,,,0.06,0.3989,0.0,32.6
+caribbean,coal,0.963,pool_all,0,,,-0.1657,0.5765,0.0,13.2
+caribbean,cocoa,0.963,pool_all,0,,,-0.2976,0.2019,0.0,207.5
+caribbean,coffee,0.963,pool_all,0,,,-0.1713,0.2245,0.0,37.2
+caribbean,copper,0.963,pool_all,0,,,-0.1627,0.2564,0.0,6.4
+caribbean,cotton,0.816,pool,0,,,0.2943,0.1074,0.0,96.1
+caribbean,dyes,0.963,pool_all,0,,,-0.3048,0.2209,0.0,12.4
+caribbean,fiber_crops,0.878,pool,0,,,0.2716,0.1475,0.0,58.3
+caribbean,fish,0.963,pool_all,0,,,0.3299,0.3096,0.0,91.5
+caribbean,fruit,0.947,pool,0,,,-0.1706,0.2286,0.0,21.0
+caribbean,fur,0.963,pool_all,0,,,,,0.0,11.8
+caribbean,furniture,0.963,pool_all,0,,,-0.0487,0.1117,0.0,29.1
+caribbean,glass,0.963,pool_all,0,,,,,0.0,1.0
+caribbean,goods_gold,0.963,pool_all,0,,,0.9077,0.2363,0.0,41.9
+caribbean,horses,0.963,pool_all,0,,,0.1146,0.1933,0.0,35.2
+caribbean,iron,0.963,pool_all,0,,,0.2161,0.3799,0.0,19.6
+caribbean,jewelry,0.963,pool_all,0,,,,,0.0,1.5
+caribbean,leather,0.963,pool_all,0,,,0.1648,0.6475,0.0,14.5
+caribbean,legumes,1.003,pool,0,,,0.0812,0.245,0.0,17.6
+caribbean,liquor,0.963,pool_all,0,,,,,0.0,4.5
+caribbean,livestock,0.874,pool,0,,,0.0058,0.1428,0.0,39.9
+caribbean,local_food,0.963,pool_all,0,,,0.1571,0.2945,0.0,622952.8
+caribbean,logistics,0.963,pool_all,0,,,,,0.0,6528695.2
+caribbean,lumber,0.963,pool_all,0,,,-0.1066,0.141,0.0,171.7
+caribbean,maize,0.984,pool,0,,,-0.0743,0.2007,0.0,26.0
+caribbean,masonry,0.963,pool_all,0,,,0.16,0.5466,0.0,12.2
+caribbean,medicaments,0.963,pool_all,0,,,-0.468,0.2194,0.0,3.8
+caribbean,millet,1.195,pool,0,,,0.2879,0.2958,0.0,8.0
+caribbean,naval_supplies,0.963,pool_all,0,,,,,0.0,24.3
+caribbean,offset,0.963,pool_all,0,,,-0.0973,0.208,0.0,5948582.2
+caribbean,paper,0.963,pool_all,0,,,,,0.0,37.4
+caribbean,pottery,0.963,pool_all,0,,,-0.1789,0.2185,0.0,8.8
+caribbean,pp_alms,0.963,pool_all,0,,,,,0.0,0.4
+caribbean,province_food_sales,0.963,pool_all,0,,,0.2562,0.3545,0.0,7465.8
+caribbean,rice,0.952,pool,0,,,-0.0517,0.1486,0.0,17.2
+caribbean,salt,0.963,pool_all,0,,,0.1618,0.158,0.0,38.4
+caribbean,sand,0.963,pool_all,0,,,,,0.0,1.6
+caribbean,silk,0.963,pool_all,0,,,,,0.0,1.1
+caribbean,silver,0.963,pool_all,0,,,,,0.0,10.5
+caribbean,stone,0.963,pool_all,0,,,0.7328,0.7242,0.0,9.9
+caribbean,sugar,0.963,pool_all,0,,,0.5222,0.2339,0.0,46.9
+caribbean,tar,0.963,pool_all,0,,,-0.1221,0.2776,0.0,19.7
+caribbean,tin,0.963,pool_all,0,,,,,0.0,0.4
+caribbean,tobacco,0.963,pool_all,0,,,-0.2084,0.2094,0.0,48.7
+caribbean,tools,0.963,pool_all,0,,,,,0.0,44.0
+caribbean,victuals,0.963,pool_all,0,,,0.1404,0.1768,0.0,95.1
+caribbean,weaponry,0.963,pool_all,0,,,,,0.0,9.9
+caribbean,wheat,1.213,pool,0,,,0.411,0.1926,0.0,9.1
+caribbean,wild_game,0.963,pool_all,0,,,1.4231,0.5324,0.0,11.7
+caribbean,wool,0.966,pool,0,,,63.317,4.4809,0.0,3.0
+catalonia,alum,0.963,pool_all,0,,,0.0928,0.1891,1.0,1.8
+catalonia,beer,0.963,pool_all,0,,,-0.2125,0.4107,1.0,8.4
+catalonia,beeswax,0.571,pool,0,,,-0.1083,0.0948,1.0,10.7
+catalonia,books,0.963,pool_all,0,,,-0.2797,0.3927,1.0,5.1
+catalonia,clay,0.963,pool_all,0,,,0.082,0.1249,1.0,16.8
+catalonia,cloth,0.963,pool_all,0,,,-0.0008,0.1647,1.0,34.5
+catalonia,coal,0.963,pool_all,0,,,-0.4399,0.6335,1.0,10.8
+catalonia,fiber_crops,0.878,pool,0,,,-0.106,0.1868,1.0,13.4
+catalonia,fine_cloth,0.963,pool_all,0,,,0.062,0.6068,1.0,5.1
+catalonia,firearms,0.963,pool_all,0,,,-0.5243,0.8497,1.0,2.7
+catalonia,fish,0.963,pool_all,0,,,-0.1782,0.0764,1.0,46.6
+catalonia,fruit,1.037,measured (weight 0.76),1,1.065,0.127,-0.2988,0.1436,1.0,12.8
+catalonia,fur,0.963,pool_all,0,,,,,1.0,6.1
+catalonia,furniture,0.963,pool_all,0,,,0.3592,0.3812,1.0,7.5
+catalonia,glass,0.963,pool_all,0,,,0.668,0.4592,1.0,8.6
+catalonia,horses,0.963,pool_all,0,,,-0.2034,0.3046,1.0,15.5
+catalonia,iron,0.963,pool_all,0,,,-0.201,0.1918,1.0,27.3
+catalonia,jewelry,0.963,pool_all,0,,,0.0128,0.578,1.0,5.2
+catalonia,leather,0.963,pool_all,0,,,1.784,0.4064,1.0,22.3
+catalonia,legumes,1.003,pool,0,,,-0.3583,0.26,1.0,11.1
+catalonia,livestock,0.591,measured (weight 0.98),1,0.584,0.047,-0.1627,0.1052,1.0,29.9
+catalonia,local_food,0.963,pool_all,0,,,0.0384,0.2,1.0,430163.5
+catalonia,logistics,0.963,pool_all,0,,,0.6254,0.1621,1.0,2905751.1
+catalonia,lumber,0.963,pool_all,0,,,-0.0579,0.1455,1.0,116.6
+catalonia,masonry,0.963,pool_all,0,,,0.0954,0.5672,1.0,2.8
+catalonia,millet,1.212,measured (weight 0.54),1,1.226,0.152,-0.2435,0.1468,1.0,7.5
+catalonia,naval_supplies,0.963,pool_all,0,,,-0.4203,0.4857,1.0,5.9
+catalonia,offset,0.963,pool_all,0,,,0.0113,0.0826,1.0,4557689.2
+catalonia,olives,0.606,measured (weight 0.93),1,0.58,0.07,-0.3577,0.1838,1.0,2.7
+catalonia,paper,0.963,pool_all,0,,,-0.1544,0.1755,1.0,16.9
+catalonia,pottery,0.963,pool_all,0,,,0.0732,0.2129,1.0,11.2
+catalonia,pp_alms,0.963,pool_all,0,,,0.0179,0.0149,1.0,0.7
+catalonia,province_food_sales,0.963,pool_all,0,,,6.819,1.0541,1.0,4517.2
+catalonia,rice,0.952,pool,0,,,0.6388,0.4887,1.0,1.0
+catalonia,salt,0.963,pool_all,0,,,-0.0187,0.1102,1.0,19.2
+catalonia,saltpeter,0.963,pool_all,0,,,0.018,0.0125,1.0,1.1
+catalonia,sand,0.963,pool_all,0,,,-0.0305,0.1954,1.0,4.4
+catalonia,stone,0.963,pool_all,0,,,-0.1268,0.3038,1.0,8.6
+catalonia,tar,0.963,pool_all,0,,,-0.5558,0.3621,1.0,14.7
+catalonia,tools,0.963,pool_all,0,,,0.2502,0.2096,1.0,25.2
+catalonia,victuals,0.963,pool_all,0,,,8.605,1.0252,1.0,46.4
+catalonia,weaponry,0.963,pool_all,0,,,-0.2777,0.5674,1.0,18.7
+catalonia,wheat,1.146,measured (weight 0.85),2,1.134,0.113,-0.3354,0.1423,1.0,27.8
+catalonia,wild_game,0.963,pool_all,0,,,1.6977,0.3641,1.0,12.4
+catalonia,wine,1.315,measured (weight 0.93),1,1.35,0.072,0.0208,0.1851,1.0,17.9
+catalonia,wool,0.966,pool,0,,,0.0662,0.3108,1.0,7.2
+caucasus,alum,0.963,pool_all,0,,,-0.0876,0.9638,1.0,1.0
+caucasus,beer,0.963,pool_all,0,,,0.0246,0.4013,1.0,12.4
+caucasus,beeswax,0.9,measured (weight 1.00),2,0.902,0.012,-0.0882,0.0182,1.0,23.3
+caucasus,books,0.963,pool_all,0,,,-0.2511,0.7395,1.0,1.7
+caucasus,cannons,0.963,pool_all,0,,,,,1.0,15.1
+caucasus,clay,0.963,pool_all,0,,,0.0605,0.0674,1.0,20.0
+caucasus,cloth,0.963,pool_all,0,,,0.0879,0.0945,1.0,44.2
+caucasus,coal,0.963,pool_all,0,,,0.7555,0.4265,1.0,9.2
+caucasus,copper,0.963,pool_all,0,,,0.1355,0.1061,1.0,6.6
+caucasus,cotton,0.816,pool,0,,,-0.067,0.058,1.0,23.0
+caucasus,dyes,0.963,pool_all,0,,,-0.1261,0.5451,1.0,0.9
+caucasus,fiber_crops,1.158,measured (weight 0.95),1,1.172,0.065,-0.1278,0.1279,1.0,32.8
+caucasus,fine_cloth,0.963,pool_all,0,,,-0.1384,0.5936,1.0,4.3
+caucasus,firearms,0.963,pool_all,0,,,nan,nan,1.0,10.1
+caucasus,fish,0.963,pool_all,0,,,-0.0031,0.0668,1.0,28.5
+caucasus,fruit,1.565,measured (weight 0.97),2,1.584,0.04,-0.2017,0.0385,1.0,13.0
+caucasus,fur,0.963,pool_all,0,,,2.8514,0.7897,1.0,5.0
+caucasus,furniture,0.963,pool_all,0,,,-0.2833,0.5619,1.0,4.9
+caucasus,gems,0.963,pool_all,0,,,-0.1329,0.153,1.0,1.5
+caucasus,glass,0.963,pool_all,0,,,0.028,0.3473,1.0,28.4
+caucasus,goods_gold,0.963,pool_all,0,,,0.0462,0.0322,1.0,7.8
+caucasus,horses,0.963,pool_all,0,,,-0.0343,0.0621,1.0,62.5
+caucasus,iron,0.963,pool_all,0,,,-0.0348,0.0814,1.0,44.7
+caucasus,jewelry,0.963,pool_all,0,,,-0.285,0.8194,1.0,3.7
+caucasus,lead,0.963,pool_all,0,,,0.0548,0.063,1.0,12.2
+caucasus,leather,0.963,pool_all,0,,,0.0742,0.3217,1.0,28.2
+caucasus,legumes,1.171,measured (weight 0.99),2,1.172,0.019,-0.1927,0.0267,1.0,26.4
+caucasus,liquor,0.963,pool_all,0,,,-0.5034,1.1382,1.0,5.6
+caucasus,livestock,1.437,measured (weight 0.99),1,1.442,0.03,-0.065,0.0498,1.0,78.9
+caucasus,local_food,0.963,pool_all,0,,,-0.072,0.1114,1.0,1127670.0
+caucasus,logistics,0.963,pool_all,0,,,-0.1295,0.0996,1.0,11282965.5
+caucasus,lumber,0.963,pool_all,0,,,0.021,0.0525,1.0,129.0
+caucasus,maize,0.984,pool,0,,,,,1.0,0.7
+caucasus,marble,0.963,pool_all,0,,,-0.0259,0.1244,1.0,2.0
+caucasus,masonry,0.963,pool_all,0,,,0.0656,0.9184,1.0,3.4
+caucasus,medicaments,0.963,pool_all,0,,,-0.0844,0.0972,1.0,3.1
+caucasus,millet,1.245,measured (weight 0.98),2,1.246,0.026,-0.3096,0.0305,1.0,23.1
+caucasus,naval_supplies,0.963,pool_all,0,,,-0.186,0.5161,1.0,9.8
+caucasus,offset,0.963,pool_all,0,,,0.0027,0.0209,1.0,12054500.4
+caucasus,paper,0.963,pool_all,0,,,0.0783,0.3348,1.0,15.3
+caucasus,pottery,0.963,pool_all,0,,,0.7426,0.2475,1.0,10.9
+caucasus,pp_alms,0.963,pool_all,0,,,2.5601,1.7082,1.0,0.5
+caucasus,province_food_sales,0.963,pool_all,0,,,-0.2754,0.2255,1.0,10755.8
+caucasus,rice,1.049,measured (weight 0.98),1,1.052,0.06,-0.2852,0.0567,1.0,11.5
+caucasus,saffron,0.963,pool_all,0,,,,,1.0,10.5
+caucasus,saltpeter,0.963,pool_all,0,,,,,1.0,0.3
+caucasus,sand,0.963,pool_all,0,,,0.0592,0.0524,1.0,8.0
+caucasus,silk,0.963,pool_all,0,,,-0.0299,0.1767,1.0,1.1
+caucasus,silver,0.963,pool_all,0,,,-0.2041,1.2922,1.0,13.5
+caucasus,slaves_goods,0.963,pool_all,0,,,,,1.0,0.1
+caucasus,stone,0.963,pool_all,0,,,0.1481,0.087,1.0,11.5
+caucasus,tar,0.963,pool_all,0,,,-0.1808,0.3583,1.0,18.7
+caucasus,tin,0.963,pool_all,0,,,,,1.0,1.2
+caucasus,tools,0.963,pool_all,0,,,0.0697,0.1076,1.0,30.9
+caucasus,victuals,0.963,pool_all,0,,,-0.2538,0.2245,1.0,56.1
+caucasus,weaponry,0.963,pool_all,0,,,0.211,0.3881,1.0,19.8
+caucasus,wheat,1.228,measured (weight 0.99),2,1.228,0.027,-0.3101,0.0334,1.0,53.6
+caucasus,wild_game,0.963,pool_all,0,,,0.0037,0.0894,1.0,7.3
+caucasus,wine,0.863,pool,0,,,-0.1486,0.1469,1.0,16.8
+caucasus,wool,3.017,measured (weight 0.99),1,3.034,0.05,0.0148,0.0352,1.0,37.3
+denmark,amber,0.963,pool_all,0,,,-0.0627,0.0872,1.0,11.9
+denmark,beer,0.963,pool_all,0,,,0.3171,0.2112,1.0,18.1
+denmark,beeswax,0.382,measured (weight 0.99),2,0.38,0.015,-0.2261,0.0651,1.0,14.1
+denmark,books,0.963,pool_all,0,,,0.0542,0.3756,1.0,16.0
+denmark,cannons,0.963,pool_all,0,,,0.3317,0.7772,1.0,4.5
+denmark,clay,0.963,pool_all,0,,,-0.0393,0.0769,1.0,30.1
+denmark,cloth,0.963,pool_all,0,,,0.1379,0.136,1.0,48.1
+denmark,coal,0.963,pool_all,0,,,-0.1513,0.3702,1.0,15.9
+denmark,fiber_crops,0.514,measured (weight 0.97),1,0.503,0.05,-0.1975,0.0802,1.0,44.4
+denmark,fine_cloth,0.963,pool_all,0,,,-0.3056,0.2797,1.0,7.7
+denmark,firearms,0.963,pool_all,0,,,-0.4543,0.4006,1.0,14.3
+denmark,fish,0.963,pool_all,0,,,-0.0288,0.0357,1.0,81.0
+denmark,fruit,1.594,measured (weight 0.73),1,1.828,0.137,-0.2425,0.1373,1.0,10.3
+denmark,fur,0.963,pool_all,0,,,-0.1064,0.1624,1.0,27.1
+denmark,furniture,0.963,pool_all,0,,,-0.0788,0.1463,1.0,14.5
+denmark,glass,0.963,pool_all,0,,,0.1082,0.1507,1.0,32.6
+denmark,horses,0.963,pool_all,0,,,-0.1948,0.0858,1.0,67.6
+denmark,jewelry,0.963,pool_all,0,,,-0.4033,0.4665,1.0,1.4
+denmark,leather,0.963,pool_all,0,,,-0.0445,0.1323,1.0,54.4
+denmark,legumes,1.227,measured (weight 0.99),2,1.23,0.026,-0.2318,0.0588,1.0,27.0
+denmark,livestock,0.926,measured (weight 1.00),2,0.926,0.02,-0.1716,0.0563,1.0,61.5
+denmark,local_food,0.963,pool_all,0,,,-0.0685,0.0495,1.0,264451.8
+denmark,logistics,0.963,pool_all,0,,,-0.1443,0.1256,1.0,1453497.4
+denmark,lumber,0.963,pool_all,0,,,0.0087,0.0476,1.0,202.0
+denmark,maize,0.984,pool,0,,,,,1.0,2.7
+denmark,masonry,0.963,pool_all,0,,,0.1102,0.6993,1.0,4.2
+denmark,medicaments,0.963,pool_all,0,,,0.1134,0.0596,1.0,0.8
+denmark,millet,1.419,measured (weight 0.95),2,1.43,0.036,-0.3155,0.0644,1.0,21.7
+denmark,naval_supplies,0.963,pool_all,0,,,-0.2113,0.2955,1.0,26.5
+denmark,offset,0.963,pool_all,0,,,0.0185,0.026,1.0,3576895.8
+denmark,paper,0.963,pool_all,0,,,-0.0977,0.2205,1.0,19.4
+denmark,potato,0.963,pool_all,0,,,,,1.0,12.6
+denmark,pottery,0.963,pool_all,0,,,0.109,0.088,1.0,13.8
+denmark,pp_alms,0.963,pool_all,0,,,0.0151,0.0229,1.0,2.4
+denmark,province_food_sales,0.963,pool_all,0,,,0.1559,0.2238,1.0,2659.4
+denmark,salt,0.963,pool_all,0,,,-0.017,0.0462,1.0,33.7
+denmark,sand,0.963,pool_all,0,,,-0.0213,0.0587,1.0,7.7
+denmark,tar,0.963,pool_all,0,,,0.0178,0.203,1.0,27.1
+denmark,tools,0.963,pool_all,0,,,-0.0498,0.201,1.0,20.7
+denmark,victuals,0.963,pool_all,0,,,0.0561,0.0999,1.0,63.8
+denmark,weaponry,0.963,pool_all,0,,,-0.2337,0.4561,1.0,24.7
+denmark,wheat,1.362,measured (weight 0.98),2,1.365,0.037,-0.317,0.0814,1.0,66.0
+denmark,wild_game,0.963,pool_all,0,,,0.0642,0.1654,1.0,28.7
+denmark,wine,0.863,pool,0,,,-0.4058,0.3828,1.0,12.2
+denmark,wool,0.743,measured (weight 1.00),2,0.743,0.021,-0.1941,0.0573,1.0,13.2
+east_china,alum,0.963,pool_all,0,,,-0.0401,0.264,1.0,21.8
+east_china,beer,0.963,pool_all,0,,,-0.25,0.1182,1.0,119.3
+east_china,beeswax,1.663,measured (weight 0.98),2,1.682,0.024,-0.0482,0.0206,1.0,211.6
+east_china,books,0.963,pool_all,0,,,-0.0059,0.2501,1.0,100.4
+east_china,cannons,0.963,pool_all,0,,,,,1.0,1.0
+east_china,chili,0.963,pool_all,0,,,-0.1108,0.1926,1.0,41.5
+east_china,clay,0.963,pool_all,0,,,-0.0735,0.0759,1.0,240.4
+east_china,cloth,0.963,pool_all,0,,,-0.0141,0.0501,1.0,808.8
+east_china,coal,0.963,pool_all,0,,,-0.0694,0.1382,1.0,110.6
+east_china,copper,0.963,pool_all,0,,,0.1948,0.1052,1.0,20.5
+east_china,cotton,1.341,measured (weight 0.99),1,1.348,0.045,-0.1169,0.0725,1.0,338.8
+east_china,dyes,0.963,pool_all,0,,,0.2335,0.1518,1.0,67.3
+east_china,fiber_crops,1.267,measured (weight 0.97),1,1.278,0.049,-0.1118,0.0794,1.0,272.3
+east_china,fine_cloth,0.963,pool_all,0,,,-0.025,0.3444,1.0,79.3
+east_china,firearms,0.963,pool_all,0,,,0.1378,0.4403,1.0,18.3
+east_china,fish,0.963,pool_all,0,,,0.0595,0.0607,1.0,444.3
+east_china,fruit,1.516,measured (weight 0.98),2,1.529,0.034,-0.1726,0.0493,1.0,204.6
+east_china,fur,0.963,pool_all,0,,,,,1.0,2.6
+east_china,furniture,0.963,pool_all,0,,,0.1804,0.2666,1.0,83.9
+east_china,gems,0.963,pool_all,0,,,-0.3749,2.1503,1.0,1.2
+east_china,glass,0.963,pool_all,0,,,0.0844,0.0898,1.0,186.6
+east_china,goods_gold,0.963,pool_all,0,,,-0.0551,0.0809,1.0,34.6
+east_china,horses,0.963,pool_all,0,,,-0.0461,0.0687,1.0,358.0
+east_china,iron,0.963,pool_all,0,,,-0.0391,0.0882,1.0,156.7
+east_china,jewelry,0.963,pool_all,0,,,0.0019,0.267,1.0,43.9
+east_china,lacquerware,0.963,pool_all,0,,,0.0983,0.0946,1.0,380.3
+east_china,lead,0.963,pool_all,0,,,0.0232,0.1071,1.0,37.8
+east_china,leather,0.963,pool_all,0,,,-0.0552,0.0808,1.0,287.5
+east_china,legumes,1.309,measured (weight 0.98),2,1.314,0.03,-0.1671,0.0318,1.0,161.4
+east_china,liquor,0.963,pool_all,0,,,-0.0241,0.1234,1.0,150.4
+east_china,livestock,0.874,pool,0,,,-0.0433,0.0428,1.0,402.2
+east_china,local_food,0.963,pool_all,0,,,0.0056,0.0626,1.0,23475891.2
+east_china,logistics,0.963,pool_all,0,,,0.0015,0.0849,1.0,187095132.1
+east_china,lumber,0.963,pool_all,0,,,-0.0405,0.0453,1.0,1042.4
+east_china,maize,0.984,pool,0,,,,,,
+east_china,marble,0.963,pool_all,0,,,0.0762,0.3428,1.0,6.8
+east_china,masonry,0.963,pool_all,0,,,-0.0465,0.3878,1.0,21.1
+east_china,medicaments,0.963,pool_all,0,,,-0.0188,0.1254,1.0,14.9
+east_china,millet,1.295,measured (weight 0.98),2,1.298,0.026,-0.2787,0.0327,1.0,223.9
+east_china,naval_supplies,0.963,pool_all,0,,,0.0658,0.3414,1.0,50.3
+east_china,offset,0.963,pool_all,0,,,0.0301,0.0147,1.0,235728855.4
+east_china,paper,0.963,pool_all,0,,,-0.0048,0.1522,1.0,169.6
+east_china,pearls,0.963,pool_all,0,,,-0.567,1.8263,1.0,1.5
+east_china,pepper,0.963,pool_all,0,,,,,1.0,0.5
+east_china,porcelain,0.963,pool_all,0,,,0.185,0.1006,1.0,251.3
+east_china,potato,0.963,pool_all,0,,,,,1.0,23.9
+east_china,pottery,0.963,pool_all,0,,,0.4331,0.1101,1.0,151.5
+east_china,province_food_sales,0.963,pool_all,0,,,-0.0763,0.1529,1.0,194061.6
+east_china,rice,1.423,measured (weight 0.99),2,1.427,0.033,-0.2109,0.0324,1.0,327.6
+east_china,salt,0.963,pool_all,0,,,0.0252,0.1197,1.0,229.2
+east_china,saltpeter,0.963,pool_all,0,,,,,1.0,8.7
+east_china,sand,0.963,pool_all,0,,,0.0842,0.0663,1.0,40.6
+east_china,silk,0.963,pool_all,0,,,0.0162,0.0894,1.0,55.6
+east_china,silver,0.963,pool_all,0,,,0.035,0.0558,1.0,53.8
+east_china,stone,0.963,pool_all,0,,,-0.0543,0.1288,1.0,54.5
+east_china,sugar,0.963,pool_all,0,,,0.1898,0.1137,1.0,143.4
+east_china,tar,0.963,pool_all,0,,,-0.119,0.3722,1.0,101.6
+east_china,tea,0.963,pool_all,0,,,0.0282,0.0991,1.0,609.6
+east_china,tin,0.963,pool_all,0,,,0.1885,0.177,1.0,0.5
+east_china,tobacco,0.963,pool_all,0,,,-0.1202,0.0614,1.0,130.1
+east_china,tools,0.963,pool_all,0,,,0.0202,0.0829,1.0,294.5
+east_china,victuals,0.963,pool_all,0,,,-0.1426,0.121,1.0,509.8
+east_china,weaponry,0.963,pool_all,0,,,0.3837,0.3426,1.0,188.4
+east_china,wheat,1.486,measured (weight 0.98),2,1.491,0.038,-0.2357,0.0383,1.0,255.5
+east_china,wild_game,0.963,pool_all,0,,,-0.0122,0.0474,1.0,28.3
+east_china,wine,0.604,measured (weight 0.90),1,0.576,0.086,-0.3613,0.1351,1.0,111.9
+east_china,wool,1.047,measured (weight 1.00),1,1.048,0.032,-0.113,0.066,1.0,124.8
+east_coast,beer,0.963,pool_all,0,,,0.4538,0.198,1.0,5.2
+east_coast,beeswax,0.571,pool,0,,,0.7847,0.2163,1.0,12.0
+east_coast,books,0.963,pool_all,0,,,-0.526,1.2868,1.0,3.8
+east_coast,cannons,0.963,pool_all,0,,,0.1396,0.1892,1.0,26.9
+east_coast,clay,0.963,pool_all,0,,,0.3059,0.0869,1.0,11.2
+east_coast,cloth,0.963,pool_all,0,,,-0.0407,0.0855,1.0,39.3
+east_coast,coal,0.963,pool_all,0,,,0.3529,0.3767,1.0,6.0
+east_coast,copper,0.963,pool_all,0,,,-0.0855,0.1171,1.0,12.6
+east_coast,cotton,0.816,pool,0,,,-0.0583,0.1493,1.0,210.9
+east_coast,fiber_crops,0.287,measured (weight 0.96),1,0.263,0.059,-0.3498,0.1848,1.0,27.4
+east_coast,firearms,0.963,pool_all,0,,,,,1.0,13.3
+east_coast,fish,0.963,pool_all,0,,,0.3657,0.3422,1.0,28.2
+east_coast,fruit,0.947,pool,0,,,1.7651,0.6272,1.0,5.4
+east_coast,fur,0.963,pool_all,0,,,0.0852,0.1234,1.0,122.4
+east_coast,furniture,0.963,pool_all,0,,,0.0035,0.0376,1.0,15.2
+east_coast,glass,0.963,pool_all,0,,,,,1.0,8.4
+east_coast,goods_gold,0.963,pool_all,0,,,,,1.0,0.9
+east_coast,horses,0.963,pool_all,0,,,,,1.0,18.9
+east_coast,iron,0.963,pool_all,0,,,nan,nan,1.0,36.5
+east_coast,jewelry,0.963,pool_all,0,,,,,1.0,0.6
+east_coast,lead,0.963,pool_all,0,,,,,1.0,5.3
+east_coast,leather,0.963,pool_all,0,,,-0.0589,0.1032,1.0,27.2
+east_coast,legumes,1.003,pool,0,,,0.2397,0.3786,1.0,11.2
+east_coast,liquor,0.963,pool_all,0,,,,,1.0,5.6
+east_coast,livestock,0.852,measured (weight 0.99),1,0.851,0.027,-0.195,0.1162,1.0,26.3
+east_coast,local_food,0.963,pool_all,0,,,0.0049,0.2027,1.0,260208.9
+east_coast,logistics,0.963,pool_all,0,,,,,1.0,1424475.5
+east_coast,lumber,0.963,pool_all,0,,,0.1711,0.165,1.0,148.0
+east_coast,maize,0.966,measured (weight 0.92),2,0.964,0.055,-0.4185,0.172,1.0,15.6
+east_coast,marble,0.963,pool_all,0,,,0.0097,0.0166,1.0,0.9
+east_coast,masonry,0.963,pool_all,0,,,0.0778,0.6345,1.0,7.0
+east_coast,medicaments,0.963,pool_all,0,,,,,1.0,1.4
+east_coast,millet,1.175,measured (weight 0.77),1,1.17,0.089,-0.2408,0.0901,1.0,3.7
+east_coast,naval_supplies,0.963,pool_all,0,,,,,1.0,10.6
+east_coast,offset,0.963,pool_all,0,,,-0.0333,0.1021,1.0,2904628.2
+east_coast,paper,0.963,pool_all,0,,,,,1.0,10.1
+east_coast,pearls,0.963,pool_all,0,,,2.2747,0.5898,1.0,8.1
+east_coast,potato,0.963,pool_all,0,,,,,1.0,3.7
+east_coast,pottery,0.963,pool_all,0,,,0.0588,0.2327,1.0,2.8
+east_coast,pp_alms,0.963,pool_all,0,,,,,1.0,0.6
+east_coast,province_food_sales,0.963,pool_all,0,,,0.3342,0.1875,1.0,3243.3
+east_coast,rice,0.686,measured (weight 0.88),1,0.651,0.138,-0.2481,0.1587,1.0,2.6
+east_coast,salt,0.963,pool_all,0,,,-0.0733,0.0972,1.0,20.3
+east_coast,saltpeter,0.963,pool_all,0,,,,,1.0,0.9
+east_coast,sand,0.963,pool_all,0,,,,,1.0,5.8
+east_coast,silver,0.963,pool_all,0,,,,,1.0,0.5
+east_coast,stone,0.963,pool_all,0,,,0.4147,0.3258,1.0,4.8
+east_coast,sugar,0.963,pool_all,0,,,,,1.0,5.4
+east_coast,tar,0.963,pool_all,0,,,-0.1521,0.4527,1.0,11.7
+east_coast,tin,0.963,pool_all,0,,,,,1.0,0.5
+east_coast,tobacco,0.963,pool_all,0,,,-0.0938,0.2213,1.0,161.6
+east_coast,tools,0.963,pool_all,0,,,0.0804,0.1624,1.0,20.2
+east_coast,victuals,0.963,pool_all,0,,,0.0233,0.208,1.0,51.3
+east_coast,weaponry,0.963,pool_all,0,,,0.1125,0.2169,1.0,6.6
+east_coast,wheat,1.062,measured (weight 0.98),2,1.059,0.04,-0.3981,0.0848,1.0,20.0
+east_coast,wild_game,0.963,pool_all,0,,,-0.5526,0.3431,1.0,30.6
+east_coast,wine,0.863,pool,0,,,,,1.0,9.7
+east_coast,wool,0.966,pool,0,,,,,1.0,19.8
+egypt,alum,0.963,pool_all,0,,,0.0059,0.0084,0.0,0.2
+egypt,beer,0.963,pool_all,0,,,0.2827,0.4421,0.0,9.2
+egypt,beeswax,0.571,pool,0,,,0.0568,0.0312,0.0,16.7
+egypt,books,0.963,pool_all,0,,,,,0.0,2.8
+egypt,camels,0.963,pool_all,0,,,-0.056,0.2009,0.0,80.6
+egypt,cannons,0.963,pool_all,0,,,-0.4835,0.8681,0.0,4.6
+egypt,clay,0.963,pool_all,0,,,0.1719,0.5425,0.0,12.5
+egypt,cloth,0.963,pool_all,0,,,-0.2105,0.1297,0.0,56.9
+egypt,coal,0.963,pool_all,0,,,0.6589,1.0164,0.0,6.0
+egypt,copper,0.963,pool_all,0,,,nan,nan,0.0,6.0
+egypt,cotton,0.816,pool,0,,,-0.0371,0.056,0.0,38.8
+egypt,dyes,0.963,pool_all,0,,,,,0.0,0.9
+egypt,fiber_crops,0.878,pool,0,,,-0.1307,0.1428,0.0,6.1
+egypt,fine_cloth,0.963,pool_all,0,,,0.2036,0.5752,0.0,8.6
+egypt,firearms,0.963,pool_all,0,,,0.2041,0.5834,0.0,17.3
+egypt,fish,0.963,pool_all,0,,,-0.1113,0.0973,0.0,39.8
+egypt,fruit,0.947,pool,0,,,0.138,0.0517,0.0,22.5
+egypt,fur,0.963,pool_all,0,,,,,0.0,6.9
+egypt,furniture,0.963,pool_all,0,,,0.0145,0.3267,0.0,8.1
+egypt,glass,0.963,pool_all,0,,,0.5212,0.5666,0.0,9.8
+egypt,goods_gold,0.963,pool_all,0,,,,,0.0,2.2
+egypt,horses,0.963,pool_all,0,,,-0.0939,0.0652,0.0,49.8
+egypt,iron,0.963,pool_all,0,,,0.6615,0.1853,0.0,18.4
+egypt,jewelry,0.963,pool_all,0,,,1.7232,0.9478,0.0,9.1
+egypt,leather,0.963,pool_all,0,,,0.0507,0.4826,0.0,15.8
+egypt,legumes,1.003,pool,0,,,0.1146,0.0886,0.0,12.8
+egypt,liquor,0.963,pool_all,0,,,-0.1028,0.8767,0.0,4.0
+egypt,livestock,0.874,pool,0,,,0.0108,0.0899,0.0,25.2
+egypt,local_food,0.963,pool_all,0,,,0.2423,0.2204,0.0,1374898.9
+egypt,logistics,0.963,pool_all,0,,,-0.0137,0.0874,0.0,16770070.7
+egypt,lumber,0.963,pool_all,0,,,-0.0761,0.1505,0.0,23.9
+egypt,masonry,0.963,pool_all,0,,,1.5058,0.5069,0.0,3.1
+egypt,medicaments,0.963,pool_all,0,,,-0.0882,0.1301,0.0,2.2
+egypt,millet,1.195,pool,0,,,0.0031,0.0701,0.0,11.7
+egypt,naval_supplies,0.963,pool_all,0,,,-0.6913,0.5233,0.0,9.4
+egypt,offset,0.963,pool_all,0,,,0.0263,0.0645,0.0,13824217.2
+egypt,olives,0.953,pool,0,,,-0.1663,0.0654,0.0,2.8
+egypt,paper,0.963,pool_all,0,,,0.1592,0.4021,0.0,20.7
+egypt,pottery,0.963,pool_all,0,,,0.17,0.1201,0.0,16.9
+egypt,pp_alms,0.963,pool_all,0,,,0.0293,0.0212,0.0,0.6
+egypt,province_food_sales,0.963,pool_all,0,,,136.7996,1.9378,0.0,11918.7
+egypt,rice,0.952,pool,0,,,0.0597,0.0835,0.0,11.2
+egypt,salt,0.963,pool_all,0,,,0.0459,0.0357,0.0,22.7
+egypt,sand,0.963,pool_all,0,,,-0.0365,0.2331,0.0,3.6
+egypt,silk,0.963,pool_all,0,,,-0.03,0.1104,0.0,1.8
+egypt,slaves_goods,0.963,pool_all,0,,,0.7245,0.5001,0.0,3.3
+egypt,stone,0.963,pool_all,0,,,-0.0568,0.1484,0.0,6.1
+egypt,sugar,0.963,pool_all,0,,,0.0179,0.0938,0.0,81.7
+egypt,tar,0.963,pool_all,0,,,-0.2856,0.2132,0.0,6.5
+egypt,tin,0.963,pool_all,0,,,,,0.0,1.1
+egypt,tools,0.963,pool_all,0,,,-0.0159,0.1442,0.0,22.1
+egypt,victuals,0.963,pool_all,0,,,-0.1116,0.2261,0.0,68.7
+egypt,weaponry,0.963,pool_all,0,,,-0.0526,0.3358,0.0,9.7
+egypt,wheat,1.213,pool,0,,,0.0907,0.0659,0.0,22.1
+egypt,wild_game,0.963,pool_all,0,,,-0.1383,0.2809,0.0,1.1
+egypt,wine,0.863,pool,0,,,0.1052,0.0777,0.0,9.8
+egypt,wool,0.966,pool,0,,,-0.0745,0.0739,0.0,11.8
+emilia,beer,0.963,pool_all,0,,,0.0498,0.1731,1.0,98.0
+emilia,beeswax,0.216,measured (weight 0.98),1,0.209,0.026,-0.2544,0.0998,1.0,87.1
+emilia,books,0.963,pool_all,0,,,0.1867,0.1813,1.0,443.5
+emilia,cannons,0.963,pool_all,0,,,1.7269,0.6413,1.0,127.9
+emilia,clay,0.963,pool_all,0,,,-0.0624,0.0966,1.0,134.3
+emilia,cloth,0.963,pool_all,0,,,0.1489,0.1281,1.0,488.0
+emilia,coal,0.963,pool_all,0,,,0.2559,0.2216,1.0,44.7
+emilia,dyes,0.963,pool_all,0,,,2.3787,0.6996,1.0,21.9
+emilia,fiber_crops,0.872,measured (weight 0.98),2,0.872,0.037,-0.172,0.0604,1.0,454.1
+emilia,fine_cloth,0.963,pool_all,0,,,0.2113,0.3173,1.0,141.9
+emilia,firearms,0.963,pool_all,0,,,0.1384,0.3523,1.0,247.9
+emilia,fish,0.963,pool_all,0,,,-0.0857,0.116,1.0,230.9
+emilia,fruit,0.947,pool,0,,,-0.2687,0.155,1.0,159.6
+emilia,fur,0.963,pool_all,0,,,,,1.0,12.4
+emilia,furniture,0.963,pool_all,0,,,0.1141,0.252,1.0,85.6
+emilia,glass,0.963,pool_all,0,,,0.1462,0.1833,1.0,316.6
+emilia,horses,0.963,pool_all,0,,,-0.2002,0.0926,1.0,406.3
+emilia,iron,0.963,pool_all,0,,,0.0189,0.0968,1.0,26.3
+emilia,jewelry,0.963,pool_all,0,,,2.3134,0.7427,1.0,6.9
+emilia,leather,0.963,pool_all,0,,,-0.0112,0.2738,1.0,181.9
+emilia,legumes,1.174,measured (weight 0.91),1,1.19,0.074,-0.1231,0.0708,1.0,118.1
+emilia,liquor,0.963,pool_all,0,,,0.5208,0.256,1.0,143.7
+emilia,livestock,0.536,measured (weight 0.99),1,0.534,0.024,-0.1417,0.0659,1.0,216.4
+emilia,local_food,0.963,pool_all,0,,,-0.0356,0.0936,1.0,1331693.1
+emilia,logistics,0.963,pool_all,0,,,0.0203,0.0913,1.0,7691957.5
+emilia,lumber,0.963,pool_all,0,,,-0.0296,0.0594,1.0,908.3
+emilia,maize,0.984,pool,0,,,-0.1805,0.1297,1.0,51.0
+emilia,manual_labor,0.963,pool_all,0,,,-0.3167,0.2808,1.0,11880.9
+emilia,masonry,0.963,pool_all,0,,,-0.1607,0.5456,1.0,19.1
+emilia,medicaments,0.963,pool_all,0,,,-0.0824,0.4059,1.0,15.0
+emilia,millet,1.105,measured (weight 0.84),2,1.088,0.071,-0.3684,0.1006,1.0,71.8
+emilia,naval_supplies,0.963,pool_all,0,,,0.9895,0.41,1.0,133.4
+emilia,offset,0.963,pool_all,0,,,-0.0445,0.0836,1.0,14959603.3
+emilia,olives,0.953,pool,0,,,,,,
+emilia,paper,0.963,pool_all,0,,,0.0277,0.0944,1.0,381.8
+emilia,potato,0.963,pool_all,0,,,,,1.0,35.6
+emilia,pottery,0.963,pool_all,0,,,-0.0456,0.0917,1.0,76.3
+emilia,pp_alms,0.963,pool_all,0,,,-0.0277,0.0596,1.0,3.5
+emilia,province_food_sales,0.963,pool_all,0,,,-0.1412,0.2327,1.0,9337.3
+emilia,rice,0.973,measured (weight 0.95),1,0.975,0.087,-0.2377,0.0995,1.0,237.2
+emilia,salt,0.963,pool_all,0,,,-0.0955,0.2621,1.0,117.5
+emilia,saltpeter,0.963,pool_all,0,,,0.0939,2.0301,1.0,23.0
+emilia,sand,0.963,pool_all,0,,,0.0799,0.1125,1.0,36.7
+emilia,silk,0.963,pool_all,0,,,-0.0288,0.0999,1.0,80.9
+emilia,stone,0.963,pool_all,0,,,-0.0352,0.2393,1.0,25.9
+emilia,tar,0.963,pool_all,0,,,0.5171,0.4858,1.0,27.9
+emilia,tools,0.963,pool_all,0,,,0.0593,0.1671,1.0,315.2
+emilia,victuals,0.963,pool_all,0,,,-0.1274,0.1841,1.0,449.1
+emilia,weaponry,0.963,pool_all,0,,,0.8513,0.53,1.0,154.3
+emilia,wheat,1.433,measured (weight 0.94),2,1.447,0.067,-0.2642,0.0677,1.0,269.4
+emilia,wild_game,0.963,pool_all,0,,,-0.0572,0.3745,1.0,35.1
+emilia,wine,0.915,measured (weight 0.97),2,0.917,0.043,-0.3351,0.0748,1.0,104.0
+emilia,wool,0.706,measured (weight 0.99),1,0.703,0.058,-0.1075,0.0825,1.0,99.9
+finland,beer,0.963,pool_all,0,,,-0.6353,0.2407,1.0,4.2
+finland,beeswax,0.571,pool,0,,,-0.0689,0.1348,1.0,1.8
+finland,cannons,0.963,pool_all,0,,,,,1.0,4.0
+finland,clay,0.963,pool_all,0,,,-0.024,0.0439,1.0,4.3
+finland,cloth,0.963,pool_all,0,,,-0.1631,0.0925,1.0,25.1
+finland,coal,0.963,pool_all,0,,,-0.3455,0.4325,1.0,9.4
+finland,copper,0.963,pool_all,0,,,-0.304,0.1184,1.0,1.3
+finland,fiber_crops,0.756,measured (weight 0.95),1,0.749,0.07,-0.0441,0.0928,1.0,2.3
+finland,fine_cloth,0.963,pool_all,0,,,,,1.0,1.4
+finland,firearms,0.963,pool_all,0,,,,,1.0,5.2
+finland,fish,0.963,pool_all,0,,,-0.0618,0.1176,1.0,42.1
+finland,fruit,0.947,pool,0,,,-0.117,0.23,1.0,0.7
+finland,fur,0.963,pool_all,0,,,-0.1127,0.201,1.0,34.7
+finland,furniture,0.963,pool_all,0,,,0.4513,0.1663,1.0,3.6
+finland,glass,0.963,pool_all,0,,,-0.1679,0.0997,1.0,6.1
+finland,goods_gold,0.963,pool_all,0,,,,,1.0,0.2
+finland,horses,0.963,pool_all,0,,,-0.3707,0.1004,1.0,11.6
+finland,iron,0.963,pool_all,0,,,0.094,0.2846,1.0,19.6
+finland,jewelry,0.963,pool_all,0,,,,,1.0,0.8
+finland,lead,0.963,pool_all,0,,,0.0429,0.011,1.0,0.3
+finland,leather,0.963,pool_all,0,,,-0.259,0.2968,1.0,23.1
+finland,legumes,0.7,measured (weight 0.97),1,0.69,0.044,-0.3332,0.0637,1.0,1.0
+finland,liquor,0.963,pool_all,0,,,,,1.0,5.7
+finland,livestock,0.525,measured (weight 0.99),1,0.521,0.035,-0.2574,0.1149,1.0,8.6
+finland,local_food,0.963,pool_all,0,,,0.1136,0.1185,1.0,324303.7
+finland,logistics,0.963,pool_all,0,,,-0.0357,0.0987,1.0,1135972.7
+finland,lumber,0.963,pool_all,0,,,-0.09,0.0847,1.0,87.7
+finland,marble,0.963,pool_all,0,,,0.3021,1.2676,1.0,1.4
+finland,masonry,0.963,pool_all,0,,,0.6465,0.7503,1.0,2.1
+finland,medicaments,0.963,pool_all,0,,,0.1047,0.1506,1.0,2.4
+finland,millet,1.152,measured (weight 0.95),2,1.15,0.037,-0.2782,0.0692,1.0,1.5
+finland,naval_supplies,0.963,pool_all,0,,,-0.318,0.4504,1.0,7.7
+finland,offset,0.963,pool_all,0,,,0.0074,0.0367,1.0,1111525.6
+finland,paper,0.963,pool_all,0,,,0.3488,0.2113,1.0,3.0
+finland,potato,0.963,pool_all,0,,,,,1.0,2.2
+finland,pottery,0.963,pool_all,0,,,-0.1671,0.1077,1.0,2.1
+finland,pp_alms,0.963,pool_all,0,,,-0.0174,0.0158,1.0,0.7
+finland,province_food_sales,0.963,pool_all,0,,,0.0193,0.1794,1.0,5490.1
+finland,sand,0.963,pool_all,0,,,-0.0496,0.0493,1.0,1.7
+finland,silver,0.963,pool_all,0,,,,,1.0,0.1
+finland,stone,0.963,pool_all,0,,,-0.2344,0.1961,1.0,1.3
+finland,tar,0.963,pool_all,0,,,0.1379,0.1665,1.0,21.6
+finland,tin,0.963,pool_all,0,,,0.0422,0.0271,1.0,3.0
+finland,tools,0.963,pool_all,0,,,0.2781,0.1075,1.0,9.4
+finland,victuals,0.963,pool_all,0,,,0.0933,0.1523,1.0,64.8
+finland,weaponry,0.963,pool_all,0,,,-0.1018,0.1537,1.0,21.4
+finland,wheat,1.06,measured (weight 0.96),2,1.053,0.055,-0.3725,0.1049,1.0,1.2
+finland,wild_game,0.963,pool_all,0,,,-0.0376,0.1235,1.0,20.3
+finland,wool,1.992,measured (weight 1.00),1,1.994,0.025,-0.0697,0.0551,1.0,2.2
+france,alum,0.963,pool_all,0,,,-0.0003,0.2244,1.0,3.2
+france,beer,0.963,pool_all,0,,,-0.0121,0.1094,1.0,152.5
+france,beeswax,0.623,measured (weight 0.99),1,0.623,0.017,-0.056,0.0453,1.0,223.3
+france,books,0.963,pool_all,0,,,0.1982,0.1774,1.0,352.5
+france,cannons,0.963,pool_all,0,,,0.6617,0.4657,1.0,51.0
+france,clay,0.963,pool_all,0,,,-0.0403,0.0557,1.0,158.9
+france,cloth,0.963,pool_all,0,,,-0.0504,0.0968,1.0,543.2
+france,coal,0.963,pool_all,0,,,0.019,0.1493,1.0,104.7
+france,copper,0.963,pool_all,0,,,-0.3244,0.1545,1.0,34.2
+france,dyes,0.963,pool_all,0,,,-0.0625,0.0539,1.0,20.0
+france,fiber_crops,1.358,measured (weight 0.98),1,1.365,0.037,-0.1442,0.1336,1.0,312.2
+france,fine_cloth,0.963,pool_all,0,,,-0.1472,0.266,1.0,55.9
+france,firearms,0.963,pool_all,0,,,0.6483,0.5054,1.0,112.6
+france,fish,0.963,pool_all,0,,,0.0793,0.0764,1.0,248.4
+france,fruit,0.927,measured (weight 0.98),1,0.927,0.033,-0.1999,0.0583,1.0,289.8
+france,fur,0.963,pool_all,0,,,0.0636,0.1663,1.0,19.7
+france,furniture,0.963,pool_all,0,,,0.3872,0.188,1.0,75.3
+france,glass,0.963,pool_all,0,,,0.0332,0.1259,1.0,259.1
+france,goods_gold,0.963,pool_all,0,,,-0.2158,0.2855,1.0,15.5
+france,horses,0.963,pool_all,0,,,0.0068,0.1018,1.0,507.0
+france,iron,0.963,pool_all,0,,,0.0345,0.0911,1.0,288.9
+france,jewelry,0.963,pool_all,0,,,0.0587,0.5266,1.0,27.1
+france,lacquerware,0.963,pool_all,0,,,,,1.0,70.7
+france,lead,0.963,pool_all,0,,,0.0701,0.1267,1.0,75.8
+france,leather,0.963,pool_all,0,,,-0.0028,0.1771,1.0,274.5
+france,legumes,1.093,measured (weight 0.98),1,1.094,0.03,-0.1721,0.0706,1.0,248.2
+france,liquor,0.963,pool_all,0,,,-0.0629,0.1544,1.0,67.2
+france,livestock,0.995,measured (weight 0.99),1,0.996,0.023,-0.0599,0.0664,1.0,608.6
+france,local_food,0.963,pool_all,0,,,0.0322,0.0654,1.0,8379402.0
+france,logistics,0.963,pool_all,0,,,0.0383,0.0375,1.0,87465491.9
+france,lumber,0.963,pool_all,0,,,-0.0391,0.0691,1.0,741.4
+france,maize,1.119,measured (weight 0.97),1,1.122,0.03,-0.2673,0.0263,1.0,61.0
+france,manual_labor,0.963,pool_all,0,,,0.2424,0.1762,1.0,36861.4
+france,marble,0.963,pool_all,0,,,0.2558,0.3086,1.0,3.6
+france,masonry,0.963,pool_all,0,,,0.9548,0.4738,1.0,29.3
+france,medicaments,0.963,pool_all,0,,,-0.0815,0.1512,1.0,11.4
+france,millet,1.394,measured (weight 0.96),2,1.403,0.035,-0.2646,0.0565,1.0,238.5
+france,naval_supplies,0.963,pool_all,0,,,0.0054,0.5749,1.0,119.8
+france,offset,0.963,pool_all,0,,,0.044,0.028,1.0,88093464.5
+france,olives,0.953,pool,0,,,-0.1388,0.1941,1.0,4.1
+france,paper,0.963,pool_all,0,,,-0.0203,0.108,1.0,285.6
+france,porcelain,0.963,pool_all,0,,,,,1.0,19.6
+france,potato,0.963,pool_all,0,,,,,1.0,26.9
+france,pottery,0.963,pool_all,0,,,-0.0128,0.0807,1.0,135.2
+france,pp_alms,0.963,pool_all,0,,,0.0515,0.0377,1.0,4.9
+france,province_food_sales,0.963,pool_all,0,,,0.1995,0.1672,1.0,81688.4
+france,saffron,0.963,pool_all,0,,,-0.2135,0.1988,1.0,16.3
+france,salt,0.963,pool_all,0,,,0.0118,0.0524,1.0,222.6
+france,saltpeter,0.963,pool_all,0,,,,,1.0,10.7
+france,sand,0.963,pool_all,0,,,0.0449,0.0643,1.0,54.8
+france,silk,0.963,pool_all,0,,,-0.0057,0.0631,1.0,20.7
+france,silver,0.963,pool_all,0,,,-0.014,0.0789,1.0,18.0
+france,stone,0.963,pool_all,0,,,-0.0292,0.1751,1.0,71.8
+france,tar,0.963,pool_all,0,,,0.2686,0.2083,1.0,114.9
+france,tin,0.963,pool_all,0,,,-0.1659,0.3621,1.0,8.5
+france,tobacco,0.963,pool_all,0,,,,,1.0,80.8
+france,tools,0.963,pool_all,0,,,0.0412,0.1267,1.0,364.6
+france,victuals,0.963,pool_all,0,,,0.0048,0.1236,1.0,512.1
+france,weaponry,0.963,pool_all,0,,,0.1099,0.3095,1.0,206.9
+france,wheat,1.408,measured (weight 0.99),2,1.41,0.028,-0.2608,0.0569,1.0,590.1
+france,wild_game,0.963,pool_all,0,,,-0.2206,0.1588,1.0,45.3
+france,wine,1.371,measured (weight 0.95),2,1.396,0.057,-0.2137,0.0803,1.0,246.1
+france,wool,0.722,measured (weight 1.00),2,0.721,0.027,-0.1643,0.0523,1.0,402.4
+gold_coast,beer,0.963,pool_all,0,,,,,0.0,6.5
+gold_coast,beeswax,0.571,pool,0,,,0.1159,0.0965,0.0,12.2
+gold_coast,books,0.963,pool_all,0,,,,,0.0,2.8
+gold_coast,cannons,0.963,pool_all,0,,,,,0.0,58.5
+gold_coast,clay,0.963,pool_all,0,,,0.0244,0.8619,0.0,15.6
+gold_coast,cloth,0.963,pool_all,0,,,0.0916,1.1271,0.0,13.5
+gold_coast,coal,0.963,pool_all,0,,,,,0.0,22.3
+gold_coast,copper,0.963,pool_all,0,,,,,0.0,1.5
+gold_coast,fiber_crops,0.878,pool,0,,,,,0.0,22.6
+gold_coast,fish,0.963,pool_all,0,,,0.5741,0.268,0.0,22.3
+gold_coast,fruit,0.947,pool,0,,,0.2861,0.21,0.0,13.4
+gold_coast,fur,0.963,pool_all,0,,,,,0.0,17.1
+gold_coast,glass,0.963,pool_all,0,,,,,0.0,1.4
+gold_coast,goods_gold,0.963,pool_all,0,,,0.0672,0.0635,0.0,26.8
+gold_coast,horses,0.963,pool_all,0,,,,,0.0,20.1
+gold_coast,iron,0.963,pool_all,0,,,,,0.0,91.3
+gold_coast,jewelry,0.963,pool_all,0,,,,,0.0,4.3
+gold_coast,leather,0.963,pool_all,0,,,-0.2586,0.9653,0.0,15.8
+gold_coast,legumes,1.003,pool,0,,,-0.0354,0.1684,0.0,7.1
+gold_coast,liquor,0.963,pool_all,0,,,,,0.0,6.5
+gold_coast,livestock,0.874,pool,0,,,0.0687,0.1113,0.0,27.2
+gold_coast,local_food,0.963,pool_all,0,,,0.0716,0.1996,0.0,571649.2
+gold_coast,logistics,0.963,pool_all,0,,,,,0.0,4162307.9
+gold_coast,lumber,0.963,pool_all,0,,,,,0.0,100.5
+gold_coast,maize,0.984,pool,0,,,,,0.0,8.8
+gold_coast,masonry,0.963,pool_all,0,,,,,0.0,7.8
+gold_coast,millet,1.195,pool,0,,,0.031,0.1184,0.0,17.3
+gold_coast,naval_supplies,0.963,pool_all,0,,,,,0.0,16.9
+gold_coast,offset,0.963,pool_all,0,,,0.1242,0.0666,0.0,5714238.2
+gold_coast,paper,0.963,pool_all,0,,,,,0.0,15.7
+gold_coast,porcelain,0.963,pool_all,0,,,,,0.0,42.3
+gold_coast,pottery,0.963,pool_all,0,,,-0.6242,0.8648,0.0,3.1
+gold_coast,province_food_sales,0.963,pool_all,0,,,6.803,1.6945,0.0,5882.8
+gold_coast,rice,0.952,pool,0,,,0.4072,0.1714,0.0,13.5
+gold_coast,saffron,0.963,pool_all,0,,,,,0.0,49.0
+gold_coast,saltpeter,0.963,pool_all,0,,,,,0.0,4.1
+gold_coast,sand,0.963,pool_all,0,,,,,0.0,0.5
+gold_coast,silver,0.963,pool_all,0,,,,,0.0,1.9
+gold_coast,slaves_goods,0.963,pool_all,0,,,0.0322,0.7194,0.0,40.1
+gold_coast,stone,0.963,pool_all,0,,,,,0.0,3.4
+gold_coast,tar,0.963,pool_all,0,,,,,0.0,3.8
+gold_coast,tools,0.963,pool_all,0,,,-0.5638,0.7702,0.0,22.5
+gold_coast,victuals,0.963,pool_all,0,,,0.3171,0.4857,0.0,66.8
+gold_coast,weaponry,0.963,pool_all,0,,,0.0084,0.8544,0.0,14.4
+gold_coast,wheat,1.213,pool,0,,,0.098,0.1648,0.0,5.0
+gold_coast,wild_game,0.963,pool_all,0,,,0.4939,0.3742,0.0,8.1
+great_plains,beer,0.963,pool_all,0,,,-0.064,0.2916,1.0,1.3
+great_plains,beeswax,0.532,measured (weight 0.98),1,0.532,0.026,-0.1504,0.0485,1.0,0.3
+great_plains,clay,0.963,pool_all,0,,,-0.1324,0.0846,1.0,1.4
+great_plains,cloth,0.963,pool_all,0,,,-0.1598,0.1653,1.0,3.9
+great_plains,coal,0.963,pool_all,0,,,-0.961,1.3038,1.0,1.2
+great_plains,cotton,0.816,pool,0,,,,,1.0,42.3
+great_plains,fiber_crops,0.878,pool,0,,,-0.033,0.0712,1.0,1.9
+great_plains,fish,0.963,pool_all,0,,,,,1.0,1.3
+great_plains,fruit,1.04,measured (weight 0.98),1,1.042,0.035,-0.2878,0.034,1.0,0.9
+great_plains,glass,0.963,pool_all,0,,,,,1.0,0.8
+great_plains,goods_gold,0.963,pool_all,0,,,,,1.0,0.3
+great_plains,horses,0.963,pool_all,0,,,-0.0298,0.2138,1.0,5.4
+great_plains,iron,0.963,pool_all,0,,,0.0487,0.0499,1.0,4.2
+great_plains,lead,0.963,pool_all,0,,,,,1.0,1.4
+great_plains,leather,0.963,pool_all,0,,,-0.0579,0.0276,1.0,0.3
+great_plains,legumes,1.003,pool,0,,,,,1.0,1.1
+great_plains,livestock,0.874,pool,0,,,,,1.0,1.1
+great_plains,local_food,0.963,pool_all,0,,,0.9161,0.4332,1.0,101449.0
+great_plains,lumber,0.963,pool_all,0,,,0.0206,0.0778,1.0,5.4
+great_plains,maize,1.209,measured (weight 0.95),1,1.22,0.041,-0.2459,0.0335,1.0,1.2
+great_plains,masonry,0.963,pool_all,0,,,,,1.0,0.7
+great_plains,medicaments,0.963,pool_all,0,,,,,1.0,0.1
+great_plains,millet,1.195,pool,0,,,,,1.0,1.9
+great_plains,offset,0.963,pool_all,0,,,1.6059,0.5676,1.0,968739.6
+great_plains,potato,0.963,pool_all,0,,,,,1.0,3.8
+great_plains,pottery,0.963,pool_all,0,,,,,1.0,0.7
+great_plains,province_food_sales,0.963,pool_all,0,,,3.7697,0.6627,1.0,1049.4
+great_plains,rice,0.952,pool,0,,,,,1.0,4.6
+great_plains,sand,0.963,pool_all,0,,,,,1.0,0.2
+great_plains,silver,0.963,pool_all,0,,,,,1.0,0.3
+great_plains,stone,0.963,pool_all,0,,,-0.025,0.2726,1.0,0.3
+great_plains,sugar,0.963,pool_all,0,,,,,1.0,16.2
+great_plains,tar,0.963,pool_all,0,,,,,1.0,2.6
+great_plains,tools,0.963,pool_all,0,,,-0.231,0.3345,1.0,2.1
+great_plains,victuals,0.963,pool_all,0,,,2.9116,0.6897,1.0,3.8
+great_plains,weaponry,0.963,pool_all,0,,,,,nan,1.4
+great_plains,wheat,1.213,pool,0,,,,,1.0,0.9
+great_plains,wild_game,0.963,pool_all,0,,,,,1.0,0.2
+great_plains,wine,0.863,pool,0,,,,,1.0,0.9
+highveld,maize,0.984,pool,0,,,,,,
+highveld,millet,1.195,pool,0,,,,,,
+kenya_highlands,beeswax,0.571,pool,0,,,-0.2119,0.2398,0.0,2.7
+kenya_highlands,leather,0.963,pool_all,0,,,,,0.0,6.6
+kenya_highlands,legumes,1.003,pool,0,,,,,,
+kenya_highlands,local_food,0.963,pool_all,0,,,-0.5567,0.7293,0.0,319147.0
+kenya_highlands,millet,1.195,pool,0,,,,,,
+kenya_highlands,offset,0.963,pool_all,0,,,-0.2433,0.4357,0.0,3698570.3
+kenya_highlands,province_food_sales,0.963,pool_all,0,,,1.033,1.2722,0.0,2663.5
+kenya_highlands,victuals,0.963,pool_all,0,,,0.771,0.9533,0.0,57.3
+kenya_highlands,wild_game,0.963,pool_all,0,,,0.5565,0.6856,0.0,1.0
+khorasan,beer,0.963,pool_all,0,,,-0.4068,0.8216,1.0,2.4
+khorasan,beeswax,0.67,measured (weight 1.00),2,0.67,0.01,-0.1272,0.0266,1.0,5.2
+khorasan,books,0.963,pool_all,0,,,0.3842,0.9194,1.0,1.0
+khorasan,camels,0.963,pool_all,0,,,-0.1585,0.0629,1.0,15.0
+khorasan,clay,0.963,pool_all,0,,,-0.064,0.2334,1.0,1.6
+khorasan,cloth,0.963,pool_all,0,,,-0.0542,0.1362,1.0,6.5
+khorasan,coal,0.963,pool_all,0,,,0.5816,0.5397,1.0,1.5
+khorasan,copper,0.963,pool_all,0,,,0.0477,0.0618,1.0,0.9
+khorasan,cotton,0.816,pool,0,,,0.058,0.27,1.0,2.9
+khorasan,dyes,0.963,pool_all,0,,,7.3427,0.9425,1.0,0.2
+khorasan,fiber_crops,0.878,pool,0,,,0.0451,0.1965,1.0,1.7
+khorasan,fine_cloth,0.963,pool_all,0,,,,,1.0,3.2
+khorasan,fish,0.963,pool_all,0,,,-0.062,0.076,1.0,7.5
+khorasan,fruit,0.939,measured (weight 0.97),2,0.939,0.04,-0.3162,0.0591,1.0,3.6
+khorasan,furniture,0.963,pool_all,0,,,,,1.0,0.9
+khorasan,gems,0.963,pool_all,0,,,0.3454,0.1758,1.0,3.5
+khorasan,glass,0.963,pool_all,0,,,0.271,0.5921,1.0,1.7
+khorasan,goods_gold,0.963,pool_all,0,,,,,1.0,0.6
+khorasan,horses,0.963,pool_all,0,,,-0.0762,0.0713,1.0,21.3
+khorasan,incense,0.963,pool_all,0,,,0.0786,2.5708,1.0,0.4
+khorasan,iron,0.963,pool_all,0,,,0.0143,0.0922,1.0,4.2
+khorasan,jewelry,0.963,pool_all,0,,,0.6103,0.9045,1.0,1.5
+khorasan,lead,0.963,pool_all,0,,,,,1.0,0.2
+khorasan,leather,0.963,pool_all,0,,,0.0018,0.292,1.0,4.8
+khorasan,legumes,0.817,measured (weight 0.99),2,0.815,0.027,-0.2721,0.0476,1.0,2.2
+khorasan,liquor,0.963,pool_all,0,,,1.4291,0.7635,1.0,2.3
+khorasan,livestock,1.146,measured (weight 0.99),2,1.149,0.033,-0.1137,0.0468,1.0,15.6
+khorasan,local_food,0.963,pool_all,0,,,0.2023,0.1706,1.0,797034.7
+khorasan,logistics,0.963,pool_all,0,,,0.0497,0.0588,1.0,3422146.7
+khorasan,lumber,0.963,pool_all,0,,,-0.0165,0.0334,1.0,1.4
+khorasan,marble,0.963,pool_all,0,,,-0.0123,0.0722,1.0,0.4
+khorasan,masonry,0.963,pool_all,0,,,,,1.0,1.5
+khorasan,medicaments,0.963,pool_all,0,,,0.9821,0.6293,1.0,0.5
+khorasan,millet,1.1,measured (weight 0.89),2,1.088,0.058,-0.3028,0.073,1.0,9.1
+khorasan,offset,0.963,pool_all,0,,,-0.0275,0.05,1.0,6908414.2
+khorasan,paper,0.963,pool_all,0,,,,,1.0,1.6
+khorasan,pottery,0.963,pool_all,0,,,-0.0687,0.3581,1.0,2.7
+khorasan,province_food_sales,0.963,pool_all,0,,,0.5111,0.828,1.0,10073.4
+khorasan,salt,0.963,pool_all,0,,,0.0734,0.4759,1.0,17.7
+khorasan,sand,0.963,pool_all,0,,,-0.1253,0.2457,1.0,0.6
+khorasan,silk,0.963,pool_all,0,,,-0.0201,0.0417,1.0,0.4
+khorasan,silver,0.963,pool_all,0,,,-0.2643,0.9984,1.0,1.7
+khorasan,slaves_goods,0.963,pool_all,0,,,,,1.0,0.2
+khorasan,stone,0.963,pool_all,0,,,0.3483,0.2338,1.0,3.1
+khorasan,tar,0.963,pool_all,0,,,,,1.0,1.2
+khorasan,tin,0.963,pool_all,0,,,-0.0206,0.0147,1.0,0.3
+khorasan,tools,0.963,pool_all,0,,,0.2108,0.3408,1.0,4.4
+khorasan,victuals,0.963,pool_all,0,,,0.1403,0.5128,1.0,12.1
+khorasan,weaponry,0.963,pool_all,0,,,0.3805,0.6674,1.0,2.7
+khorasan,wheat,1.48,measured (weight 0.94),2,1.497,0.068,-0.2403,0.0652,1.0,10.7
+khorasan,wine,0.863,pool,0,,,-0.6422,1.328,1.0,3.0
+khorasan,wool,0.847,measured (weight 1.00),2,0.847,0.024,-0.1372,0.0423,1.0,10.6
+korea,alum,0.963,pool_all,0,,,-0.2068,0.1645,1.0,5.7
+korea,amber,0.963,pool_all,0,,,0.0073,0.0129,1.0,3.0
+korea,beer,0.963,pool_all,0,,,0.4041,0.6075,1.0,33.9
+korea,beeswax,0.132,measured (weight 0.98),1,0.122,0.027,-0.3593,0.1973,1.0,57.5
+korea,books,0.963,pool_all,0,,,-0.2868,0.9831,1.0,71.6
+korea,cannons,0.963,pool_all,0,,,,,1.0,10.5
+korea,clay,0.963,pool_all,0,,,-0.0468,0.4021,1.0,76.1
+korea,cloth,0.963,pool_all,0,,,-0.3245,0.405,1.0,162.2
+korea,coal,0.963,pool_all,0,,,-0.3323,0.448,1.0,73.7
+korea,copper,0.963,pool_all,0,,,-0.1831,0.2193,1.0,26.5
+korea,cotton,0.361,measured (weight 0.99),1,0.354,0.051,-0.4591,0.2111,1.0,22.4
+korea,dyes,0.963,pool_all,0,,,-0.6159,0.3347,1.0,19.9
+korea,fiber_crops,0.323,measured (weight 0.95),1,0.294,0.067,-0.2559,0.223,1.0,11.1
+korea,fine_cloth,0.963,pool_all,0,,,-0.6603,0.7269,1.0,18.2
+korea,firearms,0.963,pool_all,0,,,-0.502,0.4988,1.0,21.9
+korea,fish,0.963,pool_all,0,,,-0.4716,0.1791,1.0,381.3
+korea,fruit,0.741,measured (weight 0.99),1,0.739,0.024,-0.094,0.4233,1.0,41.6
+korea,fur,0.963,pool_all,0,,,,,1.0,0.8
+korea,furniture,0.963,pool_all,0,,,0.0993,0.6318,1.0,26.6
+korea,gems,0.963,pool_all,0,,,-0.0714,0.1064,1.0,3.4
+korea,glass,0.963,pool_all,0,,,-0.2766,0.4999,1.0,82.8
+korea,goods_gold,0.963,pool_all,0,,,-0.0315,0.1106,1.0,33.0
+korea,horses,0.963,pool_all,0,,,-0.3825,0.1498,1.0,251.7
+korea,incense,0.963,pool_all,0,,,0.2765,0.3084,1.0,3.5
+korea,iron,0.963,pool_all,0,,,-0.1611,0.1651,1.0,164.0
+korea,jewelry,0.963,pool_all,0,,,0.4097,0.3973,1.0,7.6
+korea,lacquerware,0.963,pool_all,0,,,-0.1762,0.6375,1.0,182.8
+korea,lead,0.963,pool_all,0,,,-0.0266,0.1074,1.0,12.6
+korea,leather,0.963,pool_all,0,,,-0.3621,0.185,1.0,161.0
+korea,legumes,0.623,measured (weight 0.99),1,0.62,0.021,-0.3661,0.2239,1.0,33.4
+korea,liquor,0.963,pool_all,0,,,-0.1011,0.3623,1.0,76.4
+korea,livestock,0.437,measured (weight 0.99),1,0.431,0.037,-0.2726,0.2191,1.0,155.0
+korea,local_food,0.963,pool_all,0,,,-0.2475,0.1431,1.0,3827792.7
+korea,logistics,0.963,pool_all,0,,,0.3219,0.3443,1.0,16855717.6
+korea,lumber,0.963,pool_all,0,,,-0.0942,0.3644,1.0,415.0
+korea,masonry,0.963,pool_all,0,,,1.2638,1.4894,1.0,11.3
+korea,medicaments,0.963,pool_all,0,,,0.4784,0.321,1.0,8.8
+korea,millet,1.037,measured (weight 0.98),2,1.033,0.025,-0.3703,0.1046,1.0,58.4
+korea,naval_supplies,0.963,pool_all,0,,,-0.4656,0.4859,1.0,40.5
+korea,offset,0.963,pool_all,0,,,-0.19,0.1151,1.0,36346152.6
+korea,paper,0.963,pool_all,0,,,-0.2281,0.6895,1.0,83.5
+korea,pearls,0.963,pool_all,0,,,-0.0084,0.0103,1.0,6.8
+korea,pepper,0.963,pool_all,0,,,-0.0756,0.0428,1.0,11.3
+korea,porcelain,0.963,pool_all,0,,,-0.0704,0.3921,1.0,91.2
+korea,pottery,0.963,pool_all,0,,,-0.4632,0.3216,1.0,81.1
+korea,province_food_sales,0.963,pool_all,0,,,0.0667,0.2489,1.0,20361.2
+korea,rice,0.548,measured (weight 0.99),1,0.544,0.038,-0.2793,0.2826,1.0,104.0
+korea,salt,0.963,pool_all,0,,,-0.0154,0.1377,1.0,68.7
+korea,sand,0.963,pool_all,0,,,-0.1983,0.2132,1.0,30.0
+korea,silk,0.963,pool_all,0,,,-0.0476,0.2427,1.0,9.5
+korea,silver,0.963,pool_all,0,,,-0.0702,0.1358,1.0,43.4
+korea,stone,0.963,pool_all,0,,,-0.0122,0.126,1.0,5.9
+korea,tar,0.963,pool_all,0,,,-0.1491,0.4885,1.0,34.1
+korea,tea,0.963,pool_all,0,,,-0.0405,0.6093,1.0,49.0
+korea,tin,0.963,pool_all,0,,,,,1.0,1.3
+korea,tobacco,0.963,pool_all,0,,,,,1.0,0.0
+korea,tools,0.963,pool_all,0,,,-0.2827,0.2155,1.0,186.4
+korea,victuals,0.963,pool_all,0,,,0.0628,0.4097,1.0,437.4
+korea,weaponry,0.963,pool_all,0,,,0.265,0.4389,1.0,120.6
+korea,wheat,0.758,measured (weight 0.99),1,0.755,0.023,-0.5571,0.3527,1.0,72.5
+korea,wild_game,0.963,pool_all,0,,,0.0328,0.4402,1.0,57.5
+korea,wine,0.602,measured (weight 0.88),1,0.566,0.097,-0.3186,0.4178,1.0,39.7
+korea,wool,0.622,measured (weight 1.00),2,0.621,0.031,-0.2267,0.0938,1.0,18.5
+la_plata,cotton,0.816,pool,0,,,,,0.0,252.4
+la_plata,livestock,0.874,pool,0,,,,,0.0,5.2
+la_plata,local_food,0.963,pool_all,0,,,,,0.0,1157655.4
+la_plata,maize,0.984,pool,0,,,,,0.0,35.8
+la_plata,offset,0.963,pool_all,0,,,,,0.0,9063659.2
+la_plata,potato,0.963,pool_all,0,,,,,0.0,3.0
+la_plata,victuals,0.963,pool_all,0,,,,,0.0,17.2
+la_plata,wheat,1.213,pool,0,,,,,,
+levant,beer,0.963,pool_all,0,,,0.0046,0.233,0.0,10.7
+levant,beeswax,0.571,pool,0,,,0.0092,0.0329,0.0,22.0
+levant,books,0.963,pool_all,0,,,0.0162,0.6186,0.0,18.1
+levant,cannons,0.963,pool_all,0,,,5.1386,0.6678,0.0,1.5
+levant,clay,0.963,pool_all,0,,,0.0134,0.0809,0.0,18.6
+levant,cloth,0.963,pool_all,0,,,0.0735,0.0697,0.0,85.5
+levant,coal,0.963,pool_all,0,,,0.5401,0.482,0.0,6.8
+levant,copper,0.963,pool_all,0,,,16.7727,0.7361,0.0,2.3
+levant,cotton,0.816,pool,0,,,0.115,0.0678,0.0,64.0
+levant,dyes,0.963,pool_all,0,,,0.3876,0.6947,0.0,7.5
+levant,fiber_crops,0.878,pool,0,,,0.0663,0.0496,0.0,27.4
+levant,fine_cloth,0.963,pool_all,0,,,0.2021,0.4902,0.0,6.9
+levant,firearms,0.963,pool_all,0,,,0.0335,0.3943,0.0,10.1
+levant,fish,0.963,pool_all,0,,,0.0181,0.043,0.0,45.5
+levant,fruit,0.947,pool,0,,,0.027,0.0627,0.0,32.8
+levant,furniture,0.963,pool_all,0,,,0.3473,0.2603,0.0,22.0
+levant,glass,0.963,pool_all,0,,,0.5918,0.2376,0.0,49.3
+levant,goods_gold,0.963,pool_all,0,,,,,0.0,0.4
+levant,horses,0.963,pool_all,0,,,-0.0628,0.0299,0.0,148.5
+levant,iron,0.963,pool_all,0,,,-0.1154,0.1664,0.0,22.9
+levant,jewelry,0.963,pool_all,0,,,-0.4784,0.8162,0.0,5.4
+levant,leather,0.963,pool_all,0,,,1.0938,0.2698,0.0,37.6
+levant,legumes,1.003,pool,0,,,-0.0571,0.0394,0.0,23.0
+levant,liquor,0.963,pool_all,0,,,19.9925,0.9239,0.0,7.8
+levant,livestock,0.874,pool,0,,,-0.0,0.0338,0.0,74.7
+levant,local_food,0.963,pool_all,0,,,-0.0985,0.1248,0.0,1125242.3
+levant,logistics,0.963,pool_all,0,,,0.0836,0.0691,0.0,12778888.0
+levant,lumber,0.963,pool_all,0,,,-0.0085,0.0376,0.0,73.2
+levant,manual_labor,0.963,pool_all,0,,,,,0.0,11067.8
+levant,masonry,0.963,pool_all,0,,,0.2456,0.5854,0.0,3.8
+levant,medicaments,0.963,pool_all,0,,,-0.1768,0.2565,0.0,1.2
+levant,millet,1.195,pool,0,,,-0.0024,0.0273,0.0,35.0
+levant,naval_supplies,0.963,pool_all,0,,,-0.0911,0.1872,0.0,14.4
+levant,offset,0.963,pool_all,0,,,-0.0523,0.0286,0.0,10762289.5
+levant,olives,0.953,pool,0,,,0.163,0.0996,0.0,8.9
+levant,paper,0.963,pool_all,0,,,0.0085,0.4355,0.0,25.9
+levant,pottery,0.963,pool_all,0,,,0.0424,0.1339,0.0,17.7
+levant,pp_alms,0.963,pool_all,0,,,-0.0063,0.016,0.0,1.0
+levant,province_food_sales,0.963,pool_all,0,,,-0.2643,0.2197,0.0,11286.2
+levant,rice,0.952,pool,0,,,-0.0697,0.0549,0.0,9.3
+levant,saffron,0.963,pool_all,0,,,0.0308,0.0398,0.0,3.2
+levant,salt,0.963,pool_all,0,,,-0.08,0.0623,0.0,20.6
+levant,saltpeter,0.963,pool_all,0,,,,,0.0,2.9
+levant,sand,0.963,pool_all,0,,,0.014,0.044,0.0,7.0
+levant,silk,0.963,pool_all,0,,,-0.1634,0.1166,0.0,8.4
+levant,silver,0.963,pool_all,0,,,,,0.0,0.2
+levant,slaves_goods,0.963,pool_all,0,,,-0.1738,0.5713,0.0,2.7
+levant,stone,0.963,pool_all,0,,,-0.0058,0.0784,0.0,4.2
+levant,sugar,0.963,pool_all,0,,,0.0908,0.1098,0.0,35.8
+levant,tar,0.963,pool_all,0,,,0.2244,0.3415,0.0,11.5
+levant,tin,0.963,pool_all,0,,,,,0.0,0.2
+levant,tools,0.963,pool_all,0,,,-0.005,0.0962,0.0,36.7
+levant,victuals,0.963,pool_all,0,,,-0.17,0.2188,0.0,88.8
+levant,weaponry,0.963,pool_all,0,,,0.167,0.3117,0.0,21.0
+levant,wheat,1.213,pool,0,,,-0.0245,0.0295,0.0,44.7
+levant,wild_game,0.963,pool_all,0,,,,,0.0,4.2
+levant,wine,0.863,pool,0,,,0.1895,0.2635,0.0,28.5
+levant,wool,0.966,pool,0,,,0.0105,0.0208,0.0,28.0
+livonia,amber,0.963,pool_all,0,,,-0.0145,0.0192,1.0,1.9
+livonia,beer,0.963,pool_all,0,,,-0.133,0.2462,1.0,8.6
+livonia,beeswax,0.482,measured (weight 1.00),1,0.482,0.013,-0.1139,0.0395,1.0,7.0
+livonia,books,0.963,pool_all,0,,,0.9558,0.6186,1.0,24.6
+livonia,cannons,0.963,pool_all,0,,,0.4785,0.8536,1.0,11.7
+livonia,clay,0.963,pool_all,0,,,0.0104,0.0361,1.0,15.3
+livonia,cloth,0.963,pool_all,0,,,0.1298,0.1683,1.0,28.7
+livonia,coal,0.963,pool_all,0,,,0.9255,0.5765,1.0,22.0
+livonia,dyes,0.963,pool_all,0,,,0.1989,0.2997,1.0,1.0
+livonia,fiber_crops,1.259,measured (weight 0.99),1,1.262,0.026,-0.1079,0.061,1.0,36.8
+livonia,fine_cloth,0.963,pool_all,0,,,1.2332,1.7745,1.0,3.3
+livonia,firearms,0.963,pool_all,0,,,-0.7428,0.7502,1.0,4.9
+livonia,fish,0.963,pool_all,0,,,-0.0341,0.0899,1.0,70.3
+livonia,fruit,0.702,measured (weight 0.98),2,0.696,0.036,-0.3878,0.0876,1.0,5.7
+livonia,fur,0.963,pool_all,0,,,0.1044,0.2047,1.0,17.6
+livonia,furniture,0.963,pool_all,0,,,0.0165,0.4663,1.0,6.5
+livonia,glass,0.963,pool_all,0,,,0.4944,0.4637,1.0,31.3
+livonia,horses,0.963,pool_all,0,,,-0.1444,0.1135,1.0,24.2
+livonia,iron,0.963,pool_all,0,,,nan,nan,1.0,2.5
+livonia,jewelry,0.963,pool_all,0,,,0.597,0.7313,1.0,0.9
+livonia,leather,0.963,pool_all,0,,,0.4065,0.3631,1.0,24.9
+livonia,legumes,0.897,measured (weight 0.99),2,0.896,0.026,-0.2727,0.0567,1.0,9.7
+livonia,liquor,0.963,pool_all,0,,,0.3867,0.7743,1.0,5.7
+livonia,livestock,1.193,measured (weight 1.00),1,1.194,0.021,-0.1279,0.07,1.0,44.1
+livonia,local_food,0.963,pool_all,0,,,-0.1081,0.137,1.0,433873.2
+livonia,logistics,0.963,pool_all,0,,,,,1.0,1814846.5
+livonia,lumber,0.963,pool_all,0,,,0.0653,0.0866,1.0,100.8
+livonia,masonry,0.963,pool_all,0,,,0.2735,0.8355,1.0,3.9
+livonia,medicaments,0.963,pool_all,0,,,0.1984,0.0843,1.0,2.0
+livonia,millet,1.05,measured (weight 0.96),2,1.043,0.035,-0.3221,0.0511,1.0,13.0
+livonia,naval_supplies,0.963,pool_all,0,,,0.0909,0.1936,1.0,70.3
+livonia,offset,0.963,pool_all,0,,,-0.0144,0.0493,1.0,2699972.7
+livonia,paper,0.963,pool_all,0,,,0.05,0.2629,1.0,24.9
+livonia,pottery,0.963,pool_all,0,,,0.0513,0.261,1.0,3.6
+livonia,pp_alms,0.963,pool_all,0,,,0.0162,0.0189,1.0,1.2
+livonia,province_food_sales,0.963,pool_all,0,,,0.3562,0.2744,1.0,3868.5
+livonia,salt,0.963,pool_all,0,,,-0.3216,1.6332,1.0,7.1
+livonia,sand,0.963,pool_all,0,,,-0.1031,0.096,1.0,7.0
+livonia,stone,0.963,pool_all,0,,,0.0407,0.1161,1.0,13.9
+livonia,tar,0.963,pool_all,0,,,-0.2398,0.4408,1.0,31.6
+livonia,tools,0.963,pool_all,0,,,-0.0713,0.1918,1.0,21.8
+livonia,victuals,0.963,pool_all,0,,,0.0195,0.2361,1.0,85.8
+livonia,weaponry,0.963,pool_all,0,,,0.8882,0.4823,1.0,12.6
+livonia,wheat,0.98,measured (weight 0.99),2,0.978,0.027,-0.419,0.0752,1.0,21.9
+livonia,wild_game,0.963,pool_all,0,,,0.0032,0.0467,1.0,22.1
+livonia,wine,0.863,pool,0,,,-0.1877,0.1789,1.0,9.7
+livonia,wool,0.966,pool,0,,,0.3024,0.8847,1.0,9.3
+lorraine,beer,0.963,pool_all,0,,,0.0953,0.1577,1.0,4.3
+lorraine,beeswax,0.308,measured (weight 0.99),1,0.305,0.02,-0.171,0.0587,1.0,10.5
+lorraine,books,0.963,pool_all,0,,,-0.1765,0.2854,1.0,24.6
+lorraine,cannons,0.963,pool_all,0,,,,,1.0,0.5
+lorraine,clay,0.963,pool_all,0,,,-0.1051,0.0695,1.0,28.0
+lorraine,cloth,0.963,pool_all,0,,,-0.0348,0.1274,1.0,13.2
+lorraine,coal,0.963,pool_all,0,,,,,1.0,4.9
+lorraine,copper,0.963,pool_all,0,,,-0.1388,0.1022,1.0,7.0
+lorraine,fiber_crops,0.879,measured (weight 0.99),2,0.879,0.027,-0.1606,0.0411,1.0,31.2
+lorraine,fine_cloth,0.963,pool_all,0,,,-0.2842,0.2698,1.0,4.6
+lorraine,fish,0.963,pool_all,0,,,-0.0574,0.0553,1.0,5.0
+lorraine,fruit,0.879,measured (weight 0.96),2,0.876,0.046,-0.3207,0.072,1.0,11.7
+lorraine,fur,0.963,pool_all,0,,,-0.068,0.0569,1.0,5.8
+lorraine,furniture,0.963,pool_all,0,,,-0.0774,0.2135,1.0,6.1
+lorraine,glass,0.963,pool_all,0,,,0.0396,0.2201,1.0,16.5
+lorraine,goods_gold,0.963,pool_all,0,,,,,1.0,1.2
+lorraine,horses,0.963,pool_all,0,,,-0.0579,0.053,1.0,42.3
+lorraine,iron,0.963,pool_all,0,,,-0.1017,0.1014,1.0,36.4
+lorraine,jewelry,0.963,pool_all,0,,,-0.3048,0.4263,1.0,2.5
+lorraine,leather,0.963,pool_all,0,,,-0.0954,0.1324,1.0,10.9
+lorraine,legumes,1.053,measured (weight 0.95),2,1.056,0.052,-0.2319,0.0767,1.0,14.6
+lorraine,liquor,0.963,pool_all,0,,,-0.2958,0.2069,1.0,3.9
+lorraine,livestock,0.569,measured (weight 0.97),1,0.561,0.051,-0.1503,0.0742,1.0,34.0
+lorraine,local_food,0.963,pool_all,0,,,-0.085,0.3041,1.0,273103.3
+lorraine,logistics,0.963,pool_all,0,,,-0.0579,0.3028,1.0,6547834.6
+lorraine,lumber,0.963,pool_all,0,,,-0.0323,0.0383,1.0,141.5
+lorraine,manual_labor,0.963,pool_all,0,,,,,nan,183.9
+lorraine,masonry,0.963,pool_all,0,,,-0.3489,0.7928,1.0,2.2
+lorraine,medicaments,0.963,pool_all,0,,,-0.0571,0.0908,1.0,1.4
+lorraine,millet,1.428,measured (weight 0.89),2,1.457,0.059,-0.2901,0.0797,1.0,21.2
+lorraine,naval_supplies,0.963,pool_all,0,,,,,1.0,9.6
+lorraine,offset,0.963,pool_all,0,,,0.0495,0.184,1.0,2767957.2
+lorraine,paper,0.963,pool_all,0,,,-0.078,0.1336,1.0,15.6
+lorraine,potato,0.963,pool_all,0,,,,,1.0,26.2
+lorraine,pottery,0.963,pool_all,0,,,-0.1043,0.1115,1.0,7.4
+lorraine,pp_alms,0.963,pool_all,0,,,0.0015,0.0115,1.0,0.8
+lorraine,province_food_sales,0.963,pool_all,0,,,0.0458,0.504,1.0,9521.6
+lorraine,salt,0.963,pool_all,0,,,-0.0145,0.0233,1.0,8.2
+lorraine,saltpeter,0.963,pool_all,0,,,,,1.0,2.8
+lorraine,sand,0.963,pool_all,0,,,-0.0515,0.0652,1.0,3.2
+lorraine,silk,0.963,pool_all,0,,,,,1.0,0.0
+lorraine,silver,0.963,pool_all,0,,,,,1.0,0.9
+lorraine,stone,0.963,pool_all,0,,,,,1.0,0.3
+lorraine,tar,0.963,pool_all,0,,,0.0842,0.1389,1.0,17.7
+lorraine,tin,0.963,pool_all,0,,,,,1.0,0.6
+lorraine,tools,0.963,pool_all,0,,,-0.0609,0.11,1.0,3.4
+lorraine,victuals,0.963,pool_all,0,,,-0.0384,0.1235,1.0,43.0
+lorraine,weaponry,0.963,pool_all,0,,,0.3052,0.8007,1.0,7.4
+lorraine,wheat,1.423,measured (weight 0.92),2,1.44,0.076,-0.292,0.094,1.0,32.5
+lorraine,wild_game,0.963,pool_all,0,,,-0.0574,0.0679,1.0,18.5
+lorraine,wine,0.827,measured (weight 0.94),2,0.824,0.066,-0.3587,0.112,1.0,12.0
+lorraine,wool,0.396,measured (weight 1.00),2,0.395,0.02,-0.2907,0.071,1.0,44.9
+manchuria,amber,0.963,pool_all,0,,,-0.0046,0.0135,1.0,2.3
+manchuria,beer,0.963,pool_all,0,,,0.1791,0.3018,1.0,5.5
+manchuria,beeswax,0.549,measured (weight 1.00),2,0.549,0.007,-0.149,0.0195,1.0,9.7
+manchuria,books,0.963,pool_all,0,,,-0.2517,0.7069,1.0,1.5
+manchuria,cannons,0.963,pool_all,0,,,,,1.0,3.0
+manchuria,clay,0.963,pool_all,0,,,0.016,0.087,1.0,23.3
+manchuria,cloth,0.963,pool_all,0,,,-0.0695,0.1045,1.0,38.0
+manchuria,coal,0.963,pool_all,0,,,0.1182,0.2631,1.0,7.2
+manchuria,cotton,0.435,measured (weight 0.99),1,0.432,0.035,-0.2744,0.3449,1.0,13.5
+manchuria,dyes,0.963,pool_all,0,,,-0.2702,0.1935,1.0,1.5
+manchuria,fiber_crops,0.491,measured (weight 0.99),2,0.486,0.035,-0.2979,0.0999,1.0,14.1
+manchuria,fine_cloth,0.963,pool_all,0,,,-0.1445,0.1964,1.0,1.8
+manchuria,firearms,0.963,pool_all,0,,,0.2861,0.1641,1.0,7.3
+manchuria,fish,0.963,pool_all,0,,,0.0179,0.0453,1.0,38.5
+manchuria,fruit,0.707,measured (weight 0.99),2,0.705,0.022,-0.4289,0.0468,1.0,7.2
+manchuria,furniture,0.963,pool_all,0,,,0.1766,0.7733,1.0,1.7
+manchuria,gems,0.963,pool_all,0,,,-0.0666,0.1795,1.0,0.9
+manchuria,glass,0.963,pool_all,0,,,0.0202,0.1649,1.0,13.0
+manchuria,goods_gold,0.963,pool_all,0,,,,,1.0,1.1
+manchuria,horses,0.963,pool_all,0,,,-0.0817,0.0678,1.0,86.4
+manchuria,iron,0.963,pool_all,0,,,-0.0559,0.1599,1.0,15.3
+manchuria,jewelry,0.963,pool_all,0,,,-0.0521,0.5576,1.0,4.0
+manchuria,lacquerware,0.963,pool_all,0,,,-0.3365,2.2994,1.0,3.7
+manchuria,lead,0.963,pool_all,0,,,0.0225,0.018,1.0,0.9
+manchuria,leather,0.963,pool_all,0,,,0.2166,0.1223,1.0,23.4
+manchuria,legumes,0.816,measured (weight 1.00),2,0.815,0.017,-0.294,0.0568,1.0,8.2
+manchuria,liquor,0.963,pool_all,0,,,-0.1725,0.1777,1.0,2.8
+manchuria,livestock,0.7,measured (weight 1.00),2,0.699,0.013,-0.1619,0.0396,1.0,28.7
+manchuria,local_food,0.963,pool_all,0,,,-0.0282,0.1183,1.0,366124.8
+manchuria,logistics,0.963,pool_all,0,,,0.3512,0.1674,1.0,6665668.4
+manchuria,lumber,0.963,pool_all,0,,,-0.0664,0.072,1.0,89.7
+manchuria,marble,0.963,pool_all,0,,,1.1128,0.5046,1.0,0.8
+manchuria,masonry,0.963,pool_all,0,,,-0.6317,0.8197,1.0,1.4
+manchuria,medicaments,0.963,pool_all,0,,,-0.1002,0.0718,1.0,1.6
+manchuria,millet,1.06,measured (weight 0.99),2,1.059,0.016,-0.363,0.0333,1.0,21.8
+manchuria,naval_supplies,0.963,pool_all,0,,,0.7338,1.1083,1.0,3.8
+manchuria,offset,0.963,pool_all,0,,,0.0087,0.0327,1.0,3561481.9
+manchuria,paper,0.963,pool_all,0,,,0.317,0.6462,1.0,1.6
+manchuria,pearls,0.963,pool_all,0,,,-0.018,0.0252,1.0,0.5
+manchuria,porcelain,0.963,pool_all,0,,,-0.1511,0.6862,1.0,4.0
+manchuria,pottery,0.963,pool_all,0,,,0.0732,0.1982,1.0,8.5
+manchuria,pp_alms,0.963,pool_all,0,,,-0.0024,0.0187,1.0,0.6
+manchuria,province_food_sales,0.963,pool_all,0,,,-0.0913,0.2079,1.0,3247.4
+manchuria,rice,0.607,measured (weight 1.00),2,0.606,0.023,-0.4984,0.0577,1.0,4.7
+manchuria,salt,0.963,pool_all,0,,,-0.0418,0.1015,1.0,37.5
+manchuria,sand,0.963,pool_all,0,,,-0.0074,0.0719,1.0,5.9
+manchuria,silver,0.963,pool_all,0,,,-0.0142,0.0149,1.0,4.0
+manchuria,stone,0.963,pool_all,0,,,-0.0878,0.1455,1.0,2.1
+manchuria,tar,0.963,pool_all,0,,,1.7566,0.5591,1.0,13.8
+manchuria,tools,0.963,pool_all,0,,,0.2726,0.1683,1.0,21.5
+manchuria,victuals,0.963,pool_all,0,,,-0.2142,0.2859,1.0,32.8
+manchuria,weaponry,0.963,pool_all,0,,,0.5435,0.4179,1.0,10.7
+manchuria,wheat,0.998,measured (weight 0.99),2,0.997,0.02,-0.3931,0.0378,1.0,21.7
+manchuria,wild_game,0.963,pool_all,0,,,0.0137,0.2283,1.0,3.8
+manchuria,wine,0.863,pool,0,,,1.5144,0.6431,1.0,12.1
+manchuria,wool,0.966,pool,0,,,-0.0779,0.0951,1.0,10.6
+mongolia,beer,0.963,pool_all,0,,,0.0869,0.3637,1.0,1.2
+mongolia,beeswax,0.503,measured (weight 1.00),2,0.503,0.012,-0.1574,0.0339,1.0,1.6
+mongolia,camels,0.963,pool_all,0,,,-0.3171,0.2013,1.0,0.8
+mongolia,clay,0.963,pool_all,0,,,-0.0135,0.1275,1.0,1.0
+mongolia,cloth,0.963,pool_all,0,,,0.0148,0.3577,1.0,2.9
+mongolia,coal,0.963,pool_all,0,,,0.0163,0.044,1.0,0.7
+mongolia,copper,0.963,pool_all,0,,,0.9317,1.0006,1.0,0.4
+mongolia,fiber_crops,0.878,pool,0,,,-0.1607,0.0866,1.0,0.1
+mongolia,fish,0.963,pool_all,0,,,-0.0531,0.0624,1.0,3.8
+mongolia,fruit,0.54,measured (weight 0.97),2,0.526,0.043,-0.5611,0.1155,1.0,0.4
+mongolia,horses,0.963,pool_all,0,,,-0.0106,0.1205,1.0,10.1
+mongolia,iron,0.963,pool_all,0,,,-0.3411,0.5678,1.0,1.5
+mongolia,jewelry,0.963,pool_all,0,,,0.5081,0.3442,1.0,0.7
+mongolia,lead,0.963,pool_all,0,,,-0.0132,0.0117,1.0,0.5
+mongolia,leather,0.963,pool_all,0,,,0.0133,0.15,1.0,1.0
+mongolia,legumes,0.693,measured (weight 0.97),2,0.683,0.042,-0.3567,0.0937,1.0,1.0
+mongolia,livestock,0.89,measured (weight 1.00),2,0.891,0.021,-0.1537,0.0412,1.0,9.0
+mongolia,local_food,0.963,pool_all,0,,,0.0368,0.149,1.0,1023009.3
+mongolia,lumber,0.963,pool_all,0,,,-0.031,0.2157,1.0,5.6
+mongolia,masonry,0.963,pool_all,0,,,-0.0744,1.2814,1.0,0.5
+mongolia,millet,0.883,measured (weight 0.97),2,0.874,0.028,-0.4348,0.0453,1.0,3.4
+mongolia,offset,0.963,pool_all,0,,,0.0187,0.0418,1.0,10190894.6
+mongolia,pottery,0.963,pool_all,0,,,0.0115,0.2201,1.0,1.4
+mongolia,province_food_sales,0.963,pool_all,0,,,0.2483,0.2012,1.0,2846.9
+mongolia,salt,0.963,pool_all,0,,,0.4231,0.1248,1.0,1.5
+mongolia,silver,0.963,pool_all,0,,,-0.1264,0.2388,1.0,0.2
+mongolia,tin,0.963,pool_all,0,,,-0.0073,0.0128,1.0,0.4
+mongolia,tools,0.963,pool_all,0,,,0.8573,0.3848,1.0,2.3
+mongolia,victuals,0.963,pool_all,0,,,0.0395,0.2345,1.0,4.0
+mongolia,weaponry,0.963,pool_all,0,,,-0.3704,0.4164,1.0,2.8
+mongolia,wheat,0.799,measured (weight 0.98),2,0.79,0.039,-0.4625,0.076,1.0,3.0
+mongolia,wild_game,0.963,pool_all,0,,,-0.0035,0.0255,1.0,0.7
+mongolia,wool,1.06,measured (weight 1.00),1,1.06,0.031,0.0017,0.1075,1.0,4.5
+moselle,alum,0.963,pool_all,0,,,,,1.0,0.7
+moselle,beer,0.963,pool_all,0,,,0.2558,0.1379,1.0,31.8
+moselle,beeswax,0.413,measured (weight 0.99),2,0.412,0.017,-0.1903,0.0589,1.0,16.8
+moselle,books,0.963,pool_all,0,,,0.0904,0.1652,1.0,105.0
+moselle,cannons,0.963,pool_all,0,,,0.2177,0.4687,1.0,30.7
+moselle,clay,0.963,pool_all,0,,,-0.0499,0.0664,1.0,22.4
+moselle,cloth,0.963,pool_all,0,,,0.0289,0.1012,1.0,143.8
+moselle,coal,0.963,pool_all,0,,,-0.0502,0.1372,1.0,12.1
+moselle,copper,0.963,pool_all,0,,,,,1.0,0.2
+moselle,dyes,0.963,pool_all,0,,,-0.1746,0.2606,1.0,4.5
+moselle,fiber_crops,1.689,measured (weight 0.98),2,1.702,0.038,-0.0863,0.0308,1.0,42.7
+moselle,fine_cloth,0.963,pool_all,0,,,-0.2946,0.4984,1.0,11.2
+moselle,firearms,0.963,pool_all,0,,,-0.1005,0.4121,1.0,40.4
+moselle,fish,0.963,pool_all,0,,,-0.0321,0.0279,1.0,10.4
+moselle,fruit,0.806,measured (weight 0.96),2,0.799,0.049,-0.3634,0.0875,1.0,29.7
+moselle,fur,0.963,pool_all,0,,,-0.0633,0.051,1.0,17.8
+moselle,furniture,0.963,pool_all,0,,,-0.0467,0.1878,1.0,8.8
+moselle,gems,0.963,pool_all,0,,,-0.0599,0.1035,1.0,19.3
+moselle,glass,0.963,pool_all,0,,,0.118,0.1431,1.0,82.7
+moselle,goods_gold,0.963,pool_all,0,,,-0.1444,0.2052,1.0,2.6
+moselle,horses,0.963,pool_all,0,,,-0.0291,0.0507,1.0,133.3
+moselle,incense,0.963,pool_all,0,,,,,1.0,5.1
+moselle,iron,0.963,pool_all,0,,,-0.0972,0.095,1.0,15.0
+moselle,jewelry,0.963,pool_all,0,,,-0.2546,0.4159,1.0,4.2
+moselle,lead,0.963,pool_all,0,,,-0.0444,0.0623,1.0,19.0
+moselle,leather,0.963,pool_all,0,,,-0.0023,0.1882,1.0,42.6
+moselle,legumes,1.291,measured (weight 0.99),2,1.294,0.023,-0.1984,0.0444,1.0,31.2
+moselle,liquor,0.963,pool_all,0,,,-0.1515,0.173,1.0,15.1
+moselle,livestock,2.138,measured (weight 0.99),1,2.155,0.037,-0.0926,0.05,1.0,64.0
+moselle,local_food,0.963,pool_all,0,,,0.0427,0.0773,1.0,264513.2
+moselle,lumber,0.963,pool_all,0,,,-0.0309,0.0214,1.0,210.1
+moselle,maize,0.984,pool,0,,,-0.2825,0.1654,1.0,11.7
+moselle,manual_labor,0.963,pool_all,0,,,-0.1455,0.1334,1.0,7005.4
+moselle,masonry,0.963,pool_all,0,,,-0.7442,1.2913,1.0,4.6
+moselle,medicaments,0.963,pool_all,0,,,-0.0857,0.0911,1.0,1.4
+moselle,mercury,0.963,pool_all,0,,,-0.0069,0.007,1.0,22.1
+moselle,millet,1.384,measured (weight 0.96),2,1.391,0.033,-0.3017,0.0556,1.0,24.3
+moselle,naval_supplies,0.963,pool_all,0,,,-0.2903,0.2984,1.0,22.2
+moselle,offset,0.963,pool_all,0,,,0.0411,0.0448,1.0,1971980.8
+moselle,paper,0.963,pool_all,0,,,0.0947,0.098,1.0,104.3
+moselle,porcelain,0.963,pool_all,0,,,,,1.0,51.5
+moselle,potato,0.963,pool_all,0,,,,,1.0,3.9
+moselle,pottery,0.963,pool_all,0,,,-0.051,0.1223,1.0,19.7
+moselle,province_food_sales,0.963,pool_all,0,,,0.0247,0.1119,1.0,2408.1
+moselle,saltpeter,0.963,pool_all,0,,,1.1165,0.4593,1.0,2.1
+moselle,sand,0.963,pool_all,0,,,-0.0266,0.0518,1.0,8.0
+moselle,silk,0.963,pool_all,0,,,,,1.0,0.1
+moselle,stone,0.963,pool_all,0,,,-0.087,0.081,1.0,7.3
+moselle,tar,0.963,pool_all,0,,,-0.0693,0.1297,1.0,15.0
+moselle,tin,0.963,pool_all,0,,,0.018,0.1747,1.0,2.8
+moselle,tools,0.963,pool_all,0,,,-0.0069,0.103,1.0,65.8
+moselle,victuals,0.963,pool_all,0,,,-0.0652,0.0969,1.0,107.7
+moselle,weaponry,0.963,pool_all,0,,,0.0153,0.8228,1.0,23.7
+moselle,wheat,1.737,measured (weight 0.96),2,1.757,0.051,-0.2545,0.0634,1.0,71.3
+moselle,wild_game,0.963,pool_all,0,,,-0.066,0.0637,1.0,37.0
+moselle,wine,0.702,measured (weight 0.98),2,0.698,0.041,-0.4563,0.0902,1.0,9.3
+moselle,wool,0.441,measured (weight 1.00),2,0.44,0.021,-0.2746,0.0676,1.0,100.3
+mozambique,beer,0.963,pool_all,0,,,,,0.0,1.2
+mozambique,beeswax,0.571,pool,0,,,0.6768,0.2815,0.0,1.0
+mozambique,books,0.963,pool_all,0,,,-0.7089,1.0757,0.0,0.5
+mozambique,clay,0.963,pool_all,0,,,,,0.0,0.0
+mozambique,cloth,0.963,pool_all,0,,,,,0.0,0.1
+mozambique,fiber_crops,0.878,pool,0,,,,,0.0,29.7
+mozambique,fine_cloth,0.963,pool_all,0,,,,,0.0,0.7
+mozambique,fish,0.963,pool_all,0,,,0.2885,0.4815,0.0,22.4
+mozambique,fruit,0.947,pool,0,,,1.3007,0.3986,0.0,1.3
+mozambique,glass,0.963,pool_all,0,,,7.4097,1.5308,0.0,1.8
+mozambique,jewelry,0.963,pool_all,0,,,,,0.0,1.2
+mozambique,legumes,1.003,pool,0,,,-0.0623,0.0448,0.0,1.2
+mozambique,liquor,0.963,pool_all,0,,,,,0.0,3.8
+mozambique,livestock,0.874,pool,0,,,0.1592,0.0534,0.0,1.8
+mozambique,local_food,0.963,pool_all,0,,,0.7299,0.5006,0.0,227435.3
+mozambique,logistics,0.963,pool_all,0,,,,,0.0,1355589.5
+mozambique,maize,0.984,pool,0,,,,,0.0,2.1
+mozambique,millet,1.195,pool,0,,,-0.0111,0.061,0.0,0.9
+mozambique,naval_supplies,0.963,pool_all,0,,,,,0.0,7.7
+mozambique,offset,0.963,pool_all,0,,,0.3258,0.4767,0.0,1677848.2
+mozambique,paper,0.963,pool_all,0,,,,,0.0,3.0
+mozambique,pottery,0.963,pool_all,0,,,-0.162,0.2317,0.0,0.5
+mozambique,rice,0.952,pool,0,,,-0.0891,0.0854,0.0,3.4
+mozambique,sand,0.963,pool_all,0,,,0.8215,0.3871,0.0,1.2
+mozambique,tools,0.963,pool_all,0,,,0.2915,0.3462,0.0,1.1
+mozambique,victuals,0.963,pool_all,0,,,0.5966,0.514,0.0,16.1
+mozambique,weaponry,0.963,pool_all,0,,,,,0.0,1.2
+mozambique,wheat,1.213,pool,0,,,-0.0197,0.0402,0.0,0.5
+mozambique,wine,0.863,pool,0,,,,,0.0,0.0
+north_atlantic,beer,0.963,pool_all,0,,,-0.0627,1.0248,1.0,1.2
+north_atlantic,beeswax,0.571,pool,0,,,,,1.0,0.5
+north_atlantic,clay,0.963,pool_all,0,,,-0.6899,1.0807,1.0,0.8
+north_atlantic,cloth,0.963,pool_all,0,,,0.5688,0.4163,1.0,6.5
+north_atlantic,coal,0.963,pool_all,0,,,2.1701,0.6244,1.0,2.6
+north_atlantic,fiber_crops,0.878,pool,0,,,,,1.0,0.6
+north_atlantic,fish,0.963,pool_all,0,,,-0.1643,0.0978,1.0,9.6
+north_atlantic,fruit,0.947,pool,0,,,,,1.0,0.0
+north_atlantic,fur,0.963,pool_all,0,,,,,1.0,10.8
+north_atlantic,furniture,0.963,pool_all,0,,,,,1.0,3.8
+north_atlantic,glass,0.963,pool_all,0,,,0.2426,0.892,1.0,1.0
+north_atlantic,goods_gold,0.963,pool_all,0,,,,,1.0,0.6
+north_atlantic,horses,0.963,pool_all,0,,,-0.1168,0.1947,1.0,5.2
+north_atlantic,ivory,0.963,pool_all,0,,,0.1252,0.1581,1.0,9.7
+north_atlantic,jewelry,0.963,pool_all,0,,,,,1.0,0.4
+north_atlantic,lead,0.963,pool_all,0,,,0.0205,0.0284,1.0,5.4
+north_atlantic,leather,0.963,pool_all,0,,,0.502,0.8144,1.0,3.3
+north_atlantic,legumes,1.003,pool,0,,,,,1.0,0.1
+north_atlantic,livestock,0.537,measured (weight 1.00),1,0.535,0.02,-0.0953,0.2062,1.0,4.8
+north_atlantic,local_food,0.963,pool_all,0,,,-0.5874,0.5263,1.0,301547.4
+north_atlantic,logistics,0.963,pool_all,0,,,,,1.0,115255.1
+north_atlantic,lumber,0.963,pool_all,0,,,-0.1205,0.1585,1.0,6.5
+north_atlantic,masonry,0.963,pool_all,0,,,1.2837,0.6417,1.0,0.9
+north_atlantic,naval_supplies,0.963,pool_all,0,,,,,1.0,6.1
+north_atlantic,offset,0.963,pool_all,0,,,0.2043,0.1016,1.0,284333.5
+north_atlantic,paper,0.963,pool_all,0,,,,,1.0,2.5
+north_atlantic,pottery,0.963,pool_all,0,,,-0.4812,0.4265,1.0,0.6
+north_atlantic,province_food_sales,0.963,pool_all,0,,,-0.3476,0.5148,1.0,5293.4
+north_atlantic,sand,0.963,pool_all,0,,,0.1265,1.0083,1.0,0.2
+north_atlantic,silver,0.963,pool_all,0,,,,,1.0,0.6
+north_atlantic,stone,0.963,pool_all,0,,,-0.2542,0.2428,1.0,1.0
+north_atlantic,tar,0.963,pool_all,0,,,-0.0517,0.5481,1.0,3.6
+north_atlantic,tools,0.963,pool_all,0,,,0.4497,0.5957,1.0,0.9
+north_atlantic,victuals,0.963,pool_all,0,,,-0.3225,0.541,1.0,93.8
+north_atlantic,weaponry,0.963,pool_all,0,,,-0.0028,0.3441,1.0,3.0
+north_atlantic,wheat,0.553,measured (weight 0.91),1,0.488,0.083,-0.779,0.1707,1.0,0.3
+north_atlantic,wild_game,0.963,pool_all,0,,,,,1.0,11.6
+north_atlantic,wool,0.966,pool,0,,,-0.0824,0.1414,1.0,8.3
+north_china,alum,0.963,pool_all,0,,,-0.0182,0.2314,1.0,1.3
+north_china,amber,0.963,pool_all,0,,,-0.1864,0.8113,1.0,1.5
+north_china,beer,0.963,pool_all,0,,,0.1315,0.2238,1.0,65.1
+north_china,beeswax,0.695,measured (weight 1.00),2,0.695,0.005,-0.114,0.0154,1.0,94.6
+north_china,books,0.963,pool_all,0,,,-0.2106,0.267,1.0,48.1
+north_china,cannons,0.963,pool_all,0,,,,,1.0,1.3
+north_china,clay,0.963,pool_all,0,,,-0.0461,0.0654,1.0,115.2
+north_china,cloth,0.963,pool_all,0,,,-0.1193,0.0757,1.0,342.0
+north_china,coal,0.963,pool_all,0,,,-0.1105,0.1434,1.0,62.5
+north_china,copper,0.963,pool_all,0,,,0.0211,0.0798,1.0,7.5
+north_china,cotton,0.778,measured (weight 0.99),2,0.778,0.038,-0.2385,0.0925,1.0,116.9
+north_china,dyes,0.963,pool_all,0,,,-0.1507,0.1025,1.0,60.0
+north_china,fiber_crops,0.878,pool,0,,,-0.2123,0.119,1.0,52.8
+north_china,fine_cloth,0.963,pool_all,0,,,-0.399,0.4163,1.0,33.4
+north_china,firearms,0.963,pool_all,0,,,-0.3967,0.5582,1.0,7.5
+north_china,fish,0.963,pool_all,0,,,-0.0518,0.0637,1.0,122.2
+north_china,fruit,0.852,measured (weight 0.99),2,0.851,0.019,-0.3557,0.0318,1.0,73.3
+north_china,fur,0.963,pool_all,0,,,,,1.0,24.0
+north_china,furniture,0.963,pool_all,0,,,0.0241,0.3334,1.0,33.5
+north_china,gems,0.963,pool_all,0,,,-0.0204,0.105,1.0,3.4
+north_china,glass,0.963,pool_all,0,,,0.04,0.1652,1.0,78.5
+north_china,goods_gold,0.963,pool_all,0,,,-0.0589,0.0522,1.0,53.9
+north_china,horses,0.963,pool_all,0,,,-0.1063,0.0936,1.0,213.0
+north_china,iron,0.963,pool_all,0,,,0.0106,0.1731,1.0,65.9
+north_china,jewelry,0.963,pool_all,0,,,-0.4687,0.3963,1.0,22.9
+north_china,lacquerware,0.963,pool_all,0,,,-0.0838,0.1769,1.0,169.7
+north_china,lead,0.963,pool_all,0,,,-0.0338,0.0895,1.0,7.1
+north_china,leather,0.963,pool_all,0,,,0.0856,0.1141,1.0,182.1
+north_china,legumes,0.915,measured (weight 0.99),2,0.914,0.028,-0.2522,0.0432,1.0,70.8
+north_china,liquor,0.963,pool_all,0,,,-0.1224,0.1774,1.0,66.0
+north_china,livestock,0.802,measured (weight 1.00),2,0.802,0.02,-0.1319,0.0334,1.0,224.4
+north_china,local_food,0.963,pool_all,0,,,-0.0603,0.0572,1.0,11792351.3
+north_china,logistics,0.963,pool_all,0,,,-0.1113,0.0995,1.0,114864142.2
+north_china,lumber,0.963,pool_all,0,,,-0.042,0.0506,1.0,424.2
+north_china,maize,0.984,pool,0,,,,,,
+north_china,marble,0.963,pool_all,0,,,0.0356,0.1693,1.0,13.4
+north_china,masonry,0.963,pool_all,0,,,0.4331,0.6038,1.0,7.5
+north_china,medicaments,0.963,pool_all,0,,,-0.0408,0.0942,1.0,9.4
+north_china,millet,1.024,measured (weight 0.98),2,1.02,0.024,-0.3683,0.0347,1.0,167.5
+north_china,naval_supplies,0.963,pool_all,0,,,-0.8619,1.3105,1.0,8.8
+north_china,offset,0.963,pool_all,0,,,0.0038,0.0225,1.0,117754513.0
+north_china,paper,0.963,pool_all,0,,,0.2924,0.2236,1.0,74.6
+north_china,pepper,0.963,pool_all,0,,,-0.1735,0.0719,1.0,3.0
+north_china,porcelain,0.963,pool_all,0,,,-0.0426,0.1295,1.0,115.4
+north_china,pottery,0.963,pool_all,0,,,0.0233,0.1527,1.0,86.8
+north_china,pp_alms,0.963,pool_all,0,,,-0.0187,0.0383,1.0,0.6
+north_china,province_food_sales,0.963,pool_all,0,,,0.2151,0.1934,1.0,114672.2
+north_china,rice,0.943,measured (weight 0.99),2,0.943,0.032,-0.3117,0.0481,1.0,50.7
+north_china,salt,0.963,pool_all,0,,,0.089,0.1241,1.0,104.8
+north_china,saltpeter,0.963,pool_all,0,,,-0.0722,0.1767,1.0,1.4
+north_china,sand,0.963,pool_all,0,,,0.0555,0.1376,1.0,16.3
+north_china,silk,0.963,pool_all,0,,,-0.078,0.0362,1.0,10.7
+north_china,silver,0.963,pool_all,0,,,-0.0604,0.1453,1.0,8.6
+north_china,stone,0.963,pool_all,0,,,0.156,0.1531,1.0,19.6
+north_china,tar,0.963,pool_all,0,,,-0.2589,0.3246,1.0,40.9
+north_china,tea,0.963,pool_all,0,,,0.0167,0.1672,1.0,18.4
+north_china,tin,0.963,pool_all,0,,,-0.006,0.0229,1.0,0.3
+north_china,tobacco,0.963,pool_all,0,,,,,1.0,16.7
+north_china,tools,0.963,pool_all,0,,,-0.0314,0.1561,1.0,133.4
+north_china,victuals,0.963,pool_all,0,,,0.0486,0.1723,1.0,170.7
+north_china,weaponry,0.963,pool_all,0,,,0.0323,0.412,1.0,111.8
+north_china,wheat,1.025,measured (weight 0.99),2,1.023,0.032,-0.3653,0.0448,1.0,180.7
+north_china,wild_game,0.963,pool_all,0,,,-0.0312,0.0681,1.0,28.0
+north_china,wine,0.589,measured (weight 0.95),2,0.574,0.06,-0.5222,0.147,1.0,83.5
+north_china,wool,0.875,measured (weight 1.00),1,0.875,0.026,-0.0359,0.0556,1.0,85.8
+north_germany,amber,0.963,pool_all,0,,,-0.0756,0.1669,1.0,7.1
+north_germany,beer,0.963,pool_all,0,,,0.2652,0.126,1.0,305.5
+north_germany,beeswax,0.443,measured (weight 0.99),2,0.442,0.016,-0.1817,0.0503,1.0,163.4
+north_germany,books,0.963,pool_all,0,,,0.0952,0.1281,1.0,956.9
+north_germany,cannons,0.963,pool_all,0,,,-0.0354,0.282,1.0,118.0
+north_germany,clay,0.963,pool_all,0,,,-0.0499,0.0621,1.0,247.5
+north_germany,cloth,0.963,pool_all,0,,,0.1621,0.0978,1.0,1053.3
+north_germany,coal,0.963,pool_all,0,,,-0.0175,0.0974,1.0,218.3
+north_germany,copper,0.963,pool_all,0,,,-0.0222,0.0975,1.0,98.4
+north_germany,dyes,0.963,pool_all,0,,,0.0397,0.1686,1.0,41.4
+north_germany,fiber_crops,1.142,measured (weight 0.99),2,1.144,0.026,-0.1256,0.0323,1.0,639.3
+north_germany,fine_cloth,0.963,pool_all,0,,,-0.14,0.2022,1.0,193.2
+north_germany,firearms,0.963,pool_all,0,,,-0.0976,0.3104,1.0,216.3
+north_germany,fish,0.963,pool_all,0,,,-0.0357,0.0263,1.0,460.3
+north_germany,fruit,0.873,measured (weight 0.95),2,0.869,0.053,-0.3547,0.0892,1.0,223.2
+north_germany,fur,0.963,pool_all,0,,,-0.0403,0.0573,1.0,119.0
+north_germany,furniture,0.963,pool_all,0,,,0.0958,0.1837,1.0,184.0
+north_germany,glass,0.963,pool_all,0,,,0.1789,0.1034,1.0,759.5
+north_germany,goods_gold,0.963,pool_all,0,,,0.046,0.1238,1.0,24.8
+north_germany,horses,0.963,pool_all,0,,,-0.076,0.0522,1.0,807.3
+north_germany,incense,0.963,pool_all,0,,,,,1.0,23.1
+north_germany,iron,0.963,pool_all,0,,,-0.1408,0.1091,1.0,222.4
+north_germany,jewelry,0.963,pool_all,0,,,-0.3518,0.2969,1.0,53.1
+north_germany,lacquerware,0.963,pool_all,0,,,,,1.0,339.5
+north_germany,lead,0.963,pool_all,0,,,-0.0268,0.0472,1.0,59.1
+north_germany,leather,0.963,pool_all,0,,,0.0114,0.1555,1.0,539.1
+north_germany,legumes,1.361,measured (weight 0.99),2,1.363,0.018,-0.1909,0.044,1.0,315.5
+north_germany,liquor,0.963,pool_all,0,,,0.0523,0.1576,1.0,204.5
+north_germany,livestock,1.326,measured (weight 1.00),2,1.327,0.017,-0.1238,0.0436,1.0,782.6
+north_germany,local_food,0.963,pool_all,0,,,0.0406,0.0733,1.0,3338847.0
+north_germany,logistics,0.963,pool_all,0,,,0.0545,0.0687,1.0,29644198.9
+north_germany,lumber,0.963,pool_all,0,,,-0.0133,0.0257,1.0,1084.7
+north_germany,maize,1.175,measured (weight 0.98),2,1.18,0.028,-0.278,0.0868,1.0,66.4
+north_germany,manual_labor,0.963,pool_all,0,,,-0.0736,0.1762,1.0,51588.6
+north_germany,marble,0.963,pool_all,0,,,0.0256,0.087,1.0,9.8
+north_germany,masonry,0.963,pool_all,0,,,-0.0559,0.4369,1.0,53.1
+north_germany,medicaments,0.963,pool_all,0,,,-0.0594,0.0595,1.0,18.9
+north_germany,millet,1.401,measured (weight 0.98),2,1.406,0.024,-0.2976,0.0506,1.0,310.4
+north_germany,naval_supplies,0.963,pool_all,0,,,-0.1042,0.1794,1.0,216.8
+north_germany,offset,0.963,pool_all,0,,,0.0341,0.0505,1.0,30732539.9
+north_germany,paper,0.963,pool_all,0,,,-0.01,0.1071,1.0,615.0
+north_germany,pearls,0.963,pool_all,0,,,-0.0407,0.0466,1.0,2.0
+north_germany,porcelain,0.963,pool_all,0,,,,,1.0,186.2
+north_germany,potato,0.963,pool_all,0,,,,,1.0,70.3
+north_germany,pottery,0.963,pool_all,0,,,-0.0731,0.0874,1.0,145.1
+north_germany,pp_alms,0.963,pool_all,0,,,0.0054,0.0134,1.0,6.7
+north_germany,province_food_sales,0.963,pool_all,0,,,-0.0678,0.1311,1.0,28627.5
+north_germany,salt,0.963,pool_all,0,,,-0.0108,0.0271,1.0,376.7
+north_germany,saltpeter,0.963,pool_all,0,,,0.3398,0.3668,1.0,20.1
+north_germany,sand,0.963,pool_all,0,,,-0.0314,0.0608,1.0,109.2
+north_germany,silk,0.963,pool_all,0,,,,,1.0,1.6
+north_germany,silver,0.963,pool_all,0,,,-0.0343,0.1521,1.0,53.5
+north_germany,stone,0.963,pool_all,0,,,-0.0531,0.0625,1.0,68.3
+north_germany,sugar,0.963,pool_all,0,,,,,1.0,30.0
+north_germany,tar,0.963,pool_all,0,,,0.0055,0.1007,1.0,114.5
+north_germany,tin,0.963,pool_all,0,,,0.0225,0.0904,1.0,5.8
+north_germany,tobacco,0.963,pool_all,0,,,-0.3331,0.2115,1.0,5.3
+north_germany,tools,0.963,pool_all,0,,,-0.0917,0.1461,1.0,520.3
+north_germany,victuals,0.963,pool_all,0,,,-0.1111,0.0889,1.0,1032.3
+north_germany,weaponry,0.963,pool_all,0,,,0.0276,0.3811,1.0,252.9
+north_germany,wheat,1.52,measured (weight 0.99),2,1.524,0.027,-0.2844,0.0624,1.0,592.3
+north_germany,wild_game,0.963,pool_all,0,,,-0.0499,0.0744,1.0,220.4
+north_germany,wine,0.836,measured (weight 0.95),2,0.835,0.058,-0.3617,0.0992,1.0,229.9
+north_germany,wool,0.434,measured (weight 1.00),2,0.434,0.017,-0.2757,0.0545,1.0,1010.0
+norway,beer,0.963,pool_all,0,,,0.4633,0.6344,1.0,12.5
+norway,beeswax,0.571,pool,0,,,-0.2896,0.3293,1.0,6.0
+norway,books,0.963,pool_all,0,,,-0.4695,1.191,1.0,19.9
+norway,cannons,0.963,pool_all,0,,,0.3146,1.0573,1.0,4.2
+norway,clay,0.963,pool_all,0,,,0.1064,0.1306,1.0,14.8
+norway,cloth,0.963,pool_all,0,,,-0.064,0.2048,1.0,63.8
+norway,coal,0.963,pool_all,0,,,-0.2473,1.0079,1.0,11.9
+norway,fiber_crops,0.878,pool,0,,,-0.2824,0.1796,1.0,12.1
+norway,firearms,0.963,pool_all,0,,,,,1.0,8.7
+norway,fish,0.963,pool_all,0,,,-0.0304,0.1034,1.0,97.8
+norway,fruit,0.947,pool,0,,,-0.1756,0.367,1.0,2.7
+norway,fur,0.963,pool_all,0,,,-0.1447,0.1922,1.0,69.6
+norway,furniture,0.963,pool_all,0,,,8.1462,0.8377,1.0,12.7
+norway,glass,0.963,pool_all,0,,,-0.2778,1.24,1.0,35.6
+norway,goods_gold,0.963,pool_all,0,,,,,1.0,1.8
+norway,horses,0.963,pool_all,0,,,-0.4345,0.2168,1.0,20.8
+norway,iron,0.963,pool_all,0,,,-0.0141,0.3036,1.0,3.0
+norway,jewelry,0.963,pool_all,0,,,-0.3407,0.3783,1.0,1.6
+norway,lead,0.963,pool_all,0,,,1.5078,0.7469,1.0,0.9
+norway,leather,0.963,pool_all,0,,,-0.2057,0.3014,1.0,59.3
+norway,legumes,0.842,measured (weight 0.98),2,0.839,0.033,-0.4121,0.1508,1.0,9.8
+norway,liquor,0.963,pool_all,0,,,-0.8627,1.7857,1.0,7.2
+norway,livestock,0.492,measured (weight 0.99),2,0.487,0.036,-0.2576,0.1098,1.0,64.5
+norway,local_food,0.963,pool_all,0,,,-0.0079,0.0992,1.0,239392.2
+norway,logistics,0.963,pool_all,0,,,0.3634,0.1743,1.0,2647541.6
+norway,lumber,0.963,pool_all,0,,,-0.0071,0.0583,1.0,177.7
+norway,maize,0.659,measured (weight 0.91),1,0.628,0.056,-0.4776,0.089,1.0,1.2
+norway,marble,0.963,pool_all,0,,,0.0631,0.453,1.0,3.0
+norway,masonry,0.963,pool_all,0,,,0.3052,0.9801,1.0,5.5
+norway,medicaments,0.963,pool_all,0,,,0.1112,0.3012,1.0,0.4
+norway,millet,1.232,measured (weight 0.72),2,1.246,0.102,-0.4382,0.2143,1.0,6.2
+norway,naval_supplies,0.963,pool_all,0,,,-0.3921,0.6287,1.0,37.0
+norway,offset,0.963,pool_all,0,,,0.0736,0.0483,1.0,2268591.3
+norway,paper,0.963,pool_all,0,,,-0.3826,0.4415,1.0,20.4
+norway,pottery,0.963,pool_all,0,,,0.5907,0.2298,1.0,9.8
+norway,pp_alms,0.963,pool_all,0,,,0.0053,0.043,1.0,1.7
+norway,province_food_sales,0.963,pool_all,0,,,0.2999,0.3113,1.0,2203.7
+norway,saltpeter,0.963,pool_all,0,,,,,1.0,2.4
+norway,sand,0.963,pool_all,0,,,-0.0374,0.0508,1.0,7.4
+norway,silver,0.963,pool_all,0,,,0.2114,0.1787,1.0,11.1
+norway,stone,0.963,pool_all,0,,,0.2137,0.2767,1.0,12.0
+norway,tar,0.963,pool_all,0,,,-0.1157,0.1539,1.0,45.6
+norway,tools,0.963,pool_all,0,,,0.2202,0.2989,1.0,22.6
+norway,victuals,0.963,pool_all,0,,,0.1164,0.1838,1.0,88.2
+norway,weaponry,0.963,pool_all,0,,,-0.1397,0.3604,1.0,33.9
+norway,wheat,1.134,measured (weight 0.82),1,1.117,0.123,-0.3412,0.2163,1.0,18.8
+norway,wild_game,0.963,pool_all,0,,,-0.3251,0.3246,1.0,22.7
+norway,wine,0.863,pool,0,,,-0.5591,0.9996,1.0,2.1
+norway,wool,0.966,pool,0,,,-0.1178,0.1053,1.0,18.8
+persia,alum,0.963,pool_all,0,,,-0.2219,0.1992,0.0,0.8
+persia,beer,0.963,pool_all,0,,,0.124,0.2432,0.0,25.1
+persia,beeswax,0.571,pool,0,,,0.1568,0.181,0.0,93.4
+persia,books,0.963,pool_all,0,,,1.1966,0.5804,0.0,18.2
+persia,camels,0.963,pool_all,0,,,0.0089,0.2572,0.0,42.7
+persia,cannons,0.963,pool_all,0,,,,,0.0,0.8
+persia,clay,0.963,pool_all,0,,,0.1482,0.2383,0.0,38.9
+persia,cloth,0.963,pool_all,0,,,0.0512,0.0715,0.0,289.8
+persia,coal,0.963,pool_all,0,,,0.8577,0.6303,0.0,22.5
+persia,copper,0.963,pool_all,0,,,0.256,0.1821,0.0,6.5
+persia,cotton,0.816,pool,0,,,0.1546,0.1057,0.0,53.8
+persia,dyes,0.963,pool_all,0,,,0.7207,0.8358,0.0,1.4
+persia,fiber_crops,0.878,pool,0,,,-0.0149,0.0508,0.0,29.4
+persia,fine_cloth,0.963,pool_all,0,,,0.043,0.5315,0.0,7.2
+persia,firearms,0.963,pool_all,0,,,0.0359,0.368,0.0,10.2
+persia,fish,0.963,pool_all,0,,,0.1208,0.2252,0.0,221.1
+persia,fruit,0.947,pool,0,,,-0.0037,0.1747,0.0,93.2
+persia,fur,0.963,pool_all,0,,,,,0.0,3.7
+persia,furniture,0.963,pool_all,0,,,-0.256,0.3278,0.0,13.7
+persia,gems,0.963,pool_all,0,,,-0.0026,0.0202,0.0,2.0
+persia,glass,0.963,pool_all,0,,,0.8834,0.15,0.0,47.8
+persia,goods_gold,0.963,pool_all,0,,,0.107,0.0608,0.0,16.0
+persia,horses,0.963,pool_all,0,,,0.0867,0.1439,0.0,280.6
+persia,iron,0.963,pool_all,0,,,0.152,0.2109,0.0,88.7
+persia,jewelry,0.963,pool_all,0,,,-0.4585,0.4411,0.0,17.3
+persia,lead,0.963,pool_all,0,,,-0.1177,0.1293,0.0,8.8
+persia,leather,0.963,pool_all,0,,,0.0199,0.213,0.0,94.9
+persia,legumes,1.003,pool,0,,,0.1645,0.2307,0.0,65.5
+persia,liquor,0.963,pool_all,0,,,-0.0545,0.3508,0.0,11.4
+persia,livestock,0.874,pool,0,,,0.1584,0.1455,0.0,284.7
+persia,local_food,0.963,pool_all,0,,,0.0997,0.1549,0.0,10349589.2
+persia,logistics,0.963,pool_all,0,,,0.0951,0.2075,0.0,56591797.0
+persia,lumber,0.963,pool_all,0,,,-0.3125,0.2668,0.0,193.9
+persia,maize,0.984,pool,0,,,,,0.0,0.3
+persia,marble,0.963,pool_all,0,,,0.0506,0.0803,0.0,2.2
+persia,masonry,0.963,pool_all,0,,,-0.1348,0.3091,0.0,10.2
+persia,medicaments,0.963,pool_all,0,,,-0.0653,0.1995,0.0,2.0
+persia,millet,1.195,pool,0,,,0.5038,0.3051,0.0,134.5
+persia,naval_supplies,0.963,pool_all,0,,,0.6134,0.4079,0.0,14.5
+persia,offset,0.963,pool_all,0,,,0.1928,0.1302,0.0,104350004.5
+persia,olives,0.953,pool,0,,,-0.0271,0.0313,0.0,6.8
+persia,paper,0.963,pool_all,0,,,0.0259,0.2211,0.0,31.5
+persia,pearls,0.963,pool_all,0,,,0.0086,0.1417,0.0,12.0
+persia,pottery,0.963,pool_all,0,,,0.0576,0.1849,0.0,68.3
+persia,pp_alms,0.963,pool_all,0,,,-0.1054,0.0896,0.0,2.2
+persia,province_food_sales,0.963,pool_all,0,,,-0.4029,0.2417,0.0,63633.0
+persia,rice,0.952,pool,0,,,0.1309,0.1895,0.0,25.9
+persia,saffron,0.963,pool_all,0,,,0.0318,0.1052,0.0,2.4
+persia,salt,0.963,pool_all,0,,,0.0802,0.1525,0.0,46.6
+persia,sand,0.963,pool_all,0,,,0.632,0.3455,0.0,22.5
+persia,silk,0.963,pool_all,0,,,-0.063,0.0704,0.0,17.4
+persia,silver,0.963,pool_all,0,,,0.0492,0.6752,0.0,5.7
+persia,slaves_goods,0.963,pool_all,0,,,,,0.0,1.0
+persia,stone,0.963,pool_all,0,,,-0.008,0.2766,0.0,15.2
+persia,sugar,0.963,pool_all,0,,,-0.025,0.1962,0.0,46.1
+persia,tar,0.963,pool_all,0,,,0.0531,0.2282,0.0,15.0
+persia,tin,0.963,pool_all,0,,,-0.0519,0.0174,0.0,0.6
+persia,tools,0.963,pool_all,0,,,0.2265,0.1871,0.0,152.7
+persia,victuals,0.963,pool_all,0,,,-0.1063,0.1601,0.0,269.3
+persia,weaponry,0.963,pool_all,0,,,0.0199,0.377,0.0,47.5
+persia,wheat,1.213,pool,0,,,0.1426,0.1214,0.0,144.6
+persia,wild_game,0.963,pool_all,0,,,0.1583,0.1407,0.0,5.6
+persia,wine,0.863,pool,0,,,0.0749,0.0987,0.0,26.2
+persia,wool,0.966,pool,0,,,-0.0067,0.0928,0.0,72.7
+poland_lithuania,alum,0.963,pool_all,0,,,0.2224,0.1932,1.0,2.4
+poland_lithuania,amber,0.963,pool_all,0,,,0.1119,0.1015,1.0,17.7
+poland_lithuania,beer,0.963,pool_all,0,,,-0.1386,0.1218,1.0,64.3
+poland_lithuania,beeswax,0.565,measured (weight 1.00),2,0.565,0.011,-0.1458,0.0279,1.0,40.8
+poland_lithuania,books,0.963,pool_all,0,,,0.4407,0.2424,1.0,27.2
+poland_lithuania,cannons,0.963,pool_all,0,,,0.3374,0.4463,1.0,17.2
+poland_lithuania,clay,0.963,pool_all,0,,,-0.0146,0.0394,1.0,46.5
+poland_lithuania,cloth,0.963,pool_all,0,,,0.0408,0.0696,1.0,121.9
+poland_lithuania,coal,0.963,pool_all,0,,,0.2556,0.1603,1.0,30.1
+poland_lithuania,copper,0.963,pool_all,0,,,-0.1286,0.6481,1.0,13.7
+poland_lithuania,dyes,0.963,pool_all,0,,,-0.0844,0.2718,1.0,12.7
+poland_lithuania,fiber_crops,0.994,measured (weight 1.00),2,0.995,0.018,-0.1587,0.0315,1.0,92.6
+poland_lithuania,fine_cloth,0.963,pool_all,0,,,0.1508,0.7609,1.0,9.0
+poland_lithuania,firearms,0.963,pool_all,0,,,0.0546,0.484,1.0,12.7
+poland_lithuania,fish,0.963,pool_all,0,,,-0.0624,0.0358,1.0,52.8
+poland_lithuania,fruit,0.756,measured (weight 0.97),2,0.75,0.039,-0.4008,0.0743,1.0,26.4
+poland_lithuania,fur,0.963,pool_all,0,,,-0.1418,0.144,1.0,40.8
+poland_lithuania,furniture,0.963,pool_all,0,,,0.0447,0.1438,1.0,18.3
+poland_lithuania,glass,0.963,pool_all,0,,,0.143,0.127,1.0,41.9
+poland_lithuania,goods_gold,0.963,pool_all,0,,,-0.1784,0.1334,1.0,28.8
+poland_lithuania,horses,0.963,pool_all,0,,,-0.183,0.0639,1.0,148.8
+poland_lithuania,iron,0.963,pool_all,0,,,0.026,0.0432,1.0,120.8
+poland_lithuania,jewelry,0.963,pool_all,0,,,0.7088,0.5012,1.0,5.1
+poland_lithuania,lead,0.963,pool_all,0,,,-0.0219,0.0552,1.0,52.9
+poland_lithuania,leather,0.963,pool_all,0,,,-0.0489,0.1701,1.0,108.6
+poland_lithuania,legumes,0.926,measured (weight 0.99),2,0.925,0.024,-0.2813,0.0593,1.0,41.5
+poland_lithuania,liquor,0.963,pool_all,0,,,0.3586,0.2732,1.0,15.0
+poland_lithuania,livestock,0.802,measured (weight 1.00),2,0.802,0.02,-0.1838,0.05,1.0,131.4
+poland_lithuania,local_food,0.963,pool_all,0,,,-0.1187,0.0807,1.0,1678711.2
+poland_lithuania,logistics,0.963,pool_all,0,,,-0.0744,0.0491,1.0,20038927.6
+poland_lithuania,lumber,0.963,pool_all,0,,,-0.06,0.034,1.0,303.7
+poland_lithuania,maize,1.047,measured (weight 0.60),1,1.088,0.147,-0.2758,0.1348,1.0,1.8
+poland_lithuania,masonry,0.963,pool_all,0,,,0.1341,0.6068,1.0,5.7
+poland_lithuania,medicaments,0.963,pool_all,0,,,-0.0827,0.0919,1.0,1.4
+poland_lithuania,millet,1.159,measured (weight 0.97),2,1.157,0.029,-0.3368,0.0404,1.0,71.7
+poland_lithuania,naval_supplies,0.963,pool_all,0,,,0.0815,0.3174,1.0,13.2
+poland_lithuania,offset,0.963,pool_all,0,,,0.0063,0.0204,1.0,18513985.4
+poland_lithuania,paper,0.963,pool_all,0,,,0.1956,0.195,1.0,51.1
+poland_lithuania,porcelain,0.963,pool_all,0,,,,,1.0,17.3
+poland_lithuania,potato,0.963,pool_all,0,,,,,1.0,3.8
+poland_lithuania,pottery,0.963,pool_all,0,,,0.1105,0.1115,1.0,31.4
+poland_lithuania,pp_alms,0.963,pool_all,0,,,-0.0171,0.0572,1.0,2.8
+poland_lithuania,province_food_sales,0.963,pool_all,0,,,0.1383,0.1679,1.0,14947.2
+poland_lithuania,salt,0.963,pool_all,0,,,-0.0454,0.0308,1.0,126.4
+poland_lithuania,saltpeter,0.963,pool_all,0,,,,,1.0,2.7
+poland_lithuania,sand,0.963,pool_all,0,,,0.0726,0.0479,1.0,9.5
+poland_lithuania,silver,0.963,pool_all,0,,,-0.0932,0.1464,1.0,21.9
+poland_lithuania,stone,0.963,pool_all,0,,,0.0367,0.0855,1.0,7.1
+poland_lithuania,tar,0.963,pool_all,0,,,-0.1127,0.2522,1.0,46.3
+poland_lithuania,tin,0.963,pool_all,0,,,,,1.0,1.2
+poland_lithuania,tools,0.963,pool_all,0,,,0.0334,0.0747,1.0,122.8
+poland_lithuania,victuals,0.963,pool_all,0,,,0.2135,0.1994,1.0,101.7
+poland_lithuania,weaponry,0.963,pool_all,0,,,0.0609,0.3565,1.0,58.3
+poland_lithuania,wheat,1.036,measured (weight 0.98),2,1.033,0.036,-0.3871,0.0563,1.0,97.5
+poland_lithuania,wild_game,0.963,pool_all,0,,,-0.0663,0.0873,1.0,86.2
+poland_lithuania,wine,0.829,measured (weight 0.90),1,0.825,0.088,-0.3241,0.2348,1.0,22.4
+poland_lithuania,wool,1.227,measured (weight 1.00),1,1.227,0.031,-0.0455,0.0244,1.0,90.6
+provence,alum,0.963,pool_all,0,,,-0.0493,0.1425,1.0,3.1
+provence,beer,0.963,pool_all,0,,,0.2228,0.185,1.0,48.0
+provence,beeswax,0.582,measured (weight 0.98),1,0.583,0.025,-0.1385,0.0715,1.0,37.3
+provence,books,0.963,pool_all,0,,,0.2169,0.1895,1.0,99.2
+provence,cannons,0.963,pool_all,0,,,1.7602,0.6968,1.0,48.4
+provence,clay,0.963,pool_all,0,,,0.0258,0.1169,1.0,25.8
+provence,cloth,0.963,pool_all,0,,,0.1688,0.0938,1.0,235.4
+provence,coal,0.963,pool_all,0,,,0.277,0.3823,1.0,16.6
+provence,copper,0.963,pool_all,0,,,-0.2843,0.153,1.0,14.1
+provence,dyes,0.963,pool_all,0,,,0.515,0.4405,1.0,31.1
+provence,fiber_crops,0.878,pool,0,,,-0.2032,0.2282,1.0,72.5
+provence,fine_cloth,0.963,pool_all,0,,,0.235,0.3375,1.0,34.7
+provence,firearms,0.963,pool_all,0,,,0.6805,0.3635,1.0,54.8
+provence,fish,0.963,pool_all,0,,,-0.3165,0.122,1.0,116.2
+provence,fruit,1.269,measured (weight 0.75),1,1.378,0.132,-0.24,0.1661,1.0,43.8
+provence,fur,0.963,pool_all,0,,,,,1.0,11.2
+provence,furniture,0.963,pool_all,0,,,-0.0629,0.2094,1.0,50.6
+provence,gems,0.963,pool_all,0,,,0.4715,0.6808,1.0,5.4
+provence,glass,0.963,pool_all,0,,,0.0765,0.1738,1.0,120.1
+provence,goods_gold,0.963,pool_all,0,,,-0.0649,0.3001,1.0,6.2
+provence,horses,0.963,pool_all,0,,,-0.2279,0.1844,1.0,58.7
+provence,iron,0.963,pool_all,0,,,-0.0652,0.1937,1.0,66.5
+provence,jewelry,0.963,pool_all,0,,,0.0214,0.4508,1.0,24.1
+provence,lead,0.963,pool_all,0,,,0.0337,0.0798,1.0,19.1
+provence,leather,0.963,pool_all,0,,,-0.0398,0.3183,1.0,65.7
+provence,legumes,1.079,measured (weight 0.98),1,1.08,0.032,-0.1532,0.105,1.0,30.7
+provence,liquor,0.963,pool_all,0,,,0.2873,0.2224,1.0,33.6
+provence,livestock,1.385,measured (weight 0.99),1,1.389,0.03,-0.0496,0.0751,1.0,76.1
+provence,local_food,0.963,pool_all,0,,,0.0441,0.088,1.0,1186671.6
+provence,logistics,0.963,pool_all,0,,,-0.0145,0.1766,1.0,8412067.2
+provence,lumber,0.963,pool_all,0,,,0.658,0.2865,1.0,49.4
+provence,maize,1.034,measured (weight 0.79),1,1.047,0.093,-0.2865,0.0887,1.0,3.3
+provence,manual_labor,0.963,pool_all,0,,,,,1.0,12964.1
+provence,marble,0.963,pool_all,0,,,-0.2261,0.5607,1.0,1.4
+provence,masonry,0.963,pool_all,0,,,2.2088,0.5884,1.0,7.3
+provence,medicaments,0.963,pool_all,0,,,-0.3736,0.2888,1.0,9.4
+provence,millet,1.243,measured (weight 0.95),2,1.245,0.038,-0.3466,0.0712,1.0,37.0
+provence,naval_supplies,0.963,pool_all,0,,,0.8479,0.7249,1.0,28.6
+provence,offset,0.963,pool_all,0,,,0.0943,0.0523,1.0,11042783.7
+provence,olives,1.009,measured (weight 0.96),1,1.011,0.052,-0.2147,0.0942,1.0,34.8
+provence,paper,0.963,pool_all,0,,,0.1256,0.1398,1.0,93.0
+provence,pottery,0.963,pool_all,0,,,-0.0677,0.1166,1.0,48.4
+provence,province_food_sales,0.963,pool_all,0,,,0.9887,0.8068,1.0,10406.6
+provence,rice,0.952,pool,0,,,0.1578,0.17,1.0,10.4
+provence,saffron,0.963,pool_all,0,,,0.7295,0.544,1.0,17.0
+provence,salt,0.963,pool_all,0,,,-0.1728,0.1112,1.0,114.7
+provence,saltpeter,0.963,pool_all,0,,,,,1.0,8.2
+provence,sand,0.963,pool_all,0,,,0.1478,0.1706,1.0,11.3
+provence,silk,0.963,pool_all,0,,,-0.0533,0.1415,1.0,11.3
+provence,silver,0.963,pool_all,0,,,,,1.0,2.4
+provence,stone,0.963,pool_all,0,,,,,1.0,0.5
+provence,tar,0.963,pool_all,0,,,0.385,0.4323,1.0,7.8
+provence,tin,0.963,pool_all,0,,,,,1.0,1.0
+provence,tools,0.963,pool_all,0,,,0.0057,0.147,1.0,133.5
+provence,victuals,0.963,pool_all,0,,,-0.1422,0.1651,1.0,226.0
+provence,weaponry,0.963,pool_all,0,,,0.0714,0.4125,1.0,65.7
+provence,wheat,1.432,measured (weight 0.99),2,1.435,0.031,-0.2929,0.0801,1.0,85.8
+provence,wild_game,0.963,pool_all,0,,,0.1746,0.3458,1.0,10.4
+provence,wine,0.99,measured (weight 0.99),1,0.992,0.032,-0.2187,0.1569,1.0,54.0
+provence,wool,0.966,pool,0,,,-0.1653,0.0984,1.0,81.5
+russia,beer,0.963,pool_all,0,,,-0.0702,0.2472,1.0,31.3
+russia,beeswax,0.656,measured (weight 1.00),1,0.656,0.011,-0.077,0.0185,1.0,27.5
+russia,books,0.963,pool_all,0,,,0.019,1.0129,1.0,2.7
+russia,clay,0.963,pool_all,0,,,-0.0578,0.0878,1.0,19.6
+russia,cloth,0.963,pool_all,0,,,-0.0065,0.0868,1.0,85.9
+russia,coal,0.963,pool_all,0,,,-0.2593,0.4265,1.0,8.9
+russia,copper,0.963,pool_all,0,,,0.7339,1.0384,1.0,5.7
+russia,dyes,0.963,pool_all,0,,,0.1441,0.0609,1.0,1.1
+russia,fiber_crops,0.896,measured (weight 0.99),2,0.896,0.029,-0.1856,0.0602,1.0,29.0
+russia,firearms,0.963,pool_all,0,,,,,1.0,1.8
+russia,fish,0.963,pool_all,0,,,0.0008,0.0295,1.0,29.5
+russia,fruit,0.868,measured (weight 0.99),2,0.868,0.016,-0.3253,0.0281,1.0,22.3
+russia,fur,0.963,pool_all,0,,,0.901,0.317,1.0,20.3
+russia,furniture,0.963,pool_all,0,,,0.5386,0.3339,1.0,11.8
+russia,glass,0.963,pool_all,0,,,-0.0946,0.3052,1.0,34.7
+russia,goods_gold,0.963,pool_all,0,,,,,1.0,0.8
+russia,horses,0.963,pool_all,0,,,-0.1554,0.0535,1.0,68.8
+russia,iron,0.963,pool_all,0,,,-0.323,0.5284,1.0,10.5
+russia,jewelry,0.963,pool_all,0,,,0.1972,0.401,1.0,3.1
+russia,leather,0.963,pool_all,0,,,0.84,0.3248,1.0,60.7
+russia,legumes,1.083,measured (weight 0.99),2,1.084,0.029,-0.2237,0.0448,1.0,28.9
+russia,liquor,0.963,pool_all,0,,,0.1598,0.1688,1.0,17.0
+russia,livestock,0.79,measured (weight 1.00),2,0.79,0.015,-0.1878,0.0369,1.0,75.2
+russia,local_food,0.963,pool_all,0,,,-0.0873,0.1268,1.0,2158107.6
+russia,logistics,0.963,pool_all,0,,,-0.2129,0.1306,1.0,14623105.6
+russia,lumber,0.963,pool_all,0,,,-0.0969,0.096,1.0,200.5
+russia,masonry,0.963,pool_all,0,,,-0.3205,1.1381,1.0,3.4
+russia,medicaments,0.963,pool_all,0,,,-0.049,0.0642,1.0,2.4
+russia,millet,1.16,measured (weight 0.97),2,1.159,0.027,-0.3108,0.0361,1.0,35.7
+russia,naval_supplies,0.963,pool_all,0,,,0.0112,0.2675,1.0,15.0
+russia,offset,0.963,pool_all,0,,,0.0288,0.0143,1.0,25141437.3
+russia,paper,0.963,pool_all,0,,,-0.2534,0.4789,1.0,12.5
+russia,pottery,0.963,pool_all,0,,,-0.1982,0.2145,1.0,22.4
+russia,province_food_sales,0.963,pool_all,0,,,0.8865,0.2474,1.0,17826.6
+russia,salt,0.963,pool_all,0,,,-0.0063,0.0388,1.0,21.4
+russia,sand,0.963,pool_all,0,,,-0.004,0.1102,1.0,7.9
+russia,silver,0.963,pool_all,0,,,,,1.0,0.5
+russia,stone,0.963,pool_all,0,,,0.0489,0.0502,1.0,12.4
+russia,tar,0.963,pool_all,0,,,-0.241,0.2299,1.0,17.6
+russia,tin,0.963,pool_all,0,,,,,1.0,0.4
+russia,tools,0.963,pool_all,0,,,-0.0397,0.1345,1.0,48.1
+russia,victuals,0.963,pool_all,0,,,0.1526,0.2645,1.0,65.7
+russia,weaponry,0.963,pool_all,0,,,-0.1238,0.2831,1.0,80.2
+russia,wheat,1.064,measured (weight 0.99),2,1.061,0.032,-0.3559,0.043,1.0,69.5
+russia,wild_game,0.963,pool_all,0,,,0.1657,0.0887,1.0,34.1
+russia,wine,0.863,pool,0,,,0.0467,0.6797,1.0,13.2
+russia,wool,0.767,measured (weight 0.99),1,0.766,0.044,-0.0173,0.0467,1.0,68.2
+russia_north,beer,0.963,pool_all,0,,,-0.3832,0.2309,1.0,9.2
+russia_north,beeswax,0.455,measured (weight 0.99),1,0.454,0.013,-0.1071,0.0444,1.0,6.5
+russia_north,books,0.963,pool_all,0,,,-0.4465,0.8733,1.0,16.9
+russia_north,clay,0.963,pool_all,0,,,-0.0539,0.0532,1.0,10.2
+russia_north,cloth,0.963,pool_all,0,,,-0.1894,0.143,1.0,34.3
+russia_north,coal,0.963,pool_all,0,,,0.4211,0.5158,1.0,6.4
+russia_north,copper,0.963,pool_all,0,,,0.06,0.0836,1.0,7.0
+russia_north,fiber_crops,0.819,measured (weight 0.97),1,0.817,0.056,-0.0873,0.0582,1.0,18.4
+russia_north,fish,0.963,pool_all,0,,,0.0116,0.0336,1.0,48.9
+russia_north,fruit,0.789,measured (weight 0.98),2,0.787,0.03,-0.3101,0.0797,1.0,5.1
+russia_north,fur,0.963,pool_all,0,,,-0.0102,0.1259,1.0,5.4
+russia_north,furniture,0.963,pool_all,0,,,-0.0545,0.3134,1.0,9.6
+russia_north,glass,0.963,pool_all,0,,,-0.2783,0.3756,1.0,23.6
+russia_north,goods_gold,0.963,pool_all,0,,,,,1.0,0.8
+russia_north,horses,0.963,pool_all,0,,,-0.3589,0.2246,1.0,13.3
+russia_north,iron,0.963,pool_all,0,,,-0.1693,0.2121,1.0,10.3
+russia_north,jewelry,0.963,pool_all,0,,,,,1.0,0.7
+russia_north,leather,0.963,pool_all,0,,,0.0767,0.2459,1.0,22.7
+russia_north,legumes,0.9,measured (weight 0.99),2,0.899,0.028,-0.3263,0.0812,1.0,5.9
+russia_north,liquor,0.963,pool_all,0,,,0.8178,0.2147,1.0,8.4
+russia_north,livestock,0.33,measured (weight 0.98),1,0.319,0.045,-0.2044,0.1046,1.0,26.4
+russia_north,local_food,0.963,pool_all,0,,,-0.065,0.1265,1.0,718591.0
+russia_north,logistics,0.963,pool_all,0,,,-0.0494,0.0753,1.0,10179128.8
+russia_north,lumber,0.963,pool_all,0,,,-0.0988,0.095,1.0,139.4
+russia_north,masonry,0.963,pool_all,0,,,0.4182,0.8054,1.0,1.9
+russia_north,medicaments,0.963,pool_all,0,,,0.0615,0.1344,1.0,1.2
+russia_north,millet,1.093,measured (weight 0.94),2,1.087,0.042,-0.3368,0.0571,1.0,3.7
+russia_north,naval_supplies,0.963,pool_all,0,,,-0.5559,0.5022,1.0,3.1
+russia_north,offset,0.963,pool_all,0,,,-0.0163,0.0317,1.0,4293903.8
+russia_north,paper,0.963,pool_all,0,,,-0.5924,0.5529,1.0,9.2
+russia_north,pottery,0.963,pool_all,0,,,-0.3128,0.2126,1.0,6.5
+russia_north,province_food_sales,0.963,pool_all,0,,,-0.137,0.2304,1.0,10681.9
+russia_north,salt,0.963,pool_all,0,,,-0.0302,0.0377,1.0,21.3
+russia_north,sand,0.963,pool_all,0,,,-0.0845,0.0779,1.0,3.2
+russia_north,silver,0.963,pool_all,0,,,,,1.0,0.4
+russia_north,stone,0.963,pool_all,0,,,-0.1954,0.1752,1.0,2.5
+russia_north,tar,0.963,pool_all,0,,,-0.1666,0.2648,1.0,33.3
+russia_north,tin,0.963,pool_all,0,,,,,1.0,0.5
+russia_north,tools,0.963,pool_all,0,,,-0.0679,0.2066,1.0,16.5
+russia_north,victuals,0.963,pool_all,0,,,-0.2519,0.2152,1.0,65.4
+russia_north,weaponry,0.963,pool_all,0,,,-0.0035,0.1909,1.0,14.8
+russia_north,wheat,1.276,measured (weight 0.90),2,1.282,0.087,-0.3656,0.1416,1.0,7.9
+russia_north,wild_game,0.963,pool_all,0,,,0.0329,0.0813,1.0,9.6
+russia_north,wine,0.863,pool,0,,,-0.7374,1.3651,1.0,2.4
+russia_north,wool,0.966,pool,0,,,0.553,0.1053,1.0,3.8
+ruthenia,amber,0.963,pool_all,0,,,-0.0926,0.1008,1.0,10.2
+ruthenia,beer,0.963,pool_all,0,,,-0.1326,0.1886,1.0,34.7
+ruthenia,beeswax,0.746,measured (weight 1.00),2,0.747,0.01,-0.1059,0.0191,1.0,44.6
+ruthenia,books,0.963,pool_all,0,,,0.1025,0.3445,1.0,52.6
+ruthenia,cannons,0.963,pool_all,0,,,0.1839,0.7438,1.0,3.6
+ruthenia,clay,0.963,pool_all,0,,,0.0774,0.0407,1.0,29.6
+ruthenia,cloth,0.963,pool_all,0,,,-0.0318,0.1371,1.0,134.4
+ruthenia,coal,0.963,pool_all,0,,,-0.0375,0.1563,1.0,32.0
+ruthenia,dyes,0.963,pool_all,0,,,-0.0223,0.0772,1.0,24.5
+ruthenia,fiber_crops,0.883,measured (weight 1.00),2,0.883,0.02,-0.1698,0.0325,1.0,81.3
+ruthenia,fine_cloth,0.963,pool_all,0,,,-0.0379,0.4548,1.0,7.8
+ruthenia,firearms,0.963,pool_all,0,,,-0.5749,0.5869,1.0,7.9
+ruthenia,fish,0.963,pool_all,0,,,0.0356,0.0616,1.0,46.3
+ruthenia,fruit,0.886,measured (weight 0.99),2,0.885,0.025,-0.3282,0.0411,1.0,35.2
+ruthenia,fur,0.963,pool_all,0,,,0.0606,0.156,1.0,9.3
+ruthenia,furniture,0.963,pool_all,0,,,1.0391,0.3463,1.0,31.8
+ruthenia,glass,0.963,pool_all,0,,,-0.032,0.1742,1.0,100.6
+ruthenia,horses,0.963,pool_all,0,,,-0.141,0.0606,1.0,98.4
+ruthenia,iron,0.963,pool_all,0,,,0.0195,0.0461,1.0,84.7
+ruthenia,jewelry,0.963,pool_all,0,,,-0.8077,0.7232,1.0,1.2
+ruthenia,leather,0.963,pool_all,0,,,0.0956,0.211,1.0,81.5
+ruthenia,legumes,0.876,measured (weight 0.99),2,0.876,0.017,-0.2655,0.039,1.0,47.0
+ruthenia,liquor,0.963,pool_all,0,,,0.1824,0.2171,1.0,19.8
+ruthenia,livestock,0.804,measured (weight 0.99),2,0.803,0.023,-0.1758,0.0538,1.0,118.3
+ruthenia,local_food,0.963,pool_all,0,,,-0.0592,0.1188,1.0,2115396.2
+ruthenia,logistics,0.963,pool_all,0,,,-0.011,0.0515,1.0,26967762.6
+ruthenia,lumber,0.963,pool_all,0,,,-0.0406,0.0553,1.0,299.9
+ruthenia,manual_labor,0.963,pool_all,0,,,-0.1403,0.3552,1.0,31699.6
+ruthenia,masonry,0.963,pool_all,0,,,-0.2498,0.8104,1.0,6.6
+ruthenia,medicaments,0.963,pool_all,0,,,0.0748,0.1024,1.0,8.5
+ruthenia,millet,1.06,measured (weight 0.98),2,1.057,0.024,-0.3591,0.0392,1.0,57.6
+ruthenia,naval_supplies,0.963,pool_all,0,,,0.0962,0.2361,1.0,37.0
+ruthenia,offset,0.963,pool_all,0,,,0.0352,0.0157,1.0,21815444.0
+ruthenia,paper,0.963,pool_all,0,,,1.449,0.2883,1.0,55.7
+ruthenia,pottery,0.963,pool_all,0,,,-0.0614,0.1293,1.0,24.0
+ruthenia,pp_alms,0.963,pool_all,0,,,,,1.0,1.1
+ruthenia,province_food_sales,0.963,pool_all,0,,,0.1744,0.2093,1.0,22735.1
+ruthenia,salt,0.963,pool_all,0,,,-0.0434,0.0391,1.0,25.8
+ruthenia,sand,0.963,pool_all,0,,,0.006,0.0439,1.0,13.3
+ruthenia,stone,0.963,pool_all,0,,,0.0481,0.0738,1.0,9.7
+ruthenia,tar,0.963,pool_all,0,,,-0.1328,0.1765,1.0,62.9
+ruthenia,tobacco,0.963,pool_all,0,,,,,1.0,11.8
+ruthenia,tools,0.963,pool_all,0,,,0.1812,0.0924,1.0,84.3
+ruthenia,victuals,0.963,pool_all,0,,,0.0628,0.2254,1.0,132.6
+ruthenia,weaponry,0.963,pool_all,0,,,0.2421,0.3676,1.0,57.9
+ruthenia,wheat,1.001,measured (weight 0.99),2,0.998,0.031,-0.3773,0.0465,1.0,93.3
+ruthenia,wild_game,0.963,pool_all,0,,,-0.0138,0.035,1.0,36.4
+ruthenia,wine,0.54,measured (weight 0.87),1,0.493,0.099,-0.0331,0.2374,1.0,42.6
+ruthenia,wool,1.536,measured (weight 1.00),2,1.537,0.026,-0.0847,0.026,1.0,76.5
+scotland,beer,0.963,pool_all,0,,,0.3942,0.2843,1.0,17.3
+scotland,beeswax,0.571,pool,0,,,-0.0845,0.1445,1.0,18.1
+scotland,books,0.963,pool_all,0,,,0.1549,0.2117,1.0,10.3
+scotland,cannons,0.963,pool_all,0,,,1.7187,0.5352,1.0,7.3
+scotland,clay,0.963,pool_all,0,,,-0.1731,0.3255,1.0,13.3
+scotland,cloth,0.963,pool_all,0,,,0.805,0.2812,1.0,59.1
+scotland,fiber_crops,0.878,pool,0,,,0.1035,0.2066,1.0,32.2
+scotland,firearms,0.963,pool_all,0,,,,,1.0,6.1
+scotland,fish,0.963,pool_all,0,,,0.4398,0.244,1.0,109.6
+scotland,fruit,0.696,measured (weight 0.93),1,0.676,0.064,-0.2556,0.2316,1.0,20.2
+scotland,furniture,0.963,pool_all,0,,,0.7001,0.3716,1.0,11.1
+scotland,glass,0.963,pool_all,0,,,-0.0251,0.3267,1.0,21.0
+scotland,goods_gold,0.963,pool_all,0,,,0.7678,2.4211,1.0,3.4
+scotland,horses,0.963,pool_all,0,,,-0.1294,0.1642,1.0,50.4
+scotland,jewelry,0.963,pool_all,0,,,,,1.0,3.9
+scotland,lead,0.963,pool_all,0,,,0.6901,1.2459,1.0,32.4
+scotland,leather,0.963,pool_all,0,,,-0.1214,0.7357,1.0,22.3
+scotland,legumes,0.901,measured (weight 0.94),1,0.894,0.062,-0.099,0.2075,1.0,16.4
+scotland,liquor,0.963,pool_all,0,,,1.1653,0.8516,1.0,3.1
+scotland,livestock,0.874,pool,0,,,0.0564,0.2384,1.0,53.8
+scotland,local_food,0.963,pool_all,0,,,0.2227,0.2432,1.0,389638.6
+scotland,lumber,0.963,pool_all,0,,,0.2614,0.1634,1.0,82.6
+scotland,masonry,0.963,pool_all,0,,,-0.0946,0.5573,1.0,4.7
+scotland,millet,1.333,measured (weight 0.67),1,1.403,0.116,-0.1955,0.123,1.0,14.5
+scotland,naval_supplies,0.963,pool_all,0,,,0.094,0.7328,1.0,10.9
+scotland,offset,0.963,pool_all,0,,,0.2831,0.1994,1.0,5976102.8
+scotland,paper,0.963,pool_all,0,,,0.1882,0.3042,1.0,32.1
+scotland,pearls,0.963,pool_all,0,,,-0.0004,0.0115,1.0,2.1
+scotland,porcelain,0.963,pool_all,0,,,,,1.0,27.1
+scotland,potato,0.963,pool_all,0,,,,,1.0,5.7
+scotland,pottery,0.963,pool_all,0,,,0.7752,0.3885,1.0,11.3
+scotland,pp_alms,0.963,pool_all,0,,,0.0124,0.0483,1.0,1.9
+scotland,province_food_sales,0.963,pool_all,0,,,0.0327,1.3345,1.0,2121.4
+scotland,sand,0.963,pool_all,0,,,0.3419,0.2045,1.0,3.7
+scotland,silver,0.963,pool_all,0,,,,,1.0,3.1
+scotland,stone,0.963,pool_all,0,,,0.3574,0.4176,1.0,4.9
+scotland,tar,0.963,pool_all,0,,,,,1.0,7.9
+scotland,tools,0.963,pool_all,0,,,0.5345,0.3123,1.0,41.0
+scotland,victuals,0.963,pool_all,0,,,0.3112,0.2932,1.0,73.7
+scotland,weaponry,0.963,pool_all,0,,,0.5379,0.4699,1.0,15.7
+scotland,wheat,1.213,pool,0,,,0.334,0.3806,1.0,50.2
+scotland,wine,0.863,pool,0,,,-0.303,0.1959,1.0,13.0
+scotland,wool,0.966,pool,0,,,0.7301,0.303,1.0,50.8
+scottish_highlands,beer,0.963,pool_all,0,,,-0.0654,0.3415,1.0,5.6
+scottish_highlands,beeswax,0.571,pool,0,,,1.1764,0.5388,1.0,2.5
+scottish_highlands,books,0.963,pool_all,0,,,-0.4646,0.5523,1.0,1.6
+scottish_highlands,clay,0.963,pool_all,0,,,1.4902,0.4863,1.0,18.1
+scottish_highlands,cloth,0.963,pool_all,0,,,0.0264,0.1226,1.0,69.0
+scottish_highlands,fiber_crops,0.878,pool,0,,,67.5188,1.8723,1.0,19.8
+scottish_highlands,fish,0.963,pool_all,0,,,1.3911,0.47,1.0,47.1
+scottish_highlands,fur,0.963,pool_all,0,,,,,1.0,25.3
+scottish_highlands,horses,0.963,pool_all,0,,,-0.2204,0.3998,1.0,39.9
+scottish_highlands,jewelry,0.963,pool_all,0,,,,,1.0,0.0
+scottish_highlands,leather,0.963,pool_all,0,,,0.9813,0.7295,1.0,23.3
+scottish_highlands,legumes,1.003,pool,0,,,2.6051,0.6518,1.0,6.1
+scottish_highlands,livestock,0.874,pool,0,,,2.3581,0.8141,1.0,22.1
+scottish_highlands,local_food,0.963,pool_all,0,,,3.151,0.549,1.0,320839.9
+scottish_highlands,lumber,0.963,pool_all,0,,,0.6278,0.59,1.0,66.1
+scottish_highlands,masonry,0.963,pool_all,0,,,-0.8226,1.4213,1.0,7.3
+scottish_highlands,millet,1.333,measured (weight 0.67),1,1.403,0.116,-0.4093,0.5426,1.0,3.9
+scottish_highlands,naval_supplies,0.963,pool_all,0,,,-0.1137,1.0905,1.0,13.7
+scottish_highlands,offset,0.963,pool_all,0,,,4.4361,0.5807,1.0,1171941.0
+scottish_highlands,paper,0.963,pool_all,0,,,,,1.0,1.4
+scottish_highlands,pottery,0.963,pool_all,0,,,0.5483,0.5511,1.0,2.9
+scottish_highlands,province_food_sales,0.963,pool_all,0,,,,,1.0,2.8
+scottish_highlands,salt,0.963,pool_all,0,,,0.7372,0.3529,1.0,34.8
+scottish_highlands,sand,0.963,pool_all,0,,,1.3584,0.495,1.0,4.6
+scottish_highlands,stone,0.963,pool_all,0,,,1.4531,0.8416,1.0,5.9
+scottish_highlands,tar,0.963,pool_all,0,,,0.3837,0.4539,1.0,20.9
+scottish_highlands,tools,0.963,pool_all,0,,,1.4882,0.6097,1.0,11.5
+scottish_highlands,victuals,0.963,pool_all,0,,,1.0565,0.6086,1.0,89.3
+scottish_highlands,weaponry,0.963,pool_all,0,,,1.3912,0.6697,1.0,11.5
+scottish_highlands,wheat,1.213,pool,0,,,,,1.0,2.6
+scottish_highlands,wild_game,0.963,pool_all,0,,,1.7657,0.6975,1.0,39.2
+scottish_highlands,wool,0.966,pool,0,,,3.4835,0.5069,1.0,33.0
+south_germany,alum,0.963,pool_all,0,,,0.0136,0.0277,1.0,2.1
+south_germany,beer,0.963,pool_all,0,,,0.4024,0.1276,1.0,177.2
+south_germany,beeswax,0.558,measured (weight 0.98),2,0.558,0.027,-0.1473,0.0715,1.0,103.7
+south_germany,books,0.963,pool_all,0,,,0.188,0.176,1.0,533.0
+south_germany,cannons,0.963,pool_all,0,,,0.2122,0.3842,1.0,152.3
+south_germany,clay,0.963,pool_all,0,,,-0.0113,0.0826,1.0,97.4
+south_germany,cloth,0.963,pool_all,0,,,0.0291,0.1414,1.0,717.3
+south_germany,coal,0.963,pool_all,0,,,0.085,0.1499,1.0,122.3
+south_germany,copper,0.963,pool_all,0,,,-0.1483,0.085,1.0,12.8
+south_germany,dyes,0.963,pool_all,0,,,0.0328,0.3514,1.0,17.0
+south_germany,fiber_crops,0.878,pool,0,,,-0.0901,0.0806,1.0,202.7
+south_germany,fine_cloth,0.963,pool_all,0,,,-0.1828,0.2712,1.0,81.7
+south_germany,firearms,0.963,pool_all,0,,,-0.3869,0.5847,1.0,126.7
+south_germany,fish,0.963,pool_all,0,,,0.17,0.09,1.0,107.7
+south_germany,fruit,1.018,measured (weight 0.90),2,1.026,0.077,-0.2944,0.107,1.0,121.5
+south_germany,fur,0.963,pool_all,0,,,0.0619,0.0681,1.0,275.7
+south_germany,furniture,0.963,pool_all,0,,,0.1991,0.1644,1.0,174.4
+south_germany,glass,0.963,pool_all,0,,,0.4231,0.1306,1.0,578.2
+south_germany,goods_gold,0.963,pool_all,0,,,0.4841,0.4739,1.0,8.7
+south_germany,horses,0.963,pool_all,0,,,0.0248,0.066,1.0,404.8
+south_germany,iron,0.963,pool_all,0,,,-0.101,0.1845,1.0,114.3
+south_germany,jewelry,0.963,pool_all,0,,,1.0091,0.4213,1.0,19.2
+south_germany,lacquerware,0.963,pool_all,0,,,,,1.0,73.7
+south_germany,lead,0.963,pool_all,0,,,0.2022,0.2103,1.0,27.9
+south_germany,leather,0.963,pool_all,0,,,0.1314,0.1652,1.0,421.4
+south_germany,legumes,0.998,measured (weight 0.97),2,0.998,0.045,-0.2244,0.0617,1.0,151.3
+south_germany,liquor,0.963,pool_all,0,,,0.218,0.1743,1.0,116.4
+south_germany,livestock,1.014,measured (weight 0.99),2,1.016,0.033,-0.1151,0.0471,1.0,432.6
+south_germany,local_food,0.963,pool_all,0,,,0.2178,0.1545,1.0,2872966.1
+south_germany,logistics,0.963,pool_all,0,,,-0.0558,0.1112,1.0,27291311.0
+south_germany,lumber,0.963,pool_all,0,,,-0.0092,0.0555,1.0,1167.9
+south_germany,maize,0.859,measured (weight 0.70),1,0.806,0.117,-0.1918,0.1606,1.0,56.2
+south_germany,manual_labor,0.963,pool_all,0,,,0.0352,0.1819,1.0,21849.1
+south_germany,marble,0.963,pool_all,0,,,-0.0552,0.2521,1.0,12.5
+south_germany,masonry,0.963,pool_all,0,,,-0.1931,0.2749,1.0,38.5
+south_germany,medicaments,0.963,pool_all,0,,,-0.1269,0.2069,1.0,9.5
+south_germany,millet,1.401,measured (weight 0.87),2,1.433,0.065,-0.2537,0.0731,1.0,153.7
+south_germany,naval_supplies,0.963,pool_all,0,,,-0.3154,0.4773,1.0,63.6
+south_germany,offset,0.963,pool_all,0,,,0.1828,0.1375,1.0,27043737.0
+south_germany,paper,0.963,pool_all,0,,,-0.0216,0.1667,1.0,385.2
+south_germany,pearls,0.963,pool_all,0,,,-0.0043,0.0084,1.0,1.8
+south_germany,porcelain,0.963,pool_all,0,,,,,1.0,78.7
+south_germany,potato,0.963,pool_all,0,,,,,1.0,39.0
+south_germany,pottery,0.963,pool_all,0,,,-0.0367,0.082,1.0,122.5
+south_germany,pp_alms,0.963,pool_all,0,,,0.0433,0.0773,1.0,3.6
+south_germany,province_food_sales,0.963,pool_all,0,,,0.0945,0.1941,1.0,22821.9
+south_germany,salt,0.963,pool_all,0,,,0.0043,0.0773,1.0,92.9
+south_germany,saltpeter,0.963,pool_all,0,,,-0.1177,0.6414,1.0,11.1
+south_germany,sand,0.963,pool_all,0,,,0.0309,0.0839,1.0,57.0
+south_germany,silk,0.963,pool_all,0,,,,,1.0,2.4
+south_germany,silver,0.963,pool_all,0,,,0.0705,0.1029,1.0,37.2
+south_germany,stone,0.963,pool_all,0,,,0.0688,0.2323,1.0,36.7
+south_germany,tar,0.963,pool_all,0,,,-0.0257,0.1644,1.0,152.3
+south_germany,tin,0.963,pool_all,0,,,,,1.0,0.6
+south_germany,tobacco,0.963,pool_all,0,,,-0.3913,0.1822,1.0,87.6
+south_germany,tools,0.963,pool_all,0,,,-0.0568,0.1289,1.0,476.4
+south_germany,victuals,0.963,pool_all,0,,,-0.0517,0.1288,1.0,396.9
+south_germany,weaponry,0.963,pool_all,0,,,0.7821,0.5215,1.0,262.8
+south_germany,wheat,1.597,measured (weight 0.94),2,1.62,0.064,-0.2303,0.0561,1.0,342.2
+south_germany,wild_game,0.963,pool_all,0,,,-0.0455,0.0906,1.0,267.5
+south_germany,wine,0.979,measured (weight 0.98),2,0.982,0.039,-0.3501,0.0995,1.0,213.6
+south_germany,wool,0.717,measured (weight 1.00),1,0.716,0.037,-0.1406,0.0576,1.0,370.0
+steppes,beer,0.963,pool_all,0,,,0.0424,0.3485,1.0,7.7
+steppes,beeswax,0.488,measured (weight 0.98),1,0.486,0.026,-0.0849,0.045,1.0,10.2
+steppes,books,0.963,pool_all,0,,,0.1923,1.1877,1.0,1.6
+steppes,cannons,0.963,pool_all,0,,,,,1.0,3.4
+steppes,clay,0.963,pool_all,0,,,-0.0225,0.1182,1.0,9.6
+steppes,cloth,0.963,pool_all,0,,,-0.0026,0.172,1.0,21.9
+steppes,coal,0.963,pool_all,0,,,-0.3611,0.7715,1.0,3.3
+steppes,dyes,0.963,pool_all,0,,,,,1.0,1.1
+steppes,fiber_crops,0.878,pool,0,,,-0.1066,0.0959,1.0,15.8
+steppes,fine_cloth,0.963,pool_all,0,,,,,1.0,3.7
+steppes,firearms,0.963,pool_all,0,,,,,1.0,9.2
+steppes,fish,0.963,pool_all,0,,,0.1152,0.0742,1.0,30.4
+steppes,fruit,0.874,measured (weight 0.97),2,0.871,0.043,-0.4106,0.1077,1.0,8.4
+steppes,fur,0.963,pool_all,0,,,,,1.0,0.5
+steppes,glass,0.963,pool_all,0,,,0.4443,0.6517,1.0,17.8
+steppes,horses,0.963,pool_all,0,,,-0.1453,0.0869,1.0,94.1
+steppes,iron,0.963,pool_all,0,,,0.0706,0.0241,1.0,2.9
+steppes,jewelry,0.963,pool_all,0,,,-0.6697,0.7318,1.0,1.7
+steppes,leather,0.963,pool_all,0,,,0.2074,0.3563,1.0,8.2
+steppes,legumes,1.434,measured (weight 0.97),1,1.446,0.04,-0.1714,0.0697,1.0,9.8
+steppes,liquor,0.963,pool_all,0,,,0.3551,0.396,1.0,5.1
+steppes,livestock,0.874,pool,0,,,-0.0631,0.0595,1.0,22.3
+steppes,local_food,0.963,pool_all,0,,,-0.0017,0.1569,1.0,977731.8
+steppes,logistics,0.963,pool_all,0,,,0.149,0.098,1.0,4174809.0
+steppes,lumber,0.963,pool_all,0,,,-0.1623,0.1853,1.0,18.5
+steppes,masonry,0.963,pool_all,0,,,-0.4167,0.7691,1.0,1.4
+steppes,millet,1.362,measured (weight 0.89),2,1.383,0.058,-0.2858,0.0703,1.0,12.3
+steppes,naval_supplies,0.963,pool_all,0,,,-0.3884,0.3424,1.0,6.1
+steppes,offset,0.963,pool_all,0,,,0.0624,0.0392,1.0,8725287.5
+steppes,paper,0.963,pool_all,0,,,-0.092,0.1087,1.0,17.3
+steppes,pottery,0.963,pool_all,0,,,0.1582,0.2075,1.0,5.6
+steppes,province_food_sales,0.963,pool_all,0,,,0.0397,0.2657,1.0,7947.0
+steppes,salt,0.963,pool_all,0,,,-0.0131,0.0878,1.0,26.0
+steppes,sand,0.963,pool_all,0,,,0.2441,0.0806,1.0,2.3
+steppes,slaves_goods,0.963,pool_all,0,,,,,1.0,0.5
+steppes,stone,0.963,pool_all,0,,,,,1.0,1.6
+steppes,tools,0.963,pool_all,0,,,0.7186,0.2427,1.0,16.1
+steppes,victuals,0.963,pool_all,0,,,0.523,0.2897,1.0,68.1
+steppes,weaponry,0.963,pool_all,0,,,0.208,0.4982,1.0,5.8
+steppes,wheat,1.358,measured (weight 0.97),2,1.363,0.047,-0.2826,0.0857,1.0,19.6
+steppes,wild_game,0.963,pool_all,0,,,0.0342,0.0272,1.0,0.3
+steppes,wine,0.822,measured (weight 0.92),1,0.818,0.078,-0.6368,0.7248,1.0,14.0
+steppes,wool,0.446,measured (weight 0.99),1,0.441,0.054,-0.1627,0.1268,1.0,20.3
+sweden,beer,0.963,pool_all,0,,,-0.5784,0.2247,1.0,11.2
+sweden,beeswax,0.571,pool,0,,,-0.0268,0.1179,1.0,8.2
+sweden,books,0.963,pool_all,0,,,0.6479,0.6498,1.0,37.5
+sweden,cannons,0.963,pool_all,0,,,0.0452,0.4736,1.0,17.9
+sweden,clay,0.963,pool_all,0,,,-0.0553,0.0654,1.0,18.6
+sweden,cloth,0.963,pool_all,0,,,-0.1525,0.0888,1.0,49.5
+sweden,coal,0.963,pool_all,0,,,-0.3796,0.4384,1.0,9.3
+sweden,copper,0.963,pool_all,0,,,-0.0009,0.0752,1.0,60.4
+sweden,fiber_crops,0.921,measured (weight 0.99),2,0.922,0.033,-0.1772,0.0716,1.0,20.1
+sweden,fine_cloth,0.963,pool_all,0,,,,,1.0,1.3
+sweden,firearms,0.963,pool_all,0,,,-0.2934,0.5197,1.0,15.3
+sweden,fish,0.963,pool_all,0,,,-0.0787,0.1354,1.0,91.0
+sweden,fruit,0.947,pool,0,,,-0.2072,0.1708,1.0,3.9
+sweden,fur,0.963,pool_all,0,,,nan,nan,1.0,49.3
+sweden,furniture,0.963,pool_all,0,,,0.4513,0.1663,1.0,24.3
+sweden,glass,0.963,pool_all,0,,,-0.159,0.0993,1.0,58.6
+sweden,goods_gold,0.963,pool_all,0,,,,,1.0,3.6
+sweden,horses,0.963,pool_all,0,,,-0.3842,0.1035,1.0,46.2
+sweden,iron,0.963,pool_all,0,,,-0.0334,0.0437,1.0,88.6
+sweden,jewelry,0.963,pool_all,0,,,-0.2047,0.2486,1.0,1.1
+sweden,leather,0.963,pool_all,0,,,-0.222,0.2986,1.0,49.7
+sweden,legumes,0.703,measured (weight 0.97),1,0.695,0.039,-0.306,0.1117,1.0,7.8
+sweden,liquor,0.963,pool_all,0,,,0.6496,0.299,1.0,7.0
+sweden,livestock,0.398,measured (weight 0.99),2,0.394,0.03,-0.2962,0.1142,1.0,36.9
+sweden,local_food,0.963,pool_all,0,,,0.1158,0.1287,1.0,313230.5
+sweden,logistics,0.963,pool_all,0,,,0.0102,0.0882,1.0,3422615.8
+sweden,lumber,0.963,pool_all,0,,,-0.0809,0.0594,1.0,260.5
+sweden,maize,0.984,pool,0,,,,,1.0,5.0
+sweden,marble,0.963,pool_all,0,,,-0.0062,0.0263,1.0,3.8
+sweden,masonry,0.963,pool_all,0,,,0.5061,0.825,1.0,4.3
+sweden,medicaments,0.963,pool_all,0,,,0.0975,0.1505,1.0,0.7
+sweden,millet,1.102,measured (weight 0.97),2,1.099,0.028,-0.3238,0.0546,1.0,10.8
+sweden,naval_supplies,0.963,pool_all,0,,,-0.3816,0.3978,1.0,20.6
+sweden,offset,0.963,pool_all,0,,,0.0244,0.0363,1.0,3878151.3
+sweden,paper,0.963,pool_all,0,,,0.3393,0.2113,1.0,25.7
+sweden,potato,0.963,pool_all,0,,,,,1.0,2.7
+sweden,pottery,0.963,pool_all,0,,,-0.1289,0.0946,1.0,8.3
+sweden,pp_alms,0.963,pool_all,0,,,-0.0174,0.0158,1.0,2.0
+sweden,province_food_sales,0.963,pool_all,0,,,nan,nan,1.0,1466.1
+sweden,saltpeter,0.963,pool_all,0,,,,,1.0,1.4
+sweden,sand,0.963,pool_all,0,,,-0.0704,0.0402,1.0,10.8
+sweden,silver,0.963,pool_all,0,,,,,1.0,1.6
+sweden,stone,0.963,pool_all,0,,,-0.1392,0.2088,1.0,8.4
+sweden,tar,0.963,pool_all,0,,,0.5139,0.3379,1.0,44.8
+sweden,tin,0.963,pool_all,0,,,,,1.0,1.8
+sweden,tools,0.963,pool_all,0,,,0.1448,0.0695,1.0,44.6
+sweden,victuals,0.963,pool_all,0,,,0.0904,0.1466,1.0,86.1
+sweden,weaponry,0.963,pool_all,0,,,-0.1052,0.1492,1.0,30.2
+sweden,wheat,1.062,measured (weight 0.96),2,1.055,0.056,-0.372,0.1049,1.0,21.6
+sweden,wild_game,0.963,pool_all,0,,,-0.1195,0.146,1.0,34.4
+sweden,wine,0.697,measured (weight 0.93),2,0.685,0.07,-0.4797,0.161,1.0,11.9
+sweden,wool,2.058,measured (weight 1.00),1,2.062,0.031,-0.0805,0.0675,1.0,22.7
+switzerland,beer,0.963,pool_all,0,,,0.3701,0.1419,1.0,10.5
+switzerland,beeswax,0.487,measured (weight 0.98),2,0.486,0.023,-0.165,0.0712,1.0,5.0
+switzerland,books,0.963,pool_all,0,,,0.1179,0.2812,1.0,22.3
+switzerland,clay,0.963,pool_all,0,,,-0.0508,0.0705,1.0,2.1
+switzerland,cloth,0.963,pool_all,0,,,0.0131,0.1502,1.0,18.0
+switzerland,fiber_crops,0.901,measured (weight 0.98),1,0.902,0.042,-0.1898,0.1473,1.0,3.7
+switzerland,fish,0.963,pool_all,0,,,-0.0819,0.0834,1.0,7.9
+switzerland,fruit,0.82,measured (weight 0.95),2,0.813,0.052,-0.3607,0.0902,1.0,3.1
+switzerland,fur,0.963,pool_all,0,,,-0.1391,0.0746,1.0,5.3
+switzerland,glass,0.963,pool_all,0,,,0.2837,0.374,1.0,4.0
+switzerland,goods_gold,0.963,pool_all,0,,,,,1.0,2.3
+switzerland,horses,0.963,pool_all,0,,,-0.0543,0.0682,1.0,10.6
+switzerland,iron,0.963,pool_all,0,,,,,1.0,2.6
+switzerland,jewelry,0.963,pool_all,0,,,,,1.0,1.1
+switzerland,lead,0.963,pool_all,0,,,-0.3659,0.3163,1.0,8.6
+switzerland,leather,0.963,pool_all,0,,,-0.1702,0.2876,1.0,15.3
+switzerland,legumes,1.328,measured (weight 0.99),2,1.332,0.025,-0.1886,0.0549,1.0,9.6
+switzerland,liquor,0.963,pool_all,0,,,-0.0071,0.1756,1.0,4.3
+switzerland,livestock,0.772,measured (weight 0.98),1,0.77,0.046,-0.0974,0.0454,1.0,23.7
+switzerland,local_food,0.963,pool_all,0,,,0.1148,0.2049,1.0,158227.7
+switzerland,logistics,0.963,pool_all,0,,,0.0153,0.31,1.0,2717881.7
+switzerland,lumber,0.963,pool_all,0,,,-0.041,0.0246,1.0,43.1
+switzerland,manual_labor,0.963,pool_all,0,,,-0.1597,0.0968,1.0,142.1
+switzerland,masonry,0.963,pool_all,0,,,-0.5335,0.8824,1.0,1.2
+switzerland,medicaments,0.963,pool_all,0,,,-0.0583,0.0476,1.0,3.2
+switzerland,millet,1.466,measured (weight 0.92),2,1.491,0.05,-0.2645,0.0708,1.0,6.6
+switzerland,offset,0.963,pool_all,0,,,0.0798,0.1026,1.0,1058449.3
+switzerland,potato,0.963,pool_all,0,,,,,1.0,5.9
+switzerland,pottery,0.963,pool_all,0,,,-0.107,0.1715,1.0,6.8
+switzerland,pp_alms,0.963,pool_all,0,,,,,1.0,0.7
+switzerland,province_food_sales,0.963,pool_all,0,,,0.1852,0.2084,1.0,1649.1
+switzerland,salt,0.963,pool_all,0,,,-0.1188,0.1127,1.0,13.6
+switzerland,sand,0.963,pool_all,0,,,0.0451,0.0188,1.0,0.9
+switzerland,silk,0.963,pool_all,0,,,-0.4248,1.1945,1.0,1.7
+switzerland,stone,0.963,pool_all,0,,,0.0085,0.116,1.0,0.7
+switzerland,tar,0.963,pool_all,0,,,0.0902,0.0937,1.0,26.6
+switzerland,tools,0.963,pool_all,0,,,-0.0275,0.1361,1.0,13.9
+switzerland,victuals,0.963,pool_all,0,,,-0.0675,0.1274,1.0,39.5
+switzerland,weaponry,0.963,pool_all,0,,,0.1723,0.6151,1.0,14.7
+switzerland,wheat,1.725,measured (weight 0.95),2,1.752,0.06,-0.2515,0.0788,1.0,11.1
+switzerland,wild_game,0.963,pool_all,0,,,-0.0838,0.0702,1.0,29.3
+switzerland,wine,0.863,pool,0,,,-0.4067,0.2446,1.0,2.4
+switzerland,wool,0.515,measured (weight 1.00),2,0.514,0.027,-0.2369,0.0846,1.0,8.9
+tibet,beer,0.963,pool_all,0,,,0.7029,0.9404,1.0,24.3
+tibet,beeswax,0.571,pool,0,,,-0.163,0.1161,1.0,39.0
+tibet,books,0.963,pool_all,0,,,-0.0485,0.8009,1.0,54.7
+tibet,clay,0.963,pool_all,0,,,-0.2009,0.1951,1.0,58.2
+tibet,cloth,0.963,pool_all,0,,,-0.3501,0.3861,1.0,60.6
+tibet,coal,0.963,pool_all,0,,,0.048,1.2348,1.0,15.5
+tibet,copper,0.963,pool_all,0,,,0.003,0.017,1.0,2.7
+tibet,cotton,0.816,pool,0,,,-0.0064,1.2257,1.0,0.8
+tibet,fiber_crops,0.878,pool,0,,,,,1.0,0.1
+tibet,fine_cloth,0.963,pool_all,0,,,,,1.0,4.3
+tibet,fish,0.963,pool_all,0,,,0.0152,0.139,1.0,203.9
+tibet,fruit,0.678,measured (weight 0.75),1,0.59,0.13,-0.5084,0.2207,1.0,1.4
+tibet,furniture,0.963,pool_all,0,,,-0.3659,0.6671,1.0,2.4
+tibet,glass,0.963,pool_all,0,,,-0.4809,0.5022,1.0,96.6
+tibet,goods_gold,0.963,pool_all,0,,,-0.1474,0.278,1.0,5.5
+tibet,horses,0.963,pool_all,0,,,-0.0389,0.1501,1.0,296.5
+tibet,iron,0.963,pool_all,0,,,-0.4729,0.5665,1.0,1.3
+tibet,jewelry,0.963,pool_all,0,,,-0.3675,1.0451,1.0,5.2
+tibet,lead,0.963,pool_all,0,,,-0.0555,0.1248,1.0,0.4
+tibet,leather,0.963,pool_all,0,,,0.3373,0.4188,1.0,37.6
+tibet,legumes,1.003,pool,0,,,-0.2957,0.2741,1.0,23.3
+tibet,liquor,0.963,pool_all,0,,,-0.1588,0.7248,1.0,1.8
+tibet,livestock,0.874,pool,0,,,-0.1097,0.0908,1.0,269.2
+tibet,local_food,0.963,pool_all,0,,,-0.0042,0.1641,1.0,15638729.9
+tibet,logistics,0.963,pool_all,0,,,-0.1603,0.248,1.0,39406053.9
+tibet,lumber,0.963,pool_all,0,,,0.072,0.3041,1.0,487.6
+tibet,masonry,0.963,pool_all,0,,,-0.2979,0.5871,1.0,3.3
+tibet,millet,1.195,pool,0,,,-0.032,0.3142,1.0,2.6
+tibet,naval_supplies,0.963,pool_all,0,,,4.2485,0.8423,1.0,1.3
+tibet,offset,0.963,pool_all,0,,,0.0389,0.1042,1.0,159666125.8
+tibet,paper,0.963,pool_all,0,,,3.1512,0.7634,1.0,32.2
+tibet,pottery,0.963,pool_all,0,,,-0.1526,0.276,1.0,100.7
+tibet,province_food_sales,0.963,pool_all,0,,,-0.2515,0.7323,1.0,53084.3
+tibet,rice,0.952,pool,0,,,0.3318,0.6129,1.0,1.0
+tibet,salt,0.963,pool_all,0,,,0.0472,0.2641,1.0,32.2
+tibet,sand,0.963,pool_all,0,,,-0.3521,0.6672,1.0,30.0
+tibet,silver,0.963,pool_all,0,,,0.0086,0.172,1.0,8.1
+tibet,slaves_goods,0.963,pool_all,0,,,,,1.0,0.0
+tibet,stone,0.963,pool_all,0,,,-0.0737,0.1422,1.0,7.9
+tibet,tar,0.963,pool_all,0,,,-0.0798,0.659,1.0,1.2
+tibet,tea,0.963,pool_all,0,,,-0.0194,0.0204,1.0,8.0
+tibet,tin,0.963,pool_all,0,,,0.1198,0.0908,1.0,0.3
+tibet,tools,0.963,pool_all,0,,,0.0105,0.2439,1.0,238.3
+tibet,victuals,0.963,pool_all,0,,,-0.2763,0.3092,1.0,191.5
+tibet,weaponry,0.963,pool_all,0,,,0.0992,0.4866,1.0,134.4
+tibet,wheat,1.213,pool,0,,,0.5143,0.1695,1.0,137.8
+tibet,wild_game,0.963,pool_all,0,,,0.0866,0.0814,1.0,8.4
+tibet,wool,0.966,pool,0,,,0.206,0.0899,1.0,84.6
+tohoku,beer,0.963,pool_all,0,,,-0.6096,0.4117,1.0,20.3
+tohoku,beeswax,0.571,pool,0,,,0.4671,0.3053,1.0,77.0
+tohoku,books,0.963,pool_all,0,,,1.5754,0.6231,1.0,61.7
+tohoku,cannons,0.963,pool_all,0,,,4.9832,0.5294,1.0,14.3
+tohoku,clay,0.963,pool_all,0,,,0.7205,0.4034,1.0,189.0
+tohoku,cloth,0.963,pool_all,0,,,0.3943,0.2843,1.0,487.1
+tohoku,coal,0.963,pool_all,0,,,6.7283,1.1237,1.0,100.6
+tohoku,copper,0.963,pool_all,0,,,0.4106,0.4375,1.0,13.1
+tohoku,dyes,0.963,pool_all,0,,,0.1433,0.1994,1.0,9.6
+tohoku,fiber_crops,0.878,pool,0,,,-0.1453,0.4079,1.0,352.6
+tohoku,fine_cloth,0.963,pool_all,0,,,0.5786,0.5278,1.0,6.3
+tohoku,firearms,0.963,pool_all,0,,,0.1734,0.1903,1.0,25.3
+tohoku,fish,0.963,pool_all,0,,,0.972,0.2553,1.0,359.1
+tohoku,fruit,0.947,pool,0,,,-0.4659,0.318,1.0,80.0
+tohoku,fur,0.963,pool_all,0,,,,,1.0,145.8
+tohoku,furniture,0.963,pool_all,0,,,-0.8518,1.8372,1.0,5.3
+tohoku,glass,0.963,pool_all,0,,,0.0357,0.2613,1.0,81.3
+tohoku,goods_gold,0.963,pool_all,0,,,0.3585,0.2742,1.0,33.0
+tohoku,horses,0.963,pool_all,0,,,-0.319,0.2454,1.0,176.9
+tohoku,iron,0.963,pool_all,0,,,0.0298,0.0856,1.0,53.9
+tohoku,jewelry,0.963,pool_all,0,,,,,1.0,7.5
+tohoku,lacquerware,0.963,pool_all,0,,,-0.0947,0.3074,1.0,90.1
+tohoku,lead,0.963,pool_all,0,,,0.1935,0.1945,1.0,14.1
+tohoku,leather,0.963,pool_all,0,,,0.0066,0.27,1.0,156.1
+tohoku,legumes,1.003,pool,0,,,1.1969,0.3199,1.0,73.4
+tohoku,liquor,0.963,pool_all,0,,,0.0477,0.2095,1.0,48.9
+tohoku,livestock,0.874,pool,0,,,0.2159,0.2524,1.0,311.5
+tohoku,local_food,0.963,pool_all,0,,,0.6062,0.2747,1.0,2544722.7
+tohoku,logistics,0.963,pool_all,0,,,1.089,0.4749,1.0,31011130.8
+tohoku,lumber,0.963,pool_all,0,,,-0.0325,0.3,1.0,743.1
+tohoku,maize,0.984,pool,0,,,,,1.0,3.5
+tohoku,masonry,0.963,pool_all,0,,,-0.0672,0.6378,1.0,17.4
+tohoku,medicaments,0.963,pool_all,0,,,-0.0532,0.1869,1.0,7.9
+tohoku,millet,1.195,pool,0,,,-0.3772,0.3569,1.0,57.3
+tohoku,naval_supplies,0.963,pool_all,0,,,0.0088,0.3462,1.0,31.9
+tohoku,offset,0.963,pool_all,0,,,0.59,0.2195,1.0,27817233.5
+tohoku,paper,0.963,pool_all,0,,,1.9484,0.4493,1.0,64.3
+tohoku,pearls,0.963,pool_all,0,,,-0.0299,0.0182,1.0,4.7
+tohoku,porcelain,0.963,pool_all,0,,,-0.1971,0.3154,1.0,45.3
+tohoku,pottery,0.963,pool_all,0,,,2.4033,0.3333,1.0,45.5
+tohoku,pp_alms,0.963,pool_all,0,,,-0.3042,1.1395,1.0,1.4
+tohoku,province_food_sales,0.963,pool_all,0,,,2.0113,0.5377,1.0,17608.7
+tohoku,rice,0.952,pool,0,,,-0.4744,0.3665,1.0,152.4
+tohoku,sand,0.963,pool_all,0,,,0.101,0.1646,1.0,22.4
+tohoku,silver,0.963,pool_all,0,,,-0.0555,0.1381,1.0,30.6
+tohoku,stone,0.963,pool_all,0,,,3.0994,0.4692,1.0,15.9
+tohoku,tar,0.963,pool_all,0,,,-0.4024,0.8321,1.0,148.4
+tohoku,tea,0.963,pool_all,0,,,-0.5929,1.0389,1.0,36.4
+tohoku,tin,0.963,pool_all,0,,,,,1.0,0.7
+tohoku,tools,0.963,pool_all,0,,,1.5105,0.2977,1.0,172.0
+tohoku,victuals,0.963,pool_all,0,,,0.875,0.4679,1.0,214.8
+tohoku,weaponry,0.963,pool_all,0,,,-0.0841,0.5248,1.0,82.0
+tohoku,wheat,1.213,pool,0,,,-0.1398,0.2239,1.0,96.9
+tohoku,wild_game,0.963,pool_all,0,,,0.2496,0.3253,1.0,26.8
+tohoku,wine,0.772,measured (weight 0.75),1,0.743,0.147,0.0598,0.4977,1.0,23.0
+tohoku,wool,0.966,pool,0,,,-0.1808,0.2836,1.0,10.6
+transoxiana,beer,0.963,pool_all,0,,,0.0119,1.0932,1.0,2.0
+transoxiana,beeswax,0.688,measured (weight 0.99),2,0.688,0.015,-0.1336,0.0538,1.0,6.5
+transoxiana,books,0.963,pool_all,0,,,-0.7731,1.0543,1.0,0.9
+transoxiana,camels,0.963,pool_all,0,,,-0.2477,0.0989,1.0,10.2
+transoxiana,clay,0.963,pool_all,0,,,-0.0957,0.1633,1.0,3.9
+transoxiana,cloth,0.963,pool_all,0,,,-0.1544,0.1169,1.0,18.3
+transoxiana,coal,0.963,pool_all,0,,,2.2439,1.2839,1.0,1.3
+transoxiana,copper,0.963,pool_all,0,,,-0.0108,0.0255,1.0,0.6
+transoxiana,cotton,0.816,pool,0,,,0.0984,0.2451,1.0,3.1
+transoxiana,dyes,0.963,pool_all,0,,,-0.1401,0.2426,1.0,0.9
+transoxiana,fiber_crops,0.878,pool,0,,,-0.1605,0.6246,1.0,1.9
+transoxiana,fine_cloth,0.963,pool_all,0,,,,,1.0,5.6
+transoxiana,fish,0.963,pool_all,0,,,0.0389,0.0774,1.0,9.5
+transoxiana,fruit,0.732,measured (weight 0.96),2,0.724,0.044,-0.3916,0.0831,1.0,1.6
+transoxiana,fur,0.963,pool_all,0,,,0.2507,1.7572,1.0,1.1
+transoxiana,furniture,0.963,pool_all,0,,,,,1.0,1.1
+transoxiana,gems,0.963,pool_all,0,,,0.0484,0.4286,1.0,1.1
+transoxiana,glass,0.963,pool_all,0,,,0.9651,0.6024,1.0,3.7
+transoxiana,goods_gold,0.963,pool_all,0,,,-0.1198,0.134,1.0,4.2
+transoxiana,horses,0.963,pool_all,0,,,-0.1738,0.1224,1.0,37.4
+transoxiana,iron,0.963,pool_all,0,,,-0.0384,0.0745,1.0,6.1
+transoxiana,jewelry,0.963,pool_all,0,,,-0.6595,0.9642,1.0,2.4
+transoxiana,lead,0.963,pool_all,0,,,1.463,0.6575,1.0,0.7
+transoxiana,leather,0.963,pool_all,0,,,-0.1871,0.3445,1.0,11.5
+transoxiana,legumes,0.778,measured (weight 0.97),2,0.772,0.04,-0.2979,0.0725,1.0,5.3
+transoxiana,liquor,0.963,pool_all,0,,,-0.0327,0.5377,1.0,1.7
+transoxiana,livestock,0.646,measured (weight 0.99),1,0.645,0.022,-0.1122,0.0682,1.0,23.6
+transoxiana,local_food,0.963,pool_all,0,,,0.0149,0.1611,1.0,1138192.8
+transoxiana,logistics,0.963,pool_all,0,,,-0.0742,0.1176,1.0,6115969.6
+transoxiana,lumber,0.963,pool_all,0,,,0.1143,0.1521,1.0,21.3
+transoxiana,masonry,0.963,pool_all,0,,,,,1.0,1.3
+transoxiana,mercury,0.963,pool_all,0,,,0.0095,0.0133,1.0,0.4
+transoxiana,millet,0.833,measured (weight 0.94),2,0.811,0.04,-0.4654,0.0721,1.0,9.6
+transoxiana,naval_supplies,0.963,pool_all,0,,,-0.6115,1.6661,1.0,1.4
+transoxiana,offset,0.963,pool_all,0,,,-0.041,0.0285,1.0,11694147.2
+transoxiana,paper,0.963,pool_all,0,,,-0.494,1.1972,1.0,1.0
+transoxiana,pottery,0.963,pool_all,0,,,-0.0647,0.6689,1.0,3.6
+transoxiana,province_food_sales,0.963,pool_all,0,,,-0.4206,0.9761,1.0,10799.7
+transoxiana,sand,0.963,pool_all,0,,,-0.0621,0.1218,1.0,1.5
+transoxiana,silk,0.963,pool_all,0,,,-0.2867,0.6212,1.0,2.0
+transoxiana,silver,0.963,pool_all,0,,,-0.094,0.1371,1.0,0.9
+transoxiana,slaves_goods,0.963,pool_all,0,,,,,1.0,0.3
+transoxiana,stone,0.963,pool_all,0,,,0.0973,0.1405,1.0,1.8
+transoxiana,tar,0.963,pool_all,0,,,-0.1781,1.789,1.0,4.0
+transoxiana,tin,0.963,pool_all,0,,,0.5934,0.8752,1.0,0.2
+transoxiana,tools,0.963,pool_all,0,,,-0.0256,0.4013,1.0,9.8
+transoxiana,victuals,0.963,pool_all,0,,,-0.6739,0.7768,1.0,21.0
+transoxiana,weaponry,0.963,pool_all,0,,,-0.0604,0.7417,1.0,2.9
+transoxiana,wheat,0.91,measured (weight 0.98),2,0.905,0.035,-0.4172,0.0552,1.0,14.8
+transoxiana,wild_game,0.963,pool_all,0,,,0.0141,0.0259,1.0,3.9
+transoxiana,wine,0.863,pool,0,,,-0.7773,0.5487,1.0,2.3
+transoxiana,wool,0.904,measured (weight 0.99),1,0.904,0.041,-0.0918,0.0529,1.0,5.1
+valencia,alum,0.963,pool_all,0,,,0.1888,0.3074,1.0,1.9
+valencia,beer,0.963,pool_all,0,,,-0.3525,0.7155,1.0,23.0
+valencia,beeswax,0.571,pool,0,,,-0.2174,0.4372,1.0,15.7
+valencia,books,0.963,pool_all,0,,,-0.27,0.3845,1.0,4.3
+valencia,clay,0.963,pool_all,0,,,0.5069,0.5367,1.0,20.6
+valencia,cloth,0.963,pool_all,0,,,-0.1145,0.3707,1.0,41.7
+valencia,dyes,0.963,pool_all,0,,,-0.072,0.2767,1.0,5.6
+valencia,fiber_crops,0.878,pool,0,,,0.8716,1.0043,1.0,64.9
+valencia,fine_cloth,0.963,pool_all,0,,,0.051,0.607,1.0,5.5
+valencia,firearms,0.963,pool_all,0,,,-0.5243,0.8497,1.0,3.0
+valencia,fish,0.963,pool_all,0,,,-0.2366,0.3529,1.0,177.5
+valencia,fruit,0.947,pool,0,,,-0.3705,0.6163,1.0,32.3
+valencia,fur,0.963,pool_all,0,,,,,1.0,2.8
+valencia,furniture,0.963,pool_all,0,,,0.3547,0.3802,1.0,5.9
+valencia,glass,0.963,pool_all,0,,,1.108,0.6654,1.0,25.1
+valencia,horses,0.963,pool_all,0,,,,,1.0,6.7
+valencia,iron,0.963,pool_all,0,,,0.227,0.2751,1.0,15.6
+valencia,jewelry,0.963,pool_all,0,,,-0.0478,0.5946,1.0,4.6
+valencia,leather,0.963,pool_all,0,,,1.696,0.6613,1.0,37.6
+valencia,livestock,0.874,pool,0,,,0.2491,0.6356,1.0,5.7
+valencia,local_food,0.963,pool_all,0,,,-0.3361,0.4645,1.0,479913.8
+valencia,logistics,0.963,pool_all,0,,,-0.217,0.3791,1.0,6233948.9
+valencia,lumber,0.963,pool_all,0,,,-0.3752,0.5872,1.0,408.9
+valencia,marble,0.963,pool_all,0,,,0.3968,0.2332,1.0,1.9
+valencia,masonry,0.963,pool_all,0,,,0.2321,0.8474,1.0,9.8
+valencia,medicaments,0.963,pool_all,0,,,-0.5366,0.5784,1.0,10.9
+valencia,millet,1.195,pool,0,,,-0.6901,0.5675,1.0,12.2
+valencia,naval_supplies,0.963,pool_all,0,,,-0.4203,0.4857,1.0,2.4
+valencia,offset,0.963,pool_all,0,,,-0.2527,0.3798,1.0,2664773.1
+valencia,olives,0.953,pool,0,,,-0.1827,0.5149,1.0,2.3
+valencia,paper,0.963,pool_all,0,,,0.1995,0.3977,1.0,44.5
+valencia,pottery,0.963,pool_all,0,,,-0.3391,0.3349,1.0,22.8
+valencia,province_food_sales,0.963,pool_all,0,,,12.9099,1.6729,1.0,4025.5
+valencia,salt,0.963,pool_all,0,,,-0.1107,0.3864,1.0,87.7
+valencia,sand,0.963,pool_all,0,,,-0.14,0.6016,1.0,18.8
+valencia,silk,0.963,pool_all,0,,,-0.1831,0.5361,1.0,7.0
+valencia,stone,0.963,pool_all,0,,,-0.6634,0.8781,1.0,7.9
+valencia,sugar,0.963,pool_all,0,,,0.931,0.2858,1.0,13.0
+valencia,tar,0.963,pool_all,0,,,-0.3955,0.5523,1.0,8.6
+valencia,tools,0.963,pool_all,0,,,0.2015,0.4825,1.0,90.8
+valencia,victuals,0.963,pool_all,0,,,-0.7332,0.9855,1.0,50.4
+valencia,weaponry,0.963,pool_all,0,,,-0.0361,0.8862,1.0,26.1
+valencia,wheat,1.213,pool,0,,,-0.5328,0.4441,1.0,7.6
+valencia,wild_game,0.963,pool_all,0,,,3.3047,0.4582,1.0,10.6
+valencia,wine,1.422,measured (weight 0.88),1,1.497,0.094,0.102,0.4392,1.0,15.5
+yemen,alum,0.963,pool_all,0,,,-0.0141,0.0085,0.0,1.5
+yemen,beer,0.963,pool_all,0,,,-0.3707,0.4018,0.0,10.1
+yemen,beeswax,0.571,pool,0,,,0.0184,0.034,0.0,14.9
+yemen,books,0.963,pool_all,0,,,,,0.0,1.0
+yemen,camels,0.963,pool_all,0,,,-0.1343,0.1277,0.0,16.0
+yemen,clay,0.963,pool_all,0,,,-0.1105,0.2674,0.0,19.2
+yemen,cloth,0.963,pool_all,0,,,-0.1697,0.1641,0.0,19.6
+yemen,coal,0.963,pool_all,0,,,5.9824,0.931,0.0,2.3
+yemen,coffee,0.963,pool_all,0,,,0.0057,0.0401,0.0,31.8
+yemen,copper,0.963,pool_all,0,,,0.0005,0.0196,0.0,0.9
+yemen,dyes,0.963,pool_all,0,,,0.7933,0.6668,0.0,2.4
+yemen,fiber_crops,0.878,pool,0,,,,,0.0,0.1
+yemen,fine_cloth,0.963,pool_all,0,,,-0.6202,0.5936,0.0,4.0
+yemen,fish,0.963,pool_all,0,,,-0.0021,0.0426,0.0,82.0
+yemen,fruit,0.947,pool,0,,,-0.0351,0.0417,0.0,16.3
+yemen,furniture,0.963,pool_all,0,,,0.3169,0.5081,0.0,6.8
+yemen,glass,0.963,pool_all,0,,,0.428,0.5213,0.0,12.2
+yemen,goods_gold,0.963,pool_all,0,,,0.0498,0.1384,0.0,7.0
+yemen,horses,0.963,pool_all,0,,,-0.2157,0.0972,0.0,56.5
+yemen,incense,0.963,pool_all,0,,,-0.0397,0.138,0.0,52.4
+yemen,iron,0.963,pool_all,0,,,0.0684,0.0518,0.0,15.6
+yemen,jewelry,0.963,pool_all,0,,,0.8707,0.7571,0.0,6.1
+yemen,leather,0.963,pool_all,0,,,0.0447,0.3999,0.0,23.9
+yemen,legumes,1.003,pool,0,,,0.1099,0.1096,0.0,3.2
+yemen,liquor,0.963,pool_all,0,,,,,0.0,11.3
+yemen,livestock,0.874,pool,0,,,-0.0568,0.0528,0.0,64.0
+yemen,local_food,0.963,pool_all,0,,,0.1039,0.2895,0.0,3914825.2
+yemen,logistics,0.963,pool_all,0,,,,,0.0,38494370.1
+yemen,lumber,0.963,pool_all,0,,,-0.0022,0.2352,0.0,14.9
+yemen,masonry,0.963,pool_all,0,,,0.2756,0.6383,0.0,3.0
+yemen,medicaments,0.963,pool_all,0,,,0.6119,0.7515,0.0,0.1
+yemen,millet,1.195,pool,0,,,-0.0386,0.0925,0.0,11.5
+yemen,naval_supplies,0.963,pool_all,0,,,,,0.0,2.8
+yemen,offset,0.963,pool_all,0,,,-0.0324,0.0358,0.0,39244287.2
+yemen,paper,0.963,pool_all,0,,,0.3869,1.4501,0.0,5.2
+yemen,pearls,0.963,pool_all,0,,,-0.0735,0.051,0.0,11.3
+yemen,pottery,0.963,pool_all,0,,,0.0631,0.0651,0.0,18.8
+yemen,province_food_sales,0.963,pool_all,0,,,0.1915,0.2104,0.0,39586.0
+yemen,salt,0.963,pool_all,0,,,0.1804,0.3373,0.0,44.3
+yemen,sand,0.963,pool_all,0,,,0.2015,0.2347,0.0,2.6
+yemen,silver,0.963,pool_all,0,,,,,0.0,1.5
+yemen,slaves_goods,0.963,pool_all,0,,,,,0.0,0.6
+yemen,stone,0.963,pool_all,0,,,0.2543,0.1776,0.0,6.3
+yemen,sugar,0.963,pool_all,0,,,-0.0492,0.0299,0.0,7.8
+yemen,tar,0.963,pool_all,0,,,,,0.0,4.4
+yemen,tools,0.963,pool_all,0,,,0.03,0.1558,0.0,26.8
+yemen,victuals,0.963,pool_all,0,,,0.141,0.2994,0.0,91.9
+yemen,weaponry,0.963,pool_all,0,,,0.0757,0.3061,0.0,6.9
+yemen,wheat,1.213,pool,0,,,-0.0791,0.0806,0.0,16.4
+yemen,wild_game,0.963,pool_all,0,,,-0.0091,0.1145,0.0,0.1
+yemen,wine,0.863,pool,0,,,,,0.0,5.6
+yemen,wool,0.966,pool,0,,,-0.0689,0.0761,0.0,8.5
+zimbabwe,beer,0.963,pool_all,0,,,0.0311,0.1781,0.0,5.3
+zimbabwe,beeswax,0.571,pool,0,,,0.1513,0.0754,0.0,4.4
+zimbabwe,books,0.963,pool_all,0,,,,,0.0,1.5
+zimbabwe,clay,0.963,pool_all,0,,,0.0007,0.1658,0.0,2.4
+zimbabwe,cloth,0.963,pool_all,0,,,3.5648,0.4576,0.0,8.8
+zimbabwe,coal,0.963,pool_all,0,,,-0.3653,0.5841,0.0,2.4
+zimbabwe,copper,0.963,pool_all,0,,,0.0017,0.003,0.0,3.5
+zimbabwe,dyes,0.963,pool_all,0,,,,,0.0,0.7
+zimbabwe,fiber_crops,0.878,pool,0,,,0.3112,0.5027,0.0,6.2
+zimbabwe,fine_cloth,0.963,pool_all,0,,,,,0.0,0.9
+zimbabwe,fish,0.963,pool_all,0,,,0.3399,0.0929,0.0,11.9
+zimbabwe,fruit,0.947,pool,0,,,0.5446,0.2403,0.0,2.9
+zimbabwe,furniture,0.963,pool_all,0,,,,,0.0,2.1
+zimbabwe,glass,0.963,pool_all,0,,,0.7542,1.445,0.0,2.8
+zimbabwe,goods_gold,0.963,pool_all,0,,,0.2136,0.0854,0.0,35.0
+zimbabwe,iron,0.963,pool_all,0,,,0.107,0.1685,0.0,9.9
+zimbabwe,ivory,0.963,pool_all,0,,,0.4928,0.8933,0.0,5.1
+zimbabwe,jewelry,0.963,pool_all,0,,,,,0.0,2.2
+zimbabwe,leather,0.963,pool_all,0,,,0.2471,0.5703,0.0,4.5
+zimbabwe,legumes,1.003,pool,0,,,-0.0384,0.0335,0.0,3.5
+zimbabwe,liquor,0.963,pool_all,0,,,0.0817,0.1811,0.0,3.4
+zimbabwe,livestock,0.874,pool,0,,,0.0748,0.0384,0.0,15.9
+zimbabwe,local_food,0.963,pool_all,0,,,0.0672,0.2274,0.0,230088.7
+zimbabwe,logistics,0.963,pool_all,0,,,0.5942,0.2531,0.0,2625462.1
+zimbabwe,lumber,0.963,pool_all,0,,,0.0788,0.1612,0.0,23.3
+zimbabwe,maize,0.984,pool,0,,,,,0.0,2.0
+zimbabwe,masonry,0.963,pool_all,0,,,-0.1827,0.4258,0.0,1.9
+zimbabwe,medicaments,0.963,pool_all,0,,,,,0.0,0.5
+zimbabwe,millet,1.195,pool,0,,,-0.019,0.0435,0.0,11.2
+zimbabwe,naval_supplies,0.963,pool_all,0,,,,,0.0,2.4
+zimbabwe,offset,0.963,pool_all,0,,,0.0702,0.0345,0.0,2234816.7
+zimbabwe,paper,0.963,pool_all,0,,,0.2007,0.1358,0.0,4.3
+zimbabwe,pottery,0.963,pool_all,0,,,-0.0925,0.2785,0.0,2.0
+zimbabwe,province_food_sales,0.963,pool_all,0,,,6.9076,1.0122,0.0,2592.1
+zimbabwe,rice,0.952,pool,0,,,-0.0891,0.0854,0.0,2.3
+zimbabwe,salt,0.963,pool_all,0,,,0.1124,0.1322,0.0,24.1
+zimbabwe,sand,0.963,pool_all,0,,,,,0.0,0.9
+zimbabwe,silver,0.963,pool_all,0,,,,,0.0,2.4
+zimbabwe,stone,0.963,pool_all,0,,,0.1661,0.1605,0.0,1.3
+zimbabwe,sugar,0.963,pool_all,0,,,,,0.0,2.6
+zimbabwe,tar,0.963,pool_all,0,,,-0.0856,1.2411,0.0,3.6
+zimbabwe,tools,0.963,pool_all,0,,,0.1248,0.1933,0.0,8.8
+zimbabwe,victuals,0.963,pool_all,0,,,0.3479,0.4392,0.0,26.0
+zimbabwe,weaponry,0.963,pool_all,0,,,-0.3221,0.2575,0.0,2.1
+zimbabwe,wheat,1.213,pool,0,,,-0.0197,0.0402,0.0,5.6
+zimbabwe,wine,0.863,pool,0,,,,,0.0,2.9
+zimbabwe,wool,0.966,pool,0,,,-0.0187,0.0173,0.0,1.4

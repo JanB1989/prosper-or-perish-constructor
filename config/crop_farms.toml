@@ -92,7 +92,7 @@ slope = 400
 income_offset = 10
 store_bonus = 120
 store_full_months = 14
-crowding_per_level = 4
+crowding_per_level = 0   # 2026-12-16: replaced by the payback site factor ([payback_weight.site])
 crowding_cap_levels = 30
 # farm set 2026-12-08 (Jan: no farm where no idle peasants live, one level over at most; farm builds must rise):
 #   idle_min     thousand subsistence peasants a location needs for the upgrade weight and for any added level
@@ -100,7 +100,7 @@ crowding_cap_levels = 30
 #   hands_bonus  up to this much where hands_full thousand subsistence peasants or more live
 idle_min = 0.25
 idle_veto = 10000
-hands_bonus = 100
+hands_bonus = 0   # 2026-12-16: replaced by the payback site factor ([payback_weight.site])
 hands_full = 5
 
 # Body lines shared by every tier (values as in the blueprints)

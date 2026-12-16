@@ -103,7 +103,7 @@ building:
         modifier = {
             # 2026-11-28 (Jan's food set): x0.9, was 0.25. 2026-11-28 (Jan, labour price): 0.225 -> 1.09, so a level
             # makes at least 0.2 food more than its workers made as subsistence peasants (tests/test_land_farm_food.py)
-            local_monthly_food = 1.09
+            local_monthly_food = 1.15   # 1.09 until 2026-12-16 (subsistence 1.45: its workers made 1.81 as subsistence peasants)
             # local_food_capacity = 50
             # folding: the flock manures the field crops of the same location (cattle farms give +1 %)
             local_wheat_output_modifier = 0.0075

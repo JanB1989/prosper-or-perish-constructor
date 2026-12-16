@@ -24,6 +24,15 @@ from prosper_or_perish_constructor.worldbuilder import start_food_reference as s
 from prosper_or_perish_constructor.worldbuilder import start_food_terms as sft
 
 REPO = Path(__file__).resolve().parents[1]
+# SUBSISTENCE_AGRICULTURE of the game the reference save comes from (run 3cabaf2a). The eating set of 2026-12-16 raised
+# the define to 1.45; until the reference is rebuilt from a game on it (tools/start_food_reference.py), the model's
+# subsistence is checked against the game's scaled by define / REFERENCE_SUBSISTENCE.
+REFERENCE_SUBSISTENCE = 1.40
+
+
+def _define() -> float:
+    return float(re.search(r"(?m)^\s*SUBSISTENCE_AGRICULTURE\s*=\s*([0-9.]+)", (
+        REPO / "mod/pp/loading_screen/common/defines/pp_defines_adjustments.txt").read_text(encoding="utf-8-sig")).group(1))
 
 
 def test_terms_scale_on_the_engine_capacity_and_read_each_source() -> None:
@@ -205,9 +214,8 @@ def test_reference_table_is_complete_and_closes() -> None:
     assert set(sft.REGIONS) | {"World"} <= set(ref)
     world = ref["World"]
     assert abs(sum(ref[r]["base"] for r in sft.REGIONS) - world["base"]) < 1.0
-    define = float(re.search(r"(?m)^\s*SUBSISTENCE_AGRICULTURE\s*=\s*([0-9.]+)", (
-        REPO / "mod/pp/loading_screen/common/defines/pp_defines_adjustments.txt").read_text(encoding="utf-8-sig")).group(1))
-    assert abs(world["subsistence"] / world["idle_k"] - define) < 0.01       # the flat define, no yield factor
+    # the flat define of the reference game, no yield factor
+    assert abs(world["subsistence"] / world["idle_k"] - REFERENCE_SUBSISTENCE) < 0.01
     # with the start privileges, every societal value's Province Food line and winter the rebuild closes on the save
     # within a few points world-wide (7.8 % before them; start_food_reference.UNEXPLAINED)
     assert abs(world["closure_residual"] / world["base"]) < 0.04
@@ -244,7 +252,8 @@ def test_model_terms_follow_the_game_per_person() -> None:
     of it (since the third round the model reads the peasants' start literacy from the month-1 save; the 1342 save's
     peasants read a little more)."""
     world = _comparison()["World"]
-    assert abs(_f(world, "model_subsistence_per_idle") / _f(world, "game_subsistence_per_idle") - 1) < 0.02
+    scale = _define() / REFERENCE_SUBSISTENCE   # the reference game ran at REFERENCE_SUBSISTENCE
+    assert abs(_f(world, "model_subsistence_per_idle") / (_f(world, "game_subsistence_per_idle") * scale) - 1) < 0.02
     for term, tolerance in (("free_land", 0.35), ("rgo_statics", 0.35), ("serfdom", 0.8)):
         model, game = _f(world, f"model_{term}_pct"), _f(world, f"game_{term}_pct")
         assert abs(model / game - 1) < tolerance, (term, model, game)

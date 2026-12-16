@@ -89,7 +89,7 @@ raw_modifier = {
 }
 
 modifier = {
-    local_monthly_food = 1.09   # 2026-11-28 (Jan's food set): x0.9, was 1.5; 2026-12-08: 1.09, its workers made more as subsistence peasants at 1.053
+    local_monthly_food = 1.15   # 1.09 until 2026-12-16 (subsistence 1.45); 2026-11-28 (Jan's food set): x0.9, was 1.5; 2026-12-08: 1.09, its workers made more as subsistence peasants at 1.053
     local_crown_estate_power = 0.5
     local_max_control = 0.05
     local_monthly_development_modifier = -0.1

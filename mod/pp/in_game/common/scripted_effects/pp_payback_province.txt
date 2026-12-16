@@ -1,0 +1,21 @@
+﻿# Province scope, called at the end of every Stored Food refresh (pp_refresh_stored_food, [stored_food] after_refresh):
+# keeps the province's share of subsistence peasants among its people (pp_prov_subs_share, 0..1), which the payback
+# weight's people worth reads (script_values/pp_payback_weight.txt, pp_pb_people_worth): the province's store is one
+# pool, so a farm is worth what the province, not the single location, still lives on (2026-12-16, Jan: farms in
+# land-rich rural provinces). Kept here so the builder's weight runs no loop over the province's locations.
+pp_payback_province = {
+	set_variable = {
+		name = pp_prov_subs_share
+		value = {
+			value = 0
+			every_location_in_province = { add = pp_subsistence_peasants }
+			divide = {
+				value = 0
+				every_location_in_province = { add = population }
+				min = 0.001
+			}
+			min = 0
+			max = 1
+		}
+	}
+}

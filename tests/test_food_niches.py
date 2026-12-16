@@ -262,4 +262,10 @@ def test_every_staple_food_maker_raises_the_cookshop_cap() -> None:
     counts = (MOD_ROOT / "in_game/common/script_values/pp_food_building_level_counts.txt").read_text(encoding="utf-8-sig")
     assert all(f"location_building_level(building_type:{key})" in counts for key in marked)
     wheat = (MOD_ROOT / "in_game/common/building_types/zz_pp_wheat_farm_tier0.txt").read_text(encoding="utf-8-sig")
-    assert "modifier:local_pp_farm_levels max" in wheat and "local_pp_staple_levels" not in wheat
+    # since 2026-12-16 the crop farms spread by the payback site factor, which counts whole farm levels
+    weight = wheat[wheat.index("ai_construct_weight = {"):]
+    weight = weight[:weight.index("\n}\n")]
+    assert "local_pp_farm_levels" not in weight and "local_pp_staple_levels" not in wheat
+    payback = (MOD_ROOT / "in_game/common/script_values/pp_payback_weight.txt").read_text(encoding="utf-8-sig")
+    site = payback[payback.index("pp_pb_site_factor = {"):]
+    assert "pp_location_farm_building_levels" in site[:site.index("\n}\n")]

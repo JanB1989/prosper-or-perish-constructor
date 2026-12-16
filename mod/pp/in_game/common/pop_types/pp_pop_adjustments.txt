@@ -11,7 +11,7 @@ REPLACE:nobles = {
 	
 	assimilation_conversion_factor = 0.05
 
-	pop_food_consumption = 20 # PP (vanilla 20.0); 25 until 2026-12-04 (Jan, Early food set 2: upper classes eat less)
+	pop_food_consumption = 14 # PP (vanilla 20.0); 20 until 2026-12-16 (Jan, eating set: a little towards Asia and cheaper promotion; pp_workspace/class_eating_2026-12-16/redo); 25 until 2026-12-04 (Jan, Early food set 2: upper classes eat less)
 
 	city_graphics = 1.0
 	grow = yes
@@ -147,7 +147,7 @@ REPLACE:laborers = {
 
 	assimilation_conversion_factor = 0.5
 
-	pop_food_consumption = 1.25 # PP (vanilla 1.0); 1.75 2026-10-05..14 (early-game nerf), 1.5 until 2026-12-04 (Early food set 2)
+	pop_food_consumption = 1.2 # PP (vanilla 1.0); 1.25 until 2026-12-16 (Jan, eating set: a little towards Asia and cheaper promotion; pp_workspace/class_eating_2026-12-16/redo); 1.75 2026-10-05..14 (early-game nerf), 1.5 until 2026-12-04 (Early food set 2)
 
 	city_graphics = 0.05
 
@@ -185,7 +185,7 @@ REPLACE:laborers = {
 }
 TRY_INJECT:soldiers = {
 	power_per_pop = 0.375 # vanilla 0.0625
-	pop_food_consumption = 3.5 # vanilla 5.0; 4.0 until 2026-12-04 (Jan, Early food set 2: moving people into work costs less food)
+	pop_food_consumption = 3 # vanilla 5.0; 3.5 until 2026-12-16 (Jan, eating set: a little towards Asia and cheaper promotion; pp_workspace/class_eating_2026-12-16/redo); 4.0 until 2026-12-04 (Jan, Early food set 2: moving people into work costs less food)
 	promotion_factor = 1
 	pop_percentage_impact = {
 		local_max_control = 3.0 # 1.0 until 2026-11-30 (Jan): soldiers are 1.8 % of Western Europe's people, 0.5 % of Asia's

@@ -124,7 +124,7 @@ building:
     modifier = {
         # 2026-11-28 (Jan, labour price): new, was none: a level makes at least 0.2 food more than its workers made as
         # subsistence peasants (tests/test_land_farm_food.py)
-        local_monthly_food = 0.73
+        local_monthly_food = 0.79   # 0.73 until 2026-12-16 (subsistence 1.45)
     }
 advancements:
 - key: pp_camel_stud

@@ -195,6 +195,13 @@ class ScriptEval:
                     return False
                 raise Unknown("owner = { } without an owner")
             return self.test(v, owner)
+        if key == "province":
+            province = ctx.get("province")
+            if province is None:
+                if safe:
+                    return False
+                raise Unknown("province = { } without a province")
+            return self.test(v, province)
         if key == "has_variable":
             return str(v) in ctx.get("vars", {})
         if key == "always":

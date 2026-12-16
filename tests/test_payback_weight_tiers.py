@@ -28,7 +28,7 @@ PROJECT = REPO / "constructor.toml"
 MOD = REPO / "mod" / "pp"
 VALUES = MOD / pw.OUTPUT
 GROUPS = REPO / "artifacts" / "data" / "estate_copay" / "groups.csv"
-HELPERS = ("now_", "est_", "s_", "m_", "food_worth", "people_worth")
+HELPERS = ("now_", "est_", "s_", "m_", "food_worth", "people_worth", "site_factor")
 
 pytestmark = pytest.mark.skipif(not VALUES.is_file() or not GROUPS.is_file(), reason="mod not built")
 

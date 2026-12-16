@@ -104,7 +104,7 @@ modifier = {
 	local_laborers_desired_pop = 5 # job_room
     # 2026-11-28 (Jan, labour price): new, was none: a level makes at least 0.2 food more than its workers made as
     # subsistence peasants (tests/test_land_farm_food.py)
-    local_monthly_food = 0.73
+    local_monthly_food = 0.79   # 0.73 until 2026-12-16 (subsistence 1.45)
 	local_camels_output_modifier = -0.00111 # level scaling (config/level_scaling.toml)
 	local_nobles_estate_power = 0.00547 # estate power (config/estate_power.toml)
 	local_peasants_estate_power = 0.00234 # estate power (config/estate_power.toml)

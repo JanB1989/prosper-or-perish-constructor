@@ -81,6 +81,14 @@ class Config:
     merchant_upkeep: float = 0.0
     first_building: str = ""
     first_return: float = 0.0
+    # [payback_weight.site] (2026-12-16, Jan: farms should spread to land-rich rural sites): a fresh level of these
+    # buildings has its term multiplied by pp_pb_site_factor = (floor + min(1, idle peasants / hands_full) x
+    # clamp(arable land left / land_full, 0, 1)) / (1 + spread x farm levels already here)
+    site_buildings: tuple[str, ...] = ()
+    site_floor: float = 0.35
+    site_hands_full: float = 5.0
+    site_land_full: float = 10.0
+    site_spread: float = 0.15
 
 
 @dataclass
@@ -100,6 +108,7 @@ class Result:
 def load_config(project: Path) -> Config:
     section = tomllib.loads(Path(project).read_text(encoding="utf-8-sig"))["payback_weight"]
     trade = section.get("trade", {})
+    site = section.get("site", {})
     return Config(float(section["weight"]), float(section["cap"]), float(section["food_worth"]),
                   float(section["food_months"]), float(section["hands_floor"]), float(section["min_price_share"]),
                   frozenset(section.get("food_only", ())), frozenset(section.get("land_groups", ())),
@@ -108,7 +117,10 @@ def load_config(project: Path) -> Config:
                   work_floor=float(section.get("work_floor", 1.0)),
                   work_ref=float(section.get("work_ref", 1.0)), work_max=float(section.get("work_max", 1.0)),
                   trade_buildings=tuple(trade.get("buildings", ())), merchant_upkeep=float(trade.get("merchant_upkeep", 0.0)),
-                  first_building=str(trade.get("first_building", "")), first_return=float(trade.get("first_return", 0.0)))
+                  first_building=str(trade.get("first_building", "")), first_return=float(trade.get("first_return", 0.0)),
+                  site_buildings=tuple(site.get("buildings", ())), site_floor=float(site.get("floor", 0.35)),
+                  site_hands_full=float(site.get("hands_full", 5.0)), site_land_full=float(site.get("land_full", 10.0)),
+                  site_spread=float(site.get("spread", 0.15)))
 
 
 CROP_FARMS = ("wheat_farm", "rice_farm", "millet_farm", "maize_farm", "legume_farm", "potato_farm")
@@ -375,7 +387,21 @@ def render_term(tier: Tier, tiers: dict[str, Tier], config: Config, upgrade: flo
         + "".join(lines)
         + f"\t\tdivide = {{\n\t\t\tvalue = 1\n\t\t\towner ?= {{ subtract = pp_cg_cut_{stem} }}\n"
         f"\t\t\tmin = {_n(config.min_price_share)}\n\t\t\tmultiply = {_n(max(tier.gold, 1.0))}\n\t\t}}\n"
-        f"\t\tmin = 0\n\t\tmax = {_n(config.cap)}\n\t\tmultiply = {_n(config.weight)}\n\t}}\n}}\n"
+        f"\t\tmin = 0\n\t\tmax = {_n(config.cap)}\n\t\tmultiply = {_n(config.weight)}\n"
+        + (f"\t\tmultiply = {PREFIX}site_factor\n" if name in config.site_buildings and not preds else "")
+        + "\t}\n}\n"
+    )
+
+
+def render_site_factor(config: Config) -> str:
+    """pp_pb_site_factor: hands x land at the site, over the farm levels already standing there (a fresh level only)."""
+    return (
+        "# Where a fresh farm level is worth building (2026-12-16, Jan: spread farms to land-rich rural sites): idle\n"
+        "# peasants and arable land left at the site, and fewer farm levels already standing there.\n"
+        f"{PREFIX}site_factor = {{\n\tvalue = pp_subsistence_peasants\n\tdivide = {_n(config.site_hands_full)}\n\tmax = 1\n"
+        f"\tmultiply = {{ value = pp_land_bar_left divide = {_n(config.site_land_full)} min = 0 max = 1 }}\n"
+        f"\tadd = {_n(config.site_floor)}\n"
+        f"\tmultiply = {{ value = 1 divide = {{ value = pp_location_farm_building_levels multiply = {_n(config.site_spread)} add = 1 }} }}\n}}\n\n"
     )
 
 
@@ -481,13 +507,18 @@ def render(payback: dict[str, tuple[str, str, float, str]], recipes: dict[str, l
            f"{PREFIX}food_worth = {{\n\tvalue = 1\n"
            f"\tsubtract = {{ value = pp_location_stored_months divide = {_n(config.food_months)} }}\n"
            f"\tmin = 0\n\tmax = 1\n\tmultiply = {_n(config.food_worth)}\n\tmultiply = {PREFIX}people_worth\n}}\n\n"
-           "# What the next person here is worth: the share of the location's people who are not subsistence peasants,\n"
-           "# against the reference share; never below the floor, so food counts everywhere.\n"
+           "# What the next person here is worth: the share of the people who are not subsistence peasants, against the\n"
+           "# reference share; never below the floor, so food counts everywhere. Read for the province (its store is one\n"
+           "# pool; pp_prov_subs_share, kept by pp_payback_province each Stored Food refresh), the location until then.\n"
            f"{PREFIX}people_worth = {{\n\tvalue = 1\n"
-           "\tif = {\n\t\tlimit = { pp_land_bar_population > 0 }\n"
+           "\tif = {\n\t\tlimit = { province ?= { has_variable = pp_prov_subs_share } }\n"
+           "\t\tprovince ?= { subtract = var:pp_prov_subs_share }\n\t}\n"
+           "\telse_if = {\n\t\tlimit = { pp_land_bar_population > 0 }\n"
            "\t\tsubtract = { value = pp_subsistence_peasants divide = pp_land_bar_population }\n\t}\n"
            f"\tmin = 0\n\tdivide = {_n(config.work_ref)}\n\tmax = {_n(config.work_max)}\n"
            f"\tmultiply = {_n(1 - config.work_floor)}\n\tadd = {_n(config.work_floor)}\n}}\n\n"]
+    if any(n in tiers for n in config.site_buildings):
+        out.append(render_site_factor(config))
     if any(t.land for t in tiers.values()):
         farm = tiers.get(config.land_farm)
         if farm is None or farm.staff is None:

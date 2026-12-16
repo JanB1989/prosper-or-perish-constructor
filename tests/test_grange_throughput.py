@@ -220,7 +220,7 @@ def test_establishment_speed_line_names_the_granges_first_output_good() -> None:
 
 def test_controller_runs_from_the_store_refresh_and_keeps_the_averages() -> None:
     config = stored_food.load_config(ROOT / "constructor.toml")
-    assert config.after_refresh == ("pp_tavern_throughput", "pp_grange_throughput")
+    assert config.after_refresh == ("pp_tavern_throughput", "pp_grange_throughput", "pp_payback_province")
     effect = EFFECT.read_text(encoding="utf-8-sig")
     for needed in ("modifier = pp_grange_service", "modifier = pp_grange_take", "pp_gr_vp", "pp_gr_t",
                    "controller ?= owner", "remove_location_modifier = pp_grange_take"):

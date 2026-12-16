@@ -543,6 +543,7 @@ pp_refresh_stored_food = {
 	}
 	pp_tavern_throughput = yes
 	pp_grange_throughput = yes
+	pp_payback_province = yes
 }
 
 # Province scope, once 32 days into a new game (in_game/common/on_action/pp_start_food_store.txt): a store holding more than 8.0 months

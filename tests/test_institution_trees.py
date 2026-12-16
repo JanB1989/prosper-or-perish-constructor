@@ -149,14 +149,14 @@ def test_peasant_food_base_value_and_its_give_backs_add_up() -> None:
     base = MOD / "in_game/common/auto_modifiers/pp_country_base_values.txt"
     text = re.sub(r"#[^\n]*", "", base.read_text(encoding="utf-8-sig"))
     found = re.findall(r"\bglobal_peasants_food_consumption\s*=\s*(-?[\d.]+)", text)
-    assert found == ["0.39"]
+    assert found == ["0.45"]   # 0.39 until the eating set of 2026-12-16
     first = (MOD / "in_game/common/advances/pp_x_peasant_food_advances.txt").read_text(encoding="utf-8-sig")
     back_first = [float(re.search(rf"(?m)^INJECT:{key} = \{{ global_peasants_food_consumption = (-[\d.]+) \}}", first).group(1))
                   for key in FIRST_AGE_PEASANT_FOOD]
     assert back_first == [-0.05] * 4
     back_ages = sum(food for _, food in AGE_FARMING.values())
     assert round(back_ages, 5) == -0.056
-    assert round(float(found[0]) + sum(back_first) + back_ages, 5) == 0.134
+    assert round(float(found[0]) + sum(back_first) + back_ages, 5) == 0.194
 
 
 def test_the_rule_names_what_it_must(config: it.Config, info: it.Buildings, before: dict[str, st.Advance]) -> None:

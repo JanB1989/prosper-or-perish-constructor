@@ -11,11 +11,16 @@ pp_pb_food_worth = {
 	multiply = pp_pb_people_worth
 }
 
-# What the next person here is worth: the share of the location's people who are not subsistence peasants,
-# against the reference share; never below the floor, so food counts everywhere.
+# What the next person here is worth: the share of the people who are not subsistence peasants, against the
+# reference share; never below the floor, so food counts everywhere. Read for the province (its store is one
+# pool; pp_prov_subs_share, kept by pp_payback_province each Stored Food refresh), the location until then.
 pp_pb_people_worth = {
 	value = 1
 	if = {
+		limit = { province ?= { has_variable = pp_prov_subs_share } }
+		province ?= { subtract = var:pp_prov_subs_share }
+	}
+	else_if = {
 		limit = { pp_land_bar_population > 0 }
 		subtract = { value = pp_subsistence_peasants divide = pp_land_bar_population }
 	}
@@ -24,6 +29,17 @@ pp_pb_people_worth = {
 	max = 2
 	multiply = 0.7
 	add = 0.3
+}
+
+# Where a fresh farm level is worth building (2026-12-16, Jan: spread farms to land-rich rural sites): idle
+# peasants and arable land left at the site, and fewer farm levels already standing there.
+pp_pb_site_factor = {
+	value = pp_subsistence_peasants
+	divide = 5
+	max = 1
+	multiply = { value = pp_land_bar_left divide = 10 min = 0 max = 1 }
+	add = 0.35
+	multiply = { value = 1 divide = { value = pp_location_farm_building_levels multiply = 0.15 add = 1 } }
 }
 
 # Land improvements (A + B): the location's fill and capacity as the engine counts them.
@@ -1471,7 +1487,7 @@ pp_pb_camel_herders = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_camel_herders
-		add = { value = 1.954 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor }
+		add = { value = 2.014 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor }
 		multiply = 12
 		divide = {
 			value = 1
@@ -1562,8 +1578,8 @@ pp_pb_camel_stud = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:camel_herders } if = { limit = { has_building = building_type:camel_stud } add = pp_pb_now_camel_stud } else = { add = pp_pb_est_camel_stud } subtract = pp_pb_now_camel_herders }
 		else = { add = pp_pb_now_camel_stud }
-		add = { value = 1.954 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor }
-		if = { limit = { has_building = building_type:camel_herders } subtract = { value = 1.954 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor } }
+		add = { value = 2.014 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor }
+		if = { limit = { has_building = building_type:camel_herders } subtract = { value = 2.014 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor } }
 		multiply = 12
 		divide = {
 			value = 1
@@ -2105,6 +2121,7 @@ pp_pb_cattle_farm = {
 		min = 0
 		max = 0.1
 		multiply = 2000
+		multiply = pp_pb_site_factor
 	}
 }
 
@@ -5144,8 +5161,8 @@ pp_pb_enclosed_sheep_walks = {
 		else_if = { limit = { has_building = building_type:sheep_farms } add = pp_pb_now_enclosed_sheep_walks subtract = pp_pb_now_sheep_farms }
 		else = { add = pp_pb_now_enclosed_sheep_walks }
 		add = { value = 1.44 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor }
-		if = { limit = { has_building = building_type:hurdled_sheepcotes } subtract = { value = 1.956 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor } }
-		else_if = { limit = { has_building = building_type:sheep_farms } subtract = { value = 1.954 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor } }
+		if = { limit = { has_building = building_type:hurdled_sheepcotes } subtract = { value = 2.016 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor } }
+		else_if = { limit = { has_building = building_type:sheep_farms } subtract = { value = 2.014 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor } }
 		multiply = 12
 		divide = {
 			value = 1
@@ -7983,8 +8000,8 @@ pp_pb_hurdled_sheepcotes = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:sheep_farms } add = pp_pb_now_hurdled_sheepcotes subtract = pp_pb_now_sheep_farms }
 		else = { add = pp_pb_now_hurdled_sheepcotes }
-		add = { value = 1.956 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor }
-		if = { limit = { has_building = building_type:sheep_farms } subtract = { value = 1.954 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor } }
+		add = { value = 2.016 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor }
+		if = { limit = { has_building = building_type:sheep_farms } subtract = { value = 2.014 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor } }
 		multiply = 12
 		divide = {
 			value = 1
@@ -9494,6 +9511,7 @@ pp_pb_legume_farm = {
 		min = 0
 		max = 0.1
 		multiply = 2000
+		multiply = pp_pb_site_factor
 	}
 }
 
@@ -9942,6 +9960,7 @@ pp_pb_maize_farm = {
 		min = 0
 		max = 0.1
 		multiply = 2000
+		multiply = pp_pb_site_factor
 	}
 }
 
@@ -10829,6 +10848,7 @@ pp_pb_millet_farm = {
 		min = 0
 		max = 0.1
 		multiply = 2000
+		multiply = pp_pb_site_factor
 	}
 }
 
@@ -11606,6 +11626,7 @@ pp_pb_olive_farm = {
 		min = 0
 		max = 0.1
 		multiply = 2000
+		multiply = pp_pb_site_factor
 	}
 }
 
@@ -12535,6 +12556,7 @@ pp_pb_potato_farm = {
 		min = 0
 		max = 0.1
 		multiply = 2000
+		multiply = pp_pb_site_factor
 	}
 }
 
@@ -14277,6 +14299,7 @@ pp_pb_rice_farm = {
 		min = 0
 		max = 0.1
 		multiply = 2000
+		multiply = pp_pb_site_factor
 	}
 }
 
@@ -15647,7 +15670,7 @@ pp_pb_sheep_farms = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_sheep_farms
-		add = { value = 1.954 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor }
+		add = { value = 2.014 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor }
 		multiply = 12
 		divide = {
 			value = 1
@@ -18483,6 +18506,7 @@ pp_pb_wheat_farm = {
 		min = 0
 		max = 0.1
 		multiply = 2000
+		multiply = pp_pb_site_factor
 	}
 }
 

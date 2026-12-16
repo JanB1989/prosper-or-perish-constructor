@@ -223,6 +223,7 @@ pp_cg_cut_pp_cg_land_works_10 = { value = 0 subtract = modifier:pp_cg_land_works
 pp_cg_cut_pp_cg_land_works_11 = { value = 0 subtract = modifier:pp_cg_land_works_11_price_cost_modifier min = 0 max = 0.75 }
 pp_cg_cut_pp_cg_land_works_12 = { value = 0 subtract = modifier:pp_cg_land_works_12_price_cost_modifier min = 0 max = 0.75 }
 pp_cg_cut_pp_cg_land_works_13 = { value = 0 subtract = modifier:pp_cg_land_works_13_price_cost_modifier min = 0 max = 0.75 }
+pp_cg_cut_pp_cg_land_works_14 = { value = 0 subtract = modifier:pp_cg_land_works_14_price_cost_modifier min = 0 max = 0.75 }
 pp_cg_cut_pp_cg_land_works_1 = { value = 0 subtract = modifier:pp_cg_land_works_1_price_cost_modifier min = 0 max = 0.75 }
 pp_cg_cut_pp_cg_land_works_2 = { value = 0 subtract = modifier:pp_cg_land_works_2_price_cost_modifier min = 0 max = 0.75 }
 pp_cg_cut_pp_cg_land_works_3 = { value = 0 subtract = modifier:pp_cg_land_works_3_price_cost_modifier min = 0 max = 0.75 }
@@ -354,6 +355,7 @@ pp_cp_cut = {
 	else_if = { limit = { pp_cg_on_pp_cg_land_works_11 = yes } owner ?= { add = pp_cg_cut_pp_cg_land_works_11 } }
 	else_if = { limit = { pp_cg_on_pp_cg_land_works_12 = yes } owner ?= { add = pp_cg_cut_pp_cg_land_works_12 } }
 	else_if = { limit = { pp_cg_on_pp_cg_land_works_13 = yes } owner ?= { add = pp_cg_cut_pp_cg_land_works_13 } }
+	else_if = { limit = { pp_cg_on_pp_cg_land_works_14 = yes } owner ?= { add = pp_cg_cut_pp_cg_land_works_14 } }
 	else_if = { limit = { pp_cg_on_pp_cg_land_works_1 = yes } owner ?= { add = pp_cg_cut_pp_cg_land_works_1 } }
 	else_if = { limit = { pp_cg_on_pp_cg_land_works_2 = yes } owner ?= { add = pp_cg_cut_pp_cg_land_works_2 } }
 	else_if = { limit = { pp_cg_on_pp_cg_land_works_3 = yes } owner ?= { add = pp_cg_cut_pp_cg_land_works_3 } }

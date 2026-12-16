@@ -27,8 +27,24 @@ TRY_INJECT:paschal_cycle = {
 # farmland); each former capacity % became a peasant food consumption cut at half its size, rounded to whole percent
 # (-3/-3/-3/-4/-4/-5). Cut to a third of that the same evening (-1/-1/-1/-1/-1/-2): the full cut grew the world to
 # 1.39 bn by 1837 (run 3f8fec0a; the runs before it 1.01-1.08 bn); Jan's target is about 1 bn.
+# Asian food set (2026-12-16, Jan): South, East and South East Asia stand far below their history in every run (East
+# Asia about -300 M in 1837) while the Middle East stands at twice its own. Fertile Lands -0.05 (-0.01) and only for
+# countries whose first capital lies in those three; vanilla gave it to all of Asia, so the Middle East and Central
+# Asia lose it. Holy Rivers (pp_empty_advance_effects.txt) and Vegetarianism get -0.02 for peasants on top.
 TRY_INJECT:fertile_lands = {
-	global_peasants_food_consumption = -0.01   # was global_population_capacity_modifier = 0.05
+	potential = {
+		original_capital ?= {
+			OR = {
+				sub_continent = sub_continent:south_asia
+				sub_continent = sub_continent:east_asia
+				sub_continent = sub_continent:south_east_asia
+			}
+		}
+	}
+	global_peasants_food_consumption = -0.05   # was global_population_capacity_modifier = 0.05
+}
+TRY_INJECT:vegetarianism = {
+	global_peasants_food_consumption = -0.02
 }
 # Serfdom: keep the food-pressure change without broad per-good output bonuses
 TRY_INJECT:serfdom = {

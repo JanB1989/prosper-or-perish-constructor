@@ -1184,6 +1184,7 @@ REPLACE:holy_rivers = {
 	requires = confessionalism_advance
 	global_rice_output_modifier = 0.05
 	global_fish_output_modifier = 0.05
+	global_peasants_food_consumption = -0.02
 }
 
 REPLACE:nav_an_industrious_folk = {
@@ -1291,6 +1292,7 @@ REPLACE:vegetarianism = {
 	}
 	global_pop_food_consumption = -0.05
 	requires = confessionalism_advance
+	global_peasants_food_consumption = -0.02
 }
 
 REPLACE:zmw_elected_administrators = {
@@ -3180,12 +3182,18 @@ REPLACE:chinampas = {
 
 REPLACE:fertile_lands = {
 	age = age_2_renaissance
-	potential = {
-		original_capital ?= { continent = continent:asia }
-	}
 	global_monthly_food_modifier = monthly_food_productivity_weak_bonus
 	requires = renaissance_advance
-	global_peasants_food_consumption = -0.01
+	potential = {
+		original_capital ?= {
+			OR = {
+				sub_continent = sub_continent:south_asia
+				sub_continent = sub_continent:east_asia
+				sub_continent = sub_continent:south_east_asia
+			}
+		}
+	}
+	global_peasants_food_consumption = -0.05
 }
 
 REPLACE:greek_group_hesychast_traditions_advance = {

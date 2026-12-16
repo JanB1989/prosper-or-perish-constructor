@@ -51,6 +51,7 @@ TRY_INJECT:cba_irrigation_of_southern_kanto = {
 TRY_INJECT:holy_rivers = {
 	global_rice_output_modifier = 0.05
 	global_fish_output_modifier = 0.05
+	global_peasants_food_consumption = -0.02   # Asian food set, 2026-12-16 (pp_prosperity_advances_adjustments.txt)
 }
 TRY_INJECT:sic_licentia_populandi = {
 	global_wheat_output_modifier = 0.1

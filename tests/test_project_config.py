@@ -1638,8 +1638,8 @@ def test_water_control_capacity_buildings_use_scaled_gold_prices() -> None:
         "field_management_convertible": ("pp_field_management_convertible_price", 800.0),
         "field_management_improved": ("pp_field_management_improved_price", 1156.0),
         "field_drainage": ("pp_field_drainage_price", 255.0),
-        "irrigated_fields": ("pp_irrigated_fields_price", 700.0),
-        "paddy_water_control": ("pp_paddy_water_control_price", 700.0),
+        "irrigated_fields": ("pp_irrigated_fields_price", 420.0),   # x0.6 2026-12-16
+        "paddy_water_control": ("pp_paddy_water_control_price", 420.0),   # x0.6 2026-12-16
         "qanats": ("pp_qanats_price", 289.0),
         "aqueduct_system": ("expand_aqueduct_system", 1000.0),
     }
@@ -2640,7 +2640,7 @@ def test_prosperity_advances_cut_peasant_food_consumption_without_capacity_or_go
     # the same day after run 669f8e8e (mid game above its band): new world crops none (-0.01), rotherham -0.15;
     # 2026-12-05 (food test set F2, fitted on the class simulator): rotherham -0.25
     expected_consumption = {
-        "TRY_INJECT:fertile_lands": -0.01,
+        "TRY_INJECT:fertile_lands": -0.05,   # 2026-12-16 (Jan): Asian food set, South / East / South East Asia only
         "TRY_INJECT:food_advance_renaissance": -0.01,
         "TRY_INJECT:food_advance_absolutism": -0.03,
         "TRY_INJECT:rotherham_plough": -0.25,

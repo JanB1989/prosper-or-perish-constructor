@@ -5248,7 +5248,7 @@ pp_pb_field_management = {
 		}
 		divide = {
 			value = 1
-			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_8 }
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_9 }
 			min = 0.25
 			multiply = 1470
 		}
@@ -5273,7 +5273,7 @@ pp_pb_field_management_convertible = {
 		}
 		divide = {
 			value = 1
-			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_9 }
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_10 }
 			min = 0.25
 			multiply = 1680
 		}
@@ -5298,7 +5298,7 @@ pp_pb_field_management_improved = {
 		}
 		divide = {
 			value = 1
-			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_12 }
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_13 }
 			min = 0.25
 			multiply = 2430
 		}
@@ -8521,9 +8521,9 @@ pp_pb_irrigated_fields = {
 		}
 		divide = {
 			value = 1
-			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_8 }
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_7 }
 			min = 0.25
-			multiply = 1470
+			multiply = 880
 		}
 		min = 0
 		max = 0.1
@@ -8745,7 +8745,7 @@ pp_pb_jiangnan_canal_network = {
 		}
 		divide = {
 			value = 1
-			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_10 }
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_11 }
 			min = 0.25
 			multiply = 1720
 		}
@@ -8768,7 +8768,7 @@ pp_pb_jiangnan_hill_terraces = {
 		}
 		divide = {
 			value = 1
-			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_13 }
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_14 }
 			min = 0.25
 			multiply = 3735
 		}
@@ -8791,7 +8791,7 @@ pp_pb_khmer_baray = {
 		}
 		divide = {
 			value = 1
-			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_12 }
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_13 }
 			min = 0.25
 			multiply = 2430
 		}
@@ -8934,7 +8934,7 @@ pp_pb_land_clearance = {
 		}
 		divide = {
 			value = 1
-			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_7 }
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_8 }
 			min = 0.25
 			multiply = 935
 		}
@@ -11508,9 +11508,9 @@ pp_pb_paddy_water_control = {
 		}
 		divide = {
 			value = 1
-			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_8 }
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_7 }
 			min = 0.25
-			multiply = 1470
+			multiply = 880
 		}
 		min = 0
 		max = 0.1

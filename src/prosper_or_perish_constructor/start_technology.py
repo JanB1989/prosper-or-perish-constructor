@@ -578,6 +578,8 @@ def _replace_body(adv: Advance, *, level: int | None, requires: list[str] | None
         return index + 1 >= len(adv.body) or adv.body[index + 1].key not in lead
 
     for index, stmt in enumerate(adv.body):
+        if stmt.key == "potential" and any(later.key == "potential" for later in adv.body[index + 1:]):
+            continue   # an inject that sets its own potential narrows who gets the advance: the last one stands alone
         if stmt.key == LEVEL_KEY:
             if level is None:
                 raise StartTechnologyError(f"{adv.key}: a REPLACE without a level of an advance that carries one")

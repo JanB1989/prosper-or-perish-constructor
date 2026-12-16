@@ -192,7 +192,10 @@ def test_moved_advances_hang_under_an_institution_root_of_their_age(result: it.P
 
 def test_only_the_requires_of_a_block_change(result: it.Plan, before: dict[str, st.Advance], after: dict[str, st.Advance]) -> None:
     def without_requires(adv: st.Advance) -> list[str]:
-        return [st._flat(s) if s.is_block else f"{s.key} {s.op} {s.value}" for s in adv.body if s.key not in ("requires", "depth")]
+        # an inject that sets its own potential stands alone: the block keeps only the last one (Fertile Lands, 2026-12-16)
+        body = [s for i, s in enumerate(adv.body)
+                if not (s.key == "potential" and any(later.key == "potential" for later in adv.body[i + 1:]))]
+        return [st._flat(s) if s.is_block else f"{s.key} {s.op} {s.value}" for s in body if s.key not in ("requires", "depth")]
 
     for key in result.blocks:
         assert without_requires(after[key]) == without_requires(before[key]), key

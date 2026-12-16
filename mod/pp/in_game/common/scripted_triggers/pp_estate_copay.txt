@@ -44,19 +44,20 @@ pp_cg_on_pp_cg_hospitals_1 = { OR = { building_type = building_type:darussifa bu
 pp_cg_on_pp_cg_hospitals_2 = { OR = { building_type = building_type:ribat } }
 pp_cg_on_pp_cg_hospitals_3 = { OR = { building_type = building_type:lazaretto } }
 pp_cg_on_pp_cg_hospitals_4 = { OR = { building_type = building_type:incamisana } }
-pp_cg_on_pp_cg_land_works_10 = { OR = { building_type = building_type:jiangnan_canal_network } }
-pp_cg_on_pp_cg_land_works_11 = { OR = { building_type = building_type:aqueduct_system } }
-pp_cg_on_pp_cg_land_works_12 = { OR = { building_type = building_type:field_management_improved building_type = building_type:khmer_baray } }
-pp_cg_on_pp_cg_land_works_13 = { OR = { building_type = building_type:jiangnan_hill_terraces } }
+pp_cg_on_pp_cg_land_works_10 = { OR = { building_type = building_type:field_management_convertible } }
+pp_cg_on_pp_cg_land_works_11 = { OR = { building_type = building_type:jiangnan_canal_network } }
+pp_cg_on_pp_cg_land_works_12 = { OR = { building_type = building_type:aqueduct_system } }
+pp_cg_on_pp_cg_land_works_13 = { OR = { building_type = building_type:field_management_improved building_type = building_type:khmer_baray } }
+pp_cg_on_pp_cg_land_works_14 = { OR = { building_type = building_type:jiangnan_hill_terraces } }
 pp_cg_on_pp_cg_land_works_1 = { OR = { building_type = building_type:windmill } }
 pp_cg_on_pp_cg_land_works_2 = { OR = { building_type = building_type:terraces } }
 pp_cg_on_pp_cg_land_works_3 = { OR = { building_type = building_type:field_drainage } }
 pp_cg_on_pp_cg_land_works_4 = { OR = { building_type = building_type:bund building_type = building_type:qanats } }
 pp_cg_on_pp_cg_land_works_5 = { OR = { building_type = building_type:irrigation_systems } }
 pp_cg_on_pp_cg_land_works_6 = { OR = { building_type = building_type:polders } }
-pp_cg_on_pp_cg_land_works_7 = { OR = { building_type = building_type:land_clearance } }
-pp_cg_on_pp_cg_land_works_8 = { OR = { building_type = building_type:field_management building_type = building_type:irrigated_fields building_type = building_type:paddy_water_control } }
-pp_cg_on_pp_cg_land_works_9 = { OR = { building_type = building_type:field_management_convertible } }
+pp_cg_on_pp_cg_land_works_7 = { OR = { building_type = building_type:irrigated_fields building_type = building_type:paddy_water_control } }
+pp_cg_on_pp_cg_land_works_8 = { OR = { building_type = building_type:land_clearance } }
+pp_cg_on_pp_cg_land_works_9 = { OR = { building_type = building_type:field_management } }
 pp_cg_on_pp_cg_learned_crafts_1 = { OR = { building_type = building_type:apothecary building_type = building_type:dyes_guild building_type = building_type:paper_guild } }
 pp_cg_on_pp_cg_learned_crafts_2 = { OR = { building_type = building_type:paper_workshop building_type = building_type:printing_press_shop } }
 pp_cg_on_pp_cg_learned_crafts_3 = { OR = { building_type = building_type:dyes_workshop } }
@@ -165,6 +166,7 @@ pp_cp_is_nobles_building = {
 		pp_cg_on_pp_cg_land_works_11 = yes
 		pp_cg_on_pp_cg_land_works_12 = yes
 		pp_cg_on_pp_cg_land_works_13 = yes
+		pp_cg_on_pp_cg_land_works_14 = yes
 		pp_cg_on_pp_cg_land_works_1 = yes
 		pp_cg_on_pp_cg_land_works_2 = yes
 		pp_cg_on_pp_cg_land_works_3 = yes

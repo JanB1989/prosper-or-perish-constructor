@@ -2461,3 +2461,11 @@ pp_cg_settlements_2_price_cost_modifier={
 		category=country
 	}
 }
+
+pp_cg_land_works_14_price_cost_modifier={
+	color=bad
+	percent=yes
+	game_data={
+		category=country
+	}
+}

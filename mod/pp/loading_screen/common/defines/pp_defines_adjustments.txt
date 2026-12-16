@@ -320,7 +320,10 @@ NCountry = {
 	MERCHANT_DISTANCE_COST_DIVISOR = 300 # 800 vanilla, 200 on 2026-11-24
 	# 2026-11-29 (Jan): run 0f0a5482, a trade counted 25 / (25 + 5 x route cost), about 2 % for Aden-Alexandria, so
 	# trade barely carried institutions (Scientific Revolution in 0 % of South and East Asia by 1837).
-	INSTITUTION_TRADE_SPREAD_RANGE_HALFCOST = 50 # 25
+	# 2026-12-16 (Jan, run a3a021fe, with the trade missions): 50 -> 100. Every long route counts about twice as much, the
+	# mix stays hop by hop (about 60 % of what reaches Asia over routes below cost 200, under 1 % over 700+). Spread model:
+	# Scientific Revolution in East Asia's centres about 1807 (never), South Asia 1747 (1837); Europe 10-25 years earlier.
+	INSTITUTION_TRADE_SPREAD_RANGE_HALFCOST = 100 # 25 vanilla, 50 on 2026-11-29
 	# 2026-12-09 (Jan: more people in North America earlier, so the colonies can start farms): a colonial charter takes
 	# an empty location (natives people near 0) at 1,500 settlers instead of 1,000 (2,000 for an hour). Migration flows only while
 	# a charter runs and ends when the location is taken, so each new colony starts with half again the settlers and new

@@ -1,30 +1,25 @@
-"""Little Ice Age by region and good (2026-12-16, Jan: "hit the regions that were historically hit, and by roughly the
-magnitude they deserve").
+"""Little Ice Age per location (2026-12-16, Jan: "hit the regions that were historically hit, by roughly the magnitude
+they deserve"; then "why do you directly target regions ... the cause was obviously distance to equator or winter").
 
-Vanilla's situation ``little_ice_age`` (1645 to 1715, the Maunder Minimum) gives ``harsh_winters_modifier`` to every
-location of 38 regions, from Iberia to Japan and Mesoamerica; PP had turned that modifier into flat crop output cuts
-(wheat and millet -0.38, rice -0.30 ...), the same everywhere. Measured on run 606e3392 (5-year saves, market supply
-against the recipes' nominal output): -25 % to -37 % wheat, about -27 % rice for 70 years, in Normandy as in Jiangnan.
-East Asia's growth stopped for the whole window (+0.2 %/yr before and after, 0.0 during), Europe's did not move: the cut
-reaches food only through the staple market (kitchens, Yards, Taverns buy the crop), and Asian stores are thinner.
+Vanilla's situation ``little_ice_age`` (1645 to after 1715, the Maunder Minimum) gave ``harsh_winters_modifier`` to every
+location of 38 regions; PP had made that a flat crop cut (wheat -0.38 ...), which cost 13 % of staple output in W Europe
+and China and 20 % in Korea for 70 years (runs 606e3392, 09e2dc7e).
 
-This pass writes a same-path copy of vanilla's ``situations/little_ice_age.txt`` that gives each location the modifier
-of its ZONE instead (``config/little_ice_age.toml``): a zone is a list of game regions, optionally narrowed to
-climates, with the average share of each good's output the period cost there (``loss``, percent, from the historical
-research in ``pp_workspace/little_ice_age/research``). A location takes the first zone in file order that matches it.
+Now every location has its own two numbers in ``config/little_ice_age_locations.csv`` (written by
+``tools/little_ice_age_climate.py`` from climate reconstructions; method and sources in ``config/little_ice_age.toml``
+and the tool): ``cold`` and ``dry``, the % of grain output the window cost there from extra cold-crisis years and from
+drought, negative = a gain. Each good's loss is a mix of the two (``[goods.<good>]``: grain 1 / 1, frost crops 5.25 x
+the cold term, cold-water fish 3.46 x it at the cold margin only).
 
-A goods output modifier adds to the location's other output modifiers (raw material bonus, World Builder climate rows,
-level scaling, store curve, sites, advances), so a line L takes L / (1 + S) of the output. 1 + S per zone and good is
-MEASURED (``config/little_ice_age_multipliers.csv``, written by ``tools/little_ice_age_multipliers.py``): until
-2026-12-16 every location of vanilla's 38 regions had the same lines for the 70 years, so the runs show the cut each
-line really made per zone (5-year saves, market output against the recipes' output, trend plus a step inside the
-window), and 1 + S = old line / cut; zones the old rule did not reach, and noisy ones, lean on the good's pooled value.
-Line = loss / 100 x that multiplier, so the zone loses its researched share in the game.
-
-Timing stays vanilla's (the situation's start and end are the historical Maunder Minimum, not a date the run decides).
-Zones with ``cold = true`` get vanilla's extended winter on their regions' areas: the engine's winter, vanilla's
-winter events and the three situation actions read it. Drought zones get the modifier only. ``harsh_winters_modifier``
-is no longer given. Vanilla's events and actions run as before.
+The mod holds the lines for ONE percent of each term in a few location modifiers (``pp_lia_cold``, ``pp_lia_cold_gain``,
+``pp_lia_dry``, ``pp_lia_dry_gain``, and ``_margin`` twins for goods only the cold margin loses); the situation's start
+gives each location the ones it needs at its own ``size`` (``add_location_modifier`` with ``size``, as
+``pp_subsistence_land``), once, from the scripted effect ``pp_lia_apply_locations``. A goods output modifier adds to the
+location's other output modifiers, so a line L takes L / (1 + S) of the output; 1 + S per good is MEASURED
+(``config/little_ice_age_multipliers.csv``, ``*`` rows, ``tools/little_ice_age_multipliers.py``), and a line per one
+percent is -0.01 x that. Locations whose loss reaches ``hit_from`` carry the variable ``pp_lia_hit`` (tooltip, map
+colour, the situation's visibility); areas whose mean cold term reaches ``winter_from`` get vanilla's extended winter
+(the engine's winter, vanilla's winter events and the three situation actions read it).
 
 ``tests/little_ice_age_vanilla_pins.csv`` holds a hash of the vanilla file; a test fails when vanilla changes it
 (``ppc little-ice-age pin`` after review).
@@ -35,22 +30,28 @@ from __future__ import annotations
 import csv
 import hashlib
 import tomllib
+from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
 MOD_FOLDER = "pp"
 CONFIG = Path("config") / "little_ice_age.toml"
+LOCATIONS = Path("config") / "little_ice_age_locations.csv"
 MULTIPLIERS = Path("config") / "little_ice_age_multipliers.csv"
 VANILLA = Path("in_game/common/situations/little_ice_age.txt")
 SITUATION = VANILLA  # same-path copy
 MODIFIERS = Path("main_menu/common/static_modifiers/pp_little_ice_age_modifiers.txt")
 TRIGGERS = Path("in_game/common/scripted_triggers/pp_little_ice_age_triggers.txt")
+EFFECTS = Path("in_game/common/scripted_effects/pp_little_ice_age_effects.txt")
 LOC = Path("main_menu/localization/english/pp_little_ice_age_l_english.yml")
 PINS_PATH = Path("tests") / "little_ice_age_vanilla_pins.csv"
 HEADER = ("# PP: written by `uv run ppc little-ice-age apply` (src/prosper_or_perish_constructor/little_ice_age.py) "
-          "from config/little_ice_age.toml; do not edit.")
-DECIMALS = 3
+          "from config/little_ice_age.toml and config/little_ice_age_locations.csv; do not edit.")
+DECIMALS = 5
 TRIGGER = "pp_lia_affected_location"
+EFFECT = "pp_lia_apply_locations"
+HIT = "pp_lia_hit"
+TERMS = ("cold", "cold_temperate", "dry")
 
 
 class LiaError(ValueError):
@@ -58,137 +59,198 @@ class LiaError(ValueError):
 
 
 @dataclass(frozen=True)
-class Zone:
+class Good:
     key: str
-    name: str
-    desc: str
-    regions: tuple[str, ...]
-    areas: tuple[str, ...]
-    climates: tuple[str, ...]
-    cold: bool
-    loss: dict[str, float]
+    weights: dict[str, float]
+    only_cold_margin: bool
+
+
+@dataclass(frozen=True)
+class Location:
+    tag: str
+    area: str
+    cold: float
+    cold_temperate: float
+    dry: float
+    cold_margin: bool
 
     @property
-    def modifier(self) -> str:
-        return f"pp_lia_{self.key}"
-
-    def lines(self, multipliers: dict[tuple[str, str], float]) -> list[tuple[str, float]]:
-        out = []
-        for good, loss in self.loss.items():
-            value = round(-loss / 100 * factor(multipliers, self.key, good), DECIMALS)
-            if value:
-                out.append((good, value))
-        return out
-
-
-def factor(multipliers: dict[tuple[str, str], float], zone: str, good: str) -> float:
-    try:
-        return multipliers[(zone, good)]
-    except KeyError:
-        raise LiaError(f"no measured multiplier for {zone} / {good}: run uv run python tools/little_ice_age_multipliers.py") from None
+    def grain(self) -> float:
+        return self.cold + self.dry
 
 
 @dataclass
 class Config:
-    zones: list[Zone]
-    multiplier: dict[tuple[str, str], float]
+    goods: dict[str, Good]
+    multiplier: dict[str, float]
+    locations: list[Location]
+    round: float
+    hit_from: float
+    winter_from: float
 
 
 @dataclass
 class Result:
-    zones: list[Zone] = field(default_factory=list)
+    config: Config | None = None
     changed: list[Path] = field(default_factory=list)
     generated: dict[Path, bytes] = field(default_factory=dict)
 
 
 def load(repo: Path) -> Config:
-    with (Path(repo) / CONFIG).open("rb") as handle:
+    repo = Path(repo)
+    with (repo / CONFIG).open("rb") as handle:
         raw = tomllib.load(handle)
-    zones = []
-    for key, z in raw.get("zones", {}).items():
-        zone = Zone(
-            key=key, name=z["name"], desc=z["desc"], regions=tuple(z.get("regions", ())), areas=tuple(z.get("areas", ())),
-            climates=tuple(z.get("climates", ())), cold=bool(z.get("cold", False)),
-            loss={g: float(v) for g, v in z.get("loss", {}).items()})
-        if not zone.regions and not zone.areas:
-            raise LiaError(f"zone {key}: no regions and no areas")
-        zones.append(zone)
-    return Config(zones=zones, multiplier=read_multipliers(repo))
+    goods = {}
+    for k, g in raw.get("goods", {}).items():
+        unknown = set(g) - set(TERMS) - {"only_cold_margin"}
+        if unknown:
+            raise LiaError(f"goods.{k}: unknown keys {sorted(unknown)}")
+        goods[k] = Good(k, {t: float(g[t]) for t in TERMS if g.get(t)}, bool(g.get("only_cold_margin", False)))
+    mod = raw["mod"]
+    return Config(goods=goods, multiplier=read_multipliers(repo), locations=read_locations(repo, float(mod["round"])),
+                  round=float(mod["round"]), hit_from=float(mod["hit_from"]), winter_from=float(mod["winter_from"]))
 
 
-def read_multipliers(repo: Path) -> dict[tuple[str, str], float]:
-    """``config/little_ice_age_multipliers.csv`` (tools/little_ice_age_multipliers.py): 1 + the location's other
-    output modifiers of the good, as the zone's old cut in the runs measured it; empty before the tool first ran."""
+def read_multipliers(repo: Path) -> dict[str, float]:
+    """The ``*`` rows of ``config/little_ice_age_multipliers.csv``: 1 + the location's other output modifiers of the
+    good, as the old flat lines' real cut in the runs measured it, pooled over the regions they hit."""
     path = Path(repo) / MULTIPLIERS
     if not path.is_file():
         return {}
     with path.open(encoding="utf-8") as handle:
         rows = csv.DictReader(line for line in handle if not line.startswith("#"))
-        return {(r["zone"], r["good"]): float(r["multiplier"]) for r in rows}
+        return {r["good"]: float(r["multiplier"]) for r in rows if r["zone"] == "*"}
+
+
+def _step(value: float, step: float) -> float:
+    return round(round(value / step) * step, 4)
+
+
+def read_locations(repo: Path, step: float) -> list[Location]:
+    path = Path(repo) / LOCATIONS
+    with path.open(encoding="utf-8") as handle:
+        rows = csv.DictReader(line for line in handle if not line.startswith("#"))
+        return [Location(r["location"], r["area"], _step(float(r["cold"]), step),
+                         _step(float(r["cold_temperate"]), step), _step(float(r["dry"]), step),
+                         r["cold_margin"] == "true") for r in rows]
+
+
+def factor(config: Config, good: str) -> float:
+    try:
+        return config.multiplier[good]
+    except KeyError:
+        raise LiaError(f"no measured multiplier for {good}: run uv run python tools/little_ice_age_multipliers.py") from None
+
+
+def modifier_name(term: str, gain: bool, margin: bool) -> str:
+    return f"pp_lia_{term}{'_margin' if margin else ''}{'_gain' if gain else ''}"
+
+
+def modifier_lines(config: Config, term: str, gain: bool, margin: bool) -> list[tuple[str, float]]:
+    """Lines of one modifier: for one percent of the term, the goods whose margin flag matches."""
+    out = []
+    for good in config.goods.values():
+        weight = good.weights.get(term, 0.0)
+        if not weight or good.only_cold_margin != margin:
+            continue
+        out.append((good.key, round((1 if gain else -1) * weight / 100 * factor(config, good.key), DECIMALS)))
+    return out
+
+
+def modifiers(config: Config) -> list[tuple[str, str, bool, bool]]:
+    """(name, term, gain, margin) of every modifier that has lines."""
+    return [(modifier_name(t, g, m), t, g, m) for t in TERMS for m in (False, True) for g in (False, True)
+            if modifier_lines(config, t, g, m)]
+
+
+def applied(config: Config, loc: Location) -> list[tuple[str, float]]:
+    """The modifiers a location takes and their sizes (percent of the term)."""
+    out = []
+    for name, term, gain, margin in modifiers(config):
+        value = getattr(loc, term)
+        if margin and not loc.cold_margin:
+            continue
+        if value and (value < 0) == gain:
+            out.append((name, abs(value)))
+    return out
+
+
+def good_loss(config: Config, loc: Location, good: str) -> float:
+    """The share (%) of the good's output the location loses in the game (what the lines aim at)."""
+    g = config.goods[good]
+    if g.only_cold_margin and not loc.cold_margin:
+        return 0.0
+    return sum(w * getattr(loc, t) for t, w in g.weights.items())
+
+
+def winter_areas(config: Config) -> list[str]:
+    cold = defaultdict(list)
+    for loc in config.locations:
+        if loc.area:
+            cold[loc.area].append(loc.cold)
+    return sorted(a for a, v in cold.items() if sum(v) / len(v) >= config.winter_from)
 
 
 # ------------------------------------------------------------------------------------------------------- the text
 
-def _fmt(value: float) -> str:
-    return f"{value:.{DECIMALS}f}".rstrip("0").rstrip(".")
+def _fmt(value: float, decimals: int = DECIMALS) -> str:
+    return f"{value:.{decimals}f}".rstrip("0").rstrip(".")
 
 
-def zone_of(config: Config, area: str, region: str, climate: str | None) -> str | None:
-    """The zone a location takes: the first in file order whose regions or areas hold it (and climates, if set)."""
-    for zone in config.zones:
-        if (region in zone.regions or area in zone.areas) and (not zone.climates or climate in zone.climates):
-            return zone.key
-    return None
+TITLES = {  # (loss, gain)
+    "cold": ("Bitter Years", "Milder Years"),
+    "cold_temperate": ("Killing Frosts", "Milder Winters"),
+    "dry": ("Droughts", "Wetter Summers"),
+}
+DESCRIPTIONS = {
+    "cold": ("More bitter years than in the centuries around them: late springs, early frosts and long winters",
+             "Fewer bitter years than in the centuries around them"),
+    "cold_temperate": ("Hard winters and late frosts kill vines and orchard trees more often than in the centuries "
+                       "around them", "Fewer killing frosts than in the centuries around them"),
+    "dry": ("Drier summers than in the centuries around them", "Wetter summers than in the centuries around them"),
+}
+
 
 def modifiers_text(config: Config) -> str:
-    out = [HEADER, ""]
-    for zone in config.zones:
-        out.append(f"{zone.modifier} = {{")
-        out.append("\tgame_data = {")
-        out.append("\t\tcategory = location")
-        out.append("\t}")
-        for good, value in zone.lines(config.multiplier):
-            out.append(f"\tlocal_{good}_output_modifier = {_fmt(value)}"
-                       f" # {zone.loss[good]:g} % of output x {factor(config.multiplier, zone.key, good):g}")
-        out.append("}")
-        out.append("")
+    out = [HEADER, "# Lines for ONE percent of the term; each location takes the modifier at its own size.", ""]
+    for name, term, gain, margin in modifiers(config):
+        out += [f"{name} = {{", "\tgame_data = {", "\t\tcategory = location", "\t}"]
+        for good, value in modifier_lines(config, term, gain, margin):
+            weight = config.goods[good].weights[term]
+            out.append(f"\tlocal_{good}_output_modifier = {_fmt(value)} # {weight:g} % x {factor(config, good):g}")
+        out += ["}", ""]
     return "\n".join(out)
 
 
 def triggers_text(config: Config) -> str:
-    body = "\n".join(f"\t\thas_location_modifier = {zone.modifier}" for zone in config.zones)
-    return (f"{HEADER}\n\n# A location the Little Ice Age hits (any zone's modifier).\n{TRIGGER} = {{\n\tOR = {{\n{body}\n"
-            "\t}\n}\n")
+    return (f"{HEADER}\n\n# A location the Little Ice Age hits (its grain loss reaches [mod] hit_from).\n"
+            f"{TRIGGER} = {{\n\thas_variable = {HIT}\n}}\n")
+
+
+def effects_text(config: Config) -> str:
+    out = [HEADER, "# Once, at the situation's start: each location its modifiers at its own size.", f"{EFFECT} = {{"]
+    for loc in sorted(config.locations, key=lambda l: l.tag):
+        parts = [f"add_location_modifier = {{ modifier = {name} mode = replace years = -1 size = {_fmt(size, 4)} }}"
+                 for name, size in applied(config, loc)]
+        if loc.grain >= config.hit_from:
+            parts.append(f"set_variable = {HIT}")
+        if parts:
+            out.append(f"\tlocation:{loc.tag} ?= {{ {' '.join(parts)} }}")
+    out.append("}")
+    return "\n".join(out) + "\n"
 
 
 def on_start_block(config: Config) -> str:
-    """Zones in file order; a location an earlier zone took is skipped (first zone that matches wins)."""
-    lines = []
-    winter: list[str] = []
-    for zone in config.zones:
-        lines.append(f"\t\t# {zone.name}")
-        cond = ["is_ownable = yes"]
-        if zone.climates:
-            cond.append("OR = { " + " ".join(f"climate = {c}" for c in zone.climates) + " }")
-        cond.append(f"NOT = {{ {TRIGGER} = yes }}")
-        body = (f"every_location_in_area = {{ limit = {{ {' '.join(cond)} }} "
-                f"add_location_modifier = {{ modifier = {zone.modifier} mode = add_and_extend years = -1 }} }}")
-        for area in zone.areas:
-            lines.append(f"\t\tarea:{area}_area = {{ {body} }}")
-        for region in zone.regions:
-            lines.append(f"\t\tregion:{region}_region = {{ every_area_in_region = {{ {body} }} }}")
-        if zone.cold:
-            winter += [f"\t\tarea:{a}_area = {{ add_extended_winter = this }}" for a in zone.areas]
-            winter += [f"\t\tregion:{r}_region = {{ every_area_in_region = {{ add_extended_winter = this }} }}"
-                       for r in zone.regions]
-    winter = list(dict.fromkeys(winter))
-    return ("\t\t# PP: extended winter where the zone is a cold one (config/little_ice_age.toml, cold = true)\n"
-            + "\n".join(winter) + "\n\t\t# PP: each location its zone's modifier (first zone that matches)\n" + "\n".join(lines))
+    winter = "\n".join(f"\t\tarea:{a}_area ?= {{ add_extended_winter = this }}" for a in winter_areas(config))
+    return ("\t\t# PP: extended winter where the area's mean cold term reaches [mod] winter_from "
+            "(config/little_ice_age.toml)\n" + winter
+            + f"\n\t\t# PP: each location its own loss (config/little_ice_age_locations.csv)\n\t\t{EFFECT} = yes")
 
 
 def on_ended_block(config: Config) -> str:
-    removes = "\n".join(f"\t\t\t\tremove_location_modifier = {zone.modifier}" for zone in config.zones)
+    removes = "\n".join(f"\t\t\t\tremove_location_modifier = {name}" for name, *_ in modifiers(config))
     return ("\t\tevery_area = {\n\t\t\tevery_location_in_area = {\n" + removes
+            + f"\n\t\t\t\tremove_variable ?= {HIT}"
             + "\n\t\t\t\tremove_location_modifier = harsh_winters_modifier # saves started on vanilla's rule\n"
             "\t\t\t}\n\t\t\tremove_extended_winter = this \n\t\t} ")
 
@@ -236,9 +298,11 @@ def _yml(value: str) -> str:
 
 def loc_text(config: Config) -> str:
     out = ["﻿l_english:"]
-    for zone in config.zones:
-        out.append(f' {zone.modifier}: "{_yml(zone.name)}"')
-        out.append(f' {zone.modifier}_desc: "{_yml(zone.desc)}"')
+    for name, term, gain, margin in modifiers(config):
+        title = "Little Ice Age: " + TITLES[term][gain] + (" at Sea" if margin else "")
+        desc = DESCRIPTIONS[term][gain]
+        out.append(f' {name}: "{_yml(title)}"')
+        out.append(f' {name}_desc: "{_yml(desc)}."')
     out.append(' pp_lia_affected_tt: "This location suffers the colder, less reliable seasons of the Little Ice Age."')
     out.append(' PP_LIA_LEGEND: "Little Ice Age"')
     return "\n".join(out) + "\n"
@@ -256,11 +320,12 @@ def _game_root(repo: Path, project: Path, vanilla_root: Path | None) -> Path:
 def plan(repo: Path, game_root: Path) -> Result:
     config = load(repo)
     vanilla = (game_root / VANILLA).read_text(encoding="utf-8-sig")
-    result = Result(zones=config.zones)
+    result = Result(config=config)
     result.generated = {
         SITUATION: situation_text(config, vanilla).encode("utf-8"),
         MODIFIERS: ("﻿" + modifiers_text(config)).encode("utf-8"),
         TRIGGERS: ("﻿" + triggers_text(config)).encode("utf-8"),
+        EFFECTS: ("﻿" + effects_text(config)).encode("utf-8"),
         LOC: loc_text(config).encode("utf-8"),
     }
     return result
@@ -312,5 +377,7 @@ def summary(result: Result, *, check: bool = False) -> str:
             "OFF (run uv run ppc little-ice-age apply): " + ", ".join(str(p) for p in result.changed))
     else:
         state = f"{len(result.changed)} files rewritten" if result.changed else "unchanged"
-    cold = sum(z.cold for z in result.zones)
-    return f"Little Ice Age: {len(result.zones)} zones ({cold} cold), same-path situation copy; {state}."
+    config = result.config
+    hit = sum(loc.grain >= config.hit_from for loc in config.locations) if config else 0
+    winter = len(winter_areas(config)) if config else 0
+    return f"Little Ice Age: {hit} locations hit, {winter} areas with extended winter, same-path situation copy; {state}."

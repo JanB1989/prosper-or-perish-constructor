@@ -1,58 +1,6 @@
-﻿# PP: written by `uv run ppc little-ice-age apply` (src/prosper_or_perish_constructor/little_ice_age.py) from config/little_ice_age.toml; do not edit.
+﻿# PP: written by `uv run ppc little-ice-age apply` (src/prosper_or_perish_constructor/little_ice_age.py) from config/little_ice_age.toml and config/little_ice_age_locations.csv; do not edit.
 
-# A location the Little Ice Age hits (any zone's modifier).
+# A location the Little Ice Age hits (its grain loss reaches [mod] hit_from).
 pp_lia_affected_location = {
-	OR = {
-		has_location_modifier = pp_lia_finland
-		has_location_modifier = pp_lia_norway
-		has_location_modifier = pp_lia_sweden
-		has_location_modifier = pp_lia_denmark
-		has_location_modifier = pp_lia_north_atlantic
-		has_location_modifier = pp_lia_scottish_highlands
-		has_location_modifier = pp_lia_scotland
-		has_location_modifier = pp_lia_lorraine
-		has_location_modifier = pp_lia_moselle
-		has_location_modifier = pp_lia_provence
-		has_location_modifier = pp_lia_france
-		has_location_modifier = pp_lia_alps
-		has_location_modifier = pp_lia_switzerland
-		has_location_modifier = pp_lia_bohemia
-		has_location_modifier = pp_lia_south_germany
-		has_location_modifier = pp_lia_north_germany
-		has_location_modifier = pp_lia_catalonia
-		has_location_modifier = pp_lia_valencia
-		has_location_modifier = pp_lia_emilia
-		has_location_modifier = pp_lia_livonia
-		has_location_modifier = pp_lia_poland_lithuania
-		has_location_modifier = pp_lia_russia_north
-		has_location_modifier = pp_lia_russia
-		has_location_modifier = pp_lia_ruthenia
-		has_location_modifier = pp_lia_steppes
-		has_location_modifier = pp_lia_caucasus
-		has_location_modifier = pp_lia_anatolia
-		has_location_modifier = pp_lia_levant
-		has_location_modifier = pp_lia_persia
-		has_location_modifier = pp_lia_yemen
-		has_location_modifier = pp_lia_transoxiana
-		has_location_modifier = pp_lia_khorasan
-		has_location_modifier = pp_lia_egypt
-		has_location_modifier = pp_lia_algeria_tunisia
-		has_location_modifier = pp_lia_gold_coast
-		has_location_modifier = pp_lia_kenya_highlands
-		has_location_modifier = pp_lia_mozambique
-		has_location_modifier = pp_lia_zimbabwe
-		has_location_modifier = pp_lia_highveld
-		has_location_modifier = pp_lia_tohoku
-		has_location_modifier = pp_lia_korea
-		has_location_modifier = pp_lia_manchuria
-		has_location_modifier = pp_lia_mongolia
-		has_location_modifier = pp_lia_north_china
-		has_location_modifier = pp_lia_east_china
-		has_location_modifier = pp_lia_tibet
-		has_location_modifier = pp_lia_canada
-		has_location_modifier = pp_lia_east_coast
-		has_location_modifier = pp_lia_great_plains
-		has_location_modifier = pp_lia_la_plata
-		has_location_modifier = pp_lia_caribbean
-	}
+	has_variable = pp_lia_hit
 }

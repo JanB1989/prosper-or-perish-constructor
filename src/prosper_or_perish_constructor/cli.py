@@ -1793,9 +1793,9 @@ def _little_ice_age(args: argparse.Namespace, extra: Sequence[str], repo: Path, 
     result = lia.apply(repo, project, _project_mod_root(repo, project), write=not check)
     if args.verbose:
         config = lia.load(repo)
-        for zone in config.zones:
-            lines = ", ".join(f"{good} {value:g}" for good, value in zone.lines(config.multiplier))
-            print(f"{zone.key} ({zone.name}{', cold' if zone.cold else ''}): {lines}")
+        for name, term, gain, margin in lia.modifiers(config):
+            lines = ", ".join(f"{good} {value:g}" for good, value in lia.modifier_lines(config, term, gain, margin))
+            print(f"{name} (per 1 % of {term}): {lines}")
     print(lia.summary(result, check=check))
     from prosper_or_perish_constructor.cap_tooltips import game_root
     from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root

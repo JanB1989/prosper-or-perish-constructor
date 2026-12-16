@@ -1,9 +1,9 @@
-"""Little Ice Age by region and good (2026-12-16, Jan; AGENTS.md "Little Ice Age by Region and Good").
+"""Little Ice Age per location (2026-12-16, Jan; AGENTS.md "Little Ice Age per Location").
 
-The situation is a same-path copy of vanilla's with each location given its zone's modifier
-(``config/little_ice_age.toml``). A game update that changes vanilla's file fails here until it is ported
-(``little_ice_age.replacements``), the copy rewritten (``ppc little-ice-age apply``) and the pin recorded
-(``ppc little-ice-age pin``).
+The situation is a same-path copy of vanilla's; its start gives every location its own loss from
+``config/little_ice_age_locations.csv`` (tools/little_ice_age_climate.py). A game update that changes vanilla's file
+fails here until it is ported (``little_ice_age.replacements``), the copy rewritten (``ppc little-ice-age apply``) and
+the pin recorded (``ppc little-ice-age pin``).
 """
 
 from __future__ import annotations
@@ -42,46 +42,49 @@ def test_generated_files_are_current(game: Path) -> None:
     assert not stale, f"run uv run ppc little-ice-age apply: {stale}"
 
 
-def test_regions_and_climates_exist(game: Path, config: lia.Config) -> None:
+def test_locations_and_areas_exist(game: Path, config: lia.Config) -> None:
     definitions = (game / "in_game/map_data/definitions.txt").read_text(encoding="utf-8-sig")
-    regions = set(re.findall(r"\b(\w+)_region\s*=\s*\{", definitions))
     areas = set(re.findall(r"\b(\w+)_area\s*=\s*\{", definitions))
-    climates = set()
-    for path in (MOD / "in_game/common/climates").glob("*.txt"):
-        climates |= set(re.findall(r"^(\w+)\s*=\s*\{", path.read_text(encoding="utf-8-sig"), flags=re.M))
-    for zone in config.zones:
-        assert set(zone.regions) <= regions, f"{zone.key}: unknown regions {set(zone.regions) - regions}"
-        assert set(zone.areas) <= areas, f"{zone.key}: unknown areas {set(zone.areas) - areas}"
-        assert set(zone.climates) <= climates, f"{zone.key}: unknown climates {set(zone.climates) - climates}"
+    names = set(re.findall(r"\b(\w+)\b", definitions))
+    missing = [loc.tag for loc in config.locations if loc.tag not in names]
+    assert not missing, f"locations not in the map: {missing[:10]} (rerun tools/little_ice_age_climate.py)"
+    assert set(lia.winter_areas(config)) <= areas
 
 
-def test_goods_exist(game: Path, config: lia.Config) -> None:
+def test_goods_exist_and_have_a_measured_multiplier(game: Path, config: lia.Config) -> None:
     goods = set()
     for path in (game / "in_game/common/goods").glob("*.txt"):
         goods |= set(re.findall(r"^(\w+)\s*=\s*\{", path.read_text(encoding="utf-8-sig"), flags=re.M))
-    for zone in config.zones:
-        assert set(zone.loss) <= goods, f"{zone.key}: unknown goods {set(zone.loss) - goods}"
+    assert set(config.goods) <= goods
+    missing = [g for g in config.goods if g not in config.multiplier]
+    assert not missing, f"run uv run python tools/little_ice_age_multipliers.py: {missing}"
 
 
-def test_lines_are_loss_times_multiplier(config: lia.Config) -> None:
-    for zone in config.zones:
-        for good, value in zone.lines(config.multiplier):
-            m = lia.factor(config.multiplier, zone.key, good)
-            assert value == pytest.approx(-zone.loss[good] / 100 * m, abs=0.0006)
-            # a zone cuts at most half of a good's output on average over the 70 years: no region lost more
-            assert -0.5 <= value / m <= 0.1, f"{zone.key} {good}: {value}"
+def test_lines_take_the_location_loss(config: lia.Config) -> None:
+    """Summed over the modifiers a location takes, each good's line is -loss / 100 x the good's multiplier."""
+    lines = {name: dict(lia.modifier_lines(config, t, g, m)) for name, t, g, m in lia.modifiers(config)}
+    for loc in config.locations[::37]:
+        total: dict[str, float] = {}
+        for name, size in lia.applied(config, loc):
+            for good, value in lines[name].items():
+                total[good] = total.get(good, 0.0) + value * size
+        for good in config.goods:
+            want = -lia.good_loss(config, loc, good) / 100 * config.multiplier[good]
+            assert total.get(good, 0.0) == pytest.approx(want, abs=1e-4), (loc.tag, good)
 
 
-def test_no_harsh_winters_and_every_zone_applied(config: lia.Config) -> None:
+def test_losses_stay_in_the_historical_range(config: lia.Config) -> None:
+    # no place lost more than a fifth of its grain or gained more than a tenth on average over the 70 years
+    assert all(-10 <= loc.grain <= 20 for loc in config.locations)
+    assert all(-0.6 <= lia.good_loss(config, loc, g) / 100 * config.multiplier[g] <= 0.6
+               for loc in config.locations for g in config.goods)
+
+
+def test_no_harsh_winters_and_every_modifier_removed(config: lia.Config) -> None:
     text = (MOD / lia.SITUATION).read_text(encoding="utf-8-sig")
     # vanilla's blanket food cut is never added; the end only clears it from saves started on vanilla's rule
     assert re.search(r"(?<!remove_location_)modifier = harsh_winters_modifier", text) is None
-    for zone in config.zones:
-        assert f"modifier = {zone.modifier} " in text, zone.key
-        assert f"remove_location_modifier = {zone.modifier}" in text, zone.key
-
-
-def test_every_line_has_a_measured_multiplier(config: lia.Config) -> None:
-    missing = [f"{zone.key} / {good}" for zone in config.zones for good in zone.loss
-               if (zone.key, good) not in config.multiplier]
-    assert not missing, f"run uv run python tools/little_ice_age_multipliers.py: {missing}"
+    assert f"{lia.EFFECT} = yes" in text
+    for name, *_ in lia.modifiers(config):
+        assert f"remove_location_modifier = {name}" in text, name
+    assert f"remove_variable ?= {lia.HIT}" in text

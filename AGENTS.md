@@ -2177,52 +2177,46 @@ no AI condition.
   value as a ratio of today's vanilla (a game update that changes one fails) and that every tribes privilege, DLC ones
   included, carries the -0.075 research row exactly once.
 
-## Little Ice Age by Region and Good (2026-12-16, Jan; not tested in game, no run)
+## Little Ice Age per Location (2026-12-16, Jan; not tested in game, no run)
 
 - Why: vanilla's situation `little_ice_age` (starts from 1645, ends after 1715: the Maunder Minimum) gives
-  `harsh_winters_modifier` to every location of 38 regions; PP had cancelled its food multiplier and put crop lines on
-  it (wheat and millet -0.38, rice / maize / fruit / wine -0.30 ...). Measured in runs 606e3392 and 09e2dc7e (staple
-  goods output, market supply against the recipes' output, step inside the window against the trend): W Europe -13 %,
-  China -13 %, Korea -20 %, Inner Asia -16 %; people by 1717 against each region's own trend (minus unhit regions)
-  W Europe -9 %, China -8 % (+-10 points of run noise per region), about 0.0047 %/yr of growth per point of staple
-  output lost.
-- History (`pp_workspace/little_ice_age/research_v2/`, four notes; every number from a source opened, a dated crisis
-  count x a sourced loss per year, or a reconstructed temperature / drought field x a sourced sensitivity): against the
-  climate of the game's span (1337-1837) summers in 1645-1715 were within 0.1 C of the mean almost everywhere; the cold
-  sat in spring and winter, the harm in the crisis years 1692-1700 and 1709. 71-year averages: small grains France -2 %,
-  Scotland -2 (Highlands -4), Finland -4, Estonia / Livonia -3, Sweden -2.5, Anatolia and the Levant -2, Persia -4,
-  Egypt -2.5, Zimbabwe -5, North and East China -1..-2, Korea -6; England, Ireland, Hungary, Italy, inner Iberia, the
-  Balkans, the Sahel, Morocco, India, Indochina, Japan (outside Tohoku) and Mexico about 0; Ruthenia, the steppes,
-  Transoxiana, the Kenya highlands and Caribbean sugar (75 % fewer hurricanes) gained. Goods: Provence olives -9 (1709
-  frost), Moselle wine -10, French wine -8, Jiangnan citrus -9 (frost of 1670-71), Iceland cod -10. China's great
-  drought (1627-44), Catalonia's, Anatolia's and the Sahel's lie before the window. No source = no line (Iceland's grain,
-  the Ural, Ethiopia, salt, fur, beeswax, most cash crops); averages under 1 % are left out. The first notes (`research/`)
-  were two to five times too high; corrections listed at the end of each v2 note.
-- Rule: `config/little_ice_age.toml` holds zones (51, 35 of them `cold`), each a list of regions and / or areas,
-  optionally narrowed by climate; a location takes the FIRST zone that matches (sub-areas first). Per zone `loss` = the
-  sourced average output loss of a good in % (negative = gain); the line written is `-loss / 100 x multiplier`, because
-  a goods output modifier adds up with every other output modifier of the good. The multiplier (1 + the location's other
-  output modifiers) is MEASURED per zone and good in `config/little_ice_age_multipliers.csv`, written by
-  `uv run python tools/little_ice_age_multipliers.py` (default runs 606e3392 09e2dc7e; rerun after changing zones):
-  old line / the cut it made, pooled per good by random effects where a zone's cut is noisy or missing (zone deviations
-  are mostly noise: run-to-run correlation 0.14; zone values written: wheat 0.76 Korea .. 1.49 East China, rice 0.55 Korea .. 1.42 East China).
-  `--check <run>` predicts another run's old cut: value-weighted error 0.06, the measurement noise. Cold zones also get
-  vanilla's extended winter; drought zones and gains the modifier only. No food capacity or food production line
-  (vanilla's -25 % stays cancelled on `harsh_winters_modifier`, which nothing in the situation applies any more). Each
-  zone has a name and a historic description; tooltip and map colour read `pp_lia_affected_location`. Timing stays
-  vanilla's.
-- Code: `little_ice_age.py` (finalize, `uv run ppc little-ice-age apply|check|pin`) writes a same-path copy of vanilla's
-  `situations/little_ice_age.txt` (exact-text swaps; vanilla pinned in `tests/little_ice_age_vanilla_pins.csv`: after a
-  game update review vanilla's file, then `pin`), `static_modifiers/pp_little_ice_age_modifiers.txt`,
-  `scripted_triggers/pp_little_ice_age_triggers.txt` and `pp_little_ice_age_l_english.yml`; it refuses a zone line
-  without a measured multiplier. `tests/test_little_ice_age.py`.
-- Size (runs 606e3392 / 09e2dc7e, 1637-1722 output at default prices; `pp_workspace/little_ice_age/impact_old_new_v2.csv`,
-  `impact_summary_v2.csv`, chart `impact_old_new_v2.png`): staple output lost W Europe 12.9 -> 0.3 %, China 12.8 -> 1.0,
-  Korea 19.6 -> 2.2, Inner Asia 16.1 -> 0.6, Middle East 4.4 -> 0.4; people by 1717 (predicted from the measured slope)
-  W Europe -9 -> -0.1 %, China -8.4 -> -0.3, Korea -2.2 -> -0.7; most hit the North Atlantic islands -1.4. Spread over
-  70 years the record makes the Little Ice Age almost invisible in the game; history put the harm into the crisis years
-  (open with Jan: the same total as hard crisis years 1692-1700 and 1709). Watch in the next run: East Asia's growth
-  1647-1712 (expected at its pre-1645 pace).
+  `harsh_winters_modifier` to every location of 38 regions; PP had put flat crop lines on it (wheat and millet -0.38 ...).
+  Measured in runs 606e3392 and 09e2dc7e: staple output W Europe -13 %, China -13 %, Korea -20 % for 70 years; people
+  by 1717 W Europe -9 %, China -8 % (about 0.7 % of people per point of staple output lost). A first fix by region zones
+  (39695cb76) was replaced the same day (Jan: "why do you directly target regions ... the cause was obviously distance
+  to equator or winter").
+- Rule: every location has its own loss from its own coordinates. `tools/little_ice_age_climate.py` writes
+  `config/little_ice_age_locations.csv` from climate reconstructions (files in `pp_workspace/little_ice_age/climate_data`,
+  NOAA paleo: Last Millennium Reanalysis v2.1 air and PDSI; drought atlases OWDA, ERDA, MADA, NADA, SADA), against the
+  climate of 1337-1837: `cold` = extra share of cold-crisis years (annual temperature < mean - 1.5 sd; the top years are
+  1699, 1700, 1702, 1648, 1698, as in the archives) x the harvest lost in such a year (22.5 % temperate, French tithes,
+  Le Roy Ladurie; 56 % at the cold margin, Ostrobothnia 1695-97, Huhtamaa 2022; 0 up to 25 deg, mountains 10 deg
+  further); `dry` = Mann's Turkish wheat classes (driest 10 % of years -25 % ... wettest 13 % +25 %) on each cell's
+  summer moisture rank, only in water-limited climates (humid temperate land: wet years were the bad ones);
+  `cold_temperate` = the cold term at no more than the temperate year loss. Goods (`[goods.*]` in
+  `config/little_ice_age.toml`): grain (wheat, millet, rice, maize, legumes) cold + dry; wine, olives, fruit 5.25 x
+  cold_temperate + dry (median of the sourced frost-crop / grain pairs: French wine, Provence olives, Jiangnan citrus,
+  Moselle wine); fish 3.46 x cold at the cold margin only (Iceland cod -10 %). Other goods: no source, no line.
+  Archive studies (`research_v2`) are the check: France 1.5 % against 2, Scotland 2.0 / 2, Norway 2.6 / 2, Sweden 1.8 /
+  2.5; Korea 0.7 against 6 and Finland 1.7 against 4 (the archives count famines that war and policy made worse).
+- Mod: four modifiers per term hold the lines for ONE percent (`pp_lia_cold`, `pp_lia_cold_temperate`, `pp_lia_dry`,
+  their `_gain` twins and `pp_lia_cold_margin[_gain]` for fish); the situation's start calls the generated effect
+  `pp_lia_apply_locations` (`scripted_effects/pp_little_ice_age_effects.txt`), which gives each location the ones it
+  needs with `size` = its % (as `pp_subsistence_land`), once; no pulse. A line takes line / (1 + S) of the output, so the
+  per-percent line is -0.01 x the good's measured 1 + S (`config/little_ice_age_multipliers.csv`, `*` rows, written by
+  `uv run python tools/little_ice_age_multipliers.py` from the old rule's real cut per region in runs 606e3392 / 09e2dc7e,
+  pooled per good: wheat 1.16, millet 1.19, rice 1.08, maize 1.13, olives 1.40, wine 0.90). Locations losing 0.5 %+ of
+  grain carry `pp_lia_hit` (tooltip, map colour); areas whose mean cold term is 1 %+ get vanilla's extended winter (136).
+  Timing stays vanilla's; `harsh_winters_modifier` is no longer given. Decaying modifiers (`decaying = yes`) cost no
+  extra script time but fade from the start, the wrong shape for harm that peaked in the 1690s.
+- Size (people-weighted grain output lost, average over the 70 years; `pp_workspace/little_ice_age/per_location_by_region.csv`,
+  maps in `pp_workspace/little_ice_age/maps`): world 0.5 %, Europe 0.8, Asia 0.4, Africa 0.5, Americas -0.1; most hit
+  Great Britain 1.6, Scandinavia 1.5, France 1.5, Iberia 1.4, Maghreb 1.4, North China 1.4, Italy 1.3; single locations
+  -7.6 to +8.6 (US East Coast and the Canadian margin lose most); gains in Egypt, Indochina, the Andes, Anatolia, South
+  China. Expected people by 1717 about 0.7 x that (W Europe about -1 %, North China -1 %).
+- Code: `little_ice_age.py` (finalize, `uv run ppc little-ice-age apply|check|pin`) writes the same-path situation copy
+  (vanilla pinned in `tests/little_ice_age_vanilla_pins.csv`), the modifiers, the effect, the trigger and the English
+  text. `tests/test_little_ice_age.py` checks that every location's summed lines equal its loss x multiplier.
 
 ## Great Pestilence (2026-11-27, Jan; seen in Jan's observer run bd7d9616, which still had the broken leak)
 

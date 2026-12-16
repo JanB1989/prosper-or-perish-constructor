@@ -1,376 +1,89 @@
-# Little Ice Age by region and good (2026-12-16, Jan): read by src/prosper_or_perish_constructor/little_ice_age.py, which
-# writes a same-path copy of vanilla's situation (still 1645-1715, vanilla's timing) and one location modifier per zone.
+# Little Ice Age per location (2026-12-16, Jan: "hit the regions that were historically hit, by roughly the magnitude
+# they deserve", then "why do you directly target regions ... the cause was obviously distance to equator or winter").
 #
-# loss = the share of the good's output the period cost there, percent, AVERAGED OVER EVERY YEAR of 1645-1715 against
-# the climate of the game's whole span (1337-1837: the game's base yields are an ordinary year of it). Negative = a gain.
-# Climate only: war, plague and conquest in the same years are left out. Every number is the central value of a sourced
-# table in pp_workspace/little_ice_age/research_v2/ (grains_europe_mideast_africa.md, grains_asia_americas.md,
-# tree_vine_cash_crops.md, animals_fish_forest_salt.md): a yield or harvest series, dated crisis years x a sourced
-# loss per year, or a reconstructed temperature / drought field converted by a sourced sensitivity. A place or good
-# without a source gets no line (Iceland's grain, the Hebrides, the Ural, Ethiopia, salt, fur, beeswax, most cash crops),
-# and so does an average below 1 % (England, Ireland, Hungary, Italy's and inner Iberia's grain, the Balkans, the
-# Sahel, Morocco, India, Indochina, Indonesia, Japan outside Tohoku, Mexico). Legumes take the grain figure where the
-# notes give no legume source. What the records show: the cold of 1645-1715 sat in spring and winter and above all in
-# the 1690s and 1709; summers were within 0.1 C of the long-run mean almost everywhere; the worst droughts of China,
-# Indochina, Catalonia, Anatolia and the Sahel fell just before the window.
+# Every location gets its own loss from its own coordinates, read from climate reconstructions; no regions, no zones.
+# tools/little_ice_age_climate.py writes config/little_ice_age_locations.csv with the [method] numbers below (sources in
+# its docstring); little_ice_age.py turns it into goods output lines ([goods]) and the situation copy (vanilla's
+# timing, 1645 to after 1715).
 #
-# A location takes the FIRST zone below that matches it (areas, regions, optionally narrowed to climates), so the
-# sub-areas come before the rest of their region. cold = true: vanilla's extended winter on the zone's areas (the
-# engine's winter, vanilla's winter events and the situation's three actions), for the zones whose records show the
-# colder springs or winters; drought zones and gains get the modifier only.
+# Two terms per location, both in % of grain output, averaged over 1645-1715 against the climate of the game's span
+# 1337-1837 (the game's yields are an ordinary year of it), negative = a gain:
+#   cold = extra share of cold-crisis years x the harvest lost in one such year there (by latitude, see below)
+#   dry  = Mann's drought classes on the summer moisture record (only where water limits the harvest)
+# Archive studies of the same years (France grain -2 %, Finland -4, Korea -6 ...: pp_workspace/little_ice_age/
+# research_v2) are the check, not the input: people-weighted both give about the same loss, place by place they differ
+# where the archives record famines that war or policy made.
 #
-# The line written = -loss / 100 x multiplier: a goods output modifier adds to the location's other output modifiers,
-# so it takes line / (1 + their sum) of the output. The multiplier is that 1 + sum, MEASURED per zone and good in
-# config/little_ice_age_multipliers.csv (tools/little_ice_age_multipliers.py: the cut vanilla's flat lines really made
-# in runs 606e3392 and 09e2dc7e, pooled per good where a zone's own measurement is noisy or missing). Rerun the tool
-# after changing zones.
+# Lines: four location modifiers hold the lines for ONE percent of each term (pp_lia_cold, pp_lia_cold_gain, pp_lia_dry,
+# pp_lia_dry_gain); a location takes them at its own size. A goods output modifier adds to every other output modifier
+# of the good, so a line L takes L / (1 + S) of the output: 1 + S per good is measured in the runs
+# (config/little_ice_age_multipliers.csv, "*" rows, tools/little_ice_age_multipliers.py) and the line is -1 % x that.
 
-# ------------------------------------------------------------------------------------------------------- Europe
+[method]
+base = [1337, 1837]
+window = [1645, 1715]
+min_years = 200
+# a cold-crisis year: annual temperature below the cell's 1337-1837 mean minus this many standard deviations
+cold_sd = 1.5
+# harvest lost in one cold-crisis year (%), by latitude (mountains and plateaus count highland_degrees further):
+# 22.5 = French tithes at three quarters to four fifths of normal in the crisis years (Le Roy Ladurie 1986);
+# 56 = Ostrobothnia 1695-97, more than 56 % below the pre-crisis mean (Huhtamaa 2022); 0 where warmth never limits
+cold_loss_by_latitude = [[25.0, 0.0], [35.0, 22.5], [55.0, 22.5], [62.0, 56.0]]
+# frost crops take the crisis years at no more than the temperate year loss (their sourced ratios are temperate)
+cold_temperate_cap = 22.5
+highland_topography = ["mountains", "plateau"]
+highland_degrees = 10.0
+cold_margin_climates = ["subpolar", "arctic", "subpolar_oceanic"]
+# Mann (1977), Turkish wheat: rank edges of the summer moisture classes and each class's yield (%)
+mann_edges = [0.10, 0.37, 0.64, 0.87]
+mann_yields = [-25, -10, 0, 10, 25]
+smooth_degrees = 1.0
+# the drought term only where water limits the harvest (in humid temperate land the wet years were the bad ones)
+water_limited_climates = ["arid", "cold_arid", "hot_semi_arid", "cold_semi_arid", "dry_summer_continental",
+                          "mediterranean", "savanna", "subtropical_monsoon", "tropical_monsoon", "highland_monsoon",
+                          "continental_monsoon", "subtropical"]
+open_land_climates = ["continental"]
+open_vegetation = ["grasslands", "savanna", "scrubland", "desert", "sparse"]
 
-[zones.finland]
-name = "Little Ice Age: Failing Northern Harvests"
-desc = "At the cold edge of farming a late spring or an early frost is enough to lose the rye and barley. The harvests of 1695 to 1697 failed one after another, and Finland lost about a quarter of its people in the famine."
-areas = ["finland", "norrland", "karelia"]
-cold = true
-loss = { wheat = 4, legumes = 4 }
+# Per good: its loss = the sum of weight x term (cold, cold_temperate, dry). only_cold_margin: only in
+# cold_margin_climates.
+[goods.wheat]
+cold = 1.0
+dry = 1.0
+[goods.millet]
+cold = 1.0
+dry = 1.0
+[goods.rice]
+cold = 1.0
+dry = 1.0
+[goods.maize]
+cold = 1.0
+dry = 1.0
+[goods.legumes]
+cold = 1.0
+dry = 1.0
+# frost kills vines and trees: grain against frost crop in the same place in the sources gives 4.0 (French wine 8 / 2),
+# 4.5 (Provence olives 9 / 2), 6 (Jiangnan citrus 9 / 1.5), 10 (Moselle wine 10 / 1); the median 5.25
+[goods.wine]
+cold_temperate = 5.25
+dry = 1.0
+[goods.olives]
+cold_temperate = 5.25
+dry = 1.0
+[goods.fruit]
+cold_temperate = 5.25
+dry = 1.0
+# cod left the cold shelves: Iceland's catch about -10 % over the window (research_v2 animals note) against a cold
+# term of 2.89 there
+[goods.fish]
+cold = 3.46
+dry = 0.0
+only_cold_margin = true
 
-[zones.norway]
-name = "Little Ice Age: Frozen Harvests"
-desc = "Norway's grain froze in the fields in the autumn of 1695, and famine came in 1676 and 1696."
-areas = ["syd_norge"]
-cold = true
-loss = { wheat = 2, legumes = 2 }
-
-[zones.sweden]
-name = "Little Ice Age: Cold Springs"
-desc = "Late springs and wet harvests brought failures in 1650, 1675, the late 1690s and 1709, and deaths in the Swedish countryside rose sharply in those years."
-areas = ["svealand", "gotaland"]
-cold = true
-loss = { wheat = 2.5, legumes = 2.5 }
-
-[zones.denmark]
-name = "Little Ice Age: Cold Springs"
-desc = "Denmark and Scania were spared the worst of the northern famines; their harvests were only mediocre in the 1690s, and failed in 1699 and the great frost of 1709."
-areas = ["denmark", "skaneland"]
-cold = true
-loss = { wheat = 1, legumes = 1 }
-
-[zones.north_atlantic]
-name = "Little Ice Age: The Sea Ice"
-desc = "From the 1680s the sea ice came back to Iceland's coasts, the cod stayed away, and crews were lost to cold and smallpox."
-regions = ["north_atlantic_islands"]
-cold = true
-loss = { fish = 10 }
-
-[zones.scottish_highlands]
-name = "Little Ice Age: The Seven Ill Years"
-desc = "In the uplands the planting season shrank until the oats and bere were struck down before they could be harvested; parts of Aberdeenshire lost a quarter of their people in the 1690s."
-areas = ["scottish_highlands"]
-cold = true
-loss = { wheat = 4, legumes = 4 }
-
-[zones.scotland]
-name = "Little Ice Age: The Seven Ill Years"
-desc = "The harvests of 1695, 1696, 1698 and 1699 failed in the coldest decade Scotland had known for centuries."
-areas = ["scottish_lowlands"]
-cold = true
-loss = { wheat = 2, legumes = 2 }
-
-[zones.lorraine]
-name = "Little Ice Age: Cold Winters"
-desc = "The Moselle vineyards bore little in the cold decades, and the frost of 1709 left the vines alive but bare. The grain failed in 1693-94 and 1709-10 as in the rest of France."
-areas = ["lorraine"]
-cold = true
-loss = { wheat = 2, legumes = 2, wine = 10 }
-
-[zones.moselle]
-name = "Little Ice Age: Cold Winters"
-desc = "The Moselle vineyards bore little in the cold decades, and the frost of 1709 left the vines alive but bare."
-areas = ["rhineland"]
-cold = true
-loss = { wheat = 1, legumes = 1, wine = 10 }
-
-[zones.provence]
-name = "Little Ice Age: The Great Frost"
-desc = "The frost of January 1709 killed the olive trees from the Catalan border to Nice; trees cut back to the stump gave a real harvest again only after ten years."
-areas = ["provence", "languedoc"]
-cold = true
-loss = { wheat = 2, legumes = 2, maize = 2, wine = 8, olives = 9 }
-
-[zones.france]
-name = "Little Ice Age: Cold Winters"
-desc = "Cool, rotten summers ruined the harvest of 1692-94 and the great frost of 1709 the next one; in each crisis the tithes fell to three quarters of normal for a few years, and millions died."
-regions = ["france"]
-cold = true
-loss = { wheat = 2, legumes = 2, maize = 2, wine = 8 }
-
-[zones.alps]
-name = "Little Ice Age: Advancing Glaciers"
-desc = "On the high ground the cold springs of the 1690s shortened a season that was short already, and the glaciers came down towards the highest fields."
-regions = ["south_german"]
-climates = ["subpolar", "arctic"]
-cold = true
-loss = { wheat = 2.5, legumes = 2.5 }
-
-[zones.switzerland]
-name = "Little Ice Age: Cold Winters"
-desc = "Cold, wet winters hurt the grain of the Swiss Plateau, worst in the famine years 1692-94; its vineyards had good harvests until the late 1680s and bad ones after."
-areas = ["western_switzerland", "central_switzerland", "eastern_switzerland"]
-cold = true
-loss = { wheat = 1.5, legumes = 1.5 }
-
-[zones.bohemia]
-name = "Little Ice Age: Cold Winters"
-desc = "Winters were colder in Bohemia and Moravia, but their grain yields held up and even rose after the wars."
-areas = ["bohemia", "moravia"]
-cold = true
-loss = { wheat = 1, legumes = 1 }
-
-[zones.south_germany]
-name = "Little Ice Age: Cold Winters"
-desc = "Cold, wet winters and frequent cold seasons from the late 1680s cut the grain and the wine of southern Germany."
-regions = ["south_german"]
-cold = true
-loss = { wheat = 1.5, legumes = 1.5, wine = 3 }
-
-[zones.north_germany]
-name = "Little Ice Age: Cold Winters"
-desc = "The wet cold of 1692 and the great frost of 1709 brought dear bread to northern Germany and the Low Countries."
-regions = ["north_german"]
-cold = true
-loss = { wheat = 1, legumes = 1 }
-
-[zones.catalonia]
-name = "Little Ice Age: Drought and Frost"
-desc = "Catalonia's long droughts ran on to 1650, and the frost of 1709 killed olive trees along the coast."
-areas = ["catalonia"]
-loss = { wheat = 1.5, legumes = 1.5, olives = 4 }
-
-[zones.valencia]
-name = "Little Ice Age: The Great Frost"
-desc = "The cold of 1709 destroyed Valencia's olive trees."
-areas = ["valencia"]
-cold = true
-loss = { olives = 4 }
-
-[zones.emilia]
-name = "Little Ice Age: Hard Winters"
-desc = "Winters with frost on more than sixty days in the coldest years drove the olive trees out of the hills south of the Po."
-areas = ["emilia"]
-cold = true
-loss = { olives = 5 }
-
-[zones.livonia]
-name = "Little Ice Age: The Great Famine"
-desc = "After the failed harvests of 1695 and 1696 about a sixth of the people of Estonia and Livonia died of hunger."
-areas = ["baltic"]
-cold = true
-loss = { wheat = 3, legumes = 3 }
-
-[zones.poland_lithuania]
-name = "Little Ice Age: Cold Springs"
-desc = "Colder springs and winters cost Poland-Lithuania some grain, though its wars did far more harm than its weather."
-regions = ["baltic"]
-cold = true
-loss = { wheat = 1, legumes = 1 }
-
-[zones.russia_north]
-name = "Little Ice Age: Cold Springs"
-desc = "Springs came late to the forests around Novgorod and Vologda, and drought years came more often."
-areas = ["west_novgorod", "east_novgorod", "beloozero", "totma", "arkhangelsk", "pomorye"]
-cold = true
-loss = { wheat = 3, legumes = 3 }
-
-[zones.russia]
-name = "Little Ice Age: Cold Springs"
-desc = "Springs were colder in Muscovy, delaying the sowing on the edge of the black earth."
-regions = ["russian"]
-cold = true
-loss = { wheat = 1.5, legumes = 1.5 }
-
-[zones.ruthenia]
-name = "Little Ice Age: Wetter Summers"
-desc = "Summers in Ruthenia were wetter than in the drought years before, and the dry grainland gained."
-regions = ["ruthenia"]
-loss = { wheat = -1, millet = -1, legumes = -1 }
-
-[zones.steppes]
-name = "Little Ice Age: Wetter Summers"
-desc = "Summers on the steppe were wetter than in the drought years before, and its grain gained."
-regions = ["steppes"]
-loss = { wheat = -1, millet = -1 }
-
-[zones.caucasus]
-name = "Little Ice Age: Drought and Frost"
-desc = "1660 was one of the driest years in centuries, drought reached from Erzurum to Isfahan in 1677, and the winters were colder."
-regions = ["caucasus"]
-cold = true
-loss = { wheat = 1, millet = 1, legumes = 1 }
-
-# ------------------------------------------------------------------------------------------------- Middle East, Africa
-
-[zones.anatolia]
-name = "Little Ice Age: Drought and Frost"
-desc = "Runs of drought, worst in the 1660s and 1670s, and bitter winters in 1657-58, 1699 and 1708-09 brought famine to Anatolian villages."
-regions = ["anatolia"]
-cold = true
-loss = { wheat = 2, legumes = 2, millet = 2.5 }
-
-[zones.levant]
-name = "Little Ice Age: Drought"
-desc = "Damascus went short of bread in 1652, 1670, 1679, 1691 and 1708, and famine and epidemic killed over a hundred thousand in Iraq in 1689."
-regions = ["crescent"]
-loss = { wheat = 2, legumes = 2 }
-
-[zones.persia]
-name = "Little Ice Age: Drought"
-desc = "From 1666 drought, crop failures, heavy snows and locusts followed one another, and Isfahan starved in 1669; the crisis wore down Safavid Iran's farms."
-regions = ["persia"]
-loss = { wheat = 4, legumes = 4 }
-
-[zones.yemen]
-name = "Little Ice Age: Drought"
-desc = "The Yemeni highlands lived through a dry, dusty half century."
-areas = ["north_yemen", "south_yemen"]
-loss = { wheat = 4, millet = 4 }
-
-[zones.transoxiana]
-name = "Little Ice Age: Wetter Mountains"
-desc = "The second half of the century was the wettest the Pamir and Alay mountains had known in a thousand years, and the irrigated valleys below them gained."
-areas = ["transoxiana", "badakhshan"]
-loss = { wheat = -3, legumes = -3 }
-
-[zones.khorasan]
-name = "Little Ice Age: Drought"
-desc = "Khorasan shared in the droughts that struck Safavid Iran from the 1660s."
-areas = ["eastern_khorasan", "western_khorasan"]
-loss = { wheat = 2 }
-
-[zones.egypt]
-name = "Little Ice Age: Low Niles"
-desc = "Low floods of the Nile left the basins dry in several years; famine and plague followed in the late 1670s, in 1694-96 and in 1709."
-regions = ["egypt"]
-loss = { wheat = 2.5, legumes = 2.5, rice = 2.5 }
-
-[zones.algeria_tunisia]
-name = "Little Ice Age: Drought"
-desc = "Drought came back to Algeria and Tunisia around the turn of the century."
-areas = ["algiers", "tunis"]
-loss = { wheat = 1, legumes = 1 }
-
-[zones.gold_coast]
-name = "Little Ice Age: The Long Dry"
-desc = "The forest country of the Gold Coast lived through a long dry age that lowered its millet and maize harvests."
-areas = ["gold_coast", "akan"]
-loss = { millet = 2, maize = 2 }
-
-[zones.kenya_highlands]
-name = "Little Ice Age: The Rains"
-desc = "The highlands of East Africa had their wettest century in over a thousand years, and their sorghum and beans throve."
-areas = ["rift_valley", "egaso_ngiro"]
-loss = { millet = -2, legumes = -2 }
-
-[zones.mozambique]
-name = "Little Ice Age: Southern Drought"
-desc = "It did not rain for five years from 1642, and a remarkable drought in 1713-15 brought mass deaths along the Mozambique coast."
-areas = ["mozambique"]
-loss = { millet = 4, maize = 4 }
-
-[zones.zimbabwe]
-name = "Little Ice Age: Southern Drought"
-desc = "The Mutapa plateau had its driest, coolest age, with droughts in 1642-47 and 1713-15."
-regions = ["zimbabwe"]
-cold = true
-loss = { millet = 5, maize = 5 }
-
-[zones.highveld]
-name = "Little Ice Age: Southern Drought"
-desc = "The summer-rain highlands of the south were cold and dry, and the coldest years came around 1700."
-areas = ["thaba_bosiu", "tzaneen"]
-cold = true
-loss = { millet = 4, maize = 4 }
-
-# ---------------------------------------------------------------------------------------------------------- Asia
-
-[zones.tohoku]
-name = "Little Ice Age: Cool Summers"
-desc = "In the north of Japan a cold summer could ruin the rice, as in 1666 and the Genroku famine of 1695."
-areas = ["ou"]
-cold = true
-loss = { rice = 1 }
-
-[zones.korea]
-name = "Little Ice Age: The Great Famines"
-desc = "Joseon's summers turned dry, locusts swarmed, and the famines of 1670-71 and 1695-99 followed: the registers lost a fifth of the kingdom's people in four years."
-regions = ["korea"]
-cold = true
-loss = { rice = 6, wheat = 6, millet = 6, legumes = 6 }
-
-[zones.manchuria]
-name = "Little Ice Age: Dry Summers"
-desc = "Dry summers came three times as often to the Manchurian fields as in a normal century."
-regions = ["manchuria"]
-cold = true
-loss = { millet = 2, legumes = 2, wheat = 2 }
-
-[zones.mongolia]
-name = "Little Ice Age: Dzud"
-desc = "Snowstorms and dzud winters killed herds in 1695-97 and 1704-05."
-regions = ["mongolia"]
-cold = true
-loss = { wheat = 1, millet = 1, livestock = 1, wool = 1 }
-
-[zones.north_china]
-name = "Little Ice Age: Cold Winters"
-desc = "Winters on the North China Plain were colder, and the winter wheat suffered; the summers were near normal and the great drought had passed before the Qing came."
-regions = ["north_china"]
-cold = true
-loss = { wheat = 2, millet = 1, maize = 1, legumes = 1, rice = 1 }
-
-[zones.east_china]
-name = "Little Ice Age: Cold Winters"
-desc = "In the winter of 1670-71 the rivers of the south froze and the orange groves of Jiangnan and Hunan were killed; the winter wheat suffered in the cold decades."
-regions = ["east_china"]
-cold = true
-loss = { wheat = 2, rice = 1, millet = 1, maize = 1, legumes = 1, fruit = 9 }
-
-[zones.tibet]
-name = "Little Ice Age: Cool Summers"
-desc = "Summers on the high plateau were the coolest in Asia, and the highland barley ripened late."
-regions = ["tibet"]
-cold = true
-loss = { wheat = 1 }
-
-# ------------------------------------------------------------------------------------------------------ Americas
-
-[zones.canada]
-name = "Little Ice Age: Short Summers"
-desc = "Along the Saint Lawrence the maize grew at the very edge of its season, and the colder decades cost the farms some of it."
-regions = ["canada"]
-cold = true
-loss = { maize = 1, wheat = 1, legumes = 1 }
-
-[zones.east_coast]
-name = "Little Ice Age: Cold Winters"
-desc = "The colonies and nations of the eastern woodlands lived through colder decades."
-regions = ["east_coast"]
-cold = true
-loss = { maize = 1, wheat = 1, legumes = 1 }
-
-[zones.great_plains]
-name = "Little Ice Age: Drought"
-desc = "Drought years came a little more often to the farming villages along the Missouri."
-regions = ["great_plains"]
-loss = { maize = 1, legumes = 1 }
-
-[zones.la_plata]
-name = "Little Ice Age: Cold Summers"
-desc = "Summers on the Plata were cold until about 1700."
-regions = ["la_plata"]
-loss = { wheat = 1, maize = 1 }
-
-[zones.caribbean]
-name = "Little Ice Age: Calm Seas"
-desc = "Hurricanes came to the Caribbean far less often than before or after, and fewer storms flattened the cane."
-regions = ["caribbean"]
-loss = { sugar = -2 }
+[mod]
+# a location's terms are rounded to this (percent); smaller ones are left out
+round = 0.05
+# the situation counts a location as hit (tooltip, map colour) from this loss (%)
+hit_from = 0.5
+# an area gets vanilla's extended winter where its locations' mean cold term (%) reaches this
+winter_from = 1.0

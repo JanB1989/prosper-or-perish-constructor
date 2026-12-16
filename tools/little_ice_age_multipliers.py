@@ -4,14 +4,16 @@ the production efficiency values these regions have at that time frame in our ga
 A goods output modifier adds to every other output modifier of the good in the location, so a line L takes
 L / (1 + S) of the output, S = the sum of the others (World Builder climate rows, raw material bonus, level scaling,
 store curve, sites, advances, harvests). The multiplier is that 1 + S, the factor that turns a wanted share into a line.
+The generator uses one multiplier per good (the ``*`` rows: the pooled value over the regions the old rule hit),
+because every location's line is sized by its own climate and a per-region factor would add nothing measured.
 
 The run's saves have no per-location output, only each market's real production of a good (``supplied_Production``)
 next to the recipes' output at the buildings' staffing (``nominal``). Their ratio F carries 1 + S, but also staffing
 and unit scales that are not output modifiers, so F alone is not the multiplier. What the run does show cleanly is
 the cut the OLD rule made: until 2026-12-16 every location of vanilla's 38 regions had the same lines from 1645 to
-1715 (``OLD_LINES``). Per zone and good: log F over 1602-1757 (5-year saves) = trend (quadratic) + a step inside the
+1715 (``OLD_LINES``). Per game region and good: log F over 1602-1757 (5-year saves) = trend (quadratic) + a step inside the
 window; the step is the real cut c, and the multiplier is old line / c (realised in the game, the store curve's
-answer included). Zones the old rule did not hit, and noisy measurements, lean on the good's pooled value (random
+answer included). Noisy measurements lean on the good's pooled value (random
 effects, DerSimonian-Laird); goods the old rule had no line for take the pool over all goods.
 
     uv run python tools/little_ice_age_multipliers.py [--run 606e3392 09e2dc7e] [--check 28166d52]
@@ -65,16 +67,10 @@ def vanilla_regions(vanilla_root: Path) -> set[str]:
     return set(re.findall(r"region:(\w+)_region", start))
 
 
-def location_zones(config: lia.Config, pid: str) -> pl.DataFrame:
-    templates = (REPO / "mod" / lia.MOD_FOLDER / "in_game/map_data/location_templates.txt").read_text(encoding="utf-8-sig")
-    climate = dict(re.findall(r"^(\w+)\s*=\s*\{[^}]*?climate\s*=\s*(\w+)", templates, flags=re.M))
-    loc = table("locations", pid, 1642, ["location_id", "slug", "area", "region"])
-    rows = []
-    for lid, slug, area, region in loc.iter_rows():
-        area = (area or "").removesuffix("_area")
-        region = (region or "").removesuffix("_region")
-        rows.append((lid, region, lia.zone_of(config, area, region, climate.get(slug))))
-    return pl.DataFrame(rows, schema=["location_id", "region", "zone"], orient="row")
+def location_zones(pid: str) -> pl.DataFrame:
+    """The unit of measurement is the game region (column ``zone``)."""
+    loc = table("locations", pid, 1642, ["location_id", "region"])
+    return loc.with_columns(pl.col("region").str.strip_suffix("_region")).with_columns(pl.col("region").alias("zone"))
 
 
 def zone_ratios(pid: str, zones: pl.DataFrame) -> pl.DataFrame:
@@ -116,8 +112,8 @@ def step_cut(years: np.ndarray, ratio: np.ndarray) -> tuple[float, float] | None
     return float(np.exp(beta[3]) - 1), se
 
 
-def measure(pid: str, config: lia.Config, hit_regions: set[str]) -> pl.DataFrame:
-    zones = location_zones(config, pid).filter(pl.col("zone").is_not_null())
+def measure(pid: str, hit_regions: set[str]) -> pl.DataFrame:
+    zones = location_zones(pid).filter(pl.col("zone").is_not_null())
     data = zone_ratios(pid, zones)
     hit_share = (data.with_columns(pl.col("region").is_in(sorted(hit_regions)).alias("hit"))
                  .group_by(["zone", "good_id"]).agg(((pl.col("nominal") * pl.col("hit")).sum() / pl.col("nominal").sum())
@@ -144,7 +140,7 @@ def pooled(ms: np.ndarray, ses: np.ndarray) -> tuple[float, float]:
     return float((w2 * ms).sum() / w2.sum()), tau2
 
 
-def multipliers(measured: pl.DataFrame, config: lia.Config) -> pl.DataFrame:
+def multipliers(measured: pl.DataFrame, goods: set[str]) -> pl.DataFrame:
     m = measured.with_columns(
         (pl.col("good").map_elements(lambda g: OLD_LINES.get(g, 0.0), return_dtype=pl.Float64)).alias("old"))
     usable = m.filter((pl.col("old") > 0) & (pl.col("hit_share") >= MIN_HIT_SHARE) & pl.col("cut").is_not_null()
@@ -180,14 +176,11 @@ def multipliers(measured: pl.DataFrame, config: lia.Config) -> pl.DataFrame:
                         old_cut=None if r["cut"] is None else round(r["cut"], 4),
                         old_cut_se=None if r["cut_se"] is None else round(r["cut_se"], 4),
                         hit_share=r["hit_share"], value=round(r["value"], 1)))
-    # a zone line on a good the zone does not make in the runs (yet) takes the good's pool
-    have = {(r["zone"], r["good"]) for r in out}
-    for zone in config.zones:
-        for good in zone.loss:
-            if (zone.key, good) not in have:
-                mean, _ = pools.get(good, every)
-                out.append(dict(zone=zone.key, good=good, multiplier=round(mean, 3),
-                                source="pool" if good in pools else "pool_all", runs=0))
+    # one row per good the generator writes lines for: "*" = the pool (all goods' pool where the old rule had none)
+    for good in sorted(goods | set(pools)):
+        mean, _ = pools.get(good, every)
+        out.append(dict(zone="*", good=good, multiplier=round(mean, 3), source="pool" if good in pools else "pool_all",
+                        runs=int(usable.filter(pl.col("good") == good).height)))
     return pl.DataFrame(out, infer_schema_length=None).sort(["zone", "good"])
 
 
@@ -198,10 +191,10 @@ def main() -> int:
     args = parser.parse_args()
     from prosper_or_perish_constructor.cap_tooltips import game_root
     from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
-    config = lia.load(REPO)
+    goods = set(lia.load(REPO).goods)
     hit = vanilla_regions(game_root(vanilla_root(REPO, REPO / "constructor.toml")))
     pids = [playthrough(run) for run in args.run]
-    result = multipliers(pl.concat([measure(pid, config, hit) for pid in pids], how="diagonal_relaxed"), config)
+    result = multipliers(pl.concat([measure(pid, hit) for pid in pids], how="diagonal_relaxed"), goods)
     with OUT.open("w", newline="", encoding="utf-8") as handle:
         handle.write(f"# written by tools/little_ice_age_multipliers.py from runs {' '.join(pids)}; do not edit\n")
         writer = csv.writer(handle)
@@ -210,7 +203,7 @@ def main() -> int:
     print(f"{OUT.relative_to(REPO)}: {result.height} zone x good rows, "
           f"{result.filter(pl.col('source').str.starts_with('measured')).height} measured")
     if args.check:
-        other = measure(playthrough(args.check), config, hit).filter(pl.col("cut").is_not_null() & pl.col("cut").is_finite())
+        other = measure(playthrough(args.check), hit).filter(pl.col("cut").is_not_null() & pl.col("cut").is_finite())
         joined = other.join(result.select(["zone", "good", "multiplier"]), on=["zone", "good"]).with_columns(
             (pl.col("good").map_elements(lambda g: OLD_LINES.get(g, 0.0), return_dtype=pl.Float64)).alias("old"))
         joined = joined.filter((pl.col("old") > 0) & (pl.col("hit_share") >= MIN_HIT_SHARE)).with_columns(

@@ -1,0 +1,336 @@
+﻿# Prosper or Perish: the Little Ice Age's remedies, fitted to the failed harvests (hand-kept; little_ice_age.py's
+# docstring, AGENTS.md "Little Ice Age"). REPLACE copies of vanilla's three situation actions
+# (generic_actions/little_ice_age_actions.txt; port them on game updates). What changed:
+# - they answer a FAILED HARVEST (pp_lia_failed_province) and a low province store, not vanilla's extended winter and
+#   market food (PP's food is the province store);
+# - Ration the Stores targets one province (vanilla: a market) for two years at government power (vanilla: stability);
+# - Send Food Aid moves food between any two of our provinces of one region and the AI looks for it (vanilla gave the
+#   AI no tick, so it never sent any);
+# - every AI weight is positive once the store is short, so the AI uses all three.
+
+REPLACE:enforce_rationing_policies = {
+	type = situation
+	ai_tick = monthly
+	ai_tick_frequency = 6
+	show_message = yes
+
+	allow = {
+		scope:actor = {
+			any_province = {
+				pp_lia_failed_province = yes
+				province_food_percentage < 0.5
+				NOT = { any_location_in_province = { has_location_modifier = enforced_rationing_policy } }
+			}
+		}
+	}
+
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	cooldown = {
+		type = enforce_rationing_policies
+		years = 1
+	}
+
+	price = price:lia_actions_price
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:little_ice_age = this
+			situation_is_active = yes
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = province
+		source = actor
+		target_flag = target_province
+		name = "choose_province"
+		none_available_msg_key = "no_provinces_available"
+		column = { data = name }
+		column = { data = province_food_percentage }
+		column = { data = province_food }
+		visible = {
+			pp_lia_failed_province = yes
+			province_food_percentage < 0.5
+			NOT = { any_location_in_province = { has_location_modifier = enforced_rationing_policy } }
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = pp_lia_rationing_tt
+			scope:target_province ?= {
+				every_location_in_province = {
+					limit = { is_province_capital = yes }
+					add_location_modifier = {
+						modifier = enforced_rationing_policy
+						years = 2
+						mode = replace
+					}
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		add = -10
+		if = {
+			limit = { exists = scope:target_province }
+			# the emptier the store, the more it is worth the unrest
+			add = {
+				value = scope:target_province.province_food_percentage
+				multiply = -100
+				add = 40
+			}
+		}
+	}
+}
+
+REPLACE:expand_provincial_food_production = {
+	type = situation
+	ai_tick = monthly
+	ai_tick_frequency = 6
+	show_message = yes
+
+	allow = {
+		scope:actor = {
+			any_province = {
+				pp_lia_failed_province = yes
+				province_food_percentage < 0.5
+				NOT = { has_province_modifier = expanded_food_production_modifier }
+			}
+		}
+	}
+
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	cooldown = {
+		type = expand_provincial_food_production
+		years = 1
+	}
+
+	price = price:lia_actions_price
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:little_ice_age = this
+			situation_is_active = yes
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = province
+		source = actor
+		target_flag = target_province
+		name = "choose_province"
+		none_available_msg_key = "no_provinces_available"
+		column = { data = name }
+		column = { data = province_food_percentage }
+		column = { data = province_food }
+		visible = {
+			pp_lia_failed_province = yes
+			NOT = { has_province_modifier = expanded_food_production_modifier }
+			province_food_percentage < 0.5
+		}
+		map_color = {
+			if = {
+				limit = {
+					has_owner = yes
+					owner ?= scope:actor
+				}
+				value = {
+					lerp = {
+						min_color = define:NMapColors|MAP_COLOR_LOW
+						max_color = define:NMapColors|MAP_COLOR_HIGH
+						factor = {
+							value = province.province_food_percentage
+						}
+					}
+				}
+			}
+			else = {
+				value = define:NMapColors|DEFAULT_COLOR
+			}
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = pp_lia_hardy_crops_tt
+			scope:target_province ?= {
+				add_province_modifier = {
+					modifier = expanded_food_production_modifier
+					years = 5
+					mode = replace
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		add = -10
+		if = {
+			limit = { exists = scope:target_province }
+			add = {
+				value = scope:target_province.province_food_percentage
+				multiply = -100
+				add = 45
+			}
+		}
+	}
+}
+
+REPLACE:send_food_aid = {
+	type = situation
+	ai_tick = monthly
+	ai_tick_frequency = 6
+	show_message = yes
+
+	allow = {
+		scope:actor = {
+			any_province = {
+				pp_lia_failed_province = yes
+				province_food_percentage < 0.25
+			}
+			any_province = {
+				custom_tooltip = {
+					text = has_not_recently_given_food_tt
+					NOT = { has_variable = recently_gave_food_variable }
+				}
+				province_food_percentage > 0.6
+			}
+		}
+	}
+
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	cooldown = {
+		type = send_food_aid
+		months = 6
+	}
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:little_ice_age = this
+			situation_is_active = yes
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = province
+		source = actor
+		target_flag = target_province_taker
+		name = "choose_province_to_receive_food"
+		none_available_msg_key = "no_provinces_available"
+		column = { data = name }
+		column = { data = province_food_percentage }
+		column = { data = province_food }
+		visible = {
+			pp_lia_failed_province = yes
+			province_food_percentage < 0.25
+			population > 0
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = province
+		source = actor
+		target_flag = target_province_giver
+		name = "choose_province_to_send_food_to_target_province_taker"
+		none_available_msg_key = "no_provinces_available"
+		column = { data = name }
+		column = { data = province_food_percentage }
+		column = { data = province_food }
+		visible = {
+			this != scope:target_province_taker
+			population > 0
+			province_food_percentage > 0.6
+			NOT = { has_variable = recently_gave_food_variable }
+			region = scope:target_province_taker.region
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				exists = scope:target_province_giver
+				exists = scope:target_province_taker
+			}
+			scope:target_province_taker = {
+				if = {
+					limit = {
+						province_capital = { has_road_to = scope:target_province_giver.province_capital }
+					}
+					change_province_food = {
+						value = scope:target_province_giver.province_food
+						multiply = 0.3
+					}
+				}
+				else = {
+					custom_tooltip = due_to_no_road_network_tt
+					change_province_food = {
+						value = scope:target_province_giver.province_food
+						multiply = 0.2
+					}
+				}
+			}
+			scope:target_province_giver = {
+				change_province_food = {
+					value = scope:target_province_giver.province_food
+					multiply = -0.3
+				}
+				hidden_effect = {
+					set_variable = {
+						name = recently_gave_food_variable
+						years = 2
+					}
+				}
+			}
+		}
+		else = { custom_tooltip = send_food_aid_tt }
+	}
+
+	ai_will_do = {
+		add = -5
+		if = {
+			limit = {
+				exists = scope:target_province_giver
+				exists = scope:target_province_taker
+			}
+			# the fuller the giver and the emptier the taker, the better
+			add = {
+				value = scope:target_province_giver.province_food_percentage
+				subtract = scope:target_province_taker.province_food_percentage
+				multiply = 40
+			}
+			if = {
+				limit = {
+					scope:target_province_taker = {
+						any_location_in_province = { is_capital = yes }
+					}
+				}
+				add = 5
+			}
+			# never strip a province that has a failed harvest of its own
+			if = {
+				limit = { scope:target_province_giver = { pp_lia_failed_province = yes } }
+				add = -100
+			}
+		}
+	}
+}

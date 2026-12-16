@@ -2177,7 +2177,7 @@ no AI condition.
   value as a ratio of today's vanilla (a game update that changes one fails) and that every tribes privilege, DLC ones
   included, carries the -0.075 research row exactly once.
 
-## Little Ice Age per Location (2026-12-16, Jan; not tested in game, no run)
+## Little Ice Age: Failed Harvests by Place and Year (2026-12-16, Jan; not tested in game, no run)
 
 - Why: vanilla's situation `little_ice_age` (starts from 1645, ends after 1715: the Maunder Minimum) gives
   `harsh_winters_modifier` to every location of 38 regions; PP had put flat crop lines on it (wheat and millet -0.38 ...).
@@ -2199,24 +2199,48 @@ no AI condition.
   Moselle wine); fish 3.46 x cold at the cold margin only (Iceland cod -10 %). Other goods: no source, no line.
   Archive studies (`research_v2`) are the check: France 1.5 % against 2, Scotland 2.0 / 2, Norway 2.6 / 2, Sweden 1.8 /
   2.5; Korea 0.7 against 6 and Finland 1.7 against 4 (the archives count famines that war and policy made worse).
-- Mod: four modifiers per term hold the lines for ONE percent (`pp_lia_cold`, `pp_lia_cold_temperate`, `pp_lia_dry`,
-  their `_gain` twins and `pp_lia_cold_margin[_gain]` for fish); the situation's start calls the generated effect
-  `pp_lia_apply_locations` (`scripted_effects/pp_little_ice_age_effects.txt`), which gives each location the ones it
-  needs with `size` = its % (as `pp_subsistence_land`), once; no pulse. A line takes line / (1 + S) of the output, so the
-  per-percent line is -0.01 x the good's measured 1 + S (`config/little_ice_age_multipliers.csv`, `*` rows, written by
-  `uv run python tools/little_ice_age_multipliers.py` from the old rule's real cut per region in runs 606e3392 / 09e2dc7e,
-  pooled per good: wheat 1.16, millet 1.19, rice 1.08, maize 1.13, olives 1.40, wine 0.90). Locations losing 0.5 %+ of
-  grain carry `pp_lia_hit` (tooltip, map colour); areas whose mean cold term is 1 %+ get vanilla's extended winter (136).
-  Timing stays vanilla's; `harsh_winters_modifier` is no longer given. Decaying modifiers (`decaying = yes`) cost no
-  extra script time but fade from the start, the wrong shape for harm that peaked in the 1690s.
-- Size (people-weighted grain output lost, average over the 70 years; `pp_workspace/little_ice_age/per_location_by_region.csv`,
-  maps in `pp_workspace/little_ice_age/maps`): world 0.5 %, Europe 0.8, Asia 0.4, Africa 0.5, Americas -0.1; most hit
-  Great Britain 1.6, Scandinavia 1.5, France 1.5, Iberia 1.4, Maghreb 1.4, North China 1.4, Italy 1.3; single locations
-  -7.6 to +8.6 (US East Coast and the Canadian margin lose most); gains in Egypt, Indochina, the Andes, Anatolia, South
-  China. Expected people by 1717 about 0.7 x that (W Europe about -1 %, North China -1 %).
+- Crisis years (same day, Jan: random crisis years, "its own design", "some randomness for the regions but not
+  absolutely giga crazy"; replaces the flat 70-year average of 72e239d54): each August of the situation (its own
+  `on_monthly` hook, about 800 rolls a year) the WORLD rolls its weather (`[crisis.weather]`: mild x0.4, hard x1.5,
+  terrible x3.2; a hard or terrible year repeats at 50 %, so 60 / 30 / 10 % of years and a mean factor of 1), each
+  REGION its luck (x0.6 or x1.4, even odds), and each AREA a bitter year and a drought year at its own chance x both.
+  The area's chance = its locations' summed average loss over what one such year costs them (raised a little where the
+  100 % cap would eat it), so the long-run loss is the climate table's (200 replays: world within 10 %, a single game
+  within about a third per region; Paris 4 bitter years, 2-8).
+- A bitter year: `pp_lia_bitter_year` for a year at the location's `cold_year_loss` (grain), `pp_lia_killing_frost` for
+  5 years at a fifth of it, capped at the temperate year loss (wine, olives, fruit: the trees regrow), `pp_lia_cold_seas`
+  for 4 years at the cold margin (fish). A drought year: `pp_lia_drought` for a year at 25 (Mann's driest class) on grain
+  and the frost crops. Each modifier holds the lines for ONE percent and is applied with `size` (as
+  `pp_subsistence_land`); a line takes line / (1 + S) of the output, 1 + S measured per good
+  (`config/little_ice_age_multipliers.csv`, `*` rows: wheat 1.16, millet 1.19, rice 1.08, maize 1.13, olives 1.40, wine
+  0.90). Negative terms stay lasting `_gain` modifiers from the start. Location variables `pp_lia_bitter` (the year
+  loss), `pp_lia_dry`, `pp_lia_sea` are set once at the start (`pp_lia_apply_locations`); global variables
+  `pp_lia_kind` (1-3), `pp_lia_weather`, `pp_lia_luck`, `pp_lia_struck`. Areas whose mean cold term is 1 %+ get vanilla's
+  extended winter (136; vanilla's winter events read it). Known cost: totals differ per game, and the AI stores less
+  than a careful player.
+- Size on average is unchanged (people-weighted grain lost over the 70 years, `pp_workspace/little_ice_age/
+  per_location_by_region.csv`, maps in `pp_workspace/little_ice_age/maps`): world 0.5 %, Europe 0.8, Asia 0.4; Great
+  Britain 1.6, Scandinavia 1.5, France 1.5, Iberia 1.4, Maghreb 1.4, North China 1.4, Italy 1.3; gains in Egypt,
+  Indochina, the Andes, Anatolia, South China. What changes is the shape: a struck temperate location loses about a
+  quarter of its grain that year, one at the cold margin more than half.
+- Remedies (hand-kept `generic_actions/pp_little_ice_age_actions.txt`, REPLACE copies of vanilla's three; port on game
+  updates): all answer a failed harvest in a province (`pp_lia_failed_province`) with a low province store, not
+  vanilla's extended winter and market food. Ration the Stores (one province, 2 years, government power; vanilla: a
+  market, 10 years, stability), Sow Hardy Crops (vanilla's `expanded_food_production_modifier`, which PP injects grain
+  lines into; the raw-material modifier is dropped), Send Food Aid (a province above 60 % store to a struck one below
+  25 % in the same region; vanilla had no `ai_tick`, so the AI never sent any). All three tick monthly / 6 for the AI
+  with a weight that grows as the store empties.
+- Player side (hand-kept): panel `in_game/gui/panels/situation/little_ice_age.gui` (this year's weather, our provinces
+  with a failed harvest and what struck them, how the years fall, what a failed harvest costs, where it struck in
+  history, the remedies; built from the harvest panel's parts, reads custom texts `pp_lia_weather` /
+  `pp_lia_province_state`, nothing computed per frame beyond those triggers); map: struck locations strong, places that
+  can be struck faint; event `pp_lia.1` for human countries in a year their land is struck; texts in
+  `pp_little_ice_age_panel_l_english.yml` and `replace/english/pp_little_ice_age_replace_l_english.yml`.
 - Code: `little_ice_age.py` (finalize, `uv run ppc little-ice-age apply|check|pin`) writes the same-path situation copy
-  (vanilla pinned in `tests/little_ice_age_vanilla_pins.csv`), the modifiers, the effect, the trigger and the English
-  text. `tests/test_little_ice_age.py` checks that every location's summed lines equal its loss x multiplier.
+  (vanilla pinned in `tests/little_ice_age_vanilla_pins.csv`), modifiers, effects, script values, triggers and the
+  modifier texts; `simulate` replays the rolls. `tests/test_little_ice_age.py`: chances reproduce the table, replays
+  average it, a bitter year's sizes, remedies have an AI tick and read failed harvests, panel keys and textures exist,
+  no numbers in player text.
 
 ## Great Pestilence (2026-11-27, Jan; seen in Jan's observer run bd7d9616, which still had the broken leak)
 

@@ -18,7 +18,7 @@ little_ice_age = {
 		capital ?= {
 			OR = {
 				area = { has_extended_winter = yes }
-				pp_lia_affected_location = yes
+				pp_lia_at_risk_location = yes
 			}
 		}
 	}
@@ -166,8 +166,10 @@ little_ice_age = {
 		area:yakutia_area ?= { add_extended_winter = this }
 		area:yukon_area ?= { add_extended_winter = this }
 		area:zhetysu_area ?= { add_extended_winter = this }
-		# PP: each location its own loss (config/little_ice_age_locations.csv)
+		# PP: what a bitter year costs each location (config/little_ice_age_locations.csv)
 		pp_lia_apply_locations = yes
+		set_global_variable = { name = pp_lia_kind value = 1 }
+		set_global_variable = { name = pp_lia_struck value = 0 }
 
 		# vanilla: winter events for countries whose capital lies in an extended winter area
 		every_country = {
@@ -184,6 +186,11 @@ little_ice_age = {
 	}
 
 	on_monthly = {
+		# PP: the year's weather and failed harvests, once a year
+		if = {
+			limit = { current_month = 8 }
+			pp_lia_year = yes
+		}
 		if = {
 			limit = {
 				current_year = 1708
@@ -256,6 +263,10 @@ little_ice_age = {
 			limit = { pp_lia_affected_location = yes }
 			custom_tooltip = pp_lia_affected_tt
 		}
+		if = {
+			limit = { pp_lia_at_risk_location = yes NOT = { pp_lia_affected_location = yes } }
+			custom_tooltip = pp_lia_risk_tt
+		}
 
 	}
 
@@ -278,17 +289,23 @@ little_ice_age = {
 			trigger_event_non_silently = little_ice_age.100
 		}
 	
+		remove_global_variable = pp_lia_kind
+		remove_global_variable = pp_lia_weather
+		remove_global_variable = pp_lia_luck
+		remove_global_variable = pp_lia_struck
 		every_area = {
 			every_location_in_area = {
-				remove_location_modifier = pp_lia_cold
+				remove_location_modifier = pp_lia_bitter_year
+				remove_location_modifier = pp_lia_killing_frost
+				remove_location_modifier = pp_lia_cold_seas
+				remove_location_modifier = pp_lia_drought
 				remove_location_modifier = pp_lia_cold_gain
-				remove_location_modifier = pp_lia_cold_margin
 				remove_location_modifier = pp_lia_cold_margin_gain
-				remove_location_modifier = pp_lia_cold_temperate
 				remove_location_modifier = pp_lia_cold_temperate_gain
-				remove_location_modifier = pp_lia_dry
 				remove_location_modifier = pp_lia_dry_gain
-				remove_variable ?= pp_lia_hit
+				remove_variable ?= pp_lia_bitter
+				remove_variable ?= pp_lia_dry
+				remove_variable ?= pp_lia_sea
 				remove_location_modifier = harsh_winters_modifier # saves started on vanilla's rule
 			}
 			remove_extended_winter = this 
@@ -315,6 +332,10 @@ little_ice_age = {
 			limit = { pp_lia_affected_location = yes }
 			value = define:NMapColors|MAP_COLOR_HIGH
 		}
+		else_if = {
+			limit = { pp_lia_at_risk_location = yes }
+			value = define:NMapColors|MAP_COLOR_LOW
+		}
 		else = {
 			value = define:NMapColors|DEFAULT_COLOR
 		}
@@ -331,5 +352,9 @@ little_ice_age = {
 	legend_key = { 
 		desc = "PP_LIA_LEGEND"
 		color = define:NMapColors|MAP_COLOR_HIGH
+	}
+	legend_key = { 
+		desc = "PP_LIA_LEGEND_RISK"
+		color = define:NMapColors|MAP_COLOR_LOW
 	}
 }

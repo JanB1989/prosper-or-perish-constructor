@@ -1,0 +1,215 @@
+﻿# Prosper or Perish: the Little Ice Age panel (hand-kept; replaces vanilla's panel of the same path, which showed
+# the extended winter count and harsh_winters_modifier). Built like the Variable Harvests panel
+# (harvest_situation.gui) from vanilla's situation_panel and situation_card_common. Texts: PP_LIA_SIT_* in
+# pp_little_ice_age_panel_l_english.yml, no numbers; tests/test_little_ice_age.py reads the keys and textures.
+# Vanilla's action list (the three remedies) stays below the cards.
+
+situation_panel = {
+
+	blockoverride "situation_subheader_content" {}
+
+	blockoverride "situation_panel_outcome_hint" {
+		action_tooltip = {
+			title = "OPEN_HINT"
+			on_action = "[OpenLateralViewWithParams('hints', 'selected_hint = hint_little_ice_age')]"
+		}
+	}
+
+	blockoverride "situation_panel_main_content" {
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			spacing = 10
+
+			text_multi = {
+				max_width = 480
+				min_width = 480
+				autoresize = yes
+				margin = { 10 4 }
+				align = hcenter|nobaseline
+				using = Font_Type_Flavor
+				fontsize = 15
+				text = "little_ice_age_desc"
+			}
+
+			# ---- This year: the world's weather, the realm's failed harvests ----
+			situation_card_common = {
+				visible = "[GetPlayer.IsValid]"
+				blockoverride "common_header_icon_texture" {
+					texture = "gfx/interface/icons/alerts_icons/weather_system.dds"
+				}
+				blockoverride "common_header_text" {
+					text = "PP_LIA_SIT_THIS_YEAR"
+				}
+				blockoverride "common_bottom_content" {
+					vbox = {
+						layoutpolicy_horizontal = expanding
+						spacing = 8
+
+						text_multi = {
+							max_width = 450
+							min_width = 450
+							autoresize = yes
+							text = "[GetPlayer.GetCapital.Custom('pp_lia_weather')]"
+						}
+
+						hbox = {
+							layoutpolicy_horizontal = expanding
+							spacing = 8
+							icon = {
+								size = { 30 30 }
+								texture = "gfx/interface/icons/alerts_icons/starving_provinces.dds"
+							}
+							text_single = {
+								autoresize = yes
+								align = left|nobaseline
+								text = "PP_LIA_SIT_STARVING"
+							}
+							text_single = {
+								autoresize = yes
+								align = left|nobaseline
+								text = "[GetPlayer.GetStarvingProvincesAmount]"
+								tooltipwidget = {
+									ContextualTooltipType = {
+										blockoverride "title_text" {
+											text = "STARVING_PROVINCES"
+										}
+										blockoverride "title_icon" {
+											icon = {
+												using = tooltip_title_icon_size
+												texture = "gfx/interface/icons/alerts_icons/starving_provinces.dds"
+											}
+										}
+										blockoverride "concept_link" {
+											text = "[starving|e]"
+										}
+										blockoverride "tooltip_content" {
+											TooltipScrolledStringPairList = {
+												blockoverride "block_scrollarea" { maximumsize = { -1 300 } }
+												textcontext = "[GetPlayer.GetStarvingProvinces]"
+											}
+										}
+									}
+								}
+							}
+							expand = {}
+						}
+
+						# every province of ours whose harvest failed this year, and what struck it
+						text_single = {
+							layoutpolicy_horizontal = expanding
+							align = left|nobaseline
+							text = "PP_LIA_SIT_FAILED"
+						}
+						dynamicgridbox = {
+							layoutpolicy_horizontal = expanding
+							datamodel = "[GetPlayer.GetProvinces]"
+							ignoreinvisible = yes
+							item = {
+								widget = {
+									size = { 450 24 }
+									visible = "[Not(EqualTo_string(Province.GetCapital.Custom('pp_lia_province_state'), Localize('PP_LIA_STATE_NONE')))]"
+									hbox = {
+										size = { 100% 100% }
+										margin_left = 12
+										spacing = 6
+										text_single = {
+											maximumsize = { 230 24 }
+											autoresize = yes
+											elide = right
+											align = left|nobaseline
+											text = "[Province.GetName]"
+										}
+										expand = {}
+										text_single = {
+											autoresize = yes
+											align = right|nobaseline
+											text = "[Province.GetCapital.Custom('pp_lia_province_state')]"
+										}
+									}
+								}
+							}
+						}
+						text_multi = {
+							max_width = 450
+							min_width = 450
+							autoresize = yes
+							text = "PP_LIA_SIT_FAILED_NOTE"
+						}
+					}
+				}
+			}
+
+			# ---- How the years fall ----
+			situation_card_common = {
+				blockoverride "common_header_icon_texture" {
+					texture = "gfx/interface/icons/flat_icons/situations.dds"
+				}
+				blockoverride "common_header_text" {
+					text = "PP_LIA_SIT_HOW"
+				}
+				blockoverride "common_bottom_content" {
+					text_multi = {
+						max_width = 450
+						min_width = 450
+						autoresize = yes
+						text = "PP_LIA_SIT_HOW_DESC"
+					}
+				}
+			}
+
+			# ---- What a failed harvest costs ----
+			situation_card_common = {
+				blockoverride "common_header_icon_texture" {
+					texture = "gfx/interface/icons/flat_icons/raw_goods.dds"
+				}
+				blockoverride "common_header_text" {
+					text = "PP_LIA_SIT_COSTS"
+				}
+				blockoverride "common_bottom_content" {
+					text_multi = {
+						max_width = 450
+						min_width = 450
+						autoresize = yes
+						text = "PP_LIA_SIT_COSTS_DESC"
+					}
+				}
+			}
+
+			# ---- Where it struck in history ----
+			situation_card_common = {
+				blockoverride "common_header_icon_texture" {
+					texture = "gfx/interface/icons/map_modes/location_modifiers.dds"
+				}
+				blockoverride "common_header_text" {
+					text = "PP_LIA_SIT_HISTORY"
+				}
+				blockoverride "common_bottom_content" {
+					text_multi = {
+						max_width = 450
+						min_width = 450
+						autoresize = yes
+						text = "PP_LIA_SIT_HISTORY_DESC"
+					}
+				}
+			}
+
+			# ---- What a ruler can do ----
+			situation_card_common = {
+				blockoverride "common_header_icon_texture" {
+					texture = "gfx/interface/icons/map_modes/food_productivity.dds"
+				}
+				blockoverride "common_header_text" {
+					text = "PP_LIA_SIT_REMEDIES"
+				}
+				blockoverride "common_bottom_content" {
+					text_multi = {
+						max_width = 450
+						min_width = 450
+						autoresize = yes
+						text = "PP_LIA_SIT_REMEDIES_DESC"
+					}
+				}
+			}
+		}
+	}
+}

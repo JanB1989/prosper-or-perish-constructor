@@ -1,84 +1,84 @@
 ﻿# PP: written by `uv run ppc little-ice-age apply` (src/prosper_or_perish_constructor/little_ice_age.py) from config/little_ice_age.toml and config/little_ice_age_locations.csv; do not edit.
-# Lines for ONE percent of the term; each location takes the modifier at its own size.
+# Lines for ONE percent of loss (or gain); a location takes the modifier at its own size.
 
-pp_lia_cold = {
+pp_lia_bitter_year = {
 	game_data = {
 		category = location
 	}
-	local_wheat_output_modifier = -0.01157 # 1 % x 1.157
-	local_millet_output_modifier = -0.01194 # 1 % x 1.194
-	local_rice_output_modifier = -0.01078 # 1 % x 1.078
-	local_maize_output_modifier = -0.01133 # 1 % x 1.133
-	local_legumes_output_modifier = -0.01053 # 1 % x 1.053
+	local_wheat_output_modifier = -0.01157
+	local_millet_output_modifier = -0.01194
+	local_rice_output_modifier = -0.01078
+	local_maize_output_modifier = -0.01133
+	local_legumes_output_modifier = -0.01053
+}
+
+pp_lia_killing_frost = {
+	game_data = {
+		category = location
+	}
+	local_wine_output_modifier = -0.04725
+	local_olives_output_modifier = -0.07371
+	local_fruit_output_modifier = -0.05513
+}
+
+pp_lia_cold_seas = {
+	game_data = {
+		category = location
+	}
+	local_fish_output_modifier = -0.03605
+}
+
+pp_lia_drought = {
+	game_data = {
+		category = location
+	}
+	local_wheat_output_modifier = -0.01157
+	local_millet_output_modifier = -0.01194
+	local_rice_output_modifier = -0.01078
+	local_maize_output_modifier = -0.01133
+	local_legumes_output_modifier = -0.01053
+	local_wine_output_modifier = -0.009
+	local_olives_output_modifier = -0.01404
+	local_fruit_output_modifier = -0.0105
 }
 
 pp_lia_cold_gain = {
 	game_data = {
 		category = location
 	}
-	local_wheat_output_modifier = 0.01157 # 1 % x 1.157
-	local_millet_output_modifier = 0.01194 # 1 % x 1.194
-	local_rice_output_modifier = 0.01078 # 1 % x 1.078
-	local_maize_output_modifier = 0.01133 # 1 % x 1.133
-	local_legumes_output_modifier = 0.01053 # 1 % x 1.053
-}
-
-pp_lia_cold_margin = {
-	game_data = {
-		category = location
-	}
-	local_fish_output_modifier = -0.03605 # 3.46 % x 1.042
+	local_wheat_output_modifier = 0.01157
+	local_millet_output_modifier = 0.01194
+	local_rice_output_modifier = 0.01078
+	local_maize_output_modifier = 0.01133
+	local_legumes_output_modifier = 0.01053
 }
 
 pp_lia_cold_margin_gain = {
 	game_data = {
 		category = location
 	}
-	local_fish_output_modifier = 0.03605 # 3.46 % x 1.042
-}
-
-pp_lia_cold_temperate = {
-	game_data = {
-		category = location
-	}
-	local_wine_output_modifier = -0.04725 # 5.25 % x 0.9
-	local_olives_output_modifier = -0.07371 # 5.25 % x 1.404
-	local_fruit_output_modifier = -0.05513 # 5.25 % x 1.05
+	local_fish_output_modifier = 0.03605
 }
 
 pp_lia_cold_temperate_gain = {
 	game_data = {
 		category = location
 	}
-	local_wine_output_modifier = 0.04725 # 5.25 % x 0.9
-	local_olives_output_modifier = 0.07371 # 5.25 % x 1.404
-	local_fruit_output_modifier = 0.05513 # 5.25 % x 1.05
-}
-
-pp_lia_dry = {
-	game_data = {
-		category = location
-	}
-	local_wheat_output_modifier = -0.01157 # 1 % x 1.157
-	local_millet_output_modifier = -0.01194 # 1 % x 1.194
-	local_rice_output_modifier = -0.01078 # 1 % x 1.078
-	local_maize_output_modifier = -0.01133 # 1 % x 1.133
-	local_legumes_output_modifier = -0.01053 # 1 % x 1.053
-	local_wine_output_modifier = -0.009 # 1 % x 0.9
-	local_olives_output_modifier = -0.01404 # 1 % x 1.404
-	local_fruit_output_modifier = -0.0105 # 1 % x 1.05
+	local_wine_output_modifier = 0.04725
+	local_olives_output_modifier = 0.07371
+	local_fruit_output_modifier = 0.05513
 }
 
 pp_lia_dry_gain = {
 	game_data = {
 		category = location
 	}
-	local_wheat_output_modifier = 0.01157 # 1 % x 1.157
-	local_millet_output_modifier = 0.01194 # 1 % x 1.194
-	local_rice_output_modifier = 0.01078 # 1 % x 1.078
-	local_maize_output_modifier = 0.01133 # 1 % x 1.133
-	local_legumes_output_modifier = 0.01053 # 1 % x 1.053
-	local_wine_output_modifier = 0.009 # 1 % x 0.9
-	local_olives_output_modifier = 0.01404 # 1 % x 1.404
-	local_fruit_output_modifier = 0.0105 # 1 % x 1.05
+	local_wheat_output_modifier = 0.01157
+	local_millet_output_modifier = 0.01194
+	local_rice_output_modifier = 0.01078
+	local_maize_output_modifier = 0.01133
+	local_legumes_output_modifier = 0.01053
+	local_wine_output_modifier = 0.009
+	local_olives_output_modifier = 0.01404
+	local_fruit_output_modifier = 0.0105
 }

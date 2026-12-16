@@ -80,10 +80,38 @@ cold = 3.46
 dry = 0.0
 only_cold_margin = true
 
+# The harm fell in a few years, so the game rolls them (little_ice_age.py): each year of the situation the world
+# rolls its weather, each region its luck, each area a bitter year and a drought year at
+#   chance = the area's own chance x weather factor x region factor,
+# the area's own chance = its locations' average loss ([method]) over what one such year costs them. The factors
+# average 1, so over the 70 years each location loses what the climate table says.
+[crisis]
+# the month of the yearly roll (the harvest)
+month = 8
+# a drought year costs the driest class of Mann's table
+drought_year_loss = 25.0
+# a killing frost: the frost crops' share of a bitter year, spread over the years the vines and trees need to bear again
+frost_years = 5
+# cold seas: the fish stay away for some years (Iceland's cod failures ran for years, research_v2 animals note)
+sea_years = 4
+# chance (%) that a hard or terrible year is followed by the same weather (the 1690s came as a run)
+weather_repeat = 50
+# spared / exposed: each region's own luck in a year, even odds
+region = [0.6, 1.4]
+# weight = share of fresh rolls; factor on every area's chance. With the repeat, 60 % of years are mild, 30 % hard,
+# 10 % terrible, and the factors average 1.
+[crisis.weather.mild]
+weight = 75
+factor = 0.4
+[crisis.weather.hard]
+weight = 19
+factor = 1.5
+[crisis.weather.terrible]
+weight = 6
+factor = 3.2
+
 [mod]
-# a location's terms are rounded to this (percent); smaller ones are left out
+# a location's terms are rounded to this (percent)
 round = 0.05
-# the situation counts a location as hit (tooltip, map colour) from this loss (%)
-hit_from = 0.5
 # an area gets vanilla's extended winter where its locations' mean cold term (%) reaches this
 winter_from = 1.0

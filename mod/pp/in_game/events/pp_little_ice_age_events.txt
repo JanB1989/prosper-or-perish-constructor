@@ -1,0 +1,40 @@
+﻿namespace = pp_lia
+
+# Prosper or Perish: a year of failed harvests in the player's realm (hand-kept; fired by pp_lia_year, scripted_effects/
+# pp_little_ice_age_effects.txt, for human countries only, once a year at most).
+pp_lia.1 = {
+	type = country_event
+	category = situation_event
+	image = "gfx/interface/illustrations/situation/little_ice_age.dds"
+	title = pp_lia.1.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_global_variable = pp_lia_kind global_var:pp_lia_kind >= 3 }
+				desc = pp_lia.1.desc_terrible
+			}
+			triggered_desc = {
+				trigger = { has_global_variable = pp_lia_kind global_var:pp_lia_kind >= 2 }
+				desc = pp_lia.1.desc_hard
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = pp_lia.1.desc_mild
+			}
+		}
+	}
+	outcome = neutral
+	historical_info = pp_lia.1.historical_info
+
+	immediate = {
+		random_owned_location = {
+			limit = { pp_lia_affected_location = yes }
+			save_scope_as = target_location
+		}
+	}
+
+	option = {
+		name = pp_lia.1.a
+		custom_tooltip = pp_lia.1.a.tt
+	}
+}

@@ -1,0 +1,19 @@
+﻿# Prosper or Perish: texts the Little Ice Age panel picks by game state (hand-kept;
+# in_game/gui/panels/situation/little_ice_age.gui).
+
+# the world's weather this year (asked on any location, the player's capital in the panel)
+pp_lia_weather = {
+	type = location
+	text = { localization_key = PP_LIA_WEATHER_TERRIBLE trigger = { has_global_variable = pp_lia_kind global_var:pp_lia_kind >= 3 } }
+	text = { localization_key = PP_LIA_WEATHER_HARD trigger = { has_global_variable = pp_lia_kind global_var:pp_lia_kind >= 2 } }
+	text = { localization_key = PP_LIA_WEATHER_MILD fallback = yes }
+}
+
+# what struck the location's province this year (asked on a province capital)
+pp_lia_province_state = {
+	type = location
+	text = { localization_key = PP_LIA_STATE_BOTH trigger = { province = { any_location_in_province = { has_location_modifier = pp_lia_bitter_year } any_location_in_province = { has_location_modifier = pp_lia_drought } } } }
+	text = { localization_key = PP_LIA_STATE_BITTER trigger = { province = { any_location_in_province = { has_location_modifier = pp_lia_bitter_year } } } }
+	text = { localization_key = PP_LIA_STATE_DROUGHT trigger = { province = { any_location_in_province = { has_location_modifier = pp_lia_drought } } } }
+	text = { localization_key = PP_LIA_STATE_NONE fallback = yes }
+}

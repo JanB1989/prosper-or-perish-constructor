@@ -1,0 +1,10 @@
+﻿l_english:
+ # Prosper or Perish: vanilla's Little Ice Age texts, rewritten for the failed harvests (hand-kept).
+ little_ice_age_desc: "The seasons have turned unreliable. In most years the harvest comes in as it always did. But some years bring frost in the growing season or summers without rain, and such years often come in runs. Where the harvest fails, only what was stored beforehand stands between the people and famine."
+ enforce_rationing_policies: "Ration the Stores"
+ enforce_rationing_policies_desc: "The harvest has failed and the store is running low. Strict rations make what is left last longer, though no one thanks us for an empty bowl."
+ expand_provincial_food_production: "Sow Hardy Crops"
+ expand_provincial_food_production_desc: "Rye where wheat failed, oats and pulses on every spare strip, seed corn lent by the crown: the province's fields can be made to yield more while the bad years last."
+ send_food_aid: "Send Food Aid"
+ send_food_aid_desc: "One of our provinces has a full store while another of the same region starves after a failed harvest. Carts and barges can carry part of the one to the other."
+ send_food_aid_tt: "We will select a [province|e] with a failed harvest to receive food from another of our [provinces|e] in the same [region|e]"

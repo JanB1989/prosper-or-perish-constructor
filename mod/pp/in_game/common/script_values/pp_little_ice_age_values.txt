@@ -1,0 +1,6 @@
+﻿# PP: written by `uv run ppc little-ice-age apply` (src/prosper_or_perish_constructor/little_ice_age.py) from config/little_ice_age.toml and config/little_ice_age_locations.csv; do not edit.
+
+# Sizes of the crisis modifiers (location scope): the harvest one bitter year costs here.
+pp_lia_bitter_size = { value = var:pp_lia_bitter }
+pp_lia_frost_size = { value = var:pp_lia_bitter max = 22.5 divide = 5 }
+pp_lia_sea_size = { value = var:pp_lia_bitter divide = 4 }

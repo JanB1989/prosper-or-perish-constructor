@@ -1,6 +1,22 @@
 ﻿# PP: written by `uv run ppc little-ice-age apply` (src/prosper_or_perish_constructor/little_ice_age.py) from config/little_ice_age.toml and config/little_ice_age_locations.csv; do not edit.
 
-# A location the Little Ice Age hits (its grain loss reaches [mod] hit_from).
+# A location whose harvest failed this year (a bitter year or a drought year struck its area).
 pp_lia_affected_location = {
-	has_variable = pp_lia_hit
+	OR = {
+		has_location_modifier = pp_lia_bitter_year
+		has_location_modifier = pp_lia_drought
+	}
+}
+
+# A location the Little Ice Age can strike.
+pp_lia_at_risk_location = {
+	OR = {
+		has_variable = pp_lia_bitter
+		has_variable = pp_lia_dry
+	}
+}
+
+# A province with a failed harvest this year (province scope; the remedies read it).
+pp_lia_failed_province = {
+	any_location_in_province = { pp_lia_affected_location = yes }
 }

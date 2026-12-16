@@ -3,6 +3,8 @@ from pathlib import Path
 
 from eu5gameparser.load_order import LoadOrderConfig
 
+from prosper_or_perish_constructor import rgo_requirements
+
 
 ROOT = Path(__file__).resolve().parents[1]
 MOD_ROOT = ROOT / "mod" / "pp"
@@ -54,30 +56,20 @@ def test_event_rgo_adjustments_cover_all_active_non_debug_vanilla_worker_gates()
     assert active_gate_paths == set(OVERRIDDEN_EVENT_FILES)
 
 
-def test_event_rgo_adjustments_reduce_worker_gates_to_zero() -> None:
-    combined_text = "\n".join(
-        (EVENT_ROOT / relative_path).read_text(encoding="utf-8-sig")
-        for relative_path in OVERRIDDEN_EVENT_FILES
-    )
-
-    # 13 vanilla worker gates in EU5 1.4 (1.4 added one to generic_mission_events.27)
-    assert combined_text.count("rgo_workers >= 0") == 13
-    for old_gate in OLD_WORKER_GATES:
-        assert old_gate not in combined_text
-    assert "TRY_REPLACE:" not in combined_text
-    assert "goods_output" not in combined_text
-    assert "custom_tooltip = pp_" not in combined_text
-
-
-def test_event_rgo_adjustments_keep_vanilla_good_checks() -> None:
-    combined_text = "\n".join(
-        (EVENT_ROOT / relative_path).read_text(encoding="utf-8-sig")
-        for relative_path in OVERRIDDEN_EVENT_FILES
-    )
-
-    for good in ("silver", "incense", "sugar", "cotton", "tobacco", "elephants"):
-        # EU5 1.4.2 writes some of these checks as raw_material ?= goods:<good>
-        assert re.search(rf"raw_material \??= goods:{good}\b", combined_text), good
+def test_event_rgo_adjustments_gate_on_goods_output() -> None:
+    # Zero RGO Output: the gates read what the location produces (rgo_requirements.py); only generic_mission_events
+    # keeps vanilla's gates flattened to >= 0 (its RGO-size effects round to nothing on a one-worker RGO).
+    for relative_path in OVERRIDDEN_EVENT_FILES:
+        text = (EVENT_ROOT / relative_path).read_text(encoding="utf-8-sig")
+        if relative_path.as_posix() in rgo_requirements.EVENTS:
+            assert not ACTIVE_WORKER_GATE_RE.search(text), relative_path
+            assert not re.search(r"change_max_raw_material_workers = \d", text), relative_path  # no RGO growth
+            assert "goods_output = { goods = goods:" in text, relative_path
+        else:
+            assert "goods_output" not in text
+    combined_text = "\n".join((EVENT_ROOT / p).read_text(encoding="utf-8-sig") for p in OVERRIDDEN_EVENT_FILES)
+    for good in ("silver", "incense", "copper", "fish", "sugar", "cotton", "tobacco", "elephants"):
+        assert f"goods_output = {{ goods = goods:{good} value >= " in combined_text, good
 
 
 def test_event_rgo_adjustments_only_change_worker_thresholds_and_intentional_event_fixes() -> None:
@@ -98,6 +90,9 @@ SEA_COAST_EVENT_FILES = (Path("DHE") / "flavor_OMA.txt", Path("DHE") / "flavor_d
 
 def _expected_event_override_text(relative_path: Path, vanilla_text: str) -> str:
     expected = vanilla_text
+    rules = rgo_requirements.EVENTS.get(relative_path.as_posix())
+    if rules:
+        expected = rgo_requirements.apply_rules(expected, rules, relative_path.as_posix())
     for old_gate in OLD_WORKER_GATES:
         expected = expected.replace(old_gate, "rgo_workers >= 0")
     if relative_path in SEA_COAST_EVENT_FILES:
@@ -109,13 +104,6 @@ def _apply_intentional_non_rgo_event_fixes(relative_path: Path, text: str) -> st
     # Only our own annotation. Until EU5 1.4 this also stripped vanilla's megalopolis rank checks (HAB, OMA, generic
     # missions), is_alive checks and the feitoria has_owner / is_discovered_by checks (por): vanilla added those in
     # 1.3.8 after our copies were taken, so they were stale content, not fixes, and are vanilla's again.
-    if relative_path == Path("DHE") / "flavor_HAB.txt":
-        text = text.replace(
-            "\n\t\t\traw_material = goods:silver\n\t\t\trgo_workers >= 0",
-            "\n\t\t\traw_material = goods:silver\n"
-            "\t\t\t# Prosper or Perish: keep the Schwaz silver mine event reachable under our RGO setup.\n"
-            "\t\t\trgo_workers >= 0",
-        )
     if relative_path == Path("economy") / "prices.txt":
         # 2026-12-11 (Jan): the pop-scaled demand spikes for coffee, tea, sugar and tobacco never fire; the pops carry
         # that demand (config/pop_demand*.csv, age/pp_age_adjustments.txt).

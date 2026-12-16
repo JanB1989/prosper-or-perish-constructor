@@ -1465,8 +1465,7 @@ flavor_por.26 = { #Madeira Wine
 				#A location with the sugar good and a good amount of levels
 				any_owned_location = {
 					region = region:brazil_region
-					raw_material = goods:sugar
-					rgo_workers >= 0
+					goods_output = { goods = goods:sugar value >= 0.5 }
 				}
 				#Several locations with the sugar plantation
 				any_owned_location = {
@@ -5337,7 +5336,7 @@ flavor_por.72 = { # Precious Metals Discovered in Brazil
 			add_trait = trait:treasure_hunter
 		}
 		scope:target_location = {
-			change_max_raw_material_workers = 3
+			pp_raw_material_building_levels = { LEVELS = 3 }
 		}
 	}
 	

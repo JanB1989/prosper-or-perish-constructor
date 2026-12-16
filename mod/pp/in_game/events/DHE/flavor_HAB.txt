@@ -6606,9 +6606,7 @@ flavor_hab.1201 = { #Schwaz Silver Mine
 		owns = location:schwaz
 		owns = location:innsbruck
 		location:schwaz = {
-			raw_material = goods:silver
-			# Prosper or Perish: keep the Schwaz silver mine event reachable under our RGO setup.
-			rgo_workers >= 0
+			goods_output = { goods = goods:silver value >= 0.15 }
 		}
 	}
 
@@ -8498,7 +8496,7 @@ flavor_hab.1800 = { #Mühlviertel Textile Production
 
 		change_societal_value = { type = capital_economy_vs_traditional_economy value = societal_value_minor_move_to_right }
 		location:linz = {
-			change_max_raw_material_workers = 2
+			pp_raw_material_building_levels = { LEVELS = 2 }
 		}
 	}
 }

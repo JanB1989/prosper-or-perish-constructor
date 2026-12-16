@@ -652,8 +652,7 @@ prices.27 = {
 		produced_in_country:elephants > 0
 
 		any_owned_location = {
-			raw_material = goods:elephants
-			rgo_workers >= 0
+			goods_output = { goods = goods:elephants value >= 0.04 }
 		}
 	}
 
@@ -663,10 +662,9 @@ prices.27 = {
 		name = prices.27.a
 		random_owned_location = {
 			limit = {
-				raw_material = goods:elephants
-				rgo_workers >= 0
+				goods_output = { goods = goods:elephants value >= 0.04 }
 			}
-			change_max_raw_material_workers = -1
+			add_location_modifier = { modifier = pp_elephant_herds_thinned years = 30 mode = extend }
 		}
 	}
 }

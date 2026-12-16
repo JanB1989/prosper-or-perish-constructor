@@ -8,7 +8,7 @@ REPLACE:cc_setup_new_town = {
 	change_building_level_in_location = { building = building_type:clay_pit		value = 1 }
 	change_building_level_in_location = { building = building_type:lumber_mill	value = 1 }
 	change_building_level_in_location = { building = building_type:mason		value = 1 }
-	pp_colonial_town_raw_material_building = yes
+	pp_raw_material_building_levels = { LEVELS = 1 }
 
 	if = {
 		limit = { market_access <= 0 }
@@ -37,226 +37,227 @@ REPLACE:cc_setup_new_town = {
 	}
 }
 
-# location scope: one level of the main building of the location's raw material
-pp_colonial_town_raw_material_building = {
+# location scope: LEVELS levels of the main building of the location's raw material (also the Mirbat incense and
+# Brazilian gold events, which gave RGO size in vanilla)
+pp_raw_material_building_levels = {
 	if = {
 		limit = { raw_material = goods:alum }
-		change_building_level_in_location = { building = building_type:alum_quarry value = 1 }
+		change_building_level_in_location = { building = building_type:alum_quarry value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:amber }
-		change_building_level_in_location = { building = building_type:amber_collector value = 1 }
+		change_building_level_in_location = { building = building_type:amber_collector value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:beeswax }
-		change_building_level_in_location = { building = building_type:forest_village value = 1 }
+		change_building_level_in_location = { building = building_type:forest_village value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:camels }
-		change_building_level_in_location = { building = building_type:camel_herders value = 1 }
+		change_building_level_in_location = { building = building_type:camel_herders value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:chili }
-		change_building_level_in_location = { building = building_type:chili_plantation value = 1 }
+		change_building_level_in_location = { building = building_type:chili_plantation value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:clay }
-		change_building_level_in_location = { building = building_type:clay_pit value = 1 }
+		change_building_level_in_location = { building = building_type:clay_pit value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:cloves }
-		change_building_level_in_location = { building = building_type:clove_grove value = 1 }
+		change_building_level_in_location = { building = building_type:clove_grove value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:coal }
-		change_building_level_in_location = { building = building_type:coal_mine value = 1 }
+		change_building_level_in_location = { building = building_type:coal_mine value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:cocoa }
-		change_building_level_in_location = { building = building_type:cocoa_grove value = 1 }
+		change_building_level_in_location = { building = building_type:cocoa_grove value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:coffee }
-		change_building_level_in_location = { building = building_type:coffee_grove value = 1 }
+		change_building_level_in_location = { building = building_type:coffee_grove value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:copper }
-		change_building_level_in_location = { building = building_type:copper_mine value = 1 }
+		change_building_level_in_location = { building = building_type:copper_mine value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:cotton }
-		change_building_level_in_location = { building = building_type:cotton_farm value = 1 }
+		change_building_level_in_location = { building = building_type:cotton_farm value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:dyes }
-		change_building_level_in_location = { building = building_type:dye_plantation value = 1 }
+		change_building_level_in_location = { building = building_type:dye_plantation value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:elephants }
-		change_building_level_in_location = { building = building_type:elephant_kraal value = 1 }
+		change_building_level_in_location = { building = building_type:elephant_kraal value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:fiber_crops }
-		change_building_level_in_location = { building = building_type:fiber_crops_farm value = 1 }
+		change_building_level_in_location = { building = building_type:fiber_crops_farm value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:fish }
-		change_building_level_in_location = { building = building_type:fishing_village value = 1 }
+		change_building_level_in_location = { building = building_type:fishing_village value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:fruit }
-		change_building_level_in_location = { building = building_type:fruit_orchard value = 1 }
+		change_building_level_in_location = { building = building_type:fruit_orchard value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:fur }
-		change_building_level_in_location = { building = building_type:forest_village value = 1 }
+		change_building_level_in_location = { building = building_type:forest_village value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:gems }
-		change_building_level_in_location = { building = building_type:gem_gravel_pit value = 1 }
+		change_building_level_in_location = { building = building_type:gem_gravel_pit value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:goods_gold }
-		change_building_level_in_location = { building = building_type:gold_diggings value = 1 }
+		change_building_level_in_location = { building = building_type:gold_diggings value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:horses }
-		change_building_level_in_location = { building = building_type:horse_breeders value = 1 }
+		change_building_level_in_location = { building = building_type:horse_breeders value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:incense }
-		change_building_level_in_location = { building = building_type:incense_grove value = 1 }
+		change_building_level_in_location = { building = building_type:incense_grove value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:iron }
-		change_building_level_in_location = { building = building_type:iron_mine value = 1 }
+		change_building_level_in_location = { building = building_type:iron_mine value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:ivory }
-		change_building_level_in_location = { building = building_type:ivory_hunting_camp value = 1 }
+		change_building_level_in_location = { building = building_type:ivory_hunting_camp value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:lead }
-		change_building_level_in_location = { building = building_type:lead_mine value = 1 }
+		change_building_level_in_location = { building = building_type:lead_mine value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:legumes }
-		change_building_level_in_location = { building = building_type:legume_farm value = 1 }
+		change_building_level_in_location = { building = building_type:legume_farm value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:livestock }
-		change_building_level_in_location = { building = building_type:cattle_farm value = 1 }
+		change_building_level_in_location = { building = building_type:cattle_farm value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:lumber }
-		change_building_level_in_location = { building = building_type:lumber_mill value = 1 }
+		change_building_level_in_location = { building = building_type:lumber_mill value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:maize }
-		change_building_level_in_location = { building = building_type:maize_farm value = 1 }
+		change_building_level_in_location = { building = building_type:maize_farm value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:marble }
-		change_building_level_in_location = { building = building_type:marble_quarry value = 1 }
+		change_building_level_in_location = { building = building_type:marble_quarry value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:medicaments }
-		change_building_level_in_location = { building = building_type:simplers_grove value = 1 }
+		change_building_level_in_location = { building = building_type:simplers_grove value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:mercury }
-		change_building_level_in_location = { building = building_type:cinnabar_pit value = 1 }
+		change_building_level_in_location = { building = building_type:cinnabar_pit value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:millet }
-		change_building_level_in_location = { building = building_type:millet_farm value = 1 }
+		change_building_level_in_location = { building = building_type:millet_farm value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:olives }
-		change_building_level_in_location = { building = building_type:olive_farm value = 1 }
+		change_building_level_in_location = { building = building_type:olive_farm value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:pearls }
-		change_building_level_in_location = { building = building_type:pearl_fishery value = 1 }
+		change_building_level_in_location = { building = building_type:pearl_fishery value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:pepper }
-		change_building_level_in_location = { building = building_type:pepper_garden value = 1 }
+		change_building_level_in_location = { building = building_type:pepper_garden value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:potato }
-		change_building_level_in_location = { building = building_type:potato_farm value = 1 }
+		change_building_level_in_location = { building = building_type:potato_farm value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:rice }
-		change_building_level_in_location = { building = building_type:rice_farm value = 1 }
+		change_building_level_in_location = { building = building_type:rice_farm value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:saffron }
-		change_building_level_in_location = { building = building_type:saffron_croft value = 1 }
+		change_building_level_in_location = { building = building_type:saffron_croft value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:salt }
-		change_building_level_in_location = { building = building_type:inland_saltworks value = 1 }
+		change_building_level_in_location = { building = building_type:inland_saltworks value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:saltpeter }
-		change_building_level_in_location = { building = building_type:saltpeter_beds value = 1 }
+		change_building_level_in_location = { building = building_type:saltpeter_beds value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:sand }
-		change_building_level_in_location = { building = building_type:sand_pit value = 1 }
+		change_building_level_in_location = { building = building_type:sand_pit value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:silk }
-		change_building_level_in_location = { building = building_type:sericulture_farm value = 1 }
+		change_building_level_in_location = { building = building_type:sericulture_farm value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:silver }
-		change_building_level_in_location = { building = building_type:silver_mine value = 1 }
+		change_building_level_in_location = { building = building_type:silver_mine value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:stone }
-		change_building_level_in_location = { building = building_type:stone_quarry value = 1 }
+		change_building_level_in_location = { building = building_type:stone_quarry value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:sugar }
-		change_building_level_in_location = { building = building_type:sugarcane_farm value = 1 }
+		change_building_level_in_location = { building = building_type:sugarcane_farm value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:tar }
-		change_building_level_in_location = { building = building_type:tar_kiln value = 1 }
+		change_building_level_in_location = { building = building_type:tar_kiln value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:tea }
-		change_building_level_in_location = { building = building_type:tea_garden value = 1 }
+		change_building_level_in_location = { building = building_type:tea_garden value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:tin }
-		change_building_level_in_location = { building = building_type:tin_streamworks value = 1 }
+		change_building_level_in_location = { building = building_type:tin_streamworks value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:tobacco }
-		change_building_level_in_location = { building = building_type:tobacco_farm value = 1 }
+		change_building_level_in_location = { building = building_type:tobacco_farm value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:tools }
-		change_building_level_in_location = { building = building_type:market_village value = 1 }
+		change_building_level_in_location = { building = building_type:market_village value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:wheat }
-		change_building_level_in_location = { building = building_type:wheat_farm value = 1 }
+		change_building_level_in_location = { building = building_type:wheat_farm value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:wild_game }
-		change_building_level_in_location = { building = building_type:forest_village value = 1 }
+		change_building_level_in_location = { building = building_type:forest_village value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:wine }
-		change_building_level_in_location = { building = building_type:vineyard_estate value = 1 }
+		change_building_level_in_location = { building = building_type:vineyard_estate value = $LEVELS$ }
 	}
 	else_if = {
 		limit = { raw_material = goods:wool }
-		change_building_level_in_location = { building = building_type:sheep_farms value = 1 }
+		change_building_level_in_location = { building = building_type:sheep_farms value = $LEVELS$ }
 	}
 }

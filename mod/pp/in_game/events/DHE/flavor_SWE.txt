@@ -2225,7 +2225,7 @@ flavor_swe.45 = {
 		has_or_had_tag = SWE
 		owns = location:falun
 		location:falun = {
-			rgo_workers >= 0
+			goods_output = { goods = goods:copper value >= 1 }
 		}
 	}
 
@@ -2233,7 +2233,7 @@ flavor_swe.45 = {
 		name = flavor_swe.45.a
 		historical_option = yes
 		location:falun = {
-			change_max_raw_material_workers = -2
+			add_location_modifier = { modifier = pp_falun_great_pit_collapse years = 25 mode = extend }
 		}
 	}
 }

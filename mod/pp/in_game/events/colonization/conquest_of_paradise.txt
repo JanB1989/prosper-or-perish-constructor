@@ -393,11 +393,10 @@ conquest_of_paradise.15 = {
 		}
 		any_owned_location = {
 			OR = {
-				raw_material ?= goods:sugar
-				raw_material ?= goods:cotton
-				raw_material ?= goods:tobacco
+				goods_output = { goods = goods:sugar value >= 0.3 }
+				goods_output = { goods = goods:cotton value >= 0.3 }
+				goods_output = { goods = goods:tobacco value >= 0.3 }
 			}
-			rgo_workers >= 0
 			
 		}
 	}
@@ -407,11 +406,10 @@ conquest_of_paradise.15 = {
 		random_owned_location = {
 			limit = {
 				OR = {
-					raw_material ?= goods:sugar
-					raw_material ?= goods:cotton
-					raw_material ?= goods:tobacco
+					goods_output = { goods = goods:sugar value >= 0.3 }
+					goods_output = { goods = goods:cotton value >= 0.3 }
+					goods_output = { goods = goods:tobacco value >= 0.3 }
 				}
-				rgo_workers >= 0
 			}
 			save_scope_as = cash_crop_location
 		}
@@ -420,7 +418,7 @@ conquest_of_paradise.15 = {
 	option = {
 		name = conquest_of_paradise.15.a
 		scope:cash_crop_location = { 
-			change_max_raw_material_workers = -2 
+			add_location_modifier = { modifier = pp_cash_crop_fields_returned years = 20 mode = extend }
 		}
 		add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_penalty }
 		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_extreme_bonus }

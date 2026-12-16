@@ -1,0 +1,26 @@
+﻿# PP 2026-12-16 (Jan): timed location modifiers of vanilla events that cut RGO size (RGOs stay at one worker):
+# flavor_swe.45 (Falun, -2 RGO size), conquest_of_paradise.15 (-2), prices.27 (-1). Written by
+# prosper_or_perish_constructor/rgo_requirements.py into the event copies.
+
+pp_falun_great_pit_collapse = {
+	game_data = {
+		category = location
+	}
+	local_copper_output_modifier = -0.25
+}
+
+pp_cash_crop_fields_returned = {
+	game_data = {
+		category = location
+	}
+	local_sugar_output_modifier = -0.25
+	local_cotton_output_modifier = -0.25
+	local_tobacco_output_modifier = -0.25
+}
+
+pp_elephant_herds_thinned = {
+	game_data = {
+		category = location
+	}
+	local_elephants_output_modifier = -0.2
+}

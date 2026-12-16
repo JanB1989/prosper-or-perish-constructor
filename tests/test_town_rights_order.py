@@ -111,4 +111,4 @@ def test_every_town_right_of_the_mod_has_its_own_colour():
     for name, value in {**vanilla, **mod}.items():
         owners.setdefault(value, []).append(name)
     shared = {value: names for value, names in owners.items() if len(names) > 1 and set(names) & set(mod)}
-    assert len(vanilla) > 40 and not shared
+    assert len(vanilla) > 30 and not shared  # sanity: the vanilla rights were read

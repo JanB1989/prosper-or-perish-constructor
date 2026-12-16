@@ -441,8 +441,7 @@ flavor_oma.7 = {
 	trigger = {
 		owns = location:mirbat
 		location:mirbat = {
-			raw_material = goods:incense
-			rgo_workers >= 0
+			goods_output = { goods = goods:incense value >= 0.15 }
 		}
 		gold >= {
 			value = root.monthly_income_trade_and_tax
@@ -460,7 +459,7 @@ flavor_oma.7 = {
 		name = flavor_oma.7.a
 
 		location:mirbat = {
-			change_max_raw_material_workers = 2
+			pp_raw_material_building_levels = { LEVELS = 2 }
 			add_location_modifier = {
 				modifier = increased_incense_production
 				years = 15

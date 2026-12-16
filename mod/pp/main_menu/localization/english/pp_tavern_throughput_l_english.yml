@@ -22,3 +22,5 @@
   PP_TAVERN_SPONSOR_NONE_TT: "End the sponsorship of every [ShowBuildingTypeName('tavern')|e] of the country."
   STATIC_MODIFIER_NAME_pp_tavern_refund: "Food Subsidies Balance"
   STATIC_MODIFIER_DESC_pp_tavern_refund: "A sponsored [ShowBuildingTypeName('tavern')|e] is charged for a full month of supplies, even in a month it serves little. This pays back what it did not use, so the crown pays only the real loss. The Economy view shows that cost under $PP_TAVERN_SPONSOR_TITLE$."
+  PP_INCOME_TITLE: "#V Income:#! [Add_CFixedPoint(EconomyView.GetAllIncome, Negate_CFixedPoint(GetPlayer.MakeScope.ScriptValue('pp_tavern_refund_last')))|2+=]@income!"
+  PP_EXPENSE_TITLE: "#V Expenses:#! [Add_CFixedPoint(EconomyView.GetAllExpense, GetPlayer.MakeScope.ScriptValue('pp_tavern_refund_last'))|2+=]@expense!"

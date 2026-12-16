@@ -211,6 +211,9 @@ def test_the_refund_pays_back_what_the_bill_charges_above_the_loss() -> None:
     view = tool._read(MOD_ROOT / tool.GUI / tool.ECONOMY_VIEW)
     assert view.count(tool.OTHER_INCOME_REST) == 2 == view.count(tool.OTHER_INCOME)
     assert tool.TAVERN_REFUND in tool.SUBSIDY_OTHER
+    # the two totals above the columns leave it out as well
+    assert 'text = "PP_INCOME_TITLE"' in view and 'text = "PP_EXPENSE_TITLE"' in view
+    assert 'text = "INCOME_TITLE"' not in view and 'text = "EXPENSE_TITLE"' not in view
     modifier = (MOD_ROOT / "in_game/common/static_modifiers/pp_tavern_throughput.txt").read_text(encoding="utf-8-sig")
     block = modifier[modifier.index("pp_tavern_refund = {"):]
     assert "category = country" in block and "monthly_gold_income = 1" in block
@@ -229,4 +232,6 @@ def test_the_refund_pays_back_what_the_bill_charges_above_the_loss() -> None:
     ai = refresh[refresh.index("pp_stored_food_country_refresh = {"):]
     assert "trigger = { is_ai = yes }" in ai and "pp_tavern_refund_clear = yes" in ai
     loc = LOC.read_text(encoding="utf-8-sig")
+    assert "EconomyView.GetAllIncome, Negate_CFixedPoint(GetPlayer.MakeScope.ScriptValue('pp_tavern_refund_last'))" in loc
+    assert "EconomyView.GetAllExpense, GetPlayer.MakeScope.ScriptValue('pp_tavern_refund_last'))" in loc
     assert "STATIC_MODIFIER_NAME_pp_tavern_refund:" in loc and "STATIC_MODIFIER_DESC_pp_tavern_refund:" in loc

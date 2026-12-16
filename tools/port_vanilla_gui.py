@@ -1605,6 +1605,11 @@ def port_economy_view(t: str) -> str:
     if t.count(OTHER_INCOME) != 2:
         raise ValueError(f"{what}: expected 2 reads of the other income, found {t.count(OTHER_INCOME)}")
     t = t.replace(OTHER_INCOME, OTHER_INCOME_REST)
+    # the totals above the two columns: the refund is in neither (texts PP_INCOME_TITLE / PP_EXPENSE_TITLE)
+    for key in ("INCOME_TITLE", "EXPENSE_TITLE"):
+        if t.count(f'text = "{key}"') != 1:
+            raise ValueError(f"{what}: expected one {key}")
+        t = t.replace(f'text = "{key}"', f'text = "PP_{key}"')
     listed = list(re.finditer(
         r"(?m)^([ \t]*)TooltipScrolledStringPairList = \{\n(?:[^\n]*\n)??[ \t]*" + re.escape(SUBSIDY_LIST), t))
     if len(listed) != 1:

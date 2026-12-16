@@ -1215,7 +1215,7 @@ lateralview = {
 										autoresize = no
 										align = center|nobaseline
 
-										text = "INCOME_TITLE"
+										text = "PP_INCOME_TITLE"
 										tooltipwidget = {
 												ContextualTooltipType = {
 													name = "BALANCE_INCOME_TOOLTIP"		
@@ -1283,7 +1283,7 @@ lateralview = {
 										autoresize = no
 										align = center|nobaseline
 
-										text = "EXPENSE_TITLE"
+										text = "PP_EXPENSE_TITLE"
 										tooltipwidget = {
 											ContextualTooltipType = {
 												name = "BALANCE_EXPENSE_TOOLTIP"		

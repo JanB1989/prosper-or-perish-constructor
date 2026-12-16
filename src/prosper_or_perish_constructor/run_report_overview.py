@@ -44,6 +44,9 @@ OWN: dict[str, tuple[str, str, str]] = {
     "jobs": ("budget.html", "Jobs left unfilled", "Building jobs nobody fills, save by save: production buildings and the "
                                                   "others, by class, world region and building type, and whether idle people "
                                                   "of the job's class live where the job is."),
+    "food_transition": ("food.html", "Is the pool growing faster than the mouths?",
+                        "Victuals per head, the demand they leave unmet, the two store tails and the share of people "
+                        "out of subsistence: whether the food pool grows faster than the people eating from it."),
     "art": ("knowledge.html", "Art", "The works of art of the world: how many stand, of which kind, where, how good, and who holds them."),
 }
 # the world trade page and the towns page (Jan, 2026-12-10: the goods page is per good; what is about all goods together has

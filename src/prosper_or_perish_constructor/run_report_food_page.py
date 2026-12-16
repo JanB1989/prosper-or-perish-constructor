@@ -649,6 +649,7 @@ def food_page_html(run_name: str, years: tuple[int, int]) -> str:
   <section class=card id=bcard><header><h3>Food buildings</h3></header><div class=table-wrap id=btable></div>
     <p class=caption>Buildings that add food to the stores or take it (Granges), and the Victualling Yards and Granaries. Buys and
     makes come from the goods page (per month; click a good to open it there).</p></section>
+  <!--pp-moved-sections-->
 </div>
 </div>
 <script src="{ECHARTS_URL}"></script>

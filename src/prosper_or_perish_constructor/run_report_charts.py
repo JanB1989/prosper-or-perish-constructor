@@ -1369,6 +1369,9 @@ def build_payload(run: RunData, dataset: Path | None = None) -> dict[str, Any]:
         tables += trade_tables(run, x, world)
         charts += price_charts(run, x, world)
     charts += labour_charts(run, x)
+    from prosper_or_perish_constructor.run_report_transition import transition_charts  # it imports this module
+
+    charts += transition_charts(run, x, dataset)
     charts += building_charts(run, x) + improvement_charts(run, x)
     from prosper_or_perish_constructor.run_report_urban import urban_charts  # it imports this module
 

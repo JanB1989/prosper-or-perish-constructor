@@ -3758,7 +3758,16 @@ Rules for new work:
 
 ## Population Report in the Console (2026-12-16, Jan: the pop data command never gives him the sums)
 
-`event pp_pop.1` in the console opens a popup with the world population, the five super regions
+Observer mode has no country, so an event popup never shows there. The command for an observer is
+the console run file `run pp_pop.txt`: it writes the same table to the error log, one line per
+region prefixed `PPPOP` (filter it with `grep PPPOP error.log`), and is self-contained -- it carries
+the start values as literals and uses no mod scripted effect, so it runs in any build and in a
+campaign started before this feature. `run pp_pop_base.txt` makes the current moment the baseline.
+Both are generated into `tools/console/` and copied into the game's `run` folder by the script below.
+`popdata` itself only prints "Detailed PopData written to game.log": the engine has no scriptable
+console output and a mod cannot add a console command.
+
+For a played country, `event pp_pop.1` in the console opens a popup with the world population, the five super regions
 (continent scope: Europe, Asia, Africa, America, Oceania) and the 17 macro regions
 (sub_continent scope: Western Europe ... Pacific Islands, the same cut the run report uses), each in
 millions with the change since game start in people and percent. `event pp_pop.2` makes the current

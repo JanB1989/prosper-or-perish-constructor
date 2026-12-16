@@ -36,6 +36,7 @@ upgrade price.
 
 from __future__ import annotations
 
+import dataclasses
 from dataclasses import dataclass, field
 from pathlib import Path
 import re
@@ -64,7 +65,14 @@ class Config:
     min_price_share: float
     food_only: frozenset[str]
     land_groups: frozenset[str] = frozenset()
-    land_food: float = 0.0
+    land_food: float = 0.0           # no longer read (2026-12-16 proposal): the land term counts A + B below
+    # land term, part A (farm option): the reference farm (its food a level and its workers) and the land of one of its
+    # levels; part B (location conditions): the peasants' eating lines of overpopulation and available_free_land,
+    # read from the static modifiers at apply()
+    land_farm: str = ""
+    land_farm_land: float = 5.0
+    land_over_eat: float = 0.0
+    land_free_eat: float = 0.0
     work_floor: float = 1.0
     work_ref: float = 1.0
     work_max: float = 1.0
@@ -95,10 +103,30 @@ def load_config(project: Path) -> Config:
     return Config(float(section["weight"]), float(section["cap"]), float(section["food_worth"]),
                   float(section["food_months"]), float(section["hands_floor"]), float(section["min_price_share"]),
                   frozenset(section.get("food_only", ())), frozenset(section.get("land_groups", ())),
-                  float(section.get("land_food", 0.0)), float(section.get("work_floor", 1.0)),
-                  float(section.get("work_ref", 1.0)), float(section.get("work_max", 1.0)),
-                  tuple(trade.get("buildings", ())), float(trade.get("merchant_upkeep", 0.0)),
-                  str(trade.get("first_building", "")), float(trade.get("first_return", 0.0)))
+                  land_food=float(section.get("land_food", 0.0)),
+                  land_farm=str(section.get("land_farm", "")), land_farm_land=float(section.get("land_farm_land", 5.0)),
+                  work_floor=float(section.get("work_floor", 1.0)),
+                  work_ref=float(section.get("work_ref", 1.0)), work_max=float(section.get("work_max", 1.0)),
+                  trade_buildings=tuple(trade.get("buildings", ())), merchant_upkeep=float(trade.get("merchant_upkeep", 0.0)),
+                  first_building=str(trade.get("first_building", "")), first_return=float(trade.get("first_return", 0.0)))
+
+
+CROP_FARMS = ("wheat_farm", "rice_farm", "millet_farm", "maize_farm", "legume_farm", "potato_farm")
+STATIC_MODIFIERS = Path("main_menu/common/static_modifiers/pp_capacity_pressure_effects.txt")
+
+
+def pressure_eating(mod_root: Path) -> tuple[float, float]:
+    """local_peasants_food_consumption of the engine's overpopulation (x the share over capacity) and
+    available_free_land (x the free share) static modifiers, as the mod sets them."""
+    text = _clean((Path(mod_root) / STATIC_MODIFIERS).read_text(encoding="utf-8-sig"))
+    found = []
+    for name in ("overpopulation", "available_free_land"):
+        block = re.search(rf"(?ms)^(?:TRY_REPLACE:|REPLACE:)?{name}\s*=\s*\{{(.*?)^\}}", text)
+        value = re.search(r"local_peasants_food_consumption\s*=\s*(-?[0-9.]+)", block.group(1)) if block else None
+        if value is None:
+            raise ValueError(f"payback_weight: {name} has no local_peasants_food_consumption in {STATIC_MODIFIERS}")
+        found.append(float(value.group(1)))
+    return found[0], found[1]
 
 
 def _n(value: float) -> str:
@@ -194,6 +222,7 @@ class Tier:
     predecessors: tuple[str, ...]    # its obsolete predecessors that have a term, in the building's order
     ipl: float                       # increase_per_level_cost
     staff: tuple[str, float] | None  # (pop type, workers a level)
+    land: float = 0.0                # land improvements: arable land a level (local_population_capacity), else 0
 
 
 def line_root(name: str, preds: dict[str, tuple[str, ...]]) -> str:
@@ -220,7 +249,9 @@ def build_tiers(payback: dict[str, tuple[str, str, float, str]], recipes: dict[s
             if land <= 0:
                 raise ValueError(f"payback_weight: land improvement {name} gives no arable land; list it in "
                                  "no_weight_buildings (config/estate_copay.toml) or give it a term of its own")
-            food, food_only = config.land_food * land / 10, True
+            # scored by render_land: part A (farm option) + part B (location conditions), not by a fixed food
+            tiers[name] = Tier(name, group, key, gold, good, 0.0, True, preds[name], increase_per_level(keys, numbers), None, land)
+            continue
         else:
             root = line_root(name, preds)
             r_group, _k, _g, r_good = payback[root]
@@ -320,9 +351,11 @@ def render_term(tier: Tier, tiers: dict[str, Tier], config: Config, upgrade: flo
             lines.append(_chain(branches, "\t\t") + f"\t\telse = {{ {own} }}\n")
         else:
             lines.append(f"\t\tadd = {PREFIX}now_{name}\n")
+    # food for people beyond the land counts less (pp_crowd_food_factor); land improvements keep their full worth
+    crowd = "" if tier.group in config.land_groups else " multiply = pp_crowd_food_factor"
     if tier.food:
-        lines.append(f"\t\tadd = {{ value = {_n(tier.food)} multiply = {PREFIX}food_worth }}\n")
-    lines.append(_chain([(_has(p.name), f"subtract = {{ value = {_n(p.food)} multiply = {PREFIX}food_worth }}")
+        lines.append(f"\t\tadd = {{ value = {_n(tier.food)} multiply = {PREFIX}food_worth{crowd} }}\n")
+    lines.append(_chain([(_has(p.name), f"subtract = {{ value = {_n(p.food)} multiply = {PREFIX}food_worth{crowd} }}")
                          for p in preds if p.food], "\t\t"))
     # the price of the next level: list price x (1 + increase_per_level_cost x levels standing [+ the upgrade term])
     price = []
@@ -346,6 +379,98 @@ def render_term(tier: Tier, tiers: dict[str, Tier], config: Config, upgrade: flo
     )
 
 
+def _tag(land: float) -> str:
+    return _n(land).replace(".", "_").replace("-", "m")
+
+
+def land_amounts(tiers: dict[str, Tier]) -> list[float]:
+    """Every land a land term reads: a fresh level's own land, an upgrade's gain over each predecessor."""
+    found = set()
+    for tier in tiers.values():
+        if tier.land:
+            found.add(tier.land)
+            found.update(tier.land - tiers[p].land for p in tier.predecessors if tiers[p].land and tier.land > tiers[p].land)
+    return sorted(found)
+
+
+def render_land_shared(tiers: dict[str, Tier], config: Config, farm_food: float, farm_workers: float,
+                       crop_farms: list[str]) -> str:
+    """The values every land term reads (2026-12-16 proposal, pp_workspace/improvement_value_2026-12-16):
+    part B, location conditions: the peasants' eating a level of land takes off (overpopulation, x the share over
+    capacity) or adds as relief (available free land, x the free share), as the engine applies them at
+    location_population_percentage; part A, farm option: the levels of the reference farm the land opens where no farm
+    land is left and idle peasants live, each worth its food (food worth) and the profit of the crop farms here."""
+    free = f"pp_free_farmland_levels_land_{_n(config.land_farm_land)}_reserve_0"
+    levels = "".join(f"\t\tadd = {_levels(f)}\n" for f in crop_farms)
+    limit = " ".join(f"building_type = building_type:{f}" for f in crop_farms)
+    out = ["# Land improvements (A + B): the location's fill and capacity as the engine counts them.\n"
+           "pp_land_fill = { value = location_population_percentage }\n"
+           "# the capacity the engine's pressure reads (population / fill; the fill is P / max(1, K))\n"
+           "pp_land_cap = { value = population divide = { value = location_population_percentage min = 0.001 } min = 1 }\n"
+           "pp_land_over = { value = pp_land_fill subtract = 1 min = 0 }\n"
+           "pp_land_free = { value = 1 subtract = pp_land_fill min = 0 }\n"
+           "# Part A: what a level of the reference farm is worth a month here: its food, and the crop farms' profit per level.\n"
+           f"pp_land_farm_gold = {{\n\tvalue = {_n(farm_food)}\n\tmultiply = {PREFIX}food_worth\n"
+           f"\tadd = {{\n\t\tvalue = 0\n\t\tevery_buildings_in_location = {{ limit = {{ OR = {{ {limit} }} }} add = building_profit }}\n"
+           f"\t\tdivide = {{\n\t\t\tvalue = 0\n{levels}\t\t\tmin = 1\n\t\t}}\n\t\tmin = 0\n\t}}\n}}\n\n"]
+    for land in land_amounts(tiers):
+        t = _tag(land)
+        out.append(
+            f"# {_n(land)}k arable land\n"
+            f"pp_land_fill_after_{t} = {{ value = population divide = {{ value = pp_land_cap add = {_n(land)} }} }}\n"
+            f"# Part B: Province Food a month the land saves the location's peasants (eating lines only; the idle\n"
+            f"# peasants stand for all of them, no cheap count of all peasants exists: about 15 % low).\n"
+            f"pp_land_food_{t} = {{\n\tvalue = pp_land_over\n"
+            f"\tsubtract = {{ value = pp_land_fill_after_{t} subtract = 1 min = 0 }}\n"
+            f"\tmultiply = {_n(config.land_over_eat)}\n"
+            f"\tadd = {{ value = 1 subtract = pp_land_fill_after_{t} min = 0 subtract = pp_land_free multiply = {_n(-config.land_free_eat)} }}\n"
+            f"\tmultiply = pp_subsistence_peasants\n\tmin = 0\n}}\n"
+            f"# Part A: farm levels the land opens (only where no farm land is left and idle peasants would work them).\n"
+            f"pp_land_farms_{t} = {{\n\tvalue = 0\n\tif = {{\n"
+            f"\t\tlimit = {{ {free} < 1 pp_subsistence_peasants >= {_n(farm_workers)} }}\n"
+            f"\t\tadd = {{ value = modifier:local_population_capacity subtract = pp_townsfolk_capacity add = {_n(land)} "
+            f"divide = {_n(config.land_farm_land)} floor = yes min = 0 }}\n"
+            f"\t\tsubtract = {{ value = {free} min = 0 }}\n"
+            f"\t\tmax = {{ value = pp_subsistence_peasants divide = {_n(farm_workers)} floor = yes }}\n\t\tmin = 0\n\t}}\n}}\n\n")
+    return "".join(out)
+
+
+def _land_gold(land: float) -> str:
+    t = _tag(land)
+    return (f"add = {{ value = pp_land_food_{t} multiply = {PREFIX}food_worth }} "
+            f"add = {{ value = pp_land_farms_{t} multiply = pp_land_farm_gold }}")
+
+
+def render_land_term(tier: Tier, tiers: dict[str, Tier], config: Config, upgrade: float) -> str:
+    """pp_pb_<improvement> = weight x clamp(12 x (A + B) a month / the crown's price of the next level, 0, cap).
+    Where a predecessor of its line stands (an upgrade replaces one of its levels), A and B of the land it adds."""
+    name = tier.name
+    stem = tier.key.removesuffix("_price")
+    preds = [tiers[p] for p in tier.predecessors if tiers[p].land and tier.land > tiers[p].land]
+    branches = [(_has(p.name), _land_gold(tier.land - p.land)) for p in preds]
+    if branches:
+        gold = _chain(branches, "\t\t") + f"\t\telse = {{ {_land_gold(tier.land)} }}\n"
+    else:
+        gold = f"\t\t{_land_gold(tier.land)}\n"
+    price = []
+    if tier.ipl:
+        price.append(f"\t\t\tif = {{ limit = {{ {_has(name)} }} add = {{ value = {_levels(name)} multiply = {_n(tier.ipl)} }} }}\n")
+    if preds:
+        steps = []
+        for pred in preds:
+            add = f"add = {{ value = {_levels(pred.name)} multiply = {_n(tier.ipl)} }} " if tier.ipl else ""
+            steps.append((_has(pred.name), f"{add}add = {_n(upgrade)}"))
+        price.append(_chain(steps, "\t\t\t"))
+    divide = ("\t\tdivide = {\n\t\t\tvalue = 1\n" + "".join(price) + "\t\t\tmin = 0.1\n\t\t}\n") if price else ""
+    return (
+        f"{PREFIX}{name} = {{\n\tvalue = 0\n\tif = {{\n\t\tlimit = {{ exists = market exists = owner }}\n"
+        + gold + "\t\tmultiply = 12\n" + divide
+        + f"\t\tdivide = {{\n\t\t\tvalue = 1\n\t\t\towner ?= {{ subtract = pp_cg_cut_{stem} }}\n"
+        f"\t\t\tmin = {_n(config.min_price_share)}\n\t\t\tmultiply = {_n(max(tier.gold, 1.0))}\n\t\t}}\n"
+        f"\t\tmin = 0\n\t\tmax = {_n(config.cap)}\n\t\tmultiply = {_n(config.weight)}\n\t}}\n}}\n"
+    )
+
+
 def render(payback: dict[str, tuple[str, str, float, str]], recipes: dict[str, list[list[cp.Recipe]]],
            database: dict[str, tuple[dict[str, str], str]], staff: dict[str, tuple[str, float]], config: Config,
            result: Result | None = None, numbers: dict[str, float] | None = None, upgrade: float = -0.4) -> str:
@@ -363,9 +488,20 @@ def render(payback: dict[str, tuple[str, str, float, str]], recipes: dict[str, l
            "\t\tsubtract = { value = pp_subsistence_peasants divide = pp_land_bar_population }\n\t}\n"
            f"\tmin = 0\n\tdivide = {_n(config.work_ref)}\n\tmax = {_n(config.work_max)}\n"
            f"\tmultiply = {_n(1 - config.work_floor)}\n\tadd = {_n(config.work_floor)}\n}}\n\n"]
+    if any(t.land for t in tiers.values()):
+        farm = tiers.get(config.land_farm)
+        if farm is None or farm.staff is None:
+            raise ValueError(f"payback_weight: land_farm {config.land_farm!r} has no term or no workers")
+        crop_farms = [n for n in CROP_FARMS if n in tiers]
+        out.append(render_land_shared(tiers, config, farm.food, farm.staff[1], crop_farms))
     for name, tier in tiers.items():
         slots = recipes.get(name, [])
         result.buildings += 1
+        if tier.land:
+            result.land += 1
+            result.upgrades += bool(tier.predecessors)
+            out.append(render_land_term(tier, tiers, config, upgrade) + "\n")
+            continue
         result.food_makers += tier.food > 0
         result.food_only += tier.food_only
         result.land += tier.group in config.land_groups
@@ -519,6 +655,9 @@ def _trade_upgrade(tier: TradeTier, pred: TradeTier | None, upgrade: float) -> s
 def apply(project: Path, mod_root: Path, vanilla_root: Path, payback: dict[str, tuple[str, str, float, str]],
           write: bool = True) -> Result:
     config = load_config(project)
+    if config.land_groups:
+        over, free = pressure_eating(mod_root)
+        config = dataclasses.replace(config, land_over_eat=over, land_free_eat=free)
     result = Result()
     database = cp._database(mod_root, vanilla_root, cp.BUILDING_TYPES)
     recipes = cp.built_recipes(database, list(payback))

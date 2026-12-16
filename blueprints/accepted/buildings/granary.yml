@@ -54,10 +54,11 @@ building:
             local_food_capacity_modifier = 0.15
         }
         ai_forbid_shutdown = yes
-        forbidden_for_estates = no
-        # AI (2026-10-06, Jan): the engine scores a Granary at about 0.3 against a queue median of 20-30, so the AI
-        # built 56 levels in 20 years while 27 % of provinces sat full below 24 months (run 5c0e4d06). Flat, positive
-        # only, where a level would fill: store full and under 24 months; bigger locations first (pp_food_building_values.txt)
+        # 2026-12-16 (Jan): estates build no Granary. They pick types at random and never read the weight: 79-92 % of
+        # their Granary orders went where capacity already held 24 months of eating (runs 589c5242 / a3a021fe).
+        forbidden_for_estates = yes
+        # AI: the engine scores a Granary at about 0.3, so the weight carries the rule: only where the store sat at its
+        # cap for two years below 24 months of eating (pp_granary_ai_weight, pp_food_building_values.txt)
         ai_construct_weight = {
             value = pp_granary_ai_weight
         }

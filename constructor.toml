@@ -2122,6 +2122,9 @@ food_months = 24
 work_floor = 0.3
 work_ref = 0.4
 work_max = 2
+# Food buildings' food worth (not land improvements') is also multiplied by pp_crowd_food_factor
+# (pp_food_building_values.txt): 1 up to 40 % landless people, 0 from 70 % (2026-12-16, Jan: no gold sunk into feeding
+# subsistence peasants far over capacity). Sized on runs 589c5242 / a3a021fe: pp_workspace/crowded_weight_2026-12-16.
 # Groups whose buildings get the food worth alone: farm weights follow the crop price already, and with the profit
 # part farms in provinces with full stores nearly quadrupled.
 # Only lines whose first tier is in such a group AND whose own weight reads its main good's price (the eight crop
@@ -2134,6 +2137,8 @@ food_only = ["farms"]
 # still ends 5 % below the old runs' people, with this term 3-6 % above, return 1.9-2.2 % (2.1-2.3 without).
 land_groups = ["land_works"]
 land_food = 13
+land_farm = "wheat_farm"
+land_farm_land = 5
 # A recipe counts as far as idle people of the building's class live in the location, never below this.
 hands_floor = 0.3
 # The crown's price never counts as less than this share of the list price.

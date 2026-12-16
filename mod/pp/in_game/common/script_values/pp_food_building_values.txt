@@ -14,6 +14,45 @@ pp_location_stored_months = {
 	min = 0
 }
 
+# Location scope: the share of the location's people who are subsistence peasants (0..1).
+pp_location_subsistence_share = {
+	value = 0
+	if = {
+		limit = { population > 0 }
+		value = pp_subsistence_peasants
+		divide = population
+	}
+}
+
+# Location scope: the share of the location's people that live beyond its arable land, 1 - capacity / people, with the
+# capacity as the engine applies it (total_population +1 per person, pp_subsistence_land -1 per subsistence peasant at
+# its applied size, + the land; x the capacity multiplier). Never more than the subsistence share: only subsistence
+# peasants can be landless (a town whose farms hold all the land counts its idle peasants at most).
+pp_location_landless_share = {
+	value = 0
+	if = {
+		limit = { population > 0 }
+		value = population
+		subtract = { value = modifier:local_population_capacity multiply = pp_land_bar_multiplier }
+		divide = population
+		max = pp_location_subsistence_share
+		min = 0
+	}
+}
+
+# Location scope: how much the AI still wants to feed this location's people (2026-12-16, Jan: no resources sunk into
+# feeding more and more subsistence peasants where the land is far over capacity). 1 while at most 40 % of the people
+# are landless (people / capacity 1.67), 0 from 70 % (3.33), linear between. Multiplies the scripted food terms: the
+# food urgency, the Granary weight and the food part of the payback weight (not the land improvements'). The engine's
+# own food value (a province losing food) is untouched, so a starving crowded province still gets its answer.
+pp_crowd_food_factor = {
+	value = 0.7
+	subtract = pp_location_landless_share
+	divide = 0.3
+	min = 0
+	max = 1
+}
+
 # Province scope: the farm, orchard and other staple food levels standing in the province, in whole building levels
 # (pp_location_farm_building_levels, generated: every building type carrying local_pp_farm_levels or
 # local_pp_staple_levels). Not the raw_modifier counters: the engine scales those by input fulfilment, which floored the
@@ -112,31 +151,65 @@ pp_food_urgency_weight = {
 	subtract = pp_location_stored_months
 	min = 0
 	multiply = 7.5
+	# crowding (2026-12-16): read only where the term counts
+	if = {
+		limit = { pp_location_stored_months < 12 }
+		multiply = pp_crowd_food_factor
+	}
 }
 
-# Location scope (a province capital): the Granary's AI weight (2026-10-06, Jan). The engine values food capacity at
-# about 0.3 against a queue median of 20-30, so without this the AI builds almost no Granaries. Flat (no income
-# divide, so rich countries build too) and positive only (a negative weight drops the whole market from the queue
-# pre-screen). Size (farms score 22-34, Taverns in hungry provinces ~72): 2026-12-02 (Jan: underbuilding must be resolved, cities and important
-# places must build Granaries): five times the old 20 + 0.4 per 1,000 people, at most 60. Same day, later (Jan: by the
-# location's people, so sparsely settled capitals find it later): 3 per 1,000 people, no flat part, at most 300 (a
-# 10k capital 30, 30k 90, 100k and more 300; the flat 100 before gave every village 110). Only where a level would
-# fill: the store is full (fading in from 85 to 90 % of capacity) and holds under 24 months (fading out from 23 to 24).
-pp_granary_ai_weight = {
-	value = population
-	multiply = 3
-	max = 300
-	multiply = {
-		value = province.province_food_percentage
-		subtract = 0.85
-		divide = 0.05
-		min = 0
-		max = 1
+# Location scope (a province capital): the Granary's AI build rule (2026-12-16, Jan: built like the Tavern's rule,
+# from the province's own averages, not from head count). Runs 589c5242 / a3a021fe under the old weight (3 per 1,000
+# people of the capital where the store was 85-90 % full): 51-64 % of standing Granary capacity lay beyond 24 months of
+# eating, 65-76 % of levels were never needed, while 9-16 % of the world's people lived in provinces held at their cap
+# at 14-17 stored months; estates ordered most levels at random (barred now, forbidden_for_estates).
+# The province's food capacity in months of its eating.
+pp_granary_cap_months = {
+	value = 0
+	province ?= {
+		add = { value = province_food divide = { value = province_food_percentage min = 0.01 } }
 	}
-	multiply = {
-		value = 24
-		subtract = pp_location_stored_months
-		min = 0
-		max = 1
+	divide = pp_tavern_cons
+}
+# How full the province store was on average over the last 24 months, 0..1 (province variable pp_gran_fill_avg, kept
+# by pp_tavern_throughput on the monthly store refresh; 0 until it exists).
+pp_granary_fill_avg = {
+	value = 0
+	province ?= {
+		if = {
+			limit = { has_variable = pp_gran_fill_avg }
+			add = var:pp_gran_fill_avg
+		}
+	}
+}
+# The share of one more level's room (600 food) that lies below 24 months of the province's eating, 0..1: a small
+# province, or one whose capacity is near 24 months already, has little use for a level.
+pp_granary_useful = {
+	value = 24
+	subtract = pp_granary_cap_months
+	multiply = pp_tavern_cons
+	divide = 600
+	min = 0
+	max = 1
+}
+# The weight: only where the store sat at its cap for two years (average fill 90 %+), at least half of a level's room
+# would lie below 24 months of eating, and no Granary level is being built here already (one at a time). Then 300 x
+# that share, less where most people live beyond the land (pp_crowd_food_factor).
+pp_granary_ai_weight = {
+	value = 0
+	if = {
+		limit = {
+			pp_granary_fill_avg >= 0.9
+			pp_granary_useful >= 0.5
+			NOT = {
+				any_buildings_in_location = {
+					building_type = building_type:granary
+					building_levels_under_construction >= 1
+				}
+			}
+		}
+		value = 300
+		multiply = pp_granary_useful
+		multiply = pp_crowd_food_factor
 	}
 }

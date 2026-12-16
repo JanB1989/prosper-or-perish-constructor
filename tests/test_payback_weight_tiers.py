@@ -123,7 +123,7 @@ def _gold(term: str) -> float:
 
 
 def _food(term: str) -> float:
-    found = re.search(r"add = \{ value = ([0-9.]+) multiply = pp_pb_food_worth \}", term)
+    found = re.search(r"add = \{ value = ([0-9.]+) multiply = pp_pb_food_worth(?: multiply = pp_crowd_food_factor)? \}", term)
     return float(found.group(1)) if found else 0.0
 
 
@@ -278,21 +278,25 @@ def _upgrade() -> float:
     return pw.upgrade_price_modifier(MOD, _vanilla())
 
 
-def test_land_improvement_food_follows_its_own_land(db, terms, config, groups):
-    """Every land_works term counts land_food (13 = the food of arable land for 10,000 people) x the tier's own
-    local_population_capacity / 10: a level of 15 / 20 / 25 / 30 is worth 1.5-3x, a level of 5 half. Windmill, terraces
-    and the aqueduct system give no arable land (crop output and food percentages): they carry no term
-    (no_weight_buildings), so the game's own score values their output lines."""
+def test_land_improvement_value_follows_its_own_land(db, terms, config, groups):
+    """Every land_works term is the two parts for the tier's own land (2026-12-16, Jan): what the level changes for the
+    location's people (pp_land_food_<land>: overpopulation eating removed, free-land relief gained) at the food worth,
+    plus the farm levels it opens where farms wait for land and idle peasants live (pp_land_farms_<land> x what a farm
+    level returns there). Never dimmed by crowding. Windmill, terraces and the aqueduct system give no arable land
+    (crop output and food percentages): they carry no term (no_weight_buildings), so the game's own score values their
+    output lines."""
     copay = ec.load_config(REPO, PROJECT)
     wrong = {}
     for name, term in terms.items():
         if groups.get(name, {}).get("group") not in config.land_groups:
             continue
         land = _sum_flat(db[name][1], "local_population_capacity")
-        expected = config.land_food * land / 10
-        if land <= 0 or abs(expected - _food(term)) > 1e-3:
-            wrong[name] = f"land {land:g}k people -> food {expected:g}, term {_food(term):g}"
-    assert not wrong, "land_food is not per tier: " + "; ".join(f"{k}: {v}" for k, v in sorted(wrong.items()))
+        key = f"{land:g}".replace(".", "_")
+        want = (f"add = {{ value = pp_land_food_{key} multiply = pp_pb_food_worth }} "
+                f"add = {{ value = pp_land_farms_{key} multiply = pp_land_farm_gold }}")
+        if land <= 0 or want not in term or "pp_crowd_food_factor" in term:
+            wrong[name] = f"land {land:g}k people"
+    assert not wrong, "land term is not the tier's own land: " + "; ".join(f"{k}: {v}" for k, v in sorted(wrong.items()))
     for name in ("windmill", "terraces", "aqueduct_system"):
         assert name in copay.no_weight and name not in terms, name
         assert _sum_flat(db[name][1], "local_population_capacity") == 0, name
@@ -348,7 +352,7 @@ def test_an_upgrade_counts_its_gain_over_the_level_it_replaces(db, terms, chains
         lines = " ".join(_limited(terms[new], old))
         if not _food_only(new, terms[new]) and f"subtract = {pw.PREFIX}now_{old}" not in lines:
             wrong.add(new)
-        if _food(terms[old]) and f"subtract = {{ value = {pw._n(_food(terms[old]))} multiply = {pw.PREFIX}food_worth }}" not in lines:
+        if _food(terms[old]) and f"subtract = {{ value = {pw._n(_food(terms[old]))} multiply = {pw.PREFIX}food_worth" not in lines:
             wrong.add(new)
     assert not wrong, f"{len(wrong)} upgrades scored by their full return, not the gain over the replaced level: {sorted(wrong)}"
 
@@ -389,7 +393,7 @@ def _ctx(buildings: dict[str, tuple[int, float]], stored: float = 12.0) -> dict:
     """A location with a market and an owner, everyone at work (people worth at its maximum share), the given standing
     buildings as (levels, monthly profit of the whole building)."""
     return {"market": {}, "owner": {"modifiers": {}}, "booked": True, "builder": {},
-            "game": {"pp_location_stored_months": stored, "pp_land_bar_population": 10.0, "pp_subsistence_peasants": 0.0},
+            "game": {"pp_location_stored_months": stored, "pp_land_bar_population": 10.0, "pp_subsistence_peasants": 0.0, "population": 10.0},
             "modifiers": {},
             "buildings": {name: {"level": levels, "game": {"building_profit": profit, "building_level": levels}}
                           for name, (levels, profit) in buildings.items()}}

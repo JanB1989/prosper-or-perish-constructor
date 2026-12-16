@@ -122,7 +122,7 @@ FOOD_JS = r"""
   // the food balance a set of stores shows: the Tavern's running average (province variable pp_tav_bal_avg) where the save has
   // it, this month's made - eaten where not; `averaged` = how many of them carry the average
   function balanceKind(averaged, count) {
-    if (!count || averaged >= count) return {head: 'Balance · avg', note: 'the store'"'"'s change per month, the Tavern'"'"'s running average (24 months, spoilage included; made − eaten over 36 months in runs before 2026-12-15)'};
+    if (!count || averaged >= count) return {head: 'Balance · avg', note: 'the store’s change per month, the Tavern’s running average (24 months, spoilage included; made − eaten over 36 months in runs before 2026-12-15)'};
     if (!averaged) return {head: 'Balance · this month', note: 'made − eaten this month (the save has no running average)'};
     return {head: 'Balance · avg*', note: `running average in ${averaged} of ${count} stores; this month's in the rest (italic)`};
   }

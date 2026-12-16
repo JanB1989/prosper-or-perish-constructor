@@ -1,0 +1,180 @@
+﻿# Grange throughput controller (2026-12-16, Jan's throughput Grange: "this building is built as clever as the tavern,
+# and consistently works to remove food that's too much ... it is also working with establishment, so that we can have
+# it stable"). Location scope: the Grange's location (a province capital).
+# The Grange's establishment progress (0..1, startup_ramp_target 1, threshold 1) is its throughput: the food it takes
+# (pp_grange_take, set here), the victuals it packs and its money, all together. Each month the province's Stored Food
+# refresh calls pp_grange_throughput (scripted_effects/pp_grange_throughput.txt), which sets the location modifier
+# pp_grange_service so the throughput moves by pp_grange_step, the Tavern's law:
+#   half of (the months above the target spread over 12 months + the months the store gained last month), in
+#   throughput (one level at full throughput takes pp_grange_take_per_level food a month), at most 10 % a month.
+# The engine's establishment speed is local_victuals_establishment_speed (victuals is the output of the Grange's first
+# producing method); every other building that makes victuals has ramp target 0, which exempts it.
+# Progress cannot be read by script, so the controller keeps its own copy (location variable pp_gr_t = throughput +
+# 100); the food the Grange takes follows that copy, because a building's modifier block follows staffing, not
+# throughput.
+#
+# Where it steers: the Grange target, pp_grange_target_eff. At the average victuals price it is 25 stored months, one
+# above the 24-month cap of growth (steps 25 and 26 of the Stored Food steps carry step 24's lines), so only food the
+# province cannot use is packed; dearer victuals pull it down, never below 18 (where the growth law's slope breaks)
+# and never above 26. Sized on the runs 16.12. 04:49 and 16.12. 15:10 (pp_workspace/grange_controller_2026-12-16):
+# victuals median 2.30 and 90th percentile 2.97 over every province and save, so T = 49 - 10.4 x price (25.1 at 2.30,
+# 18.1 at 2.97). The price is a 24-month running mean of the market price (location variable pp_gr_vp), so a price
+# step does not move the target at once (the Tavern study: a target that jumps with the price is what makes stores
+# swing). A player sets the target in months instead (country variable pp_grange_target_months, + 100; the scripted
+# GUI pp_grange_target). Capacity guard: never above the store's capacity less a month, so food that would spill
+# over the cap is packed instead of rotting.
+
+pp_grange_take_per_level = 24      # food a level takes a month at full throughput (0.6 victuals: 40 food per victual)
+pp_grange_target_base = 49         # the price-sliding target: 49 - 10.4 x the averaged victuals price
+pp_grange_target_slope = 10.4
+pp_grange_target_low = 18
+pp_grange_target_high = 26
+pp_grange_target_default = 25      # the player setting's start (the target at the average price)
+pp_grange_setting_low = 12         # lowest target a player may set
+pp_grange_build_weight = 150
+
+pp_grange_cons = { value = 0 province ?= { add = pp_stored_food_province_consumption } min = 0.001 }
+# the store in months of the province's own eating, read past the 24-month cap
+pp_grange_months = { value = 0 province ?= { add = province_food } divide = pp_grange_cons min = 0 max = 48 }
+# the store's capacity in months of the province's own eating
+pp_grange_cap_months = { value = 0 province ?= { add = province_max_food } divide = pp_grange_cons min = 0 max = 48 }
+# the victuals price the target reads: the 24-month running mean (pp_gr_vp, + 100), today's price until it exists
+pp_grange_victuals_price = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_gr_vp }
+		add = var:pp_gr_vp
+		subtract = 100
+	}
+	else_if = {
+		limit = { market ?= { always = yes } }
+		add = "market.market_price(goods:victuals)"
+	}
+	min = 0
+}
+pp_grange_price_target = {
+	value = pp_grange_target_base
+	subtract = { value = pp_grange_victuals_price multiply = pp_grange_target_slope }
+	min = pp_grange_target_low
+	max = pp_grange_target_high
+}
+# Country scope: the player's target in months (pp_grange_target_months + 100), pp_grange_target_default while unset
+pp_grange_country_target = {
+	value = pp_grange_target_default
+	if = {
+		limit = { has_variable = pp_grange_target_months }
+		value = var:pp_grange_target_months
+		subtract = 100
+	}
+	min = pp_grange_setting_low
+	max = pp_grange_target_high
+}
+# the Grange target before the capacity guard: the player's months where set, else the price-sliding target
+pp_grange_target = {
+	value = pp_grange_price_target
+	if = {
+		limit = { owner ?= { has_variable = pp_grange_target_months } }
+		value = 0
+		owner ?= { add = pp_grange_country_target }
+	}
+}
+# the Grange target: never above the store's capacity less a month
+pp_grange_target_eff = {
+	value = pp_grange_target
+	max = { value = pp_grange_cap_months subtract = 1 }
+	min = 0
+}
+# months above the target: + pack more, - pack less
+pp_grange_gap = { value = pp_grange_months subtract = pp_grange_target_eff min = -12 max = 12 }
+# what the province store gained last month, in food (province variable pp_tav_store_chg: the real change, decay and
+# losses included, at most a month of eating either way; kept by pp_tavern_throughput)
+pp_grange_store_change = {
+	value = 0
+	province ?= {
+		if = {
+			limit = { has_variable = pp_tav_store_chg }
+			add = var:pp_tav_store_chg
+		}
+	}
+}
+# the throughput step this month: half of (the gap spread over 12 months + the months gained last month), in
+# throughput of the Granges here, at most 10 % a month either way. Gaining food speeds packing up, losing slows it, so
+# the store settles at the target instead of overshooting.
+pp_grange_step = {
+	value = pp_grange_gap
+	divide = 12
+	add = { value = pp_grange_store_change divide = pp_grange_cons }
+	multiply = 0.5
+	multiply = pp_grange_cons
+	divide = { value = "location_building_level(building_type:grange)" multiply = pp_grange_take_per_level min = 0.01 }
+	min = -0.1
+	max = 0.1
+}
+# the controller's copy of the throughput, 0..1 (location variable pp_gr_t + 100)
+pp_grange_throughput_now = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_gr_t }
+		add = var:pp_gr_t
+		subtract = 100
+	}
+	min = 0
+	max = 1
+}
+# the food the Granges here take a month at that throughput (size of the location modifier pp_grange_take)
+pp_grange_take_food = {
+	value = pp_grange_throughput_now
+	multiply = "location_building_level(building_type:grange)"
+	multiply = pp_grange_take_per_level
+}
+# the service modifier's size for a step: gain = base speed x (1 + size) (the Tavern's base speed, the same engine law)
+pp_grange_service_size = { value = pp_grange_step divide = pp_tavern_base_speed subtract = 1 }
+
+# The AI's Grange build rule (2026-12-16, Jan; study pp_workspace/grange_2026-12-16, section "Proposal": half the
+# Granges packed nothing because the AI built them on this month's store instead of the flow). 1 where the AI may start
+# a Grange level here, else 0: the province's store, averaged over 24 months, stood above the Grange target; the
+# province's own gain a month, averaged over the same months (net of what the Granges here already take), covers at
+# least half of one more level's take; a standing Grange already runs at 90 % throughput or more (the first one needs
+# no such test); and no Grange level is being built here already. No victuals price, no date. Province variables
+# pp_gr_bal_avg and pp_gr_mon_avg, kept by pp_tavern_throughput on the monthly store refresh.
+pp_grange_balance_avg = {
+	value = 0
+	province ?= {
+		if = {
+			limit = { has_variable = pp_gr_bal_avg }
+			add = var:pp_gr_bal_avg
+		}
+	}
+}
+pp_grange_months_avg = {
+	value = 0
+	province ?= {
+		if = {
+			limit = { has_variable = pp_gr_mon_avg }
+			add = var:pp_gr_mon_avg
+		}
+	}
+}
+# the share of one more level's take that the province's averaged gain covers, 0..1
+pp_grange_useful = { value = pp_grange_balance_avg divide = pp_grange_take_per_level min = 0 max = 1 }
+pp_grange_build_open = {
+	value = 0
+	if = {
+		limit = {
+			pp_grange_months_avg > pp_grange_target_eff
+			pp_grange_useful >= 0.5
+			OR = {
+				NOT = { has_building = building_type:grange }
+				pp_grange_throughput_now >= 0.9
+			}
+			NOT = {
+				any_buildings_in_location = {
+					building_type = building_type:grange
+					building_levels_under_construction >= 1
+				}
+			}
+		}
+		value = 1
+	}
+}
+pp_grange_ai_weight = { value = pp_grange_build_weight multiply = pp_grange_build_open multiply = pp_grange_useful }

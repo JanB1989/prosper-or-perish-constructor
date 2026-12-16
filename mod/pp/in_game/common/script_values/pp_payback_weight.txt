@@ -7444,19 +7444,19 @@ pp_pb_m_grange_1_1 = {
 	value = 0
 	add = { value = "market.market_price(goods:victuals)" multiply = { value = modifier:local_victuals_output_modifier add = 1 min = 0 } multiply = 0.1 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.044 }
-	subtract = { value = "market.market_price(goods:pottery)" multiply = 0.26 }
+	subtract = { value = "market.market_price(goods:pottery)" multiply = 0.12 }
 }
 pp_pb_m_grange_1_2 = {
 	value = 0
 	add = { value = "market.market_price(goods:victuals)" multiply = { value = modifier:local_victuals_output_modifier add = 1 min = 0 } multiply = 0.14 }
-	subtract = { value = "market.market_price(goods:furniture)" multiply = 0.12 }
+	subtract = { value = "market.market_price(goods:furniture)" multiply = 0.1 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.064 }
 }
 pp_pb_m_grange_1_3 = {
 	value = 0
 	add = { value = "market.market_price(goods:victuals)" multiply = { value = modifier:local_victuals_output_modifier add = 1 min = 0 } multiply = 0.2 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.088 }
-	subtract = { value = "market.market_price(goods:steel)" multiply = 0.104 }
+	subtract = { value = "market.market_price(goods:steel)" multiply = 0.085 }
 }
 pp_pb_s_grange_1 = {
 	value = pp_pb_m_grange_1_1
@@ -7494,7 +7494,7 @@ pp_pb_s_grange_2 = {
 }
 pp_pb_m_grange_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:province_food_sales)" multiply = { value = modifier:local_province_food_sales_output_modifier add = 1 min = 0 } multiply = 4 }
+	add = { value = "market.market_price(goods:province_food_sales)" multiply = { value = modifier:local_province_food_sales_output_modifier add = 1 min = 0 } multiply = 5.35 }
 	subtract = { value = "market.market_price(goods:offset)" multiply = 3.83 }
 }
 pp_pb_s_grange_3 = {

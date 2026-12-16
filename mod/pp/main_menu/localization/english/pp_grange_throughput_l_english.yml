@@ -1,0 +1,5 @@
+﻿l_english:
+  STATIC_MODIFIER_NAME_pp_grange_service: "Packing Pace"
+  STATIC_MODIFIER_DESC_pp_grange_service: "A [ShowBuildingTypeName('grange')|e] packs the food its province cannot use into [ShowGoodsName('victuals')|e] for the market. Packing too little would leave the surplus to spoil in a full store; packing too much would take food the province needs to grow. So each month the province sets how much its Granges pack: more while the [provincial_food|e] stands above the months the Granges keep, less as it falls towards them. The dearer victuals are, the fewer months they keep.\n\nThe number on this line is that monthly setting. It can look very large or very small because it also cancels everything else in the location that speeds up or slows down new buildings, such as privileges, [stability|e] or occupation, so the Granges change their packing by the same step anywhere."
+  STATIC_MODIFIER_NAME_pp_grange_take: "Packed Stores"
+  STATIC_MODIFIER_DESC_pp_grange_take: "The food the [ShowBuildingTypeName('grange')|e]s of this location take from the [provincial_food|e] each month to pack into [ShowGoodsName('victuals')|e]. It follows how much they pack."

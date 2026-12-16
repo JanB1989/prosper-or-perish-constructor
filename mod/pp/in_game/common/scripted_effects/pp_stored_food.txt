@@ -9,7 +9,9 @@
 # Variables and locals carry + 100 (a variable at 0 counts as unset); `var:x = n` compares scopes, so only < / >
 # ranges are used. A province never refreshed starts at 50, below every store, so its first refresh applies;
 # 99 marks a province without a step.
-# A step change removes only the carried step's modifier; both steps are found by halving the 25 steps.
+# A step change removes only the carried step's modifier; both steps are found by halving the 27 steps.
+# The store is read up to 26 months for the step (2026-12-16: steps 25 and 26 for the Grange controller) and
+# up to 24 months for pp_stored_food_months (pp_stored_food_reading), so every weight that reads it stays as it was.
 pp_refresh_stored_food = {
 	set_local_variable = { name = pp_stored_food_consumption value = { value = pp_stored_food_province_consumption add = 100 } }
 	set_local_variable = { name = pp_stored_food_target value = 100 }
@@ -21,26 +23,27 @@ pp_refresh_stored_food = {
 				value = province_food
 				divide = { value = local_var:pp_stored_food_consumption subtract = 100 }
 				min = 0
-				max = { value = define:NEconomy|GROWTH_FROM_FOOD_MULTIPLIER_MAX multiply = 12 }
+				max = 26
 				add = 100
 			}
 		}
 	}
-	# the stored months (AI weights, displays)
+	# the stored months (AI weights, displays), read up to the curve cap
+	set_local_variable = { name = pp_stored_food_reading value = { value = local_var:pp_stored_food_target max = 124 } }
 	if = {
 		limit = { NOT = { has_variable = pp_stored_food_months } }
 		set_variable = { name = pp_stored_food_months value = 50 }
 	}
-	set_local_variable = { name = pp_stored_food_change value = { value = local_var:pp_stored_food_target subtract = var:pp_stored_food_months add = 100 } }
+	set_local_variable = { name = pp_stored_food_change value = { value = local_var:pp_stored_food_reading subtract = var:pp_stored_food_months add = 100 } }
 	if = {
 		limit = {
 			OR = {
 				local_var:pp_stored_food_change > 100.05
 				local_var:pp_stored_food_change < 99.95
-				AND = { local_var:pp_stored_food_target < 100.00001 var:pp_stored_food_months > 100.00001 }
+				AND = { local_var:pp_stored_food_reading < 100.00001 var:pp_stored_food_months > 100.00001 }
 			}
 		}
-		set_variable = { name = pp_stored_food_months value = local_var:pp_stored_food_target }
+		set_variable = { name = pp_stored_food_months value = local_var:pp_stored_food_reading }
 	}
 	# the Stored Food step
 	if = {
@@ -52,11 +55,11 @@ pp_refresh_stored_food = {
 		set_local_variable = { name = pp_food_store_change value = { value = local_var:pp_stored_food_target subtract = var:pp_food_store_step add = 100 } }
 		if = {
 			limit = { OR = { local_var:pp_food_store_change > 100.55 local_var:pp_food_store_change < 99.45 } }
-			set_local_variable = { name = pp_food_store_new value = { value = local_var:pp_stored_food_target add = 0.5 floor = yes max = 124 } }
+			set_local_variable = { name = pp_food_store_new value = { value = local_var:pp_stored_food_target add = 0.5 floor = yes max = 126 } }
 			if = {
 				limit = { var:pp_food_store_step > 99.5 }
 				if = {
-					limit = { var:pp_food_store_step < 112.5 }
+					limit = { var:pp_food_store_step < 113.5 }
 					if = {
 						limit = { var:pp_food_store_step < 106.5 }
 						if = {
@@ -99,7 +102,7 @@ pp_refresh_stored_food = {
 					}
 					else = {
 						if = {
-							limit = { var:pp_food_store_step < 109.5 }
+							limit = { var:pp_food_store_step < 110.5 }
 							if = {
 								limit = { var:pp_food_store_step < 108.5 }
 								if = {
@@ -111,48 +114,48 @@ pp_refresh_stored_food = {
 								}
 							}
 							else = {
-								remove_province_modifier = pp_food_store_9
+								if = {
+									limit = { var:pp_food_store_step < 109.5 }
+									remove_province_modifier = pp_food_store_9
+								}
+								else = {
+									remove_province_modifier = pp_food_store_10
+								}
 							}
 						}
 						else = {
 							if = {
-								limit = { var:pp_food_store_step < 111.5 }
+								limit = { var:pp_food_store_step < 112.5 }
 								if = {
-									limit = { var:pp_food_store_step < 110.5 }
-									remove_province_modifier = pp_food_store_10
+									limit = { var:pp_food_store_step < 111.5 }
+									remove_province_modifier = pp_food_store_11
 								}
 								else = {
-									remove_province_modifier = pp_food_store_11
+									remove_province_modifier = pp_food_store_12
 								}
 							}
 							else = {
-								remove_province_modifier = pp_food_store_12
+								remove_province_modifier = pp_food_store_13
 							}
 						}
 					}
 				}
 				else = {
 					if = {
-						limit = { var:pp_food_store_step < 118.5 }
+						limit = { var:pp_food_store_step < 120.5 }
 						if = {
-							limit = { var:pp_food_store_step < 115.5 }
+							limit = { var:pp_food_store_step < 117.5 }
 							if = {
-								limit = { var:pp_food_store_step < 114.5 }
+								limit = { var:pp_food_store_step < 115.5 }
 								if = {
-									limit = { var:pp_food_store_step < 113.5 }
-									remove_province_modifier = pp_food_store_13
+									limit = { var:pp_food_store_step < 114.5 }
+									remove_province_modifier = pp_food_store_14
 								}
 								else = {
-									remove_province_modifier = pp_food_store_14
+									remove_province_modifier = pp_food_store_15
 								}
 							}
 							else = {
-								remove_province_modifier = pp_food_store_15
-							}
-						}
-						else = {
-							if = {
-								limit = { var:pp_food_store_step < 117.5 }
 								if = {
 									limit = { var:pp_food_store_step < 116.5 }
 									remove_province_modifier = pp_food_store_16
@@ -161,48 +164,60 @@ pp_refresh_stored_food = {
 									remove_province_modifier = pp_food_store_17
 								}
 							}
+						}
+						else = {
+							if = {
+								limit = { var:pp_food_store_step < 119.5 }
+								if = {
+									limit = { var:pp_food_store_step < 118.5 }
+									remove_province_modifier = pp_food_store_18
+								}
+								else = {
+									remove_province_modifier = pp_food_store_19
+								}
+							}
 							else = {
-								remove_province_modifier = pp_food_store_18
+								remove_province_modifier = pp_food_store_20
 							}
 						}
 					}
 					else = {
 						if = {
-							limit = { var:pp_food_store_step < 121.5 }
+							limit = { var:pp_food_store_step < 123.5 }
 							if = {
-								limit = { var:pp_food_store_step < 120.5 }
+								limit = { var:pp_food_store_step < 122.5 }
 								if = {
-									limit = { var:pp_food_store_step < 119.5 }
-									remove_province_modifier = pp_food_store_19
+									limit = { var:pp_food_store_step < 121.5 }
+									remove_province_modifier = pp_food_store_21
 								}
 								else = {
-									remove_province_modifier = pp_food_store_20
+									remove_province_modifier = pp_food_store_22
 								}
 							}
 							else = {
-								remove_province_modifier = pp_food_store_21
+								remove_province_modifier = pp_food_store_23
 							}
 						}
 						else = {
 							if = {
-								limit = { var:pp_food_store_step < 123.5 }
+								limit = { var:pp_food_store_step < 125.5 }
 								if = {
-									limit = { var:pp_food_store_step < 122.5 }
-									remove_province_modifier = pp_food_store_22
+									limit = { var:pp_food_store_step < 124.5 }
+									remove_province_modifier = pp_food_store_24
 								}
 								else = {
-									remove_province_modifier = pp_food_store_23
+									remove_province_modifier = pp_food_store_25
 								}
 							}
 							else = {
-								remove_province_modifier = pp_food_store_24
+								remove_province_modifier = pp_food_store_26
 							}
 						}
 					}
 				}
 			}
 			if = {
-				limit = { local_var:pp_food_store_new < 112.5 }
+				limit = { local_var:pp_food_store_new < 113.5 }
 				if = {
 					limit = { local_var:pp_food_store_new < 106.5 }
 					if = {
@@ -245,7 +260,7 @@ pp_refresh_stored_food = {
 				}
 				else = {
 					if = {
-						limit = { local_var:pp_food_store_new < 109.5 }
+						limit = { local_var:pp_food_store_new < 110.5 }
 						if = {
 							limit = { local_var:pp_food_store_new < 108.5 }
 							if = {
@@ -257,48 +272,48 @@ pp_refresh_stored_food = {
 							}
 						}
 						else = {
-							add_province_modifier = { modifier = pp_food_store_9 }
+							if = {
+								limit = { local_var:pp_food_store_new < 109.5 }
+								add_province_modifier = { modifier = pp_food_store_9 }
+							}
+							else = {
+								add_province_modifier = { modifier = pp_food_store_10 }
+							}
 						}
 					}
 					else = {
 						if = {
-							limit = { local_var:pp_food_store_new < 111.5 }
+							limit = { local_var:pp_food_store_new < 112.5 }
 							if = {
-								limit = { local_var:pp_food_store_new < 110.5 }
-								add_province_modifier = { modifier = pp_food_store_10 }
+								limit = { local_var:pp_food_store_new < 111.5 }
+								add_province_modifier = { modifier = pp_food_store_11 }
 							}
 							else = {
-								add_province_modifier = { modifier = pp_food_store_11 }
+								add_province_modifier = { modifier = pp_food_store_12 }
 							}
 						}
 						else = {
-							add_province_modifier = { modifier = pp_food_store_12 }
+							add_province_modifier = { modifier = pp_food_store_13 }
 						}
 					}
 				}
 			}
 			else = {
 				if = {
-					limit = { local_var:pp_food_store_new < 118.5 }
+					limit = { local_var:pp_food_store_new < 120.5 }
 					if = {
-						limit = { local_var:pp_food_store_new < 115.5 }
+						limit = { local_var:pp_food_store_new < 117.5 }
 						if = {
-							limit = { local_var:pp_food_store_new < 114.5 }
+							limit = { local_var:pp_food_store_new < 115.5 }
 							if = {
-								limit = { local_var:pp_food_store_new < 113.5 }
-								add_province_modifier = { modifier = pp_food_store_13 }
+								limit = { local_var:pp_food_store_new < 114.5 }
+								add_province_modifier = { modifier = pp_food_store_14 }
 							}
 							else = {
-								add_province_modifier = { modifier = pp_food_store_14 }
+								add_province_modifier = { modifier = pp_food_store_15 }
 							}
 						}
 						else = {
-							add_province_modifier = { modifier = pp_food_store_15 }
-						}
-					}
-					else = {
-						if = {
-							limit = { local_var:pp_food_store_new < 117.5 }
 							if = {
 								limit = { local_var:pp_food_store_new < 116.5 }
 								add_province_modifier = { modifier = pp_food_store_16 }
@@ -307,41 +322,53 @@ pp_refresh_stored_food = {
 								add_province_modifier = { modifier = pp_food_store_17 }
 							}
 						}
+					}
+					else = {
+						if = {
+							limit = { local_var:pp_food_store_new < 119.5 }
+							if = {
+								limit = { local_var:pp_food_store_new < 118.5 }
+								add_province_modifier = { modifier = pp_food_store_18 }
+							}
+							else = {
+								add_province_modifier = { modifier = pp_food_store_19 }
+							}
+						}
 						else = {
-							add_province_modifier = { modifier = pp_food_store_18 }
+							add_province_modifier = { modifier = pp_food_store_20 }
 						}
 					}
 				}
 				else = {
 					if = {
-						limit = { local_var:pp_food_store_new < 121.5 }
+						limit = { local_var:pp_food_store_new < 123.5 }
 						if = {
-							limit = { local_var:pp_food_store_new < 120.5 }
+							limit = { local_var:pp_food_store_new < 122.5 }
 							if = {
-								limit = { local_var:pp_food_store_new < 119.5 }
-								add_province_modifier = { modifier = pp_food_store_19 }
+								limit = { local_var:pp_food_store_new < 121.5 }
+								add_province_modifier = { modifier = pp_food_store_21 }
 							}
 							else = {
-								add_province_modifier = { modifier = pp_food_store_20 }
+								add_province_modifier = { modifier = pp_food_store_22 }
 							}
 						}
 						else = {
-							add_province_modifier = { modifier = pp_food_store_21 }
+							add_province_modifier = { modifier = pp_food_store_23 }
 						}
 					}
 					else = {
 						if = {
-							limit = { local_var:pp_food_store_new < 123.5 }
+							limit = { local_var:pp_food_store_new < 125.5 }
 							if = {
-								limit = { local_var:pp_food_store_new < 122.5 }
-								add_province_modifier = { modifier = pp_food_store_22 }
+								limit = { local_var:pp_food_store_new < 124.5 }
+								add_province_modifier = { modifier = pp_food_store_24 }
 							}
 							else = {
-								add_province_modifier = { modifier = pp_food_store_23 }
+								add_province_modifier = { modifier = pp_food_store_25 }
 							}
 						}
 						else = {
-							add_province_modifier = { modifier = pp_food_store_24 }
+							add_province_modifier = { modifier = pp_food_store_26 }
 						}
 					}
 				}
@@ -355,7 +382,7 @@ pp_refresh_stored_food = {
 		if = {
 			limit = { var:pp_food_store_step > 99.5 }
 			if = {
-				limit = { var:pp_food_store_step < 112.5 }
+				limit = { var:pp_food_store_step < 113.5 }
 				if = {
 					limit = { var:pp_food_store_step < 106.5 }
 					if = {
@@ -398,7 +425,7 @@ pp_refresh_stored_food = {
 				}
 				else = {
 					if = {
-						limit = { var:pp_food_store_step < 109.5 }
+						limit = { var:pp_food_store_step < 110.5 }
 						if = {
 							limit = { var:pp_food_store_step < 108.5 }
 							if = {
@@ -410,48 +437,48 @@ pp_refresh_stored_food = {
 							}
 						}
 						else = {
-							remove_province_modifier = pp_food_store_9
+							if = {
+								limit = { var:pp_food_store_step < 109.5 }
+								remove_province_modifier = pp_food_store_9
+							}
+							else = {
+								remove_province_modifier = pp_food_store_10
+							}
 						}
 					}
 					else = {
 						if = {
-							limit = { var:pp_food_store_step < 111.5 }
+							limit = { var:pp_food_store_step < 112.5 }
 							if = {
-								limit = { var:pp_food_store_step < 110.5 }
-								remove_province_modifier = pp_food_store_10
+								limit = { var:pp_food_store_step < 111.5 }
+								remove_province_modifier = pp_food_store_11
 							}
 							else = {
-								remove_province_modifier = pp_food_store_11
+								remove_province_modifier = pp_food_store_12
 							}
 						}
 						else = {
-							remove_province_modifier = pp_food_store_12
+							remove_province_modifier = pp_food_store_13
 						}
 					}
 				}
 			}
 			else = {
 				if = {
-					limit = { var:pp_food_store_step < 118.5 }
+					limit = { var:pp_food_store_step < 120.5 }
 					if = {
-						limit = { var:pp_food_store_step < 115.5 }
+						limit = { var:pp_food_store_step < 117.5 }
 						if = {
-							limit = { var:pp_food_store_step < 114.5 }
+							limit = { var:pp_food_store_step < 115.5 }
 							if = {
-								limit = { var:pp_food_store_step < 113.5 }
-								remove_province_modifier = pp_food_store_13
+								limit = { var:pp_food_store_step < 114.5 }
+								remove_province_modifier = pp_food_store_14
 							}
 							else = {
-								remove_province_modifier = pp_food_store_14
+								remove_province_modifier = pp_food_store_15
 							}
 						}
 						else = {
-							remove_province_modifier = pp_food_store_15
-						}
-					}
-					else = {
-						if = {
-							limit = { var:pp_food_store_step < 117.5 }
 							if = {
 								limit = { var:pp_food_store_step < 116.5 }
 								remove_province_modifier = pp_food_store_16
@@ -460,41 +487,53 @@ pp_refresh_stored_food = {
 								remove_province_modifier = pp_food_store_17
 							}
 						}
+					}
+					else = {
+						if = {
+							limit = { var:pp_food_store_step < 119.5 }
+							if = {
+								limit = { var:pp_food_store_step < 118.5 }
+								remove_province_modifier = pp_food_store_18
+							}
+							else = {
+								remove_province_modifier = pp_food_store_19
+							}
+						}
 						else = {
-							remove_province_modifier = pp_food_store_18
+							remove_province_modifier = pp_food_store_20
 						}
 					}
 				}
 				else = {
 					if = {
-						limit = { var:pp_food_store_step < 121.5 }
+						limit = { var:pp_food_store_step < 123.5 }
 						if = {
-							limit = { var:pp_food_store_step < 120.5 }
+							limit = { var:pp_food_store_step < 122.5 }
 							if = {
-								limit = { var:pp_food_store_step < 119.5 }
-								remove_province_modifier = pp_food_store_19
+								limit = { var:pp_food_store_step < 121.5 }
+								remove_province_modifier = pp_food_store_21
 							}
 							else = {
-								remove_province_modifier = pp_food_store_20
+								remove_province_modifier = pp_food_store_22
 							}
 						}
 						else = {
-							remove_province_modifier = pp_food_store_21
+							remove_province_modifier = pp_food_store_23
 						}
 					}
 					else = {
 						if = {
-							limit = { var:pp_food_store_step < 123.5 }
+							limit = { var:pp_food_store_step < 125.5 }
 							if = {
-								limit = { var:pp_food_store_step < 122.5 }
-								remove_province_modifier = pp_food_store_22
+								limit = { var:pp_food_store_step < 124.5 }
+								remove_province_modifier = pp_food_store_24
 							}
 							else = {
-								remove_province_modifier = pp_food_store_23
+								remove_province_modifier = pp_food_store_25
 							}
 						}
 						else = {
-							remove_province_modifier = pp_food_store_24
+							remove_province_modifier = pp_food_store_26
 						}
 					}
 				}
@@ -503,6 +542,7 @@ pp_refresh_stored_food = {
 		set_variable = { name = pp_food_store_step value = 99 }
 	}
 	pp_tavern_throughput = yes
+	pp_grange_throughput = yes
 }
 
 # Province scope, once 32 days into a new game (in_game/common/on_action/pp_start_food_store.txt): a store holding more than 8.0 months

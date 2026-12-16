@@ -71,22 +71,10 @@ pp_tavern_target_months = {
 	min = 0
 	max = 24
 }
-# the store above which a Grange packs victuals at today's price (grange.yml, floor prices: 34.8 - 8 x price above
-# the 12-month pivot, 13.71 - 0.6 x price below it, where its Surplus Sales fall 300 % a year); a working Tavern stops
-# a month below it, so the two never pass the same food round in a circle
-pp_tavern_victuals_price = {
-	value = 0
-	if = {
-		limit = { market ?= { always = yes } }
-		add = "market.market_price(goods:victuals)"
-	}
-}
-pp_tavern_grange_line_low = { value = 13.71 subtract = { value = pp_tavern_victuals_price multiply = 0.6 } }
-pp_tavern_grange_line = {
-	value = 34.8
-	subtract = { value = pp_tavern_victuals_price multiply = 8 }
-	min = pp_tavern_grange_line_low
-}
+# the store above which a Grange packs victuals: since 2026-12-16 the Grange target its controller holds
+# (script_values/pp_grange_throughput.txt; until then the Grange's break-even 34.8 - 8 x victuals price); a working
+# Tavern stops a month below it, so the two never pass the same food round in a circle
+pp_tavern_grange_line = { value = pp_grange_target_eff }
 # months of store to go: + fill, - draw down
 pp_tavern_gap = {
 	value = 0

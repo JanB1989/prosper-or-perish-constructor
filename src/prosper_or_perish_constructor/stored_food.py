@@ -5,7 +5,8 @@ growth included, come back through this carrier; the engine's own storage growth
 (``NPop.FOOD_STORAGE_POP_GROWTH = 0`` in pp_defines_adjustments.txt), so growth from stored food is the
 ``local_population_growth`` of the Stored Food modifier:
 
-- ``pp_food_store_<s>`` ("Stored Food: s months", s = 0 to the 24-month cap): since 2026-10-03 one province modifier
+- ``pp_food_store_<s>`` ("Stored Food: s months", s = 0 to 26; 25 and 26 since 2026-12-16 carry step 24's lines, the
+  24-month cap of growth and every effect stays): since 2026-10-03 one province modifier
   per whole month, so a province carries exactly one and it shows with its true values in the location view's
   province modifier list (Jan: one food storage modifier in its rightful place; the size-scaled carriers did not show
   their scaled values). Step s holds every stored-food effect at that store, worked out exactly and rounded once to
@@ -64,11 +65,17 @@ REFRESH_EFFECT = "pp_refresh_stored_food"
 MONTHS_VALUE = "pp_stored_food_province_months"
 CONSUMPTION_VALUE = "pp_stored_food_province_consumption"
 SIZE_VARIABLE = "pp_stored_food_months"         # stored months + 100 (AI weights: pp_location_stored_months)
-STEP_PREFIX = "pp_food_store_"                  # pp_food_store_0 .. pp_food_store_24
+STEP_PREFIX = "pp_food_store_"                  # pp_food_store_0 .. pp_food_store_26
 STEP_VARIABLE = "pp_food_store_step"            # carried step + 100
 STEP_LOCAL = "pp_food_store_new"
 STEP_CHANGE_LOCAL = "pp_food_store_change"
-STEPS = 24                                      # the cap: NEconomy.GROWTH_FROM_FOOD_MULTIPLIER_MAX x 12 months
+CURVE_MONTHS = 24                               # the cap of the growth law and the store curve:
+                                                # NEconomy.GROWTH_FROM_FOOD_MULTIPLIER_MAX x 12 months
+# The top step (2026-12-16, Jan: "we add a 25th month of storage where population growth is the same, but above 24
+# months the Grange turns on ... or we could even make it 26"): steps 25 and 26 carry step 24's lines exactly, so the
+# growth maximum and every other effect stay where they are; they only let the store be read past 24 months (the
+# Grange controller, script_values/pp_grange_throughput.txt, holds a full province at 25 by default).
+STEPS = 26
 NO_STEP = 99                                    # a province nobody eats in: no step
 UNSET_VALUE = 50                                # "never refreshed": below every store (0 months = 100)
 CONSUMPTION_LOCAL = "pp_stored_food_consumption"
@@ -77,7 +84,7 @@ CHANGE_LOCAL = "pp_stored_food_change"
 VARIABLE_OFFSET = 100
 DECIMALS = 5   # EU5 1.4 rejects six-decimal static-modifier values ("Badly read script value")
 MONTHS_PER_YEAR = 12
-CAP_MONTHS = "{ value = define:NEconomy|GROWTH_FROM_FOOD_MULTIPLIER_MAX multiply = 12 }"
+READING_LOCAL = "pp_stored_food_reading"        # the stored months the AI weights read, capped at CURVE_MONTHS
 EPSILON = 0.00001   # the engine's fixed-point step
 
 STATIC_MODIFIERS = Path("in_game/common/static_modifiers/pp_stored_food.txt")
@@ -199,8 +206,8 @@ def _growth_curve(table: object, per_year: tuple[tuple[str, float], ...], where:
     if GROWTH_KEY in dict(per_year):
         raise ValueError(f"{where} growth_by_month replaces [{CONFIG_SECTION}.per_year] {GROWTH_KEY}; keep one")
     knots = tuple(sorted((float(months), float(growth)) for months, growth in table.items()))
-    if knots[0] != (0.0, 0.0) or knots[-1][0] != STEPS:
-        raise ValueError(f"{where} growth_by_month must run from 0 (= 0) to {STEPS} stored months")
+    if knots[0] != (0.0, 0.0) or knots[-1][0] != CURVE_MONTHS:
+        raise ValueError(f"{where} growth_by_month must run from 0 (= 0) to {CURVE_MONTHS} stored months")
     if any(b[1] < a[1] for a, b in zip(knots, knots[1:])):
         raise ValueError(f"{where} growth_by_month must never fall with the store")
     return knots
@@ -236,8 +243,8 @@ def _curve(
     if not isinstance(shares, dict) or len(shares) < 2:
         raise ValueError(f"{where} province_food_share needs at least two knots (stored months = share)")
     knots = tuple(sorted((float(months), float(share)) for months, share in shares.items()))
-    if knots[0][0] != 0 or knots[-1][0] != STEPS:
-        raise ValueError(f"{where} province_food_share must run from 0 to {STEPS} stored months")
+    if knots[0][0] != 0 or knots[-1][0] != CURVE_MONTHS:
+        raise ValueError(f"{where} province_food_share must run from 0 to {CURVE_MONTHS} stored months")
     if any(share <= 0 for _, share in knots) or any(b[1] > a[1] for a, b in zip(knots, knots[1:])):
         raise ValueError(f"{where} province_food_share must be positive and never rise with the store")
     if not knots[0][0] < pivot < knots[-1][0]:
@@ -358,11 +365,12 @@ def step_payload(config: StoredFoodConfig, step: int) -> dict[str, float]:
     """The Stored Food modifier at ``step`` whole stored months: Stored Food x step / 12, plus Low Stores x the years
     short of the pivot or Full Stores x the years above it, plus the store curve at ``step`` months. Every line is
     worked out exactly (Decimal) and rounded once to five decimals; lines that round to 0 are left out, so the pivot
-    step carries no store-lever or curve line at all."""
+    step carries no store-lever or curve line at all. The steps above ``CURVE_MONTHS`` (25, 26) carry the cap step's
+    lines exactly (2026-12-16: the growth maximum is fixed)."""
     if not 0 <= step <= STEPS:
         raise ValueError(f"step {step} outside 0..{STEPS}")
     pivot = Decimal(repr(config.pivot_months))
-    months = Decimal(step)
+    months = Decimal(min(step, CURVE_MONTHS))
     total: dict[str, Decimal] = {}
 
     def add(lines: tuple[tuple[str, float], ...], years: Decimal) -> None:
@@ -397,7 +405,7 @@ def render_static_modifiers(config: StoredFoodConfig) -> str:
     pivot = format_value(config.pivot_months)
     lines = [
         HEADER,
-        "# Stored Food (2026-10-03): one province modifier per whole month of stored food, 0 to the 24-month cap, so the",
+        "# Stored Food (2026-10-03): one province modifier per whole month of stored food, 0 to 26 months, so the",
         "# province carries exactly one and it shows with its true values in the location view's province modifier list.",
         "# Each step holds every stored-food effect at that store: population growth (growth_by_month; the engine's storage",
         "# growth term is off, NPop.FOOD_STORAGE_POP_GROWTH = 0), Stored Food ([stored_food.per_year]) x months / 12, the store lever:",
@@ -406,6 +414,8 @@ def render_static_modifiers(config: StoredFoodConfig) -> str:
         "# crop farm goods' output moving the other way (farms feed a lean province, sell from a full one).",
         "# pp_refresh_stored_food picks the step: the stored months rounded to the nearest whole month, kept while",
         "# the store stays within half a month plus the deadband of it. Values are rounded once, to five decimals.",
+        f"# Steps 25 and 26 (2026-12-16) carry step {CURVE_MONTHS}'s lines exactly: growth and every effect stop rising at",
+        f"# {CURVE_MONTHS} months; the two steps only show a store the Grange controller keeps past it.",
     ]
     for step in range(STEPS + 1):
         lines += [f"{step_name(step)} = {{", "\tgame_data = { category = province }"]
@@ -538,7 +548,9 @@ def render_scripted_effects(config: StoredFoodConfig) -> str:
         f"# Variables and locals carry + {offset} (a variable at 0 counts as unset); `var:x = n` compares scopes, so only < / >",
         f"# ranges are used. A province never refreshed starts at {UNSET_VALUE}, below every store, so its first refresh applies;",
         f"# {NO_STEP} marks a province without a step.",
-        "# A step change removes only the carried step's modifier; both steps are found by halving the 25 steps.",
+        f"# A step change removes only the carried step's modifier; both steps are found by halving the {STEPS + 1} steps.",
+        f"# The store is read up to {STEPS} months for the step (2026-12-16: steps 25 and 26 for the Grange controller) and",
+        f"# up to {CURVE_MONTHS} months for {SIZE_VARIABLE} ({READING_LOCAL}), so every weight that reads it stays as it was.",
         f"{REFRESH_EFFECT} = {{",
         f"\tset_local_variable = {{ name = {CONSUMPTION_LOCAL} value = {{ value = {CONSUMPTION_VALUE} add = {offset} }} }}",
         f"\tset_local_variable = {{ name = {TARGET_LOCAL} value = {offset} }}",
@@ -550,27 +562,28 @@ def render_scripted_effects(config: StoredFoodConfig) -> str:
         "\t\t\t\tvalue = province_food",
         f"\t\t\t\tdivide = {{ value = local_var:{CONSUMPTION_LOCAL} subtract = {offset} }}",
         "\t\t\t\tmin = 0",
-        f"\t\t\t\tmax = {CAP_MONTHS}",
+        f"\t\t\t\tmax = {STEPS}",
         f"\t\t\t\tadd = {offset}",
         "\t\t\t}",
         "\t\t}",
         "\t}",
-        "\t# the stored months (AI weights, displays)",
+        "\t# the stored months (AI weights, displays), read up to the curve cap",
+        f"\tset_local_variable = {{ name = {READING_LOCAL} value = {{ value = local_var:{TARGET_LOCAL} max = {offset + CURVE_MONTHS} }} }}",
         "\tif = {",
         f"\t\tlimit = {{ NOT = {{ has_variable = {SIZE_VARIABLE} }} }}",
         f"\t\tset_variable = {{ name = {SIZE_VARIABLE} value = {UNSET_VALUE} }}",
         "\t}",
-        f"\tset_local_variable = {{ name = {CHANGE_LOCAL} value = {{ value = local_var:{TARGET_LOCAL} "
+        f"\tset_local_variable = {{ name = {CHANGE_LOCAL} value = {{ value = local_var:{READING_LOCAL} "
         f"subtract = var:{SIZE_VARIABLE} add = {offset} }} }}",
         "\tif = {",
         "\t\tlimit = {",
         "\t\t\tOR = {",
         f"\t\t\t\tlocal_var:{CHANGE_LOCAL} > {high}",
         f"\t\t\t\tlocal_var:{CHANGE_LOCAL} < {low}",
-        f"\t\t\t\tAND = {{ local_var:{TARGET_LOCAL} < {zero} var:{SIZE_VARIABLE} > {zero} }}",
+        f"\t\t\t\tAND = {{ local_var:{READING_LOCAL} < {zero} var:{SIZE_VARIABLE} > {zero} }}",
         "\t\t\t}",
         "\t\t}",
-        f"\t\tset_variable = {{ name = {SIZE_VARIABLE} value = local_var:{TARGET_LOCAL} }}",
+        f"\t\tset_variable = {{ name = {SIZE_VARIABLE} value = local_var:{READING_LOCAL} }}",
         "\t}",
         "\t# the Stored Food step",
         "\tif = {",

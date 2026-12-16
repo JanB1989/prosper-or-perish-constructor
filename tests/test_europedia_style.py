@@ -611,7 +611,8 @@ def test_population_growth_scale_follows_the_store():
     growth = _store_growth()
     assert sorted(growth) == list(range(len(growth)))
     assert [growth[s] for s in sorted(growth)] == sorted(growth.values())
-    assert empty == 0 and growth[empty] == 0 and full == max(growth)
+    # the full store: the first step at the growth maximum (24; steps 25 and 26 carry it since 2026-12-16)
+    assert empty == 0 and growth[empty] == 0 and full == min(s for s in growth if growth[s] == max(growth.values())) == 24
     decline = _rank_growth()
     # cities and megalopolises carry the most, towns less (2026-11-25, Jan), rural settlements the least
     assert decline["city"] == decline["megalopolis"] < decline["town"] < decline["rural_settlement"] < 0

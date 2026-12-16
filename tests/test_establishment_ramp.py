@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MOD_ROOT = ROOT / "mod" / "pp"
 DEFINES = MOD_ROOT / "loading_screen/common/defines/pp_defines_adjustments.txt"
 BUILDING_TYPES = Path("in_game/common/building_types")
-RAMPING_BUILDINGS = {"tavern"}
+RAMPING_BUILDINGS = {"tavern", "grange"}   # the Grange since 2026-12-16 (its throughput controller)
 
 
 @cache
@@ -83,8 +83,8 @@ def test_every_named_ramp_target_is_zero_while_establishment_is_on() -> None:
     assert lines and all(RAMP_TARGET_COMMENT in line for line in lines)
 
 
-def test_no_building_but_the_tavern_ramps() -> None:
-    """No building of the mod or of vanilla other than the Tavern has a ramp target above 0 (names that resolve to
+def test_no_building_but_the_tavern_and_the_grange_ramps() -> None:
+    """No building of the mod or of vanilla other than the Tavern and the Grange has a ramp target above 0 (names that resolve to
     0 are fine); the Tavern keeps its own literal target."""
     if not _establishment_on():
         return

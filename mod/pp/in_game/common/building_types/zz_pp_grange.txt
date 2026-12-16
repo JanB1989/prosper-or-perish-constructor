@@ -6,6 +6,13 @@ increase_per_level_cost = 0.11
 max_levels = grange_max_level
 pop_type = nobles
 employment_size = 0.001
+# Throughput (2026-12-16, Jan: "built as clever as the tavern ... working with establishment, so that we can have
+# it stable"): the Grange is the second building with an establishment ramp. Its progress (0..1) is its throughput:
+# food taken, victuals packed and money, all together. The province's Grange controller
+# (scripted_effects/pp_grange_throughput.txt, run by the monthly Stored Food refresh) moves it each month towards
+# the Grange target (script_values/pp_grange_throughput.txt: 25 stored months at the average victuals price, fewer
+# as victuals get dearer, never below 18 nor above the store's capacity less a month).
+startup_ramp_target = 1
 price = pp_cg_food_stores_1_price # estate_copay was pp_grange_price
 category = consumer_goods_category
 custom_tags = { pp_food_security_priority pp_food_distribution_priority }
@@ -29,26 +36,25 @@ allow = {
 location_potential = {
   NOT = { pp_victualling_yard_site = yes }
 }
-# AI (2026-10-03): a new Grange only where it will pay and the food really piles up. Both terms are flat (vetoes):
-# the store must stand a month above the Grange's break-even at today's victuals price (34.8 - 8 x price since
-# 2026-11-30, 38.8 - 8 x price from 2026-11-27, 63.53 - 13.85 x price before; the profit line at slot 2, never
-# below 12 months; with the month: 19.8 at 2.0, 15.8 at 2.5, 14.2 at 2.7, 13 from 2.85 up), and the
-# province must gain food each month (production + consumption, which is negative). The second keeps the AI from
-# building Granges everywhere in the first years, when every store starts far above its rest point and is falling.
-# tests/test_store_lever.py ties the numbers.
+# AI (2026-12-16, Jan's throughput Grange; study pp_workspace/grange_2026-12-16): a new level only where the
+# province's store, averaged over 24 months, stood above the Grange target, its averaged own gain covers at least
+# half of one more level's take, a standing Grange runs at 90 % throughput or more, and no level is being built
+# (pp_grange_build_open); then 150 x the share of a level the gain covers, else a flat veto. No victuals price and
+# no date: the controller decides how much a Grange packs, the rule only where one is worth having. (Until
+# 2026-12-16 two flat vetoes on this month's store: a month above 34.8 - 8 x the victuals price, and a positive
+# balance this month; half of all Grange levels packed nothing.)
 ai_construct_weight = {
   value = 0
-  if = {
-    limit = { exists = market }
-    subtract = { value = 35.8 subtract = { value = "market.market_price(goods:victuals)" multiply = 8.0 max = 22.8 } subtract = pp_location_stored_months min = 0 max = 1 multiply = 10000 }
-  }
   if = { limit = { NOT = { exists = market } } subtract = 10000 }
-  if = { limit = { pp_location_province_food_balance <= 0 } subtract = 10000 }
+  add = pp_grange_ai_weight
+  subtract = { value = 1 subtract = pp_grange_build_open multiply = 10000 }
   add = pp_pb_grange
   add = pp_market_short_victuals
 }
 
-# slot 0: packing goods: pottery, barrels or tin cans waste less of the food.
+# slot 0: packing goods: pottery, barrels or tin cans waste less of the food. 2026-12-16 (the study's numbers): the
+# rungs cost 1.1-2.2 times what they returned at the runs' prices, so 94 % of levels ran Loose Stores; now pottery
+# 0.12 (0.26), furniture 0.10 (0.12), steel 0.085 (0.104), a 30-40 % margin at victuals 2.0.
 unique_production_methods = {
   pp_grange_loose_stores = {
     icon_type = building_type
@@ -58,17 +64,17 @@ unique_production_methods = {
   pp_grange_pottery_jars = {
     icon_type = building_type
     icon = grange
-    pottery = 0.26
+    pottery = 0.12
     manual_labor = 0.044
     produced = victuals
     output = 0.1
-    debug_max_profit = 0
+    debug_max_profit = 0.095
     category = building_maintenance
   }
   pp_grange_coopered_barrels = {
     icon_type = building_type
     icon = grange
-    furniture = 0.12
+    furniture = 0.1
     manual_labor = 0.064
     produced = victuals
     output = 0.14
@@ -78,7 +84,7 @@ unique_production_methods = {
   pp_grange_tin_cans = {
     icon_type = building_type
     icon = grange
-    steel = 0.104
+    steel = 0.085
     manual_labor = 0.088
     produced = victuals
     output = 0.2
@@ -86,7 +92,8 @@ unique_production_methods = {
     category = building_maintenance
   }
 }
-# Same food chain as the Victualling Yard: each staffed level takes 24 food (the modifier below) and packs 0.6
+# Same food chain as the Victualling Yard: each level takes 24 food at full throughput (the location modifier
+# pp_grange_take its controller sets, since 2026-12-16; the modifier below until then) and packs 0.6
 # victuals, 1:40 against the Tavern's 1:30. 2026-09-30: every input, output and the food modifier scaled x0.4
 # (was 60 food -> 1.5 victuals), together with the Tavern and the Yard, so the victuals balance stays. slot 1: how the store reaches the market. The three methods pack the
 # same amount; the carts and wagons swap labour for animals and gear, so they pay only where labour is dear;
@@ -127,35 +134,29 @@ unique_production_methods = {
     category = building_maintenance
   }
 }
-# slot 2: Surplus Sales, the store leg and the AI gate method. Store lever ([stored_food] in constructor.toml):
-# Surplus Sales output +22.5 % per stored year above 12 months (Full Stores, which stops growing at 24 months),
-# -300 % per year below (zero at 8 months), and -500 % per staffed Tavern level in the location. The gate margin
-# 4.0 x output modifier / 3.83 reaches the AI threshold 1.05 at 12.3 months stored, so the AI weight's price line
-# (above) decides where a new Grange goes.
-# Per level at floor prices, f = years above 12 months: profit = 0.6 p - 0.08 + 4.0 x (1 + 0.225 f) - 5.63
-# -> it packs down to 34.8 - 8 p months (2026-11-30, Jan: the Grange is the early game's victuals maker, the
-# Purveyor's Store ships half a Victualling Yard's): 22.8 at victuals 1.5, 18.8 at 2.0, 14.8 at 2.5, 13.2 at 2.7,
-# the pivot at 2.85, then just under it, about 7 months above the Tavern's fill point. In run a76f6be2 the old
-# line (38.8 - 8 p, 2026-11-27: 22.8 at 2.0) stood at 21-27 months at the early prices, above nearly every store
-# (17-22), so Granges made 14 % of victuals in 1342. History: 37.88 - 5.29 p (2026-10-03), then 63.53 - 13.85 p
-# (2026-10-03 evening), which paid only above victuals 2.86 and left a 14-18 month gap to the Tavern, so stores
-# did not follow the price. Under 8 months there are no sales at all, so the lean part of the store stays in the
-# province, packing alone pays only above victuals 9.5, and a starving province packs nothing (province_starving).
-# The AI weight above keeps new Granges to where they will pay: a month above that point at today's price.
+# slot 2: Surplus Sales, the always-paying leg and the AI gate method (2026-12-16, the throughput Grange). The
+# controller, not the profit, decides how much a Grange packs, so the profit at full throughput must stay positive
+# at any price: the engine's full-staffing check is scaled by throughput on both sides, and a negative sign would
+# fire the noble and bring the swing back. Per level at floor prices: profit = 0.6 p - 0.08 labour + 5.35 - 5.63,
+# +0.07 at the lowest victuals price of the runs 16.12. 04:49 and 16.12. 15:10 (0.944, the floor is 0.93) with
+# their dearest labour (2.72), +0.87 at the median victuals price 2.30. Gate margin 5.35 / 3.83 = 1.40 at every
+# store, so the AI weight alone decides where a Grange goes. No store lever any more (was 4.0 output, +22.5 % per
+# stored year above 12 months, -300 % per year below: the Grange packed down to 34.8 - 8 x the victuals price).
 unique_production_methods = {
   pp_grange_surplus_sales = {
     icon_type = building_type
     icon = grange
     produced = province_food_sales
     offset = 3.83
-    output = 4.0
+    output = 5.35
     category = building_maintenance
   }
 }
 
 
 modifier = {
-  local_monthly_food = -24.0
+  # (no local_monthly_food since 2026-12-16: this block follows staffing, not throughput; the take is the location
+  # modifier pp_grange_take, sized by the controller)
   local_nobles_estate_power = 0.05
   local_peasant_enfranchisment = -0.01
   local_victuals_output_modifier = -0.00555 # level scaling (config/level_scaling.toml)

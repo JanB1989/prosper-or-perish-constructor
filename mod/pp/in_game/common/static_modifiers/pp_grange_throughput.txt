@@ -1,0 +1,16 @@
+﻿# Grange throughput (2026-12-16, Jan's throughput Grange): the province's Grange controller sets both each month on
+# the Grange's location with a size (scripted_effects/pp_grange_throughput.txt).
+# Packing Pace: moves the Grange's establishment progress, its throughput. Only the Tavern and the Grange have an
+# establishment ramp, and the Grange is the only one whose first producing method makes victuals, so the line moves
+# nothing else.
+pp_grange_service = {
+	game_data = { category = location }
+	local_victuals_establishment_speed = 1
+}
+# Packed Stores: the food the Granges of the location take from the province store, size = levels x the food one level
+# takes at full throughput x the controller's throughput (a building's own modifier block follows staffing, not
+# throughput, so the take cannot sit on the Grange itself).
+pp_grange_take = {
+	game_data = { category = location }
+	local_monthly_food = -1
+}

@@ -3,9 +3,8 @@
 The province store moves three goods outputs through its Stored Food step modifier (``stored_food.py``): Province Food
 (worth more while the store is low, less while it is full) and the staple foods (less for the market while the store
 is low, more while it is full; this module models the crop farms, whose goods share ``staple_factor``) follow the store
-curve ``[stored_food.curve]``; the Grange's
-Surplus Sales follow ``[stored_food.low]`` / ``[stored_food.full]`` linearly. Every maker of Province Food stops where
-its own recipe stops paying, so the store rests there:
+curve ``[stored_food.curve]``. Every maker of Province Food stops where its own recipe stops paying, so the store
+rests there; the Grange (since 2026-12-16) packs where its throughput controller sends it:
 
 * the Tavern (since 2026-12-15 the throughput Tavern): Serve Victuals makes 32 Tavern Fare (food, 40 per victual)
   from 0.8 victuals, and its Takings (``pp_tavern_takings``: 2.55 Tavern Takings at the 1 gold floor) follow the store
@@ -13,9 +12,11 @@ its own recipe stops paying, so the store rests there:
   Tavern's money exactly (25.5 Province Food x 0.10);
 * the Cookshop is off the lever since 2026-10-03: its meals sell for offset and it feeds by flat food;
 * the farms' Provisioning: always on, the modifier scales what it yields;
-* the Grange (``pp_grange_surplus_sales`` + Haulage): takes 24 food per staffed level and packs victuals; its Surplus
-  Sales grow above the pivot and are gone well above an empty store, and a staffed Tavern in the same location takes
-  them away, so the two never pass the same food round in a circle;
+* the Grange (Haulage + ``pp_grange_surplus_sales``): takes 24 food per level at full throughput and packs victuals.
+  Since 2026-12-16 a throughput controller (script_values/pp_grange_throughput.txt) packs the store down to the Grange
+  target, 49 - 10.4 x the victuals price stored months between 18 and 26 (``grange_target``), and Surplus Sales are a
+  fixed leg that keeps a working Grange in profit at any price (``grange_profit`` > 0); a working Tavern fills to a
+  month below the target, so the two never pass the same food round in a circle;
 * a starving province (``province_starving``) makes no victuals and pays double for Province Food.
 
 ``load_design`` reads all of it from constructor.toml, the accepted Tavern and Grange blueprints and the mod's
@@ -43,6 +44,7 @@ TAVERN_BLUEPRINT = Path("blueprints/accepted/buildings/tavern.yml")
 GRANGE_BLUEPRINT = Path("blueprints/accepted/buildings/grange.yml")
 TAKINGS_PRICE = 1.0  # Tavern Takings at its price floor (default 5), like offset
 TAKINGS_KEY = "local_pp_tavern_sales_output_modifier"
+GRANGE_VALUES = Path("mod/pp/in_game/common/script_values/pp_grange_throughput.txt")
 STARVING_FILE = Path("main_menu/common/static_modifiers/pp_location_modifier_adjustments.txt")
 
 
@@ -66,6 +68,11 @@ class Design:
     starving_victuals: float # victuals output modifier of a starving province (-)
     starving_food: float     # Province Food output modifier of a starving province (+)
     starving_takings: float = 0.0  # Tavern Takings output modifier of a starving province (+)
+    # the Grange target (2026-12-16, pp_grange_throughput.txt): base - slope x victuals price, between low and high
+    grange_target_base: float = 49.0
+    grange_target_slope: float = 10.4
+    grange_target_low: float = 18.0
+    grange_target_high: float = 26.0
 
     # ---- modifiers at a store
     def sizes(self, months: float) -> tuple[float, float]:
@@ -104,6 +111,12 @@ class Design:
         return (self.grange_victuals * victuals * packed
                 + self.grange_sales * self.sales_modifier(months, staffed_taverns, efficiency) - self.grange_fixed)
 
+    def grange_target(self, victuals: float) -> float:
+        """The store the Grange controller packs down to at ``victuals`` (the averaged price), before the capacity
+        guard (never above the store's capacity less a month, which the model does not know)."""
+        return min(self.grange_target_high, max(self.grange_target_low,
+                                                self.grange_target_base - self.grange_target_slope * victuals))
+
     def grange_gate_margin(self, months: float, efficiency: float = 0.0) -> float:
         """Revenue / cost of the Surplus Sales method, the margin the AI checks before it builds a new Grange."""
         return self.grange_sales * self.sales_modifier(months, 0.0, efficiency) / self.grange_gate_cost
@@ -114,8 +127,9 @@ class Design:
         return _threshold(lambda m: self.tavern_profit(m, victuals, efficiency=efficiency), rising=False)
 
     def grange_dig(self, victuals: float, efficiency: float = 0.0) -> float:
-        """The store a Grange packs down to: it pays above this many months (24 = never, 0 = at every store)."""
-        return _threshold(lambda m: self.grange_profit(m, victuals, efficiency=efficiency), rising=True)
+        """The store a Grange packs down to: the controller's target (2026-12-16; until then the store where its
+        profit crossed zero). ``efficiency`` no longer moves it: the profit does not decide."""
+        return self.grange_target(victuals)
 
 
 def _share(knots: tuple[tuple[float, float], ...], months: float) -> float:
@@ -165,6 +179,12 @@ def _starving(root: Path, key: str) -> float:
     return _modifier(block[: block.index("\n}")], key)
 
 
+def _constants(path: Path) -> dict[str, float]:
+    """The plain-number script values of a script value file (``name = 24``)."""
+    text = path.read_text(encoding="utf-8-sig")
+    return {key: float(value) for key, value in re.findall(r"^(\w+)\s*=\s*(-?[\d.]+)\s*(?:#.*)?$", text, re.M)}
+
+
 def load_design(root: Path = ROOT) -> Design:
     from prosper_or_perish_constructor import stored_food
 
@@ -181,18 +201,23 @@ def load_design(root: Path = ROOT) -> Design:
     takings = _method(tavern, "pp_tavern_takings")
     porters = _method(grange, "pp_grange_porters")
     sales = _method(grange, "pp_grange_surplus_sales")
+    grange_values = _constants(root / GRANGE_VALUES)
     return Design(
         pivot=float(raw.get("pivot_months", 12)),
         food_curve=config.food_curve, staple_factor=config.staple_factor,
-        sales_low=float(low[SALES_KEY]), sales_full=float(full[SALES_KEY]),
+        sales_low=float(low.get(SALES_KEY, 0.0)), sales_full=float(full.get(SALES_KEY, 0.0)),
         tavern_victuals=serve["victuals"], tavern_food=serve["output"], tavern_takings=takings["output"],
         tavern_fixed=sum(m.get(k, 0.0) for m in (serve, takings) for k in ("manual_labor", "offset")),
         tavern_sales_cut=_modifier(tavern, SALES_KEY),
-        grange_victuals=porters["output"], grange_food=-_modifier(grange, "local_monthly_food"),
+        grange_victuals=porters["output"], grange_food=grange_values["pp_grange_take_per_level"],
         grange_sales=sales["output"],
         grange_fixed=porters.get("manual_labor", 0.0) + porters.get("offset", 0.0) + sales.get("offset", 0.0),
         grange_gate_cost=sales.get("offset", 0.0),
         starving_victuals=_starving(root, VICTUALS_KEY),
         starving_food=_starving(root, FOOD_KEY),
         starving_takings=_starving(root, TAKINGS_KEY),
+        grange_target_base=grange_values["pp_grange_target_base"],
+        grange_target_slope=grange_values["pp_grange_target_slope"],
+        grange_target_low=grange_values["pp_grange_target_low"],
+        grange_target_high=grange_values["pp_grange_target_high"],
     )

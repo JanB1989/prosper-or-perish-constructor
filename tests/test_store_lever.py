@@ -64,65 +64,47 @@ def test_tavern_fills_the_store_from_below_and_follows_the_victuals_price(design
 
 
 def test_grange_packs_a_full_store_and_never_a_lean_one(design: store_lever.Design) -> None:
+    """2026-12-16 (Jan's throughput Grange): a controller packs the store down to the Grange target, 49 - 10.4 x the
+    averaged victuals price stored months between 18 and 26 (25 at the runs' median price 2.30, 18 at their 90th
+    percentile 2.97); the recipe pays at any store, so the profit no longer decides where it stops
+    (tests/test_grange_throughput.py evaluates the script values themselves)."""
     dig = [design.grange_dig(price) for price in PRICES]
     assert dig == sorted(dig, reverse=True)                                    # dearer victuals: packs deeper
-    # 2026-11-30 (34.8; 38.8 from Jan's "Grange fix" of 2026-11-27): the break-even follows 34.8 - 8 x the victuals price down to the pivot (at
-    # 2.85), then stays just under it; only a store at the 24-month cap below victuals 1.35. The old 63.53 - 13.85 x
-    # price paid only above 2.86, so before 1600 few markets were dear enough and stores did not follow the price.
-    for price in (1.5, 1.8, 2.0, 2.2, 2.5, 2.7):
-        assert design.grange_dig(price) == pytest.approx(34.8 - 8.0 * price, abs=0.05), price
-    assert 11.0 <= design.grange_dig(3.5) <= 12.0
-    assert 11.0 <= design.grange_dig(4.0) <= 12.0
-    assert design.grange_dig(1.3) == store_lever.CAP_MONTHS
-    assert design.grange_dig(1.4) < store_lever.CAP_MONTHS
-    # its Surplus Sales are gone well above an empty store, and without them packing does not pay at any victuals
-    # price the game shows (9 = more than three times the mean price; packing alone pays above 9.5)
-    sales_end = design.pivot + 12 / design.sales_low
-    assert sales_end >= 6 and design.sales_modifier(sales_end) == pytest.approx(0.0, abs=1e-9)
-    assert design.grange_dig(9.0) >= sales_end - 0.01
-    assert design.grange_profit(0, 9.0) < 0
-    # a starving province packs nothing, whatever victuals cost and however efficient the country is
-    assert design.grange_profit(0, 20.0, starving=True, efficiency=1.0) == -design.grange_fixed
+    for price in (2.3, 2.5, 2.7, 2.9):
+        assert design.grange_dig(price) == pytest.approx(49 - 10.4 * price), price
+    assert design.grange_dig(1.5) == 26 and design.grange_dig(6.0) == 18
+    assert design.grange_dig(2.30) == pytest.approx(25.0, abs=0.1) and design.grange_dig(2.97) == pytest.approx(18.0, abs=0.15)
+    # no store lever on Surplus Sales any more, and the recipe pays at every store from the victuals floor up
+    assert design.sales_low == 0 and design.sales_full == 0
+    for months in (0, 6, 12, 18, 24):
+        assert design.grange_profit(months, 0.93) > 0, months
+    # a starving province packs no victuals (the leg alone is short of the fixed costs by the Haulage): its store lies
+    # below every target, so the controller has already run the Grange down to no throughput
+    assert design.grange_profit(0, 20.0, starving=True) == pytest.approx(design.grange_sales - design.grange_fixed)
 
 
 def test_tavern_and_grange_never_pay_at_the_same_store(design: store_lever.Design) -> None:
     for price in PRICES:
         assert design.grange_dig(price) - design.tavern_fill(price) >= 4.0, price          # a quiet band between them
     # 2026-12-15 (throughput Tavern): no Grange cut on the Tavern; its controller stops a month below the Grange's
-    # packing line, which pp_tavern_grange_line writes as max(34.8 - 8 x price, 13.71 - 0.6 x price): the model's line at
-    # normal efficiency. (With +50 % production efficiency both still pay at once: the script line has no efficiency.)
+    # line, which pp_tavern_grange_line reads as the Grange target since 2026-12-16 (pp_grange_target_eff)
     assert design.tavern_sales_cut == 0
-    for price in PRICES:
-        assert max(13.71 - 0.6 * price, 34.8 - 8 * price) == pytest.approx(design.grange_dig(price), abs=0.05), price
+    values = (MOD_ROOT / "in_game/common/script_values/pp_tavern_throughput.txt").read_text(encoding="utf-8-sig")
+    assert "pp_tavern_grange_line = { value = pp_grange_target_eff }" in values
 
 
-def test_ai_builds_a_new_grange_only_at_a_well_filled_store(design: store_lever.Design) -> None:
-    # the gate opens just above the pivot; the weight's price line (next test) decides where above it
+def test_ai_gate_never_stops_a_grange(design: store_lever.Design) -> None:
+    # the gate method (Surplus Sales) passes at every store: the AI weight alone decides where a Grange goes
     threshold = _margin_threshold()
-    opens = next(months for months in range(25) if design.grange_gate_margin(months) >= threshold)
-    assert 12 < opens <= 14
-    assert design.grange_gate_margin(12) < threshold
+    assert all(design.grange_gate_margin(months) >= threshold for months in range(25))
 
 
-def test_grange_ai_weight_follows_its_break_even(design: store_lever.Design) -> None:
-    """The Grange's ai_construct_weight vetoes a new Grange below its break-even store at today's victuals price plus
-    a month (2026-10-03): the line it writes must be the design's grange_dig."""
+def test_grange_ai_weight_has_no_price_line(design: store_lever.Design) -> None:
+    """The Grange's ai_construct_weight is the controller's build rule (pp_grange_ai_weight, pp_grange_build_open):
+    no victuals price, no date, no veto on this month's store (2026-12-16)."""
     text = (ROOT / "blueprints/accepted/buildings/grange.yml").read_text(encoding="utf-8-sig")
-    m = re.search(r'value = ([\d.]+) subtract = \{ value = "market\.market_price\(goods:victuals\)" multiply = ([\d.]+)'
-                  r' max = ([\d.]+) \} subtract = pp_location_stored_months min = 0 max = 1 multiply = 10000', text)
-    assert m, "the Grange weight's break-even veto"
-    intercept, slope, cap = float(m.group(1)), float(m.group(2)), float(m.group(3))
+    weight = text[text.index("ai_construct_weight"):text.index("# slot 0")]
+    assert "add = pp_grange_ai_weight" in weight
+    assert "market_price" not in weight and "pp_location_stored_months" not in weight
 
-    def line(price: float) -> float:
-        return intercept - min(slope * price, cap) - 1.0
 
-    for price in (1.5, 1.8, 2.0, 2.2, 2.5, 2.7):
-        assert abs(line(price) - design.grange_dig(price)) < 0.15, price
-    # never below the pivot: at dear victuals the Grange stops just under 12 months, the veto at the pivot
-    for price in (3.0, 3.5, 4.0, 4.5):
-        assert line(price) == pytest.approx(design.pivot) and abs(line(price) - design.grange_dig(price)) < 1.0, price
-    assert "pp_location_province_food_balance <= 0" in text
-    # the build gate itself still opens below that line, so the weight decides where (gate = if, weight = where)
-    threshold = _margin_threshold()
-    opens = next(tenths / 10 for tenths in range(241) if design.grange_gate_margin(tenths / 10) >= threshold)
-    assert opens <= line(6.0) + 1.0 - 0.5                                     # 12.3 against the veto floor 13

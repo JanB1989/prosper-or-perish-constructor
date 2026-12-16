@@ -44,6 +44,8 @@ pp_province_food_storage_growth = {
 			else_if = { limit = { var:pp_food_store_step < 121.5 } add = 0.0101 }
 			else_if = { limit = { var:pp_food_store_step < 122.5 } add = 0.0104 }
 			else_if = { limit = { var:pp_food_store_step < 123.5 } add = 0.0107 }
+			else_if = { limit = { var:pp_food_store_step < 124.5 } add = 0.011 }
+			else_if = { limit = { var:pp_food_store_step < 125.5 } add = 0.011 }
 			else = { add = 0.011 }
 		}
 	}
@@ -81,6 +83,8 @@ pp_stored_food_staple_line = {
 			else_if = { limit = { var:pp_food_store_step < 121.5 } add = 0.12308 }
 			else_if = { limit = { var:pp_food_store_step < 122.5 } add = 0.13333 }
 			else_if = { limit = { var:pp_food_store_step < 123.5 } add = 0.14359 }
+			else_if = { limit = { var:pp_food_store_step < 124.5 } add = 0.15385 }
+			else_if = { limit = { var:pp_food_store_step < 125.5 } add = 0.15385 }
 			else = { add = 0.15385 }
 		}
 	}

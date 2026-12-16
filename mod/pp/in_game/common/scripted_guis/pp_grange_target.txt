@@ -1,0 +1,17 @@
+﻿# Prosper or Perish - the Grange target (2026-12-16, Jan's throughput Grange). A country's Granges pack the province
+# store down to the months set here instead of the target that follows the victuals price
+# (script_values/pp_grange_throughput.txt). scope:pp_dir = up / down / up6 / down6 (months), reset (back to the price).
+# No interface button calls it yet; the console or a later Economy view card can.
+pp_grange_target = {
+	scope = country
+	effect = {
+		switch = {
+			trigger = scope:pp_dir
+			flag:up = { set_variable = { name = pp_grange_target_months value = { value = pp_grange_country_target add = 1 max = pp_grange_target_high add = 100 } } }
+			flag:down = { set_variable = { name = pp_grange_target_months value = { value = pp_grange_country_target subtract = 1 min = pp_grange_setting_low add = 100 } } }
+			flag:up6 = { set_variable = { name = pp_grange_target_months value = { value = pp_grange_country_target add = 6 max = pp_grange_target_high add = 100 } } }
+			flag:down6 = { set_variable = { name = pp_grange_target_months value = { value = pp_grange_country_target subtract = 6 min = pp_grange_setting_low add = 100 } } }
+			flag:reset = { if = { limit = { has_variable = pp_grange_target_months } remove_variable = pp_grange_target_months } }
+		}
+	}
+}

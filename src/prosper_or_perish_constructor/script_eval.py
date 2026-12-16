@@ -4,7 +4,10 @@ be checked by what they compute, not by the shape of the generated text).
 ``ScriptEval`` reads the script values and scripted triggers the mod writes and evaluates them for a location given as
 a plain dict, the way the engine does: an accumulator per block (``value`` sets it; ``add``, ``subtract``,
 ``multiply``, ``divide``; ``min`` / ``max`` are the lower / upper bound; ``floor``), ``if`` / ``else_if`` / ``else``,
-script values by name, ``this.`` links, ``owner ?= { ... }`` and the building list ``every_buildings_in_location``.
+script values by name (blocks and plain numbers), ``this.`` links, ``owner ?= { ... }``, ``province ?= { ... }``,
+variables (``var:x``, ``has_variable``), the market price of a good (``"market.market_price(goods:x)"``,
+``market ?= { always = yes }``) and the building lists ``every_buildings_in_location`` /
+``any_buildings_in_location``.
 Anything else raises ``Unknown``, so a generated file that uses a construct the evaluator does not know fails its test
 instead of passing on a guess.
 
@@ -17,6 +20,9 @@ A location context::
         "buildings": {"cattle_farm": {"level": 21, "queued": 0}},                         # queued = levels under construction
         "can_build": {"field_management"},                                                 # can_build_building here
         "owner": {"modifiers": {...}, "can_build": {"field_management"}} or None,
+        "vars": {"pp_gr_t": 100.5},                                                        # var:x, has_variable
+        "prices": {"victuals": 2.3},                                                       # the market's prices
+        "province": {"game": {"province_food": 1200.0}, "vars": {...}},                    # province ?= { }
     }
 """
 
@@ -32,6 +38,7 @@ from eu5gameparser.clausewitz.syntax import CList
 
 LEVEL = re.compile(r"location_building_level\(building_type:(\w+)\)")
 UNEMPLOYED = re.compile(r"unemployed_pops_of_pop_type_in_location\(pop_type:(\w+)\)")
+PRICE = re.compile(r"market\.market_price\(goods:(\w+)\)")
 _REPLACE = ("REPLACE_OR_CREATE:", "TRY_REPLACE:", "REPLACE:")
 
 
@@ -57,6 +64,8 @@ def _read(paths: list[Path]) -> dict[str, CList]:
             for prefix in _REPLACE:
                 key = key.removeprefix(prefix)
             if isinstance(entry.value, CList):
+                found[key] = entry.value
+            elif isinstance(entry.value, (int, float)) and not isinstance(entry.value, bool):
                 found[key] = entry.value
     return found
 
@@ -87,10 +96,18 @@ class ScriptEval:
         match = UNEMPLOYED.fullmatch(name)
         if match:
             return float(ctx["game"][f"unemployed_{match[1]}"])
+        match = PRICE.fullmatch(name)
+        if match:
+            if match[1] not in ctx.get("prices", {}):
+                raise Unknown(f"no market price of {match[1]}")
+            return float(ctx["prices"][match[1]])
+        if name.startswith("var:") and name[4:] in ctx.get("vars", {}):
+            return float(ctx["vars"][name[4:]])
         if name in ctx.get("game", {}):
             return float(ctx["game"][name])
         if name in self.values:
-            return self.block(self.values[name], ctx, 0.0)
+            found = self.values[name]
+            return self.block(found, ctx, 0.0) if isinstance(found, CList) else float(found)
         raise Unknown(f"value {name}")
 
     def block(self, node: CList, ctx: dict, result: float) -> float:
@@ -113,6 +130,12 @@ class ScriptEval:
                     raise Unknown("owner = { } in a value (only owner ?= { } is used)")
                 if ctx.get("owner") is not None:
                     result = self.block(v, ctx["owner"], result)
+                continue
+            if key == "province":
+                if not safe:
+                    raise Unknown("province = { } in a value (only province ?= { } is used)")
+                if ctx.get("province") is not None:
+                    result = self.block(v, ctx["province"], result)
                 continue
             if key == "every_buildings_in_location":
                 for building, state in ctx.get("buildings", {}).items():
@@ -172,6 +195,15 @@ class ScriptEval:
                     return False
                 raise Unknown("owner = { } without an owner")
             return self.test(v, owner)
+        if key == "has_variable":
+            return str(v) in ctx.get("vars", {})
+        if key == "always":
+            return v is True or str(v) == "yes"
+        if key == "market" and safe:
+            return "prices" in ctx and self.test(v, ctx)
+        if key == "any_buildings_in_location":
+            return any(self.test(v, {"building_type": building, **state})
+                       for building, state in ctx.get("buildings", {}).items())
         if key == "has_building":
             return ctx.get("buildings", {}).get(str(v).split(":")[-1], {}).get("level", 0) > 0
         if key == "can_build_building":

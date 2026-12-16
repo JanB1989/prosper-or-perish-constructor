@@ -1991,7 +1991,9 @@ pp_llama_caravan_post = { slot = "Mountain Network", method = "Chasqui Relay", d
 [stored_food]
 # 2026-12-15 (Jan's throughput Tavern): after every refresh, the Tavern controller of the province (in_game/common/
 # scripted_effects/pp_tavern_throughput.txt) moves its Tavern's throughput; no pulse of its own
-after_refresh = ["pp_tavern_throughput"]
+# 2026-12-16 (Jan's throughput Grange): then the Grange controller (scripted_effects/pp_grange_throughput.txt) moves
+# each Grange's throughput, the Tavern's way, towards the Grange target (25 stored months at the average victuals price)
+after_refresh = ["pp_tavern_throughput", "pp_grange_throughput"]
 # Stored-food effect carrier (EU5 1.4, stored_food.py; docs/historical_growth_calibration.md 6.2). EU5 1.4 deleted the
 # engine-scaled positive_province_food_growth modifier; its effects ride one province modifier per whole stored month,
 # pp_food_store_0 .. _24 (the monthly country pulse picks the step, in_game/common/on_action/pp_stored_food.txt). Step
@@ -2003,8 +2005,9 @@ after_refresh = ["pp_tavern_throughput"]
 # Store lever (2026-10-02, tools/province_store_sim.py): the store moves the Province Food output of everything that
 # makes it (the farms' Provisioning, Taverns, fisheries, orchards, forest villages): worth more while the store is
 # low, less while it is full, so every maker stops where its own recipe stops paying (the Tavern by the victuals
-# price). Surplus Sales is the Grange's leg: it grows with a full store and dries up quickly below the pivot, so a
-# Grange never packs a lean store. No country base values belong to this: at the pivot every line is zero.
+# price). No country base values belong to this: at the pivot every line is zero. The Grange is off the lever since
+# 2026-12-16: its throughput controller packs the store above the Grange target (script_values/pp_grange_throughput.txt),
+# so its Surplus Sales are a fixed leg that keeps a working Grange in profit at any victuals price.
 deadband_months = 0.05
 pivot_months = 12
 # Start store cut (2026-12-04, Jan: "reduce the starting stock to some sensible number, like 8 months stored, and not
@@ -2028,7 +2031,7 @@ local_monthly_prosperity = 0.0025
 
 [stored_food.low]
 # Low Stores: per year short of the pivot (size 1 at an empty store)
-local_province_food_sales_output_modifier = -3.0    # the Grange's Surplus Sales
+# (no Surplus Sales line since 2026-12-16: the Grange's controller decides where it packs, not its profit; was -3.0)
 local_defensive = -0.24    # defensiveness: -24 % at an empty store, 2 % per month short of the pivot (2026-10-05, Jan)
 # (no victuals line since 2026-10-03: the harbour Yard takes no store food any more, and the Grange stops by its own
 # Surplus Sales; a starving province still packs nothing, province_starving). Province Food output and the staples
@@ -2036,11 +2039,8 @@ local_defensive = -0.24    # defensiveness: -24 % at an empty store, 2 % per mon
 
 [stored_food.full]
 # Full Stores: per year above the pivot (size 1 at 24 months)
-local_province_food_sales_output_modifier = 0.225   # the Grange's Surplus Sales (2026-11-27, Jan: "Grange fix";
-# was 0.13 from 2026-10-03 evening, 0.34 before): with the Haulage offset 1.8 (2026-11-30; 2.1 before) the Grange packs
-# down to 34.8 - 8 x the victuals price stored months (8 months per gold; 38.8 - 8 x price from 2026-11-27; before that
-# 63.53 - 13.85 x price, which paid only above victuals 2.86 and left 14-18 months between the Tavern's fill point and
-# the Grange). The gap to the Tavern is about 7 months.
+# (no Surplus Sales line since 2026-12-16, the throughput Grange: it was 0.225 from 2026-11-27, with which the Grange
+# packed down to 34.8 - 8 x the victuals price stored months; 0.13 from 2026-10-03 evening, 0.34 before)
 # (Province Food output and the staples: the store curve below; was Province Food -0.75 per year, staples 0)
 local_defensive = 0.24     # defensiveness: +24 % at 24 months, 2 % per month above the pivot (2026-10-05, Jan)
 

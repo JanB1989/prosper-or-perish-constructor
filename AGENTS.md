@@ -3774,3 +3774,51 @@ Africa, America, Oceania) in millions, live, also in observer mode. Nothing is c
   written to game.log". An event popup does not show in observer mode (no country).
 - `scripts/generate_population_report.py` writes the keys and `tools/console/pp_pop.txt`
   and copies the run file into the game's `run` folder.
+
+## Throughput Grange (2026-12-16, Jan's design; build and touched suites pass, not tested in game)
+
+The Grange packs only food a province cannot use, steered by a controller like the Tavern, without hire-and-fire swings
+(Jan: "this building is built as clever as the tavern, and consistently works to remove food that's too much ... it is
+also working with establishment, so that we can have it stable").
+
+- **Steps 25 and 26:** `stored_food.STEPS` = 26 (`CURVE_MONTHS` = 24). The two steps carry step 24's lines exactly,
+  so the growth maximum and every other effect stay at 24 months. They are shown like every step ("Stored Food: 25
+  months"). `pp_stored_food_months`, which the AI weights read, stays capped at 24 (`pp_stored_food_reading`).
+- **Grange target** (`script_values/pp_grange_throughput.txt`): T = 49 - 10.4 x victuals price, clamped to 18..26.
+  The price is a 24-month running mean (location variable `pp_gr_vp`, +100). T is 25.1 at the runs' median price 2.30
+  and 18.1 at their 90th percentile 2.97. A country variable `pp_grange_target_months` (+100; scripted GUI
+  `pp_grange_target`, no interface button yet) sets the target in months instead (12..26).
+  - Capacity guard: effective target = min(T, store capacity in months - 1); it may fall below 18.
+  - On the runs 16.12. 04:49 and 16.12. 15:10 the guard binds in 37.5 % of province-saves. With it, 24.7 % of
+    province-saves sit above the effective target, against 13.4 % above T alone.
+  - `pp_tavern_grange_line` reads the effective target, so the Tavern still stops a month below it.
+- **Controller** (`scripted_effects/pp_grange_throughput.txt`): runs after the Tavern controller from the Stored Food
+  refresh (`[stored_food] after_refresh`), with no pulse.
+  - The Grange has `startup_ramp_target = 1`, and its establishment progress is its throughput. The speed line is
+    `local_victuals_establishment_speed` (static modifier `pp_grange_service`).
+  - Each month: step = half of (months above the target / 12 + the months the store really gained last month, from
+    `pp_tav_store_chg`), in throughput of the levels there, at most 0.1 a month.
+  - The location variable `pp_gr_t` (+100) copies the progress. Occupation resets it to 0, as the engine does.
+  - The food taken is no longer `local_monthly_food` on the building, whose modifier follows staffing. It is the
+    location modifier `pp_grange_take`, sized 24 x levels x throughput.
+  - The effect also keeps the averages of the build rule, on the Tavern's month count.
+- **Recipe:** no store lever on Surplus Sales any more (the `[stored_food.low/full]` lines are gone). Surplus Sales
+  output 4.0 -> 5.35 (offset 3.83), so a working Grange earns +0.07 a level at the runs' lowest victuals price (0.944)
+  with their dearest labour (2.72), and about +0.9 at the median.
+  - A starving province packs no victuals and runs -0.36; its store is far below any target, so the controller has
+    already run it down to no throughput.
+  - Packing rungs: pottery 0.26 -> 0.12, furniture 0.12 -> 0.10, steel 0.104 -> 0.085.
+  - The gate margin is 1.40 at every store.
+- **AI rule** (`pp_grange_build_open`, `pp_grange_ai_weight`): a level may start only when all of these hold:
+  - the 24-month averaged store (`pp_gr_mon_avg`) is above the effective target;
+  - the averaged own gain (`pp_gr_bal_avg`, production + consumption, so a store held at its cap still shows its
+    spill) covers half a level (12 food);
+  - standing Granges run at 90 %+ throughput;
+  - no level is under construction.
+
+  The weight is 150 x the covered share, and a flat veto applies otherwise. There is no price and no date.
+- Model: `store_lever.Design.grange_dig` is the target, and `food_sim.SimRules.yard_profit` pays only above it.
+- Tests: `tests/test_grange_throughput.py` (script-eval of the target, the guard, the step law, the take, the build rule
+  and the profit floor). `script_eval.py` reads `province ?=`, `var:`, `has_variable`, market prices and
+  `any_buildings_in_location`.
+- Measurements: `pp_workspace/grange_controller_2026-12-16` (`measure.py`, `capacity_bind.py`).

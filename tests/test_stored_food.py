@@ -34,6 +34,7 @@ GROWTH = "local_population_growth"
 # growth by stored month (2026-10-06, Jan): +0.05 %/yr per month to 18 months (the 2026-10-03 law, 0.006 per stored
 # year), then +0.04, +0.04, +0.03 x 4 to a round 1.10 % at the 24-month cap
 GROWTH_BY_STEP = [round(0.0005 * s, 5) for s in range(19)] + [0.0094, 0.0098, 0.0101, 0.0104, 0.0107, 0.011]
+GROWTH_BY_STEP += [0.011, 0.011]   # steps 25 and 26 (2026-12-16): step 24's growth, the maximum is fixed
 FOOD = "local_local_food_output_modifier"
 SALES = "local_province_food_sales_output_modifier"
 
@@ -75,7 +76,8 @@ def test_growth_rides_the_modifier_and_the_engine_term_is_off() -> None:
     assert stored_food.growth_by_step(config) == GROWTH_BY_STEP
     assert GROWTH not in dict(config.per_year)
     increments = [round(b - a, 5) for a, b in zip(GROWTH_BY_STEP, GROWTH_BY_STEP[1:])]
-    assert increments[:18] == [0.0005] * 18 and all(0 < i < 0.0005 for i in increments[18:])
+    assert increments[:18] == [0.0005] * 18 and all(0 < i < 0.0005 for i in increments[18:24])
+    assert increments[24:] == [0.0, 0.0]
     # the engine's own storage term would add the growth a second time
     assert _define("FOOD_STORAGE_POP_GROWTH") == 0
     assert _define("FOOD_SURPLUS_POP_GROWTH") == 0
@@ -102,11 +104,10 @@ def test_store_lever_moves_province_food_staples_and_surplus_sales() -> None:
     config = _config()
     low, full = stored_food.low_payload(config), stored_food.full_payload(config)
     assert config.pivot_months == 12
-    # Surplus Sales (the Grange's leg) grow above the pivot and are gone at most 6 months below it; they are the only
-    # linear lever left: Province Food and the staples follow the store curve (2026-10-03)
-    assert full[SALES] > 0 and low[SALES] <= -2
+    # no Surplus Sales line since 2026-12-16 (the throughput Grange: its controller decides where it packs, the leg
+    # pays at any store); Province Food and the staples follow the store curve (2026-10-03)
     # defensiveness: -24 % at an empty store, +24 % at 24 months, 2 % per month around the pivot (2026-10-05, Jan)
-    assert set(low) == {SALES, "local_defensive"} and set(full) == {SALES, "local_defensive"}
+    assert set(low) == {"local_defensive"} and set(full) == {"local_defensive"}
     assert low["local_defensive"] == -0.24 and full["local_defensive"] == 0.24
     # the store curve: Jan's shares of an empty store's Province Food output (100 / 80 / 65 / 50 / 40 % at 0 / 6 / 12 /
     # 18 / 24 months), so the output modifier runs +53.8 % .. 0 .. -38.5 %; some output is left at the cap
@@ -134,11 +135,15 @@ def test_store_lever_moves_province_food_staples_and_surplus_sales() -> None:
 
 
 def test_one_step_modifier_per_stored_month_carries_every_effect() -> None:
-    """2026-10-03: one province modifier per whole stored month (0..24); a province carries exactly one, with its true
-    values. Each line is the exact continuous value at that month, rounded once to five decimals."""
+    """2026-10-03: one province modifier per whole stored month (0..26); a province carries exactly one, with its true
+    values. Each line is the exact continuous value at that month, rounded once to five decimals. Steps 25 and 26
+    (2026-12-16) carry step 24's lines exactly: the curve ends at the engine's cap, the steps only read past it."""
     config = _config()
     text = _read(MOD_ROOT / stored_food.STATIC_MODIFIERS)
-    assert stored_food.STEPS == 2 * 12 == _define("GROWTH_FROM_FOOD_MULTIPLIER_MAX") * 12
+    assert stored_food.CURVE_MONTHS == 2 * 12 == _define("GROWTH_FROM_FOOD_MULTIPLIER_MAX") * 12
+    assert stored_food.STEPS == 26
+    for step in (25, 26):
+        assert stored_food.step_payload(config, step) == stored_food.step_payload(config, 24)
     pivot = int(config.pivot_months)
     low, full, per_year = dict(config.low), dict(config.full), dict(config.per_year)
     previous: dict[str, float] | None = None
@@ -149,10 +154,11 @@ def test_one_step_modifier_per_stored_month_carries_every_effect() -> None:
         assert values == stored_food.step_payload(config, step), step
         assert all(len(v.split(".")[1]) <= 5 for v in re.findall(r"= (-?[\d.]+)$", block, flags=re.MULTILINE))
         # every line within half a fixed-point step of the exact value
-        curve = _curve_exact(config, step)
+        at = min(step, stored_food.CURVE_MONTHS)   # steps 25 and 26 carry step 24
+        curve = _curve_exact(config, at)
         for key in set(per_year) | set(low) | set(full) | set(curve) | {GROWTH}:
-            exact = per_year.get(key, 0.0) * step / 12 + (GROWTH_BY_STEP[step] if key == GROWTH else 0.0)
-            exact += low.get(key, 0.0) * max(pivot - step, 0) / 12 + full.get(key, 0.0) * max(step - pivot, 0) / 12
+            exact = per_year.get(key, 0.0) * at / 12 + (GROWTH_BY_STEP[step] if key == GROWTH else 0.0)
+            exact += low.get(key, 0.0) * max(pivot - at, 0) / 12 + full.get(key, 0.0) * max(at - pivot, 0) / 12
             exact += curve.get(key, 0.0)
             assert abs(values.get(key, 0.0) - exact) <= 0.000005 + 1e-12, (step, key)
         # every crop farm good carries the same crop line, opposite to Province Food (the others their own factor's)
@@ -162,7 +168,9 @@ def test_one_step_modifier_per_stored_month_carries_every_effect() -> None:
         for good in config.staple_goods:
             assert (values.get(f"local_{good}_output_modifier", 0.0) > 0) == (step > pivot), (step, good)
         # the Stored Food lines only grow with the store; Province Food output only falls, the staples only rise
-        if previous is not None:
+        if previous is not None and step > stored_food.CURVE_MONTHS:
+            assert values == previous, step
+        elif previous is not None:
             for key in [*per_year, GROWTH]:
                 assert values[key] >= previous.get(key, 0.0), (step, key)
             assert values.get(FOOD, 0.0) < previous.get(FOOD, 0.0), step
@@ -232,23 +240,25 @@ def test_refresh_picks_the_nearest_step_with_hysteresis() -> None:
     assert "pp_stored_food_province_months" not in effect
     assert "value = { value = pp_stored_food_province_consumption add = 100 }" in effect
     assert "divide = { value = local_var:pp_stored_food_consumption subtract = 100 }" in effect
-    assert "min = 0" in effect and "max = { value = define:NEconomy|GROWTH_FROM_FOOD_MULTIPLIER_MAX multiply = 12 }" in effect
+    assert "min = 0" in effect and "max = 26" in effect
+    # the stored months the AI weights read stay capped at 24 (2026-12-16: only the step reads past it)
+    assert "set_local_variable = { name = pp_stored_food_reading value = { value = local_var:pp_stored_food_target max = 124 } }" in effect
     # the stored months for the AI weights: re-set past the deadband or when the store emptied
     assert "local_var:pp_stored_food_change > 100.05" in effect and "local_var:pp_stored_food_change < 99.95" in effect
-    assert "AND = { local_var:pp_stored_food_target < 100.00001 var:pp_stored_food_months > 100.00001 }" in effect
-    assert "set_variable = { name = pp_stored_food_months value = local_var:pp_stored_food_target }" in effect
+    assert "AND = { local_var:pp_stored_food_reading < 100.00001 var:pp_stored_food_months > 100.00001 }" in effect
+    assert "set_variable = { name = pp_stored_food_months value = local_var:pp_stored_food_reading }" in effect
     # the step: nearest whole month (half rounds up), re-picked only half a month + the deadband away from the carried
     # step, so a store on a boundary does not flip back and forth
     assert ("limit = { OR = { local_var:pp_food_store_change > 100.55 local_var:pp_food_store_change < 99.45 } }" in effect)
     assert ("set_local_variable = { name = pp_food_store_new value = { value = local_var:pp_stored_food_target "
-            "add = 0.5 floor = yes max = 124 } }") in effect
+            "add = 0.5 floor = yes max = 126 } }") in effect
     change = effect[effect.index("local_var:pp_food_store_change > 100.55"):effect.index("# nobody eats here")]
     # the carried step's modifier goes before the new one is added, and the carried step is stored
     assert change.index("remove_province_modifier") < change.index("add_province_modifier")
     assert "set_variable = { name = pp_food_store_step value = local_var:pp_food_store_new }" in change
     swap = _find_block(_effect_tree(), "pp_food_store_new")
-    for carried in range(25):
-        for new in (0, carried, 24 - carried):
+    for carried in range(27):
+        for new in (0, carried, 26 - carried):
             values = {"var:pp_food_store_step": 100 + carried, "local_var:pp_food_store_new": 100 + new}
             assert _walk(swap, values) == [("remove_province_modifier", f"pp_food_store_{carried}"),
                                            ("add_province_modifier", f"pp_food_store_{new}")], values
@@ -256,14 +266,14 @@ def test_refresh_picks_the_nearest_step_with_hysteresis() -> None:
     for unset in (50, 99):
         values = {"var:pp_food_store_step": unset, "local_var:pp_food_store_new": 107}
         assert _walk(swap, values) == [("add_province_modifier", "pp_food_store_7")]
-    # halving: at most five comparisons deep for 25 steps (removal adds the "carries a step" guard)
+    # halving: at most five comparisons deep for 27 steps (removal adds the "carries a step" guard)
     assert _depth(swap, "local_var:pp_food_store_new") == 5
     assert _depth(swap, "var:pp_food_store_step") == 1 + 5
     # only where people eat; elsewhere no step at all
     assert "limit = { local_var:pp_stored_food_consumption > 100 }\n\t\tset_local_variable = { name = pp_food_store_change" in effect
     nobody = effect[effect.index("# nobody eats here"):]
     assert "limit = { var:pp_food_store_step > 99.5 }" in nobody and "set_variable = { name = pp_food_store_step value = 99 }" in nobody
-    assert nobody.count("remove_province_modifier = pp_food_store_") == 25   # one leaf per step, the carried one runs
+    assert nobody.count("remove_province_modifier = pp_food_store_") == 27   # one leaf per step, the carried one runs
     # never refreshed: below every store, so the first refresh applies both
     for variable in ("pp_stored_food_months", "pp_food_store_step"):
         assert f"limit = {{ NOT = {{ has_variable = {variable} }} }}\n\t\tset_variable = {{ name = {variable} value = 50 }}" in effect
@@ -470,8 +480,8 @@ def test_start_store_cut_switches_off_at_zero() -> None:
 
 
 def test_tooling_reads_the_payload() -> None:
-    # the legacy Surplus Sales check reads the leg where it lives now: Full Stores, per year above the pivot
-    assert cli._province_food_sales_stored_food_per_year(PROJECT) == stored_food.full_payload(_config())[SALES]
+    # the legacy Surplus Sales check reads the leg: none on Full Stores since 2026-12-16 (the throughput Grange)
+    assert cli._province_food_sales_stored_food_per_year(PROJECT) == 0.0 == stored_food.full_payload(_config()).get(SALES, 0.0)
     assert migration.DYNAMIC_TERMS["food_years"] == PAYLOAD_1_3["local_migration_attraction"]
     # continuous, capped at two years
     assert migration.stored_food_years(0.3 / 12) == pytest.approx(0.3 / 12)

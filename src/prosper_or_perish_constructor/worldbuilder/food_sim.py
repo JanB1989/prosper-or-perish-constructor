@@ -37,8 +37,9 @@ Per pool and month (rules calibrated on the pre-plague saves 1337.4 / 1341.3 / 1
   against ``cookshop_cost``, their inputs' share of the revenue at 12 months);
 * Taverns, Granges and Victualling Yards ramp their staffing the same way at the market victuals price (2.7): the
   Tavern serves 24 Province Food (x the modifier) from 0.8 victuals and pays below ~7 stored months; the Grange takes
-  24 food, packs 0.6 victuals and earns Surplus Sales (+0.225 per year above 12 months, -3.0 per year below, -5.0 per
-  staffed Tavern level), so it pays above ~17 months; the harbour Yard takes 8 food and follows the victuals price
+  24 food and packs 0.6 victuals above its controller's target (2026-12-16: 49 - 10.4 x the victuals price stored
+  months, 18 to 26; its profit is positive at any store, so the model ramps it by the target, not the profit); the
+  harbour Yard takes 8 food and follows the victuals price
   alone; a starving pool packs no victuals. Taverns only get the victuals their market has (staffed Yards and other
   producers; pops compete); a starving pool loses the noble who staffs its Tavern at 0.09 a year;
 * growth per year on owned land: -0.0048 + 0.0086 x stored years (cap 2) when fed, -0.0048 - 0.04 - 0.012 when
@@ -212,8 +213,8 @@ class SimRules:
     # the store curve ([stored_food.curve]): (stored months, Province Food output as a share of an empty store's),
     # linear between the knots; the output modifier is share / share at the pivot - 1
     food_curve: tuple = ((0.0, 1.0), (6.0, 0.8), (12.0, 0.65), (18.0, 0.5), (24.0, 0.4))
-    sales_low: float = -3.0             # Surplus Sales output per year below the pivot
-    sales_full: float = 0.225           # 2026-11-27 (was 0.13)
+    sales_low: float = 0.0              # Surplus Sales output per year below the pivot (0 since 2026-12-16; -3.0 before)
+    sales_full: float = 0.0             # (0 since 2026-12-16; 0.225 from 2026-11-27)
     starving_food: float = 1.0          # province_starving: Province Food output
     starving_victuals: float = -2.0     # province_starving: victuals output (a starving province packs nothing)
     food_price: float = 0.10            # Province Food at its floor
@@ -238,8 +239,13 @@ class SimRules:
     # Grange (per level; blueprints/accepted/buildings/grange.yml; the yard_* names predate the split)
     yard_victuals: float = 0.6          # Porters (loose stores)
     yard_packing_victuals: float = 0.0  # a Packing method's extra victuals (what-if; its goods cost is not modelled)
-    yard_sales: float = 4.0             # province_food_sales (Surplus Sales, the Grange's leg alone)
+    yard_sales: float = 5.35            # province_food_sales (Surplus Sales, the always-paying leg, 2026-12-16; 4.0 before)
     yard_fixed: float = 5.71            # labour 0.08 + offset 1.8 (Haulage) + 3.83 (Surplus Sales), 2026-11-30
+    # the Grange target (2026-12-16, script_values/pp_grange_throughput.txt): base - slope x victuals price, low..high
+    grange_target_base: float = 49.0
+    grange_target_slope: float = 10.4
+    grange_target_low: float = 18.0
+    grange_target_high: float = 26.0
 
     @classmethod
     def from_raw(cls, raw: Mapping[str, Any] | None) -> "SimRules":
@@ -266,6 +272,8 @@ class SimRules:
             tavern_takings=d.tavern_takings, starving_takings=d.starving_takings,
             tavern_fixed=d.tavern_fixed, tavern_sales_cut=d.tavern_sales_cut, yard_food=d.grange_food,
             yard_victuals=d.grange_victuals, yard_sales=d.grange_sales, yard_fixed=d.grange_fixed,
+            grange_target_base=d.grange_target_base, grange_target_slope=d.grange_target_slope,
+            grange_target_low=d.grange_target_low, grange_target_high=d.grange_target_high,
         )
         values.update(dict(raw or {}))
         return cls.from_raw(values)
@@ -302,10 +310,20 @@ class SimRules:
     def yard_packed(self) -> float:
         return self.yard_victuals + self.yard_packing_victuals
 
+    def grange_target(self) -> float:
+        """The store the Grange controller packs down to at the model's victuals price (2026-12-16)."""
+        return min(self.grange_target_high, max(self.grange_target_low,
+                                                self.grange_target_base - self.grange_target_slope * self.victuals_price))
+
     def yard_profit(self, months: float, starving: bool, staffed_taverns: float = 0.0) -> float:
+        """The Grange's ramp signal: since 2026-12-16 its throughput controller packs only above the Grange target
+        (its profit is positive at any store, so the profit no longer decides): the recipe's profit there, minus its
+        fixed cost below it."""
         low, full = self.lever_sizes(months)
         sales = max(0.0, 1.0 + self.sales_low * low + self.sales_full * full + self.tavern_sales_cut * staffed_taverns)
         packed = max(0.0, 1.0 + (self.starving_victuals if starving else 0.0))
+        if starving or months <= self.grange_target():
+            return -self.yard_fixed
         return self.yard_packed() * self.victuals_price * packed + self.yard_sales * sales - self.yard_fixed
 
     def harbor_yard_profit(self, starving: bool = False) -> float:

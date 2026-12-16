@@ -1,0 +1,17 @@
+﻿# PP 2026-12-16 (Jan): camel location modifiers of the Across the Pillars camel events (goods_camels.1.a, .2.a), in place
+# of vanilla's +1 RGO size. Given once per location, permanent.
+
+pp_caravan_staging_ground = {
+	game_data = {
+		category = location
+	}
+	local_camels_output_modifier = 0.05
+	local_market_access = 0.05
+}
+
+pp_camel_breeding_grounds = {
+	game_data = {
+		category = location
+	}
+	local_camels_output_modifier = 0.10
+}

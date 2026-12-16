@@ -3755,3 +3755,25 @@ Rules for new work:
   one finalize. The target is that they hand their lines to one writer that renders each building block
   once; their strip code is dead weight since this change and goes with that step.
 - `tests/test_render_snapshot.py`, `tests/test_construct_weight.py`, `tests/test_estate_copay.py::test_the_pass_writes_no_weight_it_hands_its_terms_over`.
+
+## Population Report in the Console (2026-12-16, Jan: the pop data command never gives him the sums)
+
+`event pp_pop.1` in the console opens a popup with the world population, the five super regions
+(continent scope: Europe, Asia, Africa, America, Oceania) and the 17 macro regions
+(sub_continent scope: Western Europe ... Pacific Islands, the same cut the run report uses), each in
+millions with the change since game start in people and percent. `event pp_pop.2` makes the current
+moment the baseline instead. Population counts every location of the geography, owned or not.
+
+- `scripts/generate_population_report.py` writes all three generated files; rerun it when the region
+  list or the wording changes:
+  - `scripted_effects/pp_population_report_effects.txt` — `pp_population_report_refresh` (fills
+    `pp_popr_<key>`, `pp_popr_d_<key>`, `pp_popr_p_<key>`), `pp_population_report_set_baseline`
+    (fills `pp_popr_s_<key>`) and the `on_game_start` wrapper `pp_population_report_game_start`.
+  - `scripted_effects/pp_population_report_base_data.txt` — the fallback start values, summed from
+    the map-mode baseline `pp_population_baseline_base_data.txt` (reference save, 1337.4.1 start,
+    world 394.2 M). A campaign started with this feature stores its own start values at game start;
+    a save started before it falls back to these the first time the report runs.
+- `in_game/events/debug/pp_population_report.txt` holds the two orphan country events; the text is
+  `main_menu/localization/english/pp_population_report_l_english.yml`.
+- The report uses the game's own geography scopes, so it does not touch the `pp_pop_baseline`
+  variables the population-delta map modes read.

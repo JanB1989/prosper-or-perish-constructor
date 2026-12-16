@@ -3758,33 +3758,18 @@ Rules for new work:
 
 ## Population Report in the Console (2026-12-16, Jan: the pop data command never gives him the sums)
 
-Observer mode has no country, so an event popup never shows there. The command for an observer is (rewritten the same evening, see the last paragraph of this section)
-the console run file `run pp_pop.txt`: it writes the same table to the error log, one line per
-region prefixed `PPPOP` (filter it with `grep PPPOP error.log`), and is self-contained -- it carries
-the start values as literals and uses no mod scripted effect, so it runs in any build and in a
-campaign started before this feature. `run pp_pop_base.txt` makes the current moment the baseline.
-Both are generated into `tools/console/` and copied into the game's `run` folder by the script below.
-`popdata` itself only prints "Detailed PopData written to game.log": the engine has no scriptable
-console output and a mod cannot add a console command.
+`run pp_pop.txt` in the console prints the world population and each super region (Europe, Asia,
+Africa, America, Oceania) in millions, live, also in observer mode. Nothing is changed or stored.
 
-For a played country, `event pp_pop.1` in the console opens a popup with the world population, the five super regions
-(continent scope: Europe, Asia, Africa, America, Oceania) and the 17 macro regions
-(sub_continent scope: Western Europe ... Pacific Islands, the same cut the run report uses), each in
-millions with the change since game start in people and percent. `event pp_pop.2` makes the current
-moment the baseline instead. Population counts every location of the geography, owned or not.
-
-- `scripts/generate_population_report.py` writes all three generated files; rerun it when the region
-  list or the wording changes:
-  - `scripted_effects/pp_population_report_effects.txt` — `pp_population_report_refresh` (fills
-    `pp_popr_<key>`, `pp_popr_d_<key>`, `pp_popr_p_<key>`), `pp_population_report_set_baseline`
-    (fills `pp_popr_s_<key>`) and the `on_game_start` wrapper `pp_population_report_game_start`.
-  - `scripted_effects/pp_population_report_base_data.txt` — the fallback start values, summed from
-    the map-mode baseline `pp_population_baseline_base_data.txt` (reference save, 1337.4.1 start,
-    world 394.2 M). A campaign started with this feature stores its own start values at game start;
-    a save started before it falls back to these the first time the report runs.
-- `in_game/events/debug/pp_population_report.txt` holds the two orphan country events; the text is
-  `main_menu/localization/english/pp_population_report_l_english.yml`.
-- The report uses the game's own geography scopes, so it does not touch the `pp_pop_baseline`
-  variables the population-delta map modes read.
-
-Same evening (Jan: it should just show in the console): `run pp_pop.txt` now prints the table in the console itself. The console prints a run file's effect description before it executes it, so the file holds only `custom_tooltip` lines; each number is computed live in the text (`sContinent` / `sSubContinent` .MakeScope.ScriptValue of the vanilla script value `best_capital_for_colony`, which is `value = population`, with `Divide_/Subtract_/Multiply_CFixedPoint` and literal `(CFixedPoint)` arguments). Nothing is stored or logged; `pp_pop_base.txt` is gone. The start values are the 1337 reference sums.
+- The console prints a run file's effect description before it executes it, so `pp_pop.txt` is
+  only `custom_tooltip = PP_POP_<KEY>` lines. A custom_tooltip fills in numbers only for a real
+  loc key; a raw string is printed as is ("Unknown loc key"), so the keys live in the mod
+  (`pp_population_report_l_english.yml`) and a new key needs a sync and a game restart.
+- The keys compute the numbers in the text: `sContinent('<key>').MakeScope.ScriptValue(
+  'best_capital_for_colony')` (a vanilla script value, `value = population`, in thousands), divided by
+  1000 and summed with `Divide_/Add_CFixedPoint`. Text only, so `ppc sync --yes --while-running`
+  can deploy a change (hot reload); game data is refused while the game runs.
+- No script can print into the console otherwise: `popdata` itself only prints "Detailed PopData
+  written to game.log". An event popup does not show in observer mode (no country).
+- `scripts/generate_population_report.py` writes the keys and `tools/console/pp_pop.txt`
+  and copies the run file into the game's `run` folder.

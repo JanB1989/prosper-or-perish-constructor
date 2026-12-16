@@ -8,7 +8,6 @@ on_game_start = {
 		pp_precalculate_building_capacities
 		pp_game_start_effect
 		pp_load_base_population_baselines_on_start
-		pp_population_report_game_start
 		pp_stored_food_game_start
 	}
 }

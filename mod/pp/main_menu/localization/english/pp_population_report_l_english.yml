@@ -1,7 +1,0 @@
-﻿l_english:
- PP_POP_WORLD: "World: [Divide_CFixedPoint(Add_CFixedPoint(Add_CFixedPoint(Add_CFixedPoint(Add_CFixedPoint(sContinent('europe').MakeScope.ScriptValue('best_capital_for_colony'), sContinent('asia').MakeScope.ScriptValue('best_capital_for_colony')), sContinent('africa').MakeScope.ScriptValue('best_capital_for_colony')), sContinent('america').MakeScope.ScriptValue('best_capital_for_colony')), sContinent('oceania').MakeScope.ScriptValue('best_capital_for_colony')), '(CFixedPoint)1000')|1] M"
- PP_POP_EUROPE: "Europe: [Divide_CFixedPoint(sContinent('europe').MakeScope.ScriptValue('best_capital_for_colony'), '(CFixedPoint)1000')|1] M"
- PP_POP_ASIA: "Asia: [Divide_CFixedPoint(sContinent('asia').MakeScope.ScriptValue('best_capital_for_colony'), '(CFixedPoint)1000')|1] M"
- PP_POP_AFRICA: "Africa: [Divide_CFixedPoint(sContinent('africa').MakeScope.ScriptValue('best_capital_for_colony'), '(CFixedPoint)1000')|1] M"
- PP_POP_AMERICA: "America: [Divide_CFixedPoint(sContinent('america').MakeScope.ScriptValue('best_capital_for_colony'), '(CFixedPoint)1000')|1] M"
- PP_POP_OCEANIA: "Oceania: [Divide_CFixedPoint(sContinent('oceania').MakeScope.ScriptValue('best_capital_for_colony'), '(CFixedPoint)1000')|1] M"

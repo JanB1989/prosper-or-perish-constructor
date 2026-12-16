@@ -3763,8 +3763,9 @@ Africa, America, Oceania) in millions, live, also in observer mode. Nothing is c
 
 - The console prints a run file's effect description before it executes it, so `pp_pop.txt` is
   only `custom_tooltip = PP_POP_<KEY>` lines. A custom_tooltip fills in numbers only for a real
-  loc key; a raw string is printed as is ("Unknown loc key"), so the keys live in the mod
-  (`pp_population_report_l_english.yml`) and a new key needs a sync and a game restart.
+  loc key; a raw string is printed as is ("Unknown loc key"), so the keys live in the mod, in a
+  managed block at the end of `pp_debug_l_english.yml`: a running game reloads a changed text file
+  but does not load a new one (seen 2026-12-16).
 - The keys compute the numbers in the text: `sContinent('<key>').MakeScope.ScriptValue(
   'best_capital_for_colony')` (a vanilla script value, `value = population`, in thousands), divided by
   1000 and summed with `Divide_/Add_CFixedPoint`. Text only, so `ppc sync --yes --while-running`

@@ -18,9 +18,13 @@
 pp_refresh_stored_food = {
 	set_local_variable = { name = pp_stored_food_consumption value = 100 }
 	set_local_variable = { name = pp_stored_food_production value = 100 }
+	set_local_variable = { name = pp_sf_subs value = 100 }
+	set_local_variable = { name = pp_sf_pop value = 100 }
 	every_location_in_province = {
 		change_local_variable = { name = pp_stored_food_consumption subtract = food_consumption }
 		change_local_variable = { name = pp_stored_food_production add = food_production }
+		change_local_variable = { name = pp_sf_subs add = pp_subsistence_peasants }
+		change_local_variable = { name = pp_sf_pop add = population }
 	}
 	set_variable = { name = pp_sf_cons value = { value = local_var:pp_stored_food_consumption subtract = 100 } }
 	set_variable = { name = pp_sf_bal value = { value = local_var:pp_stored_food_production subtract = local_var:pp_stored_food_consumption } }
@@ -552,7 +556,6 @@ pp_refresh_stored_food = {
 		set_variable = { name = pp_food_store_step value = 99 }
 	}
 	pp_tavern_throughput = yes
-	pp_grange_throughput = yes
 	pp_payback_province = yes
 }
 

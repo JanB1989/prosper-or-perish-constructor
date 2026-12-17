@@ -3,72 +3,71 @@
 # pp_grange_throughput.txt). No pulse of its own. The province capital keeps the 24-month mean victuals price the
 # Grange target reads (location variable pp_gr_vp, + 100), so a new Grange and the Tavern read it too.
 # pp_gr_on (location) marks a location that carries pp_grange_service and pp_grange_take.
+# 2026-12-17: pp_tavern_throughput calls the province part (pp_grange_throughput) and runs the location part
+# (pp_grange_throughput_location) in its own walk over the province's locations, so the province is walked once for
+# both controllers.
 pp_grange_throughput = {
 	# the Grange's build rule (pp_grange_build_open), averaged over the Tavern's months (pp_tav_bal_n, counted by
 	# pp_tavern_throughput just before): the province's own food gain a month (production + consumption, the Granges'
 	# take included, so it is the room for one more level; a store held at its cap gains nothing in fact, so the real
 	# change would never show the food spilling over it), and the store in months of its own eating, read past the
-	# 24-month cap
+	# 24-month cap. pp_tav_iv (set by pp_tavern_throughput) = the months this refresh covers.
 	if = {
 		limit = { has_variable = pp_tav_bal_n var:pp_tav_bal_n > 0 }
 		if = {
 			limit = { NOT = { has_variable = pp_gr_bal_avg } }
 			set_variable = { name = pp_gr_bal_avg value = pp_province_food_balance }
 		}
-		set_variable = { name = pp_gr_bal_avg value = { value = pp_province_food_balance subtract = var:pp_gr_bal_avg divide = var:pp_tav_bal_n add = var:pp_gr_bal_avg } }
+		set_variable = { name = pp_gr_bal_avg value = { value = pp_province_food_balance subtract = var:pp_gr_bal_avg multiply = local_var:pp_tav_iv divide = var:pp_tav_bal_n add = var:pp_gr_bal_avg } }
 		set_local_variable = { name = pp_gr_mon_now value = { value = province_food divide = { value = pp_stored_food_province_consumption min = 0.001 } min = 0 max = 48 } }
 		if = {
 			limit = { NOT = { has_variable = pp_gr_mon_avg } }
 			set_variable = { name = pp_gr_mon_avg value = local_var:pp_gr_mon_now }
 		}
-		set_variable = { name = pp_gr_mon_avg value = { value = local_var:pp_gr_mon_now subtract = var:pp_gr_mon_avg divide = var:pp_tav_bal_n add = var:pp_gr_mon_avg } }
+		set_variable = { name = pp_gr_mon_avg value = { value = local_var:pp_gr_mon_now subtract = var:pp_gr_mon_avg multiply = local_var:pp_tav_iv divide = var:pp_tav_bal_n add = var:pp_gr_mon_avg } }
 	}
-	every_location_in_province = {
-		limit = {
-			OR = {
-				is_province_capital = yes
-				has_building = building_type:grange
-				has_variable = pp_gr_on
-			}
-		}
+}
+
+# Location scope, from pp_tavern_throughput's walk: a province capital, a Grange's location or one that had a Grange.
+pp_grange_throughput_location = {
+	if = {
+		limit = { market ?= { always = yes } }
 		if = {
-			limit = { market ?= { always = yes } }
-			if = {
-				limit = { has_variable = pp_gr_vp }
-				set_variable = { name = pp_gr_vp value = { value = "market.market_price(goods:victuals)" add = 100 subtract = var:pp_gr_vp divide = 24 add = var:pp_gr_vp } }
-			}
-			else = {
-				set_variable = { name = pp_gr_vp value = { value = "market.market_price(goods:victuals)" add = 100 } }
-			}
+			limit = { has_variable = pp_gr_vp }
+			set_variable = { name = pp_gr_vp value = { value = "market.market_price(goods:victuals)" add = 100 subtract = var:pp_gr_vp multiply = local_var:pp_tav_iv divide = 24 add = var:pp_gr_vp } }
 		}
+		else = {
+			set_variable = { name = pp_gr_vp value = { value = "market.market_price(goods:victuals)" add = 100 } }
+		}
+	}
+	if = {
+		limit = { has_building = building_type:grange }
+		# a new Grange starts at 0, as the engine's progress does
 		if = {
-			limit = { has_building = building_type:grange }
-			# a new Grange starts at 0, as the engine's progress does
-			if = {
-				limit = { NOT = { has_variable = pp_gr_t } }
-				set_variable = { name = pp_gr_t value = 100 }
-			}
-			set_local_variable = { name = pp_gr_step value = pp_grange_step }
-			set_local_variable = { name = pp_gr_size value = { value = local_var:pp_gr_step divide = pp_tavern_base_speed subtract = 1 } }
-			if = {
-				# occupied: the engine lets the progress decay to 0 within the month, whatever the step
-				limit = { NOT = { controller ?= owner } }
-				set_variable = { name = pp_gr_t value = 100 }
-			}
-			else = {
-				set_variable = { name = pp_gr_t value = { value = var:pp_gr_t add = local_var:pp_gr_step min = 100 max = 101 } }
-			}
-			set_local_variable = { name = pp_gr_food value = pp_grange_take_food }
-			add_location_modifier = { modifier = pp_grange_service years = -1 mode = replace size = local_var:pp_gr_size }
-			add_location_modifier = { modifier = pp_grange_take years = -1 mode = replace size = local_var:pp_gr_food }
-			set_variable = pp_gr_on
+			limit = { NOT = { has_variable = pp_gr_t } }
+			set_variable = { name = pp_gr_t value = 100 }
 		}
-		else_if = {
-			limit = { has_variable = pp_gr_on }
-			remove_location_modifier = pp_grange_service
-			remove_location_modifier = pp_grange_take
-			remove_variable = pp_gr_on
-			if = { limit = { has_variable = pp_gr_t } remove_variable = pp_gr_t }
+		set_local_variable = { name = pp_gr_step value = pp_grange_step }
+		set_local_variable = { name = pp_gr_size value = { value = local_var:pp_gr_step divide = pp_tavern_base_speed subtract = 1 } }
+		if = {
+			# occupied: the engine lets the progress decay to 0 within the month, whatever the step
+			limit = { NOT = { controller ?= owner } }
+			set_variable = { name = pp_gr_t value = 100 }
 		}
+		else = {
+			# the engine moves the progress by the step every month until the next refresh (pp_tav_iv months)
+			set_variable = { name = pp_gr_t value = { value = local_var:pp_gr_step multiply = local_var:pp_tav_iv add = var:pp_gr_t min = 100 max = 101 } }
+		}
+		set_local_variable = { name = pp_gr_food value = pp_grange_take_food }
+		add_location_modifier = { modifier = pp_grange_service years = -1 mode = replace size = local_var:pp_gr_size }
+		add_location_modifier = { modifier = pp_grange_take years = -1 mode = replace size = local_var:pp_gr_food }
+		set_variable = pp_gr_on
+	}
+	else_if = {
+		limit = { has_variable = pp_gr_on }
+		remove_location_modifier = pp_grange_service
+		remove_location_modifier = pp_grange_take
+		remove_variable = pp_gr_on
+		if = { limit = { has_variable = pp_gr_t } remove_variable = pp_gr_t }
 	}
 }

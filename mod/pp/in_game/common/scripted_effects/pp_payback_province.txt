@@ -3,21 +3,15 @@
 # weight's people worth reads (script_values/pp_payback_weight.txt, pp_pb_people_worth): the province's store is one
 # pool, so a farm is worth what the province, not the single location, still lives on (2026-12-16, Jan: farms in
 # land-rich rural provinces). Kept here so the builder's weight runs no loop over the province's locations.
-# One walk over the locations sums both (2026-12-17: was two script-value loops); the locals start at 100 and only
-# grow (both sums are never negative), so neither reads as unset.
+# Both sums come from the refresh's own walk over the locations (2026-12-17: [stored_food] walk_sums, locals
+# pp_sf_subs and pp_sf_pop, + 100; before that two script-value loops, then a walk of its own).
 pp_payback_province = {
-	set_local_variable = { name = pp_pbp_subs value = 100 }
-	set_local_variable = { name = pp_pbp_pop value = 100 }
-	every_location_in_province = {
-		change_local_variable = { name = pp_pbp_subs add = pp_subsistence_peasants }
-		change_local_variable = { name = pp_pbp_pop add = population }
-	}
 	set_variable = {
 		name = pp_prov_subs_share
 		value = {
-			value = local_var:pp_pbp_subs
+			value = local_var:pp_sf_subs
 			subtract = 100
-			divide = { value = local_var:pp_pbp_pop subtract = 100 min = 0.001 }
+			divide = { value = local_var:pp_sf_pop subtract = 100 min = 0.001 }
 			min = 0
 			max = 1
 		}

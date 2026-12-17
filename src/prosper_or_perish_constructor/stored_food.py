@@ -155,6 +155,8 @@ class StoredFoodConfig:
     # province-scope scripted effects called at the end of every refresh ([stored_food] after_refresh; 2026-12-15:
     # the Tavern throughput controller)
     after_refresh: tuple[str, ...] = ()
+    # further sums the refresh's walk keeps in locals (+ the offset) for the after_refresh effects: local -> value
+    walk_sums: tuple[tuple[str, str], ...] = ()
 
     def factor(self, good: str) -> float:
         """The store curve factor of a staple food: its own, else ``staple_factor``."""
@@ -203,6 +205,7 @@ def load_config(project: Path) -> StoredFoodConfig:
         start_store_months=start_months,
         line_goods=line_goods,
         after_refresh=tuple(str(e) for e in section.get("after_refresh", [])),
+        walk_sums=tuple((str(k), str(v)) for k, v in dict(section.get("walk_sums") or {}).items()),
     )
 
 
@@ -571,9 +574,11 @@ def render_scripted_effects(config: StoredFoodConfig) -> str:
         f"{REFRESH_EFFECT} = {{",
         f"\tset_local_variable = {{ name = {CONSUMPTION_LOCAL} value = {offset} }}",
         f"\tset_local_variable = {{ name = {PRODUCTION_LOCAL} value = {offset} }}",
+        *(f"\tset_local_variable = {{ name = {name} value = {offset} }}" for name, _ in config.walk_sums),
         "\tevery_location_in_province = {",
         f"\t\tchange_local_variable = {{ name = {CONSUMPTION_LOCAL} subtract = food_consumption }}",
         f"\t\tchange_local_variable = {{ name = {PRODUCTION_LOCAL} add = food_production }}",
+        *(f"\t\tchange_local_variable = {{ name = {name} add = {expr} }}" for name, expr in config.walk_sums),
         "\t}",
         f"\tset_variable = {{ name = {CONSUMPTION_VARIABLE} value = {{ value = local_var:{CONSUMPTION_LOCAL} subtract = {offset} }} }}",
         f"\tset_variable = {{ name = {BALANCE_VARIABLE} value = {{ value = local_var:{PRODUCTION_LOCAL} "

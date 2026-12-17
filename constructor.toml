@@ -1994,7 +1994,11 @@ pp_llama_caravan_post = { slot = "Mountain Network", method = "Chasqui Relay", d
 # 2026-12-16 (Jan's throughput Grange): then the Grange controller (scripted_effects/pp_grange_throughput.txt) moves
 # each Grange's throughput, the Tavern's way, towards the Grange target (25 stored months at the average victuals price)
 # 2026-12-16: then the province's subsistence share for the payback weight (scripted_effects/pp_payback_province.txt)
-after_refresh = ["pp_tavern_throughput", "pp_grange_throughput", "pp_payback_province"]
+# 2026-12-17: the Tavern controller runs the Grange controller in its own walk (one walk for both)
+after_refresh = ["pp_tavern_throughput", "pp_payback_province"]
+# further sums the refresh's one walk over the locations keeps in locals (+ 100) for the after_refresh effects
+# (2026-12-17: the payback weight's subsistence share, which walked the locations again)
+walk_sums = { pp_sf_subs = "pp_subsistence_peasants", pp_sf_pop = "population" }
 # Stored-food effect carrier (EU5 1.4, stored_food.py; docs/historical_growth_calibration.md 6.2). EU5 1.4 deleted the
 # engine-scaled positive_province_food_growth modifier; its effects ride one province modifier per whole stored month,
 # pp_food_store_0 .. _24 (the monthly country pulse picks the step, in_game/common/on_action/pp_stored_food.txt). Step

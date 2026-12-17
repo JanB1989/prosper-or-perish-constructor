@@ -12,6 +12,10 @@
 # changes a month, 0.56 s per game year (about 12 us per province and month, at most 5 ms for one country). The scaled
 # modifier works out the consumption once per province (the tiers did it twice) and re-applies only when the stored
 # months moved by more than the deadband. Do not add further pulse scripts on this basis.
+# AI countries refresh every second month (2026-12-17, Jan: about 0.6 s per game year saved, measured headless); a
+# played country stays monthly. The local pp_sf_iv tells the Tavern and Grange controllers how many months the refresh
+# covers, so their averages, store change and throughput copy stay per month. On a country's first pulse half the
+# countries start a month later (pp_sf_seen, pp_sf_skip), so the work stays spread over both months.
 # Game start: pp_stored_food_game_start (pp_game_start.txt) sets every province's modifier on day one.
 # The same monthly refresh keeps the estates' co-payment shares (pp_cp_refresh_shares, estate_copay.py, 2026-12-17):
 # the co-payment auto modifiers read them at every country modifier rebuild instead of working them out each time.
@@ -29,6 +33,7 @@ monthly_country_pulse = {
 pp_stored_food_player_refresh = {
 	trigger = { is_ai = no }
 	effect = {
+		set_local_variable = { name = pp_sf_iv value = 1 }
 		every_province = {
 			pp_refresh_stored_food = yes
 		}
@@ -42,10 +47,23 @@ pp_stored_food_player_refresh = {
 pp_stored_food_country_refresh = {
 	trigger = { is_ai = yes }
 	effect = {
-		every_province = {
-			pp_refresh_stored_food = yes
-		}
 		pp_tavern_refund_clear = yes
-		pp_cp_refresh_shares = yes
+		if = {
+			limit = { has_variable = pp_sf_skip }
+			remove_variable = pp_sf_skip
+		}
+		else_if = {
+			limit = { NOT = { has_variable = pp_sf_seen } }
+			set_variable = pp_sf_seen
+			random = { chance = 50 set_variable = pp_sf_skip }
+		}
+		else = {
+			set_variable = pp_sf_skip
+			set_local_variable = { name = pp_sf_iv value = 2 }
+			every_province = {
+				pp_refresh_stored_food = yes
+			}
+			pp_cp_refresh_shares = yes
+		}
 	}
 }

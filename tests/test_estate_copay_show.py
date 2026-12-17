@@ -96,6 +96,7 @@ def test_every_display_type_is_defined_named_and_lists_its_buildings(config):
     types = (MOD / ec.SHOW_TYPES_FILE).read_text(encoding="utf-8-sig")
     icons = (MOD / ec.SHOW_ICONS_FILE).read_text(encoding="utf-8-sig")
     loc = (MOD / ec.LOC_FILE).read_text(encoding="utf-8-sig")
+    values = (MOD / ec.VALUE_FILE).read_text(encoding="utf-8-sig")
     groups = {}
     for line in (REPO / "artifacts" / "data" / "estate_copay" / "groups.csv").read_text(encoding="utf-8").splitlines()[1:]:
         building, *_rest, group = line.split(",")
@@ -111,6 +112,11 @@ def test_every_display_type_is_defined_named_and_lists_its_buildings(config):
         assert desc, key
         for building in groups.get(group, []):
             assert f"ShowBuildingTypeName('{building}')" in desc.group(1), f"{key}: {building} missing from the tooltip"
+        # the live numbers in the hover: the paying estate's purse, satisfaction and the share it pays now
+        read = set(re.findall(r"ScriptValue\('(\w+)'\)", desc.group(1)))
+        assert read == {f"pp_cp_{estate}_purse", f"pp_cp_{estate}_satisfaction", f"pp_cp_{estate}_factor"}, key
+        for value in read:
+            assert re.search(rf"^{value} = \{{", values, re.M), f"{key}: script value {value} is not defined"
 
 
 def test_display_types_are_read_by_no_rule():

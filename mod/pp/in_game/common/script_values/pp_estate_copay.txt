@@ -571,3 +571,61 @@ pp_cp_side_cut_peasants = {
 	max = scope:pp_cp_cut_now
 	min = 0
 }
+
+# Display only (text of the sources' co-payment lines): the estate's purse and satisfaction now.
+pp_cp_nobles_purse = {
+	value = 0
+	if = {
+		limit = { country_has_estate = estate_type:nobles_estate }
+		value = "estate(estate_type:nobles_estate).estate_gold"
+	}
+}
+pp_cp_nobles_satisfaction = {
+	value = 0
+	if = {
+		limit = { country_has_estate = estate_type:nobles_estate }
+		value = "estate_satisfaction:nobles_estate"
+	}
+}
+pp_cp_clergy_purse = {
+	value = 0
+	if = {
+		limit = { country_has_estate = estate_type:clergy_estate }
+		value = "estate(estate_type:clergy_estate).estate_gold"
+	}
+}
+pp_cp_clergy_satisfaction = {
+	value = 0
+	if = {
+		limit = { country_has_estate = estate_type:clergy_estate }
+		value = "estate_satisfaction:clergy_estate"
+	}
+}
+pp_cp_burghers_purse = {
+	value = 0
+	if = {
+		limit = { country_has_estate = estate_type:burghers_estate }
+		value = "estate(estate_type:burghers_estate).estate_gold"
+	}
+}
+pp_cp_burghers_satisfaction = {
+	value = 0
+	if = {
+		limit = { country_has_estate = estate_type:burghers_estate }
+		value = "estate_satisfaction:burghers_estate"
+	}
+}
+pp_cp_peasants_purse = {
+	value = 0
+	if = {
+		limit = { country_has_estate = estate_type:peasants_estate }
+		value = "estate(estate_type:peasants_estate).estate_gold"
+	}
+}
+pp_cp_peasants_satisfaction = {
+	value = 0
+	if = {
+		limit = { country_has_estate = estate_type:peasants_estate }
+		value = "estate_satisfaction:peasants_estate"
+	}
+}

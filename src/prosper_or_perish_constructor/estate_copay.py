@@ -901,7 +901,7 @@ def apply(repo: Path, project: Path, mod_root: Path, vanilla_root: Path, weights
     texts = {
         BUILDING_FILE: rest,
         PRICE_FILE: render_prices(found),
-        VALUE_FILE: render_values(found, config),
+        VALUE_FILE: render_values(found, config) + render_show_values(),
         TRIGGER_FILE: render_triggers(found, config),
         EFFECT_FILE: render_effects(config),
         ON_ACTION_FILE: render_on_actions(),
@@ -958,6 +958,24 @@ _OWN_OPS = ("", "REPLACE", "TRY_REPLACE", "REPLACE_OR_CREATE")
 def without_show(text: str) -> str:
     """A source file's text without the display lines this pass put into it."""
     return _SHOW_LINE_RE.sub("", text)
+
+
+def show_value(estate: str, what: str) -> str:
+    """The display script value a line's hover reads (country scope): ``purse`` or ``satisfaction``."""
+    return f"pp_cp_{estate}_{what}"
+
+
+def render_show_values() -> str:
+    """Display script values for the hover of the sources' lines: the paying estate's purse and satisfaction now
+    (read only by text; the payment itself reads pp_cp_<estate>_gold and pp_cp_<estate>_factor)."""
+    out = ["\n# Display only (text of the sources' co-payment lines): the estate's purse and satisfaction now.\n"]
+    for estate in ESTATES:
+        has = f"country_has_estate = estate_type:{estate}_estate"
+        out.append(f"{show_value(estate, 'purse')} = {{\n\tvalue = 0\n\tif = {{\n\t\tlimit = {{ {has} }}\n"
+                   f"\t\tvalue = \"estate(estate_type:{estate}_estate).estate_gold\"\n\t}}\n}}\n")
+        out.append(f"{show_value(estate, 'satisfaction')} = {{\n\tvalue = 0\n\tif = {{\n\t\tlimit = {{ {has} }}\n"
+                   f"\t\tvalue = \"estate_satisfaction:{estate}_estate\"\n\t}}\n}}\n")
+    return "".join(out)
 
 
 def show_key(group: str, estate: str) -> str:
@@ -1122,7 +1140,11 @@ def render_show_loc(found: Plan, config: Config) -> str:
                      f'\\n\\nThe {who} pay that part when a level is ordered. This is the full share: it holds while '
                      f'they are content and have the gold, shrinks as their satisfaction or purse runs low, and is '
                      f'nothing while they are unhappy or have no gold to spare. The price follows a change a month or '
-                     f'two late."\n')
+                     f'two late.\\n\\nThe {who} now: '
+                     f"[GetPlayer.MakeScope.ScriptValue('{show_value(estate, 'purse')}')|0] @gold! in their purse, "
+                     f"satisfaction [GetPlayer.MakeScope.ScriptValue('{show_value(estate, 'satisfaction')}')|0%], "
+                     f"they pay [GetPlayer.MakeScope.ScriptValue('pp_cp_{estate}_factor')|0%] of this share now."
+                     f'"\n')
     return "".join(lines)
 
 

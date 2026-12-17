@@ -20,7 +20,7 @@ pp_sd_gp_monthly = {
 pp_sd_court_bill_value = {
 	value = 0
 	if = {
-		limit = { modifier:enable_taxation > 0 }
+		limit = { modifier:enable_taxation = yes }
 		value = 100
 		subtract = government_power
 		subtract = pp_sd_gp_monthly
@@ -58,7 +58,7 @@ pp_sd_cult_seff = {
 pp_sd_cult_bill_value = {
 	value = 0
 	if = {
-		limit = { modifier:has_cultural_maintenance > 0 }
+		limit = { modifier:has_cultural_maintenance = yes }
 		every_artist = {
 			limit = { has_art_in_progress = yes }
 			add = { value = 1 add = root.modifier:artist_salary_modifier min = 0 }

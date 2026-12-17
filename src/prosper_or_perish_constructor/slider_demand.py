@@ -213,7 +213,7 @@ def render_values(config: dict, k: dict[str, float]) -> str:
           "pp_sd_court_bill_value = {",
           "\tvalue = 0",
           "\tif = {",
-          "\t\tlimit = { modifier:enable_taxation > 0 }",
+          "\t\tlimit = { modifier:enable_taxation = yes }",
           f"\t\tvalue = {_fmt(k['max_government_power'])}",
           "\t\tsubtract = government_power",
           "\t\tsubtract = pp_sd_gp_monthly",
@@ -251,7 +251,7 @@ def render_values(config: dict, k: dict[str, float]) -> str:
           "pp_sd_cult_bill_value = {",
           "\tvalue = 0",
           "\tif = {",
-          "\t\tlimit = { modifier:has_cultural_maintenance > 0 }",
+          "\t\tlimit = { modifier:has_cultural_maintenance = yes }",
           "\t\tevery_artist = {",
           "\t\t\tlimit = { has_art_in_progress = yes }",
           "\t\t\tadd = { value = 1 add = root.modifier:artist_salary_modifier min = 0 }",
@@ -289,25 +289,31 @@ def render_effects(config: dict, units: dict[str, dict[str, float]]) -> str:
     months = int((config.get("general") or {}).get("entry_months", 1))
     L = [f"# {_HEADER}",
          "# The monthly slider pass for the whole world (run by the first country pulse of a month, see",
-         "# on_action/pp_slider_demand.txt). No country scope needed.",
+         "# on_action/pp_slider_demand.txt). A market scope holds no variables, so the totals sit on the market's",
+         "# centre location (market.location).",
          "pp_slider_demand_world_pass = {",
          "\tevery_market_in_world = {",
-         "\t\tlimit = { has_variable = pp_sd_any }",
-         "\t\tremove_variable = pp_sd_any"]
+         "\t\tlocation ?= {",
+         "\t\t\tif = {",
+         "\t\t\t\tlimit = { has_variable = pp_sd_any }",
+         "\t\t\t\tremove_variable = pp_sd_any"]
     for name in units:
-        L.append(f"\t\tif = {{ limit = {{ has_variable = pp_sd_{name} }} remove_variable = pp_sd_{name} }}")
-    L += ["\t}",
+        L.append(f"\t\t\t\tif = {{ limit = {{ has_variable = pp_sd_{name} }} remove_variable = pp_sd_{name} }}")
+    L += ["\t\t\t}",
+          "\t\t}",
+          "\t}",
           "\tevery_country = {",
           "\t\tlimit = { exists = capital }",
           "\t\tpp_slider_demand_country = yes",
           "\t}",
           "\tevery_market_in_world = {",
-          "\t\tlimit = { has_variable = pp_sd_any }"]
+          "\t\tlimit = { location ?= { has_variable = pp_sd_any } }"]
     for name in units:
-        L += [f"\t\tif = {{",
-              f"\t\t\tlimit = {{ has_variable = pp_sd_{name} }}",
-              f"\t\t\tadd_temporary_demand = {{ type = demand:pp_sd_{name} scale = var:pp_sd_{name} months = {months} }}",
-              f"\t\t}}"]
+        L += ["\t\tif = {",
+              f"\t\t\tlimit = {{ location = {{ has_variable = pp_sd_{name} }} }}",
+              f"\t\t\tlocation = {{ save_temporary_scope_value_as = {{ name = pp_sd_v value = var:pp_sd_{name} }} }}",
+              f"\t\t\tadd_temporary_demand = {{ type = demand:pp_sd_{name} scale = scope:pp_sd_v months = {months} }}",
+              "\t\t}"]
     L += ["\t}", "}", "",
           "# Country scope: store the bills and goods gold (the budget cards read these) and add the goods gold to the",
           "# capital market's total of its basket.",
@@ -319,7 +325,7 @@ def render_effects(config: dict, units: dict[str, dict[str, float]]) -> str:
               f"\tset_variable = {{ name = pp_sd_{sh}_goods value = {{ value = var:pp_sd_{sh}_bill multiply = var:pp_sd_{sh}_share }} }}"]
     L.append("\tset_variable = { name = pp_sd_court_variant value = pp_sd_court_variant_value }")
     L.append("\tsave_scope_as = pp_sd_country")
-    L.append("\tcapital.market ?= {")
+    L.append("\tcapital.market.location ?= {")
 
     def add(var_name: str, source: str) -> list[str]:
         return [f"\t\t\tif = {{ limit = {{ has_variable = {var_name} }} change_variable = {{ name = {var_name} add = scope:pp_sd_country.var:{source} }} }}",
@@ -327,7 +333,7 @@ def render_effects(config: dict, units: dict[str, dict[str, float]]) -> str:
                 "\t\t\tset_variable = { name = pp_sd_any value = 1 }"]
 
     for i, variant in enumerate(COURT_VARIANTS, start=1):
-        L.append(f"\t\tif = {{")
+        L.append("\t\tif = {")
         L.append(f"\t\t\tlimit = {{ scope:pp_sd_country.var:pp_sd_court_goods > 0 scope:pp_sd_country.var:pp_sd_court_variant = {i} }}")
         L += add(f"pp_sd_court_{variant}", "pp_sd_court_goods")
         L.append("\t\t}")

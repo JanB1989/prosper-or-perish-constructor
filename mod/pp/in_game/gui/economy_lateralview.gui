@@ -2391,58 +2391,186 @@ lateralview = {
 
 												datamodel = "[EconomyView.GetMaintenanceSettings]"
 												item = {
-													vbox = { ### PP: slider goods
+													adjustable_budget_card = {
 														layoutpolicy_horizontal = expanding
-														ignoreinvisible = yes
-														visible = "[And3( MaintenanceSetting.ShowSlider, Or(MaintenanceSetting.IsVisible, EconomyView.UnusedMaintenanceSettingsVisible), Or4(MaintenanceSetting.IsArmy, MaintenanceSetting.IsNavy, MaintenanceSetting.IsFort, MaintenanceSetting.IsCourt))]"
-
-														adjustable_budget_card = {
-															layoutpolicy_horizontal = expanding
-															size = { -1 55 }
-															blockoverride "header_color" {
-																using = color_economy_texture
-															}
+														size = { -1 55 }
+														blockoverride "header_color" {
+															using = color_economy_texture
+														}
 														
-															visible = "[And3( MaintenanceSetting.ShowSlider, Or(MaintenanceSetting.IsVisible, EconomyView.UnusedMaintenanceSettingsVisible), Or4(MaintenanceSetting.IsArmy, MaintenanceSetting.IsNavy, MaintenanceSetting.IsFort, MaintenanceSetting.IsCourt))]"
-															enabled = "[MaintenanceSetting.IsEnabled]"
+														visible = "[And3( MaintenanceSetting.ShowSlider, Or(MaintenanceSetting.IsVisible, EconomyView.UnusedMaintenanceSettingsVisible), Or4(MaintenanceSetting.IsArmy, MaintenanceSetting.IsNavy, MaintenanceSetting.IsFort, MaintenanceSetting.IsCourt))]"
+														enabled = "[MaintenanceSetting.IsEnabled]"
 
-															blockoverride "top_widget" {
-																hbox = {
-																	margin = { 5 0 }
-																	spacing = 5
+														blockoverride "top_widget" {
+															hbox = {
+																margin = { 5 0 }
+																spacing = 5
 
-																	icon = {
-																		size = { 24 24 }
-																		texture = "[MaintenanceSetting.GetIcon]"
-																		texture_density = 2
-																	}
+																icon = {
+																	size = { 24 24 }
+																	texture = "[MaintenanceSetting.GetIcon]"
+																	texture_density = 2
+																}
 
-																	text_single = {
-																		default_format = "#explanation_link"
-																		using = layoutpolicy_expanding
-																		autoresize = no
-																		align = left|nobaseline
-																		text = "[MaintenanceSetting.GetNameWithNoTooltip]"
-																	}
+																text_single = {
+																	default_format = "#explanation_link"
+																	using = layoutpolicy_expanding
+																	autoresize = no
+																	align = left|nobaseline
+																	text = "[MaintenanceSetting.GetNameWithNoTooltip]"
+																}
 
-																	text_single = {
-																		autoresize = yes
-																		align = right|nobaseline
-																		raw_text = "[MaintenanceSetting.GetExpenseWithCurrency]"
-																	}
+																hbox = { ### PP: slider goods
+																	ignoreinvisible = yes
+																	using = pp_slider_goods_court
+																}
 
-																	tooltipwidget = {
-																		using = ExpenseSettingTooltip
-																	}
+																text_single = {
+																	autoresize = yes
+																	align = right|nobaseline
+																	raw_text = "[MaintenanceSetting.GetExpenseWithCurrency]"
+																}
+
+																tooltipwidget = {
+																	using = ExpenseSettingTooltip
 																}
 															}
+														}
 
-															blockoverride "bottom_widget" {
+														blockoverride "bottom_widget" {
+															hbox = {
+																margin = { 5 0 }
+
+																tooltipwidget = {
+																	ContextualTooltipType = {
+																		blockoverride "title_icon" {
+																			icon = {
+																				using = tooltip_title_icon_size
+																				texture = "[MaintenanceSetting.GetIcon]"
+																			}
+																		}
+
+																		blockoverride "title_text" {
+																			text = "[MaintenanceSetting.GetNameWithNoTooltip]"
+																		}
+
+																		blockoverride "concept_link" {
+																			text = "[maintenance|E]"
+																		}
+
+																		blockoverride "tooltip_content" {
+																			TooltipTextBlock = {
+																				blockoverride "text" {
+																					text = "EXPENSE_MAINT_TT_TEXT_LONG_ALT"
+																				}
+																			}
+
+																			TooltipStringPairList = {
+																				textcontext = "MAINTENANCE_INVESTMENT_MIN_MAX"
+																			}
+																		}
+																	}
+																}
+
 																hbox = {
-																	margin = { 5 0 }
+																	using = layoutpolicy_expanding
+																	spacing = 5
+																	economy_slider = {
+																		# parentanchor = left|vcenter
+																		size = { 110 10 }
+																		min = 0
+																		max = 1
+																		#set value first or setting the min/max/mincap/maxcap changes the existing value from 0 to something inside the min/max/mincap/maxcap values
+																		value = "[MaintenanceSetting.GetDefault]"
+																		mincap = "[MaintenanceSetting.GetMin]"
+																		maxcap = "[MaintenanceSetting.GetMax]"
 
+																		onvaluechanged = "[MaintenanceSetting.OnChanged]"
+																		onchangefinish = "[MaintenanceSetting.Post]"
+																		enabled = "[And(MaintenanceSetting.IsEnabled,Not(IsPlayerAIEnabled('finances')))]"
+																		alpha = "[TransparentIfFalse(Not(IsPlayerAIEnabled('finances')))]"
+																		blockoverride "economy_slider_inc_button_config"{
+																			enabled = "[MaintenanceSetting.IsIncEnabled]"
+																		}
+																		blockoverride "economy_slider_dec_button_config"{
+																			enabled = "[MaintenanceSetting.IsDecEnabled]"
+																		}
+																	}
+
+																	button_checkbox_auto = {
+																		size = { 20 20 }
+																		visible = "[MaintenanceSetting.IsArmy]"
+																		enabled = "[Not(IsPlayerAIEnabled('finances'))]"
+																		down = "[Player.AutoRaiseMaintenanceAtWar('army')]"
+																		action_tooltip = {
+																			title = "[SelectLocalization( Player.AutoRaiseMaintenanceAtWar('army'), 'TOGGLE_AUTO_ARMY_MAINTENANCE_TOOLTIP_ON_TT', 'TOGGLE_AUTO_ARMY_MAINTENANCE_TOOLTIP_OFF_TT' )]"
+																			on_action = "[ToggleAutoMaintenance('army')]"
+																		}
+																		tooltipwidget = { BasicFunctionalTooltip = {} }
+																	}
+
+																	button_checkbox_auto = {
+																		size = { 20 20 }
+																		visible = "[MaintenanceSetting.IsNavy]"
+																		enabled = "[Not(IsPlayerAIEnabled('finances'))]"
+																		down = "[Player.AutoRaiseMaintenanceAtWar('navy')]"
+																		action_tooltip = {
+																			title = "[SelectLocalization( Player.AutoRaiseMaintenanceAtWar('navy'), 'TOGGLE_AUTO_NAVY_MAINTENANCE_TOOLTIP_ON_TT', 'TOGGLE_AUTO_NAVY_MAINTENANCE_TOOLTIP_OFF_TT' )]"
+																			on_action = "[ToggleAutoMaintenance('navy')]"
+																		}
+																		tooltipwidget = { BasicFunctionalTooltip = {} }
+																	}
+
+																	button_checkbox_auto = {
+																		size = { 20 20 }
+																		visible = "[MaintenanceSetting.IsFort]"
+																		enabled = "[Not(IsPlayerAIEnabled('finances'))]"
+																		down = "[Player.AutoRaiseMaintenanceAtWar('fort')]"
+																		action_tooltip = {
+																			title = "[SelectLocalization( Player.AutoRaiseMaintenanceAtWar('fort'), 'TOGGLE_AUTO_FORT_MAINTENANCE_TOOLTIP_IS_ON', 'TOGGLE_AUTO_FORT_MAINTENANCE_TOOLTIP_IS_OFF' )]"
+																			on_action = "[ToggleAutoMaintenance('fort')]"
+																		}
+																		tooltipwidget = { BasicFunctionalTooltip = {} }
+																	}
+
+																	expand = {}
+																}
+
+																hbox = {
+																	# visible = "[GreaterThan_CFixedPoint(MaintenanceSetting.GetExpenseBenefitAmount, '(CFixedPoint)0')]"
+																	visible = "[Not(StringIsEmpty(MaintenanceSetting.GetExpenseBenefit))]"
+																	spacing = 2
+																	text_single = {
+																		autoresize = no
+																		align = center|nobaseline
+																		size = { 60 20 }
+																		fontsize = 14
+																		text = "[MaintenanceSetting.GetExpenseBenefit]"
+																		visible = "[Not(GreaterThan_CFixedPoint(MaintenanceSetting.GetExpenseBenefitAmount, '(CFixedPoint)1'))]"
+																	}
+
+																	extra_list = {
+																		visible = "[GreaterThan_CFixedPoint(MaintenanceSetting.GetExpenseBenefitAmount, '(CFixedPoint)1')]"
+																		blockoverride "extra_list_size" {
+																			size = { 40 20 }
+																		}
+																		blockoverride "extra_list_text_size" {
+																			size = { 15 20 }
+																		}
+																		blockoverride "extra_list_text_content" {
+																			raw_text = "[MaintenanceSetting.GetExpenseBenefitAmount]"
+																			align = center|nobaseline
+																		}
+																		blockoverride "extra_list_icon" {
+																			texture = "gfx/interface/icons/modifiers/_default.dds"
+																			texture_density = 2
+																		}
+																	}
 																	tooltipwidget = {
 																		ContextualTooltipType = {
+																			blockoverride "title_text" {
+																				text = "[MaintenanceSetting.GetNameWithNoTooltip]"
+																			}
 																			blockoverride "title_icon" {
 																				icon = {
 																					using = tooltip_title_icon_size
@@ -2450,153 +2578,18 @@ lateralview = {
 																				}
 																			}
 
-																			blockoverride "title_text" {
-																				text = "[MaintenanceSetting.GetNameWithNoTooltip]"
-																			}
-
 																			blockoverride "concept_link" {
-																				text = "[maintenance|E]"
+																				text = "[MaintenanceSetting.GetName]"
 																			}
-
 																			blockoverride "tooltip_content" {
-																				TooltipTextBlock = {
-																					blockoverride "text" {
-																						text = "EXPENSE_MAINT_TT_TEXT_LONG_ALT"
-																					}
-																				}
-
 																				TooltipStringPairList = {
-																					textcontext = "MAINTENANCE_INVESTMENT_MIN_MAX"
-																				}
-																			}
-																		}
-																	}
-
-																	hbox = {
-																		using = layoutpolicy_expanding
-																		spacing = 5
-																		economy_slider = {
-																			# parentanchor = left|vcenter
-																			size = { 110 10 }
-																			min = 0
-																			max = 1
-																			#set value first or setting the min/max/mincap/maxcap changes the existing value from 0 to something inside the min/max/mincap/maxcap values
-																			value = "[MaintenanceSetting.GetDefault]"
-																			mincap = "[MaintenanceSetting.GetMin]"
-																			maxcap = "[MaintenanceSetting.GetMax]"
-
-																			onvaluechanged = "[MaintenanceSetting.OnChanged]"
-																			onchangefinish = "[MaintenanceSetting.Post]"
-																			enabled = "[And(MaintenanceSetting.IsEnabled,Not(IsPlayerAIEnabled('finances')))]"
-																			alpha = "[TransparentIfFalse(Not(IsPlayerAIEnabled('finances')))]"
-																			blockoverride "economy_slider_inc_button_config"{
-																				enabled = "[MaintenanceSetting.IsIncEnabled]"
-																			}
-																			blockoverride "economy_slider_dec_button_config"{
-																				enabled = "[MaintenanceSetting.IsDecEnabled]"
-																			}
-																		}
-
-																		button_checkbox_auto = {
-																			size = { 20 20 }
-																			visible = "[MaintenanceSetting.IsArmy]"
-																			enabled = "[Not(IsPlayerAIEnabled('finances'))]"
-																			down = "[Player.AutoRaiseMaintenanceAtWar('army')]"
-																			action_tooltip = {
-																				title = "[SelectLocalization( Player.AutoRaiseMaintenanceAtWar('army'), 'TOGGLE_AUTO_ARMY_MAINTENANCE_TOOLTIP_ON_TT', 'TOGGLE_AUTO_ARMY_MAINTENANCE_TOOLTIP_OFF_TT' )]"
-																				on_action = "[ToggleAutoMaintenance('army')]"
-																			}
-																			tooltipwidget = { BasicFunctionalTooltip = {} }
-																		}
-
-																		button_checkbox_auto = {
-																			size = { 20 20 }
-																			visible = "[MaintenanceSetting.IsNavy]"
-																			enabled = "[Not(IsPlayerAIEnabled('finances'))]"
-																			down = "[Player.AutoRaiseMaintenanceAtWar('navy')]"
-																			action_tooltip = {
-																				title = "[SelectLocalization( Player.AutoRaiseMaintenanceAtWar('navy'), 'TOGGLE_AUTO_NAVY_MAINTENANCE_TOOLTIP_ON_TT', 'TOGGLE_AUTO_NAVY_MAINTENANCE_TOOLTIP_OFF_TT' )]"
-																				on_action = "[ToggleAutoMaintenance('navy')]"
-																			}
-																			tooltipwidget = { BasicFunctionalTooltip = {} }
-																		}
-
-																		button_checkbox_auto = {
-																			size = { 20 20 }
-																			visible = "[MaintenanceSetting.IsFort]"
-																			enabled = "[Not(IsPlayerAIEnabled('finances'))]"
-																			down = "[Player.AutoRaiseMaintenanceAtWar('fort')]"
-																			action_tooltip = {
-																				title = "[SelectLocalization( Player.AutoRaiseMaintenanceAtWar('fort'), 'TOGGLE_AUTO_FORT_MAINTENANCE_TOOLTIP_IS_ON', 'TOGGLE_AUTO_FORT_MAINTENANCE_TOOLTIP_IS_OFF' )]"
-																				on_action = "[ToggleAutoMaintenance('fort')]"
-																			}
-																			tooltipwidget = { BasicFunctionalTooltip = {} }
-																		}
-
-																		expand = {}
-																	}
-
-																	hbox = {
-																		# visible = "[GreaterThan_CFixedPoint(MaintenanceSetting.GetExpenseBenefitAmount, '(CFixedPoint)0')]"
-																		visible = "[Not(StringIsEmpty(MaintenanceSetting.GetExpenseBenefit))]"
-																		spacing = 2
-																		text_single = {
-																			autoresize = no
-																			align = center|nobaseline
-																			size = { 60 20 }
-																			fontsize = 14
-																			text = "[MaintenanceSetting.GetExpenseBenefit]"
-																			visible = "[Not(GreaterThan_CFixedPoint(MaintenanceSetting.GetExpenseBenefitAmount, '(CFixedPoint)1'))]"
-																		}
-
-																		extra_list = {
-																			visible = "[GreaterThan_CFixedPoint(MaintenanceSetting.GetExpenseBenefitAmount, '(CFixedPoint)1')]"
-																			blockoverride "extra_list_size" {
-																				size = { 40 20 }
-																			}
-																			blockoverride "extra_list_text_size" {
-																				size = { 15 20 }
-																			}
-																			blockoverride "extra_list_text_content" {
-																				raw_text = "[MaintenanceSetting.GetExpenseBenefitAmount]"
-																				align = center|nobaseline
-																			}
-																			blockoverride "extra_list_icon" {
-																				texture = "gfx/interface/icons/modifiers/_default.dds"
-																				texture_density = 2
-																			}
-																		}
-																		tooltipwidget = {
-																			ContextualTooltipType = {
-																				blockoverride "title_text" {
-																					text = "[MaintenanceSetting.GetNameWithNoTooltip]"
-																				}
-																				blockoverride "title_icon" {
-																					icon = {
-																						using = tooltip_title_icon_size
-																						texture = "[MaintenanceSetting.GetIcon]"
-																					}
-																				}
-
-																				blockoverride "concept_link" {
-																					text = "[MaintenanceSetting.GetName]"
-																				}
-																				blockoverride "tooltip_content" {
-																					TooltipStringPairList = {
-																						textcontext = "[MaintenanceSetting.GetExpenseBenefitTooltip]"
-																					}
+																					textcontext = "[MaintenanceSetting.GetExpenseBenefitTooltip]"
 																				}
 																			}
 																		}
 																	}
 																}
 															}
-														}
-
-														vbox = {
-															layoutpolicy_horizontal = expanding
-															ignoreinvisible = yes
-															using = pp_slider_goods_court
 														}
 													}
 												}
@@ -2740,58 +2733,186 @@ lateralview = {
 
 												datamodel = "[EconomyView.GetMaintenanceSettings]"
 												item = {
-													vbox = { ### PP: slider goods
+													adjustable_budget_card = {
 														layoutpolicy_horizontal = expanding
-														ignoreinvisible = yes
-														visible = "[And(And3( MaintenanceSetting.ShowSlider, Or(MaintenanceSetting.IsVisible, EconomyView.UnusedMaintenanceSettingsVisible), Not(Or4(MaintenanceSetting.IsArmy, MaintenanceSetting.IsNavy, MaintenanceSetting.IsFort, MaintenanceSetting.IsCourt))), Not(EqualTo_string(MaintenanceSetting.GetNameWithNoTooltip, Localize('FoodMaintenance_eco_view_no_tt'))))]" # PP: food slider hidden
-
-														adjustable_budget_card = {
-															layoutpolicy_horizontal = expanding
-															size = { -1 55 }
-															blockoverride "header_color" {
-																using = color_economy_texture
-															}
+														size = { -1 55 }
+														blockoverride "header_color" {
+															using = color_economy_texture
+														}
 														
-															visible = "[And(And3( MaintenanceSetting.ShowSlider, Or(MaintenanceSetting.IsVisible, EconomyView.UnusedMaintenanceSettingsVisible), Not(Or4(MaintenanceSetting.IsArmy, MaintenanceSetting.IsNavy, MaintenanceSetting.IsFort, MaintenanceSetting.IsCourt))), Not(EqualTo_string(MaintenanceSetting.GetNameWithNoTooltip, Localize('FoodMaintenance_eco_view_no_tt'))))]" # PP: food slider hidden
-															enabled = "[MaintenanceSetting.IsEnabled]"
+														visible = "[And(And3( MaintenanceSetting.ShowSlider, Or(MaintenanceSetting.IsVisible, EconomyView.UnusedMaintenanceSettingsVisible), Not(Or4(MaintenanceSetting.IsArmy, MaintenanceSetting.IsNavy, MaintenanceSetting.IsFort, MaintenanceSetting.IsCourt))), Not(EqualTo_string(MaintenanceSetting.GetNameWithNoTooltip, Localize('FoodMaintenance_eco_view_no_tt'))))]" # PP: food slider hidden
+														enabled = "[MaintenanceSetting.IsEnabled]"
 
-															blockoverride "top_widget" {
-																hbox = {
-																	margin = { 5 0 }
-																	spacing = 5
+														blockoverride "top_widget" {
+															hbox = {
+																margin = { 5 0 }
+																spacing = 5
 
-																	icon = {
-																		size = { 24 24 }
-																		texture = "[MaintenanceSetting.GetIcon]"
-																		texture_density = 2
-																	}
+																icon = {
+																	size = { 24 24 }
+																	texture = "[MaintenanceSetting.GetIcon]"
+																	texture_density = 2
+																}
 
-																	text_single = {
-																		default_format = "#explanation_link"
-																		using = layoutpolicy_expanding
-																		autoresize = no
-																		align = left|nobaseline
-																		text = "[MaintenanceSetting.GetNameColored]"
-																	}
+																text_single = {
+																	default_format = "#explanation_link"
+																	using = layoutpolicy_expanding
+																	autoresize = no
+																	align = left|nobaseline
+																	text = "[MaintenanceSetting.GetNameColored]"
+																}
 
-																	text_single = {
-																		autoresize = yes
-																		align = right|nobaseline
-																		raw_text = "[MaintenanceSetting.GetExpense|2+=]@expense!"
-																	}
+																hbox = { ### PP: slider goods
+																	ignoreinvisible = yes
+																	using = pp_slider_goods_rest
+																}
 
-																	tooltipwidget = {
-																		using = ExpenseSettingTooltip
-																	}
+																text_single = {
+																	autoresize = yes
+																	align = right|nobaseline
+																	raw_text = "[MaintenanceSetting.GetExpense|2+=]@expense!"
+																}
+
+																tooltipwidget = {
+																	using = ExpenseSettingTooltip
 																}
 															}
+														}
 
-															blockoverride "bottom_widget" {
+														blockoverride "bottom_widget" {
+															hbox = {
+																margin = { 5 0 }
+
+																tooltipwidget = {
+																	ContextualTooltipType = {
+																		blockoverride "title_icon" {
+																			icon = {
+																				using = tooltip_title_icon_size
+																				texture = "[MaintenanceSetting.GetIcon]"
+																			}
+																		}
+
+																		blockoverride "title_text" {
+																			text = "[MaintenanceSetting.GetNameWithNoTooltip]"
+																		}
+
+																		blockoverride "concept_link" {
+																			text = "[maintenance|E]"
+																		}
+
+																		blockoverride "tooltip_content" {
+																			TooltipTextBlock = {
+																				blockoverride "text" {
+																					text = "EXPENSE_MAINT_TT_TEXT_LONG_ALT"
+																				}
+																			}
+
+																			TooltipStringPairList = {
+																				textcontext = "MAINTENANCE_INVESTMENT_MIN_MAX"
+																			}
+																		}
+																	}
+																}
+
 																hbox = {
-																	margin = { 5 0 }
+																	using = layoutpolicy_expanding
+																	spacing = 5
+																	economy_slider = {
+																		# parentanchor = left|vcenter
+																		size = { 110 10 }
+																		min = 0
+																		max = 1
+																		#set value first or setting the min/max/mincap/maxcap changes the existing value from 0 to something inside the min/max/mincap/maxcap values
+																		value = "[MaintenanceSetting.GetDefault]"
+																		mincap = "[MaintenanceSetting.GetMin]"
+																		maxcap = "[MaintenanceSetting.GetMax]"
 
+																		onvaluechanged = "[MaintenanceSetting.OnChanged]"
+																		onchangefinish = "[MaintenanceSetting.Post]"
+																		enabled = "[And(MaintenanceSetting.IsEnabled,Not(IsPlayerAIEnabled('finances')))]"
+																		alpha = "[TransparentIfFalse(Not(IsPlayerAIEnabled('finances')))]"
+																		blockoverride "economy_slider_inc_button_config"{
+																			enabled = "[MaintenanceSetting.IsIncEnabled]"
+																		}
+																		blockoverride "economy_slider_dec_button_config"{
+																			enabled = "[MaintenanceSetting.IsDecEnabled]"
+																		}
+																	}
+
+																	button_checkbox_auto = {
+																		size = { 20 20 }
+																		visible = "[MaintenanceSetting.IsArmy]"
+																		enabled = "[Not(IsPlayerAIEnabled('finances'))]"
+																		down = "[Player.AutoRaiseMaintenanceAtWar('army')]"
+																		action_tooltip = {
+																			title = "[SelectLocalization( Player.AutoRaiseMaintenanceAtWar('army'), 'TOGGLE_AUTO_ARMY_MAINTENANCE_TOOLTIP_ON_TT', 'TOGGLE_AUTO_ARMY_MAINTENANCE_TOOLTIP_OFF_TT' )]"
+																			on_action = "[ToggleAutoMaintenance('army')]"
+																		}
+																		tooltipwidget = { BasicFunctionalTooltip = {} }
+																	}
+
+																	button_checkbox_auto = {
+																		size = { 20 20 }
+																		visible = "[MaintenanceSetting.IsNavy]"
+																		enabled = "[Not(IsPlayerAIEnabled('finances'))]"
+																		down = "[Player.AutoRaiseMaintenanceAtWar('navy')]"
+																		action_tooltip = {
+																			title = "[SelectLocalization( Player.AutoRaiseMaintenanceAtWar('navy'), 'TOGGLE_AUTO_NAVY_MAINTENANCE_TOOLTIP_ON_TT', 'TOGGLE_AUTO_NAVY_MAINTENANCE_TOOLTIP_OFF_TT' )]"
+																			on_action = "[ToggleAutoMaintenance('navy')]"
+																		}
+																		tooltipwidget = { BasicFunctionalTooltip = {} }
+																	}
+
+																	button_checkbox_auto = {
+																		size = { 20 20 }
+																		visible = "[MaintenanceSetting.IsFort]"
+																		enabled = "[Not(IsPlayerAIEnabled('finances'))]"
+																		down = "[Player.AutoRaiseMaintenanceAtWar('fort')]"
+																		action_tooltip = {
+																			title = "[SelectLocalization( Player.AutoRaiseMaintenanceAtWar('fort'), 'TOGGLE_AUTO_FORT_MAINTENANCE_TOOLTIP_IS_ON', 'TOGGLE_AUTO_FORT_MAINTENANCE_TOOLTIP_IS_OFF' )]"
+																			on_action = "[ToggleAutoMaintenance('fort')]"
+																		}
+																		tooltipwidget = { BasicFunctionalTooltip = {} }
+																	}
+
+																	expand = {}
+																}
+
+																hbox = {
+																	# visible = "[GreaterThan_CFixedPoint(MaintenanceSetting.GetExpenseBenefitAmount, '(CFixedPoint)0')]"
+																	visible = "[Not(StringIsEmpty(MaintenanceSetting.GetExpenseBenefit))]"
+																	spacing = 2
+																	text_single = {
+																		autoresize = no
+																		align = center|nobaseline
+																		size = { 60 20 }
+																		fontsize = 14
+																		text = "[MaintenanceSetting.GetExpenseBenefit]"
+																		visible = "[Not(GreaterThan_CFixedPoint(MaintenanceSetting.GetExpenseBenefitAmount, '(CFixedPoint)1'))]"
+																	}
+
+																	extra_list = {
+																		visible = "[GreaterThan_CFixedPoint(MaintenanceSetting.GetExpenseBenefitAmount, '(CFixedPoint)1')]"
+																		blockoverride "extra_list_size" {
+																			size = { 40 20 }
+																		}
+																		blockoverride "extra_list_text_size" {
+																			size = { 15 20 }
+																		}
+																		blockoverride "extra_list_text_content" {
+																			raw_text = "[MaintenanceSetting.GetExpenseBenefitAmount]"
+																			align = center|nobaseline
+																		}
+																		blockoverride "extra_list_icon" {
+																			texture = "gfx/interface/icons/modifiers/_default.dds"
+																			texture_density = 2
+																		}
+																	}
 																	tooltipwidget = {
 																		ContextualTooltipType = {
+																			blockoverride "title_text" {
+																				text = "[MaintenanceSetting.GetNameWithNoTooltip]"
+																			}
 																			blockoverride "title_icon" {
 																				icon = {
 																					using = tooltip_title_icon_size
@@ -2799,153 +2920,18 @@ lateralview = {
 																				}
 																			}
 
-																			blockoverride "title_text" {
-																				text = "[MaintenanceSetting.GetNameWithNoTooltip]"
-																			}
-
 																			blockoverride "concept_link" {
-																				text = "[maintenance|E]"
+																				text = "[MaintenanceSetting.GetName]"
 																			}
-
 																			blockoverride "tooltip_content" {
-																				TooltipTextBlock = {
-																					blockoverride "text" {
-																						text = "EXPENSE_MAINT_TT_TEXT_LONG_ALT"
-																					}
-																				}
-
 																				TooltipStringPairList = {
-																					textcontext = "MAINTENANCE_INVESTMENT_MIN_MAX"
-																				}
-																			}
-																		}
-																	}
-
-																	hbox = {
-																		using = layoutpolicy_expanding
-																		spacing = 5
-																		economy_slider = {
-																			# parentanchor = left|vcenter
-																			size = { 110 10 }
-																			min = 0
-																			max = 1
-																			#set value first or setting the min/max/mincap/maxcap changes the existing value from 0 to something inside the min/max/mincap/maxcap values
-																			value = "[MaintenanceSetting.GetDefault]"
-																			mincap = "[MaintenanceSetting.GetMin]"
-																			maxcap = "[MaintenanceSetting.GetMax]"
-
-																			onvaluechanged = "[MaintenanceSetting.OnChanged]"
-																			onchangefinish = "[MaintenanceSetting.Post]"
-																			enabled = "[And(MaintenanceSetting.IsEnabled,Not(IsPlayerAIEnabled('finances')))]"
-																			alpha = "[TransparentIfFalse(Not(IsPlayerAIEnabled('finances')))]"
-																			blockoverride "economy_slider_inc_button_config"{
-																				enabled = "[MaintenanceSetting.IsIncEnabled]"
-																			}
-																			blockoverride "economy_slider_dec_button_config"{
-																				enabled = "[MaintenanceSetting.IsDecEnabled]"
-																			}
-																		}
-
-																		button_checkbox_auto = {
-																			size = { 20 20 }
-																			visible = "[MaintenanceSetting.IsArmy]"
-																			enabled = "[Not(IsPlayerAIEnabled('finances'))]"
-																			down = "[Player.AutoRaiseMaintenanceAtWar('army')]"
-																			action_tooltip = {
-																				title = "[SelectLocalization( Player.AutoRaiseMaintenanceAtWar('army'), 'TOGGLE_AUTO_ARMY_MAINTENANCE_TOOLTIP_ON_TT', 'TOGGLE_AUTO_ARMY_MAINTENANCE_TOOLTIP_OFF_TT' )]"
-																				on_action = "[ToggleAutoMaintenance('army')]"
-																			}
-																			tooltipwidget = { BasicFunctionalTooltip = {} }
-																		}
-
-																		button_checkbox_auto = {
-																			size = { 20 20 }
-																			visible = "[MaintenanceSetting.IsNavy]"
-																			enabled = "[Not(IsPlayerAIEnabled('finances'))]"
-																			down = "[Player.AutoRaiseMaintenanceAtWar('navy')]"
-																			action_tooltip = {
-																				title = "[SelectLocalization( Player.AutoRaiseMaintenanceAtWar('navy'), 'TOGGLE_AUTO_NAVY_MAINTENANCE_TOOLTIP_ON_TT', 'TOGGLE_AUTO_NAVY_MAINTENANCE_TOOLTIP_OFF_TT' )]"
-																				on_action = "[ToggleAutoMaintenance('navy')]"
-																			}
-																			tooltipwidget = { BasicFunctionalTooltip = {} }
-																		}
-
-																		button_checkbox_auto = {
-																			size = { 20 20 }
-																			visible = "[MaintenanceSetting.IsFort]"
-																			enabled = "[Not(IsPlayerAIEnabled('finances'))]"
-																			down = "[Player.AutoRaiseMaintenanceAtWar('fort')]"
-																			action_tooltip = {
-																				title = "[SelectLocalization( Player.AutoRaiseMaintenanceAtWar('fort'), 'TOGGLE_AUTO_FORT_MAINTENANCE_TOOLTIP_IS_ON', 'TOGGLE_AUTO_FORT_MAINTENANCE_TOOLTIP_IS_OFF' )]"
-																				on_action = "[ToggleAutoMaintenance('fort')]"
-																			}
-																			tooltipwidget = { BasicFunctionalTooltip = {} }
-																		}
-
-																		expand = {}
-																	}
-
-																	hbox = {
-																		# visible = "[GreaterThan_CFixedPoint(MaintenanceSetting.GetExpenseBenefitAmount, '(CFixedPoint)0')]"
-																		visible = "[Not(StringIsEmpty(MaintenanceSetting.GetExpenseBenefit))]"
-																		spacing = 2
-																		text_single = {
-																			autoresize = no
-																			align = center|nobaseline
-																			size = { 60 20 }
-																			fontsize = 14
-																			text = "[MaintenanceSetting.GetExpenseBenefit]"
-																			visible = "[Not(GreaterThan_CFixedPoint(MaintenanceSetting.GetExpenseBenefitAmount, '(CFixedPoint)1'))]"
-																		}
-
-																		extra_list = {
-																			visible = "[GreaterThan_CFixedPoint(MaintenanceSetting.GetExpenseBenefitAmount, '(CFixedPoint)1')]"
-																			blockoverride "extra_list_size" {
-																				size = { 40 20 }
-																			}
-																			blockoverride "extra_list_text_size" {
-																				size = { 15 20 }
-																			}
-																			blockoverride "extra_list_text_content" {
-																				raw_text = "[MaintenanceSetting.GetExpenseBenefitAmount]"
-																				align = center|nobaseline
-																			}
-																			blockoverride "extra_list_icon" {
-																				texture = "gfx/interface/icons/modifiers/_default.dds"
-																				texture_density = 2
-																			}
-																		}
-																		tooltipwidget = {
-																			ContextualTooltipType = {
-																				blockoverride "title_text" {
-																					text = "[MaintenanceSetting.GetNameWithNoTooltip]"
-																				}
-																				blockoverride "title_icon" {
-																					icon = {
-																						using = tooltip_title_icon_size
-																						texture = "[MaintenanceSetting.GetIcon]"
-																					}
-																				}
-
-																				blockoverride "concept_link" {
-																					text = "[MaintenanceSetting.GetName]"
-																				}
-																				blockoverride "tooltip_content" {
-																					TooltipStringPairList = {
-																						textcontext = "[MaintenanceSetting.GetExpenseBenefitTooltip]"
-																					}
+																					textcontext = "[MaintenanceSetting.GetExpenseBenefitTooltip]"
 																				}
 																			}
 																		}
 																	}
 																}
 															}
-														}
-
-														vbox = {
-															layoutpolicy_horizontal = expanding
-															ignoreinvisible = yes
-															using = pp_slider_goods_rest
 														}
 													}
 												}

@@ -1,8 +1,9 @@
-"""The goods the court, diplomatic and cultural sliders buy, shown under their cards in the Economy view
+"""The goods the court, diplomatic and cultural sliders buy, shown in their cards in the Economy view
 (tools/port_vanilla_gui.py, slider_goods_gui; branch slider-demand, Jan 2026-12-17: "really clean in the UI in the
-budget ... immediately you can see what is bought, how much money is spent, and that it's half").
+budget"; later that day: no goods list under the slider, one thing to hover). Each card's header carries the goods gold
+of the month; its tooltip lists the basket.
 
-The rows are generated from config/slider_demand.toml at the game's default prices, so a basket or price change that
+The figures are generated from config/slider_demand.toml at the game's default prices, so a basket or price change that
 is not ported fails here.
 """
 
@@ -49,10 +50,10 @@ def baskets(tool):
 
 
 def _rows(gui: str) -> dict[str, str]:
-    """basket -> its row widget's text"""
+    """basket -> its figure's text (the hbox with the goods gold and the tooltip)"""
     end = _tool()._block_end
     return {m.group(1): gui[m.start():end(gui, gui.index("{", m.start()))]
-            for m in re.finditer(r"(?m)^\twidget = \{ # (\w+)\n", gui)}
+            for m in re.finditer(r"(?m)^\thbox = \{ # (\w+)\n", gui)}
 
 
 def test_the_rows_are_generated_from_the_config(tool, baskets) -> None:
@@ -65,7 +66,7 @@ def test_the_rows_are_generated_from_the_config(tool, baskets) -> None:
 
 def test_every_basket_shows_its_goods_at_the_demand_objects_numbers(tool, baskets) -> None:
     """Units a month per gold of goods = share / the game's default price: the numbers slider_demand.py gives its demand
-    objects. The row shows the largest shares, the tooltip every good."""
+    objects. The card shows the goods gold alone, the tooltip every good."""
     from prosper_or_perish_constructor import slider_demand
 
     config = slider_demand.load_config(REPO)
@@ -80,11 +81,10 @@ def test_every_basket_shows_its_goods_at_the_demand_objects_numbers(tool, basket
         row = rows[basket]
         strip = row[:row.index("tooltipwidget")]
         tip = row[row.index("tooltipwidget"):]
-        shown = re.findall(r"icon = \{ # (\w+)", strip)
-        assert shown == [g for g, _ in goods[:tool.SLIDER_GOODS_TOP]], basket
-        assert "Multiply_float" not in strip   # the row shows icons; the amounts are in the tooltip
-        assert re.findall(r"hbox = \{ # (\w+)", tip) == [g for g, _ in goods], basket
         slider = "court" if basket.startswith("court_") else basket
+        assert "icon = {" not in strip and "Multiply_float" not in strip   # no goods in the card: they are in the tooltip
+        assert re.findall(r'raw_text = "([^"]*)"', strip) == [f"[{tool._sd_var(slider, 'goods')}.GetValue|2]@goods!"]
+        assert re.findall(r"hbox = \{ # (\w+)", tip) == [g for g, _ in goods], basket
         for good, per_gold in goods:
             assert f"ShowGoodsName('{good}')|e]" in tip
             assert tool._sd_units(slider, per_gold) in tip
@@ -99,7 +99,7 @@ def test_the_icons_exist(tool, baskets) -> None:
             assert any((root / tool.goods_icon(good)).is_file() for root in roots), good
 
 
-def test_each_row_stands_under_its_own_card_only_while_goods_are_bought(tool, baskets) -> None:
+def test_each_figure_stands_in_its_own_card_only_while_goods_are_bought(tool, baskets) -> None:
     from prosper_or_perish_constructor.slider_demand import COURT_VARIANTS
 
     rows = _rows(tool.slider_goods_gui(baskets))
@@ -122,40 +122,25 @@ def test_the_interface_reads_only_the_passs_variables(tool, baskets) -> None:
     assert "ScriptValue(" not in gui and "GetList(" not in gui and "datamodel" not in gui
 
 
-def test_the_row_fits_the_narrow_expense_column(tool) -> None:
-    """The row's fixed widths (margins, the goods icons, "+20", the right-hand "16.15 (50%)") must fit the expense column
-    at its narrowest, as the Tavern card's bottom row does."""
-    margin, spacing = 5, 3
-    more = 24            # "+20" at the small font
-    right = 90           # "16.15" + goods icon + " (50%)"
-    fixed = 2 * margin + tool.SLIDER_GOODS_TOP * (tool.SLIDER_GOODS_ICON + spacing) + more + spacing + right
-    assert fixed <= tool.TAVERN_ROW_WIDTH
-
-
-def test_the_economy_view_wraps_the_vanilla_cards(tool) -> None:
-    """Each item of the two slider card lists: a vbox with the card's own visibility, the vanilla card unchanged, then
-    the rows; the third list (budget lines without a slider) stays as it was."""
+def test_the_economy_view_keeps_the_vanilla_cards_and_adds_one_figure_to_their_header(tool) -> None:
+    """The two slider card lists: vanilla's card at vanilla's size, with one box in its header, right before the cost,
+    that holds the list's goods figures; the third list (budget lines without a slider) stays as it was."""
     vanilla = tool._read(_vanilla() / tool.GUI / tool.ECONOMY_VIEW)
     mod = tool._read(MOD_ROOT / tool.GUI / tool.ECONOMY_VIEW)
     assert mod == tool.port_economy_view(vanilla), "run tools/port_vanilla_gui.py"
     marks = [m.start() for m in re.finditer(re.escape(tool.SLIDER_GOODS_MARK), mod)]
     assert len(marks) == 2
     for at, group in zip(marks, ("court", "rest")):
-        wrapper = mod[at:tool._block_end(mod, mod.rfind("{", 0, at))]
-        assert wrapper.count("adjustable_budget_card = {") == 1
-        assert "ignoreinvisible = yes" in wrapper
-        tail = [line.strip() for line in wrapper.splitlines()[-7:-1]]   # the rows come after the card, in their own box
-        assert tail == ["vbox = {", "layoutpolicy_horizontal = expanding", "ignoreinvisible = yes",
-                        f"using = pp_slider_goods_{group}", "}", "}"][:len(tail)] or f"using = pp_slider_goods_{group}" in tail
-        outer = re.search(r'\n(\t+)visible = "([^"]*)"', wrapper)
-        card = wrapper[wrapper.index("adjustable_budget_card = {"):]
-        assert f'visible = "{outer.group(2)}"' in card                # the same visibility as the card
-        assert ("Not(Or4(MaintenanceSetting.IsArmy" in outer.group(2)) == (group == "rest")   # the court is in the first list
-        # the card is vanilla's own, one tab deeper
-        card_text = card[:tool._block_end(card, card.index("{"))]
-        assert "pp_slider_goods" not in card_text and "pp_sd_" not in card_text
+        box = mod[mod.rfind("hbox", 0, at):tool._block_end(mod, mod.rfind("{", 0, at))]
+        assert [line.strip() for line in box.splitlines()[1:]] == ["ignoreinvisible = yes", f"using = pp_slider_goods_{group}", "}"]
+        after = mod[at + len(box):at + len(box) + 400]
+        assert after.index("text_single = {") < after.index('raw_text = "[MaintenanceSetting.GetExpense') < after.index("tooltipwidget")
+        card = mod[mod.rfind("adjustable_budget_card = {", 0, at):at]
+        assert "size = { -1 55 }" in card and 'blockoverride "bottom_widget"' not in card   # in the header, the card as tall as vanilla's
+        assert ("Not(Or4(MaintenanceSetting.IsArmy" in card) == (group == "rest")   # the court is in the first list
     assert mod.count('datamodel = "[EconomyView.GetMaintenanceSettings]"') == 3
     assert mod.count("using = pp_slider_goods_court") == 1 and mod.count("using = pp_slider_goods_rest") == 1
+    assert mod.count("adjustable_budget_card = {") == vanilla.count("adjustable_budget_card = {") + 1   # + the Tavern card
 
 
 def test_every_text_key_exists_and_links_only_concepts_that_exist(tool, baskets) -> None:

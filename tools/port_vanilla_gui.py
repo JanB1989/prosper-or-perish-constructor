@@ -1638,17 +1638,15 @@ def port_economy_view(t: str) -> str:
     return _once(r'^[ \t]*default_format = "#t"\n', "", t, what)
 
 
-# Slider goods (branch slider-demand, Jan 2026-12-17: "really clean in the UI in the budget ... immediately you can see
-# what is bought, how much money is spent, and that it's half"). Under the court, diplomatic and cultural cards a row
-# on the card's own paper: the top goods of the slider's basket with their units a month, then the goods gold and its
-# share of the slider's cost; the whole basket and the market in its tooltip. The monthly pass
-# (scripted_effects/pp_slider_demand_effects.txt) keeps every figure in a country variable; the row only multiplies
-# one of them by a constant per good (units per gold = share / the game's default price, the same numbers as the
-# demand objects of slider_demand.py), so nothing runs script per frame. The card itself stays vanilla: each item of
-# the two maintenance lists becomes a vbox (with the card's own visibility) holding the card and the rows.
+# Slider goods (branch slider-demand, Jan 2026-12-17). The court, diplomatic and cultural cards carry one small figure
+# in their header, left of the slider's cost: the gold of goods the slider buys this month, with the goods mark. Hovering
+# it lists the whole basket (units and gold per good), the share of the cost and the market. (A first version drew a
+# row of goods icons under each card; Jan the same day: too many goods to show there, one thing to hover instead.) The
+# cards keep vanilla's size. The monthly pass (scripted_effects/pp_slider_demand_effects.txt) keeps every figure in a
+# country variable; the tooltip only multiplies one of them by a constant per good (units per gold = share / the game's
+# default price, the same numbers as the demand objects of slider_demand.py), so nothing runs script per frame.
 SLIDER_GOODS_GUI = "shared/pp_slider_goods.gui"
 SLIDER_GOODS_MARK = "### PP: slider goods"
-SLIDER_GOODS_TOP = 5              # goods icons in the row (no numbers: the amounts are in the tooltip)
 SLIDER_GOODS_ROW_HEIGHT = 26
 SLIDER_GOODS_ICON = 20
 SLIDER_GOODS_TOOLTIP_ICON = "gfx/interface/icons/location_icons/market.dds"
@@ -1708,7 +1706,7 @@ def _sd_units(slider: str, per_gold: float) -> str:
 
 
 def slider_goods_visible(basket: str) -> str:
-    """The row stands under its slider's card while the country buys goods on it (and, for the court, has that basket)."""
+    """The figure stands in its slider's card while the country buys goods on it (and, for the court, has that basket)."""
     from prosper_or_perish_constructor.slider_demand import COURT_VARIANTS
 
     slider = _slider_of(basket)
@@ -1733,39 +1731,13 @@ def _sd_gold(slider: str, share: float) -> str:
 def _slider_goods_row(basket: str, goods: list[tuple[str, float]], shares: dict[str, float]) -> list[str]:
     slider = _slider_of(basket)
     lines = [
-        f"\twidget = {{ # {basket}",
-        "\t\tlayoutpolicy_horizontal = expanding",
-        f"\t\tsize = {{ -1 {SLIDER_GOODS_ROW_HEIGHT} }}",
+        f"\thbox = {{ # {basket}",
         f'\t\tvisible = "{slider_goods_visible(basket)}"',
-        "\t\tusing = bg_paper_card",
-        "",
-        "\t\thbox = {",
-        "\t\t\tsize = { 100% 100% }",
-        "\t\t\tmargin = { 5 0 }",
-        "\t\t\tspacing = 3",
-    ]
-    for good, per_gold in goods[:SLIDER_GOODS_TOP]:
-        lines += [
-            f"\t\t\ticon = {{ # {good}",
-            f"\t\t\t\tsize = {{ {SLIDER_GOODS_ICON} {SLIDER_GOODS_ICON} }}",
-            f'\t\t\t\ttexture = "{goods_icon(good)}"',
-            "\t\t\t}",
-        ]
-    lines += [
-        "\t\t\ttext_single = {",
-        "\t\t\t\tautoresize = yes",
-        "\t\t\t\talign = left|nobaseline",
-        "\t\t\t\tusing = Font_Size_Small",
-        f'\t\t\t\traw_text = "+{len(goods) - SLIDER_GOODS_TOP}"' if len(goods) > SLIDER_GOODS_TOP else '\t\t\t\traw_text = ""',
-        "\t\t\t}",
-    ]
-    lines += [
-        "\t\t\texpand = {}",
-        "\t\t\ttext_single = {",
-        "\t\t\t\tautoresize = yes",
-        "\t\t\t\talign = right|nobaseline",
-        f"\t\t\t\traw_text = \"[{_sd_var(slider, 'goods')}.GetValue|2]@goods! ([{_sd_var(slider, 'share')}.GetValue|0%])\"",
-        "\t\t\t}",
+        "\t\ttext_single = {",
+        "\t\t\tautoresize = yes",
+        "\t\t\talign = right|nobaseline",
+        "\t\t\tusing = Font_Size_Small",
+        f"\t\t\traw_text = \"[{_sd_var(slider, 'goods')}.GetValue|2]@goods!\"",
         "\t\t}",
         "",
         "\t\ttooltipwidget = {",
@@ -1838,11 +1810,11 @@ def _slider_goods_row(basket: str, goods: list[tuple[str, float]], shares: dict[
 
 
 def slider_goods_gui(baskets: dict[str, list[tuple[str, float]]], shares: dict[str, dict[str, float]] | None = None) -> str:
-    """shared/pp_slider_goods.gui: one template per maintenance list, holding the goods rows of its sliders."""
+    """shared/pp_slider_goods.gui: one template per maintenance list, holding the goods figures of its sliders."""
     shares = shares if shares is not None else slider_goods_shares()
     lines = [
         "# GENERATED by tools/port_vanilla_gui.py (slider_goods_gui) from config/slider_demand.toml; do not edit.",
-        "# Prosper or Perish - the goods rows under the court, diplomatic and cultural cards of the Economy view",
+        "# Prosper or Perish - the goods figure in the header of the court, diplomatic and cultural cards of the Economy view",
         "# (economy_lateralview.gui). Figures: country variables pp_sd_<slider>_goods / _share / pp_sd_court_variant,",
         "# kept by the monthly slider pass; units a month = goods gold x the good's units per gold (share / default price).",
     ]
@@ -1856,7 +1828,7 @@ def slider_goods_gui(baskets: dict[str, list[tuple[str, float]]], shares: dict[s
 
 
 def _slider_goods_items(t: str, what: str) -> str:
-    """Each item of the two maintenance lists: a vbox with the card's visibility, the vanilla card, then the rows."""
+    """The cards of the two maintenance lists get the goods figures in their header, left of the cost."""
     # the two lists of slider cards (a third list, of budget_card lines, holds the settings without a slider)
     items = list(re.finditer(re.escape(SLIDER_GOODS_DATAMODEL) + r"\n[ \t]*item = \{\n([ \t]*)adjustable_budget_card = \{", t))
     if len(items) != 2:
@@ -1872,22 +1844,20 @@ def _slider_goods_items(t: str, what: str) -> str:
         group = "rest" if "Not(Or4(MaintenanceSetting.IsArmy" in visible[0] else "court"
         if group == "court" and "MaintenanceSetting.IsCourt" not in visible[0]:
             raise ValueError(f"{what}: the first maintenance list no longer holds the court card")
-        wrapped = "\n".join([
-            f"vbox = {{ {SLIDER_GOODS_MARK}",
-            f"{ind}\tlayoutpolicy_horizontal = expanding",
-            f"{ind}\tignoreinvisible = yes",
-            f"{ind}\t{visible[0]}",
+        cost = list(re.finditer(r'(?m)^([ \t]*)text_single = \{\n(?:[^\n{}]*\n)*?[ \t]*raw_text = "\[MaintenanceSetting\.GetExpense(?:WithCurrency\]|\|)', card))
+        if len(cost) != 1:
+            raise ValueError(f"{what}: expected 1 cost text in a maintenance card's header, found {len(cost)}")
+        deep = cost[0].group(1)
+        figure = "\n".join([
+            f"{deep}hbox = {{ {SLIDER_GOODS_MARK}",
+            f"{deep}\tignoreinvisible = yes",
+            f"{deep}\tusing = pp_slider_goods_{group}",
+            f"{deep}}}",
             "",
-            f"{ind}\t" + _indent(card, 1).lstrip("\t"),
             "",
-            f"{ind}\tvbox = {{",
-            f"{ind}\t\tlayoutpolicy_horizontal = expanding",
-            f"{ind}\t\tignoreinvisible = yes",
-            f"{ind}\t\tusing = pp_slider_goods_{group}",
-            f"{ind}\t}}",
-            f"{ind}}}",
         ])
-        t = t[:card_open] + wrapped + t[card_end:]
+        at = card_open + cost[0].start()
+        t = t[:at] + figure + t[at:]
     return t
 
 

@@ -10,6 +10,7 @@ from pathlib import Path
 
 import pytest
 
+from prosper_or_perish_constructor import estate_copay as ec
 from prosper_or_perish_constructor import industries as ind
 from prosper_or_perish_constructor import loc_replace
 from prosper_or_perish_constructor import pop_demand as pd
@@ -32,7 +33,7 @@ def _table() -> tuple[ind.Industry, ...]:
 
 def _written() -> dict[str, dict[str, object]]:
     """Industry -> {key: value or block entries} as written in the mod's file."""
-    text = (MOD / ind.INDUSTRY_FILE).read_text(encoding="utf-8-sig")
+    text = ec.without_show((MOD / ind.INDUSTRY_FILE).read_text(encoding="utf-8-sig"))
     out: dict[str, dict[str, object]] = {}
     for key, _, _, value in pd.statements(text):
         assert key and isinstance(value, tuple), key

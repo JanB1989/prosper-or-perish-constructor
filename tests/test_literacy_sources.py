@@ -173,7 +173,7 @@ def test_written_blocks_are_the_effective_objects_with_only_literacy_numbers_cha
             path = MOD / result.paths[name] / file_name
             if path.is_file():
                 here = {st._mode(s.key)[1]: (st._mode(s.key)[0], s.value)
-                        for s in st.parse_statements(path.read_text(encoding="utf-8-sig")) if s.key and s.is_block}
+                        for s in st.parse_statements(ls.mod_text(path)) if s.key and s.is_block}
                 assert all(ls.output_name(mode) == file_name for mode, _b in here.values()), (name, file_name)
                 written |= here
         assert set(written) == set(blocks), name

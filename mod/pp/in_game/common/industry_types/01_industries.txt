@@ -20,6 +20,7 @@ textiles = {
 	goods = { cloth }
 	output = 0.05
 	pop_demand = 0.2
+	country_modifier = { pp_cg_show_textiles_burghers = -0.125 } # estate_copay show
 }
 
 silks = {
@@ -43,6 +44,7 @@ silks = {
 	goods = { fine_cloth silk dyes }
 	output = 0.05
 	pop_demand = 0.25
+	country_modifier = { pp_cg_show_textiles_burghers = -0.125 } # estate_copay show
 }
 
 crafts = {
@@ -66,6 +68,7 @@ crafts = {
 	goods = { leather fur masonry }
 	output = 0.05
 	pop_demand = 0.15
+	country_modifier = { pp_cg_show_mills_nobles = -0.125 } # estate_copay show
 }
 
 metalwork = {
@@ -91,6 +94,7 @@ metalwork = {
 	location_modifier = {
 		local_build_buildings_efficiency = 0.05
 	}
+	country_modifier = { pp_cg_show_mills_nobles = -0.125 } # estate_copay show
 }
 
 arms = {
@@ -116,6 +120,7 @@ arms = {
 	pop_demand = 0.1
 	country_modifier = {
 		army_artillery_build_cost_modifier = -0.05
+		pp_cg_show_arms_burghers = -0.125 # estate_copay show
 	}
 }
 
@@ -139,6 +144,7 @@ glassmaking = {
 	goods = { glass jewelry }
 	output = 0.05
 	pop_demand = 0.25
+	country_modifier = { pp_cg_show_wares_burghers = -0.125 } # estate_copay show
 }
 
 fine_ceramics = {
@@ -161,6 +167,7 @@ fine_ceramics = {
 	goods = { porcelain lacquerware }
 	output = 0.05
 	pop_demand = 0.25
+	country_modifier = { pp_cg_show_wares_burghers = -0.125 } # estate_copay show
 }
 
 paper_goods = {
@@ -186,6 +193,7 @@ paper_goods = {
 	location_modifier = {
 		local_max_literacy = 0.2
 	}
+	country_modifier = { pp_cg_show_learned_crafts_burghers = -0.125 } # estate_copay show
 }
 
 furnishings = {
@@ -208,6 +216,7 @@ furnishings = {
 	goods = { furniture pottery }
 	output = 0.05
 	pop_demand = 0.2
+	country_modifier = { pp_cg_show_wares_burghers = -0.125 } # estate_copay show
 }
 
 naval = {
@@ -233,6 +242,7 @@ naval = {
 	location_modifier = {
 		local_ship_build_speed = 0.1
 	}
+	country_modifier = { pp_cg_show_ports_nobles = -0.125 } # estate_copay show
 }
 
 brewing = {
@@ -255,6 +265,7 @@ brewing = {
 	goods = { beer liquor }
 	output = 0.05
 	pop_demand = 0.2
+	country_modifier = { pp_cg_show_drink_burghers = -0.125 } # estate_copay show
 }
 
 viticulture = {
@@ -276,6 +287,7 @@ viticulture = {
 	goods = { wine }
 	output = 0.05
 	pop_demand = 0.2
+	country_modifier = { pp_cg_show_drink_burghers = -0.125 } # estate_copay show
 }
 
 sugar_refining = {
@@ -297,6 +309,7 @@ sugar_refining = {
 	goods = { sugar }
 	output = 0.05
 	pop_demand = 0.2
+	country_modifier = { pp_cg_show_plantations_nobles = -0.125 } # estate_copay show
 }
 
 stimulants = {
@@ -320,6 +333,7 @@ stimulants = {
 	goods = { tea coffee cocoa }
 	output = 0.05
 	pop_demand = 0.2
+	country_modifier = { pp_cg_show_plantations_nobles = -0.125 } # estate_copay show
 }
 
 tobacco_monopoly = {
@@ -343,6 +357,7 @@ tobacco_monopoly = {
 	pop_demand = 0.2
 	country_modifier = {
 		tax_income_efficiency = 0.0005
+		pp_cg_show_plantations_nobles = -0.125 # estate_copay show
 	}
 }
 
@@ -368,6 +383,7 @@ spices = {
 	goods = { pepper cloves saffron chili }
 	output = 0.05
 	pop_demand = 0.15
+	country_modifier = { pp_cg_show_plantations_nobles = -0.125 } # estate_copay show
 }
 
 apothecaries = {
@@ -393,6 +409,7 @@ apothecaries = {
 	location_modifier = {
 		local_disease_resistance = 0.02
 	}
+	country_modifier = { pp_cg_show_hospitals_clergy = -0.125 pp_cg_show_learned_crafts_burghers = -0.125 } # estate_copay show
 }
 
 horse_breeding = {
@@ -416,6 +433,7 @@ horse_breeding = {
 	pop_demand = 0.1
 	country_modifier = {
 		army_heavy_cavalry_reinforce_cost_modifier = -0.05
+		pp_cg_show_forest_works_nobles = -0.125 # estate_copay show
 	}
 }
 
@@ -442,6 +460,7 @@ mines_and_smelters = {
 	goods = { iron copper tin lead coal }
 	output = 0.05
 	pop_demand = 0
+	country_modifier = { pp_cg_show_mines_nobles = -0.125 } # estate_copay show
 }
 
 managed_forests = {
@@ -463,6 +482,7 @@ managed_forests = {
 	goods = { lumber }
 	output = 0.05
 	pop_demand = 0.05
+	country_modifier = { pp_cg_show_forest_works_nobles = -0.125 } # estate_copay show
 }
 
 agrarian_improvement = {
@@ -476,6 +496,7 @@ agrarian_improvement = {
 	location_modifier = {
 		local_peasants_food_consumption = -0.05
 	}
+	country_modifier = { pp_cg_show_farms_nobles = -0.062 } # estate_copay show
 }
 
 land_reclamation = {
@@ -489,4 +510,5 @@ land_reclamation = {
 	location_modifier = {
 		local_monthly_development = 0.0001
 	}
+	country_modifier = { pp_cg_show_land_works_nobles = -0.125 } # estate_copay show
 }

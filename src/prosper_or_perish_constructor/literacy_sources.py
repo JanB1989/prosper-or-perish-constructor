@@ -346,6 +346,23 @@ class Obj:
         return out
 
 
+
+# The estate co-payment writes display-only lines into a block this pass REPLACEs, after this pass, each marked
+# "# estate_copay show" (estate_copay.py). They are not this pass's: reads and the compare leave them out.
+_COPAY_SHOW = re.compile(r"^[^\n]*# estate_copay show[ \t]*\n", re.MULTILINE)
+
+
+def mod_text(path: Path) -> str:
+    """A file's text without the estate co-payment's display lines."""
+    return _COPAY_SHOW.sub("", path.read_text(encoding="utf-8-sig"))
+
+
+def _write_own(path: Path, text: str, *, write: bool) -> bool:
+    if not write and path.is_file() and path.read_bytes().startswith(b"\xef\xbb\xbf") and mod_text(path) == text:
+        return False
+    return st._write(path, text, write=write, bom=True)
+
+
 def effective_objects(vanilla_root: Path, mod_root: Path | None, folder: Path, *,
                       skip: tuple[str, ...] = ()) -> dict[str, Obj]:
     """Every object of one folder as the game merges it (base game, DLC folders, the mod), the same merge as
@@ -353,7 +370,7 @@ def effective_objects(vanilla_root: Path, mod_root: Path | None, folder: Path, *
     db: dict[str, Obj] = {}
     for path in st.layered_files(vanilla_root, mod_root, folder, skip=skip):
         layer = st._layer_of(path, vanilla_root, mod_root)
-        for stmt in st.parse_statements(path.read_text(encoding="utf-8-sig")):
+        for stmt in st.parse_statements(mod_text(path)):
             if stmt.key is None or not stmt.is_block:
                 continue
             mode, key = st._mode(stmt.key)
@@ -900,7 +917,7 @@ def apply(repo: Path, project: Path, mod_root: Path | None = None, vanilla_root:
             path = mod_root / path_rel / file_name
             blocks = {k: v for k, v in result.written.get(name, {}).items() if output_name(v[0]) == file_name}
             if blocks:
-                if st._write(path, render(FolderScope(name, path_rel, ()), blocks), write=write, bom=True):
+                if _write_own(path, render(FolderScope(name, path_rel, ()), blocks), write=write):
                     result.changed.append(path_rel / file_name)
             elif path.is_file():
                 result.changed.append(path_rel / file_name)

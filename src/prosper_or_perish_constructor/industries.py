@@ -382,7 +382,8 @@ class Result:
 
 
 def _write(path: Path, text: str, write: bool) -> bool:
-    current = path.read_text(encoding="utf-8-sig") if path.is_file() else None
+    # the estate co-payment adds marked display lines to this file after this pass (estate_copay.without_show)
+    current = re.sub(r"^[^\n]*# estate_copay show[ \t]*\n", "", path.read_text(encoding="utf-8-sig"), flags=re.M) if path.is_file() else None
     if current == text:
         return False
     if write:

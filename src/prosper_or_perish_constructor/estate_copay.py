@@ -56,8 +56,12 @@ PRIVILEGE_FILE = Path("in_game/common/estate_privileges/zz_pp_estate_copay.txt")
 LOC_FILE = Path("main_menu/localization/english/pp_estate_copay_l_english.yml")
 OLD_FILES = (Path("main_menu/common/static_modifiers/pp_estate_copay.txt"),
              Path("in_game/common/societal_values/zz_pp_estate_copay.txt"))
+SHOW_TYPES_FILE = Path("main_menu/common/modifier_type_definitions/pp_estate_copay_show.txt")
+SHOW_ICONS_FILE = Path("main_menu/common/modifier_icons/pp_estate_copay_show.txt")
+SHOW_FOLDERS = ("societal_values", "estate_privileges", "industry_types", "laws")
+SHOW_INJECT_NAME = "zz_pp_estate_copay_show.txt"
 GENERATED = (BUILDING_FILE, PRICE_FILE, VALUE_FILE, TRIGGER_FILE, EFFECT_FILE, ON_ACTION_FILE, AUTO_FILE,
-             PRIVILEGE_FILE, LOC_FILE)
+             PRIVILEGE_FILE, LOC_FILE, SHOW_TYPES_FILE, SHOW_ICONS_FILE)
 
 PRICES = Path("in_game/common/prices")
 # pop types whose buildings a group may hold (the group names the estate that pays)
@@ -412,6 +416,7 @@ def strip_all(mod_root: Path) -> None:
         clean = strip(text)
         if clean != text:
             path.write_text(clean, encoding="utf-8-sig", newline="\n")
+    strip_show(mod_root)
 
 
 def weight_value(group: str, good: str) -> str:
@@ -902,7 +907,9 @@ def apply(repo: Path, project: Path, mod_root: Path, vanilla_root: Path, weights
         ON_ACTION_FILE: render_on_actions(),
         AUTO_FILE: render_auto(found, config),
         PRIVILEGE_FILE: render_privileges(found, config),
-        LOC_FILE: render_loc(found, config),
+        LOC_FILE: render_loc(found, config) + render_show_loc(found, config),
+        SHOW_TYPES_FILE: render_show_types(config),
+        SHOW_ICONS_FILE: render_show_icons(config),
     }
     result = Result(keys=len(found.keys), skipped=found.skipped, ungrouped=found.ungrouped,
                     forbidden=len(found.open_to_estates), blocks_written=written, tools=len(config.tools),
@@ -929,3 +936,201 @@ def summary(result: Result) -> str:
             f"({covered}); {result.keys} price keys; {result.tools} tools; {len(result.ungrouped)} in no group; "
             f"{result.forbidden} more buildings closed to estates; {result.blocks_written} mod blocks written; "
             f"{len(result.skipped)} skipped ({result.files_changed} files changed).")
+
+
+# ---------------------------------------------------------------- display lines on the sources (2026-12-17, Jan)
+# The cuts live in auto modifiers, so a privilege, societal value, industry or law showed nothing of them in its own
+# tooltip. Each source now carries display-only lines `pp_cg_show_<group>_<estate>` (modifier types no game rule
+# reads) at the tools
+
+
+# ---------------------------------------------------------------- display lines on the sources (2026-12-17, Jan)
+# The cuts live in auto modifiers, so a privilege, societal value, industry or law showed nothing of them in its own
+# tooltip. Each source now carries display-only lines `pp_cg_show_<group>_<estate>` (modifier types no game rule
+# reads) at the tool's full cut, in the block the game shows for it. The real cut stays in the auto modifier and is
+# scaled by the paying estate's satisfaction and purse; the lines' description says so.
+SHOW_MARK = "# estate_copay show"
+_SHOW_LINE_RE = re.compile(r"^[^\n]*# estate_copay show[ \t]*\n", re.MULTILINE)
+_HEAD_RE = re.compile(r"^(?:(?P<op>[A-Z_]+):)?(?P<name>[A-Za-z0-9_.]+)[ \t]*=[ \t]*\{")
+_OWN_OPS = ("", "REPLACE", "TRY_REPLACE", "REPLACE_OR_CREATE")
+
+
+def without_show(text: str) -> str:
+    """A source file's text without the display lines this pass put into it."""
+    return _SHOW_LINE_RE.sub("", text)
+
+
+def show_key(group: str, estate: str) -> str:
+    return f"pp_cg_show_{group}_{estate}"
+
+
+def show_target(tool: Tool) -> tuple[str, str, str] | None:
+    """(folder under in_game/common, object, modifier block) the game shows for the tool's source."""
+    if tool.privilege:
+        return None  # the mod's own privileges carry the price lines themselves
+    if tool.societal:
+        value, side = tool.societal
+        return "societal_values", value, f"{side}_modifier"
+    trigger = tool.trigger.strip()
+    for folder, pattern in (("estate_privileges", r"has_estate_privilege = estate_privilege:(\w+)"),
+                            ("industry_types", r"has_industry_promotion = industry_type:(\w+)"),
+                            ("laws", r"has_policy = (\w+)")):
+        match = re.fullmatch(pattern, trigger)
+        if match:
+            return folder, match.group(1), "country_modifier"
+    return None
+
+
+def show_lines(tool: Tool, config: Config) -> list[str]:
+    return [f"{show_key(group, estate)} = {_num(-cut)}"
+            for estate, cuts in config.payers(tool).items() for group, cut in cuts]
+
+
+def show_types(config: Config) -> list[tuple[str, str]]:
+    """(group, estate) of every display line a source carries."""
+    return sorted({(group, estate) for tool in config.tools if show_target(tool)
+                   for estate, cuts in config.payers(tool).items() for group, _cut in cuts})
+
+
+def strip_show(mod_root: Path) -> None:
+    for folder in SHOW_FOLDERS:
+        root = mod_root / "in_game" / "common" / folder
+        (root / SHOW_INJECT_NAME).unlink(missing_ok=True)
+        for path in sorted(root.glob("*.txt")) if root.is_dir() else ():
+            text = path.read_text(encoding="utf-8-sig")
+            clean = _SHOW_LINE_RE.sub("", text)
+            if clean != text:
+                path.write_text(clean, encoding="utf-8-sig", newline="\n")
+
+
+def _blocks(lines: list[str], start: int, end: int, depth0: int) -> list[tuple[str, str, int, int]]:
+    """(op, name, open line, close line) of the blocks that open at depth ``depth0`` between ``start`` and ``end``."""
+    found = []
+    depth = depth0
+    current = None
+    for index in range(start, end):
+        code = lines[index].split("#", 1)[0]
+        if depth == depth0 and current is None:
+            head = _HEAD_RE.match(code.strip().lstrip("﻿"))
+            if head:
+                current = (head.group("op") or "", head.group("name"), index)
+        depth += code.count("{") - code.count("}")
+        if current is not None and depth == depth0:
+            found.append((current[0], current[1], current[2], index))
+            current = None
+    return found
+
+
+def _own_block(mod_root: Path, folder: str, name: str) -> tuple[Path, int, int] | None:
+    """The mod's last own definition of ``name`` (plain or REPLACE; the engine ignores an inject into a replaced
+    block) as (file, open line, close line); a policy is found inside its law. The passes that own those files
+    read them without these lines (``without_show``)."""
+    root = mod_root / "in_game" / "common" / folder
+    best = None
+    for path in sorted(root.glob("*.txt")) if root.is_dir() else ():
+        if path.name == SHOW_INJECT_NAME:
+            continue
+        lines = path.read_text(encoding="utf-8-sig").splitlines(keepends=True)
+        for op, top, first, last in _blocks(lines, 0, len(lines), 0):
+            if op not in _OWN_OPS:
+                continue
+            if top == name:
+                best = (path, first, last)
+            elif folder == "laws":
+                for _op, child, c_first, c_last in _blocks(lines, first + 1, last, 1):
+                    if child == name:
+                        best = (path, c_first, c_last)
+    return best
+
+
+def _vanilla_law(vanilla_root: Path, policy: str) -> str:
+    """The vanilla law a policy stands in."""
+    root = vanilla_root / "in_game" / "common" / "laws"
+    for path in sorted(root.glob("*.txt")) if root.is_dir() else ():
+        lines = path.read_text(encoding="utf-8-sig", errors="replace").splitlines(keepends=True)
+        for _op, top, first, last in _blocks(lines, 0, len(lines), 0):
+            if any(child == policy for _o, child, _f, _l in _blocks(lines, first + 1, last, 1)):
+                return top
+    return ""
+
+
+def write_show(mod_root: Path, vanilla_root: Path, config: Config) -> dict[Path, str]:
+    """Puts each source's display lines into the mod's own block of it (the engine ignores an inject into a block the
+    mod replaces), else into one TRY_INJECT file per folder. Returns the inject files to write."""
+    injects: dict[str, list[str]] = {}
+    for tool in config.tools:
+        target = show_target(tool)
+        lines = show_lines(tool, config)
+        if not target or not lines:
+            continue
+        folder, name, sub = target
+        own = _own_block(mod_root, folder, name)  # found again for every tool: two tools may share one block
+        if own:
+            path, first, last = own
+            text = path.read_text(encoding="utf-8-sig").splitlines(keepends=True)
+            indent = re.match(r"[ \t]*", text[first].lstrip("﻿")).group(0) + "\t"
+            inner = [block for block in _blocks(text, first + 1, last, 1) if block[1] == sub]
+            if inner and inner[-1][2] != inner[-1][3]:
+                close = inner[-1][3]
+                text[close:close] = [f"{indent}\t{line} {SHOW_MARK}\n" for line in lines]
+            else:  # no such block, or a one-line one: a block of its own (copies of a block add up)
+                text[last:last] = [f"{indent}{sub} = {{ {' '.join(lines)} }} {SHOW_MARK}\n"]
+            path.write_text("".join(text), encoding="utf-8-sig", newline="\n")
+            continue
+        body = " ".join(lines)
+        if folder == "laws":
+            law = _vanilla_law(vanilla_root, name)
+            if not law:
+                raise ValueError(f"estate_copay: no law holds the policy {name}")
+            injects.setdefault(folder, []).append(f"TRY_INJECT:{law} = {{ {name} = {{ {sub} = {{ {body} }} }} }}\n")
+        else:
+            injects.setdefault(folder, []).append(f"TRY_INJECT:{name} = {{ {sub} = {{ {body} }} }}\n")
+    note = ("# Display-only lines: what an estate pays of which buildings' price while this holds (the real cut is an\n"
+            "# auto modifier, scaled by the paying estate's satisfaction and purse).\n")
+    return {Path("in_game/common") / folder / SHOW_INJECT_NAME: HEADER + note + "".join(rows)
+            for folder, rows in injects.items()}
+
+
+def render_show_types(config: Config) -> str:
+    out = [HEADER, "# Display-only modifier types (no game rule reads them): the estate co-payment a source gives, shown in\n"
+           "# the source's own tooltip.\n"]
+    for group, estate in show_types(config):
+        out.append(f"\n{show_key(group, estate)} = {{\n\tcolor = bad\n\tpercent = yes\n\tdecimals = 1\n"
+                   f"\tgame_data = {{\n\t\tcategory = country\n\t}}\n}}\n")
+    return "".join(out)
+
+
+def render_show_icons(config: Config) -> str:
+    out = [HEADER]
+    for group, estate in show_types(config):
+        out.append(f'{show_key(group, estate)} = {{\n\tpositive = "gfx/interface/icons/modifier_types/_default.dds"\n}}\n')
+    return "".join(out)
+
+
+def render_show_loc(found: Plan, config: Config) -> str:
+    groups = {group.key: group for group in config.groups}
+    members: dict[str, list[str]] = {}
+    for name, (group, _key) in found.assigned.items():
+        members.setdefault(group, []).append(name)
+    lines = []
+    for group, estate in show_types(config):
+        names = sorted(members.get(group, []))
+        listed = ", ".join(f"[ShowBuildingTypeName('{name}')|e]" for name in names)
+        who = ESTATE_NAME[estate]
+        lines.append(f' MODIFIER_TYPE_NAME_{show_key(group, estate)}: "{groups[group].name} Cost, Paid by the {who}"\n')
+        lines.append(f' MODIFIER_TYPE_DESC_{show_key(group, estate)}: "The crown pays this much less to build: {listed}.'
+                     f'\\n\\nThe {who} pay that part when a level is ordered. This is the full share: it holds while '
+                     f'they are content and have the gold, shrinks as their satisfaction or purse runs low, and is '
+                     f'nothing while they are unhappy or have no gold to spare. The price follows a change a month or '
+                     f'two late."\n')
+    return "".join(lines)
+
+
+def apply_show(repo: Path, project: Path, mod_root: Path, vanilla_root: Path) -> int:
+    """Writes the display lines; runs late in finalize, after the passes that write the sources' files (literacy
+    sources, industries, RGO cost redirects). Returns the number of sources shown."""
+    config = load_config(repo, project)
+    strip_show(mod_root)
+    for relative, text in write_show(mod_root, vanilla_root, config).items():
+        (mod_root / relative).write_text(text, encoding="utf-8-sig", newline="\n")
+    return sum(1 for tool in config.tools if show_target(tool) and show_lines(tool, config))

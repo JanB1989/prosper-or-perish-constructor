@@ -2688,6 +2688,8 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
           flush=True)
     _apply_pop_demand(repo, project, mod_root)   # last writer of goods demand; before the start stock, which reads it
     _apply_industries(repo, project, mod_root)   # writes text: before loc_replace and loc_languages
+    shown = estate_copay.apply_show(repo, project, mod_root, _copay_vanilla_root(repo, project))  # after the passes that write its sources
+    print(f"Estate co-payment: display lines on {shown} sources.", flush=True)
     _apply_art_works(repo, project, mod_root)    # writes text: before loc_replace and loc_languages
     from prosper_or_perish_constructor import start_market_stock
 

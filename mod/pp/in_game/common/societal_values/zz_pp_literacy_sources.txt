@@ -17,6 +17,7 @@ REPLACE:traditionalist_vs_innovative = {
 		bias_for_scholar_policies = -100
 		national_lutheranism_movement_resistance_modifier = 0.05
 		national_calvinism_movement_resistance_modifier = 0.05
+		pp_cg_show_temples_clergy = -0.125 # estate_copay show
 	}
 	right_modifier = {
 		global_nobles_max_literacy = 10
@@ -32,5 +33,7 @@ REPLACE:traditionalist_vs_innovative = {
 		bias_for_scholar_policies = 100
 		national_lutheranism_movement_resistance_modifier = -0.2
 		national_calvinism_movement_resistance_modifier = -0.2
+		pp_cg_show_learned_crafts_burghers = -0.125 # estate_copay show
+		pp_cg_show_schools_clergy = -0.125 # estate_copay show
 	}
 }

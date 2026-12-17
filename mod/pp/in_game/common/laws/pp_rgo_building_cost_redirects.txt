@@ -1092,6 +1092,7 @@ TRY_REPLACE:mining_law = {
 			monthly_towards_traditional_economy = societal_value_minor_monthly_move
 			monthly_towards_aristocracy = societal_value_monthly_move
 			nobles_estate_target_satisfaction = small_permanent_target_satisfaction
+			pp_cg_show_mines_nobles = -0.25 # estate_copay show
 		}
 		estate_preferences = {
 			nobles_estate

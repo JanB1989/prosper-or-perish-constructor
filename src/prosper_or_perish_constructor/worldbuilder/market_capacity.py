@@ -41,6 +41,8 @@ def write(repo, mod_root):
         "STAPLE_PORT": "Urban rights",
         "WATERWAY": "Great waterway",
         "SITE_GRANGE": f"Not a [province_capital|e], or a {YARD} site",
+        "SURPLUS": "Food the province has not needed in ten years",
+        "STANDING": "Levels standing",
         "YARD_LEVELS": f"Levels a {YARD} could have here",
         "STORE_SHARE": "Smaller early stores",
     }
@@ -170,17 +172,17 @@ def write(repo, mod_root):
         ])
         + "\n}"
     )
-    # The Grange, the Yard's overland twin at province capitals: base, roads, market centre, development.
+    # The Grange, the Yard's overland twin at province capitals (2026-12-17, the Grange on employment): the
+    # province's lowest lasting food surplus in levels (location variable pp_gr_cap, kept at the province capital by
+    # scripted_effects/pp_grange_pay.txt from the first two-year sample on), at most `maximum`, never below the levels
+    # standing (the surplus may fall, a standing level is never removed for it). Until 2026-12-17: base 1, roads,
+    # market centre, development, which fitted no province's surplus.
     g = cfg["grange"]
-    body = [add("BASE", g["base"])]
-    for n in range(1, int(g["road_max"] / g["per_road"]) + 1):
-        body.append(when(f"num_roads >= {n}", "ROADS", g["per_road"]))
-    body += [
-        when("is_market_center = yes", "MARKET", g["market_center"]),
-        add("DEVELOPMENT", f"development multiply = {g['development']}"),
-        zero_unless("OR = { is_province_capital = no pp_victualling_yard_site = yes }", "SITE_GRANGE"),
-        clamp("min", "MINIMUM", 0),
+    body = [
+        when("has_variable = pp_gr_cap", "SURPLUS", "var:pp_gr_cap"),
         clamp("max", "MAXIMUM", g["maximum"]),
+        clamp("min", "STANDING", '"location_building_level(building_type:grange)"'),
+        zero_unless("OR = { is_province_capital = no pp_victualling_yard_site = yes }", "SITE_GRANGE"),
     ]
     lines.append("grange_max_level = {\n " + "\n ".join(body) + "\n}")
     path = mod_root / "in_game/common/script_values/pp_victuals_logistics.txt"

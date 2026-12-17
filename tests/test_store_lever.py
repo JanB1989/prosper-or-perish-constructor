@@ -64,44 +64,47 @@ def test_tavern_fills_the_store_from_below_and_follows_the_victuals_price(design
 
 
 def test_grange_packs_a_full_store_and_never_a_lean_one(design: store_lever.Design) -> None:
-    """2026-12-16 (Jan's throughput Grange): a controller packs the store down to the Grange target, 49 - 10.4 x the
-    averaged victuals price stored months between 18 and 26 (25 at the runs' median price 2.30, 18 at their 90th
-    percentile 2.97); the recipe pays at any store, so the profit no longer decides where it stops
-    (tests/test_grange_throughput.py evaluates the script values themselves)."""
+    """2026-12-17 (the Grange on employment): its staffing follows its profit, and the pay of Surplus Sales makes
+    that profit zero at the line (26 stored months) at the runs' median victuals price, 2 months lower per gold of
+    victuals, never below the floor (18) (tests/test_grange_pay.py evaluates the script values themselves)."""
     dig = [design.grange_dig(price) for price in PRICES]
     assert dig == sorted(dig, reverse=True)                                    # dearer victuals: packs deeper
-    for price in (2.3, 2.5, 2.7, 2.9):
-        assert design.grange_dig(price) == pytest.approx(49 - 10.4 * price), price
-    assert design.grange_dig(1.5) == 26 and design.grange_dig(6.0) == 18
-    assert design.grange_dig(2.30) == pytest.approx(25.0, abs=0.1) and design.grange_dig(2.97) == pytest.approx(18.0, abs=0.15)
-    # no store lever on Surplus Sales any more, and the recipe pays at every store from the victuals floor up
+    assert design.grange_dig(2.30) == pytest.approx(26.0, abs=0.15)
+    assert design.grange_dig(2.97) == pytest.approx(24.7, abs=0.15)
+    assert design.grange_dig(20.0) == 18                                       # never below the floor
+    assert design.grange_dig(0.93) > 28
+    # no store lever on Surplus Sales: the pay is the only thing that moves them
     assert design.sales_low == 0 and design.sales_full == 0
-    for months in (0, 6, 12, 18, 24):
-        assert design.grange_profit(months, 0.93) > 0, months
-    # a starving province packs no victuals (the leg alone is short of the fixed costs by the Haulage): its store lies
-    # below every target, so the controller has already run the Grange down to no throughput
-    assert design.grange_profit(0, 20.0, starving=True) == pytest.approx(design.grange_sales - design.grange_fixed)
+    for price in PRICES:
+        dig = design.grange_dig(price)
+        assert design.grange_profit(dig + 0.5, price) > 0 > design.grange_profit(max(dig, design.grange_floor) - 0.5, price)
+    # below the floor no victuals price of the runs pays (highest seen 4.65)
+    for months in (0, 6, 12, 17.9):
+        assert design.grange_profit(months, 4.65) < 0, months
+    # a starving province packs no victuals and sells no surplus
+    assert design.grange_profit(0, 20.0, starving=True) == pytest.approx(-design.grange_fixed)
 
 
 def test_tavern_and_grange_never_pay_at_the_same_store(design: store_lever.Design) -> None:
     for price in PRICES:
         assert design.grange_dig(price) - design.tavern_fill(price) >= 4.0, price          # a quiet band between them
-    # 2026-12-15 (throughput Tavern): no Grange cut on the Tavern; its controller stops a month below the Grange's
-    # line, which pp_tavern_grange_line reads as the Grange target since 2026-12-16 (pp_grange_target_eff)
+    # the Tavern's controller stops pp_grange_tavern_gap months below the Grange's line (2026-12-17)
     assert design.tavern_sales_cut == 0
     values = (MOD_ROOT / "in_game/common/script_values/pp_tavern_throughput.txt").read_text(encoding="utf-8-sig")
-    assert "pp_tavern_grange_line = { value = pp_grange_target_eff }" in values
+    assert "pp_tavern_grange_line = { value = pp_grange_line }" in values
+    assert "subtract = pp_grange_tavern_gap" in values
 
 
-def test_ai_gate_never_stops_a_grange(design: store_lever.Design) -> None:
-    # the gate method (Surplus Sales) passes at every store: the AI weight alone decides where a Grange goes
+def test_ai_gate_passes_where_the_surplus_pays(design: store_lever.Design) -> None:
+    # the gate method (Surplus Sales) passes from the line up and fails below the floor
     threshold = _margin_threshold()
-    assert all(design.grange_gate_margin(months) >= threshold for months in range(25))
+    assert all(design.grange_gate_margin(months) >= threshold for months in range(26, 40))
+    assert all(design.grange_gate_margin(months) < threshold for months in range(18))
 
 
 def test_grange_ai_weight_has_no_price_line(design: store_lever.Design) -> None:
-    """The Grange's ai_construct_weight is the controller's build rule (pp_grange_ai_weight, pp_grange_build_open):
-    no victuals price, no date, no veto on this month's store (2026-12-16)."""
+    """The Grange's ai_construct_weight is the build rule (pp_grange_ai_weight, pp_grange_build_open): no victuals
+    price, no date, no veto on this month's store."""
     text = (ROOT / "blueprints/accepted/buildings/grange.yml").read_text(encoding="utf-8-sig")
     weight = text[text.index("ai_construct_weight"):text.index("# slot 0")]
     assert "add = pp_grange_ai_weight" in weight

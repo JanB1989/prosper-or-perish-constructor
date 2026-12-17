@@ -150,6 +150,11 @@ class Rules:
                         defines[group.key, entry.key] = entry.value
         self.subsistence = float(defines["NLocation", "SUBSISTENCE_AGRICULTURE"])
         self.unsupported = Counter()
+        import json
+
+        # Grange levels the start planner may place per province capital (config/victuals_logistics.json)
+        self.grange_start_maximum = int(json.loads(
+            (repo / "config/victuals_logistics.json").read_text(encoding="utf-8"))["grange"]["start_maximum"])
         # scripted geographies given as plain location lists (load_scripted_geographies), by name
         self.geographies = {}
         self.footprint_classes = cfg["building_footprint"]["classes"]
@@ -434,6 +439,10 @@ class Rules:
             if value is None:
                 raise Unresolved("missing max_levels")
             result = self.value(value, ctx)
+            if ctx.get("initializing") and key == "grange" and gates:
+                # the Grange's cap is the province's lasting food surplus, which the game measures over its first
+                # years; the planner places by the pool's modelled surplus instead, up to the start maximum
+                result = max(result, self.grange_start_maximum)
             if ctx.get("initializing") and key in (
                 "victualling_yard",
                 "purveyors_store",

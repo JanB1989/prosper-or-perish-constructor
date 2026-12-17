@@ -1,0 +1,3 @@
+﻿l_english:
+  STATIC_MODIFIER_NAME_pp_grange_pay: "Surplus Dealers"
+  STATIC_MODIFIER_DESC_pp_grange_pay: "What local dealers pay the [ShowBuildingTypeName('grange')|e]s here for the surplus of the province. They pay well while the [provincial_food|e] is full and still filling, less as it falls towards the months the province keeps for itself, and nothing below them. So the landowners pack only food the province cannot use, and dear [ShowGoodsName('victuals')|e] let them pack a little deeper."

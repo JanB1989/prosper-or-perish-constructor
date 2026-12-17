@@ -1055,8 +1055,9 @@ yard_victuals_per_level = 0.6      # victuals a staffed Grange packs per month (
 harbor_yard_victuals_per_level = 0.45    # victuals a staffed harbour packer makes at the start: the Purveyor's Store (1.4
                                          # shipped grain, no store food; 2026-11-30, Jan: the setup places Stores, the
                                          # Victualling Yard, 0.75, needs a second-age advance); 0.932 until 2026-11-28
-grange_at_start = false           # no Granges at game start (2026-10-03): every store starts far above its rest point;
-                                  # the AI builds Granges where food really piles up (the Grange's ai_construct_weight)
+grange_at_start = true            # 2026-12-17 (the Grange on employment): Granges at game start where a pool feeds
+                                  # itself by yard_surplus_share and its market lacks victuals, at most
+                                  # [victuals_logistics] grange start_maximum levels (false 2026-10-03..12-17)
 # Food deficits (2026-10-03, Jan: farms almost always where they make sense, Taverns only in rare cases): before any
 # Cookshop or Tavern, short pools get tier-0 crop farm levels (best crop by suitability, livestock last), one level at a
 # time over the pool's locations, wherever a level adds at least this much food after its peasants' lost subsistence
@@ -1080,7 +1081,7 @@ cookshop_serve_share = 1.0
 cookshop_drink_food = 0.0          # drink slot Province Food per level (none since 2026-10-03: drinks sell for offset)
 victuals_target = 1.0              # per market: victuals supply >= demand (Taverns + pops) x this; 1.1 until 2026-11-28 (Jan's food set)
 yard_surplus_share = 0.25          # Yards only in pools that feed themselves by more than +25 %
-yard_min_capacity_months = 20.0    # ... and whose store can reach the Grange's band (20 months)
+yard_min_capacity_months = 19.0    # ... and whose store can hold the Grange's floor (18 months) and a month more
 harbor_yard_min_capacity_months = 12.0   # the harbour Yard's band starts lower (break-even about 12 months stored)
 yard_min_level_share = 0.3         # a Yard level once the spare food fills 30 % of one (levels staff partly)
 raw_goods_per_rgo_k = 1.5          # raw food goods per 1,000 RGO workers (nb.eu5 median 1.50; Jan 2026-10-03: stays)
@@ -1577,7 +1578,9 @@ target_months = 3
 # pp_tavern_fare, pp_tavern_sales: the Tavern's internal goods (never traded, like offset), no stock.
 # victuals: no start stock (2026-12-04, Jan, Start food set 3: Taverns lived on it and fed Europe from it); the start
 # food model reads this list (start_simulation.victuals_stock_rule) and counts only the engine's own stock.
-not_goods = ["offset", "logistics", "local_food", "manual_labor", "province_food_sales", "victuals", "pp_tavern_fare", "pp_tavern_sales"]
+# steel: nothing uses it at game start; the model averages a slot over all its methods, so the start Granges
+# (2026-12-17) would ask for the steel of Tin Cans, a sixth-age method.
+not_goods = ["offset", "logistics", "local_food", "manual_labor", "province_food_sales", "victuals", "pp_tavern_fare", "pp_tavern_sales", "steel"]
 
 [location_plan]
 # Location plan (2026-11-07, Jan; plans as town rights since 2026-11-19): the player decides what a location is for.

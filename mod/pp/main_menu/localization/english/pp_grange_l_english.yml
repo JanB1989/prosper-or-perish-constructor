@@ -1,7 +1,7 @@
 ﻿l_english:
 
 # >>> eu5-building-pipeline:grange:localization
-  grange_desc: "When the province has more food in its [Concept('provincial_food', 'food store')|e] than it can use, the landowners at its [province_capital|e] pack that [ShowGoodsName('local_food')|e] into [ShowGoodsName('victuals')|e] and sell them on the market. They pack more while the store stands above the months they keep and less as it falls towards them, so the store settles there. The dearer victuals are, the fewer months they keep."
+  grange_desc: "When the province has more food in its [Concept('provincial_food', 'food store')|e] than it can use, the landowners at its [province_capital|e] pack that [ShowGoodsName('local_food')|e] into [ShowGoodsName('victuals')|e] and sell them on the market. Every working hand packs the same share of food into the same victuals. The landowners take hands on while the store stands full and is still filling, and send them home as it falls towards the months the province keeps for itself. The dearer victuals are, the deeper they pack."
   grange_slot_0: "Packing"
   grange_slot_1: "Haulage"
   grange_slot_2: "Surplus Sales"
@@ -12,7 +12,7 @@
   pp_grange_horse_wagons: "Horse Wagons"
   pp_grange_horse_wagons_desc: "Horse-drawn wagons with iron-shod wheels carry the stores faster and farther than oxen could. They need good horses and tools, but only a few drivers."
   pp_grange_surplus_sales: "Sell the Surplus"
-  pp_grange_surplus_sales_desc: "Besides the packed stores, the landowners sell some grain to local dealers each month, which keeps the house paying while it packs."
+  pp_grange_surplus_sales_desc: "Besides the packed stores, the landowners sell loose grain to local dealers. The dealers pay well while the province's store is full and nothing once it runs low, so the house packs only what the province can spare."
   pp_grange_loose_stores: "Loose Stores"
   pp_grange_loose_stores_desc: "No jars or casks are bought; the food leaves in sacks and heaps, and more of it spoils."
   pp_grange_pottery_jars: "Pottery Jars"

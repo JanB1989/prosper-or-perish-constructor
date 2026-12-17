@@ -36,12 +36,8 @@
     "yard_share": 1.0
   },
   "grange": {
-    "base": 1,
-    "per_road": 0.5,
-    "road_max": 3,
-    "market_center": 4,
-    "development": 0.08,
-    "maximum": 12
+    "maximum": 12,
+    "start_maximum": 3
   },
   "yard_site": {
     "sea_harbor": 0.25,
@@ -79,7 +75,7 @@
     "River road state is read from the navigation map variables updated on completion and destruction.",
     "All coefficients are balance choices; no location is hardcoded as a Tavern or Victualling Yard site.",
     "Victualling Yard sites (2026-09-26): not a cold climate, and natural harbour suitability >= sea_harbor next to real sea (a water neighbour without the river navigation variable) or >= any_harbor anywhere. The engine's harbour value includes river_flowing_through_coast (+0.05 per river size), river ports count as coastal. Fitted on historic ports vs empty regions: 1,205 sites, 85 of 98 historic hubs.",
-    "The Grange is the overland twin: province capitals that are not Yard sites; its cap grows with roads, market centres and development, and its level cost is steep.",
+    "The Grange is the overland twin: province capitals that are not Yard sites; its cap is the province's lowest lasting food surplus in levels (location variable pp_gr_cap, kept by the Stored Food refresh), never below the levels standing; the start planner may place start_maximum levels.",
     "Inland market centres (2026-10-03): a market centre that is not a Yard site may hold a small Yard too: inland_market_center.water levels with river or sea access (is_coastal: river and channel banks count), .land without, plus development x .development, at most .maximum. It ships market grain into victuals, so a dear victuals price reaches the farms of an inland market.",
     "Victualling Yard (2026-10-04, Jan): harbour capacity counts x8 (was x4). The Staple Port carries local_victualling_yard_building_levels = 3 and the Grand Staple Port 8 (in_game/common/town_rights/pp_town_rights.txt, shown on the town right like the marketplace levels); the cap adds that modifier on a Yard site and at a market centre alike. No upper limit since 2026-10-04 (Jan; was 10 on a Yard site, 4 at an inland market centre); an optional maximum key brings it back.",
     "Purveyor's Store (2026-11-30, Jan): the early tier of the Victualling Yard holds purveyors_store.yard_share of the Yard's whole levels on the same site, rounded down, at least 1 wherever the Yard holds one.",

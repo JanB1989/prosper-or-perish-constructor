@@ -6929,7 +6929,7 @@ PP_BUILDING_MAINTENANCE_RULE_ACTIVE: ""
  # pp_grange_l_english.yml
 
 # >>> eu5-building-pipeline:grange:localization
-  grange_desc: "When the province has more food in its [Concept('provincial_food', 'food store')|e] than it can use, the landowners at its [province_capital|e] pack that [ShowGoodsName('local_food')|e] into [ShowGoodsName('victuals')|e] and sell them on the market. They pack more while the store stands above the months they keep and less as it falls towards them, so the store settles there. The dearer victuals are, the fewer months they keep."
+  grange_desc: "When the province has more food in its [Concept('provincial_food', 'food store')|e] than it can use, the landowners at its [province_capital|e] pack that [ShowGoodsName('local_food')|e] into [ShowGoodsName('victuals')|e] and sell them on the market. Every working hand packs the same share of food into the same victuals. The landowners take hands on while the store stands full and is still filling, and send them home as it falls towards the months the province keeps for itself. The dearer victuals are, the deeper they pack."
   grange_slot_0: "Packing"
   grange_slot_1: "Haulage"
   grange_slot_2: "Surplus Sales"
@@ -6940,7 +6940,7 @@ PP_BUILDING_MAINTENANCE_RULE_ACTIVE: ""
   pp_grange_horse_wagons: "Horse Wagons"
   pp_grange_horse_wagons_desc: "Horse-drawn wagons with iron-shod wheels carry the stores faster and farther than oxen could. They need good horses and tools, but only a few drivers."
   pp_grange_surplus_sales: "Sell the Surplus"
-  pp_grange_surplus_sales_desc: "Besides the packed stores, the landowners sell some grain to local dealers each month, which keeps the house paying while it packs."
+  pp_grange_surplus_sales_desc: "Besides the packed stores, the landowners sell loose grain to local dealers. The dealers pay well while the province's store is full and nothing once it runs low, so the house packs only what the province can spare."
   pp_grange_loose_stores: "Loose Stores"
   pp_grange_loose_stores_desc: "No jars or casks are bought; the food leaves in sacks and heaps, and more of it spoils."
   pp_grange_pottery_jars: "Pottery Jars"
@@ -6953,11 +6953,9 @@ PP_BUILDING_MAINTENANCE_RULE_ACTIVE: ""
   victualling_yard_tin_cans_advance: "Tin Cans"
   victualling_yard_tin_cans_advance_desc: "Develop canning and tinning methods that pack victuals in metal containers for longer transport and storage."
 # <<< eu5-building-pipeline:grange:localization
- # pp_grange_throughput_l_english.yml
-  STATIC_MODIFIER_NAME_pp_grange_service: "Packing Pace"
-  STATIC_MODIFIER_DESC_pp_grange_service: "A [ShowBuildingTypeName('grange')|e] packs the food its province cannot use into [ShowGoodsName('victuals')|e] for the market. Packing too little would leave the surplus to spoil in a full store; packing too much would take food the province needs to grow. So each month the province sets how much its Granges pack: more while the [provincial_food|e] stands above the months the Granges keep, less as it falls towards them. The dearer victuals are, the fewer months they keep.\n\nThe number on this line is that monthly setting. It can look very large or very small because it also cancels everything else in the location that speeds up or slows down new buildings, such as privileges, [stability|e] or occupation, so the Granges change their packing by the same step anywhere."
-  STATIC_MODIFIER_NAME_pp_grange_take: "Packed Stores"
-  STATIC_MODIFIER_DESC_pp_grange_take: "The food the [ShowBuildingTypeName('grange')|e]s of this location take from the [provincial_food|e] each month to pack into [ShowGoodsName('victuals')|e]. It follows how much they pack."
+ # pp_grange_pay_l_english.yml
+  STATIC_MODIFIER_NAME_pp_grange_pay: "Surplus Dealers"
+  STATIC_MODIFIER_DESC_pp_grange_pay: "What local dealers pay the [ShowBuildingTypeName('grange')|e]s here for the surplus of the province. They pay well while the [provincial_food|e] is full and still filling, less as it falls towards the months the province keeps for itself, and nothing below them. So the landowners pack only food the province cannot use, and dear [ShowGoodsName('victuals')|e] let them pack a little deeper."
  # pp_great_site_buildings_l_english.yml
   PP_BUILDING_LEVEL_GREAT_SITE: "Resource Site"
  # pp_great_site_expeditions_l_english.yml
@@ -20870,7 +20868,6 @@ PP_RGO_CHIP_HELP: "The raw material this [location|e] produces. Its natural [rgo
  PP_VM_CAP_MARKET: "Market centre"
  PP_VM_CAP_RANK: "[location_rank|e]"
  PP_VM_CAP_TERRAIN: "Land transport difficulty"
- PP_VM_CAP_ROADS: "Roads"
  PP_VM_CAP_HARBOR_CAPACITY: "Harbor capacity"
  PP_VM_CAP_THRESHOLD: "Established harbor trade"
  PP_VM_CAP_MINIMUM: "Minimum"
@@ -20882,6 +20879,8 @@ PP_RGO_CHIP_HELP: "The raw material this [location|e] produces. Its natural [rgo
  PP_VM_CAP_STAPLE_PORT: "Urban rights"
  PP_VM_CAP_WATERWAY: "Great waterway"
  PP_VM_CAP_SITE_GRANGE: "Not a [province_capital|e], or a [ShowBuildingTypeName('victualling_yard')|e] site"
+ PP_VM_CAP_SURPLUS: "Food the province has not needed in ten years"
+ PP_VM_CAP_STANDING: "Levels standing"
  PP_VM_CAP_YARD_LEVELS: "Levels a [ShowBuildingTypeName('victualling_yard')|e] could have here"
  PP_VM_CAP_STORE_SHARE: "Smaller early stores"
  # pp_victuals_modifier_types_l_english.yml

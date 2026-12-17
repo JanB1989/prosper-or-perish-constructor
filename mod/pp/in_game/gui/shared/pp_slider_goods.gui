@@ -24,7 +24,7 @@ template pp_slider_goods_court {
 					autoresize = yes
 					align = left|nobaseline
 					using = Font_Size_Small
-					raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.021505')|2]"
+					raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.02151')|2]"
 				}
 			}
 			hbox = { # livestock
@@ -50,7 +50,7 @@ template pp_slider_goods_court {
 					autoresize = yes
 					align = left|nobaseline
 					using = Font_Size_Small
-					raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.025806')|2]"
+					raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.02581')|2]"
 				}
 			}
 			expand = {}
@@ -100,7 +100,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.021505')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.02151')|2]"
 										}
 									}
 									hbox = { # livestock
@@ -143,7 +143,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.025806')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.02581')|2]"
 										}
 									}
 									hbox = { # horses
@@ -165,7 +165,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.017204')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.0172')|2]"
 										}
 									}
 									hbox = { # fine_cloth
@@ -186,7 +186,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.009558')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00956')|2]"
 										}
 									}
 									hbox = { # wheat
@@ -208,7 +208,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.045161')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.04516')|2]"
 										}
 									}
 									hbox = { # jewelry
@@ -229,7 +229,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.007742')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00774')|2]"
 										}
 									}
 									hbox = { # beeswax
@@ -272,7 +272,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.028674')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.02867')|2]"
 										}
 									}
 									hbox = { # fish
@@ -294,7 +294,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.019355')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.01935')|2]"
 										}
 									}
 									hbox = { # beer
@@ -315,7 +315,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.009677')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00968')|2]"
 										}
 									}
 									hbox = { # fur
@@ -337,7 +337,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.008415')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00842')|2]"
 										}
 									}
 									hbox = { # lumber
@@ -380,7 +380,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.006452')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00645')|2]"
 										}
 									}
 									hbox = { # glass
@@ -401,7 +401,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.005865')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00587')|2]"
 										}
 									}
 									hbox = { # liquor
@@ -423,7 +423,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.005161')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00516')|2]"
 										}
 									}
 									hbox = { # sugar
@@ -444,7 +444,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.004301')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.0043')|2]"
 										}
 									}
 									hbox = { # leather
@@ -466,7 +466,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.004301')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.0043')|2]"
 										}
 									}
 									hbox = { # silk
@@ -487,7 +487,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.003584')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00358')|2]"
 										}
 									}
 									hbox = { # paper
@@ -509,7 +509,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.005865')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00587')|2]"
 										}
 									}
 									hbox = { # pepper
@@ -530,7 +530,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.001518')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00152')|2]"
 										}
 									}
 									hbox = { # saffron
@@ -552,7 +552,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.001518')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00152')|2]"
 										}
 									}
 									hbox = { # porcelain
@@ -573,7 +573,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.002151')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00215')|2]"
 										}
 									}
 									hbox = { # marble
@@ -595,7 +595,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.001518')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00152')|2]"
 										}
 									}
 									hbox = { # books
@@ -616,7 +616,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.001955')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00196')|2]"
 										}
 									}
 									hbox = { # medicaments
@@ -638,7 +638,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.007168')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00717')|2]"
 										}
 									}
 								}
@@ -669,7 +669,7 @@ template pp_slider_goods_court {
 					autoresize = yes
 					align = left|nobaseline
 					using = Font_Size_Small
-					raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.019355')|2]"
+					raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.01935')|2]"
 				}
 			}
 			hbox = { # fine_cloth
@@ -682,7 +682,7 @@ template pp_slider_goods_court {
 					autoresize = yes
 					align = left|nobaseline
 					using = Font_Size_Small
-					raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.014337')|2]"
+					raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.01434')|2]"
 				}
 			}
 			hbox = { # livestock
@@ -745,7 +745,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.019355')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.01935')|2]"
 										}
 									}
 									hbox = { # fine_cloth
@@ -767,7 +767,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.014337')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.01434')|2]"
 										}
 									}
 									hbox = { # livestock
@@ -810,7 +810,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.017204')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.0172')|2]"
 										}
 									}
 									hbox = { # cloth
@@ -831,7 +831,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.015054')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.01505')|2]"
 										}
 									}
 									hbox = { # rice
@@ -874,7 +874,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.032258')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.03226')|2]"
 										}
 									}
 									hbox = { # silk
@@ -896,7 +896,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.008961')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00896')|2]"
 										}
 									}
 									hbox = { # sugar
@@ -917,7 +917,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.008602')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.0086')|2]"
 										}
 									}
 									hbox = { # porcelain
@@ -939,7 +939,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.006452')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00645')|2]"
 										}
 									}
 									hbox = { # masonry
@@ -960,7 +960,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.021505')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.02151')|2]"
 										}
 									}
 									hbox = { # incense
@@ -982,7 +982,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.007742')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00774')|2]"
 										}
 									}
 									hbox = { # fruit
@@ -1003,7 +1003,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.012903')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.0129')|2]"
 										}
 									}
 									hbox = { # elephants
@@ -1025,7 +1025,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.003036')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00304')|2]"
 										}
 									}
 									hbox = { # fur
@@ -1111,7 +1111,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.003036')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00304')|2]"
 										}
 									}
 									hbox = { # paper
@@ -1132,7 +1132,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.005865')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00587')|2]"
 										}
 									}
 									hbox = { # pepper
@@ -1154,7 +1154,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.001518')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00152')|2]"
 										}
 									}
 									hbox = { # saffron
@@ -1175,7 +1175,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.001518')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00152')|2]"
 										}
 									}
 									hbox = { # leather
@@ -1197,7 +1197,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.002151')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00215')|2]"
 										}
 									}
 									hbox = { # furniture
@@ -1218,7 +1218,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.002151')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00215')|2]"
 										}
 									}
 									hbox = { # books
@@ -1240,7 +1240,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.001955')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00196')|2]"
 										}
 									}
 									hbox = { # dyes
@@ -1261,7 +1261,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.001792')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00179')|2]"
 										}
 									}
 								}
@@ -1292,7 +1292,7 @@ template pp_slider_goods_court {
 					autoresize = yes
 					align = left|nobaseline
 					using = Font_Size_Small
-					raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.077419')|2]"
+					raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.07742')|2]"
 				}
 			}
 			hbox = { # silk
@@ -1305,7 +1305,7 @@ template pp_slider_goods_court {
 					autoresize = yes
 					align = left|nobaseline
 					using = Font_Size_Small
-					raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.017921')|2]"
+					raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.01792')|2]"
 				}
 			}
 			hbox = { # fine_cloth
@@ -1318,7 +1318,7 @@ template pp_slider_goods_court {
 					autoresize = yes
 					align = left|nobaseline
 					using = Font_Size_Small
-					raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.009558')|2]"
+					raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00956')|2]"
 				}
 			}
 			expand = {}
@@ -1368,7 +1368,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.077419')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.07742')|2]"
 										}
 									}
 									hbox = { # silk
@@ -1390,7 +1390,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.017921')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.01792')|2]"
 										}
 									}
 									hbox = { # fine_cloth
@@ -1411,7 +1411,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.009558')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00956')|2]"
 										}
 									}
 									hbox = { # porcelain
@@ -1433,7 +1433,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.017204')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.0172')|2]"
 										}
 									}
 									hbox = { # livestock
@@ -1454,7 +1454,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.025806')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.02581')|2]"
 										}
 									}
 									hbox = { # horses
@@ -1476,7 +1476,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.012903')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.0129')|2]"
 										}
 									}
 									hbox = { # cloth
@@ -1497,7 +1497,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.010753')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.01075')|2]"
 										}
 									}
 									hbox = { # jewelry
@@ -1519,7 +1519,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.006452')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00645')|2]"
 										}
 									}
 									hbox = { # furniture
@@ -1540,7 +1540,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.010753')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.01075')|2]"
 										}
 									}
 									hbox = { # fish
@@ -1562,7 +1562,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.025806')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.02581')|2]"
 										}
 									}
 									hbox = { # lacquerware
@@ -1583,7 +1583,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.005161')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00516')|2]"
 										}
 									}
 									hbox = { # wheat
@@ -1605,7 +1605,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.019355')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.01935')|2]"
 										}
 									}
 									hbox = { # tea
@@ -1626,7 +1626,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.006452')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00645')|2]"
 										}
 									}
 									hbox = { # liquor
@@ -1648,7 +1648,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.007742')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00774')|2]"
 										}
 									}
 									hbox = { # beeswax
@@ -1669,7 +1669,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.011385')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.01139')|2]"
 										}
 									}
 									hbox = { # lumber
@@ -1712,7 +1712,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.021505')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.02151')|2]"
 										}
 									}
 									hbox = { # paper
@@ -1734,7 +1734,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.008798')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.0088')|2]"
 										}
 									}
 									hbox = { # books
@@ -1777,7 +1777,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.005161')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00516')|2]"
 										}
 									}
 									hbox = { # leather
@@ -1798,7 +1798,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.002151')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00215')|2]"
 										}
 									}
 									hbox = { # dyes
@@ -1820,7 +1820,7 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.001792')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00179')|2]"
 										}
 									}
 								}
@@ -1854,7 +1854,7 @@ template pp_slider_goods_rest {
 					autoresize = yes
 					align = left|nobaseline
 					using = Font_Size_Small
-					raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue), '(float)0.021505')|2]"
+					raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue), '(float)0.02151')|2]"
 				}
 			}
 			hbox = { # jewelry
@@ -1867,7 +1867,7 @@ template pp_slider_goods_rest {
 					autoresize = yes
 					align = left|nobaseline
 					using = Font_Size_Small
-					raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue), '(float)0.019355')|2]"
+					raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue), '(float)0.01935')|2]"
 				}
 			}
 			hbox = { # silk
@@ -1880,7 +1880,7 @@ template pp_slider_goods_rest {
 					autoresize = yes
 					align = left|nobaseline
 					using = Font_Size_Small
-					raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue), '(float)0.017921')|2]"
+					raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue), '(float)0.01792')|2]"
 				}
 			}
 			expand = {}
@@ -1930,7 +1930,7 @@ template pp_slider_goods_rest {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue), '(float)0.021505')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue), '(float)0.02151')|2]"
 										}
 									}
 									hbox = { # jewelry
@@ -1952,7 +1952,7 @@ template pp_slider_goods_rest {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue), '(float)0.019355')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue), '(float)0.01935')|2]"
 										}
 									}
 									hbox = { # silk
@@ -1973,7 +1973,7 @@ template pp_slider_goods_rest {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue), '(float)0.017921')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue), '(float)0.01792')|2]"
 										}
 									}
 									hbox = { # fur
@@ -2016,7 +2016,7 @@ template pp_slider_goods_rest {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue), '(float)0.021505')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue), '(float)0.02151')|2]"
 										}
 									}
 									hbox = { # wine
@@ -2038,7 +2038,7 @@ template pp_slider_goods_rest {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue), '(float)0.019355')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue), '(float)0.01935')|2]"
 										}
 									}
 									hbox = { # cloth
@@ -2059,7 +2059,7 @@ template pp_slider_goods_rest {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue), '(float)0.010753')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue), '(float)0.01075')|2]"
 										}
 									}
 									hbox = { # glass
@@ -2081,7 +2081,7 @@ template pp_slider_goods_rest {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue), '(float)0.009775')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue), '(float)0.00978')|2]"
 										}
 									}
 									hbox = { # weaponry
@@ -2102,7 +2102,7 @@ template pp_slider_goods_rest {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue), '(float)0.009775')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue), '(float)0.00978')|2]"
 										}
 									}
 									hbox = { # porcelain
@@ -2124,7 +2124,7 @@ template pp_slider_goods_rest {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue), '(float)0.008602')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue), '(float)0.0086')|2]"
 										}
 									}
 									hbox = { # livestock
@@ -2145,7 +2145,7 @@ template pp_slider_goods_rest {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue), '(float)0.017204')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue), '(float)0.0172')|2]"
 										}
 									}
 									hbox = { # wheat
@@ -2167,7 +2167,7 @@ template pp_slider_goods_rest {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue), '(float)0.019355')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue), '(float)0.01935')|2]"
 										}
 									}
 									hbox = { # sugar
@@ -2188,7 +2188,7 @@ template pp_slider_goods_rest {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue), '(float)0.006452')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue), '(float)0.00645')|2]"
 										}
 									}
 									hbox = { # amber
@@ -2210,7 +2210,7 @@ template pp_slider_goods_rest {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue), '(float)0.002805')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue), '(float)0.00281')|2]"
 										}
 									}
 								}
@@ -2241,7 +2241,7 @@ template pp_slider_goods_rest {
 					autoresize = yes
 					align = left|nobaseline
 					using = Font_Size_Small
-					raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_cult_goods').GetValue), '(float)0.100358')|2]"
+					raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_cult_goods').GetValue), '(float)0.10036')|2]"
 				}
 			}
 			hbox = { # marble
@@ -2267,7 +2267,7 @@ template pp_slider_goods_rest {
 					autoresize = yes
 					align = left|nobaseline
 					using = Font_Size_Small
-					raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_cult_goods').GetValue), '(float)0.036866')|2]"
+					raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_cult_goods').GetValue), '(float)0.03687')|2]"
 				}
 			}
 			expand = {}
@@ -2317,7 +2317,7 @@ template pp_slider_goods_rest {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_cult_goods').GetValue), '(float)0.100358')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_cult_goods').GetValue), '(float)0.10036')|2]"
 										}
 									}
 									hbox = { # marble
@@ -2360,7 +2360,7 @@ template pp_slider_goods_rest {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_cult_goods').GetValue), '(float)0.036866')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_cult_goods').GetValue), '(float)0.03687')|2]"
 										}
 									}
 									hbox = { # dyes
@@ -2382,7 +2382,7 @@ template pp_slider_goods_rest {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_cult_goods').GetValue), '(float)0.017921')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_cult_goods').GetValue), '(float)0.01792')|2]"
 										}
 									}
 									hbox = { # glass
@@ -2468,7 +2468,7 @@ template pp_slider_goods_rest {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_cult_goods').GetValue), '(float)0.045541')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_cult_goods').GetValue), '(float)0.04554')|2]"
 										}
 									}
 									hbox = { # fine_cloth
@@ -2489,7 +2489,7 @@ template pp_slider_goods_rest {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_cult_goods').GetValue), '(float)0.007168')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_cult_goods').GetValue), '(float)0.00717')|2]"
 										}
 									}
 									hbox = { # goods_gold
@@ -2511,7 +2511,7 @@ template pp_slider_goods_rest {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_cult_goods').GetValue), '(float)0.002867')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_cult_goods').GetValue), '(float)0.00287')|2]"
 										}
 									}
 									hbox = { # silk
@@ -2532,7 +2532,7 @@ template pp_slider_goods_rest {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_cult_goods').GetValue), '(float)0.007168')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_cult_goods').GetValue), '(float)0.00717')|2]"
 										}
 									}
 									hbox = { # furniture
@@ -2554,7 +2554,7 @@ template pp_slider_goods_rest {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_cult_goods').GetValue), '(float)0.008602')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_cult_goods').GetValue), '(float)0.0086')|2]"
 										}
 									}
 									hbox = { # lead
@@ -2575,7 +2575,7 @@ template pp_slider_goods_rest {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_cult_goods').GetValue), '(float)0.009677')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_cult_goods').GetValue), '(float)0.00968')|2]"
 										}
 									}
 									hbox = { # jewelry
@@ -2597,7 +2597,7 @@ template pp_slider_goods_rest {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_cult_goods').GetValue), '(float)0.003871')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_cult_goods').GetValue), '(float)0.00387')|2]"
 										}
 									}
 									hbox = { # beeswax

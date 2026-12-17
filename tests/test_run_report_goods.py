@@ -193,6 +193,36 @@ def test_consumption_splits_into_minting_slaves_and_orders(tmp_path: Path) -> No
     assert rg.encode_save(flows, rg.Index())["d"]  # every bucket has an index
 
 
+def test_crown_slider_demand_is_split_out_of_temporary(tmp_path: Path) -> None:
+    dataset = _dataset(tmp_path)
+    path = dataset / "tables" / "market_goods" / "playthrough_id=run" / "s1.parquet"
+    # Paris: 3 cloth of temporary demand, 1.5 received; London: 0.2 cloth, all received
+    pl.read_parquet(path).with_columns(pl.Series("demanded_Temporary", [3.0, 0.0, 0.2, 0.0]),
+                                       pl.Series("taken_Temporary", [1.5, 0.0, 0.2, 0.0])).write_parquet(path)
+    folder = dataset / "tables" / rg.SLIDER_MARKETS / "playthrough_id=run"
+    folder.mkdir(parents=True)
+    # Paris' courts spend 10 gold (two court baskets) and its envoys 5; London's court 4 gold, more than the market shows
+    pl.DataFrame({"location_id": [1, 1, 1, 1, 2], "value": [6.0, 4.0, 5.0, 1.0, 4.0],
+                  "name": ["pp_sd_court_europe", "pp_sd_court_east_asia", "pp_sd_diplomatic", "pp_sd_any", "pp_sd_court_europe"]}).write_parquet(folder / "s1.parquet")
+    recipes = _recipes()
+    recipes.slider_baskets = rg.parse_slider_baskets(
+        "pp_sd_court_europe = {\n\tcloth = 0.1\n\tcategory = special_demands\n}\n"
+        "pp_sd_court_east_asia = {\n\tcloth = 0.1\n\tsilk = 0.5\n}\n"
+        "pp_sd_diplomatic = {\n\tcloth = 0.2\n}\npp_other = {\n\tcloth = 9\n}\n")
+    assert set(recipes.slider_baskets["bucket"]) == {"SliderCourt", "SliderDiplomatic"}
+    flows = rg.save_flows(dataset, "run", "s1", recipes)
+    got = {(r, b): (w, x) for r, b, w, x in flows["demand"].filter(pl.col("good_id") == "cloth").select("region", "bucket", "wanted", "received").iter_rows()}
+    assert got[("western_europe", "SliderCourt")] == pytest.approx((1.0, 0.5))  # 10 gold x 0.1, half received
+    assert got[("western_europe", "SliderDiplomatic")] == pytest.approx((1.0, 0.5))
+    assert got[("western_europe", "Temporary")] == pytest.approx((1.0, 0.5))  # what is left is events
+    assert got[("british_isles", "SliderCourt")] == pytest.approx((0.2, 0.2))  # 0.4 asked, the market shows 0.2
+    assert ("british_isles", "Temporary") not in got
+    assert rg.encode_save(flows, rg.Index())["d"]
+    # without baskets the temporary demand stays whole
+    whole = rg.save_flows(dataset, "run", "s1", _recipes())["demand"].filter(pl.col("good_id") == "cloth")
+    assert set(whole["bucket"]) == {"Pops", "Temporary"}
+
+
 def test_market_figures_carry_the_months_stored(tmp_path: Path) -> None:
     """Stock ÷ demand of the typical market per good, in each region and in the world: the median weighted by demand, so a
     full market that hardly uses the good does not lift it, and a good nobody wants has none instead of reading empty."""

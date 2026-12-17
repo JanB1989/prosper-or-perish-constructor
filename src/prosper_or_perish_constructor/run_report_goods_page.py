@@ -416,9 +416,11 @@ GOODS_JS = r"""
     if (!e) return null;
     const xs = IX.saves.map((s, i) => saveTime(i));
     const marker = {silent: true, symbol: 'none', label: {show: false}, lineStyle: {type: 'dashed', color: MUTED, width: 1}, data: [{xAxis: xs[S.s]}]};
+    const SLIDERS = new Set(IX.demand.filter(d => d.id.startsWith('Slider')).map(d => '@' + d.id));
     const seriesOf = (obj, nameOf) => Object.keys(obj).map((k, i) => ({
       type: 'line', name: nameOf(k), stack: 'total', areaStyle: {opacity: 0.85}, lineStyle: {width: 0.6}, showSymbol: false, emphasis: {focus: 'series'},
-      color: k === '_rest' ? '#9a9a96' : PALETTE[i % PALETTE.length], data: obj[k].map((v, j) => [xs[j], v])}));
+      color: k === '_rest' ? '#9a9a96' : SLIDERS.has(k) ? IX.demand.find(d => d.id === k.slice(1)).color : PALETTE[i % PALETTE.length],
+      data: obj[k].map((v, j) => [xs[j], v])}));
     const keyName = k => k === '_rest' ? 'Other' : k.startsWith('@') ? ((IX.demand.find(d => d.id === k.slice(1)) || {}).name || k.slice(1)) :
       (IX.buildings.find(b => b.id === k) || {}).name || k;
     const base = {
@@ -833,7 +835,7 @@ def goods_page_html(run_name: str, years: tuple[int, int]) -> str:
     <section class=card><header><h3>Users</h3><span class=muted id=ccount></span></header><div class=table-wrap id=ctable></div>
       <p class=caption>Buildings (by method) and the other demand of the markets: pops, construction, armies and navies (upkeep and
       new units), roads, minting (gold, silver and copper, by each country's coin law), slaves for slave RGOs, religious orders and
-      government (bureaucracy, colonial charters). Got: what they received ÷ what they wanted.</p></section>
+      government (bureaucracy, colonial charters). Crown: the goods the court, diplomatic and cultural budget sliders buy in the market of each country's capital; events: the rest of the temporary demand. Got: what they received ÷ what they wanted.</p></section>
   </div>
   <section class=card><header><h3>Over the run</h3><div class=views id=timeviews><button type=button>Producers</button><button type=button>Users</button><button type=button>Made, used, price</button><button type=button>Price across markets</button><button type=button>Months across markets</button><button type=button>Fill across markets</button></div></header>
     <div id=time class=chart style="height:400px"></div>

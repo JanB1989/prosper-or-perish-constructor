@@ -69,3 +69,28 @@ def test_colonial_nations_and_player_subjects_are_exempt():
 def test_release_actions_check_the_exemption(action):
     text = (COMMON / "generic_actions" / f"{action}.txt").read_text(encoding="utf-8-sig")
     assert re.search(r"\bpp_enclave_release_exempt = no\b", _block(text, "ai_prerequisite"))
+
+
+@pytest.mark.parametrize("action", ["create_province_subject", "pp_release_enclave_independence"])
+def test_release_is_switched_off(action):
+    """2026-12-17 (Jan): off for now, to see a run without it. The rule itself stays in the files; switching it back on
+    is the two marked lines per action (then turn this test around)."""
+    text = (COMMON / "generic_actions" / f"{action}.txt").read_text(encoding="utf-8-sig")
+    assert re.search(r"^\s*always = no\b", _block(text, "ai_prerequisite"), re.MULTILINE)
+    assert re.search(r"^\tai_tick = never\b", text, re.MULTILINE)
+    assert not re.search(r"^\tai_tick = monthly\b", text, re.MULTILINE)
+
+
+@pytest.mark.parametrize("subject_type", ["pp_vassal", "pp_tributary"])
+def test_no_released_country_takes_the_overlords_capital(subject_type):
+    """The game's own AI releases a dead country from its cores as a subject. In three of seven runs that was Byzantium
+    with Constantinople, the Ottoman capital (79b0e5b6 1437-1442, 606e3392, 589c5242). A subject type's
+    release_country_enabled (root = overlord, scope:target = the country to release) refuses a country with a core on
+    the overlord's capital; samanta and march are vanilla files and stay open."""
+    text = (COMMON / "subject_types" / f"{subject_type}.txt").read_text(encoding="utf-8-sig")
+    assert re.search(r"\bpp_release_leaves_capital = yes\b", _block(text, "release_country_enabled"))
+    body = _block((COMMON / "scripted_triggers" / "pp_enclave_triggers.txt").read_text(encoding="utf-8-sig"),
+                  "pp_release_leaves_capital")
+    assert re.search(r"capital = \{ NOT = \{ is_core_of = scope:target \} \}", body)
+    # an overlord without a capital or a call without a target must not block anything
+    assert re.search(r"limit = \{\s*exists = capital\s*exists = scope:target\s*\}", body)

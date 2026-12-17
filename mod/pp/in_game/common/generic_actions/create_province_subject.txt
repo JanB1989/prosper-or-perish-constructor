@@ -9,6 +9,8 @@
 # union juniors cannot create subjects (pp_cannot_create_subjects); their pieces go through
 # pp_release_enclave_independence. Never for colonial nations or subjects of a player (pp_enclave_release_exempt).
 # The player's action is unchanged.
+# SWITCHED OFF 2026-12-17 (Jan: see a run without it). To switch it back on: remove the "always = no" line in
+# ai_prerequisite and set ai_tick = monthly again (the same two lines in pp_release_enclave_independence.txt).
 create_province_subject = {
 	type = owncountry
 
@@ -25,6 +27,7 @@ create_province_subject = {
 	}
 
 	ai_prerequisite = {
+		always = no # PP: switched off, see the head of the file
 		pp_cannot_create_subjects = no
 		pp_enclave_release_paused = no
 		pp_enclave_release_exempt = no
@@ -272,7 +275,7 @@ create_province_subject = {
 	}
 
 	# PP: vanilla had ai_tick = never and ai_will_do = 0. The province list above holds only pieces the nation lets go.
-	ai_tick = monthly
+	ai_tick = never # PP: switched off, see the head of the file (was monthly)
 	ai_tick_frequency = 60 # every five years (2026-12-15, Jan: it costs 0.66 s a game year; rare is fine)
 	maximum_targets_in_one_tick = 5
 	disallowed_duplicates_of_targets_for_ai = { target_province }

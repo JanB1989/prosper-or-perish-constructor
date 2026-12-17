@@ -60,6 +60,11 @@ REPLACE:tributary = {
 		}
 	}
 
+	# PP (2026-12-17): never a country with a core on the overlord's capital (pp_release_leaves_capital)
+	release_country_enabled = {
+		pp_release_leaves_capital = yes
+	}
+
 	creation_visible = {
 		OR = {
 			government_type = government_type:steppe_horde

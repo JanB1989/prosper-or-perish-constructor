@@ -4,6 +4,8 @@
 # subject of its overlord that it borders, else becomes a new subject of that overlord; a union junior's piece becomes
 # independent. AI only; not offered to players. Never for colonial nations or subjects of a player
 # (pp_enclave_release_exempt).
+# SWITCHED OFF 2026-12-17 (Jan: see a run without it). To switch it back on: remove the "always = no" line in
+# ai_prerequisite and set ai_tick = monthly again (the same two lines in create_province_subject.txt).
 pp_release_enclave_independence = {
 	type = owncountry
 	show_in_gui_list = no
@@ -20,6 +22,7 @@ pp_release_enclave_independence = {
 	}
 
 	ai_prerequisite = {
+		always = no # PP: switched off, see the head of the file
 		pp_cannot_create_subjects = yes
 		pp_enclave_release_paused = no
 		pp_enclave_release_exempt = no
@@ -57,7 +60,7 @@ pp_release_enclave_independence = {
 		}
 	}
 
-	ai_tick = monthly
+	ai_tick = never # PP: switched off, see the head of the file (was monthly)
 	ai_tick_frequency = 60 # every five years (2026-12-15, Jan: it costs 0.66 s a game year; rare is fine)
 	maximum_targets_in_one_tick = 5
 	disallowed_duplicates_of_targets_for_ai = { target_province }

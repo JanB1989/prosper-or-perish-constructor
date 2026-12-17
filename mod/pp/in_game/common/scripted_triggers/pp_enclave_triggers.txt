@@ -81,3 +81,17 @@ pp_enclave_kept_location = {
 		}
 	}
 }
+
+# PP (2026-12-17, Jan), country scope (the overlord), scope:target = the country it may release from its cores (a subject
+# type's release_country_enabled): no country is released that holds a core on its overlord's capital. The game's own
+# AI released Byzantium with Constantinople as an Ottoman vassal in three of seven runs (79b0e5b6, 606e3392, 589c5242):
+# the capital went to the vassal and the Ottoman court moved to Konya, Ankara or Trebizond. The same for players.
+pp_release_leaves_capital = {
+	trigger_if = {
+		limit = {
+			exists = capital
+			exists = scope:target
+		}
+		capital = { NOT = { is_core_of = scope:target } }
+	}
+}

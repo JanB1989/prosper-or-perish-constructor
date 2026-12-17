@@ -164,6 +164,15 @@ number is per run, from each run's own 1341.4.1 save to 1357.4.1.
 
 ## Enclaves (2026-10-12/13)
 
+**Switched off 2026-12-17 (Jan: see a run without it).** Both actions carry `always = no` in `ai_prerequisite` and
+`ai_tick = never`; the rule's triggers and effects stay in the files. Review of that day on three runs and the running
+game: the rule works (cut-off low-control pieces 420-530 without it, 20-50 with it), costs about nothing, and releases
+the same land again and again where its overlord annexes the new subject (365 locations twice or more in one game).
+The vassals that took their overlord's capital (Byzantium with Constantinople under the Ottomans, three of seven runs)
+were not the rule: the game's own AI releases a dead country from its cores as a subject. `pp_vassal` and
+`pp_tributary` now refuse that for a country with a core on the overlord's capital (`release_country_enabled`,
+trigger `pp_release_leaves_capital`; samanta and march are vanilla files and stay open; not tested in game).
+
 Observer run 075b0d4e (1342-1837) ended with 29 nations in 4+ pieces of home land (most in China and Japan). Half of
 their cut-off land had been cut off for 100+ years. Within 25 years only 8 % of cut-off land became a new nation and
 under 7 % reconnected. Cut-off land is badly held (control 0.17 vs 0.43 in the capital's piece, 16 % rebel support vs

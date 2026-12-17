@@ -1,0 +1,160 @@
+# Slider demand (branch slider-demand, Jan 2026-12-17): the gold a country pays on its court, diplomatic and cultural
+# sliders is bought as goods in its capital's market. Each month the pass replays the engine's own bill for every
+# country, takes `goods_share` of it as goods gold and adds it to the capital market's demand, summed over every
+# country whose capital lies in that market. Read by src/prosper_or_perish_constructor/slider_demand.py
+# (`uv run ppc slider-demand apply|check`, part of finalize) and tools/port_vanilla_gui.py (budget cards).
+# Basket shares are shares of the goods gold at default prices (each basket sums to 1). Sources:
+# pp_workspace/ai_econ_study/slider_baskets.md (household accounts, poor relief, gift and patronage records).
+
+[general]
+# How many market ticks one record applies (the pass runs every month: 1 = each month's goods once).
+entry_months = 1
+
+[sliders.court]
+goods_share = 0.5
+# Which court basket a country buys, by the sub-continent of its capital. Not listed = `default_variant`.
+default_variant = "europe"
+variants = { europe = ["western_europe", "eastern_europe", "north_america", "south_america", "southern_africa", "central_africa", "australasia", "pacific_islands"], islamic_indian = ["middle_east", "central_asia", "south_asia", "north_africa", "east_africa", "west_africa"], east_asia = ["east_asia", "north_asia", "south_east_asia"] }
+
+[sliders.diplomatic]
+goods_share = 0.5
+
+[sliders.cultural]
+goods_share = 0.5
+
+# --- Baskets -----------------------------------------------------------------------------------------------------
+# Court, Europe: Spain 1601/1608 provisions, England 1519 household, Avignon kitchen, cellar, wax and cloth.
+[baskets.court_europe]
+wheat = 0.07
+livestock = 0.09
+fish = 0.03
+wine = 0.08
+beer = 0.03
+liquor = 0.02
+sugar = 0.02
+pepper = 0.01
+saffron = 0.01
+horses = 0.08
+leather = 0.02
+cloth = 0.10
+fine_cloth = 0.08
+silk = 0.02
+fur = 0.03
+jewelry = 0.06
+beeswax = 0.06
+lumber = 0.03
+furniture = 0.03
+glass = 0.03
+porcelain = 0.01
+masonry = 0.04
+marble = 0.01
+paper = 0.02
+books = 0.01
+medicaments = 0.01
+
+# Court, Islamic and Indian: Akbar's household c. 1595 (gems, wardrobe, utensils, animals), Ottoman robes of honour.
+[baskets.court_islamic_indian]
+rice = 0.06
+wheat = 0.05
+livestock = 0.09
+sugar = 0.04
+fruit = 0.02
+pepper = 0.01
+saffron = 0.01
+horses = 0.08
+elephants = 0.02
+leather = 0.01
+cloth = 0.07
+fine_cloth = 0.12
+silk = 0.05
+fur = 0.02
+jewelry = 0.15
+beeswax = 0.02
+porcelain = 0.03
+furniture = 0.01
+glass = 0.02
+masonry = 0.03
+marble = 0.02
+paper = 0.02
+books = 0.01
+dyes = 0.01
+incense = 0.03
+
+# Court, East Asia: Qing imperial household, palace silk works and imperial kilns (qualitative sources only).
+[baskets.court_east_asia]
+rice = 0.12
+wheat = 0.03
+livestock = 0.06
+fish = 0.04
+tea = 0.03
+liquor = 0.03
+horses = 0.06
+leather = 0.01
+cloth = 0.05
+fine_cloth = 0.08
+silk = 0.10
+jewelry = 0.05
+beeswax = 0.03
+lumber = 0.03
+porcelain = 0.08
+lacquerware = 0.04
+furniture = 0.05
+masonry = 0.03
+paper = 0.03
+books = 0.02
+dyes = 0.01
+incense = 0.02
+
+# Diplomatic: gifts and entertaining embassies (Venice silks and mirrors, Muscovite sables, Habsburg plate, Ming).
+[baskets.diplomatic]
+fine_cloth = 0.18
+silk = 0.10
+cloth = 0.05
+fur = 0.10
+jewelry = 0.15
+horses = 0.10
+glass = 0.05
+porcelain = 0.04
+weaponry = 0.05
+amber = 0.02
+wine = 0.06
+livestock = 0.04
+wheat = 0.03
+sugar = 0.03
+
+# Cultural: building materials, pigments, gilding, books and tapestries (Chartres, Suleymaniye, Henry VIII).
+[baskets.cultural]
+masonry = 0.14
+stone = 0.06
+marble = 0.10
+lumber = 0.10
+lead = 0.03
+glass = 0.08
+dyes = 0.10
+goods_gold = 0.04
+paper = 0.08
+books = 0.08
+fine_cloth = 0.06
+silk = 0.04
+furniture = 0.04
+jewelry = 0.03
+beeswax = 0.02
+
+# --- Engine rule ---------------------------------------------------------------------------------------------------
+# The bills are the engine's own (EU5 1.4.9/1.4.10 code, pp_workspace/ai_econ_study/slider_demand_engine.md). The
+# constants are read from the game's defines at every build (vanilla, then the mod's overrides), so a patch that
+# changes one changes the replica; a missing define fails the build.
+[engine]
+court_fraction = "NEconomy.COURT_SPENDING_FRACTON"
+diplomatic_fraction = "NEconomy.DIPLOMATIC_SPENDING_FRACTION"
+gov_power_invest = "NEconomy.GOV_POWER_INVEST_FACTOR"
+prestige_invest = "NEconomy.PRESTIGE_INVEST_FACTOR"
+artist_salary = "NEconomy.ARTIST_SALARY_BASE_FACTOR"
+max_government_power = 100
+max_prestige = 100
+
+# --- Cost relief by control ------------------------------------------------------------------------------------------
+# Court and stability cost follow what a crown really collects: court_spending_efficiency and stability_cost_efficiency
+# = control_point - average control (a country at control 0.85 pays as before, at 0.30 the bill is 1 / 1.55).
+[relief]
+control_point = 0.85

@@ -469,6 +469,15 @@ def _build_parser() -> argparse.ArgumentParser:
     art_cmd.add_argument("action", choices=("apply", "check", "pin"),
                          help="apply writes the files; check reports whether they are current and any problem; "
                               "pin records the hashes of the vanilla files the pass copies (after a game update).")
+    slider_demand_cmd = _add_command(
+        subcommands,
+        "slider-demand",
+        "Slider demand from config/slider_demand.toml: the goods baskets the court, diplomatic and cultural sliders buy "
+        "in the capital's market, their shares and names (part of finalize).",
+        _slider_demand,
+    )
+    slider_demand_cmd.add_argument("action", choices=("apply", "check"),
+                                   help="apply writes the files; check reports whether they are current and any problem.")
     ship_build = _add_command(
         subcommands,
         "ship-build",
@@ -1676,6 +1685,27 @@ def _apply_pop_demand(repo: Path, project: Path, mod_root: Path) -> None:
         raise SystemExit("pop demand: " + "; ".join(result.problems))
 
 
+def _slider_demand(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
+    if extra:
+        raise SystemExit("slider-demand does not accept extra arguments.")
+    from prosper_or_perish_constructor import slider_demand
+
+    result = slider_demand.apply(repo, project, _project_mod_root(repo, project), write=args.action == "apply")
+    print(slider_demand.summary(result, args.action))
+    off = args.action == "check" and bool(result.files_changed)
+    return 1 if result.problems or off else 0
+
+
+def _apply_slider_demand(repo: Path, project: Path, mod_root: Path) -> None:
+    """Finalize: the slider demand baskets, shares and names; fatal on a problem."""
+    from prosper_or_perish_constructor import slider_demand
+
+    result = slider_demand.apply(repo, project, mod_root)
+    print(slider_demand.summary(result), flush=True)
+    if result.problems:
+        raise SystemExit("slider demand: " + "; ".join(result.problems))
+
+
 def _ship_build(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
     if extra:
         raise SystemExit("ship-build does not accept extra arguments.")
@@ -2691,6 +2721,7 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
     shown = estate_copay.apply_show(repo, project, mod_root, _copay_vanilla_root(repo, project))  # after the passes that write its sources
     print(f"Estate co-payment: display lines on {shown} sources.", flush=True)
     _apply_art_works(repo, project, mod_root)    # writes text: before loc_replace and loc_languages
+    _apply_slider_demand(repo, project, mod_root)  # writes text: before loc_replace and loc_languages
     from prosper_or_perish_constructor import start_market_stock
 
     print(_start_stock_line(start_market_stock.apply(repo, project, mod_root, vanilla_root(repo, project))), flush=True)

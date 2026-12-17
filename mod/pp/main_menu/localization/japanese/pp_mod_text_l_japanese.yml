@@ -18954,6 +18954,14 @@ PP_RGO_CHIP_HELP: "The raw material this [location|e] produces. Its natural [rgo
   pp_slave_market_market_sales_desc: "A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price."
   slave_market_slot_1: "Market"
 # <<< eu5-building-pipeline:slave_market:localization
+ # pp_slider_demand_l_english.yml
+ pp_sd_court_europe: "Royal Household"
+ pp_sd_court_islamic_indian: "Royal Household"
+ pp_sd_court_east_asia: "Imperial Household"
+ pp_sd_diplomatic: "Diplomatic Gifts"
+ pp_sd_cultural: "Patronage of the Arts"
+ AUTO_MODIFIER_NAME_pp_slider_cost_relief: "Reach of the Crown"
+ AUTO_MODIFIER_DESC_pp_slider_cost_relief: "Our court and our [stability] are paid for from what our officials really collect. Where our [control] is weak, upkeeping them costs us less; where it is firm, more."
  # pp_slider_goods_l_english.yml
   PP_SD_GOODS_COURT: "Each month #V [GetPlayer.MakeScope.Var('pp_sd_court_share').GetValue|0%]#! of the [court_maintenance|e], #V [GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue|2]#!@gold!, buys these goods in the [market|e] of [GetPlayer.GetCapital.GetMarket.GetName]."
   PP_SD_GOODS_DIPLOMATIC: "Each month #V [GetPlayer.MakeScope.Var('pp_sd_dipl_share').GetValue|0%]#! of the [diplomatic_maintenance|e], #V [GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue|2]#!@gold!, buys these goods in the [market|e] of [GetPlayer.GetCapital.GetMarket.GetName]."

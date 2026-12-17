@@ -26,6 +26,15 @@ shortages and market access, so per good one factor for buildings and one for RG
 (least squares of market production on the two recipe totals) and each market's exact total is split by recipe x
 factor. "Output vs recipe" (amount / recipe) is that rough efficiency. Building inputs are split the same way over
 the recipe's input amounts, scaled to what the market's buildings wanted and received.
+
+Crown spending (slider demand, slider_demand.py). The court, diplomatic and cultural sliders buy goods in the market of
+each country's capital. The game books that as temporary demand, in one figure with the demand of events. The save also
+keeps, on every market's centre location, the gold of goods each demand basket asked for this month (dataset table
+`slider_demand_markets`), and one gold of a basket is a fixed list of goods (`goods_demand/pp_slider_demand.txt` of the
+mod the game ran). So per market and good the slider's part = gold x the basket's amount of the good, never more than
+the market's temporary demand for it, and it received the same share of what it wanted as all temporary demand there.
+The three sliders are demand types of their own (`SLIDER_BUCKETS`); what is left of the temporary demand is events.
+Checked on run 22958ba6 (1352, 1442, 1572): the typical market and good is within 2 % of the save's temporary demand.
 """
 
 from __future__ import annotations
@@ -33,6 +42,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import re
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Callable
 
@@ -52,7 +62,7 @@ from prosper_or_perish_constructor.run_report_charts import (
 if TYPE_CHECKING:
     from prosper_or_perish_constructor.run_report import RunData
 
-CACHE_VERSION = "goods-11"
+CACHE_VERSION = "goods-12"
 # What the goods page shows: the counted goods and labour, which it lists as a good of its own (what makes it, which
 # buildings buy it, its price over the markets).
 SHOWN_GOODS = COUNTED_GOODS | {LABOUR_GOOD}
@@ -68,7 +78,10 @@ DEMAND_BUCKETS: tuple[tuple[str, str, str], ...] = (
     ("Minting", "Minting", "#c9a227"),
     ("SlaveRgos", "Slave RGOs", "#8a4f7d"),
     ("Consumption", "Religious orders & government", "#4a3aa7"),
-    ("Temporary", "Temporary", "#9a9a96"),
+    ("SliderCourt", "Crown: court spending", "#f08c2e"),
+    ("SliderDiplomatic", "Crown: diplomatic spending", "#2a78d6"),
+    ("SliderCultural", "Crown: cultural spending", "#e87ba4"),
+    ("Temporary", "Events (temporary)", "#9a9a96"),
     ("Trade", "Exports", "#5fb8c4"),
     ("BurgherTrades", "Burgher trade out", "#00a3a3"),
 )
@@ -77,6 +90,12 @@ DEMAND_BUCKETS: tuple[tuple[str, str, str], ...] = (
 # the slave RGOs (slave_rgo_demands), and the rest is religious orders, bureaucracy and colonial charters.
 MINTED_GOODS = frozenset({"goods_gold", "silver", "copper"})
 SPLIT_BUCKETS = frozenset({"Minting", "SlaveRgos"})  # not columns of market_goods: taken out of Consumption per good
+# The crown sliders' goods, taken out of Temporary per market and good (module docstring): slider -> demand bucket. A
+# demand basket of the mod is `pp_sd_<slider>` or `pp_sd_<slider>_<variant>` (the court has one per court culture).
+SLIDER_BUCKETS = {"court": "SliderCourt", "diplomatic": "SliderDiplomatic", "cultural": "SliderCultural"}
+SLIDER_BASKETS = Path("in_game/common/goods_demand/pp_slider_demand.txt")
+SLIDER_MARKETS = "slider_demand_markets"
+_BASKET_SCHEMA = {"name": pl.String, "bucket": pl.String, "good_id": pl.String, "per_gold": pl.Float64}
 SUPPLY_BUCKETS: tuple[tuple[str, str, str], ...] = (
     ("Trade", "Imports", "#5fb8c4"),
     ("BurgherTrades", "Burgher trade in", "#00a3a3"),
@@ -151,6 +170,9 @@ class Recipes:
         for frame in (self.outputs.sort("method", "good_id"), self.inputs.sort("method", "good_id"), self.workers.sort("building_type")):
             digest.update(frame.write_csv().encode())
         digest.update(json.dumps(self.base_production, sort_keys=True).encode())
+        self.slider_baskets = load_slider_baskets(project)
+        if self.slider_baskets.height:
+            digest.update(self.slider_baskets.sort("name", "good_id").write_csv().encode())
         self.digest = digest.hexdigest()[:12]
 
     def recipe(self, method: str) -> dict[str, list[list[Any]]]:
@@ -159,8 +181,68 @@ class Recipes:
         return {"out": [list(r) for r in out], "in": [list(r) for r in inp]}
 
 
+def parse_slider_baskets(text: str) -> pl.DataFrame:
+    """The demand baskets of `goods_demand/pp_slider_demand.txt`: name, demand bucket, good, goods per gold."""
+    rows = []
+    for name, body in re.findall(r"^(pp_sd_\w+)\s*=\s*\{(.*?)^\}", text, re.S | re.M):
+        slider = next((k for k in SLIDER_BUCKETS if name == f"pp_sd_{k}" or name.startswith(f"pp_sd_{k}_")), None)
+        if slider is None:
+            continue
+        rows += [{"name": name, "bucket": SLIDER_BUCKETS[slider], "good_id": good, "per_gold": float(amount)}
+                 for good, amount in re.findall(r"^\s*(\w+)\s*=\s*(-?[\d.]+)\s*$", body, re.M)]
+    return pl.DataFrame(rows, schema=_BASKET_SCHEMA)
+
+
+def load_slider_baskets(project: Path) -> pl.DataFrame:
+    """The slider demand baskets of the built mod or, when this checkout does not build them, of the deployed mod (the
+    one the game ran). Empty when neither has slider demand."""
+    from eu5_mod_orchestrator.config import load_project_config
+
+    try:
+        config = load_project_config(project)
+    except Exception:  # noqa: BLE001 - no project config, no baskets: the page shows temporary demand whole
+        return pl.DataFrame(schema=_BASKET_SCHEMA)
+    for base in (config.mod_root, config.deploy_target):
+        path = base / SLIDER_BASKETS if base is not None else None
+        if path is not None and path.is_file():
+            return parse_slider_baskets(path.read_text(encoding="utf-8-sig"))
+    return pl.DataFrame(schema=_BASKET_SCHEMA)
+
+
 # --------------------------------------------------------------------------------------------------------
 # One save
+
+
+def split_slider_demand(goods: pl.DataFrame, centres: pl.DataFrame, gold: pl.DataFrame, baskets: pl.DataFrame | None) -> pl.DataFrame:
+    """`goods` (per market and good, with demanded_/taken_Temporary) with the crown sliders' part moved from Temporary
+    into the SLIDER_BUCKETS columns. `centres`: market_id, center_location_id. `gold`: the save's
+    `slider_demand_markets` rows (location_id, name = basket, value = gold of goods this month)."""
+    columns = [f"{side}_{b}" for b in SLIDER_BUCKETS.values() for side in ("demanded", "taken")]
+    goods = goods.with_columns([pl.lit(0.0).alias(c) for c in columns])
+    if baskets is None or baskets.is_empty() or gold.is_empty():
+        return goods
+    asked = (
+        gold.join(centres, left_on="location_id", right_on="center_location_id").join(baskets, on="name")
+        .group_by("market_id", "good_id", "bucket").agg((pl.col("value") * pl.col("per_gold")).sum().alias("asked"))
+        .filter(pl.col("asked") > 0)
+    )
+    if asked.is_empty():
+        return goods
+    wide = asked.pivot(on="bucket", index=["market_id", "good_id"], values="asked").with_columns(
+        [pl.lit(0.0).alias(b) for b in SLIDER_BUCKETS.values() if b not in asked["bucket"].unique()])
+    total = pl.sum_horizontal(list(SLIDER_BUCKETS.values()))
+    wanted_all, taken_all = pl.col("demanded_Temporary").clip(lower_bound=0.0), pl.col("taken_Temporary").clip(lower_bound=0.0)
+    out = goods.drop(columns).join(wide, on=["market_id", "good_id"], how="left").with_columns(
+        pl.col(list(SLIDER_BUCKETS.values())).fill_null(0.0)).with_columns(
+        # never more than the market's temporary demand for the good; received at the same rate as all of it
+        pl.when(total > 0).then(pl.min_horizontal(pl.lit(1.0), wanted_all / total)).otherwise(0.0).alias("_fit"),
+        pl.when(wanted_all > 0).then((taken_all / wanted_all).clip(upper_bound=1.0)).otherwise(0.0).alias("_got"))
+    out = out.with_columns([(pl.col(b) * pl.col("_fit")).alias(f"demanded_{b}") for b in SLIDER_BUCKETS.values()]).with_columns(
+        [(pl.col(f"demanded_{b}") * pl.col("_got")).alias(f"taken_{b}") for b in SLIDER_BUCKETS.values()])
+    return out.with_columns(
+        (pl.col("demanded_Temporary") - pl.sum_horizontal([f"demanded_{b}" for b in SLIDER_BUCKETS.values()])).alias("demanded_Temporary"),
+        (pl.col("taken_Temporary") - pl.sum_horizontal([f"taken_{b}" for b in SLIDER_BUCKETS.values()])).alias("taken_Temporary"),
+    ).drop("_fit", "_got", *SLIDER_BUCKETS.values())
 
 
 def _read(dataset: Path, table: str, playthrough: str, snapshot: str, columns: list[str]) -> pl.DataFrame:
@@ -208,7 +290,8 @@ def save_flows(dataset: Path, playthrough: str, snapshot: str, recipes: Recipes)
     def read(table: str, columns: list[str]) -> pl.DataFrame:
         return _read(dataset, table, playthrough, snapshot, columns)
 
-    buckets = [b for b, _, _ in DEMAND_BUCKETS if b not in SPLIT_BUCKETS]
+    sliders = list(SLIDER_BUCKETS.values())
+    buckets = [b for b, _, _ in DEMAND_BUCKETS if b not in SPLIT_BUCKETS and b not in sliders]
     supplies = [b for b, _, _ in SUPPLY_BUCKETS]
     goods = read("market_goods", [
         "market_id", "good_id", "price", "default_price", "supply", "demand", "stockpile", "supplied_Production",
@@ -220,9 +303,12 @@ def save_flows(dataset: Path, playthrough: str, snapshot: str, recipes: Recipes)
                                    "super_region", "unemployed_peasants"])
     locations = locations.with_columns(pl.when(land_region_expr()).then(pl.col("macro_region")).otherwise(pl.lit(OTHER_REGION)).alias("region"))
     region_of_location = locations.select("location_id", "region")
-    markets = read("markets", ["market_id", "center_location_id"]).join(
+    centres = read("markets", ["market_id", "center_location_id"])
+    markets = centres.join(
         region_of_location.rename({"location_id": "center_location_id"}), on="center_location_id", how="left").select(
         "market_id", pl.col("region").fill_null(OTHER_REGION))
+    goods = split_slider_demand(goods, centres, read(SLIDER_MARKETS, ["location_id", "name", "value"]), getattr(recipes, "slider_baskets", None))
+    buckets = [b for b, _, _ in DEMAND_BUCKETS if b not in SPLIT_BUCKETS]  # the sliders' columns exist from here on
     buildings = read("buildings", ["building_id", "building_type", "location_id", "market_id", "level", "employed"])
     methods = read("building_methods", ["building_id", "production_method"]).rename({"production_method": "method"})
 
@@ -632,6 +718,8 @@ def build_goods_data(run: RunData, dataset: Path, out: Path, recipes: Recipes, *
                 for k, v in r[side].items():
                     peak[k] = max(peak.get(k, 0.0), v)
             top = [k for k, _ in sorted(peak.items(), key=lambda kv: -kv[1])[:8]]
+            # the crown sliders are small next to pops and buildings: always lines of their own, never "Other"
+            top += [k for k in (f"@{b}" for b in SLIDER_BUCKETS.values()) if peak.get(k, 0.0) > 0 and k not in top]
             series = {k: [_sig(r[side].get(k, 0.0)) for r in rows] for k in top}
             rest = [_sig(sum(v for k, v in r[side].items() if k not in top)) for r in rows]
             if any(rest):

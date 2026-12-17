@@ -47,6 +47,9 @@ OWN: dict[str, tuple[str, str, str]] = {
     "food_transition": ("food.html", "Is the pool growing faster than the mouths?",
                         "Victuals per head, the demand they leave unmet, the two store tails and the share of people "
                         "out of subsistence: whether the food pool grows faster than the people eating from it."),
+    "crown_spending": ("budget.html", "Crown spending in the markets",
+                       "The goods the court, diplomatic and cultural budget sliders buy in the market of each country's capital: "
+                       "how much, from which slider, in which part of the world and which goods."),
     "art": ("knowledge.html", "Art", "The works of art of the world: how many stand, of which kind, where, how good, and who holds them."),
 }
 # the world trade page and the towns page (Jan, 2026-12-10: the goods page is per good; what is about all goods together has

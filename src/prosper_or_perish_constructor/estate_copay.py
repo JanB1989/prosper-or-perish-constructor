@@ -909,7 +909,7 @@ def apply(repo: Path, project: Path, mod_root: Path, vanilla_root: Path, weights
         PRIVILEGE_FILE: render_privileges(found, config),
         LOC_FILE: render_loc(found, config) + render_show_loc(found, config),
         SHOW_TYPES_FILE: render_show_types(config),
-        SHOW_ICONS_FILE: render_show_icons(config),
+        SHOW_ICONS_FILE: render_show_icons(config, repo),
     }
     result = Result(keys=len(found.keys), skipped=found.skipped, ungrouped=found.ungrouped,
                     forbidden=len(found.open_to_estates), blocks_written=written, tools=len(config.tools),
@@ -936,12 +936,6 @@ def summary(result: Result) -> str:
             f"({covered}); {result.keys} price keys; {result.tools} tools; {len(result.ungrouped)} in no group; "
             f"{result.forbidden} more buildings closed to estates; {result.blocks_written} mod blocks written; "
             f"{len(result.skipped)} skipped ({result.files_changed} files changed).")
-
-
-# ---------------------------------------------------------------- display lines on the sources (2026-12-17, Jan)
-# The cuts live in auto modifiers, so a privilege, societal value, industry or law showed nothing of them in its own
-# tooltip. Each source now carries display-only lines `pp_cg_show_<group>_<estate>` (modifier types no game rule
-# reads) at the tools
 
 
 # ---------------------------------------------------------------- display lines on the sources (2026-12-17, Jan)
@@ -1118,11 +1112,45 @@ def render_show_types(config: Config) -> str:
     return "".join(out)
 
 
-def render_show_icons(config: Config) -> str:
+# One icon per group, drawn in code (assets/icons/estate_copay/drawings/<group>/draw.py, the subject; drawings/modicon.py,
+# the shared finish with the coin stack): the 64 px PNG is the source, the build writes the game DDS from it.
+ICON_ASSETS = Path("assets/icons/estate_copay")
+ICON_DDS = Path("main_menu/gfx/interface/icons/modifier_types")
+ICON_SIZE = (64, 64)
+
+
+def show_icon_png(group: str) -> Path:
+    return ICON_ASSETS / f"{group}.png"
+
+
+def show_icon_dds(group: str) -> Path:
+    return ICON_DDS / f"pp_cg_show_{group}.dds"
+
+
+def render_show_icons(config: Config, repo: Path) -> str:
     out = [HEADER]
     for group, estate in show_types(config):
-        out.append(f'{show_key(group, estate)} = {{\n\tpositive = "gfx/interface/icons/modifier_types/_default.dds"\n}}\n')
+        icon = show_icon_dds(group) if (repo / show_icon_png(group)).is_file() else ICON_DDS / "_default.dds"
+        path = "gfx/interface/icons/modifier_types/" + icon.name
+        out.append(f'{show_key(group, estate)} = {{\n\tpositive = "{path}"\n\tnegative = "{path}"\n}}\n')
     return "".join(out)
+
+
+def install_show_icons(repo: Path, mod_root: Path, config: Config) -> int:
+    """Writes each group's DDS from its PNG where the DDS is missing or older. Returns the number written."""
+    from prosper_or_perish_constructor.good_icons import write_dds
+
+    written = 0
+    for group in sorted({group for group, _estate in show_types(config)}):
+        png, dds = repo / show_icon_png(group), mod_root / show_icon_dds(group)
+        if not png.is_file():
+            continue
+        if dds.is_file() and dds.stat().st_mtime >= png.stat().st_mtime:
+            continue
+        dds.parent.mkdir(parents=True, exist_ok=True)
+        write_dds(png, dds, ICON_SIZE)
+        written += 1
+    return written
 
 
 def render_show_loc(found: Plan, config: Config) -> str:
@@ -1136,14 +1164,14 @@ def render_show_loc(found: Plan, config: Config) -> str:
         listed = ", ".join(f"[ShowBuildingTypeName('{name}')|e]" for name in names)
         who = ESTATE_NAME[estate]
         lines.append(f' MODIFIER_TYPE_NAME_{show_key(group, estate)}: "{groups[group].name} Cost, Paid by the {who}"\n')
-        lines.append(f' MODIFIER_TYPE_DESC_{show_key(group, estate)}: "The crown pays this much less to build: {listed}.'
-                     f'\\n\\nThe {who} pay that part when a level is ordered. This is the full share: it holds while '
-                     f'they are content and have the gold, shrinks as their satisfaction or purse runs low, and is '
-                     f'nothing while they are unhappy or have no gold to spare. The price follows a change a month or '
-                     f'two late.\\n\\nThe {who} now: '
-                     f"[GetPlayer.MakeScope.ScriptValue('{show_value(estate, 'purse')}')|0] @gold! in their purse, "
-                     f"satisfaction [GetPlayer.MakeScope.ScriptValue('{show_value(estate, 'satisfaction')}')|0%], "
-                     f"they pay [GetPlayer.MakeScope.ScriptValue('pp_cp_{estate}_factor')|0%] of this share now."
+        value = "[GetPlayer.MakeScope.ScriptValue('{}')|{}]".format
+        lines.append(f' MODIFIER_TYPE_DESC_{show_key(group, estate)}: "#T Buildings#!\\n{listed}.'
+                     f'\\n\\nThe {who} pay this share when a level is ordered: all of it while they are content and '
+                     f'have gold to spare, less as either runs low.'
+                     f'\\n\\n#T The {who} now#!'
+                     f"\\nPurse: @gold! #V {value(show_value(estate, 'purse'), '0')}#!"
+                     f"\\nSatisfaction: #V {value(show_value(estate, 'satisfaction'), '0%')}#!"
+                     f"\\nPaying: #V {value(f'pp_cp_{estate}_factor', '0%')}#! of this share"
                      f'"\n')
     return "".join(lines)
 
@@ -1155,4 +1183,5 @@ def apply_show(repo: Path, project: Path, mod_root: Path, vanilla_root: Path) ->
     strip_show(mod_root)
     for relative, text in write_show(mod_root, vanilla_root, config).items():
         (mod_root / relative).write_text(text, encoding="utf-8-sig", newline="\n")
+    install_show_icons(repo, mod_root, config)
     return sum(1 for tool in config.tools if show_target(tool) and show_lines(tool, config))

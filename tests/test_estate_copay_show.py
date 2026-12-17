@@ -125,3 +125,20 @@ def test_display_types_are_read_by_no_rule():
         if path.parent.name in ec.SHOW_FOLDERS:
             continue
         assert "pp_cg_show_" not in path.read_text(encoding="utf-8-sig"), path
+
+
+def test_every_display_line_has_its_own_icon(config):
+    # one drawn icon per group (assets/icons/estate_copay/<group>.png, 64 px), installed as the line's icon for a
+    # positive and a negative value
+    from PIL import Image
+
+    icons = (MOD / ec.SHOW_ICONS_FILE).read_text(encoding="utf-8-sig")
+    for group, estate in ec.show_types(config):
+        png = REPO / ec.show_icon_png(group)
+        assert png.is_file(), f"{group}: no icon drawn ({png.relative_to(REPO)})"
+        with Image.open(png) as image:
+            assert image.size == ec.ICON_SIZE and image.mode == "RGBA", group
+        assert (MOD / ec.show_icon_dds(group)).is_file(), f"{group}: icon not installed"
+        body = _sub_blocks(icons, ec.show_key(group, estate))
+        path = f'"gfx/interface/icons/modifier_types/{ec.show_icon_dds(group).name}"'
+        assert body and f"positive = {path}" in body[0] and f"negative = {path}" in body[0], group

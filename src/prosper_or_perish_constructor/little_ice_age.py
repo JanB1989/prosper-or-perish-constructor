@@ -102,6 +102,7 @@ class Crisis:
     store_low: float = 6.0                     # remedies: stored months below which a struck province may be helped
     aid_taker: float = 3.0                     # food aid: the receiver's store is below this many months
     aid_giver: float = 12.0                    # food aid: the giver's store is above this many months
+    peasant_food_per_loss: float = 0.0         # extra peasant food consumption per percent of harvest lost (failed year)
 
 
 @dataclass
@@ -137,7 +138,8 @@ def load(repo: Path) -> Config:
                     weather={k: (float(v["weight"]), float(v["factor"])) for k, v in c["weather"].items()},
                     weather_repeat=float(c["weather_repeat"]), region=(float(c["region"][0]), float(c["region"][1])),
                     store_low=float(raw["remedies"]["store_low_months"]), aid_taker=float(raw["remedies"]["aid_taker_months"]),
-                    aid_giver=float(raw["remedies"]["aid_giver_months"]))
+                    aid_giver=float(raw["remedies"]["aid_giver_months"]),
+                    peasant_food_per_loss=float(c.get("peasant_food_per_loss", 0.0)))
     if tuple(crisis.weather) != KINDS:
         raise LiaError(f"[crisis.weather] must be {KINDS} in this order")
     return Config(goods=goods, multiplier=read_multipliers(repo), locations=read_locations(repo, float(mod["round"])),
@@ -196,6 +198,10 @@ CRISIS = {
     "pp_lia_cold_seas": ("cold", True),
     "pp_lia_drought": ("dry", False),
 }
+
+
+# the one-year crisis modifiers that are a failed harvest: their peasants eat more that year
+FAILED_YEAR = ("pp_lia_bitter_year", "pp_lia_drought")
 
 
 def modifiers(config: Config) -> dict[str, list[tuple[str, float]]]:
@@ -371,6 +377,8 @@ def modifiers_text(config: Config) -> str:
     for name, lines in modifiers(config).items():
         out += [f"{name} = {{", "\tgame_data = {", "\t\tcategory = location", "\t}"]
         out += [f"\tlocal_{good}_output_modifier = {_fmt(value)}" for good, value in lines]
+        if name in FAILED_YEAR and config.crisis.peasant_food_per_loss:
+            out.append(f"\tlocal_peasants_food_consumption = {_fmt(config.crisis.peasant_food_per_loss)}")
         out += ["}", ""]
     return "\n".join(out)
 

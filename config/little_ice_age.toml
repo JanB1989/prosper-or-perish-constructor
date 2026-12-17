@@ -90,6 +90,11 @@ only_cold_margin = true
 month = 8
 # a drought year costs the driest class of Mann's table
 drought_year_loss = 25.0
+# 2026-12-17 (Jan): a failed harvest also makes the struck location's peasants eat more for that year, one percent
+# per percent of the harvest lost (bitter year at the location's own loss, drought at drought_year_loss); the goods lines
+# stay. Sized against run 79b0e5b6: an average terrible year strikes about 11 % of the world's people, the worst of
+# 20,000 simulated years 20 %.
+peasant_food_per_loss = 0.01
 # a killing frost: the frost crops' share of a bitter year, spread over the years the vines and trees need to bear again
 frost_years = 5
 # cold seas: the fish stay away for some years (Iceland's cod failures ran for years, research_v2 animals note)

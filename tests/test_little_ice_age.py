@@ -208,3 +208,16 @@ def test_event_fires_from_the_yearly_roll_for_players_only() -> None:
     effects = (MOD / lia.EFFECTS).read_text(encoding="utf-8-sig")
     assert re.search(r"limit = \{ is_human = yes any_owned_location = \{ pp_lia_affected_location = yes \} \}\s+"
                      r"trigger_event_non_silently = pp_lia\.1", effects)
+
+
+def test_a_failed_harvest_makes_the_peasants_eat_more(config: lia.Config) -> None:
+    """2026-12-17 (Jan): a bitter year or a drought raises the struck location's peasant food consumption by the
+    harvest it lost (one percent per percent); the frost and sea modifiers do not."""
+    text = lia.modifiers_text(config)
+    blocks = {name: text.split(f"{name} = {{", 1)[1].split("\n}", 1)[0] for name in lia.CRISIS}
+    line = f"local_peasants_food_consumption = {lia._fmt(config.crisis.peasant_food_per_loss)}"
+    assert config.crisis.peasant_food_per_loss == 0.01
+    for name in lia.FAILED_YEAR:
+        assert line in blocks[name], name
+    for name in set(lia.CRISIS) - set(lia.FAILED_YEAR):
+        assert "food_consumption" not in blocks[name], name

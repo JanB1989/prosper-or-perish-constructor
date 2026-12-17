@@ -10,6 +10,7 @@ pp_lia_bitter_year = {
 	local_rice_output_modifier = -0.01078
 	local_maize_output_modifier = -0.01133
 	local_legumes_output_modifier = -0.01053
+	local_peasants_food_consumption = 0.01
 }
 
 pp_lia_killing_frost = {
@@ -40,6 +41,7 @@ pp_lia_drought = {
 	local_wine_output_modifier = -0.009
 	local_olives_output_modifier = -0.01404
 	local_fruit_output_modifier = -0.0105
+	local_peasants_food_consumption = 0.01
 }
 
 pp_lia_cold_gain = {

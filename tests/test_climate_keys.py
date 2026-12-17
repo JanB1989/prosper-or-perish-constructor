@@ -90,6 +90,10 @@ def test_every_world_builder_climate_name_is_defined(known) -> None:
     assert sorted(stale) == []
 
 
+# climate lists that hold the handover's attribute values (matched against the World Builder's location table)
+HANDOVER_VALUE_LISTS = {"cold_margin_climates", "water_limited_climates", "open_land_climates"}   # config/little_ice_age.toml
+
+
 def test_climate_keyed_tables_use_defined_climates(known) -> None:
     keys, values = known
     from prosper_or_perish_constructor.worldbuilder import food_sim, start_simulation
@@ -104,6 +108,8 @@ def test_climate_keyed_tables_use_defined_climates(known) -> None:
                     problems.extend(f"{where} yield_climate: {k}" for k in value if k not in values)
                 elif key == "climate" and isinstance(value, list):
                     problems.extend(f"{where} climate: {k}" for k in value if k not in values)
+                elif key in HANDOVER_VALUE_LISTS and isinstance(value, list):
+                    problems.extend(f"{where} {key}: {k}" for k in value if k not in values)
                 elif "climates" in key and isinstance(value, list):
                     problems.extend(f"{where} {key}: {k}" for k in value if isinstance(k, str) and k not in keys)
                 else:

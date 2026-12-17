@@ -260,7 +260,8 @@ centralization = { value = "centralization_vs_decentralization", side = "left" }
 capital_economy = { value = "capital_economy_vs_traditional_economy", side = "left" }
 
 # Hiring: which artist kind a country gets. weight = base chance; goods = a good made in
-# one of the country's markets adds "bonus"; university = a University in the country adds "bonus".
+# one of the country's markets adds "bonus"; university = a University in the country adds "bonus";
+# society = a Society of Sciences in the country adds that weight (2026-12-17, Jan).
 # Kinds with a vanilla gate (iconographer, metalsmith, calligrapher, storyteller, doctor) keep it.
 [hire.painter]
 weight = 10
@@ -284,6 +285,7 @@ bonus = 10
 weight = 5
 university = true
 bonus = 5
+society = 5
 [hire.jurist]
 weight = 4
 university = true
@@ -292,6 +294,7 @@ bonus = 4
 weight = 3
 university = true
 bonus = 6
+society = 12
 [hire.iconographer]
 weight = 10
 [hire.metalsmith]
@@ -308,6 +311,7 @@ weight = 10
 weight = 3
 goods = ["medicaments"]
 bonus = 4
+society = 5
 
 # Where a commissioned work goes. Chances out of 100; the rest stays in the capital.
 [placement]

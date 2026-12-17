@@ -290,6 +290,8 @@ def test_schooling_buildings_give_spare_room_and_the_ai_builds_them_where_it_is_
         weight = weight[: weight.index("divide = {")]
         for term in terms:
             assert term in weight, (name, term)  # added before the income divide
+        # 2026-12-17 (Jan): the capital's flat weight comes after the divide, so a rich owner still builds there
+        assert "add = pp_capital_education_weight" in text[text.index("divide = {"):], name
     values = VALUES.read_text(encoding="utf-8-sig")
     assert "pp_spare_room_weight_laborers" not in values
     for pop, idle in (("burghers", "0.25"),):
@@ -375,9 +377,11 @@ def test_education_pyramid(schools) -> None:
     # +2 % research per level (2026-11-30, Jan: 1 % was too little), ten points and +80 % at all forty levels
     assert {k: _num(v) for k, v in _values(academy["capital_country_modifier"]).items()} == {
         # 2026-12-11 (Jan): +10 % research a level, the big countries' lever (0.02 before)
-        "research_speed_modifier": 0.06, **{f"global_{pop}_max_literacy": 0.25 for pop in
+        "research_speed_modifier": 0.06, "global_disease_resistance": 0.003, **{f"global_{pop}_max_literacy": 0.25 for pop in
                                             ("nobles", "clergy", "burghers", "peasants", "laborers", "soldiers")}}
-    assert {k: _num(v) for k, v in _values(academy["modifier"]).items()} == {"local_cultural_influence": 0.125}
+    # 2026-12-17 (Jan): literacy speed and promotion speed in the capital
+    assert {k: _num(v) for k, v in _values(academy["modifier"]).items()} == {
+        "local_cultural_influence": 0.125, "local_monthly_literacy": 0.001, "local_pop_promotion_speed": 0.0005}
     upkeep = _values(_blocks(METHODS)["pp_academy_of_sciences_maintenance"])
     assert {k: _num(upkeep[k]) for k in ("books", "paper", "glass", "tools")} == {
         "books": 0.25, "paper": 0.25, "glass": 0.25, "tools": 0.1}
@@ -417,7 +421,7 @@ def test_society_cap_is_twice_two_levels_per_three_universities_at_most_forty_on
     assert "limit = { is_capital = yes }" in walk                       # the walk runs for the capital only
     assert "has_building = building_type:university } add = 2" in walk  # two per University site
     # 2026-12-11 (Jan): two levels per University site, at most forty (2 x floor(2 x sites / 3) until then)
-    assert "divide" not in walk and "multiply" not in walk and walk.endswith("max = 40 }")
+    assert "divide" not in walk and "multiply" not in walk and walk.endswith("max = 30 }")  # 2026-12-17 (Jan): thirty (forty before)
     # one level at a time: the cap is the levels standing + 1 (a level under construction counts against it)
     top = _text(VALUES, "pp_academy_of_sciences_max_level")
     assert 'max = { desc = "PP_BUILDING_LEVEL_ONE_AT_A_TIME" value = this.pp_academy_next_level }' in top
@@ -437,9 +441,9 @@ def test_society_price_rises_with_every_level() -> None:
     academy = _values(_blocks(SCHOOLS)["pp_academy_of_sciences"])
     assert "expensive" not in academy                                  # its own price, not the age's expensive one
     # engine: multiplier = 1 + increase_per_level_cost x levels standing (private construction_efficiency_140.md)
-    prices = [round(first * (1 + step * standing)) for standing in range(40)]
+    prices = [round(first * (1 + step * standing)) for standing in range(30)]  # thirty levels since 2026-12-17
     assert all(b > a for a, b in zip(prices, prices[1:]))
-    assert prices[9] == 13800 and prices[-1] == 49800 and sum(prices) == 1056000
+    assert prices[9] == 13800 and prices[-1] == 37800 and sum(prices) == 612000
     # the AI weight reads the same price
     text = _text(VALUES, "pp_academy_next_price")
     assert text == f"{{ value = this.pp_academy_levels multiply = {step:g} add = 1 multiply = {first:g} }}"

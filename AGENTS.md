@@ -1562,6 +1562,17 @@ Jan: "we reduce ship prices. Make them fair, there should be upgrades ... in con
   Same day: the Society's advance sits under Global Trade in age 4 (Scientific Revolution, age 5, before): the large
   countries of that run hold the Global Trade root 1617-1627 (England, France, Castile), Brandenburg 1677, Sweden 1712,
   against 1692-1732 for the old place; history: Lincei 1603, Royal Society 1660, Paris 1666, Berlin 1700, Stockholm 1739.
+- **Society of Sciences local effects, cap 30, capital education weight (2026-12-17, Jan; not tested in game).** In
+  the 1797 save of game 22958ba6 London (482k people) held 21 Society levels and no Library level, so no University
+  could stand there (it needs four Library levels); 174k of its 407k peasants were idle with no idle burgher or
+  laborer. Cause read from the script, not hook-verified: the Library's and University's weights are divided by the
+  owner's income and nothing prefers the capital. Now `pp_capital_education_weight` (300 in the owner's capital) is
+  added AFTER the income divide on the Village School, Trade School, Library and University. Society: at most thirty
+  levels (forty; all thirty cost 612,000 gold); per staffed level in the capital literacy speed 0.001 and promotion
+  speed 0.0005, country-wide disease resistance 0.003; a country with a Society hires more scientists, philosophers
+  and doctors as artists (`society` in `[hire.*]`, `config/art_types.toml`). Jan left out: estate literacy caps in the
+  capital, Institution Promotion (`promote_institution_chance`; trade carries institutions). Found and not changed:
+  Societies taken with conquered capitals stand without effect and pay upkeep (England: Cologne 4, Aachen 2, Liege 2).
 - **Society of Sciences half steps (2026-11-29, Jan; not tested in game; replaces the numbers above).** Run 0f0a5482:
   5 levels in the world at 10,000 x n. Jan's rule: half the effect per level, twice the levels and everything that
   feeds the cap, so each step is half as large and the full build-out gives the same; the price is cut to what the AI

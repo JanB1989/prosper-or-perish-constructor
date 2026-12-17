@@ -35,6 +35,7 @@ REPLACE:library = {
 		value = pp_library_ai_weight
 		add = { value = pp_spare_room_weight_burghers multiply = 0.5 } # spare room (2026-11-27): a small share of it here
 		divide = { value = scope:owner.monthly_income_total add = 10 }
+		add = pp_capital_education_weight # 2026-12-17 (Jan): the capital builds its schools, whatever the owner's income
 	}
 
 	# No allow: vanilla 1.4's only allow forbids a library in Cordoba next to library_cordoba, a building of the
@@ -97,6 +98,7 @@ REPLACE:university = {
 		value = pp_university_ai_weight
 		add = pp_spare_room_weight_burghers # spare room (2026-11-27): the University gives the most of it
 		divide = { value = scope:owner.monthly_income_total add = 10 }
+		add = pp_capital_education_weight # 2026-12-17 (Jan): the capital builds its schools, whatever the owner's income
 	}
 
 	forbidden_for_estates = yes

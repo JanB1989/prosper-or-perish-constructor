@@ -5,7 +5,6 @@
   maize_farm_desc: "Households plant maize in hills worked with the hoe. When the province's [Concept('provincial_food', 'food store')|e] is high, it produces more goods for the market; when the store is low, it produces more [ShowGoodsName('local_food')|e] and fewer goods for the market."
   maize_farm_slot_0: "Fields"
   maize_farm_slot_1: "Cultivation"
-  maize_farm_slot_2: "Provisioning"
   pp_maize_farm_base: "Fields"
   pp_maize_farm_base_desc: "The fields themselves: what the sown land yields with plain work before any improved husbandry."
   pp_maize_farm_no_cultivation: "No Cultivation"

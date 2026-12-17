@@ -24,7 +24,10 @@ The slot is never the last one: the AI's profit margin check reads the last meth
 
 ``[labour_threshold]`` in constructor.toml holds the prices and one row per building (group, median profit). The
 finalize step of ``ppc build`` / ``ppc sync`` writes the slot into the block that owns each building in the compiled
-mod, between marker lines, and the method texts into one localization file.
+mod, between marker lines, and the method texts into one localization file. The slot goes before the building's last
+slot, so the game's slot names (``<building>_slot_<n>``, by position) move with it: the same file names the new slot
+Hired Hands and gives the last slot the name its position had before; the old line is taken out of the English file
+that had it (2026-12-17, Discord: ``cattle_farm_slot_3`` had no name and Hired Hands read "Provisioning").
 tests/test_labour_threshold.py checks the compiled mod. Sizing: pp_workspace/labour_study/threshold_model.py.
 """
 
@@ -35,7 +38,7 @@ from pathlib import Path
 import re
 import tomllib
 
-from prosper_or_perish_constructor.building_footprint import _depth_zero_opens, _read, owner_blocks
+from prosper_or_perish_constructor.building_footprint import _INJECT_MODES, _depth_zero_opens, _read, owner_blocks
 
 CONFIG_SECTION = "labour_threshold"
 BEGIN, END = "# >>> labour_threshold", "# <<< labour_threshold"
@@ -71,6 +74,7 @@ class ThresholdResult:
     written: list[str] = field(default_factory=list)
     not_in_mod: list[str] = field(default_factory=list)
     files_changed: int = 0
+    slot_index: dict[str, int] = field(default_factory=dict)  # building -> position of its Hired Hands slot
 
 
 def load_config(project: Path) -> ThresholdConfig:
@@ -168,20 +172,76 @@ def apply(repo: Path, mod_root: Path, project: Path, vanilla_root: Path) -> Thre
         text = original
         for block, building in sorted(items, key=lambda item: -item[0].open):
             body = text[block.open + 1: block.close]
+            if block.mode not in _INJECT_MODES:  # an INJECT's slots follow vanilla's: their positions are not known here
+                result.slot_index[building.key] = len(top_level_slots(_MARKED_RE.sub("", body))) - 1
             text = text[: block.open + 1] + with_slot(body, config, building) + text[block.close:]
         if text != original:
             path.write_text(text, encoding="utf-8-sig", newline="\n")
             result.files_changed += 1
-    write_localization(mod_root, config, result.written)
+    write_localization(mod_root, config, result.written, slot_labels(mod_root, vanilla_root, result.slot_index))
     return result
 
 
-def write_localization(mod_root: Path, config: ThresholdConfig, buildings: list[str]) -> None:
+_LOC_LINE = r"^[ \t]*{key}:(?P<rest>[^\n]*)\n?"
+
+
+def _english_files(root: Path) -> list[Path]:
+    folder = root / "main_menu/localization/english"
+    return sorted(folder.rglob("*.yml")) if folder.is_dir() else []
+
+
+def slot_labels(mod_root: Path, vanilla_root: Path, slot_index: dict[str, int]) -> dict[str, str]:
+    """Slot name lines (key -> the text after ``key:``) for the positions the Hired Hands slot moved: the new slot is
+    Hired Hands, the slot after it (the old last one) takes the name its position had. That name is taken out of the
+    mod's English file that had it (a blueprint render block or a hand-written file; else this file's own line from
+    the last build, the line loc_replace moved, or vanilla's text)."""
+    if not slot_index:
+        return {}
+    own = mod_root / LOC_FILE
+    replaced = mod_root / "main_menu/localization/replace/english/pp_vanilla_overrides_l_english.yml"
+    found: dict[str, str] = {}
+    wanted = {f"{b}_slot_{k}": f"{b}_slot_{k + 1}" for b, k in slot_index.items()}
+    for path in _english_files(mod_root):
+        if path == own:
+            continue
+        text = _read(path)
+        new = text
+        for old in wanted:
+            pattern = re.compile(_LOC_LINE.format(key=re.escape(old)), re.MULTILINE)
+            m = pattern.search(new)
+            if m:
+                found[old] = m.group("rest").rstrip()
+                new = pattern.sub("", new)
+        if new != text:
+            path.write_text(new, encoding="utf-8-sig", newline="\n")
+
+    def lookup(path: Path, key: str) -> str | None:
+        if not path.is_file():
+            return None
+        m = re.search(_LOC_LINE.format(key=re.escape(key)), _read(path), re.MULTILINE)
+        return m.group("rest").rstrip() if m else None
+
+    vanilla_text = "\n".join(_read(p) for p in _english_files(vanilla_root) + _english_files(vanilla_root / "game"))
+    labels: dict[str, str] = {}
+    for old, new in sorted(wanted.items()):
+        rest = found.get(old) or lookup(own, new) or lookup(replaced, new)
+        if rest is None:
+            m = re.search(_LOC_LINE.format(key=re.escape(old)), vanilla_text, re.MULTILINE)
+            rest = m.group("rest").rstrip() if m else None
+        labels[old] = f' "{METHOD_NAME}"'
+        if rest:
+            labels[new] = rest
+    return labels
+
+
+def write_localization(mod_root: Path, config: ThresholdConfig, buildings: list[str], slots: dict[str, str] | None = None) -> None:
     lines = ["l_english:"]
     for key in sorted(buildings):
         name = method_name(config, key)
         lines.append(f' {name}: "{METHOD_NAME}"')
         lines.append(f' {name}_desc: "{METHOD_DESC}"')
+    for key, rest in sorted((slots or {}).items()):
+        lines.append(f" {key}:{rest}")
     path = mod_root / LOC_FILE
     path.parent.mkdir(parents=True, exist_ok=True)
     text = "\n".join(lines) + "\n"

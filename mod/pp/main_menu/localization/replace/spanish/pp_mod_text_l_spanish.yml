@@ -150,7 +150,7 @@
  MAPMODE_WINTER: "#T Maximum Winter Severity#!\nThe maximum winter level assigned by local climate. Seasonal weather varies over the year."
  mapmode_winter_name: "Maximum Winter Severity"
  market_village_slot_0: "[ShowBuildingTypeName('market_village')|e] Work"
- market_village_slot_1: "Market"
+ market_village_slot_1: "Hired Hands"
  MODIFIER_TYPE_DESC_global_max_rgo_size_modifier: "This impacts the maximum size of all [rgo|e] in a [country|e]. In Prosper or Perish an RGO keeps the levels it starts with and never grows, so a larger maximum size raises the maximum level of mining, quarrying, fishing and forestry [buildings|e] in its [locations|e] instead."
  MODIFIER_TYPE_DESC_global_max_rgo_size_modifier_in_non_rural: "This impacts the maximum size of [rgo|e] in [towns_and_cities|e] in a [country|e]. In Prosper or Perish an RGO keeps the levels it starts with and never grows, so a larger maximum size raises the maximum level of mining, quarrying, fishing and forestry [buildings|e] in those [locations|e] instead."
  MODIFIER_TYPE_DESC_global_max_rgo_size_modifier_in_rural: "This impacts the maximum size of [rgo|e] in [rural_locations|e] in a [country|e]. In Prosper or Perish an RGO keeps the levels it starts with and never grows, so a larger maximum size raises the maximum level of mining, quarrying, fishing and forestry [buildings|e] in those [locations|e] instead."

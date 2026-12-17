@@ -2593,7 +2593,11 @@ lateralview = {
 															}
 														}
 
-														using = pp_slider_goods_court
+														vbox = {
+															layoutpolicy_horizontal = expanding
+															ignoreinvisible = yes
+															using = pp_slider_goods_court
+														}
 													}
 												}
 											}
@@ -2938,7 +2942,11 @@ lateralview = {
 															}
 														}
 
-														using = pp_slider_goods_rest
+														vbox = {
+															layoutpolicy_horizontal = expanding
+															ignoreinvisible = yes
+															using = pp_slider_goods_rest
+														}
 													}
 												}
 											}

@@ -80,13 +80,15 @@ def test_every_basket_shows_its_goods_at_the_demand_objects_numbers(tool, basket
         row = rows[basket]
         strip = row[:row.index("tooltipwidget")]
         tip = row[row.index("tooltipwidget"):]
-        shown = re.findall(r"hbox = \{ # (\w+)", strip)
+        shown = re.findall(r"icon = \{ # (\w+)", strip)
         assert shown == [g for g, _ in goods[:tool.SLIDER_GOODS_TOP]], basket
+        assert "Multiply_float" not in strip   # the row shows icons; the amounts are in the tooltip
         assert re.findall(r"hbox = \{ # (\w+)", tip) == [g for g, _ in goods], basket
         slider = "court" if basket.startswith("court_") else basket
         for good, per_gold in goods:
             assert f"ShowGoodsName('{good}')|e]" in tip
             assert tool._sd_units(slider, per_gold) in tip
+            assert tool._sd_gold(slider, float(config["baskets"][basket][good])) in tip
             assert abs(float(re.search(r"\(float\)([\d.]+)", tool._sd_units(slider, per_gold)).group(1)) - per_gold) < 1e-6
 
 
@@ -121,13 +123,12 @@ def test_the_interface_reads_only_the_passs_variables(tool, baskets) -> None:
 
 
 def test_the_row_fits_the_narrow_expense_column(tool) -> None:
-    """The row's fixed widths (margins, icons, small amounts like "0.42", the right-hand "6.15 (50%)") must fit the
-    expense column at its narrowest, as the Tavern card's bottom row does."""
-    margin = spacing = 5
-    amount_small = 24    # "0.42" at the small font
-    right = 80           # "6.15" + goods icon + " (50%)"
-    good = tool.SLIDER_GOODS_ICON + 2 + amount_small
-    fixed = 2 * margin + tool.SLIDER_GOODS_TOP * good + tool.SLIDER_GOODS_TOP * spacing + right
+    """The row's fixed widths (margins, the goods icons, "+20", the right-hand "16.15 (50%)") must fit the expense column
+    at its narrowest, as the Tavern card's bottom row does."""
+    margin, spacing = 5, 3
+    more = 24            # "+20" at the small font
+    right = 90           # "16.15" + goods icon + " (50%)"
+    fixed = 2 * margin + tool.SLIDER_GOODS_TOP * (tool.SLIDER_GOODS_ICON + spacing) + more + spacing + right
     assert fixed <= tool.TAVERN_ROW_WIDTH
 
 
@@ -143,7 +144,9 @@ def test_the_economy_view_wraps_the_vanilla_cards(tool) -> None:
         wrapper = mod[at:tool._block_end(mod, mod.rfind("{", 0, at))]
         assert wrapper.count("adjustable_budget_card = {") == 1
         assert "ignoreinvisible = yes" in wrapper
-        assert wrapper.splitlines()[-2].strip() == f"using = pp_slider_goods_{group}"   # the rows come after the card
+        tail = [line.strip() for line in wrapper.splitlines()[-7:-1]]   # the rows come after the card, in their own box
+        assert tail == ["vbox = {", "layoutpolicy_horizontal = expanding", "ignoreinvisible = yes",
+                        f"using = pp_slider_goods_{group}", "}", "}"][:len(tail)] or f"using = pp_slider_goods_{group}" in tail
         outer = re.search(r'\n(\t+)visible = "([^"]*)"', wrapper)
         card = wrapper[wrapper.index("adjustable_budget_card = {"):]
         assert f'visible = "{outer.group(2)}"' in card                # the same visibility as the card

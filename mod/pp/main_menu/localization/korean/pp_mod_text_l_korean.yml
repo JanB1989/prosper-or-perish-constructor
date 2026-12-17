@@ -18963,9 +18963,9 @@ PP_RGO_CHIP_HELP: "The raw material this [location|e] produces. Its natural [rgo
  AUTO_MODIFIER_NAME_pp_slider_cost_relief: "Reach of the Crown"
  AUTO_MODIFIER_DESC_pp_slider_cost_relief: "Our court and our [stability] are paid for from what our officials really collect. Where our [control] is weak, upkeeping them costs us less; where it is firm, more."
  # pp_slider_goods_l_english.yml
-  PP_SD_GOODS_COURT: "Each month #V [GetPlayer.MakeScope.Var('pp_sd_court_share').GetValue|0%]#! of the [court_maintenance|e], #V [GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue|2]#!@gold!, buys these goods in the [market|e] of [GetPlayer.GetCapital.GetMarket.GetName]."
-  PP_SD_GOODS_DIPLOMATIC: "Each month #V [GetPlayer.MakeScope.Var('pp_sd_dipl_share').GetValue|0%]#! of the [diplomatic_maintenance|e], #V [GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue|2]#!@gold!, buys these goods in the [market|e] of [GetPlayer.GetCapital.GetMarket.GetName]."
-  PP_SD_GOODS_CULTURAL: "Each month #V [GetPlayer.MakeScope.Var('pp_sd_cult_share').GetValue|0%]#! of the [cultural_maintenance|e], #V [GetPlayer.MakeScope.Var('pp_sd_cult_goods').GetValue|2]#!@gold!, buys these goods in the [market|e] of [GetPlayer.GetCapital.GetMarket.GetName]."
+  PP_SD_GOODS_COURT: "Each month #V [GetPlayer.MakeScope.Var('pp_sd_court_share').GetValue|0%]#! of the [court_maintenance|e], #V [GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue|2]#!@gold!, buys these goods in our capital's [market|e], #V [GetPlayer.GetCapital.GetMarket.GetName]#!."
+  PP_SD_GOODS_DIPLOMATIC: "Each month #V [GetPlayer.MakeScope.Var('pp_sd_dipl_share').GetValue|0%]#! of the [diplomatic_maintenance|e], #V [GetPlayer.MakeScope.Var('pp_sd_dipl_goods').GetValue|2]#!@gold!, buys these goods in our capital's [market|e], #V [GetPlayer.GetCapital.GetMarket.GetName]#!."
+  PP_SD_GOODS_CULTURAL: "Each month #V [GetPlayer.MakeScope.Var('pp_sd_cult_share').GetValue|0%]#! of the [cultural_maintenance|e], #V [GetPlayer.MakeScope.Var('pp_sd_cult_goods').GetValue|2]#!@gold!, buys these goods in our capital's [market|e], #V [GetPlayer.GetCapital.GetMarket.GetName]#!."
  # pp_specialization_town_rights_l_english.yml
   pp_one_specialization_tt: "The town holds no other production specialization"
   pp_cloth_rights_line_tt: "At least #V [ShowNamedValue('pp_cloth_rights_line_levels')|0]#! [ShowGoodsName('cloth')] production [building|e] levels in the town"

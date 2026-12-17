@@ -64,6 +64,19 @@ pp_cp_nobles_factor = {
 	}
 }
 
+# Country scope, 0..1: the nobles' factor as the last monthly refresh found it (pp_cp_f_nobles =
+# factor + 100, set by pp_cp_refresh_shares); the live factor before the first refresh. The price cuts read this.
+pp_cp_nobles_share = {
+	if = {
+		limit = { has_variable = pp_cp_f_nobles }
+		value = var:pp_cp_f_nobles
+		subtract = 100
+	}
+	else = {
+		value = pp_cp_nobles_factor
+	}
+}
+
 # Country scope: what the clergy can give right now (their purse above the reserve).
 pp_cp_clergy_gold = {
 	value = 0
@@ -98,6 +111,19 @@ pp_cp_clergy_factor = {
 			min = 0
 			max = 1
 		}
+	}
+}
+
+# Country scope, 0..1: the clergy' factor as the last monthly refresh found it (pp_cp_f_clergy =
+# factor + 100, set by pp_cp_refresh_shares); the live factor before the first refresh. The price cuts read this.
+pp_cp_clergy_share = {
+	if = {
+		limit = { has_variable = pp_cp_f_clergy }
+		value = var:pp_cp_f_clergy
+		subtract = 100
+	}
+	else = {
+		value = pp_cp_clergy_factor
 	}
 }
 
@@ -138,6 +164,19 @@ pp_cp_burghers_factor = {
 	}
 }
 
+# Country scope, 0..1: the burghers' factor as the last monthly refresh found it (pp_cp_f_burghers =
+# factor + 100, set by pp_cp_refresh_shares); the live factor before the first refresh. The price cuts read this.
+pp_cp_burghers_share = {
+	if = {
+		limit = { has_variable = pp_cp_f_burghers }
+		value = var:pp_cp_f_burghers
+		subtract = 100
+	}
+	else = {
+		value = pp_cp_burghers_factor
+	}
+}
+
 # Country scope: what the peasants can give right now (their purse above the reserve).
 pp_cp_peasants_gold = {
 	value = 0
@@ -172,6 +211,19 @@ pp_cp_peasants_factor = {
 			min = 0
 			max = 1
 		}
+	}
+}
+
+# Country scope, 0..1: the peasants' factor as the last monthly refresh found it (pp_cp_f_peasants =
+# factor + 100, set by pp_cp_refresh_shares); the live factor before the first refresh. The price cuts read this.
+pp_cp_peasants_share = {
+	if = {
+		limit = { has_variable = pp_cp_f_peasants }
+		value = var:pp_cp_f_peasants
+		subtract = 100
+	}
+	else = {
+		value = pp_cp_peasants_factor
 	}
 }
 
@@ -466,95 +518,96 @@ pp_cg_scale_sv_inward = { value = societal_value:outward_vs_inward multiply = 0.
 pp_cg_scale_sv_offensive = { value = societal_value:offensive_vs_defensive multiply = -0.01 min = 0 max = 1 }
 pp_cg_scale_sv_defensive = { value = societal_value:offensive_vs_defensive multiply = 0.01 min = 0 max = 1 }
 
-# Country scope, one per tool and paying estate: the size of the tool's cuts (the tool's own scale x the estate's factor).
-pp_cg_scale_sv_serfdom_nobles = { value = pp_cg_scale_sv_serfdom multiply = pp_cp_nobles_factor }
-pp_cg_scale_sv_free_subjects_nobles = { value = pp_cg_scale_sv_free_subjects multiply = pp_cp_nobles_factor }
-pp_cg_scale_sv_free_subjects_burghers = { value = pp_cg_scale_sv_free_subjects multiply = pp_cp_burghers_factor }
-pp_cg_scale_sv_aristocracy_nobles = { value = pp_cg_scale_sv_aristocracy multiply = pp_cp_nobles_factor }
-pp_cg_scale_sv_plutocracy_burghers = { value = pp_cg_scale_sv_plutocracy multiply = pp_cp_burghers_factor }
-pp_cg_scale_sv_capital_economy_burghers = { value = pp_cg_scale_sv_capital_economy multiply = pp_cp_burghers_factor }
-pp_cg_scale_sv_capital_economy_nobles = { value = pp_cg_scale_sv_capital_economy multiply = pp_cp_nobles_factor }
-pp_cg_scale_sv_traditional_economy_nobles = { value = pp_cg_scale_sv_traditional_economy multiply = pp_cp_nobles_factor }
-pp_cg_scale_sv_spiritualist_clergy = { value = pp_cg_scale_sv_spiritualist multiply = pp_cp_clergy_factor }
-pp_cg_scale_sv_humanist_burghers = { value = pp_cg_scale_sv_humanist multiply = pp_cp_burghers_factor }
-pp_cg_scale_sv_humanist_clergy = { value = pp_cg_scale_sv_humanist multiply = pp_cp_clergy_factor }
-pp_cg_scale_sv_centralization_nobles = { value = pp_cg_scale_sv_centralization multiply = pp_cp_nobles_factor }
-pp_cg_scale_sv_centralization_burghers = { value = pp_cg_scale_sv_centralization multiply = pp_cp_burghers_factor }
-pp_cg_scale_sv_decentralization_burghers = { value = pp_cg_scale_sv_decentralization multiply = pp_cp_burghers_factor }
-pp_cg_scale_sv_decentralization_nobles = { value = pp_cg_scale_sv_decentralization multiply = pp_cp_nobles_factor }
-pp_cg_scale_sv_mercantilism_burghers = { value = pp_cg_scale_sv_mercantilism multiply = pp_cp_burghers_factor }
-pp_cg_scale_sv_free_trade_burghers = { value = pp_cg_scale_sv_free_trade multiply = pp_cp_burghers_factor }
-pp_cg_scale_sv_land_nobles = { value = pp_cg_scale_sv_land multiply = pp_cp_nobles_factor }
-pp_cg_scale_sv_naval_burghers = { value = pp_cg_scale_sv_naval multiply = pp_cp_burghers_factor }
-pp_cg_scale_sv_naval_nobles = { value = pp_cg_scale_sv_naval multiply = pp_cp_nobles_factor }
-pp_cg_scale_sv_belligerent_burghers = { value = pp_cg_scale_sv_belligerent multiply = pp_cp_burghers_factor }
-pp_cg_scale_sv_belligerent_nobles = { value = pp_cg_scale_sv_belligerent multiply = pp_cp_nobles_factor }
-pp_cg_scale_sv_conciliatory_burghers = { value = pp_cg_scale_sv_conciliatory multiply = pp_cp_burghers_factor }
-pp_cg_scale_sv_traditionalist_clergy = { value = pp_cg_scale_sv_traditionalist multiply = pp_cp_clergy_factor }
-pp_cg_scale_sv_innovative_burghers = { value = pp_cg_scale_sv_innovative multiply = pp_cp_burghers_factor }
-pp_cg_scale_sv_innovative_clergy = { value = pp_cg_scale_sv_innovative multiply = pp_cp_clergy_factor }
-pp_cg_scale_sv_quality_burghers = { value = pp_cg_scale_sv_quality multiply = pp_cp_burghers_factor }
-pp_cg_scale_sv_quantity_nobles = { value = pp_cg_scale_sv_quantity multiply = pp_cp_nobles_factor }
-pp_cg_scale_sv_individualism_burghers = { value = pp_cg_scale_sv_individualism multiply = pp_cp_burghers_factor }
-pp_cg_scale_sv_communalism_nobles = { value = pp_cg_scale_sv_communalism multiply = pp_cp_nobles_factor }
-pp_cg_scale_sv_communalism_clergy = { value = pp_cg_scale_sv_communalism multiply = pp_cp_clergy_factor }
-pp_cg_scale_sv_outward_nobles = { value = pp_cg_scale_sv_outward multiply = pp_cp_nobles_factor }
-pp_cg_scale_sv_outward_burghers = { value = pp_cg_scale_sv_outward multiply = pp_cp_burghers_factor }
-pp_cg_scale_sv_inward_burghers = { value = pp_cg_scale_sv_inward multiply = pp_cp_burghers_factor }
-pp_cg_scale_sv_inward_nobles = { value = pp_cg_scale_sv_inward multiply = pp_cp_nobles_factor }
-pp_cg_scale_sv_offensive_nobles = { value = pp_cg_scale_sv_offensive multiply = pp_cp_nobles_factor }
-pp_cg_scale_sv_defensive_nobles = { value = pp_cg_scale_sv_defensive multiply = pp_cp_nobles_factor }
-pp_cg_scale_market_fairs_burghers = { value = pp_cp_burghers_factor }
-pp_cg_scale_building_rights_burghers = { value = pp_cp_burghers_factor }
-pp_cg_scale_formal_guilds_burghers = { value = pp_cp_burghers_factor }
-pp_cg_scale_allow_trade_center_sponsorship_burghers = { value = pp_cp_burghers_factor }
-pp_cg_scale_treasury_rights_burghers = { value = pp_cp_burghers_factor }
-pp_cg_scale_building_roads_rights_burghers = { value = pp_cp_burghers_factor }
-pp_cg_scale_commercial_advisory_council_burghers = { value = pp_cp_burghers_factor }
-pp_cg_scale_urban_development_grants_burghers = { value = pp_cp_burghers_factor }
-pp_cg_scale_sponsor_maritime_contracts_burghers = { value = pp_cp_burghers_factor }
-pp_cg_scale_shipwright_contracts_burghers = { value = pp_cp_burghers_factor }
-pp_cg_scale_nobles_land_rights_nobles = { value = pp_cp_nobles_factor }
-pp_cg_scale_noble_serfdom_rights_nobles = { value = pp_cp_nobles_factor }
-pp_cg_scale_manorial_courts_nobles = { value = pp_cp_nobles_factor }
-pp_cg_scale_banal_lordship_nobles = { value = pp_cp_nobles_factor }
-pp_cg_scale_auxilium_et_consilium_nobles = { value = pp_cp_nobles_factor }
-pp_cg_scale_noble_fortification_licenses_nobles = { value = pp_cp_nobles_factor }
-pp_cg_scale_noble_sponsored_navy_nobles = { value = pp_cp_nobles_factor }
-pp_cg_scale_elaborate_court_ceremonies_nobles = { value = pp_cp_nobles_factor }
-pp_cg_scale_nobles_mining_law_nobles = { value = pp_cp_nobles_factor }
-pp_cg_scale_clergy_literacy_rights_clergy = { value = pp_cp_clergy_factor }
-pp_cg_scale_embellish_great_works_of_faith_clergy = { value = pp_cp_clergy_factor }
-pp_cg_scale_clergy_land_rights_clergy = { value = pp_cp_clergy_factor }
-pp_cg_scale_clerical_advisory_council_clergy = { value = pp_cp_clergy_factor }
-pp_cg_scale_industry_textiles_burghers = { value = pp_cp_burghers_factor }
-pp_cg_scale_industry_silks_burghers = { value = pp_cp_burghers_factor }
-pp_cg_scale_industry_crafts_nobles = { value = pp_cp_nobles_factor }
-pp_cg_scale_industry_metalwork_nobles = { value = pp_cp_nobles_factor }
-pp_cg_scale_industry_arms_burghers = { value = pp_cp_burghers_factor }
-pp_cg_scale_industry_glassmaking_burghers = { value = pp_cp_burghers_factor }
-pp_cg_scale_industry_fine_ceramics_burghers = { value = pp_cp_burghers_factor }
-pp_cg_scale_industry_furnishings_burghers = { value = pp_cp_burghers_factor }
-pp_cg_scale_industry_paper_goods_burghers = { value = pp_cp_burghers_factor }
-pp_cg_scale_industry_apothecaries_clergy = { value = pp_cp_clergy_factor }
-pp_cg_scale_industry_apothecaries_burghers = { value = pp_cp_burghers_factor }
-pp_cg_scale_industry_naval_nobles = { value = pp_cp_nobles_factor }
-pp_cg_scale_industry_brewing_burghers = { value = pp_cp_burghers_factor }
-pp_cg_scale_industry_viticulture_burghers = { value = pp_cp_burghers_factor }
-pp_cg_scale_industry_sugar_refining_nobles = { value = pp_cp_nobles_factor }
-pp_cg_scale_industry_stimulants_nobles = { value = pp_cp_nobles_factor }
-pp_cg_scale_industry_tobacco_monopoly_nobles = { value = pp_cp_nobles_factor }
-pp_cg_scale_industry_spices_nobles = { value = pp_cp_nobles_factor }
-pp_cg_scale_industry_horse_breeding_nobles = { value = pp_cp_nobles_factor }
-pp_cg_scale_industry_managed_forests_nobles = { value = pp_cp_nobles_factor }
-pp_cg_scale_industry_mines_and_smelters_nobles = { value = pp_cp_nobles_factor }
-pp_cg_scale_industry_agrarian_improvement_nobles = { value = pp_cp_nobles_factor }
-pp_cg_scale_industry_land_reclamation_nobles = { value = pp_cp_nobles_factor }
-pp_cg_scale_communal_lands_peasants = { value = pp_cp_peasants_factor }
-pp_cg_scale_partial_yield_peasants = { value = pp_cp_peasants_factor }
-pp_cg_scale_peasant_owns_their_food_peasants = { value = pp_cp_peasants_factor }
-pp_cg_scale_peasants_free_peasantry_peasants = { value = pp_cp_peasants_factor }
-pp_cg_scale_peasants_autonomous_villages_peasants = { value = pp_cp_peasants_factor }
+# Country scope, one per tool and paying estate: the size of the tool's cuts (the tool's own scale x the estate's
+# share from the monthly refresh).
+pp_cg_scale_sv_serfdom_nobles = { value = pp_cg_scale_sv_serfdom multiply = pp_cp_nobles_share }
+pp_cg_scale_sv_free_subjects_nobles = { value = pp_cg_scale_sv_free_subjects multiply = pp_cp_nobles_share }
+pp_cg_scale_sv_free_subjects_burghers = { value = pp_cg_scale_sv_free_subjects multiply = pp_cp_burghers_share }
+pp_cg_scale_sv_aristocracy_nobles = { value = pp_cg_scale_sv_aristocracy multiply = pp_cp_nobles_share }
+pp_cg_scale_sv_plutocracy_burghers = { value = pp_cg_scale_sv_plutocracy multiply = pp_cp_burghers_share }
+pp_cg_scale_sv_capital_economy_burghers = { value = pp_cg_scale_sv_capital_economy multiply = pp_cp_burghers_share }
+pp_cg_scale_sv_capital_economy_nobles = { value = pp_cg_scale_sv_capital_economy multiply = pp_cp_nobles_share }
+pp_cg_scale_sv_traditional_economy_nobles = { value = pp_cg_scale_sv_traditional_economy multiply = pp_cp_nobles_share }
+pp_cg_scale_sv_spiritualist_clergy = { value = pp_cg_scale_sv_spiritualist multiply = pp_cp_clergy_share }
+pp_cg_scale_sv_humanist_burghers = { value = pp_cg_scale_sv_humanist multiply = pp_cp_burghers_share }
+pp_cg_scale_sv_humanist_clergy = { value = pp_cg_scale_sv_humanist multiply = pp_cp_clergy_share }
+pp_cg_scale_sv_centralization_nobles = { value = pp_cg_scale_sv_centralization multiply = pp_cp_nobles_share }
+pp_cg_scale_sv_centralization_burghers = { value = pp_cg_scale_sv_centralization multiply = pp_cp_burghers_share }
+pp_cg_scale_sv_decentralization_burghers = { value = pp_cg_scale_sv_decentralization multiply = pp_cp_burghers_share }
+pp_cg_scale_sv_decentralization_nobles = { value = pp_cg_scale_sv_decentralization multiply = pp_cp_nobles_share }
+pp_cg_scale_sv_mercantilism_burghers = { value = pp_cg_scale_sv_mercantilism multiply = pp_cp_burghers_share }
+pp_cg_scale_sv_free_trade_burghers = { value = pp_cg_scale_sv_free_trade multiply = pp_cp_burghers_share }
+pp_cg_scale_sv_land_nobles = { value = pp_cg_scale_sv_land multiply = pp_cp_nobles_share }
+pp_cg_scale_sv_naval_burghers = { value = pp_cg_scale_sv_naval multiply = pp_cp_burghers_share }
+pp_cg_scale_sv_naval_nobles = { value = pp_cg_scale_sv_naval multiply = pp_cp_nobles_share }
+pp_cg_scale_sv_belligerent_burghers = { value = pp_cg_scale_sv_belligerent multiply = pp_cp_burghers_share }
+pp_cg_scale_sv_belligerent_nobles = { value = pp_cg_scale_sv_belligerent multiply = pp_cp_nobles_share }
+pp_cg_scale_sv_conciliatory_burghers = { value = pp_cg_scale_sv_conciliatory multiply = pp_cp_burghers_share }
+pp_cg_scale_sv_traditionalist_clergy = { value = pp_cg_scale_sv_traditionalist multiply = pp_cp_clergy_share }
+pp_cg_scale_sv_innovative_burghers = { value = pp_cg_scale_sv_innovative multiply = pp_cp_burghers_share }
+pp_cg_scale_sv_innovative_clergy = { value = pp_cg_scale_sv_innovative multiply = pp_cp_clergy_share }
+pp_cg_scale_sv_quality_burghers = { value = pp_cg_scale_sv_quality multiply = pp_cp_burghers_share }
+pp_cg_scale_sv_quantity_nobles = { value = pp_cg_scale_sv_quantity multiply = pp_cp_nobles_share }
+pp_cg_scale_sv_individualism_burghers = { value = pp_cg_scale_sv_individualism multiply = pp_cp_burghers_share }
+pp_cg_scale_sv_communalism_nobles = { value = pp_cg_scale_sv_communalism multiply = pp_cp_nobles_share }
+pp_cg_scale_sv_communalism_clergy = { value = pp_cg_scale_sv_communalism multiply = pp_cp_clergy_share }
+pp_cg_scale_sv_outward_nobles = { value = pp_cg_scale_sv_outward multiply = pp_cp_nobles_share }
+pp_cg_scale_sv_outward_burghers = { value = pp_cg_scale_sv_outward multiply = pp_cp_burghers_share }
+pp_cg_scale_sv_inward_burghers = { value = pp_cg_scale_sv_inward multiply = pp_cp_burghers_share }
+pp_cg_scale_sv_inward_nobles = { value = pp_cg_scale_sv_inward multiply = pp_cp_nobles_share }
+pp_cg_scale_sv_offensive_nobles = { value = pp_cg_scale_sv_offensive multiply = pp_cp_nobles_share }
+pp_cg_scale_sv_defensive_nobles = { value = pp_cg_scale_sv_defensive multiply = pp_cp_nobles_share }
+pp_cg_scale_market_fairs_burghers = { value = pp_cp_burghers_share }
+pp_cg_scale_building_rights_burghers = { value = pp_cp_burghers_share }
+pp_cg_scale_formal_guilds_burghers = { value = pp_cp_burghers_share }
+pp_cg_scale_allow_trade_center_sponsorship_burghers = { value = pp_cp_burghers_share }
+pp_cg_scale_treasury_rights_burghers = { value = pp_cp_burghers_share }
+pp_cg_scale_building_roads_rights_burghers = { value = pp_cp_burghers_share }
+pp_cg_scale_commercial_advisory_council_burghers = { value = pp_cp_burghers_share }
+pp_cg_scale_urban_development_grants_burghers = { value = pp_cp_burghers_share }
+pp_cg_scale_sponsor_maritime_contracts_burghers = { value = pp_cp_burghers_share }
+pp_cg_scale_shipwright_contracts_burghers = { value = pp_cp_burghers_share }
+pp_cg_scale_nobles_land_rights_nobles = { value = pp_cp_nobles_share }
+pp_cg_scale_noble_serfdom_rights_nobles = { value = pp_cp_nobles_share }
+pp_cg_scale_manorial_courts_nobles = { value = pp_cp_nobles_share }
+pp_cg_scale_banal_lordship_nobles = { value = pp_cp_nobles_share }
+pp_cg_scale_auxilium_et_consilium_nobles = { value = pp_cp_nobles_share }
+pp_cg_scale_noble_fortification_licenses_nobles = { value = pp_cp_nobles_share }
+pp_cg_scale_noble_sponsored_navy_nobles = { value = pp_cp_nobles_share }
+pp_cg_scale_elaborate_court_ceremonies_nobles = { value = pp_cp_nobles_share }
+pp_cg_scale_nobles_mining_law_nobles = { value = pp_cp_nobles_share }
+pp_cg_scale_clergy_literacy_rights_clergy = { value = pp_cp_clergy_share }
+pp_cg_scale_embellish_great_works_of_faith_clergy = { value = pp_cp_clergy_share }
+pp_cg_scale_clergy_land_rights_clergy = { value = pp_cp_clergy_share }
+pp_cg_scale_clerical_advisory_council_clergy = { value = pp_cp_clergy_share }
+pp_cg_scale_industry_textiles_burghers = { value = pp_cp_burghers_share }
+pp_cg_scale_industry_silks_burghers = { value = pp_cp_burghers_share }
+pp_cg_scale_industry_crafts_nobles = { value = pp_cp_nobles_share }
+pp_cg_scale_industry_metalwork_nobles = { value = pp_cp_nobles_share }
+pp_cg_scale_industry_arms_burghers = { value = pp_cp_burghers_share }
+pp_cg_scale_industry_glassmaking_burghers = { value = pp_cp_burghers_share }
+pp_cg_scale_industry_fine_ceramics_burghers = { value = pp_cp_burghers_share }
+pp_cg_scale_industry_furnishings_burghers = { value = pp_cp_burghers_share }
+pp_cg_scale_industry_paper_goods_burghers = { value = pp_cp_burghers_share }
+pp_cg_scale_industry_apothecaries_clergy = { value = pp_cp_clergy_share }
+pp_cg_scale_industry_apothecaries_burghers = { value = pp_cp_burghers_share }
+pp_cg_scale_industry_naval_nobles = { value = pp_cp_nobles_share }
+pp_cg_scale_industry_brewing_burghers = { value = pp_cp_burghers_share }
+pp_cg_scale_industry_viticulture_burghers = { value = pp_cp_burghers_share }
+pp_cg_scale_industry_sugar_refining_nobles = { value = pp_cp_nobles_share }
+pp_cg_scale_industry_stimulants_nobles = { value = pp_cp_nobles_share }
+pp_cg_scale_industry_tobacco_monopoly_nobles = { value = pp_cp_nobles_share }
+pp_cg_scale_industry_spices_nobles = { value = pp_cp_nobles_share }
+pp_cg_scale_industry_horse_breeding_nobles = { value = pp_cp_nobles_share }
+pp_cg_scale_industry_managed_forests_nobles = { value = pp_cp_nobles_share }
+pp_cg_scale_industry_mines_and_smelters_nobles = { value = pp_cp_nobles_share }
+pp_cg_scale_industry_agrarian_improvement_nobles = { value = pp_cp_nobles_share }
+pp_cg_scale_industry_land_reclamation_nobles = { value = pp_cp_nobles_share }
+pp_cg_scale_communal_lands_peasants = { value = pp_cp_peasants_share }
+pp_cg_scale_partial_yield_peasants = { value = pp_cp_peasants_share }
+pp_cg_scale_peasant_owns_their_food_peasants = { value = pp_cp_peasants_share }
+pp_cg_scale_peasants_free_peasantry_peasants = { value = pp_cp_peasants_share }
+pp_cg_scale_peasants_autonomous_villages_peasants = { value = pp_cp_peasants_share }
 
 # Country scope, one per group with a second payer: the part of the group's cut that estate stands behind.
 pp_cg_part_food_stores_peasants = {

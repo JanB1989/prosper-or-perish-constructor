@@ -64,6 +64,16 @@ STAPLE_KEY = "staple_output"   # in [stored_food.low] / [stored_food.full]: one 
 REFRESH_EFFECT = "pp_refresh_stored_food"
 MONTHS_VALUE = "pp_stored_food_province_months"
 CONSUMPTION_VALUE = "pp_stored_food_province_consumption"
+# The refresh sums the province's locations once and keeps the sums for the month in province variables; the plain
+# values read them (pp_province_food_storage.txt, pp_food_building_values.txt), so the Tavern and Grange controllers, AI
+# weights and displays stop summing the locations again (2026-12-17, about 2 s a game year). The refresh walks the
+# locations once for both sums (one effect loop, locals + 100 that never reach 0); the _now values sum the same for a
+# province never refreshed.
+CONSUMPTION_NOW_VALUE = "pp_stored_food_province_consumption_now"
+PRODUCTION_LOCAL = "pp_stored_food_production"
+CONSUMPTION_VARIABLE = "pp_sf_cons"
+BALANCE_NOW_VALUE = "pp_province_food_balance_now"
+BALANCE_VARIABLE = "pp_sf_bal"
 SIZE_VARIABLE = "pp_stored_food_months"         # stored months + 100 (AI weights: pp_location_stored_months)
 STEP_PREFIX = "pp_food_store_"                  # pp_food_store_0 .. pp_food_store_26
 STEP_VARIABLE = "pp_food_store_step"            # carried step + 100
@@ -547,6 +557,9 @@ def render_scripted_effects(config: StoredFoodConfig) -> str:
         f"# whole month (half a month rounds up), re-picked only when the store moved more than half a month + {format_value(config.deadband_months)}",
         "# away from the carried step, so a store sitting on a boundary does not flip back and forth. The consumption (a loop",
         "# over the province's locations) is worked out once. A province nobody eats in carries no step.",
+        f"# The month's consumption and food balance are kept in {CONSUMPTION_VARIABLE} and {BALANCE_VARIABLE} for every other reader; one walk",
+        f"# over the locations sums both ({CONSUMPTION_LOCAL} = {offset} - their food_consumption, which is negative;",
+        f"# {PRODUCTION_LOCAL} = {offset} + their food_production; neither reaches 0).",
         f"# {SIZE_VARIABLE} keeps the stored months themselves (re-set when they moved by more than {format_value(config.deadband_months)}) for",
         f"# the AI weights and displays that read pp_location_stored_months; {STEP_VARIABLE} keeps the carried step.",
         f"# Variables and locals carry + {offset} (a variable at 0 counts as unset); `var:x = n` compares scopes, so only < / >",
@@ -556,7 +569,15 @@ def render_scripted_effects(config: StoredFoodConfig) -> str:
         f"# The store is read up to {STEPS} months for the step (2026-12-16: steps 25 and 26 for the Grange controller) and",
         f"# up to {CURVE_MONTHS} months for {SIZE_VARIABLE} ({READING_LOCAL}), so every weight that reads it stays as it was.",
         f"{REFRESH_EFFECT} = {{",
-        f"\tset_local_variable = {{ name = {CONSUMPTION_LOCAL} value = {{ value = {CONSUMPTION_VALUE} add = {offset} }} }}",
+        f"\tset_local_variable = {{ name = {CONSUMPTION_LOCAL} value = {offset} }}",
+        f"\tset_local_variable = {{ name = {PRODUCTION_LOCAL} value = {offset} }}",
+        "\tevery_location_in_province = {",
+        f"\t\tchange_local_variable = {{ name = {CONSUMPTION_LOCAL} subtract = food_consumption }}",
+        f"\t\tchange_local_variable = {{ name = {PRODUCTION_LOCAL} add = food_production }}",
+        "\t}",
+        f"\tset_variable = {{ name = {CONSUMPTION_VARIABLE} value = {{ value = local_var:{CONSUMPTION_LOCAL} subtract = {offset} }} }}",
+        f"\tset_variable = {{ name = {BALANCE_VARIABLE} value = {{ value = local_var:{PRODUCTION_LOCAL} "
+        f"subtract = local_var:{CONSUMPTION_LOCAL} }} }}",
         f"\tset_local_variable = {{ name = {TARGET_LOCAL} value = {offset} }}",
         "\tif = {",
         f"\t\tlimit = {{ local_var:{CONSUMPTION_LOCAL} > {offset} }}",
@@ -639,7 +660,7 @@ def render_start_cut_effect(config: StoredFoodConfig) -> list[str]:
         f"{START_EFFECT} = {{",
         f"\tset_local_variable = {{ name = {START_CONSUMPTION_LOCAL} value = {{ value = {CONSUMPTION_VALUE} add = {offset} }} }}",
         "\tif = {",
-        f"\t\tlimit = {{ local_var:{START_CONSUMPTION_LOCAL} > {offset} {BALANCE_VALUE} > 0 }}",
+        f"\t\tlimit = {{ local_var:{START_CONSUMPTION_LOCAL} > {offset} {BALANCE_NOW_VALUE} > 0 }}",
         "\t\tset_local_variable = {",
         f"\t\t\tname = {START_EXCESS_LOCAL}",
         "\t\t\tvalue = {",

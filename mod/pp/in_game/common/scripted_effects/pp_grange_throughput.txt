@@ -49,7 +49,7 @@ pp_grange_throughput = {
 				set_variable = { name = pp_gr_t value = 100 }
 			}
 			set_local_variable = { name = pp_gr_step value = pp_grange_step }
-			set_local_variable = { name = pp_gr_size value = pp_grange_service_size }
+			set_local_variable = { name = pp_gr_size value = { value = local_var:pp_gr_step divide = pp_tavern_base_speed subtract = 1 } }
 			if = {
 				# occupied: the engine lets the progress decay to 0 within the month, whatever the step
 				limit = { NOT = { controller ?= owner } }

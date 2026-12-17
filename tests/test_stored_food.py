@@ -238,9 +238,29 @@ def test_localization_names_each_step_without_numbers_in_the_description() -> No
 def test_refresh_picks_the_nearest_step_with_hysteresis() -> None:
     effect = _block("\n" + _read(MOD_ROOT / stored_food.SCRIPTED_EFFECTS), "pp_refresh_stored_food")
     # the location loop runs once per refresh; province_food is divided by the stored local
-    assert effect.count("pp_stored_food_province_consumption") == 1
+    # one walk over the locations sums consumption and production (2026-12-17: was two script-value loops), kept for
+    # the month in pp_sf_cons and pp_sf_bal; the locals start at 100 and move away from 0 (consumption is negative)
+    assert effect.count("every_location_in_province") == 1
+    assert "pp_stored_food_province_consumption" not in effect and "pp_province_food_balance" not in effect
+    assert ("set_local_variable = { name = pp_stored_food_consumption value = 100 }\n"
+            "\tset_local_variable = { name = pp_stored_food_production value = 100 }\n"
+            "\tevery_location_in_province = {\n"
+            "\t\tchange_local_variable = { name = pp_stored_food_consumption subtract = food_consumption }\n"
+            "\t\tchange_local_variable = { name = pp_stored_food_production add = food_production }\n"
+            "\t}") in effect
+    assert "set_variable = { name = pp_sf_cons value = { value = local_var:pp_stored_food_consumption subtract = 100 } }" in effect
+    assert ("set_variable = { name = pp_sf_bal value = { value = local_var:pp_stored_food_production "
+            "subtract = local_var:pp_stored_food_consumption } }") in effect
+    # the same numbers as the _now values: consumption = -(sum of food_consumption), balance = sum of production +
+    # consumption
+    consumption, production = [-30.5, -12.25, 0.0], [41.0, 3.5, 0.0]
+    cons_local, prod_local = 100.0, 100.0
+    for c, p in zip(consumption, production):
+        cons_local -= c
+        prod_local += p
+    assert cons_local - 100 == pytest.approx(-sum(consumption))
+    assert prod_local - cons_local == pytest.approx(sum(production) + sum(consumption))
     assert "pp_stored_food_province_months" not in effect
-    assert "value = { value = pp_stored_food_province_consumption add = 100 }" in effect
     assert "divide = { value = local_var:pp_stored_food_consumption subtract = 100 }" in effect
     assert "min = 0" in effect and "max = 26" in effect
     # the stored months the AI weights read stay capped at 24 (2026-12-16: only the step reads past it)
@@ -383,9 +403,12 @@ def test_display_values_read_the_carried_step() -> None:
 
 def test_consumption_is_sign_flipped_and_both_scopes_agree() -> None:
     text = "\n" + _read(STORAGE_VALUES)
-    consumption = _block(text, "pp_stored_food_province_consumption")
+    consumption_now = _block(text, "pp_stored_food_province_consumption_now")
     # the location value food_consumption is negative: the province sum is multiplied by -1
-    assert re.search(r"every_location_in_province = \{\s*add = food_consumption\s*\}\s*multiply = -1", consumption)
+    assert re.search(r"every_location_in_province = \{\s*add = food_consumption\s*\}\s*multiply = -1", consumption_now)
+    # the plain value reads the month's sum the Stored Food refresh keeps, and sums only before the first refresh
+    consumption = _block(text, "pp_stored_food_province_consumption")
+    assert "add = var:pp_sf_cons" in consumption and "add = pp_stored_food_province_consumption_now" in consumption
     months = _block(text, "pp_stored_food_province_months")
     assert "limit = { pp_stored_food_province_consumption > 0 }" in months
     assert "value = province_food" in months and "divide = pp_stored_food_province_consumption" in months
@@ -465,7 +488,7 @@ def test_start_store_cut_lowers_only_stores_above_the_target() -> None:
         r"limit = \{ local_var:pp_start_store_excess > 100 \}\s*"
         r"change_province_food = \{ value = local_var:pp_start_store_excess subtract = 100 multiply = -1 \}\s*"
         r"pp_refresh_stored_food = yes", effect)
-    assert "limit = { local_var:pp_start_store_consumption > 100 pp_province_food_balance > 0 }" in effect
+    assert "limit = { local_var:pp_start_store_consumption > 100 pp_province_food_balance_now > 0 }" in effect
     assert "set_variable" not in effect   # nothing kept on the province
     assert _start_cut(2400, 100) == pytest.approx(800)    # 24 months -> 8
     assert _start_cut(900, 100) == pytest.approx(800)

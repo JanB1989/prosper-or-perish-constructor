@@ -168,8 +168,11 @@ def test_build_rule_reads_the_averaged_store_and_gain() -> None:
 
 def test_blueprint_weight_vetoes_where_the_rule_is_closed() -> None:
     text = GRANGE.read_text(encoding="utf-8")
-    assert "add = pp_grange_ai_weight" in text
-    assert "subtract = { value = 1 subtract = pp_grange_build_open multiply = 10000 }" in text
+    # the rule is read once (2026-12-17): open -> the weight, closed -> a flat -10000, as open x weight - (1 - open) x 10000
+    assert "if = { limit = { pp_grange_build_open > 0 } add = pp_grange_ai_weight }" in text
+    assert "else = { subtract = 10000 }" in text
+    weight = text[text.index("ai_construct_weight"):text.index("# slot 0")]
+    assert weight.count("pp_grange_build_open") == 1
     weight = text[text.index("ai_construct_weight"):text.index("# slot 0")]
     assert "market_price" not in weight and "pp_location_province_food_balance" not in weight
 

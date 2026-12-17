@@ -42,12 +42,13 @@ location_potential = {
 # (pp_grange_build_open); then 150 x the share of a level the gain covers, else a flat veto. No victuals price and
 # no date: the controller decides how much a Grange packs, the rule only where one is worth having. (Until
 # 2026-12-16 two flat vetoes on this month's store: a month above 34.8 - 8 x the victuals price, and a positive
-# balance this month; half of all Grange levels packed nothing.)
+# balance this month; half of all Grange levels packed nothing.) The rule is read once (2026-12-17, script cost):
+# the same weight as pp_grange_build_weight x open x useful - (1 - open) x 10000, open being 0 or 1.
 ai_construct_weight = {
   value = 0
   if = { limit = { NOT = { exists = market } } subtract = 10000 }
-  add = pp_grange_ai_weight
-  subtract = { value = 1 subtract = pp_grange_build_open multiply = 10000 }
+  if = { limit = { pp_grange_build_open > 0 } add = pp_grange_ai_weight }
+  else = { subtract = 10000 }
   add = pp_pb_grange
   add = pp_market_short_victuals
 }

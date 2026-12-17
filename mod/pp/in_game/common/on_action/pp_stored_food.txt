@@ -13,6 +13,8 @@
 # modifier works out the consumption once per province (the tiers did it twice) and re-applies only when the stored
 # months moved by more than the deadband. Do not add further pulse scripts on this basis.
 # Game start: pp_stored_food_game_start (pp_game_start.txt) sets every province's modifier on day one.
+# The same monthly refresh keeps the estates' co-payment shares (pp_cp_refresh_shares, estate_copay.py, 2026-12-17):
+# the co-payment auto modifiers read them at every country modifier rebuild instead of working them out each time.
 
 monthly_country_pulse = {
 	on_actions = {
@@ -32,6 +34,7 @@ pp_stored_food_player_refresh = {
 		}
 		pp_tavern_refund_settle = yes
 		pp_tavern_sponsor_month = yes
+		pp_cp_refresh_shares = yes
 	}
 }
 
@@ -43,5 +46,6 @@ pp_stored_food_country_refresh = {
 			pp_refresh_stored_food = yes
 		}
 		pp_tavern_refund_clear = yes
+		pp_cp_refresh_shares = yes
 	}
 }

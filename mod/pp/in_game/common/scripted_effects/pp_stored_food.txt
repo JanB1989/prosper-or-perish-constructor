@@ -4,6 +4,9 @@
 # whole month (half a month rounds up), re-picked only when the store moved more than half a month + 0.05
 # away from the carried step, so a store sitting on a boundary does not flip back and forth. The consumption (a loop
 # over the province's locations) is worked out once. A province nobody eats in carries no step.
+# The month's consumption and food balance are kept in pp_sf_cons and pp_sf_bal for every other reader; one walk
+# over the locations sums both (pp_stored_food_consumption = 100 - their food_consumption, which is negative;
+# pp_stored_food_production = 100 + their food_production; neither reaches 0).
 # pp_stored_food_months keeps the stored months themselves (re-set when they moved by more than 0.05) for
 # the AI weights and displays that read pp_location_stored_months; pp_food_store_step keeps the carried step.
 # Variables and locals carry + 100 (a variable at 0 counts as unset); `var:x = n` compares scopes, so only < / >
@@ -13,7 +16,14 @@
 # The store is read up to 26 months for the step (2026-12-16: steps 25 and 26 for the Grange controller) and
 # up to 24 months for pp_stored_food_months (pp_stored_food_reading), so every weight that reads it stays as it was.
 pp_refresh_stored_food = {
-	set_local_variable = { name = pp_stored_food_consumption value = { value = pp_stored_food_province_consumption add = 100 } }
+	set_local_variable = { name = pp_stored_food_consumption value = 100 }
+	set_local_variable = { name = pp_stored_food_production value = 100 }
+	every_location_in_province = {
+		change_local_variable = { name = pp_stored_food_consumption subtract = food_consumption }
+		change_local_variable = { name = pp_stored_food_production add = food_production }
+	}
+	set_variable = { name = pp_sf_cons value = { value = local_var:pp_stored_food_consumption subtract = 100 } }
+	set_variable = { name = pp_sf_bal value = { value = local_var:pp_stored_food_production subtract = local_var:pp_stored_food_consumption } }
 	set_local_variable = { name = pp_stored_food_target value = 100 }
 	if = {
 		limit = { local_var:pp_stored_food_consumption > 100 }
@@ -553,7 +563,7 @@ pp_refresh_stored_food = {
 pp_cut_start_food_store = {
 	set_local_variable = { name = pp_start_store_consumption value = { value = pp_stored_food_province_consumption add = 100 } }
 	if = {
-		limit = { local_var:pp_start_store_consumption > 100 pp_province_food_balance > 0 }
+		limit = { local_var:pp_start_store_consumption > 100 pp_province_food_balance_now > 0 }
 		set_local_variable = {
 			name = pp_start_store_excess
 			value = {

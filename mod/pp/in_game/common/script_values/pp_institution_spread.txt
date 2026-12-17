@@ -43,13 +43,16 @@ pp_upper_class_literate = {
 }
 
 # Location scope, 0..100: what an institution reads of the place's literacy.
+# The literate share is worked out once (save_temporary_value_as; 2026-12-17: it ran 345,000 times a year, twice per
+# reading).
 pp_institution_reading = {
 	value = average_location_literacy
+	save_temporary_value_as = { name = pp_ucl value = pp_upper_class_literate }
 	if = {
-		limit = { pp_upper_class_literate > 0 }
+		limit = { scope:pp_ucl > 0 }
 		multiply = 0.2
 		add = {
-			value = pp_upper_class_literate
+			value = scope:pp_ucl
 			divide = pp_upper_class_share
 			multiply = 80
 		}

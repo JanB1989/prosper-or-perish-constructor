@@ -1,0 +1,47 @@
+﻿# Prosper or Perish - speed (2026-12-17): vanilla's support_elective_heir with the recipient's two cheap tests first.
+# The AI checks every actor x recipient every 90 days; the elective test is wrapped in a custom_description and failed
+# 2.7 million times a game year in a profile. Same truth value (an AND reordered). Pinned: tests/vanilla_replace_pins.csv.
+TRY_REPLACE:support_elective_heir = {
+	days_between_checks = 90
+
+	actor_trigger = {
+		has_for_elective_heir_selection = no
+		ruler_or_heir_if_regent ?= { has_dynasty = yes }
+		num_relations_above_limit <= 0
+	}
+
+	recipient_trigger = {
+		scope:recipient = {
+			has_regent = yes
+			has_heir = no
+			has_for_elective_heir_selection = yes
+			NOT = { regency_type ?= regency_type:expedition_regency }
+			religion = scope:actor.religion
+			NOT = { is_rival_of = scope:actor }
+			NOT = { is_at_war_with = scope:actor }
+		}
+		scope:actor = {
+			ruler_or_heir_if_regent ?= {
+				has_religion_of_country_heir_law = { country = scope:recipient }
+			}
+		}
+	}
+
+	recipient_priority = 40
+
+	cancel_trigger = {
+		scope:recipient = {
+			OR = {
+				has_regent = no
+				has_heir = yes
+				regency_type ?= regency_type:expedition_regency
+			}
+		}
+	}
+
+	country_relations = {
+		support_heir = yes
+	}
+
+	max_allowed = 1
+}

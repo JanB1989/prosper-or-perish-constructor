@@ -3,8 +3,22 @@
 # The province-scope values are the source; the location-scope ones (the location's province) delegate to them.
 
 # Province scope: monthly food the province's pops eat, the sum of its locations' consumption. The location value
-# food_consumption is negative (it is the pops' draw on the food balance), hence the sign flip.
+# food_consumption is negative (it is the pops' draw on the food balance), hence the sign flip. The monthly Stored Food
+# refresh works it out (pp_stored_food_province_consumption_now) and keeps it in the province variable pp_sf_cons, so
+# every other reader (Tavern and Grange controllers, AI weights, displays) reads that month's figure instead of
+# summing the locations again (2026-12-17: the sum ran 520,000 times a game year, about 1.8 M location visits). A
+# province not yet refreshed, or one nobody eats in (a variable at 0 reads as unset), sums its locations.
 pp_stored_food_province_consumption = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_sf_cons }
+		add = var:pp_sf_cons
+	}
+	else = {
+		add = pp_stored_food_province_consumption_now
+	}
+}
+pp_stored_food_province_consumption_now = {
 	value = 0
 	every_location_in_province = {
 		add = food_consumption

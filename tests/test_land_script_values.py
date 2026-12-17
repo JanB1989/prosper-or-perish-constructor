@@ -86,6 +86,11 @@ def test_other_farms_under_construction_take_their_land_first():
     assert farm_max("wheat_farm", ctx) == 0                       # 9.2 - 6 < 5: the horses came first
     ctx = sanlorenzo(horse_breeders={"level": 13, "queued": 5})
     assert farm_max("cattle_farm", ctx) == 21
+    # the walk over the buildings runs only where the location has a construction (2026-12-17, script cost)
+    ctx = sanlorenzo(horse_breeders={"level": 13, "queued": 2})
+    assert EVAL.value("pp_farm_land_queued_outside_cattle_farm", ctx) == 4
+    ctx["game"]["num_civil_constructions"] = 0
+    assert EVAL.value("pp_farm_land_queued_outside_cattle_farm", ctx) == 0
 
 
 def test_the_own_upgrade_line_under_construction_takes_no_land_twice():

@@ -295,3 +295,13 @@ pp_cp_pay_peasants = {
 		}
 	}
 }
+
+# Country scope, once a month from the country's stored-food refresh (on_action/pp_stored_food.txt): each estate's
+# factor (satisfaction x purse), kept until the next refresh. Every auto modifier of the co-payment reads it at
+# every country modifier rebuild; worked out live it cost 2.3 s a game year (profile 1367).
+pp_cp_refresh_shares = {
+	set_variable = { name = pp_cp_f_nobles value = { value = pp_cp_nobles_factor add = 100 } }
+	set_variable = { name = pp_cp_f_clergy value = { value = pp_cp_clergy_factor add = 100 } }
+	set_variable = { name = pp_cp_f_burghers value = { value = pp_cp_burghers_factor add = 100 } }
+	set_variable = { name = pp_cp_f_peasants value = { value = pp_cp_peasants_factor add = 100 } }
+}

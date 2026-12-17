@@ -132,9 +132,39 @@ def test_a_cut_is_in_the_price_only_as_far_as_its_estate_stands_behind_it(config
         scale = re.search(r"scales_with = (pp_cg_scale_\w+)", body)
         assert scale, key
         line = re.search(rf"^{scale.group(1)} = \{{[^\n]*\}}", values, re.M).group(0)
-        assert re.search(r"= pp_cp_(nobles|clergy|burghers|peasants)_factor \}", line), line
+        assert re.search(r"= pp_cp_(nobles|clergy|burghers|peasants)_share \}", line), line
     assert config.satisfaction_zero < config.satisfaction_full <= 0.5  # the AI holds its estates at 0.5
     assert config.purse_full > config.reserve
+
+
+def test_the_cuts_read_the_factor_the_monthly_refresh_kept(config):
+    """2026-12-17 (Jan): the engine re-evaluates every auto modifier at every country modifier rebuild (about three a
+    month per country), so the factor (satisfaction, purse, taxable income) is worked out once a month in the existing
+    stored-food refresh and kept as a country variable (+100: a variable at 0 reads as unset). Before the first refresh
+    the cut reads the live factor. No auto modifier and no scale reads the live factor any more."""
+    values = _mod_text(ec.VALUE_FILE)
+    auto = _mod_text(ec.AUTO_FILE)
+    effects = _mod_text(ec.EFFECT_FILE)
+    refresh = re.search(rf"^{ec.REFRESH_EFFECT} = \{{.*?^\}}", effects, re.S | re.M).group(0)
+    for estate in ec.ESTATES:
+        var = ec.share_var(estate)
+        assert (f"set_variable = {{ name = {var} value = {{ value = pp_cp_{estate}_factor add = {ec.SHARE_OFFSET} }} }}"
+                in refresh), estate
+        share = re.search(rf"^{ec.share_value(estate)} = \{{.*?^\}}", values, re.S | re.M).group(0)
+        assert f"limit = {{ has_variable = {var} }}" in share and f"value = var:{var}" in share
+        assert f"subtract = {ec.SHARE_OFFSET}" in share
+        assert re.search(rf"else = \{{\s*value = pp_cp_{estate}_factor\s*\}}", share), share
+        assert f"pp_cp_{estate}_factor" not in auto
+    # the scales read the share only: the live factor is read by the share's fallback, the refresh and the hover alone
+    for line in re.findall(r"^pp_cg_scale_\w+ = \{[^\n]*\}", values, re.M):
+        assert "_factor" not in line, line
+    # both monthly country refreshes (AI and played country) keep the shares; no pulse of its own
+    hook = (MOD / ec.REFRESH_HOOK_FILE).read_text(encoding="utf-8-sig")
+    for name in ec.REFRESH_HOOKS:
+        body = re.search(rf"^{name} = \{{.*?^\}}", hook, re.S | re.M).group(0)
+        assert f"{ec.REFRESH_EFFECT} = yes" in body, name
+    assert hook.count(f"{ec.REFRESH_EFFECT} = yes") == len(ec.REFRESH_HOOKS)
+    assert ec.REFRESH_EFFECT not in _mod_text(ec.ON_ACTION_FILE)
 
 
 def test_a_second_payer_pays_only_its_own_part(config):

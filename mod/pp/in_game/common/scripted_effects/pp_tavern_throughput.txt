@@ -1,7 +1,7 @@
 ﻿# Province scope, called at the end of every Stored Food refresh (pp_refresh_stored_food, [stored_food] after_refresh):
 # moves the province's Tavern throughput (script_values/pp_tavern_throughput.txt). No pulse of its own.
-# pp_tav_on (province) marks a province that carries pp_tavern_service. The location variables pp_tav_* (+100) are
-# for test runs only.
+# pp_tav_on (province) marks a province that carries pp_tavern_service. The location variable pp_tav_d (+100) keeps
+# the last step for the Food Subsidies refund.
 pp_tavern_throughput = {
 	# the store's real change, averaged over 24 months (Jan's averaging trick): what the store gained or lost from one
 	# refresh to the next, so decay, occupation and everything else count (2026-12-15 evening; until then production +
@@ -31,7 +31,7 @@ pp_tavern_throughput = {
 				value = province_food
 				subtract = var:pp_tav_store_last
 				max = pp_stored_food_province_consumption
-				min = { value = pp_stored_food_province_consumption multiply = -1 }
+				min = { value = 0 subtract = pp_stored_food_province_consumption }
 			}
 		}
 		set_variable = { name = pp_tav_bal_avg value = { value = var:pp_tav_store_chg subtract = var:pp_tav_bal_avg divide = var:pp_tav_bal_n add = var:pp_tav_bal_avg } }
@@ -56,23 +56,25 @@ pp_tavern_throughput = {
 		set_variable = { name = pp_tav_store_chg value = 0 }
 	}
 	set_variable = { name = pp_tav_store_last value = province_food }
-	if = {
-		limit = { any_location_in_province = { has_building = building_type:tavern } }
-		every_location_in_province = {
-			limit = { has_building = building_type:tavern }
-			set_local_variable = { name = pp_tav_size value = pp_tavern_service_size }
-			set_local_variable = { name = pp_tav_m value = pp_tavern_months }
-			set_variable = { name = pp_tav_g value = { value = pp_tavern_gap add = 100 } }
-			set_variable = { name = pp_tav_d value = { value = pp_tavern_step add = 100 } }
-			set_variable = { name = pp_tav_p value = { value = pp_tavern_profit add = 100 } }
-			province = {
-				add_province_modifier = { modifier = pp_tavern_service years = -1 mode = replace size = local_var:pp_tav_size }
-				set_variable = pp_tav_on
-			}
+	# one walk over the locations (2026-12-17: was any_location_in_province, then every_location_in_province);
+	# pp_tav_any (+ 100) marks this province's Tavern found, reset here because locals outlive the province in the
+	# country's every_province loop
+	set_local_variable = { name = pp_tav_any value = 100 }
+	every_location_in_province = {
+		limit = { has_building = building_type:tavern }
+		set_local_variable = { name = pp_tav_any value = 101 }
+		# the step is worked out once (pp_tavern_service_size would work it out again); pp_tav_d keeps it for the
+		# Food Subsidies refund (pp_tavern_sponsor.txt)
+		set_local_variable = { name = pp_tav_step value = pp_tavern_step }
+		set_local_variable = { name = pp_tav_size value = { value = local_var:pp_tav_step divide = pp_tavern_base_speed subtract = 1 } }
+		set_variable = { name = pp_tav_d value = { value = local_var:pp_tav_step add = 100 } }
+		province = {
+			add_province_modifier = { modifier = pp_tavern_service years = -1 mode = replace size = local_var:pp_tav_size }
+			set_variable = pp_tav_on
 		}
 	}
-	else_if = {
-		limit = { has_variable = pp_tav_on }
+	if = {
+		limit = { local_var:pp_tav_any < 100.5 has_variable = pp_tav_on }
 		remove_province_modifier = pp_tavern_service
 		remove_variable = pp_tav_on
 	}

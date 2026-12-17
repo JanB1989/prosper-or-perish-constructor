@@ -299,6 +299,9 @@ QUEUED_VALUE = "pp_wb_queued_{cap}"
 # Levels under construction counted per sharing building (building_levels_under_construction is a trigger, so the
 # count is stepped, as the farm caps do it)
 QUEUE_STEPS = 5
+# a location without a construction has no levels under construction (num_civil_constructions counts every building
+# construction there, queued and estate ones too: the Construction Plan gates its own walks the same way)
+QUEUE_GATE = "num_civil_constructions > 0"
 
 
 def standing_value(key: str) -> str:
@@ -311,12 +314,14 @@ def standing_value(key: str) -> str:
 
 def queued_value(name: str, siblings: list[str]) -> str:
     """Levels the other members have under construction here: the engine counts only a building's own levels under
-    construction against its max level, so two members could start levels on the same free room."""
+    construction against its max level, so two members could start levels on the same free room. The walk over the
+    buildings runs only where the location has a construction (2026-12-17, script cost: most have none)."""
     types = " ".join(f"building_type = building_type:{s}" for s in siblings)
     steps = " ".join(f"if = {{ limit = {{ building_levels_under_construction >= {n} }} add = 1 }}" for n in range(2, QUEUE_STEPS + 1))
-    return "\n".join([f"{QUEUED_VALUE.format(cap=name)} = {{", "\tvalue = 0", "\tevery_buildings_in_location = {",
-                      f"\t\tlimit = {{ building_levels_under_construction >= 1 OR = {{ {types} }} }}", f"\t\tadd = 1 {steps}",
-                      "\t}", "}"])
+    return "\n".join([f"{QUEUED_VALUE.format(cap=name)} = {{", "\tvalue = 0", "\tif = {",
+                      f"\t\tlimit = {{ {QUEUE_GATE} }}", "\t\tevery_buildings_in_location = {",
+                      f"\t\t\tlimit = {{ building_levels_under_construction >= 1 OR = {{ {types} }} }}", f"\t\t\tadd = 1 {steps}",
+                      "\t\t}", "\t}", "}"])
 
 
 CAP_FACTOR_SECTION = "improvement_cap_factor"

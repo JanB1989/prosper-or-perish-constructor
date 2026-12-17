@@ -79,7 +79,12 @@ def test_every_vanilla_channel_value_is_replaced(vanilla) -> None:
 def test_reading_and_rank_factor() -> None:
     reading = _text(SPREAD, "pp_institution_reading")
     # all people as the base and the fallback; the estates only where their numbers read something
-    assert reading.startswith("{ value = average_location_literacy if = { limit = { pp_upper_class_literate > 0 }")
+    # the literate share is worked out once and read twice (2026-12-17)
+    assert reading.startswith(
+        "{ value = average_location_literacy save_temporary_value_as = { name = pp_ucl value = pp_upper_class_literate }"
+        " if = { limit = { scope:pp_ucl > 0 }"
+    )
+    assert "value = scope:pp_ucl" in reading
     assert "multiply = 0.2" in reading and "divide = pp_upper_class_share" in reading and "multiply = 80" in reading
     for estate in ("nobles", "clergy", "burghers"):
         assert f"modifier:local_pp_{estate}_share" in _text(SPREAD, "pp_upper_class_share")

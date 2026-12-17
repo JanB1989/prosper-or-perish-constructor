@@ -85,3 +85,32 @@ def test_the_dummy_good_and_labour_start_and_end_at_the_same_prices() -> None:
     if not GOODS.is_dir():
         pytest.skip("the mod is not built")
     assert default("manual_labor") == default("offset")
+
+
+def test_every_slot_of_a_building_with_a_hired_hands_slot_has_a_name(config, owners) -> None:
+    """The slot goes before the last one, so the game's slot names (by position) move with it (2026-12-17, Discord:
+    cattle_farm_slot_3 had no name and Hired Hands read "Provisioning")."""
+    import re as _re
+    game = Path(vanilla_root(REPO, PROJECT))
+    # later wins: vanilla, the mod, the mod's replace folder
+    folders = [game / "main_menu/localization/english", game / "game/main_menu/localization/english",
+               MOD / "main_menu/localization/english", MOD / "main_menu/localization/replace/english"]
+    texts = [q.read_text(encoding="utf-8-sig") for f in folders if f.is_dir() for q in sorted(f.glob("*_l_english.yml"))]
+    names: dict[str, str] = {}
+    for text in texts:
+        for m in _re.finditer(r'^\s*([A-Za-z0-9_]+_slot_\d+):\d*\s*"(.*)"', text, _re.MULTILINE):
+            names[m.group(1)] = m.group(2)
+    checked = 0
+    for key in config.buildings:
+        block = owners.get(key)
+        if block is None or block.mode in ("INJECT", "TRY_INJECT", "INJECT_OR_CREATE"):
+            continue
+        body = block.path.read_text(encoding="utf-8-sig")[block.open + 1: block.close]
+        slots = lt.top_level_slots(body)
+        hired = len(slots) - 2
+        assert names.get(f"{key}_slot_{hired}") == lt.METHOD_NAME, key
+        for i in range(len(slots)):
+            assert f"{key}_slot_{i}" in names or i == hired, f"{key}_slot_{i} has no name"
+        assert names.get(f"{key}_slot_{hired + 1}") != lt.METHOD_NAME
+        checked += 1
+    assert checked > 40

@@ -18,6 +18,7 @@ A location context::
         "modifiers": {"local_population_capacity": 59.17, "pp_levels_cattle_farm": 21},  # modifier:<type>
         "location_modifiers": {"pp_wb_fertility_moderate"},                               # has_location_modifier
         "buildings": {"cattle_farm": {"level": 21, "queued": 0}},                         # queued = levels under construction
+                                                        # (num_civil_constructions counts them unless "game" gives it)
         "can_build": {"field_management"},                                                 # can_build_building here
         "owner": {"modifiers": {...}, "can_build": {"field_management"}} or None,
         "vars": {"pp_gr_t": 100.5},                                                        # var:x, has_variable
@@ -105,6 +106,9 @@ class ScriptEval:
             return float(ctx["vars"][name[4:]])
         if name in ctx.get("game", {}):
             return float(ctx["game"][name])
+        if name == "num_civil_constructions" and "buildings" in ctx:
+            # unless the context gives it: one construction per building with levels under construction
+            return float(sum(1 for state in ctx["buildings"].values() if state.get("queued", 0) >= 1))
         if name in self.values:
             found = self.values[name]
             return self.block(found, ctx, 0.0) if isinstance(found, CList) else float(found)

@@ -428,9 +428,12 @@ pp_wb_cap_field_management_open = {
 
 pp_wb_queued_pp_wb_cap_field_management = {
 	value = 0
-	every_buildings_in_location = {
-		limit = { building_levels_under_construction >= 1 OR = { building_type = building_type:field_management_convertible building_type = building_type:field_management_improved building_type = building_type:jiangnan_hill_terraces } }
-		add = 1 if = { limit = { building_levels_under_construction >= 2 } add = 1 } if = { limit = { building_levels_under_construction >= 3 } add = 1 } if = { limit = { building_levels_under_construction >= 4 } add = 1 } if = { limit = { building_levels_under_construction >= 5 } add = 1 }
+	if = {
+		limit = { num_civil_constructions > 0 }
+		every_buildings_in_location = {
+			limit = { building_levels_under_construction >= 1 OR = { building_type = building_type:field_management_convertible building_type = building_type:field_management_improved building_type = building_type:jiangnan_hill_terraces } }
+			add = 1 if = { limit = { building_levels_under_construction >= 2 } add = 1 } if = { limit = { building_levels_under_construction >= 3 } add = 1 } if = { limit = { building_levels_under_construction >= 4 } add = 1 } if = { limit = { building_levels_under_construction >= 5 } add = 1 }
+		}
 	}
 }
 
@@ -476,9 +479,12 @@ pp_wb_cap_field_management_convertible_open = {
 
 pp_wb_queued_pp_wb_cap_field_management_convertible = {
 	value = 0
-	every_buildings_in_location = {
-		limit = { building_levels_under_construction >= 1 OR = { building_type = building_type:field_management_improved building_type = building_type:jiangnan_hill_terraces } }
-		add = 1 if = { limit = { building_levels_under_construction >= 2 } add = 1 } if = { limit = { building_levels_under_construction >= 3 } add = 1 } if = { limit = { building_levels_under_construction >= 4 } add = 1 } if = { limit = { building_levels_under_construction >= 5 } add = 1 }
+	if = {
+		limit = { num_civil_constructions > 0 }
+		every_buildings_in_location = {
+			limit = { building_levels_under_construction >= 1 OR = { building_type = building_type:field_management_improved building_type = building_type:jiangnan_hill_terraces } }
+			add = 1 if = { limit = { building_levels_under_construction >= 2 } add = 1 } if = { limit = { building_levels_under_construction >= 3 } add = 1 } if = { limit = { building_levels_under_construction >= 4 } add = 1 } if = { limit = { building_levels_under_construction >= 5 } add = 1 }
+		}
 	}
 }
 
@@ -515,9 +521,12 @@ pp_wb_cap_field_management_improved_open = {
 
 pp_wb_queued_pp_wb_cap_field_management_improved = {
 	value = 0
-	every_buildings_in_location = {
-		limit = { building_levels_under_construction >= 1 OR = { building_type = building_type:jiangnan_hill_terraces } }
-		add = 1 if = { limit = { building_levels_under_construction >= 2 } add = 1 } if = { limit = { building_levels_under_construction >= 3 } add = 1 } if = { limit = { building_levels_under_construction >= 4 } add = 1 } if = { limit = { building_levels_under_construction >= 5 } add = 1 }
+	if = {
+		limit = { num_civil_constructions > 0 }
+		every_buildings_in_location = {
+			limit = { building_levels_under_construction >= 1 OR = { building_type = building_type:jiangnan_hill_terraces } }
+			add = 1 if = { limit = { building_levels_under_construction >= 2 } add = 1 } if = { limit = { building_levels_under_construction >= 3 } add = 1 } if = { limit = { building_levels_under_construction >= 4 } add = 1 } if = { limit = { building_levels_under_construction >= 5 } add = 1 }
+		}
 	}
 }
 
@@ -572,9 +581,12 @@ pp_wb_cap_jiangnan_hill_terraces_open = {
 
 pp_wb_queued_pp_wb_cap_jiangnan_hill_terraces = {
 	value = 0
-	every_buildings_in_location = {
-		limit = { building_levels_under_construction >= 1 OR = { building_type = building_type:field_management building_type = building_type:field_management_convertible building_type = building_type:field_management_improved } }
-		add = 1 if = { limit = { building_levels_under_construction >= 2 } add = 1 } if = { limit = { building_levels_under_construction >= 3 } add = 1 } if = { limit = { building_levels_under_construction >= 4 } add = 1 } if = { limit = { building_levels_under_construction >= 5 } add = 1 }
+	if = {
+		limit = { num_civil_constructions > 0 }
+		every_buildings_in_location = {
+			limit = { building_levels_under_construction >= 1 OR = { building_type = building_type:field_management building_type = building_type:field_management_convertible building_type = building_type:field_management_improved } }
+			add = 1 if = { limit = { building_levels_under_construction >= 2 } add = 1 } if = { limit = { building_levels_under_construction >= 3 } add = 1 } if = { limit = { building_levels_under_construction >= 4 } add = 1 } if = { limit = { building_levels_under_construction >= 5 } add = 1 }
+		}
 	}
 }
 
@@ -742,9 +754,12 @@ pp_wb_cap_irrigation_systems_open = {
 
 pp_wb_queued_pp_wb_cap_irrigation_systems = {
 	value = 0
-	every_buildings_in_location = {
-		limit = { building_levels_under_construction >= 1 OR = { building_type = building_type:qanats building_type = building_type:bund building_type = building_type:field_drainage building_type = building_type:polders building_type = building_type:khmer_baray building_type = building_type:incamisana } }
-		add = 1 if = { limit = { building_levels_under_construction >= 2 } add = 1 } if = { limit = { building_levels_under_construction >= 3 } add = 1 } if = { limit = { building_levels_under_construction >= 4 } add = 1 } if = { limit = { building_levels_under_construction >= 5 } add = 1 }
+	if = {
+		limit = { num_civil_constructions > 0 }
+		every_buildings_in_location = {
+			limit = { building_levels_under_construction >= 1 OR = { building_type = building_type:qanats building_type = building_type:bund building_type = building_type:field_drainage building_type = building_type:polders building_type = building_type:khmer_baray building_type = building_type:incamisana } }
+			add = 1 if = { limit = { building_levels_under_construction >= 2 } add = 1 } if = { limit = { building_levels_under_construction >= 3 } add = 1 } if = { limit = { building_levels_under_construction >= 4 } add = 1 } if = { limit = { building_levels_under_construction >= 5 } add = 1 }
+		}
 	}
 }
 
@@ -825,9 +840,12 @@ pp_wb_cap_khmer_baray_open = {
 
 pp_wb_queued_pp_wb_cap_khmer_baray = {
 	value = 0
-	every_buildings_in_location = {
-		limit = { building_levels_under_construction >= 1 OR = { building_type = building_type:irrigation_systems building_type = building_type:qanats building_type = building_type:bund building_type = building_type:field_drainage building_type = building_type:polders building_type = building_type:incamisana } }
-		add = 1 if = { limit = { building_levels_under_construction >= 2 } add = 1 } if = { limit = { building_levels_under_construction >= 3 } add = 1 } if = { limit = { building_levels_under_construction >= 4 } add = 1 } if = { limit = { building_levels_under_construction >= 5 } add = 1 }
+	if = {
+		limit = { num_civil_constructions > 0 }
+		every_buildings_in_location = {
+			limit = { building_levels_under_construction >= 1 OR = { building_type = building_type:irrigation_systems building_type = building_type:qanats building_type = building_type:bund building_type = building_type:field_drainage building_type = building_type:polders building_type = building_type:incamisana } }
+			add = 1 if = { limit = { building_levels_under_construction >= 2 } add = 1 } if = { limit = { building_levels_under_construction >= 3 } add = 1 } if = { limit = { building_levels_under_construction >= 4 } add = 1 } if = { limit = { building_levels_under_construction >= 5 } add = 1 }
+		}
 	}
 }
 
@@ -908,9 +926,12 @@ pp_wb_cap_incamisana_open = {
 
 pp_wb_queued_pp_wb_cap_incamisana = {
 	value = 0
-	every_buildings_in_location = {
-		limit = { building_levels_under_construction >= 1 OR = { building_type = building_type:irrigation_systems building_type = building_type:qanats building_type = building_type:bund building_type = building_type:field_drainage building_type = building_type:polders building_type = building_type:khmer_baray } }
-		add = 1 if = { limit = { building_levels_under_construction >= 2 } add = 1 } if = { limit = { building_levels_under_construction >= 3 } add = 1 } if = { limit = { building_levels_under_construction >= 4 } add = 1 } if = { limit = { building_levels_under_construction >= 5 } add = 1 }
+	if = {
+		limit = { num_civil_constructions > 0 }
+		every_buildings_in_location = {
+			limit = { building_levels_under_construction >= 1 OR = { building_type = building_type:irrigation_systems building_type = building_type:qanats building_type = building_type:bund building_type = building_type:field_drainage building_type = building_type:polders building_type = building_type:khmer_baray } }
+			add = 1 if = { limit = { building_levels_under_construction >= 2 } add = 1 } if = { limit = { building_levels_under_construction >= 3 } add = 1 } if = { limit = { building_levels_under_construction >= 4 } add = 1 } if = { limit = { building_levels_under_construction >= 5 } add = 1 }
+		}
 	}
 }
 
@@ -991,9 +1012,12 @@ pp_wb_cap_qanats_open = {
 
 pp_wb_queued_pp_wb_cap_qanats = {
 	value = 0
-	every_buildings_in_location = {
-		limit = { building_levels_under_construction >= 1 OR = { building_type = building_type:irrigation_systems building_type = building_type:bund building_type = building_type:field_drainage building_type = building_type:polders building_type = building_type:khmer_baray building_type = building_type:incamisana } }
-		add = 1 if = { limit = { building_levels_under_construction >= 2 } add = 1 } if = { limit = { building_levels_under_construction >= 3 } add = 1 } if = { limit = { building_levels_under_construction >= 4 } add = 1 } if = { limit = { building_levels_under_construction >= 5 } add = 1 }
+	if = {
+		limit = { num_civil_constructions > 0 }
+		every_buildings_in_location = {
+			limit = { building_levels_under_construction >= 1 OR = { building_type = building_type:irrigation_systems building_type = building_type:bund building_type = building_type:field_drainage building_type = building_type:polders building_type = building_type:khmer_baray building_type = building_type:incamisana } }
+			add = 1 if = { limit = { building_levels_under_construction >= 2 } add = 1 } if = { limit = { building_levels_under_construction >= 3 } add = 1 } if = { limit = { building_levels_under_construction >= 4 } add = 1 } if = { limit = { building_levels_under_construction >= 5 } add = 1 }
+		}
 	}
 }
 
@@ -1074,9 +1098,12 @@ pp_wb_cap_bund_open = {
 
 pp_wb_queued_pp_wb_cap_bund = {
 	value = 0
-	every_buildings_in_location = {
-		limit = { building_levels_under_construction >= 1 OR = { building_type = building_type:irrigation_systems building_type = building_type:qanats building_type = building_type:field_drainage building_type = building_type:polders building_type = building_type:khmer_baray building_type = building_type:incamisana } }
-		add = 1 if = { limit = { building_levels_under_construction >= 2 } add = 1 } if = { limit = { building_levels_under_construction >= 3 } add = 1 } if = { limit = { building_levels_under_construction >= 4 } add = 1 } if = { limit = { building_levels_under_construction >= 5 } add = 1 }
+	if = {
+		limit = { num_civil_constructions > 0 }
+		every_buildings_in_location = {
+			limit = { building_levels_under_construction >= 1 OR = { building_type = building_type:irrigation_systems building_type = building_type:qanats building_type = building_type:field_drainage building_type = building_type:polders building_type = building_type:khmer_baray building_type = building_type:incamisana } }
+			add = 1 if = { limit = { building_levels_under_construction >= 2 } add = 1 } if = { limit = { building_levels_under_construction >= 3 } add = 1 } if = { limit = { building_levels_under_construction >= 4 } add = 1 } if = { limit = { building_levels_under_construction >= 5 } add = 1 }
+		}
 	}
 }
 
@@ -1157,9 +1184,12 @@ pp_wb_cap_field_drainage_open = {
 
 pp_wb_queued_pp_wb_cap_field_drainage = {
 	value = 0
-	every_buildings_in_location = {
-		limit = { building_levels_under_construction >= 1 OR = { building_type = building_type:irrigation_systems building_type = building_type:qanats building_type = building_type:bund building_type = building_type:polders building_type = building_type:khmer_baray building_type = building_type:incamisana } }
-		add = 1 if = { limit = { building_levels_under_construction >= 2 } add = 1 } if = { limit = { building_levels_under_construction >= 3 } add = 1 } if = { limit = { building_levels_under_construction >= 4 } add = 1 } if = { limit = { building_levels_under_construction >= 5 } add = 1 }
+	if = {
+		limit = { num_civil_constructions > 0 }
+		every_buildings_in_location = {
+			limit = { building_levels_under_construction >= 1 OR = { building_type = building_type:irrigation_systems building_type = building_type:qanats building_type = building_type:bund building_type = building_type:polders building_type = building_type:khmer_baray building_type = building_type:incamisana } }
+			add = 1 if = { limit = { building_levels_under_construction >= 2 } add = 1 } if = { limit = { building_levels_under_construction >= 3 } add = 1 } if = { limit = { building_levels_under_construction >= 4 } add = 1 } if = { limit = { building_levels_under_construction >= 5 } add = 1 }
+		}
 	}
 }
 
@@ -1260,9 +1290,12 @@ pp_wb_cap_polders_open = {
 
 pp_wb_queued_pp_wb_cap_polders = {
 	value = 0
-	every_buildings_in_location = {
-		limit = { building_levels_under_construction >= 1 OR = { building_type = building_type:irrigation_systems building_type = building_type:qanats building_type = building_type:bund building_type = building_type:field_drainage building_type = building_type:khmer_baray building_type = building_type:incamisana } }
-		add = 1 if = { limit = { building_levels_under_construction >= 2 } add = 1 } if = { limit = { building_levels_under_construction >= 3 } add = 1 } if = { limit = { building_levels_under_construction >= 4 } add = 1 } if = { limit = { building_levels_under_construction >= 5 } add = 1 }
+	if = {
+		limit = { num_civil_constructions > 0 }
+		every_buildings_in_location = {
+			limit = { building_levels_under_construction >= 1 OR = { building_type = building_type:irrigation_systems building_type = building_type:qanats building_type = building_type:bund building_type = building_type:field_drainage building_type = building_type:khmer_baray building_type = building_type:incamisana } }
+			add = 1 if = { limit = { building_levels_under_construction >= 2 } add = 1 } if = { limit = { building_levels_under_construction >= 3 } add = 1 } if = { limit = { building_levels_under_construction >= 4 } add = 1 } if = { limit = { building_levels_under_construction >= 5 } add = 1 }
+		}
 	}
 }
 
@@ -1745,9 +1778,12 @@ pp_wb_cap_paddy_water_control_open = {
 
 pp_wb_queued_pp_wb_cap_paddy_water_control = {
 	value = 0
-	every_buildings_in_location = {
-		limit = { building_levels_under_construction >= 1 OR = { building_type = building_type:jiangnan_canal_network } }
-		add = 1 if = { limit = { building_levels_under_construction >= 2 } add = 1 } if = { limit = { building_levels_under_construction >= 3 } add = 1 } if = { limit = { building_levels_under_construction >= 4 } add = 1 } if = { limit = { building_levels_under_construction >= 5 } add = 1 }
+	if = {
+		limit = { num_civil_constructions > 0 }
+		every_buildings_in_location = {
+			limit = { building_levels_under_construction >= 1 OR = { building_type = building_type:jiangnan_canal_network } }
+			add = 1 if = { limit = { building_levels_under_construction >= 2 } add = 1 } if = { limit = { building_levels_under_construction >= 3 } add = 1 } if = { limit = { building_levels_under_construction >= 4 } add = 1 } if = { limit = { building_levels_under_construction >= 5 } add = 1 }
+		}
 	}
 }
 
@@ -1784,9 +1820,12 @@ pp_wb_cap_jiangnan_canal_network_open = {
 
 pp_wb_queued_pp_wb_cap_jiangnan_canal_network = {
 	value = 0
-	every_buildings_in_location = {
-		limit = { building_levels_under_construction >= 1 OR = { building_type = building_type:paddy_water_control } }
-		add = 1 if = { limit = { building_levels_under_construction >= 2 } add = 1 } if = { limit = { building_levels_under_construction >= 3 } add = 1 } if = { limit = { building_levels_under_construction >= 4 } add = 1 } if = { limit = { building_levels_under_construction >= 5 } add = 1 }
+	if = {
+		limit = { num_civil_constructions > 0 }
+		every_buildings_in_location = {
+			limit = { building_levels_under_construction >= 1 OR = { building_type = building_type:paddy_water_control } }
+			add = 1 if = { limit = { building_levels_under_construction >= 2 } add = 1 } if = { limit = { building_levels_under_construction >= 3 } add = 1 } if = { limit = { building_levels_under_construction >= 4 } add = 1 } if = { limit = { building_levels_under_construction >= 5 } add = 1 }
+		}
 	}
 }
 

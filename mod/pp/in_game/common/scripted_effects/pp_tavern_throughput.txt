@@ -1,13 +1,20 @@
 ﻿# Province scope, called at the end of every Stored Food refresh (pp_refresh_stored_food, [stored_food] after_refresh):
 # moves the province's Tavern throughput (script_values/pp_tavern_throughput.txt). No pulse of its own.
-# pp_tav_on (province) marks a province that carries pp_tavern_service. The location variables pp_tav_* (+100) are
-# for test runs only.
+# pp_tav_on (province) marks a province that carries pp_tavern_service. The location variable pp_tav_d (+100) keeps
+# the last step for the Food Subsidies refund.
 pp_tavern_throughput = {
 	# the store's real change, averaged over 24 months (Jan's averaging trick): what the store gained or lost from one
 	# refresh to the next, so decay, occupation and everything else count (2026-12-15 evening; until then production +
 	# consumption, which left out decay and read +9 % of eating where stores stood still: London at 1.7 months never
 	# qualified). A one-off loss or gain (occupation, the game-start cut) counts at most a month of eating. The AI's
 	# Tavern build rule (pp_tavern_build_open) reads it, so a one-month dip does not start a Tavern.
+	# months this refresh covers: 2 for an AI country, 1 for a played one and the game-start calls
+	# (on_action/pp_stored_food.txt); the averages weigh each refresh by it and the change is kept per month
+	set_local_variable = { name = pp_tav_iv value = 1 }
+	if = {
+		limit = { has_local_variable = pp_sf_iv }
+		set_local_variable = { name = pp_tav_iv value = local_var:pp_sf_iv }
+	}
 	if = {
 		limit = { has_variable = pp_tav_store_last }
 		# months in the average so far, 24 at most: until the window is full the average is the plain mean of the months
@@ -18,30 +25,31 @@ pp_tavern_throughput = {
 		}
 		if = {
 			limit = { var:pp_tav_bal_n < 24 }
-			set_variable = { name = pp_tav_bal_n value = { value = var:pp_tav_bal_n add = 1 } }
+			set_variable = { name = pp_tav_bal_n value = { value = var:pp_tav_bal_n add = local_var:pp_tav_iv max = 24 } }
 		}
 		if = {
 			limit = { NOT = { has_variable = pp_tav_bal_avg } }
 			set_variable = { name = pp_tav_bal_avg value = 0 }
 		}
-		# this month's real change (the Food Balance map mode shows it too)
+		# the real change a month since the last refresh (the Food Balance map mode shows it too)
 		set_variable = {
 			name = pp_tav_store_chg
 			value = {
 				value = province_food
 				subtract = var:pp_tav_store_last
+				divide = local_var:pp_tav_iv
 				max = pp_stored_food_province_consumption
-				min = { value = pp_stored_food_province_consumption multiply = -1 }
+				min = { value = 0 subtract = pp_stored_food_province_consumption }
 			}
 		}
-		set_variable = { name = pp_tav_bal_avg value = { value = var:pp_tav_store_chg subtract = var:pp_tav_bal_avg divide = var:pp_tav_bal_n add = var:pp_tav_bal_avg } }
+		set_variable = { name = pp_tav_bal_avg value = { value = var:pp_tav_store_chg subtract = var:pp_tav_bal_avg multiply = local_var:pp_tav_iv divide = var:pp_tav_bal_n add = var:pp_tav_bal_avg } }
 		# how full the store was, averaged over the same months (the Granary's build rule, pp_granary_fill_avg): a store
 		# that sat at its cap reads 0.9+, one that touched it once does not
 		if = {
 			limit = { NOT = { has_variable = pp_gran_fill_avg } }
 			set_variable = { name = pp_gran_fill_avg value = province_food_percentage }
 		}
-		set_variable = { name = pp_gran_fill_avg value = { value = province_food_percentage subtract = var:pp_gran_fill_avg divide = var:pp_tav_bal_n add = var:pp_gran_fill_avg } }
+		set_variable = { name = pp_gran_fill_avg value = { value = province_food_percentage subtract = var:pp_gran_fill_avg multiply = local_var:pp_tav_iv divide = var:pp_tav_bal_n add = var:pp_gran_fill_avg } }
 	}
 	else = {
 		# first refresh (new game, or a save from before 2026-12-15 evening, whose average read production + consumption):
@@ -56,25 +64,48 @@ pp_tavern_throughput = {
 		set_variable = { name = pp_tav_store_chg value = 0 }
 	}
 	set_variable = { name = pp_tav_store_last value = province_food }
-	if = {
-		limit = { any_location_in_province = { has_building = building_type:tavern } }
-		every_location_in_province = {
-			limit = { has_building = building_type:tavern }
-			set_local_variable = { name = pp_tav_size value = pp_tavern_service_size }
-			set_local_variable = { name = pp_tav_m value = pp_tavern_months }
-			set_variable = { name = pp_tav_g value = { value = pp_tavern_gap add = 100 } }
-			set_variable = { name = pp_tav_d value = { value = pp_tavern_step add = 100 } }
-			set_variable = { name = pp_tav_p value = { value = pp_tavern_profit add = 100 } }
-			province = {
-				add_province_modifier = { modifier = pp_tavern_service years = -1 mode = replace size = local_var:pp_tav_size }
-				set_variable = pp_tav_on
+	# the Grange controller's province part (its averages), before the walk
+	pp_grange_throughput = yes
+	# one walk over the locations for the Taverns and the Granges (2026-12-17: was any_location_in_province, then one
+	# walk each); pp_tav_any (+ 100) marks this province's Tavern found, reset here because locals outlive the province in
+	# the country's every_province loop
+	set_local_variable = { name = pp_tav_any value = 100 }
+	every_location_in_province = {
+		limit = {
+			OR = {
+				has_building = building_type:tavern
+				is_province_capital = yes
+				has_building = building_type:grange
+				has_variable = pp_gr_on
 			}
 		}
+		if = {
+			limit = { OR = { is_province_capital = yes has_building = building_type:grange has_variable = pp_gr_on } }
+			pp_grange_throughput_location = yes
+		}
+		if = {
+			limit = { has_building = building_type:tavern }
+			pp_tavern_throughput_location = yes
+		}
 	}
-	else_if = {
-		limit = { has_variable = pp_tav_on }
+	if = {
+		limit = { local_var:pp_tav_any < 100.5 has_variable = pp_tav_on }
 		remove_province_modifier = pp_tavern_service
 		remove_variable = pp_tav_on
+	}
+}
+
+# Location scope, from pp_tavern_throughput's walk: a location with a Tavern.
+pp_tavern_throughput_location = {
+	set_local_variable = { name = pp_tav_any value = 101 }
+	# the step is worked out once (pp_tavern_service_size would work it out again); pp_tav_d keeps it for the
+	# Food Subsidies refund (pp_tavern_sponsor.txt)
+	set_local_variable = { name = pp_tav_step value = pp_tavern_step }
+	set_local_variable = { name = pp_tav_size value = { value = local_var:pp_tav_step divide = pp_tavern_base_speed subtract = 1 } }
+	set_variable = { name = pp_tav_d value = { value = local_var:pp_tav_step add = 100 } }
+	province = {
+		add_province_modifier = { modifier = pp_tavern_service years = -1 mode = replace size = local_var:pp_tav_size }
+		set_variable = pp_tav_on
 	}
 }
 

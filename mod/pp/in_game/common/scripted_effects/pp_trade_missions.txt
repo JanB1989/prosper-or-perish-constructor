@@ -480,7 +480,9 @@ pp_tm_favour_down = {
 pp_tm_end_agreements_at_war = {
 	save_scope_as = pp_tm_war_side
 	every_country = {
+		# the war test first: it rules out nearly every country before the two opinion lookups (2026-12-17)
 		limit = {
+			is_at_war_with = scope:pp_tm_war_side
 			OR = {
 				has_opinion = {
 					target = scope:pp_tm_war_side
@@ -493,7 +495,6 @@ pp_tm_end_agreements_at_war = {
 					}
 				}
 			}
-			is_at_war_with = scope:pp_tm_war_side
 		}
 		remove_opinion_mutual_effect = {
 			target = scope:pp_tm_war_side

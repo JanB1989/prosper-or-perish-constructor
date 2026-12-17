@@ -112,9 +112,9 @@ def test_every_display_type_is_defined_named_and_lists_its_buildings(config):
         assert desc, key
         for building in groups.get(group, []):
             assert f"ShowBuildingTypeName('{building}')" in desc.group(1), f"{key}: {building} missing from the tooltip"
-        # the live numbers in the hover: the paying estate's purse, satisfaction and the share it pays now
+        # the numbers in the hover: the paying estate's purse and satisfaction now, the share in force (monthly refresh)
         read = set(re.findall(r"ScriptValue\('(\w+)'\)", desc.group(1)))
-        assert read == {f"pp_cp_{estate}_purse", f"pp_cp_{estate}_satisfaction", f"pp_cp_{estate}_factor"}, key
+        assert read == {f"pp_cp_{estate}_purse", f"pp_cp_{estate}_satisfaction", f"pp_cp_{estate}_share"}, key
         for value in read:
             assert re.search(rf"^{value} = \{{", values, re.M), f"{key}: script value {value} is not defined"
 

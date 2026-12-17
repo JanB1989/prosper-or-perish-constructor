@@ -1,0 +1,57 @@
+﻿# Prosper or Perish - speed (2026-12-17): vanilla's two Byzantine diplomatic influence modifiers with the culture test
+# before the alliance and royal marriage tests inside any_known_country (re-checked at every modifier rebuild). Same
+# truth value. Pinned: tests/vanilla_replace_pins.csv.
+TRY_REPLACE:byz_romance_diplomatic_influence = {
+	potential_trigger = {
+		has_societal_value = societal_value_type:latinization_vs_hellenization
+		OR = {
+			any_subject = {
+				culture ?= {
+					language ?= {
+						language_family ?= { this = language_family:romance_language_family }
+					}
+				}
+			}
+			any_known_country = {
+				culture ?= {
+					language ?= {
+						language_family ?= { this = language_family:romance_language_family }
+					}
+				}
+				NOT = { is_subject_of = root }
+				OR = {
+					is_allied_with = { target = root }
+					has_royal_marriage_with = root
+				}
+			}
+		}
+	}
+
+	scales_with = byz_romance_diplo_count
+	monthly_towards_latinization = societal_value_min_scaling_monthly_move
+}
+TRY_REPLACE:byz_greek_diplomatic_influence = {
+	potential_trigger = {
+		has_societal_value = societal_value_type:latinization_vs_hellenization
+		OR = {
+			any_subject = {
+				culture ?= {
+					language ?= { this = language:greek_language }
+				}
+			}
+			any_known_country = {
+				culture ?= {
+					language ?= { this = language:greek_language }
+				}
+				NOT = { is_subject_of = root }
+				OR = {
+					is_allied_with = { target = root }
+					has_royal_marriage_with = root
+				}
+			}
+		}
+	}
+
+	scales_with = byz_greek_diplo_count
+	monthly_towards_hellenization = societal_value_min_scaling_monthly_move
+}

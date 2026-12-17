@@ -122,8 +122,20 @@ pp_location_province_kitchen_levels = {
 }
 
 # Province scope: the food the province gains per month (its locations' food production plus their food consumption,
-# which the engine reports as negative). Above 0 the store grows. Read by the Grange's AI weight.
+# which the engine reports as negative). Above 0 the store grows. Read by the Grange's AI weight. Like the consumption
+# (pp_province_food_storage.txt), the monthly Stored Food refresh keeps it in the province variable pp_sf_bal; a
+# province not yet refreshed, or at exactly 0, sums its locations (pp_province_food_balance_now).
 pp_province_food_balance = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_sf_bal }
+		add = var:pp_sf_bal
+	}
+	else = {
+		add = pp_province_food_balance_now
+	}
+}
+pp_province_food_balance_now = {
 	value = 0
 	every_location_in_province = {
 		add = food_production

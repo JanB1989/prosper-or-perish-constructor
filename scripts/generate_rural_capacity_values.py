@@ -216,18 +216,22 @@ def _queued_outside_helper(target: str) -> str:
     own_line = " ".join(f"building_type = building_type:{b}" for b in family)
     rows = [
         _line("value = 0", 1),
-        _line("every_buildings_in_location = {", 1),
-        _line(f"limit = {{ building_levels_under_construction >= 1 NOT = {{ OR = {{ {own_line} }} }} }}", 2),
+        _line("if = {", 1),
+        _line("limit = { num_civil_constructions > 0 }", 2),
+        _line("every_buildings_in_location = {", 2),
+        _line(f"limit = {{ building_levels_under_construction >= 1 NOT = {{ OR = {{ {own_line} }} }} }}", 3),
     ]
     for index, land in enumerate(sorted(FARM_LAND_CLASSES)):
         steps = " ".join(f"if = {{ limit = {{ building_levels_under_construction >= {n} }} add = {land:g} }}"
                          for n in range(2, QUEUE_STEPS + 1))
         branch = "if" if index == 0 else "else_if"
-        rows.append(_line(f"{branch} = {{ limit = {{ {_land_class_trigger(land)} = yes }} add = {land:g} {steps} }}", 2))
+        rows.append(_line(f"{branch} = {{ limit = {{ {_land_class_trigger(land)} = yes }} add = {land:g} {steps} }}", 3))
+    rows.append(_line("}", 2))
     rows.append(_line("}", 1))
     FARM_HELPERS[name] = _script_value(name, rows, [
         "Land the farm levels under construction here will take (capacity units), this farm's upgrade line left out:",
-        "the engine counts a building's own levels under construction against its max level, not another farm's"])
+        "the engine counts a building's own levels under construction against its max level, not another farm's;",
+        "the walk runs only where the location has a construction (2026-12-17, script cost: most have none)"])
     return name
 
 

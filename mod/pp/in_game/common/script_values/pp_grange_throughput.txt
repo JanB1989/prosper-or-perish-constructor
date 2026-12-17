@@ -177,4 +177,6 @@ pp_grange_build_open = {
 		value = 1
 	}
 }
-pp_grange_ai_weight = { value = pp_grange_build_weight multiply = pp_grange_build_open multiply = pp_grange_useful }
+# the weight where the rule is open; the Grange's ai_construct_weight reads pp_grange_build_open once and vetoes (-10000)
+# where it is closed (2026-12-17: was build_weight x open x useful plus a second read of open for the veto)
+pp_grange_ai_weight = { value = pp_grange_build_weight multiply = pp_grange_useful }

@@ -10,6 +10,13 @@ building, building_shutdown.py); the engine does not call the construction hook 
   (nothing at ``reserve``, all from ``purse_months`` of its taxable income, ``purse_full`` gold at least). So the builder decides on a price that will be paid. The price
   follows a change a month or two late (auto modifiers); in that window the crown pays what the purse cannot cover,
   counted in ``pp_cp_topup_<estate>``.
+- **The factor is worked out once a month** (2026-12-17, Jan: "average this out"): the country's stored-food refresh
+  (``on_action/pp_stored_food.txt``, both the AI and the played country's) calls ``pp_cp_refresh_shares``, which keeps
+  each estate's factor in the country variable ``pp_cp_f_<estate>`` (+100: a variable at 0 reads as unset). The auto
+  modifiers' ``scales_with`` read it through ``pp_cp_<estate>_share`` (the live factor until the first refresh). The
+  engine re-evaluates every auto modifier at every country modifier rebuild (about three a month), and each one read
+  satisfaction, purse and taxable income again: 2.3 s a game year in the profile of 1367. So the cut in force lags
+  satisfaction and purse by up to a month more; the tools' conditions (privileges, societal values) stay live.
 - A tool may name a ``payer``: that estate pays the tool's cuts in place of the group's own estate (the peasants on
   kitchens and stores). The hook splits an order's cut between the two.
 - ``config/estate_copay.toml`` names the **groups** (a set of buildings and the estate that pays for it: farms, mines,
@@ -22,7 +29,7 @@ building, building_shutdown.py); the engine does not call the construction hook 
 - The payment runs on the game's construction hook (once per ordered level, before the engine takes the price). It
   rebuilds the full price in script, reads the cut in force from the building's price key and takes full x cut from
   the estate; what the purse cannot cover (it keeps ``reserve`` gold) the crown pays on top, so no gold is created.
-  Nothing runs on a schedule and nothing is set at game start.
+  No schedule of its own and nothing set at game start (the shares ride the existing monthly refresh).
 - A tool may also add a term to the group's ``ai_construct_weight`` (script value ``pp_cg_weight_<group>``, location
   scope), for cases where the cut alone does not move the builder; with ``payback`` on, a goods producer's term is
   ``pp_pb_<building>`` (payback_weight.py). This pass writes no weight: it hands the terms to construct_weight.py.
@@ -51,6 +58,11 @@ VALUE_FILE = Path("in_game/common/script_values/pp_estate_copay.txt")
 TRIGGER_FILE = Path("in_game/common/scripted_triggers/pp_estate_copay.txt")
 EFFECT_FILE = Path("in_game/common/scripted_effects/pp_estate_copay.txt")
 ON_ACTION_FILE = Path("in_game/common/on_action/pp_estate_copay.txt")
+# hand-written: its two monthly country refreshes call REFRESH_EFFECT (tests/test_estate_copay.py checks it)
+REFRESH_HOOK_FILE = Path("in_game/common/on_action/pp_stored_food.txt")
+REFRESH_HOOKS = ("pp_stored_food_player_refresh", "pp_stored_food_country_refresh")
+REFRESH_EFFECT = "pp_cp_refresh_shares"
+SHARE_OFFSET = 100  # a variable at 0 reads as unset in this engine
 AUTO_FILE = Path("in_game/common/auto_modifiers/pp_estate_copay.txt")
 PRIVILEGE_FILE = Path("in_game/common/estate_privileges/zz_pp_estate_copay.txt")
 LOC_FILE = Path("main_menu/localization/english/pp_estate_copay_l_english.yml")
@@ -125,7 +137,8 @@ class Tool:
             return f"has_estate_privilege = estate_privilege:{self.key}"
         if self.societal:
             value, side = self.societal
-            # a value the country does not hold yet (later ages) reads as a large negative number
+            # a value the country does not hold yet (later ages) reads as a large negative number. Cheapest first: the
+            # held-value lookup before the value read, and it guards the read for the left side.
             return (f"has_societal_value = societal_value_type:{value} "
                     f"societal_value:{value} {'<' if side == 'left' else '>'} 0")
         return self.trigger
@@ -575,6 +588,19 @@ pp_cp_{estate}_factor = {{
 		}}
 	}}
 }}
+
+# Country scope, 0..1: the {estate}' factor as the last monthly refresh found it ({share_var(estate)} =
+# factor + {SHARE_OFFSET}, set by {REFRESH_EFFECT}); the live factor before the first refresh. The price cuts read this.
+{share_value(estate)} = {{
+	if = {{
+		limit = {{ has_variable = {share_var(estate)} }}
+		value = var:{share_var(estate)}
+		subtract = {SHARE_OFFSET}
+	}}
+	else = {{
+		value = pp_cp_{estate}_factor
+	}}
+}}
 """)
     out.append("\n# Country scope, one per price key: the cut in force on it (what the engine applies to today's orders).\n")
     for key in sorted(found.keys):
@@ -590,11 +616,12 @@ pp_cp_{estate}_factor = {{
     for tool in scaled:
         value, side = tool.societal
         out.append(f"{tool.scale} = {{ value = societal_value:{value} multiply = {'-0.01' if side == 'left' else '0.01'} min = 0 max = 1 }}\n")
-    out.append("\n# Country scope, one per tool and paying estate: the size of the tool's cuts (the tool's own scale x the estate's factor).\n")
+    out.append("\n# Country scope, one per tool and paying estate: the size of the tool's cuts (the tool's own scale x the estate's\n"
+               "# share from the monthly refresh).\n")
     for tool in config.tools:
         for estate in config.payers(tool):
             own = f"value = {tool.scale} multiply" if tool.scale else "value"
-            out.append(f"{cut_scale(tool, estate)} = {{ {own} = pp_cp_{estate}_factor }}\n")
+            out.append(f"{cut_scale(tool, estate)} = {{ {own} = {share_value(estate)} }}\n")
     sides = config.side_payers()
     if sides:
         out.append("\n# Country scope, one per group with a second payer: the part of the group's cut that estate stands behind.\n")
@@ -640,6 +667,26 @@ pp_cp_{estate}_factor = {{
 
 def cut_scale(tool: Tool, estate: str) -> str:
     return f"pp_cg_scale_{tool.key}_{estate}"
+
+
+def share_var(estate: str) -> str:
+    """The country variable that keeps the estate's factor between two monthly refreshes (+SHARE_OFFSET)."""
+    return f"pp_cp_f_{estate}"
+
+
+def share_value(estate: str) -> str:
+    """The script value the price cuts read: the estate's factor as of the last monthly refresh."""
+    return f"pp_cp_{estate}_share"
+
+
+def render_refresh() -> str:
+    """Country scope, called by the monthly stored-food refresh (REFRESH_HOOK_FILE): keeps each estate's factor."""
+    lines = "".join(f"\tset_variable = {{ name = {share_var(estate)} value = {{ value = pp_cp_{estate}_factor add = {SHARE_OFFSET} }} }}\n"
+                    for estate in ESTATES)
+    return (f"\n# Country scope, once a month from the country's stored-food refresh (on_action/pp_stored_food.txt): each estate's\n"
+            f"# factor (satisfaction x purse), kept until the next refresh. Every auto modifier of the co-payment reads it at\n"
+            f"# every country modifier rebuild; worked out live it cost 2.3 s a game year (profile 1367).\n"
+            f"{REFRESH_EFFECT} = {{\n{lines}}}\n")
 
 
 def auto_key(tool: Tool, estate: str, config: Config) -> str:
@@ -787,6 +834,7 @@ def render_effects(config: Config) -> str:
     for estate in ESTATES:
         mine = tuple(sorted({side for group, side in sides.items() if config.estate_of(group) == estate}))
         out.append(_pay(estate, mine))
+    out.append(render_refresh())
     return "".join(out)
 
 
@@ -961,7 +1009,7 @@ def show_value(estate: str, what: str) -> str:
 
 def render_show_values() -> str:
     """Display script values for the hover of the sources' lines: the paying estate's purse and satisfaction now
-    (read only by text; the payment itself reads pp_cp_<estate>_gold and pp_cp_<estate>_factor)."""
+    (read only by text; the payment itself reads pp_cp_<estate>_gold, the cuts pp_cp_<estate>_share)."""
     out = ["\n# Display only (text of the sources' co-payment lines): the estate's purse and satisfaction now.\n"]
     for estate in ESTATES:
         has = f"country_has_estate = estate_type:{estate}_estate"
@@ -1171,7 +1219,7 @@ def render_show_loc(found: Plan, config: Config) -> str:
                      f'\\n\\n#T The {who} now#!'
                      f"\\nPurse: @gold! #V {value(show_value(estate, 'purse'), '0')}#!"
                      f"\\nSatisfaction: #V {value(show_value(estate, 'satisfaction'), '0%')}#!"
-                     f"\\nPaying: #V {value(f'pp_cp_{estate}_factor', '0%')}#! of this share"
+                     f"\\nPaying: #V {value(share_value(estate), '0%')}#! of this share"
                      f'"\n')
     return "".join(lines)
 

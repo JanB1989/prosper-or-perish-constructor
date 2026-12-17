@@ -260,7 +260,13 @@ def test_every_staple_food_maker_raises_the_cookshop_cap() -> None:
     block = block[:block.index("\n}\n")]
     assert "add = pp_location_farm_building_levels" in block and "modifier:" not in block
     counts = (MOD_ROOT / "in_game/common/script_values/pp_food_building_level_counts.txt").read_text(encoding="utf-8-sig")
-    assert all(f"location_building_level(building_type:{key})" in counts for key in marked)
+    # each by its own line or by the one tag pass (2026-12-17), which counts exactly the types carrying the tag
+    from prosper_or_perish_constructor import food_level_counts
+    tag = food_level_counts.TAGGED["pp_location_farm_building_levels"]
+    tags = food_level_counts.tags(MOD_ROOT)
+    by_tag = f"has_tag = {tag} }} add = building_level" in counts
+    assert all(f"location_building_level(building_type:{key})" in counts
+               or (by_tag and tags.get(key) and tag in tags[key]) for key in marked)
     wheat = (MOD_ROOT / "in_game/common/building_types/zz_pp_wheat_farm_tier0.txt").read_text(encoding="utf-8-sig")
     # since 2026-12-16 the crop farms spread by the payback site factor, which counts whole farm levels
     weight = wheat[wheat.index("ai_construct_weight = {"):]

@@ -1,6 +1,7 @@
 version: 2
 tag: jiangnan_canal_network
 footprint: capacity_source
+shutdown: keep
 labour:
   class: keep
 building:
@@ -73,7 +74,6 @@ building:
       local_monthly_development = 0.0007
     }
     forbidden_for_estates = no
-    ai_forbid_shutdown = yes
 localization:
   entries:
     jiangnan_canal_network: Jiangnan Canal Network

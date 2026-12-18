@@ -48,8 +48,6 @@ REPLACE:naval_base = {
         local_repair_speed = 0.1
         local_merchant_capacity = 10
     }
-    can_close = no # building_shutdown
-    ai_forbid_shutdown = yes # building_shutdown
 	price = pp_cg_ports_6_price # estate_copay
 }
 # <<< eu5-building-pipeline:naval_base:building

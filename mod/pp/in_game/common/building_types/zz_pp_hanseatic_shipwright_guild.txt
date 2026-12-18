@@ -96,8 +96,6 @@ unique_production_methods = {
 		category = building_maintenance
 	}
 }
-	can_close = no # building_shutdown
-	ai_forbid_shutdown = yes # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
 }
 # <<< eu5-building-pipeline:hanseatic_shipwright_guild:building

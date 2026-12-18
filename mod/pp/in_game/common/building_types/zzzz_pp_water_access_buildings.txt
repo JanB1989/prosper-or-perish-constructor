@@ -485,8 +485,6 @@ REPLACE:cinque_port = {
 		local_sailors = 0.002
 		local_burghers_estate_power = 1.0
 	}
-	can_close = no # building_shutdown
-	ai_forbid_shutdown = yes # building_shutdown
 }
 
 REPLACE:north_sea_shipyards = {
@@ -537,8 +535,6 @@ REPLACE:north_sea_shipyards = {
 		}
 	}
 	construction_demand = port_building_construction
-	can_close = no # building_shutdown
-	ai_forbid_shutdown = yes # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
 	price = pp_cg_military_4_price # estate_copay
 }
@@ -576,8 +572,6 @@ REPLACE:kilwan_shipwrights = {
 		local_sailors = 0.01
 		harbor_suitability = 0.05
 	}
-	can_close = no # building_shutdown
-	ai_forbid_shutdown = yes # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
 	price = pp_cg_ports_1_price # estate_copay
 }
@@ -643,8 +637,6 @@ REPLACE:brethren_marsh = {
 
 	}
 	construction_demand = port_building_construction
-	can_close = no # building_shutdown
-	ai_forbid_shutdown = yes # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
 	price = pp_cg_ports_1_price # estate_copay
 }

@@ -84,9 +84,9 @@ def test_every_footprint_class_has_a_shutdown_rule() -> None:
     assert bs.validate(ROOT, config) == []
     used = {footprint for footprint, override, _ in bs.blueprint_rules(ROOT).values() if footprint and not override}
     assert used <= set(config.classes)
-    # only military buildings stay closable (2026-10-05, Jan)
+    # only military (2026-10-05, Jan) and naval (2026-12-18, Jan) classes stay closable
     assert {name for name, value in config.classes.items() if value == bs.KEEP} == {
-        "farm_land", "technical", "barracks", "fortification", "military_grounds"}
+        "farm_land", "technical", "barracks", "fortification", "military_grounds", "maritime"}
 
 
 def test_estates_build_nothing_the_crown_can_build() -> None:

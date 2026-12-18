@@ -18,3 +18,9 @@ pp_start_adjustment_byz = {
 pp_start_adjustment_mos = {
 	add_gold = 500
 }
+
+# France (2026-10-05, removed 2026-10-22, back 2026-12-18): in debt in the first save of every run, bankrupt within
+# five years in four of twelve, and gone in all four of those.
+pp_start_adjustment_fra = {
+	add_gold = 500
+}

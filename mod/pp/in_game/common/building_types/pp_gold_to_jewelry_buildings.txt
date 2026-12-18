@@ -766,8 +766,6 @@ REPLACE:khan_ordu = {
 	}
 
 	construction_demand = pp_early_capital_jewelry_construction
-	can_close = no # building_shutdown
-	ai_forbid_shutdown = yes # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
 	price = pp_cg_courts_1_price # estate_copay
 }

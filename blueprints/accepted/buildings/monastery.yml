@@ -1,6 +1,7 @@
 version: 2
 tag: monastery
 footprint: religious
+shutdown: keep  # closable again (Jan 2026-12-18, shutdown audit): a heavy upkeep the AI must be able to shed
 building:
   key: monastery
   mode: INJECT

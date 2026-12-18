@@ -61,8 +61,6 @@ pp_village_school = {
 	}
 
 	construction_demand = library_construction
-	can_close = no # building_shutdown
-	ai_forbid_shutdown = yes # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
 }
 
@@ -116,8 +114,6 @@ pp_trade_school = {
 	}
 
 	construction_demand = library_construction
-	can_close = no # building_shutdown
-	ai_forbid_shutdown = yes # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
 }
 

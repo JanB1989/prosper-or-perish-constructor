@@ -1,6 +1,7 @@
 version: 2
 tag: jesuit_college
 footprint: institutional
+shutdown: keep  # closable again (Jan 2026-12-18, shutdown audit): a heavy upkeep the AI must be able to shed
 building:
   key: jesuit_college
   mode: INJECT

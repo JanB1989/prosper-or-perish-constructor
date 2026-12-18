@@ -66,8 +66,6 @@ REPLACE:library = {
 	}
 
 	construction_demand = library_construction
-	can_close = no # building_shutdown
-	ai_forbid_shutdown = yes # building_shutdown
 }
 
 REPLACE:university = {
@@ -144,8 +142,6 @@ REPLACE:university = {
 	}
 
 	construction_demand = university_construction
-	can_close = no # building_shutdown
-	ai_forbid_shutdown = yes # building_shutdown
 }
 
 REPLACE:gymnasium_building = {

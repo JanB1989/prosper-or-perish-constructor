@@ -1278,6 +1278,10 @@ extractive_open = 0           # 0.05 quarries, pits, diggings, salt pans
 # can_close = no and nothing else, whatever its class below says, so the player's button and the AI's closing are both
 # gone while the AI still subsidises (no ai_forbid_shutdown). A producer that loses money lays workers off instead, and
 # [job_room] takes its room for the class with them. A blueprint's `shutdown: keep` leaves a producer closable.
+# 2026-12-18 (Jan, shutdown audit on twelve runs): the locked buildings were 61-76 % of crown building upkeep, so 32
+# heavy ones carry `shutdown: keep` in their blueprints (palaces, libraries, schools, universities, temples,
+# monasteries, hospitals, order houses, kurultai, war college ...). Granaries, land improvements, harbour, trade and
+# control buildings stay locked.
 [building_shutdown.classes]
 farm_land = "keep"
 capacity_source = "never"

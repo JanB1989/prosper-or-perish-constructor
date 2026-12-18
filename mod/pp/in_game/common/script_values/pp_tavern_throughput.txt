@@ -71,10 +71,11 @@ pp_tavern_target_months = {
 	min = 0
 	max = 24
 }
-# the store above which a Grange packs victuals: since 2026-12-16 the Grange target its controller holds
-# (script_values/pp_grange_throughput.txt; until then the Grange's break-even 34.8 - 8 x victuals price); a working
-# Tavern stops a month below it, so the two never pass the same food round in a circle
-pp_tavern_grange_line = { value = pp_grange_target_eff }
+# the store above which a Grange packs victuals: the Grange's line (script_values/pp_grange_pay.txt: 26 stored
+# months, never above the store's capacity less a month). A working Tavern stops pp_grange_tavern_gap months below
+# it (3 since 2026-12-17, 1 before: with a month between them 4-36 % of provinces packed and then fell under the
+# line within 24 months, with three 0.1-1.6 %), so the two never pass the same food round in a circle
+pp_tavern_grange_line = { value = pp_grange_line }
 # months of store to go: + fill, - draw down
 pp_tavern_gap = {
 	value = 0
@@ -92,7 +93,7 @@ pp_tavern_working_gap = {
 	value = pp_tavern_profit
 	divide = pp_tavern_slope
 	subtract = pp_tavern_margin
-	max = { value = pp_tavern_grange_line subtract = 1 subtract = pp_tavern_months }
+	max = { value = pp_tavern_grange_line subtract = pp_grange_tavern_gap subtract = pp_tavern_months }
 }
 # the province store's real change a month, averaged over 24 months (province variable pp_tav_bal_avg, kept by
 # pp_tavern_throughput in every province on the monthly store refresh), in food a month

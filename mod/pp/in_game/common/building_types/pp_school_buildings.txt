@@ -39,6 +39,7 @@ pp_village_school = {
 	ai_construct_weight = {
 		value = pp_village_school_ai_weight
 		divide = { value = scope:owner.monthly_income_total add = 10 }
+		add = pp_capital_education_weight # 2026-12-17 (Jan): the capital builds its schools, whatever the owner's income
 	}
 
 	modifier = {
@@ -98,6 +99,7 @@ pp_trade_school = {
 		value = pp_trade_school_ai_weight
 		add = pp_spare_room_weight_burghers # spare room (2026-11-27): the town lacks idle burghers its buildings need
 		divide = { value = scope:owner.monthly_income_total add = 10 }
+		add = pp_capital_education_weight # 2026-12-17 (Jan): the capital builds its schools, whatever the owner's income
 	}
 
 	modifier = {
@@ -182,9 +184,15 @@ pp_academy_of_sciences = {
 
 	modifier = {
 		local_cultural_influence = 0.125 # 2026-11-29 (half steps): half per level, the same at full build-out (0.25 until then)
+		# 2026-12-17 (Jan): local effects in the capital, per staffed level. Literacy speed: thirty levels give a full
+		# University's (0.03). Promotion speed: thirty levels give three full Universities' (London 1797: 174k idle
+		# peasants, no idle burgher or laborer, jobs unfilled).
+		local_monthly_literacy = 0.001
+		local_pop_promotion_speed = 0.0005
 	}
 
 	capital_country_modifier = {
+		global_disease_resistance = 0.003 # 2026-12-17 (Jan): 0.09 at thirty levels (Sanitation 0.17, Vaccination 0.20)
 		research_speed_modifier = 0.06 # per staffed level (2026-12-12, Jan: 6 %; 0.1 from 2026-12-11: 2026-12-11, Jan: the big countries' lever, too weak against total research; run da027a62: England's 4 levels gave +8 % next to about +200 % from everything else; 0.02 from 2026-11-30, 0.01 before)
 		# 2026-11-28 (Jan: a small country-wide bonus, never the country's main source): a quarter point of maximum
 		# literacy for every class per staffed level since 2026-11-29 (half a point until then), ten points at the forty

@@ -239,13 +239,14 @@ class SimRules:
     # Grange (per level; blueprints/accepted/buildings/grange.yml; the yard_* names predate the split)
     yard_victuals: float = 0.6          # Porters (loose stores)
     yard_packing_victuals: float = 0.0  # a Packing method's extra victuals (what-if; its goods cost is not modelled)
-    yard_sales: float = 5.35            # province_food_sales (Surplus Sales, the always-paying leg, 2026-12-16; 4.0 before)
+    yard_sales: float = 4.35            # province_food_sales (Surplus Sales at pay 0, 2026-12-17; 5.35 on 12-16, 4.0 before)
     yard_fixed: float = 5.71            # labour 0.08 + offset 1.8 (Haulage) + 3.83 (Surplus Sales), 2026-11-30
-    # the Grange target (2026-12-16, script_values/pp_grange_throughput.txt): base - slope x victuals price, low..high
-    grange_target_base: float = 49.0
-    grange_target_slope: float = 10.4
-    grange_target_low: float = 18.0
-    grange_target_high: float = 26.0
+    # the Grange's pay (2026-12-17, script_values/pp_grange_pay.txt): gold per stored month above the line, none
+    # below the floor
+    grange_line: float = 26.0
+    grange_floor: float = 18.0
+    grange_pay_per_month: float = 0.3
+    grange_pay_high: float = 3.0
 
     @classmethod
     def from_raw(cls, raw: Mapping[str, Any] | None) -> "SimRules":
@@ -272,8 +273,8 @@ class SimRules:
             tavern_takings=d.tavern_takings, starving_takings=d.starving_takings,
             tavern_fixed=d.tavern_fixed, tavern_sales_cut=d.tavern_sales_cut, yard_food=d.grange_food,
             yard_victuals=d.grange_victuals, yard_sales=d.grange_sales, yard_fixed=d.grange_fixed,
-            grange_target_base=d.grange_target_base, grange_target_slope=d.grange_target_slope,
-            grange_target_low=d.grange_target_low, grange_target_high=d.grange_target_high,
+            grange_line=d.grange_line, grange_floor=d.grange_floor,
+            grange_pay_per_month=d.grange_pay_per_month, grange_pay_high=d.grange_pay_high,
         )
         values.update(dict(raw or {}))
         return cls.from_raw(values)
@@ -311,20 +312,20 @@ class SimRules:
         return self.yard_victuals + self.yard_packing_victuals
 
     def grange_target(self) -> float:
-        """The store the Grange controller packs down to at the model's victuals price (2026-12-16)."""
-        return min(self.grange_target_high, max(self.grange_target_low,
-                                                self.grange_target_base - self.grange_target_slope * self.victuals_price))
+        """The store the Grange packs down to at the model's victuals price: where its profit crosses zero, never
+        below the floor (2026-12-17, the Grange on employment)."""
+        base = self.yard_packed() * self.victuals_price + self.yard_sales - self.yard_fixed
+        return max(self.grange_floor, self.grange_line - base / self.grange_pay_per_month)
 
     def yard_profit(self, months: float, starving: bool, staffed_taverns: float = 0.0) -> float:
-        """The Grange's ramp signal: since 2026-12-16 its throughput controller packs only above the Grange target
-        (its profit is positive at any store, so the profit no longer decides): the recipe's profit there, minus its
-        fixed cost below it."""
-        low, full = self.lever_sizes(months)
-        sales = max(0.0, 1.0 + self.sales_low * low + self.sales_full * full + self.tavern_sales_cut * staffed_taverns)
+        """The Grange's ramp signal, its profit per level at full staffing: packed victuals + Surplus Sales with
+        their pay (0.3 gold per stored month above the line, no sales below the floor) - the fixed cost."""
         packed = max(0.0, 1.0 + (self.starving_victuals if starving else 0.0))
-        if starving or months <= self.grange_target():
-            return -self.yard_fixed
-        return self.yard_packed() * self.victuals_price * packed + self.yard_sales * sales - self.yard_fixed
+        sales = 0.0
+        if not starving and months >= self.grange_floor:
+            pay = min(self.grange_pay_high, self.grange_pay_per_month * (months - self.grange_line))
+            sales = max(0.0, self.yard_sales + pay)
+        return self.yard_packed() * self.victuals_price * packed + sales - self.yard_fixed
 
     def harbor_yard_profit(self, starving: bool = False) -> float:
         # no storage leg: only a starving province stops it (it then makes no victuals)

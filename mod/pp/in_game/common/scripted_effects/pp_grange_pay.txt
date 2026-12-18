@@ -1,0 +1,104 @@
+﻿# The Grange's pay, cap and build rule (script_values/pp_grange_pay.txt). No pulse of its own: pp_tavern_throughput,
+# run at the end of every Stored Food refresh, calls the province part (pp_grange_pay) and runs the location part
+# (pp_grange_pay_location) in its own walk over the province's locations.
+# Province scope. pp_tav_iv (set by pp_tavern_throughput) = the months this refresh covers; pp_tav_bal_n = the months
+# the Tavern's averages hold (up to 24).
+pp_grange_pay = {
+	if = {
+		limit = { has_variable = pp_tav_bal_n var:pp_tav_bal_n > 0 }
+		# the build rule's averages: the province's own food gain a month (the Granges' take included, so it is the
+		# room for one more level; a store held at its cap gains nothing in fact, so the real change would never show
+		# the food spilling over it), and the store in months of its own eating, read past the 24-month cap
+		if = {
+			limit = { NOT = { has_variable = pp_gr_bal_avg } }
+			set_variable = { name = pp_gr_bal_avg value = pp_province_food_balance }
+		}
+		set_variable = { name = pp_gr_bal_avg value = { value = pp_province_food_balance subtract = var:pp_gr_bal_avg multiply = local_var:pp_tav_iv divide = var:pp_tav_bal_n add = var:pp_gr_bal_avg } }
+		set_local_variable = { name = pp_gr_mon_now value = { value = province_food divide = { value = pp_stored_food_province_consumption min = 0.001 } min = 0 max = 48 } }
+		if = {
+			limit = { NOT = { has_variable = pp_gr_mon_avg } }
+			set_variable = { name = pp_gr_mon_avg value = local_var:pp_gr_mon_now }
+		}
+		set_variable = { name = pp_gr_mon_avg value = { value = local_var:pp_gr_mon_now subtract = var:pp_gr_mon_avg multiply = local_var:pp_tav_iv divide = var:pp_tav_bal_n add = var:pp_gr_mon_avg } }
+		# the cap's average: the surplus with the Granges' take of the last refresh added back (pp_gr_take, summed by
+		# the location part)
+		set_local_variable = { name = pp_gr_sur_now value = pp_grange_surplus_now }
+		if = {
+			limit = { NOT = { has_variable = pp_gr_sur_avg } }
+			set_variable = { name = pp_gr_sur_avg value = local_var:pp_gr_sur_now }
+		}
+		set_variable = { name = pp_gr_sur_avg value = { value = local_var:pp_gr_sur_now subtract = var:pp_gr_sur_avg multiply = local_var:pp_tav_iv divide = var:pp_tav_bal_n add = var:pp_gr_sur_avg } }
+		# one sample of that average every 24 months, five kept (10 years)
+		if = {
+			limit = { NOT = { has_variable = pp_gr_sn } }
+			set_variable = { name = pp_gr_sn value = 0 }
+		}
+		set_variable = { name = pp_gr_sn value = { value = var:pp_gr_sn add = local_var:pp_tav_iv } }
+		if = {
+			limit = { var:pp_gr_sn >= 24 var:pp_tav_bal_n >= 24 }
+			if = { limit = { has_variable = pp_gr_s4 } set_variable = { name = pp_gr_s5 value = var:pp_gr_s4 } }
+			if = { limit = { has_variable = pp_gr_s3 } set_variable = { name = pp_gr_s4 value = var:pp_gr_s3 } }
+			if = { limit = { has_variable = pp_gr_s2 } set_variable = { name = pp_gr_s3 value = var:pp_gr_s2 } }
+			if = { limit = { has_variable = pp_gr_s1 } set_variable = { name = pp_gr_s2 value = var:pp_gr_s1 } }
+			set_variable = { name = pp_gr_s1 value = var:pp_gr_sur_avg }
+			set_variable = { name = pp_gr_sn value = 0 }
+		}
+	}
+	# the location part sums this refresh's take again
+	set_variable = { name = pp_gr_take value = 0 }
+}
+
+# Location scope, from pp_tavern_throughput's walk: a province capital, a Grange's location or one that had a Grange.
+pp_grange_pay_location = {
+	if = {
+		limit = { market ?= { always = yes } }
+		if = {
+			limit = { has_variable = pp_gr_vp }
+			set_variable = { name = pp_gr_vp value = { value = "market.market_price(goods:victuals)" add = 100 subtract = var:pp_gr_vp multiply = local_var:pp_tav_iv divide = 60 add = var:pp_gr_vp } }
+		}
+		else = {
+			set_variable = { name = pp_gr_vp value = { value = "market.market_price(goods:victuals)" add = 100 } }
+		}
+	}
+	# the maximum level, from the first sample on (two years into a game); before that the standing levels
+	if = {
+		limit = { is_province_capital = yes province ?= { has_variable = pp_gr_s1 } }
+		set_local_variable = { name = pp_gr_cap_now value = 0 }
+		province ?= { set_local_variable = { name = pp_gr_cap_now value = pp_grange_cap_levels } }
+		set_variable = { name = pp_gr_cap value = local_var:pp_gr_cap_now }
+	}
+	if = {
+		limit = { has_building = building_type:grange }
+		set_variable = { name = pp_gr_st value = pp_grange_staffing }
+		set_local_variable = { name = pp_gr_food value = pp_grange_take_food }
+		province ?= {
+			if = {
+				limit = { has_variable = pp_gr_take }
+				set_variable = { name = pp_gr_take value = { value = var:pp_gr_take add = local_var:pp_gr_food } }
+			}
+			else = {
+				set_variable = { name = pp_gr_take value = local_var:pp_gr_food }
+			}
+		}
+		# the pay: set again only when it moved by more than a hundredth of the sales
+		set_local_variable = { name = pp_gr_size value = pp_grange_pay_size }
+		if = {
+			limit = { has_variable = pp_gr_b }
+			set_local_variable = { name = pp_gr_diff value = { value = local_var:pp_gr_size add = 100 subtract = var:pp_gr_b } }
+		}
+		else = {
+			set_local_variable = { name = pp_gr_diff value = 1 }
+		}
+		if = {
+			limit = { OR = { local_var:pp_gr_diff > 0.01 local_var:pp_gr_diff < -0.01 } }
+			add_location_modifier = { modifier = pp_grange_pay years = -1 mode = replace size = local_var:pp_gr_size }
+			set_variable = { name = pp_gr_b value = { value = local_var:pp_gr_size add = 100 } }
+		}
+	}
+	else_if = {
+		limit = { has_variable = pp_gr_b }
+		remove_location_modifier = pp_grange_pay
+		remove_variable = pp_gr_b
+		if = { limit = { has_variable = pp_gr_st } remove_variable = pp_gr_st }
+	}
+}

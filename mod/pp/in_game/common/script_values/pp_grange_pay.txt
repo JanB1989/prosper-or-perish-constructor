@@ -1,0 +1,214 @@
+﻿# The Grange on employment (2026-12-17, Jan: "it needs to siphon food again ... the ratio between victuals produced
+# and food siphoned is linear and never changing ... income dependent on victuals price and province food storage";
+# study pp_workspace/grange_employment_2026-12-17). Replaces the throughput Grange of 2026-12-16: nothing of a building
+# can be scaled by establishment progress but its method inputs and outputs, so the food it took had to sit on a
+# script-sized location modifier. Now the Grange has no ramp. Every staffed level takes pp_grange_take_per_level food
+# from the province store (its own modifier block, which follows staffing) and packs 0.6 victuals, always 40 food per
+# victual. The engine moves its staffing 15 points a month by the sign of its profit at full staffing, and that profit
+# is
+#     0.6 x victuals price + Surplus Sales x (1 + pay) - fixed cost,
+# where the pay is one location modifier (pp_grange_pay: Surplus Sales output), sized by the Stored Food refresh
+# (scripted_effects/pp_grange_pay.txt) from pp_grange_pay_size below. The recipe breaks even at pay 0, victuals 2.30
+# and labour 1.2 (the runs' medians at spilling provinces), so:
+#     profit = 0.6 x (mean victuals price - 2.30) + 0.3 x (stored months - line) + 1.2 x (months gained last month).
+# * the line: 26 stored months, two above the 24-month cap of growth, never above the store's capacity less a month
+#   (food that would spill over the cap is packed instead of rotting);
+# * dear victuals let it pack a little deeper: 2 months per gold of victuals (24.7 months at 2.97, the runs' 90th
+#   percentile); the price counts as its 60-month mean (the pay takes today's price back out), so a price step moves
+#   nothing at once;
+# * a store that is gaining pays, one that is falling does not: the staffing stops before the store passes the line;
+# * the floor: 18 months (a month below the line where the store is small). Below it Surplus Sales sell nothing, and
+#   no victuals price of the runs pays a Grange without them.
+# No loop with the Tavern: its controller stops pp_grange_tavern_gap months below the line (pp_tavern_grange_line).
+# Simulated on the stores of three runs (sim/results.md): months under 24 caused by the Grange 4 % (the throughput
+# controller 15-16 %), worst 12-month fall 0.75-1.6 months (1.25-2.35), 85-92 % of the spill packed.
+
+pp_grange_take_per_level = 24      # food a staffed level takes a month (0.6 victuals: 40 food per victual)
+pp_grange_victuals_per_level = 0.6 # victuals a staffed level packs (the Haulage methods' output)
+pp_grange_sales = 4.35             # Surplus Sales per level at pay 0 (pp_grange_surplus_sales output)
+pp_grange_line_high = 26           # the line: stored months above which the surplus pays
+pp_grange_floor_high = 18          # the floor: nothing is paid below
+pp_grange_pay_per_month = 0.3      # gold per level per stored month above the line
+pp_grange_pay_per_gain = 1.2       # gold per level per stored month gained last month
+pp_grange_pay_high = 3             # most gold the pay adds per level
+pp_grange_tavern_gap = 3           # a working Tavern stops this many months below the line
+pp_grange_cap_high = 12            # most levels the surplus cap allows
+pp_grange_build_weight = 150
+
+pp_grange_cons = { value = 0 province ?= { add = pp_stored_food_province_consumption } min = 0.001 }
+# the store in months of the province's own eating, read past the 24-month cap
+pp_grange_months = { value = 0 province ?= { add = province_food } divide = pp_grange_cons min = 0 max = 48 }
+# the store's capacity in months of the province's own eating
+pp_grange_cap_months = { value = 0 province ?= { add = province_max_food } divide = pp_grange_cons min = 0 max = 48 }
+# the line: never above the store's capacity less a month
+pp_grange_line = {
+	value = pp_grange_line_high
+	max = { value = pp_grange_cap_months subtract = 1 }
+	min = 0
+}
+# the floor: a month below the line where the store is small
+pp_grange_floor = {
+	value = pp_grange_floor_high
+	max = { value = pp_grange_line subtract = 1 }
+	min = 0
+}
+pp_grange_price_now = {
+	value = 0
+	if = {
+		limit = { market ?= { always = yes } }
+		add = "market.market_price(goods:victuals)"
+	}
+}
+# the 60-month running mean of the victuals price (location variable pp_gr_vp, + 100), today's price until it exists
+pp_grange_price_mean = {
+	value = pp_grange_price_now
+	if = {
+		limit = { has_variable = pp_gr_vp }
+		value = var:pp_gr_vp
+		subtract = 100
+	}
+	min = 0
+}
+# the months of eating the province store gained last month (province variable pp_tav_store_chg: the real change,
+# decay and losses included, at most a month of eating either way; kept by pp_tavern_throughput)
+pp_grange_store_gain = {
+	value = 0
+	province ?= {
+		if = {
+			limit = { has_variable = pp_tav_store_chg }
+			add = var:pp_tav_store_chg
+		}
+	}
+	divide = pp_grange_cons
+	min = -1
+	max = 1
+}
+# the gold the pay adds to (or takes from) one level's Surplus Sales
+pp_grange_pay_gold = {
+	value = pp_grange_months
+	subtract = pp_grange_line
+	multiply = pp_grange_pay_per_month
+	add = { value = pp_grange_store_gain multiply = pp_grange_pay_per_gain }
+	subtract = { value = pp_grange_price_now subtract = pp_grange_price_mean multiply = pp_grange_victuals_per_level }
+	max = pp_grange_pay_high
+	min = { value = pp_grange_sales multiply = -1 }
+}
+# the size of the location modifier pp_grange_pay (Surplus Sales output): the gold as a share of the sales; below the
+# floor the sales are gone whatever else raises them
+pp_grange_pay_size = {
+	value = pp_grange_pay_gold
+	divide = pp_grange_sales
+	if = {
+		limit = { pp_grange_months < pp_grange_floor }
+		value = -2
+	}
+}
+# the share of the Granges' places that are filled, 0..1 (read on the refresh; the build rule reads the kept copy)
+pp_grange_staffing = {
+	value = 0
+	every_buildings_in_location = { limit = { building_type = building_type:grange } add = building_employed_amount }
+	divide = {
+		value = 0
+		every_buildings_in_location = { limit = { building_type = building_type:grange } add = building_employment_size_amount }
+		min = 0.00001
+	}
+	min = 0
+	max = 1
+}
+# the kept copy (location variable pp_gr_st, set by the refresh)
+pp_grange_staffing_kept = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_gr_st }
+		add = var:pp_gr_st
+	}
+}
+# the food the Granges here take a month at that staffing
+pp_grange_take_food = {
+	value = pp_grange_staffing
+	multiply = "location_building_level(building_type:grange)"
+	multiply = pp_grange_take_per_level
+}
+
+# The maximum level (2026-12-17, Jan: "very tightly controlled ... the cap can also not wildly fluctuate ... if it goes
+# down, that doesn't mean that Granges get removed"). Province scope. The province's own food surplus a month (its
+# balance with the Granges' take added back), averaged over 24 months, sampled every 24 months and kept for five
+# samples: the cap is the lowest of the running average and the samples, in levels, rounded up. On three runs
+# (sizes/t7_cap_fit.csv, t8_ratchet.csv; measured as the lowest of the last 10 years on 5-year saves) that leaves 1.53
+# standing levels per needed one and takes 87 % of the spill; the latest surplus alone 1.76 and 92 %, eating / 120
+# 1.95 and 73 %.
+pp_grange_surplus_now = {
+	value = pp_province_food_balance
+	if = {
+		limit = { has_variable = pp_gr_take }
+		add = var:pp_gr_take
+	}
+}
+pp_grange_surplus_low = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_gr_sur_avg }
+		add = var:pp_gr_sur_avg
+	}
+	if = { limit = { has_variable = pp_gr_s1 } max = var:pp_gr_s1 }
+	if = { limit = { has_variable = pp_gr_s2 } max = var:pp_gr_s2 }
+	if = { limit = { has_variable = pp_gr_s3 } max = var:pp_gr_s3 }
+	if = { limit = { has_variable = pp_gr_s4 } max = var:pp_gr_s4 }
+	if = { limit = { has_variable = pp_gr_s5 } max = var:pp_gr_s5 }
+}
+pp_grange_cap_levels = {
+	value = pp_grange_surplus_low
+	divide = pp_grange_take_per_level
+	ceiling = yes
+	min = 0
+	max = pp_grange_cap_high
+}
+
+# The AI's build rule. 1 where the AI may start a Grange level here, else 0: the province's store, averaged over 24
+# months, stood above the line; the province's own gain a month, averaged over the same months (net of what the
+# Granges here already take), covers at least half of one more level's take; the standing levels are 90 % staffed or
+# more (the first one needs no such test); and no Grange level is being built here already. The maximum level
+# (grange_max_level) holds the rest. Province variables pp_gr_bal_avg and pp_gr_mon_avg, kept by the refresh.
+pp_grange_balance_avg = {
+	value = 0
+	province ?= {
+		if = {
+			limit = { has_variable = pp_gr_bal_avg }
+			add = var:pp_gr_bal_avg
+		}
+	}
+}
+pp_grange_months_avg = {
+	value = 0
+	province ?= {
+		if = {
+			limit = { has_variable = pp_gr_mon_avg }
+			add = var:pp_gr_mon_avg
+		}
+	}
+}
+# the share of one more level's take that the province's averaged gain covers, 0..1
+pp_grange_useful = { value = pp_grange_balance_avg divide = pp_grange_take_per_level min = 0 max = 1 }
+pp_grange_build_open = {
+	value = 0
+	if = {
+		limit = {
+			pp_grange_months_avg > pp_grange_line
+			pp_grange_useful >= 0.5
+			OR = {
+				NOT = { has_building = building_type:grange }
+				pp_grange_staffing_kept >= 0.9
+			}
+			NOT = {
+				any_buildings_in_location = {
+					building_type = building_type:grange
+					building_levels_under_construction >= 1
+				}
+			}
+		}
+		value = 1
+	}
+}
+# the weight where the rule is open; the Grange's ai_construct_weight reads pp_grange_build_open once and vetoes
+# (-10000) where it is closed
+pp_grange_ai_weight = { value = pp_grange_build_weight multiply = pp_grange_useful }

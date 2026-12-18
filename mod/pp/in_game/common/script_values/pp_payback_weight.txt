@@ -7511,7 +7511,7 @@ pp_pb_s_grange_2 = {
 }
 pp_pb_m_grange_3_1 = {
 	value = 0
-	add = { value = "market.market_price(goods:province_food_sales)" multiply = { value = modifier:local_province_food_sales_output_modifier add = 1 min = 0 } multiply = 5.35 }
+	add = { value = "market.market_price(goods:province_food_sales)" multiply = { value = modifier:local_province_food_sales_output_modifier add = 1 min = 0 } multiply = 4.35 }
 	subtract = { value = "market.market_price(goods:offset)" multiply = 3.83 }
 }
 pp_pb_s_grange_3 = {

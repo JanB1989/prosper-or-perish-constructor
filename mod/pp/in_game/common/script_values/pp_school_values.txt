@@ -85,6 +85,19 @@ pp_trade_school_ai_weight = {
 	max = 150
 }
 
+# Capital (2026-12-17, Jan: "capital should be quite high ... they just need to build them there"): in the owner's
+# capital the Village School, Trade School, Library and University add this flat weight AFTER the income divide (the
+# Society's rule: dividing by income buries a weight for the rich). 1797 save of game 22958ba6: London, 482k people,
+# had 21 Society levels and no Library level, so no University could stand there (it needs four); England's Library
+# weight there was 150 / (income + 10).
+pp_capital_education_weight = {
+	value = 0
+	if = {
+		limit = { is_capital = yes }
+		value = 300
+	}
+}
+
 # Library (2026-11-25): it now raises the literacy cap of nobles, burghers and clergy and gives no promotion any more,
 # so its weight follows those classes: 20 + 10 per 1,000 nobles, burghers and clergy of the location, at most 150.
 pp_library_ai_weight = {
@@ -169,7 +182,7 @@ pp_academy_university_levels = {
 	# 2026-12-11 (Jan: the Society is the big countries' research lever): two levels per University site, at most forty
 	# (2 x floor(2 x sites / 3) until then: 3 sites 4 levels, now 6; one site gives two). Run da027a62: large countries
 	# hold 3-8 University sites.
-	max = 40
+	max = 30 # 2026-12-17 (Jan: a cap of about 30 is fine): 15 University sites fill it (40 until then)
 }
 
 # Location scope: the Society's levels standing here, and that + 1 (the one-at-a-time cap)

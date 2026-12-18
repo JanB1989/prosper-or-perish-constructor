@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MOD_ROOT = ROOT / "mod" / "pp"
 DEFINES = MOD_ROOT / "loading_screen/common/defines/pp_defines_adjustments.txt"
 BUILDING_TYPES = Path("in_game/common/building_types")
-RAMPING_BUILDINGS = {"tavern", "grange"}   # the Grange since 2026-12-16 (its throughput controller)
+RAMPING_BUILDINGS = {"tavern"}   # the Grange ramped 2026-12-16..17 (it runs on employment again)
 
 
 @cache

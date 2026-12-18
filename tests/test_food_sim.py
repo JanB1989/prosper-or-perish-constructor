@@ -122,15 +122,17 @@ def test_tavern_fills_a_low_store_and_the_grange_packs_a_full_one():
     assert rules.food_modifier(0, starving=True) == pytest.approx(1 / 0.65 + 1)   # starving people pay more
     # the Tavern pays at a low store only, the Grange at a full one only, never both at the same store
     assert rules.tavern_profit(3, False) > 0 > rules.tavern_profit(12, False)
-    # 2026-12-16 (the throughput Grange): it packs above the Grange target, 49 - 10.4 x the victuals price, 18 to 26
-    assert rules.grange_target() == 49 - 10.4 * 2.7
-    assert rules.yard_profit(21.5, False) > 0 > rules.yard_profit(20.5, False)
+    # 2026-12-17 (the Grange on employment): it packs above the store where its profit crosses zero, the line (26)
+    # less 2 months per gold of victuals above 2.27, never below the floor (18)
+    assert rules.grange_target() == pytest.approx(26 - (0.6 * 2.7 + 4.35 - 5.71) / 0.3)
+    assert rules.yard_profit(25.5, False) > 0 > rules.yard_profit(24.5, False)
     cheap = fs.SimRules(victuals_price=2.3)
-    assert cheap.yard_profit(26, False) > 0 > cheap.yard_profit(24.5, False)
-    assert fs.SimRules(victuals_price=1.3).yard_profit(25.5, False) < 0 < fs.SimRules(victuals_price=1.3).yard_profit(27, False)
+    assert cheap.yard_profit(26.5, False) > 0 > cheap.yard_profit(25.5, False)
+    assert fs.SimRules(victuals_price=1.3).yard_profit(27.5, False) < 0 < fs.SimRules(victuals_price=1.3).yard_profit(28.5, False)
+    assert fs.SimRules(victuals_price=6.0).yard_profit(17.5, False) < 0     # nothing below the floor
     for months in range(25):
         assert not (rules.tavern_profit(months, False) > 0 and rules.yard_profit(months, False) > 0), months
-    # a starving province packs no victuals (the staffed Tavern's Grange cut is gone since 2026-12-15)
+    # a starving province packs no victuals and sells no surplus
     assert rules.yard_profit(0, True) == -rules.yard_fixed
     # 2026-11-28 (Jan: a weaker Yard, 0.932 -> 0.75 victuals a shipment): with the staples at their default price the
     # Yard needs victuals above 3.11 (2.50 before), so at the validator's 2.7 it no longer pays; in the runs it works

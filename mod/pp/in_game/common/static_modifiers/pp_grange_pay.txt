@@ -1,0 +1,8 @@
+﻿# The Grange's pay (2026-12-17, the Grange on employment): what local dealers pay for the province's surplus, set on
+# the Grange's location with a size by the Stored Food refresh (scripted_effects/pp_grange_pay.txt,
+# script_values/pp_grange_pay.txt: pp_grange_pay_size). Only the Grange makes province_food_sales, so the line moves
+# nothing else.
+pp_grange_pay = {
+	game_data = { category = location }
+	local_province_food_sales_output_modifier = 1
+}

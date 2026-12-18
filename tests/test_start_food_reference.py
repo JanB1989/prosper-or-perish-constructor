@@ -273,7 +273,12 @@ def test_model_terms_follow_the_game_per_person() -> None:
 # E Europe -10.2 / -4.3, world -10.1 / -8.1), Provisioning (the AI's first farms, world 9.6 / 8.5) and the Taverns
 # (5.9 / 4.0). The bounds hold today's state within about 4 points.
 SETTLED_BOUNDS = {"W Europe": (-13.5, -5.5), "E Europe": (-13.5, -5.5), "MENA": (-9.5, -1.5), "South Asia": (-7.0, 1.0),
-                  "East Asia": (-6.5, 1.5), "SE Asia": (-8.0, 0.0), "Other": (-8.0, 0.0), "World": (-8.5, -0.5)}
+                  "East Asia": (-6.5, 1.5), "SE Asia": (-16.0, -8.0), "Other": (-8.0, 0.0), "World": (-8.5, -0.5)}
+# 2026-12-17 (the Grange on employment): the setup places Granges again (124 capitals, 148 levels). The settled budget
+# counts the surplus they pack as food leaving the province, and the reference game had none at its start: SE Asia
+# -6.5 -> -11.9, E Europe -7.6 -> -10.6, MENA -5.8 -> -7.3, Other -4.0 -> -5.8, world -4.8 -> -5.7 (measured with
+# grange_at_start off and on, the same build). The SE Asia bound moved with it; rebuild the reference from a game
+# of this build.
 # Day 0 against the month-1 save, per term (points of base consumption, model - game). The start privileges and the
 # privileges enacted in the first month (China's noble_serfdom_rights of 1337.5.1) match within half a point; the
 # country peasant modifier runs 1 to 4 points low because the save's pops are after the laborer trim (more peasants

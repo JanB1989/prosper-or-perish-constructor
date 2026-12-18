@@ -31,13 +31,11 @@ building:
     max_levels = grange_max_level
     pop_type = nobles
     employment_size = 0.001
-    # Throughput (2026-12-16, Jan: "built as clever as the tavern ... working with establishment, so that we can have
-    # it stable"): the Grange is the second building with an establishment ramp. Its progress (0..1) is its throughput:
-    # food taken, victuals packed and money, all together. The province's Grange controller
-    # (scripted_effects/pp_grange_throughput.txt, run by the monthly Stored Food refresh) moves it each month towards
-    # the Grange target (script_values/pp_grange_throughput.txt: 25 stored months at the average victuals price, fewer
-    # as victuals get dearer, never below 18 nor above the store's capacity less a month).
-    startup_ramp_target = 1
+    # On employment (2026-12-17, Jan: "it needs to siphon food again"): no establishment ramp. Each staffed level
+    # takes 24 food from the province store (the modifier block below) and packs 0.6 victuals; the engine moves the
+    # staffing by the sign of the profit at full staffing, and the Stored Food refresh sizes the pay of Surplus Sales
+    # (location modifier pp_grange_pay, script_values/pp_grange_pay.txt) so that profit follows the store and the
+    # victuals price.
     price = pp_grange_price
     category = consumer_goods_category
     custom_tags = { pp_food_security_priority pp_food_distribution_priority }
@@ -63,14 +61,10 @@ building:
     location_potential = {
       NOT = { pp_victualling_yard_site = yes }
     }
-    # AI (2026-12-16, Jan's throughput Grange; study pp_workspace/grange_2026-12-16): a new level only where the
-    # province's store, averaged over 24 months, stood above the Grange target, its averaged own gain covers at least
-    # half of one more level's take, a standing Grange runs at 90 % throughput or more, and no level is being built
-    # (pp_grange_build_open); then 150 x the share of a level the gain covers, else a flat veto. No victuals price and
-    # no date: the controller decides how much a Grange packs, the rule only where one is worth having. (Until
-    # 2026-12-16 two flat vetoes on this month's store: a month above 34.8 - 8 x the victuals price, and a positive
-    # balance this month; half of all Grange levels packed nothing.) The rule is read once (2026-12-17, script cost):
-    # the same weight as pp_grange_build_weight x open x useful - (1 - open) x 10000, open being 0 or 1.
+    # AI (2026-12-17): a new level only where the province's store, averaged over 24 months, stood above the line,
+    # its averaged own gain covers at least half of one more level's take, the standing levels are 90 % staffed or
+    # more, and no level is being built (pp_grange_build_open); then 150 x the share of a level the gain covers, else
+    # a flat veto. The maximum level (grange_max_level) is the province's lowest lasting surplus in levels.
     ai_construct_weight = {
       value = 0
       if = { limit = { NOT = { exists = market } } subtract = 10000 }
@@ -82,7 +76,10 @@ building:
     # rungs cost 1.1-2.2 times what they returned at the runs' prices, so 94 % of levels ran Loose Stores; now pottery
     # 0.12 (0.26), furniture 0.10 (0.12), steel 0.085 (0.104), a 30-40 % margin at victuals 2.0.
     unique_production_methods = {
+      # no_upkeep: a method without an output makes the building an upkeep type, whose whole modifier block (the
+      # food it takes) would follow the owner's upkeep slider
       pp_grange_loose_stores = {
+        no_upkeep = yes
         category = building_maintenance
       }
       pp_grange_pottery_jars = {
@@ -110,8 +107,7 @@ building:
         category = building_maintenance
       }
     }
-    # Same food chain as the Victualling Yard: each level takes 24 food at full throughput (the location modifier
-    # pp_grange_take its controller sets, since 2026-12-16; the modifier below until then) and packs 0.6
+    # Same food chain as the Victualling Yard: each staffed level takes 24 food (the modifier below) and packs 0.6
     # victuals, 1:40 against the Tavern's 1:30. 2026-09-30: every input, output and the food modifier scaled x0.4
     # (was 60 food -> 1.5 victuals), together with the Tavern and the Yard, so the victuals balance stays. slot 1: how the store reaches the market. The three methods pack the
     # same amount; the carts and wagons swap labour for animals and gear, so they pay only where labour is dear;
@@ -146,19 +142,17 @@ building:
         category = building_maintenance
       }
     }
-    # slot 2: Surplus Sales, the always-paying leg and the AI gate method (2026-12-16, the throughput Grange). The
-    # controller, not the profit, decides how much a Grange packs, so the profit at full throughput must stay positive
-    # at any price: the engine's full-staffing check is scaled by throughput on both sides, and a negative sign would
-    # fire the noble and bring the swing back. Per level at floor prices: profit = 0.6 p - 0.08 labour + 5.35 - 5.63,
-    # +0.07 at the lowest victuals price of the runs 16.12. 04:49 and 16.12. 15:10 (0.944, the floor is 0.93) with
-    # their dearest labour (2.72), +0.87 at the median victuals price 2.30. Gate margin 5.35 / 3.83 = 1.40 at every
-    # store, so the AI weight alone decides where a Grange goes. No store lever any more (was 4.0 output, +22.5 % per
-    # stored year above 12 months, -300 % per year below: the Grange packed down to 34.8 - 8 x the victuals price).
+    # slot 2: Surplus Sales, the leg the pay moves and the AI gate method (2026-12-17, the Grange on employment). Per
+    # level at floor prices: profit = 0.6 p - 0.08 labour - 1.8 + 4.35 x (1 + pay) - 3.83, zero at pay 0, victuals
+    # 2.30 and labour 1.2 (the medians of spilling provinces in the runs). The pay (pp_grange_pay, sized by
+    # pp_grange_pay_size) adds 0.3 gold per stored month above the line and 1.2 per month gained, takes today's
+    # victuals price back to its 60-month mean, and removes the sales below the floor. (2026-12-16: 5.35, always in
+    # profit, a controller on establishment decided; before that 4.0 on the store lever.)
     unique_production_methods = {
       pp_grange_surplus_sales = {
         produced = province_food_sales
         offset = 3.83
-        output = 5.35
+        output = 4.35
         category = building_maintenance
       }
     }
@@ -167,8 +161,8 @@ building:
     }
 
     modifier = {
-      # (no local_monthly_food since 2026-12-16: this block follows staffing, not throughput; the take is the location
-      # modifier pp_grange_take, sized by the controller)
+      # the food a staffed level takes from the province store (this block follows staffing)
+      local_monthly_food = -24
       local_nobles_estate_power = 0.05
       local_peasant_enfranchisment = -0.01
     }
@@ -190,7 +184,7 @@ advancements:
 localization:
   entries:
     grange: Grange
-    grange_desc: "When the province has more food in its [Concept('provincial_food', 'food store')|e] than it can use, the landowners at its [province_capital|e] pack that [ShowGoodsName('local_food')|e] into [ShowGoodsName('victuals')|e] and sell them on the market. They pack more while the store stands above the months they keep and less as it falls towards them, so the store settles there. The dearer victuals are, the fewer months they keep."
+    grange_desc: "When the province has more food in its [Concept('provincial_food', 'food store')|e] than it can use, the landowners at its [province_capital|e] pack that [ShowGoodsName('local_food')|e] into [ShowGoodsName('victuals')|e] and sell them on the market. Every working hand packs the same share of food into the same victuals. The landowners take hands on while the store stands full and is still filling, and send them home as it falls towards the months the province keeps for itself. The dearer victuals are, the deeper they pack."
     grange_slot_0: Packing
     grange_slot_1: Haulage
     grange_slot_2: Surplus Sales
@@ -201,7 +195,7 @@ localization:
     pp_grange_horse_wagons: Horse Wagons
     pp_grange_horse_wagons_desc: "Horse-drawn wagons with iron-shod wheels carry the stores faster and farther than oxen could. They need good horses and tools, but only a few drivers."
     pp_grange_surplus_sales: Sell the Surplus
-    pp_grange_surplus_sales_desc: "Besides the packed stores, the landowners sell some grain to local dealers each month, which keeps the house paying while it packs."
+    pp_grange_surplus_sales_desc: "Besides the packed stores, the landowners sell loose grain to local dealers. The dealers pay well while the province's store is full and nothing once it runs low, so the house packs only what the province can spare."
     pp_grange_loose_stores: Loose Stores
     pp_grange_loose_stores_desc: "No jars or casks are bought; the food leaves in sacks and heaps, and more of it spoils."
     pp_grange_pottery_jars: Pottery Jars

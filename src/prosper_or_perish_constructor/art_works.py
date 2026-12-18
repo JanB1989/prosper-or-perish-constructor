@@ -321,6 +321,11 @@ def render(t: Tables, game: Path) -> tuple[dict[str, str], dict[str, Path]]:
             extra.append("any_owned_location = { has_building_with_at_least_one_level = university }")
         if extra:
             entries += hire_entry(rule["bonus"], kind, " ".join(extra))
+        if rule.get("society"):  # 2026-12-17 (Jan): a Society of Sciences in the country adds scholars
+            entries += hire_entry(
+                rule["society"], kind,
+                "any_owned_location = { has_building_with_at_least_one_level = pp_academy_of_sciences }",
+            )
     hire = (game / HIRE).read_text(encoding="utf-8-sig")
     if hire.count("create_character = {") != 1:
         raise ValueError(f"vanilla {HIRE} changed: expected one create_character")

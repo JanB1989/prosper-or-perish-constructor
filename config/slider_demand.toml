@@ -23,6 +23,10 @@ goods_share = 0.5
 [sliders.cultural]
 goods_share = 0.5
 
+# Stability: the slider is not readable from script, so its bill comes from what it gave last month.
+[sliders.stability]
+goods_share = 0.5
+
 # --- Baskets -----------------------------------------------------------------------------------------------------
 # Court, Europe: Spain 1601/1608 provisions, England 1519 household, Avignon kitchen, cellar, wax and cloth.
 [baskets.court_europe]
@@ -141,6 +145,15 @@ furniture = 0.04
 jewelry = 0.03
 beeswax = 0.02
 
+# Stability: what keeping order and giving relief costs in goods (books, cloth, weapons, tools, medicine), as shares of
+# gold at this mod's default prices.
+[baskets.stability]
+books = 0.27
+cloth = 0.24
+weaponry = 0.27
+tools = 0.13
+medicaments = 0.09
+
 # --- Engine rule ---------------------------------------------------------------------------------------------------
 # The bills are the engine's own (EU5 1.4.9/1.4.10 code, pp_workspace/ai_econ_study/slider_demand_engine.md). The
 # constants are read from the game's defines at every build (vanilla, then the mod's overrides), so a patch that
@@ -151,8 +164,11 @@ diplomatic_fraction = "NEconomy.DIPLOMATIC_SPENDING_FRACTION"
 gov_power_invest = "NEconomy.GOV_POWER_INVEST_FACTOR"
 prestige_invest = "NEconomy.PRESTIGE_INVEST_FACTOR"
 artist_salary = "NEconomy.ARTIST_SALARY_BASE_FACTOR"
+stability_invest = "NEconomy.STABILITY_INVEST_FACTOR"
+stability_expense = "NEconomy.STABILIY_EXPENSE_FACTOR"
 max_government_power = 100
 max_prestige = 100
+max_stability = 100
 
 # --- Cost relief by control ------------------------------------------------------------------------------------------
 # Court and stability cost follow what a crown really collects: court_spending_efficiency and stability_cost_efficiency

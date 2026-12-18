@@ -81,6 +81,7 @@ DEMAND_BUCKETS: tuple[tuple[str, str, str], ...] = (
     ("SliderCourt", "Crown: court spending", "#f08c2e"),
     ("SliderDiplomatic", "Crown: diplomatic spending", "#2a78d6"),
     ("SliderCultural", "Crown: cultural spending", "#e87ba4"),
+    ("SliderStability", "Crown: stability spending", "#6b8e23"),
     ("Temporary", "Events (temporary)", "#9a9a96"),
     ("Trade", "Exports", "#5fb8c4"),
     ("BurgherTrades", "Burgher trade out", "#00a3a3"),
@@ -92,7 +93,8 @@ MINTED_GOODS = frozenset({"goods_gold", "silver", "copper"})
 SPLIT_BUCKETS = frozenset({"Minting", "SlaveRgos"})  # not columns of market_goods: taken out of Consumption per good
 # The crown sliders' goods, taken out of Temporary per market and good (module docstring): slider -> demand bucket. A
 # demand basket of the mod is `pp_sd_<slider>` or `pp_sd_<slider>_<variant>` (the court has one per court culture).
-SLIDER_BUCKETS = {"court": "SliderCourt", "diplomatic": "SliderDiplomatic", "cultural": "SliderCultural"}
+SLIDER_BUCKETS = {"court": "SliderCourt", "diplomatic": "SliderDiplomatic", "cultural": "SliderCultural",
+                  "stability": "SliderStability"}
 SLIDER_BASKETS = Path("in_game/common/goods_demand/pp_slider_demand.txt")
 SLIDER_MARKETS = "slider_demand_markets"
 _BASKET_SCHEMA = {"name": pl.String, "bucket": pl.String, "good_id": pl.String, "per_gold": pl.Float64}

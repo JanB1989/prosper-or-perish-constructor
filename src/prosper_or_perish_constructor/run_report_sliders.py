@@ -37,8 +37,9 @@ TITLE = "Crown spending in the markets"
 LEAD = ("The goods the court, diplomatic and cultural budget sliders buy in the market of each country's capital: how much, "
         "from which slider, in which part of the world and which goods.")
 COUNTRIES = "slider_demand_countries"
-BILLS = {"SliderCourt": "pp_sd_court_bill", "SliderDiplomatic": "pp_sd_dipl_bill", "SliderCultural": "pp_sd_cult_bill"}
-SHORT = {"SliderCourt": "Court", "SliderDiplomatic": "Diplomatic", "SliderCultural": "Cultural"}
+BILLS = {"SliderCourt": "pp_sd_court_bill", "SliderDiplomatic": "pp_sd_dipl_bill", "SliderCultural": "pp_sd_cult_bill",
+         "SliderStability": "pp_sd_stab_bill"}
+SHORT = {"SliderCourt": "Court", "SliderDiplomatic": "Diplomatic", "SliderCultural": "Cultural", "SliderStability": "Stability"}
 TOP_GOODS = 12
 PALETTE = ("#2a78d6", "#e34948", "#eda100", "#1baf7a", "#e87ba4", "#4a3aa7", "#008300", "#a0522d", "#5fb8c4", "#eb6834",
            "#7d8b2a", "#c9a227", "#6b4c9a", "#00a3a3", "#b3b3ad")

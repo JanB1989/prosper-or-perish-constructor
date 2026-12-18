@@ -13,6 +13,7 @@ pp_slider_demand_world_pass = {
 				if = { limit = { has_variable = pp_sd_court_east_asia } remove_variable = pp_sd_court_east_asia }
 				if = { limit = { has_variable = pp_sd_diplomatic } remove_variable = pp_sd_diplomatic }
 				if = { limit = { has_variable = pp_sd_cultural } remove_variable = pp_sd_cultural }
+				if = { limit = { has_variable = pp_sd_stability } remove_variable = pp_sd_stability }
 			}
 		}
 	}
@@ -47,12 +48,18 @@ pp_slider_demand_world_pass = {
 			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural } }
 			add_temporary_demand = { type = demand:pp_sd_cultural scale = scope:pp_sd_v months = 1 }
 		}
+		if = {
+			limit = { location = { has_variable = pp_sd_stability } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_stability } }
+			add_temporary_demand = { type = demand:pp_sd_stability scale = scope:pp_sd_v months = 1 }
+		}
 	}
 }
 
 # Country scope: store the bills and goods gold (the budget cards read these) and add the goods gold to the
 # capital market's total of its basket.
 pp_slider_demand_country = {
+	pp_slider_demand_measure_stability = yes
 	set_variable = { name = pp_sd_court_bill value = pp_sd_court_bill_value }
 	set_variable = { name = pp_sd_court_share value = pp_sd_court_share_value }
 	set_variable = { name = pp_sd_court_goods value = { value = var:pp_sd_court_bill multiply = var:pp_sd_court_share } }
@@ -62,6 +69,9 @@ pp_slider_demand_country = {
 	set_variable = { name = pp_sd_cult_bill value = pp_sd_cult_bill_value }
 	set_variable = { name = pp_sd_cult_share value = pp_sd_cult_share_value }
 	set_variable = { name = pp_sd_cult_goods value = { value = var:pp_sd_cult_bill multiply = var:pp_sd_cult_share } }
+	set_variable = { name = pp_sd_stab_bill value = pp_sd_stab_bill_value }
+	set_variable = { name = pp_sd_stab_share value = pp_sd_stab_share_value }
+	set_variable = { name = pp_sd_stab_goods value = { value = var:pp_sd_stab_bill multiply = var:pp_sd_stab_share } }
 	set_variable = { name = pp_sd_court_variant value = pp_sd_court_variant_value }
 	save_scope_as = pp_sd_country
 	# players' sources follow every month; a source that changed hands is dropped at once
@@ -112,6 +122,12 @@ pp_slider_demand_country = {
 				else = { set_variable = { name = pp_sd_cultural value = { value = scope:pp_sd_country.var:pp_sd_cult_goods multiply = local_var:pp_sd_f } } }
 				set_variable = { name = pp_sd_any value = 1 }
 			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_stab_goods > 0 }
+				if = { limit = { has_variable = pp_sd_stability } change_variable = { name = pp_sd_stability add = { value = scope:pp_sd_country.var:pp_sd_stab_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_stability value = { value = scope:pp_sd_country.var:pp_sd_stab_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
 		}
 	}
 }
@@ -143,4 +159,45 @@ pp_slider_demand_sources = {
 			}
 		}
 	}
+}
+
+# Country scope: the part of the stability slider that worked last month, 0-1 (the slider itself is not readable
+# from script, only from the interface). This month's stability - last month's - the
+# stability investment - the decay toward 0 is what the slider gave, / the most it gives. A reading outside that
+# range (an event, a war) keeps the last one. At the top the slider only covers the drain, so that is what it pays.
+pp_slider_demand_measure_stability = {
+	if = {
+		limit = { has_variable = pp_sd_last_stability stability < 100 }
+		set_local_variable = {
+			name = pp_sd_stab_raw
+			value = {
+				value = stability
+				subtract = var:pp_sd_last_stability
+				subtract = modifier:stability_investment
+				add = { value = var:pp_sd_last_stability multiply = modifier:stability_decay }
+			}
+		}
+		set_local_variable = { name = pp_sd_stab_most value = { value = modifier:stability_investment add = 0.5 } }
+		if = {
+			limit = {
+				local_var:pp_sd_stab_raw >= 0
+				local_var:pp_sd_stab_raw <= local_var:pp_sd_stab_most
+			}
+			set_variable = { name = pp_sd_stab_slider value = { value = local_var:pp_sd_stab_raw divide = 0.5 min = 0 max = 1 } }
+		}
+	}
+	else_if = {
+		limit = { stability >= 100 }
+		set_variable = {
+			name = pp_sd_stab_slider
+			value = {
+				value = { value = stability multiply = modifier:stability_decay }
+				subtract = modifier:stability_investment
+				divide = 0.5
+				min = 0
+				max = 1
+			}
+		}
+	}
+	set_variable = { name = pp_sd_last_stability value = stability }
 }

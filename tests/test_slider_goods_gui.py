@@ -73,8 +73,11 @@ def test_every_basket_shows_its_goods_at_the_demand_objects_numbers(tool, basket
     units, _ = slider_demand.basket_units(config, slider_demand.engine_prices(REPO, REPO / "constructor.toml"))
     assert set(baskets) == set(slider_demand.basket_names(config))
     rows = _rows(tool.slider_goods_gui(baskets))
-    assert set(rows) == set(baskets)
+    carded = {b for b in baskets if tool._slider_of(b) in tool.SLIDER_GOODS_SETTING}   # stability has no budget card
+    assert set(rows) == carded
     for basket, goods in baskets.items():
+        if basket not in carded:
+            continue
         assert dict(goods) == units[basket], basket
         shares = [float(config["baskets"][basket][g]) for g, _ in goods]
         assert shares == sorted(shares, reverse=True), basket
@@ -153,7 +156,8 @@ def test_every_text_key_exists_and_links_only_concepts_that_exist(tool, baskets)
     assert used == defined == {"PP_SD_GOODS_COURT", "PP_SD_GOODS_DIPLOMATIC", "PP_SD_GOODS_CULTURAL"}
     # the tooltip titles are the demand objects' own names (what the market panel shows)
     titles = set(re.findall(r'"title_text" \{ text = "(\w+)" \}', gui))
-    assert titles == {f"pp_sd_{b}" for b in baskets} == {f"pp_sd_{n}" for n in NAMES}
+    carded = {b for b in baskets if tool._slider_of(b) in tool.SLIDER_GOODS_SETTING}
+    assert titles == {f"pp_sd_{b}" for b in carded} and {f"pp_sd_{b}" for b in baskets} == {f"pp_sd_{n}" for n in NAMES}
     concepts: set[str] = set()
     for root in (MOD_ROOT, _vanilla()):
         for path in (root / "main_menu/common/game_concepts").glob("*.txt"):

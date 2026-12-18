@@ -53,3 +53,28 @@ def test_the_goods_gold_is_spread_over_the_proximity_sources() -> None:
     for hook in ("yearly_country_pulse = {", "on_capital_moved = {", "monthly_country_pulse = {"):
         assert hook in on_action
     assert on_action.count("pp_slider_demand_sources = yes") == 2
+
+
+def test_stability_is_measured_from_what_the_slider_gave_last_month() -> None:
+    """The stability slider is not readable from script (only the interface sees it), so its bill comes from a
+    measurement: this month's stability - last month's - investment - decay, / the most
+    the slider gives a month (the game's define); outside that range the last reading stays; at the top the slider
+    only covers the drain. The bill then follows the engine's rule like the court's, with the game's expense factor."""
+    config = slider_demand.load_config(REPO)
+    from prosper_or_perish_constructor.cap_tooltips import game_root
+    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
+
+    k = slider_demand.engine_constants(config, game_root(vanilla_root(REPO, PROJECT)), MOD)
+    values = (MOD / slider_demand.SHARES).read_text(encoding="utf-8-sig")
+    effects = (MOD / slider_demand.EFFECTS).read_text(encoding="utf-8-sig")
+    bill = values[values.index("pp_sd_stab_bill_value = {"):]
+    bill = bill[:bill.index("\n}\n")]
+    assert f"multiply = {slider_demand._fmt(k['stability_expense'])}" in bill and "var:pp_sd_stab_slider" in bill
+    assert "modifier:stability_cost_efficiency min = -0.5 add = 1" in bill
+    measure = effects[effects.index("pp_slider_demand_measure_stability = {"):]
+    invest = slider_demand._fmt(k["stability_invest"])
+    assert f"divide = {invest} min = 0 max = 1" in measure and "subtract = modifier:stability_investment" in measure
+    assert "set_variable = { name = pp_sd_last_stability value = stability }" in measure
+    country = effects[effects.index("pp_slider_demand_country = {"):]
+    assert country.index("pp_slider_demand_measure_stability = yes") < country.index("pp_sd_stab_bill_value")
+    assert "name = pp_sd_stability add = { value = scope:pp_sd_country.var:pp_sd_stab_goods" in effects

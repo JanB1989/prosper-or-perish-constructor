@@ -5,6 +5,7 @@
 pp_sd_court_share_value = 0.5
 pp_sd_dipl_share_value = 0.5
 pp_sd_cult_share_value = 0.5
+pp_sd_stab_share_value = 0.5
 
 # The monthly change of the government power the court room reads: one modifier by the power the government uses.
 pp_sd_gp_monthly = {
@@ -67,6 +68,21 @@ pp_sd_cult_bill_value = {
 		multiply = country_tax_base
 		divide = { value = modifier:num_possible_artists min = 1 }
 		multiply = pp_sd_cult_seff
+		min = 0
+	}
+}
+
+# Stability: the slider is not readable from script, so pp_slider_demand_measure_stability keeps the part of it
+# that worked last month (pp_sd_stab_slider, 0-1); the bill is that x the expense factor x economical base /
+# (1 + max(-0.5, stability cost efficiency)), as for the court.
+pp_sd_stab_bill_value = {
+	value = 0
+	if = {
+		limit = { has_variable = pp_sd_stab_slider }
+		value = var:pp_sd_stab_slider
+		multiply = 0.1
+		multiply = country_economical_base
+		divide = { value = modifier:stability_cost_efficiency min = -0.5 add = 1 }
 		min = 0
 	}
 }

@@ -394,14 +394,5 @@ pp_country_start_adjustments = {
 				trigger_event_silently = pp_start_adjustments.3
 			}
 		}
-		c:FRA ?= {
-			if = {
-				limit = { is_ai = yes }
-				pp_start_adjustment_fra = yes
-			}
-			else = {
-				trigger_event_silently = pp_start_adjustments.4
-			}
-		}
 	}
 }

@@ -2,12 +2,6 @@
 
 Hand-tuned changes for single countries, one entry each: what and why.
 
-- **France bonuses back** (2026-12-18, Jan: "revert our france nerfs"; not tested in game). Great Offices of the Crown
-  +10 points noble max tax and +3 diplomatic reputation (`pp_estate_privilege_adjustments.txt`), +500 starting gold as
-  a start adjustment (`pp_start_adjustment_fra`, player event `pp_start_adjustments.4`). Why: in the twelve full runs
-  since the removal of 2026-10-22 France taxed its nobles at 9-16 % (England 30-55 %), earned 10-21 gold against 17-65
-  spent in the first save of every run, was bankrupt by 1342 in four (gone by 1452 in all four) and dead or under 30
-  locations by 1837 in eight. Its 18 castles (England 5) cost 7-22 gold a month and are not changed.
 - **Portugal, Castile/Spain, England/Great Britain, France: American colonization aims; Iberians later** (2026-12-09,
   Jan, not tested in game). AI area preferences, desire only (+5), by age: Portugal Brazil (3); Castile/Spain the
   Caribbean (3), the mainland from Mexico to the Andes and New Granada (4); England/Great Britain Virginia to Maine (4),

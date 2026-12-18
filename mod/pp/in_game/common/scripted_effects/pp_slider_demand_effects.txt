@@ -8,6 +8,56 @@ pp_slider_demand_world_pass = {
 			if = {
 				limit = { has_variable = pp_sd_any }
 				remove_variable = pp_sd_any
+				if = { limit = { has_variable = pp_sd_court_base } remove_variable = pp_sd_court_base }
+				if = { limit = { has_variable = pp_sd_court_we } remove_variable = pp_sd_court_we }
+				if = { limit = { has_variable = pp_sd_court_ee } remove_variable = pp_sd_court_ee }
+				if = { limit = { has_variable = pp_sd_court_me } remove_variable = pp_sd_court_me }
+				if = { limit = { has_variable = pp_sd_court_ca } remove_variable = pp_sd_court_ca }
+				if = { limit = { has_variable = pp_sd_court_sa } remove_variable = pp_sd_court_sa }
+				if = { limit = { has_variable = pp_sd_court_sea } remove_variable = pp_sd_court_sea }
+				if = { limit = { has_variable = pp_sd_court_ea } remove_variable = pp_sd_court_ea }
+				if = { limit = { has_variable = pp_sd_court_naf } remove_variable = pp_sd_court_naf }
+				if = { limit = { has_variable = pp_sd_court_af } remove_variable = pp_sd_court_af }
+				if = { limit = { has_variable = pp_sd_court_eaf } remove_variable = pp_sd_court_eaf }
+				if = { limit = { has_variable = pp_sd_court_nam } remove_variable = pp_sd_court_nam }
+				if = { limit = { has_variable = pp_sd_court_sam } remove_variable = pp_sd_court_sam }
+				if = { limit = { has_variable = pp_sd_court_nas } remove_variable = pp_sd_court_nas }
+				if = { limit = { has_variable = pp_sd_diplomatic_base } remove_variable = pp_sd_diplomatic_base }
+				if = { limit = { has_variable = pp_sd_diplomatic_salt } remove_variable = pp_sd_diplomatic_salt }
+				if = { limit = { has_variable = pp_sd_cultural_base } remove_variable = pp_sd_cultural_base }
+				if = { limit = { has_variable = pp_sd_cultural_we } remove_variable = pp_sd_cultural_we }
+				if = { limit = { has_variable = pp_sd_cultural_ee } remove_variable = pp_sd_cultural_ee }
+				if = { limit = { has_variable = pp_sd_cultural_me } remove_variable = pp_sd_cultural_me }
+				if = { limit = { has_variable = pp_sd_cultural_ca } remove_variable = pp_sd_cultural_ca }
+				if = { limit = { has_variable = pp_sd_cultural_sa } remove_variable = pp_sd_cultural_sa }
+				if = { limit = { has_variable = pp_sd_cultural_sea } remove_variable = pp_sd_cultural_sea }
+				if = { limit = { has_variable = pp_sd_cultural_ea } remove_variable = pp_sd_cultural_ea }
+				if = { limit = { has_variable = pp_sd_cultural_naf } remove_variable = pp_sd_cultural_naf }
+				if = { limit = { has_variable = pp_sd_cultural_af } remove_variable = pp_sd_cultural_af }
+				if = { limit = { has_variable = pp_sd_cultural_eaf } remove_variable = pp_sd_cultural_eaf }
+				if = { limit = { has_variable = pp_sd_cultural_nam } remove_variable = pp_sd_cultural_nam }
+				if = { limit = { has_variable = pp_sd_cultural_sam } remove_variable = pp_sd_cultural_sam }
+				if = { limit = { has_variable = pp_sd_cultural_nas } remove_variable = pp_sd_cultural_nas }
+				if = { limit = { has_variable = pp_sd_stability_base } remove_variable = pp_sd_stability_base }
+				if = { limit = { has_variable = pp_sd_stability_ca } remove_variable = pp_sd_stability_ca }
+				if = { limit = { has_variable = pp_sd_stability_nas } remove_variable = pp_sd_stability_nas }
+				if = { limit = { has_variable = pp_sd_court_religion_christian } remove_variable = pp_sd_court_religion_christian }
+				if = { limit = { has_variable = pp_sd_court_religion_muslim } remove_variable = pp_sd_court_religion_muslim }
+				if = { limit = { has_variable = pp_sd_court_religion_buddhist } remove_variable = pp_sd_court_religion_buddhist }
+				if = { limit = { has_variable = pp_sd_court_religion_dharmic } remove_variable = pp_sd_court_religion_dharmic }
+				if = { limit = { has_variable = pp_sd_court_religion_folk_asian } remove_variable = pp_sd_court_religion_folk_asian }
+				if = { limit = { has_variable = pp_sd_court_religion_zoroastrian } remove_variable = pp_sd_court_religion_zoroastrian }
+				if = { limit = { has_variable = pp_sd_court_religion_israelite } remove_variable = pp_sd_court_religion_israelite }
+				if = { limit = { has_variable = pp_sd_court_religion_tonal } remove_variable = pp_sd_court_religion_tonal }
+				if = { limit = { has_variable = pp_sd_court_religion_folk_north_american } remove_variable = pp_sd_court_religion_folk_north_american }
+				if = { limit = { has_variable = pp_sd_court_religion_folk_central_american } remove_variable = pp_sd_court_religion_folk_central_american }
+				if = { limit = { has_variable = pp_sd_court_religion_folk_caribbean } remove_variable = pp_sd_court_religion_folk_caribbean }
+				if = { limit = { has_variable = pp_sd_court_religion_folk_south_american } remove_variable = pp_sd_court_religion_folk_south_american }
+				if = { limit = { has_variable = pp_sd_court_religion_folk_peruvian } remove_variable = pp_sd_court_religion_folk_peruvian }
+				if = { limit = { has_variable = pp_sd_court_religion_folk_brazilian } remove_variable = pp_sd_court_religion_folk_brazilian }
+				if = { limit = { has_variable = pp_sd_court_religion_folk_argentinian } remove_variable = pp_sd_court_religion_folk_argentinian }
+				if = { limit = { has_variable = pp_sd_court_religion_mandean } remove_variable = pp_sd_court_religion_mandean }
+				if = { limit = { has_variable = pp_sd_court_religion_manichaean } remove_variable = pp_sd_court_religion_manichaean }
 				if = { limit = { has_variable = pp_sd_court_europe } remove_variable = pp_sd_court_europe }
 				if = { limit = { has_variable = pp_sd_court_islamic_indian } remove_variable = pp_sd_court_islamic_indian }
 				if = { limit = { has_variable = pp_sd_court_east_asia } remove_variable = pp_sd_court_east_asia }
@@ -24,34 +74,254 @@ pp_slider_demand_world_pass = {
 	every_market_in_world = {
 		limit = { location ?= { has_variable = pp_sd_any } }
 		if = {
-			limit = { location = { has_variable = pp_sd_court_europe } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_europe } }
-			add_temporary_demand = { type = demand:pp_sd_court_europe scale = scope:pp_sd_v months = 1 }
+			limit = { location = { has_variable = pp_sd_court_base } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_base } }
+			add_temporary_demand = { type = demand:pp_sd_court_base scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
-			limit = { location = { has_variable = pp_sd_court_islamic_indian } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_islamic_indian } }
-			add_temporary_demand = { type = demand:pp_sd_court_islamic_indian scale = scope:pp_sd_v months = 1 }
+			limit = { location = { has_variable = pp_sd_court_we } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_we } }
+			add_temporary_demand = { type = demand:pp_sd_court_we scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
-			limit = { location = { has_variable = pp_sd_court_east_asia } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_east_asia } }
-			add_temporary_demand = { type = demand:pp_sd_court_east_asia scale = scope:pp_sd_v months = 1 }
+			limit = { location = { has_variable = pp_sd_court_ee } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_ee } }
+			add_temporary_demand = { type = demand:pp_sd_court_ee scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
-			limit = { location = { has_variable = pp_sd_diplomatic } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_diplomatic } }
-			add_temporary_demand = { type = demand:pp_sd_diplomatic scale = scope:pp_sd_v months = 1 }
+			limit = { location = { has_variable = pp_sd_court_me } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_me } }
+			add_temporary_demand = { type = demand:pp_sd_court_me scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
-			limit = { location = { has_variable = pp_sd_cultural } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural } }
-			add_temporary_demand = { type = demand:pp_sd_cultural scale = scope:pp_sd_v months = 1 }
+			limit = { location = { has_variable = pp_sd_court_ca } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_ca } }
+			add_temporary_demand = { type = demand:pp_sd_court_ca scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
-			limit = { location = { has_variable = pp_sd_stability } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_stability } }
-			add_temporary_demand = { type = demand:pp_sd_stability scale = scope:pp_sd_v months = 1 }
+			limit = { location = { has_variable = pp_sd_court_sa } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_sa } }
+			add_temporary_demand = { type = demand:pp_sd_court_sa scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_court_sea } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_sea } }
+			add_temporary_demand = { type = demand:pp_sd_court_sea scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_court_ea } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_ea } }
+			add_temporary_demand = { type = demand:pp_sd_court_ea scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_court_naf } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_naf } }
+			add_temporary_demand = { type = demand:pp_sd_court_naf scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_court_af } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_af } }
+			add_temporary_demand = { type = demand:pp_sd_court_af scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_court_eaf } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_eaf } }
+			add_temporary_demand = { type = demand:pp_sd_court_eaf scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_court_nam } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_nam } }
+			add_temporary_demand = { type = demand:pp_sd_court_nam scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_court_sam } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_sam } }
+			add_temporary_demand = { type = demand:pp_sd_court_sam scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_court_nas } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_nas } }
+			add_temporary_demand = { type = demand:pp_sd_court_nas scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_diplomatic_base } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_diplomatic_base } }
+			add_temporary_demand = { type = demand:pp_sd_diplomatic_base scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_diplomatic_salt } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_diplomatic_salt } }
+			add_temporary_demand = { type = demand:pp_sd_diplomatic_salt scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_cultural_base } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_base } }
+			add_temporary_demand = { type = demand:pp_sd_cultural_base scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_cultural_we } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_we } }
+			add_temporary_demand = { type = demand:pp_sd_cultural_we scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_cultural_ee } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_ee } }
+			add_temporary_demand = { type = demand:pp_sd_cultural_ee scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_cultural_me } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_me } }
+			add_temporary_demand = { type = demand:pp_sd_cultural_me scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_cultural_ca } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_ca } }
+			add_temporary_demand = { type = demand:pp_sd_cultural_ca scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_cultural_sa } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_sa } }
+			add_temporary_demand = { type = demand:pp_sd_cultural_sa scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_cultural_sea } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_sea } }
+			add_temporary_demand = { type = demand:pp_sd_cultural_sea scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_cultural_ea } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_ea } }
+			add_temporary_demand = { type = demand:pp_sd_cultural_ea scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_cultural_naf } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_naf } }
+			add_temporary_demand = { type = demand:pp_sd_cultural_naf scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_cultural_af } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_af } }
+			add_temporary_demand = { type = demand:pp_sd_cultural_af scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_cultural_eaf } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_eaf } }
+			add_temporary_demand = { type = demand:pp_sd_cultural_eaf scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_cultural_nam } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_nam } }
+			add_temporary_demand = { type = demand:pp_sd_cultural_nam scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_cultural_sam } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_sam } }
+			add_temporary_demand = { type = demand:pp_sd_cultural_sam scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_cultural_nas } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_nas } }
+			add_temporary_demand = { type = demand:pp_sd_cultural_nas scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_stability_base } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_stability_base } }
+			add_temporary_demand = { type = demand:pp_sd_stability_base scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_stability_ca } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_stability_ca } }
+			add_temporary_demand = { type = demand:pp_sd_stability_ca scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_stability_nas } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_stability_nas } }
+			add_temporary_demand = { type = demand:pp_sd_stability_nas scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_court_religion_christian } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_christian } }
+			add_temporary_demand = { type = demand:pp_sd_court_religion_christian scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_court_religion_muslim } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_muslim } }
+			add_temporary_demand = { type = demand:pp_sd_court_religion_muslim scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_court_religion_buddhist } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_buddhist } }
+			add_temporary_demand = { type = demand:pp_sd_court_religion_buddhist scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_court_religion_dharmic } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_dharmic } }
+			add_temporary_demand = { type = demand:pp_sd_court_religion_dharmic scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_court_religion_folk_asian } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_folk_asian } }
+			add_temporary_demand = { type = demand:pp_sd_court_religion_folk_asian scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_court_religion_zoroastrian } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_zoroastrian } }
+			add_temporary_demand = { type = demand:pp_sd_court_religion_zoroastrian scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_court_religion_israelite } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_israelite } }
+			add_temporary_demand = { type = demand:pp_sd_court_religion_israelite scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_court_religion_tonal } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_tonal } }
+			add_temporary_demand = { type = demand:pp_sd_court_religion_tonal scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_court_religion_folk_north_american } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_folk_north_american } }
+			add_temporary_demand = { type = demand:pp_sd_court_religion_folk_north_american scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_court_religion_folk_central_american } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_folk_central_american } }
+			add_temporary_demand = { type = demand:pp_sd_court_religion_folk_central_american scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_court_religion_folk_caribbean } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_folk_caribbean } }
+			add_temporary_demand = { type = demand:pp_sd_court_religion_folk_caribbean scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_court_religion_folk_south_american } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_folk_south_american } }
+			add_temporary_demand = { type = demand:pp_sd_court_religion_folk_south_american scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_court_religion_folk_peruvian } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_folk_peruvian } }
+			add_temporary_demand = { type = demand:pp_sd_court_religion_folk_peruvian scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_court_religion_folk_brazilian } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_folk_brazilian } }
+			add_temporary_demand = { type = demand:pp_sd_court_religion_folk_brazilian scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_court_religion_folk_argentinian } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_folk_argentinian } }
+			add_temporary_demand = { type = demand:pp_sd_court_religion_folk_argentinian scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_court_religion_mandean } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_mandean } }
+			add_temporary_demand = { type = demand:pp_sd_court_religion_mandean scale = scope:pp_sd_v months = 1 }
+		}
+		if = {
+			limit = { location = { has_variable = pp_sd_court_religion_manichaean } }
+			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_manichaean } }
+			add_temporary_demand = { type = demand:pp_sd_court_religion_manichaean scale = scope:pp_sd_v months = 1 }
 		}
 	}
 }
@@ -73,6 +343,16 @@ pp_slider_demand_country = {
 	set_variable = { name = pp_sd_stab_share value = pp_sd_stab_share_value }
 	set_variable = { name = pp_sd_stab_goods value = { value = var:pp_sd_stab_bill multiply = var:pp_sd_stab_share } }
 	set_variable = { name = pp_sd_court_variant value = pp_sd_court_variant_value }
+	set_variable = { name = pp_sd_dipl_variant value = pp_sd_dipl_variant_value }
+	set_variable = { name = pp_sd_cult_variant value = pp_sd_cult_variant_value }
+	set_variable = { name = pp_sd_stab_variant value = pp_sd_stab_variant_value }
+	set_variable = { name = pp_sd_court_rel value = pp_sd_court_rel_value }
+	set_variable = { name = pp_sd_court_rel_goods value = 0 }
+	if = {
+		limit = { var:pp_sd_court_rel > 0 }
+		set_variable = { name = pp_sd_court_rel_goods value = { value = var:pp_sd_court_goods multiply = pp_sd_court_rel_share_value } }
+	}
+	set_variable = { name = pp_sd_court_reg_goods value = { value = var:pp_sd_court_goods subtract = var:pp_sd_court_rel_goods } }
 	save_scope_as = pp_sd_country
 	# players' sources follow every month; a source that changed hands is dropped at once
 	if = {
@@ -91,41 +371,308 @@ pp_slider_demand_country = {
 		# this source's share of the country's goods gold, and the basket its sub-continent buys
 		set_local_variable = { name = pp_sd_f value = { value = "prev.variable_map(pp_sd_weights|scope:pp_sd_source)" divide = { value = prev.var:pp_sd_weight_total min = 0.001 } } }
 		set_local_variable = { name = pp_sd_court_here value = pp_sd_court_variant_here }
+		set_local_variable = { name = pp_sd_dipl_here value = pp_sd_dipl_variant_here }
+		set_local_variable = { name = pp_sd_cult_here value = pp_sd_cult_variant_here }
+		set_local_variable = { name = pp_sd_stab_here value = pp_sd_stab_variant_here }
 		market.location ?= {
 			if = {
-				limit = { scope:pp_sd_country.var:pp_sd_court_goods > 0 local_var:pp_sd_court_here = 1 }
-				if = { limit = { has_variable = pp_sd_court_europe } change_variable = { name = pp_sd_court_europe add = { value = scope:pp_sd_country.var:pp_sd_court_goods multiply = local_var:pp_sd_f } } }
-				else = { set_variable = { name = pp_sd_court_europe value = { value = scope:pp_sd_country.var:pp_sd_court_goods multiply = local_var:pp_sd_f } } }
+				limit = { scope:pp_sd_country.var:pp_sd_court_reg_goods > 0 local_var:pp_sd_court_here = 1 }
+				if = { limit = { has_variable = pp_sd_court_base } change_variable = { name = pp_sd_court_base add = { value = scope:pp_sd_country.var:pp_sd_court_reg_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_base value = { value = scope:pp_sd_country.var:pp_sd_court_reg_goods multiply = local_var:pp_sd_f } } }
 				set_variable = { name = pp_sd_any value = 1 }
 			}
 			if = {
-				limit = { scope:pp_sd_country.var:pp_sd_court_goods > 0 local_var:pp_sd_court_here = 2 }
-				if = { limit = { has_variable = pp_sd_court_islamic_indian } change_variable = { name = pp_sd_court_islamic_indian add = { value = scope:pp_sd_country.var:pp_sd_court_goods multiply = local_var:pp_sd_f } } }
-				else = { set_variable = { name = pp_sd_court_islamic_indian value = { value = scope:pp_sd_country.var:pp_sd_court_goods multiply = local_var:pp_sd_f } } }
+				limit = { scope:pp_sd_country.var:pp_sd_court_reg_goods > 0 local_var:pp_sd_court_here = 2 }
+				if = { limit = { has_variable = pp_sd_court_we } change_variable = { name = pp_sd_court_we add = { value = scope:pp_sd_country.var:pp_sd_court_reg_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_we value = { value = scope:pp_sd_country.var:pp_sd_court_reg_goods multiply = local_var:pp_sd_f } } }
 				set_variable = { name = pp_sd_any value = 1 }
 			}
 			if = {
-				limit = { scope:pp_sd_country.var:pp_sd_court_goods > 0 local_var:pp_sd_court_here = 3 }
-				if = { limit = { has_variable = pp_sd_court_east_asia } change_variable = { name = pp_sd_court_east_asia add = { value = scope:pp_sd_country.var:pp_sd_court_goods multiply = local_var:pp_sd_f } } }
-				else = { set_variable = { name = pp_sd_court_east_asia value = { value = scope:pp_sd_country.var:pp_sd_court_goods multiply = local_var:pp_sd_f } } }
+				limit = { scope:pp_sd_country.var:pp_sd_court_reg_goods > 0 local_var:pp_sd_court_here = 3 }
+				if = { limit = { has_variable = pp_sd_court_ee } change_variable = { name = pp_sd_court_ee add = { value = scope:pp_sd_country.var:pp_sd_court_reg_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_ee value = { value = scope:pp_sd_country.var:pp_sd_court_reg_goods multiply = local_var:pp_sd_f } } }
 				set_variable = { name = pp_sd_any value = 1 }
 			}
 			if = {
-				limit = { scope:pp_sd_country.var:pp_sd_dipl_goods > 0 }
-				if = { limit = { has_variable = pp_sd_diplomatic } change_variable = { name = pp_sd_diplomatic add = { value = scope:pp_sd_country.var:pp_sd_dipl_goods multiply = local_var:pp_sd_f } } }
-				else = { set_variable = { name = pp_sd_diplomatic value = { value = scope:pp_sd_country.var:pp_sd_dipl_goods multiply = local_var:pp_sd_f } } }
+				limit = { scope:pp_sd_country.var:pp_sd_court_reg_goods > 0 local_var:pp_sd_court_here = 4 }
+				if = { limit = { has_variable = pp_sd_court_me } change_variable = { name = pp_sd_court_me add = { value = scope:pp_sd_country.var:pp_sd_court_reg_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_me value = { value = scope:pp_sd_country.var:pp_sd_court_reg_goods multiply = local_var:pp_sd_f } } }
 				set_variable = { name = pp_sd_any value = 1 }
 			}
 			if = {
-				limit = { scope:pp_sd_country.var:pp_sd_cult_goods > 0 }
-				if = { limit = { has_variable = pp_sd_cultural } change_variable = { name = pp_sd_cultural add = { value = scope:pp_sd_country.var:pp_sd_cult_goods multiply = local_var:pp_sd_f } } }
-				else = { set_variable = { name = pp_sd_cultural value = { value = scope:pp_sd_country.var:pp_sd_cult_goods multiply = local_var:pp_sd_f } } }
+				limit = { scope:pp_sd_country.var:pp_sd_court_reg_goods > 0 local_var:pp_sd_court_here = 5 }
+				if = { limit = { has_variable = pp_sd_court_ca } change_variable = { name = pp_sd_court_ca add = { value = scope:pp_sd_country.var:pp_sd_court_reg_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_ca value = { value = scope:pp_sd_country.var:pp_sd_court_reg_goods multiply = local_var:pp_sd_f } } }
 				set_variable = { name = pp_sd_any value = 1 }
 			}
 			if = {
-				limit = { scope:pp_sd_country.var:pp_sd_stab_goods > 0 }
-				if = { limit = { has_variable = pp_sd_stability } change_variable = { name = pp_sd_stability add = { value = scope:pp_sd_country.var:pp_sd_stab_goods multiply = local_var:pp_sd_f } } }
-				else = { set_variable = { name = pp_sd_stability value = { value = scope:pp_sd_country.var:pp_sd_stab_goods multiply = local_var:pp_sd_f } } }
+				limit = { scope:pp_sd_country.var:pp_sd_court_reg_goods > 0 local_var:pp_sd_court_here = 6 }
+				if = { limit = { has_variable = pp_sd_court_sa } change_variable = { name = pp_sd_court_sa add = { value = scope:pp_sd_country.var:pp_sd_court_reg_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_sa value = { value = scope:pp_sd_country.var:pp_sd_court_reg_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_court_reg_goods > 0 local_var:pp_sd_court_here = 7 }
+				if = { limit = { has_variable = pp_sd_court_sea } change_variable = { name = pp_sd_court_sea add = { value = scope:pp_sd_country.var:pp_sd_court_reg_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_sea value = { value = scope:pp_sd_country.var:pp_sd_court_reg_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_court_reg_goods > 0 local_var:pp_sd_court_here = 8 }
+				if = { limit = { has_variable = pp_sd_court_ea } change_variable = { name = pp_sd_court_ea add = { value = scope:pp_sd_country.var:pp_sd_court_reg_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_ea value = { value = scope:pp_sd_country.var:pp_sd_court_reg_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_court_reg_goods > 0 local_var:pp_sd_court_here = 9 }
+				if = { limit = { has_variable = pp_sd_court_naf } change_variable = { name = pp_sd_court_naf add = { value = scope:pp_sd_country.var:pp_sd_court_reg_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_naf value = { value = scope:pp_sd_country.var:pp_sd_court_reg_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_court_reg_goods > 0 local_var:pp_sd_court_here = 10 }
+				if = { limit = { has_variable = pp_sd_court_af } change_variable = { name = pp_sd_court_af add = { value = scope:pp_sd_country.var:pp_sd_court_reg_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_af value = { value = scope:pp_sd_country.var:pp_sd_court_reg_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_court_reg_goods > 0 local_var:pp_sd_court_here = 11 }
+				if = { limit = { has_variable = pp_sd_court_eaf } change_variable = { name = pp_sd_court_eaf add = { value = scope:pp_sd_country.var:pp_sd_court_reg_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_eaf value = { value = scope:pp_sd_country.var:pp_sd_court_reg_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_court_reg_goods > 0 local_var:pp_sd_court_here = 12 }
+				if = { limit = { has_variable = pp_sd_court_nam } change_variable = { name = pp_sd_court_nam add = { value = scope:pp_sd_country.var:pp_sd_court_reg_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_nam value = { value = scope:pp_sd_country.var:pp_sd_court_reg_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_court_reg_goods > 0 local_var:pp_sd_court_here = 13 }
+				if = { limit = { has_variable = pp_sd_court_sam } change_variable = { name = pp_sd_court_sam add = { value = scope:pp_sd_country.var:pp_sd_court_reg_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_sam value = { value = scope:pp_sd_country.var:pp_sd_court_reg_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_court_reg_goods > 0 local_var:pp_sd_court_here = 14 }
+				if = { limit = { has_variable = pp_sd_court_nas } change_variable = { name = pp_sd_court_nas add = { value = scope:pp_sd_country.var:pp_sd_court_reg_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_nas value = { value = scope:pp_sd_country.var:pp_sd_court_reg_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_dipl_goods > 0 local_var:pp_sd_dipl_here = 1 }
+				if = { limit = { has_variable = pp_sd_diplomatic_base } change_variable = { name = pp_sd_diplomatic_base add = { value = scope:pp_sd_country.var:pp_sd_dipl_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_diplomatic_base value = { value = scope:pp_sd_country.var:pp_sd_dipl_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_dipl_goods > 0 local_var:pp_sd_dipl_here = 2 }
+				if = { limit = { has_variable = pp_sd_diplomatic_salt } change_variable = { name = pp_sd_diplomatic_salt add = { value = scope:pp_sd_country.var:pp_sd_dipl_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_diplomatic_salt value = { value = scope:pp_sd_country.var:pp_sd_dipl_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_cult_goods > 0 local_var:pp_sd_cult_here = 1 }
+				if = { limit = { has_variable = pp_sd_cultural_base } change_variable = { name = pp_sd_cultural_base add = { value = scope:pp_sd_country.var:pp_sd_cult_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_cultural_base value = { value = scope:pp_sd_country.var:pp_sd_cult_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_cult_goods > 0 local_var:pp_sd_cult_here = 2 }
+				if = { limit = { has_variable = pp_sd_cultural_we } change_variable = { name = pp_sd_cultural_we add = { value = scope:pp_sd_country.var:pp_sd_cult_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_cultural_we value = { value = scope:pp_sd_country.var:pp_sd_cult_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_cult_goods > 0 local_var:pp_sd_cult_here = 3 }
+				if = { limit = { has_variable = pp_sd_cultural_ee } change_variable = { name = pp_sd_cultural_ee add = { value = scope:pp_sd_country.var:pp_sd_cult_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_cultural_ee value = { value = scope:pp_sd_country.var:pp_sd_cult_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_cult_goods > 0 local_var:pp_sd_cult_here = 4 }
+				if = { limit = { has_variable = pp_sd_cultural_me } change_variable = { name = pp_sd_cultural_me add = { value = scope:pp_sd_country.var:pp_sd_cult_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_cultural_me value = { value = scope:pp_sd_country.var:pp_sd_cult_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_cult_goods > 0 local_var:pp_sd_cult_here = 5 }
+				if = { limit = { has_variable = pp_sd_cultural_ca } change_variable = { name = pp_sd_cultural_ca add = { value = scope:pp_sd_country.var:pp_sd_cult_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_cultural_ca value = { value = scope:pp_sd_country.var:pp_sd_cult_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_cult_goods > 0 local_var:pp_sd_cult_here = 6 }
+				if = { limit = { has_variable = pp_sd_cultural_sa } change_variable = { name = pp_sd_cultural_sa add = { value = scope:pp_sd_country.var:pp_sd_cult_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_cultural_sa value = { value = scope:pp_sd_country.var:pp_sd_cult_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_cult_goods > 0 local_var:pp_sd_cult_here = 7 }
+				if = { limit = { has_variable = pp_sd_cultural_sea } change_variable = { name = pp_sd_cultural_sea add = { value = scope:pp_sd_country.var:pp_sd_cult_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_cultural_sea value = { value = scope:pp_sd_country.var:pp_sd_cult_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_cult_goods > 0 local_var:pp_sd_cult_here = 8 }
+				if = { limit = { has_variable = pp_sd_cultural_ea } change_variable = { name = pp_sd_cultural_ea add = { value = scope:pp_sd_country.var:pp_sd_cult_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_cultural_ea value = { value = scope:pp_sd_country.var:pp_sd_cult_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_cult_goods > 0 local_var:pp_sd_cult_here = 9 }
+				if = { limit = { has_variable = pp_sd_cultural_naf } change_variable = { name = pp_sd_cultural_naf add = { value = scope:pp_sd_country.var:pp_sd_cult_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_cultural_naf value = { value = scope:pp_sd_country.var:pp_sd_cult_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_cult_goods > 0 local_var:pp_sd_cult_here = 10 }
+				if = { limit = { has_variable = pp_sd_cultural_af } change_variable = { name = pp_sd_cultural_af add = { value = scope:pp_sd_country.var:pp_sd_cult_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_cultural_af value = { value = scope:pp_sd_country.var:pp_sd_cult_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_cult_goods > 0 local_var:pp_sd_cult_here = 11 }
+				if = { limit = { has_variable = pp_sd_cultural_eaf } change_variable = { name = pp_sd_cultural_eaf add = { value = scope:pp_sd_country.var:pp_sd_cult_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_cultural_eaf value = { value = scope:pp_sd_country.var:pp_sd_cult_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_cult_goods > 0 local_var:pp_sd_cult_here = 12 }
+				if = { limit = { has_variable = pp_sd_cultural_nam } change_variable = { name = pp_sd_cultural_nam add = { value = scope:pp_sd_country.var:pp_sd_cult_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_cultural_nam value = { value = scope:pp_sd_country.var:pp_sd_cult_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_cult_goods > 0 local_var:pp_sd_cult_here = 13 }
+				if = { limit = { has_variable = pp_sd_cultural_sam } change_variable = { name = pp_sd_cultural_sam add = { value = scope:pp_sd_country.var:pp_sd_cult_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_cultural_sam value = { value = scope:pp_sd_country.var:pp_sd_cult_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_cult_goods > 0 local_var:pp_sd_cult_here = 14 }
+				if = { limit = { has_variable = pp_sd_cultural_nas } change_variable = { name = pp_sd_cultural_nas add = { value = scope:pp_sd_country.var:pp_sd_cult_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_cultural_nas value = { value = scope:pp_sd_country.var:pp_sd_cult_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_stab_goods > 0 local_var:pp_sd_stab_here = 1 }
+				if = { limit = { has_variable = pp_sd_stability_base } change_variable = { name = pp_sd_stability_base add = { value = scope:pp_sd_country.var:pp_sd_stab_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_stability_base value = { value = scope:pp_sd_country.var:pp_sd_stab_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_stab_goods > 0 local_var:pp_sd_stab_here = 2 }
+				if = { limit = { has_variable = pp_sd_stability_ca } change_variable = { name = pp_sd_stability_ca add = { value = scope:pp_sd_country.var:pp_sd_stab_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_stability_ca value = { value = scope:pp_sd_country.var:pp_sd_stab_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_stab_goods > 0 local_var:pp_sd_stab_here = 3 }
+				if = { limit = { has_variable = pp_sd_stability_nas } change_variable = { name = pp_sd_stability_nas add = { value = scope:pp_sd_country.var:pp_sd_stab_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_stability_nas value = { value = scope:pp_sd_country.var:pp_sd_stab_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_court_rel_goods > 0 scope:pp_sd_country.var:pp_sd_court_rel = 1 }
+				if = { limit = { has_variable = pp_sd_court_religion_christian } change_variable = { name = pp_sd_court_religion_christian add = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_religion_christian value = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_court_rel_goods > 0 scope:pp_sd_country.var:pp_sd_court_rel = 2 }
+				if = { limit = { has_variable = pp_sd_court_religion_muslim } change_variable = { name = pp_sd_court_religion_muslim add = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_religion_muslim value = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_court_rel_goods > 0 scope:pp_sd_country.var:pp_sd_court_rel = 3 }
+				if = { limit = { has_variable = pp_sd_court_religion_buddhist } change_variable = { name = pp_sd_court_religion_buddhist add = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_religion_buddhist value = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_court_rel_goods > 0 scope:pp_sd_country.var:pp_sd_court_rel = 4 }
+				if = { limit = { has_variable = pp_sd_court_religion_dharmic } change_variable = { name = pp_sd_court_religion_dharmic add = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_religion_dharmic value = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_court_rel_goods > 0 scope:pp_sd_country.var:pp_sd_court_rel = 5 }
+				if = { limit = { has_variable = pp_sd_court_religion_folk_asian } change_variable = { name = pp_sd_court_religion_folk_asian add = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_religion_folk_asian value = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_court_rel_goods > 0 scope:pp_sd_country.var:pp_sd_court_rel = 6 }
+				if = { limit = { has_variable = pp_sd_court_religion_zoroastrian } change_variable = { name = pp_sd_court_religion_zoroastrian add = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_religion_zoroastrian value = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_court_rel_goods > 0 scope:pp_sd_country.var:pp_sd_court_rel = 7 }
+				if = { limit = { has_variable = pp_sd_court_religion_israelite } change_variable = { name = pp_sd_court_religion_israelite add = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_religion_israelite value = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_court_rel_goods > 0 scope:pp_sd_country.var:pp_sd_court_rel = 8 }
+				if = { limit = { has_variable = pp_sd_court_religion_tonal } change_variable = { name = pp_sd_court_religion_tonal add = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_religion_tonal value = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_court_rel_goods > 0 scope:pp_sd_country.var:pp_sd_court_rel = 9 }
+				if = { limit = { has_variable = pp_sd_court_religion_folk_north_american } change_variable = { name = pp_sd_court_religion_folk_north_american add = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_religion_folk_north_american value = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_court_rel_goods > 0 scope:pp_sd_country.var:pp_sd_court_rel = 10 }
+				if = { limit = { has_variable = pp_sd_court_religion_folk_central_american } change_variable = { name = pp_sd_court_religion_folk_central_american add = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_religion_folk_central_american value = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_court_rel_goods > 0 scope:pp_sd_country.var:pp_sd_court_rel = 11 }
+				if = { limit = { has_variable = pp_sd_court_religion_folk_caribbean } change_variable = { name = pp_sd_court_religion_folk_caribbean add = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_religion_folk_caribbean value = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_court_rel_goods > 0 scope:pp_sd_country.var:pp_sd_court_rel = 12 }
+				if = { limit = { has_variable = pp_sd_court_religion_folk_south_american } change_variable = { name = pp_sd_court_religion_folk_south_american add = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_religion_folk_south_american value = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_court_rel_goods > 0 scope:pp_sd_country.var:pp_sd_court_rel = 13 }
+				if = { limit = { has_variable = pp_sd_court_religion_folk_peruvian } change_variable = { name = pp_sd_court_religion_folk_peruvian add = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_religion_folk_peruvian value = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_court_rel_goods > 0 scope:pp_sd_country.var:pp_sd_court_rel = 14 }
+				if = { limit = { has_variable = pp_sd_court_religion_folk_brazilian } change_variable = { name = pp_sd_court_religion_folk_brazilian add = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_religion_folk_brazilian value = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_court_rel_goods > 0 scope:pp_sd_country.var:pp_sd_court_rel = 15 }
+				if = { limit = { has_variable = pp_sd_court_religion_folk_argentinian } change_variable = { name = pp_sd_court_religion_folk_argentinian add = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_religion_folk_argentinian value = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_court_rel_goods > 0 scope:pp_sd_country.var:pp_sd_court_rel = 16 }
+				if = { limit = { has_variable = pp_sd_court_religion_mandean } change_variable = { name = pp_sd_court_religion_mandean add = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_religion_mandean value = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_court_rel_goods > 0 scope:pp_sd_country.var:pp_sd_court_rel = 17 }
+				if = { limit = { has_variable = pp_sd_court_religion_manichaean } change_variable = { name = pp_sd_court_religion_manichaean add = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_religion_manichaean value = { value = scope:pp_sd_country.var:pp_sd_court_rel_goods multiply = local_var:pp_sd_f } } }
 				set_variable = { name = pp_sd_any value = 1 }
 			}
 		}

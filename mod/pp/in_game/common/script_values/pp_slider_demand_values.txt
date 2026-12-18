@@ -93,16 +93,124 @@ pp_sd_control_relief = {
 	subtract = average_control
 }
 
-# Which court basket the capital's sub-continent buys (1 europe, 2 islamic_indian, 3 east_asia).
+# Country scope: the basket the capital's sub-continent buys (court: 1 court_base, 2 court_we, 3 court_ee, 4 court_me, 5 court_ca, 6 court_sa, 7 court_sea, 8 court_ea, 9 court_naf, 10 court_af, 11 court_eaf, 12 court_nam, 13 court_sam, 14 court_nas).
 pp_sd_court_variant_value = {
 	value = 1
-	if = { limit = { OR = { capital.sub_continent ?= sub_continent:middle_east capital.sub_continent ?= sub_continent:central_asia capital.sub_continent ?= sub_continent:south_asia capital.sub_continent ?= sub_continent:north_africa capital.sub_continent ?= sub_continent:east_africa capital.sub_continent ?= sub_continent:west_africa } } value = 2 }
-	if = { limit = { OR = { capital.sub_continent ?= sub_continent:east_asia capital.sub_continent ?= sub_continent:north_asia capital.sub_continent ?= sub_continent:south_east_asia } } value = 3 }
+	if = { limit = { capital.sub_continent ?= sub_continent:western_europe } value = 2 }
+	if = { limit = { capital.sub_continent ?= sub_continent:eastern_europe } value = 3 }
+	if = { limit = { capital.sub_continent ?= sub_continent:middle_east } value = 4 }
+	if = { limit = { capital.sub_continent ?= sub_continent:central_asia } value = 5 }
+	if = { limit = { capital.sub_continent ?= sub_continent:south_asia } value = 6 }
+	if = { limit = { capital.sub_continent ?= sub_continent:south_east_asia } value = 7 }
+	if = { limit = { capital.sub_continent ?= sub_continent:east_asia } value = 8 }
+	if = { limit = { capital.sub_continent ?= sub_continent:north_africa } value = 9 }
+	if = { limit = { OR = { capital.sub_continent ?= sub_continent:west_africa capital.sub_continent ?= sub_continent:central_africa } } value = 10 }
+	if = { limit = { capital.sub_continent ?= sub_continent:east_africa } value = 11 }
+	if = { limit = { capital.sub_continent ?= sub_continent:north_america } value = 12 }
+	if = { limit = { capital.sub_continent ?= sub_continent:south_america } value = 13 }
+	if = { limit = { capital.sub_continent ?= sub_continent:north_asia } value = 14 }
 }
 
-# Location scope (a proximity source): the court basket its sub-continent buys, numbered as above.
+# Location scope (a proximity source): the basket its sub-continent buys (court: 1 court_base, 2 court_we, 3 court_ee, 4 court_me, 5 court_ca, 6 court_sa, 7 court_sea, 8 court_ea, 9 court_naf, 10 court_af, 11 court_eaf, 12 court_nam, 13 court_sam, 14 court_nas).
 pp_sd_court_variant_here = {
 	value = 1
-	if = { limit = { OR = { sub_continent ?= sub_continent:middle_east sub_continent ?= sub_continent:central_asia sub_continent ?= sub_continent:south_asia sub_continent ?= sub_continent:north_africa sub_continent ?= sub_continent:east_africa sub_continent ?= sub_continent:west_africa } } value = 2 }
-	if = { limit = { OR = { sub_continent ?= sub_continent:east_asia sub_continent ?= sub_continent:north_asia sub_continent ?= sub_continent:south_east_asia } } value = 3 }
+	if = { limit = { sub_continent ?= sub_continent:western_europe } value = 2 }
+	if = { limit = { sub_continent ?= sub_continent:eastern_europe } value = 3 }
+	if = { limit = { sub_continent ?= sub_continent:middle_east } value = 4 }
+	if = { limit = { sub_continent ?= sub_continent:central_asia } value = 5 }
+	if = { limit = { sub_continent ?= sub_continent:south_asia } value = 6 }
+	if = { limit = { sub_continent ?= sub_continent:south_east_asia } value = 7 }
+	if = { limit = { sub_continent ?= sub_continent:east_asia } value = 8 }
+	if = { limit = { sub_continent ?= sub_continent:north_africa } value = 9 }
+	if = { limit = { OR = { sub_continent ?= sub_continent:west_africa sub_continent ?= sub_continent:central_africa } } value = 10 }
+	if = { limit = { sub_continent ?= sub_continent:east_africa } value = 11 }
+	if = { limit = { sub_continent ?= sub_continent:north_america } value = 12 }
+	if = { limit = { sub_continent ?= sub_continent:south_america } value = 13 }
+	if = { limit = { sub_continent ?= sub_continent:north_asia } value = 14 }
+}
+
+# Country scope: the basket the capital's sub-continent buys (diplomatic: 1 diplomatic_base, 2 diplomatic_salt).
+pp_sd_dipl_variant_value = {
+	value = 1
+	if = { limit = { capital.sub_continent ?= sub_continent:west_africa } value = 2 }
+}
+
+# Location scope (a proximity source): the basket its sub-continent buys (diplomatic: 1 diplomatic_base, 2 diplomatic_salt).
+pp_sd_dipl_variant_here = {
+	value = 1
+	if = { limit = { sub_continent ?= sub_continent:west_africa } value = 2 }
+}
+
+# Country scope: the basket the capital's sub-continent buys (cultural: 1 cultural_base, 2 cultural_we, 3 cultural_ee, 4 cultural_me, 5 cultural_ca, 6 cultural_sa, 7 cultural_sea, 8 cultural_ea, 9 cultural_naf, 10 cultural_af, 11 cultural_eaf, 12 cultural_nam, 13 cultural_sam, 14 cultural_nas).
+pp_sd_cult_variant_value = {
+	value = 1
+	if = { limit = { capital.sub_continent ?= sub_continent:western_europe } value = 2 }
+	if = { limit = { capital.sub_continent ?= sub_continent:eastern_europe } value = 3 }
+	if = { limit = { capital.sub_continent ?= sub_continent:middle_east } value = 4 }
+	if = { limit = { capital.sub_continent ?= sub_continent:central_asia } value = 5 }
+	if = { limit = { capital.sub_continent ?= sub_continent:south_asia } value = 6 }
+	if = { limit = { capital.sub_continent ?= sub_continent:south_east_asia } value = 7 }
+	if = { limit = { capital.sub_continent ?= sub_continent:east_asia } value = 8 }
+	if = { limit = { capital.sub_continent ?= sub_continent:north_africa } value = 9 }
+	if = { limit = { OR = { capital.sub_continent ?= sub_continent:west_africa capital.sub_continent ?= sub_continent:central_africa } } value = 10 }
+	if = { limit = { capital.sub_continent ?= sub_continent:east_africa } value = 11 }
+	if = { limit = { capital.sub_continent ?= sub_continent:north_america } value = 12 }
+	if = { limit = { capital.sub_continent ?= sub_continent:south_america } value = 13 }
+	if = { limit = { capital.sub_continent ?= sub_continent:north_asia } value = 14 }
+}
+
+# Location scope (a proximity source): the basket its sub-continent buys (cultural: 1 cultural_base, 2 cultural_we, 3 cultural_ee, 4 cultural_me, 5 cultural_ca, 6 cultural_sa, 7 cultural_sea, 8 cultural_ea, 9 cultural_naf, 10 cultural_af, 11 cultural_eaf, 12 cultural_nam, 13 cultural_sam, 14 cultural_nas).
+pp_sd_cult_variant_here = {
+	value = 1
+	if = { limit = { sub_continent ?= sub_continent:western_europe } value = 2 }
+	if = { limit = { sub_continent ?= sub_continent:eastern_europe } value = 3 }
+	if = { limit = { sub_continent ?= sub_continent:middle_east } value = 4 }
+	if = { limit = { sub_continent ?= sub_continent:central_asia } value = 5 }
+	if = { limit = { sub_continent ?= sub_continent:south_asia } value = 6 }
+	if = { limit = { sub_continent ?= sub_continent:south_east_asia } value = 7 }
+	if = { limit = { sub_continent ?= sub_continent:east_asia } value = 8 }
+	if = { limit = { sub_continent ?= sub_continent:north_africa } value = 9 }
+	if = { limit = { OR = { sub_continent ?= sub_continent:west_africa sub_continent ?= sub_continent:central_africa } } value = 10 }
+	if = { limit = { sub_continent ?= sub_continent:east_africa } value = 11 }
+	if = { limit = { sub_continent ?= sub_continent:north_america } value = 12 }
+	if = { limit = { sub_continent ?= sub_continent:south_america } value = 13 }
+	if = { limit = { sub_continent ?= sub_continent:north_asia } value = 14 }
+}
+
+# Country scope: the basket the capital's sub-continent buys (stability: 1 stability_base, 2 stability_ca, 3 stability_nas).
+pp_sd_stab_variant_value = {
+	value = 1
+	if = { limit = { capital.sub_continent ?= sub_continent:central_asia } value = 2 }
+	if = { limit = { capital.sub_continent ?= sub_continent:north_asia } value = 3 }
+}
+
+# Location scope (a proximity source): the basket its sub-continent buys (stability: 1 stability_base, 2 stability_ca, 3 stability_nas).
+pp_sd_stab_variant_here = {
+	value = 1
+	if = { limit = { sub_continent ?= sub_continent:central_asia } value = 2 }
+	if = { limit = { sub_continent ?= sub_continent:north_asia } value = 3 }
+}
+
+# Country scope: the court's religion basket, by the country's religion group (0: none, the regional basket
+# alone). 1 court_religion_christian, 2 court_religion_muslim, 3 court_religion_buddhist, 4 court_religion_dharmic, 5 court_religion_folk_asian, 6 court_religion_zoroastrian, 7 court_religion_israelite, 8 court_religion_tonal, 9 court_religion_folk_north_american, 10 court_religion_folk_central_american, 11 court_religion_folk_caribbean, 12 court_religion_folk_south_american, 13 court_religion_folk_peruvian, 14 court_religion_folk_brazilian, 15 court_religion_folk_argentinian, 16 court_religion_mandean, 17 court_religion_manichaean.
+pp_sd_court_rel_share_value = 0.5
+pp_sd_court_rel_value = {
+	value = 0
+	if = { limit = { religion.group ?= religion_group:christian } value = 1 }
+	if = { limit = { religion.group ?= religion_group:muslim } value = 2 }
+	if = { limit = { religion.group ?= religion_group:buddhist } value = 3 }
+	if = { limit = { religion.group ?= religion_group:dharmic } value = 4 }
+	if = { limit = { religion.group ?= religion_group:folk_asian_group } value = 5 }
+	if = { limit = { religion.group ?= religion_group:zoroastrian_group } value = 6 }
+	if = { limit = { religion.group ?= religion_group:israelite_group } value = 7 }
+	if = { limit = { religion.group ?= religion_group:tonal_group } value = 8 }
+	if = { limit = { religion.group ?= religion_group:folk_north_american_group } value = 9 }
+	if = { limit = { religion.group ?= religion_group:folk_central_american_group } value = 10 }
+	if = { limit = { religion.group ?= religion_group:folk_caribbean_group } value = 11 }
+	if = { limit = { religion.group ?= religion_group:folk_south_american_group } value = 12 }
+	if = { limit = { religion.group ?= religion_group:folk_peruvian_group } value = 13 }
+	if = { limit = { religion.group ?= religion_group:folk_brazilian_group } value = 14 }
+	if = { limit = { religion.group ?= religion_group:folk_argentinian_group } value = 15 }
+	if = { limit = { religion.group ?= religion_group:mandean_group } value = 16 }
+	if = { limit = { religion.group ?= religion_group:manichaean_group } value = 17 }
 }

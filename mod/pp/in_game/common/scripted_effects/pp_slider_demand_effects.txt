@@ -331,16 +331,16 @@ pp_slider_demand_world_pass = {
 pp_slider_demand_country = {
 	pp_slider_demand_measure_stability = yes
 	set_variable = { name = pp_sd_court_bill value = pp_sd_court_bill_value }
-	set_variable = { name = pp_sd_court_share value = pp_sd_court_share_value }
+	set_variable = { name = pp_sd_court_share value = { value = pp_sd_court_share_value multiply = { value = 250 divide = { value = var:pp_sd_court_bill min = 250 } pow = 0.41504 } } }
 	set_variable = { name = pp_sd_court_goods value = { value = var:pp_sd_court_bill multiply = var:pp_sd_court_share } }
 	set_variable = { name = pp_sd_dipl_bill value = pp_sd_dipl_bill_value }
-	set_variable = { name = pp_sd_dipl_share value = pp_sd_dipl_share_value }
+	set_variable = { name = pp_sd_dipl_share value = { value = pp_sd_dipl_share_value multiply = { value = 250 divide = { value = var:pp_sd_dipl_bill min = 250 } pow = 0.41504 } } }
 	set_variable = { name = pp_sd_dipl_goods value = { value = var:pp_sd_dipl_bill multiply = var:pp_sd_dipl_share } }
 	set_variable = { name = pp_sd_cult_bill value = pp_sd_cult_bill_value }
-	set_variable = { name = pp_sd_cult_share value = pp_sd_cult_share_value }
+	set_variable = { name = pp_sd_cult_share value = { value = pp_sd_cult_share_value multiply = { value = 250 divide = { value = var:pp_sd_cult_bill min = 250 } pow = 0.41504 } } }
 	set_variable = { name = pp_sd_cult_goods value = { value = var:pp_sd_cult_bill multiply = var:pp_sd_cult_share } }
 	set_variable = { name = pp_sd_stab_bill value = pp_sd_stab_bill_value }
-	set_variable = { name = pp_sd_stab_share value = pp_sd_stab_share_value }
+	set_variable = { name = pp_sd_stab_share value = { value = pp_sd_stab_share_value multiply = { value = 250 divide = { value = var:pp_sd_stab_bill min = 250 } pow = 0.41504 } } }
 	set_variable = { name = pp_sd_stab_goods value = { value = var:pp_sd_stab_bill multiply = var:pp_sd_stab_share } }
 	set_variable = { name = pp_sd_court_variant value = pp_sd_court_variant_value }
 	set_variable = { name = pp_sd_dipl_variant value = pp_sd_dipl_variant_value }

@@ -13,11 +13,23 @@
 [general]
 # How many market ticks one record applies (the pass runs every month: 1 = each month's goods once).
 entry_months = 1
+
 # The table: what a `nofood` source leaves out (the court's religion basket buys bread, wine and oil instead).
 food_goods = ["wheat", "rice", "maize", "millet", "legumes", "potato", "livestock", "fish", "wild_game", "fruit", "olives", "wine", "beer", "liquor", "sugar", "tea", "coffee", "cocoa", "salt", "pepper", "saffron", "cloves", "chili"]
 
+# All of a slider's bill buys goods (`goods_share = 1` on every slider). The engine takes the gold out of the economy
+# whatever the share: a share below 1 makes the rest vanish without a trace. The wages of a court, its envoys and its
+# artists are spent on food, cloth and lodging in turn, so the whole bill as goods is the nearer picture of where the
+# money ends up.
+# Big spenders: above `baseline` gold a month on one slider, each doubling of the bill buys `loss_per_doubling`
+# less per gold (x0.75: 500 gold buys 375 gold of goods, 1000 buys 562). A great power's budget is spread over many
+# purveyors and courtiers, and does not flood its markets; a small or middling crown buys its whole bill.
+[spending]
+baseline = 250
+loss_per_doubling = 0.25
+
 [sliders.court]
-goods_share = 0.5
+goods_share = 1
 # The basket a proximity source buys, by its sub-continent; not listed = `default_basket`.
 default_basket = "court_base"
 baskets = { court_we = ["western_europe"], court_ee = ["eastern_europe"], court_me = ["middle_east"], court_ca = ["central_asia"], court_sa = ["south_asia"], court_sea = ["south_east_asia"], court_ea = ["east_asia"], court_naf = ["north_africa"], court_af = ["west_africa", "central_africa"], court_eaf = ["east_africa"], court_nam = ["north_america"], court_sam = ["south_america"], court_nas = ["north_asia"] }
@@ -27,18 +39,18 @@ religion_share = 0.5
 religions = { christian = "court_religion_christian", muslim = "court_religion_muslim", buddhist = "court_religion_buddhist", dharmic = "court_religion_dharmic", folk_asian_group = "court_religion_folk_asian", zoroastrian_group = "court_religion_zoroastrian", israelite_group = "court_religion_israelite", tonal_group = "court_religion_tonal", folk_north_american_group = "court_religion_folk_north_american", folk_central_american_group = "court_religion_folk_central_american", folk_caribbean_group = "court_religion_folk_caribbean", folk_south_american_group = "court_religion_folk_south_american", folk_peruvian_group = "court_religion_folk_peruvian", folk_brazilian_group = "court_religion_folk_brazilian", folk_argentinian_group = "court_religion_folk_argentinian", mandean_group = "court_religion_mandean", manichaean_group = "court_religion_manichaean" }
 
 [sliders.diplomatic]
-goods_share = 0.5
+goods_share = 1
 default_basket = "diplomatic_base"
 baskets = { diplomatic_salt = ["west_africa"] }
 
 [sliders.cultural]
-goods_share = 0.5
+goods_share = 1
 default_basket = "cultural_base"
 baskets = { cultural_we = ["western_europe"], cultural_ee = ["eastern_europe"], cultural_me = ["middle_east"], cultural_ca = ["central_asia"], cultural_sa = ["south_asia"], cultural_sea = ["south_east_asia"], cultural_ea = ["east_asia"], cultural_naf = ["north_africa"], cultural_af = ["west_africa", "central_africa"], cultural_eaf = ["east_africa"], cultural_nam = ["north_america"], cultural_sam = ["south_america"], cultural_nas = ["north_asia"] }
 
 # Stability: the slider is not readable from script, so its bill comes from what it gave last month.
 [sliders.stability]
-goods_share = 0.5
+goods_share = 1
 default_basket = "stability_base"
 baskets = { stability_ca = ["central_asia"], stability_nas = ["north_asia"] }
 
@@ -355,7 +367,6 @@ silk = 0.04
 furniture = 0.04
 jewelry = 0.03
 beeswax = 0.02
-
 
 # --- Regional baskets (goods weights; the generator turns them into shares of gold at default prices) -------------
 [regional.court_base]

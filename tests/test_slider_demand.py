@@ -162,3 +162,25 @@ def test_every_religion_group_of_the_config_exists() -> None:
 
         pytest.skip("no religion groups found (no vanilla game files)")
     assert set(slider_demand.load_config(REPO)["sliders"]["court"]["religions"]) <= groups
+
+
+def test_all_of_the_bill_buys_goods_less_for_big_spenders() -> None:
+    """Every slider's whole bill buys goods (the engine takes the gold either way). Above the baseline each doubling of
+    a slider's bill buys loss_per_doubling less per gold (x0.75): the power is
+    log(1 - loss) / log(1/2), so 2 x baseline buys 1.5 x baseline of goods."""
+    import math
+
+    config = slider_demand.load_config(REPO)
+    for slider in slider_demand.SLIDERS:
+        assert config["sliders"][slider]["goods_share"] == 1, slider
+    base, power = slider_demand.spending_scale(config)
+    loss = config["spending"]["loss_per_doubling"]
+    assert base == config["spending"]["baseline"] and 0 < loss < 1
+    assert math.isclose(0.5 ** power, 1 - loss, rel_tol=1e-4)
+    effects = (MOD / slider_demand.EFFECTS).read_text(encoding="utf-8-sig")
+    for sh in slider_demand.SHORT.values():
+        scaled = (f"set_variable = {{ name = pp_sd_{sh}_share value = {{ value = pp_sd_{sh}_share_value multiply = {{ value = "
+                  f"{slider_demand._fmt(base)} divide = {{ value = var:pp_sd_{sh}_bill min = {slider_demand._fmt(base)} }} "
+                  f"pow = {slider_demand._fmt(power)} }} }} }}")
+        assert scaled in effects, sh
+        assert f"set_variable = {{ name = pp_sd_{sh}_goods value = {{ value = var:pp_sd_{sh}_bill multiply = var:pp_sd_{sh}_share }} }}" in effects

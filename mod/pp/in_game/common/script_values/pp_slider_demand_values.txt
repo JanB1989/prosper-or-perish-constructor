@@ -2,10 +2,10 @@
 # Country scope. The bills replay the engine's monthly charge on the three budget sliders (EU5 1.4.9 code,
 # pp_workspace/ai_econ_study/slider_demand_engine.md); the constants are the game's defines at build time.
 
-pp_sd_court_share_value = 0.5
-pp_sd_dipl_share_value = 0.5
-pp_sd_cult_share_value = 0.5
-pp_sd_stab_share_value = 0.5
+pp_sd_court_share_value = 1
+pp_sd_dipl_share_value = 1
+pp_sd_cult_share_value = 1
+pp_sd_stab_share_value = 1
 
 # The monthly change of the government power the court room reads: one modifier by the power the government uses.
 pp_sd_gp_monthly = {

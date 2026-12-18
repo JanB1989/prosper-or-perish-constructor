@@ -1,6 +1,7 @@
 version: 2
 tag: zhixian
 footprint: administration
+shutdown: keep  # closable as in vanilla (Jan 2026-12-18): 261 offices cost the Great Yuan a third of its income
 building:
   key: zhixian
   mode: INJECT
@@ -9,3 +10,9 @@ building:
   possible_production_methods: []
   body: |-
     # Vanilla building; ppc build fills in raw_modifier local_population_capacity from the footprint class.
+    # Jan 2026-12-18: a second block of vanilla's own lines, so an office gives twice vanilla's maximum control and
+    # nobles' power (an injected modifier block adds to the building's own).
+    modifier = {
+      local_max_control = 0.10
+      local_nobles_estate_power = 0.25
+    }

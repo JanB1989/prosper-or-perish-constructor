@@ -2,6 +2,14 @@
 
 Hand-tuned changes for single countries, one entry each: what and why.
 
+- **Great Yuan: cheaper canals, closable and stronger county offices** (2026-12-18, Jan, not tested in game). The
+  Jiangnan Canal Network's upkeep is a third (manual labour 0.15, lumber 0.037 a level; 0.45 / 0.112 before). The
+  Zhixian (vanilla, emperor of China only) may be closed again, by player and AI (`shutdown: keep` in its blueprint),
+  and gives twice vanilla's maximum control and nobles' power in its location (+20 % / +50 %, an injected second
+  block of vanilla's lines). Why: in twelve full runs the Yuan earned 193 gold a month in 1342 and spent 295; its 261
+  Zhixian cost 64 of that and its 161 canal levels 25, at a mean control of 0.13. First bankruptcy 1348-1354, then one
+  every five years, and the realm is under 500 locations by 1357. Jan: the country has to get over its first hump;
+  the Zhixian's upkeep may be cut next if this is not enough.
 - **France: no adjustments** (2026-12-18, Jan: "I just want vanilla conditions. No adjustments, no France
   adjustments"; not tested in game). France starts and plays as vanilla sets it, and nothing in the mod names France.
   Removed that day: its lucky-nation rules (weaker-target and one-war-at-a-time scoring, the realm aim on countries

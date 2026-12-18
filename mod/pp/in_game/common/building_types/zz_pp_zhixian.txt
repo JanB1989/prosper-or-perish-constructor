@@ -1,8 +1,12 @@
 ﻿# >>> eu5-building-pipeline:zhixian:building
 INJECT:zhixian = {
 # Vanilla building; ppc build fills in raw_modifier local_population_capacity from the footprint class.
-	can_close = no # building_shutdown
-	ai_forbid_shutdown = yes # building_shutdown
+# Jan 2026-12-18: a second block of vanilla's own lines, so an office gives twice vanilla's maximum control and
+# nobles' power (an injected modifier block adds to the building's own).
+modifier = {
+  local_max_control = 0.10
+  local_nobles_estate_power = 0.25
+}
 	price = pp_cg_courts_1_price # estate_copay
 }
 # <<< eu5-building-pipeline:zhixian:building

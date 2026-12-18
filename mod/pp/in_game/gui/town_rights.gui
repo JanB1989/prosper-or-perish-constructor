@@ -1837,7 +1837,7 @@ lateralview = {
 													using = bg_market_card
 													using = bg_cabinet_card_frame
 
-													location_card = {
+													pp_location_card = {
 														blockoverride "location_card_margins" {
 															margin = {0 5}
 															margin_left = 5

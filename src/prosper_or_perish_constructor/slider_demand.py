@@ -3,7 +3,11 @@ buy goods instead of going into the void).
 
 Each month every country's bill on the three sliders is replayed in script with the engine's own formula
 (`script_values/pp_slider_demand_values.txt`), `goods_share` of it is the gold of goods its court buys, and that gold is
-added as a temporary demand in the market of its capital, summed over every country whose capital lies in that market.
+spread over the markets of the country's proximity sources (the capital and the buildings that carry
+`local_proximity_source`), each source's share = its proximity strength / the country's total: a state spends where its
+administration sits, so one capital market does not carry an empire's whole budget. A source buys the basket of its
+own sub-continent. A country without a source buys in its capital's market. The summed gold of every country in a
+market becomes one temporary demand per basket.
 One unit of a basket's scale is one gold of goods a month at the engine's default prices, so the market entry's scale
 is the goods gold itself. The crown's gold still leaves the economy as before (nobody is paid for a temporary demand);
 the goods it stands for are now taken out of the market and raise its prices.
@@ -14,9 +18,11 @@ Config: `config/slider_demand.toml` (shares, the court variants by the capital's
   read from the game's defines at build time), the goods shares, the court variant of a country, the control relief.
 - `in_game/common/scripted_effects/pp_slider_demand_effects.txt` + `on_action/pp_slider_demand.txt`: the monthly pass.
   The first country pulse of a month runs it for the whole world: every country with a capital stores its bills and
-  goods gold (country variables the budget cards read) and adds its goods gold to its capital market's total per
+  goods gold (country variables the budget cards read) and adds each source's share to that source's market total per
   basket; then every market with a total gets one temporary demand record per basket (`months = 1`: it applies at the
-  next market tick, once). One pass and one record per basket and market a month.
+  next market tick, once). One pass and one record per basket and market a month. The sources and their strengths are
+  kept on the country (`pp_sd_sources`, `pp_sd_weights`, `pp_sd_weight_total`): rebuilt every month for players, once
+  a year for the AI (yearly pulse), when the capital moves, and at once when a source has changed hands.
 - `in_game/common/auto_modifiers/pp_slider_cost_relief.txt`: court and stability cost efficiency = control point -
   average control.
 - `main_menu/localization/english/pp_slider_demand_l_english.yml`: the names the market panel shows.
@@ -282,6 +288,19 @@ def render_values(config: dict, k: dict[str, float]) -> str:
         tests = " ".join(f"capital.sub_continent ?= sub_continent:{r}" for r in regions)
         L.append(f"\tif = {{ limit = {{ OR = {{ {tests} }} }} value = {COURT_VARIANTS.index(variant) + 1} }}")
     L.append("}")
+    L += ["",
+          "# Location scope (a proximity source): the court basket its sub-continent buys, numbered as above.",
+          "pp_sd_court_variant_here = {",
+          f"\tvalue = {COURT_VARIANTS.index(default) + 1}"]
+    for variant in COURT_VARIANTS:
+        if variant == default:
+            continue
+        regions = [r for r, v in mapping.items() if v == variant]
+        if not regions:
+            continue
+        tests = " ".join(f"sub_continent ?= sub_continent:{r}" for r in regions)
+        L.append(f"\tif = {{ limit = {{ OR = {{ {tests} }} }} value = {COURT_VARIANTS.index(variant) + 1} }}")
+    L.append("}")
     return "\n".join(L) + "\n"
 
 
@@ -324,26 +343,73 @@ def render_effects(config: dict, units: dict[str, dict[str, float]]) -> str:
               f"\tset_variable = {{ name = pp_sd_{sh}_share value = pp_sd_{sh}_share_value }}",
               f"\tset_variable = {{ name = pp_sd_{sh}_goods value = {{ value = var:pp_sd_{sh}_bill multiply = var:pp_sd_{sh}_share }} }}"]
     L.append("\tset_variable = { name = pp_sd_court_variant value = pp_sd_court_variant_value }")
-    L.append("\tsave_scope_as = pp_sd_country")
-    L.append("\tcapital.market.location ?= {")
+    L += ["\tsave_scope_as = pp_sd_country",
+          "\t# players' sources follow every month; a source that changed hands is dropped at once",
+          "\tif = {",
+          "\t\tlimit = {",
+          "\t\t\tOR = {",
+          "\t\t\t\tis_ai = no",
+          "\t\t\t\tNOT = { has_variable_list = pp_sd_sources }",
+          "\t\t\t\tany_in_list = { variable = pp_sd_sources NOT = { owner ?= scope:pp_sd_country } }",
+          "\t\t\t}",
+          "\t\t}",
+          "\t\tpp_slider_demand_sources = yes",
+          "\t}",
+          "\tevery_in_list = {",
+          "\t\tvariable = pp_sd_sources",
+          "\t\tsave_temporary_scope_as = pp_sd_source",
+          "\t\t# this source's share of the country's goods gold, and the basket its sub-continent buys",
+          '\t\tset_local_variable = { name = pp_sd_f value = { value = "prev.variable_map(pp_sd_weights|scope:pp_sd_source)" '
+          "divide = { value = prev.var:pp_sd_weight_total min = 0.001 } } }",
+          "\t\tset_local_variable = { name = pp_sd_court_here value = pp_sd_court_variant_here }",
+          "\t\tmarket.location ?= {"]
 
     def add(var_name: str, source: str) -> list[str]:
-        return [f"\t\t\tif = {{ limit = {{ has_variable = {var_name} }} change_variable = {{ name = {var_name} add = scope:pp_sd_country.var:{source} }} }}",
-                f"\t\t\telse = {{ set_variable = {{ name = {var_name} value = scope:pp_sd_country.var:{source} }} }}",
-                "\t\t\tset_variable = { name = pp_sd_any value = 1 }"]
+        amount = f"{{ value = scope:pp_sd_country.var:{source} multiply = local_var:pp_sd_f }}"
+        return [f"\t\t\t\tif = {{ limit = {{ has_variable = {var_name} }} change_variable = {{ name = {var_name} add = {amount} }} }}",
+                f"\t\t\t\telse = {{ set_variable = {{ name = {var_name} value = {amount} }} }}",
+                "\t\t\t\tset_variable = { name = pp_sd_any value = 1 }"]
 
     for i, variant in enumerate(COURT_VARIANTS, start=1):
-        L.append("\t\tif = {")
-        L.append(f"\t\t\tlimit = {{ scope:pp_sd_country.var:pp_sd_court_goods > 0 scope:pp_sd_country.var:pp_sd_court_variant = {i} }}")
+        L.append("\t\t\tif = {")
+        L.append(f"\t\t\t\tlimit = {{ scope:pp_sd_country.var:pp_sd_court_goods > 0 local_var:pp_sd_court_here = {i} }}")
         L += add(f"pp_sd_court_{variant}", "pp_sd_court_goods")
-        L.append("\t\t}")
+        L.append("\t\t\t}")
     for slider in SLIDERS[1:]:
         sh = SHORT[slider]
-        L.append("\t\tif = {")
-        L.append(f"\t\t\tlimit = {{ scope:pp_sd_country.var:pp_sd_{sh}_goods > 0 }}")
+        L.append("\t\t\tif = {")
+        L.append(f"\t\t\t\tlimit = {{ scope:pp_sd_country.var:pp_sd_{sh}_goods > 0 }}")
         L += add(f"pp_sd_{slider}", f"pp_sd_{sh}_goods")
-        L.append("\t\t}")
-    L += ["\t}", "}"]
+        L.append("\t\t\t}")
+    L += ["\t\t}", "\t}", "}", "",
+          "# Country scope: the proximity sources and their strengths, kept on the country so the monthly pass does not walk",
+          "# every owned location. A country without a source buys in its capital's market.",
+          "pp_slider_demand_sources = {",
+          "\tclear_variable_list = pp_sd_sources",
+          "\tclear_variable_map = pp_sd_weights",
+          "\tset_variable = { name = pp_sd_weight_total value = 0 }",
+          "\tevery_owned_location = {",
+          "\t\tlimit = { modifier:local_proximity_source > 0 }",
+          "\t\tsave_temporary_scope_as = pp_sd_location",
+          "\t\tset_local_variable = { name = pp_sd_w value = modifier:local_proximity_source }",
+          "\t\tprev = {",
+          "\t\t\tadd_to_variable_list = { name = pp_sd_sources target = scope:pp_sd_location }",
+          "\t\t\tadd_to_variable_map = { name = pp_sd_weights key = scope:pp_sd_location value = local_var:pp_sd_w }",
+          "\t\t\tchange_variable = { name = pp_sd_weight_total add = local_var:pp_sd_w }",
+          "\t\t}",
+          "\t}",
+          "\tif = {",
+          "\t\tlimit = { NOT = { has_variable_list = pp_sd_sources } }",
+          "\t\tcapital ?= {",
+          "\t\t\tsave_temporary_scope_as = pp_sd_location",
+          "\t\t\tprev = {",
+          "\t\t\t\tadd_to_variable_list = { name = pp_sd_sources target = scope:pp_sd_location }",
+          "\t\t\t\tadd_to_variable_map = { name = pp_sd_weights key = scope:pp_sd_location value = 1 }",
+          "\t\t\t\tset_variable = { name = pp_sd_weight_total value = 1 }",
+          "\t\t\t}",
+          "\t\t}",
+          "\t}",
+          "}"]
     return "\n".join(L) + "\n"
 
 
@@ -366,6 +432,38 @@ def render_on_action() -> str:
         "\teffect = {",
         "\t\tset_global_variable = { name = pp_sd_month value = 1 days = 25 }",
         "\t\tpp_slider_demand_world_pass = yes",
+        "\t}",
+        "}",
+        "",
+        "# The AI's proximity sources follow once a year and when a capital moves (players' every month, in the pass).",
+        "yearly_country_pulse = {",
+        "\ton_actions = {",
+        "\t\tpp_slider_demand_sources_yearly",
+        "\t}",
+        "}",
+        "",
+        "pp_slider_demand_sources_yearly = {",
+        "\ttrigger = {",
+        "\t\tis_ai = yes",
+        "\t\texists = capital",
+        "\t}",
+        "\teffect = {",
+        "\t\tpp_slider_demand_sources = yes",
+        "\t}",
+        "}",
+        "",
+        "on_capital_moved = {",
+        "\ton_actions = {",
+        "\t\tpp_slider_demand_sources_capital",
+        "\t}",
+        "}",
+        "",
+        "pp_slider_demand_sources_capital = {",
+        "\ttrigger = {",
+        "\t\texists = capital",
+        "\t}",
+        "\teffect = {",
+        "\t\tpp_slider_demand_sources = yes",
         "\t}",
         "}",
         ""])

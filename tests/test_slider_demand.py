@@ -31,3 +31,25 @@ def test_each_market_record_applies_once_a_month() -> None:
     effects = (MOD / slider_demand.EFFECTS).read_text(encoding="utf-8-sig")
     assert "months = 1 }" in effects and "months = 2" not in effects
     assert "remove_temporary_demand" not in effects  # it would delete every country's record in the market
+
+
+def test_the_goods_gold_is_spread_over_the_proximity_sources() -> None:
+    """Each proximity source buys its share (its strength / the country's total) in its own market, the basket of its own sub-continent. The sources are kept on the country: rebuilt every
+    month for players, once a year for the AI, when the capital moves and when a source changed hands; the capital
+    stands in for a country without one."""
+    effects = (MOD / slider_demand.EFFECTS).read_text(encoding="utf-8-sig")
+    on_action = (MOD / slider_demand.ON_ACTION).read_text(encoding="utf-8-sig")
+    values = (MOD / slider_demand.SHARES).read_text(encoding="utf-8-sig")
+    country = effects[effects.index("pp_slider_demand_country = {"):effects.index("pp_slider_demand_sources = {")]
+    assert "every_in_list = {\n\t\tvariable = pp_sd_sources" in country
+    assert '"prev.variable_map(pp_sd_weights|scope:pp_sd_source)"' in country and "prev.var:pp_sd_weight_total" in country
+    assert "capital.market.location" not in country and "\t\tmarket.location ?= {" in country
+    assert "multiply = local_var:pp_sd_f" in country
+    assert "is_ai = no" in country and "NOT = { owner ?= scope:pp_sd_country }" in country
+    assert "set_local_variable = { name = pp_sd_court_here value = pp_sd_court_variant_here }" in country
+    assert "pp_sd_court_variant_here = {" in values and "\tif = { limit = { OR = { sub_continent ?= " in values
+    sources = effects[effects.index("pp_slider_demand_sources = {"):]
+    assert "limit = { modifier:local_proximity_source > 0 }" in sources and "capital ?= {" in sources
+    for hook in ("yearly_country_pulse = {", "on_capital_moved = {", "monthly_country_pulse = {"):
+        assert hook in on_action
+    assert on_action.count("pp_slider_demand_sources = yes") == 2

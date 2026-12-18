@@ -83,3 +83,10 @@ pp_sd_court_variant_value = {
 	if = { limit = { OR = { capital.sub_continent ?= sub_continent:middle_east capital.sub_continent ?= sub_continent:central_asia capital.sub_continent ?= sub_continent:south_asia capital.sub_continent ?= sub_continent:north_africa capital.sub_continent ?= sub_continent:east_africa capital.sub_continent ?= sub_continent:west_africa } } value = 2 }
 	if = { limit = { OR = { capital.sub_continent ?= sub_continent:east_asia capital.sub_continent ?= sub_continent:north_asia capital.sub_continent ?= sub_continent:south_east_asia } } value = 3 }
 }
+
+# Location scope (a proximity source): the court basket its sub-continent buys, numbered as above.
+pp_sd_court_variant_here = {
+	value = 1
+	if = { limit = { OR = { sub_continent ?= sub_continent:middle_east sub_continent ?= sub_continent:central_asia sub_continent ?= sub_continent:south_asia sub_continent ?= sub_continent:north_africa sub_continent ?= sub_continent:east_africa sub_continent ?= sub_continent:west_africa } } value = 2 }
+	if = { limit = { OR = { sub_continent ?= sub_continent:east_asia sub_continent ?= sub_continent:north_asia sub_continent ?= sub_continent:south_east_asia } } value = 3 }
+}

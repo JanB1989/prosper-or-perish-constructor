@@ -64,36 +64,83 @@ pp_slider_demand_country = {
 	set_variable = { name = pp_sd_cult_goods value = { value = var:pp_sd_cult_bill multiply = var:pp_sd_cult_share } }
 	set_variable = { name = pp_sd_court_variant value = pp_sd_court_variant_value }
 	save_scope_as = pp_sd_country
-	capital.market.location ?= {
-		if = {
-			limit = { scope:pp_sd_country.var:pp_sd_court_goods > 0 scope:pp_sd_country.var:pp_sd_court_variant = 1 }
-			if = { limit = { has_variable = pp_sd_court_europe } change_variable = { name = pp_sd_court_europe add = scope:pp_sd_country.var:pp_sd_court_goods } }
-			else = { set_variable = { name = pp_sd_court_europe value = scope:pp_sd_country.var:pp_sd_court_goods } }
-			set_variable = { name = pp_sd_any value = 1 }
+	# players' sources follow every month; a source that changed hands is dropped at once
+	if = {
+		limit = {
+			OR = {
+				is_ai = no
+				NOT = { has_variable_list = pp_sd_sources }
+				any_in_list = { variable = pp_sd_sources NOT = { owner ?= scope:pp_sd_country } }
+			}
 		}
-		if = {
-			limit = { scope:pp_sd_country.var:pp_sd_court_goods > 0 scope:pp_sd_country.var:pp_sd_court_variant = 2 }
-			if = { limit = { has_variable = pp_sd_court_islamic_indian } change_variable = { name = pp_sd_court_islamic_indian add = scope:pp_sd_country.var:pp_sd_court_goods } }
-			else = { set_variable = { name = pp_sd_court_islamic_indian value = scope:pp_sd_country.var:pp_sd_court_goods } }
-			set_variable = { name = pp_sd_any value = 1 }
+		pp_slider_demand_sources = yes
+	}
+	every_in_list = {
+		variable = pp_sd_sources
+		save_temporary_scope_as = pp_sd_source
+		# this source's share of the country's goods gold, and the basket its sub-continent buys
+		set_local_variable = { name = pp_sd_f value = { value = "prev.variable_map(pp_sd_weights|scope:pp_sd_source)" divide = { value = prev.var:pp_sd_weight_total min = 0.001 } } }
+		set_local_variable = { name = pp_sd_court_here value = pp_sd_court_variant_here }
+		market.location ?= {
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_court_goods > 0 local_var:pp_sd_court_here = 1 }
+				if = { limit = { has_variable = pp_sd_court_europe } change_variable = { name = pp_sd_court_europe add = { value = scope:pp_sd_country.var:pp_sd_court_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_europe value = { value = scope:pp_sd_country.var:pp_sd_court_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_court_goods > 0 local_var:pp_sd_court_here = 2 }
+				if = { limit = { has_variable = pp_sd_court_islamic_indian } change_variable = { name = pp_sd_court_islamic_indian add = { value = scope:pp_sd_country.var:pp_sd_court_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_islamic_indian value = { value = scope:pp_sd_country.var:pp_sd_court_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_court_goods > 0 local_var:pp_sd_court_here = 3 }
+				if = { limit = { has_variable = pp_sd_court_east_asia } change_variable = { name = pp_sd_court_east_asia add = { value = scope:pp_sd_country.var:pp_sd_court_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_court_east_asia value = { value = scope:pp_sd_country.var:pp_sd_court_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_dipl_goods > 0 }
+				if = { limit = { has_variable = pp_sd_diplomatic } change_variable = { name = pp_sd_diplomatic add = { value = scope:pp_sd_country.var:pp_sd_dipl_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_diplomatic value = { value = scope:pp_sd_country.var:pp_sd_dipl_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
+			if = {
+				limit = { scope:pp_sd_country.var:pp_sd_cult_goods > 0 }
+				if = { limit = { has_variable = pp_sd_cultural } change_variable = { name = pp_sd_cultural add = { value = scope:pp_sd_country.var:pp_sd_cult_goods multiply = local_var:pp_sd_f } } }
+				else = { set_variable = { name = pp_sd_cultural value = { value = scope:pp_sd_country.var:pp_sd_cult_goods multiply = local_var:pp_sd_f } } }
+				set_variable = { name = pp_sd_any value = 1 }
+			}
 		}
-		if = {
-			limit = { scope:pp_sd_country.var:pp_sd_court_goods > 0 scope:pp_sd_country.var:pp_sd_court_variant = 3 }
-			if = { limit = { has_variable = pp_sd_court_east_asia } change_variable = { name = pp_sd_court_east_asia add = scope:pp_sd_country.var:pp_sd_court_goods } }
-			else = { set_variable = { name = pp_sd_court_east_asia value = scope:pp_sd_country.var:pp_sd_court_goods } }
-			set_variable = { name = pp_sd_any value = 1 }
+	}
+}
+
+# Country scope: the proximity sources and their strengths, kept on the country so the monthly pass does not walk
+# every owned location. A country without a source buys in its capital's market.
+pp_slider_demand_sources = {
+	clear_variable_list = pp_sd_sources
+	clear_variable_map = pp_sd_weights
+	set_variable = { name = pp_sd_weight_total value = 0 }
+	every_owned_location = {
+		limit = { modifier:local_proximity_source > 0 }
+		save_temporary_scope_as = pp_sd_location
+		set_local_variable = { name = pp_sd_w value = modifier:local_proximity_source }
+		prev = {
+			add_to_variable_list = { name = pp_sd_sources target = scope:pp_sd_location }
+			add_to_variable_map = { name = pp_sd_weights key = scope:pp_sd_location value = local_var:pp_sd_w }
+			change_variable = { name = pp_sd_weight_total add = local_var:pp_sd_w }
 		}
-		if = {
-			limit = { scope:pp_sd_country.var:pp_sd_dipl_goods > 0 }
-			if = { limit = { has_variable = pp_sd_diplomatic } change_variable = { name = pp_sd_diplomatic add = scope:pp_sd_country.var:pp_sd_dipl_goods } }
-			else = { set_variable = { name = pp_sd_diplomatic value = scope:pp_sd_country.var:pp_sd_dipl_goods } }
-			set_variable = { name = pp_sd_any value = 1 }
-		}
-		if = {
-			limit = { scope:pp_sd_country.var:pp_sd_cult_goods > 0 }
-			if = { limit = { has_variable = pp_sd_cultural } change_variable = { name = pp_sd_cultural add = scope:pp_sd_country.var:pp_sd_cult_goods } }
-			else = { set_variable = { name = pp_sd_cultural value = scope:pp_sd_country.var:pp_sd_cult_goods } }
-			set_variable = { name = pp_sd_any value = 1 }
+	}
+	if = {
+		limit = { NOT = { has_variable_list = pp_sd_sources } }
+		capital ?= {
+			save_temporary_scope_as = pp_sd_location
+			prev = {
+				add_to_variable_list = { name = pp_sd_sources target = scope:pp_sd_location }
+				add_to_variable_map = { name = pp_sd_weights key = scope:pp_sd_location value = 1 }
+				set_variable = { name = pp_sd_weight_total value = 1 }
+			}
 		}
 	}
 }

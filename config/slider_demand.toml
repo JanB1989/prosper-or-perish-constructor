@@ -1,7 +1,8 @@
 # Slider demand (branch slider-demand, Jan 2026-12-17): the gold a country pays on its court, diplomatic and cultural
-# sliders is bought as goods in its capital's market. Each month the pass replays the engine's own bill for every
-# country, takes `goods_share` of it as goods gold and adds it to the capital market's demand, summed over every
-# country whose capital lies in that market. Read by src/prosper_or_perish_constructor/slider_demand.py
+# sliders is bought as goods. Each month the pass replays the engine's own bill for every country, takes `goods_share`
+# of it as goods gold and spreads it over the markets of the country's proximity sources by their strength (a state
+# spends where its administration sits); each source buys the basket of its own sub-continent. Read by
+# src/prosper_or_perish_constructor/slider_demand.py
 # (`uv run ppc slider-demand apply|check`, part of finalize) and tools/port_vanilla_gui.py (budget cards).
 # Basket shares are shares of the goods gold at default prices (each basket sums to 1). Sources:
 # pp_workspace/ai_econ_study/slider_baskets.md (household accounts, poor relief, gift and patronage records).
@@ -12,7 +13,7 @@ entry_months = 1
 
 [sliders.court]
 goods_share = 0.5
-# Which court basket a country buys, by the sub-continent of its capital. Not listed = `default_variant`.
+# Which court basket a proximity source buys, by its sub-continent. Not listed = `default_variant`.
 default_variant = "europe"
 variants = { europe = ["western_europe", "eastern_europe", "north_america", "south_america", "southern_africa", "central_africa", "australasia", "pacific_islands"], islamic_indian = ["middle_east", "central_asia", "south_asia", "north_africa", "east_africa", "west_africa"], east_asia = ["east_asia", "north_asia", "south_east_asia"] }
 

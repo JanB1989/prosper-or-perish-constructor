@@ -21275,3 +21275,8 @@ PP_RGO_CHIP_HELP: "The raw material this [location|e] produces. Its natural [rgo
   pp_winery_manufactory_legacy_rice_winery_maintenance: "$rice_winery_maintenance$ (Old Ways)"
   pp_winery_manufactory_legacy_rice_winery_maintenance_desc: "An older way of working, kept from the [ShowBuildingTypeName('winery')|e]. It still runs on its old materials, but turns out less per level than the methods of this age."
 # <<< eu5-building-pipeline:winery_manufactory:localization
+ # pp_zhixian_l_english.yml
+
+# >>> eu5-building-pipeline:zhixian:localization
+  zhixian_maintenance_desc: "Clerks, runners and a small guard keep the county seat working; its paper, arms and robes of office are charged to the throne."
+# <<< eu5-building-pipeline:zhixian:localization

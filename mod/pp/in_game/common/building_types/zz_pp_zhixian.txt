@@ -1,11 +1,48 @@
 ﻿# >>> eu5-building-pipeline:zhixian:building
-INJECT:zhixian = {
-# Vanilla building; ppc build fills in raw_modifier local_population_capacity from the footprint class.
-# Jan 2026-12-18: a second block of vanilla's own lines, so an office gives twice vanilla's maximum control and
-# nobles' power (an injected modifier block adds to the building's own).
+REPLACE:zhixian = {
+# Vanilla's county magistrate office (emperor of China only), Jan 2026-12-18: half vanilla's upkeep goods, twice
+# vanilla's maximum control and nobles' power.
+audio_tier = 3
+is_special = yes
+is_foreign = no
+max_levels = 1
+pop_type = nobles
+forbidden_for_estates = yes
+employment_size = minor_noble_employment
+category = government_category
+rural_settlement = no
+town = yes
+city = yes
+megalopolis = yes
+build_time = small_capital_build_time
+country_potential = {
+    exists = international_organization:middle_kingdom
+    is_leader_of_international_organization = international_organization:middle_kingdom
+}
+location_potential = {
+}
+remove_if = {
+    owner = {
+        NOT = {
+            is_leader_of_international_organization = international_organization:middle_kingdom
+        }
+    }
+}
+unique_production_methods = {
+    zhixian_maintenance = {
+        icon_type = building_type
+        icon = zhixian
+        paper = 0.125
+        weaponry = 0.05
+        tools = 0.025
+        fine_cloth = 0.025
+        category = building_maintenance
+    }
+}
+construction_demand = zhixian_construction
 modifier = {
-  local_max_control = 0.10
-  local_nobles_estate_power = 0.25
+    local_max_control = 0.20
+    local_nobles_estate_power = 0.50
 }
 	price = pp_cg_courts_1_price # estate_copay
 }

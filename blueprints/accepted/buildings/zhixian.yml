@@ -4,15 +4,65 @@ footprint: administration
 shutdown: keep  # closable as in vanilla (Jan 2026-12-18): 261 offices cost the Great Yuan a third of its income
 building:
   key: zhixian
-  mode: INJECT
-  source: pp_building_footprint.txt
-  production_method_slots: []
+  mode: REPLACE
+  source: pp_building_adjustments.txt
+  production_method_slots:
+  - name: slot_0
+    methods:
+    - zhixian_maintenance
   possible_production_methods: []
-  body: |-
-    # Vanilla building; ppc build fills in raw_modifier local_population_capacity from the footprint class.
-    # Jan 2026-12-18: a second block of vanilla's own lines, so an office gives twice vanilla's maximum control and
-    # nobles' power (an injected modifier block adds to the building's own).
-    modifier = {
-      local_max_control = 0.10
-      local_nobles_estate_power = 0.25
+  body: |
+    # Vanilla's county magistrate office (emperor of China only), Jan 2026-12-18: half vanilla's upkeep goods, twice
+    # vanilla's maximum control and nobles' power.
+    audio_tier = 3
+    is_special = yes
+    is_foreign = no
+    max_levels = 1
+    pop_type = nobles
+    forbidden_for_estates = yes
+    employment_size = minor_noble_employment
+    category = government_category
+    rural_settlement = no
+    town = yes
+    city = yes
+    megalopolis = yes
+    build_time = small_capital_build_time
+    country_potential = {
+        exists = international_organization:middle_kingdom
+        is_leader_of_international_organization = international_organization:middle_kingdom
     }
+    location_potential = {
+    }
+    remove_if = {
+        owner = {
+            NOT = {
+                is_leader_of_international_organization = international_organization:middle_kingdom
+            }
+        }
+    }
+    unique_production_methods = {
+        zhixian_maintenance = {
+            icon_type = building_type
+            icon = zhixian
+            paper = 0.125
+            weaponry = 0.05
+            tools = 0.025
+            fine_cloth = 0.025
+            category = building_maintenance
+        }
+    }
+    construction_demand = zhixian_construction
+    modifier = {
+        local_max_control = 0.20
+        local_nobles_estate_power = 0.50
+    }
+localization:
+  entries:
+    zhixian_maintenance_desc: Clerks, runners and a small guard keep the county seat working; its paper, arms and robes of office are charged to the throne.
+evaluation:
+  production_methods:
+    zhixian_maintenance:
+      allow_rules:
+        profit_percent: A county office sells nothing; it gives maximum control.
+        input_throughput: Upkeep goods of an office, half of what vanilla charges.
+        output_throughput: The office has no goods output.

@@ -66,8 +66,8 @@ def test_the_rows_are_generated_from_the_config(tool, baskets) -> None:
 
 
 def test_every_basket_shows_its_goods_at_the_demand_objects_numbers(tool, baskets) -> None:
-    """Units a month per gold of goods = share / the game's default price: the numbers slider_demand.py gives its demand
-    objects. The card shows the goods gold alone, the tooltip every good."""
+    """The demand objects carry units per gold at default prices (share / default price); the tooltip shows every good's
+    gold a month (the basket's gold x the good's share), the card the goods gold alone."""
     from prosper_or_perish_constructor import slider_demand
 
     config = slider_demand.load_config(REPO)
@@ -93,9 +93,8 @@ def test_every_basket_shows_its_goods_at_the_demand_objects_numbers(tool, basket
         assert re.findall(r"hbox = \{ # (\w+)", tip) == [g for g, _ in goods], basket
         for good, per_gold in goods:
             assert f"ShowGoodsName('{good}')|e]" in tip
-            assert tool._sd_units(slider, per_gold, what) in tip
             assert tool._sd_gold(slider, mixed[basket][good], what) in tip
-            assert abs(float(re.search(r"\(float\)([\d.]+)", tool._sd_units(slider, per_gold)).group(1)) - per_gold) < 1e-6
+        assert "_units" not in tip and tip.count("@gold!") == len(goods)   # no units: each market buys at its own prices
 
 
 def test_the_icons_exist(tool, baskets) -> None:
@@ -142,7 +141,6 @@ def test_the_court_tooltip_shows_the_religion_basket_of_the_country(tool, basket
         assert f'visible = "{tool.slider_religion_visible(index)}"' in section
         assert re.findall(r"hbox = \{ # (\w+)", section) == [g for g, _ in baskets[basket]]
         for good, per_gold in baskets[basket]:
-            assert tool._sd_units("court", per_gold, "rel_goods") in section
             assert tool._sd_gold("court", mixed[basket][good], "rel_goods") in section
 
 

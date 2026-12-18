@@ -184,3 +184,24 @@ def test_all_of_the_bill_buys_goods_less_for_big_spenders() -> None:
                   f"pow = {slider_demand._fmt(power)} }} }} }}")
         assert scaled in effects, sh
         assert f"set_variable = {{ name = pp_sd_{sh}_goods value = {{ value = var:pp_sd_{sh}_bill multiply = var:pp_sd_{sh}_share }} }}" in effects
+
+
+def test_each_market_buys_at_its_own_prices() -> None:
+    """Prices: a basket's gold buys gold / its price in that market (the basket
+    at the market's prices, 1 at default prices), so dear goods buy fewer units. The total is left holding the units
+    (in default-price gold), what the run report reads."""
+    config = slider_demand.load_config(REPO)
+    prices = slider_demand.engine_prices(REPO, PROJECT)
+    units, _ = slider_demand.basket_units(config, prices)
+    values = (MOD / slider_demand.SHARES).read_text(encoding="utf-8-sig")
+    effects = (MOD / slider_demand.EFFECTS).read_text(encoding="utf-8-sig")
+    floor = slider_demand._fmt(slider_demand.PRICE_FLOOR)
+    for name, goods in units.items():
+        price = values[values.index(f"pp_sd_price_{name} = {{"):]
+        price = price[:price.index("\n}\n")]
+        assert sorted(price.count(f"market.market_price(goods:{g})") for g in goods) == [1] * len(goods), name
+        assert abs(sum(a * prices[g] for g, a in goods.items()) - 1) < 0.001, name   # 1 at default prices
+        assert (f"set_variable = {{ name = pp_sd_{name} value = {{ value = var:pp_sd_{name} divide = "
+                f"{{ value = pp_sd_price_{name} min = {floor} }} }} }}") in effects
+    world = effects[:effects.index("pp_slider_demand_country = {")]
+    assert world.index("pp_slider_demand_country = yes") < world.index("divide = { value = pp_sd_price_")

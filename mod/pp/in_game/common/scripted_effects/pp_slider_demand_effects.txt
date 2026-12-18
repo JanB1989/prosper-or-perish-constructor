@@ -75,252 +75,402 @@ pp_slider_demand_world_pass = {
 		limit = { location ?= { has_variable = pp_sd_any } }
 		if = {
 			limit = { location = { has_variable = pp_sd_court_base } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_base } }
+			location = {
+				set_variable = { name = pp_sd_court_base value = { value = var:pp_sd_court_base divide = { value = pp_sd_price_court_base min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_base }
+			}
 			add_temporary_demand = { type = demand:pp_sd_court_base scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_court_we } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_we } }
+			location = {
+				set_variable = { name = pp_sd_court_we value = { value = var:pp_sd_court_we divide = { value = pp_sd_price_court_we min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_we }
+			}
 			add_temporary_demand = { type = demand:pp_sd_court_we scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_court_ee } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_ee } }
+			location = {
+				set_variable = { name = pp_sd_court_ee value = { value = var:pp_sd_court_ee divide = { value = pp_sd_price_court_ee min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_ee }
+			}
 			add_temporary_demand = { type = demand:pp_sd_court_ee scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_court_me } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_me } }
+			location = {
+				set_variable = { name = pp_sd_court_me value = { value = var:pp_sd_court_me divide = { value = pp_sd_price_court_me min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_me }
+			}
 			add_temporary_demand = { type = demand:pp_sd_court_me scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_court_ca } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_ca } }
+			location = {
+				set_variable = { name = pp_sd_court_ca value = { value = var:pp_sd_court_ca divide = { value = pp_sd_price_court_ca min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_ca }
+			}
 			add_temporary_demand = { type = demand:pp_sd_court_ca scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_court_sa } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_sa } }
+			location = {
+				set_variable = { name = pp_sd_court_sa value = { value = var:pp_sd_court_sa divide = { value = pp_sd_price_court_sa min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_sa }
+			}
 			add_temporary_demand = { type = demand:pp_sd_court_sa scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_court_sea } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_sea } }
+			location = {
+				set_variable = { name = pp_sd_court_sea value = { value = var:pp_sd_court_sea divide = { value = pp_sd_price_court_sea min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_sea }
+			}
 			add_temporary_demand = { type = demand:pp_sd_court_sea scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_court_ea } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_ea } }
+			location = {
+				set_variable = { name = pp_sd_court_ea value = { value = var:pp_sd_court_ea divide = { value = pp_sd_price_court_ea min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_ea }
+			}
 			add_temporary_demand = { type = demand:pp_sd_court_ea scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_court_naf } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_naf } }
+			location = {
+				set_variable = { name = pp_sd_court_naf value = { value = var:pp_sd_court_naf divide = { value = pp_sd_price_court_naf min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_naf }
+			}
 			add_temporary_demand = { type = demand:pp_sd_court_naf scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_court_af } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_af } }
+			location = {
+				set_variable = { name = pp_sd_court_af value = { value = var:pp_sd_court_af divide = { value = pp_sd_price_court_af min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_af }
+			}
 			add_temporary_demand = { type = demand:pp_sd_court_af scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_court_eaf } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_eaf } }
+			location = {
+				set_variable = { name = pp_sd_court_eaf value = { value = var:pp_sd_court_eaf divide = { value = pp_sd_price_court_eaf min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_eaf }
+			}
 			add_temporary_demand = { type = demand:pp_sd_court_eaf scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_court_nam } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_nam } }
+			location = {
+				set_variable = { name = pp_sd_court_nam value = { value = var:pp_sd_court_nam divide = { value = pp_sd_price_court_nam min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_nam }
+			}
 			add_temporary_demand = { type = demand:pp_sd_court_nam scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_court_sam } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_sam } }
+			location = {
+				set_variable = { name = pp_sd_court_sam value = { value = var:pp_sd_court_sam divide = { value = pp_sd_price_court_sam min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_sam }
+			}
 			add_temporary_demand = { type = demand:pp_sd_court_sam scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_court_nas } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_nas } }
+			location = {
+				set_variable = { name = pp_sd_court_nas value = { value = var:pp_sd_court_nas divide = { value = pp_sd_price_court_nas min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_nas }
+			}
 			add_temporary_demand = { type = demand:pp_sd_court_nas scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_diplomatic_base } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_diplomatic_base } }
+			location = {
+				set_variable = { name = pp_sd_diplomatic_base value = { value = var:pp_sd_diplomatic_base divide = { value = pp_sd_price_diplomatic_base min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_diplomatic_base }
+			}
 			add_temporary_demand = { type = demand:pp_sd_diplomatic_base scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_diplomatic_salt } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_diplomatic_salt } }
+			location = {
+				set_variable = { name = pp_sd_diplomatic_salt value = { value = var:pp_sd_diplomatic_salt divide = { value = pp_sd_price_diplomatic_salt min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_diplomatic_salt }
+			}
 			add_temporary_demand = { type = demand:pp_sd_diplomatic_salt scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_cultural_base } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_base } }
+			location = {
+				set_variable = { name = pp_sd_cultural_base value = { value = var:pp_sd_cultural_base divide = { value = pp_sd_price_cultural_base min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_base }
+			}
 			add_temporary_demand = { type = demand:pp_sd_cultural_base scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_cultural_we } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_we } }
+			location = {
+				set_variable = { name = pp_sd_cultural_we value = { value = var:pp_sd_cultural_we divide = { value = pp_sd_price_cultural_we min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_we }
+			}
 			add_temporary_demand = { type = demand:pp_sd_cultural_we scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_cultural_ee } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_ee } }
+			location = {
+				set_variable = { name = pp_sd_cultural_ee value = { value = var:pp_sd_cultural_ee divide = { value = pp_sd_price_cultural_ee min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_ee }
+			}
 			add_temporary_demand = { type = demand:pp_sd_cultural_ee scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_cultural_me } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_me } }
+			location = {
+				set_variable = { name = pp_sd_cultural_me value = { value = var:pp_sd_cultural_me divide = { value = pp_sd_price_cultural_me min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_me }
+			}
 			add_temporary_demand = { type = demand:pp_sd_cultural_me scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_cultural_ca } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_ca } }
+			location = {
+				set_variable = { name = pp_sd_cultural_ca value = { value = var:pp_sd_cultural_ca divide = { value = pp_sd_price_cultural_ca min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_ca }
+			}
 			add_temporary_demand = { type = demand:pp_sd_cultural_ca scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_cultural_sa } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_sa } }
+			location = {
+				set_variable = { name = pp_sd_cultural_sa value = { value = var:pp_sd_cultural_sa divide = { value = pp_sd_price_cultural_sa min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_sa }
+			}
 			add_temporary_demand = { type = demand:pp_sd_cultural_sa scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_cultural_sea } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_sea } }
+			location = {
+				set_variable = { name = pp_sd_cultural_sea value = { value = var:pp_sd_cultural_sea divide = { value = pp_sd_price_cultural_sea min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_sea }
+			}
 			add_temporary_demand = { type = demand:pp_sd_cultural_sea scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_cultural_ea } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_ea } }
+			location = {
+				set_variable = { name = pp_sd_cultural_ea value = { value = var:pp_sd_cultural_ea divide = { value = pp_sd_price_cultural_ea min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_ea }
+			}
 			add_temporary_demand = { type = demand:pp_sd_cultural_ea scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_cultural_naf } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_naf } }
+			location = {
+				set_variable = { name = pp_sd_cultural_naf value = { value = var:pp_sd_cultural_naf divide = { value = pp_sd_price_cultural_naf min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_naf }
+			}
 			add_temporary_demand = { type = demand:pp_sd_cultural_naf scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_cultural_af } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_af } }
+			location = {
+				set_variable = { name = pp_sd_cultural_af value = { value = var:pp_sd_cultural_af divide = { value = pp_sd_price_cultural_af min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_af }
+			}
 			add_temporary_demand = { type = demand:pp_sd_cultural_af scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_cultural_eaf } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_eaf } }
+			location = {
+				set_variable = { name = pp_sd_cultural_eaf value = { value = var:pp_sd_cultural_eaf divide = { value = pp_sd_price_cultural_eaf min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_eaf }
+			}
 			add_temporary_demand = { type = demand:pp_sd_cultural_eaf scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_cultural_nam } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_nam } }
+			location = {
+				set_variable = { name = pp_sd_cultural_nam value = { value = var:pp_sd_cultural_nam divide = { value = pp_sd_price_cultural_nam min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_nam }
+			}
 			add_temporary_demand = { type = demand:pp_sd_cultural_nam scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_cultural_sam } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_sam } }
+			location = {
+				set_variable = { name = pp_sd_cultural_sam value = { value = var:pp_sd_cultural_sam divide = { value = pp_sd_price_cultural_sam min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_sam }
+			}
 			add_temporary_demand = { type = demand:pp_sd_cultural_sam scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_cultural_nas } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_nas } }
+			location = {
+				set_variable = { name = pp_sd_cultural_nas value = { value = var:pp_sd_cultural_nas divide = { value = pp_sd_price_cultural_nas min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_cultural_nas }
+			}
 			add_temporary_demand = { type = demand:pp_sd_cultural_nas scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_stability_base } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_stability_base } }
+			location = {
+				set_variable = { name = pp_sd_stability_base value = { value = var:pp_sd_stability_base divide = { value = pp_sd_price_stability_base min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_stability_base }
+			}
 			add_temporary_demand = { type = demand:pp_sd_stability_base scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_stability_ca } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_stability_ca } }
+			location = {
+				set_variable = { name = pp_sd_stability_ca value = { value = var:pp_sd_stability_ca divide = { value = pp_sd_price_stability_ca min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_stability_ca }
+			}
 			add_temporary_demand = { type = demand:pp_sd_stability_ca scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_stability_nas } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_stability_nas } }
+			location = {
+				set_variable = { name = pp_sd_stability_nas value = { value = var:pp_sd_stability_nas divide = { value = pp_sd_price_stability_nas min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_stability_nas }
+			}
 			add_temporary_demand = { type = demand:pp_sd_stability_nas scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_court_religion_christian } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_christian } }
+			location = {
+				set_variable = { name = pp_sd_court_religion_christian value = { value = var:pp_sd_court_religion_christian divide = { value = pp_sd_price_court_religion_christian min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_christian }
+			}
 			add_temporary_demand = { type = demand:pp_sd_court_religion_christian scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_court_religion_muslim } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_muslim } }
+			location = {
+				set_variable = { name = pp_sd_court_religion_muslim value = { value = var:pp_sd_court_religion_muslim divide = { value = pp_sd_price_court_religion_muslim min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_muslim }
+			}
 			add_temporary_demand = { type = demand:pp_sd_court_religion_muslim scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_court_religion_buddhist } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_buddhist } }
+			location = {
+				set_variable = { name = pp_sd_court_religion_buddhist value = { value = var:pp_sd_court_religion_buddhist divide = { value = pp_sd_price_court_religion_buddhist min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_buddhist }
+			}
 			add_temporary_demand = { type = demand:pp_sd_court_religion_buddhist scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_court_religion_dharmic } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_dharmic } }
+			location = {
+				set_variable = { name = pp_sd_court_religion_dharmic value = { value = var:pp_sd_court_religion_dharmic divide = { value = pp_sd_price_court_religion_dharmic min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_dharmic }
+			}
 			add_temporary_demand = { type = demand:pp_sd_court_religion_dharmic scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_court_religion_folk_asian } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_folk_asian } }
+			location = {
+				set_variable = { name = pp_sd_court_religion_folk_asian value = { value = var:pp_sd_court_religion_folk_asian divide = { value = pp_sd_price_court_religion_folk_asian min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_folk_asian }
+			}
 			add_temporary_demand = { type = demand:pp_sd_court_religion_folk_asian scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_court_religion_zoroastrian } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_zoroastrian } }
+			location = {
+				set_variable = { name = pp_sd_court_religion_zoroastrian value = { value = var:pp_sd_court_religion_zoroastrian divide = { value = pp_sd_price_court_religion_zoroastrian min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_zoroastrian }
+			}
 			add_temporary_demand = { type = demand:pp_sd_court_religion_zoroastrian scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_court_religion_israelite } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_israelite } }
+			location = {
+				set_variable = { name = pp_sd_court_religion_israelite value = { value = var:pp_sd_court_religion_israelite divide = { value = pp_sd_price_court_religion_israelite min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_israelite }
+			}
 			add_temporary_demand = { type = demand:pp_sd_court_religion_israelite scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_court_religion_tonal } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_tonal } }
+			location = {
+				set_variable = { name = pp_sd_court_religion_tonal value = { value = var:pp_sd_court_religion_tonal divide = { value = pp_sd_price_court_religion_tonal min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_tonal }
+			}
 			add_temporary_demand = { type = demand:pp_sd_court_religion_tonal scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_court_religion_folk_north_american } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_folk_north_american } }
+			location = {
+				set_variable = { name = pp_sd_court_religion_folk_north_american value = { value = var:pp_sd_court_religion_folk_north_american divide = { value = pp_sd_price_court_religion_folk_north_american min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_folk_north_american }
+			}
 			add_temporary_demand = { type = demand:pp_sd_court_religion_folk_north_american scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_court_religion_folk_central_american } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_folk_central_american } }
+			location = {
+				set_variable = { name = pp_sd_court_religion_folk_central_american value = { value = var:pp_sd_court_religion_folk_central_american divide = { value = pp_sd_price_court_religion_folk_central_american min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_folk_central_american }
+			}
 			add_temporary_demand = { type = demand:pp_sd_court_religion_folk_central_american scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_court_religion_folk_caribbean } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_folk_caribbean } }
+			location = {
+				set_variable = { name = pp_sd_court_religion_folk_caribbean value = { value = var:pp_sd_court_religion_folk_caribbean divide = { value = pp_sd_price_court_religion_folk_caribbean min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_folk_caribbean }
+			}
 			add_temporary_demand = { type = demand:pp_sd_court_religion_folk_caribbean scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_court_religion_folk_south_american } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_folk_south_american } }
+			location = {
+				set_variable = { name = pp_sd_court_religion_folk_south_american value = { value = var:pp_sd_court_religion_folk_south_american divide = { value = pp_sd_price_court_religion_folk_south_american min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_folk_south_american }
+			}
 			add_temporary_demand = { type = demand:pp_sd_court_religion_folk_south_american scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_court_religion_folk_peruvian } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_folk_peruvian } }
+			location = {
+				set_variable = { name = pp_sd_court_religion_folk_peruvian value = { value = var:pp_sd_court_religion_folk_peruvian divide = { value = pp_sd_price_court_religion_folk_peruvian min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_folk_peruvian }
+			}
 			add_temporary_demand = { type = demand:pp_sd_court_religion_folk_peruvian scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_court_religion_folk_brazilian } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_folk_brazilian } }
+			location = {
+				set_variable = { name = pp_sd_court_religion_folk_brazilian value = { value = var:pp_sd_court_religion_folk_brazilian divide = { value = pp_sd_price_court_religion_folk_brazilian min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_folk_brazilian }
+			}
 			add_temporary_demand = { type = demand:pp_sd_court_religion_folk_brazilian scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_court_religion_folk_argentinian } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_folk_argentinian } }
+			location = {
+				set_variable = { name = pp_sd_court_religion_folk_argentinian value = { value = var:pp_sd_court_religion_folk_argentinian divide = { value = pp_sd_price_court_religion_folk_argentinian min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_folk_argentinian }
+			}
 			add_temporary_demand = { type = demand:pp_sd_court_religion_folk_argentinian scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_court_religion_mandean } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_mandean } }
+			location = {
+				set_variable = { name = pp_sd_court_religion_mandean value = { value = var:pp_sd_court_religion_mandean divide = { value = pp_sd_price_court_religion_mandean min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_mandean }
+			}
 			add_temporary_demand = { type = demand:pp_sd_court_religion_mandean scale = scope:pp_sd_v months = 1 }
 		}
 		if = {
 			limit = { location = { has_variable = pp_sd_court_religion_manichaean } }
-			location = { save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_manichaean } }
+			location = {
+				set_variable = { name = pp_sd_court_religion_manichaean value = { value = var:pp_sd_court_religion_manichaean divide = { value = pp_sd_price_court_religion_manichaean min = 0.01 } } }
+				save_temporary_scope_value_as = { name = pp_sd_v value = var:pp_sd_court_religion_manichaean }
+			}
 			add_temporary_demand = { type = demand:pp_sd_court_religion_manichaean scale = scope:pp_sd_v months = 1 }
 		}
 	}

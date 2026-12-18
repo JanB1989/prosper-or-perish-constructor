@@ -1,4 +1,4 @@
-﻿# Lucky nations (docs/country_finetunes.md): England, France, Muscovy, Brandenburg, the Ottomans, Portugal, Castile
+﻿# Lucky nations (docs/country_finetunes.md): England, Muscovy, Brandenburg, the Ottomans, Portugal, Castile
 # (and their successors) get their first century through without throwing themselves at stronger enemies.
 
 # A target whose army, or whose overlord's army, is clearly larger counts a quarter.
@@ -7,7 +7,6 @@ pp_lucky_avoid_stronger = {
 		OR = {
 			tag = ENG
 			tag = GBR
-			tag = FRA
 			tag = MOS
 			tag = RUS
 			tag = BRA
@@ -43,7 +42,6 @@ pp_lucky_one_war_at_a_time = {
 		OR = {
 			tag = ENG
 			tag = GBR
-			tag = FRA
 			tag = MOS
 			tag = RUS
 			tag = BRA
@@ -63,46 +61,6 @@ pp_lucky_one_war_at_a_time = {
 	}
 }
 
-# France and Castile (allies in the Hundred Years' War) never plan a war on each other before 1450.
-pp_franco_castilian_peace = {
-	attacker_potential = {
-		OR = {
-			tag = FRA
-			tag = CAS
-			tag = SPA
-		}
-	}
-	target_trigger = {
-		OR = {
-			tag = FRA
-			tag = CAS
-			tag = SPA
-		}
-	}
-	never_attack = {
-		current_year < 1450
-	}
-}
-
-# France and the Papacy (Avignon sits inside France) never plan a war on each other.
-pp_france_papacy_peace = {
-	attacker_potential = {
-		OR = {
-			tag = FRA
-			tag = PAP
-		}
-	}
-	target_trigger = {
-		OR = {
-			tag = FRA
-			tag = PAP
-		}
-	}
-	never_attack = {
-		always = yes
-	}
-}
-
 # Muscovy and Smolensk leave each other alone until 1400, so Muscovy grows on the small principalities first.
 pp_muscovy_smolensk_peace = {
 	attacker_potential = {
@@ -119,38 +77,6 @@ pp_muscovy_smolensk_peace = {
 	}
 	never_attack = {
 		current_year < 1400
-	}
-}
-
-# France consolidates its own kingdom first: every independent country ruling from the France region (Bourbon,
-# Armagnac, Brittany, Foix ...); a vassal such as England's Aquitaine would mean war with its overlord.
-pp_france_realm_focus = {
-	attacker_potential = {
-		tag = FRA
-	}
-	target_trigger = {
-		is_subject = no
-		capital ?= { region = region:france_region }
-	}
-	score = {
-		add = 10
-	}
-}
-
-# Castile/Spain plans no war on a country ruling from France before 1450 (run d6dc966a: Castile took Armagnac although
-# its French land desire was -1; the war's own target province is always taken).
-pp_castile_not_into_france = {
-	attacker_potential = {
-		OR = {
-			tag = CAS
-			tag = SPA
-		}
-	}
-	target_trigger = {
-		capital ?= { region = region:france_region }
-	}
-	never_attack = {
-		current_year < 1450
 	}
 }
 

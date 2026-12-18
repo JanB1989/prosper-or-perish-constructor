@@ -2531,8 +2531,8 @@ Jan: "we need more population in North America earlier so that they can start th
 - **Colonization aims** (`area_preferences/pp_colonizer_preferences.txt` `pp_colony_*`, set in
   `on_action/pp_country_finetunes.txt`, AI only, +5 = colony score x6): Portugal Brazil (age 3); Castile/Spain the
   Caribbean (age 3), Mexico, Central America, the Andes and New Granada (age 4); England/Great Britain Virginia to
-  Maine (age 4), Hudson to Georgia and the Lesser Antilles (age 5); France the St Lawrence and Acadia (age 4), Louisiana
-  and the Lesser Antilles (age 5). Removed and re-added every age (`pp_readd_area_preference`): vanilla adds
+  Maine (age 4), Hudson to Georgia and the Lesser Antilles (age 5); France has none since 2026-12-18 (Jan: no France
+  adjustments). Removed and re-added every age (`pp_readd_area_preference`): vanilla adds
   `avoid_american_colonization` again at every new age and the later preference wins on an area (vanilla's own
   comment on castile_explore_brazil). Vanilla's england_explore_usa and the like are defined but never granted.
 - **Colony size:** `COLONIAL_CHARTER_MIN_POPS_TO_TAKE_LOCATION` 1 -> 1.5 (thousand; `pp_defines_adjustments.txt`; 2 for

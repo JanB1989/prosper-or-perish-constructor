@@ -171,50 +171,6 @@ pp_mamluk_west_south = {
 	region = nubia_region
 }
 
-# England: instead of vanilla's england_conquer_france (x15 on all of France, removed at start), only the old Angevin
-# lands, and only an area where England or its subjects still hold land (the Hundred Years' War front).
-pp_england_french_claims = {
-	preference_type = conquest
-	modifier = 4
-
-	area = gascony_area
-	area = guyenne_area
-	area = poitou_area
-	area = normandy_area
-	area = picardy_area
-	allow = {
-		country_exists = c:ENG
-		any_location_in_area = {
-			is_ownable = yes
-			owner ?= {
-				OR = {
-					this = c:ENG
-					is_subject_or_below_of = c:ENG
-				}
-			}
-		}
-	}
-}
-
-# Castile leaves France to the French (its land goes to Iberia and the Maghreb). The desire must go below zero: the
-# peace AI keeps every location that scores above zero (vanilla's -0.9 still let Castile take land), and -1 is read as
-# no preference (see pp_portugal_no_castile_conquest).
-pp_castile_no_france_conquest = {
-	preference_type = conquest
-	modifier = -2
-
-	region = france_region
-}
-
-# France takes no Iberian land before 1450 (France and Castile both thrive; France's land comes from its own realm);
-# removed in 1450 by events/pp_lucky_nations_events.txt. -2, not -1 (see pp_portugal_no_castile_conquest).
-pp_france_spare_iberia = {
-	preference_type = conquest
-	modifier = -2
-
-	region = iberia_region
-}
-
 # Castile/Spain takes no Portuguese land, ever (see pp_portugal_no_castile_conquest).
 pp_castile_spare_portugal = {
 	preference_type = conquest
@@ -232,14 +188,6 @@ REPLACE:castile_no_portugal_conquest = {
 
 	area = north_portugal_area
 	area = south_portugal_area
-}
-
-# France: its own kingdom first (pp_lucky_nations.txt); vanilla's france_english_holdings (x100) stays on top.
-pp_france_consolidate_realm = {
-	preference_type = conquest
-	modifier = 2
-
-	region = france_region
 }
 
 # Portugal, from 1400 (events/pp_lucky_nations_events.txt): the Moroccan coast across the strait.

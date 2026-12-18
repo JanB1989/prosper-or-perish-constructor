@@ -54,7 +54,6 @@ pp_colonizer_area_preferences = {
 					tag = SPA
 					tag = ENG
 					tag = GBR
-					tag = FRA
 					tag = HOL
 					tag = NED
 				}
@@ -103,7 +102,7 @@ pp_colonizer_area_preferences = {
 				}
 				pp_add_area_preference_once = { preference = pp_station_canaries }
 			}
-			# England, France, Holland: the sea route to India from the Age of Reformation.
+			# England, Holland: the sea route to India from the Age of Reformation.
 			if = {
 				limit = {
 					NOR = {
@@ -136,14 +135,6 @@ pp_colonizer_area_preferences = {
 					current_age_or_later = { age = age_6_revolutions }
 				}
 				pp_add_area_preference_once = { preference = pp_station_cape }
-			}
-			# France: the Mascarenes.
-			if = {
-				limit = {
-					tag = FRA
-					current_age_or_later = { age = age_5_absolutism }
-				}
-				pp_add_area_preference_once = { preference = pp_station_mascarenes }
 			}
 			# Holland/the Netherlands: the Cape and Mauritius.
 			if = {
@@ -210,22 +201,6 @@ pp_colonizer_area_preferences = {
 				}
 				pp_readd_area_preference = { preference = pp_colony_england_middle_south }
 			}
-			# France: the St Lawrence from the Age of Reformation, Louisiana and the Antilles from the Age of
-			# Absolutism.
-			if = {
-				limit = {
-					tag = FRA
-					current_age_or_later = { age = age_4_reformation }
-				}
-				pp_readd_area_preference = { preference = pp_colony_france_st_lawrence }
-			}
-			if = {
-				limit = {
-					tag = FRA
-					current_age_or_later = { age = age_5_absolutism }
-				}
-				pp_readd_area_preference = { preference = pp_colony_france_louisiana_antilles }
-			}
 		}
 	}
 }
@@ -247,27 +222,15 @@ pp_country_finetune_area_preferences = {
 		c:KIE ?= {
 			add_area_preference = pp_kiev_go_west
 		}
-		# England: the Angevin lands where it still holds land, not all of France (pp_conquest_preferences.txt).
+		# England: vanilla's Ireland preference from the start (vanilla: from 1450).
 		c:ENG ?= {
-			if = {
-				limit = { has_area_preference = england_conquer_france }
-				remove_area_preference = england_conquer_france
-			}
-			add_area_preference = pp_england_french_claims
-			# vanilla's Ireland preference from the start (vanilla: from 1450)
 			if = {
 				limit = { NOT = { has_area_preference = england_conquer_ireland } }
 				add_area_preference = england_conquer_ireland
 			}
 		}
-		# France: its own kingdom first.
-		c:FRA ?= {
-			add_area_preference = pp_france_consolidate_realm
-			add_area_preference = pp_france_spare_iberia
-		}
-		# Castile: no French land, no Portuguese land.
+		# Castile: no Portuguese land.
 		c:CAS ?= {
-			add_area_preference = pp_castile_no_france_conquest
 			add_area_preference = pp_castile_spare_portugal
 		}
 		# Brandenburg: its marches and the Prussian lands (pp_lucky_nations.txt).

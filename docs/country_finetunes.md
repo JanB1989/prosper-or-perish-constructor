@@ -2,11 +2,21 @@
 
 Hand-tuned changes for single countries, one entry each: what and why.
 
-- **Portugal, Castile/Spain, England/Great Britain, France: American colonization aims; Iberians later** (2026-12-09,
+- **France: no adjustments** (2026-12-18, Jan: "I just want vanilla conditions. No adjustments, no France
+  adjustments"; not tested in game). France starts and plays as vanilla sets it, and nothing in the mod names France.
+  Removed that day: its lucky-nation rules (weaker-target and one-war-at-a-time scoring, the realm aim on countries
+  ruling from the France region, no Iberian land before 1450, the planned-war bans with Castile and the Papacy), its
+  colonizer aims (Africa route, Mascarenes, St Lawrence, Louisiana and the Antilles; vanilla's
+  `avoid_african_colonization` and `avoid_american_colonization` apply to it again), and the rules of others that
+  existed for France's sake: England has vanilla's `england_conquer_france` again (x15 on all of France) and Castile
+  may take French land and plan wars on countries ruling from France. Its treasury and Great Offices of the Crown
+  were vanilla since 2026-10-22. Measured before the removal, twelve full runs with the aims and without the bonuses:
+  France dead or under 30 locations by 1837 in eight; the crown earned 10-21 gold against 17-65 spent in the first
+  save of every run (nobles taxed at 9-16 %, England 30-55 %; 18 castles, England 5).
+- **Portugal, Castile/Spain, England/Great Britain: American colonization aims; Iberians later** (2026-12-09,
   Jan, not tested in game). AI area preferences, desire only (+5), by age: Portugal Brazil (3); Castile/Spain the
   Caribbean (3), the mainland from Mexico to the Andes and New Granada (4); England/Great Britain Virginia to Maine (4),
-  Hudson to Georgia and the Lesser Antilles (5); France the St Lawrence and Acadia (4), Louisiana and the Lesser Antilles
-  (5) (`area_preferences/pp_colonizer_preferences.txt`, `on_action/pp_country_finetunes.txt`). The Christian Iberian
+  Hudson to Georgia and the Lesser Antilles (5) (`area_preferences/pp_colonizer_preferences.txt`, `on_action/pp_country_finetunes.txt`). The Christian Iberian
   skip of the New World institution waits until it is 20 % of the way into the capital (Lisbon about 1461, Valladolid
   about 1468 in run 0b1f90e6, both 1442 before). Why: run 0b1f90e6 settled the East Coast about 85 years late, England
   went to Canada and the Plains, the Caribbean had 6 colonial locations in 1502 and 26 in 1602. The rest of the set
@@ -231,12 +241,6 @@ Hand-tuned changes for single countries, one entry each: what and why.
   still hold (a stronger target counts x0.25, one war at a time). Why: forming Prussia (PRU_f) needs 75 % of
   `prussia_area` (33 of its 44 locations; no religion required), and across the observer runs Brandenburg held at
   most 20 of them; Pomerania-Wolgast or Bohemia took them. Jan: "giving Prussia its historic aims. Good."
-- **France bonuses removed** (2026-10-22, Jan): Great Offices of the Crown back to vanilla (no +10 % noble max tax, no +3 diplomatic reputation; `pp_estate_privilege_adjustments.txt`) and no +500 starting gold (`on_action/pp_country_finetunes.txt`). Why: EU5 1.4.3; see whether France holds together without help. Supersedes the France entries of 2026-10-05 and 2026-10-06 below; France's lucky-nation aims stay.
-- **France** (2026-10-05, `pp_estate_privilege_adjustments.txt`): Great Offices of the Crown +10 points noble max tax.
-  Why: its powerful nobles were taxable at only 4-5 %, so the crown went bankrupt and France fell apart in observer runs.
-- **France +500, Ottomans +1,500, Byzantium -1,000 starting gold** (2026-10-05, `on_action/pp_country_finetunes.txt`).
-  Why: France and the Ottomans went bankrupt early in observer runs; Byzantium took the Ottoman land. France's gold is
-  gone since 2026-10-22; the other two are start adjustments since 2026-11-19 (top entry).
 - **Castile/Spain aimed at the Reconquista, then the Maghreb; no Castile-Portugal wars meanwhile** (2026-10-07;
   replaces the +200 Iberian Concord opinion of 2026-10-06, which the AI's war-target choice ignores).
   `ai_scripted_expansion_score/pp_reconquista.txt`: CAS/SPA and POR `never_attack` each other while a Muslim country
@@ -259,7 +263,7 @@ Hand-tuned changes for single countries, one entry each: what and why.
   (-0.9, x0.1) REPLACEd with -1000 on Portugal. A first version (1c32d7c6) listed all five continents with an `allow`
   for areas the other holds: the in-game tooltip (1337) put every area under it, so `allow` does not filter areas; `pp_iberian_peace` never_attack
   always (was: while the Reconquista/Maghreb is open; the pre-1450 `pp_iberian_early_peace` and the 1450 event
-  `pp_lucky_nations.2` are gone). Same day: `pp_castile_no_france_conquest` and `pp_france_spare_iberia` -1 -> -2.
+  `pp_lucky_nations.2` are gone).
   `join_war_rules/pp_iberian_peace.txt` (same day): an AI Castile/Spain cannot join a war as an ally against a side
   Portugal leads, nor an AI Portugal against Castile/Spain (players may). `on_took_location_in_peace_treaty`
   (`on_action/pp_country_finetunes.txt`, `pp_iberian_return_peace_location`): a location an AI Castile/Spain takes from
@@ -268,16 +272,13 @@ Hand-tuned changes for single countries, one entry each: what and why.
   vanilla's decaying +50 good relations (note: high opinion also raises the AI's wish to ally). Not covered:
   inheritance/union.
   Check in game: Castile's conquest tooltip on a Portuguese location shows the preference line and no positive desire.
-- **France +3 diplomatic reputation** (2026-10-06, `pp_estate_privilege_adjustments.txt`, Great Offices of the Crown).
-  Why: Jan's call, on the same privilege as the noble tax; vanilla privileges give at most +2.
 - **Colonizers daisy-chain down Africa** (2026-10-07, `area_preferences/pp_colonizer_preferences.txt`,
   `on_action/pp_country_finetunes.txt`, `scripted_effects/pp_area_preference_effects.txt`). For AI POR, CAS/SPA,
-  ENG/GBR, FRA, HOL/NED, one day after vanilla's setup at game start and every new age: vanilla's
+  ENG/GBR, HOL/NED, one day after vanilla's setup at game start and every new age: vanilla's
   `avoid_african_colonization` (all of continent Africa, which also holds the sea lanes along it) becomes
   `pp_colonizer_avoid_africa` (-0.9 on the African land areas without the stations), plus +5 preferences by age:
   POR route west + Madeira/Azores (age 2), route round the Cape + Cape Verde + St Helena (age 3); CAS/SPA Canaries
-  (age 2); ENG/FRA/HOL route west + round the Cape (age 4); ENG St Helena (age 4), the Cape (age 6); FRA Mascarenes
-  (age 5); HOL the Cape + Mascarenes (age 5). Why: no colonizer ever explored down Africa (in 1458 Portugal and Castile
+  (age 2); ENG/HOL route west + round the Cape (age 4); ENG St Helena (age 4), the Cape (age 6); HOL the Cape + Mascarenes (age 5). Why: no colonizer ever explored down Africa (in 1458 Portugal and Castile
   had the exploration advances and idle explorers but explored nothing); the India and Asia events need the route
   discovered. No events, only AI desire. Not tested in game.
   Added the same day: `pp_colonizer_avoid_europe` (-0.9 on continent Europe) for the same colonizers until the Age of
@@ -331,25 +332,20 @@ Hand-tuned changes for single countries, one entry each: what and why.
   (Carpathians, x2; `on_action/pp_country_finetunes.txt`). Why: Jan, tired of the Ottomans dying; Hungary gets a
   second front while it pushes east into Kiev.
 - **Lucky nations: expansion aims for the first century** (2026-10-10, Jan, branch `lucky-nations-expansion`, tested in
-  observer runs, see below). England, France, Muscovy, Brandenburg, the Ottomans, Portugal, Castile (and successors).
+  observer runs, see below). England, Muscovy, Brandenburg, the Ottomans, Portugal, Castile (and successors); France
+  was the seventh until 2026-12-18 (top entry), so the run table below still lists it.
   `ai_scripted_expansion_score/target pp_lucky_nations.txt`:
-  - all seven: a target whose army, or whose overlord's army, is over 1.25x their own counts x0.25; while at war every
+  - all six: a target whose army, or whose overlord's army, is over 1.25x their own counts x0.25; while at war every
     new target counts x0.25 (one war at a time);
-  - France and the Papacy never plan a war on each other (run 3610b1ce: France lost 31 locations to the Papacy);
-    France and Castile, and Castile and Portugal, not before 1450; Muscovy and Smolensk not before 1400 (3610b1ce:
-    Muscovy lost 24 of 40 locations to Smolensk by 1357);
-  - France +30 on every independent country ruling from the France region (Bourbon, Armagnac, Brittany, Foix ...;
-    conquest preference `pp_france_consolidate_realm` x5); Brandenburg +30 on every country ruling from the
+  - Muscovy and Smolensk never plan a war on each other before 1400 (3610b1ce: Muscovy lost 24 of 40 locations to
+    Smolensk by 1357);
+  - Brandenburg +30 on every country ruling from the
     Brandenburg, Pomerania and Mecklenburg areas (`pp_brandenburg_marches` x3); Portugal +20 on countries ruling from
     the Maghreb from 1400 (`pp_portugal_morocco` x3 on the Moroccan core, events/pp_lucky_nations_events.txt);
-  - England: vanilla's `england_conquer_france` (x15 on all of France) is removed at start for `pp_england_french_claims`
-    (x4 on Gascony, Guyenne, Poitou, Normandy, Picardy, only where England or its subjects still hold land) and vanilla's
-    `england_conquer_ireland` from the start (vanilla 1450);
-  - Castile: `pp_castile_no_france_conquest` and, until 1450, `pp_castile_spare_portugal` at -1 (zero desire: the peace
-    AI keeps every location scoring above zero, so vanilla's -0.9 `castile_no_portugal_conquest` still let Castile take
-    Portuguese land, run 5e45c44e: Portugal 67 -> 11 by 1437); France likewise `pp_france_spare_iberia` (-1 on Iberia)
-    until 1450 (run 5f9f0232: France took 48 Castilian locations in an alliance war despite the planning peace). The
-    1450 removals are in events/pp_lucky_nations_events.txt.
+  - England: vanilla's `england_conquer_ireland` from the start (vanilla 1450);
+  - Castile: `pp_castile_spare_portugal` (zero desire: the peace AI keeps every location scoring above zero, so
+    vanilla's -0.9 `castile_no_portugal_conquest` still let Castile take Portuguese land, run 5e45c44e: Portugal
+    67 -> 11 by 1437; -1000 and for the whole game since 2026-10-11, entry above).
   Never-attack rules only stop planned wars; alliance and event wars still happen, so the land a winner may take is
   steered by the -1 preferences.
   Observer runs 1337-1437 (historical personalities, normal aggression), locations at 1387/1437 (start ENG 138,
@@ -369,8 +365,6 @@ Hand-tuned changes for single countries, one entry each: what and why.
   desire (the war likely came from vanilla's Portuguese succession events); France fell from 163 to 105. Open.
   v7 (2026-10-10 after the deadline, NOT tested in game, not deployed): Castile's vanilla -0.9 on Portugal is removed
   while the -1 is active (if the engine keeps the stronger preference, the -0.9 left x0.1) and restored in 1450;
-  Castile plans no war on a country ruling from France before 1450 (the war target's province is taken regardless of
-  the -1); France's realm aim softened to +10 / x2 (runs 5e45c44e, cacbb6a6, cf982ee6: France lost land to Brittany,
-  Bourbon, Foix in those wars).
+  the France rules of v7 are gone with the rest (top entry).
 
 Observer run 0f0a5482 (2026-11-28 night, mod e1232e07, the 2 x gate): the power base came late, about 1630 (Hungary held the Balkans from 1482, the Ottomans stood at 200-340 locations until 1627). Then four scripted wars: 1638-1650 took the whole Levant and Arabia (151 locations), 1667-1672 lost about ten locations, 1678-1682 took nothing and ended with a royal marriage, 1692-1697 took Cairo and Alexandria. The marriage of 1682 stayed listed after the treaties were annulled in 1692 and did not stop the war. After Cairo the game's own wars took the rest (Mamluks at one location from 1777; Mecca 1742, Baghdad 1822; 1,149 Ottoman locations in 1837). One game.

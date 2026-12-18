@@ -1,5 +1,5 @@
 ﻿# PP colonizer area preferences (docs/country_finetunes.md), set by on_action/pp_country_finetunes.txt.
-# Portugal, Castile/Spain, England/Great Britain, France and Holland/the Netherlands swap vanilla's
+# Portugal, Castile/Spain, England/Great Britain and Holland/the Netherlands swap vanilla's
 # avoid_african_colonization (all of continent Africa, also the sea lanes along it) for pp_colonizer_avoid_africa:
 # the African land areas without the island and Cape stations. The sea lanes are no longer avoided, so the route
 # to India can be explored. Each nation then gets its historical stations one age at a time (daisy chain).
@@ -273,29 +273,3 @@ pp_colony_england_middle_south = {
 	area = lesser_antilles_area
 }
 
-# France: the St Lawrence and Acadia (Port-Royal 1605, Quebec 1608, Montreal 1642).
-pp_colony_france_st_lawrence = {
-	preference_type = exploration
-	modifier = 5
-
-	area = quebec_area
-	area = lower_canada_area
-	area = acadia_area
-	area = new_brunswick_area
-	area = prince_edward_island_area
-	area = canadian_atlantic_coast_area
-	area = atlantic_north_atlantic_current_area
-	area = atlantic_labrador_area
-}
-
-# France: Louisiana and the Antilles (Martinique and Guadeloupe 1635, Louisiana 1699, New Orleans 1718).
-pp_colony_france_louisiana_antilles = {
-	preference_type = exploration
-	modifier = 5
-
-	area = louisiana_area
-	area = mississippi_area
-	area = arkansas_area
-	area = lesser_antilles_area
-	area = gulf_of_mexico_area
-}

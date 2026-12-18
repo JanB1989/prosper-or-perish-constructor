@@ -12,15 +12,3 @@ pp_lucky_nations.1 = {
 	}
 }
 
-# From 1450 France may take Iberian land again.
-pp_lucky_nations.3 = {
-	type = country_event outcome = neutral title = empty_text desc = empty_text hidden = yes fire_only_once = yes
-	dynamic_historical_event = { tag = FRA from = 1450.1.1 to = 1836.12.31 monthly_chance = 20 }
-	trigger = {
-		has_area_preference = pp_france_spare_iberia
-	}
-	immediate = {
-		remove_area_preference = pp_france_spare_iberia
-	}
-}
-

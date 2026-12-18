@@ -1,5 +1,6 @@
 """Slider demand (branch slider-demand, 2026-12-17, Jan: the gold of the court, diplomatic and cultural sliders should
-buy goods instead of going into the void).
+buy goods instead of going into the void; 2026-12-18: proximity sources, stability, regions and religions, the whole
+bill, market prices).
 
 Each month every country's bill on the four sliders is replayed in script (`script_values/pp_slider_demand_values.txt`):
 court, diplomatic and cultural with the engine's own formula; stability, whose slider script cannot read, from what the
@@ -15,10 +16,12 @@ market's gold by the basket's price in that market (`pp_sd_price_<basket>`), so 
 goods more: a crown spends gold, not a fixed list of goods. The crown's gold still leaves the economy as before
 (nobody is paid for a temporary demand); the goods it stands for are now taken out of the market and raise its prices.
 
-Config: `config/slider_demand.toml` (shares, the court variants by the capital's sub-continent, the baskets). Writes:
+Config: `config/slider_demand.toml` (shares, the big-spender rule, each slider's baskets by sub-continent, the court's
+religion baskets, the basket mixes of sourced and regional baskets). Writes:
 - `in_game/common/goods_demand/pp_slider_demand.txt`: one demand object per basket.
-- `in_game/common/script_values/pp_slider_demand_values.txt`: the three bills (the engine's formulas with the constants
-  read from the game's defines at build time), the goods shares, the court variant of a country, the control relief.
+- `in_game/common/script_values/pp_slider_demand_values.txt`: the four bills (constants read from the game's defines at
+  build time), the goods shares, each slider's basket for the capital and for a source, the court's religion basket,
+  each basket's price in a market, the control relief.
 - `in_game/common/scripted_effects/pp_slider_demand_effects.txt` + `on_action/pp_slider_demand.txt`: the monthly pass.
   The first country pulse of a month runs it for the whole world: every country with a capital stores its bills and
   goods gold (country variables the budget cards read) and adds each source's share to that source's market total per
@@ -245,7 +248,7 @@ def render_demands(units: dict[str, dict[str, float]]) -> str:
     lines = [
         f"# {_HEADER}",
         "# One unit of scale = one gold of goods a month at the game's default prices; the monthly slider pass",
-        "# (on_action/pp_slider_demand.txt) adds each to the capital markets with scale = the goods gold of the courts there.",
+        "# (on_action/pp_slider_demand.txt) adds each to the markets of the proximity sources, scale = gold / the basket's price there.",
     ]
     for name, goods in units.items():
         lines.append(f"pp_sd_{name} = {{")
@@ -315,7 +318,7 @@ def render_values(config: dict, k: dict[str, float], units: dict[str, dict[str, 
     relief = config.get("relief") or {}
     court = sliders.get("court") or {}
     L = [f"# {_HEADER}",
-         "# Country scope. The bills replay the engine's monthly charge on the three budget sliders (EU5 1.4.9 code,",
+         "# Country scope. The bills replay the engine's monthly charge on the budget sliders (EU5 1.4.9 code,",
          "# pp_workspace/ai_econ_study/slider_demand_engine.md); the constants are the game's defines at build time.",
          ""]
     for slider in SLIDERS:
@@ -476,8 +479,8 @@ def render_effects(config: dict, units: dict[str, dict[str, float]], k: dict[str
               f"\t\t\tadd_temporary_demand = {{ type = demand:pp_sd_{name} scale = scope:pp_sd_v months = {months} }}",
               "\t\t}"]
     L += ["\t}", "}", "",
-          "# Country scope: store the bills and goods gold (the budget cards read these) and add the goods gold to the",
-          "# capital market's total of its basket.",
+          "# Country scope: store the bills and goods gold (the budget cards read these) and add each proximity source's",
+          "# share of it to its market's total of the source's basket.",
           "pp_slider_demand_country = {",
           "\tpp_slider_demand_measure_stability = yes"]
     base, power = spending_scale(config)

@@ -476,8 +476,8 @@ pp_slider_demand_world_pass = {
 	}
 }
 
-# Country scope: store the bills and goods gold (the budget cards read these) and add the goods gold to the
-# capital market's total of its basket.
+# Country scope: store the bills and goods gold (the budget cards read these) and add each proximity source's
+# share of it to its market's total of the source's basket.
 pp_slider_demand_country = {
 	pp_slider_demand_measure_stability = yes
 	set_variable = { name = pp_sd_court_bill value = pp_sd_court_bill_value }

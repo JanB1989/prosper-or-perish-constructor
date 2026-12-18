@@ -1,12 +1,12 @@
 """The run report's crown spending section (on the budget page): the goods the crown's budget sliders buy.
 
-The mod turns a share of every country's court, diplomatic and cultural bill into goods bought in the market of its
-capital (slider_demand.py). Data, per save:
+The mod turns every country's court, diplomatic, cultural and stability bill into goods bought in the markets of its
+proximity sources, each its region's basket at that market's prices (slider_demand.py). Data, per save:
 - `slider_demand_markets` (dataset table, the `pp_sd_*` variables on each market's centre location): the gold of goods
   every demand basket asked for in that market this month. One gold of a basket is a fixed list of goods
   (run_report_goods.load_slider_baskets), so gold x the basket's amount of a good is the units asked for, and x the
   good's base price it is gold again.
-- `slider_demand_countries` (the `pp_sd_*` variables of the countries): each country's bill on the three sliders.
+- `slider_demand_countries` (the `pp_sd_*` variables of the countries): each country's bill on the four sliders.
 - `market_goods`: base prices and, for the share column, everything the world's markets wanted of a good without the
   trade that only moves it on.
 
@@ -34,7 +34,7 @@ if TYPE_CHECKING:
 SECTION = "crown_spending"
 PAGE = "budget.html"
 TITLE = "Crown spending in the markets"
-LEAD = ("The goods the court, diplomatic and cultural budget sliders buy in the market of each country's capital: how much, "
+LEAD = ("The goods the court, diplomatic, cultural and stability spending buys in the markets of each country's proximity sources: how much, "
         "from which slider, in which part of the world and which goods.")
 COUNTRIES = "slider_demand_countries"
 BILLS = {"SliderCourt": "pp_sd_court_bill", "SliderDiplomatic": "pp_sd_dipl_bill", "SliderCultural": "pp_sd_cult_bill",
@@ -113,13 +113,13 @@ def build_slider_section(run: RunData, dataset: Path, baskets: pl.DataFrame | No
         region_series.append({"name": "Seas and other", "values": by_region[OTHER_REGION], "color": OTHER_GREY})
     charts = [chart(
         "crown_goods", SECTION, "Goods the crown buys",
-        "Gold of goods a month, at base prices, that the countries' court, diplomatic and cultural spending asks for in the markets of "
-        "their capitals: by slider, by the world region of the market, and next to the bills the goods are a share of. The bill is "
-        "what the countries pay on the three sliders; the rest of it buys no goods.",
+        "Gold of goods a month, at base prices, that the countries' court, diplomatic, cultural and stability spending asks for in the "
+        "markets of their proximity sources: by slider, by the world region of the market, and next to the bills. The bill is what the "
+        "countries pay on the four sliders; a big spender's bill buys less than its whole as goods, and dear markets buy fewer units.",
         [view("By slider", "gold", line_option(xs, [{"name": name[b], "values": by_slider[b], "color": _COLOUR[b]} for b in buckets], unit="gold", stack=True)),
          view("By world region", "gold", line_option(xs, region_series, unit="gold", stack=True)),
          view("Bills and goods", "gold", line_option(xs, [
-             {"name": "Bills on the three sliders", "values": bill, "color": "#9a9a96", "width": 2},
+             {"name": "Bills on the four sliders", "values": bill, "color": "#9a9a96", "width": 2},
              {"name": "Goods bought", "values": total, "color": "#f08c2e", "width": 3},
              *[{"name": f"{SHORT[b]} bill", "values": bills[b], "color": _COLOUR[b], "width": 1.2} for b in buckets]], unit="gold"))],
         height=400)]
@@ -148,7 +148,7 @@ def build_slider_section(run: RunData, dataset: Path, baskets: pl.DataFrame | No
     charts.append(chart(
         "crown_goods_which", SECTION, "Which goods the sliders buy",
         f"The same gold by good: the {TOP_GOODS} goods the sliders spend the most on over the run, and the rest. Every slider buys a "
-        "fixed basket per gold; the court's basket depends on where the capital lies.", views, height=440))
+        "basket per gold of its source's region; half of the court's buys its religion's basket.", views, height=440))
 
     columns = [
         {"key": "good", "label": "Good", "kind": "text"},

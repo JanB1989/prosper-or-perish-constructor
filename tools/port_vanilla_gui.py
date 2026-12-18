@@ -11,7 +11,7 @@ for the market, the goods and markets ledgers and the trade-order goods picker t
 and the Construction Plan's tab at the end of the top-left panel's tab row (``port_left_panel``), and in the advance
 tree a chip on every advance not yet researched that shows its research time in years (``port_technology_view``),
 and in the Economy view the Tavern sponsorship card above the maintenance sliders (``port_economy_view``) and the goods
-the court, diplomatic and cultural sliders buy under their cards (``slider_goods_gui``).
+the court, diplomatic and cultural sliders buy in their cards (``slider_goods_gui``; stability has no card).
 Everything else is vanilla, so whatever the game adds to these windows stays visible.
 
 ``location_window.gui`` is not handled here: it is generated from the World Builder export by the finalize step of

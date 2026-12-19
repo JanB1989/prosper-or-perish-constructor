@@ -40,13 +40,20 @@ TRY_REPLACE:market_fairs = {
 }
 
 # Road rights: vanilla without the land push; the burghers no longer drag coastal countries towards land.
+# 2026-12-19 (Jan): no estate builds roads (an estate pays one unit of distance for any road and picks it without
+# reading price or gain). The privilege cuts the crown's road prices by a quarter instead, for more burgher power
+# (0.5, vanilla 0.33) and a lower burgher tax ceiling.
 TRY_REPLACE:building_roads_rights = {
 	estate = burghers_estate
 
 	country_modifier = {
-		global_burghers_estate_power = 0.33
+		global_burghers_estate_power = 0.5
+		burghers_estate_max_tax = -0.05
 		burghers_estate_target_satisfaction = medium_privilege_target_satisfaction
-		# no burghers_estate_allowed_to_build_roads (2026-12-19, Jan): no estate builds roads
+		build_gravel_road_cost_modifier = -0.25
+		build_paved_road_cost_modifier = -0.25
+		build_modern_road_cost_modifier = -0.25
+		build_railroad_cost_modifier = -0.25
 		monthly_towards_centralization = societal_value_monthly_move
 		pp_cg_show_carriers_burghers = -0.188 # estate_copay show
 	}

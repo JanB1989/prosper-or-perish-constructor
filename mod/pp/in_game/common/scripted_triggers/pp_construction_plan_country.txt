@@ -11,6 +11,7 @@ pp_cplan_country_site = {
 # Location scope: the urban rights rule may grant a right here: not only conquered, room for one more right, and
 # none granted here this month.
 pp_cplan_country_rights_site = {
+	pp_cplan_has_rank = yes
 	NOT = { integration_level = conquered }
 	NOT = { has_variable = pp_cplan_right_mark }
 	has_max_town_rights = no
@@ -20,6 +21,7 @@ pp_cplan_country_rights_site = {
 # nothing granted here this month, and a town or more (the game grants town rights to towns and cities; a plan's
 # own pass raises a rural settlement first).
 pp_cplan_country_plan_site = {
+	pp_cplan_has_rank = yes
 	NOT = { integration_level = conquered }
 	NOT = { has_variable = pp_cplan_right_mark }
 	NOT = { location_rank = location_rank:rural_settlement }

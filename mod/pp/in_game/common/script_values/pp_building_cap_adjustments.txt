@@ -80,7 +80,7 @@ REPLACE:workshop_max_level = {
 	}
 	if = {
 		limit = {
-			location_rank = location_rank:city
+			location_rank ?= location_rank:city
 		}
 		add = {
 			desc = "BUILDING_LEVEL_IS_CITY"
@@ -137,7 +137,7 @@ REPLACE:manufactory_max_level = {
 	}
 	if = {
 		limit = {
-			location_rank = location_rank:city
+			location_rank ?= location_rank:city
 		}
 		add = {
 			desc = "BUILDING_LEVEL_IS_CITY"
@@ -194,7 +194,7 @@ REPLACE:mills_max_level = {
 	}
 	if = {
 		limit = {
-			location_rank = location_rank:city
+			location_rank ?= location_rank:city
 		}
 		add = {
 			desc = "BUILDING_LEVEL_IS_CITY"

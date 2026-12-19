@@ -589,7 +589,13 @@ def test_one_place_says_when_a_site_is_free() -> None:
     allow more in some locations (not verified in game), so the check sits in ONE trigger, pp_cplan_site_free, and no
     other plan script decides by num_civil_constructions (the market limit's count only skips the locations of a
     market that build nothing: pp_cplan_uc_market_<good>)."""
-    assert _effect(_read(TRIGGERS), "pp_cplan_site_free").strip() == "num_civil_constructions < pp_cplan_site_slots"
+    # an owned lake has no rank: every rank or cap read there is a script error (Discord 2026-12-19)
+    assert _effect(_read(TRIGGERS), "pp_cplan_site_free").split() == "pp_cplan_has_rank = yes num_civil_constructions < pp_cplan_site_slots".split()
+    has_rank = _effect(_read(TRIGGERS), "pp_cplan_has_rank")
+    assert "location_rank =" not in has_rank and has_rank.count("location_rank ?= location_rank:") == 4
+    # the building caps the plan reads in every owned location ask the rank with ?= (vanilla does in the guild cap)
+    caps = (MOD / "in_game/common/script_values/pp_building_cap_adjustments.txt").read_text(encoding="utf-8-sig")
+    assert "location_rank = location_rank:" not in caps
     for path in _plan_script_files():
         code = re.sub(r"#[^\n]*", "", _read(path))
         if path == TRIGGERS:

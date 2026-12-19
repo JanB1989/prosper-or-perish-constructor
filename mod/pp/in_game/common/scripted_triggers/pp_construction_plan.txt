@@ -41,7 +41,21 @@ pp_cplan_improve_ok = {
 # rural 1, town 1, London 2; London's two guild levels moved together while a third waited, Cambridge built the
 # same pair one after the other). num_civil_constructions counts everything started there, queued and the
 # estates' constructions too, so it can be above the slots.
+# Location scope: a location with a rank. Owned lakes have none (a save of 1782: 17 owned lake locations in Canada,
+# Florida and Brazil, all without rank, population and development); every rank or cap read there is an error
+# (Discord 2026-12-19: "Invalid left side during comparison location_rank" in workshop_max_level). The ?= reads
+# no error where the rank is missing.
+pp_cplan_has_rank = {
+	OR = {
+		location_rank ?= location_rank:rural_settlement
+		location_rank ?= location_rank:town
+		location_rank ?= location_rank:city
+		location_rank ?= location_rank:megalopolis
+	}
+}
+
 pp_cplan_site_free = {
+	pp_cplan_has_rank = yes
 	num_civil_constructions < pp_cplan_site_slots
 }
 

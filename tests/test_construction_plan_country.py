@@ -730,7 +730,7 @@ def test_rights_rule() -> None:
         < grant.index("grant_town_rights =") < grant.index("\tpay_price =")
     # at most one grant a location a month
     site = _block(_code(MOD / cc.TRIGGERS), "pp_cplan_country_rights_site")
-    assert _tokens(site) == ("NOT = { integration_level = conquered } "
+    assert _tokens(site) == ("pp_cplan_has_rank = yes NOT = { integration_level = conquered } "
                              "NOT = { has_variable = pp_cplan_right_mark } has_max_town_rights = no")
     assert "set_variable = { name = pp_cplan_right_mark value = yes }" in grant
     # the marks go at the end, rule on or off: a marked location holds what it was granted, so the locations with town
@@ -909,7 +909,7 @@ def test_plan_rights_effect() -> None:
     site = _tokens(_block(_code(MOD / cc.TRIGGERS), "pp_cplan_country_plan_site"))
     rural = cc.rural_rank(result.ranks)
     assert rural == "rural_settlement" == {rank.key: rank for rank in result.ranks}["town"].source
-    assert site == ("NOT = { integration_level = conquered } "
+    assert site == ("pp_cplan_has_rank = yes NOT = { integration_level = conquered } "
                     f"NOT = {{ has_variable = pp_cplan_right_mark }} NOT = {{ location_rank = location_rank:{rural} }}")
     # the reserve of political influence for a swap: the amount kept and the game's upgrade price
     need = _block(_code(MOD / cc.VALUES), "pp_cplan_country_upgrade_need")

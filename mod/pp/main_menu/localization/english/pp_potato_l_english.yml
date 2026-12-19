@@ -1,0 +1,32 @@
+﻿l_english:
+ pp_bra_potato_orders_decision.title: "The Potato Orders"
+ pp_bra_potato_orders_decision.desc: "The [ShowGoodsName('potato')] has come to us from the New World. It grows in sandy soil where rye starves, it lies safe in the ground when armies trample the fields, and an acre of it feeds far more mouths than an acre of grain. Yet our peasants will not touch it. We can command them to plant it, or let them see it grow in the crown's own fields first."
+ pp_bra_potato_orders_decision.desc.entry: "Our grain and pulse [locations|e] can be turned to [ShowGoodsName('potato')], and their farms to [ShowBuildingTypeName('potato_farm')|e]."
+ pp_bra_potato_orders_decision.a: "Issue the Potato Orders in every district."
+ pp_bra_potato_orders_decision.b: "Plant a royal field and post a guard on it."
+ pp_bra_potato_orders_decision.c: "Our people eat bread, as their fathers did."
+ pp_bra_potato_orders_decision.historical_info: "Frederick II of Prussia issued a string of circulars on potato growing, the best known being the #italic Kartoffelbefehl#! of 1756, which ordered his officials to teach and press the peasants of every province to plant the tuber. The peasants of Kolberg had answered an earlier shipment that the things neither smelled nor tasted of anything and not even the dogs would eat them. A well-loved legend tells that the king had a field of potatoes guarded by soldiers who were told to look away at night, so that the villagers would steal what was worth guarding. The potato carried Prussia through the hunger years of the 1770s, and Frederick is still called the Potato King."
+
+ pp_potato_convert_one_tt: "Our most populous grain or pulse [location|e] where the [ShowGoodsName('potato')] grows is turned to it: its raw material becomes [ShowGoodsName('potato')] and its farms of the old crop become [ShowBuildingTypeName('potato_farm')|e] of the same tier."
+ pp_potato_convert_few_tt: "A few of our most populous grain and pulse [locations|e] where the [ShowGoodsName('potato')] grows are turned to it: their raw material becomes [ShowGoodsName('potato')] and their farms of the old crop become [ShowBuildingTypeName('potato_farm')|e] of the same tier."
+ pp_potato_convert_some_tt: "Several of our most populous grain and pulse [locations|e] where the [ShowGoodsName('potato')] grows are turned to it: their raw material becomes [ShowGoodsName('potato')] and their farms of the old crop become [ShowBuildingTypeName('potato_farm')|e] of the same tier."
+ pp_potato_convert_many_tt: "Many of our most populous grain and pulse [locations|e] where the [ShowGoodsName('potato')] grows are turned to it: their raw material becomes [ShowGoodsName('potato')] and their farms of the old crop become [ShowBuildingTypeName('potato_farm')|e] of the same tier."
+
+ pp_potato.1.title: "The Potato Commissioners"
+ pp_potato.1.desc: "The first fields have come in. Where the [ShowGoodsName('potato')] was planted, the peasants who mocked it now keep it through the winter in earth clamps. Our officials ask whether they should ride out again, with seed tubers and printed instructions, to the districts that still sow only grain."
+ pp_potato.1.a: "Send the commissioners out."
+ pp_potato.1.b: "Enough. Let the villages follow at their own pace."
+ pp_potato.1.historical_info: "Prussian officials, the so-called potato commissioners, travelled the provinces with seed potatoes and pamphlets explaining how to plant and store them, and village pastors read the king's circulars from the pulpit. Those who refused could face fines, though in practice persuasion and example did most of the work."
+
+ pp_potato.2.title: "A Land of Potatoes"
+ pp_potato.2.desc: "After the failed harvests the districts that grow the [ShowGoodsName('potato')] did not go hungry, while the grain lands begged for bread. The crown can now finish the work and turn the remaining grain land where the tuber thrives over to it."
+ pp_potato.2.a: "Plant potatoes wherever they will grow."
+ pp_potato.2.b: "Keep the grain land we have."
+ pp_potato.2.historical_info: "When the harvests of 1770 to 1772 failed across Central Europe, Saxony and Bohemia lost tens of thousands to famine, while the Prussian lands, by then growing potatoes widely, came through far better. The experience did more for the potato than any order: within a generation it was the everyday food of the North German countryside."
+
+ STATIC_MODIFIER_NAME_pp_potato_orders_1: "The Potato Orders"
+ STATIC_MODIFIER_DESC_pp_potato_orders_1: "The crown has ordered the potato planted and taught the villages how to grow it."
+ STATIC_MODIFIER_NAME_pp_potato_orders_2: "The Potato Commissioners"
+ STATIC_MODIFIER_DESC_pp_potato_orders_2: "Commissioners with seed tubers have carried the potato into the districts, and it begins to fill the peasants' pots."
+ STATIC_MODIFIER_NAME_pp_potato_orders_3: "A Land of Potatoes"
+ STATIC_MODIFIER_DESC_pp_potato_orders_3: "The potato is the everyday food of our countryside."

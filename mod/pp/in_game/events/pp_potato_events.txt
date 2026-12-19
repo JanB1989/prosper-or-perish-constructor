@@ -1,0 +1,103 @@
+﻿namespace = pp_potato
+
+# The Potato Orders of Brandenburg-Prussia (docs/country_finetunes.md "Potato Orders"), the steps after the decision
+# pp_bra_potato_orders_decision. Each step is set off by the one before it (no pulse). var:pp_potato_path: 1 = the
+# Orders (wide, fast, the peasants resist), 2 = the royal fields (few places, slow, the peasants like it). The AI
+# always goes on.
+
+# Second step: the potato commissioners.
+pp_potato.1 = {
+	type = country_event
+	title = pp_potato.1.title
+	desc = pp_potato.1.desc
+	historical_info = pp_potato.1.historical_info
+	outcome = positive
+	fire_only_once = yes
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_potato.dds"
+
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		has_variable = pp_potato_path
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = pp_potato.1.a
+		historical_option = yes
+		ai_chance = { factor = 100 }
+		pp_potato_orders_step = { STEP = 2 }
+		if = {
+			limit = { var:pp_potato_path = 1 }
+			pp_potato_convert_locations = { COUNT = 5 TT = pp_potato_convert_many_tt }
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+			trigger_event_non_silently = { id = pp_potato.2 days = { 1095 1825 } }
+		}
+		else = {
+			pp_potato_convert_locations = { COUNT = 2 TT = pp_potato_convert_few_tt }
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+			trigger_event_non_silently = { id = pp_potato.2 days = { 1825 2920 } }
+		}
+	}
+
+	option = {
+		name = pp_potato.1.b
+		ai_chance = { factor = 0 }
+		remove_variable = pp_potato_path
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+	}
+}
+
+# Third step: a land of potatoes.
+pp_potato.2 = {
+	type = country_event
+	title = pp_potato.2.title
+	desc = pp_potato.2.desc
+	historical_info = pp_potato.2.historical_info
+	outcome = positive
+	fire_only_once = yes
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_potato.dds"
+
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	trigger = {
+		has_variable = pp_potato_path
+	}
+
+	immediate = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:peasants_estate }
+	}
+
+	option = {
+		name = pp_potato.2.a
+		historical_option = yes
+		ai_chance = { factor = 100 }
+		pp_potato_orders_step = { STEP = 3 }
+		if = {
+			limit = { var:pp_potato_path = 1 }
+			pp_potato_convert_locations = { COUNT = 6 TT = pp_potato_convert_many_tt }
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_penalty }
+		}
+		else = {
+			pp_potato_convert_locations = { COUNT = 3 TT = pp_potato_convert_few_tt }
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_weak_bonus }
+		}
+		remove_variable = pp_potato_path
+	}
+
+	option = {
+		name = pp_potato.2.b
+		ai_chance = { factor = 0 }
+		remove_variable = pp_potato_path
+		add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+	}
+}

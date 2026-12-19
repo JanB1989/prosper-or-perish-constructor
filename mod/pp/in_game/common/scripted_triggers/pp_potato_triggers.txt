@@ -1,0 +1,12 @@
+﻿# Prosper or Perish - the Potato Orders of Brandenburg-Prussia (docs/country_finetunes.md "Potato Orders").
+
+# Location scope: a grain or pulse location where potatoes grow (the mod's own placement rule, as in the Columbian
+# exchange). Millet is "Sturdy Grains": rye, oats and barley in the north.
+pp_potato_convertible_location = {
+	OR = {
+		raw_material = goods:wheat
+		raw_material = goods:millet
+		raw_material = goods:legumes
+	}
+	pp_potato_placement_location = yes
+}

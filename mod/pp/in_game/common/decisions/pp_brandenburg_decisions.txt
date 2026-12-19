@@ -1,0 +1,82 @@
+﻿# Prosper or Perish - Brandenburg-Prussia (docs/country_finetunes.md "Potato Orders").
+
+# The Potato Orders (2026-12-19, Jan: Brandenburg-Prussia should grow strong through potatoes). Frederick II's
+# Kartoffelbefehl of 1756 and the circulars before it ordered the peasants of the Prussian provinces to plant potatoes;
+# the crop fed the kingdom through the hunger years that followed. The decision opens once the Age of Absolutism has
+# come (when the Columbian exchange starts) and the country holds grain or pulse land where potatoes grow. It teaches
+# potato farming and turns grain land and its farms to potatoes in steps (events pp_potato.1 and .2), each step with a
+# stronger potato modifier. Orders: wide and fast, the peasants resist. Royal fields: slow and few, the peasants like it.
+# Refusal: nothing. The AI always takes the Orders and every step after them.
+pp_bra_potato_orders_decision = {
+	decision_category = country_specific_decisions
+	historical_info = pp_bra_potato_orders_decision.historical_info
+	only_once = yes
+
+	tags = { BRA PRU }
+
+	potential = {
+		current_age_or_later = {
+			age = age_5_absolutism
+		}
+	}
+
+	allow = {
+		any_owned_location = {
+			count >= 2
+			pp_potato_convertible_location = yes
+		}
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+
+	illustration_tags = {
+		10 = regular
+		10 = exterior
+	}
+
+	illustration_scope = {
+		event_illustration_estate_effect = { foreground = estate_type:peasants_estate background = estate_type:peasants_estate }
+		ruler ?= { save_scope_as = target_character }
+	}
+
+	# The Potato Orders: many places at once, the strongest steps, the peasants resist.
+	option = {
+		name = pp_bra_potato_orders_decision.a
+		ai_chance = { value = 100 }
+		effect = {
+			set_variable = { name = pp_potato_path value = 1 }
+			pp_potato_learn_farming = yes
+			pp_potato_convert_locations = { COUNT = 3 TT = pp_potato_convert_some_tt }
+			pp_potato_orders_step = { STEP = 1 }
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_severe_penalty }
+			change_societal_value = { type = traditionalist_vs_innovative value = societal_value_move_to_right }
+			trigger_event_non_silently = { id = pp_potato.1 days = { 730 1460 } }
+		}
+	}
+
+	# The royal fields: one place at first, slower steps, the peasants come to it themselves.
+	option = {
+		name = pp_bra_potato_orders_decision.b
+		ai_chance = { value = 0 }
+		effect = {
+			set_variable = { name = pp_potato_path value = 2 }
+			pp_potato_learn_farming = yes
+			pp_potato_convert_locations = { COUNT = 1 TT = pp_potato_convert_one_tt }
+			pp_potato_orders_step = { STEP = 1 }
+			add_estate_satisfaction = { type = estate_type:peasants_estate value = estate_satisfaction_mild_bonus }
+			trigger_event_non_silently = { id = pp_potato.1 days = { 1825 2920 } }
+		}
+	}
+
+	# Bread is enough.
+	option = {
+		name = pp_bra_potato_orders_decision.c
+		ai_chance = { value = 0 }
+		effect = {
+			add_estate_satisfaction = { type = estate_type:nobles_estate value = estate_satisfaction_mild_bonus }
+			change_societal_value = { type = traditionalist_vs_innovative value = societal_value_minor_move_to_left }
+		}
+	}
+}

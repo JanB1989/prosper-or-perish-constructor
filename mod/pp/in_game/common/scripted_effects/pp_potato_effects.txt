@@ -1,0 +1,106 @@
+﻿# Prosper or Perish - the Potato Orders of Brandenburg-Prussia (docs/country_finetunes.md "Potato Orders").
+# Called from decisions/pp_brandenburg_decisions.txt and events/pp_potato_events.txt.
+
+# A location of grain or pulses turns to potatoes: its raw material and every farm level of that crop become potato
+# farm levels of the same tier (the same land and workers per level, so no farm loses its place). Location scope.
+# CROP = the crop farm line's stem (wheat, millet, legume).
+pp_potato_convert_crop_farms = {
+	if = {
+		limit = { modifier:pp_levels_$CROP$_farm > 0 }
+		change_building_level_in_location = { building = building_type:potato_farm value = modifier:pp_levels_$CROP$_farm }
+		change_building_level_in_location = {
+			building = building_type:$CROP$_farm
+			value = { value = modifier:pp_levels_$CROP$_farm multiply = -1 }
+		}
+	}
+	if = {
+		limit = { modifier:pp_levels_$CROP$_farmstead > 0 }
+		change_building_level_in_location = { building = building_type:potato_farmstead value = modifier:pp_levels_$CROP$_farmstead }
+		change_building_level_in_location = {
+			building = building_type:$CROP$_farmstead
+			value = { value = modifier:pp_levels_$CROP$_farmstead multiply = -1 }
+		}
+	}
+	if = {
+		limit = { modifier:pp_levels_$CROP$_rotations > 0 }
+		change_building_level_in_location = { building = building_type:potato_rotations value = modifier:pp_levels_$CROP$_rotations }
+		change_building_level_in_location = {
+			building = building_type:$CROP$_rotations
+			value = { value = modifier:pp_levels_$CROP$_rotations multiply = -1 }
+		}
+	}
+	if = {
+		limit = { modifier:pp_levels_$CROP$_model_farm > 0 }
+		change_building_level_in_location = { building = building_type:potato_model_farm value = modifier:pp_levels_$CROP$_model_farm }
+		change_building_level_in_location = {
+			building = building_type:$CROP$_model_farm
+			value = { value = modifier:pp_levels_$CROP$_model_farm multiply = -1 }
+		}
+	}
+}
+
+# Location scope: turns this location's raw material to potatoes (as the Columbian exchange does) and its farms of the
+# old crop into potato farms.
+pp_potato_convert_location = {
+	if = {
+		limit = { raw_material = goods:wheat }
+		pp_potato_convert_crop_farms = { CROP = wheat }
+	}
+	else_if = {
+		limit = { raw_material = goods:millet }
+		pp_potato_convert_crop_farms = { CROP = millet }
+	}
+	else_if = {
+		limit = { raw_material = goods:legumes }
+		pp_potato_convert_crop_farms = { CROP = legume }
+	}
+	change_max_raw_material_workers = {
+		value = rgo_workers
+		subtract = 1
+		min = 0
+		multiply = -1
+	}
+	change_raw_material = goods:potato
+	pp_refresh_rgo_static_bonus = yes
+	pp_refresh_fruit_orchard_eligibility = yes
+}
+
+# Country scope: the COUNT most populous grain or pulse locations of ours where potatoes grow turn to potatoes. TT = the
+# player's text for it (the mechanics stay hidden: the list would name every farm level).
+pp_potato_convert_locations = {
+	custom_tooltip = $TT$
+	hidden_effect = {
+		ordered_owned_location = {
+			limit = { pp_potato_convertible_location = yes }
+			order_by = population
+			max = $COUNT$
+			pp_potato_convert_location = yes
+		}
+	}
+}
+
+# Country scope: the step of the Potato Orders the country now holds (1..3); the modifier of the step before goes.
+pp_potato_orders_step = {
+	if = {
+		limit = { has_country_modifier = pp_potato_orders_1 }
+		remove_country_modifier = pp_potato_orders_1
+	}
+	if = {
+		limit = { has_country_modifier = pp_potato_orders_2 }
+		remove_country_modifier = pp_potato_orders_2
+	}
+	add_country_modifier = { modifier = pp_potato_orders_$STEP$ years = -1 }
+}
+
+# Country scope: the country learns to farm potatoes (the gated crop's advance), unless it already knows how.
+pp_potato_learn_farming = {
+	if = {
+		limit = {
+			NOR = {
+				has_advance = pp_potato_farm_advance_general
+				pp_potato_native_country = yes
+			}
+		}
+		research_advance = advance_type:pp_potato_farm_advance_general
+	}
+}

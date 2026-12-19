@@ -2,6 +2,21 @@
 
 Hand-tuned changes for single countries, one entry each: what and why.
 
+- **Brandenburg-Prussia: the Potato Orders** (2026-12-19, Jan: Prussia should grow strong through potatoes; not tested
+  in game). Decision `pp_bra_potato_orders_decision` (BRA, PRU; `decisions/pp_brandenburg_decisions.txt`) from the Age
+  of Absolutism while the country holds 2+ grain or pulse locations (wheat, millet = sturdy grains, legumes) where
+  potatoes grow. Taking it teaches potato farming (`pp_potato_farm_advance_general`) and turns the most populous such
+  locations to potatoes: raw material and every farm level of the old crop, swapped tier for tier into potato farm
+  levels on the same land (`scripted_effects/pp_potato_effects.txt`). Two step events follow (`events/pp_potato_events.txt`),
+  each with a stronger permanent modifier (`pp_potato_orders_1..3`: potato output +20 / +35 / +50 %, peasant food
+  -0 / -3 / -5 %). Options: the Orders (3, then 5, then 6 locations, steps 2-4 and 3-5 years apart, peasants angry),
+  the royal field (1, 2, 3 locations, 5-8 years apart, peasants pleased), or bread (nothing); the AI takes the Orders
+  and every step. Why: in runs b8ebac16 and 7f94168e Brandenburg planted no potato; the AI's Columbian exchange spreads
+  tobacco to Asia, potatoes in Europe 3-5 locations after 1700; vanilla's Potato King event (`flavor_brapru.33`, BRA
+  only, from 1700) swaps two raw materials but gives no potato farming in PP. A first-tier potato farm level makes 0.11
+  potato against wheat's 0.166 at the same price and land, so +50 % brings it level with wheat. Vanilla's event stays.
+  `tests/test_potato_orders.py`.
+
 - **Great Yuan: cheaper canals, closable and stronger county offices** (2026-12-18, Jan, not tested in game). The
   Jiangnan Canal Network's upkeep is a third (manual labour 0.15, lumber 0.037 a level; 0.45 / 0.112 before). The
   Zhixian (vanilla, emperor of China only) may be closed again, by player and AI (`shutdown: keep` in its blueprint),

@@ -1,0 +1,30 @@
+﻿# Prosper or Perish - the Potato Orders of Brandenburg-Prussia, one step at a time (docs/country_finetunes.md "Potato
+# Orders"; decisions/pp_brandenburg_decisions.txt, events/pp_potato_events.txt). Permanent once taken; a step replaces
+# the one before it.
+# Sizes (2026-12-19): a first-tier potato farm level makes 0.11 potato against a wheat farm's 0.166 at the same price
+# and land, so +50 % puts the Prussian potato farm level with wheat and every step makes the AI's crop farm weight (it
+# reads the local output modifier) favour potatoes; vanilla's Russian potato varieties give +25 %. The peasants' food
+# line is the potato in the pot.
+
+pp_potato_orders_1 = {
+	game_data = {
+		category = country
+	}
+	global_potato_output_modifier = 0.2
+}
+
+pp_potato_orders_2 = {
+	game_data = {
+		category = country
+	}
+	global_potato_output_modifier = 0.35
+	global_peasants_food_consumption = -0.03
+}
+
+pp_potato_orders_3 = {
+	game_data = {
+		category = country
+	}
+	global_potato_output_modifier = 0.5
+	global_peasants_food_consumption = -0.05
+}

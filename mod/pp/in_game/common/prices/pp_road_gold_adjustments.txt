@@ -1,13 +1,16 @@
-﻿# There sadly is no other interesting way to scale road cost :/
+﻿# Road prices per unit of distance. Vanilla's values again since 2026-12-19 (Jan): the higher prices (50 / 265 / 495 / 2000
+# since 2026-11-02) were set against too many roads, and those came from the estates, who pay one unit of distance and
+# never read the price. No estate builds roads any more. Simulated on run b924b366: the best tenth of roads returns
+# vanilla's price in location tax in about 30 years; at the old prices none did within centuries.
 TRY_INJECT:build_gravel_road = {
-	gold = 50 # 10 (45 until 2026-11-02)
+	gold = 10 # vanilla (50 until 2026-12-19, 45 until 2026-11-02)
 }
 TRY_INJECT:build_paved_road = {
-	gold = 265 # 25 (240 until 2026-11-02)
+	gold = 25 # vanilla (265 until 2026-12-19, 240 until 2026-11-02)
 }
 TRY_INJECT:build_modern_road = {
-	gold = 495 # 50 (450 until 2026-11-02, 570 until 2026-10-14)
+	gold = 50 # vanilla (495 until 2026-12-19, 450 until 2026-11-02, 570 until 2026-10-14)
 }
 TRY_INJECT:build_railroad = {
-	gold = 2000 # 100 (1300 until 2026-11-02, 1650 until 2026-10-14)
+	gold = 100 # vanilla (2000 until 2026-12-19, 1300 until 2026-11-02, 1650 until 2026-10-14)
 }

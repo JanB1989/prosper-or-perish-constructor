@@ -2322,6 +2322,16 @@ no AI condition.
 
 ## AI Roads (2026-10-15, Jan)
 
+- **2026-12-19 (Jan): no estate builds roads, road prices are vanilla's again (10 / 25 / 50 / 100 per unit), no AI road
+  weight or veto.** An estate pays a road's unit price for ONE unit of distance whatever the edge's length (the crown pays
+  unit x edge length, about 8 units) and picks the edge by what lies behind it, never by price or gain; burgher estates
+  built two thirds of all roads. `<estate>_allowed_to_build_roads` is gone from all five sources
+  (`tests/test_no_estate_roads.py`); the burghers' `building_roads_rights` gives -25 % on every road price, burgher power
+  0.5 and burgher maximum tax -5 % instead (`tests/test_road_privilege.py`). No co-payment for roads: script cannot read
+  the edge length the engine bills. Simulator `pp_workspace/road_sim` (proximity model fitted to run b924b366's saves):
+  half of all possible road orders raise no proximity; the best tenth returns vanilla's price in location tax in about 30
+  years. The prices in the next bullet are history. Not tested in game.
+
 - Roads should not be good everywhere, upgrades rarely: gravel 50, paved 265, modern 495, railroad 2000 per unit
   (`pp_road_gold_adjustments.txt`; 2026-11-02, Jan: too many late roads, 1,504 railroads by 1837 in run ebdb631e; +10 %, railroad +54 %. A cost
   limits them, no tax base line and no bonus). The engine credits a candidate road with the full land - road saving at its

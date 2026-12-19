@@ -2082,6 +2082,220 @@ def port_technology_view(t: str) -> str:
     return t
 
 
+# Standing military orders (Jan, 2026-12-19: re-assigning a fleet to a patrol meant ticking every sea zone again).
+# An order (the engine's objective group: its areas + its units) outlives its units, so the objective window lists
+# the orders of each type: click assigns the selected units or takes them off, right-click opens the order
+# (areas, fleets), the cross deletes it. Vanilla has that list commented out. Tested in game 2026-12-19 on 1.4.10.
+OBJECTIVE_GROUPS = "military_objective_groups.gui"
+OBJECTIVE_GROUP = "military_objective_group.gui"
+ORDER_GROUPS = "TacticalMilitaryObjectiveTypeGlue.GetObjectiveGroups"
+ORDER_GLUE = "TacticalObjectiveGroupGlue.Self"
+ORDER_VIEW = "MilitaryObjectiveGroupsView"
+ORDER_HAS = f"{ORDER_VIEW}.GroupContainsAllFilterUnits({ORDER_GLUE})"
+ORDER_TEXTS = ("PP_OBJECTIVE_ORDER_JOIN", "PP_OBJECTIVE_ORDER_LEAVE", "PP_OBJECTIVE_ORDER_EDIT",
+               "PP_OBJECTIVE_ORDER_DELETE", "PP_OBJECTIVE_ORDER_FLEETS", "PP_OBJECTIVE_ORDER_NO_FLEETS")
+ORDER_TYPES = """
+	### PP: one standing order of an objective type (tools/port_vanilla_gui.py, port_objective_groups)
+	type pp_objective_order_entry = widget {
+		layoutpolicy_horizontal = expanding
+		size = { -1 34 }
+
+		hbox = {
+			size = { 100% 100% }
+			margin_left = 22
+			margin_right = 4
+			spacing = 4
+
+			card_raw_paper_button = {
+				layoutpolicy_horizontal = expanding
+				size = { -1 32 }
+				datacontext = "[TacticalObjectiveGroupGlue.GetObjectiveGroup]"
+				onmousehierarchyenter = "[TacticalMilitaryObjectiveGroup.SetHighlight(PdxGuiWidget.AccessSelf)]"
+
+				blockoverride "raw_paper_button_color" {
+					modify_texture = {
+						using = color_brown_leather_texture
+						blend_mode = multiply
+					}
+				}
+
+__LEFT__
+				action_tooltip = {
+					click_type = right
+					click_mode = single
+					title = "PP_OBJECTIVE_ORDER_EDIT"
+					on_action = "[__VIEW__.SelectObjectiveGroup(__GLUE__)]"
+				}
+
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_icon_texture" {
+							texture = "[GetMilitaryObjectiveIcon(TacticalMilitaryObjectiveGroup.GetObjective.GetType)]"
+						}
+						blockoverride "title_text" {
+							text = "[TacticalMilitaryObjectiveGroup.GetObjective.GetName]"
+						}
+						blockoverride "concept_link" {
+							text = "[military_objective|e]"
+						}
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = {
+								blockoverride "text" {
+									text = "[TacticalMilitaryObjectiveGroup.GetLocationTooltip]"
+								}
+							}
+						}
+					}
+				}
+
+				hbox = {
+					size = { 100% 100% }
+					margin = { 8 0 }
+					spacing = 6
+					ignoreinvisible = yes
+
+					button_checkbox = {
+						size = { 18 18 }
+						visible = "[__VIEW__.HasUnitFilter]"
+						down = "[__HAS__]"
+						alwaystransparent = yes
+						tooltip_enabled = no
+					}
+
+					text_single = {
+						layoutpolicy_horizontal = expanding
+						autoresize = no
+						size = { -1 20 }
+						align = left|nobaseline
+						elide = right
+						text = "[TacticalMilitaryObjectiveGroup.GetLocation]"
+					}
+
+					text_single = {
+						align = right|nobaseline
+						text = "[TacticalMilitaryObjectiveGroup.GetUnitCount]"
+					}
+				}
+			}
+
+			button_square_plus = {
+				size = { 28 28 }
+				tooltip = "PP_OBJECTIVE_ORDER_DELETE"
+				onclick = "[__VIEW__.DeleteTacticalObjectiveGroup(__GLUE__)]"
+				blockoverride "plusminus_icon" {
+					texture = "gfx/interface/buttons/flats/remove.dds"
+				}
+			}
+		}
+	}
+
+	### PP: an objective type and its standing orders
+	type pp_objective_type_orders = vbox {
+		layoutpolicy_horizontal = expanding
+
+		widget = {
+			layoutpolicy_horizontal = expanding
+			size = { -1 45 }
+			tactical_military_objective_type_entry = {}
+		}
+
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			visible = "[DataModelHasItems(__GROUPS__)]"
+			datamodel = "[__GROUPS__]"
+			item = {
+				pp_objective_order_entry = {}
+			}
+		}
+	}
+"""
+
+ORDER_CLICKS = """				action_tooltip = {
+					click_type = left
+					click_mode = single
+					visible = "[And(__VIEW__.HasUnitFilter, Not(__HAS__))]"
+					title = "PP_OBJECTIVE_ORDER_JOIN"
+					on_action = "[__VIEW__.AddFilterUnitsToGroup(__GLUE__)]"
+				}
+				action_tooltip = {
+					click_type = left
+					click_mode = single
+					visible = "[And(__VIEW__.HasUnitFilter, __HAS__)]"
+					title = "PP_OBJECTIVE_ORDER_LEAVE"
+					on_action = "[__VIEW__.RemoveFilterUnitsFromGroup(__GLUE__)]"
+				}"""
+
+ORDER_LIST = """					blockoverride "scroll_list_layout" {
+						vbox = {
+							layoutpolicy_horizontal = expanding
+							vbox = {
+								layoutpolicy_horizontal = expanding
+								spacing = 4
+								datamodel = "[MilitaryObjectiveGroupsView.GetObjectiveTypes]"
+								item = {
+									pp_objective_type_orders = {}
+								}
+							}
+							expand = {}
+						}
+					}
+"""
+
+
+def _objective_fill(text: str) -> str:
+    text = text.replace("__LEFT__", ORDER_CLICKS)
+    for key, value in (("__VIEW__", ORDER_VIEW), ("__HAS__", ORDER_HAS), ("__GLUE__", ORDER_GLUE),
+                       ("__GROUPS__", ORDER_GROUPS)):
+        text = text.replace(key, value)
+    return text
+
+
+def port_objective_groups(t: str) -> str:
+    """Every objective type lists its standing orders: click assigns the selected units, right-click edits."""
+    what = f"vanilla {OBJECTIVE_GROUPS}"
+    m = list(re.finditer(r"(?m)^\}\n\nlateralview = \{", t))
+    if len(m) != 1:
+        raise ValueError(f"{what}: end of the types block not found")
+    t = t[:m[0].start()] + _objective_fill(ORDER_TYPES).strip("\n") + "\n" + t[m[0].start():]
+    found = list(re.finditer(r'(?ms)^(\t+)blockoverride "scroll_list_layout" \{\n.*?^\1\}\n', t))
+    if len(found) != 1 or "MilitaryObjectiveGroupsView.GetObjectiveTypes" not in found[0].group(0):
+        raise ValueError(f"{what}: the objective type list not found")
+    return t[:found[0].start()] + ORDER_LIST + t[found[0].end():]
+
+
+def port_objective_group(t: str) -> str:
+    """The order editor lists the fleets for a navy objective (vanilla: transports of an army objective only)."""
+    what = f"vanilla {OBJECTIVE_GROUP}"
+    m = re.search(r"(?ms)^\ttype tactical_objective_group_navies = vbox \{\n.*?^\t\}\n", t)
+    if not m:
+        raise ValueError(f"{what}: the navies list type not found")
+    fleets = m.group(0).replace("tactical_objective_group_navies", "pp_objective_group_fleets")
+    for old, new in (("OBJECTIVE_TRANSPORT_NAVIES_TT", "PP_OBJECTIVE_ORDER_FLEETS"),
+                     ("OBJECTIVE_TRANSPORT_NAVIES_EMPTY", "PP_OBJECTIVE_ORDER_NO_FLEETS")):
+        if fleets.count(old) != 1:
+            raise ValueError(f"{what}: {old} not found once")
+        fleets = fleets.replace(old, new)
+    t = t[:m.end()] + "\n\t### PP: the fleets of a navy objective (port_objective_group)\n" + fleets + t[m.end():]
+    old = '''				tactical_objective_group_navies = {
+					using = layoutpolicy_expanding
+					margin_top = 5
+					layoutstretchfactor_vertical = 3
+					visible = "[MilitaryObjectiveGroupView.GetObjective.UsesArmies]"
+				}
+'''
+    if t.count(old) != 1:
+        raise ValueError(f"{what}: the transport navies list not found")
+    new = old + '''
+				pp_objective_group_fleets = {
+					using = layoutpolicy_expanding
+					margin_top = 5
+					layoutstretchfactor_vertical = 3
+					visible = "[MilitaryObjectiveGroupView.GetObjective.UsesNavies]"
+				}
+'''
+    return t.replace(old, new)
+
+
 def _read(path: Path) -> str:
     return path.read_text(encoding="utf-8-sig").replace("\r\n", "\n")
 
@@ -2104,6 +2318,8 @@ def ported(vanilla_game: Path, mod_root: Path) -> dict[str, str | None]:
     out[LEFT_PANEL] = port_left_panel(_read(vanilla_game / GUI / LEFT_PANEL))
     out[TECH_VIEW] = port_technology_view(_read(vanilla_game / GUI / TECH_VIEW))
     out[ECONOMY_VIEW] = port_economy_view(_read(vanilla_game / GUI / ECONOMY_VIEW))
+    out[OBJECTIVE_GROUPS] = port_objective_groups(_read(vanilla_game / GUI / OBJECTIVE_GROUPS))
+    out[OBJECTIVE_GROUP] = port_objective_group(_read(vanilla_game / GUI / OBJECTIVE_GROUP))
     out[ADVANCE_TIME_GUI] = advance_time_gui()
     out[TAVERN_SPONSOR_GUI] = tavern_sponsor_gui()
     out[SLIDER_GOODS_GUI] = slider_goods_gui(slider_goods_baskets(), slider_goods_shares())

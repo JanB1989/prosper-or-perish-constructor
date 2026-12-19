@@ -3986,3 +3986,14 @@ on the run's 1822 save: 388 of Venice's 425 upper-tier farm buildings and 98 of 
 the veto; Sremska Mitrovica (41.7k idle) passes. Orders already queued in a running game are still built. The veto is
 -10000 on the engine's scale (score / 2^30; farm candidates median 42, 90th percentile 196, starving provinces up to
 1e8, where it does not hold). `tests/test_crop_farms.py::test_upper_tiers_stop_where_the_line_has_no_hands`.
+
+## Standing Military Orders (2026-12-19)
+
+Jan: sending a fleet back to a patrol meant ticking every sea zone again. The engine's objective group (an order: its
+areas and its units) outlives its units, and vanilla's objective window has the list of them commented out. The mod's
+`military_objective_groups.gui` lists the orders under each objective type (click: assign the selected units / take
+them off; right-click: open the order; cross: delete; hover lights the areas on the map) and
+`military_objective_group.gui` lists the fleets in the editor of a navy objective. GUI only, no script (no effect
+sets an objective). Both are ports (`port_objective_groups`, `port_objective_group` in `tools/port_vanilla_gui.py`);
+`tests/test_objective_orders_gui.py`. Tested in game on 1.4.10. Testing from an observer game needs `tag X` then one
+`observe` then `tag X` again; the first days after such a takeover wipe the AI's own orders once.

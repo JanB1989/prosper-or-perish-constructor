@@ -16923,6 +16923,13 @@ AUTO_MODIFIER_DESC_pp_free_movement: "Our society does not lean far towards [Sho
   pp_nursery_orchard_market_sales: "Market Sales"
   pp_nursery_orchard_market_sales_desc: "A few hands carry a small share of the produce straight to market. It pays only while the goods fetch a good price."
 # <<< eu5-building-pipeline:nursery_orchard:localization
+ # pp_objective_orders_l_english.yml
+  PP_OBJECTIVE_ORDER_JOIN: "Assign the selected units to this order"
+  PP_OBJECTIVE_ORDER_LEAVE: "Take the selected units off this order"
+  PP_OBJECTIVE_ORDER_EDIT: "Change this order"
+  PP_OBJECTIVE_ORDER_DELETE: "Delete this order"
+  PP_OBJECTIVE_ORDER_FLEETS: "Select the [navies|e] that follow this order"
+  PP_OBJECTIVE_ORDER_NO_FLEETS: "We have no [navies|e]"
  # pp_ocean_fishery_drift_net_fishery_l_english.yml
 
 # >>> eu5-building-pipeline:drift_net_fishery:localization

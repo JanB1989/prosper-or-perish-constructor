@@ -12,5 +12,5 @@ TRY_INJECT:build_modern_road = {
 	gold = 50 # vanilla (495 until 2026-12-19, 450 until 2026-11-02, 570 until 2026-10-14)
 }
 TRY_INJECT:build_railroad = {
-	gold = 100 # vanilla (2000 until 2026-12-19, 1300 until 2026-11-02, 1650 until 2026-10-14)
+	gold = 300 # vanilla 100 (run b8ebac16, 2026-12-19: 928 railroad segments in 25 years, 11 % of crown construction gold; 2000 until 2026-12-19)
 }

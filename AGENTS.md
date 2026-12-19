@@ -3997,3 +3997,7 @@ them off; right-click: open the order; cross: delete; hover lights the areas on 
 sets an objective). Both are ports (`port_objective_groups`, `port_objective_group` in `tools/port_vanilla_gui.py`);
 `tests/test_objective_orders_gui.py`. Tested in game on 1.4.10. Testing from an observer game needs `tag X` then one
 `observe` then `tag X` again; the first days after such a takeover wipe the AI's own orders once.
+
+Railroad price (2026-12-19, Jan): unit price 300 (vanilla 100); gravel, paved and modern stay vanilla's 10 / 25 / 50. Run b8ebac16 at
+vanilla prices: 9,545 road segments in 1837 (5,774 before), all crown orders; 928 railroad segments from about 1812,
+11 % of crown construction gold 1742-1837, built by states of 1-8 locations too. Not tested in game.

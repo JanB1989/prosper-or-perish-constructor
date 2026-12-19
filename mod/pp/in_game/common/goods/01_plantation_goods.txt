@@ -24,12 +24,12 @@ sugar = {
 	custom_tags = { old_world_goods }
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.02849
-		clergy = 0.0025
-		burghers = 0.00434
-		laborers = 0.00011
-		soldiers = 0.00016
-		peasants = 0.00003
+		nobles = 0.01895
+		clergy = 0.00202
+		burghers = 0.00344
+		laborers = 0.00009
+		soldiers = 0.00012
+		peasants = 0.00002
 		tribesmen = 0
 		slaves = 0
 	}
@@ -64,12 +64,12 @@ tobacco = {
 	custom_tags = { new_world_goods }
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.02253
-		clergy = 0.00188
-		burghers = 0.00476
-		laborers = 0.00017
-		soldiers = 0.00023
-		peasants = 0.00003
+		nobles = 0.01559
+		clergy = 0.00153
+		burghers = 0.00384
+		laborers = 0.00014
+		soldiers = 0.00019
+		peasants = 0.00002
 		tribesmen = 0
 		slaves = 0
 	}

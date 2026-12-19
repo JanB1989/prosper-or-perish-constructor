@@ -33,9 +33,9 @@ fur = {
 	food = 2.0
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.05296
-		clergy = 0.00414
-		burghers = 0.00441
+		nobles = 0.03581
+		clergy = 0.00337
+		burghers = 0.00353
 		laborers = 0
 		soldiers = 0
 		peasants = 0
@@ -300,9 +300,9 @@ horses = { #War Horses
 	custom_tags = { old_world_goods }
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.1733
+		nobles = 0.11701
 		clergy = 0
-		burghers = 0.00387
+		burghers = 0.0031
 		laborers = 0
 		soldiers = 0
 		peasants = 0
@@ -389,12 +389,12 @@ beeswax = {
 	no_demand_if_no_market_availability = yes
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.02309
-		clergy = 0.01046
-		burghers = 0.00314
-		laborers = 0.00009
-		soldiers = 0.00012
-		peasants = 0.00002
+		nobles = 0.01559
+		clergy = 0.0085
+		burghers = 0.00251
+		laborers = 0.00007
+		soldiers = 0.0001
+		peasants = 0.00001
 		tribesmen = 0
 		slaves = 0
 	}

@@ -4001,3 +4001,15 @@ sets an objective). Both are ports (`port_objective_groups`, `port_objective_gro
 Railroad price (2026-12-19, Jan): unit price 300 (vanilla 100); gravel, paved and modern stay vanilla's 10 / 25 / 50. Run b8ebac16 at
 vanilla prices: 9,545 road segments in 1837 (5,774 before), all crown orders; 928 railroad segments from about 1812,
 11 % of crown construction gold 1742-1837, built by states of 1-8 locations too. Not tested in game.
+
+Manufactured goods without the guard rail (2026-12-19, Jan: fine cloth, jewelry and the other crafts were cut to a few
+percent of their basket share while their guilds stood idle): the sizing's guard rail (no good's 1602 market demand may
+rise more than 25 % over the reference run) now applies to raw goods only; goods of category `manufactured` take their
+full basket share (`pp_workspace/demand_overhaul/sim/size_v2.py`, table `v2/`; lacquerware and porcelain keep their
+rows, coffee its hand-set row). `pops_pay` 0.81 -> 0.73, sized so six in ten noble, clergy and burgher estates keep a
+surplus in 1602 and 1752 even when every manufactured good is delivered at no less than its default price. Pop demand
+in the simulator (run de4fb062's people and estates), units a month 1342 / 1602 / 1837: fine cloth 26 / 640 / 1,372
+(1 / 30 / 65 before), jewelry 3 / 114 / 639, furniture 7 / 386 / 932, books 4 / 263 / 958, tools 26 / 95 / 211, beer
+x2, paper x3, weaponry x3.4; cloth -20 %, glass -60 %, pottery and leather -20 %. Fine cloth, jewelry and furniture
+demand runs 2-9 times the reference run's production from 1402 on: the supply has to be built. Start market stock
+regenerated, not recalibrated. Not tested in game.

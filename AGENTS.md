@@ -3997,3 +3997,31 @@ them off; right-click: open the order; cross: delete; hover lights the areas on 
 sets an objective). Both are ports (`port_objective_groups`, `port_objective_group` in `tools/port_vanilla_gui.py`);
 `tests/test_objective_orders_gui.py`. Tested in game on 1.4.10. Testing from an observer game needs `tag X` then one
 `observe` then `tag X` again; the first days after such a takeover wipe the AI's own orders once.
+
+## Slider Demand: Sources, Stability, Regions, Prices (2026-12-18, contributed by Vandalusi; not tested in game)
+
+The slider pass (`slider_demand.py`, one world pass a month, one demand record per basket and market), extended. The
+engine replay of the court and diplomatic bills and the cultural bill stay.
+
+- **Where:** each country's goods gold is split over its proximity sources (`modifier:local_proximity_source > 0`),
+  share = strength / the country's total, each into its own market; no source: the capital. A state spends where its
+  administration sits, and one capital market no longer carries an empire's whole budget. The sources are a country
+  cache (`pp_sd_sources`, `pp_sd_weights`, `pp_sd_weight_total`): rebuilt monthly for players (in the pass), yearly for
+  the AI (`yearly_country_pulse`), on `on_capital_moved`, and at once when a listed source changed hands, so no share is
+  lost to a market the country left.
+- **Stability**, the fourth slider: script cannot read its slider, so `pp_slider_demand_measure_stability` keeps the part
+  that worked last month (stability change - investment - decay, / `NEconomy.STABILITY_INVEST_FACTOR`; a reading out of
+  range keeps the last; at 100 the drain). Bill = that x `NEconomy.STABILIY_EXPENSE_FACTOR` (the game's spelling) x
+  economical base / (1 + max(-0.5, stability cost efficiency)). No budget card (vanilla has none for it).
+- **Baskets:** each slider buys the basket of the source's sub-continent (court and cultural 14, diplomatic 2, stability
+  3); half the court's gold (`religion_share`) buys the religion group's basket (17 groups). A basket is a `[mix]` of
+  the sourced `[sources]` and the `[regional]` goods weights (turned into shares at default prices by the generator);
+  the court's household half is `:nofood`, its religion half is the table. `pp_sd_<slider>_variant` (capital, budget
+  card) and `_variant_here` (a source) number a slider's baskets in config order.
+- **Money:** `goods_share = 1` (the engine removes the gold whatever the share), less for big spenders: above
+  `[spending] baseline` (250) each doubling of a slider's bill buys `loss_per_doubling` (0.25) less per gold
+  (`pp_sd_<slider>_share` holds the share after the rule).
+- **Prices:** the pass divides each market's basket gold by the basket's price there (`pp_sd_price_<basket>`, 1 at default
+  prices, floor 0.01); the market total is left holding that scale (default-price gold), which the run report reads.
+- Tests: `tests/test_slider_demand.py` (sources, stability, regions, religion, mixes, the whole bill, prices),
+  `tests/test_slider_goods_gui.py` (cards per basket, religion template), `tests/test_run_report_sliders.py`.

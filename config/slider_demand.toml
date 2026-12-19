@@ -1,30 +1,258 @@
-# Slider demand (branch slider-demand, Jan 2026-12-17): the gold a country pays on its court, diplomatic and cultural
-# sliders is bought as goods in its capital's market. Each month the pass replays the engine's own bill for every
-# country, takes `goods_share` of it as goods gold and adds it to the capital market's demand, summed over every
-# country whose capital lies in that market. Read by src/prosper_or_perish_constructor/slider_demand.py
+# Slider demand (branch slider-demand, Jan 2026-12-17): the gold a country pays on its court, diplomatic, cultural and
+# stability sliders is bought as goods. Each month the pass replays every country's bill, takes `goods_share` of it as
+# goods gold and spreads it over the markets of the country's proximity sources by their strength; each source buys
+# the basket of its own sub-continent. Read by src/prosper_or_perish_constructor/slider_demand.py
 # (`uv run ppc slider-demand apply|check`, part of finalize) and tools/port_vanilla_gui.py (budget cards).
-# Basket shares are shares of the goods gold at default prices (each basket sums to 1). Sources:
-# pp_workspace/ai_econ_study/slider_baskets.md (household accounts, poor relief, gift and patronage records).
+#
+# Regions and religions: every slider buys the basket of its source's sub-continent, and half of the court's goods
+# gold buys the basket of the country's religion group, so each region's and each faith's own goods are wanted where
+# its courts sit. Every basket is a mix (`[mix.*]`) of the sourced baskets (`[sources.*]`: shares of gold at default
+# prices, from household accounts, poor relief, gift and patronage records, pp_workspace/ai_econ_study/slider_baskets.md)
+# and the regional baskets (`[regional.*]`: goods weights, turned into shares of gold at this mod's default prices).
 
 [general]
 # How many market ticks one record applies (the pass runs every month: 1 = each month's goods once).
 entry_months = 1
 
+# The table: what a `nofood` source leaves out (the court's religion basket buys bread, wine and oil instead).
+food_goods = ["wheat", "rice", "maize", "millet", "legumes", "potato", "livestock", "fish", "wild_game", "fruit", "olives", "wine", "beer", "liquor", "sugar", "tea", "coffee", "cocoa", "salt", "pepper", "saffron", "cloves", "chili"]
+
+# All of a slider's bill buys goods (`goods_share = 1` on every slider). The engine takes the gold out of the economy
+# whatever the share: a share below 1 makes the rest vanish without a trace. The wages of a court, its envoys and its
+# artists are spent on food, cloth and lodging in turn, so the whole bill as goods is the nearer picture of where the
+# money ends up.
+# Big spenders: above `baseline` gold a month on one slider, each doubling of the bill buys `loss_per_doubling`
+# less per gold (x0.75: 500 gold buys 375 gold of goods, 1000 buys 562). A great power's budget is spread over many
+# purveyors and courtiers, and does not flood its markets; a small or middling crown buys its whole bill.
+[spending]
+baseline = 250
+loss_per_doubling = 0.25
+
 [sliders.court]
-goods_share = 0.5
-# Which court basket a country buys, by the sub-continent of its capital. Not listed = `default_variant`.
-default_variant = "europe"
-variants = { europe = ["western_europe", "eastern_europe", "north_america", "south_america", "southern_africa", "central_africa", "australasia", "pacific_islands"], islamic_indian = ["middle_east", "central_asia", "south_asia", "north_africa", "east_africa", "west_africa"], east_asia = ["east_asia", "north_asia", "south_east_asia"] }
+goods_share = 1
+# The basket a proximity source buys, by its sub-continent; not listed = `default_basket`.
+default_basket = "court_base"
+baskets = { court_we = ["western_europe"], court_ee = ["eastern_europe"], court_me = ["middle_east"], court_ca = ["central_asia"], court_sa = ["south_asia"], court_sea = ["south_east_asia"], court_ea = ["east_asia"], court_naf = ["north_africa"], court_af = ["west_africa", "central_africa"], court_eaf = ["east_africa"], court_nam = ["north_america"], court_sam = ["south_america"], court_nas = ["north_asia"] }
+# Religion: `religion_share` of the court's goods gold buys the basket of the country's religion group, the rest
+# the regional basket. A group not listed buys the regional basket alone (folk African, folk European, Druze, Yazidi...).
+religion_share = 0.5
+religions = { christian = "court_religion_christian", muslim = "court_religion_muslim", buddhist = "court_religion_buddhist", dharmic = "court_religion_dharmic", folk_asian_group = "court_religion_folk_asian", zoroastrian_group = "court_religion_zoroastrian", israelite_group = "court_religion_israelite", tonal_group = "court_religion_tonal", folk_north_american_group = "court_religion_folk_north_american", folk_central_american_group = "court_religion_folk_central_american", folk_caribbean_group = "court_religion_folk_caribbean", folk_south_american_group = "court_religion_folk_south_american", folk_peruvian_group = "court_religion_folk_peruvian", folk_brazilian_group = "court_religion_folk_brazilian", folk_argentinian_group = "court_religion_folk_argentinian", mandean_group = "court_religion_mandean", manichaean_group = "court_religion_manichaean" }
 
 [sliders.diplomatic]
-goods_share = 0.5
+goods_share = 1
+default_basket = "diplomatic_base"
+baskets = { diplomatic_salt = ["west_africa"] }
 
 [sliders.cultural]
-goods_share = 0.5
+goods_share = 1
+default_basket = "cultural_base"
+baskets = { cultural_we = ["western_europe"], cultural_ee = ["eastern_europe"], cultural_me = ["middle_east"], cultural_ca = ["central_asia"], cultural_sa = ["south_asia"], cultural_sea = ["south_east_asia"], cultural_ea = ["east_asia"], cultural_naf = ["north_africa"], cultural_af = ["west_africa", "central_africa"], cultural_eaf = ["east_africa"], cultural_nam = ["north_america"], cultural_sam = ["south_america"], cultural_nas = ["north_asia"] }
 
-# --- Baskets -----------------------------------------------------------------------------------------------------
+# Stability: the slider is not readable from script, so its bill comes from what it gave last month.
+[sliders.stability]
+goods_share = 1
+default_basket = "stability_base"
+baskets = { stability_ca = ["central_asia"], stability_nas = ["north_asia"] }
+
+# --- Mixes -------------------------------------------------------------------------------------------------------
+# A basket = sources x weights (each source's shares of gold, the weights sum to 1). `:nofood` leaves out the
+# food_goods first and scales the rest back to 1: the court's table is its religion basket's.
+# Court: half the sourced household (without the table: the religion basket buys it), half the regional court basket
+# (furniture, fine cloth and glass, and the region's own luxuries). The household by sphere: Europe (default), Islamic
+# and Indian (the Middle East, Central and South Asia, Africa north of the forest and the Sahel; the one West and
+# Central African basket goes with it), East Asia.
+
+[mix.court_we]
+"household_europe:nofood" = 0.5
+"regional.court_we" = 0.5
+
+[mix.court_ee]
+"household_europe:nofood" = 0.5
+"regional.court_ee" = 0.5
+
+[mix.court_me]
+"household_islamic_indian:nofood" = 0.5
+"regional.court_me" = 0.5
+
+[mix.court_ca]
+"household_islamic_indian:nofood" = 0.5
+"regional.court_ca" = 0.5
+
+[mix.court_sa]
+"household_islamic_indian:nofood" = 0.5
+"regional.court_sa" = 0.5
+
+[mix.court_sea]
+"household_east_asia:nofood" = 0.5
+"regional.court_sea" = 0.5
+
+[mix.court_ea]
+"household_east_asia:nofood" = 0.5
+"regional.court_ea" = 0.5
+
+[mix.court_naf]
+"household_islamic_indian:nofood" = 0.5
+"regional.court_naf" = 0.5
+
+[mix.court_af]
+"household_islamic_indian:nofood" = 0.5
+"regional.court_af" = 0.5
+
+[mix.court_eaf]
+"household_islamic_indian:nofood" = 0.5
+"regional.court_eaf" = 0.5
+
+[mix.court_base]
+"household_europe:nofood" = 0.5
+"regional.court_base" = 0.5
+
+[mix.court_nam]
+"household_europe:nofood" = 0.5
+"regional.court_nam" = 0.5
+
+[mix.court_sam]
+"household_europe:nofood" = 0.5
+"regional.court_sam" = 0.5
+
+[mix.court_nas]
+"household_east_asia:nofood" = 0.5
+"regional.court_nas" = 0.5
+
+# Cultural: half the sourced patronage basket (building, pigments, gilding, books), half the regional cultural basket.
+
+[mix.cultural_we]
+patronage = 0.5
+"regional.cultural_we" = 0.5
+
+[mix.cultural_ee]
+patronage = 0.5
+"regional.cultural_ee" = 0.5
+
+[mix.cultural_me]
+patronage = 0.5
+"regional.cultural_me" = 0.5
+
+[mix.cultural_ca]
+patronage = 0.5
+"regional.cultural_ca" = 0.5
+
+[mix.cultural_sa]
+patronage = 0.5
+"regional.cultural_sa" = 0.5
+
+[mix.cultural_sea]
+patronage = 0.5
+"regional.cultural_sea" = 0.5
+
+[mix.cultural_ea]
+patronage = 0.5
+"regional.cultural_ea" = 0.5
+
+[mix.cultural_naf]
+patronage = 0.5
+"regional.cultural_naf" = 0.5
+
+[mix.cultural_af]
+patronage = 0.5
+"regional.cultural_af" = 0.5
+
+[mix.cultural_eaf]
+patronage = 0.5
+"regional.cultural_eaf" = 0.5
+
+[mix.cultural_base]
+patronage = 0.5
+"regional.cultural_base" = 0.5
+
+[mix.cultural_nam]
+patronage = 0.5
+"regional.cultural_nam" = 0.5
+
+[mix.cultural_sam]
+patronage = 0.5
+"regional.cultural_sam" = 0.5
+
+[mix.cultural_nas]
+patronage = 0.5
+"regional.cultural_nas" = 0.5
+
+# Diplomatic: half the sourced gifts and entertaining of embassies, half letters, couriers and gifts (salt in West Africa).
+
+[mix.diplomatic_base]
+gifts = 0.5
+"regional.diplomatic_base" = 0.5
+
+[mix.diplomatic_salt]
+gifts = 0.5
+"regional.diplomatic_salt" = 0.5
+
+# Stability: the regional baskets alone (order and relief; herds and wool in the steppe, furs in the north).
+
+[mix.stability_base]
+"regional.stability_base" = 1
+
+[mix.stability_ca]
+"regional.stability_ca" = 1
+
+[mix.stability_nas]
+"regional.stability_nas" = 1
+
+# Court, religion: each faith's table and chapel (bread, wine, candles and oil; coffee, sugar and pepper; tea and incense...).
+
+[mix.court_religion_christian]
+"regional.court_religion_christian" = 1
+
+[mix.court_religion_muslim]
+"regional.court_religion_muslim" = 1
+
+[mix.court_religion_buddhist]
+"regional.court_religion_buddhist" = 1
+
+[mix.court_religion_dharmic]
+"regional.court_religion_dharmic" = 1
+
+[mix.court_religion_folk_asian]
+"regional.court_religion_folk_asian" = 1
+
+[mix.court_religion_zoroastrian]
+"regional.court_religion_zoroastrian" = 1
+
+[mix.court_religion_israelite]
+"regional.court_religion_israelite" = 1
+
+[mix.court_religion_tonal]
+"regional.court_religion_tonal" = 1
+
+[mix.court_religion_folk_north_american]
+"regional.court_religion_folk_north_american" = 1
+
+[mix.court_religion_folk_central_american]
+"regional.court_religion_folk_central_american" = 1
+
+[mix.court_religion_folk_caribbean]
+"regional.court_religion_folk_caribbean" = 1
+
+[mix.court_religion_folk_south_american]
+"regional.court_religion_folk_south_american" = 1
+
+[mix.court_religion_folk_peruvian]
+"regional.court_religion_folk_peruvian" = 1
+
+[mix.court_religion_folk_brazilian]
+"regional.court_religion_folk_brazilian" = 1
+
+[mix.court_religion_folk_argentinian]
+"regional.court_religion_folk_argentinian" = 1
+
+[mix.court_religion_mandean]
+"regional.court_religion_mandean" = 1
+
+[mix.court_religion_manichaean]
+"regional.court_religion_manichaean" = 1
+
+# --- Sourced baskets (shares of gold at default prices, each sums to 1) -----------------------------------------
 # Court, Europe: Spain 1601/1608 provisions, England 1519 household, Avignon kitchen, cellar, wax and cloth.
-[baskets.court_europe]
+[sources.household_europe]
 wheat = 0.07
 livestock = 0.09
 fish = 0.03
@@ -53,7 +281,7 @@ books = 0.01
 medicaments = 0.01
 
 # Court, Islamic and Indian: Akbar's household c. 1595 (gems, wardrobe, utensils, animals), Ottoman robes of honour.
-[baskets.court_islamic_indian]
+[sources.household_islamic_indian]
 rice = 0.06
 wheat = 0.05
 livestock = 0.09
@@ -81,7 +309,7 @@ dyes = 0.01
 incense = 0.03
 
 # Court, East Asia: Qing imperial household, palace silk works and imperial kilns (qualitative sources only).
-[baskets.court_east_asia]
+[sources.household_east_asia]
 rice = 0.12
 wheat = 0.03
 livestock = 0.06
@@ -106,7 +334,7 @@ dyes = 0.01
 incense = 0.02
 
 # Diplomatic: gifts and entertaining embassies (Venice silks and mirrors, Muscovite sables, Habsburg plate, Ming).
-[baskets.diplomatic]
+[sources.gifts]
 fine_cloth = 0.18
 silk = 0.10
 cloth = 0.05
@@ -123,7 +351,7 @@ wheat = 0.03
 sugar = 0.03
 
 # Cultural: building materials, pigments, gilding, books and tapestries (Chartres, Suleymaniye, Henry VIII).
-[baskets.cultural]
+[sources.patronage]
 masonry = 0.14
 stone = 0.06
 marble = 0.10
@@ -140,6 +368,376 @@ furniture = 0.04
 jewelry = 0.03
 beeswax = 0.02
 
+# --- Regional baskets (goods weights; the generator turns them into shares of gold at default prices) -------------
+[regional.court_base]
+furniture = 1
+fine_cloth = 0.5
+glass = 1
+
+[regional.court_we]
+furniture = 1
+fine_cloth = 0.5
+glass = 1
+marble = 0.48
+pearls = 0.3
+
+[regional.court_ee]
+furniture = 1
+fine_cloth = 0.5
+glass = 1
+amber = 0.6
+fur = 0.75
+
+[regional.court_me]
+furniture = 1
+fine_cloth = 0.5
+glass = 1
+marble = 0.48
+incense = 0.84
+silk = 0.3
+
+[regional.court_ca]
+furniture = 1
+fine_cloth = 0.5
+glass = 1
+horses = 0.8
+fur = 0.75
+
+[regional.court_sa]
+furniture = 1
+fine_cloth = 0.5
+glass = 1
+incense = 0.84
+silk = 0.375
+cotton = 0.4
+
+[regional.court_sea]
+furniture = 1
+fine_cloth = 0.5
+glass = 1
+lacquerware = 0.48
+silk = 0.3
+
+[regional.court_ea]
+furniture = 1
+fine_cloth = 0.5
+glass = 1
+porcelain = 0.8
+lacquerware = 0.42
+silk = 0.3
+
+[regional.court_naf]
+furniture = 1
+fine_cloth = 0.5
+glass = 1
+marble = 0.48
+incense = 0.48
+
+[regional.court_af]
+furniture = 1
+fine_cloth = 0.5
+glass = 1
+ivory = 0.6
+dyes = 0.3
+
+[regional.court_eaf]
+furniture = 1
+fine_cloth = 0.5
+glass = 1
+ivory = 0.6
+incense = 0.72
+
+[regional.court_nam]
+furniture = 1
+fine_cloth = 0.5
+glass = 1
+fur = 1.2
+cocoa = 0.375
+
+[regional.court_sam]
+furniture = 1
+fine_cloth = 0.5
+glass = 1
+gems = 0.6
+cocoa = 0.375
+
+[regional.court_nas]
+furniture = 1
+fine_cloth = 0.5
+glass = 1
+fur = 1.2
+horses = 0.6
+
+[regional.court_religion_christian]
+wine = 1.5
+wheat = 3
+beeswax = 1.2
+olives = 1.5
+
+[regional.court_religion_muslim]
+coffee = 1
+sugar = 1
+pepper = 0.48
+porcelain = 0.4
+
+[regional.court_religion_buddhist]
+tea = 1
+silk = 0.75
+incense = 0.96
+wine = 0.75
+
+[regional.court_religion_dharmic]
+medicaments = 3
+pepper = 0.6
+cotton = 0.8
+incense = 0.48
+liquor = 0.6
+
+[regional.court_religion_folk_asian]
+tea = 1
+porcelain = 1
+pepper = 0.48
+wine = 0.75
+
+[regional.court_religion_zoroastrian]
+olives = 3
+incense = 1.2
+pepper = 0.48
+beeswax = 0.75
+wine = 1.05
+
+[regional.court_religion_israelite]
+olives = 3
+wheat = 3
+salt = 0.6
+wine = 1.05
+
+[regional.court_religion_mandean]
+salt = 0.75
+incense = 1.2
+beeswax = 1.2
+wine = 0.6
+
+[regional.court_religion_manichaean]
+silk = 0.75
+incense = 1.2
+tea = 0.8
+
+[regional.court_religion_tonal]
+cocoa = 0.75
+dyes = 0.75
+chili = 0.48
+cotton = 0.4
+liquor = 0.6
+
+[regional.court_religion_folk_north_american]
+fur = 1.5
+wheat = 3
+wild_game = 2.4
+beer = 0.75
+
+[regional.court_religion_folk_central_american]
+cocoa = 0.75
+cotton = 1
+maize = 2.4
+liquor = 0.6
+
+[regional.court_religion_folk_caribbean]
+sugar = 1
+dyes = 0.75
+fruit = 2.4
+liquor = 0.6
+
+[regional.court_religion_folk_south_american]
+cocoa = 0.75
+gems = 0.75
+fruit = 2.4
+beer = 0.6
+
+[regional.court_religion_folk_peruvian]
+wool = 1.2
+wheat = 3
+potato = 2.4
+beer = 0.75
+
+[regional.court_religion_folk_brazilian]
+sugar = 1
+dyes = 0.75
+fruit = 2.4
+liquor = 0.6
+
+[regional.court_religion_folk_argentinian]
+livestock = 2
+wheat = 3
+leather = 0.8
+wine = 0.75
+
+[regional.diplomatic_base]
+paper = 1.5
+jewelry = 0.6
+dyes = 0.6
+leather = 0.8
+medicaments = 1.2
+horses = 0.4
+
+[regional.diplomatic_salt]
+paper = 1.5
+jewelry = 0.6
+dyes = 0.6
+leather = 0.8
+medicaments = 1.2
+horses = 0.4
+salt = 0.45
+
+[regional.stability_base]
+books = 1
+cloth = 1
+weaponry = 1
+tools = 0.5
+medicaments = 1.2
+
+[regional.stability_ca]
+books = 1
+cloth = 1
+weaponry = 1
+tools = 0.5
+medicaments = 1.2
+livestock = 1.4
+wool = 0.72
+horses = 0.5
+
+[regional.stability_nas]
+books = 1
+cloth = 1
+weaponry = 1
+tools = 0.5
+medicaments = 1.2
+wool = 0.72
+fur = 0.75
+
+[regional.cultural_base]
+paper = 1.5
+dyes = 0.75
+cloth = 0.6
+tools = 0.3
+
+[regional.cultural_we]
+paper = 1.5
+dyes = 0.75
+cloth = 0.6
+tools = 0.3
+marble = 0.36
+jewelry = 0.24
+silver = 0.225
+
+[regional.cultural_ee]
+paper = 1.5
+dyes = 0.75
+cloth = 0.6
+tools = 0.3
+beeswax = 0.9
+amber = 0.375
+fur = 0.45
+
+[regional.cultural_me]
+paper = 1.5
+dyes = 0.75
+cloth = 0.6
+tools = 0.3
+gems = 0.375
+silk = 0.375
+marble = 0.18
+
+[regional.cultural_ca]
+paper = 1.5
+dyes = 0.75
+cloth = 0.6
+tools = 0.3
+silk = 0.45
+wool = 0.6
+leather = 0.3
+
+[regional.cultural_sa]
+paper = 1.5
+dyes = 0.75
+cloth = 0.6
+tools = 0.3
+gems = 0.375
+cotton = 0.5
+incense = 0.36
+
+[regional.cultural_sea]
+paper = 1.5
+dyes = 0.75
+cloth = 0.6
+tools = 0.3
+lacquerware = 0.36
+silk = 0.3
+cotton = 0.3
+
+[regional.cultural_ea]
+paper = 1.5
+dyes = 0.75
+cloth = 0.6
+tools = 0.3
+porcelain = 0.6
+lacquerware = 0.3
+silk = 0.225
+
+[regional.cultural_naf]
+paper = 1.5
+dyes = 0.75
+cloth = 0.6
+tools = 0.3
+marble = 0.3
+leather = 0.5
+salt = 0.225
+
+[regional.cultural_af]
+paper = 1.5
+dyes = 0.75
+cloth = 0.6
+tools = 0.3
+ivory = 0.45
+leather = 0.4
+cotton = 0.3
+
+[regional.cultural_eaf]
+paper = 1.5
+dyes = 0.75
+cloth = 0.6
+tools = 0.3
+ivory = 0.375
+incense = 0.48
+leather = 0.3
+
+[regional.cultural_nam]
+paper = 1.5
+dyes = 0.75
+cloth = 0.6
+tools = 0.3
+leather = 0.5
+fur = 0.75
+beeswax = 0.45
+
+[regional.cultural_sam]
+paper = 1.5
+dyes = 0.75
+cloth = 0.6
+tools = 0.3
+gems = 0.45
+cotton = 0.4
+silver = 0.225
+
+[regional.cultural_nas]
+paper = 1.5
+dyes = 0.75
+cloth = 0.6
+tools = 0.3
+ivory = 0.375
+fur = 0.75
+wool = 0.36
+
 # --- Engine rule ---------------------------------------------------------------------------------------------------
 # The bills are the engine's own (EU5 1.4.9/1.4.10 code, pp_workspace/ai_econ_study/slider_demand_engine.md). The
 # constants are read from the game's defines at every build (vanilla, then the mod's overrides), so a patch that
@@ -150,8 +748,11 @@ diplomatic_fraction = "NEconomy.DIPLOMATIC_SPENDING_FRACTION"
 gov_power_invest = "NEconomy.GOV_POWER_INVEST_FACTOR"
 prestige_invest = "NEconomy.PRESTIGE_INVEST_FACTOR"
 artist_salary = "NEconomy.ARTIST_SALARY_BASE_FACTOR"
+stability_invest = "NEconomy.STABILITY_INVEST_FACTOR"
+stability_expense = "NEconomy.STABILIY_EXPENSE_FACTOR"
 max_government_power = 100
 max_prestige = 100
+max_stability = 100
 
 # --- Cost relief by control ------------------------------------------------------------------------------------------
 # Court and stability cost follow what a crown really collects: court_spending_efficiency and stability_cost_efficiency

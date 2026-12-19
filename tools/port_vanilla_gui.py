@@ -11,7 +11,7 @@ for the market, the goods and markets ledgers and the trade-order goods picker t
 and the Construction Plan's tab at the end of the top-left panel's tab row (``port_left_panel``), and in the advance
 tree a chip on every advance not yet researched that shows its research time in years (``port_technology_view``),
 and in the Economy view the Tavern sponsorship card above the maintenance sliders (``port_economy_view``) and the goods
-the court, diplomatic and cultural sliders buy under their cards (``slider_goods_gui``).
+the court, diplomatic and cultural sliders buy in their cards (``slider_goods_gui``; stability has no card).
 Everything else is vanilla, so whatever the game adds to these windows stays visible.
 
 ``location_window.gui`` is not handled here: it is generated from the World Builder export by the finalize step of
@@ -26,8 +26,10 @@ type copies.
 from __future__ import annotations
 
 import argparse
+import functools
 import re
 import sys
+from collections.abc import Sequence
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -1638,7 +1640,8 @@ def port_economy_view(t: str) -> str:
     return _once(r'^[ \t]*default_format = "#t"\n', "", t, what)
 
 
-# Slider goods (branch slider-demand, Jan 2026-12-17). The court, diplomatic and cultural cards carry one small figure
+# Slider goods (branch slider-demand, Jan 2026-12-17; regions, religion and market prices 2026-12-18). The court,
+# diplomatic and cultural cards carry one small figure
 # in their header, left of the slider's cost: the gold of goods the slider buys this month, with the goods mark. Hovering
 # it lists the whole basket (units and gold per good), the share of the cost and the market. (A first version drew a
 # row of goods icons under each card; Jan the same day: too many goods to show there, one thing to hover instead.) The
@@ -1656,6 +1659,7 @@ SLIDER_GOODS_CONCEPT = {"court": "court_maintenance", "diplomatic": "diplomatic_
                         "cultural": "cultural_maintenance"}
 SLIDER_GOODS_LISTS = {"court": ("court",), "rest": ("diplomatic", "cultural")}   # which rows each maintenance list holds
 SLIDER_GOODS_DATAMODEL = 'datamodel = "[EconomyView.GetMaintenanceSettings]"'
+SLIDER_GOODS_RELIGION_TEMPLATE = "pp_slider_goods_court_religion"   # the court tooltip's religion sections
 
 
 def goods_icon(good: str) -> str:
@@ -1671,26 +1675,48 @@ def slider_goods_baskets(repo: Path = REPO) -> dict[str, list[tuple[str, float]]
     from prosper_or_perish_constructor import slider_demand
 
     config = slider_demand.load_config(repo)
-    units, _problems = slider_demand.basket_units(config, slider_demand.engine_prices(repo, repo / "constructor.toml"))
-    shares = config.get("baskets") or {}
+    prices = slider_demand.engine_prices(repo, repo / "constructor.toml")
+    units, _problems = slider_demand.basket_units(config, prices)
+    shares, _problems = slider_demand.basket_shares(config, prices)
     out: dict[str, list[tuple[str, float]]] = {}
     for name in slider_demand.basket_names(config):
         basket = units.get(name, {})
-        order = sorted(basket, key=lambda good: -float(shares[name][good]))
+        order = sorted(basket, key=lambda good: -shares[name][good])
         out[name] = [(good, basket[good]) for good in order]
     return out
 
 
 def slider_goods_shares(repo: Path = REPO) -> dict[str, dict[str, float]]:
-    """Basket -> good -> its share of the basket's gold (config/slider_demand.toml)."""
+    """Basket -> good -> its share of the basket's gold (config/slider_demand.toml's mixes at the default prices)."""
     from prosper_or_perish_constructor import slider_demand
 
-    return {name: {g: float(v) for g, v in goods.items()}
-            for name, goods in (slider_demand.load_config(repo).get("baskets") or {}).items()}
+    shares, _problems = slider_demand.basket_shares(slider_demand.load_config(repo), slider_demand.engine_prices(repo, repo / "constructor.toml"))
+    return shares
+
+
+@functools.cache
+def _sd_config(repo: Path = REPO) -> dict:
+    from prosper_or_perish_constructor import slider_demand
+
+    return slider_demand.load_config(repo)
 
 
 def _slider_of(basket: str) -> str:
-    return "court" if basket.startswith("court_") else basket
+    from prosper_or_perish_constructor import slider_demand
+
+    return slider_demand.basket_slider(_sd_config(), basket)
+
+
+def _is_religion(basket: str) -> bool:
+    from prosper_or_perish_constructor import slider_demand
+
+    return basket in slider_demand.religion_baskets(_sd_config())
+
+
+def _basket_gold(slider: str) -> str:
+    """The country variable that holds the gold a slider's regional (or only) basket buys: the court's religion basket
+    takes its share out of the court's goods gold."""
+    return "reg_goods" if slider == "court" else "goods"
 
 
 def _sd_var(slider: str, what: str) -> str:
@@ -1699,36 +1725,96 @@ def _sd_var(slider: str, what: str) -> str:
     return f"GetPlayer.MakeScope.Var('pp_sd_{SHORT[slider]}_{what}')"
 
 
-def _sd_units(slider: str, per_gold: float) -> str:
-    """GUI expression (float): units a month of a good = the goods gold x units per gold."""
-    factor = f"{per_gold:.6f}".rstrip("0").rstrip(".")
-    return f"Multiply_float(FixedPointToFloat({_sd_var(slider, 'goods')}.GetValue), '(float){factor}')"
+def _and(terms: list[str]) -> str:
+    expr = terms[-1]
+    for term in reversed(terms[:-1]):
+        expr = f"And({term}, {expr})"
+    return expr
 
 
 def slider_goods_visible(basket: str) -> str:
-    """The figure stands in its slider's card while the country buys goods on it (and, for the court, has that basket)."""
-    from prosper_or_perish_constructor.slider_demand import COURT_VARIANTS
+    """The figure stands in its slider's card while the country buys goods on it and its capital's sub-continent
+    buys that basket."""
+    from prosper_or_perish_constructor import slider_demand
 
     slider = _slider_of(basket)
     goods = _sd_var(slider, "goods")
     terms = [SLIDER_GOODS_SETTING[slider], f"{goods}.IsSet", f"GreaterThan_CFixedPoint({goods}.GetValue, '(CFixedPoint)0')"]
-    if slider == "court":
-        variant = COURT_VARIANTS.index(basket.removeprefix("court_")) + 1
+    names = slider_demand.slider_baskets(_sd_config(), slider)
+    if len(names) > 1:
+        variant = names.index(basket) + 1
         terms += [f"{_sd_var(slider, 'variant')}.IsSet",
                   f"EqualTo_CFixedPoint({_sd_var(slider, 'variant')}.GetValue, '(CFixedPoint){variant}')"]
-    expr = terms[-1]
-    for term in reversed(terms[:-1]):
-        expr = f"And({term}, {expr})"
-    return f"[{expr}]"
+    return f"[{_and(terms)}]"
 
 
-def _sd_gold(slider: str, share: float) -> str:
-    """GUI expression (float): gold a month of a good = the goods gold x its share of the basket."""
+def slider_religion_visible(index: int) -> str:
+    """A religion section stands in the court tooltip while the country's group buys that basket."""
+    rel, goods = _sd_var("court", "rel"), _sd_var("court", "rel_goods")
+    return "[" + _and([f"{rel}.IsSet", f"EqualTo_CFixedPoint({rel}.GetValue, '(CFixedPoint){index}')",
+                       f"{goods}.IsSet", f"GreaterThan_CFixedPoint({goods}.GetValue, '(CFixedPoint)0')"]) + "]"
+
+
+def _sd_gold(slider: str, share: float, what: str = "goods") -> str:
+    """GUI expression (float): gold a month of a good = the basket's goods gold x its share of the basket."""
     factor = f"{share:.5f}".rstrip("0").rstrip(".")
-    return f"Multiply_float(FixedPointToFloat({_sd_var(slider, 'goods')}.GetValue), '(float){factor}')"
+    return f"Multiply_float(FixedPointToFloat({_sd_var(slider, what)}.GetValue), '(float){factor}')"
 
 
-def _slider_goods_row(basket: str, goods: list[tuple[str, float]], shares: dict[str, float]) -> list[str]:
+def _slider_goods_list(slider: str, goods: list[tuple[str, float]], shares: dict[str, float], what: str, ind: str) -> list[str]:
+    """A tooltip list of a basket's goods (gold a month out of the country variable `what`), in the look of vanilla's
+    tooltip lists (every other row shaded). No units: each market buys at its own prices."""
+    lines = [
+        f"{ind}TooltipListBase = {{",
+        f"{ind}\tTooltipListScrollArea = {{",
+        f'{ind}\t\tblockoverride "block_scrollarea" {{ maximumsize = {{ -1 400 }} }}',
+        f'{ind}\t\tblockoverride "scrollarea_content" {{',
+        f"{ind}\t\t\tvbox = {{",
+        f"{ind}\t\t\t\tset_parent_dimension_to_minimum = height",
+        f"{ind}\t\t\t\tlayoutpolicy_horizontal = expanding",
+    ]
+    row = ind + "\t\t\t\t"
+    for index, (good, per_gold) in enumerate(goods):
+        lines += [
+            f"{row}hbox = {{ # {good}",
+            f"{row}\tlayoutpolicy_horizontal = expanding",
+            f"{row}\tminimumsize = {{ -1 {SLIDER_GOODS_ROW_HEIGHT} }}",
+            f"{row}\tmargin = {{ 10 0 }}",
+            f"{row}\tspacing = 5",
+        ]
+        if index % 2:
+            lines += [f"{row}\tbackground = {{ using = tooltip_table_field_texture }}"]
+        lines += [
+            f"{row}\ticon = {{",
+            f"{row}\t\tsize = {{ {SLIDER_GOODS_ICON} {SLIDER_GOODS_ICON} }}",
+            f'{row}\t\ttexture = "{goods_icon(good)}"',
+            f"{row}\t}}",
+            f"{row}\ttext_single = {{",
+            f"{row}\t\tautoresize = yes",
+            f"{row}\t\talign = left|nobaseline",
+            f"{row}\t\traw_text = \"[ShowGoodsName('{good}')|e]\"",
+            f"{row}\t}}",
+            f"{row}\texpand = {{}}",
+            f"{row}\ttext_single = {{",
+            f"{row}\t\tminimumsize = {{ 70 -1 }}",
+            f"{row}\t\talign = right|nobaseline",
+            f'{row}\t\traw_text = "[{_sd_gold(slider, shares[good], what)}|2]@gold!"',
+            f"{row}\t}}",
+            f"{row}}}",
+        ]
+    lines += [
+        f"{ind}\t\t\t}}",
+        f"{ind}\t\t}}",
+        f"{ind}\t}}",
+        f"{ind}}}",
+    ]
+    return lines
+
+
+def _slider_goods_row(basket: str, goods: list[tuple[str, float]], shares: dict[str, float],
+                      religions: Sequence[tuple[str, list[tuple[str, float]], dict[str, float]]] = ()) -> list[str]:
+    """One figure in a card's header (the slider's goods gold) with its basket in the tooltip. The court's tooltip also
+    holds one section per religion basket, shown while the country's religion group buys it."""
     slider = _slider_of(basket)
     lines = [
         f"\thbox = {{ # {basket}",
@@ -1754,53 +1840,18 @@ def _slider_goods_row(basket: str, goods: list[tuple[str, float]], shares: dict[
         "\t\t\t\t\tTooltipTextBlock = {",
         f'\t\t\t\t\t\tblockoverride "text" {{ text = "PP_SD_GOODS_{slider.upper()}" }}',
         "\t\t\t\t\t}",
-        "\t\t\t\t\tTooltipListBase = {",
-        "\t\t\t\t\t\tTooltipListScrollArea = {",
-        '\t\t\t\t\t\t\tblockoverride "block_scrollarea" { maximumsize = { -1 400 } }',
-        '\t\t\t\t\t\t\tblockoverride "scrollarea_content" {',
-        "\t\t\t\t\t\t\t\tvbox = {",
-        "\t\t\t\t\t\t\t\t\tset_parent_dimension_to_minimum = height",
-        "\t\t\t\t\t\t\t\t\tlayoutpolicy_horizontal = expanding",
     ]
-    # every good of the basket, in the look of vanilla's tooltip lists (every other row shaded)
-    for index, (good, per_gold) in enumerate(goods):
+    lines += _slider_goods_list(slider, goods, shares, _basket_gold(slider), "\t\t\t\t\t")
+    if religions:
+        # the religion sections live once, in their own template
         lines += [
-            f"\t\t\t\t\t\t\t\t\thbox = {{ # {good}",
-            "\t\t\t\t\t\t\t\t\t\tlayoutpolicy_horizontal = expanding",
-            f"\t\t\t\t\t\t\t\t\t\tminimumsize = {{ -1 {SLIDER_GOODS_ROW_HEIGHT} }}",
-            "\t\t\t\t\t\t\t\t\t\tmargin = { 10 0 }",
-            "\t\t\t\t\t\t\t\t\t\tspacing = 5",
-        ]
-        if index % 2:
-            lines += ["\t\t\t\t\t\t\t\t\t\tbackground = { using = tooltip_table_field_texture }"]
-        lines += [
-            "\t\t\t\t\t\t\t\t\t\ticon = {",
-            f"\t\t\t\t\t\t\t\t\t\t\tsize = {{ {SLIDER_GOODS_ICON} {SLIDER_GOODS_ICON} }}",
-            f'\t\t\t\t\t\t\t\t\t\t\ttexture = "{goods_icon(good)}"',
-            "\t\t\t\t\t\t\t\t\t\t}",
-            "\t\t\t\t\t\t\t\t\t\ttext_single = {",
-            "\t\t\t\t\t\t\t\t\t\t\tautoresize = yes",
-            "\t\t\t\t\t\t\t\t\t\t\talign = left|nobaseline",
-            f"\t\t\t\t\t\t\t\t\t\t\traw_text = \"[ShowGoodsName('{good}')|e]\"",
-            "\t\t\t\t\t\t\t\t\t\t}",
-            "\t\t\t\t\t\t\t\t\t\texpand = {}",
-            "\t\t\t\t\t\t\t\t\t\ttext_single = {",
-            "\t\t\t\t\t\t\t\t\t\t\tautoresize = yes",
-            "\t\t\t\t\t\t\t\t\t\t\talign = right|nobaseline",
-            f'\t\t\t\t\t\t\t\t\t\t\traw_text = "[{_sd_units(slider, per_gold)}|2]"',
-            "\t\t\t\t\t\t\t\t\t\t}",
-            "\t\t\t\t\t\t\t\t\t\ttext_single = {",
-            "\t\t\t\t\t\t\t\t\t\t\tminimumsize = { 70 -1 }",
-            "\t\t\t\t\t\t\t\t\t\t\talign = right|nobaseline",
-            f'\t\t\t\t\t\t\t\t\t\t\traw_text = "[{_sd_gold(slider, shares[good])}|2]@gold!"',
-            "\t\t\t\t\t\t\t\t\t\t}",
-            "\t\t\t\t\t\t\t\t\t}",
+            "\t\t\t\t\tvbox = {",
+            "\t\t\t\t\t\tlayoutpolicy_horizontal = expanding",
+            "\t\t\t\t\t\tignoreinvisible = yes",
+            f"\t\t\t\t\t\tusing = {SLIDER_GOODS_RELIGION_TEMPLATE}",
+            "\t\t\t\t\t}",
         ]
     lines += [
-        "\t\t\t\t\t\t\t\t}",
-        "\t\t\t\t\t\t\t}",
-        "\t\t\t\t\t\t}",
-        "\t\t\t\t\t}",
         "\t\t\t\t}",
         "\t\t\t}",
         "\t\t}",
@@ -1812,17 +1863,36 @@ def _slider_goods_row(basket: str, goods: list[tuple[str, float]], shares: dict[
 def slider_goods_gui(baskets: dict[str, list[tuple[str, float]]], shares: dict[str, dict[str, float]] | None = None) -> str:
     """shared/pp_slider_goods.gui: one template per maintenance list, holding the goods figures of its sliders."""
     shares = shares if shares is not None else slider_goods_shares()
+    religions = [(name, goods, (shares or {}).get(name, {})) for name, goods in baskets.items() if _is_religion(name)]
     lines = [
         "# GENERATED by tools/port_vanilla_gui.py (slider_goods_gui) from config/slider_demand.toml; do not edit.",
         "# Prosper or Perish - the goods figure in the header of the court, diplomatic and cultural cards of the Economy view",
-        "# (economy_lateralview.gui). Figures: country variables pp_sd_<slider>_goods / _share / pp_sd_court_variant,",
-        "# kept by the monthly slider pass; units a month = goods gold x the good's units per gold (share / default price).",
+        "# (economy_lateralview.gui). Figures: country variables pp_sd_<slider>_goods / _share / _variant and the court's",
+        "# pp_sd_court_reg_goods / _rel_goods / _rel, kept by the monthly slider pass; gold a month of a good = the basket's",
+        "# goods gold x the good's share. The court tooltip shows the religion basket under the regional one.",
     ]
     for group, sliders in SLIDER_GOODS_LISTS.items():
         lines += ["", f"template pp_slider_goods_{group} {{"]
         for basket, goods in baskets.items():
-            if _slider_of(basket) in sliders:
-                lines += _slider_goods_row(basket, goods, (shares or {}).get(basket, {}))
+            if _is_religion(basket) or _slider_of(basket) not in sliders:   # stability has no budget card
+                continue
+            rel = religions if _slider_of(basket) == "court" else []
+            lines += _slider_goods_row(basket, goods, (shares or {}).get(basket, {}), rel)
+        lines += ["}"]
+    if religions:
+        # one section per religion basket, shown while the country's religion group buys it
+        lines += ["", f"template {SLIDER_GOODS_RELIGION_TEMPLATE} {{"]
+        for index, (name, rel_goods, rel_shares) in enumerate(religions, start=1):
+            lines += [
+                f"\tvbox = {{ # {name}",
+                f'\t\tvisible = "{slider_religion_visible(index)}"',
+                "\t\tlayoutpolicy_horizontal = expanding",
+                "\t\tTooltipTextBlock = {",
+                '\t\t\tblockoverride "text" { text = "PP_SD_GOODS_COURT_RELIGION" }',
+                "\t\t}",
+            ]
+            lines += _slider_goods_list("court", rel_goods, rel_shares, "rel_goods", "\t\t")
+            lines += ["\t}"]
         lines += ["}"]
     return "\n".join(lines) + "\n"
 

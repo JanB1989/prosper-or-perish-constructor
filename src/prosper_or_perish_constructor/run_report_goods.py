@@ -27,13 +27,13 @@ shortages and market access, so per good one factor for buildings and one for RG
 factor. "Output vs recipe" (amount / recipe) is that rough efficiency. Building inputs are split the same way over
 the recipe's input amounts, scaled to what the market's buildings wanted and received.
 
-Crown spending (slider demand, slider_demand.py). The court, diplomatic and cultural sliders buy goods in the market of
-each country's capital. The game books that as temporary demand, in one figure with the demand of events. The save also
+Crown spending (slider demand, slider_demand.py). The court, diplomatic, cultural and stability sliders buy goods in the
+markets of each country's proximity sources. The game books that as temporary demand, in one figure with the demand of events. The save also
 keeps, on every market's centre location, the gold of goods each demand basket asked for this month (dataset table
 `slider_demand_markets`), and one gold of a basket is a fixed list of goods (`goods_demand/pp_slider_demand.txt` of the
 mod the game ran). So per market and good the slider's part = gold x the basket's amount of the good, never more than
 the market's temporary demand for it, and it received the same share of what it wanted as all temporary demand there.
-The three sliders are demand types of their own (`SLIDER_BUCKETS`); what is left of the temporary demand is events.
+The four sliders are demand types of their own (`SLIDER_BUCKETS`); what is left of the temporary demand is events.
 Checked on run 22958ba6 (1352, 1442, 1572): the typical market and good is within 2 % of the save's temporary demand.
 """
 
@@ -81,6 +81,7 @@ DEMAND_BUCKETS: tuple[tuple[str, str, str], ...] = (
     ("SliderCourt", "Crown: court spending", "#f08c2e"),
     ("SliderDiplomatic", "Crown: diplomatic spending", "#2a78d6"),
     ("SliderCultural", "Crown: cultural spending", "#e87ba4"),
+    ("SliderStability", "Crown: stability spending", "#6b8e23"),
     ("Temporary", "Events (temporary)", "#9a9a96"),
     ("Trade", "Exports", "#5fb8c4"),
     ("BurgherTrades", "Burgher trade out", "#00a3a3"),
@@ -92,7 +93,8 @@ MINTED_GOODS = frozenset({"goods_gold", "silver", "copper"})
 SPLIT_BUCKETS = frozenset({"Minting", "SlaveRgos"})  # not columns of market_goods: taken out of Consumption per good
 # The crown sliders' goods, taken out of Temporary per market and good (module docstring): slider -> demand bucket. A
 # demand basket of the mod is `pp_sd_<slider>` or `pp_sd_<slider>_<variant>` (the court has one per court culture).
-SLIDER_BUCKETS = {"court": "SliderCourt", "diplomatic": "SliderDiplomatic", "cultural": "SliderCultural"}
+SLIDER_BUCKETS = {"court": "SliderCourt", "diplomatic": "SliderDiplomatic", "cultural": "SliderCultural",
+                  "stability": "SliderStability"}
 SLIDER_BASKETS = Path("in_game/common/goods_demand/pp_slider_demand.txt")
 SLIDER_MARKETS = "slider_demand_markets"
 _BASKET_SCHEMA = {"name": pl.String, "bucket": pl.String, "good_id": pl.String, "per_gold": pl.Float64}

@@ -40,7 +40,7 @@ def test_slider_goods_of_one_save(tmp_path: Path) -> None:
     assert goods[("wine", "SliderCourt")] == pytest.approx((2.0, 4.0))
     assert goods[("wine", "SliderDiplomatic")] == pytest.approx((2.0, 4.0))
     assert dict(data["use"].iter_rows()) == {"cloth": 100.0, "wine": 20.0}  # demand without the trade that moves it on
-    assert dict(data["bills"].iter_rows()) == {"SliderCourt": 60.0, "SliderDiplomatic": 8.0, "SliderCultural": 0.0}
+    assert dict(data["bills"].iter_rows()) == {"SliderCourt": 60.0, "SliderDiplomatic": 8.0, "SliderCultural": 0.0, "SliderStability": 0.0}
 
 
 def test_slider_section_has_charts_and_a_table_and_is_empty_without_slider_demand(tmp_path: Path, monkeypatch) -> None:
@@ -53,7 +53,7 @@ def test_slider_section_has_charts_and_a_table_and_is_empty_without_slider_deman
     assert [v["label"] for v in charts[0]["views"]] == ["By slider", "By world region", "Bills and goods"]
     assert [v["label"] for v in charts[1]["views"]] == ["All sliders", "Court", "Diplomatic"]  # nobody funds culture here
     rows = tables[0]["rows"][0]
-    assert rows[0][0] == "Cloth" and rows[0][4] == pytest.approx(21.0) and rows[0][6] == pytest.approx(7.0)  # 7 of 100 units
+    assert rows[0][0] == "Cloth" and rows[0][5] == pytest.approx(21.0) and rows[0][7] == pytest.approx(7.0)  # 7 of 100 units
     assert all(c["section"] == rs.SECTION for c in charts + tables)
     assert rs.build_slider_section(run, dataset, None) == ([], [])
     (dataset / "tables" / rg.SLIDER_MARKETS / "playthrough_id=run" / "s1.parquet").unlink()

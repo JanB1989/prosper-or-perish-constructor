@@ -472,8 +472,8 @@ def _build_parser() -> argparse.ArgumentParser:
     slider_demand_cmd = _add_command(
         subcommands,
         "slider-demand",
-        "Slider demand from config/slider_demand.toml: the goods baskets the court, diplomatic and cultural sliders buy "
-        "in the capital's market, their shares and names (part of finalize).",
+        "Slider demand from config/slider_demand.toml: the goods baskets the court, diplomatic, cultural and stability "
+        "sliders buy in the markets of the proximity sources, by region and religion, and their names (part of finalize).",
         _slider_demand,
     )
     slider_demand_cmd.add_argument("action", choices=("apply", "check"),

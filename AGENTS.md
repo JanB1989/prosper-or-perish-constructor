@@ -4013,3 +4013,32 @@ in the simulator (run de4fb062's people and estates), units a month 1342 / 1602 
 x2, paper x3, weaponry x3.4; cloth -20 %, glass -60 %, pottery and leather -20 %. Fine cloth, jewelry and furniture
 demand runs 2-9 times the reference run's production from 1402 on: the supply has to be built. Start market stock
 regenerated, not recalibrated. Not tested in game.
+
+## Start Crafts: town crafts sized to demand, placed by historic accent (2026-12-19, Jan; not tested in game)
+
+`[worldbuilder.start.crafts]` in `constructor.toml`, `worldbuilder/start_crafts.py`, run by the World Builder start
+stage right after `set_start_levels`. The start levels of 17 town craft buildings (cloth, fine cloth, dyes, tools,
+weapon, jewelry, furniture, glass, paper guilds, scriptorium, brewery, winery, distillers, tannery, pottery, mason,
+naval supplies) are ours: every level vanilla's town presets and setup rows give them is replaced (vanilla: 80 regional
+presets hand every town of a region the same guilds; 1,193 of 1,244 Fine Cloth Guild levels came from them).
+- Per building and zone (macro region): levels = max(min_share x demand, supply x demand - what other buildings make)
+  / output per level. `centre_share` of them stands in the researched centres of the zone (weight 1..5, points =
+  weight squared, at most `centre_max` levels), the rest goes thinly over the zone's other towns by their region's
+  demand x craft intensity x population (`generic_max` per rank). So centres make more than their region wants and
+  ordinary towns less.
+- Tables: `config/start_craft_demand.csv` (region, good: pop demand, other demand, other supply;
+  `tools/start_craft_demand.py <run> <year> <table json> <craft buildings> <out>` runs the pop demand simulator of
+  `pp_workspace/demand_overhaul/sim` on a start save's people and adds that save's building, construction, unit and
+  slider demand; rerun it after a pop demand change), `config/start_craft_centres.csv` (1,831 rows) and
+  `config/start_craft_regions.csv` (0..3 per region), both from six Opus research passes
+  (`pp_workspace/start_crafts/research`, notes per group).
+- Knobs: `supply` (1.2: start supply over start demand), `centre_share`, `min_share`, `output`, per building or for all.
+- A level stands only where the owner holds the advance, the building's rank and placement rules pass and its cap
+  allows; later trims are reported in `start_craft_trimmed.csv` (that file compares against the end of the stage, so
+  buildings the start planner adds to afterwards, tools guilds and masons, show more than placed). Reports:
+  `artifacts/data/worldbuilder/food_simulation/start_craft_levels.csv`, `start_craft_summary.csv`.
+- First table: 14,240 -> 7,027 levels; fine cloth 1,239 -> 168 (Florence, Ghent, Lucca 8; Bruges, Brussels, Ypres,
+  Venice, Granada 5), jewelry 482 -> 153, furniture 494 -> 59, brewery 1,056 -> 473, tools 1,321 -> 619, cloth 1,181
+  -> 1,010, scriptorium 577 -> 796.
+- Not redone: `config/start_job_fill.csv`, `start_market_goods.csv` and the start market stock calibration (they need a
+  new game's saves). Unfilled job places give idle burghers room, so the start has less room for idle burghers.

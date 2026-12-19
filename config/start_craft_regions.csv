@@ -1,0 +1,971 @@
+# How common each town craft was per game region c.1337 (start_crafts.py): 0 absent, 1 thin, 2 ordinary, 3 dense. Research: pp_workspace/start_crafts/research (2026-12-19).
+building,region,intensity,note
+brewery,anatolia_region,1,Boza; wine among Greek and Armenian Christians.
+brewery,andes_region,2,Chicha brewed on a large scale by Chimu and Andean states.
+brewery,arabia_region,0,Muslim heartland; no market drink craft.
+brewery,aridoamerica_region,0,No town craft.
+brewery,balkan_region,1,Wine land; Crete and Thrace export.
+brewery,baltic_region,3,Prussian and Polish towns brew beer for sale.
+brewery,bengal_region,1,"Rice beer and toddy, rural."
+brewery,carpathia_region,1,Hungarian vineyards; beer thin.
+brewery,caucasus_region,0,Georgian and Armenian wine.
+brewery,central_africa_region,1,Millet/sorghum beer in households; not a town craft.
+brewery,central_america_region,1,"Balche and maize brews, household."
+brewery,central_india_region,1,"Toddy and grain liquor, thin."
+brewery,colombia_region,1,"Chicha, household."
+brewery,crescent_region,0,Christian minority wine; arak thin.
+brewery,deccan_region,1,Toddy and arrack on the coasts.
+brewery,east_china_region,3,Rice wine (huangjiu) brewed for sale in most Jiangnan towns.
+brewery,east_coast_region,0,No fermented drinks of note.
+brewery,egypt_region,1,"Buza beer sold in Cairo, often banned."
+brewery,ethiopia_region,1,"Tella and tej in Christian highlands, household and court."
+brewery,france_region,1,The great wine land; northern towns brew cervoise.
+brewery,great_britain_region,2,Ale brewed for sale in every town; wine imported.
+brewery,guinea_region,1,Palm wine and beer.
+brewery,hindustan_region,1,Liquor after the Khalji prohibition; thin.
+brewery,iberia_region,0,Wine land; beer thin.
+brewery,indochina_region,1,"Rice wine, household."
+brewery,indonesia_region,1,Tuak and palm wine; arak uncertain.
+brewery,ireland_region,1,Ale; uisce beatha first recorded 1405.
+brewery,italy_region,0,Wine everywhere; aqua vitae medical.
+brewery,japan_region,2,Sake brewers in Kyoto and Kamakura; elsewhere temple and local brewing.
+brewery,khorasan_region,0,"Vineyards of Herat, Samarkand, Bukhara; Muslim towns, wine in minority/court hands."
+brewery,kongo_region,1,"Palm wine and beer, household."
+brewery,korea_region,2,Takju/cheongju brewing; soju new from the Mongols.
+brewery,maghreb_region,0,Wine only for Christian merchants and Jews; thin.
+brewery,manchuria_region,1,Millet brews.
+brewery,mesoamerica_region,1,"Pulque and maize brews, household and temple."
+brewery,mongolia_region,0,Kumis; arkhi distilling uncertain.
+brewery,north_atlantic_islands_region,0,No town craft.
+brewery,north_china_region,2,Grain wine taxed everywhere under the Yuan; Shanxi grape wine; shaojiu spreading.
+brewery,north_german_region,3,Hanse beer towns; Rhine and Mosel wine in the south.
+brewery,nubia_region,1,Buza beer; Christian Nubian wine thin.
+brewery,persia_region,0,Shiraz wine and minority wine making.
+brewery,russian_region,1,"Kvass, beer and mead; vodka not before the 15th c."
+brewery,ruthenia_region,1,"Beer and mead, household."
+brewery,sahel_region,1,"Millet beer in non-Muslim towns, household."
+brewery,scandinavian_region,1,Ale; German beer imported.
+brewery,somalia_region,0,Muslim coast.
+brewery,south_china_region,2,Rice wine brewing.
+brewery,south_german_region,1,"Still a wine land (Alsace, Franconia, Austria); beer thin."
+brewery,steppes_region,0,Crimean Genoese vineyards; Golden Horde Muslim cities.
+brewery,swahili_coast_region,0,Muslim towns; palm wine rural.
+brewery,tibet_region,1,"Chang barley beer, household."
+brewery,ural_region,1,Bulgar mead and beer.
+brewery,west_china_region,2,Sichuan grain wine; early distilling claims.
+brewery,west_siberia_region,0,No town craft.
+brewery,western_india_region,1,"Toddy and grain liquor, thin."
+brewery,xinjiang_region,0,Uyghur grape wine of Turpan.
+brewery,zimbabwe_region,1,"Sorghum beer, household."
+cloth_guild,anatolia_region,2,"Cotton, mohair and silk, carpets"
+cloth_guild,andes_region,2,"Camelid and cotton cloth, largely outside towns"
+cloth_guild,arabia_region,1,Yemeni cloth; elsewhere thin
+cloth_guild,aridoamerica_region,0,No town textile craft
+cloth_guild,balkan_region,1,Coarse woollens; fine cloth imported
+cloth_guild,baltic_region,1,Flemish cloth imported; local cloth
+cloth_guild,bengal_region,3,Dense cotton and muslin weaving
+cloth_guild,carpathia_region,1,Local cloth only
+cloth_guild,caucasus_region,1,"Silk and Armenian red, thin"
+cloth_guild,central_africa_region,1,Local cotton cloth
+cloth_guild,central_america_region,2,Cotton mantles
+cloth_guild,central_india_region,2,Malwa weaving
+cloth_guild,colombia_region,2,Muisca cotton mantles
+cloth_guild,crescent_region,2,"Damascus, Aleppo, Mosul silks and cottons"
+cloth_guild,deccan_region,3,"Tamil, Andhra and Malabar weaving"
+cloth_guild,east_china_region,3,Silk heartland; cotton spreading
+cloth_guild,east_coast_region,0,No town textile craft
+cloth_guild,egypt_region,3,Linen and Mamluk luxury weaving
+cloth_guild,ethiopia_region,1,"Cotton cloth, rural"
+cloth_guild,france_region,2,"Northern and Languedoc draperies, woad"
+cloth_guild,great_britain_region,2,Wool exported raw; cloth industry small in 1337
+cloth_guild,guinea_region,1,Local weaving
+cloth_guild,hindustan_region,2,Cloth and sultanate workshops
+cloth_guild,iberia_region,2,"Catalan woollens, Nasrid silk"
+cloth_guild,indochina_region,2,Cotton cloth
+cloth_guild,indonesia_region,1,Indian cloth imported
+cloth_guild,ireland_region,1,Frieze; local
+cloth_guild,italy_region,3,"Woollens, fustians and silk"
+cloth_guild,japan_region,1,Hemp and court silk
+cloth_guild,khorasan_region,2,"Cotton and silk of Bukhara, Samarkand, Herat"
+cloth_guild,kongo_region,1,Raffia cloth
+cloth_guild,korea_region,1,Hemp and ramie; cotton from 1363
+cloth_guild,maghreb_region,2,Fez and Tlemcen woollens
+cloth_guild,manchuria_region,1,Local
+cloth_guild,mesoamerica_region,2,Cotton mantles and cochineal
+cloth_guild,mongolia_region,0,"Felt, no town craft"
+cloth_guild,north_atlantic_islands_region,1,Vadmal homespun
+cloth_guild,north_china_region,2,"Silk and hemp, Yuan bureaus"
+cloth_guild,north_german_region,3,Flemish-Brabant drapery and Rhenish cloth
+cloth_guild,nubia_region,1,Local cloth
+cloth_guild,persia_region,2,Ilkhanid silks
+cloth_guild,russian_region,1,Local cloth; Flemish cloth imported
+cloth_guild,ruthenia_region,1,Local cloth
+cloth_guild,sahel_region,2,Cotton strip weaving and indigo
+cloth_guild,scandinavian_region,1,Homespun; cloth imported
+cloth_guild,somalia_region,2,Mogadishu cloth
+cloth_guild,south_china_region,2,Cotton and ramie
+cloth_guild,south_german_region,2,Swabian linen
+cloth_guild,steppes_region,1,Cloth imported
+cloth_guild,swahili_coast_region,1,Local cotton weaving
+cloth_guild,tibet_region,1,Woollen pulu
+cloth_guild,ural_region,1,Local
+cloth_guild,west_china_region,2,Sichuan brocade reduced; hemp
+cloth_guild,west_siberia_region,0,No town craft
+cloth_guild,western_india_region,3,"Gujarat and Sindh cottons, indigo"
+cloth_guild,xinjiang_region,2,Oasis cotton
+cloth_guild,zimbabwe_region,1,"Spinning, local"
+distillers_guild,anatolia_region,0,Boza; wine among Greek and Armenian Christians.
+distillers_guild,andes_region,0,Chicha brewed on a large scale by Chimu and Andean states.
+distillers_guild,arabia_region,0,Muslim heartland; no market drink craft.
+distillers_guild,aridoamerica_region,0,No town craft.
+distillers_guild,balkan_region,0,Wine land; Crete and Thrace export.
+distillers_guild,baltic_region,0,Prussian and Polish towns brew beer for sale.
+distillers_guild,bengal_region,0,"Rice beer and toddy, rural."
+distillers_guild,carpathia_region,0,Hungarian vineyards; beer thin.
+distillers_guild,caucasus_region,0,Georgian and Armenian wine.
+distillers_guild,central_africa_region,0,Millet/sorghum beer in households; not a town craft.
+distillers_guild,central_america_region,0,"Balche and maize brews, household."
+distillers_guild,central_india_region,0,"Toddy and grain liquor, thin."
+distillers_guild,colombia_region,0,"Chicha, household."
+distillers_guild,crescent_region,1,Christian minority wine; arak thin.
+distillers_guild,deccan_region,1,Toddy and arrack on the coasts.
+distillers_guild,east_china_region,1,Rice wine (huangjiu) brewed for sale in most Jiangnan towns.
+distillers_guild,east_coast_region,0,No fermented drinks of note.
+distillers_guild,egypt_region,0,"Buza beer sold in Cairo, often banned."
+distillers_guild,ethiopia_region,0,"Tella and tej in Christian highlands, household and court."
+distillers_guild,france_region,1,The great wine land; northern towns brew cervoise.
+distillers_guild,great_britain_region,0,Ale brewed for sale in every town; wine imported.
+distillers_guild,guinea_region,0,Palm wine and beer.
+distillers_guild,hindustan_region,1,Liquor after the Khalji prohibition; thin.
+distillers_guild,iberia_region,0,Wine land; beer thin.
+distillers_guild,indochina_region,0,"Rice wine, household."
+distillers_guild,indonesia_region,1,Tuak and palm wine; arak uncertain.
+distillers_guild,ireland_region,0,Ale; uisce beatha first recorded 1405.
+distillers_guild,italy_region,1,Wine everywhere; aqua vitae medical.
+distillers_guild,japan_region,0,Sake brewers in Kyoto and Kamakura; elsewhere temple and local brewing.
+distillers_guild,khorasan_region,0,"Vineyards of Herat, Samarkand, Bukhara; Muslim towns, wine in minority/court hands."
+distillers_guild,kongo_region,0,"Palm wine and beer, household."
+distillers_guild,korea_region,2,Takju/cheongju brewing; soju new from the Mongols.
+distillers_guild,maghreb_region,0,Wine only for Christian merchants and Jews; thin.
+distillers_guild,manchuria_region,0,Millet brews.
+distillers_guild,mesoamerica_region,0,"Pulque and maize brews, household and temple."
+distillers_guild,mongolia_region,1,Kumis; arkhi distilling uncertain.
+distillers_guild,north_atlantic_islands_region,0,No town craft.
+distillers_guild,north_china_region,1,Grain wine taxed everywhere under the Yuan; Shanxi grape wine; shaojiu spreading.
+distillers_guild,north_german_region,0,Hanse beer towns; Rhine and Mosel wine in the south.
+distillers_guild,nubia_region,0,Buza beer; Christian Nubian wine thin.
+distillers_guild,persia_region,0,Shiraz wine and minority wine making.
+distillers_guild,russian_region,0,"Kvass, beer and mead; vodka not before the 15th c."
+distillers_guild,ruthenia_region,0,"Beer and mead, household."
+distillers_guild,sahel_region,0,"Millet beer in non-Muslim towns, household."
+distillers_guild,scandinavian_region,0,Ale; German beer imported.
+distillers_guild,somalia_region,0,Muslim coast.
+distillers_guild,south_china_region,0,Rice wine brewing.
+distillers_guild,south_german_region,0,"Still a wine land (Alsace, Franconia, Austria); beer thin."
+distillers_guild,steppes_region,0,Crimean Genoese vineyards; Golden Horde Muslim cities.
+distillers_guild,swahili_coast_region,0,Muslim towns; palm wine rural.
+distillers_guild,tibet_region,0,"Chang barley beer, household."
+distillers_guild,ural_region,0,Bulgar mead and beer.
+distillers_guild,west_china_region,1,Sichuan grain wine; early distilling claims.
+distillers_guild,west_siberia_region,0,No town craft.
+distillers_guild,western_india_region,0,"Toddy and grain liquor, thin."
+distillers_guild,xinjiang_region,0,Uyghur grape wine of Turpan.
+distillers_guild,zimbabwe_region,0,"Sorghum beer, household."
+dyes_guild,anatolia_region,1,"Cotton, mohair and silk, carpets"
+dyes_guild,andes_region,1,"Camelid and cotton cloth, largely outside towns"
+dyes_guild,arabia_region,1,Yemeni cloth; elsewhere thin
+dyes_guild,aridoamerica_region,0,No town textile craft
+dyes_guild,balkan_region,1,Coarse woollens; fine cloth imported
+dyes_guild,baltic_region,1,Flemish cloth imported; local cloth
+dyes_guild,bengal_region,2,Dense cotton and muslin weaving
+dyes_guild,carpathia_region,0,Local cloth only
+dyes_guild,caucasus_region,1,"Silk and Armenian red, thin"
+dyes_guild,central_africa_region,0,Local cotton cloth
+dyes_guild,central_america_region,1,Cotton mantles
+dyes_guild,central_india_region,1,Malwa weaving
+dyes_guild,colombia_region,0,Muisca cotton mantles
+dyes_guild,crescent_region,2,"Damascus, Aleppo, Mosul silks and cottons"
+dyes_guild,deccan_region,2,"Tamil, Andhra and Malabar weaving"
+dyes_guild,east_china_region,2,Silk heartland; cotton spreading
+dyes_guild,east_coast_region,0,No town textile craft
+dyes_guild,egypt_region,2,Linen and Mamluk luxury weaving
+dyes_guild,ethiopia_region,0,"Cotton cloth, rural"
+dyes_guild,france_region,2,"Northern and Languedoc draperies, woad"
+dyes_guild,great_britain_region,1,Wool exported raw; cloth industry small in 1337
+dyes_guild,guinea_region,1,Local weaving
+dyes_guild,hindustan_region,1,Cloth and sultanate workshops
+dyes_guild,iberia_region,1,"Catalan woollens, Nasrid silk"
+dyes_guild,indochina_region,1,Cotton cloth
+dyes_guild,indonesia_region,0,Indian cloth imported
+dyes_guild,ireland_region,0,Frieze; local
+dyes_guild,italy_region,2,"Woollens, fustians and silk"
+dyes_guild,japan_region,1,Hemp and court silk
+dyes_guild,khorasan_region,1,"Cotton and silk of Bukhara, Samarkand, Herat"
+dyes_guild,kongo_region,0,Raffia cloth
+dyes_guild,korea_region,1,Hemp and ramie; cotton from 1363
+dyes_guild,maghreb_region,1,Fez and Tlemcen woollens
+dyes_guild,manchuria_region,0,Local
+dyes_guild,mesoamerica_region,1,Cotton mantles and cochineal
+dyes_guild,mongolia_region,0,"Felt, no town craft"
+dyes_guild,north_atlantic_islands_region,0,Vadmal homespun
+dyes_guild,north_china_region,1,"Silk and hemp, Yuan bureaus"
+dyes_guild,north_german_region,2,Flemish-Brabant drapery and Rhenish cloth
+dyes_guild,nubia_region,0,Local cloth
+dyes_guild,persia_region,1,Ilkhanid silks
+dyes_guild,russian_region,0,Local cloth; Flemish cloth imported
+dyes_guild,ruthenia_region,0,Local cloth
+dyes_guild,sahel_region,1,Cotton strip weaving and indigo
+dyes_guild,scandinavian_region,0,Homespun; cloth imported
+dyes_guild,somalia_region,0,Mogadishu cloth
+dyes_guild,south_china_region,1,Cotton and ramie
+dyes_guild,south_german_region,1,Swabian linen
+dyes_guild,steppes_region,0,Cloth imported
+dyes_guild,swahili_coast_region,0,Local cotton weaving
+dyes_guild,tibet_region,0,Woollen pulu
+dyes_guild,ural_region,0,Local
+dyes_guild,west_china_region,1,Sichuan brocade reduced; hemp
+dyes_guild,west_siberia_region,0,No town craft
+dyes_guild,western_india_region,2,"Gujarat and Sindh cottons, indigo"
+dyes_guild,xinjiang_region,0,Oasis cotton
+dyes_guild,zimbabwe_region,0,"Spinning, local"
+fine_cloth_guild,anatolia_region,2,"Cotton, mohair and silk, carpets"
+fine_cloth_guild,andes_region,2,"Camelid and cotton cloth, largely outside towns"
+fine_cloth_guild,arabia_region,1,Yemeni cloth; elsewhere thin
+fine_cloth_guild,aridoamerica_region,0,No town textile craft
+fine_cloth_guild,balkan_region,1,Coarse woollens; fine cloth imported
+fine_cloth_guild,baltic_region,0,Flemish cloth imported; local cloth
+fine_cloth_guild,bengal_region,3,Dense cotton and muslin weaving
+fine_cloth_guild,carpathia_region,0,Local cloth only
+fine_cloth_guild,caucasus_region,1,"Silk and Armenian red, thin"
+fine_cloth_guild,central_africa_region,0,Local cotton cloth
+fine_cloth_guild,central_america_region,1,Cotton mantles
+fine_cloth_guild,central_india_region,1,Malwa weaving
+fine_cloth_guild,colombia_region,1,Muisca cotton mantles
+fine_cloth_guild,crescent_region,3,"Damascus, Aleppo, Mosul silks and cottons"
+fine_cloth_guild,deccan_region,2,"Tamil, Andhra and Malabar weaving"
+fine_cloth_guild,east_china_region,3,Silk heartland; cotton spreading
+fine_cloth_guild,east_coast_region,0,No town textile craft
+fine_cloth_guild,egypt_region,3,Linen and Mamluk luxury weaving
+fine_cloth_guild,ethiopia_region,0,"Cotton cloth, rural"
+fine_cloth_guild,france_region,1,"Northern and Languedoc draperies, woad"
+fine_cloth_guild,great_britain_region,1,Wool exported raw; cloth industry small in 1337
+fine_cloth_guild,guinea_region,0,Local weaving
+fine_cloth_guild,hindustan_region,2,Cloth and sultanate workshops
+fine_cloth_guild,iberia_region,2,"Catalan woollens, Nasrid silk"
+fine_cloth_guild,indochina_region,1,Cotton cloth
+fine_cloth_guild,indonesia_region,1,Indian cloth imported
+fine_cloth_guild,ireland_region,0,Frieze; local
+fine_cloth_guild,italy_region,3,"Woollens, fustians and silk"
+fine_cloth_guild,japan_region,1,Hemp and court silk
+fine_cloth_guild,khorasan_region,2,"Cotton and silk of Bukhara, Samarkand, Herat"
+fine_cloth_guild,kongo_region,0,Raffia cloth
+fine_cloth_guild,korea_region,1,Hemp and ramie; cotton from 1363
+fine_cloth_guild,maghreb_region,1,Fez and Tlemcen woollens
+fine_cloth_guild,manchuria_region,0,Local
+fine_cloth_guild,mesoamerica_region,1,Cotton mantles and cochineal
+fine_cloth_guild,mongolia_region,0,"Felt, no town craft"
+fine_cloth_guild,north_atlantic_islands_region,0,Vadmal homespun
+fine_cloth_guild,north_china_region,2,"Silk and hemp, Yuan bureaus"
+fine_cloth_guild,north_german_region,2,Flemish-Brabant drapery and Rhenish cloth
+fine_cloth_guild,nubia_region,0,Local cloth
+fine_cloth_guild,persia_region,2,Ilkhanid silks
+fine_cloth_guild,russian_region,0,Local cloth; Flemish cloth imported
+fine_cloth_guild,ruthenia_region,0,Local cloth
+fine_cloth_guild,sahel_region,1,Cotton strip weaving and indigo
+fine_cloth_guild,scandinavian_region,0,Homespun; cloth imported
+fine_cloth_guild,somalia_region,1,Mogadishu cloth
+fine_cloth_guild,south_china_region,1,Cotton and ramie
+fine_cloth_guild,south_german_region,1,Swabian linen
+fine_cloth_guild,steppes_region,0,Cloth imported
+fine_cloth_guild,swahili_coast_region,0,Local cotton weaving
+fine_cloth_guild,tibet_region,0,Woollen pulu
+fine_cloth_guild,ural_region,0,Local
+fine_cloth_guild,west_china_region,1,Sichuan brocade reduced; hemp
+fine_cloth_guild,west_siberia_region,0,No town craft
+fine_cloth_guild,western_india_region,3,"Gujarat and Sindh cottons, indigo"
+fine_cloth_guild,xinjiang_region,1,Oasis cotton
+fine_cloth_guild,zimbabwe_region,0,"Spinning, local"
+furniture_guild,anatolia_region,2,"Seljuk/beylik goldsmiths and carved woodwork (Konya, Birgi); glass thin"
+furniture_guild,andes_region,0,Chimu and Lupaqa metalwork; no wood furniture or glass trade
+furniture_guild,arabia_region,1,"Gulf pearls, Yemeni goldsmiths; Rasulid woodwork; no glass"
+furniture_guild,aridoamerica_region,0,No town crafts of these kinds
+furniture_guild,balkan_region,1,"Byzantine, Ragusan and Serbian goldsmiths; joinery ordinary; Byzantine glass thin"
+furniture_guild,baltic_region,2,Amber paternosters and Hanse goldsmiths; Prussian wainscot and chests; no glass
+furniture_guild,bengal_region,1,Court goldsmiths; carving thin; glass bangles thin
+furniture_guild,carpathia_region,1,Hungarian court goldsmiths on Kremnica gold; joinery thin
+furniture_guild,caucasus_region,1,"Georgian and Armenian goldsmiths, declining under Mongol rule"
+furniture_guild,central_africa_region,0,Copper and iron ornaments only
+furniture_guild,central_america_region,0,"Gold and jade ornaments, thin"
+furniture_guild,central_india_region,1,"Malwa goldsmiths, thin"
+furniture_guild,colombia_region,0,Muisca and Tairona goldwork dense
+furniture_guild,crescent_region,3,"Mamluk Syria: inlaid metal, inlaid wood, enamelled glass"
+furniture_guild,deccan_region,2,"Pearls, gems, temple goldsmiths; teak and temple carving; bead furnaces"
+furniture_guild,east_china_region,2,"Jiangnan gold, jade and joinery in cities; glass thin"
+furniture_guild,east_coast_region,0,"Shell and copper ornaments, not a town craft"
+furniture_guild,egypt_region,3,"Cairo: Mamluk goldsmiths, inlaid woodwork and enamelled glass"
+furniture_guild,ethiopia_region,1,Church crosses and silver; thin
+furniture_guild,france_region,2,"Paris and Midi goldsmiths; huchiers; Normandy, Lorraine and Languedoc glass and stained glass"
+furniture_guild,great_britain_region,1,London goldsmiths; joiners; Wealden glass
+furniture_guild,guinea_region,0,Ife beads and regalia; Ife glass beads
+furniture_guild,hindustan_region,1,"Delhi karkhanas, Punjab goldsmiths; glass bangles thin"
+furniture_guild,iberia_region,2,Nasrid and Catalan goldsmiths; mudejar carpentry; Catalan and Andalusi glass
+furniture_guild,indochina_region,1,Court goldsmiths and carving; no glass
+furniture_guild,indonesia_region,1,Javanese goldwork; carving thin
+furniture_guild,ireland_region,0,Goldsmiths in Dublin only
+furniture_guild,italy_region,2,"Siena, Florence, Venice goldsmiths; cassoni and intarsia; Murano and Tuscan glass"
+furniture_guild,japan_region,2,Sword fittings and metal; carved and lacquered wood
+furniture_guild,khorasan_region,1,"Bukhara, Herat goldsmiths and carving; pre-Timurid, thin"
+furniture_guild,kongo_region,0,Copper and ivory ornaments
+furniture_guild,korea_region,1,Goryeo metalwork at Kaesong; furniture thin
+furniture_guild,maghreb_region,2,"Marinid, Zayyanid, Hafsid goldsmiths; carved cedar; glass thin"
+furniture_guild,manchuria_region,0,Thin
+furniture_guild,mesoamerica_region,0,Mixtec gold and Tepanec goldsmiths
+furniture_guild,mongolia_region,0,Thin
+furniture_guild,north_atlantic_islands_region,0,None
+furniture_guild,north_china_region,1,Dadu imperial workshops; Boshan glass; ordinary elsewhere
+furniture_guild,north_german_region,2,"Cologne, Lubeck goldsmiths; Flemish and Hanseatic joinery; forest glass modest"
+furniture_guild,nubia_region,0,Thin
+furniture_guild,persia_region,1,"Ilkhanid court goldsmiths, Fars inlaid metal; carving; glass thin"
+furniture_guild,russian_region,1,Novgorod and Moscow silversmiths; woodcarving
+furniture_guild,ruthenia_region,0,Thin
+furniture_guild,sahel_region,0,Gold regalia in capitals; thin
+furniture_guild,scandinavian_region,0,Few goldsmiths
+furniture_guild,somalia_region,0,Thin
+furniture_guild,south_china_region,1,"Guangzhou pearls and gems, Hepu pearls; joinery"
+furniture_guild,south_german_region,1,Goldsmiths in residences; joiners; Bohemian and Bavarian forest glass modest
+furniture_guild,steppes_region,0,Golden Horde Sarai goldsmiths and glass; Genoese Kaffa
+furniture_guild,swahili_coast_region,1,"Kilwa gold trade, carved doors"
+furniture_guild,tibet_region,1,Monastic metal and painted furniture
+furniture_guild,ural_region,0,Thin
+furniture_guild,west_china_region,1,"Chengdu and Xi an goldsmiths and joinery, ordinary"
+furniture_guild,west_siberia_region,0,None
+furniture_guild,western_india_region,1,"Cambay beads, Gujarat goldsmiths; carving; glass beads thin"
+furniture_guild,xinjiang_region,0,Khotan jade source
+furniture_guild,zimbabwe_region,0,Gold beads and wire at Great Zimbabwe
+glass_guild,anatolia_region,1,"Seljuk/beylik goldsmiths and carved woodwork (Konya, Birgi); glass thin"
+glass_guild,andes_region,0,Chimu and Lupaqa metalwork; no wood furniture or glass trade
+glass_guild,arabia_region,0,"Gulf pearls, Yemeni goldsmiths; Rasulid woodwork; no glass"
+glass_guild,aridoamerica_region,0,No town crafts of these kinds
+glass_guild,balkan_region,1,"Byzantine, Ragusan and Serbian goldsmiths; joinery ordinary; Byzantine glass thin"
+glass_guild,baltic_region,0,Amber paternosters and Hanse goldsmiths; Prussian wainscot and chests; no glass
+glass_guild,bengal_region,1,Court goldsmiths; carving thin; glass bangles thin
+glass_guild,carpathia_region,0,Hungarian court goldsmiths on Kremnica gold; joinery thin
+glass_guild,caucasus_region,0,"Georgian and Armenian goldsmiths, declining under Mongol rule"
+glass_guild,central_africa_region,0,Copper and iron ornaments only
+glass_guild,central_america_region,0,"Gold and jade ornaments, thin"
+glass_guild,central_india_region,1,"Malwa goldsmiths, thin"
+glass_guild,colombia_region,0,Muisca and Tairona goldwork dense
+glass_guild,crescent_region,3,"Mamluk Syria: inlaid metal, inlaid wood, enamelled glass"
+glass_guild,deccan_region,1,"Pearls, gems, temple goldsmiths; teak and temple carving; bead furnaces"
+glass_guild,east_china_region,1,"Jiangnan gold, jade and joinery in cities; glass thin"
+glass_guild,east_coast_region,0,"Shell and copper ornaments, not a town craft"
+glass_guild,egypt_region,3,"Cairo: Mamluk goldsmiths, inlaid woodwork and enamelled glass"
+glass_guild,ethiopia_region,0,Church crosses and silver; thin
+glass_guild,france_region,2,"Paris and Midi goldsmiths; huchiers; Normandy, Lorraine and Languedoc glass and stained glass"
+glass_guild,great_britain_region,1,London goldsmiths; joiners; Wealden glass
+glass_guild,guinea_region,1,Ife beads and regalia; Ife glass beads
+glass_guild,hindustan_region,1,"Delhi karkhanas, Punjab goldsmiths; glass bangles thin"
+glass_guild,iberia_region,1,Nasrid and Catalan goldsmiths; mudejar carpentry; Catalan and Andalusi glass
+glass_guild,indochina_region,0,Court goldsmiths and carving; no glass
+glass_guild,indonesia_region,0,Javanese goldwork; carving thin
+glass_guild,ireland_region,0,Goldsmiths in Dublin only
+glass_guild,italy_region,2,"Siena, Florence, Venice goldsmiths; cassoni and intarsia; Murano and Tuscan glass"
+glass_guild,japan_region,0,Sword fittings and metal; carved and lacquered wood
+glass_guild,khorasan_region,1,"Bukhara, Herat goldsmiths and carving; pre-Timurid, thin"
+glass_guild,kongo_region,0,Copper and ivory ornaments
+glass_guild,korea_region,0,Goryeo metalwork at Kaesong; furniture thin
+glass_guild,maghreb_region,1,"Marinid, Zayyanid, Hafsid goldsmiths; carved cedar; glass thin"
+glass_guild,manchuria_region,0,Thin
+glass_guild,mesoamerica_region,0,Mixtec gold and Tepanec goldsmiths
+glass_guild,mongolia_region,0,Thin
+glass_guild,north_atlantic_islands_region,0,None
+glass_guild,north_china_region,1,Dadu imperial workshops; Boshan glass; ordinary elsewhere
+glass_guild,north_german_region,1,"Cologne, Lubeck goldsmiths; Flemish and Hanseatic joinery; forest glass modest"
+glass_guild,nubia_region,0,Thin
+glass_guild,persia_region,1,"Ilkhanid court goldsmiths, Fars inlaid metal; carving; glass thin"
+glass_guild,russian_region,0,Novgorod and Moscow silversmiths; woodcarving
+glass_guild,ruthenia_region,0,Thin
+glass_guild,sahel_region,0,Gold regalia in capitals; thin
+glass_guild,scandinavian_region,0,Few goldsmiths
+glass_guild,somalia_region,0,Thin
+glass_guild,south_china_region,0,"Guangzhou pearls and gems, Hepu pearls; joinery"
+glass_guild,south_german_region,1,Goldsmiths in residences; joiners; Bohemian and Bavarian forest glass modest
+glass_guild,steppes_region,1,Golden Horde Sarai goldsmiths and glass; Genoese Kaffa
+glass_guild,swahili_coast_region,0,"Kilwa gold trade, carved doors"
+glass_guild,tibet_region,0,Monastic metal and painted furniture
+glass_guild,ural_region,0,Thin
+glass_guild,west_china_region,0,"Chengdu and Xi an goldsmiths and joinery, ordinary"
+glass_guild,west_siberia_region,0,None
+glass_guild,western_india_region,1,"Cambay beads, Gujarat goldsmiths; carving; glass beads thin"
+glass_guild,xinjiang_region,0,Khotan jade source
+glass_guild,zimbabwe_region,0,Gold beads and wire at Great Zimbabwe
+jewelry_guild,anatolia_region,2,"Seljuk/beylik goldsmiths and carved woodwork (Konya, Birgi); glass thin"
+jewelry_guild,andes_region,2,Chimu and Lupaqa metalwork; no wood furniture or glass trade
+jewelry_guild,arabia_region,2,"Gulf pearls, Yemeni goldsmiths; Rasulid woodwork; no glass"
+jewelry_guild,aridoamerica_region,0,No town crafts of these kinds
+jewelry_guild,balkan_region,2,"Byzantine, Ragusan and Serbian goldsmiths; joinery ordinary; Byzantine glass thin"
+jewelry_guild,baltic_region,1,Amber paternosters and Hanse goldsmiths; Prussian wainscot and chests; no glass
+jewelry_guild,bengal_region,2,Court goldsmiths; carving thin; glass bangles thin
+jewelry_guild,carpathia_region,2,Hungarian court goldsmiths on Kremnica gold; joinery thin
+jewelry_guild,caucasus_region,2,"Georgian and Armenian goldsmiths, declining under Mongol rule"
+jewelry_guild,central_africa_region,1,Copper and iron ornaments only
+jewelry_guild,central_america_region,1,"Gold and jade ornaments, thin"
+jewelry_guild,central_india_region,1,"Malwa goldsmiths, thin"
+jewelry_guild,colombia_region,3,Muisca and Tairona goldwork dense
+jewelry_guild,crescent_region,3,"Mamluk Syria: inlaid metal, inlaid wood, enamelled glass"
+jewelry_guild,deccan_region,2,"Pearls, gems, temple goldsmiths; teak and temple carving; bead furnaces"
+jewelry_guild,east_china_region,2,"Jiangnan gold, jade and joinery in cities; glass thin"
+jewelry_guild,east_coast_region,0,"Shell and copper ornaments, not a town craft"
+jewelry_guild,egypt_region,3,"Cairo: Mamluk goldsmiths, inlaid woodwork and enamelled glass"
+jewelry_guild,ethiopia_region,1,Church crosses and silver; thin
+jewelry_guild,france_region,2,"Paris and Midi goldsmiths; huchiers; Normandy, Lorraine and Languedoc glass and stained glass"
+jewelry_guild,great_britain_region,1,London goldsmiths; joiners; Wealden glass
+jewelry_guild,guinea_region,1,Ife beads and regalia; Ife glass beads
+jewelry_guild,hindustan_region,2,"Delhi karkhanas, Punjab goldsmiths; glass bangles thin"
+jewelry_guild,iberia_region,2,Nasrid and Catalan goldsmiths; mudejar carpentry; Catalan and Andalusi glass
+jewelry_guild,indochina_region,1,Court goldsmiths and carving; no glass
+jewelry_guild,indonesia_region,2,Javanese goldwork; carving thin
+jewelry_guild,ireland_region,1,Goldsmiths in Dublin only
+jewelry_guild,italy_region,3,"Siena, Florence, Venice goldsmiths; cassoni and intarsia; Murano and Tuscan glass"
+jewelry_guild,japan_region,1,Sword fittings and metal; carved and lacquered wood
+jewelry_guild,khorasan_region,1,"Bukhara, Herat goldsmiths and carving; pre-Timurid, thin"
+jewelry_guild,kongo_region,1,Copper and ivory ornaments
+jewelry_guild,korea_region,1,Goryeo metalwork at Kaesong; furniture thin
+jewelry_guild,maghreb_region,2,"Marinid, Zayyanid, Hafsid goldsmiths; carved cedar; glass thin"
+jewelry_guild,manchuria_region,1,Thin
+jewelry_guild,mesoamerica_region,2,Mixtec gold and Tepanec goldsmiths
+jewelry_guild,mongolia_region,1,Thin
+jewelry_guild,north_atlantic_islands_region,0,None
+jewelry_guild,north_china_region,1,Dadu imperial workshops; Boshan glass; ordinary elsewhere
+jewelry_guild,north_german_region,2,"Cologne, Lubeck goldsmiths; Flemish and Hanseatic joinery; forest glass modest"
+jewelry_guild,nubia_region,1,Thin
+jewelry_guild,persia_region,2,"Ilkhanid court goldsmiths, Fars inlaid metal; carving; glass thin"
+jewelry_guild,russian_region,1,Novgorod and Moscow silversmiths; woodcarving
+jewelry_guild,ruthenia_region,1,Thin
+jewelry_guild,sahel_region,1,Gold regalia in capitals; thin
+jewelry_guild,scandinavian_region,1,Few goldsmiths
+jewelry_guild,somalia_region,1,Thin
+jewelry_guild,south_china_region,1,"Guangzhou pearls and gems, Hepu pearls; joinery"
+jewelry_guild,south_german_region,1,Goldsmiths in residences; joiners; Bohemian and Bavarian forest glass modest
+jewelry_guild,steppes_region,2,Golden Horde Sarai goldsmiths and glass; Genoese Kaffa
+jewelry_guild,swahili_coast_region,1,"Kilwa gold trade, carved doors"
+jewelry_guild,tibet_region,1,Monastic metal and painted furniture
+jewelry_guild,ural_region,1,Thin
+jewelry_guild,west_china_region,1,"Chengdu and Xi an goldsmiths and joinery, ordinary"
+jewelry_guild,west_siberia_region,0,None
+jewelry_guild,western_india_region,2,"Cambay beads, Gujarat goldsmiths; carving; glass beads thin"
+jewelry_guild,xinjiang_region,1,Khotan jade source
+jewelry_guild,zimbabwe_region,1,Gold beads and wire at Great Zimbabwe
+mason,anatolia_region,3,Ahi tanners strong; Seljuk-Ottoman stonework; few naval yards
+mason,andes_region,2,No hide tanning trade; Chimú pottery and adobe building
+mason,arabia_region,1,Yemeni leather; Aden ship repair
+mason,aridoamerica_region,0,Village pottery only
+mason,balkan_region,2,Byzantine and Balkan crafts; Venetian and Ragusan ports
+mason,baltic_region,3,"Brick Gothic towns; naval stores ports (Danzig, Riga)"
+mason,bengal_region,2,Ordinary leather and pottery; river and coastal shipbuilding
+mason,carpathia_region,2,Ordinary town crafts
+mason,caucasus_region,2,Armenian and Georgian stone builders
+mason,central_africa_region,0,Village crafts
+mason,central_america_region,1,Maya pottery
+mason,central_india_region,3,Stone temple and fort builders
+mason,colombia_region,1,Muisca and Tairona pottery
+mason,crescent_region,3,Syrian and Iraqi tanning; Mamluk stone
+mason,deccan_region,3,Temple masons; Malabar coir and shipbuilding
+mason,east_china_region,2,"Dense kilns (Longquan, Jizhou); major shipbuilding ports"
+mason,east_coast_region,0,Mississippian pottery
+mason,egypt_region,3,Fustat potteries; Mamluk building boom
+mason,ethiopia_region,1,Leather common; rock churches past their peak
+mason,france_region,3,Caen and Paris stone; Saintonge pottery; Clos des Galées
+mason,great_britain_region,2,Cordwainers and masons; ordinary shipbuilding
+mason,guinea_region,1,Ife-Benin terracotta and pottery
+mason,hindustan_region,3,Tughluq building; Punjab leather
+mason,iberia_region,2,Cordovan leather; lustre and tin-glazed ware; atarazanas
+mason,indochina_region,2,Vietnamese and Thai kilns; temple builders
+mason,indonesia_region,2,Majapahit brick and terracotta; jong shipbuilding
+mason,ireland_region,1,Hides exported raw
+mason,italy_region,3,Pisa leather; maiolica arcaica; marble; arsenals
+mason,japan_region,1,"Kilns (Seto, Bizen, Tokoname) lie outside the listed towns"
+mason,khorasan_region,2,Transoxianan crafts before Timur
+mason,kongo_region,0,Village crafts
+mason,korea_region,1,Goryeo celadon in decline
+mason,maghreb_region,2,Moroccan leather; Hafsid and Marinid ports
+mason,manchuria_region,1,Hide-working peoples
+mason,mesoamerica_region,2,No tanning; strong pottery and stone building
+mason,mongolia_region,0,"Nomadic leather, little town craft"
+mason,north_atlantic_islands_region,0,Household crafts
+mason,north_china_region,2,Cizhou and Jun kilns; Dadu building
+mason,north_german_region,2,Rhenish stoneware; Hanseatic shipbuilding
+mason,nubia_region,0,Village crafts
+mason,persia_region,3,Ilkhanid brick and tile building; Kashan lustre ending
+mason,russian_region,1,Novgorod leather; little stone building
+mason,ruthenia_region,1,Ordinary crafts
+mason,sahel_region,1,Saharan leather; earth masons
+mason,scandinavian_region,1,Gotland stone; shipbuilding and tar
+mason,somalia_region,1,Coral-stone building in Mogadishu
+mason,south_china_region,2,Guangzhou shipbuilding
+mason,south_german_region,2,Cathedral lodges; ordinary crafts
+mason,steppes_region,1,Golden Horde leather and fritware; Genoese Kaffa
+mason,swahili_coast_region,2,Coral-stone towns; mtepe ships
+mason,tibet_region,1,Monastic building
+mason,ural_region,0,Bulghar leather
+mason,west_china_region,2,Yaozhou kilns; Sichuan river boats
+mason,west_siberia_region,0,Hunting peoples
+mason,western_india_region,3,Gujarat leather export; stone carvers; Cambay ships
+mason,xinjiang_region,1,Oasis crafts
+mason,zimbabwe_region,2,Great Zimbabwe stone walling
+naval_supplies_guild,anatolia_region,1,Ahi tanners strong; Seljuk-Ottoman stonework; few naval yards
+naval_supplies_guild,andes_region,0,No hide tanning trade; Chimú pottery and adobe building
+naval_supplies_guild,arabia_region,1,Yemeni leather; Aden ship repair
+naval_supplies_guild,aridoamerica_region,0,Village pottery only
+naval_supplies_guild,balkan_region,2,Byzantine and Balkan crafts; Venetian and Ragusan ports
+naval_supplies_guild,baltic_region,3,"Brick Gothic towns; naval stores ports (Danzig, Riga)"
+naval_supplies_guild,bengal_region,2,Ordinary leather and pottery; river and coastal shipbuilding
+naval_supplies_guild,carpathia_region,0,Ordinary town crafts
+naval_supplies_guild,caucasus_region,0,Armenian and Georgian stone builders
+naval_supplies_guild,central_africa_region,0,Village crafts
+naval_supplies_guild,central_america_region,0,Maya pottery
+naval_supplies_guild,central_india_region,0,Stone temple and fort builders
+naval_supplies_guild,colombia_region,0,Muisca and Tairona pottery
+naval_supplies_guild,crescent_region,1,Syrian and Iraqi tanning; Mamluk stone
+naval_supplies_guild,deccan_region,2,Temple masons; Malabar coir and shipbuilding
+naval_supplies_guild,east_china_region,3,"Dense kilns (Longquan, Jizhou); major shipbuilding ports"
+naval_supplies_guild,east_coast_region,0,Mississippian pottery
+naval_supplies_guild,egypt_region,1,Fustat potteries; Mamluk building boom
+naval_supplies_guild,ethiopia_region,0,Leather common; rock churches past their peak
+naval_supplies_guild,france_region,1,Caen and Paris stone; Saintonge pottery; Clos des Galées
+naval_supplies_guild,great_britain_region,2,Cordwainers and masons; ordinary shipbuilding
+naval_supplies_guild,guinea_region,0,Ife-Benin terracotta and pottery
+naval_supplies_guild,hindustan_region,0,Tughluq building; Punjab leather
+naval_supplies_guild,iberia_region,2,Cordovan leather; lustre and tin-glazed ware; atarazanas
+naval_supplies_guild,indochina_region,1,Vietnamese and Thai kilns; temple builders
+naval_supplies_guild,indonesia_region,2,Majapahit brick and terracotta; jong shipbuilding
+naval_supplies_guild,ireland_region,1,Hides exported raw
+naval_supplies_guild,italy_region,2,Pisa leather; maiolica arcaica; marble; arsenals
+naval_supplies_guild,japan_region,1,"Kilns (Seto, Bizen, Tokoname) lie outside the listed towns"
+naval_supplies_guild,khorasan_region,0,Transoxianan crafts before Timur
+naval_supplies_guild,kongo_region,0,Village crafts
+naval_supplies_guild,korea_region,1,Goryeo celadon in decline
+naval_supplies_guild,maghreb_region,2,Moroccan leather; Hafsid and Marinid ports
+naval_supplies_guild,manchuria_region,0,Hide-working peoples
+naval_supplies_guild,mesoamerica_region,0,No tanning; strong pottery and stone building
+naval_supplies_guild,mongolia_region,0,"Nomadic leather, little town craft"
+naval_supplies_guild,north_atlantic_islands_region,1,Household crafts
+naval_supplies_guild,north_china_region,1,Cizhou and Jun kilns; Dadu building
+naval_supplies_guild,north_german_region,3,Rhenish stoneware; Hanseatic shipbuilding
+naval_supplies_guild,nubia_region,0,Village crafts
+naval_supplies_guild,persia_region,1,Ilkhanid brick and tile building; Kashan lustre ending
+naval_supplies_guild,russian_region,1,Novgorod leather; little stone building
+naval_supplies_guild,ruthenia_region,0,Ordinary crafts
+naval_supplies_guild,sahel_region,0,Saharan leather; earth masons
+naval_supplies_guild,scandinavian_region,2,Gotland stone; shipbuilding and tar
+naval_supplies_guild,somalia_region,1,Coral-stone building in Mogadishu
+naval_supplies_guild,south_china_region,3,Guangzhou shipbuilding
+naval_supplies_guild,south_german_region,0,Cathedral lodges; ordinary crafts
+naval_supplies_guild,steppes_region,1,Golden Horde leather and fritware; Genoese Kaffa
+naval_supplies_guild,swahili_coast_region,1,Coral-stone towns; mtepe ships
+naval_supplies_guild,tibet_region,0,Monastic building
+naval_supplies_guild,ural_region,0,Bulghar leather
+naval_supplies_guild,west_china_region,1,Yaozhou kilns; Sichuan river boats
+naval_supplies_guild,west_siberia_region,0,Hunting peoples
+naval_supplies_guild,western_india_region,2,Gujarat leather export; stone carvers; Cambay ships
+naval_supplies_guild,xinjiang_region,0,Oasis crafts
+naval_supplies_guild,zimbabwe_region,0,Great Zimbabwe stone walling
+paper_guild,anatolia_region,1,Paper imported from Syria and Iran; madrasa copying in Seljuk/beylik towns.
+paper_guild,andes_region,0,No paper or books; records on khipu.
+paper_guild,arabia_region,1,Yemeni paper and Rasulid books; Hejaz copying; Gulf thin.
+paper_guild,aridoamerica_region,0,No book culture.
+paper_guild,balkan_region,1,"No paper mills (Italian and Syrian imports); Byzantine, Bulgarian and Serbian monastic copying."
+paper_guild,baltic_region,0,Parchment copying in cathedral towns; no paper making.
+paper_guild,bengal_region,0,Palm-leaf copying; paper unknown as a craft.
+paper_guild,carpathia_region,0,Hungarian court and church copying; no paper making.
+paper_guild,caucasus_region,0,"Armenian and Georgian monastic scriptoria, parchment and imported paper."
+paper_guild,central_africa_region,0,No book craft.
+paper_guild,central_america_region,0,Maya book tradition thin south of Yucatan.
+paper_guild,central_india_region,0,"Jain and Brahmin copying, palm leaf and some paper."
+paper_guild,colombia_region,0,No book craft.
+paper_guild,crescent_region,2,"Syrian paper (Damascus, Hama, Aleppo) and Iraqi Baghdadi paper; Mamluk and Ilkhanid copying."
+paper_guild,deccan_region,0,Palm-leaf temple and matha copying.
+paper_guild,east_china_region,3,"Densest paper and printing districts of the world: Xuan, Huizhou, Shaoxing, Fujian and Jiangxi bamboo paper; Jianyang, Hangzhou, Suzhou printing."
+paper_guild,east_coast_region,0,No book craft.
+paper_guild,egypt_region,2,Egyptian paper making and Mamluk Cairo book production.
+paper_guild,ethiopia_region,1,Parchment church books in monasteries.
+paper_guild,france_region,1,"No paper mills before Troyes 1348; parchment and the Paris, Avignon, Montpellier book trades."
+paper_guild,great_britain_region,0,"No paper mills (first 1495); Oxford, London, East Anglian book production."
+paper_guild,guinea_region,0,No book craft.
+paper_guild,hindustan_region,1,Sultanate paper at Delhi; Sanskrit and Persian copying.
+paper_guild,iberia_region,2,"Valencian (Xativa) and Nasrid paper; university, chancery, Jewish and Andalusi copying."
+paper_guild,indochina_region,1,"Paper villages in Dai Viet, palm-leaf and folded paper books elsewhere."
+paper_guild,indonesia_region,0,Lontar and bark-paper (dluwang) copying in Java.
+paper_guild,ireland_region,0,"Gaelic bardic manuscript schools, parchment."
+paper_guild,italy_region,2,"Fabriano, Amalfi, Bologna, Padua paper; university and commercial book trade in Bologna, Florence, Padua, Naples."
+paper_guild,japan_region,2,Washi provinces and Kyoto/Kamakura Gozan printing and copying.
+paper_guild,khorasan_region,2,Samarkand and Bukhara paper; copying in Herat and Bukhara.
+paper_guild,kongo_region,0,No book craft.
+paper_guild,korea_region,2,Goryeo hanji and Buddhist printing and copying.
+paper_guild,maghreb_region,2,"Fez, Tlemcen, Tunis paper and madrasa copying."
+paper_guild,manchuria_region,0,Little book craft.
+paper_guild,mesoamerica_region,1,"Amatl bark paper and painted codices (Mixtec, Maya, Nahua), thin and elite."
+paper_guild,mongolia_region,0,Court scribes only.
+paper_guild,north_atlantic_islands_region,0,Icelandic saga and law manuscripts at their peak.
+paper_guild,north_china_region,2,"Hebei/Shanxi mulberry paper and Pingyang, Dadu printing."
+paper_guild,north_german_region,0,No paper making before 1390; monastic and urban parchment copying.
+paper_guild,nubia_region,0,Late Nubian church copying.
+paper_guild,persia_region,2,Ilkhanid Tabriz and Injuid Shiraz paper and royal book production.
+paper_guild,russian_region,1,Parchment copying in sees and monasteries; paper imported.
+paper_guild,ruthenia_region,0,Monastic copying.
+paper_guild,sahel_region,0,"Arabic copying in Timbuktu and Kanem, paper imported."
+paper_guild,scandinavian_region,0,Cathedral and chancery copying.
+paper_guild,somalia_region,0,Little book craft.
+paper_guild,south_china_region,1,"Bamboo paper in the hills, minor printing."
+paper_guild,south_german_region,0,"No paper mills before 1390; abbey scriptoria, Prague court."
+paper_guild,steppes_region,0,Golden Horde chancery only.
+paper_guild,swahili_coast_region,0,Arabic literacy without a book craft.
+paper_guild,tibet_region,1,Monastic books on local Daphne paper.
+paper_guild,ural_region,0,
+paper_guild,west_china_region,1,Sichuan paper and printing reduced after the Mongol conquest.
+paper_guild,west_siberia_region,0,
+paper_guild,western_india_region,1,Gujarat Jain manuscripts on paper and palm leaf.
+paper_guild,xinjiang_region,1,Uyghur paper and block printing at Turfan.
+paper_guild,zimbabwe_region,0,No book craft.
+pottery_guild,anatolia_region,2,Ahi tanners strong; Seljuk-Ottoman stonework; few naval yards
+pottery_guild,andes_region,2,No hide tanning trade; Chimú pottery and adobe building
+pottery_guild,arabia_region,1,Yemeni leather; Aden ship repair
+pottery_guild,aridoamerica_region,1,Village pottery only
+pottery_guild,balkan_region,2,Byzantine and Balkan crafts; Venetian and Ragusan ports
+pottery_guild,baltic_region,2,"Brick Gothic towns; naval stores ports (Danzig, Riga)"
+pottery_guild,bengal_region,2,Ordinary leather and pottery; river and coastal shipbuilding
+pottery_guild,carpathia_region,2,Ordinary town crafts
+pottery_guild,caucasus_region,1,Armenian and Georgian stone builders
+pottery_guild,central_africa_region,1,Village crafts
+pottery_guild,central_america_region,2,Maya pottery
+pottery_guild,central_india_region,1,Stone temple and fort builders
+pottery_guild,colombia_region,2,Muisca and Tairona pottery
+pottery_guild,crescent_region,2,Syrian and Iraqi tanning; Mamluk stone
+pottery_guild,deccan_region,2,Temple masons; Malabar coir and shipbuilding
+pottery_guild,east_china_region,3,"Dense kilns (Longquan, Jizhou); major shipbuilding ports"
+pottery_guild,east_coast_region,1,Mississippian pottery
+pottery_guild,egypt_region,3,Fustat potteries; Mamluk building boom
+pottery_guild,ethiopia_region,1,Leather common; rock churches past their peak
+pottery_guild,france_region,2,Caen and Paris stone; Saintonge pottery; Clos des Galées
+pottery_guild,great_britain_region,2,Cordwainers and masons; ordinary shipbuilding
+pottery_guild,guinea_region,2,Ife-Benin terracotta and pottery
+pottery_guild,hindustan_region,2,Tughluq building; Punjab leather
+pottery_guild,iberia_region,3,Cordovan leather; lustre and tin-glazed ware; atarazanas
+pottery_guild,indochina_region,2,Vietnamese and Thai kilns; temple builders
+pottery_guild,indonesia_region,2,Majapahit brick and terracotta; jong shipbuilding
+pottery_guild,ireland_region,1,Hides exported raw
+pottery_guild,italy_region,2,Pisa leather; maiolica arcaica; marble; arsenals
+pottery_guild,japan_region,1,"Kilns (Seto, Bizen, Tokoname) lie outside the listed towns"
+pottery_guild,khorasan_region,2,Transoxianan crafts before Timur
+pottery_guild,kongo_region,1,Village crafts
+pottery_guild,korea_region,2,Goryeo celadon in decline
+pottery_guild,maghreb_region,2,Moroccan leather; Hafsid and Marinid ports
+pottery_guild,manchuria_region,1,Hide-working peoples
+pottery_guild,mesoamerica_region,2,No tanning; strong pottery and stone building
+pottery_guild,mongolia_region,0,"Nomadic leather, little town craft"
+pottery_guild,north_atlantic_islands_region,0,Household crafts
+pottery_guild,north_china_region,3,Cizhou and Jun kilns; Dadu building
+pottery_guild,north_german_region,2,Rhenish stoneware; Hanseatic shipbuilding
+pottery_guild,nubia_region,1,Village crafts
+pottery_guild,persia_region,2,Ilkhanid brick and tile building; Kashan lustre ending
+pottery_guild,russian_region,1,Novgorod leather; little stone building
+pottery_guild,ruthenia_region,1,Ordinary crafts
+pottery_guild,sahel_region,1,Saharan leather; earth masons
+pottery_guild,scandinavian_region,1,Gotland stone; shipbuilding and tar
+pottery_guild,somalia_region,1,Coral-stone building in Mogadishu
+pottery_guild,south_china_region,2,Guangzhou shipbuilding
+pottery_guild,south_german_region,2,Cathedral lodges; ordinary crafts
+pottery_guild,steppes_region,1,Golden Horde leather and fritware; Genoese Kaffa
+pottery_guild,swahili_coast_region,1,Coral-stone towns; mtepe ships
+pottery_guild,tibet_region,1,Monastic building
+pottery_guild,ural_region,1,Bulghar leather
+pottery_guild,west_china_region,2,Yaozhou kilns; Sichuan river boats
+pottery_guild,west_siberia_region,0,Hunting peoples
+pottery_guild,western_india_region,1,Gujarat leather export; stone carvers; Cambay ships
+pottery_guild,xinjiang_region,1,Oasis crafts
+pottery_guild,zimbabwe_region,1,Great Zimbabwe stone walling
+scriptorium,anatolia_region,1,Paper imported from Syria and Iran; madrasa copying in Seljuk/beylik towns.
+scriptorium,andes_region,0,No paper or books; records on khipu.
+scriptorium,arabia_region,1,Yemeni paper and Rasulid books; Hejaz copying; Gulf thin.
+scriptorium,aridoamerica_region,0,No book culture.
+scriptorium,balkan_region,2,"No paper mills (Italian and Syrian imports); Byzantine, Bulgarian and Serbian monastic copying."
+scriptorium,baltic_region,1,Parchment copying in cathedral towns; no paper making.
+scriptorium,bengal_region,1,Palm-leaf copying; paper unknown as a craft.
+scriptorium,carpathia_region,1,Hungarian court and church copying; no paper making.
+scriptorium,caucasus_region,2,"Armenian and Georgian monastic scriptoria, parchment and imported paper."
+scriptorium,central_africa_region,0,No book craft.
+scriptorium,central_america_region,0,Maya book tradition thin south of Yucatan.
+scriptorium,central_india_region,1,"Jain and Brahmin copying, palm leaf and some paper."
+scriptorium,colombia_region,0,No book craft.
+scriptorium,crescent_region,2,"Syrian paper (Damascus, Hama, Aleppo) and Iraqi Baghdadi paper; Mamluk and Ilkhanid copying."
+scriptorium,deccan_region,1,Palm-leaf temple and matha copying.
+scriptorium,east_china_region,3,"Densest paper and printing districts of the world: Xuan, Huizhou, Shaoxing, Fujian and Jiangxi bamboo paper; Jianyang, Hangzhou, Suzhou printing."
+scriptorium,east_coast_region,0,No book craft.
+scriptorium,egypt_region,3,Egyptian paper making and Mamluk Cairo book production.
+scriptorium,ethiopia_region,1,Parchment church books in monasteries.
+scriptorium,france_region,2,"No paper mills before Troyes 1348; parchment and the Paris, Avignon, Montpellier book trades."
+scriptorium,great_britain_region,2,"No paper mills (first 1495); Oxford, London, East Anglian book production."
+scriptorium,guinea_region,0,No book craft.
+scriptorium,hindustan_region,2,Sultanate paper at Delhi; Sanskrit and Persian copying.
+scriptorium,iberia_region,2,"Valencian (Xativa) and Nasrid paper; university, chancery, Jewish and Andalusi copying."
+scriptorium,indochina_region,1,"Paper villages in Dai Viet, palm-leaf and folded paper books elsewhere."
+scriptorium,indonesia_region,1,Lontar and bark-paper (dluwang) copying in Java.
+scriptorium,ireland_region,1,"Gaelic bardic manuscript schools, parchment."
+scriptorium,italy_region,2,"Fabriano, Amalfi, Bologna, Padua paper; university and commercial book trade in Bologna, Florence, Padua, Naples."
+scriptorium,japan_region,2,Washi provinces and Kyoto/Kamakura Gozan printing and copying.
+scriptorium,khorasan_region,1,Samarkand and Bukhara paper; copying in Herat and Bukhara.
+scriptorium,kongo_region,0,No book craft.
+scriptorium,korea_region,2,Goryeo hanji and Buddhist printing and copying.
+scriptorium,maghreb_region,2,"Fez, Tlemcen, Tunis paper and madrasa copying."
+scriptorium,manchuria_region,0,Little book craft.
+scriptorium,mesoamerica_region,1,"Amatl bark paper and painted codices (Mixtec, Maya, Nahua), thin and elite."
+scriptorium,mongolia_region,1,Court scribes only.
+scriptorium,north_atlantic_islands_region,2,Icelandic saga and law manuscripts at their peak.
+scriptorium,north_china_region,2,"Hebei/Shanxi mulberry paper and Pingyang, Dadu printing."
+scriptorium,north_german_region,1,No paper making before 1390; monastic and urban parchment copying.
+scriptorium,nubia_region,1,Late Nubian church copying.
+scriptorium,persia_region,2,Ilkhanid Tabriz and Injuid Shiraz paper and royal book production.
+scriptorium,russian_region,1,Parchment copying in sees and monasteries; paper imported.
+scriptorium,ruthenia_region,1,Monastic copying.
+scriptorium,sahel_region,1,"Arabic copying in Timbuktu and Kanem, paper imported."
+scriptorium,scandinavian_region,1,Cathedral and chancery copying.
+scriptorium,somalia_region,0,Little book craft.
+scriptorium,south_china_region,1,"Bamboo paper in the hills, minor printing."
+scriptorium,south_german_region,1,"No paper mills before 1390; abbey scriptoria, Prague court."
+scriptorium,steppes_region,0,Golden Horde chancery only.
+scriptorium,swahili_coast_region,0,Arabic literacy without a book craft.
+scriptorium,tibet_region,2,Monastic books on local Daphne paper.
+scriptorium,ural_region,0,
+scriptorium,west_china_region,1,Sichuan paper and printing reduced after the Mongol conquest.
+scriptorium,west_siberia_region,0,
+scriptorium,western_india_region,2,Gujarat Jain manuscripts on paper and palm leaf.
+scriptorium,xinjiang_region,1,Uyghur paper and block printing at Turfan.
+scriptorium,zimbabwe_region,0,No book craft.
+tannery,anatolia_region,3,Ahi tanners strong; Seljuk-Ottoman stonework; few naval yards
+tannery,andes_region,0,No hide tanning trade; Chimú pottery and adobe building
+tannery,arabia_region,2,Yemeni leather; Aden ship repair
+tannery,aridoamerica_region,0,Village pottery only
+tannery,balkan_region,2,Byzantine and Balkan crafts; Venetian and Ragusan ports
+tannery,baltic_region,2,"Brick Gothic towns; naval stores ports (Danzig, Riga)"
+tannery,bengal_region,2,Ordinary leather and pottery; river and coastal shipbuilding
+tannery,carpathia_region,2,Ordinary town crafts
+tannery,caucasus_region,2,Armenian and Georgian stone builders
+tannery,central_africa_region,1,Village crafts
+tannery,central_america_region,0,Maya pottery
+tannery,central_india_region,2,Stone temple and fort builders
+tannery,colombia_region,0,Muisca and Tairona pottery
+tannery,crescent_region,3,Syrian and Iraqi tanning; Mamluk stone
+tannery,deccan_region,2,Temple masons; Malabar coir and shipbuilding
+tannery,east_china_region,2,"Dense kilns (Longquan, Jizhou); major shipbuilding ports"
+tannery,east_coast_region,0,Mississippian pottery
+tannery,egypt_region,2,Fustat potteries; Mamluk building boom
+tannery,ethiopia_region,2,Leather common; rock churches past their peak
+tannery,france_region,2,Caen and Paris stone; Saintonge pottery; Clos des Galées
+tannery,great_britain_region,2,Cordwainers and masons; ordinary shipbuilding
+tannery,guinea_region,1,Ife-Benin terracotta and pottery
+tannery,hindustan_region,2,Tughluq building; Punjab leather
+tannery,iberia_region,3,Cordovan leather; lustre and tin-glazed ware; atarazanas
+tannery,indochina_region,1,Vietnamese and Thai kilns; temple builders
+tannery,indonesia_region,1,Majapahit brick and terracotta; jong shipbuilding
+tannery,ireland_region,1,Hides exported raw
+tannery,italy_region,3,Pisa leather; maiolica arcaica; marble; arsenals
+tannery,japan_region,1,"Kilns (Seto, Bizen, Tokoname) lie outside the listed towns"
+tannery,khorasan_region,2,Transoxianan crafts before Timur
+tannery,kongo_region,1,Village crafts
+tannery,korea_region,1,Goryeo celadon in decline
+tannery,maghreb_region,3,Moroccan leather; Hafsid and Marinid ports
+tannery,manchuria_region,2,Hide-working peoples
+tannery,mesoamerica_region,0,No tanning; strong pottery and stone building
+tannery,mongolia_region,1,"Nomadic leather, little town craft"
+tannery,north_atlantic_islands_region,1,Household crafts
+tannery,north_china_region,2,Cizhou and Jun kilns; Dadu building
+tannery,north_german_region,2,Rhenish stoneware; Hanseatic shipbuilding
+tannery,nubia_region,1,Village crafts
+tannery,persia_region,2,Ilkhanid brick and tile building; Kashan lustre ending
+tannery,russian_region,2,Novgorod leather; little stone building
+tannery,ruthenia_region,2,Ordinary crafts
+tannery,sahel_region,2,Saharan leather; earth masons
+tannery,scandinavian_region,1,Gotland stone; shipbuilding and tar
+tannery,somalia_region,1,Coral-stone building in Mogadishu
+tannery,south_china_region,2,Guangzhou shipbuilding
+tannery,south_german_region,2,Cathedral lodges; ordinary crafts
+tannery,steppes_region,2,Golden Horde leather and fritware; Genoese Kaffa
+tannery,swahili_coast_region,0,Coral-stone towns; mtepe ships
+tannery,tibet_region,1,Monastic building
+tannery,ural_region,2,Bulghar leather
+tannery,west_china_region,2,Yaozhou kilns; Sichuan river boats
+tannery,west_siberia_region,1,Hunting peoples
+tannery,western_india_region,3,Gujarat leather export; stone carvers; Cambay ships
+tannery,xinjiang_region,2,Oasis crafts
+tannery,zimbabwe_region,0,Great Zimbabwe stone walling
+tools_guild,anatolia_region,2,Anatolian beylik towns kept armourers and smiths; no export centre.
+tools_guild,andes_region,1,"Chimú and highland bronze/copper metallurgy, little town craft; no iron."
+tools_guild,arabia_region,1,Yemeni sword tradition; Hejaz and Gulf thin.
+tools_guild,aridoamerica_region,0,No metal craft.
+tools_guild,balkan_region,1,"Byzantine, Serbian and Bulgarian towns with ordinary smiths; arms mostly imported."
+tools_guild,baltic_region,2,Teutonic and Polish towns with armourers and smiths.
+tools_guild,bengal_region,2,Sultanate armourers and smiths in the big cities.
+tools_guild,carpathia_region,2,Hungarian towns with smiths using Upper Hungarian and Transylvanian iron; arms thin.
+tools_guild,caucasus_region,1,Georgian and mountain armourers (Kubachi not listed).
+tools_guild,central_africa_region,1,"Village smiths, thin town craft."
+tools_guild,central_america_region,1,Copper working thin; no iron.
+tools_guild,central_india_region,2,"Rajput and sultanate armourers, iron tradition of Malwa."
+tools_guild,colombia_region,0,"Goldwork only (jewelry, not tools or arms)."
+tools_guild,crescent_region,3,"Damascus, Aleppo, Mosul: dense metal crafts under the Mamluks."
+tools_guild,deccan_region,2,Wootz steel belt of Telangana and the Tamil south; armourers in every court town.
+tools_guild,east_china_region,2,Lower Yangzi and Fujian iron wares; arms are state workshops in few cities.
+tools_guild,east_coast_region,0,No metal craft beyond cold-worked copper.
+tools_guild,egypt_region,3,Cairo dominates arms and metal wares.
+tools_guild,ethiopia_region,1,Smiths a low-status caste; thin town craft.
+tools_guild,france_region,2,"Every town had armourers and smiths; Paris leads, no Milan-like export centre."
+tools_guild,great_britain_region,2,"London leads; smiths and bowyers everywhere, iron wares from Dean and Weald."
+tools_guild,guinea_region,2,"Yoruba, Benin and Igbo smiths; tools more than arms."
+tools_guild,hindustan_region,2,Tughluq Delhi's karkhanas and frontier armourers.
+tools_guild,iberia_region,2,Toledo and Granada blades; Basque and Catalan iron.
+tools_guild,indochina_region,1,Court arms workshops; thin town craft.
+tools_guild,indonesia_region,1,Javanese kris smithing at Majapahit.
+tools_guild,ireland_region,1,Ordinary smiths in Anglo-Irish towns.
+tools_guild,italy_region,2,"Lombardy, Tuscany, Genoa and Venice: dense arms crafts; tools centred in Lombardy."
+tools_guild,japan_region,2,Sword schools in every major province.
+tools_guild,khorasan_region,2,"Herat, Bukhara, Samarkand metal crafts."
+tools_guild,kongo_region,2,"Kongo smiths, the smith-king tradition."
+tools_guild,korea_region,2,Goryeo state workshops and iron regions.
+tools_guild,maghreb_region,1,"Fez, Tlemcen, Tunis armourers."
+tools_guild,manchuria_region,1,Liaodong iron; thin elsewhere.
+tools_guild,mesoamerica_region,1,"Tarascan copper-bronze tools; obsidian, not metal, for arms."
+tools_guild,mongolia_region,1,Declining artisan quarter of Karakorum.
+tools_guild,north_atlantic_islands_region,1,Bog iron for farm needs only.
+tools_guild,north_china_region,3,"Shanxi, Hebei, Henan and Xuzhou iron districts: the densest tool craft of Asia."
+tools_guild,north_german_region,3,"Cologne, Meuse, Westphalia, Lübeck: dense metal crafts for the Hanse."
+tools_guild,nubia_region,1,Thin smithing.
+tools_guild,persia_region,2,Ilkhanid and Injuid metal crafts.
+tools_guild,russian_region,2,Novgorod and Tver workshops; smiths in every town.
+tools_guild,ruthenia_region,1,Ordinary smiths after the Mongol devastation.
+tools_guild,sahel_region,2,Numu and Hausa smiths in every town.
+tools_guild,scandinavian_region,2,Swedish osmund iron exported; arms mostly imported from the Hanse.
+tools_guild,somalia_region,1,Thin smithing.
+tools_guild,south_china_region,1,Guangdong iron (Foshan rising); thin elsewhere.
+tools_guild,south_german_region,3,"Nuremberg, Styria, Carinthia, Steyr: iron wares; arms less dense before 1450."
+tools_guild,steppes_region,1,Golden Horde Sarai workshops.
+tools_guild,swahili_coast_region,1,"Village iron smelting, not a town craft."
+tools_guild,tibet_region,1,"Lamellar armourers, thin."
+tools_guild,ural_region,2,Volga Bulgar smiths.
+tools_guild,west_china_region,2,Sichuan and Shaanxi iron wares.
+tools_guild,west_siberia_region,0,No town craft.
+tools_guild,western_india_region,2,Gujarat and Rajput armourers; Cambay trade.
+tools_guild,xinjiang_region,1,Oasis smiths.
+tools_guild,zimbabwe_region,2,"Iron hoes and spearheads, Great Zimbabwe."
+weapon_guild,anatolia_region,2,Anatolian beylik towns kept armourers and smiths; no export centre.
+weapon_guild,andes_region,0,"Chimú and highland bronze/copper metallurgy, little town craft; no iron."
+weapon_guild,arabia_region,1,Yemeni sword tradition; Hejaz and Gulf thin.
+weapon_guild,aridoamerica_region,0,No metal craft.
+weapon_guild,balkan_region,1,"Byzantine, Serbian and Bulgarian towns with ordinary smiths; arms mostly imported."
+weapon_guild,baltic_region,2,Teutonic and Polish towns with armourers and smiths.
+weapon_guild,bengal_region,2,Sultanate armourers and smiths in the big cities.
+weapon_guild,carpathia_region,1,Hungarian towns with smiths using Upper Hungarian and Transylvanian iron; arms thin.
+weapon_guild,caucasus_region,2,Georgian and mountain armourers (Kubachi not listed).
+weapon_guild,central_africa_region,1,"Village smiths, thin town craft."
+weapon_guild,central_america_region,0,Copper working thin; no iron.
+weapon_guild,central_india_region,2,"Rajput and sultanate armourers, iron tradition of Malwa."
+weapon_guild,colombia_region,0,"Goldwork only (jewelry, not tools or arms)."
+weapon_guild,crescent_region,3,"Damascus, Aleppo, Mosul: dense metal crafts under the Mamluks."
+weapon_guild,deccan_region,3,Wootz steel belt of Telangana and the Tamil south; armourers in every court town.
+weapon_guild,east_china_region,1,Lower Yangzi and Fujian iron wares; arms are state workshops in few cities.
+weapon_guild,east_coast_region,0,No metal craft beyond cold-worked copper.
+weapon_guild,egypt_region,3,Cairo dominates arms and metal wares.
+weapon_guild,ethiopia_region,1,Smiths a low-status caste; thin town craft.
+weapon_guild,france_region,2,"Every town had armourers and smiths; Paris leads, no Milan-like export centre."
+weapon_guild,great_britain_region,2,"London leads; smiths and bowyers everywhere, iron wares from Dean and Weald."
+weapon_guild,guinea_region,1,"Yoruba, Benin and Igbo smiths; tools more than arms."
+weapon_guild,hindustan_region,3,Tughluq Delhi's karkhanas and frontier armourers.
+weapon_guild,iberia_region,2,Toledo and Granada blades; Basque and Catalan iron.
+weapon_guild,indochina_region,1,Court arms workshops; thin town craft.
+weapon_guild,indonesia_region,2,Javanese kris smithing at Majapahit.
+weapon_guild,ireland_region,1,Ordinary smiths in Anglo-Irish towns.
+weapon_guild,italy_region,3,"Lombardy, Tuscany, Genoa and Venice: dense arms crafts; tools centred in Lombardy."
+weapon_guild,japan_region,3,Sword schools in every major province.
+weapon_guild,khorasan_region,2,"Herat, Bukhara, Samarkand metal crafts."
+weapon_guild,kongo_region,1,"Kongo smiths, the smith-king tradition."
+weapon_guild,korea_region,2,Goryeo state workshops and iron regions.
+weapon_guild,maghreb_region,2,"Fez, Tlemcen, Tunis armourers."
+weapon_guild,manchuria_region,1,Liaodong iron; thin elsewhere.
+weapon_guild,mesoamerica_region,0,"Tarascan copper-bronze tools; obsidian, not metal, for arms."
+weapon_guild,mongolia_region,1,Declining artisan quarter of Karakorum.
+weapon_guild,north_atlantic_islands_region,0,Bog iron for farm needs only.
+weapon_guild,north_china_region,1,"Shanxi, Hebei, Henan and Xuzhou iron districts: the densest tool craft of Asia."
+weapon_guild,north_german_region,3,"Cologne, Meuse, Westphalia, Lübeck: dense metal crafts for the Hanse."
+weapon_guild,nubia_region,1,Thin smithing.
+weapon_guild,persia_region,2,Ilkhanid and Injuid metal crafts.
+weapon_guild,russian_region,2,Novgorod and Tver workshops; smiths in every town.
+weapon_guild,ruthenia_region,1,Ordinary smiths after the Mongol devastation.
+weapon_guild,sahel_region,2,Numu and Hausa smiths in every town.
+weapon_guild,scandinavian_region,1,Swedish osmund iron exported; arms mostly imported from the Hanse.
+weapon_guild,somalia_region,1,Thin smithing.
+weapon_guild,south_china_region,1,Guangdong iron (Foshan rising); thin elsewhere.
+weapon_guild,south_german_region,2,"Nuremberg, Styria, Carinthia, Steyr: iron wares; arms less dense before 1450."
+weapon_guild,steppes_region,2,Golden Horde Sarai workshops.
+weapon_guild,swahili_coast_region,0,"Village iron smelting, not a town craft."
+weapon_guild,tibet_region,1,"Lamellar armourers, thin."
+weapon_guild,ural_region,2,Volga Bulgar smiths.
+weapon_guild,west_china_region,1,Sichuan and Shaanxi iron wares.
+weapon_guild,west_siberia_region,0,No town craft.
+weapon_guild,western_india_region,2,Gujarat and Rajput armourers; Cambay trade.
+weapon_guild,xinjiang_region,1,Oasis smiths.
+weapon_guild,zimbabwe_region,1,"Iron hoes and spearheads, Great Zimbabwe."
+winery,anatolia_region,1,Boza; wine among Greek and Armenian Christians.
+winery,andes_region,0,Chicha brewed on a large scale by Chimu and Andean states.
+winery,arabia_region,0,Muslim heartland; no market drink craft.
+winery,aridoamerica_region,0,No town craft.
+winery,balkan_region,2,Wine land; Crete and Thrace export.
+winery,baltic_region,0,Prussian and Polish towns brew beer for sale.
+winery,bengal_region,0,"Rice beer and toddy, rural."
+winery,carpathia_region,2,Hungarian vineyards; beer thin.
+winery,caucasus_region,2,Georgian and Armenian wine.
+winery,central_africa_region,0,Millet/sorghum beer in households; not a town craft.
+winery,central_america_region,0,"Balche and maize brews, household."
+winery,central_india_region,0,"Toddy and grain liquor, thin."
+winery,colombia_region,0,"Chicha, household."
+winery,crescent_region,1,Christian minority wine; arak thin.
+winery,deccan_region,0,Toddy and arrack on the coasts.
+winery,east_china_region,0,Rice wine (huangjiu) brewed for sale in most Jiangnan towns.
+winery,east_coast_region,0,No fermented drinks of note.
+winery,egypt_region,0,"Buza beer sold in Cairo, often banned."
+winery,ethiopia_region,0,"Tella and tej in Christian highlands, household and court."
+winery,france_region,3,The great wine land; northern towns brew cervoise.
+winery,great_britain_region,0,Ale brewed for sale in every town; wine imported.
+winery,guinea_region,0,Palm wine and beer.
+winery,hindustan_region,0,Liquor after the Khalji prohibition; thin.
+winery,iberia_region,2,Wine land; beer thin.
+winery,indochina_region,0,"Rice wine, household."
+winery,indonesia_region,0,Tuak and palm wine; arak uncertain.
+winery,ireland_region,0,Ale; uisce beatha first recorded 1405.
+winery,italy_region,2,Wine everywhere; aqua vitae medical.
+winery,japan_region,0,Sake brewers in Kyoto and Kamakura; elsewhere temple and local brewing.
+winery,khorasan_region,2,"Vineyards of Herat, Samarkand, Bukhara; Muslim towns, wine in minority/court hands."
+winery,kongo_region,0,"Palm wine and beer, household."
+winery,korea_region,0,Takju/cheongju brewing; soju new from the Mongols.
+winery,maghreb_region,0,Wine only for Christian merchants and Jews; thin.
+winery,manchuria_region,0,Millet brews.
+winery,mesoamerica_region,0,"Pulque and maize brews, household and temple."
+winery,mongolia_region,0,Kumis; arkhi distilling uncertain.
+winery,north_atlantic_islands_region,0,No town craft.
+winery,north_china_region,1,Grain wine taxed everywhere under the Yuan; Shanxi grape wine; shaojiu spreading.
+winery,north_german_region,1,Hanse beer towns; Rhine and Mosel wine in the south.
+winery,nubia_region,1,Buza beer; Christian Nubian wine thin.
+winery,persia_region,2,Shiraz wine and minority wine making.
+winery,russian_region,0,"Kvass, beer and mead; vodka not before the 15th c."
+winery,ruthenia_region,0,"Beer and mead, household."
+winery,sahel_region,0,"Millet beer in non-Muslim towns, household."
+winery,scandinavian_region,0,Ale; German beer imported.
+winery,somalia_region,0,Muslim coast.
+winery,south_china_region,0,Rice wine brewing.
+winery,south_german_region,2,"Still a wine land (Alsace, Franconia, Austria); beer thin."
+winery,steppes_region,1,Crimean Genoese vineyards; Golden Horde Muslim cities.
+winery,swahili_coast_region,0,Muslim towns; palm wine rural.
+winery,tibet_region,0,"Chang barley beer, household."
+winery,ural_region,0,Bulgar mead and beer.
+winery,west_china_region,0,Sichuan grain wine; early distilling claims.
+winery,west_siberia_region,0,No town craft.
+winery,western_india_region,0,"Toddy and grain liquor, thin."
+winery,xinjiang_region,2,Uyghur grape wine of Turpan.
+winery,zimbabwe_region,0,"Sorghum beer, household."

@@ -20,6 +20,7 @@ from eu5gameparser.clausewitz.syntax import CList
 
 from . import crop_allocation as ca
 from . import start_food_model_v2 as fm
+from . import start_crafts
 from . import start_placement as sp
 from .market_capacity import write as write_market_caps
 from .modifiers import setup_modifier_keys
@@ -3020,6 +3021,7 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
     sim.settle_budget = sim.settle is not None
     sim.lay_foundations((cfg.raw.get("start") or {}).get("foundations"))
     start_levels = sim.set_start_levels((cfg.raw.get("start") or {}).get("building_levels"))
+    craft_levels, craft_summary = start_crafts.place(sim, (cfg.raw.get("start") or {}).get("crafts"), Path(repo))
     sim.drop_invalid()
     sim.drop_locked()
     sim.clamp()
@@ -3151,6 +3153,15 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
         start_levels,
         schema={"location": pl.String, "building": pl.String, "before": pl.Int64, "after": pl.Int64},
     ).write_csv(folder / "start_building_levels.csv")
+    pl.DataFrame(
+        craft_levels,
+        schema={"location": pl.String, "building": pl.String, "before": pl.Int64, "after": pl.Int64},
+    ).write_csv(folder / "start_craft_levels.csv")
+    pl.DataFrame(craft_summary, infer_schema_length=None).write_csv(folder / "start_craft_summary.csv")
+    pl.DataFrame(
+        start_crafts.trimmed(sim),
+        schema={"location": pl.String, "building": pl.String, "placed": pl.Int64, "kept": pl.Int64},
+    ).write_csv(folder / "start_craft_trimmed.csv")
     sensitivity = []
     for factor in sorted({1.0, 1.25, float(rules.subsistence), 1.75, 2.0}):
         b = list(sim.budgets(factor).values())
@@ -3328,6 +3339,9 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
         "start_building_levels": {key: {"levels_before": sum(r["before"] for r in start_levels if r["building"] == key),
                                         "levels_after": sum(r["after"] for r in start_levels if r["building"] == key)}
                                   for key in sorted({r["building"] for r in start_levels})},
+        "start_crafts": {key: {"levels_before": sum(r["before"] for r in craft_levels if r["building"] == key),
+                               "levels_after": sum(r["after"] for r in craft_levels if r["building"] == key)}
+                         for key in sorted({r["building"] for r in craft_levels})},
         "clamped_levels": sum(r["before"] - r["after"] for r in sim.trimmed),
         "provinces": len(budgets),
         "provinces_short_of_food": sum(b["shortfall"] > 1e-6 for b in budgets.values()),

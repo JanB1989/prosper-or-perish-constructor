@@ -841,6 +841,41 @@ laborer_conversion_share = 0.5        # share of a location's peasants that may 
 # Four since 2026-11-29 (education half steps: Library levels 2 / 4 / 6, a University needs four).
 university = { library = 4 }
 
+[worldbuilder.start.crafts]
+# Town crafts at game start (worldbuilder/start_crafts.py, 2026-12-19, Jan): the start levels of the buildings below are
+# ours. Every level the vanilla town presets and setup rows give them is replaced: per zone (macro region) levels =
+# max(min_share x demand, supply x demand - what other buildings make) / output, centre_share of them in the researched
+# centres (config/start_craft_centres.csv, weight 1..5), the rest thinly over the zone's other towns by their region's
+# demand and craft intensity (config/start_craft_regions.csv). Demand per region: config/start_craft_demand.csv
+# (tools/start_craft_demand.py: the pop demand table on a start save's people + that save's other demand).
+# The knobs: supply (start supply / start demand; below 1 = the good starts short, above = over-built), centre_share
+# (how much of it the centres hold), per building or here for all. output = units a month of a staffed level at game
+# start (measured on run b8ebac16, 1342). Report: artifacts/data/worldbuilder/food_simulation/start_craft_*.csv.
+supply = 1.2
+min_share = 0.0
+centre_share = 0.5
+generic_max = { town = 1, city = 2, megalopolis = 3 }   # levels an ordinary town may get
+centre_max = { 1 = 2, 2 = 3, 3 = 4, 4 = 6, 5 = 8 }       # levels a centre of that weight may get
+
+[worldbuilder.start.crafts.buildings]
+cloth_guild = { good = "cloth", output = 0.68 }
+fine_cloth_guild = { good = "fine_cloth", output = 0.55, centre_share = 0.7 }
+dyes_guild = { good = "dyes", output = 0.36, centre_share = 0.6 }
+tools_guild = { good = "tools", output = 0.50, centre_share = 0.4 }
+weapon_guild = { good = "weaponry", output = 0.25, min_share = 0.15 }   # forts and armouries make most weaponry
+jewelry_guild = { good = "jewelry", output = 0.43, centre_share = 0.7 }
+furniture_guild = { good = "furniture", output = 0.70, centre_share = 0.6 }
+glass_guild = { good = "glass", output = 0.47, centre_share = 0.7 }
+paper_guild = { good = "paper", output = 0.64, centre_share = 0.6 }
+scriptorium = { good = "books", output = 0.20 }
+brewery = { good = "beer", output = 0.48, centre_share = 0.4 }
+winery = { good = "wine", output = 1.17, centre_share = 0.6 }
+distillers_guild = { good = "liquor", output = 0.65, centre_share = 0.6 }
+tannery = { good = "leather", output = 0.30, centre_share = 0.4 }
+pottery_guild = { good = "pottery", output = 0.27, centre_share = 0.4 }
+mason = { good = "masonry", output = 0.48, centre_share = 0.3 }
+naval_supplies_guild = { good = "naval_supplies", output = 0.73, centre_share = 0.7 }
+
 [worldbuilder.start.building_levels]
 # Start levels set by hand (2026-12-08, Jan's demand overhaul; start_simulation.set_start_levels): building = { location =
 # levels } replaces every level the vanilla town presets and setup rows give that building, so it stands only where

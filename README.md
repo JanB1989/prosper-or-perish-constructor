@@ -418,6 +418,14 @@ whether idle people and open jobs meet in the same location, and how fast a shor
 locations; the saves hold no literacy cap). Cached per save in
 `graphs/report/.knowledge_cache/<run>/`. The research map stays among the maps; the research charts moved here.
 
+Bankruptcies and debt (`src/prosper_or_perish_constructor/run_report_bankruptcy.py`, a section of the budget page): one
+chart with four views. Bankruptcies: per save the declarations since the save before (one distinct country and date of
+`country_ai.bankrupt`) and the new ones among them (a declaration within 62 months of the country's previous one is the
+same bankruptcy going on: it lasts 60 months and is often declared again the day it ends). Debt of the bankrupt: what
+the declaring countries owed at the last save before they declared (the save does not hold the debt a bankruptcy
+cancelled). World debt: bonds, loans from the estates and loans from abroad of all countries with land, per save.
+Countries: those in debt and those in a bankruptcy on the day of the save. `tests/test_run_report_bankruptcy.py`.
+
 Jobs left unfilled (`src/prosper_or_perish_constructor/run_report_jobs.py`, the budget page's first section after its own
 cards): per save, every building's jobs = level x the workers one level employs (today's built mod, as the knowledge
 page counts them), filled = its workers (`buildings.employed`), unfilled = the rest; a closed building fills none.

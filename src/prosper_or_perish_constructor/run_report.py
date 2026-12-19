@@ -26,6 +26,8 @@ writes `graphs/report/<run>/`:
   and each class's people, idle people, jobs filled and unfilled. The research points map stays among the maps.
 - `sites.html` - the great sites page (`run_report_sites`): great sites known and hidden, locations surveyed and the
   expeditions sent (dataset tables `great_site_markers` and `expeditions`); a note in their place on older runs.
+- the budget page's section "Bankruptcies and debt" (`run_report_bankruptcy`; dataset tables `country_ai`, `country_budget`):
+  bankruptcies declared between two saves, the debt those countries carried, and the debt of all countries;
 - the budget page's section on the goods the crown's budget sliders buy (`run_report_sliders`; dataset tables
   `slider_demand_markets`, `slider_demand_countries`), and the sliders as demand types of their own on the goods page.
 - `migration.html` - the migration page (`run_report_migration`): people moving between locations as a share of all
@@ -2389,6 +2391,13 @@ def build_report(repo: Path, project: Path, *, dataset: Path, out_root: Path, pl
     payload["charts"] += slider_charts
     payload["tables"] += slider_tables
     log(f"crown spending: {len(slider_charts)} charts" if slider_charts else "crown spending: no slider demand in the run; left out")
+    from prosper_or_perish_constructor.run_report_bankruptcy import build_bankruptcy_section
+
+    # bankruptcies and debt: drawn on the budget page (run_report_overview.OWN)
+    bankruptcy_charts, bankruptcy_tables = build_bankruptcy_section(run, dataset)
+    payload["charts"] += bankruptcy_charts
+    payload["tables"] += bankruptcy_tables
+    log("bankruptcies: 1 chart" if bankruptcy_charts else "bankruptcies: no country finances in the dataset; left out")
     run.benchmark_rows = benchmark_rows(run, knowledge)
     disease_videos = disease_map.result()
     write_disease_page(run, out, disease_videos, log)

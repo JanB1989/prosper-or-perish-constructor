@@ -228,3 +228,45 @@ TRY_INJECT:mamluk_government = {
 		subject_loyalty = -25
 	}
 }
+
+# No estate builds roads (2026-12-19, Jan): an estate pays one unit of distance for any road and picks it without
+# reading price or gain. Vanilla block without its <estate>_allowed_to_build_roads line; port on game updates.
+TRY_REPLACE:trade_guards_reform = {
+	age = age_4_reformation
+
+	societal_values = {
+		free_trade_focus
+		quality_focus
+	}
+
+	country_modifier = {
+		land_morale_modifier = 0.1
+		global_trade_protection_factor = 0.1
+	}
+
+	years = 2
+}
+
+# No estate builds roads (2026-12-19, Jan): an estate pays one unit of distance for any road and picks it without
+# reading price or gain. Vanilla block without its <estate>_allowed_to_build_roads line; port on game updates.
+TRY_REPLACE:logothesion_of_the_drome = {
+	age = age_1_traditions
+
+	potential = {
+		has_societal_value = societal_value_type:latinization_vs_hellenization
+		has_dlc = "d008_fate_of_the_phoenix"
+	}
+
+	societal_values = {
+		hellenization_focus
+	}
+
+	country_modifier = {
+		diplomatic_spending_cost = -0.02
+		land_cost_on_distance_from_capital_speed_propagation = 0.1
+
+		monthly_towards_centralization = societal_value_monthly_move
+	}
+
+	years = 2
+}

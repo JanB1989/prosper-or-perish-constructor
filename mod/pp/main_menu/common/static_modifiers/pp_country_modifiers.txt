@@ -112,3 +112,12 @@ TRY_REPLACE:cossacks_estate_tax_impact = {
 	}
 	cossacks_estate_target_satisfaction = -1.3
 }
+
+# No estate builds roads (2026-12-19, Jan): an estate pays one unit of distance for any road and picks it without
+# reading price or gain. Vanilla block without its <estate>_allowed_to_build_roads line; port on game updates.
+TRY_REPLACE:granted_circle_infrastructure_expansion = {
+	game_data = { category = country }
+	global_build_buildings_efficiency = 0.2
+	global_levy_size_modifier = -0.1
+	global_manpower_modifier = -0.1
+}

@@ -78,3 +78,21 @@ TRY_REPLACE:tun_caliphal_claim = {
 
 	requires = cultural_traditions_law_advance
 }
+
+# No estate builds roads (2026-12-19, Jan): an estate pays one unit of distance for any road and picks it without
+# reading price or gain. Vanilla block without its <estate>_allowed_to_build_roads line; port on game updates.
+TRY_REPLACE:entrepot_connections = {
+	age = age_2_renaissance
+	icon = road_building
+
+	potential = {
+		has_or_had_tag = TLE
+	}
+
+	build_gravel_road_cost_modifier = -0.2
+	build_modern_road_cost_modifier = -0.2
+	build_paved_road_cost_modifier = -0.2
+	build_railroad_cost_modifier = -0.2
+
+	requires = merchants_and_trade
+}

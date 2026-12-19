@@ -46,7 +46,7 @@ TRY_REPLACE:building_roads_rights = {
 	country_modifier = {
 		global_burghers_estate_power = 0.33
 		burghers_estate_target_satisfaction = medium_privilege_target_satisfaction
-		burghers_estate_allowed_to_build_roads = yes
+		# no burghers_estate_allowed_to_build_roads (2026-12-19, Jan): no estate builds roads
 		monthly_towards_centralization = societal_value_monthly_move
 		pp_cg_show_carriers_burghers = -0.188 # estate_copay show
 	}

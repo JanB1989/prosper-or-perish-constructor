@@ -62,4 +62,4 @@ def test_estates_may_build_crop_farms_and_pay_twice() -> None:
     # 2026-12-09 (Jan): estates build no production building; the finalize pass bans them in the compiled farm
     assert "forbidden_for_estates = yes # building_shutdown" in (BUILDING_TYPES / "zz_pp_wheat_farm_tier0.txt").read_text(encoding="utf-8-sig")
     defines = (MOD / "loading_screen" / "common" / "defines" / "pp_defines_adjustments.txt").read_text(encoding="utf-8-sig")
-    assert re.search(r"^\s*ESTATE_MAX_PRICE_MULTIPLIER = 4\.0\b", defines, re.M)
+    assert re.search(r"^\s*ESTATE_MAX_PRICE_MULTIPLIER = 1\.0\b", defines, re.M)

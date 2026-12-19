@@ -101,10 +101,10 @@ TRY_INJECT:glass = {
 	transport_cost = 0.5
 }
 TRY_INJECT:cloth = {
-	transport_cost = 0.5
+	transport_cost = 0.4 # 0.5; 2026-12-19, Jan: a fine step for the crafts that were traded far and are not in the runs (run 7f94168e)
 }
 TRY_INJECT:fine_cloth = {
-	transport_cost = 0.5
+	transport_cost = 0.35 # 0.5; 2026-12-19, Jan: a fine step for the crafts that were traded far and are not in the runs (run 7f94168e)
 }
 TRY_INJECT:liquor = {
 	transport_cost = 0.5
@@ -113,7 +113,7 @@ TRY_INJECT:beer = {
 	transport_cost = 1 # 0.5; 2026-12-14, Jan: capacity per unit set by history against the games (pp_workspace/goods_trade_sim)
 }
 TRY_INJECT:paper = {
-	transport_cost = 1
+	transport_cost = 0.8 # 1; 2026-12-19, Jan: a fine step for the crafts that were traded far and are not in the runs (run 7f94168e)
 }
 TRY_INJECT:books = {
 	transport_cost = 0.5

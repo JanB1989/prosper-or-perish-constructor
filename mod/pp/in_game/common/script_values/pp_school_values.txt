@@ -140,7 +140,10 @@ pp_library_rank_level = {
 	}
 }
 
-# Location scope: the Library levels standing here. The University needs four (its allow; two until 2026-11-29).
+# The Library levels a University needs (its allow and its text); two until the half steps of 2026-11-29.
+pp_university_library_levels = 4
+
+# Location scope: the Library levels standing here.
 pp_library_levels = {
 	value = 0
 	if = {

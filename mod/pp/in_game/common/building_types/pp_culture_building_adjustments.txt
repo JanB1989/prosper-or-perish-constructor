@@ -106,7 +106,11 @@ REPLACE:university = {
 		owner = { modifier:university_construction_blocked = no }
 		# education pyramid 2026-11-27 (Jan): a University grows out of a place's Libraries. allow is read when it is
 		# built, never for a standing one, so the Universities of the game start stay.
-		pp_library_levels >= 4 # 2 until 2026-11-29 (half steps: twice the Library levels)
+		# custom_tooltip: the game has no text for a bare script value comparison
+		custom_tooltip = {
+			text = pp_university_libraries_tt
+			pp_library_levels >= pp_university_library_levels
+		}
 	}
 
 	modifier = {

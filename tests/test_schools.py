@@ -8,6 +8,7 @@ Checks the hand-written files (building_types/pp_school_buildings.txt and friend
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import pytest
@@ -235,7 +236,10 @@ def test_library_and_university(vanilla) -> None:
     assert "pp_library_ai_weight" in str(_values(culture["REPLACE:library"])["ai_construct_weight"])
     # education pyramid (2026-11-27): Library levels by rank, two of them allow a University
     assert _values(culture["REPLACE:library"])["max_levels"] == "pp_library_max_level"
-    assert "pp_library_levels >= 4" in _text(CULTURE, "REPLACE:university")  # 2 until the half steps of 2026-11-29
+    allow = _text(CULTURE, "REPLACE:university")
+    assert "pp_library_levels >= pp_university_library_levels" in allow
+    # a bare script value comparison shows as a missing text in the building requirements
+    assert "text = pp_university_libraries_tt" in allow
     lib, uni = _values(culture["REPLACE:library"]), _values(culture["REPLACE:university"])
     # half steps 2026-11-29: own prices (Library 35 + 25 % a level, University 450 flat), half the staff
     assert _own_price("library", lib) == "pp_library_price" and _num(lib["increase_per_level_cost"]) == 0.25
@@ -352,7 +356,9 @@ def test_texts() -> None:
     for key in ("pp_village_school", "pp_trade_school", "pp_village_school_maintenance", "pp_trade_school_maintenance",
                 "pp_village_schools_advance", "pp_reckoning_schools_advance", "pp_common_schooling_advance"):
         assert f"  {key}_desc:" in text, key
-    assert not any(ch.isdigit() for line in text.splitlines()[1:] for ch in line.split(":", 1)[1]), "no numbers"
+    # a live value's format, [...|0], is no number in the text
+    shown = [re.sub(r"\[[^\]]*\]", "", line.split(":", 1)[1]) for line in text.splitlines()[1:]]
+    assert not any(ch.isdigit() for line in shown for ch in line), "no numbers"
 
 
 def test_average_literacy_research() -> None:

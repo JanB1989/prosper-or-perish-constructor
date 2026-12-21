@@ -46,3 +46,4 @@
   MODIFIER_TYPE_DESC_local_pp_burghers_share: "The share of this location's people who are [ShowPopTypeName('burghers')]."
   MODIFIER_TYPE_NAME_local_pp_literate_peasant_land: "Land of Literate [ShowPopTypeName('peasants')]"
   MODIFIER_TYPE_DESC_local_pp_literate_peasant_land: "The [population_capacity|e] this location gains because its [ShowPopTypeName('peasants')] can read: they work more land and need less food."
+ pp_university_libraries_tt: "At least [GetPlayer.MakeScope.ScriptValue('pp_university_library_levels')|0] levels of [ShowBuildingTypeName('library')|e] stand here"

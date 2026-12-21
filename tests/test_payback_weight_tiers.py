@@ -389,11 +389,11 @@ def ev():
     return TradeEval(MOD)
 
 
-def _ctx(buildings: dict[str, tuple[int, float]], stored: float = 12.0) -> dict:
+def _ctx(buildings: dict[str, tuple[int, float]], stored: float = 12.0, control: float = 1.0) -> dict:
     """A location with a market and an owner, everyone at work (people worth at its maximum share), the given standing
-    buildings as (levels, monthly profit of the whole building)."""
+    buildings as (levels, monthly profit of the whole building), at the given control."""
     return {"market": {}, "owner": {"modifiers": {}}, "booked": True, "builder": {},
-            "game": {"pp_location_stored_months": stored, "pp_land_bar_population": 10.0, "pp_subsistence_peasants": 0.0, "population": 10.0},
+            "game": {"pp_location_stored_months": stored, "pp_land_bar_population": 10.0, "pp_subsistence_peasants": 0.0, "population": 10.0, "local_control": control},
             "modifiers": {},
             "buildings": {name: {"level": levels, "game": {"building_profit": profit, "building_level": levels}}
                           for name, (levels, profit) in buildings.items()}}
@@ -417,10 +417,11 @@ def test_a_profit_upgrade_scores_its_gain_at_the_upgrade_price_and_the_next_leve
     fw = _worth(config, 12.0)
     ctx = _ctx({new: (2, 0.4), old: (3, 0.3)})  # 0.2 a level here, 0.1 a level for the village
     got = ev.value(f"pp_pb_{new}", ctx)
-    gain = 0.2 - 0.1 + (_food(terms[new]) - _food(terms[old])) * fw
+    k = config.control_scale
+    gain = (0.2 - 0.1) * k + (_food(terms[new]) - _food(terms[old])) * fw
     assert got == pytest.approx(_score(config, gain, gold, 1 + growth * (2 + 3) + _upgrade()), rel=1e-6)
     alone = ev.value(f"pp_pb_{new}", _ctx({new: (2, 0.4)}))
-    assert alone == pytest.approx(_score(config, 0.2 + _food(terms[new]) * fw, gold, 1 + growth * 2), rel=1e-6)
+    assert alone == pytest.approx(_score(config, 0.2 * k + _food(terms[new]) * fw, gold, 1 + growth * 2), rel=1e-6)
 
 
 def test_a_crop_tier_scores_its_food_gain_only(ev, config, terms, db):
@@ -434,3 +435,31 @@ def test_a_crop_tier_scores_its_food_gain_only(ev, config, terms, db):
     fresh = ev.value(f"pp_pb_{new}", _ctx({}, 6.0))
     assert fresh == pytest.approx(_score(config, _food(terms[new]) * fw, gold, 1.0), rel=1e-6)
     assert got < fresh
+
+
+def test_a_gold_of_profit_counts_by_the_control_of_its_location(ev, config, terms, db):
+    """2026-12-21: the crown taxes the controlled share. A capital at control 1 with six cloth guilds outscores a town
+    at 0.3 with one, at the same profit a level, although its next level is dearer; without control it lost."""
+    name, gold = "cloth_guild", _gold(terms["cloth_guild"])
+    growth = float(db[name][0]["increase_per_level_cost"])
+    capital = ev.value(f"pp_pb_{name}", _ctx({name: (6, 6 * 0.6)}, control=1.0))
+    town = ev.value(f"pp_pb_{name}", _ctx({name: (1, 0.6)}, control=0.3))
+    assert capital == pytest.approx(_score(config, 0.6 * config.control_scale, gold, 1 + growth * 6), rel=1e-6)
+    assert town == pytest.approx(_score(config, 0.6 * 0.3 * config.control_scale, gold, 1 + growth), rel=1e-6)
+    assert capital > town
+    assert 0.6 / (1 + growth * 6) < 0.6 / (1 + growth)
+
+
+def test_a_loss_counts_in_full_and_food_reads_no_control(ev, config, terms):
+    """A food maker's loss is not made smaller by low control, and its food is worth the same at any control."""
+    name = "fishing_village"
+    gold, food = _gold(terms[name]), _food(terms[name]) * _worth(config, 12.0)
+    for control in (0.2, 1.0):
+        got = ev.value(f"pp_pb_{name}", _ctx({name: (1, -0.5 * food)}, control=control))
+        growth = float(re.search(r'location_building_level\(building_type:fishing_village\)" multiply = ([\d.]+)', terms[name]).group(1))
+        assert got == pytest.approx(_score(config, 0.5 * food, gold, 1 + growth), rel=1e-5)
+
+
+def test_control_is_read_where_profit_is_and_nowhere_else(terms):
+    for name, term in terms.items():
+        assert (f"multiply = {pw.PREFIX}control" in term) == (f"{pw.PREFIX}now_{name}" in term), name

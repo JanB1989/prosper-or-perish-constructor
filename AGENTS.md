@@ -3751,6 +3751,15 @@ building gold of countries with 100+ locations, a random order 0.7 %).
   `food_months` stored months; the groups in `food_only` (farms) get that part alone. The crown's price is the price
   key's gold x (1 - the cut in force), so a cut the estates pay steers through the payback.
 - It is a weight for AI and nothing else reads it; no veto, no schedule. A losing or idle building gives 0.
+- Profit counts by control (2026-12-21, Jan: the AI underbuilds its capitals; `control_scale` 1.8, `pp_pb_control`): the
+  profit part x 1.8 x the location's control; a loss in full; food, land improvements and trade buildings read none. Why:
+  the crown taxes the controlled share only, and the term ignored it, so crafts scored highest where control was lowest
+  (1707 lists, median score 81 below control 0.3, 44 above 0.9; now 45 and 75) and a capital, whose next level is
+  dearer, lost to small towns. Tested in game on two saves of the run of 20.12. 05:07, five years each, old against new
+  build: capital share of new craft levels in countries with 60+ locations 5.4 -> 11.7 % (from 1502; 6.7 % in a second
+  old game) and 2.8 -> 8.0 % (from 1702), control at those sites 0.44 -> 0.62 and 0.49 -> 0.63, England's new levels in
+  London 0 of 145 -> 26 of 123 (1702); world levels, profit and tax the same within one game's noise (tax 3 %). What
+  still holds a big capital back: no idle burghers and unfilled burgher jobs there (the game's own worker check).
 - Simulated (pp_workspace/ai_econ_study/rp_sim.py; picks beyond the game's order move market prices, input demand
   counted, estates pay only while their gold lasts): return on building gold 0.8 % -> 2.0-2.7 %, losing picks 8-12 %
   (game 6-8, random 15), food added to provinces under six stored months 140-147 % of the game's. A 50 % cut on one

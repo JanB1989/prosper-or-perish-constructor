@@ -10,6 +10,9 @@ production methods:
   ``building_level``), so an idle or losing building asks for no more levels.
 * The profit, where it does not stand: the recipe at the market's prices (each slot's best method, the location's goods
   output), counted as far as idle people of its class live in the location (never below ``hands_floor``).
+* The profit counts x ``control_scale`` x the location's control (2026-12-21, ``pp_pb_control``): the crown taxes only the
+  controlled share, and the engine's own profit term reads control too, but it is small next to this one, so a capital
+  at full control scored like a town at a quarter of it. A loss counts in full. Food, land and trade read no control.
 * A maker of Province Food adds ``food_worth`` gold per unit of food a level makes, all of it at an empty province store,
   nothing from ``food_months`` stored months. A line whose first tier is in a ``food_only`` group (farms) AND whose own
   weight reads its main good's market price (the crop farms) gets that part alone; every tier of a line is judged the
@@ -65,6 +68,7 @@ class Config:
     min_price_share: float
     food_only: frozenset[str]
     land_groups: frozenset[str] = frozenset()
+    control_scale: float = 0.0       # the profit part x control_scale x local_control; 0 = control not read
     land_food: float = 0.0           # no longer read (2026-12-16 proposal): the land term counts A + B below
     # land term, part A (farm option): the reference farm (its food a level and its workers) and the land of one of its
     # levels; part B (location conditions): the peasants' eating lines of overpopulation and available_free_land,
@@ -112,6 +116,7 @@ def load_config(project: Path) -> Config:
     return Config(float(section["weight"]), float(section["cap"]), float(section["food_worth"]),
                   float(section["food_months"]), float(section["hands_floor"]), float(section["min_price_share"]),
                   frozenset(section.get("food_only", ())), frozenset(section.get("land_groups", ())),
+                  control_scale=float(section.get("control_scale", 0.0)),
                   land_food=float(section.get("land_food", 0.0)),
                   land_farm=str(section.get("land_farm", "")), land_farm_land=float(section.get("land_farm_land", 5.0)),
                   work_floor=float(section.get("work_floor", 1.0)),
@@ -363,6 +368,13 @@ def render_term(tier: Tier, tiers: dict[str, Tier], config: Config, upgrade: flo
             lines.append(_chain(branches, "\t\t") + f"\t\telse = {{ {own} }}\n")
         else:
             lines.append(f"\t\tadd = {PREFIX}now_{name}\n")
+    if lines and config.control_scale:
+        if tier.food or any(p.food for p in preds):  # food follows: a loss stays whole, only a profit reads control
+            profit = "".join(lines).replace("\n\t\t", "\n\t\t\t").replace("\t\t", "\t\t\t", 1)
+            lines = [f"\t\tadd = {{\n\t\t\tvalue = 0\n{profit}\t\t\tmin = 0\n\t\t\tmultiply = {PREFIX}control\n\t\t}}\n",
+                     f"\t\tadd = {{\n\t\t\tvalue = 0\n{profit}\t\t\tmax = 0\n\t\t}}\n"]
+        else:  # the term is floored at 0 below: a loss is 0 either way
+            lines.append(f"\t\tmultiply = {PREFIX}control\n")
     # food for people beyond the land counts less (pp_crowd_food_factor); land improvements keep their full worth
     crowd = "" if tier.group in config.land_groups else " multiply = pp_crowd_food_factor"
     if tier.food:
@@ -390,6 +402,17 @@ def render_term(tier: Tier, tiers: dict[str, Tier], config: Config, upgrade: flo
         f"\t\tmin = 0\n\t\tmax = {_n(config.cap)}\n\t\tmultiply = {_n(config.weight)}\n"
         + (f"\t\tmultiply = {PREFIX}site_factor\n" if name in config.site_buildings and not preds else "")
         + "\t}\n}\n"
+    )
+
+
+def render_control(config: Config) -> str:
+    """pp_pb_control: what a gold of profit here is worth to the crown, against the average site it builds on."""
+    if not config.control_scale:
+        return ""
+    return (
+        "# What a gold of a building's profit here is worth to the crown: it taxes the controlled share only. The scale\n"
+        "# holds the split between farms, crafts and the rest; it moves crafts between places, not gold between kinds.\n"
+        f"{PREFIX}control = {{ value = local_control multiply = {_n(config.control_scale)} }}\n\n"
     )
 
 
@@ -517,6 +540,7 @@ def render(payback: dict[str, tuple[str, str, float, str]], recipes: dict[str, l
            "\t\tsubtract = { value = pp_subsistence_peasants divide = pp_land_bar_population }\n\t}\n"
            f"\tmin = 0\n\tdivide = {_n(config.work_ref)}\n\tmax = {_n(config.work_max)}\n"
            f"\tmultiply = {_n(1 - config.work_floor)}\n\tadd = {_n(config.work_floor)}\n}}\n\n"]
+    out.append(render_control(config))
     if any(n in tiers for n in config.site_buildings):
         out.append(render_site_factor(config))
     if any(t.land for t in tiers.values()):

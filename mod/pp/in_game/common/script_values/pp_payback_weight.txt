@@ -31,6 +31,10 @@ pp_pb_people_worth = {
 	add = 0.3
 }
 
+# What a gold of a building's profit here is worth to the crown: it taxes the controlled share only. The scale
+# holds the split between farms, crafts and the rest; it moves crafts between places, not gold between kinds.
+pp_pb_control = { value = local_control multiply = 1.8 }
+
 # Where a fresh farm level is worth building (2026-12-16, Jan: spread farms to land-rich rural sites): idle
 # peasants and arable land left at the site, and fewer farm levels already standing there.
 pp_pb_site_factor = {
@@ -277,6 +281,7 @@ pp_pb_ablaq_palace = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_ablaq_palace
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -379,6 +384,7 @@ pp_pb_alum_quarry = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_alum_quarry
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -483,6 +489,7 @@ pp_pb_alum_works = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:alum_quarry } if = { limit = { has_building = building_type:alum_works } add = pp_pb_now_alum_works } else = { add = pp_pb_est_alum_works } subtract = pp_pb_now_alum_quarry }
 		else = { add = pp_pb_now_alum_works }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -584,6 +591,7 @@ pp_pb_amber_collector = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_amber_collector
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -685,6 +693,7 @@ pp_pb_amber_diggings = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:amber_collector } if = { limit = { has_building = building_type:amber_diggings } add = pp_pb_now_amber_diggings } else = { add = pp_pb_est_amber_diggings } subtract = pp_pb_now_amber_collector }
 		else = { add = pp_pb_now_amber_diggings }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -752,6 +761,7 @@ pp_pb_apothecary = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_apothecary
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -866,6 +876,7 @@ pp_pb_beer_workshop = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:brewery } if = { limit = { has_building = building_type:beer_workshop } add = pp_pb_now_beer_workshop } else = { add = pp_pb_est_beer_workshop } subtract = pp_pb_now_brewery }
 		else = { add = pp_pb_now_beer_workshop }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -924,6 +935,7 @@ pp_pb_bog_iron_smelter = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_bog_iron_smelter
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -992,6 +1004,7 @@ pp_pb_bog_iron_smelter_blast_furnace = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:bog_iron_smelter } if = { limit = { has_building = building_type:bog_iron_smelter_blast_furnace } add = pp_pb_now_bog_iron_smelter_blast_furnace } else = { add = pp_pb_est_bog_iron_smelter_blast_furnace } subtract = pp_pb_now_bog_iron_smelter }
 		else = { add = pp_pb_now_bog_iron_smelter_blast_furnace }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -1064,6 +1077,7 @@ pp_pb_bog_iron_smelter_coke_blast_furnace = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:bog_iron_smelter_blast_furnace } if = { limit = { has_building = building_type:bog_iron_smelter_coke_blast_furnace } add = pp_pb_now_bog_iron_smelter_coke_blast_furnace } else = { add = pp_pb_est_bog_iron_smelter_coke_blast_furnace } subtract = pp_pb_now_bog_iron_smelter_blast_furnace }
 		else = { add = pp_pb_now_bog_iron_smelter_coke_blast_furnace }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -1178,6 +1192,7 @@ pp_pb_brewery = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_brewery
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -1273,6 +1288,7 @@ pp_pb_brewery_manufactory = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:beer_workshop } if = { limit = { has_building = building_type:brewery_manufactory } add = pp_pb_now_brewery_manufactory } else = { add = pp_pb_est_brewery_manufactory } subtract = pp_pb_now_beer_workshop }
 		else = { add = pp_pb_now_brewery_manufactory }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -1369,6 +1385,7 @@ pp_pb_brewery_mill = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:brewery_manufactory } add = pp_pb_now_brewery_mill subtract = pp_pb_now_brewery_manufactory }
 		else = { add = pp_pb_now_brewery_mill }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -1486,7 +1503,17 @@ pp_pb_camel_herders = {
 	value = 0
 	if = {
 		limit = { exists = market exists = owner }
-		add = pp_pb_now_camel_herders
+		add = {
+			value = 0
+			add = pp_pb_now_camel_herders
+			min = 0
+			multiply = pp_pb_control
+		}
+		add = {
+			value = 0
+			add = pp_pb_now_camel_herders
+			max = 0
+		}
 		add = { value = 2.014 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor }
 		multiply = 12
 		divide = {
@@ -1576,8 +1603,19 @@ pp_pb_camel_stud = {
 	value = 0
 	if = {
 		limit = { exists = market exists = owner }
-		if = { limit = { has_building = building_type:camel_herders } if = { limit = { has_building = building_type:camel_stud } add = pp_pb_now_camel_stud } else = { add = pp_pb_est_camel_stud } subtract = pp_pb_now_camel_herders }
-		else = { add = pp_pb_now_camel_stud }
+		add = {
+			value = 0
+			if = { limit = { has_building = building_type:camel_herders } if = { limit = { has_building = building_type:camel_stud } add = pp_pb_now_camel_stud } else = { add = pp_pb_est_camel_stud } subtract = pp_pb_now_camel_herders }
+			else = { add = pp_pb_now_camel_stud }
+			min = 0
+			multiply = pp_pb_control
+		}
+		add = {
+			value = 0
+			if = { limit = { has_building = building_type:camel_herders } if = { limit = { has_building = building_type:camel_stud } add = pp_pb_now_camel_stud } else = { add = pp_pb_est_camel_stud } subtract = pp_pb_now_camel_herders }
+			else = { add = pp_pb_now_camel_stud }
+			max = 0
+		}
 		add = { value = 2.014 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor }
 		if = { limit = { has_building = building_type:camel_herders } subtract = { value = 2.014 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor } }
 		multiply = 12
@@ -1686,6 +1724,7 @@ pp_pb_cannon_foundry = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:cannon_workshop } if = { limit = { has_building = building_type:cannon_foundry } add = pp_pb_now_cannon_foundry } else = { add = pp_pb_est_cannon_foundry } subtract = pp_pb_now_cannon_workshop }
 		else = { add = pp_pb_now_cannon_foundry }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -1793,6 +1832,7 @@ pp_pb_cannon_maker = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_cannon_maker
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -1888,6 +1928,7 @@ pp_pb_cannon_workshop = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:cannon_maker } if = { limit = { has_building = building_type:cannon_workshop } add = pp_pb_now_cannon_workshop } else = { add = pp_pb_est_cannon_workshop } subtract = pp_pb_now_cannon_maker }
 		else = { add = pp_pb_now_cannon_workshop }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -2001,6 +2042,7 @@ pp_pb_cannons_factory = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:cannon_foundry } add = pp_pb_now_cannons_factory subtract = pp_pb_now_cannon_foundry }
 		else = { add = pp_pb_now_cannons_factory }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -2083,6 +2125,7 @@ pp_pb_carrier_inn = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_carrier_inn
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -2259,6 +2302,7 @@ pp_pb_charcoal_maker = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_charcoal_maker
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -2336,6 +2380,7 @@ pp_pb_chili_plantation = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_chili_plantation
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -2437,6 +2482,7 @@ pp_pb_cinnabar_pit = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_cinnabar_pit
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -2501,6 +2547,7 @@ pp_pb_clay_pit = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_clay_pit
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -2592,6 +2639,7 @@ pp_pb_clay_washmill = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:clay_pit } if = { limit = { has_building = building_type:clay_washmill } add = pp_pb_now_clay_washmill } else = { add = pp_pb_est_clay_washmill } subtract = pp_pb_now_clay_pit }
 		else = { add = pp_pb_now_clay_washmill }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -2664,6 +2712,7 @@ pp_pb_cloth_guild = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_cloth_guild
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -2760,6 +2809,7 @@ pp_pb_cloth_manufactory = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:cloth_workshop } if = { limit = { has_building = building_type:cloth_manufactory } add = pp_pb_now_cloth_manufactory } else = { add = pp_pb_est_cloth_manufactory } subtract = pp_pb_now_cloth_workshop }
 		else = { add = pp_pb_now_cloth_manufactory }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -2833,6 +2883,7 @@ pp_pb_cloth_workshop = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:cloth_guild } if = { limit = { has_building = building_type:cloth_workshop } add = pp_pb_now_cloth_workshop } else = { add = pp_pb_est_cloth_workshop } subtract = pp_pb_now_cloth_guild }
 		else = { add = pp_pb_now_cloth_workshop }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -2921,6 +2972,7 @@ pp_pb_clove_grove = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_clove_grove
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -3011,6 +3063,7 @@ pp_pb_coal_mine = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_coal_mine
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -3094,6 +3147,7 @@ pp_pb_coal_mine_improved = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:coal_mine } if = { limit = { has_building = building_type:coal_mine_improved } add = pp_pb_now_coal_mine_improved } else = { add = pp_pb_est_coal_mine_improved } subtract = pp_pb_now_coal_mine }
 		else = { add = pp_pb_now_coal_mine_improved }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -3179,6 +3233,7 @@ pp_pb_coal_mine_revolutions = {
 		if = { limit = { has_building = building_type:coal_mine_improved } if = { limit = { has_building = building_type:coal_mine_revolutions } add = pp_pb_now_coal_mine_revolutions } else = { add = pp_pb_est_coal_mine_revolutions } subtract = pp_pb_now_coal_mine_improved }
 		else_if = { limit = { has_building = building_type:coal_mine } if = { limit = { has_building = building_type:coal_mine_revolutions } add = pp_pb_now_coal_mine_revolutions } else = { add = pp_pb_est_coal_mine_revolutions } subtract = pp_pb_now_coal_mine }
 		else = { add = pp_pb_now_coal_mine_revolutions }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -3265,6 +3320,7 @@ pp_pb_coastal_shipping_office = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_coastal_shipping_office
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -3360,6 +3416,7 @@ pp_pb_cocoa_grove = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_cocoa_grove
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -3455,6 +3512,7 @@ pp_pb_coffee_grove = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_coffee_grove
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -3699,7 +3757,17 @@ pp_pb_cookshop = {
 	value = 0
 	if = {
 		limit = { exists = market exists = owner }
-		add = pp_pb_now_cookshop
+		add = {
+			value = 0
+			add = pp_pb_now_cookshop
+			min = 0
+			multiply = pp_pb_control
+		}
+		add = {
+			value = 0
+			add = pp_pb_now_cookshop
+			max = 0
+		}
 		add = { value = 1.5 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor }
 		multiply = 12
 		divide = {
@@ -3825,6 +3893,7 @@ pp_pb_copper_mine = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_copper_mine
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -3942,6 +4011,7 @@ pp_pb_copper_mine_adit = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:copper_mine } if = { limit = { has_building = building_type:copper_mine_adit } add = pp_pb_now_copper_mine_adit } else = { add = pp_pb_est_copper_mine_adit } subtract = pp_pb_now_copper_mine }
 		else = { add = pp_pb_now_copper_mine_adit }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -4080,6 +4150,7 @@ pp_pb_copper_mine_deep = {
 		if = { limit = { has_building = building_type:copper_mine_adit } if = { limit = { has_building = building_type:copper_mine_deep } add = pp_pb_now_copper_mine_deep } else = { add = pp_pb_est_copper_mine_deep } subtract = pp_pb_now_copper_mine_adit }
 		else_if = { limit = { has_building = building_type:copper_mine } if = { limit = { has_building = building_type:copper_mine_deep } add = pp_pb_now_copper_mine_deep } else = { add = pp_pb_est_copper_mine_deep } subtract = pp_pb_now_copper_mine }
 		else = { add = pp_pb_now_copper_mine_deep }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -4165,6 +4236,7 @@ pp_pb_cotton_farm = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_cotton_farm
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -4272,6 +4344,7 @@ pp_pb_distiller_manufactory = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:distillers_workshop } if = { limit = { has_building = building_type:distiller_manufactory } add = pp_pb_now_distiller_manufactory } else = { add = pp_pb_est_distiller_manufactory } subtract = pp_pb_now_distillers_workshop }
 		else = { add = pp_pb_now_distiller_manufactory }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -4380,6 +4453,7 @@ pp_pb_distiller_mill = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:distiller_manufactory } add = pp_pb_now_distiller_mill subtract = pp_pb_now_distiller_manufactory }
 		else = { add = pp_pb_now_distiller_mill }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -4479,6 +4553,7 @@ pp_pb_distillers_guild = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_distillers_guild
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -4578,6 +4653,7 @@ pp_pb_distillers_workshop = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:distillers_guild } if = { limit = { has_building = building_type:distillers_workshop } add = pp_pb_now_distillers_workshop } else = { add = pp_pb_est_distillers_workshop } subtract = pp_pb_now_distillers_guild }
 		else = { add = pp_pb_now_distillers_workshop }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -4657,8 +4733,19 @@ pp_pb_drift_net_fishery = {
 	value = 0
 	if = {
 		limit = { exists = market exists = owner }
-		if = { limit = { has_building = building_type:ocean_fishery } if = { limit = { has_building = building_type:drift_net_fishery } add = pp_pb_now_drift_net_fishery } else = { add = pp_pb_est_drift_net_fishery } subtract = pp_pb_now_ocean_fishery }
-		else = { add = pp_pb_now_drift_net_fishery }
+		add = {
+			value = 0
+			if = { limit = { has_building = building_type:ocean_fishery } if = { limit = { has_building = building_type:drift_net_fishery } add = pp_pb_now_drift_net_fishery } else = { add = pp_pb_est_drift_net_fishery } subtract = pp_pb_now_ocean_fishery }
+			else = { add = pp_pb_now_drift_net_fishery }
+			min = 0
+			multiply = pp_pb_control
+		}
+		add = {
+			value = 0
+			if = { limit = { has_building = building_type:ocean_fishery } if = { limit = { has_building = building_type:drift_net_fishery } add = pp_pb_now_drift_net_fishery } else = { add = pp_pb_est_drift_net_fishery } subtract = pp_pb_now_ocean_fishery }
+			else = { add = pp_pb_now_drift_net_fishery }
+			max = 0
+		}
 		add = { value = 4.633 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor }
 		if = { limit = { has_building = building_type:ocean_fishery } subtract = { value = 3.577 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor } }
 		multiply = 12
@@ -4745,6 +4832,7 @@ pp_pb_dye_plantation = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_dye_plantation
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -4810,6 +4898,7 @@ pp_pb_dyes_guild = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_dyes_guild
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -4876,6 +4965,7 @@ pp_pb_dyes_mill = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:dyesworks } add = pp_pb_now_dyes_mill subtract = pp_pb_now_dyesworks }
 		else = { add = pp_pb_now_dyes_mill }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -4943,6 +5033,7 @@ pp_pb_dyes_workshop = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:dyes_guild } if = { limit = { has_building = building_type:dyes_workshop } add = pp_pb_now_dyes_workshop } else = { add = pp_pb_est_dyes_workshop } subtract = pp_pb_now_dyes_guild }
 		else = { add = pp_pb_now_dyes_workshop }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -5010,6 +5101,7 @@ pp_pb_dyesworks = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:dyes_workshop } if = { limit = { has_building = building_type:dyesworks } add = pp_pb_now_dyesworks } else = { add = pp_pb_est_dyesworks } subtract = pp_pb_now_dyes_workshop }
 		else = { add = pp_pb_now_dyesworks }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -5079,6 +5171,7 @@ pp_pb_elephant_kraal = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_elephant_kraal
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -5157,9 +5250,21 @@ pp_pb_enclosed_sheep_walks = {
 	value = 0
 	if = {
 		limit = { exists = market exists = owner }
-		if = { limit = { has_building = building_type:hurdled_sheepcotes } add = pp_pb_now_enclosed_sheep_walks subtract = pp_pb_now_hurdled_sheepcotes }
-		else_if = { limit = { has_building = building_type:sheep_farms } add = pp_pb_now_enclosed_sheep_walks subtract = pp_pb_now_sheep_farms }
-		else = { add = pp_pb_now_enclosed_sheep_walks }
+		add = {
+			value = 0
+			if = { limit = { has_building = building_type:hurdled_sheepcotes } add = pp_pb_now_enclosed_sheep_walks subtract = pp_pb_now_hurdled_sheepcotes }
+			else_if = { limit = { has_building = building_type:sheep_farms } add = pp_pb_now_enclosed_sheep_walks subtract = pp_pb_now_sheep_farms }
+			else = { add = pp_pb_now_enclosed_sheep_walks }
+			min = 0
+			multiply = pp_pb_control
+		}
+		add = {
+			value = 0
+			if = { limit = { has_building = building_type:hurdled_sheepcotes } add = pp_pb_now_enclosed_sheep_walks subtract = pp_pb_now_hurdled_sheepcotes }
+			else_if = { limit = { has_building = building_type:sheep_farms } add = pp_pb_now_enclosed_sheep_walks subtract = pp_pb_now_sheep_farms }
+			else = { add = pp_pb_now_enclosed_sheep_walks }
+			max = 0
+		}
 		add = { value = 1.44 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor }
 		if = { limit = { has_building = building_type:hurdled_sheepcotes } subtract = { value = 2.016 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor } }
 		else_if = { limit = { has_building = building_type:sheep_farms } subtract = { value = 2.014 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor } }
@@ -5263,6 +5368,7 @@ pp_pb_engineered_brine_saltworks = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:inland_saltworks } if = { limit = { has_building = building_type:engineered_brine_saltworks } add = pp_pb_now_engineered_brine_saltworks } else = { add = pp_pb_est_engineered_brine_saltworks } subtract = pp_pb_now_inland_saltworks }
 		else = { add = pp_pb_now_engineered_brine_saltworks }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -5334,6 +5440,7 @@ pp_pb_fiber_crops_farm = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_fiber_crops_farm
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -5405,6 +5512,7 @@ pp_pb_fiber_dressing_yard = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:fiber_crops_farm } if = { limit = { has_building = building_type:fiber_dressing_yard } add = pp_pb_now_fiber_dressing_yard } else = { add = pp_pb_est_fiber_dressing_yard } subtract = pp_pb_now_fiber_crops_farm }
 		else = { add = pp_pb_now_fiber_dressing_yard }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -5605,6 +5713,7 @@ pp_pb_fine_cloth_guild = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_fine_cloth_guild
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -5702,6 +5811,7 @@ pp_pb_fine_cloth_manufactory = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:fine_cloth_workshop } if = { limit = { has_building = building_type:fine_cloth_manufactory } add = pp_pb_now_fine_cloth_manufactory } else = { add = pp_pb_est_fine_cloth_manufactory } subtract = pp_pb_now_fine_cloth_workshop }
 		else = { add = pp_pb_now_fine_cloth_manufactory }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -5792,6 +5902,7 @@ pp_pb_fine_cloth_mill = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:fine_cloth_manufactory } add = pp_pb_now_fine_cloth_mill subtract = pp_pb_now_fine_cloth_manufactory }
 		else = { add = pp_pb_now_fine_cloth_mill }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -5897,6 +6008,7 @@ pp_pb_fine_cloth_workshop = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:fine_cloth_guild } if = { limit = { has_building = building_type:fine_cloth_workshop } add = pp_pb_now_fine_cloth_workshop } else = { add = pp_pb_est_fine_cloth_workshop } subtract = pp_pb_now_fine_cloth_guild }
 		else = { add = pp_pb_now_fine_cloth_workshop }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -6013,6 +6125,7 @@ pp_pb_firearms_factory = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:firearms_manufactory } add = pp_pb_now_firearms_factory subtract = pp_pb_now_firearms_manufactory }
 		else = { add = pp_pb_now_firearms_factory }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -6122,6 +6235,7 @@ pp_pb_firearms_manufactory = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:guns_workshop } if = { limit = { has_building = building_type:firearms_manufactory } add = pp_pb_now_firearms_manufactory } else = { add = pp_pb_est_firearms_manufactory } subtract = pp_pb_now_guns_workshop }
 		else = { add = pp_pb_now_firearms_manufactory }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -6261,7 +6375,17 @@ pp_pb_fishing_village = {
 	value = 0
 	if = {
 		limit = { exists = market exists = owner }
-		add = pp_pb_now_fishing_village
+		add = {
+			value = 0
+			add = pp_pb_now_fishing_village
+			min = 0
+			multiply = pp_pb_control
+		}
+		add = {
+			value = 0
+			add = pp_pb_now_fishing_village
+			max = 0
+		}
 		add = { value = 1.948 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor }
 		multiply = 12
 		divide = {
@@ -6389,7 +6513,17 @@ pp_pb_forest_village = {
 	value = 0
 	if = {
 		limit = { exists = market exists = owner }
-		add = pp_pb_now_forest_village
+		add = {
+			value = 0
+			add = pp_pb_now_forest_village
+			min = 0
+			multiply = pp_pb_control
+		}
+		add = {
+			value = 0
+			add = pp_pb_now_forest_village
+			max = 0
+		}
 		add = { value = 2.092 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor }
 		multiply = 12
 		divide = {
@@ -6486,7 +6620,17 @@ pp_pb_fruit_orchard = {
 	value = 0
 	if = {
 		limit = { exists = market exists = owner }
-		add = pp_pb_now_fruit_orchard
+		add = {
+			value = 0
+			add = pp_pb_now_fruit_orchard
+			min = 0
+			multiply = pp_pb_control
+		}
+		add = {
+			value = 0
+			add = pp_pb_now_fruit_orchard
+			max = 0
+		}
 		add = { value = 2.092 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor }
 		multiply = 12
 		divide = {
@@ -6548,6 +6692,7 @@ pp_pb_furniture_guild = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_furniture_guild
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -6608,6 +6753,7 @@ pp_pb_furniture_manufactory = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:furniture_workshop } if = { limit = { has_building = building_type:furniture_manufactory } add = pp_pb_now_furniture_manufactory } else = { add = pp_pb_est_furniture_manufactory } subtract = pp_pb_now_furniture_workshop }
 		else = { add = pp_pb_now_furniture_manufactory }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -6669,6 +6815,7 @@ pp_pb_furniture_mill = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:furniture_manufactory } add = pp_pb_now_furniture_mill subtract = pp_pb_now_furniture_manufactory }
 		else = { add = pp_pb_now_furniture_mill }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -6730,6 +6877,7 @@ pp_pb_furniture_workshop = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:furniture_guild } if = { limit = { has_building = building_type:furniture_workshop } add = pp_pb_now_furniture_workshop } else = { add = pp_pb_est_furniture_workshop } subtract = pp_pb_now_furniture_guild }
 		else = { add = pp_pb_now_furniture_workshop }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -6834,6 +6982,7 @@ pp_pb_gem_gravel_pit = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_gem_gravel_pit
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -6938,6 +7087,7 @@ pp_pb_gem_sluice = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:gem_gravel_pit } if = { limit = { has_building = building_type:gem_sluice } add = pp_pb_now_gem_sluice } else = { add = pp_pb_est_gem_sluice } subtract = pp_pb_now_gem_gravel_pit }
 		else = { add = pp_pb_now_gem_sluice }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -7009,6 +7159,7 @@ pp_pb_glass_guild = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_glass_guild
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -7090,6 +7241,7 @@ pp_pb_glass_mill = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:glassworks } add = pp_pb_now_glass_mill subtract = pp_pb_now_glassworks }
 		else = { add = pp_pb_now_glass_mill }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -7162,6 +7314,7 @@ pp_pb_glass_workshop = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:glass_guild } if = { limit = { has_building = building_type:glass_workshop } add = pp_pb_now_glass_workshop } else = { add = pp_pb_est_glass_workshop } subtract = pp_pb_now_glass_guild }
 		else = { add = pp_pb_now_glass_workshop }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -7244,6 +7397,7 @@ pp_pb_glassworks = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:glass_workshop } if = { limit = { has_building = building_type:glassworks } add = pp_pb_now_glassworks } else = { add = pp_pb_est_glassworks } subtract = pp_pb_now_glass_workshop }
 		else = { add = pp_pb_now_glassworks }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -7343,6 +7497,7 @@ pp_pb_gold_diggings = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_gold_diggings
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -7438,6 +7593,7 @@ pp_pb_gold_stamp_mill = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:gold_diggings } if = { limit = { has_building = building_type:gold_stamp_mill } add = pp_pb_now_gold_stamp_mill } else = { add = pp_pb_est_gold_stamp_mill } subtract = pp_pb_now_gold_diggings }
 		else = { add = pp_pb_now_gold_stamp_mill }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -7540,6 +7696,7 @@ pp_pb_grange = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_grange
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -7649,6 +7806,7 @@ pp_pb_gun_smith = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:hand_cannon_guild } if = { limit = { has_building = building_type:gun_smith } add = pp_pb_now_gun_smith } else = { add = pp_pb_est_gun_smith } subtract = pp_pb_now_hand_cannon_guild }
 		else = { add = pp_pb_now_gun_smith }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -7759,6 +7917,7 @@ pp_pb_guns_workshop = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:gun_smith } if = { limit = { has_building = building_type:guns_workshop } add = pp_pb_now_guns_workshop } else = { add = pp_pb_est_guns_workshop } subtract = pp_pb_now_gun_smith }
 		else = { add = pp_pb_now_guns_workshop }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -7820,6 +7979,7 @@ pp_pb_hand_cannon_guild = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_hand_cannon_guild
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -7913,6 +8073,7 @@ pp_pb_horse_breeders = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_horse_breeders
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -7998,8 +8159,19 @@ pp_pb_hurdled_sheepcotes = {
 	value = 0
 	if = {
 		limit = { exists = market exists = owner }
-		if = { limit = { has_building = building_type:sheep_farms } add = pp_pb_now_hurdled_sheepcotes subtract = pp_pb_now_sheep_farms }
-		else = { add = pp_pb_now_hurdled_sheepcotes }
+		add = {
+			value = 0
+			if = { limit = { has_building = building_type:sheep_farms } add = pp_pb_now_hurdled_sheepcotes subtract = pp_pb_now_sheep_farms }
+			else = { add = pp_pb_now_hurdled_sheepcotes }
+			min = 0
+			multiply = pp_pb_control
+		}
+		add = {
+			value = 0
+			if = { limit = { has_building = building_type:sheep_farms } add = pp_pb_now_hurdled_sheepcotes subtract = pp_pb_now_sheep_farms }
+			else = { add = pp_pb_now_hurdled_sheepcotes }
+			max = 0
+		}
 		add = { value = 2.016 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor }
 		if = { limit = { has_building = building_type:sheep_farms } subtract = { value = 2.014 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor } }
 		multiply = 12
@@ -8075,6 +8247,7 @@ pp_pb_improved_charcoal_maker = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:charcoal_maker } if = { limit = { has_building = building_type:improved_charcoal_maker } add = pp_pb_now_improved_charcoal_maker } else = { add = pp_pb_est_improved_charcoal_maker } subtract = pp_pb_now_charcoal_maker }
 		else = { add = pp_pb_now_improved_charcoal_maker }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -8145,6 +8318,7 @@ pp_pb_incense_grove = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_incense_grove
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -8227,6 +8401,7 @@ pp_pb_inland_saltworks = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_inland_saltworks
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -8315,6 +8490,7 @@ pp_pb_iron_foundry = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:tools_workshop } add = pp_pb_now_iron_foundry subtract = pp_pb_now_tools_workshop }
 		else = { add = pp_pb_now_iron_foundry }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -8411,6 +8587,7 @@ pp_pb_iron_mill = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:iron_foundry } if = { limit = { has_building = building_type:iron_mill } add = pp_pb_now_iron_mill } else = { add = pp_pb_est_iron_mill } subtract = pp_pb_now_iron_foundry }
 		else = { add = pp_pb_now_iron_mill }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -8500,6 +8677,7 @@ pp_pb_iron_mine = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_iron_mine
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -8600,6 +8778,7 @@ pp_pb_iron_mine_deep = {
 		if = { limit = { has_building = building_type:iron_mine_improved } if = { limit = { has_building = building_type:iron_mine_deep } add = pp_pb_now_iron_mine_deep } else = { add = pp_pb_est_iron_mine_deep } subtract = pp_pb_now_iron_mine_improved }
 		else_if = { limit = { has_building = building_type:iron_mine } if = { limit = { has_building = building_type:iron_mine_deep } add = pp_pb_now_iron_mine_deep } else = { add = pp_pb_est_iron_mine_deep } subtract = pp_pb_now_iron_mine }
 		else = { add = pp_pb_now_iron_mine_deep }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -8701,6 +8880,7 @@ pp_pb_iron_mine_improved = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:iron_mine } if = { limit = { has_building = building_type:iron_mine_improved } add = pp_pb_now_iron_mine_improved } else = { add = pp_pb_est_iron_mine_improved } subtract = pp_pb_now_iron_mine }
 		else = { add = pp_pb_now_iron_mine_improved }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -8817,6 +8997,7 @@ pp_pb_ivory_hunting_camp = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_ivory_hunting_camp
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -8926,6 +9107,7 @@ pp_pb_jewelry_guild = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_jewelry_guild
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -9054,6 +9236,7 @@ pp_pb_lacquerware_guild = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_lacquerware_guild
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -9114,6 +9297,7 @@ pp_pb_lacquerware_manufactory = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:lacquerware_guild } if = { limit = { has_building = building_type:lacquerware_manufactory } add = pp_pb_now_lacquerware_manufactory } else = { add = pp_pb_est_lacquerware_manufactory } subtract = pp_pb_now_lacquerware_guild }
 		else = { add = pp_pb_now_lacquerware_manufactory }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -9253,6 +9437,7 @@ pp_pb_lead_mine = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_lead_mine
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -9361,6 +9546,7 @@ pp_pb_lead_mine_bole_smelting = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:lead_mine } if = { limit = { has_building = building_type:lead_mine_bole_smelting } add = pp_pb_now_lead_mine_bole_smelting } else = { add = pp_pb_est_lead_mine_bole_smelting } subtract = pp_pb_now_lead_mine }
 		else = { add = pp_pb_now_lead_mine_bole_smelting }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -9471,6 +9657,7 @@ pp_pb_lead_mine_cupola_smelting = {
 		if = { limit = { has_building = building_type:lead_mine_bole_smelting } if = { limit = { has_building = building_type:lead_mine_cupola_smelting } add = pp_pb_now_lead_mine_cupola_smelting } else = { add = pp_pb_est_lead_mine_cupola_smelting } subtract = pp_pb_now_lead_mine_bole_smelting }
 		else_if = { limit = { has_building = building_type:lead_mine } if = { limit = { has_building = building_type:lead_mine_cupola_smelting } add = pp_pb_now_lead_mine_cupola_smelting } else = { add = pp_pb_est_lead_mine_cupola_smelting } subtract = pp_pb_now_lead_mine }
 		else = { add = pp_pb_now_lead_mine_cupola_smelting }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -9712,6 +9899,7 @@ pp_pb_lumber_mill = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_lumber_mill
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -9842,6 +10030,7 @@ pp_pb_lumber_mill_improved = {
 		if = { limit = { has_building = building_type:water_sawmill } if = { limit = { has_building = building_type:lumber_mill_improved } add = pp_pb_now_lumber_mill_improved } else = { add = pp_pb_est_lumber_mill_improved } subtract = pp_pb_now_water_sawmill }
 		else_if = { limit = { has_building = building_type:lumber_mill } if = { limit = { has_building = building_type:lumber_mill_improved } add = pp_pb_now_lumber_mill_improved } else = { add = pp_pb_est_lumber_mill_improved } subtract = pp_pb_now_lumber_mill }
 		else = { add = pp_pb_now_lumber_mill_improved }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -9920,7 +10109,17 @@ pp_pb_maghreb_palm_irrigation = {
 	value = 0
 	if = {
 		limit = { exists = market exists = owner }
-		add = pp_pb_now_maghreb_palm_irrigation
+		add = {
+			value = 0
+			add = pp_pb_now_maghreb_palm_irrigation
+			min = 0
+			multiply = pp_pb_control
+		}
+		add = {
+			value = 0
+			add = pp_pb_now_maghreb_palm_irrigation
+			max = 0
+		}
 		add = { value = 0.864 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor }
 		multiply = 12
 		divide = {
@@ -10129,6 +10328,7 @@ pp_pb_managed_cocoa_grove = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:cocoa_grove } add = pp_pb_now_managed_cocoa_grove subtract = pp_pb_now_cocoa_grove }
 		else = { add = pp_pb_now_managed_cocoa_grove }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -10256,8 +10456,19 @@ pp_pb_managed_forest_village = {
 	value = 0
 	if = {
 		limit = { exists = market exists = owner }
-		if = { limit = { has_building = building_type:forest_village } add = pp_pb_now_managed_forest_village subtract = pp_pb_now_forest_village }
-		else = { add = pp_pb_now_managed_forest_village }
+		add = {
+			value = 0
+			if = { limit = { has_building = building_type:forest_village } add = pp_pb_now_managed_forest_village subtract = pp_pb_now_forest_village }
+			else = { add = pp_pb_now_managed_forest_village }
+			min = 0
+			multiply = pp_pb_control
+		}
+		add = {
+			value = 0
+			if = { limit = { has_building = building_type:forest_village } add = pp_pb_now_managed_forest_village subtract = pp_pb_now_forest_village }
+			else = { add = pp_pb_now_managed_forest_village }
+			max = 0
+		}
 		add = { value = 10.044 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor }
 		if = { limit = { has_building = building_type:forest_village } subtract = { value = 2.092 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor } }
 		multiply = 12
@@ -10355,6 +10566,7 @@ pp_pb_managed_pepper_garden = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:pepper_garden } if = { limit = { has_building = building_type:managed_pepper_garden } add = pp_pb_now_managed_pepper_garden } else = { add = pp_pb_est_managed_pepper_garden } subtract = pp_pb_now_pepper_garden }
 		else = { add = pp_pb_now_managed_pepper_garden }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -10459,6 +10671,7 @@ pp_pb_marble_quarry = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_marble_quarry
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -10563,6 +10776,7 @@ pp_pb_marble_saw_yard = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:marble_quarry } if = { limit = { has_building = building_type:marble_saw_yard } add = pp_pb_now_marble_saw_yard } else = { add = pp_pb_est_marble_saw_yard } subtract = pp_pb_now_marble_quarry }
 		else = { add = pp_pb_now_marble_saw_yard }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -10654,6 +10868,7 @@ pp_pb_market_cotton_farm = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:cotton_farm } add = pp_pb_now_market_cotton_farm subtract = pp_pb_now_cotton_farm }
 		else = { add = pp_pb_now_market_cotton_farm }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -10745,6 +10960,7 @@ pp_pb_market_tobacco_farm = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:tobacco_farm } add = pp_pb_now_market_tobacco_farm subtract = pp_pb_now_tobacco_farm }
 		else = { add = pp_pb_now_market_tobacco_farm }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -10810,6 +11026,7 @@ pp_pb_mason = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_mason
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -10975,6 +11192,7 @@ pp_pb_naval_supplies_guild = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_naval_supplies_guild
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -11036,6 +11254,7 @@ pp_pb_naval_supplies_manufactory = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:naval_supplies_workshop } if = { limit = { has_building = building_type:naval_supplies_manufactory } add = pp_pb_now_naval_supplies_manufactory } else = { add = pp_pb_est_naval_supplies_manufactory } subtract = pp_pb_now_naval_supplies_workshop }
 		else = { add = pp_pb_now_naval_supplies_manufactory }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -11098,6 +11317,7 @@ pp_pb_naval_supplies_mill = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:naval_supplies_manufactory } add = pp_pb_now_naval_supplies_mill subtract = pp_pb_now_naval_supplies_manufactory }
 		else = { add = pp_pb_now_naval_supplies_mill }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -11160,6 +11380,7 @@ pp_pb_naval_supplies_workshop = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:naval_supplies_guild } if = { limit = { has_building = building_type:naval_supplies_workshop } add = pp_pb_now_naval_supplies_workshop } else = { add = pp_pb_est_naval_supplies_workshop } subtract = pp_pb_now_naval_supplies_guild }
 		else = { add = pp_pb_now_naval_supplies_workshop }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -11302,8 +11523,19 @@ pp_pb_net_curing_yard = {
 	value = 0
 	if = {
 		limit = { exists = market exists = owner }
-		if = { limit = { has_building = building_type:fishing_village } add = pp_pb_now_net_curing_yard subtract = pp_pb_now_fishing_village }
-		else = { add = pp_pb_now_net_curing_yard }
+		add = {
+			value = 0
+			if = { limit = { has_building = building_type:fishing_village } add = pp_pb_now_net_curing_yard subtract = pp_pb_now_fishing_village }
+			else = { add = pp_pb_now_net_curing_yard }
+			min = 0
+			multiply = pp_pb_control
+		}
+		add = {
+			value = 0
+			if = { limit = { has_building = building_type:fishing_village } add = pp_pb_now_net_curing_yard subtract = pp_pb_now_fishing_village }
+			else = { add = pp_pb_now_net_curing_yard }
+			max = 0
+		}
 		add = { value = 2.583 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor }
 		if = { limit = { has_building = building_type:fishing_village } subtract = { value = 1.948 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor } }
 		multiply = 12
@@ -11405,8 +11637,19 @@ pp_pb_nursery_orchard = {
 	value = 0
 	if = {
 		limit = { exists = market exists = owner }
-		if = { limit = { has_building = building_type:fruit_orchard } add = pp_pb_now_nursery_orchard subtract = pp_pb_now_fruit_orchard }
-		else = { add = pp_pb_now_nursery_orchard }
+		add = {
+			value = 0
+			if = { limit = { has_building = building_type:fruit_orchard } add = pp_pb_now_nursery_orchard subtract = pp_pb_now_fruit_orchard }
+			else = { add = pp_pb_now_nursery_orchard }
+			min = 0
+			multiply = pp_pb_control
+		}
+		add = {
+			value = 0
+			if = { limit = { has_building = building_type:fruit_orchard } add = pp_pb_now_nursery_orchard subtract = pp_pb_now_fruit_orchard }
+			else = { add = pp_pb_now_nursery_orchard }
+			max = 0
+		}
 		add = { value = 4.561 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor }
 		if = { limit = { has_building = building_type:fruit_orchard } subtract = { value = 2.092 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor } }
 		multiply = 12
@@ -11486,7 +11729,17 @@ pp_pb_ocean_fishery = {
 	value = 0
 	if = {
 		limit = { exists = market exists = owner }
-		add = pp_pb_now_ocean_fishery
+		add = {
+			value = 0
+			add = pp_pb_now_ocean_fishery
+			min = 0
+			multiply = pp_pb_control
+		}
+		add = {
+			value = 0
+			add = pp_pb_now_ocean_fishery
+			max = 0
+		}
 		add = { value = 3.577 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor }
 		multiply = 12
 		divide = {
@@ -11583,8 +11836,19 @@ pp_pb_offshore_fishery = {
 	value = 0
 	if = {
 		limit = { exists = market exists = owner }
-		if = { limit = { has_building = building_type:drift_net_fishery } if = { limit = { has_building = building_type:offshore_fishery } add = pp_pb_now_offshore_fishery } else = { add = pp_pb_est_offshore_fishery } subtract = pp_pb_now_drift_net_fishery }
-		else = { add = pp_pb_now_offshore_fishery }
+		add = {
+			value = 0
+			if = { limit = { has_building = building_type:drift_net_fishery } if = { limit = { has_building = building_type:offshore_fishery } add = pp_pb_now_offshore_fishery } else = { add = pp_pb_est_offshore_fishery } subtract = pp_pb_now_drift_net_fishery }
+			else = { add = pp_pb_now_offshore_fishery }
+			min = 0
+			multiply = pp_pb_control
+		}
+		add = {
+			value = 0
+			if = { limit = { has_building = building_type:drift_net_fishery } if = { limit = { has_building = building_type:offshore_fishery } add = pp_pb_now_offshore_fishery } else = { add = pp_pb_est_offshore_fishery } subtract = pp_pb_now_drift_net_fishery }
+			else = { add = pp_pb_now_offshore_fishery }
+			max = 0
+		}
 		add = { value = 9.842 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor }
 		if = { limit = { has_building = building_type:drift_net_fishery } subtract = { value = 4.633 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor } }
 		multiply = 12
@@ -11793,6 +12057,7 @@ pp_pb_paper_guild = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_paper_guild
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -11879,6 +12144,7 @@ pp_pb_paper_manufactory = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:paper_workshop } if = { limit = { has_building = building_type:paper_manufactory } add = pp_pb_now_paper_manufactory } else = { add = pp_pb_est_paper_manufactory } subtract = pp_pb_now_paper_workshop }
 		else = { add = pp_pb_now_paper_manufactory }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -11971,6 +12237,7 @@ pp_pb_paper_mill = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:paper_manufactory } add = pp_pb_now_paper_mill subtract = pp_pb_now_paper_manufactory }
 		else = { add = pp_pb_now_paper_mill }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -12048,6 +12315,7 @@ pp_pb_paper_workshop = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:paper_guild } if = { limit = { has_building = building_type:paper_workshop } add = pp_pb_now_paper_workshop } else = { add = pp_pb_est_paper_workshop } subtract = pp_pb_now_paper_guild }
 		else = { add = pp_pb_now_paper_workshop }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -12130,6 +12398,7 @@ pp_pb_pearl_fishery = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_pearl_fishery
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -12217,6 +12486,7 @@ pp_pb_pepper_garden = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_pepper_garden
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -12275,6 +12545,7 @@ pp_pb_perfumery = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_perfumery
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -12390,9 +12661,21 @@ pp_pb_pomological_orchard = {
 	value = 0
 	if = {
 		limit = { exists = market exists = owner }
-		if = { limit = { has_building = building_type:nursery_orchard } add = pp_pb_now_pomological_orchard subtract = pp_pb_now_nursery_orchard }
-		else_if = { limit = { has_building = building_type:fruit_orchard } add = pp_pb_now_pomological_orchard subtract = pp_pb_now_fruit_orchard }
-		else = { add = pp_pb_now_pomological_orchard }
+		add = {
+			value = 0
+			if = { limit = { has_building = building_type:nursery_orchard } add = pp_pb_now_pomological_orchard subtract = pp_pb_now_nursery_orchard }
+			else_if = { limit = { has_building = building_type:fruit_orchard } add = pp_pb_now_pomological_orchard subtract = pp_pb_now_fruit_orchard }
+			else = { add = pp_pb_now_pomological_orchard }
+			min = 0
+			multiply = pp_pb_control
+		}
+		add = {
+			value = 0
+			if = { limit = { has_building = building_type:nursery_orchard } add = pp_pb_now_pomological_orchard subtract = pp_pb_now_nursery_orchard }
+			else_if = { limit = { has_building = building_type:fruit_orchard } add = pp_pb_now_pomological_orchard subtract = pp_pb_now_fruit_orchard }
+			else = { add = pp_pb_now_pomological_orchard }
+			max = 0
+		}
 		add = { value = 12.888 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor }
 		if = { limit = { has_building = building_type:nursery_orchard } subtract = { value = 4.561 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor } }
 		else_if = { limit = { has_building = building_type:fruit_orchard } subtract = { value = 2.092 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor } }
@@ -12457,6 +12740,7 @@ pp_pb_porcelain_guild = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_porcelain_guild
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -12517,6 +12801,7 @@ pp_pb_porcelain_manufactory = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:porcelain_guild } if = { limit = { has_building = building_type:porcelain_manufactory } add = pp_pb_now_porcelain_manufactory } else = { add = pp_pb_est_porcelain_manufactory } subtract = pp_pb_now_porcelain_guild }
 		else = { add = pp_pb_now_porcelain_manufactory }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -12682,6 +12967,7 @@ pp_pb_pottery_guild = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_pottery_guild
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -12752,6 +13038,7 @@ pp_pb_pottery_manufactory = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:pottery_workshop } if = { limit = { has_building = building_type:pottery_manufactory } add = pp_pb_now_pottery_manufactory } else = { add = pp_pb_est_pottery_manufactory } subtract = pp_pb_now_pottery_workshop }
 		else = { add = pp_pb_now_pottery_manufactory }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -12823,6 +13110,7 @@ pp_pb_pottery_mill = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:pottery_manufactory } add = pp_pb_now_pottery_mill subtract = pp_pb_now_pottery_manufactory }
 		else = { add = pp_pb_now_pottery_mill }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -12884,6 +13172,7 @@ pp_pb_pottery_workshop = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:pottery_guild } if = { limit = { has_building = building_type:pottery_workshop } add = pp_pb_now_pottery_workshop } else = { add = pp_pb_est_pottery_workshop } subtract = pp_pb_now_pottery_guild }
 		else = { add = pp_pb_now_pottery_workshop }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -12942,6 +13231,7 @@ pp_pb_pounamou_carver = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_pounamou_carver
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -13019,6 +13309,7 @@ pp_pb_pp_banjara_tanda = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_pp_banjara_tanda
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -13098,6 +13389,7 @@ pp_pb_pp_caravanserai = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_pp_caravanserai
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -13175,6 +13467,7 @@ pp_pb_pp_llama_caravan_post = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_pp_llama_caravan_post
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -13252,6 +13545,7 @@ pp_pb_pp_oasis_caravan_station = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_pp_oasis_caravan_station
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -13332,6 +13626,7 @@ pp_pb_pp_yam_station = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_pp_yam_station
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -13419,6 +13714,7 @@ pp_pb_printing_manufactory = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:printing_press_shop } if = { limit = { has_building = building_type:printing_manufactory } add = pp_pb_now_printing_manufactory } else = { add = pp_pb_est_printing_manufactory } subtract = pp_pb_now_printing_press_shop }
 		else = { add = pp_pb_now_printing_manufactory }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -13507,6 +13803,7 @@ pp_pb_printing_mill = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:printing_manufactory } add = pp_pb_now_printing_mill subtract = pp_pb_now_printing_manufactory }
 		else = { add = pp_pb_now_printing_mill }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -13595,6 +13892,7 @@ pp_pb_printing_press_shop = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:scriptorium } add = pp_pb_now_printing_press_shop subtract = pp_pb_now_scriptorium }
 		else = { add = pp_pb_now_printing_press_shop }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -13840,8 +14138,19 @@ pp_pb_public_kitchen = {
 	value = 0
 	if = {
 		limit = { exists = market exists = owner }
-		if = { limit = { has_building = building_type:cookshop } if = { limit = { has_building = building_type:public_kitchen } add = pp_pb_now_public_kitchen } else = { add = pp_pb_est_public_kitchen } subtract = pp_pb_now_cookshop }
-		else = { add = pp_pb_now_public_kitchen }
+		add = {
+			value = 0
+			if = { limit = { has_building = building_type:cookshop } if = { limit = { has_building = building_type:public_kitchen } add = pp_pb_now_public_kitchen } else = { add = pp_pb_est_public_kitchen } subtract = pp_pb_now_cookshop }
+			else = { add = pp_pb_now_public_kitchen }
+			min = 0
+			multiply = pp_pb_control
+		}
+		add = {
+			value = 0
+			if = { limit = { has_building = building_type:cookshop } if = { limit = { has_building = building_type:public_kitchen } add = pp_pb_now_public_kitchen } else = { add = pp_pb_est_public_kitchen } subtract = pp_pb_now_cookshop }
+			else = { add = pp_pb_now_public_kitchen }
+			max = 0
+		}
 		add = { value = 1.8 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor }
 		if = { limit = { has_building = building_type:cookshop } subtract = { value = 1.5 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor } }
 		multiply = 12
@@ -13937,6 +14246,7 @@ pp_pb_purveyors_store = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_purveyors_store
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -13996,6 +14306,7 @@ pp_pb_putrefaction_mill = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:putrefaction_works } add = pp_pb_now_putrefaction_mill subtract = pp_pb_now_putrefaction_works }
 		else = { add = pp_pb_now_putrefaction_mill }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -14056,6 +14367,7 @@ pp_pb_putrefaction_works = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:saltpeter_workshop } if = { limit = { has_building = building_type:putrefaction_works } add = pp_pb_now_putrefaction_works } else = { add = pp_pb_est_putrefaction_works } subtract = pp_pb_now_saltpeter_workshop }
 		else = { add = pp_pb_now_putrefaction_works }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -14176,6 +14488,7 @@ pp_pb_quicksilver_retort = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:cinnabar_pit } if = { limit = { has_building = building_type:quicksilver_retort } add = pp_pb_now_quicksilver_retort } else = { add = pp_pb_est_quicksilver_retort } subtract = pp_pb_now_cinnabar_pit }
 		else = { add = pp_pb_now_quicksilver_retort }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -14260,6 +14573,7 @@ pp_pb_regulated_sericulture_farm = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:sericulture_farm } if = { limit = { has_building = building_type:regulated_sericulture_farm } add = pp_pb_now_regulated_sericulture_farm } else = { add = pp_pb_est_regulated_sericulture_farm } subtract = pp_pb_now_sericulture_farm }
 		else = { add = pp_pb_now_regulated_sericulture_farm }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -14448,6 +14762,7 @@ pp_pb_river_boatmen_yard = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_river_boatmen_yard
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -14534,6 +14849,7 @@ pp_pb_rural_clothmaker = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_rural_clothmaker
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -14606,6 +14922,7 @@ pp_pb_rural_glassmaker = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_rural_glassmaker
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -14687,6 +15004,7 @@ pp_pb_saffron_croft = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_saffron_croft
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -14780,6 +15098,7 @@ pp_pb_saffron_kiln_croft = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:saffron_croft } if = { limit = { has_building = building_type:saffron_kiln_croft } add = pp_pb_now_saffron_kiln_croft } else = { add = pp_pb_est_saffron_kiln_croft } subtract = pp_pb_now_saffron_croft }
 		else = { add = pp_pb_now_saffron_kiln_croft }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -14875,6 +15194,7 @@ pp_pb_salt_collector = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_salt_collector
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -14958,6 +15278,7 @@ pp_pb_salt_mine = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_salt_mine
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -15042,6 +15363,7 @@ pp_pb_salt_mine_improved = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:salt_mine } if = { limit = { has_building = building_type:salt_mine_improved } add = pp_pb_now_salt_mine_improved } else = { add = pp_pb_est_salt_mine_improved } subtract = pp_pb_now_salt_mine }
 		else = { add = pp_pb_now_salt_mine_improved }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -15112,6 +15434,7 @@ pp_pb_saltpeter_beds = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_saltpeter_beds
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -15170,6 +15493,7 @@ pp_pb_saltpeter_guild = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_saltpeter_guild
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -15229,6 +15553,7 @@ pp_pb_saltpeter_workshop = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:saltpeter_guild } if = { limit = { has_building = building_type:saltpeter_workshop } add = pp_pb_now_saltpeter_workshop } else = { add = pp_pb_est_saltpeter_workshop } subtract = pp_pb_now_saltpeter_guild }
 		else = { add = pp_pb_now_saltpeter_workshop }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -15298,6 +15623,7 @@ pp_pb_sand_pit = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_sand_pit
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -15381,6 +15707,7 @@ pp_pb_sand_washery = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:sand_pit } if = { limit = { has_building = building_type:sand_washery } add = pp_pb_now_sand_washery } else = { add = pp_pb_est_sand_washery } subtract = pp_pb_now_sand_pit }
 		else = { add = pp_pb_now_sand_washery }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -15442,6 +15769,7 @@ pp_pb_schwaz_mine = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_schwaz_mine
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -15510,6 +15838,7 @@ pp_pb_scriptorium = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_scriptorium
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -15585,6 +15914,7 @@ pp_pb_sericulture_farm = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_sericulture_farm
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -15669,7 +15999,17 @@ pp_pb_sheep_farms = {
 	value = 0
 	if = {
 		limit = { exists = market exists = owner }
-		add = pp_pb_now_sheep_farms
+		add = {
+			value = 0
+			add = pp_pb_now_sheep_farms
+			min = 0
+			multiply = pp_pb_control
+		}
+		add = {
+			value = 0
+			add = pp_pb_now_sheep_farms
+			max = 0
+		}
 		add = { value = 2.014 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor }
 		multiply = 12
 		divide = {
@@ -15728,6 +16068,7 @@ pp_pb_silk_production_guild = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_silk_production_guild
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -15841,6 +16182,7 @@ pp_pb_silver_mine = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_silver_mine
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -15947,6 +16289,7 @@ pp_pb_silver_mine_improved = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:silver_mine } if = { limit = { has_building = building_type:silver_mine_improved } add = pp_pb_now_silver_mine_improved } else = { add = pp_pb_est_silver_mine_improved } subtract = pp_pb_now_silver_mine }
 		else = { add = pp_pb_now_silver_mine_improved }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -16029,6 +16372,7 @@ pp_pb_simplers_grove = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_simplers_grove
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -16087,6 +16431,7 @@ pp_pb_steel_mill = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_steel_mill
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -16156,6 +16501,7 @@ pp_pb_stone_quarry = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_stone_quarry
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -16249,6 +16595,7 @@ pp_pb_stone_quarry_improved = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:stone_quarry } if = { limit = { has_building = building_type:stone_quarry_improved } add = pp_pb_now_stone_quarry_improved } else = { add = pp_pb_est_stone_quarry_improved } subtract = pp_pb_now_stone_quarry }
 		else = { add = pp_pb_now_stone_quarry_improved }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -16331,6 +16678,7 @@ pp_pb_stud_farm = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:horse_breeders } if = { limit = { has_building = building_type:stud_farm } add = pp_pb_now_stud_farm } else = { add = pp_pb_est_stud_farm } subtract = pp_pb_now_horse_breeders }
 		else = { add = pp_pb_now_stud_farm }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -16415,6 +16763,7 @@ pp_pb_sugarcane_farm = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_sugarcane_farm
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -16485,6 +16834,7 @@ pp_pb_tannery = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_tannery
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -16556,6 +16906,7 @@ pp_pb_tannery_manufactory = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:tanning_workshop } if = { limit = { has_building = building_type:tannery_manufactory } add = pp_pb_now_tannery_manufactory } else = { add = pp_pb_est_tannery_manufactory } subtract = pp_pb_now_tanning_workshop }
 		else = { add = pp_pb_now_tannery_manufactory }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -16628,6 +16979,7 @@ pp_pb_tannery_mill = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:tannery_manufactory } add = pp_pb_now_tannery_mill subtract = pp_pb_now_tannery_manufactory }
 		else = { add = pp_pb_now_tannery_mill }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -16700,6 +17052,7 @@ pp_pb_tanning_workshop = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:tannery } if = { limit = { has_building = building_type:tanning_workshop } add = pp_pb_now_tanning_workshop } else = { add = pp_pb_est_tanning_workshop } subtract = pp_pb_now_tannery }
 		else = { add = pp_pb_now_tanning_workshop }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -16758,6 +17111,7 @@ pp_pb_tar_kiln = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_tar_kiln
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -16824,6 +17178,7 @@ pp_pb_tavern = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_tavern
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -16901,6 +17256,7 @@ pp_pb_tea_garden = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_tea_garden
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -16992,6 +17348,7 @@ pp_pb_tea_sorting_garden = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:tea_garden } add = pp_pb_now_tea_sorting_garden subtract = pp_pb_now_tea_garden }
 		else = { add = pp_pb_now_tea_sorting_garden }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -17096,6 +17453,7 @@ pp_pb_terraced_coffee_grove = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:coffee_grove } add = pp_pb_now_terraced_coffee_grove subtract = pp_pb_now_coffee_grove }
 		else = { add = pp_pb_now_terraced_coffee_grove }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -17193,6 +17551,7 @@ pp_pb_textile_mill = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:cloth_manufactory } add = pp_pb_now_textile_mill subtract = pp_pb_now_cloth_manufactory }
 		else = { add = pp_pb_now_textile_mill }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -17299,6 +17658,7 @@ pp_pb_tin_stamping_mill = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:tin_streamworks } if = { limit = { has_building = building_type:tin_stamping_mill } add = pp_pb_now_tin_stamping_mill } else = { add = pp_pb_est_tin_stamping_mill } subtract = pp_pb_now_tin_streamworks }
 		else = { add = pp_pb_now_tin_stamping_mill }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -17411,6 +17771,7 @@ pp_pb_tin_streamworks = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_tin_streamworks
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -17494,6 +17855,7 @@ pp_pb_tobacco_farm = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_tobacco_farm
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -17573,6 +17935,7 @@ pp_pb_tools_guild = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_tools_guild
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -17653,6 +18016,7 @@ pp_pb_tools_workshop = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:tools_guild } if = { limit = { has_building = building_type:tools_workshop } add = pp_pb_now_tools_workshop } else = { add = pp_pb_est_tools_workshop } subtract = pp_pb_now_tools_guild }
 		else = { add = pp_pb_now_tools_workshop }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -17735,6 +18099,7 @@ pp_pb_transport_office = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_transport_office
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -17824,6 +18189,7 @@ pp_pb_trapiche_sugarcane_farm = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:sugarcane_farm } add = pp_pb_now_trapiche_sugarcane_farm subtract = pp_pb_now_sugarcane_farm }
 		else = { add = pp_pb_now_trapiche_sugarcane_farm }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -17943,6 +18309,7 @@ pp_pb_victualling_yard = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:purveyors_store } if = { limit = { has_building = building_type:victualling_yard } add = pp_pb_now_victualling_yard } else = { add = pp_pb_est_victualling_yard } subtract = pp_pb_now_purveyors_store }
 		else = { add = pp_pb_now_victualling_yard }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -18012,6 +18379,7 @@ pp_pb_vineyard_estate = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_vineyard_estate
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -18141,6 +18509,7 @@ pp_pb_water_sawmill = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:lumber_mill } if = { limit = { has_building = building_type:water_sawmill } add = pp_pb_now_water_sawmill } else = { add = pp_pb_est_water_sawmill } subtract = pp_pb_now_lumber_mill }
 		else = { add = pp_pb_now_water_sawmill }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -18230,6 +18599,7 @@ pp_pb_weapon_factory = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:weapon_manufactory } add = pp_pb_now_weapon_factory subtract = pp_pb_now_weapon_manufactory }
 		else = { add = pp_pb_now_weapon_factory }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -18308,6 +18678,7 @@ pp_pb_weapon_guild = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_weapon_guild
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -18387,6 +18758,7 @@ pp_pb_weapon_manufactory = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:weapon_workshop } if = { limit = { has_building = building_type:weapon_manufactory } add = pp_pb_now_weapon_manufactory } else = { add = pp_pb_est_weapon_manufactory } subtract = pp_pb_now_weapon_workshop }
 		else = { add = pp_pb_now_weapon_manufactory }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -18467,6 +18839,7 @@ pp_pb_weapon_workshop = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:weapon_guild } if = { limit = { has_building = building_type:weapon_workshop } add = pp_pb_now_weapon_workshop } else = { add = pp_pb_est_weapon_workshop } subtract = pp_pb_now_weapon_guild }
 		else = { add = pp_pb_now_weapon_workshop }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -18650,6 +19023,7 @@ pp_pb_winery = {
 	if = {
 		limit = { exists = market exists = owner }
 		add = pp_pb_now_winery
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1
@@ -18748,6 +19122,7 @@ pp_pb_winery_manufactory = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:winery } if = { limit = { has_building = building_type:winery_manufactory } add = pp_pb_now_winery_manufactory } else = { add = pp_pb_est_winery_manufactory } subtract = pp_pb_now_winery }
 		else = { add = pp_pb_now_winery_manufactory }
+		multiply = pp_pb_control
 		multiply = 12
 		divide = {
 			value = 1

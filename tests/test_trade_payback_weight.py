@@ -172,7 +172,8 @@ def test_a_percent_of_yearly_return_scores_the_same_as_a_producers(ev, tiers, da
         # the producer, standing, earning ret a year on the price of its next level
         ctx = _ctx(data[2], INCOME)
         ctx["buildings"] = {building: {"level": 1, "game": {"building_profit": ret * gold / 12, "building_level": 1}}}
-        ctx["game"] = {"pp_location_stored_months": 24.0}
+        # at the control where a gold of profit counts as one (pp_pb_control; the merchants' earnings read no control)
+        ctx["game"] = {"pp_location_stored_months": 24.0, "local_control": 1 / config.control_scale}
         producer = ev.value(f"pp_pb_{building}", ctx)
         # a trade tier at the income that earns ret a year on its price
         tier = tiers[-1]

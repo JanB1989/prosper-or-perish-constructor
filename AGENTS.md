@@ -1402,6 +1402,11 @@ not building a navy should hurt. All numbers sized by replay on run ff42658a, no
   eight special galleys is noise. The leaning drifts as sized there and in a new game (England 27 -> 47, Muscovy 20 -> 10).
 - **Build price** x0.6 (`[ship_types] build_price_factor`). Upkeep stays: the navy budget is a share of income, so cheaper upkeep
   only buys more ships.
+- **Research** (`advances/pp_naval_advances_adjustments.txt`): AI weight = seafaring share x 200 on cheaper ports for proximity
+  (`port_cost_distance_from_capital_advance`), x 100 on the two sea-route advances. Crown gold a month by the proximity solve on
+  run ff42658a, 1602 / 1702 / 1802: ports England 12 / 17 / 33, Venice 33 / 60 / 149, Korea 7 / 37 / 92; sea routes England 7-8 / 7 /
+  6, coastal 3 / 3 / 9; the four presence advances together 0-3 for England, 0 for Venice. No weight on ship types: presence
+  per gold of upkeep is flat (light ship 0.18 / 0.18 / 0.17 / 0.20 in ages 3 to 6, heavy 0.05), and so are hull and guns.
 
 ## Ship Build Price (2026-11-30, Jan)
 

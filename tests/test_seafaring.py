@@ -121,3 +121,11 @@ def test_docks_and_river_ports_raise_the_force_a_blockade_needs() -> None:
         assert body.first("raw_modifier").first("blockade_force_required") == pytest.approx(0.25 * i), building
     river = _objects(MOD / "main_menu/common/static_modifiers/pp_navigation_modifiers.txt")["pp_river_port"]
     assert river.first("blockade_force_required") == pytest.approx(0.5)
+
+
+def test_naval_powers_research_what_carries_control_over_the_sea() -> None:
+    """The AI weight follows the seafaring share, so an inland realm gives these advances none."""
+    advances = _objects(MOD / "in_game/common/advances/pp_naval_advances_adjustments.txt")
+    weights = {k.split(":")[-1]: _value(v.first("ai_weight"), _country(home=20, far=60, inland=20, capital="sea")) for k, v in advances.items()}
+    assert weights == pytest.approx({"port_cost_distance_from_capital_advance": 144, "coastal_trade_routes_advance": 72, "global_trade_routes_advance": 72})
+    assert all(_value(v.first("ai_weight"), _country(river=60, inland=40)) == 0 for v in advances.values())

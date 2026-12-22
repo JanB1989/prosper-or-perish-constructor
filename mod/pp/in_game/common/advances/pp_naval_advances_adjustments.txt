@@ -1,0 +1,31 @@
+﻿# Naval advances (2026-12-22, Jan: do naval powers research for the sea?). The AI scores these at almost nothing: in run
+# ff42658a 9 % of the naval powers held the cheaper ports by 1602, England never. They carry the capital's control over the
+# sea at no upkeep, worth 3 to 5 % of England's income in 1602 and 1702. The weight is the share of the people who live by
+# the sea (pp_seafaring, 0..1) times the number here. No weight on ship types and maritime presence: a newer hull brings
+# no more presence for its upkeep, and presence stops at the ceiling where a naval power needs it.
+TRY_INJECT:port_cost_distance_from_capital_advance = {
+	ai_weight = {
+		add = {
+			value = pp_seafaring
+			multiply = 200
+		}
+	}
+}
+
+TRY_INJECT:coastal_trade_routes_advance = {
+	ai_weight = {
+		add = {
+			value = pp_seafaring
+			multiply = 100
+		}
+	}
+}
+
+TRY_INJECT:global_trade_routes_advance = {
+	ai_weight = {
+		add = {
+			value = pp_seafaring
+			multiply = 100
+		}
+	}
+}

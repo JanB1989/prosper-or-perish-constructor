@@ -26,11 +26,14 @@ building:
     startup_ramp_target = manufactory_startup_ramp_target
     category = basic_industry_category
     employment_size = 0.4  # tier step, cut at finalize (2026-12-10, Jan: an upgrade employs a bit more than dyes_workshop)
+    # Open to rural settlements for the AI's town rule only (docs/ai_building_rulebook.md 2.5b); location_potential keeps it out.
+    rural_settlement = yes
     town = yes
     city = yes
     megalopolis = yes
     build_time = manufactory_build_time
     graphical_tags = { factory_large }
+    location_potential = { NOT = { location_rank = location_rank:rural_settlement } }
     unique_production_methods = {
         pp_dyesworks_dyesworks_maintenance = {
             alum = 1.23

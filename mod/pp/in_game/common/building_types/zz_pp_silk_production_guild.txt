@@ -1,6 +1,8 @@
 ﻿# >>> eu5-building-pipeline:silk_production_guild:building
 REPLACE:silk_production_guild = {
 category = consumer_goods_category
+# Open to rural settlements for the AI's town rule only (docs/ai_building_rulebook.md 2.5b); location_potential keeps it out.
+rural_settlement = yes
 town = yes
 city = yes
 megalopolis = yes
@@ -12,6 +14,7 @@ build_time = guild_build_time
 graphical_tags = { factory_small }
 construction_demand = guild_construction
 location_potential = {
+    NOT = { location_rank = location_rank:rural_settlement }
     NOT = {
         climate = arctic
     }

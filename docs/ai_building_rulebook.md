@@ -861,8 +861,13 @@ research it later), unless it is listed in `[rural_town_goods.allowed]` (`constr
 town-only maker listed in `[rural_town_goods] opened` carries that flag plus
 `location_potential = { NOT = { location_rank = location_rank:rural_settlement } }`: it stands exactly where it stood (the
 game takes `location_potential` buildings away on an owner change only where the rank fell too, as it does without the
-flag), and the rural makers of its good are scored next to towns again. First case: the two town logistics offices, which
-shut every River Boatmen's Yard, Carrier Inn and regional carrier house out of the provinces with a town.
+flag), and the rural makers of its good are scored next to towns again. Opened: the two town logistics offices, which shut
+every River Boatmen's Yard, Carrier Inn and regional carrier house out of the provinces with a town, and the town makers of
+dyes, leather, wine, saltpeter, medicaments, incense and silk, which did the same to dye plantations, forest villages (they
+have a leather method), vineyards, saltpeter beds, herb and incense gardens and sericulture. Still shut, as meant: the rural
+versions of town crafts (cloth, glass, beer, jewelry, pottery, tools, weaponry) and the daywork yard. Test game from the 1777
+save of run f934fde2, five years, levels at rural sites with a town in the province: logistics 402 -> 972, managed forest
+villages 446 -> 834.
 
 ### 2.5c Short market weight (tested 2026-11-02)
 

@@ -8,11 +8,14 @@ max_levels = mills_max_level
 startup_ramp_target = mills_startup_ramp_target
 category = basic_industry_category
 employment_size = 0.8   # [building_scaling.employment_cut] reference 1
+# Open to rural settlements for the AI's town rule only (docs/ai_building_rulebook.md 2.5b); location_potential keeps it out.
+rural_settlement = yes
 town = yes
 city = yes
 megalopolis = yes
 build_time = mills_build_time
 graphical_tags = { factory_large }
+location_potential = { NOT = { location_rank = location_rank:rural_settlement } }
 unique_production_methods = {
     pp_dyes_mill_dyesmill_maintenance = {
         icon_type = building_type

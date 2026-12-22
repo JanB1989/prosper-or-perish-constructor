@@ -28,12 +28,15 @@ building:
     startup_ramp_target = manufactory_startup_ramp_target
     category = consumer_goods_category
     employment_size = 0.35  # tier step, cut at finalize (2026-12-10, Jan: an upgrade employs a bit more than winery)
+    # Open to rural settlements for the AI's town rule only (docs/ai_building_rulebook.md 2.5b); location_potential keeps it out.
+    rural_settlement = yes
     town = yes
     city = yes
     megalopolis = yes
     build_time = manufactory_build_time
     graphical_tags = { factory_large }
     obsolete = winery
+    location_potential = { NOT = { location_rank = location_rank:rural_settlement } }
     unique_production_methods = {
         pp_winery_manufactory_fruit_winery_manufactory_maintenance = {
             fruit = 1.86

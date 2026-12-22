@@ -1773,8 +1773,14 @@ tiles_per_row = 11           # like the Location Plan picker
 # same good are scored next to towns again. The two offices: in run f934fde2 1,075 of the 1,616 heavily built places without a
 # logistics building in 1832 were rural with a town in the province; the AI had 0.1 % of them on its lists (6.7 % of the
 # others) although such a level returns about 22 % of its price a year there.
+# Dyers, tanners, vintners, saltpeter works, apothecaries, perfumers and silk houses (same day): they shut dye plantations,
+# vineyards, sericulture, incense and herb gardens, saltpeter beds and the forest villages (a leather method) out of every
+# province with a town. The forest village stood there in its old tier only (1,050 levels in 1797): scored 0, it was never
+# upgraded. Five years after the change (test game from 1777): managed forest villages there 446 -> 834 levels.
 opened = [
-    "coastal_shipping_office", "transport_office",
+    "apothecary", "coastal_shipping_office", "dyes_guild", "dyes_mill", "dyes_workshop", "dyesworks", "perfumery",
+    "putrefaction_mill", "putrefaction_works", "saltpeter_guild", "saltpeter_workshop", "silk_production_guild", "tannery",
+    "tannery_manufactory", "tannery_mill", "tanning_workshop", "transport_office", "winery", "winery_manufactory",
 ]
 
 [rural_town_goods.allowed]
@@ -1788,17 +1794,11 @@ rural_daywork_yard = ["manual_labor"]
 tatara = ["tools", "weaponry"]
 pounamou_carver = ["jewelry"]
 slave_center = ["slaves_goods"]
-# Undecided (Jan, 2026-11-01): the good is the building's purpose, a town workshop happens to make it too.
-dye_plantation = ["dyes"]
-incense_grove = ["incense"]
+# The one town-only maker left is the Ablaq Palace (Cairo's own building, country_potential = an event variable): the pair
+# holds for the country with that palace only.
 regulated_sericulture_farm = ["silk"]
-saltpeter_beds = ["saltpeter"]
 sericulture_farm = ["silk"]
-simplers_grove = ["medicaments"]
-vineyard_estate = ["wine"]
-# Undecided (Jan, 2026-11-01): one of several goods of the building.
-forest_village = ["leather"]
-managed_forest_village = ["leather"]
+silk_production_guild = ["silk"]
 
 [tier_lines]
 # Upgrade lines whose lowest tier needs a raw material, + extra_lines - exclude_lines (tier_lines.py, finalize pass; 2026-11-01,

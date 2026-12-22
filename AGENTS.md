@@ -247,7 +247,10 @@ the ones for the same things elsewhere in this file.
   that can make any good a town-only building also makes gets no AI levels at rural locations with a town in the province
   once the evaluating country has both (for most goods from day 1), whatever the weight or price. Every method counts, so
   check a new method's good first. `tests/test_rural_town_goods.py` fails on a pair not listed in
-  `[rural_town_goods.allowed]` (`constructor.toml`) and on a listed pair that no longer holds.
+  `[rural_town_goods.allowed]` (`constructor.toml`) and on a listed pair that no longer holds. To open a pair, list the
+  town maker in `[rural_town_goods] opened` and give it `rural_settlement = yes` and a `location_potential` that refuses
+  rural settlements (2026-12-22: the logistics offices and the makers of dyes, leather, wine, saltpeter, medicaments,
+  incense and silk).
 
 ## Staple Sites by Tier (2026-12-01, Jan; not tested in game)
 
@@ -3855,8 +3858,10 @@ building gold of countries with 100+ locations, a random order 0.7 %).
      building; 0.1 % of them stood on a build list against 5-7 % of all other such sites, though a carrier house returns
      about 11 % of its price a year there (all other producers 1.4 %). The two offices now carry `rural_settlement = yes`
      and a `location_potential` that keeps them out of rural settlements (`[rural_town_goods] opened`): same sites as
-     before, and the engine no longer sees a town-only maker. Test game from 1777: logistics levels at those sites
-     402 -> 972 in five years.
+     before, and the engine no longer sees a town-only maker. The same for 17 town makers of dyes, leather, wine,
+     saltpeter, medicaments, incense and silk, which shut out dye plantations (5.2 % a year at those sites), forest
+     villages (about 1,050 old levels in 1797 that were never upgraded), vineyards, sericulture, gardens and saltpeter
+     beds. Test game from 1777, five years, levels at those sites: logistics 402 -> 972, managed forest villages 446 -> 834.
   6. *An upgrade that skips tiers was scored like the next tier, or like a new site.* The engine takes 1 old level for a
      new one of the tier below, 2 where one tier is skipped, 4 where two are (measured over the run: 14,200 / 1,181 / 111
      cases; about 6,600 levels went that way), whether the building's `obsolete` lists every tier or the one below only.

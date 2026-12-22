@@ -18,6 +18,8 @@ building:
   possible_production_methods: []
   body: |
     category = consumer_goods_category
+    # Open to rural settlements for the AI's town rule only (docs/ai_building_rulebook.md 2.5b); location_potential keeps it out.
+    rural_settlement = yes
     town = yes
     city = yes
     megalopolis = yes
@@ -29,6 +31,7 @@ building:
     graphical_tags = { factory_small }
     construction_demand = guild_construction
     location_potential = {
+        NOT = { location_rank = location_rank:rural_settlement }
         NOT = {
             climate = arctic
         }

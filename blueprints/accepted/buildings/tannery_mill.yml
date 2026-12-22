@@ -28,11 +28,14 @@ building:
     startup_ramp_target = mills_startup_ramp_target
     category = basic_industry_category
     employment_size = 1.16   # manufacturing tiers 2026-10-06: 0.8 after the employment cut x1.45
+    # Open to rural settlements for the AI's town rule only (docs/ai_building_rulebook.md 2.5b); location_potential keeps it out.
+    rural_settlement = yes
     town = yes
     city = yes
     megalopolis = yes
     build_time = mills_build_time
     graphical_tags = { factory_large }
+    location_potential = { NOT = { location_rank = location_rank:rural_settlement } }
     unique_production_methods = {
         pp_tannery_mill_leather_mill_maintenance = {
             livestock = 9.67

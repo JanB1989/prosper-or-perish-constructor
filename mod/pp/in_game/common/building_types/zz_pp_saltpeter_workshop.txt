@@ -9,6 +9,8 @@ pop_type = burghers
 max_levels = workshop_max_level
 category = basic_industry_category
 employment_size = 0.1
+# Open to rural settlements for the AI's town rule only (docs/ai_building_rulebook.md 2.5b); location_potential keeps it out.
+rural_settlement = yes
 town = yes
 city = yes
 megalopolis = yes
@@ -16,6 +18,7 @@ build_time = workshop_build_time
 graphical_tags = { factory_medium }
 
 location_potential = {
+    NOT = { location_rank = location_rank:rural_settlement }
     NOT = { raw_material = goods:saltpeter }
 }
 unique_production_methods = {

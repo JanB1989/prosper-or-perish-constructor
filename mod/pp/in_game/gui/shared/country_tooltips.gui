@@ -206,7 +206,6 @@ template EconomicalBaseTimelineTooltip {
 							margin_top = 4
 							align = left|nobaseline
 							using = bg_number_container_bckg
-							default_format = "#t"
 
 							text = "[TimelineCountry.GetHistoricalEconomicalBaseValueAt(PlotLine.GetSnappedIndexNearMouse)]"
 						}
@@ -292,7 +291,6 @@ template EconomicalBaseTooltip {
 								align = left|nobaseline
 								#using = Font_Size_Small
 								using = bg_number_container_bckg
-								default_format = "#t"
 
 								text = "[Country.GetYearlyDataPointValueEconomicalBase(PlotLine.GetSnappedIndexNearMouse)]"
 							}
@@ -537,7 +535,6 @@ template TaxBaseTimelineTooltip {
 							margin_top = 4
 							align = left|nobaseline
 							using = bg_number_container_bckg
-							default_format = "#t"
 
 							text = "[TimelineCountry.GetHistoricalTaxBaseValueAt(PlotLine.GetSnappedIndexNearMouse)]"
 						}
@@ -646,7 +643,6 @@ template TaxBaseTooltip {
 								align = left|nobaseline
 								#using = Font_Size_Small
 								using = bg_number_container_bckg
-								default_format = "#t"
 
 								text = "[Country.GetYearlyDataPointValue(PlotLine.GetSnappedIndexNearMouse)]"
 							}					

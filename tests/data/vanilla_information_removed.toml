@@ -1,0 +1,342 @@
+# What the mod's version of a vanilla view or text leaves out on purpose, each with its reason (gui_information.py).
+# tests/test_gui_information.py fails on a removal missing here, and on an entry that no longer applies.
+# "(3 -> 1)": still there, but fewer times. Before adding a line, check that the player finds the information elsewhere.
+
+[[view]]
+view = "PPLocationBuildingLevels_tooltip"
+why = "Reworded: levels, limit and overrun in counted levels, the breakdowns behind their rows."
+removed = [
+  "show LOCATION_CURR_LEVELS",
+  "show LOCATION_MAX_BUILD_LEVELS_LABEL",
+  "show LOCATION_TOO_MANY_BUILD_LEVELS_LABEL",
+  "show LOCATION_TOTAL_LEVELS",
+  "tip TooltipStringPairList (5 -> 4)",
+]
+
+[[view]]
+view = "PPLocationBuildingLevels_tooltip"
+why = "Every country has the same doubling; the levels and the limit are shown halved, so the listed sources add up to the limit."
+removed = [
+  "show LOCATION_MAX_BUILD_LEVELS_MULTIPLIER_LABEL",
+  "show [Country.GetDescriptionFor('global_free_building_levels_modifier')]",
+]
+
+[[view]]
+view = "estate_satisfaction_tooltip"
+why = "The impact list scrolls (TooltipScrolledStringPairList), it outgrew the screen."
+removed = [
+  "tip TooltipStringPairList (2 -> 1)",
+]
+
+[[view]]
+view = "in_game/gui/attribute_columns/province.gui"
+why = "The food bar's full mark is 24 stored months, not vanilla's capacity (food_storage_gui.py)."
+removed = [
+  "show [FixedPointToFloat(InteractionTarget.GetProvince.GetFoodCapacityPercent)]",
+  "show [InteractionTarget.GetProvince.GetFoodCapacityPercent|2]%",
+  "show [Subtract_float('(float)100.0',FixedPointToFloat(InteractionTarget.GetProvince.GetFoodCapacityPercent))]",
+]
+
+[[view]]
+view = "in_game/gui/build_location_lateralview.gui"
+why = "The value columns (pp_build_location_values) show the same profit and income beside cost and payback."
+removed = [
+  "show +[Building.GetProfitPerLevel|2]@wealth!",
+  "show +[GetBuildingTypeProfitInLocation(BuildingType.Self,Location.Self)|2]@wealth!",
+  "show [GetBuildingTypeIncomeToOwnerInLocation(BuildingType.Self,Location.Self)|+=<2]@income!",
+]
+
+[[view]]
+view = "in_game/gui/build_location_lateralview.gui"
+why = "The same slots, two per column."
+removed = [
+  "show [Building.GetProductionMethods]",
+  "show [LocationToBuildItem.GetBuildingSlots]",
+]
+
+[[view]]
+view = "in_game/gui/build_location_lateralview.gui"
+why = "The construction count is built only where something is under construction."
+removed = [
+  "show [Location.GetCivilConstructions]",
+]
+
+[[view]]
+view = "in_game/gui/building_view.gui"
+why = "The same slots, two per column."
+removed = [
+  "show [Building.GetProductionMethods]",
+  "show [LocationToBuildItem.GetBuildingSlots]",
+]
+
+[[view]]
+view = "in_game/gui/economy_lateralview.gui"
+why = "The Tavern refund is taken out of the lines and the totals, so they show the real loss (Food Subsidies refund)."
+removed = [
+  "show EXPENSE_TITLE",
+  "show INCOME_TITLE",
+  "show [EconomyView.GetExpense('subsidize')|2+=]@expense!",
+  "show [EconomyView.GetIncome('other')|2+=]@income!",
+]
+
+[[view]]
+view = "in_game/gui/food_production_lateralview.gui"
+why = "The food bar's full mark is 24 stored months, not vanilla's capacity (food_storage_gui.py)."
+removed = [
+  "show [FixedPointToFloat(Province.GetFoodCapacityPercent)]",
+  "show [Subtract_float('(float)100.0',FixedPointToFloat(Province.GetFoodCapacityPercent))]",
+]
+
+[[view]]
+view = "in_game/gui/location_production_lateralview.gui"
+why = "The food bar's full mark is 24 stored months, not vanilla's capacity (food_storage_gui.py)."
+removed = [
+  "show [FixedPointToFloat(Province.GetFoodCapacityPercent)]",
+  "show [Subtract_float('(float)100.0',FixedPointToFloat(Province.GetFoodCapacityPercent))]",
+]
+
+[[view]]
+view = "in_game/gui/location_window.gui"
+why = "The water access and port chips hold what these tooltips showed (location_view.water_access_chip)."
+removed = [
+  "show COASTAL_LOCATION",
+  "show [coastal|e]",
+  "tip ContextualTooltipDefaultIcon",
+  "tip HarborCapacity_tooltip",
+  "tip Inland_tooltip",
+]
+
+[[view]]
+view = "in_game/gui/location_window.gui"
+why = "The same lists, guarded against a negative or too large count."
+removed = [
+  "show [DataModelRepeatedItem(LocationView.GetVisibleAvailableArmySlots('(int32)5'))]",
+  "show [DataModelRepeatedItem(LocationView.GetVisibleAvailableNavySlots('(int32)5'))]",
+  "show [DataModelRepeatedItem(Subtract_int32(LocationView.GetAvailableArmySlots,LocationView.GetVisibleAvailableArmySlots('(int32)5')))]",
+  "show [DataModelRepeatedItem(Subtract_int32(LocationView.GetAvailableNavySlots,LocationView.GetVisibleAvailableNavySlots('(int32)5')))]",
+  "show [DataModelSkipFirst(Location.GetOwner.GetGovernment.GetEstates,'(int32)1')]",
+  "show [DataModelSkipFirst(LocationGoodItem.GetBuildings,'(int32)1')]",
+  "show [DataModelSkipFirst(LocationView.GetInProgressArmyConstructions,'(int32)5')]",
+  "show [DataModelSkipFirst(LocationView.GetInProgressNavyConstructions,'(int32)8')]",
+  "show [DataModelSkipFirst(LocationView.GetLocationBuildings(PopType.Self),'(int32)9')]",
+]
+
+[[view]]
+view = "in_game/gui/location_window.gui"
+why = "The food bar's full mark is 24 stored months, not vanilla's capacity (food_storage_gui.py)."
+removed = [
+  "show [FixedPointToFloat(Province.GetFoodCapacityPercent)]",
+  "show [Subtract_float('(float)100.0',FixedPointToFloat(Province.GetFoodCapacityPercent))]",
+]
+
+[[view]]
+view = "in_game/gui/location_window.gui"
+why = "Every modifier has its own icon instead of a count with a list; the ones a chip shows are left out of the row."
+removed = [
+  "show [GetDataModelSize(LocationView.GetLocation.GetProvince.GetTimedModifiers)]",
+  "show [GetDataModelSize(LocationView.GetLocation.GetTimedModifiers)]",
+  "show [LocationView.GetLocation.GetProvince.GetTimedModifiers] (2 -> 1)",
+  "show [LocationView.GetLocation.GetTimedModifiers] (2 -> 1)",
+  "show [TimedModifier.GetModifier.GetName]",
+  "show [location_modifier|e] (3 -> 1)",
+  "show [province_modifier|e] (3 -> 1)",
+  "show game_concept_location_modifier",
+  "tip TooltipScrolledRowList",
+  "tip timed_modifier_tooltip (6 -> 2)",
+]
+
+[[view]]
+view = "in_game/gui/location_window.gui"
+why = "The building levels circle counts staffed levels (PPLocationBuildingLevels_tooltip)."
+removed = [
+  "show [Location.GetBuildingLevelsPercentage]",
+  "show [Subtract_float('(float)100.0',Location.GetBuildingLevelsPercentage)]",
+  "tip LocationBuildingLevels_tooltip",
+]
+
+[[view]]
+view = "in_game/gui/location_window.gui"
+why = "pp_attribute_tooltip_* stand in for them, goods output apart from the other effects."
+removed = [
+  "tip Climate_tooltip",
+  "tip Topography_tooltip",
+  "tip Vegetation_tooltip",
+  "tip location_winter_tooltip",
+]
+
+[[view]]
+view = "in_game/gui/markets_overview.gui"
+why = "The top five are picked without the internal goods (port_vanilla_gui.py)."
+removed = [
+  "show [DataModelFirst(Market.GetHighestDemandGoods,'(int32)5')]",
+  "show [DataModelFirst(Market.GetSurplusGoods,'(int32)5')]",
+]
+
+[[view]]
+view = "in_game/gui/panels/market/market_goods.gui"
+why = "The price column shows the difference to the default price in percent instead of an arrow."
+removed = [
+  "show @[GoodsMarketEntry.GetGoods.GetPriceDifferenceIconName(GoodsMarketEntry.GetPrice)]!",
+]
+
+[[view]]
+view = "in_game/gui/panels/market/market_goods.gui"
+why = "The stock bar follows the game's own stock percentage, and a column shows the months of demand in stock."
+removed = [
+  "show [FixedPointToFloat(Divide_CFixedPoint(GoodsMarketEntry.GetStockpile,GoodsMarketEntry.GetMarket.GetCenterLocation.GetModifierValueFixed('maximum_stockpile_capacity')))]",
+]
+
+[[view]]
+view = "in_game/gui/panels/situation/little_ice_age.gui"
+why = "The mod's Little Ice Age has failed harvests by place and year, no extended winter; the panel is its own and keeps the starving provinces."
+removed = [
+  "show LOCATIONS_AFFECTED_BY_EXTENDED_WINTER",
+  "show STARVING_PROVINCES (3 -> 1)",
+  "show STARVING_PROVINCES_NO_TT",
+  "show [GetModifier('harsh_winters_modifier').GetDesc]",
+  "show [Player.GetStarvingProvincesAmount]",
+  "show [Player.GetStarvingProvinces]",
+  "show [Player.GetWinterAffectedLocationsAmount]",
+  "show [Player.GetWinterAffectedLocations]",
+  "show [location_modifier|e]",
+  "show [location|e]",
+  "show [population|e]",
+  "show game_concept_location_modifiers",
+  "show locations_with_extended_winter_will_be_affected_by_the_following_modifiers_tt",
+  "tip ContextualTooltipType (6 -> 1)",
+  "tip TooltipRowList",
+  "tip TooltipStringPairList",
+  "tip timed_modifier_tooltip",
+  "tip tooltipwidget (7 -> 1)",
+]
+
+[[view]]
+view = "in_game/gui/selected_market_view.gui"
+why = "The food bar's full mark is 24 stored months, not vanilla's capacity (food_storage_gui.py)."
+removed = [
+  "show [FixedPointToFloat(Province.GetFoodCapacityPercent)]",
+  "show [Subtract_float('(float)100.0',FixedPointToFloat(Province.GetFoodCapacityPercent))]",
+]
+
+[[view]]
+view = "in_game/gui/shared/country_tooltips.gui"
+why = "The three top goods lists are pp_GoodsScrolledStringPairList: the same rows without offset."
+removed = [
+  "tip TooltipScrolledStringPairList (9 -> 6)",
+]
+
+[[view]]
+view = "in_game/gui/shared/market_tooltips.gui"
+why = "The top five are picked without the internal goods (port_vanilla_gui.py)."
+removed = [
+  "show [DataModelFirst(Market.GetHighestLocalDemandGoods,'(int32)5')]",
+  "show [DataModelFirst(Market.GetHighestProducedGoods,'(int32)5')]",
+  "tip TooltipTableColumn (15 -> 9)",
+]
+
+[[view]]
+view = "in_game/gui/shared/province_tooltips.gui"
+why = "The food bar's full mark is 24 stored months, not vanilla's capacity (food_storage_gui.py)."
+removed = [
+  "show [FixedPointToFloat(Province.GetFoodCapacityPercent)]",
+  "show [Subtract_float('(float)100.0',FixedPointToFloat(Province.GetFoodCapacityPercent))]",
+]
+
+[[view]]
+view = "in_game/gui/town_rights.gui"
+why = "The food bar's full mark is 24 stored months, not vanilla's capacity (food_storage_gui.py)."
+removed = [
+  "show [FixedPointToFloat(Province.GetFoodCapacityPercent)]",
+  "show [Subtract_float('(float)100.0',FixedPointToFloat(Province.GetFoodCapacityPercent))]",
+]
+
+[[view]]
+view = "location_food_tooltip"
+why = "The engine's source list counts a building's food for one level only; rows that add up replace it."
+removed = [
+  "show [Location.GetFoodSources]",
+  "tip TooltipStringPairList (4 -> 3)",
+]
+
+[[view]]
+view = "pp_GoodsScrolledStringPairList"
+why = "The rows sit in a vbox that skips offset."
+removed = [
+  "tip TooltipStringPairListFixedContent",
+]
+
+[[text]]
+why = "The same number, coloured as a cost."
+[text.removed]
+"BUILDING_LEVEL_COST_MOD" = ["$MOD|2+%=$"]
+
+[[text]]
+why = "The mod's rule differs, the text describes the mod's."
+[text.removed]
+"EFFECTS_FROM_STORAGE" = ["[food|e]", "[population_growth|e]"]
+"MODIFIER_TYPE_DESC_global_population_capacity_modifier" = ["[locations|e]", "[pops|e]"]
+"MODIFIER_TYPE_DESC_local_population_capacity" = ["[pops|e]"]
+"MODIFIER_TYPE_DESC_local_population_capacity_modifier" = ["[pops|e]"]
+"MODIFIER_TYPE_DESC_total_population_capacity_modifier" = ["[locations|e]", "[pops|e]"]
+"game_concept_food_desc" = ["$game_concept_food$", "$game_concept_locations$", "$game_concept_market$", "$game_concept_pops$", "$game_concept_province$", "$game_concept_provinces$", "$game_concept_provincial_food$", "[attrition|e]", "[buildings|e]", "[buy_food]", "[buy_food|e]", "[food_raw_materials|e]", "[local_food|e]", "[locations|e]", "[market_food|e]", "[market|e]", "[provincial_food|e]", "[sell_food|e]", "[starvation|e]"]
+"game_concept_industry_promotion_desc" = ["[building|e]"]
+"game_concept_population_capacity_desc" = ["[location|e]", "[population]", "[population|e]"]
+"game_concept_population_growth_desc" = ["[food|e]", "[pops|e]", "[siege|e]"]
+"game_concept_provincial_food_desc" = ["[buy_food|e]", "[food]", "[food|e]", "[location|e]", "[market|e]", "[monthly_food|e]", "[pops|e]", "[sell_food|e]"]
+"game_concept_supported_building_levels_desc" = ["$game_concept_supported_building_levels$", "[buildings]", "[location]"]
+
+[[text]]
+why = "The map mode shows the climate's maximum winter, not the current one."
+[text.removed]
+"MAPMODE_WINTER" = ["$mapmode_common_start$", "$mapmode_winter_name$", "[winter|e]"]
+
+[[text]]
+why = "The site has its own name and history instead of the rice site's."
+[text.removed]
+"STATIC_MODIFIER_DESC_nile_delta_legumes_base" = ["$STATIC_MODIFIER_DESC_nile_delta_rice_base$"]
+"STATIC_MODIFIER_NAME_nile_delta_legumes_base" = ["$STATIC_MODIFIER_NAME_nile_delta_rice_base$"]
+
+[[text]]
+why = "Named inside another text, where a link would not fit."
+[text.removed]
+"STATIC_MODIFIER_NAME_building_levels" = ["[buildings|e]", "[location|e]"]
+
+[[text]]
+why = "The condition or effect it explains is the mod's (no RGO expansion, no estate roads)."
+[text.removed]
+"building_roads_rights_desc" = ["[roads|e]"]
+"constantinopolitan_silk_monopoly_rights_tt" = ["[raw_material|e]"]
+"mission_increase_rgo_level_tip" = ["$game_concept_rgo$", "[resource_gathering_operations]", "[rgo_icon]"]
+
+[[text]]
+why = "Production method slots have the mod's own names."
+[text.removed]
+"cannon_maker_slot_0" = ["$gun_smith_slot_0$"]
+"cannon_maker_slot_1" = ["$gun_smith_slot_1$"]
+"cannon_workshop_slot_0" = ["$gun_smith_slot_0$"]
+"cannon_workshop_slot_1" = ["$gun_smith_slot_1$"]
+"cloth_manufactory_slot_0" = ["$wool_cloth_manufactory_maintenance$"]
+"cloth_manufactory_slot_1" = ["$cotton_cloth_manufactory_maintenance$"]
+"fine_cloth_guild_slot_0" = ["[production_method|e]"]
+"fine_cloth_mill_slot_0" = ["$fine_cloth_mill_maintenance$"]
+"fine_cloth_mill_slot_1" = ["$silk_cloth_mill_maintenance$"]
+"guns_workshop_slot_0" = ["$gun_smith_slot_0$"]
+"guns_workshop_slot_1" = ["$gun_smith_slot_1$"]
+"jewelry_guild_slot_0" = ["[production_methods|e]"]
+"textile_mill_slot_0" = ["$cotton_mill_maintenance$"]
+"textile_mill_slot_1" = ["$wool_mill_maintenance$"]
+
+[[text]]
+why = "Flavour text of the mod's version; only the object's own name or a goods name is gone."
+[text.removed]
+"foreign_mining_techniques_desc" = ["$gems$"]
+"green_vitriol_desc" = ["$alum$", "$green_vitriol$"]
+"hsa_burgtor_desc" = ["$hsa_burgtor$"]
+"incamisana_desc" = ["$incamisana$"]
+"maghreb_palm_irrigation_desc" = ["$maghreb_palm_irrigation$"]
+"new_currency_demands_desc" = ["$copper$", "$goods_gold$", "$silver$"]
+"pan_amalgamation_advance_desc" = ["$pan_amalgamation_advance$", "$patio_process_advance$"]
+"renaissance_sculptures_desc" = ["$renaissance$", "$stone$"]
+"saiger_process_discovery_desc" = ["$lead$", "$silver$"]
+"slitting_mills_desc" = ["$iron$"]
+"trade_office_desc" = ["$trade_office$"]

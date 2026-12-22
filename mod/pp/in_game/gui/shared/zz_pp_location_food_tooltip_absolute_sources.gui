@@ -108,6 +108,15 @@ template location_food_tooltip {
                 }
             }
 
+            # what the food productivity above comes from (vanilla's list)
+            TooltipStringPairList = {
+                visible = "[Not(EqualTo_CFixedPoint(Location.GetFoodsOutputModifiers, '(CFixedPoint)0'))]"
+                blockoverride "block_title" {
+                    text = "FOOD_PRODUCTIVITY_LIST_TITLE"
+                }
+                textcontext = "[Location.GetFoodsOutputModifiersTooltip]"
+            }
+
             TooltipStringPairList = {
                 visible = "[Location.IsProvinceCapital]"
                 textcontext = "[Location.GetFoodDecayInfo]"

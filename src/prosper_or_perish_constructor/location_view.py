@@ -557,6 +557,7 @@ def water_access_chip() -> str:
             blockoverride "tooltip_content" {{
                 TooltipTextBlock = {{ blockoverride "text" {{ text = "[{_LOC}.Custom('pp_water_access_help')]" }} }}
                 TooltipTextBlock = {{ visible = "[{ALSO_RIVER}]" blockoverride "text" {{ text = "PP_WATER_ALSO_RIVER" }} }}
+                TooltipTextBlock = {{ visible = "[Not({_LOC}.IsCoastal)]" blockoverride "text" {{ text = "LANDLOCKED_LOCATION_DESC" }} }}
                 TooltipStringPairList = {{
                     visible = "[{IS_BLOCKADED}]"
                     blockoverride "block_title" {{ text = "BLOCKADED_BY_ENEMIES" }}
@@ -591,6 +592,7 @@ widget = {{
             }}
             blockoverride "tooltip_content" {{
                 TooltipTextBlock = {{ blockoverride "text" {{ text = "[SelectLocalization({_LOC}.HasPort, 'PP_PORT_HELP', 'PP_NO_PORT_HELP')]" }} }}
+                TooltipTextBlock = {{ visible = "[{_LOC}.HasPort]" blockoverride "text" {{ text = "LOC_COASTAL_SEAZONE_PORT" }} }}
                 TooltipTextBlock = {{ visible = "[{_LOC}.IsCoastal]" blockoverride "text" {{ text = "PP_PORT_HARBOR" }} }}
                 TooltipStringPairList = {{
                     visible = "[{_LOC}.IsCoastal]"

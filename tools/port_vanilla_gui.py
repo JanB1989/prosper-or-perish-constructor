@@ -1296,6 +1296,9 @@ def port_internal_goods(vanilla: str, rel: str) -> str:
         t = _hide_table(t, model, what)
     for getter in INTERNAL_GOODS_TEXT_LISTS.get(rel, ()):
         t = _hide_text_rows(t, getter, what)
+    if rel in INTERNAL_GOODS_TEXT_LISTS:
+        # the plot markers' default_format = "#t": a tag nothing defines, it only logs (see the economy view's marker)
+        t = re.sub(r'(?m)^[ \t]*default_format = "#t"\n', "", t)
     if rel == MARKET_GOODS:
         t = port_market_columns(port_market_stockpile(t, what), what)
     return t

@@ -6111,6 +6111,7 @@ widget = {
             blockoverride "tooltip_content" {
                 TooltipTextBlock = { blockoverride "text" { text = "[LocationView.GetLocation.Custom('pp_water_access_help')]" } }
                 TooltipTextBlock = { visible = "[EqualTo_string(LocationView.GetLocation.Custom('pp_water_access_river_note'), Localize('PP_WATER_ALSO_RIVER'))]" blockoverride "text" { text = "PP_WATER_ALSO_RIVER" } }
+                TooltipTextBlock = { visible = "[Not(LocationView.GetLocation.IsCoastal)]" blockoverride "text" { text = "LANDLOCKED_LOCATION_DESC" } }
                 TooltipStringPairList = {
                     visible = "[LocationView.GetLocation.IsBlockadedByEnemies]"
                     blockoverride "block_title" { text = "BLOCKADED_BY_ENEMIES" }
@@ -6145,6 +6146,7 @@ widget = {
             }
             blockoverride "tooltip_content" {
                 TooltipTextBlock = { blockoverride "text" { text = "[SelectLocalization(LocationView.GetLocation.HasPort, 'PP_PORT_HELP', 'PP_NO_PORT_HELP')]" } }
+                TooltipTextBlock = { visible = "[LocationView.GetLocation.HasPort]" blockoverride "text" { text = "LOC_COASTAL_SEAZONE_PORT" } }
                 TooltipTextBlock = { visible = "[LocationView.GetLocation.IsCoastal]" blockoverride "text" { text = "PP_PORT_HARBOR" } }
                 TooltipStringPairList = {
                     visible = "[LocationView.GetLocation.IsCoastal]"

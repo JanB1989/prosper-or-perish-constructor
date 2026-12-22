@@ -199,6 +199,8 @@ class RunData:
     wars: pl.DataFrame = field(default_factory=pl.DataFrame)
     # the game rules of the run (game_rules.setting of the last save that has them)
     game_rules: list[str] = field(default_factory=list)
+    # the DLCs and mods its saves were played with (run_setup.row)
+    setup_row: str = ""
 
     @property
     def investment_prices(self) -> str:
@@ -385,6 +387,9 @@ def load_run(dataset: Path, playthrough: str | None = None, labels: Labels | Non
     from prosper_or_perish_constructor.run_report_war import load_wars
 
     run.wars = load_wars(dataset, playthrough, wanted)
+    from prosper_or_perish_constructor import run_setup
+
+    run.setup_row = run_setup.row(dataset, playthrough)
     rules = _scan_optional(dataset, "game_rules", playthrough)
     if rules is not None:
         got = rules.filter(pl.col("snapshot_id").is_in(wanted)).select("snapshot_id", "setting").collect()
@@ -2031,6 +2036,7 @@ def write_page(run: RunData, out: Path, maps: list[dict[str, str]], payload: dic
 <h1>{esc(run.name)}</h1>
 <div class=muted>Prosper or Perish · observer run {start}–{end} · {run.snapshots.height} saves{f" · {speed:.1f} s per game year" if speed is not None else ""}</div>
 {build_row(run)}
+{run.setup_row}
 {settings_row(run.game_rules)}
 {tile_html}
 {_benchmark_panel(run.benchmark_rows)}

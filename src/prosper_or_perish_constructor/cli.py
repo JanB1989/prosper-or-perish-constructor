@@ -5863,6 +5863,10 @@ def _savegame_notebooks_build(
         _update_building_investment(
             repo, project, dataset, profile=args.profile, load_order=_repo_path(repo, args.load_order)
         )
+    if (dataset / "manifest.parquet").is_file():
+        from prosper_or_perish_constructor.run_setup import record_dataset
+
+        record_dataset(dataset, log=lambda text: print(text, flush=True))
     if not args.no_report:
         if (dataset / "manifest.parquet").is_file():
             _build_run_report(repo=repo, project=project, dataset=dataset)

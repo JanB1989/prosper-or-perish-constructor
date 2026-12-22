@@ -486,6 +486,14 @@ report uses `investment_local` when every snapshot has it and shows the world by
 first save, investment per 1,000 people, per-location map videos (log scale, and the change against the first save)
 and each leading country's investment.
 
+### The setup of a run
+
+An observer run is played with every installed DLC and Prosper or Perish as the only mod (plus the auto pause mod in a
+windowed game). `run_setup.py` checks it: before the start (the live mod is the working branch's last sync, no debug
+overlays), after it (the playset the game wrote back, the mods it loaded) and on the first save's header; anything wrong
+stops the run. `ppc savegame-notebooks build` keeps each run's DLCs and mods in `graphs/dataset/run_setup.json`, and the
+run report shows them under its title, red when something was off.
+
 ### Sharing a run and work-in-progress docs (preview site)
 
 The map videos can be dragged into Discord or a GitHub issue as they are (H.264 MP4 under 10 MB). Whole

@@ -3892,8 +3892,13 @@ building gold of countries with 100+ locations, a random order 0.7 %).
   take, so three times as many yards burned goods: value added -3 and -4 % in the two games from 1777, crown income +6
   and +13 % there through higher prices, no more buildings or people; nothing from 1502 and 1652), and
   `AI_CONSTRUCTION_QUEUE_REPEAT_MULT` back at vanilla's 0.9 (ten levels at one site earn as much per gold as one).
-- Not measured: script time per candidate (the value walks the location's buildings; profile in the first game), and
-  the AI's reaction over decades (the replay holds each country's gold at the run's).
+  Test games (headless, from the run's saves of 1502, 1652 and 1777; the figures are for all fixes together, +- is the 90 %
+  range): after 20 years the workshops, mines and mills the AI bought return 13.7 % +-4.5 more per gold, gold built +3.5 % +-1.9, people +0.5 % +-0.8,
+  location tax +2.4 % +-2.0, new jobs filled +2.6 points +-1.5. Two games each over 55 years: gold built +11 and +7 % from 1502, +2 and
+  +4 % from 1777 (old games +-2 %); people +2 and -0.5 % from 1502, -1 % in both from 1777. The missing people are in Europe:
+  there the AI adds 18 % fewer farm levels and 14 % less farmland from 1777 and builds workshops instead; stores stay full
+  (24.5 months), and a one-off loss of 3 million in France falls into some of the games. Watch Europe's people in the next run.
+- Script time: about 1.5 s more per game year (4 %), two thirds of it from point 8.
 
 ## One Direction: Render Output -> Finalize -> Mod (2026-12-14, Jan)
 

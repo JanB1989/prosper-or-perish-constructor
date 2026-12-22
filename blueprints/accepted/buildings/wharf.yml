@@ -9,3 +9,6 @@ building:
   possible_production_methods: []
   body: |-
     # Vanilla building; ppc build fills in raw_modifier local_population_capacity from the footprint class.
+    raw_modifier = {
+        blockade_force_required = 0.25 # 2026-12-22 (Jan): a harbour with yards is harder to close
+    }

@@ -51,18 +51,19 @@ def test_every_ship_costs_its_share_of_the_first_age_price(ships: list[ship_buil
     assert not off
 
 
-def test_first_age_ships_keep_vanillas_price(ships: list[ship_build_price.Ship]) -> None:
+def test_first_age_ships_cost_the_factor_of_vanillas_price(ships: list[ship_build_price.Ship]) -> None:
     first = [s for s in ships if s.unit.startswith(ship_build_price.REFERENCE_PREFIX)]
     assert len(first) == 4
     for ship in first:
-        assert ship.add == 0 and ship.new_price == ship.category_gold == ship.old_price, ship.unit
+        assert ship.new_price == pytest.approx(ship.category_gold * ship_build_price.price_factor(PROJECT)), ship.unit
+        assert ship.old_price == ship.category_gold, ship.unit
 
 
 def test_the_price_no_longer_doubles_every_age(ships: list[ship_build_price.Ship]) -> None:
     by_unit = {s.unit: s for s in ships}
     last = by_unit["n_age_6_revolutions_heavy_ship"]
     assert last.old_price == pytest.approx(6400)
-    assert 500 < last.new_price < 900
+    assert 300 < last.new_price < 540
 
 
 def test_an_upgrade_is_an_upgrade(ships: list[ship_build_price.Ship]) -> None:

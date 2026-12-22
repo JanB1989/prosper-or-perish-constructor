@@ -1382,6 +1382,27 @@ Jan: rather than capping school levels by technology, make what the schools use 
 - **Seen on the way, not looked into:** 67-81 % of Western Europe's shop-made books come from the shop's Old Ways
   Scriptorium recipe, not from the printing recipe.
 
+## Naval Powers by Geography, Blockade Force, Galleys (2026-12-22, Jan)
+
+Aim (Jan): countries that live by the sea lean naval, the others land; blockades stay stronger than vanilla but take real ships;
+not building a navy should hurt. All numbers sized by replay on run ff42658a, no AI response in them.
+
+- **Leaning** (`script_values/pp_seafaring_values.txt`, `auto_modifiers/pp_seafaring.txt`, `tests/test_seafaring.py`): the share of a
+  country's people in sea ports (those in the capital's area at 0.6; river ports out), halved or x0.7 where the capital is off the
+  coast, + 0.08 per colonial subject; push = 1.5 x (that - 0.35) a month, -0.5..+0.6. The AI splits its military budget by Land vs
+  Naval. Replay 1702: England 15 -> 66, Naples 35 -> 68, Denmark 3 -> 45, Venice 94 -> 98, Muscovy 22 -> -41, Austria 8 -> -44.
+- **Sea presence** of ships x2 (`global_maritime_presence_modifier = 1` in `pp_country_base_values.txt`): it is what ships pay with.
+- **Blockade capacity** per category (`[blockade_capacity]`): galley x2.5, light x1, heavy x4 = 1 : 2 : 4 per ship of an age. Need:
+  river port +0.5 (`config/river_navigation.json`), dock line +0.25 per tier in `raw_modifier`. Forts and protected harbours carry
+  none: the AI builds almost none, so it would be a player's bonus. The AI values `blockade_force_required` at zero.
+- **Galleys** (`[ship_types] galley_age_label`): later galleys carry the age of discovery as their label, because the AI orders
+  galleys until its best light ship is of a newer age than its best galley. Unlocks, stats and goods stay.
+  In game (two years from run ff42658a's 1752 save): countries past the pinnace laid down 6 galleys, 80 in the run's own five years
+  1752-1757; galiot, galleass and Italian galleass still upgrade to the xebec, so the log's "unit cannot progress forward" for
+  eight special galleys is noise. The leaning drifts as sized there and in a new game (England 27 -> 47, Muscovy 20 -> 10).
+- **Build price** x0.6 (`[ship_types] build_price_factor`). Upkeep stays: the navy budget is a share of income, so cheaper upkeep
+  only buys more ships.
+
 ## Ship Build Price (2026-11-30, Jan)
 
 Jan: "we reduce ship prices. Make them fair, there should be upgrades ... in consideration to what they do."

@@ -18,6 +18,7 @@ vanilla's wording with the unit's own name (`$<unit>$`).
 
 from __future__ import annotations
 
+import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -75,6 +76,19 @@ def _strip(key: str) -> str:
     return key
 
 
+def galley_age_label(project: Path) -> str:
+    """The newest age a galley carries as its label ([ship_types] galley_age_label in constructor.toml)."""
+    with Path(project).open("rb") as handle:
+        return str(tomllib.load(handle)["ship_types"]["galley_age_label"])
+
+
+def age_label(category: str, age: str, age_index: dict[str, int], last_galley_age: str) -> str:
+    """The age the mod gives a ship type: vanilla's, a galley at most the last galley age."""
+    if category == "navy_galley" and age_index[age] > age_index[last_galley_age]:
+        return last_galley_age
+    return age
+
+
 def _blocks(folder: Path) -> dict[str, CList]:
     return _blocks_of(sorted(folder.glob("*.txt")) if folder.is_dir() else [])
 
@@ -108,6 +122,7 @@ def plan(repo: Path, project: Path, prices: dict[str, float] | None = None) -> l
     vanilla_prices = _vanilla_blocks(repo, project, "prices")
     ages = sorted(_vanilla_blocks(repo, project, "age").items(), key=lambda item: _number(item[1].first("year")))
     age_index = {name: i for i, (name, _) in enumerate(ages)}
+    last_galley_age = galley_age_label(project)
 
     def field(unit: str, key: str, seen: tuple[str, ...] = ()) -> object:
         body = units[unit]
@@ -126,6 +141,7 @@ def plan(repo: Path, project: Path, prices: dict[str, float] | None = None) -> l
         age = str(field(unit, "age") or "")
         if basket_key not in demands or age not in age_index:
             raise ValueError(f"{unit}: basket {basket_key!r} or age {age!r} not found")
+        age = age_label(category, age, age_index, last_galley_age)
         basket = demands[basket_key]
         missing = [e.key for e in basket.entries if e.key != "category" and e.key not in prices]
         if missing:

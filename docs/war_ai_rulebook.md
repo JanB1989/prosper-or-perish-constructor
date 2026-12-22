@@ -343,7 +343,8 @@ A naval war for pirates and every country that may hire privateers. Files: `casu
   by the war goal like any other CB.
 - **War goal:** vanilla's naval superiority type with vanilla `naval` numbers (land and subjugation x10 cost, ticking
   0.5). The engine already does the rest: ticking war score while we blockade ports and the enemy blockades none of
-  ours, bonus war score per won naval battle. PP's blockade capacity x10 (`ppc blockade`) makes blockades easy.
+  ours, bonus war score per won naval battle. PP's blockade capacity (`ppc blockade`, 2026-12-22: galley x2.5, light x1, heavy
+  x4 of vanilla; x10 for all until then) keeps blockades easier than vanilla.
 - **Treaties (only in a war of this CB, base cost 10):** Open Harbours (the winner's markets pull the loser's locations
   like Preferred Market Access, trade protection lifted, 10 years), Sack the Market (destroys one coastal market of the
   loser; cost 10 + half its trade income, max 50; AI desire -10 until seen in game). Vanilla treaties stay as they are.

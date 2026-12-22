@@ -45,12 +45,13 @@ def test_river_port_modifier_goes_to_land_whose_port_faces_a_channel(tmp_path):
     for rel in ('main_menu/common/static_modifiers','main_menu/localization/english','in_game/map_data'):
         (tmp_path/rel).mkdir(parents=True)
     (tmp_path/'in_game/map_data/ports.csv').write_text('LandProvince;SeaZone;x;y;\nbank;n1;1;1;x\ncoast;some_sea;2;2;x\n')
-    settings={'modifiers':{'river_port':{'port_cost':-0.5,'name':'P','description':'p'}}}
+    settings={'modifiers':{'river_port':{'port_cost':-0.5,'blockade_force_required':0.5,'name':'P','description':'p'}}}
     state={'manifest':{'river_preservation':'native_bank_pixel'},'settings':settings,
            'tiles':{'n1':{'state':'navigable'},'n2':{'state':'navigable'},'s1':{'state':'difficult'}},
            'edges':[{'from':'n1','to':'n2','cost_profile':'navigable'},{'from':'n2','to':'s1','cost_profile':'difficult'}]}
     assert write_bonus_compensation(state,tmp_path,tmp_path)=={'bank':[RIVER_PORT]}
     text=(tmp_path/'main_menu/common/static_modifiers/pp_navigation_modifiers.txt').read_text(encoding='utf-8-sig')
+    assert 'blockade_force_required = 0.5' in text
     assert 'local_port_cost_distance_impact = -0.5' in text and 'speed_propagation' not in text
 
 

@@ -1,0 +1,78 @@
+﻿# Seafaring (2026-12-22, Jan): how far a country's land makes it a naval or a land power. One rule for AI and players.
+# The auto modifiers pp_seafaring_nation / pp_continental_nation push the societal value Land vs Naval by it every month,
+# and the AI splits its military budget by that value. Sized on run ff42658a (AGENTS.md "Naval Powers by Geography").
+
+# Country scope, thousands of people: those living in our sea ports, inside the capital's area at 0.6. River ports do not
+# count: they need no navy.
+pp_seafaring_people = {
+	value = 0
+	every_port_in_country = {
+		limit = { NOT = { has_location_modifier = pp_river_port } }
+		if = {
+			limit = { area = owner.capital.area }
+			add = {
+				value = population
+				multiply = 0.6
+			}
+		}
+		else = {
+			add = population
+		}
+	}
+}
+
+# 0..1: the share of our people in sea ports (all of it with the capital on the sea, 0.7 with a sea port in the capital's
+# province, half elsewhere) + 0.08 per colonial subject, at most 0.4.
+pp_seafaring = {
+	value = pp_seafaring_people
+	divide = {
+		value = total_population
+		min = 0.001
+	}
+	if = {
+		limit = {
+			capital ?= {
+				is_port = yes
+				NOT = { has_location_modifier = pp_river_port }
+			}
+		}
+		multiply = 1
+	}
+	else_if = {
+		limit = {
+			capital.province ?= {
+				any_location_in_province = {
+					is_port = yes
+					NOT = { has_location_modifier = pp_river_port }
+				}
+			}
+		}
+		multiply = 0.7
+	}
+	else = {
+		multiply = 0.5
+	}
+	add = {
+		value = 0
+		every_subject = {
+			limit = { is_colonial_subject = yes }
+			add = 0.08
+		}
+		max = 0.4
+	}
+	max = 1
+}
+
+# Points a month towards Naval (above 0) or Land (below 0). A push carries the value out to 100 times its size.
+pp_seafaring_push = {
+	value = pp_seafaring
+	subtract = 0.35
+	multiply = 1.5
+	min = -0.5
+	max = 0.6
+}
+
+pp_continental_push = {
+	value = pp_seafaring_push
+	multiply = -1
+}

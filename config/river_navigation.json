@@ -111,6 +111,7 @@
   "modifiers": {
     "river_port": {
       "port_cost": -0.5,
+      "blockade_force_required": 0.5,
       "name": "River Port",
       "description": "A landing on a navigable river: boats from here join the waterway quickly."
     }

@@ -82,9 +82,59 @@ n_age_3_discovery_galley_maintenance = {
 	gold = 0.0225
 	sailors = 0
 }
+# navy_galley age_3_discovery: galley_4_maintenance 2.48 gold (was 2)
+n_age_4_reformation_galley_maintenance = {
+	gold = 0.12
+	sailors = 0
+}
+# navy_galley age_3_discovery: galley_5_maintenance 3.33 gold (was 2)
+n_age_5_absolutism_galley_maintenance = {
+	gold = 0.3325
+	sailors = 0
+}
+# navy_galley age_3_discovery: galley_6_maintenance 4.15 gold (was 2)
+n_age_6_revolutions_galley_maintenance = {
+	gold = 0.5375
+	sailors = 0
+}
+# navy_galley age_3_discovery: galley_6_maintenance 4.15 gold (was 2)
+n_archipelago_frigate_maintenance = {
+	gold = 0.5375
+	sailors = 0
+}
+# navy_galley age_3_discovery: galley_4_maintenance 2.48 gold (was 2)
+n_atakebune_maintenance = {
+	gold = 0.12
+	sailors = 0
+}
+# navy_galley age_3_discovery: cakradonya_maintenance 2.98 gold (was 2)
+n_cakradonya_maintenance = {
+	gold = 0.245
+	sailors = 0
+}
+# navy_galley age_3_discovery: galley_4_maintenance 2.48 gold (was 2)
+n_galiot_maintenance = {
+	gold = 0.12
+	sailors = 0
+}
+# navy_galley age_3_discovery: galley_4_maintenance 2.48 gold (was 2)
+n_galleass_maintenance = {
+	gold = 0.12
+	sailors = 0
+}
 # navy_galley age_3_discovery: galley_3_maintenance 2.09 gold (was 2)
 n_greek_fire_galley_discovery_maintenance = {
 	gold = 0.0225
+	sailors = 0
+}
+# navy_galley age_3_discovery: galley_4_maintenance 2.48 gold (was 2)
+n_italian_galleass_maintenance = {
+	gold = 0.12
+	sailors = 0
+}
+# navy_galley age_3_discovery: galley_4_maintenance 2.48 gold (was 2)
+n_madurese_gali_maintenance = {
+	gold = 0.12
 	sailors = 0
 }
 # navy_galley age_3_discovery: galley_3_maintenance 2.09 gold (was 2)
@@ -92,9 +142,24 @@ n_maghrebi_galiot_maintenance = {
 	gold = 0.0225
 	sailors = 0
 }
+# navy_galley age_3_discovery: galley_4_maintenance 2.48 gold (was 2)
+n_maghrebi_xebec_maintenance = {
+	gold = 0.12
+	sailors = 0
+}
+# navy_galley age_3_discovery: galley_4_maintenance 2.48 gold (was 4.4)
+TRY_REPLACE:n_panokseon_maintenance = {
+	gold = 0.12
+	sailors = 0.01
+}
 # navy_galley age_3_discovery: galley_3_maintenance 2.09 gold (was 2)
 n_sekibune_maintenance = {
 	gold = 0.0225
+	sailors = 0
+}
+# navy_galley age_3_discovery: galley_4_maintenance 2.48 gold (was 2)
+n_turtle_ship_maintenance = {
+	gold = 0.12
 	sailors = 0
 }
 # navy_galley age_3_discovery: galley_3_maintenance 2.09 gold (was 2)
@@ -102,74 +167,9 @@ n_war_galley_maintenance = {
 	gold = 0.0225
 	sailors = 0
 }
-# navy_galley age_4_reformation: galley_4_maintenance 2.48 gold (was 4)
-n_age_4_reformation_galley_maintenance = {
-	gold = -0.19
-	sailors = 0
-}
-# navy_galley age_4_reformation: galley_4_maintenance 2.48 gold (was 4)
-n_atakebune_maintenance = {
-	gold = -0.19
-	sailors = 0
-}
-# navy_galley age_4_reformation: cakradonya_maintenance 2.98 gold (was 4)
-n_cakradonya_maintenance = {
-	gold = -0.1275
-	sailors = 0
-}
-# navy_galley age_4_reformation: galley_4_maintenance 2.48 gold (was 4)
-n_galiot_maintenance = {
-	gold = -0.19
-	sailors = 0
-}
-# navy_galley age_4_reformation: galley_4_maintenance 2.48 gold (was 4)
-n_galleass_maintenance = {
-	gold = -0.19
-	sailors = 0
-}
-# navy_galley age_4_reformation: galley_4_maintenance 2.48 gold (was 4)
-n_italian_galleass_maintenance = {
-	gold = -0.19
-	sailors = 0
-}
-# navy_galley age_4_reformation: galley_4_maintenance 2.48 gold (was 4)
-n_madurese_gali_maintenance = {
-	gold = -0.19
-	sailors = 0
-}
-# navy_galley age_4_reformation: galley_4_maintenance 2.48 gold (was 4)
-n_maghrebi_xebec_maintenance = {
-	gold = -0.19
-	sailors = 0
-}
-# navy_galley age_4_reformation: galley_4_maintenance 2.48 gold (was 8.8)
-TRY_REPLACE:n_panokseon_maintenance = {
-	gold = -0.19
-	sailors = 0.01
-}
-# navy_galley age_4_reformation: galley_4_maintenance 2.48 gold (was 4)
-n_turtle_ship_maintenance = {
-	gold = -0.19
-	sailors = 0
-}
-# navy_galley age_5_absolutism: galley_5_maintenance 3.33 gold (was 8)
-n_age_5_absolutism_galley_maintenance = {
-	gold = -0.29187
-	sailors = 0
-}
-# navy_galley age_5_absolutism: galley_5_maintenance 3.33 gold (was 8)
+# navy_galley age_3_discovery: galley_5_maintenance 3.33 gold (was 2)
 n_xebec_maintenance = {
-	gold = -0.29187
-	sailors = 0
-}
-# navy_galley age_6_revolutions: galley_6_maintenance 4.15 gold (was 16)
-n_age_6_revolutions_galley_maintenance = {
-	gold = -0.37031
-	sailors = 0
-}
-# navy_galley age_6_revolutions: galley_6_maintenance 4.15 gold (was 16)
-n_archipelago_frigate_maintenance = {
-	gold = -0.37031
+	gold = 0.3325
 	sailors = 0
 }
 # navy_heavy_ship age_1_traditions: heavy_ship_1_maintenance 2.55 gold (was 1)

@@ -38,6 +38,9 @@ REPLACE:shipyard = {
     }
     construction_demand = port_building_construction
 
+    raw_modifier = {
+        blockade_force_required = 1 # 2026-12-22 (Jan): a harbour with yards is harder to close
+    }
 
     modifier = {
         max_ships_built_at_same_time = 4

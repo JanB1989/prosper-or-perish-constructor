@@ -9,7 +9,7 @@ thirds an age (20 / 40 to 60 / 120). The AI always orders the best type it has a
 so the countries with the newest ships (the colonial powers) put a third to half of their construction gold into
 replacing ships.
 
-Rule: a first-age ship keeps vanilla's price; every other ship costs that price x (the value of its construction goods /
+Rule: a first-age ship costs vanilla's price x [ship_types] build_price_factor; every other ship costs that price x (the value of its construction goods /
 the value of the first-age ship's construction goods of its category), at default market prices. The construction
 baskets grow 3.3 to 3.5 times from the first to the sixth age, a little slower than hull, cannons, transport room and
 sea presence, so a newer ship is never dearer per hull point or gun than the first-age one.
@@ -37,7 +37,7 @@ from pathlib import Path
 
 from eu5gameparser.clausewitz.syntax import CList
 
-from prosper_or_perish_constructor.ship_upkeep import MOD_FOLDER, _blocks, _number, _vanilla_blocks
+from prosper_or_perish_constructor.ship_upkeep import age_label, _blocks, galley_age_label, MOD_FOLDER, _number, _vanilla_blocks
 
 OUTPUT = Path("in_game/common/prices/pp_ship_build.txt")
 MODIFIER_TYPES = Path("main_menu/common/modifier_type_definitions/pp_ship_build_modifier_types.txt")
@@ -61,6 +61,7 @@ class Ship:
     basket_value: float  # construction goods at default market prices
     reference_value: float  # the same for the category's first-age ship
     category_gold: float
+    factor: float  # [ship_types] build_price_factor
     add: float
     vanilla_entry: CList | None  # vanilla already prices this unit (replace it, keep its sailors)
     stats: dict[str, float]
@@ -78,11 +79,18 @@ class Ship:
 
     @property
     def target(self) -> float:
-        return self.category_gold * self.basket_value / self.reference_value
+        return self.category_gold * self.factor * self.basket_value / self.reference_value
 
     @property
     def new_price(self) -> float:
         return (self.category_gold + self.add) * self.scale
+
+
+def price_factor(project: Path) -> float:
+    import tomllib
+
+    with Path(project).open("rb") as handle:
+        return float(tomllib.load(handle)["ship_types"]["build_price_factor"])
 
 
 def plan(repo: Path, project: Path, prices: dict[str, float] | None = None) -> list[Ship]:
@@ -99,6 +107,8 @@ def plan(repo: Path, project: Path, prices: dict[str, float] | None = None) -> l
     vanilla_prices = _vanilla_blocks(repo, project, "prices")
     ages = sorted(_vanilla_blocks(repo, project, "age").items(), key=lambda item: _number(item[1].first("year")))
     age_index = {name: i for i, (name, _) in enumerate(ages)}
+    last_galley_age = galley_age_label(project)
+    factor = price_factor(project)
 
     def field(unit: str, key: str, seen: tuple[str, ...] = ()) -> object:
         body = units[unit]
@@ -138,10 +148,11 @@ def plan(repo: Path, project: Path, prices: dict[str, float] | None = None) -> l
         age = str(field(unit, "age") or "")
         if age not in age_index or category not in reference:
             raise ValueError(f"{unit}: age {age!r} or the first-age ship of {category} not found")
+        age = age_label(category, age, age_index, last_galley_age)
         basket_key, value = basket(unit, category)
         category_gold = _number(vanilla_prices[f"{category}_build"].first("gold"))
         scale = 1 << age_index[age]
-        target = category_gold * value / reference[category]
+        target = category_gold * factor * value / reference[category]
         ships.append(
             Ship(
                 unit=unit,
@@ -152,6 +163,7 @@ def plan(repo: Path, project: Path, prices: dict[str, float] | None = None) -> l
                 basket_value=value,
                 reference_value=reference[category],
                 category_gold=category_gold,
+                factor=factor,
                 add=round(target / scale - category_gold, DECIMALS),
                 vanilla_entry=vanilla_prices.get(f"{unit}_build"),
                 build_months=months(category),
@@ -206,7 +218,8 @@ def _ordered(ships: list[Ship]) -> list[Ship]:
 def render(ships: list[Ship]) -> str:
     lines = [
         f"# {_HEADER}",
-        "# A ship's build price = its category's first-age price x (its construction goods / the first-age ship's), at",
+        "# A ship's build price = its category's first-age price x [ship_types] build_price_factor (constructor.toml) x (its",
+        "# construction goods / the first-age ship's), at",
         "# default market prices: each add makes (category gold + add) x 2^(age index) equal that",
         "# (NUnit.BASE_SCALE_SHIP_DOUBLE_PER_AGE stays 1).",
         "",

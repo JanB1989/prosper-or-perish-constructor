@@ -603,7 +603,7 @@ def _build_parser() -> argparse.ArgumentParser:
     blockade = _add_command(
         subcommands,
         "blockade",
-        "Blockade capacity x [blockade_capacity] factor for every ship that is not a levy ship (in_game/common/unit_types/pp_blockade_capacity.txt).",
+        "Blockade capacity x its category's [blockade_capacity] factor for every ship that is not a levy ship, and the galleys' age label (in_game/common/unit_types/pp_blockade_capacity.txt).",
         _blockade,
     )
     blockade.add_argument(

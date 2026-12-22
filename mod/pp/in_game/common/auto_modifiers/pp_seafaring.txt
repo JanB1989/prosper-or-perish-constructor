@@ -1,0 +1,20 @@
+﻿# Naval powers by geography (2026-12-22, Jan): the societal value Land vs Naval follows where a country's people live
+# (script_values/pp_seafaring_values.txt). Before, it mostly followed the fleet a country already had: England leaned less
+# to the sea than Muscovy.
+pp_seafaring_nation = {
+	potential_trigger = {
+		total_population > 0
+		pp_seafaring_push > 0
+	}
+	scales_with = pp_seafaring_push
+	monthly_towards_naval = 1
+}
+
+pp_continental_nation = {
+	potential_trigger = {
+		total_population > 0
+		pp_seafaring_push < 0
+	}
+	scales_with = pp_continental_push
+	monthly_towards_land = 1
+}

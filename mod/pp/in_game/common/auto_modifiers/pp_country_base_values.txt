@@ -19,6 +19,10 @@ TRY_INJECT:country_base_values = {
 	# 2026-11-29 (Jan: land and sea range sensible): checked on run 0f0a5482 and kept; the 1342 ranges were about 1,000 as
 	# meant. The ocean routes got the change instead (Global Trade sea efficiency, advances/pp_institution_advances_adjustments.txt).
 	trade_range = 700
+	# Sea presence of ships x2 (2026-12-22, Jan). Presence is what a navy pays with: it carries proximity over the sea, that is
+	# control and tax. Replay on run ff42658a: England +23 crown gold a month in 1602 and +34 in 1702 (with the naval leaning),
+	# Venice nothing, whose waters are near the ceiling already (pp_ai_run knowledge/navy-value-and-blockade.md)
+	global_maritime_presence_modifier = 1.0
 	# Free building levels +100 % from day 0 (2026-11-24, Jan; the ages' +25/50/100 % are cancelled in age/pp_age_adjustments.txt):
 	# with building_levels -0.5 per staffed level the allowance is twice the free levels minus the staffed levels, so a
 	# staffed level over the limit counts twice at half the unsupported_building_levels penalty and a closed one once

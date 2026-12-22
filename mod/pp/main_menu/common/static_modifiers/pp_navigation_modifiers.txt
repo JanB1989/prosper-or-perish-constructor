@@ -2,4 +2,5 @@
 pp_river_port = {
 	game_data = { category = location }
 	local_port_cost_distance_impact = -0.5
+	blockade_force_required = 0.5
 }

@@ -129,39 +129,31 @@ n_age_3_discovery_galley_build_cost_modifier={
 	}
 }
 
-n_greek_fire_galley_discovery_build_cost_modifier={
-	color=bad
-	percent=yes
-	game_data={
-		category=country
-	}
-}
-
-n_maghrebi_galiot_build_cost_modifier={
-	color=bad
-	percent=yes
-	game_data={
-		category=country
-	}
-}
-
-n_sekibune_build_cost_modifier={
-	color=bad
-	percent=yes
-	game_data={
-		category=country
-	}
-}
-
-n_war_galley_build_cost_modifier={
-	color=bad
-	percent=yes
-	game_data={
-		category=country
-	}
-}
-
 n_age_4_reformation_galley_build_cost_modifier={
+	color=bad
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+n_age_5_absolutism_galley_build_cost_modifier={
+	color=bad
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+n_age_6_revolutions_galley_build_cost_modifier={
+	color=bad
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+n_archipelago_frigate_build_cost_modifier={
 	color=bad
 	percent=yes
 	game_data={
@@ -201,6 +193,14 @@ n_galleass_build_cost_modifier={
 	}
 }
 
+n_greek_fire_galley_discovery_build_cost_modifier={
+	color=bad
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
 n_italian_galleass_build_cost_modifier={
 	color=bad
 	percent=yes
@@ -217,7 +217,23 @@ n_madurese_gali_build_cost_modifier={
 	}
 }
 
+n_maghrebi_galiot_build_cost_modifier={
+	color=bad
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
 n_maghrebi_xebec_build_cost_modifier={
+	color=bad
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+n_sekibune_build_cost_modifier={
 	color=bad
 	percent=yes
 	game_data={
@@ -233,7 +249,7 @@ n_turtle_ship_build_cost_modifier={
 	}
 }
 
-n_age_5_absolutism_galley_build_cost_modifier={
+n_war_galley_build_cost_modifier={
 	color=bad
 	percent=yes
 	game_data={
@@ -242,22 +258,6 @@ n_age_5_absolutism_galley_build_cost_modifier={
 }
 
 n_xebec_build_cost_modifier={
-	color=bad
-	percent=yes
-	game_data={
-		category=country
-	}
-}
-
-n_age_6_revolutions_galley_build_cost_modifier={
-	color=bad
-	percent=yes
-	game_data={
-		category=country
-	}
-}
-
-n_archipelago_frigate_build_cost_modifier={
 	color=bad
 	percent=yes
 	game_data={

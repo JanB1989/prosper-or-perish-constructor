@@ -2121,9 +2121,23 @@ staple_per_province_food_by_good = { fish = -0.23, fruit = -0.21, wild_game = -0
 
 
 [blockade_capacity]
-# Blockade capacity of every ship that is not a levy ship = vanilla x factor (2026-10-23, Jan). Written by
-# `uv run ppc blockade apply` into in_game/common/unit_types/pp_blockade_capacity.txt (blockade_capacity.py).
-factor = 10
+# Blockade capacity of every ship that is not a levy ship = vanilla x the factor of its category (2026-12-22, Jan; one
+# factor of 10 for all from 2026-10-23). Vanilla per ship of an age: galley 0.1, light 0.5, heavy 0.25 x the age, so these
+# make 1 : 2 : 4. Replayed on the 1,680 port blockades the AI ran in run ff42658a: 75 % still held (x10: 89 %, vanilla 64 %).
+# Written by `uv run ppc blockade apply` into in_game/common/unit_types/pp_blockade_capacity.txt (blockade_capacity.py).
+navy_galley = 2.5
+navy_light_ship = 1
+navy_heavy_ship = 4
+navy_transport = 1
+
+[ship_types]
+# A galley of a later age carries this age as its label (2026-12-22, Jan). The AI orders galleys until its best light ship is
+# of a newer age than its best galley, and every age to the fifth brings a new galley: it never stopped (188 galleys in 1602,
+# 994 in 1837). With this label its orders end at the pinnace. Players keep every galley; stats, goods and prices stay
+# (the price passes read the label). Written with the blockade capacity.
+galley_age_label = "age_3_discovery"
+# Build price of every ship x this (2026-12-22, Jan): fleets are bounded by upkeep, so the price is what replacing losses costs.
+build_price_factor = 0.6
 
 [pop_demand]
 # Pop goods demand table (pop_demand.py, `ppc pop-demand apply|check`, part of finalize; 2026-12-08, Jan's demand overhaul):

@@ -1,5 +1,6 @@
 ﻿# >>> eu5-building-pipeline:river_boatmen_yard:building
 river_boatmen_yard = {
+important_for_AI = yes
 is_foreign = no
 max_levels = pp_river_boatmen_yard_logistics_max_level
 increase_per_level_cost = 0.09

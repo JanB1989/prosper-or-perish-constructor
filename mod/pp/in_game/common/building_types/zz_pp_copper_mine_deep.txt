@@ -22,7 +22,7 @@ location_potential = {
 }
 construction_demand = manufactory_construction
 ai_forbid_shutdown = no
-important_for_AI = no
+important_for_AI = yes
 
 unique_production_methods = {
     pp_copper_mine_deep_base_copper = {

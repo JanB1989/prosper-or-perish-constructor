@@ -2658,6 +2658,10 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
     weights_written = construct_weight.weights_now(mod_root)
     payback_written = {name: row for name, row in copay.payback.items()
                        if name in written.written_for(estate_copay.WEIGHT_SOURCE)}
+    from prosper_or_perish_constructor import site_scan  # the builder looks at every site of a rated building
+
+    flagged, changed = site_scan.apply(mod_root, vanilla_root(repo, project), payback_written)
+    print(f"Site scan: {flagged} rated buildings are important_for_AI ({changed} files changed).", flush=True)
     from prosper_or_perish_constructor import town_plans  # the plan rights: before construction_plan_country reads them
 
     print(town_plans.summary(town_plans.apply(repo, project, mod_root, vanilla_root(repo, project))), flush=True)

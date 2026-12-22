@@ -1,5 +1,6 @@
 ﻿# >>> eu5-building-pipeline:lacquerware_guild:building
 REPLACE:lacquerware_guild = {
+important_for_AI = yes
 # manufacturing tiers 2026-10-06: tier 1, own methods x0.7 goods in and out
 is_foreign = no
 pop_type = burghers

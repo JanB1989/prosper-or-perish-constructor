@@ -20,7 +20,7 @@ location_potential = {
 }
 construction_demand = mercury_patio_construction
 ai_forbid_shutdown = no
-important_for_AI = no
+important_for_AI = yes
 
 unique_production_methods = {
     pp_gold_diggings_base_gold = {

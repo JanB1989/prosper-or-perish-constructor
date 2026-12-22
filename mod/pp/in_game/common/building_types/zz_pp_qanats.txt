@@ -1,5 +1,6 @@
 ﻿# >>> eu5-building-pipeline:qanats:building
 qanats = {
+important_for_AI = yes
 is_foreign = no
 is_indestructible = yes
 # Bankruptcy exemption (2026-11-27): the engine's bankruptcy skips building types with a non-empty country_potential;

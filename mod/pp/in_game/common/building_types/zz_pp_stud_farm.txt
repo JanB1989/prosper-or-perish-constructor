@@ -1,5 +1,6 @@
 ﻿# >>> eu5-building-pipeline:stud_farm:building
 stud_farm = {
+important_for_AI = yes
 is_foreign = no
 increase_per_level_cost = 0.016
 price = pp_cg_forest_works_3_price # estate_copay was pp_stud_farm_price

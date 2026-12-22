@@ -28,7 +28,7 @@ location_potential = {
 
 construction_demand = farm_constructions
 ai_forbid_shutdown = no
-important_for_AI = no
+important_for_AI = yes
 
 unique_production_methods = {
     pp_vineyard_estate_base_wine = {

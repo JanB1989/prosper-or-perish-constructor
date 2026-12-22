@@ -1,5 +1,6 @@
 ﻿# >>> eu5-building-pipeline:field_management_convertible:building
 field_management_convertible = {
+important_for_AI = yes
 # Tier 2 of 3: up-and-down husbandry. Each level built converts one Field Management level and shares its cap.
 audio_tier = 2
 is_foreign = no

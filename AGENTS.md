@@ -3873,11 +3873,16 @@ building gold of countries with 100+ locations, a random order 0.7 %).
      plain. `pp_pb_price_<category>_<demand>` = the Construction Plan's own two values (`pp_cplan_cd_*`,
      `pp_cplan_eff_*`) over `price_usual` 0.45, so the scores keep their size; the Marketplace line reads it too. Ranked
      again, best fifth of the gold per gold really paid: 2.53 -> 2.64 % (1502-1650), 1.73 -> 1.79 % (later).
+  8. *One bad site hid a market.* The AI walks a market's sites in location order and drops the market for the year at the
+     first site below 0. `important_for_AI = yes` has one effect, it walks on; the finalize pass `site_scan.py` writes it
+     into every building with a payback term (docs/ai_building_rulebook.md 2.5d). Test games: 2-7 % more list entries.
   Ranked again inside each country on 17,000 craft purchases of that run, own profit x control a year: the best fifth of
   the gold 1.42 -> 1.61 % after 1650 (random 0.82), 2.34 -> 2.54 % 1502-1650 (random 1.60). Points 1 and 2 also hold for
   the estimate of the player's Construction Plan (same code, `construction_plan.best_method`).
   Tried and dropped, nothing measurable on top: a higher `cap` (0.2, 0.3), discounts for upgrades and new sites, a factor
-  for the crew, for the size of the market and for idle hands (the score sees them already), nine other land scores, the
+  for the crew and for the size of the market, nine other land scores, idle hands for further levels of a standing workshop
+  (a fresh site has that factor; measured on the whole location over ten years, the best-rated third gains 8.3 instead of
+  7.9 % profit, the same tax, and 18 % fewer new laborers and burghers), the
   crop farms' own profit in their score (it only moves farms from hungry provinces to full ones), the term for the
   labour yards (they earn 7-18 % a year for the builder, but the world makes about 15 times the labour its buildings
   take, so three times as many yards burned goods: value added -3 and -4 % in the two games from 1777, crown income +6

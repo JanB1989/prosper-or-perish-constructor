@@ -1,5 +1,6 @@
 ﻿# >>> eu5-building-pipeline:weapon_workshop:building
 REPLACE:weapon_workshop = {
+important_for_AI = yes
 # manufacturing tiers 2026-10-06: tier 2, own methods x1.3 goods in and out, margin +0.05
 audio_tier = 2
 is_foreign = no

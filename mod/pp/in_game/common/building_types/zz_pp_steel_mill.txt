@@ -1,5 +1,6 @@
 ﻿# >>> eu5-building-pipeline:steel_mill:building
 REPLACE:steel_mill = {
+important_for_AI = yes
 # steel 2026-10-15 (Jan: steel too weak, needs throughput and profit): the steel mill is a mill without a line, so the
 # manufacturing tiers pass of 2026-10-06 skipped it; tier 4 by hand like the other mills: own method x2.0 goods in
 # and out, margin +0.12 (default prices, labour 1: 1.015 -> 1.135), workers x1.45

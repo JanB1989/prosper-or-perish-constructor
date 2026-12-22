@@ -907,6 +907,23 @@ What it cannot do: no same-market weight brings tea, coffee, cocoa or amber to a
 are held by land or harvest, not by rank; a market behind the check for idle workers never reaches the term. Building ends
 about one shortage in five; falling demand and imports end the rest.
 
+### 2.5d One bad site hides a market (2026-12-22)
+
+Once a year the AI goes through every building type and every market the country has land in. It walks that market's rural
+sites in location order, then draws towns, and stops at the first site that does not score exactly 0. Above 0: the market is
+kept and its sites are rated for the list. Below 0: the whole market is dropped for that type until the next year, however
+good the sites behind it are. Shut sites (2.5b, the margin gate) score 0 and are walked past.
+
+`important_for_AI = yes` in the building type has one effect: a negative site no longer ends the walk. The finalize pass
+`site_scan.py` writes it into every building that carries a payback term (`payback_weight.py`), and turns a blueprint's
+`no` into `yes`. Test games from the saves of run f934fde2 with the term's fixes and 2.5b, with the flag against without:
+2-7 % more list entries; about one second a game year.
+
+Kept markets are not rated whole either: every site that scores above 0 but below the best so far uses up a budget the size
+of the country's same-type cap (1 for a country under 100 locations, + 1 per 600 gold), and the walk ends when it is spent.
+In the lists of run f934fde2 38-44 % of the rural entries come from the lowest third of a market's location ids (33 %
+without the rule), 23-29 % from the highest.
+
 ## 3. Estates (verified)
 
 - An estate does **not** use a queue. It keeps **one planned project** (`estate_manager.database.*.building` +

@@ -1,5 +1,6 @@
 ﻿# >>> eu5-building-pipeline:saltpeter_workshop:building
 REPLACE:saltpeter_workshop = {
+important_for_AI = yes
 audio_tier = 2
 startup_ramp_target = workshop_startup_ramp_target
 is_foreign = no

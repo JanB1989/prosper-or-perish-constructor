@@ -66,7 +66,7 @@ location_potential = {
 }
 construction_demand = workshop_construction
 ai_forbid_shutdown = no
-important_for_AI = no
+important_for_AI = yes
 
 unique_production_methods = {
     pp_engineered_brine_saltworks_base_salt = {

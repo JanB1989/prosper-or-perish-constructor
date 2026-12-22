@@ -1,5 +1,6 @@
 ﻿# >>> eu5-building-pipeline:forest_village:building
 REPLACE:forest_village = {
+    important_for_AI = yes
     audio_tier = 1
     startup_ramp_target = rural_startup_ramp_target
     is_foreign = no

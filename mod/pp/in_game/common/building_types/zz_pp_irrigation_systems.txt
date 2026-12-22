@@ -1,5 +1,6 @@
 ﻿# >>> eu5-building-pipeline:irrigation_systems:building
 REPLACE:irrigation_systems = {
+  important_for_AI = yes
   audio_tier = 1
   is_foreign = no
   is_indestructible = yes

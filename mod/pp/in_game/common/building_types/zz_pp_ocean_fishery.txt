@@ -26,7 +26,7 @@ location_potential = {
 }
 construction_demand = village_construction
 ai_forbid_shutdown = no
-important_for_AI = no
+important_for_AI = yes
 
 unique_production_methods = {
     pp_ocean_fishery_base_catch = {

@@ -1,5 +1,6 @@
 ﻿# >>> eu5-building-pipeline:weapon_factory:building
 REPLACE:weapon_factory = {
+important_for_AI = yes
 # manufacturing tiers 2026-10-06: tier 4, own methods x2.0 goods in and out, margin +0.12
 audio_tier = 6
 is_foreign = no

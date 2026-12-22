@@ -1,5 +1,6 @@
 ﻿# >>> eu5-building-pipeline:millet_rotations:building
 millet_rotations = {
+important_for_AI = yes
 is_foreign = no
 increase_per_level_cost = 0.016
 price = pp_cg_farms_3_price # estate_copay was pp_millet_rotations_price

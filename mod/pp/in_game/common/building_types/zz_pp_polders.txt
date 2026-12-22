@@ -1,5 +1,6 @@
 ﻿# >>> eu5-building-pipeline:polders:building
 REPLACE:polders = {
+    important_for_AI = yes
     audio_tier = 3
     price = pp_cg_land_works_6_price # estate_copay was pp_polders_price
   custom_tags = { pp_food_security_priority pp_water_control_priority }

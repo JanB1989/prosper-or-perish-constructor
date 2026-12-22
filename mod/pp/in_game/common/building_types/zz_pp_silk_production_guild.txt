@@ -1,5 +1,6 @@
 ﻿# >>> eu5-building-pipeline:silk_production_guild:building
 REPLACE:silk_production_guild = {
+important_for_AI = yes
 category = consumer_goods_category
 # Open to rural settlements for the AI's town rule only (docs/ai_building_rulebook.md 2.5b); location_potential keeps it out.
 rural_settlement = yes

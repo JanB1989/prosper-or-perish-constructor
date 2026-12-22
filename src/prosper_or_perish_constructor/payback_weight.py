@@ -283,7 +283,8 @@ def build_tiers(payback: dict[str, tuple[str, str, float, str]], recipes: dict[s
 
 
 def render_estimate(name: str, slots: list[list[cp.Recipe]]) -> str:
-    """pp_pb_est_<building>: a level's monthly profit by the recipe, each slot's best method at the market's prices."""
+    """pp_pb_est_<building>: a level's monthly profit by the recipe, each slot's best method the owner has unlocked, at
+    the market's prices and the location's output (the Construction Plan's estimate, _business_method)."""
     out: list[str] = []
     slot_names: list[str] = []
     for s_index, slot in enumerate(slots, 1):
@@ -292,15 +293,11 @@ def render_estimate(name: str, slots: list[list[cp.Recipe]]) -> str:
         for m_index, recipe in enumerate(producing, 1):
             method = f"{PREFIX}m_{name}_{s_index}_{m_index}"
             out.append(cp._business_method(method, recipe, set()))
-            methods.append(method)
+            methods.append((method, recipe))
         if not methods:
             continue
         slot_name = f"{PREFIX}s_{name}_{s_index}"
-        body = [f"{slot_name} = {{", f"\tvalue = {methods[0]}"]
-        body += [f"\tmin = {other}" for other in methods[1:]]  # min = x floors at x: the best method
-        if len(producing) < len(slot):
-            body.append("\tmin = 0")  # a method without goods is the slot's other choice
-        out.append("\n".join(body) + "\n}\n")
+        out.append(cp.best_method(slot_name, methods, len(producing) < len(slot)))
         slot_names.append(slot_name)
     out.append(f"{PREFIX}est_{name} = {{\n\tvalue = 0\n" + "".join(f"\tadd = {s}\n" for s in slot_names) + "}\n")
     return "".join(out)
@@ -333,6 +330,15 @@ def render_now(name: str, staff: tuple[str, float] | None, config: Config) -> st
     )
 
 
+def render_staffed(name: str, staff: tuple[str, float]) -> str:
+    """pp_pb_staffed_<building>: how full the standing levels of a building are here, 0..1."""
+    return (
+        f"{PREFIX}staffed_{name} = {{\n\tvalue = 0\n"
+        f"\tevery_buildings_in_location = {{ limit = {{ building_type = building_type:{name} }} add = building_employed_amount }}\n"
+        f"\tdivide = {{ value = {_levels(name)} multiply = {_n(staff[1])} min = 0.001 }}\n\tmax = 1\n}}\n"
+    )
+
+
 def _chain(branches: list[tuple[str, str]], indent: str) -> str:
     """if / else_if over (limit, body) pairs; a body of '' is skipped."""
     out, first = [], True
@@ -348,8 +354,13 @@ def render_term(tier: Tier, tiers: dict[str, Tier], config: Config, upgrade: flo
     """pp_pb_<building> = weight x clamp(12 x gain of a level / the crown's price of the next level, 0, cap).
 
     Fresh (no predecessor here): the level's profit (pp_pb_now) and its food. Upgrade (a predecessor of its line stands
-    here; the engine replaces one of its levels and the workers stay): its profit less the standing predecessor's, its
-    food less the predecessor's, its recipe without the idle-hands scaling, at the upgrade price."""
+    here; the engine replaces one of its levels and the workers stay): what the better recipe adds for the workers there,
+    recipe against recipe at the same prices and output x how full the predecessor is, its food less the predecessor's,
+    at the upgrade price. Where the tier stands already, its own profit less the predecessor's own.
+
+    Never a recipe less a standing building's own profit (2026-12-22): two yardsticks, so the term was highest where the
+    old building did badly, and there the upgrade did badly too (run f934fde2, rank correlation with what 1,613 late
+    upgrades gained over ten years, against 180,000 sites that stayed: 0.07; recipe against recipe 0.34)."""
     name = tier.name
     stem = tier.key.removesuffix("_price")
     preds = [tiers[p] for p in tier.predecessors]
@@ -357,14 +368,18 @@ def render_term(tier: Tier, tiers: dict[str, Tier], config: Config, upgrade: flo
     if not tier.food_only:
         if preds:
             own = f"add = {PREFIX}now_{name}"
-            if _hands(tier.staff):  # the predecessor's workers carry over where they are of the same class
-                carry = f"if = {{ limit = {{ {_has(name)} }} add = {PREFIX}now_{name} }} else = {{ add = {PREFIX}est_{name} }}"
-            else:
-                carry = own
             branches = []
             for pred in preds:
-                same = pred.staff is not None and tier.staff is not None and pred.staff[0] == tier.staff[0]
-                branches.append((_has(pred.name), f"{carry if same else own} subtract = {PREFIX}now_{pred.name}"))
+                stands = f"if = {{ limit = {{ {_has(name)} }} add = {PREFIX}now_{name} subtract = {PREFIX}now_{pred.name} }}"
+                if pred.staff is None:  # nobody works there: its recipe runs whole
+                    gain = f"{own} subtract = {PREFIX}est_{pred.name}"
+                elif tier.staff is not None and pred.staff[0] == tier.staff[0]:  # its workers carry over
+                    gain = (f"add = {{ value = {PREFIX}est_{name} subtract = {PREFIX}est_{pred.name} "
+                            f"multiply = {PREFIX}staffed_{pred.name} }}")
+                else:  # another class: the new jobs need idle people (pp_pb_now), the old ones are lost
+                    gain = (f"{own} subtract = {{ value = {PREFIX}est_{pred.name} "
+                            f"multiply = {PREFIX}staffed_{pred.name} }}")
+                branches.append((_has(pred.name), f"{stands} else = {{ {gain} }}"))
             lines.append(_chain(branches, "\t\t") + f"\t\telse = {{ {own} }}\n")
         else:
             lines.append(f"\t\tadd = {PREFIX}now_{name}\n")
@@ -397,8 +412,9 @@ def render_term(tier: Tier, tiers: dict[str, Tier], config: Config, upgrade: flo
     return (
         f"{PREFIX}{name} = {{\n\tvalue = 0\n\tif = {{\n\t\tlimit = {{ exists = market exists = owner }}\n"
         + "".join(lines)
-        + f"\t\tdivide = {{\n\t\t\tvalue = 1\n\t\t\towner ?= {{ subtract = pp_cg_cut_{stem} }}\n"
-        f"\t\t\tmin = {_n(config.min_price_share)}\n\t\t\tmultiply = {_n(max(tier.gold, 1.0))}\n\t\t}}\n"
+        + "\t\tdivide = {\n\t\t\tvalue = 1\n"
+        + (f"\t\t\towner ?= {{ subtract = pp_cg_cut_{stem} }}\n" if tier.group else "")  # no group: no estate pays a part
+        + f"\t\t\tmin = {_n(config.min_price_share)}\n\t\t\tmultiply = {_n(max(tier.gold, 1.0))}\n\t\t}}\n"
         f"\t\tmin = 0\n\t\tmax = {_n(config.cap)}\n\t\tmultiply = {_n(config.weight)}\n"
         + (f"\t\tmultiply = {PREFIX}site_factor\n" if name in config.site_buildings and not preds else "")
         + "\t}\n}\n"
@@ -448,20 +464,23 @@ def render_land_shared(tiers: dict[str, Tier], config: Config, farm_food: float,
     part B, location conditions: the peasants' eating a level of land takes off (overpopulation, x the share over
     capacity) or adds as relief (available free land, x the free share), as the engine applies them at
     location_population_percentage; part A, farm option: the levels of the reference farm the land opens where no farm
-    land is left and idle peasants live, each worth its food (food worth) and the profit of the crop farms here."""
+    land is left and idle peasants live, each worth its food (food worth) and the profit of the crop farms here
+    (``crop_farms``: every tier of the crop lines), as far as the crown controls the place, like a producer's."""
     free = f"pp_free_farmland_levels_land_{_n(config.land_farm_land)}_reserve_0"
     levels = "".join(f"\t\tadd = {_levels(f)}\n" for f in crop_farms)
     limit = " ".join(f"building_type = building_type:{f}" for f in crop_farms)
+    control = f"\t\tmultiply = {PREFIX}control\n" if config.control_scale else ""
     out = ["# Land improvements (A + B): the location's fill and capacity as the engine counts them.\n"
            "pp_land_fill = { value = location_population_percentage }\n"
            "# the capacity the engine's pressure reads (population / fill; the fill is P / max(1, K))\n"
            "pp_land_cap = { value = population divide = { value = location_population_percentage min = 0.001 } min = 1 }\n"
            "pp_land_over = { value = pp_land_fill subtract = 1 min = 0 }\n"
            "pp_land_free = { value = 1 subtract = pp_land_fill min = 0 }\n"
-           "# Part A: what a level of the reference farm is worth a month here: its food, and the crop farms' profit per level.\n"
+           "# Part A: what a level of the reference farm is worth a month here: its food, and the crop farms' profit per level\n"
+           "# (every tier standing here), which counts by control like a producer's.\n"
            f"pp_land_farm_gold = {{\n\tvalue = {_n(farm_food)}\n\tmultiply = {PREFIX}food_worth\n"
            f"\tadd = {{\n\t\tvalue = 0\n\t\tevery_buildings_in_location = {{ limit = {{ OR = {{ {limit} }} }} add = building_profit }}\n"
-           f"\t\tdivide = {{\n\t\t\tvalue = 0\n{levels}\t\t\tmin = 1\n\t\t}}\n\t\tmin = 0\n\t}}\n}}\n\n"]
+           f"\t\tdivide = {{\n\t\t\tvalue = 0\n{levels}\t\t\tmin = 1\n\t\t}}\n\t\tmin = 0\n{control}\t}}\n}}\n\n"]
     for land in land_amounts(tiers):
         t = _tag(land)
         out.append(
@@ -547,8 +566,10 @@ def render(payback: dict[str, tuple[str, str, float, str]], recipes: dict[str, l
         farm = tiers.get(config.land_farm)
         if farm is None or farm.staff is None:
             raise ValueError(f"payback_weight: land_farm {config.land_farm!r} has no term or no workers")
-        crop_farms = [n for n in CROP_FARMS if n in tiers]
+        preds = {name: tier.predecessors for name, tier in tiers.items()}
+        crop_farms = [n for n in tiers if line_root(n, preds) in CROP_FARMS]
         out.append(render_land_shared(tiers, config, farm.food, farm.staff[1], crop_farms))
+    replaced = {p for tier in tiers.values() if not tier.land and not tier.food_only for p in tier.predecessors}
     for name, tier in tiers.items():
         slots = recipes.get(name, [])
         result.buildings += 1
@@ -568,6 +589,8 @@ def render(payback: dict[str, tuple[str, str, float, str]], recipes: dict[str, l
                 result.no_recipe.append(name)
             out.append(render_estimate(name, slots))
             out.append(render_now(name, tier.staff, config))
+            if name in replaced and tier.staff is not None:
+                out.append(render_staffed(name, tier.staff))
         out.append(render_term(tier, tiers, config, upgrade) + "\n")
     return "".join(out)
 
@@ -715,7 +738,7 @@ def apply(project: Path, mod_root: Path, vanilla_root: Path, payback: dict[str, 
         config = dataclasses.replace(config, land_over_eat=over, land_free_eat=free)
     result = Result()
     database = cp._database(mod_root, vanilla_root, cp.BUILDING_TYPES)
-    recipes = cp.built_recipes(database, list(payback))
+    recipes = cp.built_recipes(database, list(payback), cp.method_unlocks(mod_root, vanilla_root))
     numbers = cp.script_value_numbers(mod_root, vanilla_root)
     staff = cp.staffing(database, numbers)
     upgrade = upgrade_price_modifier(mod_root, vanilla_root)

@@ -563,12 +563,14 @@ def staple_food_lines(repo: Path, mod_root: Path, crop_lines: dict[str, list[str
 @dataclass(frozen=True)
 class Recipe:
     """One production method: the good it makes, how much, and its inputs (per level). ``location_allow``: the
-    method's location gate (location_methods.py), it runs only where that holds."""
+    method's location gate (location_methods.py), it runs only where that holds. ``advances``: the advances that unlock
+    it (method_unlocks), any one is enough; empty = everybody has it."""
 
     produced: str | None
     output: float
     inputs: tuple[tuple[str, float], ...]
     location_allow: str | None = None
+    advances: tuple[str, ...] = ()
 
 
 def _within_gate(lines: list[str], recipe: Recipe) -> list[str]:
@@ -601,10 +603,27 @@ def farm_recipes(repo: Path, buildings: list[str]) -> dict[str, list[list[Recipe
     return found
 
 
-def built_recipes(database: dict[str, tuple[dict[str, str], str]], buildings: list[str]) -> dict[str, list[list[Recipe]]]:
+def method_unlocks(mod_root: Path, vanilla_root: Path) -> dict[str, tuple[str, ...]]:
+    """Production method -> the advances that unlock it (``unlock_production_method``), as the game merges the advance
+    folder. A method in no list is open to everybody."""
+    from prosper_or_perish_constructor import start_technology as st
+
+    found: dict[str, set[str]] = {}
+    for key, advance in st.effective_advances(vanilla_root, mod_root, skip=(), mod_last=True).items():
+        for stmt in advance.body:
+            if stmt.key == "unlock_production_method" and isinstance(stmt.value, str):
+                found.setdefault(stmt.value, set()).add(key)
+    return {method: tuple(sorted(keys)) for method, keys in found.items()}
+
+
+def built_recipes(database: dict[str, tuple[dict[str, str], str]], buildings: list[str],
+                  unlocks: dict[str, tuple[str, ...]] | None = None) -> dict[str, list[list[Recipe]]]:
     """Building -> its slots, each a list of methods, from the building files the game loads (the mod over vanilla, after
-    every finalize pass that rewrites methods)."""
+    every finalize pass that rewrites methods). ``unlocks``: method_unlocks, for the values that ask what the owner may
+    run."""
     from prosper_or_perish_constructor import production_gate as pg
+
+    unlocks = unlocks or {}
 
     found: dict[str, list[list[Recipe]]] = {}
     for key in buildings:
@@ -613,7 +632,7 @@ def built_recipes(database: dict[str, tuple[dict[str, str], str]], buildings: li
         slots, _ = pg.body_slots(database[key][1], key)
         found[key] = [
             [Recipe(m.produced, float(m.output or 0.0), tuple(sorted((g, float(a)) for g, a in (m.inputs or {}).items())),
-                    m.location_allow)
+                    m.location_allow, unlocks.get(m.name, ()))
              for m in slot.methods]
             for slot in slots
         ]
@@ -1541,23 +1560,59 @@ def render_effects(config: Config, farm_lines: dict[str, list[str]],
     return "".join(parts)
 
 
+# The output share every producer of a location gets on top of its good's own lines: production efficiency of the
+# location and of its owner (inputs do not grow with it).
+OUTPUT_EFFICIENCY = "pp_production_efficiency_here"
+
+
+def render_output_efficiency() -> str:
+    return (
+        "\n# Location scope: production efficiency here, the location's and its owner's. The engine multiplies a method's\n"
+        "# output (not its inputs) by 1 + this + the good's local and country output lines.\n"
+        f"{OUTPUT_EFFICIENCY} = {{\n\tvalue = modifier:local_production_efficiency\n"
+        "\towner ?= { add = modifier:global_production_efficiency }\n}\n"
+    )
+
+
 def _business_method(name: str, recipe: Recipe, harvest_goods: set[str]) -> str:
-    """A script value: one level's monthly profit of this method at the location's market prices and its output, this
-    year's Variable Harvest taken out (scope:pp_cplan_hv_<good>, set by pp_cplan_business_harvest). A location-gated
-    method is worth something only where its gate holds."""
+    """A script value: one level's monthly profit of this method at the location's market prices and its output: the
+    good's local and country output lines and production efficiency, this year's Variable Harvest taken out
+    (scope:pp_cplan_hv_<good>, set by pp_cplan_business_harvest). A location-gated method is worth something only where
+    its gate holds."""
     terms = []
     if recipe.produced:
         good = recipe.produced
         normal = f" subtract = scope:pp_cplan_hv_{good}" if good in harvest_goods else ""
         terms.append(
             f"\tadd = {{ value = \"market.market_price(goods:{good})\" "
-            f"multiply = {{ value = modifier:local_{good}_output_modifier add = 1{normal} min = 0 }} "
+            f"multiply = {{ value = modifier:local_{good}_output_modifier add = 1 add = {OUTPUT_EFFICIENCY} "
+            f"owner ?= {{ add = modifier:global_{good}_output_modifier }}{normal} min = 0 }} "
             f"multiply = {_num(recipe.output)} }}"
         )
     for good, amount in recipe.inputs:
         terms.append(f"\tsubtract = {{ value = \"market.market_price(goods:{good})\" multiply = {_num(amount)} }}")
     lines = [f"{name} = {{", "\tvalue = 0", *_within_gate(terms, recipe), "}"]
     return "\n".join(lines) + "\n"
+
+
+def best_method(name: str, methods: list[tuple[str, Recipe]], idle: bool) -> str:
+    """A script value: a slot's best method among those the owner may run. A method an advance unlocks counts only once
+    the owner holds one of its advances; ``idle``: the slot also has a method without goods, worth 0."""
+    free = [key for key, recipe in methods if not recipe.advances]
+    lines = [f"{name} = {{", f"\tvalue = {free[0]}" if free else "\tvalue = 0"]
+    lines += [f"\tmin = {key}" for key in free[1:]]  # min = x floors at x: the best method
+    first = not free  # nothing open to everybody: the first one the owner may run counts as it is, a loss too
+    for key, recipe in methods:
+        if not recipe.advances:
+            continue
+        held = " ".join(f"has_advance = {advance}" for advance in recipe.advances)
+        if len(recipe.advances) > 1:
+            held = f"OR = {{ {held} }}"
+        lines.append(f"\tif = {{ limit = {{ owner ?= {{ {held} }} }} {'add' if first else 'min'} = {key} }}")
+        first = False
+    if idle:
+        lines.append("\tmin = 0")  # a method without goods is the slot's other choice
+    return "\n".join(lines) + "\n}\n"
 
 
 def render_business(businesses: dict[str, str], recipes: dict[str, list[list[Recipe]]],
@@ -1573,9 +1628,11 @@ def render_business(businesses: dict[str, str], recipes: dict[str, list[list[Rec
     values = [
         "\n# ---- Businesses (location scope, its market): a level's monthly profit and yearly return ----\n"
         "# pp_cplan_bm_<type>_<slot>_<method>: one method's profit (goods made at the market's price x the location's\n"
-        "# output without this year's harvest, minus its inputs at the market's prices); pp_cplan_bs_*: the slot's best;\n"
+        "# output and production efficiency without this year's harvest, minus its inputs at the market's prices);\n"
+        "# pp_cplan_bs_*: the slot's best among the methods the owner has unlocked;\n"
         "# pp_cplan_bz_est_<type>: the level's profit; pp_cplan_bz_roi_<type>: x 12 over its build cost, in %\n"
-        "# (scope:pp_cplan_btype and the cost data set by pp_cplan_business_pick).\n\n"
+        "# (scope:pp_cplan_btype and the cost data set by pp_cplan_business_pick).\n\n",
+        render_output_efficiency(),
     ]
     effects = []
     # this year's harvest, taken out of the goods output
@@ -1605,19 +1662,15 @@ def render_business(businesses: dict[str, str], recipes: dict[str, list[list[Rec
         slot_names = []
         for s_index, slot in enumerate(recipes[name], 1):
             producing = [m for m in slot if m.produced or m.inputs]
-            method_names = []
+            methods = []
             for m_index, recipe in enumerate(producing, 1):
                 method = f"pp_cplan_bm_{name}_{s_index}_{m_index}"
                 values.append(_business_method(method, recipe, hv))
-                method_names.append(method)
-            if not method_names:
+                methods.append((method, recipe))
+            if not methods:
                 continue
             slot_name = f"pp_cplan_bs_{name}_{s_index}"
-            body = [f"{slot_name} = {{", f"\tvalue = {method_names[0]}"]
-            body += [f"\tmin = {other}" for other in method_names[1:]]  # min = x floors at x: the best method
-            if len(producing) < len(slot):
-                body.append("\tmin = 0")  # a method without goods is the slot's other choice
-            values.append("\n".join(body) + "\n}\n")
+            values.append(best_method(slot_name, methods, len(producing) < len(slot)))
             slot_names.append(slot_name)
         values.append(
             f"pp_cplan_bz_est_{name} = {{\n\tvalue = 0\n" + "".join(f"\tadd = {s}\n" for s in slot_names) + "}\n"
@@ -1920,7 +1973,7 @@ def apply(repo: Path, project: Path, mod_root: Path, vanilla_root: Path, write: 
                          if good not in config.hidden_goods and building not in own}
     result.staff = staffing(database, script_value_numbers(mod_root, vanilla_root))
     result.pop_types = sorted(_database(mod_root, vanilla_root, POP_TYPES))
-    recipes = built_recipes(database, list(result.businesses))
+    recipes = built_recipes(database, list(result.businesses), method_unlocks(mod_root, vanilla_root))
     business_values, business_effects = render_business(
         result.businesses, recipes, costs, harvest_outputs(mod_root), result.staff)
     # the market limit (2026-11-10): one level's output of its main good per business type

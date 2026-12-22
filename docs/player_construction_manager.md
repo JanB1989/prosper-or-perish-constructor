@@ -459,7 +459,8 @@ beside the bars), and the pass's cost now that the business group looks whenever
   allow included, the market holds its construction goods, no level of it here is closed, a profile here does not name
   its good or its building category); then the picks are built in the order of their return while the gold lasts.
   **Profit**, the same for a new building and one more level so the two compare: each slot's best method at the
-  market's prices and the location's output modifier of the good it makes, inputs at market prices, with **this year's
+  market's prices, times 1 + the location's and our output modifiers of the good it makes + production efficiency
+  (2026-12-22; a method behind an advance counts only once we have the advance), inputs at market prices, with **this year's
   Variable Harvest taken out** (the `local_<good>_output_modifier` of the location's `pp_harvest_*` modifier, read per
   sub-continent and severity into `scope:pp_cplan_hv_<good>`). Return = profit x 12 over the level's cost (the engine's
   formula), in %; the line in years is 100 / return. Left out like the farm estimate: production efficiency, staffing,

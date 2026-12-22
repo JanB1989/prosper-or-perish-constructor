@@ -41,6 +41,8 @@ class TradeEval(ScriptEval):
             return all(self.compare(float(ctx["builder"][k]), o, self.value(x, ctx)) for k, o, x, _s in _entries(v))
         if key == "market" and safe:
             return bool(ctx.get("booked"))
+        if key == "has_advance":
+            return str(v) in ctx.get("advances", ())
         if key == "any_buildings_in_location":
             return any(self.test(v, {"building_type": b, **state}) for b, state in ctx.get("buildings", {}).items())
         return super().single(key, op, v, safe, ctx)

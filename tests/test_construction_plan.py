@@ -385,10 +385,11 @@ def test_business_estimate_takes_this_years_harvest_out() -> None:
     assert slots
     method = _effect(values, "pp_cplan_bm_wheat_farm_1_1")
     assert '"market.market_price(goods:wheat)"' in method
-    assert "modifier:local_wheat_output_modifier add = 1 subtract = scope:pp_cplan_hv_wheat min = 0" in method
+    made = "modifier:local_{0}_output_modifier add = 1 add = pp_production_efficiency_here owner ?= {{ add = modifier:global_{0}_output_modifier }}"
+    assert made.format("wheat") + " subtract = scope:pp_cplan_hv_wheat min = 0" in method
     # goods no harvest touches keep their output modifier alone
     iron = "".join(_effect(values, name) for name in re.findall(r"^(pp_cplan_bm_iron_mine_\d+_\d+) = \{", values, re.MULTILINE))
-    assert "modifier:local_iron_output_modifier add = 1 min = 0" in iron and "pp_cplan_hv_iron" not in iron
+    assert made.format("iron") + " min = 0" in iron and "pp_cplan_hv_iron" not in iron
     harvest = _effect(_read(MOD / cp.EFFECTS), "pp_cplan_business_harvest")
     names = re.findall(r"^(pp_harvest_\w+) = \{", _read(MOD / cp.HARVEST_MODIFIERS), re.MULTILINE)
     for name in names:

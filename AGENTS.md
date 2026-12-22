@@ -3811,7 +3811,8 @@ building gold of countries with 100+ locations, a random order 0.7 %).
   `food_only` AND whose own weight reads its main good's price (the 8 crop lines x 4 tiers); fishing, sheep, camel,
   orchard, palm and forest lines count profit + food. (3) One reading per line, from its first tier. (4, 5) Upgrades:
   where a predecessor of the line stands (first standing one in the building's `obsolete` order), the term counts the
-  gain: its profit less the standing predecessor's own (`pp_pb_now_<pred>`), its food less the predecessor's, the
+  gain: its profit less the standing predecessor's own (`pp_pb_now_<pred>`; since 2026-12-22 recipe against recipe,
+  next bullet but one), its food less the predecessor's, the
   recipe without the idle-hands scaling where the predecessor employs the same class, over the upgrade price list x
   (1 + increase_per_level_cost x (own + predecessor levels) + UPGRADE_PRICE_MODIFIER); elsewhere like a new building.
   Engine: the upgrade price term is BUILDING_UPGRADE_COST ("Upgrading from <building>: -40%", private
@@ -3828,6 +3829,33 @@ building gold of countries with 100+ locations, a random order 0.7 %).
   from the store, a flat `local_monthly_food`, and sells it as victuals) is not charged: noted, not changed.
   `pp_pb_now_<b>` reads the standing level count with `has_building` / `location_building_level` instead of walking the
   location's buildings twice.
+- **Four errors in the estimate, fixed (2026-12-22, Jan: the AI should spend its building gold better, no buff or nerf;
+  study `pp_workspace/ai_spend_2026-12-22`, run f934fde2; `tests/test_payback_weight_tiers.py`).** The estimate is what
+  the term says about a level nobody has run yet (new sites, upgrades). Nothing in the economy changes, only the order
+  in which the AI picks.
+  1. *Production efficiency was missing.* A method makes output x (1 + `local_production_efficiency` + the owner's
+     `global_production_efficiency` + `local_<good>_output_modifier` + the owner's `global_<good>_output_modifier`),
+     inputs unchanged; the estimate read the location's good line only. The real factor is 1.09 at the median in 1402,
+     1.13 in 1832, 1.4 at the best tenth, and it falls on the whole margin, so estimates stood at 0.4-0.6 of what
+     running levels earn. Now `pp_production_efficiency_here` + the owner's line of the good.
+  2. *Methods behind an advance counted for everybody.* 53 methods of scored buildings are unlocked by an advance
+     (`unlock_production_method`); 74-88 % of the new sites of those types on the build lists belonged to a country
+     without it (paper mill 3.39 gold a level promised and not there in 1702). Now they count only where the owner
+     `has_advance`.
+  3. *An upgrade was measured with two yardsticks.* Its recipe at full staffing less what the old building really earned
+     made the worst running buildings look like the best upgrades. Now recipe less recipe x the share of the old
+     building that is staffed (`pp_pb_staffed_<pred>`); where the new tier already stands, its real profit less the old
+     one's; an old building without staff counts as nothing. Against 180,000 sites that stayed as they were, the rank
+     correlation of the promise with the ten-year gain goes 0.07 -> 0.34 after 1650 and 0.14 -> 0.26 before.
+  4. *Land improvements read the farm profit of first-tier farms only*, so nothing where rotations or model farms stand
+     (14 % of crop farm locations in 1602, 53 % in 1832), and ignored control. Now all tiers x `pp_pb_control`.
+  Ranked again inside each country on 17,000 craft purchases of that run, own profit x control a year: the best fifth of
+  the gold 1.42 -> 1.61 % after 1650 (random 0.82), 2.34 -> 2.54 % 1502-1650 (random 1.60). Points 1 and 2 also hold for
+  the estimate of the player's Construction Plan (same code, `construction_plan.best_method`).
+  Tried and dropped, nothing measurable on top: a higher `cap` (0.2, 0.3), discounts for upgrades and new sites, a factor
+  for the crew, for the size of the market and for idle hands (the score sees them already), nine other land scores, the
+  crop farms' own profit in their score (it only moves farms from hungry provinces to full ones), and
+  `AI_CONSTRUCTION_QUEUE_REPEAT_MULT` back at vanilla's 0.9 (ten levels at one site earn as much per gold as one).
 - Not measured: script time per candidate (the value walks the location's buildings; profile in the first game), and
   the AI's reaction over decades (the replay holds each country's gold at the run's).
 

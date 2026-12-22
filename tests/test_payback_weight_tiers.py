@@ -28,7 +28,7 @@ PROJECT = REPO / "constructor.toml"
 MOD = REPO / "mod" / "pp"
 VALUES = MOD / pw.OUTPUT
 GROUPS = REPO / "artifacts" / "data" / "estate_copay" / "groups.csv"
-HELPERS = ("now_", "est_", "s_", "m_", "food_worth", "people_worth", "site_factor")
+HELPERS = ("now_", "est_", "s_", "m_", "staffed_", "food_worth", "people_worth", "site_factor")
 
 pytestmark = pytest.mark.skipif(not VALUES.is_file() or not GROUPS.is_file(), reason="mod not built")
 
@@ -205,7 +205,7 @@ def test_the_estimate_reads_the_tiers_own_methods_slot_by_slot(db, blocks, terms
                 if body is None:
                     wrong.append(f"{name} {method.name}: no method value")
                     continue
-                made = re.search(r'goods:(\w+)\)" multiply = \{[^}]*\} multiply = ([0-9.e-]+) \}', body)
+                made = re.search(r'goods:(\w+)\)" multiply = \{ .*? min = 0 \} multiply = ([0-9.e-]+) \}', body)
                 if method.produced:
                     if not made or made.group(1) != method.produced or abs(float(made.group(2)) - (method.output or 0)) > 1e-4:
                         wrong.append(f"{name} {method.name}: output {made and made.groups()} vs {method.produced} {method.output}")
@@ -343,15 +343,17 @@ def test_an_upgrade_is_priced_at_the_upgrade_price(db, terms, chains):
 
 
 def test_an_upgrade_counts_its_gain_over_the_level_it_replaces(db, terms, chains):
-    """An upgrade level replaces a predecessor level: where it stands the term takes off the predecessor's own profit
-    (its pp_pb_now) and its food."""
+    """An upgrade level replaces a predecessor level: where it stands the term takes off the predecessor's recipe as far
+    as it is staffed (its own profit where both tiers stand) and its food; never a recipe less a real profit."""
     wrong = set()
     for old, new in chains:
         if new not in terms or old not in terms:
             continue
         lines = " ".join(_limited(terms[new], old))
-        if not _food_only(new, terms[new]) and f"subtract = {pw.PREFIX}now_{old}" not in lines:
-            wrong.add(new)
+        if not _food_only(new, terms[new]):
+            both = f"add = {pw.PREFIX}now_{new} subtract = {pw.PREFIX}now_{old} }}"
+            if both not in lines or f"{pw.PREFIX}est_{old} " not in lines or f"add = {pw.PREFIX}est_{new} }} subtract = {pw.PREFIX}now_{old}" in lines:
+                wrong.add(new)
         if _food(terms[old]) and f"subtract = {{ value = {pw._n(_food(terms[old]))} multiply = {pw.PREFIX}food_worth" not in lines:
             wrong.add(new)
     assert not wrong, f"{len(wrong)} upgrades scored by their full return, not the gain over the replaced level: {sorted(wrong)}"
@@ -463,3 +465,88 @@ def test_a_loss_counts_in_full_and_food_reads_no_control(ev, config, terms):
 def test_control_is_read_where_profit_is_and_nowhere_else(terms):
     for name, term in terms.items():
         assert (f"multiply = {pw.PREFIX}control" in term) == (f"{pw.PREFIX}now_{name}" in term), name
+
+
+# ----------------------------------------------------------------- the audit of 2026-12-22: what a recipe really makes
+
+
+def _recipe_ctx(buildings=None, local: float = 0.0, country: float = 0.0, advances=(), **game) -> dict:
+    """_ctx with every good at price 1, the location's and the owner's production efficiency and the owner's advances."""
+    ctx = _ctx(buildings or {})
+
+    class One(dict):
+        def __missing__(self, _key):
+            return 1.0
+
+    ctx["market"] = One()
+    ctx["modifiers"] = {"local_production_efficiency": local}
+    ctx["owner"] = {"modifiers": {"global_production_efficiency": country}, "advances": set(advances)}
+    ctx["game"].update(game)
+    return ctx
+
+
+def test_a_recipe_counts_production_efficiency_on_its_output_alone(ev, db):
+    """The engine makes output x (1 + the good's lines + the location's and the owner's production efficiency) and takes
+    the inputs whole. Left out until 2026-12-22, so a new site or upgrade was promised about half of what it earns."""
+    slots = [slot for slot in _slots(db, "cloth_guild") if any(m.produced for m in slot.methods)]
+    methods = [m for slot in slots for m in slot.methods if m.produced and m.location_allow is None]
+    assert methods
+    plain = ev.value("pp_pb_m_cloth_guild_1_1", _recipe_ctx())
+    more = ev.value("pp_pb_m_cloth_guild_1_1", _recipe_ctx(local=0.2, country=0.15))
+    first = next(m for m in slots[0].methods if m.produced or m.inputs)
+    assert plain == pytest.approx(first.output - sum(first.inputs.values()), rel=1e-4)
+    assert more == pytest.approx(1.35 * first.output - sum(first.inputs.values()), rel=1e-4)
+
+
+def test_a_method_an_advance_unlocks_counts_only_for_an_owner_with_the_advance(db, terms, blocks):
+    """The engine lets a building run a locked method only where the owner holds the advance; the estimate took it for
+    everybody (three in four new sites of the 27 buildings concerned were scored on a method the owner lacked)."""
+    unlocks = cp.method_unlocks(MOD, _vanilla())
+    seen, wrong = 0, []
+    for name, term in terms.items():
+        if _food_only(name, term):
+            continue
+        for s_index, slot in enumerate(_slots(db, name), 1):
+            body = blocks.get(f"{pw.PREFIX}s_{name}_{s_index}", "")
+            for m_index, method in enumerate((m for m in slot.methods if m.produced or m.inputs), 1):
+                key = f"{pw.PREFIX}m_{name}_{s_index}_{m_index}"
+                line = next(x for x in body.splitlines() if re.search(rf"\b{key}\b", x))
+                needs = unlocks.get(method.name, ())
+                seen += bool(needs)
+                if [a in line for a in needs] != [True] * len(needs) or (not needs and "has_advance" in line):
+                    wrong.append(f"{name} {method.name}: needs {needs}, line {line.strip()}")
+    assert seen > 40 and not wrong, wrong[:10]
+
+
+def test_a_standing_line_is_upgraded_by_what_the_better_recipe_adds(ev, terms, db, config):
+    """Recipe against recipe, as far as the old building is staffed: a badly run old building is no reason to upgrade,
+    a well run one no reason against it. Until 2026-12-22 the old building's own profit stood against the new recipe."""
+    new, old = "cloth_workshop", "cloth_guild"
+    assert old in _obsolete(db[new][1])
+    size = float(re.search(rf"location_building_level\(building_type:{old}\)\" multiply = ([\d.]+) min = 0.001",
+                           VALUES.read_text(encoding="utf-8-sig")).group(1))
+
+    def gain(profit: float, staffed: float) -> float:
+        ctx = _recipe_ctx({old: (2, profit)}, local_control=0.5)
+        ctx["market"]["cloth"] = 4.0
+        ctx["buildings"][old]["game"]["building_employed_amount"] = 2 * size * staffed
+        return ev.value(f"pp_pb_{new}", ctx)
+
+    ctx = _recipe_ctx()
+    ctx["market"]["cloth"] = 4.0
+    step = ev.value(f"pp_pb_est_{new}", ctx) - ev.value(f"pp_pb_est_{old}", ctx)
+    assert step > 0
+    growth = float(db[new][0]["increase_per_level_cost"])
+    want = _score(config, step * 0.5 * config.control_scale, _gold(terms[new]), 1 + growth * 2 + _upgrade())
+    assert gain(1.0, 1.0) == pytest.approx(want, rel=1e-3)
+    assert gain(-3.0, 1.0) == pytest.approx(gain(3.0, 1.0), rel=1e-9)      # its own good or bad year does not matter
+    assert gain(1.0, 0.5) == pytest.approx(0.5 * gain(1.0, 1.0), rel=1e-3)  # half the hands, half the gain
+
+
+def test_land_reads_the_profit_of_every_crop_farm_tier_and_the_control(ev, config):
+    """The land term's farm profit read first-tier farms only: 0 at half the farm sites of the late game."""
+    base = _ctx({}, stored=24.0)
+    assert ev.value("pp_land_farm_gold", base) == 0
+    for name in ("wheat_farm", "wheat_farmstead", "rice_rotations", "maize_model_farm"):
+        got = ev.value("pp_land_farm_gold", _ctx({name: (4, 2.0)}, stored=24.0, control=0.5))
+        assert got == pytest.approx(0.5 * 0.5 * config.control_scale, rel=1e-6), name

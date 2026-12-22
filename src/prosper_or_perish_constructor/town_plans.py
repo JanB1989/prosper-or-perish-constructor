@@ -265,6 +265,9 @@ RANKS = ("rural_settlement", "town", "city")
 # that reading (memory ai-rural-urbanization-ban: transport_office, no flag, is town-only). Not checked in the engine.
 # A missing town / city flag stays unknown (no plan has only such producers today).
 DEFAULT_FLAGS = {"rural_settlement": "no"}
+# A town maker opened for the AI's town rule ([rural_town_goods] opened): rural_settlement = yes, but its location_potential
+# refuses rural settlements, so for a plan it is town-only.
+RURAL_REFUSED = re.compile(r"NOT\s*=\s*\{\s*location_rank\s*=\s*location_rank:rural_settlement\s*\}")
 
 
 def plan_var(plan: str) -> str:
@@ -344,7 +347,8 @@ def plans(repo: Path, project: Path, mod_root: Path, vanilla_root: Path) -> list
         candidates = tuple(c.name for c in found.get(target, ()))
         if not candidates:
             raise ValueError(f"plan {key}: its target {target} builds nothing")
-        rank = lowest_rank(database[name][0] for name in candidates)
+        rank = lowest_rank({**database[name][0], "rural_settlement": "no"} if RURAL_REFUSED.search(database[name][1]) else database[name][0]
+                           for name in candidates)
         out.append(Plan(key, target, candidates, rank))
     return out
 

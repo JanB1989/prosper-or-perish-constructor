@@ -80,9 +80,5 @@ modifier = {
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-	ai_construct_weight = {
-		value = 0
-		add = pp_pb_slave_labor_yard
-	}
 }
 # <<< eu5-building-pipeline:slave_labor_yard:building

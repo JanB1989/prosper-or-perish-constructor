@@ -31,6 +31,8 @@ building:
     category = infrastructure_category
     custom_tags = { pp_logistics pp_coastal_logistics_priority }
     icon = coastal_shipping_office
+    # Open to rural settlements for the AI's town rule only (docs/ai_building_rulebook.md 2.5b); location_potential keeps it out.
+    rural_settlement = yes
     town = yes
     city = yes
     megalopolis = yes
@@ -40,6 +42,7 @@ building:
     build_time = infrastructure_build_time
 
     location_potential = {
+      NOT = { location_rank = location_rank:rural_settlement }
       is_port = yes
     }
     allow = {

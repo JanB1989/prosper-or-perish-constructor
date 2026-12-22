@@ -61,9 +61,5 @@ unique_production_methods = {
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown
-	ai_construct_weight = {
-		value = 0
-		add = pp_pb_rural_daywork_yard
-	}
 }
 # <<< eu5-building-pipeline:rural_daywork_yard:building

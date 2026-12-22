@@ -97,11 +97,6 @@ pp_pb_price_std_mill_construction = {
 	divide = pp_cplan_eff_std
 	divide = 0.45
 }
-pp_pb_price_std_plantation_construction = {
-	value = pp_cplan_cd_plantation_construction
-	divide = pp_cplan_eff_std
-	divide = 0.45
-}
 pp_pb_price_std_polders_construction = {
 	value = pp_cplan_cd_polders_construction
 	divide = pp_cplan_eff_std
@@ -8613,81 +8608,6 @@ pp_pb_hand_cannon_guild = {
 	}
 }
 
-pp_pb_m_hired_labor_yard_1_1 = {
-	value = 0
-	add = { value = "market.market_price(goods:manual_labor)" multiply = { value = modifier:local_manual_labor_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_manual_labor_output_modifier } min = 0 } multiply = 2.155 }
-	subtract = { value = "market.market_price(goods:beer)" multiply = 0.8 }
-	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 1 }
-	subtract = { value = "market.market_price(goods:leather)" multiply = 0.3 }
-}
-pp_pb_m_hired_labor_yard_1_2 = {
-	value = 0
-	add = { value = "market.market_price(goods:manual_labor)" multiply = { value = modifier:local_manual_labor_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_manual_labor_output_modifier } min = 0 } multiply = 2.338 }
-	subtract = { value = "market.market_price(goods:legumes)" multiply = 1.2 }
-	subtract = { value = "market.market_price(goods:livestock)" multiply = 1.2 }
-	subtract = { value = "market.market_price(goods:lumber)" multiply = 1.6 }
-}
-pp_pb_m_hired_labor_yard_1_3 = {
-	value = 0
-	add = { value = "market.market_price(goods:manual_labor)" multiply = { value = modifier:local_manual_labor_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_manual_labor_output_modifier } min = 0 } multiply = 3.744 }
-	subtract = { value = "market.market_price(goods:furniture)" multiply = 0.8 }
-	subtract = { value = "market.market_price(goods:liquor)" multiply = 0.8 }
-	subtract = { value = "market.market_price(goods:paper)" multiply = 0.6 }
-}
-pp_pb_s_hired_labor_yard_1 = {
-	value = pp_pb_m_hired_labor_yard_1_1
-	min = pp_pb_m_hired_labor_yard_1_2
-	if = { limit = { owner ?= { has_advance = pp_labour_exchange } } min = pp_pb_m_hired_labor_yard_1_3 }
-}
-pp_pb_m_hired_labor_yard_2_1 = {
-	value = 0
-	add = { value = "market.market_price(goods:manual_labor)" multiply = { value = modifier:local_manual_labor_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_manual_labor_output_modifier } min = 0 } multiply = 0.02 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.027 }
-}
-pp_pb_s_hired_labor_yard_2 = {
-	value = pp_pb_m_hired_labor_yard_2_1
-}
-pp_pb_est_hired_labor_yard = {
-	value = 0
-	add = pp_pb_s_hired_labor_yard_1
-	add = pp_pb_s_hired_labor_yard_2
-}
-pp_pb_now_hired_labor_yard = {
-	value = 0
-	if = {
-		limit = { has_building = building_type:hired_labor_yard }
-		every_buildings_in_location = { limit = { building_type = building_type:hired_labor_yard } add = building_profit }
-		divide = { value = "location_building_level(building_type:hired_labor_yard)" min = 1 }
-	}
-	else = {
-		add = pp_pb_est_hired_labor_yard
-		multiply = { value = "unemployed_pops_of_pop_type_in_location(pop_type:laborers)" divide = 2 min = 0.3 max = 1 }
-	}
-}
-pp_pb_hired_labor_yard = {
-	value = 0
-	if = {
-		limit = { exists = market exists = owner }
-		add = pp_pb_now_hired_labor_yard
-		multiply = pp_pb_control
-		multiply = 12
-		divide = {
-			value = 1
-			if = { limit = { has_building = building_type:hired_labor_yard } add = { value = "location_building_level(building_type:hired_labor_yard)" multiply = 0.081 } }
-			min = 0.1
-		}
-		divide = {
-			value = 1
-			min = 0.25
-			multiply = 170
-			multiply = pp_pb_price_std_workshop_construction
-		}
-		min = 0
-		max = 0.1
-		multiply = 2000
-	}
-}
-
 pp_pb_m_horse_breeders_1_1 = {
 	value = 0
 	add = { value = "market.market_price(goods:horses)" multiply = { value = modifier:local_horses_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_horses_output_modifier } min = 0 } multiply = 0.085 }
@@ -15867,78 +15787,6 @@ pp_pb_rural_clothmaker = {
 	}
 }
 
-pp_pb_m_rural_daywork_yard_1_1 = {
-	value = 0
-	add = { value = "market.market_price(goods:manual_labor)" multiply = { value = modifier:local_manual_labor_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_manual_labor_output_modifier } min = 0 } multiply = 0.894 }
-	subtract = { value = "market.market_price(goods:beer)" multiply = 0.35 }
-	subtract = { value = "market.market_price(goods:clay)" multiply = 1.2 }
-	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.6 }
-}
-pp_pb_m_rural_daywork_yard_1_2 = {
-	value = 0
-	add = { value = "market.market_price(goods:manual_labor)" multiply = { value = modifier:local_manual_labor_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_manual_labor_output_modifier } min = 0 } multiply = 1.031 }
-	subtract = { value = "market.market_price(goods:beer)" multiply = 0.6 }
-	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.5 }
-}
-pp_pb_m_rural_daywork_yard_1_3 = {
-	value = 0
-	add = { value = "market.market_price(goods:manual_labor)" multiply = { value = modifier:local_manual_labor_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_manual_labor_output_modifier } min = 0 } multiply = 1.097 }
-	subtract = { value = "market.market_price(goods:leather)" multiply = 0.25 }
-	subtract = { value = "market.market_price(goods:livestock)" multiply = 1 }
-}
-pp_pb_s_rural_daywork_yard_1 = {
-	value = pp_pb_m_rural_daywork_yard_1_1
-	min = pp_pb_m_rural_daywork_yard_1_2
-	min = pp_pb_m_rural_daywork_yard_1_3
-}
-pp_pb_m_rural_daywork_yard_2_1 = {
-	value = 0
-	add = { value = "market.market_price(goods:manual_labor)" multiply = { value = modifier:local_manual_labor_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_manual_labor_output_modifier } min = 0 } multiply = 0.02 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.027 }
-}
-pp_pb_s_rural_daywork_yard_2 = {
-	value = pp_pb_m_rural_daywork_yard_2_1
-}
-pp_pb_est_rural_daywork_yard = {
-	value = 0
-	add = pp_pb_s_rural_daywork_yard_1
-	add = pp_pb_s_rural_daywork_yard_2
-}
-pp_pb_now_rural_daywork_yard = {
-	value = 0
-	if = {
-		limit = { has_building = building_type:rural_daywork_yard }
-		every_buildings_in_location = { limit = { building_type = building_type:rural_daywork_yard } add = building_profit }
-		divide = { value = "location_building_level(building_type:rural_daywork_yard)" min = 1 }
-	}
-	else = {
-		add = pp_pb_est_rural_daywork_yard
-	}
-}
-pp_pb_rural_daywork_yard = {
-	value = 0
-	if = {
-		limit = { exists = market exists = owner }
-		add = pp_pb_now_rural_daywork_yard
-		multiply = pp_pb_control
-		multiply = 12
-		divide = {
-			value = 1
-			if = { limit = { has_building = building_type:rural_daywork_yard } add = { value = "location_building_level(building_type:rural_daywork_yard)" multiply = 0.081 } }
-			min = 0.1
-		}
-		divide = {
-			value = 1
-			min = 0.25
-			multiply = 95
-			multiply = pp_pb_price_std_village_construction
-		}
-		min = 0
-		max = 0.1
-		multiply = 2000
-	}
-}
-
 pp_pb_m_rural_glassmaker_1_1 = {
 	value = 0
 	if = {
@@ -17528,80 +17376,6 @@ pp_pb_simplers_grove = {
 			min = 0.25
 			multiply = 105
 			multiply = pp_pb_price_std_basic_construction_needs
-		}
-		min = 0
-		max = 0.1
-		multiply = 2000
-	}
-}
-
-pp_pb_m_slave_labor_yard_1_1 = {
-	value = 0
-	add = { value = "market.market_price(goods:manual_labor)" multiply = { value = modifier:local_manual_labor_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_manual_labor_output_modifier } min = 0 } multiply = 2.662 }
-	subtract = { value = "market.market_price(goods:fish)" multiply = 1 }
-	subtract = { value = "market.market_price(goods:salt)" multiply = 0.08 }
-	subtract = { value = "market.market_price(goods:slaves_goods)" multiply = 0.8 }
-}
-pp_pb_m_slave_labor_yard_1_2 = {
-	value = 0
-	add = { value = "market.market_price(goods:manual_labor)" multiply = { value = modifier:local_manual_labor_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_manual_labor_output_modifier } min = 0 } multiply = 3.02 }
-	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.3 }
-	subtract = { value = "market.market_price(goods:slaves_goods)" multiply = 1 }
-}
-pp_pb_m_slave_labor_yard_1_3 = {
-	value = 0
-	add = { value = "market.market_price(goods:manual_labor)" multiply = { value = modifier:local_manual_labor_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_manual_labor_output_modifier } min = 0 } multiply = 3.091 }
-	subtract = { value = "market.market_price(goods:cloth)" multiply = 0.2 }
-	subtract = { value = "market.market_price(goods:millet)" multiply = 0.8 }
-	subtract = { value = "market.market_price(goods:slaves_goods)" multiply = 0.8 }
-}
-pp_pb_s_slave_labor_yard_1 = {
-	value = pp_pb_m_slave_labor_yard_1_1
-	min = pp_pb_m_slave_labor_yard_1_2
-	min = pp_pb_m_slave_labor_yard_1_3
-}
-pp_pb_m_slave_labor_yard_2_1 = {
-	value = 0
-	add = { value = "market.market_price(goods:manual_labor)" multiply = { value = modifier:local_manual_labor_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_manual_labor_output_modifier } min = 0 } multiply = 0.02 }
-	subtract = { value = "market.market_price(goods:offset)" multiply = 0.027 }
-}
-pp_pb_s_slave_labor_yard_2 = {
-	value = pp_pb_m_slave_labor_yard_2_1
-}
-pp_pb_est_slave_labor_yard = {
-	value = 0
-	add = pp_pb_s_slave_labor_yard_1
-	add = pp_pb_s_slave_labor_yard_2
-}
-pp_pb_now_slave_labor_yard = {
-	value = 0
-	if = {
-		limit = { has_building = building_type:slave_labor_yard }
-		every_buildings_in_location = { limit = { building_type = building_type:slave_labor_yard } add = building_profit }
-		divide = { value = "location_building_level(building_type:slave_labor_yard)" min = 1 }
-	}
-	else = {
-		add = pp_pb_est_slave_labor_yard
-		multiply = { value = "unemployed_pops_of_pop_type_in_location(pop_type:slaves)" divide = 1 min = 0.3 max = 1 }
-	}
-}
-pp_pb_slave_labor_yard = {
-	value = 0
-	if = {
-		limit = { exists = market exists = owner }
-		add = pp_pb_now_slave_labor_yard
-		multiply = pp_pb_control
-		multiply = 12
-		divide = {
-			value = 1
-			if = { limit = { has_building = building_type:slave_labor_yard } add = { value = "location_building_level(building_type:slave_labor_yard)" multiply = 0.081 } }
-			min = 0.1
-		}
-		divide = {
-			value = 1
-			min = 0.25
-			multiply = 125
-			multiply = pp_pb_price_std_plantation_construction
 		}
 		min = 0
 		max = 0.1

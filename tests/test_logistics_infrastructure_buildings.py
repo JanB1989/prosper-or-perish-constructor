@@ -10,11 +10,12 @@ ROOT = Path(__file__).resolve().parents[1]
 MOD_ROOT = ROOT / "mod" / "pp"
 BLUEPRINTS = ROOT / "blueprints" / "accepted" / "buildings"
 RIVER_BLUEPRINT = BLUEPRINTS / "river_boatmen_yard.yml"
-# building -> (logistics class, site cap of its one-level-at-a-time max_levels or None, rank flags)
+# building -> (logistics class, site cap of its one-level-at-a-time max_levels or None, rank flags). The two town offices
+# carry the rural flag for the AI's town rule only; their location_potential keeps them out (test_rural_town_goods.py).
 LOGISTICS_BUILDINGS = {
     "river_boatmen_yard": ("river", "pp_river_boatmen_yard_max_level", {"rural_settlement", "town", "city", "megalopolis"}),
-    "coastal_shipping_office": ("coastal", "pp_coastal_shipping_office_max_level", {"town", "city", "megalopolis"}),
-    "transport_office": ("urban", None, {"town", "city", "megalopolis"}),
+    "coastal_shipping_office": ("coastal", "pp_coastal_shipping_office_max_level", {"rural_settlement", "town", "city", "megalopolis"}),
+    "transport_office": ("urban", None, {"rural_settlement", "town", "city", "megalopolis"}),
     "carrier_inn": ("overland", None, {"rural_settlement", "town"}),
     "pp_caravanserai": ("overland", None, {"rural_settlement", "town"}),
     "pp_oasis_caravan_station": ("overland", None, {"rural_settlement", "town"}),
@@ -167,7 +168,7 @@ def test_transport_office_opens_in_cities_and_developed_towns() -> None:
     allow = _block(body, "allow")
     assert "NOT = { location_rank = location_rank:town }" in allow
     assert "development >= 10" in allow
-    assert "location_potential = {" not in body
+    assert _block(body, "location_potential").split() == "NOT = { location_rank = location_rank:rural_settlement }".split()
 
 
 def test_logistics_construction_demands_exist_without_negative_goods() -> None:

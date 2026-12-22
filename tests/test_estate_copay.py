@@ -218,19 +218,6 @@ def test_the_score_term_stands_only_on_goods_producers(config):
         assert rows[name]["group"]  # it still gets the price cut
 
 
-def test_the_labour_yards_have_the_term_on_their_own_price(config):
-    """Producers of no group: the term all the same, no estate pays a part, so their price key stays their own."""
-    values = _mod_text(Path("in_game/common/script_values/pp_payback_weight.txt"))
-    buildings = "".join(p.read_text(encoding="utf-8-sig") for p in sorted((MOD / ec.BUILDING_TYPES_RELATIVE).glob("*.txt")))
-    assert set(config.payback_alone) == {"hired_labor_yard", "rural_daywork_yard", "slave_labor_yard"}
-    for name in config.payback_alone:
-        block = values[values.index(f"\npp_pb_{name} = {{"):]
-        block = block[: block.index("\n}\n")]
-        assert "pp_cg_cut_" not in block and f"add = pp_pb_now_{name}" in block, name
-        assert buildings.count(f"add = pp_pb_{name}\n") == 1, name
-        assert not any(row["building"] == name and row["group"] for row in _groups()), name
-
-
 def test_a_law_policy_is_named_without_a_prefix(config):
     """In game 2026-12-13: ``has_policy = policy:nobles_mining_law`` is an invalid database object, and a trigger the
     game cannot resolve reads true for every country (London, Prague, Paris, Venice and Kyoto all held the cut). The

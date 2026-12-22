@@ -857,6 +857,13 @@ Check a new method's good against the town-only producers. `tests/test_rural_tow
 rural-capable building and a good a town-only building also makes, whatever advance that building needs (a country can
 research it later), unless it is listed in `[rural_town_goods.allowed]` (`constructor.toml`).
 
+**Opening a pair (2026-12-22).** The rule reads one thing about the town building: the missing `rural_settlement = yes`. A
+town-only maker listed in `[rural_town_goods] opened` carries that flag plus
+`location_potential = { NOT = { location_rank = location_rank:rural_settlement } }`: it stands exactly where it stood (the
+game takes `location_potential` buildings away on an owner change only where the rank fell too, as it does without the
+flag), and the rural makers of its good are scored next to towns again. First case: the two town logistics offices, which
+shut every River Boatmen's Yard, Carrier Inn and regional carrier house out of the provinces with a town.
+
 ### 2.5c Short market weight (tested 2026-11-02)
 
 Why shortages sit: the AI's score counts about a third of a site's real profit and turns positive at about 4 years of real

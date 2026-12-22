@@ -79,6 +79,22 @@ def test_every_listed_pair_still_holds(makers, allowed) -> None:
     assert not stale, f"No longer shared, remove from [rural_town_goods.allowed]: {stale}"
 
 
+def test_opened_town_makers_stay_out_of_rural_settlements() -> None:
+    """[rural_town_goods] opened: the rural flag is for the AI's rule only, location_potential refuses the site, and no other
+    building carries that pair."""
+    config = tomllib.loads((ROOT / "constructor.toml").read_text(encoding="utf-8"))
+    blocks = {entry.key: entry.value for entry in load_merged_directory(load_profile("constructor", LOAD_ORDER), "building_types").entries}
+    gated = set()
+    for name, block in blocks.items():
+        potential = block.first("location_potential")
+        for entry in getattr(potential, "entries", ()):
+            if entry.key == "NOT" and getattr(entry.value, "first", None) and str(entry.value.first("location_rank")) == "location_rank:rural_settlement":
+                gated.add(name)
+    opened = set(config["rural_town_goods"]["opened"])
+    assert gated == opened
+    assert all(blocks[name].first("rural_settlement") is True and blocks[name].first("town") is True for name in opened)
+
+
 def test_mine_tiers_share_no_good_with_town_only_producers(makers, allowed) -> None:
     rural, town = makers
     shared = shared_pairs(rural, town)

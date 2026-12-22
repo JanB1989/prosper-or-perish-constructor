@@ -1767,6 +1767,16 @@ tiles_per_row = 11           # like the Location Plan picker
 # below and on a listed pair that no longer holds. A pair counts whatever advance the town-only producer needs, because a
 # country can research it later.
 
+#
+# opened (2026-12-22): town-only makers that carry `rural_settlement = yes` so the rule does not see them as town-only, and a
+# location_potential that keeps them out of rural settlements, so they stand exactly where they stood. The rural makers of the
+# same good are scored next to towns again. The two offices: in run f934fde2 1,075 of the 1,616 heavily built places without a
+# logistics building in 1832 were rural with a town in the province; the AI had 0.1 % of them on its lists (6.7 % of the
+# others) although such a level returns about 22 % of its price a year there.
+opened = [
+    "coastal_shipping_office", "transport_office",
+]
+
 [rural_town_goods.allowed]
 # Meant so: the town has the real workshop, the rural one is for provinces without a town.
 market_village = ["beer", "jewelry", "pottery", "tools", "weaponry"]
@@ -1789,14 +1799,6 @@ vineyard_estate = ["wine"]
 # Undecided (Jan, 2026-11-01): one of several goods of the building.
 forest_village = ["leather"]
 managed_forest_village = ["leather"]
-# Undecided (Jan, 2026-11-01): the town offices make logistics too; opening these changes market access across the map.
-carrier_inn = ["logistics"]
-pp_banjara_tanda = ["logistics"]
-pp_caravanserai = ["logistics"]
-pp_llama_caravan_post = ["logistics"]
-pp_oasis_caravan_station = ["logistics"]
-pp_yam_station = ["logistics"]
-river_boatmen_yard = ["logistics"]
 
 [tier_lines]
 # Upgrade lines whose lowest tier needs a raw material, + extra_lines - exclude_lines (tier_lines.py, finalize pass; 2026-11-01,

@@ -3849,10 +3849,14 @@ building gold of countries with 100+ locations, a random order 0.7 %).
      correlation of the promise with the ten-year gain goes 0.07 -> 0.34 after 1650 and 0.14 -> 0.26 before.
   4. *Land improvements read the farm profit of first-tier farms only*, so nothing where rotations or model farms stand
      (14 % of crop farm locations in 1602, 53 % in 1832), and ignored control. Now all tiers x `pp_pb_control`.
-  5. *The three labour yards had no term* (they belong to no co-payment group), so they stood at 0-2 points on the lists
-     while other producers got up to 200: 986 levels in 1832, which earned 7-18 % a year where all producers earn 2 %.
-     `payback_alone` in `config/estate_copay.toml` names producers of no group that get the term on their own price.
-     Where labour is not dear their recipe loses money and the term is 0.
+  5. *The town logistics offices kept every rural carrier house off the lists* wherever the province has a town (the
+     engine's rule in `docs/ai_building_rulebook.md` 2.5b: a rural producer scores 0 next to a town when a town-only
+     building makes the same good). In 1832 1,075 rural locations of that kind lacked market access and had no logistics
+     building; 0.1 % of them stood on a build list against 5-7 % of all other such sites, though a carrier house returns
+     about 11 % of its price a year there (all other producers 1.4 %). The two offices now carry `rural_settlement = yes`
+     and a `location_potential` that keeps them out of rural settlements (`[rural_town_goods] opened`): same sites as
+     before, and the engine no longer sees a town-only maker. Test game from 1777: logistics levels at those sites
+     402 -> 972 in five years.
   6. *An upgrade that skips tiers was scored like the next tier, or like a new site.* The engine takes 1 old level for a
      new one of the tier below, 2 where one tier is skipped, 4 where two are (measured over the run: 14,200 / 1,181 / 111
      cases; about 6,600 levels went that way), whether the building's `obsolete` lists every tier or the one below only.
@@ -3869,7 +3873,10 @@ building gold of countries with 100+ locations, a random order 0.7 %).
   the estimate of the player's Construction Plan (same code, `construction_plan.best_method`).
   Tried and dropped, nothing measurable on top: a higher `cap` (0.2, 0.3), discounts for upgrades and new sites, a factor
   for the crew, for the size of the market and for idle hands (the score sees them already), nine other land scores, the
-  crop farms' own profit in their score (it only moves farms from hungry provinces to full ones), and
+  crop farms' own profit in their score (it only moves farms from hungry provinces to full ones), the term for the
+  labour yards (they earn 7-18 % a year for the builder, but the world makes about 15 times the labour its buildings
+  take, so three times as many yards burned goods: value added -3 and -4 % in the two games from 1777, crown income +6
+  and +13 % there through higher prices, no more buildings or people; nothing from 1502 and 1652), and
   `AI_CONSTRUCTION_QUEUE_REPEAT_MULT` back at vanilla's 0.9 (ten levels at one site earn as much per gold as one).
 - Not measured: script time per candidate (the value walks the location's buildings; profile in the first game), and
   the AI's reaction over decades (the replay holds each country's gold at the run's).

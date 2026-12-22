@@ -31,6 +31,8 @@ building:
     category = infrastructure_category
     custom_tags = { pp_logistics pp_city_logistics_priority }
     icon = transport_office
+    # Open to rural settlements for the AI's town rule only (docs/ai_building_rulebook.md 2.5b); location_potential keeps it out.
+    rural_settlement = yes
     town = yes
     city = yes
     megalopolis = yes
@@ -39,6 +41,9 @@ building:
     ai_forbid_shutdown = yes
     build_time = infrastructure_build_time
 
+    location_potential = {
+      NOT = { location_rank = location_rank:rural_settlement }
+    }
     # cities and megalopolises always; towns once developed (in allow: location_potential would delete the office when
     # a town loses development and changes owner)
     allow = {

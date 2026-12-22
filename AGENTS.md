@@ -3883,7 +3883,11 @@ building gold of countries with 100+ locations, a random order 0.7 %).
   for the crew and for the size of the market, nine other land scores, idle hands for further levels of a standing workshop
   (a fresh site has that factor; measured on the whole location over ten years, the best-rated third gains 8.3 instead of
   7.9 % profit, the same tax, and 18 % fewer new laborers and burghers), the
-  crop farms' own profit in their score (it only moves farms from hungry provinces to full ones), the term for the
+  crop farms' own profit in their score (three 20-year games: farm gold +40 %, craft gold -15 %, land improvements -27 %, and
+  people, tax and stores the same, laborers and burghers -1.3 %), `AI_ALLOWED_PARALLEL_SAME_TYPE_CONSTRUCTION_RATIO` 0.06 and
+  0.2 (six games: more farm upgrades, nothing else; rulebook 2.5d), a harder markdown of new sites without idle workers (half
+  of the gold for new workshop and mine sites buys buildings under half staffed ten years later, but nearly every site the
+  country could pick lacks the hands), the term for the
   labour yards (they earn 7-18 % a year for the builder, but the world makes about 15 times the labour its buildings
   take, so three times as many yards burned goods: value added -3 and -4 % in the two games from 1777, crown income +6
   and +13 % there through higher prices, no more buildings or people; nothing from 1502 and 1652), and

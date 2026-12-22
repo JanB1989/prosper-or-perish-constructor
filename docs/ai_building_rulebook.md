@@ -924,6 +924,12 @@ of the country's same-type cap (1 for a country under 100 locations, + 1 per 600
 In the lists of run f934fde2 38-44 % of the rural entries come from the lowest third of a market's location ids (33 %
 without the rule), 23-29 % from the highest.
 
+That budget is the cause of the tilt, and lifting it gains nothing (2026-12-22, three 20-year games each from 1502, 1652 and
+1777). With `AI_ALLOWED_PARALLEL_SAME_TYPE_CONSTRUCTION_RATIO` 0.2 instead of 0.02 the lowest third gives 31-35 % of the entries
+and the highest 31-33 %; the AI upgrades more farms (farm gold +17 %) and builds a little less craft, the gold built from 1652
+and 1777 stays the same, and what it buys returns no more (-4 % +-8), people +0 % +-1. 0.06 does less of the same. The define
+stays vanilla.
+
 ## 3. Estates (verified)
 
 - An estate does **not** use a queue. It keeps **one planned project** (`estate_manager.database.*.building` +

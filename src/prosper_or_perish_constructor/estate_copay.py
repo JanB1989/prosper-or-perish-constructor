@@ -158,6 +158,7 @@ class Config:
     no_weight: frozenset[str] = frozenset()
     payback: bool = False  # goods producers get the payback term (payback_weight.py) in place of the tools' weights
     payback_groups: frozenset[str] = frozenset()  # groups whose buildings get the term though they make no goods
+    payback_alone: frozenset[str] = frozenset()  # goods producers of no group that get the term (own price, no cut)
     price_zero: float = 0.0
     price_full: float = 1.0
     satisfaction_zero: float = 0.30
@@ -253,6 +254,7 @@ def load_config(repo: Path, project: Path) -> Config:
                   no_weight=frozenset(data.get("settings", {}).get("no_weight_buildings", ())),
                   payback=bool(data.get("settings", {}).get("payback", False)),
                   payback_groups=frozenset(data.get("settings", {}).get("payback_groups", ())),
+                  payback_alone=frozenset(data.get("settings", {}).get("payback_alone", ())),
                   price_zero=float(data.get("settings", {}).get("weight_price_zero", 0.0)),
                   price_full=float(data.get("settings", {}).get("weight_price_full", 1.0)),
                   satisfaction_zero=float(settings.get("satisfaction_zero", 0.30)),
@@ -322,7 +324,7 @@ def plan(repo: Path, project: Path, mod_root: Path, vanilla_root: Path, config: 
     rows: list[dict] = []
     for name, (keys, body) in sorted(database.items()):
         pop = keys.get("pop_type", "")
-        if "estate" in keys or keys.get("is_foreign") == "yes" or pop not in COVERED_POPS:
+        if "estate" in keys or keys.get("is_foreign") == "yes" or (pop not in COVERED_POPS and name not in config.payback_alone):
             continue
         key = keys.get("price") or baseline.get(name) or ""
         if not key or key not in prices:
@@ -336,7 +338,7 @@ def plan(repo: Path, project: Path, mod_root: Path, vanilla_root: Path, config: 
         category = keys.get("category", "").removesuffix("_category")
         group = next((g for g in config.groups if g.matches(name, pop, category, good)), None)
         rows.append({"building": name, "pop": pop, "category": category, "good": good, "gold": gold,
-                     "group": group.key if group else ""})
+                     "group": group.key if group else "", "key": key})
         if group is None:
             ungrouped.append(name)
             continue
@@ -442,14 +444,22 @@ WEIGHT_SOURCE = "estate_copay"  # its name in construct_weight.SOURCES
 
 
 def payback_buildings(found: Plan, config: Config) -> dict[str, tuple[str, str, float, str]]:
-    """The goods producers of the groups, and every building of the groups in ``payback_groups``:
+    """The goods producers of the groups, every building of the groups in ``payback_groups``, and the goods producers
+    of no group named in ``payback_alone`` (group "", their own price key: no estate pays a part of it):
     building -> (group, price key, the key's gold, main good)."""
     if not config.payback:
         return {}
     goods = {row["building"]: row["good"] for row in found.rows}
-    return {name: (group, key, found.keys[key], goods.get(name) or "")
-            for name, (group, key) in sorted(found.assigned.items())
-            if (goods.get(name) or group in config.payback_groups) and name not in config.no_weight}
+    terms = {name: (group, key, found.keys[key], goods.get(name) or "")
+             for name, (group, key) in found.assigned.items()
+             if (goods.get(name) or group in config.payback_groups) and name not in config.no_weight}
+    alone = {row["building"]: row for row in found.rows if row["building"] in config.payback_alone}
+    wrong = sorted(name for name in config.payback_alone
+                   if name not in alone or alone[name]["group"] or not alone[name]["good"])
+    if wrong:
+        raise ValueError(f"estate_copay settings: payback_alone needs goods producers of no group with a gold price: {wrong}")
+    terms.update({name: ("", row["key"], row["gold"], row["good"]) for name, row in alone.items()})
+    return dict(sorted(terms.items()))
 
 
 def weight_terms(found: Plan, weighted: set[str], no_weight: frozenset[str] = frozenset(),
@@ -463,6 +473,7 @@ def weight_terms(found: Plan, weighted: set[str], no_weight: frozenset[str] = fr
                 terms[name] = f"{PAYBACK_PREFIX}{name}"
         elif group in weighted and name not in no_weight:
             terms[name] = weight_value(group, goods.get(name, ""))
+    terms.update({name: f"{PAYBACK_PREFIX}{name}" for name in payback or () if name not in found.assigned})
     return terms
 
 

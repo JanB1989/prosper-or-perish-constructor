@@ -236,10 +236,37 @@ class Tier:
     good: str
     food: float                      # Province Food a level counts as (land: land_food x its arable land / 10)
     food_only: bool                  # scored by the food worth alone (decided per line, from its first tier)
-    predecessors: tuple[str, ...]    # its obsolete predecessors that have a term, in the building's order
+    predecessors: tuple[str, ...]    # every earlier tier of its line that has a term, the nearest first
     ipl: float                       # increase_per_level_cost
     staff: tuple[str, float] | None  # (pop type, workers a level)
     land: float = 0.0                # land improvements: arable land a level (local_population_capacity), else 0
+    eats: tuple[int, ...] = ()       # per predecessor: its levels one new level takes away (replaced_levels)
+
+    def discount(self, pred: str, upgrade: float) -> float:
+        """The upgrade term of the price where ``pred`` stands. An upgrade that skips tiers takes k of its levels for one
+        new one: k old levels brought up are one level at the upgrade price and k - 1 at the full price, so per level the
+        upgrade price cuts only a k-th."""
+        return round(upgrade / self.eats[self.predecessors.index(pred)], 5) if self.eats else upgrade
+
+
+def earlier_tiers(name: str, direct: dict[str, tuple[str, ...]]) -> tuple[str, ...]:
+    """Every type a building replaces, the nearest first: its obsolete lines and theirs. The engine reads the chain
+    whether the building lists all of it (the crop farms) or only the tier below (field_management_improved)."""
+    found: list[str] = []
+    row = [p for p in direct.get(name, ()) if p != name]
+    while row:
+        found += [p for p in dict.fromkeys(row) if p not in found]
+        row = [q for p in row for q in direct.get(p, ()) if q not in found and q != name]
+    return tuple(found)
+
+
+def replaced_levels(name: str, pred: str, direct: dict[str, tuple[str, ...]]) -> int:
+    """Levels of ``pred`` one new level of ``name`` takes away where no tier between them stands: 1 for the tier below, 2
+    where one tier is skipped, 4 where two are. Measured on run f934fde2 (2026-12-22, five-year steps, one level gained):
+    1.00 for 14,200 one-step upgrades, 2.00 for 1,181 over one tier, 4.0 for 111 over two, as far as so many levels stood;
+    and only the nearest tier loses levels. It is the number of ways down the chain when the engine goes through every
+    earlier tier and, for one that does not stand, through that one's own earlier tiers again."""
+    return sum(1 if tier == pred else replaced_levels(tier, pred, direct) for tier in earlier_tiers(name, direct))
 
 
 def line_root(name: str, preds: dict[str, tuple[str, ...]]) -> str:
@@ -256,8 +283,9 @@ def line_root(name: str, preds: dict[str, tuple[str, ...]]) -> str:
 def build_tiers(payback: dict[str, tuple[str, str, float, str]], recipes: dict[str, list[list[cp.Recipe]]],
                 database: dict[str, tuple[dict[str, str], str]], staff: dict[str, tuple[str, float]],
                 numbers: dict[str, float], config: Config) -> dict[str, Tier]:
-    preds = {name: tuple(p for p in obsolete_of(database[name][1] if name in database else "") if p in payback)
-             for name in payback}
+    direct = {name: tuple(p for p in obsolete_of(body) if p in database) for name, (_keys, body) in database.items()}
+    preds = {name: tuple(p for p in earlier_tiers(name, direct) if p in payback) for name in payback}
+    eats = {name: tuple(replaced_levels(name, p, direct) for p in preds[name]) for name in payback}
     tiers: dict[str, Tier] = {}
     for name, (group, key, gold, good) in sorted(payback.items()):
         keys, body = database.get(name, ({}, ""))
@@ -267,7 +295,8 @@ def build_tiers(payback: dict[str, tuple[str, str, float, str]], recipes: dict[s
                 raise ValueError(f"payback_weight: land improvement {name} gives no arable land; list it in "
                                  "no_weight_buildings (config/estate_copay.toml) or give it a term of its own")
             # scored by render_land: part A (farm option) + part B (location conditions), not by a fixed food
-            tiers[name] = Tier(name, group, key, gold, good, 0.0, True, preds[name], increase_per_level(keys, numbers), None, land)
+            tiers[name] = Tier(name, group, key, gold, good, 0.0, True, preds[name], increase_per_level(keys, numbers), None, land,
+                               eats[name])
             continue
         else:
             root = line_root(name, preds)
@@ -278,7 +307,7 @@ def build_tiers(payback: dict[str, tuple[str, str, float, str]], recipes: dict[s
                          and f"market_price(goods:{r_good})" in ai_weight(r_body))
             food = food_per_level(recipes.get(name, []), body)
         tiers[name] = Tier(name, group, key, gold, good, food, food_only, preds[name],
-                           increase_per_level(keys, numbers), staff.get(name))
+                           increase_per_level(keys, numbers), staff.get(name), 0.0, eats[name])
     return tiers
 
 
@@ -404,7 +433,7 @@ def render_term(tier: Tier, tiers: dict[str, Tier], config: Config, upgrade: flo
         steps = []
         for pred in preds:
             add = f"add = {{ value = {_levels(pred.name)} multiply = {_n(tier.ipl)} }} " if tier.ipl else ""
-            steps.append((_has(pred.name), f"{add}add = {_n(upgrade)}"))
+            steps.append((_has(pred.name), f"{add}add = {_n(tier.discount(pred.name, upgrade))}"))
         price.append(_chain(steps, "\t\t\t"))
     lines.append("\t\tmultiply = 12\n")
     if price:
@@ -527,7 +556,7 @@ def render_land_term(tier: Tier, tiers: dict[str, Tier], config: Config, upgrade
         steps = []
         for pred in preds:
             add = f"add = {{ value = {_levels(pred.name)} multiply = {_n(tier.ipl)} }} " if tier.ipl else ""
-            steps.append((_has(pred.name), f"{add}add = {_n(upgrade)}"))
+            steps.append((_has(pred.name), f"{add}add = {_n(tier.discount(pred.name, upgrade))}"))
         price.append(_chain(steps, "\t\t\t"))
     divide = ("\t\tdivide = {\n\t\t\tvalue = 1\n" + "".join(price) + "\t\t\tmin = 0.1\n\t\t}\n") if price else ""
     return (

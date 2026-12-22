@@ -3829,7 +3829,7 @@ building gold of countries with 100+ locations, a random order 0.7 %).
   from the store, a flat `local_monthly_food`, and sells it as victuals) is not charged: noted, not changed.
   `pp_pb_now_<b>` reads the standing level count with `has_building` / `location_building_level` instead of walking the
   location's buildings twice.
-- **Four errors in the estimate, fixed (2026-12-22, Jan: the AI should spend its building gold better, no buff or nerf;
+- **Errors in the estimate, fixed (2026-12-22, Jan: the AI should spend its building gold better, no buff or nerf;
   study `pp_workspace/ai_spend_2026-12-22`, run f934fde2; `tests/test_payback_weight_tiers.py`).** The estimate is what
   the term says about a level nobody has run yet (new sites, upgrades). Nothing in the economy changes, only the order
   in which the AI picks.
@@ -3849,6 +3849,16 @@ building gold of countries with 100+ locations, a random order 0.7 %).
      correlation of the promise with the ten-year gain goes 0.07 -> 0.34 after 1650 and 0.14 -> 0.26 before.
   4. *Land improvements read the farm profit of first-tier farms only*, so nothing where rotations or model farms stand
      (14 % of crop farm locations in 1602, 53 % in 1832), and ignored control. Now all tiers x `pp_pb_control`.
+  5. *The three labour yards had no term* (they belong to no co-payment group), so they stood at 0-2 points on the lists
+     while other producers got up to 200: 986 levels in 1832, which earned 7-18 % a year where all producers earn 2 %.
+     `payback_alone` in `config/estate_copay.toml` names producers of no group that get the term on their own price.
+     Where labour is not dear their recipe loses money and the term is 0.
+  6. *An upgrade that skips tiers was scored like the next tier, or like a new site.* The engine takes 1 old level for a
+     new one of the tier below, 2 where one tier is skipped, 4 where two are (measured over the run: 14,200 / 1,181 / 111
+     cases; about 6,600 levels went that way), whether the building's `obsolete` lists every tier or the one below only.
+     A line that lists one tier only (improved fields over first fields: 2 x 10k land for 1 x 20k) counted as a new site
+     with its full land or profit. `earlier_tiers` now walks the whole chain, the term counts the gain per old level, and
+     the upgrade price cuts a k-th (`Tier.discount`; the saves show the engine charges the 40 % there too).
   Ranked again inside each country on 17,000 craft purchases of that run, own profit x control a year: the best fifth of
   the gold 1.42 -> 1.61 % after 1650 (random 0.82), 2.34 -> 2.54 % 1502-1650 (random 1.60). Points 1 and 2 also hold for
   the estimate of the player's Construction Plan (same code, `construction_plan.best_method`).

@@ -1126,6 +1126,7 @@ pp_pb_bog_iron_smelter_coke_blast_furnace = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:bog_iron_smelter_blast_furnace } if = { limit = { has_building = building_type:bog_iron_smelter_coke_blast_furnace } add = pp_pb_now_bog_iron_smelter_coke_blast_furnace subtract = pp_pb_now_bog_iron_smelter_blast_furnace } else = { add = { value = pp_pb_est_bog_iron_smelter_coke_blast_furnace subtract = pp_pb_est_bog_iron_smelter_blast_furnace multiply = pp_pb_staffed_bog_iron_smelter_blast_furnace } } }
+		else_if = { limit = { has_building = building_type:bog_iron_smelter } if = { limit = { has_building = building_type:bog_iron_smelter_coke_blast_furnace } add = pp_pb_now_bog_iron_smelter_coke_blast_furnace subtract = pp_pb_now_bog_iron_smelter } else = { add = { value = pp_pb_est_bog_iron_smelter_coke_blast_furnace subtract = pp_pb_est_bog_iron_smelter multiply = pp_pb_staffed_bog_iron_smelter } } }
 		else = { add = pp_pb_now_bog_iron_smelter_coke_blast_furnace }
 		multiply = pp_pb_control
 		multiply = 12
@@ -1133,6 +1134,7 @@ pp_pb_bog_iron_smelter_coke_blast_furnace = {
 			value = 1
 			if = { limit = { has_building = building_type:bog_iron_smelter_coke_blast_furnace } add = { value = "location_building_level(building_type:bog_iron_smelter_coke_blast_furnace)" multiply = 0.045 } }
 			if = { limit = { has_building = building_type:bog_iron_smelter_blast_furnace } add = { value = "location_building_level(building_type:bog_iron_smelter_blast_furnace)" multiply = 0.045 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:bog_iron_smelter } add = { value = "location_building_level(building_type:bog_iron_smelter)" multiply = 0.045 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -1349,6 +1351,7 @@ pp_pb_brewery_manufactory = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:beer_workshop } if = { limit = { has_building = building_type:brewery_manufactory } add = pp_pb_now_brewery_manufactory subtract = pp_pb_now_beer_workshop } else = { add = { value = pp_pb_est_brewery_manufactory subtract = pp_pb_est_beer_workshop multiply = pp_pb_staffed_beer_workshop } } }
+		else_if = { limit = { has_building = building_type:brewery } if = { limit = { has_building = building_type:brewery_manufactory } add = pp_pb_now_brewery_manufactory subtract = pp_pb_now_brewery } else = { add = { value = pp_pb_est_brewery_manufactory subtract = pp_pb_est_brewery multiply = pp_pb_staffed_brewery } } }
 		else = { add = pp_pb_now_brewery_manufactory }
 		multiply = pp_pb_control
 		multiply = 12
@@ -1356,6 +1359,7 @@ pp_pb_brewery_manufactory = {
 			value = 1
 			if = { limit = { has_building = building_type:brewery_manufactory } add = { value = "location_building_level(building_type:brewery_manufactory)" multiply = 0.047 } }
 			if = { limit = { has_building = building_type:beer_workshop } add = { value = "location_building_level(building_type:beer_workshop)" multiply = 0.047 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:brewery } add = { value = "location_building_level(building_type:brewery)" multiply = 0.047 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -1446,6 +1450,8 @@ pp_pb_brewery_mill = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:brewery_manufactory } if = { limit = { has_building = building_type:brewery_mill } add = pp_pb_now_brewery_mill subtract = pp_pb_now_brewery_manufactory } else = { add = pp_pb_now_brewery_mill subtract = { value = pp_pb_est_brewery_manufactory multiply = pp_pb_staffed_brewery_manufactory } } }
+		else_if = { limit = { has_building = building_type:beer_workshop } if = { limit = { has_building = building_type:brewery_mill } add = pp_pb_now_brewery_mill subtract = pp_pb_now_beer_workshop } else = { add = pp_pb_now_brewery_mill subtract = { value = pp_pb_est_beer_workshop multiply = pp_pb_staffed_beer_workshop } } }
+		else_if = { limit = { has_building = building_type:brewery } if = { limit = { has_building = building_type:brewery_mill } add = pp_pb_now_brewery_mill subtract = pp_pb_now_brewery } else = { add = pp_pb_now_brewery_mill subtract = { value = pp_pb_est_brewery multiply = pp_pb_staffed_brewery } } }
 		else = { add = pp_pb_now_brewery_mill }
 		multiply = pp_pb_control
 		multiply = 12
@@ -1453,6 +1459,8 @@ pp_pb_brewery_mill = {
 			value = 1
 			if = { limit = { has_building = building_type:brewery_mill } add = { value = "location_building_level(building_type:brewery_mill)" multiply = 0.047 } }
 			if = { limit = { has_building = building_type:brewery_manufactory } add = { value = "location_building_level(building_type:brewery_manufactory)" multiply = 0.047 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:beer_workshop } add = { value = "location_building_level(building_type:beer_workshop)" multiply = 0.047 } add = -0.2 }
+			else_if = { limit = { has_building = building_type:brewery } add = { value = "location_building_level(building_type:brewery)" multiply = 0.047 } add = -0.1 }
 			min = 0.1
 		}
 		divide = {
@@ -1797,6 +1805,7 @@ pp_pb_cannon_foundry = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:cannon_workshop } if = { limit = { has_building = building_type:cannon_foundry } add = pp_pb_now_cannon_foundry subtract = pp_pb_now_cannon_workshop } else = { add = { value = pp_pb_est_cannon_foundry subtract = pp_pb_est_cannon_workshop multiply = pp_pb_staffed_cannon_workshop } } }
+		else_if = { limit = { has_building = building_type:cannon_maker } if = { limit = { has_building = building_type:cannon_foundry } add = pp_pb_now_cannon_foundry subtract = pp_pb_now_cannon_maker } else = { add = { value = pp_pb_est_cannon_foundry subtract = pp_pb_est_cannon_maker multiply = pp_pb_staffed_cannon_maker } } }
 		else = { add = pp_pb_now_cannon_foundry }
 		multiply = pp_pb_control
 		multiply = 12
@@ -1804,6 +1813,7 @@ pp_pb_cannon_foundry = {
 			value = 1
 			if = { limit = { has_building = building_type:cannon_foundry } add = { value = "location_building_level(building_type:cannon_foundry)" multiply = 0.079 } }
 			if = { limit = { has_building = building_type:cannon_workshop } add = { value = "location_building_level(building_type:cannon_workshop)" multiply = 0.079 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:cannon_maker } add = { value = "location_building_level(building_type:cannon_maker)" multiply = 0.079 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -2127,6 +2137,8 @@ pp_pb_cannons_factory = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:cannon_foundry } if = { limit = { has_building = building_type:cannons_factory } add = pp_pb_now_cannons_factory subtract = pp_pb_now_cannon_foundry } else = { add = pp_pb_now_cannons_factory subtract = { value = pp_pb_est_cannon_foundry multiply = pp_pb_staffed_cannon_foundry } } }
+		else_if = { limit = { has_building = building_type:cannon_workshop } if = { limit = { has_building = building_type:cannons_factory } add = pp_pb_now_cannons_factory subtract = pp_pb_now_cannon_workshop } else = { add = pp_pb_now_cannons_factory subtract = { value = pp_pb_est_cannon_workshop multiply = pp_pb_staffed_cannon_workshop } } }
+		else_if = { limit = { has_building = building_type:cannon_maker } if = { limit = { has_building = building_type:cannons_factory } add = pp_pb_now_cannons_factory subtract = pp_pb_now_cannon_maker } else = { add = pp_pb_now_cannons_factory subtract = { value = pp_pb_est_cannon_maker multiply = pp_pb_staffed_cannon_maker } } }
 		else = { add = pp_pb_now_cannons_factory }
 		multiply = pp_pb_control
 		multiply = 12
@@ -2134,6 +2146,8 @@ pp_pb_cannons_factory = {
 			value = 1
 			if = { limit = { has_building = building_type:cannons_factory } add = { value = "location_building_level(building_type:cannons_factory)" multiply = 0.079 } }
 			if = { limit = { has_building = building_type:cannon_foundry } add = { value = "location_building_level(building_type:cannon_foundry)" multiply = 0.079 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:cannon_workshop } add = { value = "location_building_level(building_type:cannon_workshop)" multiply = 0.079 } add = -0.2 }
+			else_if = { limit = { has_building = building_type:cannon_maker } add = { value = "location_building_level(building_type:cannon_maker)" multiply = 0.079 } add = -0.1 }
 			min = 0.1
 		}
 		divide = {
@@ -2292,8 +2306,8 @@ pp_pb_cattle_model_farm = {
 			value = 1
 			if = { limit = { has_building = building_type:cattle_model_farm } add = { value = "location_building_level(building_type:cattle_model_farm)" multiply = 0.016 } }
 			if = { limit = { has_building = building_type:cattle_rotations } add = { value = "location_building_level(building_type:cattle_rotations)" multiply = 0.016 } add = -0.4 }
-			else_if = { limit = { has_building = building_type:cattle_farmstead } add = { value = "location_building_level(building_type:cattle_farmstead)" multiply = 0.016 } add = -0.4 }
-			else_if = { limit = { has_building = building_type:cattle_farm } add = { value = "location_building_level(building_type:cattle_farm)" multiply = 0.016 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:cattle_farmstead } add = { value = "location_building_level(building_type:cattle_farmstead)" multiply = 0.016 } add = -0.2 }
+			else_if = { limit = { has_building = building_type:cattle_farm } add = { value = "location_building_level(building_type:cattle_farm)" multiply = 0.016 } add = -0.1 }
 			min = 0.1
 		}
 		divide = {
@@ -2320,7 +2334,7 @@ pp_pb_cattle_rotations = {
 			value = 1
 			if = { limit = { has_building = building_type:cattle_rotations } add = { value = "location_building_level(building_type:cattle_rotations)" multiply = 0.016 } }
 			if = { limit = { has_building = building_type:cattle_farmstead } add = { value = "location_building_level(building_type:cattle_farmstead)" multiply = 0.016 } add = -0.4 }
-			else_if = { limit = { has_building = building_type:cattle_farm } add = { value = "location_building_level(building_type:cattle_farm)" multiply = 0.016 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:cattle_farm } add = { value = "location_building_level(building_type:cattle_farm)" multiply = 0.016 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -2924,6 +2938,7 @@ pp_pb_cloth_manufactory = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:cloth_workshop } if = { limit = { has_building = building_type:cloth_manufactory } add = pp_pb_now_cloth_manufactory subtract = pp_pb_now_cloth_workshop } else = { add = { value = pp_pb_est_cloth_manufactory subtract = pp_pb_est_cloth_workshop multiply = pp_pb_staffed_cloth_workshop } } }
+		else_if = { limit = { has_building = building_type:cloth_guild } if = { limit = { has_building = building_type:cloth_manufactory } add = pp_pb_now_cloth_manufactory subtract = pp_pb_now_cloth_guild } else = { add = { value = pp_pb_est_cloth_manufactory subtract = pp_pb_est_cloth_guild multiply = pp_pb_staffed_cloth_guild } } }
 		else = { add = pp_pb_now_cloth_manufactory }
 		multiply = pp_pb_control
 		multiply = 12
@@ -2931,6 +2946,7 @@ pp_pb_cloth_manufactory = {
 			value = 1
 			if = { limit = { has_building = building_type:cloth_manufactory } add = { value = "location_building_level(building_type:cloth_manufactory)" multiply = 0.06 } }
 			if = { limit = { has_building = building_type:cloth_workshop } add = { value = "location_building_level(building_type:cloth_workshop)" multiply = 0.06 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:cloth_guild } add = { value = "location_building_level(building_type:cloth_guild)" multiply = 0.06 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -3373,7 +3389,7 @@ pp_pb_coal_mine_revolutions = {
 			value = 1
 			if = { limit = { has_building = building_type:coal_mine_revolutions } add = { value = "location_building_level(building_type:coal_mine_revolutions)" multiply = 0.043 } }
 			if = { limit = { has_building = building_type:coal_mine_improved } add = { value = "location_building_level(building_type:coal_mine_improved)" multiply = 0.043 } add = -0.4 }
-			else_if = { limit = { has_building = building_type:coal_mine } add = { value = "location_building_level(building_type:coal_mine)" multiply = 0.043 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:coal_mine } add = { value = "location_building_level(building_type:coal_mine)" multiply = 0.043 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -4320,7 +4336,7 @@ pp_pb_copper_mine_deep = {
 			value = 1
 			if = { limit = { has_building = building_type:copper_mine_deep } add = { value = "location_building_level(building_type:copper_mine_deep)" multiply = 0.045 } }
 			if = { limit = { has_building = building_type:copper_mine_adit } add = { value = "location_building_level(building_type:copper_mine_adit)" multiply = 0.045 } add = -0.4 }
-			else_if = { limit = { has_building = building_type:copper_mine } add = { value = "location_building_level(building_type:copper_mine)" multiply = 0.045 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:copper_mine } add = { value = "location_building_level(building_type:copper_mine)" multiply = 0.045 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -4519,6 +4535,7 @@ pp_pb_distiller_manufactory = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:distillers_workshop } if = { limit = { has_building = building_type:distiller_manufactory } add = pp_pb_now_distiller_manufactory subtract = pp_pb_now_distillers_workshop } else = { add = { value = pp_pb_est_distiller_manufactory subtract = pp_pb_est_distillers_workshop multiply = pp_pb_staffed_distillers_workshop } } }
+		else_if = { limit = { has_building = building_type:distillers_guild } if = { limit = { has_building = building_type:distiller_manufactory } add = pp_pb_now_distiller_manufactory subtract = pp_pb_now_distillers_guild } else = { add = { value = pp_pb_est_distiller_manufactory subtract = pp_pb_est_distillers_guild multiply = pp_pb_staffed_distillers_guild } } }
 		else = { add = pp_pb_now_distiller_manufactory }
 		multiply = pp_pb_control
 		multiply = 12
@@ -4526,6 +4543,7 @@ pp_pb_distiller_manufactory = {
 			value = 1
 			if = { limit = { has_building = building_type:distiller_manufactory } add = { value = "location_building_level(building_type:distiller_manufactory)" multiply = 0.047 } }
 			if = { limit = { has_building = building_type:distillers_workshop } add = { value = "location_building_level(building_type:distillers_workshop)" multiply = 0.047 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:distillers_guild } add = { value = "location_building_level(building_type:distillers_guild)" multiply = 0.047 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -4628,6 +4646,8 @@ pp_pb_distiller_mill = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:distiller_manufactory } if = { limit = { has_building = building_type:distiller_mill } add = pp_pb_now_distiller_mill subtract = pp_pb_now_distiller_manufactory } else = { add = pp_pb_now_distiller_mill subtract = { value = pp_pb_est_distiller_manufactory multiply = pp_pb_staffed_distiller_manufactory } } }
+		else_if = { limit = { has_building = building_type:distillers_workshop } if = { limit = { has_building = building_type:distiller_mill } add = pp_pb_now_distiller_mill subtract = pp_pb_now_distillers_workshop } else = { add = pp_pb_now_distiller_mill subtract = { value = pp_pb_est_distillers_workshop multiply = pp_pb_staffed_distillers_workshop } } }
+		else_if = { limit = { has_building = building_type:distillers_guild } if = { limit = { has_building = building_type:distiller_mill } add = pp_pb_now_distiller_mill subtract = pp_pb_now_distillers_guild } else = { add = pp_pb_now_distiller_mill subtract = { value = pp_pb_est_distillers_guild multiply = pp_pb_staffed_distillers_guild } } }
 		else = { add = pp_pb_now_distiller_mill }
 		multiply = pp_pb_control
 		multiply = 12
@@ -4635,6 +4655,8 @@ pp_pb_distiller_mill = {
 			value = 1
 			if = { limit = { has_building = building_type:distiller_mill } add = { value = "location_building_level(building_type:distiller_mill)" multiply = 0.047 } }
 			if = { limit = { has_building = building_type:distiller_manufactory } add = { value = "location_building_level(building_type:distiller_manufactory)" multiply = 0.047 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:distillers_workshop } add = { value = "location_building_level(building_type:distillers_workshop)" multiply = 0.047 } add = -0.2 }
+			else_if = { limit = { has_building = building_type:distillers_guild } add = { value = "location_building_level(building_type:distillers_guild)" multiply = 0.047 } add = -0.1 }
 			min = 0.1
 		}
 		divide = {
@@ -5164,6 +5186,8 @@ pp_pb_dyes_mill = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:dyesworks } if = { limit = { has_building = building_type:dyes_mill } add = pp_pb_now_dyes_mill subtract = pp_pb_now_dyesworks } else = { add = pp_pb_now_dyes_mill subtract = { value = pp_pb_est_dyesworks multiply = pp_pb_staffed_dyesworks } } }
+		else_if = { limit = { has_building = building_type:dyes_workshop } if = { limit = { has_building = building_type:dyes_mill } add = pp_pb_now_dyes_mill subtract = pp_pb_now_dyes_workshop } else = { add = pp_pb_now_dyes_mill subtract = { value = pp_pb_est_dyes_workshop multiply = pp_pb_staffed_dyes_workshop } } }
+		else_if = { limit = { has_building = building_type:dyes_guild } if = { limit = { has_building = building_type:dyes_mill } add = pp_pb_now_dyes_mill subtract = pp_pb_now_dyes_guild } else = { add = pp_pb_now_dyes_mill subtract = { value = pp_pb_est_dyes_guild multiply = pp_pb_staffed_dyes_guild } } }
 		else = { add = pp_pb_now_dyes_mill }
 		multiply = pp_pb_control
 		multiply = 12
@@ -5171,6 +5195,8 @@ pp_pb_dyes_mill = {
 			value = 1
 			if = { limit = { has_building = building_type:dyes_mill } add = { value = "location_building_level(building_type:dyes_mill)" multiply = 0.054 } }
 			if = { limit = { has_building = building_type:dyesworks } add = { value = "location_building_level(building_type:dyesworks)" multiply = 0.054 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:dyes_workshop } add = { value = "location_building_level(building_type:dyes_workshop)" multiply = 0.054 } add = -0.2 }
+			else_if = { limit = { has_building = building_type:dyes_guild } add = { value = "location_building_level(building_type:dyes_guild)" multiply = 0.054 } add = -0.1 }
 			min = 0.1
 		}
 		divide = {
@@ -5312,6 +5338,7 @@ pp_pb_dyesworks = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:dyes_workshop } if = { limit = { has_building = building_type:dyesworks } add = pp_pb_now_dyesworks subtract = pp_pb_now_dyes_workshop } else = { add = { value = pp_pb_est_dyesworks subtract = pp_pb_est_dyes_workshop multiply = pp_pb_staffed_dyes_workshop } } }
+		else_if = { limit = { has_building = building_type:dyes_guild } if = { limit = { has_building = building_type:dyesworks } add = pp_pb_now_dyesworks subtract = pp_pb_now_dyes_guild } else = { add = { value = pp_pb_est_dyesworks subtract = pp_pb_est_dyes_guild multiply = pp_pb_staffed_dyes_guild } } }
 		else = { add = pp_pb_now_dyesworks }
 		multiply = pp_pb_control
 		multiply = 12
@@ -5319,6 +5346,7 @@ pp_pb_dyesworks = {
 			value = 1
 			if = { limit = { has_building = building_type:dyesworks } add = { value = "location_building_level(building_type:dyesworks)" multiply = 0.054 } }
 			if = { limit = { has_building = building_type:dyes_workshop } add = { value = "location_building_level(building_type:dyes_workshop)" multiply = 0.054 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:dyes_guild } add = { value = "location_building_level(building_type:dyes_guild)" multiply = 0.054 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -5485,7 +5513,7 @@ pp_pb_enclosed_sheep_walks = {
 			value = 1
 			if = { limit = { has_building = building_type:enclosed_sheep_walks } add = { value = "location_building_level(building_type:enclosed_sheep_walks)" multiply = 0.016 } }
 			if = { limit = { has_building = building_type:hurdled_sheepcotes } add = { value = "location_building_level(building_type:hurdled_sheepcotes)" multiply = 0.016 } add = -0.4 }
-			else_if = { limit = { has_building = building_type:sheep_farms } add = { value = "location_building_level(building_type:sheep_farms)" multiply = 0.016 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:sheep_farms } add = { value = "location_building_level(building_type:sheep_farms)" multiply = 0.016 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -5827,12 +5855,14 @@ pp_pb_field_management_improved = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:field_management_convertible } add = { value = pp_land_food_5 multiply = pp_pb_food_worth } add = { value = pp_land_farms_5 multiply = pp_land_farm_gold } }
+		else_if = { limit = { has_building = building_type:field_management } add = { value = pp_land_food_10 multiply = pp_pb_food_worth } add = { value = pp_land_farms_10 multiply = pp_land_farm_gold } }
 		else = { add = { value = pp_land_food_20 multiply = pp_pb_food_worth } add = { value = pp_land_farms_20 multiply = pp_land_farm_gold } }
 		multiply = 12
 		divide = {
 			value = 1
 			if = { limit = { has_building = building_type:field_management_improved } add = { value = "location_building_level(building_type:field_management_improved)" multiply = 0.059 } }
 			if = { limit = { has_building = building_type:field_management_convertible } add = { value = "location_building_level(building_type:field_management_convertible)" multiply = 0.059 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:field_management } add = { value = "location_building_level(building_type:field_management)" multiply = 0.059 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -6041,6 +6071,7 @@ pp_pb_fine_cloth_manufactory = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:fine_cloth_workshop } if = { limit = { has_building = building_type:fine_cloth_manufactory } add = pp_pb_now_fine_cloth_manufactory subtract = pp_pb_now_fine_cloth_workshop } else = { add = { value = pp_pb_est_fine_cloth_manufactory subtract = pp_pb_est_fine_cloth_workshop multiply = pp_pb_staffed_fine_cloth_workshop } } }
+		else_if = { limit = { has_building = building_type:fine_cloth_guild } if = { limit = { has_building = building_type:fine_cloth_manufactory } add = pp_pb_now_fine_cloth_manufactory subtract = pp_pb_now_fine_cloth_guild } else = { add = { value = pp_pb_est_fine_cloth_manufactory subtract = pp_pb_est_fine_cloth_guild multiply = pp_pb_staffed_fine_cloth_guild } } }
 		else = { add = pp_pb_now_fine_cloth_manufactory }
 		multiply = pp_pb_control
 		multiply = 12
@@ -6048,6 +6079,7 @@ pp_pb_fine_cloth_manufactory = {
 			value = 1
 			if = { limit = { has_building = building_type:fine_cloth_manufactory } add = { value = "location_building_level(building_type:fine_cloth_manufactory)" multiply = 0.06 } }
 			if = { limit = { has_building = building_type:fine_cloth_workshop } add = { value = "location_building_level(building_type:fine_cloth_workshop)" multiply = 0.06 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:fine_cloth_guild } add = { value = "location_building_level(building_type:fine_cloth_guild)" multiply = 0.06 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -6132,6 +6164,8 @@ pp_pb_fine_cloth_mill = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:fine_cloth_manufactory } if = { limit = { has_building = building_type:fine_cloth_mill } add = pp_pb_now_fine_cloth_mill subtract = pp_pb_now_fine_cloth_manufactory } else = { add = pp_pb_now_fine_cloth_mill subtract = { value = pp_pb_est_fine_cloth_manufactory multiply = pp_pb_staffed_fine_cloth_manufactory } } }
+		else_if = { limit = { has_building = building_type:fine_cloth_workshop } if = { limit = { has_building = building_type:fine_cloth_mill } add = pp_pb_now_fine_cloth_mill subtract = pp_pb_now_fine_cloth_workshop } else = { add = pp_pb_now_fine_cloth_mill subtract = { value = pp_pb_est_fine_cloth_workshop multiply = pp_pb_staffed_fine_cloth_workshop } } }
+		else_if = { limit = { has_building = building_type:fine_cloth_guild } if = { limit = { has_building = building_type:fine_cloth_mill } add = pp_pb_now_fine_cloth_mill subtract = pp_pb_now_fine_cloth_guild } else = { add = pp_pb_now_fine_cloth_mill subtract = { value = pp_pb_est_fine_cloth_guild multiply = pp_pb_staffed_fine_cloth_guild } } }
 		else = { add = pp_pb_now_fine_cloth_mill }
 		multiply = pp_pb_control
 		multiply = 12
@@ -6139,6 +6173,8 @@ pp_pb_fine_cloth_mill = {
 			value = 1
 			if = { limit = { has_building = building_type:fine_cloth_mill } add = { value = "location_building_level(building_type:fine_cloth_mill)" multiply = 0.06 } }
 			if = { limit = { has_building = building_type:fine_cloth_manufactory } add = { value = "location_building_level(building_type:fine_cloth_manufactory)" multiply = 0.06 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:fine_cloth_workshop } add = { value = "location_building_level(building_type:fine_cloth_workshop)" multiply = 0.06 } add = -0.2 }
+			else_if = { limit = { has_building = building_type:fine_cloth_guild } add = { value = "location_building_level(building_type:fine_cloth_guild)" multiply = 0.06 } add = -0.1 }
 			min = 0.1
 		}
 		divide = {
@@ -6361,6 +6397,9 @@ pp_pb_firearms_factory = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:firearms_manufactory } if = { limit = { has_building = building_type:firearms_factory } add = pp_pb_now_firearms_factory subtract = pp_pb_now_firearms_manufactory } else = { add = pp_pb_now_firearms_factory subtract = { value = pp_pb_est_firearms_manufactory multiply = pp_pb_staffed_firearms_manufactory } } }
+		else_if = { limit = { has_building = building_type:guns_workshop } if = { limit = { has_building = building_type:firearms_factory } add = pp_pb_now_firearms_factory subtract = pp_pb_now_guns_workshop } else = { add = pp_pb_now_firearms_factory subtract = { value = pp_pb_est_guns_workshop multiply = pp_pb_staffed_guns_workshop } } }
+		else_if = { limit = { has_building = building_type:gun_smith } if = { limit = { has_building = building_type:firearms_factory } add = pp_pb_now_firearms_factory subtract = pp_pb_now_gun_smith } else = { add = pp_pb_now_firearms_factory subtract = { value = pp_pb_est_gun_smith multiply = pp_pb_staffed_gun_smith } } }
+		else_if = { limit = { has_building = building_type:hand_cannon_guild } if = { limit = { has_building = building_type:firearms_factory } add = pp_pb_now_firearms_factory subtract = pp_pb_now_hand_cannon_guild } else = { add = pp_pb_now_firearms_factory subtract = { value = pp_pb_est_hand_cannon_guild multiply = pp_pb_staffed_hand_cannon_guild } } }
 		else = { add = pp_pb_now_firearms_factory }
 		multiply = pp_pb_control
 		multiply = 12
@@ -6368,6 +6407,9 @@ pp_pb_firearms_factory = {
 			value = 1
 			if = { limit = { has_building = building_type:firearms_factory } add = { value = "location_building_level(building_type:firearms_factory)" multiply = 0.079 } }
 			if = { limit = { has_building = building_type:firearms_manufactory } add = { value = "location_building_level(building_type:firearms_manufactory)" multiply = 0.079 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:guns_workshop } add = { value = "location_building_level(building_type:guns_workshop)" multiply = 0.079 } add = -0.2 }
+			else_if = { limit = { has_building = building_type:gun_smith } add = { value = "location_building_level(building_type:gun_smith)" multiply = 0.079 } add = -0.1 }
+			else_if = { limit = { has_building = building_type:hand_cannon_guild } add = { value = "location_building_level(building_type:hand_cannon_guild)" multiply = 0.079 } add = -0.05 }
 			min = 0.1
 		}
 		divide = {
@@ -6477,6 +6519,8 @@ pp_pb_firearms_manufactory = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:guns_workshop } if = { limit = { has_building = building_type:firearms_manufactory } add = pp_pb_now_firearms_manufactory subtract = pp_pb_now_guns_workshop } else = { add = { value = pp_pb_est_firearms_manufactory subtract = pp_pb_est_guns_workshop multiply = pp_pb_staffed_guns_workshop } } }
+		else_if = { limit = { has_building = building_type:gun_smith } if = { limit = { has_building = building_type:firearms_manufactory } add = pp_pb_now_firearms_manufactory subtract = pp_pb_now_gun_smith } else = { add = { value = pp_pb_est_firearms_manufactory subtract = pp_pb_est_gun_smith multiply = pp_pb_staffed_gun_smith } } }
+		else_if = { limit = { has_building = building_type:hand_cannon_guild } if = { limit = { has_building = building_type:firearms_manufactory } add = pp_pb_now_firearms_manufactory subtract = pp_pb_now_hand_cannon_guild } else = { add = { value = pp_pb_est_firearms_manufactory subtract = pp_pb_est_hand_cannon_guild multiply = pp_pb_staffed_hand_cannon_guild } } }
 		else = { add = pp_pb_now_firearms_manufactory }
 		multiply = pp_pb_control
 		multiply = 12
@@ -6484,6 +6528,8 @@ pp_pb_firearms_manufactory = {
 			value = 1
 			if = { limit = { has_building = building_type:firearms_manufactory } add = { value = "location_building_level(building_type:firearms_manufactory)" multiply = 0.079 } }
 			if = { limit = { has_building = building_type:guns_workshop } add = { value = "location_building_level(building_type:guns_workshop)" multiply = 0.079 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:gun_smith } add = { value = "location_building_level(building_type:gun_smith)" multiply = 0.079 } add = -0.2 }
+			else_if = { limit = { has_building = building_type:hand_cannon_guild } add = { value = "location_building_level(building_type:hand_cannon_guild)" multiply = 0.079 } add = -0.1 }
 			min = 0.1
 		}
 		divide = {
@@ -7026,6 +7072,7 @@ pp_pb_furniture_manufactory = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:furniture_workshop } if = { limit = { has_building = building_type:furniture_manufactory } add = pp_pb_now_furniture_manufactory subtract = pp_pb_now_furniture_workshop } else = { add = { value = pp_pb_est_furniture_manufactory subtract = pp_pb_est_furniture_workshop multiply = pp_pb_staffed_furniture_workshop } } }
+		else_if = { limit = { has_building = building_type:furniture_guild } if = { limit = { has_building = building_type:furniture_manufactory } add = pp_pb_now_furniture_manufactory subtract = pp_pb_now_furniture_guild } else = { add = { value = pp_pb_est_furniture_manufactory subtract = pp_pb_est_furniture_guild multiply = pp_pb_staffed_furniture_guild } } }
 		else = { add = pp_pb_now_furniture_manufactory }
 		multiply = pp_pb_control
 		multiply = 12
@@ -7033,6 +7080,7 @@ pp_pb_furniture_manufactory = {
 			value = 1
 			if = { limit = { has_building = building_type:furniture_manufactory } add = { value = "location_building_level(building_type:furniture_manufactory)" multiply = 0.079 } }
 			if = { limit = { has_building = building_type:furniture_workshop } add = { value = "location_building_level(building_type:furniture_workshop)" multiply = 0.079 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:furniture_guild } add = { value = "location_building_level(building_type:furniture_guild)" multiply = 0.079 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -7088,6 +7136,8 @@ pp_pb_furniture_mill = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:furniture_manufactory } if = { limit = { has_building = building_type:furniture_mill } add = pp_pb_now_furniture_mill subtract = pp_pb_now_furniture_manufactory } else = { add = pp_pb_now_furniture_mill subtract = { value = pp_pb_est_furniture_manufactory multiply = pp_pb_staffed_furniture_manufactory } } }
+		else_if = { limit = { has_building = building_type:furniture_workshop } if = { limit = { has_building = building_type:furniture_mill } add = pp_pb_now_furniture_mill subtract = pp_pb_now_furniture_workshop } else = { add = pp_pb_now_furniture_mill subtract = { value = pp_pb_est_furniture_workshop multiply = pp_pb_staffed_furniture_workshop } } }
+		else_if = { limit = { has_building = building_type:furniture_guild } if = { limit = { has_building = building_type:furniture_mill } add = pp_pb_now_furniture_mill subtract = pp_pb_now_furniture_guild } else = { add = pp_pb_now_furniture_mill subtract = { value = pp_pb_est_furniture_guild multiply = pp_pb_staffed_furniture_guild } } }
 		else = { add = pp_pb_now_furniture_mill }
 		multiply = pp_pb_control
 		multiply = 12
@@ -7095,6 +7145,8 @@ pp_pb_furniture_mill = {
 			value = 1
 			if = { limit = { has_building = building_type:furniture_mill } add = { value = "location_building_level(building_type:furniture_mill)" multiply = 0.079 } }
 			if = { limit = { has_building = building_type:furniture_manufactory } add = { value = "location_building_level(building_type:furniture_manufactory)" multiply = 0.079 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:furniture_workshop } add = { value = "location_building_level(building_type:furniture_workshop)" multiply = 0.079 } add = -0.2 }
+			else_if = { limit = { has_building = building_type:furniture_guild } add = { value = "location_building_level(building_type:furniture_guild)" multiply = 0.079 } add = -0.1 }
 			min = 0.1
 		}
 		divide = {
@@ -7532,6 +7584,8 @@ pp_pb_glass_mill = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:glassworks } if = { limit = { has_building = building_type:glass_mill } add = pp_pb_now_glass_mill subtract = pp_pb_now_glassworks } else = { add = pp_pb_now_glass_mill subtract = { value = pp_pb_est_glassworks multiply = pp_pb_staffed_glassworks } } }
+		else_if = { limit = { has_building = building_type:glass_workshop } if = { limit = { has_building = building_type:glass_mill } add = pp_pb_now_glass_mill subtract = pp_pb_now_glass_workshop } else = { add = pp_pb_now_glass_mill subtract = { value = pp_pb_est_glass_workshop multiply = pp_pb_staffed_glass_workshop } } }
+		else_if = { limit = { has_building = building_type:glass_guild } if = { limit = { has_building = building_type:glass_mill } add = pp_pb_now_glass_mill subtract = pp_pb_now_glass_guild } else = { add = pp_pb_now_glass_mill subtract = { value = pp_pb_est_glass_guild multiply = pp_pb_staffed_glass_guild } } }
 		else = { add = pp_pb_now_glass_mill }
 		multiply = pp_pb_control
 		multiply = 12
@@ -7539,6 +7593,8 @@ pp_pb_glass_mill = {
 			value = 1
 			if = { limit = { has_building = building_type:glass_mill } add = { value = "location_building_level(building_type:glass_mill)" multiply = 0.047 } }
 			if = { limit = { has_building = building_type:glassworks } add = { value = "location_building_level(building_type:glassworks)" multiply = 0.047 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:glass_workshop } add = { value = "location_building_level(building_type:glass_workshop)" multiply = 0.047 } add = -0.2 }
+			else_if = { limit = { has_building = building_type:glass_guild } add = { value = "location_building_level(building_type:glass_guild)" multiply = 0.047 } add = -0.1 }
 			min = 0.1
 		}
 		divide = {
@@ -7700,6 +7756,7 @@ pp_pb_glassworks = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:glass_workshop } if = { limit = { has_building = building_type:glassworks } add = pp_pb_now_glassworks subtract = pp_pb_now_glass_workshop } else = { add = { value = pp_pb_est_glassworks subtract = pp_pb_est_glass_workshop multiply = pp_pb_staffed_glass_workshop } } }
+		else_if = { limit = { has_building = building_type:glass_guild } if = { limit = { has_building = building_type:glassworks } add = pp_pb_now_glassworks subtract = pp_pb_now_glass_guild } else = { add = { value = pp_pb_est_glassworks subtract = pp_pb_est_glass_guild multiply = pp_pb_staffed_glass_guild } } }
 		else = { add = pp_pb_now_glassworks }
 		multiply = pp_pb_control
 		multiply = 12
@@ -7707,6 +7764,7 @@ pp_pb_glassworks = {
 			value = 1
 			if = { limit = { has_building = building_type:glassworks } add = { value = "location_building_level(building_type:glassworks)" multiply = 0.047 } }
 			if = { limit = { has_building = building_type:glass_workshop } add = { value = "location_building_level(building_type:glass_workshop)" multiply = 0.047 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:glass_guild } add = { value = "location_building_level(building_type:glass_guild)" multiply = 0.047 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -8238,6 +8296,7 @@ pp_pb_guns_workshop = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:gun_smith } if = { limit = { has_building = building_type:guns_workshop } add = pp_pb_now_guns_workshop subtract = pp_pb_now_gun_smith } else = { add = { value = pp_pb_est_guns_workshop subtract = pp_pb_est_gun_smith multiply = pp_pb_staffed_gun_smith } } }
+		else_if = { limit = { has_building = building_type:hand_cannon_guild } if = { limit = { has_building = building_type:guns_workshop } add = pp_pb_now_guns_workshop subtract = pp_pb_now_hand_cannon_guild } else = { add = { value = pp_pb_est_guns_workshop subtract = pp_pb_est_hand_cannon_guild multiply = pp_pb_staffed_hand_cannon_guild } } }
 		else = { add = pp_pb_now_guns_workshop }
 		multiply = pp_pb_control
 		multiply = 12
@@ -8245,6 +8304,7 @@ pp_pb_guns_workshop = {
 			value = 1
 			if = { limit = { has_building = building_type:guns_workshop } add = { value = "location_building_level(building_type:guns_workshop)" multiply = 0.079 } }
 			if = { limit = { has_building = building_type:gun_smith } add = { value = "location_building_level(building_type:gun_smith)" multiply = 0.079 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:hand_cannon_guild } add = { value = "location_building_level(building_type:hand_cannon_guild)" multiply = 0.079 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -8319,6 +8379,80 @@ pp_pb_hand_cannon_guild = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_arms_1 }
 			min = 0.25
 			multiply = 210
+		}
+		min = 0
+		max = 0.1
+		multiply = 2000
+	}
+}
+
+pp_pb_m_hired_labor_yard_1_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:manual_labor)" multiply = { value = modifier:local_manual_labor_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_manual_labor_output_modifier } min = 0 } multiply = 2.155 }
+	subtract = { value = "market.market_price(goods:beer)" multiply = 0.8 }
+	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 1 }
+	subtract = { value = "market.market_price(goods:leather)" multiply = 0.3 }
+}
+pp_pb_m_hired_labor_yard_1_2 = {
+	value = 0
+	add = { value = "market.market_price(goods:manual_labor)" multiply = { value = modifier:local_manual_labor_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_manual_labor_output_modifier } min = 0 } multiply = 2.338 }
+	subtract = { value = "market.market_price(goods:legumes)" multiply = 1.2 }
+	subtract = { value = "market.market_price(goods:livestock)" multiply = 1.2 }
+	subtract = { value = "market.market_price(goods:lumber)" multiply = 1.6 }
+}
+pp_pb_m_hired_labor_yard_1_3 = {
+	value = 0
+	add = { value = "market.market_price(goods:manual_labor)" multiply = { value = modifier:local_manual_labor_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_manual_labor_output_modifier } min = 0 } multiply = 3.744 }
+	subtract = { value = "market.market_price(goods:furniture)" multiply = 0.8 }
+	subtract = { value = "market.market_price(goods:liquor)" multiply = 0.8 }
+	subtract = { value = "market.market_price(goods:paper)" multiply = 0.6 }
+}
+pp_pb_s_hired_labor_yard_1 = {
+	value = pp_pb_m_hired_labor_yard_1_1
+	min = pp_pb_m_hired_labor_yard_1_2
+	if = { limit = { owner ?= { has_advance = pp_labour_exchange } } min = pp_pb_m_hired_labor_yard_1_3 }
+}
+pp_pb_m_hired_labor_yard_2_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:manual_labor)" multiply = { value = modifier:local_manual_labor_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_manual_labor_output_modifier } min = 0 } multiply = 0.02 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.027 }
+}
+pp_pb_s_hired_labor_yard_2 = {
+	value = pp_pb_m_hired_labor_yard_2_1
+}
+pp_pb_est_hired_labor_yard = {
+	value = 0
+	add = pp_pb_s_hired_labor_yard_1
+	add = pp_pb_s_hired_labor_yard_2
+}
+pp_pb_now_hired_labor_yard = {
+	value = 0
+	if = {
+		limit = { has_building = building_type:hired_labor_yard }
+		every_buildings_in_location = { limit = { building_type = building_type:hired_labor_yard } add = building_profit }
+		divide = { value = "location_building_level(building_type:hired_labor_yard)" min = 1 }
+	}
+	else = {
+		add = pp_pb_est_hired_labor_yard
+		multiply = { value = "unemployed_pops_of_pop_type_in_location(pop_type:laborers)" divide = 2 min = 0.3 max = 1 }
+	}
+}
+pp_pb_hired_labor_yard = {
+	value = 0
+	if = {
+		limit = { exists = market exists = owner }
+		add = pp_pb_now_hired_labor_yard
+		multiply = pp_pb_control
+		multiply = 12
+		divide = {
+			value = 1
+			if = { limit = { has_building = building_type:hired_labor_yard } add = { value = "location_building_level(building_type:hired_labor_yard)" multiply = 0.081 } }
+			min = 0.1
+		}
+		divide = {
+			value = 1
+			min = 0.25
+			multiply = 170
 		}
 		min = 0
 		max = 0.1
@@ -8841,6 +8975,7 @@ pp_pb_iron_foundry = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:tools_workshop } if = { limit = { has_building = building_type:iron_foundry } add = pp_pb_now_iron_foundry subtract = pp_pb_now_tools_workshop } else = { add = pp_pb_now_iron_foundry subtract = { value = pp_pb_est_tools_workshop multiply = pp_pb_staffed_tools_workshop } } }
+		else_if = { limit = { has_building = building_type:tools_guild } if = { limit = { has_building = building_type:iron_foundry } add = pp_pb_now_iron_foundry subtract = pp_pb_now_tools_guild } else = { add = pp_pb_now_iron_foundry subtract = { value = pp_pb_est_tools_guild multiply = pp_pb_staffed_tools_guild } } }
 		else = { add = pp_pb_now_iron_foundry }
 		multiply = pp_pb_control
 		multiply = 12
@@ -8848,6 +8983,7 @@ pp_pb_iron_foundry = {
 			value = 1
 			if = { limit = { has_building = building_type:iron_foundry } add = { value = "location_building_level(building_type:iron_foundry)" multiply = 0.066 } }
 			if = { limit = { has_building = building_type:tools_workshop } add = { value = "location_building_level(building_type:tools_workshop)" multiply = 0.066 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:tools_guild } add = { value = "location_building_level(building_type:tools_guild)" multiply = 0.066 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -8938,6 +9074,8 @@ pp_pb_iron_mill = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:iron_foundry } if = { limit = { has_building = building_type:iron_mill } add = pp_pb_now_iron_mill subtract = pp_pb_now_iron_foundry } else = { add = { value = pp_pb_est_iron_mill subtract = pp_pb_est_iron_foundry multiply = pp_pb_staffed_iron_foundry } } }
+		else_if = { limit = { has_building = building_type:tools_workshop } if = { limit = { has_building = building_type:iron_mill } add = pp_pb_now_iron_mill subtract = pp_pb_now_tools_workshop } else = { add = pp_pb_now_iron_mill subtract = { value = pp_pb_est_tools_workshop multiply = pp_pb_staffed_tools_workshop } } }
+		else_if = { limit = { has_building = building_type:tools_guild } if = { limit = { has_building = building_type:iron_mill } add = pp_pb_now_iron_mill subtract = pp_pb_now_tools_guild } else = { add = pp_pb_now_iron_mill subtract = { value = pp_pb_est_tools_guild multiply = pp_pb_staffed_tools_guild } } }
 		else = { add = pp_pb_now_iron_mill }
 		multiply = pp_pb_control
 		multiply = 12
@@ -8945,6 +9083,8 @@ pp_pb_iron_mill = {
 			value = 1
 			if = { limit = { has_building = building_type:iron_mill } add = { value = "location_building_level(building_type:iron_mill)" multiply = 0.066 } }
 			if = { limit = { has_building = building_type:iron_foundry } add = { value = "location_building_level(building_type:iron_foundry)" multiply = 0.066 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:tools_workshop } add = { value = "location_building_level(building_type:tools_workshop)" multiply = 0.066 } add = -0.2 }
+			else_if = { limit = { has_building = building_type:tools_guild } add = { value = "location_building_level(building_type:tools_guild)" multiply = 0.066 } add = -0.1 }
 			min = 0.1
 		}
 		divide = {
@@ -9142,7 +9282,7 @@ pp_pb_iron_mine_deep = {
 			value = 1
 			if = { limit = { has_building = building_type:iron_mine_deep } add = { value = "location_building_level(building_type:iron_mine_deep)" multiply = 0.045 } }
 			if = { limit = { has_building = building_type:iron_mine_improved } add = { value = "location_building_level(building_type:iron_mine_improved)" multiply = 0.045 } add = -0.4 }
-			else_if = { limit = { has_building = building_type:iron_mine } add = { value = "location_building_level(building_type:iron_mine)" multiply = 0.045 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:iron_mine } add = { value = "location_building_level(building_type:iron_mine)" multiply = 0.045 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -10045,7 +10185,7 @@ pp_pb_lead_mine_cupola_smelting = {
 			value = 1
 			if = { limit = { has_building = building_type:lead_mine_cupola_smelting } add = { value = "location_building_level(building_type:lead_mine_cupola_smelting)" multiply = 0.045 } }
 			if = { limit = { has_building = building_type:lead_mine_bole_smelting } add = { value = "location_building_level(building_type:lead_mine_bole_smelting)" multiply = 0.045 } add = -0.4 }
-			else_if = { limit = { has_building = building_type:lead_mine } add = { value = "location_building_level(building_type:lead_mine)" multiply = 0.045 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:lead_mine } add = { value = "location_building_level(building_type:lead_mine)" multiply = 0.045 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -10122,8 +10262,8 @@ pp_pb_legume_model_farm = {
 			value = 1
 			if = { limit = { has_building = building_type:legume_model_farm } add = { value = "location_building_level(building_type:legume_model_farm)" multiply = 0.016 } }
 			if = { limit = { has_building = building_type:legume_rotations } add = { value = "location_building_level(building_type:legume_rotations)" multiply = 0.016 } add = -0.4 }
-			else_if = { limit = { has_building = building_type:legume_farmstead } add = { value = "location_building_level(building_type:legume_farmstead)" multiply = 0.016 } add = -0.4 }
-			else_if = { limit = { has_building = building_type:legume_farm } add = { value = "location_building_level(building_type:legume_farm)" multiply = 0.016 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:legume_farmstead } add = { value = "location_building_level(building_type:legume_farmstead)" multiply = 0.016 } add = -0.2 }
+			else_if = { limit = { has_building = building_type:legume_farm } add = { value = "location_building_level(building_type:legume_farm)" multiply = 0.016 } add = -0.1 }
 			min = 0.1
 		}
 		divide = {
@@ -10150,7 +10290,7 @@ pp_pb_legume_rotations = {
 			value = 1
 			if = { limit = { has_building = building_type:legume_rotations } add = { value = "location_building_level(building_type:legume_rotations)" multiply = 0.016 } }
 			if = { limit = { has_building = building_type:legume_farmstead } add = { value = "location_building_level(building_type:legume_farmstead)" multiply = 0.016 } add = -0.4 }
-			else_if = { limit = { has_building = building_type:legume_farm } add = { value = "location_building_level(building_type:legume_farm)" multiply = 0.016 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:legume_farm } add = { value = "location_building_level(building_type:legume_farm)" multiply = 0.016 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -10424,7 +10564,7 @@ pp_pb_lumber_mill_improved = {
 			value = 1
 			if = { limit = { has_building = building_type:lumber_mill_improved } add = { value = "location_building_level(building_type:lumber_mill_improved)" multiply = 0.047 } }
 			if = { limit = { has_building = building_type:water_sawmill } add = { value = "location_building_level(building_type:water_sawmill)" multiply = 0.047 } add = -0.4 }
-			else_if = { limit = { has_building = building_type:lumber_mill } add = { value = "location_building_level(building_type:lumber_mill)" multiply = 0.047 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:lumber_mill } add = { value = "location_building_level(building_type:lumber_mill)" multiply = 0.047 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -10589,8 +10729,8 @@ pp_pb_maize_model_farm = {
 			value = 1
 			if = { limit = { has_building = building_type:maize_model_farm } add = { value = "location_building_level(building_type:maize_model_farm)" multiply = 0.016 } }
 			if = { limit = { has_building = building_type:maize_rotations } add = { value = "location_building_level(building_type:maize_rotations)" multiply = 0.016 } add = -0.4 }
-			else_if = { limit = { has_building = building_type:maize_farmstead } add = { value = "location_building_level(building_type:maize_farmstead)" multiply = 0.016 } add = -0.4 }
-			else_if = { limit = { has_building = building_type:maize_farm } add = { value = "location_building_level(building_type:maize_farm)" multiply = 0.016 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:maize_farmstead } add = { value = "location_building_level(building_type:maize_farmstead)" multiply = 0.016 } add = -0.2 }
+			else_if = { limit = { has_building = building_type:maize_farm } add = { value = "location_building_level(building_type:maize_farm)" multiply = 0.016 } add = -0.1 }
 			min = 0.1
 		}
 		divide = {
@@ -10617,7 +10757,7 @@ pp_pb_maize_rotations = {
 			value = 1
 			if = { limit = { has_building = building_type:maize_rotations } add = { value = "location_building_level(building_type:maize_rotations)" multiply = 0.016 } }
 			if = { limit = { has_building = building_type:maize_farmstead } add = { value = "location_building_level(building_type:maize_farmstead)" multiply = 0.016 } add = -0.4 }
-			else_if = { limit = { has_building = building_type:maize_farm } add = { value = "location_building_level(building_type:maize_farm)" multiply = 0.016 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:maize_farm } add = { value = "location_building_level(building_type:maize_farm)" multiply = 0.016 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -11501,8 +11641,8 @@ pp_pb_millet_model_farm = {
 			value = 1
 			if = { limit = { has_building = building_type:millet_model_farm } add = { value = "location_building_level(building_type:millet_model_farm)" multiply = 0.016 } }
 			if = { limit = { has_building = building_type:millet_rotations } add = { value = "location_building_level(building_type:millet_rotations)" multiply = 0.016 } add = -0.4 }
-			else_if = { limit = { has_building = building_type:millet_farmstead } add = { value = "location_building_level(building_type:millet_farmstead)" multiply = 0.016 } add = -0.4 }
-			else_if = { limit = { has_building = building_type:millet_farm } add = { value = "location_building_level(building_type:millet_farm)" multiply = 0.016 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:millet_farmstead } add = { value = "location_building_level(building_type:millet_farmstead)" multiply = 0.016 } add = -0.2 }
+			else_if = { limit = { has_building = building_type:millet_farm } add = { value = "location_building_level(building_type:millet_farm)" multiply = 0.016 } add = -0.1 }
 			min = 0.1
 		}
 		divide = {
@@ -11529,7 +11669,7 @@ pp_pb_millet_rotations = {
 			value = 1
 			if = { limit = { has_building = building_type:millet_rotations } add = { value = "location_building_level(building_type:millet_rotations)" multiply = 0.016 } }
 			if = { limit = { has_building = building_type:millet_farmstead } add = { value = "location_building_level(building_type:millet_farmstead)" multiply = 0.016 } add = -0.4 }
-			else_if = { limit = { has_building = building_type:millet_farm } add = { value = "location_building_level(building_type:millet_farm)" multiply = 0.016 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:millet_farm } add = { value = "location_building_level(building_type:millet_farm)" multiply = 0.016 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -11659,6 +11799,7 @@ pp_pb_naval_supplies_manufactory = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:naval_supplies_workshop } if = { limit = { has_building = building_type:naval_supplies_manufactory } add = pp_pb_now_naval_supplies_manufactory subtract = pp_pb_now_naval_supplies_workshop } else = { add = { value = pp_pb_est_naval_supplies_manufactory subtract = pp_pb_est_naval_supplies_workshop multiply = pp_pb_staffed_naval_supplies_workshop } } }
+		else_if = { limit = { has_building = building_type:naval_supplies_guild } if = { limit = { has_building = building_type:naval_supplies_manufactory } add = pp_pb_now_naval_supplies_manufactory subtract = pp_pb_now_naval_supplies_guild } else = { add = { value = pp_pb_est_naval_supplies_manufactory subtract = pp_pb_est_naval_supplies_guild multiply = pp_pb_staffed_naval_supplies_guild } } }
 		else = { add = pp_pb_now_naval_supplies_manufactory }
 		multiply = pp_pb_control
 		multiply = 12
@@ -11666,6 +11807,7 @@ pp_pb_naval_supplies_manufactory = {
 			value = 1
 			if = { limit = { has_building = building_type:naval_supplies_manufactory } add = { value = "location_building_level(building_type:naval_supplies_manufactory)" multiply = 0.082 } }
 			if = { limit = { has_building = building_type:naval_supplies_workshop } add = { value = "location_building_level(building_type:naval_supplies_workshop)" multiply = 0.082 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:naval_supplies_guild } add = { value = "location_building_level(building_type:naval_supplies_guild)" multiply = 0.082 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -11722,6 +11864,8 @@ pp_pb_naval_supplies_mill = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:naval_supplies_manufactory } if = { limit = { has_building = building_type:naval_supplies_mill } add = pp_pb_now_naval_supplies_mill subtract = pp_pb_now_naval_supplies_manufactory } else = { add = pp_pb_now_naval_supplies_mill subtract = { value = pp_pb_est_naval_supplies_manufactory multiply = pp_pb_staffed_naval_supplies_manufactory } } }
+		else_if = { limit = { has_building = building_type:naval_supplies_workshop } if = { limit = { has_building = building_type:naval_supplies_mill } add = pp_pb_now_naval_supplies_mill subtract = pp_pb_now_naval_supplies_workshop } else = { add = pp_pb_now_naval_supplies_mill subtract = { value = pp_pb_est_naval_supplies_workshop multiply = pp_pb_staffed_naval_supplies_workshop } } }
+		else_if = { limit = { has_building = building_type:naval_supplies_guild } if = { limit = { has_building = building_type:naval_supplies_mill } add = pp_pb_now_naval_supplies_mill subtract = pp_pb_now_naval_supplies_guild } else = { add = pp_pb_now_naval_supplies_mill subtract = { value = pp_pb_est_naval_supplies_guild multiply = pp_pb_staffed_naval_supplies_guild } } }
 		else = { add = pp_pb_now_naval_supplies_mill }
 		multiply = pp_pb_control
 		multiply = 12
@@ -11729,6 +11873,8 @@ pp_pb_naval_supplies_mill = {
 			value = 1
 			if = { limit = { has_building = building_type:naval_supplies_mill } add = { value = "location_building_level(building_type:naval_supplies_mill)" multiply = 0.082 } }
 			if = { limit = { has_building = building_type:naval_supplies_manufactory } add = { value = "location_building_level(building_type:naval_supplies_manufactory)" multiply = 0.082 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:naval_supplies_workshop } add = { value = "location_building_level(building_type:naval_supplies_workshop)" multiply = 0.082 } add = -0.2 }
+			else_if = { limit = { has_building = building_type:naval_supplies_guild } add = { value = "location_building_level(building_type:naval_supplies_guild)" multiply = 0.082 } add = -0.1 }
 			min = 0.1
 		}
 		divide = {
@@ -12264,6 +12410,7 @@ pp_pb_offshore_fishery = {
 		add = {
 			value = 0
 			if = { limit = { has_building = building_type:drift_net_fishery } if = { limit = { has_building = building_type:offshore_fishery } add = pp_pb_now_offshore_fishery subtract = pp_pb_now_drift_net_fishery } else = { add = { value = pp_pb_est_offshore_fishery subtract = pp_pb_est_drift_net_fishery multiply = pp_pb_staffed_drift_net_fishery } } }
+			else_if = { limit = { has_building = building_type:ocean_fishery } if = { limit = { has_building = building_type:offshore_fishery } add = pp_pb_now_offshore_fishery subtract = pp_pb_now_ocean_fishery } else = { add = { value = pp_pb_est_offshore_fishery subtract = pp_pb_est_ocean_fishery multiply = pp_pb_staffed_ocean_fishery } } }
 			else = { add = pp_pb_now_offshore_fishery }
 			min = 0
 			multiply = pp_pb_control
@@ -12271,16 +12418,19 @@ pp_pb_offshore_fishery = {
 		add = {
 			value = 0
 			if = { limit = { has_building = building_type:drift_net_fishery } if = { limit = { has_building = building_type:offshore_fishery } add = pp_pb_now_offshore_fishery subtract = pp_pb_now_drift_net_fishery } else = { add = { value = pp_pb_est_offshore_fishery subtract = pp_pb_est_drift_net_fishery multiply = pp_pb_staffed_drift_net_fishery } } }
+			else_if = { limit = { has_building = building_type:ocean_fishery } if = { limit = { has_building = building_type:offshore_fishery } add = pp_pb_now_offshore_fishery subtract = pp_pb_now_ocean_fishery } else = { add = { value = pp_pb_est_offshore_fishery subtract = pp_pb_est_ocean_fishery multiply = pp_pb_staffed_ocean_fishery } } }
 			else = { add = pp_pb_now_offshore_fishery }
 			max = 0
 		}
 		add = { value = 9.842 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor }
 		if = { limit = { has_building = building_type:drift_net_fishery } subtract = { value = 4.633 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor } }
+		else_if = { limit = { has_building = building_type:ocean_fishery } subtract = { value = 3.577 multiply = pp_pb_food_worth multiply = pp_crowd_food_factor } }
 		multiply = 12
 		divide = {
 			value = 1
 			if = { limit = { has_building = building_type:offshore_fishery } add = { value = "location_building_level(building_type:offshore_fishery)" multiply = 0.043 } }
 			if = { limit = { has_building = building_type:drift_net_fishery } add = { value = "location_building_level(building_type:drift_net_fishery)" multiply = 0.043 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:ocean_fishery } add = { value = "location_building_level(building_type:ocean_fishery)" multiply = 0.043 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -12357,8 +12507,8 @@ pp_pb_olive_model_farm = {
 			value = 1
 			if = { limit = { has_building = building_type:olive_model_farm } add = { value = "location_building_level(building_type:olive_model_farm)" multiply = 0.027 } }
 			if = { limit = { has_building = building_type:olive_rotations } add = { value = "location_building_level(building_type:olive_rotations)" multiply = 0.027 } add = -0.4 }
-			else_if = { limit = { has_building = building_type:olive_farmstead } add = { value = "location_building_level(building_type:olive_farmstead)" multiply = 0.027 } add = -0.4 }
-			else_if = { limit = { has_building = building_type:olive_farm } add = { value = "location_building_level(building_type:olive_farm)" multiply = 0.027 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:olive_farmstead } add = { value = "location_building_level(building_type:olive_farmstead)" multiply = 0.027 } add = -0.2 }
+			else_if = { limit = { has_building = building_type:olive_farm } add = { value = "location_building_level(building_type:olive_farm)" multiply = 0.027 } add = -0.1 }
 			min = 0.1
 		}
 		divide = {
@@ -12385,7 +12535,7 @@ pp_pb_olive_rotations = {
 			value = 1
 			if = { limit = { has_building = building_type:olive_rotations } add = { value = "location_building_level(building_type:olive_rotations)" multiply = 0.027 } }
 			if = { limit = { has_building = building_type:olive_farmstead } add = { value = "location_building_level(building_type:olive_farmstead)" multiply = 0.027 } add = -0.4 }
-			else_if = { limit = { has_building = building_type:olive_farm } add = { value = "location_building_level(building_type:olive_farm)" multiply = 0.027 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:olive_farm } add = { value = "location_building_level(building_type:olive_farm)" multiply = 0.027 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -12580,6 +12730,7 @@ pp_pb_paper_manufactory = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:paper_workshop } if = { limit = { has_building = building_type:paper_manufactory } add = pp_pb_now_paper_manufactory subtract = pp_pb_now_paper_workshop } else = { add = { value = pp_pb_est_paper_manufactory subtract = pp_pb_est_paper_workshop multiply = pp_pb_staffed_paper_workshop } } }
+		else_if = { limit = { has_building = building_type:paper_guild } if = { limit = { has_building = building_type:paper_manufactory } add = pp_pb_now_paper_manufactory subtract = pp_pb_now_paper_guild } else = { add = { value = pp_pb_est_paper_manufactory subtract = pp_pb_est_paper_guild multiply = pp_pb_staffed_paper_guild } } }
 		else = { add = pp_pb_now_paper_manufactory }
 		multiply = pp_pb_control
 		multiply = 12
@@ -12587,6 +12738,7 @@ pp_pb_paper_manufactory = {
 			value = 1
 			if = { limit = { has_building = building_type:paper_manufactory } add = { value = "location_building_level(building_type:paper_manufactory)" multiply = 0.066 } }
 			if = { limit = { has_building = building_type:paper_workshop } add = { value = "location_building_level(building_type:paper_workshop)" multiply = 0.066 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:paper_guild } add = { value = "location_building_level(building_type:paper_guild)" multiply = 0.066 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -12673,6 +12825,8 @@ pp_pb_paper_mill = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:paper_manufactory } if = { limit = { has_building = building_type:paper_mill } add = pp_pb_now_paper_mill subtract = pp_pb_now_paper_manufactory } else = { add = pp_pb_now_paper_mill subtract = { value = pp_pb_est_paper_manufactory multiply = pp_pb_staffed_paper_manufactory } } }
+		else_if = { limit = { has_building = building_type:paper_workshop } if = { limit = { has_building = building_type:paper_mill } add = pp_pb_now_paper_mill subtract = pp_pb_now_paper_workshop } else = { add = pp_pb_now_paper_mill subtract = { value = pp_pb_est_paper_workshop multiply = pp_pb_staffed_paper_workshop } } }
+		else_if = { limit = { has_building = building_type:paper_guild } if = { limit = { has_building = building_type:paper_mill } add = pp_pb_now_paper_mill subtract = pp_pb_now_paper_guild } else = { add = pp_pb_now_paper_mill subtract = { value = pp_pb_est_paper_guild multiply = pp_pb_staffed_paper_guild } } }
 		else = { add = pp_pb_now_paper_mill }
 		multiply = pp_pb_control
 		multiply = 12
@@ -12680,6 +12834,8 @@ pp_pb_paper_mill = {
 			value = 1
 			if = { limit = { has_building = building_type:paper_mill } add = { value = "location_building_level(building_type:paper_mill)" multiply = 0.066 } }
 			if = { limit = { has_building = building_type:paper_manufactory } add = { value = "location_building_level(building_type:paper_manufactory)" multiply = 0.066 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:paper_workshop } add = { value = "location_building_level(building_type:paper_workshop)" multiply = 0.066 } add = -0.2 }
+			else_if = { limit = { has_building = building_type:paper_guild } add = { value = "location_building_level(building_type:paper_guild)" multiply = 0.066 } add = -0.1 }
 			min = 0.1
 		}
 		divide = {
@@ -13133,7 +13289,7 @@ pp_pb_pomological_orchard = {
 			value = 1
 			if = { limit = { has_building = building_type:pomological_orchard } add = { value = "location_building_level(building_type:pomological_orchard)" multiply = 0.027 } }
 			if = { limit = { has_building = building_type:nursery_orchard } add = { value = "location_building_level(building_type:nursery_orchard)" multiply = 0.027 } add = -0.4 }
-			else_if = { limit = { has_building = building_type:fruit_orchard } add = { value = "location_building_level(building_type:fruit_orchard)" multiply = 0.027 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:fruit_orchard } add = { value = "location_building_level(building_type:fruit_orchard)" multiply = 0.027 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -13338,8 +13494,8 @@ pp_pb_potato_model_farm = {
 			value = 1
 			if = { limit = { has_building = building_type:potato_model_farm } add = { value = "location_building_level(building_type:potato_model_farm)" multiply = 0.016 } }
 			if = { limit = { has_building = building_type:potato_rotations } add = { value = "location_building_level(building_type:potato_rotations)" multiply = 0.016 } add = -0.4 }
-			else_if = { limit = { has_building = building_type:potato_farmstead } add = { value = "location_building_level(building_type:potato_farmstead)" multiply = 0.016 } add = -0.4 }
-			else_if = { limit = { has_building = building_type:potato_farm } add = { value = "location_building_level(building_type:potato_farm)" multiply = 0.016 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:potato_farmstead } add = { value = "location_building_level(building_type:potato_farmstead)" multiply = 0.016 } add = -0.2 }
+			else_if = { limit = { has_building = building_type:potato_farm } add = { value = "location_building_level(building_type:potato_farm)" multiply = 0.016 } add = -0.1 }
 			min = 0.1
 		}
 		divide = {
@@ -13366,7 +13522,7 @@ pp_pb_potato_rotations = {
 			value = 1
 			if = { limit = { has_building = building_type:potato_rotations } add = { value = "location_building_level(building_type:potato_rotations)" multiply = 0.016 } }
 			if = { limit = { has_building = building_type:potato_farmstead } add = { value = "location_building_level(building_type:potato_farmstead)" multiply = 0.016 } add = -0.4 }
-			else_if = { limit = { has_building = building_type:potato_farm } add = { value = "location_building_level(building_type:potato_farm)" multiply = 0.016 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:potato_farm } add = { value = "location_building_level(building_type:potato_farm)" multiply = 0.016 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -13504,6 +13660,7 @@ pp_pb_pottery_manufactory = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:pottery_workshop } if = { limit = { has_building = building_type:pottery_manufactory } add = pp_pb_now_pottery_manufactory subtract = pp_pb_now_pottery_workshop } else = { add = { value = pp_pb_est_pottery_manufactory subtract = pp_pb_est_pottery_workshop multiply = pp_pb_staffed_pottery_workshop } } }
+		else_if = { limit = { has_building = building_type:pottery_guild } if = { limit = { has_building = building_type:pottery_manufactory } add = pp_pb_now_pottery_manufactory subtract = pp_pb_now_pottery_guild } else = { add = { value = pp_pb_est_pottery_manufactory subtract = pp_pb_est_pottery_guild multiply = pp_pb_staffed_pottery_guild } } }
 		else = { add = pp_pb_now_pottery_manufactory }
 		multiply = pp_pb_control
 		multiply = 12
@@ -13511,6 +13668,7 @@ pp_pb_pottery_manufactory = {
 			value = 1
 			if = { limit = { has_building = building_type:pottery_manufactory } add = { value = "location_building_level(building_type:pottery_manufactory)" multiply = 0.047 } }
 			if = { limit = { has_building = building_type:pottery_workshop } add = { value = "location_building_level(building_type:pottery_workshop)" multiply = 0.047 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:pottery_guild } add = { value = "location_building_level(building_type:pottery_guild)" multiply = 0.047 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -13576,6 +13734,8 @@ pp_pb_pottery_mill = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:pottery_manufactory } if = { limit = { has_building = building_type:pottery_mill } add = pp_pb_now_pottery_mill subtract = pp_pb_now_pottery_manufactory } else = { add = pp_pb_now_pottery_mill subtract = { value = pp_pb_est_pottery_manufactory multiply = pp_pb_staffed_pottery_manufactory } } }
+		else_if = { limit = { has_building = building_type:pottery_workshop } if = { limit = { has_building = building_type:pottery_mill } add = pp_pb_now_pottery_mill subtract = pp_pb_now_pottery_workshop } else = { add = pp_pb_now_pottery_mill subtract = { value = pp_pb_est_pottery_workshop multiply = pp_pb_staffed_pottery_workshop } } }
+		else_if = { limit = { has_building = building_type:pottery_guild } if = { limit = { has_building = building_type:pottery_mill } add = pp_pb_now_pottery_mill subtract = pp_pb_now_pottery_guild } else = { add = pp_pb_now_pottery_mill subtract = { value = pp_pb_est_pottery_guild multiply = pp_pb_staffed_pottery_guild } } }
 		else = { add = pp_pb_now_pottery_mill }
 		multiply = pp_pb_control
 		multiply = 12
@@ -13583,6 +13743,8 @@ pp_pb_pottery_mill = {
 			value = 1
 			if = { limit = { has_building = building_type:pottery_mill } add = { value = "location_building_level(building_type:pottery_mill)" multiply = 0.047 } }
 			if = { limit = { has_building = building_type:pottery_manufactory } add = { value = "location_building_level(building_type:pottery_manufactory)" multiply = 0.047 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:pottery_workshop } add = { value = "location_building_level(building_type:pottery_workshop)" multiply = 0.047 } add = -0.2 }
+			else_if = { limit = { has_building = building_type:pottery_guild } add = { value = "location_building_level(building_type:pottery_guild)" multiply = 0.047 } add = -0.1 }
 			min = 0.1
 		}
 		divide = {
@@ -14192,6 +14354,7 @@ pp_pb_printing_manufactory = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:printing_press_shop } if = { limit = { has_building = building_type:printing_manufactory } add = pp_pb_now_printing_manufactory subtract = pp_pb_now_printing_press_shop } else = { add = { value = pp_pb_est_printing_manufactory subtract = pp_pb_est_printing_press_shop multiply = pp_pb_staffed_printing_press_shop } } }
+		else_if = { limit = { has_building = building_type:scriptorium } if = { limit = { has_building = building_type:printing_manufactory } add = pp_pb_now_printing_manufactory subtract = pp_pb_now_scriptorium } else = { add = pp_pb_now_printing_manufactory subtract = { value = pp_pb_est_scriptorium multiply = pp_pb_staffed_scriptorium } } }
 		else = { add = pp_pb_now_printing_manufactory }
 		multiply = pp_pb_control
 		multiply = 12
@@ -14199,6 +14362,7 @@ pp_pb_printing_manufactory = {
 			value = 1
 			if = { limit = { has_building = building_type:printing_manufactory } add = { value = "location_building_level(building_type:printing_manufactory)" multiply = 0.066 } }
 			if = { limit = { has_building = building_type:printing_press_shop } add = { value = "location_building_level(building_type:printing_press_shop)" multiply = 0.066 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:scriptorium } add = { value = "location_building_level(building_type:scriptorium)" multiply = 0.066 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -14281,6 +14445,8 @@ pp_pb_printing_mill = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:printing_manufactory } if = { limit = { has_building = building_type:printing_mill } add = pp_pb_now_printing_mill subtract = pp_pb_now_printing_manufactory } else = { add = pp_pb_now_printing_mill subtract = { value = pp_pb_est_printing_manufactory multiply = pp_pb_staffed_printing_manufactory } } }
+		else_if = { limit = { has_building = building_type:printing_press_shop } if = { limit = { has_building = building_type:printing_mill } add = pp_pb_now_printing_mill subtract = pp_pb_now_printing_press_shop } else = { add = pp_pb_now_printing_mill subtract = { value = pp_pb_est_printing_press_shop multiply = pp_pb_staffed_printing_press_shop } } }
+		else_if = { limit = { has_building = building_type:scriptorium } if = { limit = { has_building = building_type:printing_mill } add = pp_pb_now_printing_mill subtract = pp_pb_now_scriptorium } else = { add = pp_pb_now_printing_mill subtract = { value = pp_pb_est_scriptorium multiply = pp_pb_staffed_scriptorium } } }
 		else = { add = pp_pb_now_printing_mill }
 		multiply = pp_pb_control
 		multiply = 12
@@ -14288,6 +14454,8 @@ pp_pb_printing_mill = {
 			value = 1
 			if = { limit = { has_building = building_type:printing_mill } add = { value = "location_building_level(building_type:printing_mill)" multiply = 0.066 } }
 			if = { limit = { has_building = building_type:printing_manufactory } add = { value = "location_building_level(building_type:printing_manufactory)" multiply = 0.066 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:printing_press_shop } add = { value = "location_building_level(building_type:printing_press_shop)" multiply = 0.066 } add = -0.2 }
+			else_if = { limit = { has_building = building_type:scriptorium } add = { value = "location_building_level(building_type:scriptorium)" multiply = 0.066 } add = -0.1 }
 			min = 0.1
 		}
 		divide = {
@@ -14796,6 +14964,8 @@ pp_pb_putrefaction_mill = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:putrefaction_works } if = { limit = { has_building = building_type:putrefaction_mill } add = pp_pb_now_putrefaction_mill subtract = pp_pb_now_putrefaction_works } else = { add = pp_pb_now_putrefaction_mill subtract = { value = pp_pb_est_putrefaction_works multiply = pp_pb_staffed_putrefaction_works } } }
+		else_if = { limit = { has_building = building_type:saltpeter_workshop } if = { limit = { has_building = building_type:putrefaction_mill } add = pp_pb_now_putrefaction_mill subtract = pp_pb_now_saltpeter_workshop } else = { add = pp_pb_now_putrefaction_mill subtract = { value = pp_pb_est_saltpeter_workshop multiply = pp_pb_staffed_saltpeter_workshop } } }
+		else_if = { limit = { has_building = building_type:saltpeter_guild } if = { limit = { has_building = building_type:putrefaction_mill } add = pp_pb_now_putrefaction_mill subtract = pp_pb_now_saltpeter_guild } else = { add = pp_pb_now_putrefaction_mill subtract = { value = pp_pb_est_saltpeter_guild multiply = pp_pb_staffed_saltpeter_guild } } }
 		else = { add = pp_pb_now_putrefaction_mill }
 		multiply = pp_pb_control
 		multiply = 12
@@ -14803,6 +14973,8 @@ pp_pb_putrefaction_mill = {
 			value = 1
 			if = { limit = { has_building = building_type:putrefaction_mill } add = { value = "location_building_level(building_type:putrefaction_mill)" multiply = 0.032 } }
 			if = { limit = { has_building = building_type:putrefaction_works } add = { value = "location_building_level(building_type:putrefaction_works)" multiply = 0.032 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:saltpeter_workshop } add = { value = "location_building_level(building_type:saltpeter_workshop)" multiply = 0.032 } add = -0.2 }
+			else_if = { limit = { has_building = building_type:saltpeter_guild } add = { value = "location_building_level(building_type:saltpeter_guild)" multiply = 0.032 } add = -0.1 }
 			min = 0.1
 		}
 		divide = {
@@ -14863,6 +15035,7 @@ pp_pb_putrefaction_works = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:saltpeter_workshop } if = { limit = { has_building = building_type:putrefaction_works } add = pp_pb_now_putrefaction_works subtract = pp_pb_now_saltpeter_workshop } else = { add = { value = pp_pb_est_putrefaction_works subtract = pp_pb_est_saltpeter_workshop multiply = pp_pb_staffed_saltpeter_workshop } } }
+		else_if = { limit = { has_building = building_type:saltpeter_guild } if = { limit = { has_building = building_type:putrefaction_works } add = pp_pb_now_putrefaction_works subtract = pp_pb_now_saltpeter_guild } else = { add = { value = pp_pb_est_putrefaction_works subtract = pp_pb_est_saltpeter_guild multiply = pp_pb_staffed_saltpeter_guild } } }
 		else = { add = pp_pb_now_putrefaction_works }
 		multiply = pp_pb_control
 		multiply = 12
@@ -14870,6 +15043,7 @@ pp_pb_putrefaction_works = {
 			value = 1
 			if = { limit = { has_building = building_type:putrefaction_works } add = { value = "location_building_level(building_type:putrefaction_works)" multiply = 0.032 } }
 			if = { limit = { has_building = building_type:saltpeter_workshop } add = { value = "location_building_level(building_type:saltpeter_workshop)" multiply = 0.032 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:saltpeter_guild } add = { value = "location_building_level(building_type:saltpeter_guild)" multiply = 0.032 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -15152,8 +15326,8 @@ pp_pb_rice_model_farm = {
 			value = 1
 			if = { limit = { has_building = building_type:rice_model_farm } add = { value = "location_building_level(building_type:rice_model_farm)" multiply = 0.016 } }
 			if = { limit = { has_building = building_type:rice_rotations } add = { value = "location_building_level(building_type:rice_rotations)" multiply = 0.016 } add = -0.4 }
-			else_if = { limit = { has_building = building_type:rice_farmstead } add = { value = "location_building_level(building_type:rice_farmstead)" multiply = 0.016 } add = -0.4 }
-			else_if = { limit = { has_building = building_type:rice_farm } add = { value = "location_building_level(building_type:rice_farm)" multiply = 0.016 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:rice_farmstead } add = { value = "location_building_level(building_type:rice_farmstead)" multiply = 0.016 } add = -0.2 }
+			else_if = { limit = { has_building = building_type:rice_farm } add = { value = "location_building_level(building_type:rice_farm)" multiply = 0.016 } add = -0.1 }
 			min = 0.1
 		}
 		divide = {
@@ -15180,7 +15354,7 @@ pp_pb_rice_rotations = {
 			value = 1
 			if = { limit = { has_building = building_type:rice_rotations } add = { value = "location_building_level(building_type:rice_rotations)" multiply = 0.016 } }
 			if = { limit = { has_building = building_type:rice_farmstead } add = { value = "location_building_level(building_type:rice_farmstead)" multiply = 0.016 } add = -0.4 }
-			else_if = { limit = { has_building = building_type:rice_farm } add = { value = "location_building_level(building_type:rice_farm)" multiply = 0.016 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:rice_farm } add = { value = "location_building_level(building_type:rice_farm)" multiply = 0.016 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -15358,6 +15532,77 @@ pp_pb_rural_clothmaker = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mills_2 }
 			min = 0.25
 			multiply = 210
+		}
+		min = 0
+		max = 0.1
+		multiply = 2000
+	}
+}
+
+pp_pb_m_rural_daywork_yard_1_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:manual_labor)" multiply = { value = modifier:local_manual_labor_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_manual_labor_output_modifier } min = 0 } multiply = 0.894 }
+	subtract = { value = "market.market_price(goods:beer)" multiply = 0.35 }
+	subtract = { value = "market.market_price(goods:clay)" multiply = 1.2 }
+	subtract = { value = "market.market_price(goods:lumber)" multiply = 0.6 }
+}
+pp_pb_m_rural_daywork_yard_1_2 = {
+	value = 0
+	add = { value = "market.market_price(goods:manual_labor)" multiply = { value = modifier:local_manual_labor_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_manual_labor_output_modifier } min = 0 } multiply = 1.031 }
+	subtract = { value = "market.market_price(goods:beer)" multiply = 0.6 }
+	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.5 }
+}
+pp_pb_m_rural_daywork_yard_1_3 = {
+	value = 0
+	add = { value = "market.market_price(goods:manual_labor)" multiply = { value = modifier:local_manual_labor_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_manual_labor_output_modifier } min = 0 } multiply = 1.097 }
+	subtract = { value = "market.market_price(goods:leather)" multiply = 0.25 }
+	subtract = { value = "market.market_price(goods:livestock)" multiply = 1 }
+}
+pp_pb_s_rural_daywork_yard_1 = {
+	value = pp_pb_m_rural_daywork_yard_1_1
+	min = pp_pb_m_rural_daywork_yard_1_2
+	min = pp_pb_m_rural_daywork_yard_1_3
+}
+pp_pb_m_rural_daywork_yard_2_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:manual_labor)" multiply = { value = modifier:local_manual_labor_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_manual_labor_output_modifier } min = 0 } multiply = 0.02 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.027 }
+}
+pp_pb_s_rural_daywork_yard_2 = {
+	value = pp_pb_m_rural_daywork_yard_2_1
+}
+pp_pb_est_rural_daywork_yard = {
+	value = 0
+	add = pp_pb_s_rural_daywork_yard_1
+	add = pp_pb_s_rural_daywork_yard_2
+}
+pp_pb_now_rural_daywork_yard = {
+	value = 0
+	if = {
+		limit = { has_building = building_type:rural_daywork_yard }
+		every_buildings_in_location = { limit = { building_type = building_type:rural_daywork_yard } add = building_profit }
+		divide = { value = "location_building_level(building_type:rural_daywork_yard)" min = 1 }
+	}
+	else = {
+		add = pp_pb_est_rural_daywork_yard
+	}
+}
+pp_pb_rural_daywork_yard = {
+	value = 0
+	if = {
+		limit = { exists = market exists = owner }
+		add = pp_pb_now_rural_daywork_yard
+		multiply = pp_pb_control
+		multiply = 12
+		divide = {
+			value = 1
+			if = { limit = { has_building = building_type:rural_daywork_yard } add = { value = "location_building_level(building_type:rural_daywork_yard)" multiply = 0.081 } }
+			min = 0.1
+		}
+		divide = {
+			value = 1
+			min = 0.25
+			multiply = 95
 		}
 		min = 0
 		max = 0.1
@@ -16942,6 +17187,79 @@ pp_pb_simplers_grove = {
 	}
 }
 
+pp_pb_m_slave_labor_yard_1_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:manual_labor)" multiply = { value = modifier:local_manual_labor_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_manual_labor_output_modifier } min = 0 } multiply = 2.662 }
+	subtract = { value = "market.market_price(goods:fish)" multiply = 1 }
+	subtract = { value = "market.market_price(goods:salt)" multiply = 0.08 }
+	subtract = { value = "market.market_price(goods:slaves_goods)" multiply = 0.8 }
+}
+pp_pb_m_slave_labor_yard_1_2 = {
+	value = 0
+	add = { value = "market.market_price(goods:manual_labor)" multiply = { value = modifier:local_manual_labor_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_manual_labor_output_modifier } min = 0 } multiply = 3.02 }
+	subtract = { value = "market.market_price(goods:fiber_crops)" multiply = 0.3 }
+	subtract = { value = "market.market_price(goods:slaves_goods)" multiply = 1 }
+}
+pp_pb_m_slave_labor_yard_1_3 = {
+	value = 0
+	add = { value = "market.market_price(goods:manual_labor)" multiply = { value = modifier:local_manual_labor_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_manual_labor_output_modifier } min = 0 } multiply = 3.091 }
+	subtract = { value = "market.market_price(goods:cloth)" multiply = 0.2 }
+	subtract = { value = "market.market_price(goods:millet)" multiply = 0.8 }
+	subtract = { value = "market.market_price(goods:slaves_goods)" multiply = 0.8 }
+}
+pp_pb_s_slave_labor_yard_1 = {
+	value = pp_pb_m_slave_labor_yard_1_1
+	min = pp_pb_m_slave_labor_yard_1_2
+	min = pp_pb_m_slave_labor_yard_1_3
+}
+pp_pb_m_slave_labor_yard_2_1 = {
+	value = 0
+	add = { value = "market.market_price(goods:manual_labor)" multiply = { value = modifier:local_manual_labor_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_manual_labor_output_modifier } min = 0 } multiply = 0.02 }
+	subtract = { value = "market.market_price(goods:offset)" multiply = 0.027 }
+}
+pp_pb_s_slave_labor_yard_2 = {
+	value = pp_pb_m_slave_labor_yard_2_1
+}
+pp_pb_est_slave_labor_yard = {
+	value = 0
+	add = pp_pb_s_slave_labor_yard_1
+	add = pp_pb_s_slave_labor_yard_2
+}
+pp_pb_now_slave_labor_yard = {
+	value = 0
+	if = {
+		limit = { has_building = building_type:slave_labor_yard }
+		every_buildings_in_location = { limit = { building_type = building_type:slave_labor_yard } add = building_profit }
+		divide = { value = "location_building_level(building_type:slave_labor_yard)" min = 1 }
+	}
+	else = {
+		add = pp_pb_est_slave_labor_yard
+		multiply = { value = "unemployed_pops_of_pop_type_in_location(pop_type:slaves)" divide = 1 min = 0.3 max = 1 }
+	}
+}
+pp_pb_slave_labor_yard = {
+	value = 0
+	if = {
+		limit = { exists = market exists = owner }
+		add = pp_pb_now_slave_labor_yard
+		multiply = pp_pb_control
+		multiply = 12
+		divide = {
+			value = 1
+			if = { limit = { has_building = building_type:slave_labor_yard } add = { value = "location_building_level(building_type:slave_labor_yard)" multiply = 0.081 } }
+			min = 0.1
+		}
+		divide = {
+			value = 1
+			min = 0.25
+			multiply = 125
+		}
+		min = 0
+		max = 0.1
+		multiply = 2000
+	}
+}
+
 pp_pb_m_steel_mill_1_1 = {
 	value = 0
 	add = { value = "market.market_price(goods:steel)" multiply = { value = modifier:local_steel_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_steel_output_modifier } min = 0 } multiply = 8.946 }
@@ -17480,6 +17798,7 @@ pp_pb_tannery_manufactory = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:tanning_workshop } if = { limit = { has_building = building_type:tannery_manufactory } add = pp_pb_now_tannery_manufactory subtract = pp_pb_now_tanning_workshop } else = { add = { value = pp_pb_est_tannery_manufactory subtract = pp_pb_est_tanning_workshop multiply = pp_pb_staffed_tanning_workshop } } }
+		else_if = { limit = { has_building = building_type:tannery } if = { limit = { has_building = building_type:tannery_manufactory } add = pp_pb_now_tannery_manufactory subtract = pp_pb_now_tannery } else = { add = { value = pp_pb_est_tannery_manufactory subtract = pp_pb_est_tannery multiply = pp_pb_staffed_tannery } } }
 		else = { add = pp_pb_now_tannery_manufactory }
 		multiply = pp_pb_control
 		multiply = 12
@@ -17487,6 +17806,7 @@ pp_pb_tannery_manufactory = {
 			value = 1
 			if = { limit = { has_building = building_type:tannery_manufactory } add = { value = "location_building_level(building_type:tannery_manufactory)" multiply = 0.06 } }
 			if = { limit = { has_building = building_type:tanning_workshop } add = { value = "location_building_level(building_type:tanning_workshop)" multiply = 0.06 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:tannery } add = { value = "location_building_level(building_type:tannery)" multiply = 0.06 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -17553,6 +17873,8 @@ pp_pb_tannery_mill = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:tannery_manufactory } if = { limit = { has_building = building_type:tannery_mill } add = pp_pb_now_tannery_mill subtract = pp_pb_now_tannery_manufactory } else = { add = pp_pb_now_tannery_mill subtract = { value = pp_pb_est_tannery_manufactory multiply = pp_pb_staffed_tannery_manufactory } } }
+		else_if = { limit = { has_building = building_type:tanning_workshop } if = { limit = { has_building = building_type:tannery_mill } add = pp_pb_now_tannery_mill subtract = pp_pb_now_tanning_workshop } else = { add = pp_pb_now_tannery_mill subtract = { value = pp_pb_est_tanning_workshop multiply = pp_pb_staffed_tanning_workshop } } }
+		else_if = { limit = { has_building = building_type:tannery } if = { limit = { has_building = building_type:tannery_mill } add = pp_pb_now_tannery_mill subtract = pp_pb_now_tannery } else = { add = pp_pb_now_tannery_mill subtract = { value = pp_pb_est_tannery multiply = pp_pb_staffed_tannery } } }
 		else = { add = pp_pb_now_tannery_mill }
 		multiply = pp_pb_control
 		multiply = 12
@@ -17560,6 +17882,8 @@ pp_pb_tannery_mill = {
 			value = 1
 			if = { limit = { has_building = building_type:tannery_mill } add = { value = "location_building_level(building_type:tannery_mill)" multiply = 0.06 } }
 			if = { limit = { has_building = building_type:tannery_manufactory } add = { value = "location_building_level(building_type:tannery_manufactory)" multiply = 0.06 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:tanning_workshop } add = { value = "location_building_level(building_type:tanning_workshop)" multiply = 0.06 } add = -0.2 }
+			else_if = { limit = { has_building = building_type:tannery } add = { value = "location_building_level(building_type:tannery)" multiply = 0.06 } add = -0.1 }
 			min = 0.1
 		}
 		divide = {
@@ -18137,6 +18461,8 @@ pp_pb_textile_mill = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:cloth_manufactory } if = { limit = { has_building = building_type:textile_mill } add = pp_pb_now_textile_mill subtract = pp_pb_now_cloth_manufactory } else = { add = pp_pb_now_textile_mill subtract = { value = pp_pb_est_cloth_manufactory multiply = pp_pb_staffed_cloth_manufactory } } }
+		else_if = { limit = { has_building = building_type:cloth_workshop } if = { limit = { has_building = building_type:textile_mill } add = pp_pb_now_textile_mill subtract = pp_pb_now_cloth_workshop } else = { add = pp_pb_now_textile_mill subtract = { value = pp_pb_est_cloth_workshop multiply = pp_pb_staffed_cloth_workshop } } }
+		else_if = { limit = { has_building = building_type:cloth_guild } if = { limit = { has_building = building_type:textile_mill } add = pp_pb_now_textile_mill subtract = pp_pb_now_cloth_guild } else = { add = pp_pb_now_textile_mill subtract = { value = pp_pb_est_cloth_guild multiply = pp_pb_staffed_cloth_guild } } }
 		else = { add = pp_pb_now_textile_mill }
 		multiply = pp_pb_control
 		multiply = 12
@@ -18144,6 +18470,8 @@ pp_pb_textile_mill = {
 			value = 1
 			if = { limit = { has_building = building_type:textile_mill } add = { value = "location_building_level(building_type:textile_mill)" multiply = 0.06 } }
 			if = { limit = { has_building = building_type:cloth_manufactory } add = { value = "location_building_level(building_type:cloth_manufactory)" multiply = 0.06 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:cloth_workshop } add = { value = "location_building_level(building_type:cloth_workshop)" multiply = 0.06 } add = -0.2 }
+			else_if = { limit = { has_building = building_type:cloth_guild } add = { value = "location_building_level(building_type:cloth_guild)" multiply = 0.06 } add = -0.1 }
 			min = 0.1
 		}
 		divide = {
@@ -19215,6 +19543,8 @@ pp_pb_weapon_factory = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:weapon_manufactory } if = { limit = { has_building = building_type:weapon_factory } add = pp_pb_now_weapon_factory subtract = pp_pb_now_weapon_manufactory } else = { add = pp_pb_now_weapon_factory subtract = { value = pp_pb_est_weapon_manufactory multiply = pp_pb_staffed_weapon_manufactory } } }
+		else_if = { limit = { has_building = building_type:weapon_workshop } if = { limit = { has_building = building_type:weapon_factory } add = pp_pb_now_weapon_factory subtract = pp_pb_now_weapon_workshop } else = { add = pp_pb_now_weapon_factory subtract = { value = pp_pb_est_weapon_workshop multiply = pp_pb_staffed_weapon_workshop } } }
+		else_if = { limit = { has_building = building_type:weapon_guild } if = { limit = { has_building = building_type:weapon_factory } add = pp_pb_now_weapon_factory subtract = pp_pb_now_weapon_guild } else = { add = pp_pb_now_weapon_factory subtract = { value = pp_pb_est_weapon_guild multiply = pp_pb_staffed_weapon_guild } } }
 		else = { add = pp_pb_now_weapon_factory }
 		multiply = pp_pb_control
 		multiply = 12
@@ -19222,6 +19552,8 @@ pp_pb_weapon_factory = {
 			value = 1
 			if = { limit = { has_building = building_type:weapon_factory } add = { value = "location_building_level(building_type:weapon_factory)" multiply = 0.079 } }
 			if = { limit = { has_building = building_type:weapon_manufactory } add = { value = "location_building_level(building_type:weapon_manufactory)" multiply = 0.079 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:weapon_workshop } add = { value = "location_building_level(building_type:weapon_workshop)" multiply = 0.079 } add = -0.2 }
+			else_if = { limit = { has_building = building_type:weapon_guild } add = { value = "location_building_level(building_type:weapon_guild)" multiply = 0.079 } add = -0.1 }
 			min = 0.1
 		}
 		divide = {
@@ -19386,6 +19718,7 @@ pp_pb_weapon_manufactory = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:weapon_workshop } if = { limit = { has_building = building_type:weapon_manufactory } add = pp_pb_now_weapon_manufactory subtract = pp_pb_now_weapon_workshop } else = { add = { value = pp_pb_est_weapon_manufactory subtract = pp_pb_est_weapon_workshop multiply = pp_pb_staffed_weapon_workshop } } }
+		else_if = { limit = { has_building = building_type:weapon_guild } if = { limit = { has_building = building_type:weapon_manufactory } add = pp_pb_now_weapon_manufactory subtract = pp_pb_now_weapon_guild } else = { add = { value = pp_pb_est_weapon_manufactory subtract = pp_pb_est_weapon_guild multiply = pp_pb_staffed_weapon_guild } } }
 		else = { add = pp_pb_now_weapon_manufactory }
 		multiply = pp_pb_control
 		multiply = 12
@@ -19393,6 +19726,7 @@ pp_pb_weapon_manufactory = {
 			value = 1
 			if = { limit = { has_building = building_type:weapon_manufactory } add = { value = "location_building_level(building_type:weapon_manufactory)" multiply = 0.079 } }
 			if = { limit = { has_building = building_type:weapon_workshop } add = { value = "location_building_level(building_type:weapon_workshop)" multiply = 0.079 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:weapon_guild } add = { value = "location_building_level(building_type:weapon_guild)" multiply = 0.079 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {
@@ -19556,8 +19890,8 @@ pp_pb_wheat_model_farm = {
 			value = 1
 			if = { limit = { has_building = building_type:wheat_model_farm } add = { value = "location_building_level(building_type:wheat_model_farm)" multiply = 0.016 } }
 			if = { limit = { has_building = building_type:wheat_rotations } add = { value = "location_building_level(building_type:wheat_rotations)" multiply = 0.016 } add = -0.4 }
-			else_if = { limit = { has_building = building_type:wheat_farmstead } add = { value = "location_building_level(building_type:wheat_farmstead)" multiply = 0.016 } add = -0.4 }
-			else_if = { limit = { has_building = building_type:wheat_farm } add = { value = "location_building_level(building_type:wheat_farm)" multiply = 0.016 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:wheat_farmstead } add = { value = "location_building_level(building_type:wheat_farmstead)" multiply = 0.016 } add = -0.2 }
+			else_if = { limit = { has_building = building_type:wheat_farm } add = { value = "location_building_level(building_type:wheat_farm)" multiply = 0.016 } add = -0.1 }
 			min = 0.1
 		}
 		divide = {
@@ -19584,7 +19918,7 @@ pp_pb_wheat_rotations = {
 			value = 1
 			if = { limit = { has_building = building_type:wheat_rotations } add = { value = "location_building_level(building_type:wheat_rotations)" multiply = 0.016 } }
 			if = { limit = { has_building = building_type:wheat_farmstead } add = { value = "location_building_level(building_type:wheat_farmstead)" multiply = 0.016 } add = -0.4 }
-			else_if = { limit = { has_building = building_type:wheat_farm } add = { value = "location_building_level(building_type:wheat_farm)" multiply = 0.016 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:wheat_farm } add = { value = "location_building_level(building_type:wheat_farm)" multiply = 0.016 } add = -0.2 }
 			min = 0.1
 		}
 		divide = {

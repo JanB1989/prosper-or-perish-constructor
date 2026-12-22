@@ -87,6 +87,13 @@ def chains(db) -> list[tuple[str, str]]:
     return [(old, name) for name, (_keys, body) in sorted(db.items()) for old in _obsolete(body) if old in db]
 
 
+@pytest.fixture(scope="module")
+def steps(db) -> list[tuple[str, str, int]]:
+    """(earlier tier, upgrade, old levels one new level takes away) down the whole chain, whatever the type names."""
+    direct = {name: tuple(p for p in _obsolete(body) if p in db) for name, (_keys, body) in db.items()}
+    return [(old, name, pw.replaced_levels(name, old, direct)) for name in sorted(db) for old in pw.earlier_tiers(name, direct)]
+
+
 def _obsolete(body: str) -> list[str]:
     found, depth = [], 0
     for line in cp._strip_comments(body).splitlines():
@@ -331,22 +338,32 @@ def _limited(term: str, old: str) -> list[str]:
     return [line for line in term.splitlines() if f"limit = {{ has_building = building_type:{old} }}" in line]
 
 
-def test_an_upgrade_is_priced_at_the_upgrade_price(db, terms, chains):
+def test_an_upgrade_that_skips_tiers_takes_more_levels(steps):
+    """Run f934fde2 (2026-12-22), one level gained in five years: 1 old level gone for the tier below, 2 over one skipped
+    tier, 4 over two (14,200 / 1,181 / 111 cases, exceptions under 1 %), whether the type names every tier or the one below only."""
+    found = {(old, new): k for old, new, k in steps}
+    for pair, k in {("wheat_farm", "wheat_farmstead"): 1, ("wheat_farm", "wheat_rotations"): 2, ("wheat_farm", "wheat_model_farm"): 4,
+                    ("wheat_farmstead", "wheat_model_farm"): 2, ("field_management", "field_management_improved"): 2,
+                    ("ocean_fishery", "offshore_fishery"): 2, ("iron_mine", "iron_mine_deep"): 2, ("cloth_workshop", "cloth_manufactory"): 1}.items():
+        assert found.get(pair) == k, (pair, found.get(pair))
+
+
+def test_an_upgrade_is_priced_at_the_upgrade_price(db, terms, steps):
     """Where the predecessor stands the engine charges (1 + increase_per_level_cost x levels + UPGRADE_PRICE_MODIFIER) x
     the list price (BUILDING_UPGRADE_COST, "Upgrading from <building>: -40%"); the term adds the define to the price
-    factor in that branch."""
+    factor in that branch, a k-th of it where one new level takes k old ones (k - 1 of them are paid in full later)."""
     upgrade = _upgrade()
     assert upgrade < 0
-    wrong = sorted({new for old, new in chains if new in terms and old in terms
-                    and not any(f"add = {pw._n(upgrade)} }}" in line for line in _limited(terms[new], old))})
+    wrong = sorted({new for old, new, k in steps if new in terms and old in terms
+                    and not any(f"add = {pw._n(round(upgrade / k, 5))} }}" in line for line in _limited(terms[new], old))})
     assert not wrong, f"{len(wrong)} upgrades priced at the full list price where the predecessor stands: {wrong}"
 
 
-def test_an_upgrade_counts_its_gain_over_the_level_it_replaces(db, terms, chains):
+def test_an_upgrade_counts_its_gain_over_the_level_it_replaces(db, terms, steps):
     """An upgrade level replaces a predecessor level: where it stands the term takes off the predecessor's recipe as far
     as it is staffed (its own profit where both tiers stand) and its food; never a recipe less a real profit."""
     wrong = set()
-    for old, new in chains:
+    for old, new, _k in steps:
         if new not in terms or old not in terms:
             continue
         lines = " ".join(_limited(terms[new], old))
@@ -424,6 +441,17 @@ def test_a_profit_upgrade_scores_its_gain_at_the_upgrade_price_and_the_next_leve
     assert got == pytest.approx(_score(config, gain, gold, 1 + growth * (2 + 3) + _upgrade()), rel=1e-6)
     alone = ev.value(f"pp_pb_{new}", _ctx({new: (2, 0.4)}))
     assert alone == pytest.approx(_score(config, 0.2 * k + _food(terms[new]) * fw, gold, 1 + growth * 2), rel=1e-6)
+
+
+def test_an_improvement_over_a_skipped_tier_counts_the_land_it_adds(ev, config, terms, db):
+    """Improved fields over first-step fields: one level of 20 for two of 10, so no land until the free room is built up
+    again. Never the full land of a fresh level (the score before 2026-12-22 took it for a new site)."""
+    new, old, mid = "field_management_improved", "field_management", "field_management_convertible"
+    limited = {name: " ".join(_limited(terms[new], name)) for name in (old, mid)}
+    assert "pp_land_food_10 " in limited[old] and "pp_land_food_20 " not in limited[old]
+    assert "pp_land_food_5 " in limited[mid]
+    lines = [line for line in terms[new].splitlines() if "pp_land_food_" in line]
+    assert mid in lines[0] and old in lines[1] and lines[1].strip().startswith("else_if") and "pp_land_food_20 " in lines[2]
 
 
 def test_a_crop_tier_scores_its_food_gain_only(ev, config, terms, db):

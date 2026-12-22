@@ -167,6 +167,11 @@ payback = true
 # Groups whose buildings get the term though they make no goods: land improvements count as food ([payback_weight]
 # land_food). Run 80411dfa: with every producer raised and land improvements not, their gold halved.
 payback_groups = ["land_works"]
+# Goods producers of no group that get the term all the same, on their own price (no estate pays a part of it). The
+# labour yards (2026-12-22): they answer dear labour, but without a term they stood at 0-2 points on the build lists
+# while every other producer got up to 200, so 986 levels stood in 1832 of run f934fde2 though they earned 7-20 % a
+# year (all other producers 2 %). Where labour is not dear their recipe loses money and the term is 0.
+payback_alone = ["hired_labor_yard", "rural_daywork_yard", "slave_labor_yard"]
 # Run f8dec246 (2026-12-13) had the factor as plain price / default price. Raw goods sell at about half their default
 # price in a normal market, so the term stayed at half size in a glut: countries with the nobles' mining law
 # (term 10, most of the world) built twice the mines per head of three other runs, mine goods fell to 0.5 of

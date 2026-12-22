@@ -66,5 +66,9 @@ unique_production_methods = {
 	modifier = {
 		local_laborers_desired_pop = 8 # job_room
 	}
+	ai_construct_weight = {
+		value = 0
+		add = pp_pb_hired_labor_yard
+	}
 }
 # <<< eu5-building-pipeline:hired_labor_yard:building

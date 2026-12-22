@@ -100,6 +100,13 @@ def test_water_access_chip_replaces_the_coast_chip_after_river_and_lake():
     assert port.index("pp_port_harbor_ring") < port.index("size = { 20 20 } parentanchor = center")
     for tex in (location_view.SEA_ICON, location_view.WATERWAY_ICON, location_view.INLAND_ICON, location_view.PORT_ICON):
         assert tex in out
+    # vanilla's blockade information (2026-12-22, a player's report): the capacity a blockade needs, what a blockade
+    # does while it lasts, and the blockade icon in the chip and in the tooltip's title
+    water = out[out.index('name = "pp_water_access"'):out.index('name = "pp_port"')]
+    for text in ("BLOCKADE_FORCE_REQUIRED_TT", "GetDescriptionFor('blockade_force_required')", "BLOCKADED_BY_ENEMIES", "GetBlockadeImpact"):
+        assert water.count(text) == 1, text
+    assert water.count(location_view.BLOCKADE_ICON) == 2 and water.count(f"Not({location_view.IS_BLOCKADED})") == 4
+    assert water.count("{") == water.count("}")
     with pytest.raises(ValueError):
         location_view.water_access_chips(out)
 
@@ -161,6 +168,7 @@ def test_sea_only_building_replaces_potential_and_renames_methods():
 def test_built_location_window_shows_water_access_and_port():
     gui = (MOD / "in_game/gui/location_window.gui").read_text(encoding="utf-8-sig")
     assert 'name = "pp_water_access"' in gui and 'name = "pp_port"' in gui
+    assert "BLOCKADE_FORCE_REQUIRED_TT" in gui and "BLOCKADED_BY_ENEMIES" in gui
     assert 'name = "ha1300_native_coast"' not in gui
     assert "# NATURAL HABOUR" not in gui and gui.count("GetHarborCapacityImpactInfo") == 1
     assert not (MOD / coast.SCRIPT_VALUES_PATH).exists()

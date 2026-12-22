@@ -511,11 +511,13 @@ _FRAME = f'background = {{ texture = "[GetClimateFrame({_LOC}.GetClimate)]" }}'
 SEA_ICON = "gfx/interface/icons/location_icons/coastal.dds"
 WATERWAY_ICON = "gfx/interface/topography/pp_river_channel.dds"
 INLAND_ICON = "gfx/interface/icons/location_icons/inland.dds"
+BLOCKADE_ICON = "gfx/interface/icons/location_icons/coastal_blockade.dds"
 PORT_ICON = "gfx/interface/icons/modifier_types/natural_harbor_suitability.dds"
 IS_SEA = f"EqualTo_string({_LOC}.Custom('pp_water_access'), Localize('PP_WATER_SEA_COAST'))"
 IS_WATERWAY = f"EqualTo_string({_LOC}.Custom('pp_water_access'), Localize('PP_WATER_WATERWAY'))"
 IS_INLAND = f"EqualTo_string({_LOC}.Custom('pp_water_access'), Localize('PP_WATER_INLAND'))"
 ALSO_RIVER = f"EqualTo_string({_LOC}.Custom('pp_water_access_river_note'), Localize('PP_WATER_ALSO_RIVER'))"
+IS_BLOCKADED = f"{_LOC}.IsBlockadedByEnemies"
 _COAST_CHIP = re.compile(r'widget = \{\s*name = "ha1300_native_coast".*?(?=widget = \{\s*name = "ha1300_native_river")', re.S)
 # vanilla's natural harbour pie next to the river and sound toll icons; the Port chip carries its tooltip now
 _HARBOR_PIE = re.compile(r'# NATURAL HABOUR\s*widget = \{.*?(?=# (?:RIVER MODIFIER|SOUND TOLL))', re.S)
@@ -534,8 +536,10 @@ _HARBOR_RING = (
 
 
 def _icons(size: str, extra: str = "") -> str:
+    """The water access icon; a blockaded port shows vanilla's blockade icon instead, on the sea and on a waterway."""
+    open_water = tuple((tex, f"And({gate}, Not({IS_BLOCKADED}))") for tex, gate in ((SEA_ICON, IS_SEA), (WATERWAY_ICON, IS_WATERWAY)))
     return " ".join(f'icon = {{ {size} texture = "{tex}" visible = "[{gate}]" {extra}}}'
-                    for tex, gate in ((SEA_ICON, IS_SEA), (WATERWAY_ICON, IS_WATERWAY), (INLAND_ICON, IS_INLAND)))
+                    for tex, gate in (*open_water, (INLAND_ICON, IS_INLAND), (BLOCKADE_ICON, IS_BLOCKADED)))
 
 
 def water_access_chip() -> str:
@@ -553,8 +557,18 @@ def water_access_chip() -> str:
             blockoverride "tooltip_content" {{
                 TooltipTextBlock = {{ blockoverride "text" {{ text = "[{_LOC}.Custom('pp_water_access_help')]" }} }}
                 TooltipTextBlock = {{ visible = "[{ALSO_RIVER}]" blockoverride "text" {{ text = "PP_WATER_ALSO_RIVER" }} }}
+                TooltipStringPairList = {{
+                    visible = "[{IS_BLOCKADED}]"
+                    blockoverride "block_title" {{ text = "BLOCKADED_BY_ENEMIES" }}
+                    textcontext = "[{_LOC}.GetBlockadeImpact]"
+                }}
                 TooltipStringPairList = {{ visible = "[{_LOC}.IsCoastal]" textcontext = "[ShowModifierEffect('coastal')]" }}
                 pp_attribute_view_coast = {{}}
+                TooltipStringPairList = {{
+                    visible = "[{_LOC}.IsCoastal]"
+                    blockoverride "block_title" {{ datacontext = "[{_LOC}]" text = "BLOCKADE_FORCE_REQUIRED_TT" }}
+                    textcontext = "[{_LOC}.GetDescriptionFor('blockade_force_required')]"
+                }}
             }}
         }}
     }}

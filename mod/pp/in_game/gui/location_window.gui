@@ -6106,18 +6106,28 @@ widget = {
             blockoverride "title_text" { text = "[LocationView.GetLocation.Custom('pp_water_access')]" }
             blockoverride "concept_link" { visible = yes text = "[coastal|E]" }
             blockoverride "title_icon" {
-                widget = { using = tooltip_title_icon_size background = { texture = "gfx/interface/icons/pp_harvest/frame_neutral.dds" } icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/location_icons/coastal.dds" visible = "[EqualTo_string(LocationView.GetLocation.Custom('pp_water_access'), Localize('PP_WATER_SEA_COAST'))]" } icon = { using = tooltip_title_icon_size texture = "gfx/interface/topography/pp_river_channel.dds" visible = "[EqualTo_string(LocationView.GetLocation.Custom('pp_water_access'), Localize('PP_WATER_WATERWAY'))]" } icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/location_icons/inland.dds" visible = "[EqualTo_string(LocationView.GetLocation.Custom('pp_water_access'), Localize('PP_WATER_INLAND'))]" } }
+                widget = { using = tooltip_title_icon_size background = { texture = "gfx/interface/icons/pp_harvest/frame_neutral.dds" } icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/location_icons/coastal.dds" visible = "[And(EqualTo_string(LocationView.GetLocation.Custom('pp_water_access'), Localize('PP_WATER_SEA_COAST')), Not(LocationView.GetLocation.IsBlockadedByEnemies))]" } icon = { using = tooltip_title_icon_size texture = "gfx/interface/topography/pp_river_channel.dds" visible = "[And(EqualTo_string(LocationView.GetLocation.Custom('pp_water_access'), Localize('PP_WATER_WATERWAY')), Not(LocationView.GetLocation.IsBlockadedByEnemies))]" } icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/location_icons/inland.dds" visible = "[EqualTo_string(LocationView.GetLocation.Custom('pp_water_access'), Localize('PP_WATER_INLAND'))]" } icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/location_icons/coastal_blockade.dds" visible = "[LocationView.GetLocation.IsBlockadedByEnemies]" } }
             }
             blockoverride "tooltip_content" {
                 TooltipTextBlock = { blockoverride "text" { text = "[LocationView.GetLocation.Custom('pp_water_access_help')]" } }
                 TooltipTextBlock = { visible = "[EqualTo_string(LocationView.GetLocation.Custom('pp_water_access_river_note'), Localize('PP_WATER_ALSO_RIVER'))]" blockoverride "text" { text = "PP_WATER_ALSO_RIVER" } }
+                TooltipStringPairList = {
+                    visible = "[LocationView.GetLocation.IsBlockadedByEnemies]"
+                    blockoverride "block_title" { text = "BLOCKADED_BY_ENEMIES" }
+                    textcontext = "[LocationView.GetLocation.GetBlockadeImpact]"
+                }
                 TooltipStringPairList = { visible = "[LocationView.GetLocation.IsCoastal]" textcontext = "[ShowModifierEffect('coastal')]" }
                 pp_attribute_view_coast = {}
+                TooltipStringPairList = {
+                    visible = "[LocationView.GetLocation.IsCoastal]"
+                    blockoverride "block_title" { datacontext = "[LocationView.GetLocation]" text = "BLOCKADE_FORCE_REQUIRED_TT" }
+                    textcontext = "[LocationView.GetLocation.GetDescriptionFor('blockade_force_required')]"
+                }
             }
         }
     }
         background = { texture = "gfx/interface/icons/pp_harvest/frame_neutral.dds" }
-        icon = { size = { 30 30 } texture = "gfx/interface/icons/location_icons/coastal.dds" visible = "[EqualTo_string(LocationView.GetLocation.Custom('pp_water_access'), Localize('PP_WATER_SEA_COAST'))]" } icon = { size = { 30 30 } texture = "gfx/interface/topography/pp_river_channel.dds" visible = "[EqualTo_string(LocationView.GetLocation.Custom('pp_water_access'), Localize('PP_WATER_WATERWAY'))]" } icon = { size = { 30 30 } texture = "gfx/interface/icons/location_icons/inland.dds" visible = "[EqualTo_string(LocationView.GetLocation.Custom('pp_water_access'), Localize('PP_WATER_INLAND'))]" }
+        icon = { size = { 30 30 } texture = "gfx/interface/icons/location_icons/coastal.dds" visible = "[And(EqualTo_string(LocationView.GetLocation.Custom('pp_water_access'), Localize('PP_WATER_SEA_COAST')), Not(LocationView.GetLocation.IsBlockadedByEnemies))]" } icon = { size = { 30 30 } texture = "gfx/interface/topography/pp_river_channel.dds" visible = "[And(EqualTo_string(LocationView.GetLocation.Custom('pp_water_access'), Localize('PP_WATER_WATERWAY')), Not(LocationView.GetLocation.IsBlockadedByEnemies))]" } icon = { size = { 30 30 } texture = "gfx/interface/icons/location_icons/inland.dds" visible = "[EqualTo_string(LocationView.GetLocation.Custom('pp_water_access'), Localize('PP_WATER_INLAND'))]" } icon = { size = { 30 30 } texture = "gfx/interface/icons/location_icons/coastal_blockade.dds" visible = "[LocationView.GetLocation.IsBlockadedByEnemies]" }
     }
 widget = {
         name = "pp_port"

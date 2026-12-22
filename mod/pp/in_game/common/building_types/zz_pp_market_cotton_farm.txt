@@ -19,7 +19,7 @@ obsolete = cotton_farm
 build_time = workshop_build_time
 construction_demand = workshop_construction
 ai_forbid_shutdown = no
-important_for_AI = yes
+important_for_AI = no
 
 # Sites (2026-12-10, Jan: location attributes only, no region and no owner rule): the raw material (its
 # Resource Sites come with it), and what this tier and the tiers below it add (pp_<building>_new_sites,

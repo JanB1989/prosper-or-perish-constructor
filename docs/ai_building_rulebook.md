@@ -914,10 +914,11 @@ sites in location order, then draws towns, and stops at the first site that does
 kept and its sites are rated for the list. Below 0: the whole market is dropped for that type until the next year, however
 good the sites behind it are. Shut sites (2.5b, the margin gate) score 0 and are walked past.
 
-`important_for_AI = yes` in the building type has one effect: a negative site no longer ends the walk. The finalize pass
-`site_scan.py` writes it into every building that carries a payback term (`payback_weight.py`), and turns a blueprint's
-`no` into `yes`. Test games from the saves of run f934fde2 with the term's fixes and 2.5b, with the flag against without:
-2-7 % more list entries; about one second a game year.
+`important_for_AI = yes` in the building type has one effect: a negative site no longer ends the walk. Tried on all 243 buildings
+with a payback term and taken out the same day (2026-12-22): the lists get 2-7 % longer, but 20 years on nothing moves (nine games
+with it against six without, all with the term's fixes and 2.5b: return on workshops, mines and mills +1.5 % +-5.7, gold built
++0.5 % +-2.4, people -0.8 % +-0.9, location tax -1.5 % +-2.5; more land improvements, less craft), and it costs about a second a
+game year.
 
 Kept markets are not rated whole either: every site that scores above 0 but below the best so far uses up a budget the size
 of the country's same-type cap (1 for a country under 100 locations, + 1 per 600 gold), and the walk ends when it is spent.

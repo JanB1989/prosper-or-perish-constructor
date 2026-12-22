@@ -20,7 +20,7 @@ location_potential = {
 }
 construction_demand = mercury_patio_construction
 ai_forbid_shutdown = no
-important_for_AI = yes
+important_for_AI = no
 
 unique_production_methods = {
     pp_marble_quarry_base_marble = {

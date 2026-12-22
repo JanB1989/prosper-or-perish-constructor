@@ -99,6 +99,11 @@ def test_country_tooltips_top_goods_skip_offset():
     gui = _mod(tool.INTERNAL_GOODS_GUI)
     rows = gui[gui.index(f"type {tool.GOODS_TEXT_LIST} = TooltipListBase"):]
     assert "ignoreinvisible = yes" in rows and "fixedgridbox" not in rows and "TooltipStringPairListFixedContent" not in rows
+    # no row takes its width from the table it widens (the open tooltip grew without end, 2026-12-22): the scroll area
+    # follows its rows in height only, the rows expand to the list
+    assert "GetTableWidth" not in rows and "dynamicgridbox" not in rows
+    assert "autoresize_axis = vertical" in rows and "set_parent_dimension_to_minimum = height" in rows
+    assert re.search(r"layoutpolicy_horizontal = expanding\n[ \t]*size = \{ -1 30 \}", rows)
     assert tool.TEXT_LIST_HIDDEN == ("offset",)
     assert "visible = \"[Not(StringContains(StringViewPair.GetLeft.GetString, Localize('offset')))]\"" in rows
     names = {}

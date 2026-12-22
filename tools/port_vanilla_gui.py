@@ -995,17 +995,25 @@ def _type_body(text: str, name: str) -> str:
 
 
 def goods_text_list(pair_lists: str) -> str:
-    """Vanilla's TooltipScrolledStringPairList without the rows of TEXT_LIST_HIDDEN: its rows sit in a dynamicgridbox
-    that skips invisible items (vanilla's fixedgridbox would keep an empty row)."""
+    """Vanilla's TooltipScrolledStringPairList without the rows of TEXT_LIST_HIDDEN: its rows sit in a vbox that skips
+    invisible items (vanilla's fixedgridbox would keep an empty row), laid out as vanilla's TooltipDebugStringPairList
+    does it: the scroll area follows its content in height only and the rows expand to the list's width. Rows as wide
+    as AutoTableWidth.GetTableWidth, as in the fixedgridbox, count towards the width that function reads: the open
+    tooltip grew to the right without end (Jan, 2026-12-22)."""
     rows = _type_body(pair_lists, "TooltipStringPairListFixedContent")
     what = "vanilla TooltipStringPairListFixedContent"
     rows = _once(r"^\t\taddcolumn = [^\n]*\n\t\taddrow = \d+\n\t\tsetitemsizefromcell = no\n",
-                 lambda m: "\t\tignoreinvisible = yes\n", rows, what)
+                 lambda m: ("\t\tlayoutpolicy_horizontal = expanding\n\t\tset_parent_dimension_to_minimum = height\n"
+                            "\t\tignoreinvisible = yes\n"), rows, what)
     hidden = _any_of([f"StringContains(StringViewPair.GetLeft.GetString, Localize('{key}'))" for key in TEXT_LIST_HIDDEN])
-    rows = _once(r"^\t\t\twidget = \{\n", lambda m: f'{m.group(0)}\t\t\t\tvisible = "[Not({hidden})]"\n', rows, what)
+    rows = _once(r"^\t\t\twidget = \{\n\t\t\t\tsize = \"\[ToVector2f\(AutoTableWidth\.GetTableWidth, '\(float\)(\d+)'\)\]\"\n",
+                 lambda m: (f'\t\t\twidget = {{\n\t\t\t\tvisible = "[Not({hidden})]"\n\t\t\t\tlayoutpolicy_horizontal = expanding\n'
+                            f"\t\t\t\tsize = {{ -1 {m.group(1)} }}\n"), rows, what)
+    body = _type_body(pair_lists, "TooltipScrolledStringPairList")
+    what = "vanilla TooltipScrolledStringPairList"
+    body = _once(r"^([ \t]*)TooltipListScrollArea = \{\n", lambda m: f"{m.group(0)}{m.group(1)}\tautoresize_axis = vertical\n", body, what)
     body = _once(r"^([ \t]*)TooltipStringPairListFixedContent = \{\}\n",
-                 lambda m: f"{m.group(1)}dynamicgridbox = {{\n{_indent(rows, len(m.group(1)) - 1)}{m.group(1)}}}\n",
-                 _type_body(pair_lists, "TooltipScrolledStringPairList"), "vanilla TooltipScrolledStringPairList")
+                 lambda m: f"{m.group(1)}vbox = {{\n{_indent(rows, len(m.group(1)) - 1)}{m.group(1)}}}\n", body, what)
     return (f"\ttype {GOODS_TEXT_LIST} = TooltipListBase {{ # PP: vanilla TooltipScrolledStringPairList, rows without "
             f"{', '.join(TEXT_LIST_HIDDEN)}\n{body}\t}}\n")
 

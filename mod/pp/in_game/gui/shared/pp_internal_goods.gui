@@ -91,10 +91,13 @@ types PPInternalGoods {
 		}
 
 		TooltipListScrollArea = {
+			autoresize_axis = vertical
 			visible = "[And(HasStringPairListContext(PdxGuiWidget.Self), DataModelHasItems(StringPairList.GetRows))]"
 
 			blockoverride "scrollarea_content" {
-				dynamicgridbox = {
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					set_parent_dimension_to_minimum = height
 					ignoreinvisible = yes
 
 					block "stringpair_datamodel" {
@@ -103,7 +106,8 @@ types PPInternalGoods {
 					item = {
 						widget = {
 							visible = "[Not(StringContains(StringViewPair.GetLeft.GetString, Localize('offset')))]"
-							size = "[ToVector2f(AutoTableWidth.GetTableWidth, '(float)30')]"
+							layoutpolicy_horizontal = expanding
+							size = { -1 30 }
 							background = {
 								visible = "[IsOdd_int32(PdxGuiWidget.GetIndexInDataModel)]"
 								using = tooltip_table_field_texture

@@ -1407,6 +1407,8 @@ not building a navy should hurt. All numbers sized by replay on run ff42658a, no
   run ff42658a, 1602 / 1702 / 1802: ports England 12 / 17 / 33, Venice 33 / 60 / 149, Korea 7 / 37 / 92; sea routes England 7-8 / 7 /
   6, coastal 3 / 3 / 9; the four presence advances together 0-3 for England, 0 for Venice. No weight on ship types: presence
   per gold of upkeep is flat (light ship 0.18 / 0.18 / 0.17 / 0.20 in ages 3 to 6, heavy 0.05), and so are hull and guns.
+  In game (three years from run ff42658a's 1602 save): England went straight up the line to the port advance, Venice held it and
+  the coastal routes by 1605, inland realms picked as in the run.
 
 ## Ship Build Price (2026-11-30, Jan)
 

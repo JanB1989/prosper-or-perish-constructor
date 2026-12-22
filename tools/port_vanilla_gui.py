@@ -109,7 +109,8 @@ PANEL_WIDTH_VARIABLE = "pp_panel_width"
 BUILD_PAYBACK_MIN_PROFIT = 0.05   # profit per level per month counted at least this in the band key (no division by 0)
 # the mod's internal goods: accounting goods pinned at their price floor that no one trades or consumes (in_game/common/
 # goods/pp_goods_*.txt). The market, the goods ledger, the markets ledger's surplus/demand icons and the trade-order
-# goods picker skip them; tooltips, building panels and production methods still show them.
+# goods picker skip them; building panels, production methods and most tooltips still show them (the country's top
+# goods lists hide offset, INTERNAL_GOODS_TEXT_LISTS).
 INTERNAL_GOODS = ("offset", "logistics", "local_food", "province_food_sales", "pp_alms", "pp_tavern_fare", "pp_tavern_sales")
 INTERNAL_GOODS_TEMPLATE = "pp_hide_internal_goods"
 INTERNAL_GOODS_GUI = "shared/pp_internal_goods.gui"
@@ -167,6 +168,15 @@ INTERNAL_GOODS_ICONS: dict[str, tuple[str, ...]] = {
 INTERNAL_GOODS_TABLES: dict[str, tuple[str, ...]] = {
     "shared/market_tooltips.gui": ("Market.GetHighestProducedGoods", "Market.GetHighestLocalDemandGoods"),
 }
+# file -> text getters of goods lists the engine hands over as finished text rows ("Offset (16.10%)", the amount): no
+# Goods to ask, so a row is hidden by the good's name. Only offset (Jan, 2026-12-22): it is bookkeeping, the other
+# internal goods stand for food, transport and sales the country makes. The shares stay shares of the whole tax base.
+INTERNAL_GOODS_TEXT_LISTS: dict[str, tuple[str, ...]] = {
+    "shared/country_tooltips.gui": ("Country.GetTaxBaseGoodsInfo", "Country.GetWealthGoodsInfo"),
+}
+TEXT_LIST_HIDDEN = ("offset",)
+GOODS_TEXT_LIST = "pp_GoodsScrolledStringPairList"
+PAIR_LIST_TYPES = Path("in_game/gui/cooltip_types.gui")
 # the goods table column the tables use instead of vanilla's TooltipTableColumn (main_menu_cooltip_types.gui)
 GOODS_TABLE_COLUMN = "pp_GoodsMarketTableColumn"
 COOLTIP_TYPES = Path("main_menu/gui/shared/main_menu_cooltip_types.gui")
@@ -975,7 +985,32 @@ def goods_table_column(cooltips: str) -> str:
             f"{_indent(rows, 2)}\t\t\t}}\n\t\t}}\n\t}}\n")
 
 
-def internal_goods_gui(cooltips: str) -> str:
+def _type_body(text: str, name: str) -> str:
+    """The body of a vanilla ``type name = ... {``, its lines as they stand."""
+    found = list(re.finditer(rf"(?m)^\ttype {name} = \w+ \{{\n", text))
+    if len(found) != 1:
+        raise ValueError(f"vanilla {name}: expected 1 type, found {len(found)}")
+    end = _block_end(text, found[0].end() - 2)
+    return text[found[0].end():text.rindex("\n", 0, end) + 1]
+
+
+def goods_text_list(pair_lists: str) -> str:
+    """Vanilla's TooltipScrolledStringPairList without the rows of TEXT_LIST_HIDDEN: its rows sit in a dynamicgridbox
+    that skips invisible items (vanilla's fixedgridbox would keep an empty row)."""
+    rows = _type_body(pair_lists, "TooltipStringPairListFixedContent")
+    what = "vanilla TooltipStringPairListFixedContent"
+    rows = _once(r"^\t\taddcolumn = [^\n]*\n\t\taddrow = \d+\n\t\tsetitemsizefromcell = no\n",
+                 lambda m: "\t\tignoreinvisible = yes\n", rows, what)
+    hidden = _any_of([f"StringContains(StringViewPair.GetLeft.GetString, Localize('{key}'))" for key in TEXT_LIST_HIDDEN])
+    rows = _once(r"^\t\t\twidget = \{\n", lambda m: f'{m.group(0)}\t\t\t\tvisible = "[Not({hidden})]"\n', rows, what)
+    body = _once(r"^([ \t]*)TooltipStringPairListFixedContent = \{\}\n",
+                 lambda m: f"{m.group(1)}dynamicgridbox = {{\n{_indent(rows, len(m.group(1)) - 1)}{m.group(1)}}}\n",
+                 _type_body(pair_lists, "TooltipScrolledStringPairList"), "vanilla TooltipScrolledStringPairList")
+    return (f"\ttype {GOODS_TEXT_LIST} = TooltipListBase {{ # PP: vanilla TooltipScrolledStringPairList, rows without "
+            f"{', '.join(TEXT_LIST_HIDDEN)}\n{body}\t}}\n")
+
+
+def internal_goods_gui(cooltips: str, pair_lists: str) -> str:
     """The template every hidden list uses (invisible when the Goods in context is an internal good) and the goods
     table column of the tooltips."""
     hidden = _any_of([f"EqualTo_string(Goods.GetKey, '{key}')" for key in INTERNAL_GOODS])
@@ -984,7 +1019,7 @@ def internal_goods_gui(cooltips: str) -> str:
             "# Needs a Goods context; the lists that use it lay out visible items only (vbox, dynamicgridbox with\n"
             "# ignoreinvisible).\n"
             f"template {INTERNAL_GOODS_TEMPLATE} {{\n\tvisible = \"[Not({hidden})]\"\n}}\n\n"
-            f"types PPInternalGoods {{\n{goods_table_column(cooltips)}}}\n")
+            f"types PPInternalGoods {{\n{goods_table_column(cooltips)}\n{goods_text_list(pair_lists)}}}\n")
 
 
 def _hide_list(text: str, model: str, context: str, what: str) -> str:
@@ -1056,6 +1091,19 @@ def _hide_table(text: str, model: str, what: str) -> str:
         raise ValueError(f"{what}: the table on {model} has no TooltipTableColumn")
     table = table.replace(first, f"DataModelFirst({model}, '(int32){TOP_GOODS + len(INTERNAL_GOODS)}')")
     return text[:opener.start()] + table + text[end:]
+
+
+def _hide_text_rows(text: str, getter: str, what: str) -> str:
+    """Every text-row goods list on ``getter`` as the list type that skips TEXT_LIST_HIDDEN."""
+    found = list(re.finditer(rf'(?m)^[ \t]*textcontext =[ \t]*"\[{re.escape(getter)}\]"\n', text))
+    if not found:
+        raise ValueError(f"{what}: no list on {getter}")
+    for m in reversed(found):
+        opener = list(re.finditer(r"(?m)^[ \t]*(TooltipScrolledStringPairList) = \{\n", text[:m.start()]))[-1]
+        if _block_end(text, text.index("{", opener.start())) < m.end():
+            raise ValueError(f"{what}: the list on {getter} is not a TooltipScrolledStringPairList")
+        text = text[:opener.start(1)] + GOODS_TEXT_LIST + text[opener.end(1):]
+    return text
 
 
 def _stock_months_cell() -> str:
@@ -1228,7 +1276,7 @@ def port_market_columns(text: str, what: str = f"vanilla {MARKET_GOODS}") -> str
 
 
 def port_internal_goods(vanilla: str, rel: str) -> str:
-    """Vanilla goods lists of ``rel`` without the internal goods (INTERNAL_GOODS_LISTS, _ICONS, _TABLES); the market's
+    """Vanilla goods lists of ``rel`` without the internal goods (INTERNAL_GOODS_LISTS, _ICONS, _TABLES, _TEXT_LISTS); the market's
     goods rows also get the readable stockpile column (port_market_stockpile)."""
     what = f"vanilla {rel}"
     t = vanilla
@@ -1238,6 +1286,8 @@ def port_internal_goods(vanilla: str, rel: str) -> str:
         t = _hide_icons(t, model, what)
     for model in INTERNAL_GOODS_TABLES.get(rel, ()):
         t = _hide_table(t, model, what)
+    for getter in INTERNAL_GOODS_TEXT_LISTS.get(rel, ()):
+        t = _hide_text_rows(t, getter, what)
     if rel == MARKET_GOODS:
         t = port_market_columns(port_market_stockpile(t, what), what)
     return t
@@ -2312,9 +2362,9 @@ def ported(vanilla_game: Path, mod_root: Path) -> dict[str, str | None]:
     out[SEARCH_FILTER] = port_select_search_filter(_read(vanilla_game / GUI / SEARCH_FILTER))
     out[EUROPEDIA] = port_europedia(_read(vanilla_game / GUI / EUROPEDIA), _read(mod_root / GUI / EUROPEDIA))
     out[BUILD_LOCATION] = port_build_location(_read(vanilla_game / GUI / BUILD_LOCATION))
-    for rel in {**INTERNAL_GOODS_LISTS, **INTERNAL_GOODS_ICONS, **INTERNAL_GOODS_TABLES}:
+    for rel in {**INTERNAL_GOODS_LISTS, **INTERNAL_GOODS_ICONS, **INTERNAL_GOODS_TABLES, **INTERNAL_GOODS_TEXT_LISTS}:
         out[rel] = port_internal_goods(_read(vanilla_game / GUI / rel), rel)
-    out[INTERNAL_GOODS_GUI] = internal_goods_gui(_read(vanilla_game / COOLTIP_TYPES))
+    out[INTERNAL_GOODS_GUI] = internal_goods_gui(_read(vanilla_game / COOLTIP_TYPES), _read(vanilla_game / PAIR_LIST_TYPES))
     out[LEFT_PANEL] = port_left_panel(_read(vanilla_game / GUI / LEFT_PANEL))
     out[TECH_VIEW] = port_technology_view(_read(vanilla_game / GUI / TECH_VIEW))
     out[ECONOMY_VIEW] = port_economy_view(_read(vanilla_game / GUI / ECONOMY_VIEW))

@@ -21,7 +21,7 @@ def _mod(rel: str) -> str:
 
 def _files() -> list[str]:
     tool = _tool()
-    return [*tool.INTERNAL_GOODS_LISTS, *tool.INTERNAL_GOODS_ICONS, *tool.INTERNAL_GOODS_TABLES]
+    return [*tool.INTERNAL_GOODS_LISTS, *tool.INTERNAL_GOODS_ICONS, *tool.INTERNAL_GOODS_TABLES, *tool.INTERNAL_GOODS_TEXT_LISTS]
 
 
 def test_windows_are_a_fresh_port_of_the_current_vanilla_files():
@@ -29,7 +29,8 @@ def test_windows_are_a_fresh_port_of_the_current_vanilla_files():
     tool = _tool()
     for rel in _files():
         assert _mod(rel) == tool.port_internal_goods(tool._read(_vanilla() / tool.GUI / rel), rel), rel
-    assert _mod(tool.INTERNAL_GOODS_GUI) == tool.internal_goods_gui(tool._read(_vanilla() / tool.COOLTIP_TYPES))
+    assert _mod(tool.INTERNAL_GOODS_GUI) == tool.internal_goods_gui(
+        tool._read(_vanilla() / tool.COOLTIP_TYPES), tool._read(_vanilla() / tool.PAIR_LIST_TYPES))
 
 
 def test_hidden_goods_are_the_mods_goods():
@@ -85,13 +86,38 @@ def test_tooltip_goods_tables_show_five_goods_that_are_not_internal():
     assert 'blockoverride "visibility"' not in column[:column.index("scrollvbox = {")]   # the header stays
 
 
+def test_country_tooltips_top_goods_skip_offset():
+    """The Tax Base and Wealth tooltips' top goods are text rows without a Goods: the row with offset's name goes
+    (2026-12-22, Jan), and no other good's name may contain it."""
+    tool = _tool()
+    text = _mod("shared/country_tooltips.gui")
+    lists = [text[m.start():tool._block_end(text, m.end() - 1)]
+             for m in re.finditer(rf"\b{tool.GOODS_TEXT_LIST} = \{{", text)]
+    getters = [g for block in lists for g in re.findall(r'textcontext =\s*"\[(\S+)\]"', block)]
+    assert sorted(getters) == ["Country.GetTaxBaseGoodsInfo"] * 2 + ["Country.GetWealthGoodsInfo"]
+    assert len(re.findall("GoodsInfo", text)) == len(getters)
+    gui = _mod(tool.INTERNAL_GOODS_GUI)
+    rows = gui[gui.index(f"type {tool.GOODS_TEXT_LIST} = TooltipListBase"):]
+    assert "ignoreinvisible = yes" in rows and "fixedgridbox" not in rows and "TooltipStringPairListFixedContent" not in rows
+    assert tool.TEXT_LIST_HIDDEN == ("offset",)
+    assert "visible = \"[Not(StringContains(StringViewPair.GetLeft.GetString, Localize('offset')))]\"" in rows
+    names = {}
+    for path in [*(_vanilla() / "main_menu/localization/english").glob("goods*.yml"),
+                 *(MOD_ROOT / "main_menu/localization/english").glob("pp_goods*.yml")]:
+        names.update(re.findall(r'(?m)^\s*(\w+):\d*\s*"([^"]*)"', path.read_text(encoding="utf-8-sig")))
+    goods = {key for path in [*(_vanilla() / "in_game/common/goods").glob("*.txt"), *(MOD_ROOT / "in_game/common/goods").glob("*.txt")]
+             for key in re.findall(r"(?m)^\ufeff?(\w+)\s*=\s*\{", path.read_text(encoding="utf-8-sig"))}
+    assert len(goods & set(names)) > 60 and [k for k in goods if names["offset"] in names.get(k, "")] == ["offset"]
+
+
 def test_data_functions_exist_in_the_game():
     used = _calls(_mod(_tool().INTERNAL_GOODS_GUI))
     assert {"GetKey", "EqualTo_string", "Or", "Not"} <= used
     vanilla = set()
     for path in _vanilla().glob("*/gui/**/*.gui"):
         vanilla |= _calls(path.read_text(encoding="utf-8-sig", errors="replace"))
-    assert not sorted(used - vanilla)
+    # StringContains: a global function of the engine vanilla's windows do not use; the location window's modifier list runs on it
+    assert sorted(used - vanilla) == ["StringContains"]
 
 
 def test_braces_balance():

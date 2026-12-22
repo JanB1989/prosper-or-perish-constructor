@@ -75,4 +75,69 @@ types PPInternalGoods {
 			}
 		}
 	}
+
+	type pp_GoodsScrolledStringPairList = TooltipListBase { # PP: vanilla TooltipScrolledStringPairList, rows without offset
+		block "set_textcontext" {
+			ontextcontextchanged = "[SetStringPairListWithTitleFromTextContext(PdxGuiWidget.AccessSelf)]"
+		}
+		datacontext = "[GetAutoTableWidthForWidget(PdxGuiWidget.Self)]"
+		minimumsize = "[AutoTableWidth.GetTableMinimumSize('(float)420', '(float)20', PdxGuiWidget.Self)]"
+
+		blockoverride "block_title" {
+			block "block_title" {
+				visible = "[And(HasStringPairListContext(PdxGuiWidget.Self), StringPairList.GetTitle.IsStringViewNotEmptyOrNull)]"
+				text = "[StringPairList.GetTitle.GetStringView]"
+			}
+		}
+
+		TooltipListScrollArea = {
+			visible = "[And(HasStringPairListContext(PdxGuiWidget.Self), DataModelHasItems(StringPairList.GetRows))]"
+
+			blockoverride "scrollarea_content" {
+				dynamicgridbox = {
+					ignoreinvisible = yes
+
+					block "stringpair_datamodel" {
+						datamodel = "[StringPairList.GetRows]"
+					}
+					item = {
+						widget = {
+							visible = "[Not(StringContains(StringViewPair.GetLeft.GetString, Localize('offset')))]"
+							size = "[ToVector2f(AutoTableWidth.GetTableWidth, '(float)30')]"
+							background = {
+								visible = "[IsOdd_int32(PdxGuiWidget.GetIndexInDataModel)]"
+								using = tooltip_table_field_texture
+							}
+							hbox = {
+								margin = { 10 0 }
+								spacing = 10
+								text_single = {
+									autoresize = yes
+									minimumsize = "[AutoTableWidth.GetMinimumSize('(int32)0', PdxGuiWidget.Self)]"
+									layoutpolicy_horizontal = fixed
+									text = "[StringViewPair.GetLeft.GetStringView][AddTextIf(Not(StringViewPair.GetLeft.IsStringViewNotEmptyOrNull), ' ')]"
+								}
+
+								expand = {}
+					
+								text_single = {
+									autoresize = yes
+									minimumsize = "[AutoTableWidth.GetMinimumSize('(int32)1', PdxGuiWidget.Self)]"
+									layoutpolicy_horizontal = fixed
+									align = right
+									text = "[StringViewPair.GetRight.GetStringView][AddTextIf(Not(StringViewPair.GetRight.IsStringViewNotEmptyOrNull), ' ')]"
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		TooltipListEmptyContent = {
+			block "stringpair_datamodel_is_empty" {
+				visible = "[And(HasStringPairListContext(PdxGuiWidget.Self), IsDataModelEmpty(StringPairList.GetRows))]"
+			}
+		}
+	}
 }

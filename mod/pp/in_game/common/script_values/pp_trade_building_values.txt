@@ -57,6 +57,7 @@ pp_merchant_level_weight_marketplace = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_trade_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_town_building_construction
 		}
 		min = 0
 		max = 0.1
@@ -96,6 +97,7 @@ pp_merchant_level_weight_merchants_quarters = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_trade_3 }
 			min = 0.25
 			multiply = 355
+			multiply = pp_pb_price_std_town_building_construction
 		}
 		min = 0
 		max = 0.1
@@ -131,6 +133,7 @@ pp_merchant_level_weight_grand_marketplace = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_trade_5 }
 			min = 0.25
 			multiply = 1030
+			multiply = pp_pb_price_std_town_building_construction
 		}
 		min = 0
 		max = 0.1
@@ -166,6 +169,7 @@ pp_merchant_level_weight_commerce_center = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_trade_6 }
 			min = 0.25
 			multiply = 1550
+			multiply = pp_pb_price_std_town_building_construction
 		}
 		min = 0
 		max = 0.1

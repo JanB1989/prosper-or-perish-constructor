@@ -35,6 +35,144 @@ pp_pb_people_worth = {
 # holds the split between farms, crafts and the rest; it moves crafts between places, not gold between kinds.
 pp_pb_control = { value = local_control multiply = 1.8 }
 
+# What the engine charges here of a building's list price, against the usual order (price_usual): the
+# construction goods' price factor / (1 + build efficiency), both from pp_construction_plan.txt.
+pp_pb_price_mill_manufactory_construction = {
+	value = pp_cplan_cd_manufactory_construction
+	divide = pp_cplan_eff_mill
+	divide = 0.45
+}
+pp_pb_price_mill_mill_construction = {
+	value = pp_cplan_cd_mill_construction
+	divide = pp_cplan_eff_mill
+	divide = 0.45
+}
+pp_pb_price_std_basic_construction_needs = {
+	value = pp_cplan_cd_basic_construction_needs
+	divide = pp_cplan_eff_std
+	divide = 0.45
+}
+pp_pb_price_std_default_construct_building = {
+	value = pp_cplan_cd_default_construct_building
+	divide = pp_cplan_eff_std
+	divide = 0.45
+}
+pp_pb_price_std_farm_constructions = {
+	value = pp_cplan_cd_farm_constructions
+	divide = pp_cplan_eff_std
+	divide = 0.45
+}
+pp_pb_price_std_guild_construction = {
+	value = pp_cplan_cd_guild_construction
+	divide = pp_cplan_eff_std
+	divide = 0.45
+}
+pp_pb_price_std_horse_breeders_construction = {
+	value = pp_cplan_cd_horse_breeders_construction
+	divide = pp_cplan_eff_std
+	divide = 0.45
+}
+pp_pb_price_std_khmer_baray_construction = {
+	value = pp_cplan_cd_khmer_baray_construction
+	divide = pp_cplan_eff_std
+	divide = 0.45
+}
+pp_pb_price_std_maghreb_palm_irrigation_building_construction = {
+	value = pp_cplan_cd_maghreb_palm_irrigation_building_construction
+	divide = pp_cplan_eff_std
+	divide = 0.45
+}
+pp_pb_price_std_manufactory_construction = {
+	value = pp_cplan_cd_manufactory_construction
+	divide = pp_cplan_eff_std
+	divide = 0.45
+}
+pp_pb_price_std_mercury_patio_construction = {
+	value = pp_cplan_cd_mercury_patio_construction
+	divide = pp_cplan_eff_std
+	divide = 0.45
+}
+pp_pb_price_std_mill_construction = {
+	value = pp_cplan_cd_mill_construction
+	divide = pp_cplan_eff_std
+	divide = 0.45
+}
+pp_pb_price_std_plantation_construction = {
+	value = pp_cplan_cd_plantation_construction
+	divide = pp_cplan_eff_std
+	divide = 0.45
+}
+pp_pb_price_std_polders_construction = {
+	value = pp_cplan_cd_polders_construction
+	divide = pp_cplan_eff_std
+	divide = 0.45
+}
+pp_pb_price_std_pp_banjara_tanda_construction = {
+	value = pp_cplan_cd_pp_banjara_tanda_construction
+	divide = pp_cplan_eff_std
+	divide = 0.45
+}
+pp_pb_price_std_pp_caravanserai_construction = {
+	value = pp_cplan_cd_pp_caravanserai_construction
+	divide = pp_cplan_eff_std
+	divide = 0.45
+}
+pp_pb_price_std_pp_carrier_inn_construction = {
+	value = pp_cplan_cd_pp_carrier_inn_construction
+	divide = pp_cplan_eff_std
+	divide = 0.45
+}
+pp_pb_price_std_pp_coastal_shipping_office_construction = {
+	value = pp_cplan_cd_pp_coastal_shipping_office_construction
+	divide = pp_cplan_eff_std
+	divide = 0.45
+}
+pp_pb_price_std_pp_llama_caravan_post_construction = {
+	value = pp_cplan_cd_pp_llama_caravan_post_construction
+	divide = pp_cplan_eff_std
+	divide = 0.45
+}
+pp_pb_price_std_pp_oasis_caravan_station_construction = {
+	value = pp_cplan_cd_pp_oasis_caravan_station_construction
+	divide = pp_cplan_eff_std
+	divide = 0.45
+}
+pp_pb_price_std_pp_river_boatmen_yard_construction = {
+	value = pp_cplan_cd_pp_river_boatmen_yard_construction
+	divide = pp_cplan_eff_std
+	divide = 0.45
+}
+pp_pb_price_std_pp_transport_office_construction = {
+	value = pp_cplan_cd_pp_transport_office_construction
+	divide = pp_cplan_eff_std
+	divide = 0.45
+}
+pp_pb_price_std_pp_yam_station_construction = {
+	value = pp_cplan_cd_pp_yam_station_construction
+	divide = pp_cplan_eff_std
+	divide = 0.45
+}
+pp_pb_price_std_town_building_construction = {
+	value = pp_cplan_cd_town_building_construction
+	divide = pp_cplan_eff_std
+	divide = 0.45
+}
+pp_pb_price_std_victuals_trade_construction = {
+	value = pp_cplan_cd_victuals_trade_construction
+	divide = pp_cplan_eff_std
+	divide = 0.45
+}
+pp_pb_price_std_village_construction = {
+	value = pp_cplan_cd_village_construction
+	divide = pp_cplan_eff_std
+	divide = 0.45
+}
+pp_pb_price_std_workshop_construction = {
+	value = pp_cplan_cd_workshop_construction
+	divide = pp_cplan_eff_std
+	divide = 0.45
+}
+
 # Where a fresh farm level is worth building (2026-12-16, Jan: spread farms to land-rich rural sites): idle
 # peasants and arable land left at the site, and fewer farm levels already standing there.
 pp_pb_site_factor = {
@@ -313,6 +451,7 @@ pp_pb_ablaq_palace = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_textiles_1 }
 			min = 0.25
 			multiply = 210
+			multiply = pp_pb_price_std_guild_construction
 		}
 		min = 0
 		max = 0.1
@@ -422,6 +561,7 @@ pp_pb_alum_quarry = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_mercury_patio_construction
 		}
 		min = 0
 		max = 0.1
@@ -528,6 +668,7 @@ pp_pb_alum_works = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_3 }
 			min = 0.25
 			multiply = 175
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -635,6 +776,7 @@ pp_pb_amber_collector = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_basic_construction_needs
 		}
 		min = 0
 		max = 0.1
@@ -738,6 +880,7 @@ pp_pb_amber_diggings = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_3 }
 			min = 0.25
 			multiply = 175
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -805,6 +948,7 @@ pp_pb_apothecary = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_learned_crafts_1 }
 			min = 0.25
 			multiply = 210
+			multiply = pp_pb_price_std_guild_construction
 		}
 		min = 0
 		max = 0.1
@@ -927,6 +1071,7 @@ pp_pb_beer_workshop = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_drink_2 }
 			min = 0.25
 			multiply = 605
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -991,6 +1136,7 @@ pp_pb_bog_iron_smelter = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_basic_construction_needs
 		}
 		min = 0
 		max = 0.1
@@ -1067,6 +1213,7 @@ pp_pb_bog_iron_smelter_blast_furnace = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_7 }
 			min = 0.25
 			multiply = 355
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -1142,6 +1289,7 @@ pp_pb_bog_iron_smelter_coke_blast_furnace = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_9 }
 			min = 0.25
 			multiply = 1030
+			multiply = pp_pb_price_std_manufactory_construction
 		}
 		min = 0
 		max = 0.1
@@ -1262,6 +1410,7 @@ pp_pb_brewery = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_drink_1 }
 			min = 0.25
 			multiply = 210
+			multiply = pp_pb_price_std_guild_construction
 		}
 		min = 0
 		max = 0.1
@@ -1367,6 +1516,7 @@ pp_pb_brewery_manufactory = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_drink_4 }
 			min = 0.25
 			multiply = 1030
+			multiply = pp_pb_price_std_manufactory_construction
 		}
 		min = 0
 		max = 0.1
@@ -1468,6 +1618,7 @@ pp_pb_brewery_mill = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mills_4 }
 			min = 0.25
 			multiply = 1550
+			multiply = pp_pb_price_mill_mill_construction
 		}
 		min = 0
 		max = 0.1
@@ -1491,6 +1642,7 @@ pp_pb_bund = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_4 }
 			min = 0.25
 			multiply = 605
+			multiply = pp_pb_price_std_village_construction
 		}
 		min = 0
 		max = 0.1
@@ -1602,6 +1754,7 @@ pp_pb_camel_herders = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_basic_construction_needs
 		}
 		min = 0
 		max = 0.1
@@ -1706,6 +1859,7 @@ pp_pb_camel_stud = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_2 }
 			min = 0.25
 			multiply = 175
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -1821,6 +1975,7 @@ pp_pb_cannon_foundry = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_arms_5 }
 			min = 0.25
 			multiply = 1030
+			multiply = pp_pb_price_std_mill_construction
 		}
 		min = 0
 		max = 0.1
@@ -1934,6 +2089,7 @@ pp_pb_cannon_maker = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_arms_3 }
 			min = 0.25
 			multiply = 420
+			multiply = pp_pb_price_std_guild_construction
 		}
 		min = 0
 		max = 0.1
@@ -2037,6 +2193,7 @@ pp_pb_cannon_workshop = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_arms_4 }
 			min = 0.25
 			multiply = 605
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -2155,6 +2312,7 @@ pp_pb_cannons_factory = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mills_4 }
 			min = 0.25
 			multiply = 1550
+			multiply = pp_pb_price_mill_mill_construction
 		}
 		min = 0
 		max = 0.1
@@ -2237,6 +2395,7 @@ pp_pb_carrier_inn = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_carriers_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_pp_carrier_inn_construction
 		}
 		min = 0
 		max = 0.1
@@ -2260,6 +2419,7 @@ pp_pb_cattle_farm = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_village_construction
 		}
 		min = 0
 		max = 0.1
@@ -2286,6 +2446,7 @@ pp_pb_cattle_farmstead = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_2 }
 			min = 0.25
 			multiply = 175
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -2315,6 +2476,7 @@ pp_pb_cattle_model_farm = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_6 }
 			min = 0.25
 			multiply = 420
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -2342,6 +2504,7 @@ pp_pb_cattle_rotations = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_3 }
 			min = 0.25
 			multiply = 280
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -2420,6 +2583,7 @@ pp_pb_charcoal_maker = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_guild_construction
 		}
 		min = 0
 		max = 0.1
@@ -2498,6 +2662,7 @@ pp_pb_chili_plantation = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_plantations_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_basic_construction_needs
 		}
 		min = 0
 		max = 0.1
@@ -2606,6 +2771,7 @@ pp_pb_cinnabar_pit = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_mercury_patio_construction
 		}
 		min = 0
 		max = 0.1
@@ -2677,6 +2843,7 @@ pp_pb_clay_pit = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_basic_construction_needs
 		}
 		min = 0
 		max = 0.1
@@ -2770,6 +2937,7 @@ pp_pb_clay_washmill = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_3 }
 			min = 0.25
 			multiply = 175
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -2848,6 +3016,7 @@ pp_pb_cloth_guild = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_textiles_1 }
 			min = 0.25
 			multiply = 210
+			multiply = pp_pb_price_std_guild_construction
 		}
 		min = 0
 		max = 0.1
@@ -2954,6 +3123,7 @@ pp_pb_cloth_manufactory = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_textiles_3 }
 			min = 0.25
 			multiply = 1030
+			multiply = pp_pb_price_std_guild_construction
 		}
 		min = 0
 		max = 0.1
@@ -3034,6 +3204,7 @@ pp_pb_cloth_workshop = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_textiles_2 }
 			min = 0.25
 			multiply = 605
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -3122,6 +3293,7 @@ pp_pb_clove_grove = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_plantations_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_basic_construction_needs
 		}
 		min = 0
 		max = 0.1
@@ -3219,6 +3391,7 @@ pp_pb_coal_mine = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_2 }
 			min = 0.25
 			multiply = 140
+			multiply = pp_pb_price_std_mercury_patio_construction
 		}
 		min = 0
 		max = 0.1
@@ -3310,6 +3483,7 @@ pp_pb_coal_mine_improved = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_5 }
 			min = 0.25
 			multiply = 280
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -3397,6 +3571,7 @@ pp_pb_coal_mine_revolutions = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_8 }
 			min = 0.25
 			multiply = 420
+			multiply = pp_pb_price_std_manufactory_construction
 		}
 		min = 0
 		max = 0.1
@@ -3482,6 +3657,7 @@ pp_pb_coastal_shipping_office = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_carriers_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_pp_coastal_shipping_office_construction
 		}
 		min = 0
 		max = 0.1
@@ -3584,6 +3760,7 @@ pp_pb_cocoa_grove = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_plantations_2 }
 			min = 0.25
 			multiply = 140
+			multiply = pp_pb_price_std_basic_construction_needs
 		}
 		min = 0
 		max = 0.1
@@ -3686,6 +3863,7 @@ pp_pb_coffee_grove = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_plantations_2 }
 			min = 0.25
 			multiply = 140
+			multiply = pp_pb_price_std_basic_construction_needs
 		}
 		min = 0
 		max = 0.1
@@ -3948,6 +4126,7 @@ pp_pb_cookshop = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_food_stores_2 }
 			min = 0.25
 			multiply = 85
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -4079,6 +4258,7 @@ pp_pb_copper_mine = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_mercury_patio_construction
 		}
 		min = 0
 		max = 0.1
@@ -4204,6 +4384,7 @@ pp_pb_copper_mine_adit = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_3 }
 			min = 0.25
 			multiply = 175
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -4344,6 +4525,7 @@ pp_pb_copper_mine_deep = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_5 }
 			min = 0.25
 			multiply = 280
+			multiply = pp_pb_price_std_manufactory_construction
 		}
 		min = 0
 		max = 0.1
@@ -4434,6 +4616,7 @@ pp_pb_cotton_farm = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_plantations_2 }
 			min = 0.25
 			multiply = 140
+			multiply = pp_pb_price_std_basic_construction_needs
 		}
 		min = 0
 		max = 0.1
@@ -4551,6 +4734,7 @@ pp_pb_distiller_manufactory = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_drink_4 }
 			min = 0.25
 			multiply = 1030
+			multiply = pp_pb_price_std_manufactory_construction
 		}
 		min = 0
 		max = 0.1
@@ -4664,6 +4848,7 @@ pp_pb_distiller_mill = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mills_4 }
 			min = 0.25
 			multiply = 1550
+			multiply = pp_pb_price_mill_mill_construction
 		}
 		min = 0
 		max = 0.1
@@ -4769,6 +4954,7 @@ pp_pb_distillers_guild = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_drink_1 }
 			min = 0.25
 			multiply = 210
+			multiply = pp_pb_price_std_guild_construction
 		}
 		min = 0
 		max = 0.1
@@ -4876,6 +5062,7 @@ pp_pb_distillers_workshop = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_drink_2 }
 			min = 0.25
 			multiply = 605
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -4976,6 +5163,7 @@ pp_pb_drift_net_fishery = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_5 }
 			min = 0.25
 			multiply = 355
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -5060,6 +5248,7 @@ pp_pb_dye_plantation = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_plantations_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_basic_construction_needs
 		}
 		min = 0
 		max = 0.1
@@ -5132,6 +5321,7 @@ pp_pb_dyes_guild = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_learned_crafts_1 }
 			min = 0.25
 			multiply = 210
+			multiply = pp_pb_price_std_guild_construction
 		}
 		min = 0
 		max = 0.1
@@ -5204,6 +5394,7 @@ pp_pb_dyes_mill = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mills_4 }
 			min = 0.25
 			multiply = 1550
+			multiply = pp_pb_price_mill_manufactory_construction
 		}
 		min = 0
 		max = 0.1
@@ -5278,6 +5469,7 @@ pp_pb_dyes_workshop = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_learned_crafts_3 }
 			min = 0.25
 			multiply = 420
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -5354,6 +5546,7 @@ pp_pb_dyesworks = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_learned_crafts_5 }
 			min = 0.25
 			multiply = 1030
+			multiply = pp_pb_price_std_manufactory_construction
 		}
 		min = 0
 		max = 0.1
@@ -5423,6 +5616,7 @@ pp_pb_elephant_kraal = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_forest_works_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_basic_construction_needs
 		}
 		min = 0
 		max = 0.1
@@ -5521,6 +5715,7 @@ pp_pb_enclosed_sheep_walks = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_4 }
 			min = 0.25
 			multiply = 350
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -5622,6 +5817,7 @@ pp_pb_engineered_brine_saltworks = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_3 }
 			min = 0.25
 			multiply = 175
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -5699,6 +5895,7 @@ pp_pb_fiber_crops_farm = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_plantations_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_farm_constructions
 		}
 		min = 0
 		max = 0.1
@@ -5772,6 +5969,7 @@ pp_pb_fiber_dressing_yard = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_plantations_3 }
 			min = 0.25
 			multiply = 175
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -5795,6 +5993,7 @@ pp_pb_field_drainage = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_3 }
 			min = 0.25
 			multiply = 535
+			multiply = pp_pb_price_std_village_construction
 		}
 		min = 0
 		max = 0.1
@@ -5818,6 +6017,7 @@ pp_pb_field_management = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_9 }
 			min = 0.25
 			multiply = 1470
+			multiply = pp_pb_price_std_village_construction
 		}
 		min = 0
 		max = 0.1
@@ -5843,6 +6043,7 @@ pp_pb_field_management_convertible = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_10 }
 			min = 0.25
 			multiply = 1680
+			multiply = pp_pb_price_std_village_construction
 		}
 		min = 0
 		max = 0.1
@@ -5870,6 +6071,7 @@ pp_pb_field_management_improved = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_13 }
 			min = 0.25
 			multiply = 2430
+			multiply = pp_pb_price_std_village_construction
 		}
 		min = 0
 		max = 0.1
@@ -5980,6 +6182,7 @@ pp_pb_fine_cloth_guild = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_textiles_1 }
 			min = 0.25
 			multiply = 210
+			multiply = pp_pb_price_std_guild_construction
 		}
 		min = 0
 		max = 0.1
@@ -6087,6 +6290,7 @@ pp_pb_fine_cloth_manufactory = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_textiles_3 }
 			min = 0.25
 			multiply = 1030
+			multiply = pp_pb_price_std_guild_construction
 		}
 		min = 0
 		max = 0.1
@@ -6182,6 +6386,7 @@ pp_pb_fine_cloth_mill = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mills_4 }
 			min = 0.25
 			multiply = 1550
+			multiply = pp_pb_price_mill_mill_construction
 		}
 		min = 0
 		max = 0.1
@@ -6294,6 +6499,7 @@ pp_pb_fine_cloth_workshop = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_textiles_2 }
 			min = 0.25
 			multiply = 605
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -6417,6 +6623,7 @@ pp_pb_firearms_factory = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mills_4 }
 			min = 0.25
 			multiply = 1550
+			multiply = pp_pb_price_mill_mill_construction
 		}
 		min = 0
 		max = 0.1
@@ -6537,6 +6744,7 @@ pp_pb_firearms_manufactory = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_arms_5 }
 			min = 0.25
 			multiply = 1030
+			multiply = pp_pb_price_std_manufactory_construction
 		}
 		min = 0
 		max = 0.1
@@ -6694,6 +6902,7 @@ pp_pb_fishing_village = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_village_construction
 		}
 		min = 0
 		max = 0.1
@@ -6838,6 +7047,7 @@ pp_pb_forest_village = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_village_construction
 		}
 		min = 0
 		max = 0.1
@@ -6951,6 +7161,7 @@ pp_pb_fruit_orchard = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_farm_constructions
 		}
 		min = 0
 		max = 0.1
@@ -7018,6 +7229,7 @@ pp_pb_furniture_guild = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_wares_1 }
 			min = 0.25
 			multiply = 210
+			multiply = pp_pb_price_std_guild_construction
 		}
 		min = 0
 		max = 0.1
@@ -7088,6 +7300,7 @@ pp_pb_furniture_manufactory = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_wares_3 }
 			min = 0.25
 			multiply = 1030
+			multiply = pp_pb_price_std_manufactory_construction
 		}
 		min = 0
 		max = 0.1
@@ -7154,6 +7367,7 @@ pp_pb_furniture_mill = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mills_4 }
 			min = 0.25
 			multiply = 1550
+			multiply = pp_pb_price_mill_mill_construction
 		}
 		min = 0
 		max = 0.1
@@ -7222,6 +7436,7 @@ pp_pb_furniture_workshop = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_wares_2 }
 			min = 0.25
 			multiply = 605
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -7332,6 +7547,7 @@ pp_pb_gem_gravel_pit = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_mercury_patio_construction
 		}
 		min = 0
 		max = 0.1
@@ -7438,6 +7654,7 @@ pp_pb_gem_sluice = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_3 }
 			min = 0.25
 			multiply = 175
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -7515,6 +7732,7 @@ pp_pb_glass_guild = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_wares_1 }
 			min = 0.25
 			multiply = 210
+			multiply = pp_pb_price_std_guild_construction
 		}
 		min = 0
 		max = 0.1
@@ -7602,6 +7820,7 @@ pp_pb_glass_mill = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mills_4 }
 			min = 0.25
 			multiply = 1550
+			multiply = pp_pb_price_mill_manufactory_construction
 		}
 		min = 0
 		max = 0.1
@@ -7681,6 +7900,7 @@ pp_pb_glass_workshop = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_wares_2 }
 			min = 0.25
 			multiply = 605
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -7772,6 +7992,7 @@ pp_pb_glassworks = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_wares_3 }
 			min = 0.25
 			multiply = 1030
+			multiply = pp_pb_price_std_manufactory_construction
 		}
 		min = 0
 		max = 0.1
@@ -7877,6 +8098,7 @@ pp_pb_gold_diggings = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_2 }
 			min = 0.25
 			multiply = 140
+			multiply = pp_pb_price_std_mercury_patio_construction
 		}
 		min = 0
 		max = 0.1
@@ -7974,6 +8196,7 @@ pp_pb_gold_stamp_mill = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_5 }
 			min = 0.25
 			multiply = 280
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -8076,6 +8299,7 @@ pp_pb_grange = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_food_stores_1 }
 			min = 0.25
 			multiply = 75
+			multiply = pp_pb_price_std_victuals_trade_construction
 		}
 		min = 0
 		max = 0.1
@@ -8193,6 +8417,7 @@ pp_pb_gun_smith = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_arms_3 }
 			min = 0.25
 			multiply = 420
+			multiply = pp_pb_price_std_guild_construction
 		}
 		min = 0
 		max = 0.1
@@ -8312,6 +8537,7 @@ pp_pb_guns_workshop = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_arms_4 }
 			min = 0.25
 			multiply = 605
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -8379,6 +8605,7 @@ pp_pb_hand_cannon_guild = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_arms_1 }
 			min = 0.25
 			multiply = 210
+			multiply = pp_pb_price_std_guild_construction
 		}
 		min = 0
 		max = 0.1
@@ -8453,6 +8680,7 @@ pp_pb_hired_labor_yard = {
 			value = 1
 			min = 0.25
 			multiply = 170
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -8553,6 +8781,7 @@ pp_pb_horse_breeders = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_forest_works_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_horse_breeders_construction
 		}
 		min = 0
 		max = 0.1
@@ -8660,6 +8889,7 @@ pp_pb_hurdled_sheepcotes = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_2 }
 			min = 0.25
 			multiply = 175
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -8734,6 +8964,7 @@ pp_pb_improved_charcoal_maker = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_9 }
 			min = 0.25
 			multiply = 1030
+			multiply = pp_pb_price_std_guild_construction
 		}
 		min = 0
 		max = 0.1
@@ -8804,6 +9035,7 @@ pp_pb_incense_grove = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_plantations_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_basic_construction_needs
 		}
 		min = 0
 		max = 0.1
@@ -8893,6 +9125,7 @@ pp_pb_inland_saltworks = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_basic_construction_needs
 		}
 		min = 0
 		max = 0.1
@@ -8991,6 +9224,7 @@ pp_pb_iron_foundry = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mills_3 }
 			min = 0.25
 			multiply = 1030
+			multiply = pp_pb_price_std_manufactory_construction
 		}
 		min = 0
 		max = 0.1
@@ -9092,6 +9326,7 @@ pp_pb_iron_mill = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mills_4 }
 			min = 0.25
 			multiply = 1550
+			multiply = pp_pb_price_mill_mill_construction
 		}
 		min = 0
 		max = 0.1
@@ -9187,6 +9422,7 @@ pp_pb_iron_mine = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_2 }
 			min = 0.25
 			multiply = 140
+			multiply = pp_pb_price_std_mercury_patio_construction
 		}
 		min = 0
 		max = 0.1
@@ -9290,6 +9526,7 @@ pp_pb_iron_mine_deep = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_6 }
 			min = 0.25
 			multiply = 315
+			multiply = pp_pb_price_std_manufactory_construction
 		}
 		min = 0
 		max = 0.1
@@ -9397,6 +9634,7 @@ pp_pb_iron_mine_improved = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_4 }
 			min = 0.25
 			multiply = 210
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -9420,6 +9658,7 @@ pp_pb_irrigated_fields = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_7 }
 			min = 0.25
 			multiply = 880
+			multiply = pp_pb_price_std_village_construction
 		}
 		min = 0
 		max = 0.1
@@ -9443,6 +9682,7 @@ pp_pb_irrigation_systems = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_5 }
 			min = 0.25
 			multiply = 675
+			multiply = pp_pb_price_std_village_construction
 		}
 		min = 0
 		max = 0.1
@@ -9513,6 +9753,7 @@ pp_pb_ivory_hunting_camp = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_forest_works_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_basic_construction_needs
 		}
 		min = 0
 		max = 0.1
@@ -9623,6 +9864,7 @@ pp_pb_jewelry_guild = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_wares_1 }
 			min = 0.25
 			multiply = 210
+			multiply = pp_pb_price_std_guild_construction
 		}
 		min = 0
 		max = 0.1
@@ -9646,6 +9888,7 @@ pp_pb_jiangnan_canal_network = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_11 }
 			min = 0.25
 			multiply = 1720
+			multiply = pp_pb_price_std_village_construction
 		}
 		min = 0
 		max = 0.1
@@ -9669,6 +9912,7 @@ pp_pb_jiangnan_hill_terraces = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_14 }
 			min = 0.25
 			multiply = 3735
+			multiply = pp_pb_price_std_village_construction
 		}
 		min = 0
 		max = 0.1
@@ -9692,6 +9936,7 @@ pp_pb_khmer_baray = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_13 }
 			min = 0.25
 			multiply = 2430
+			multiply = pp_pb_price_std_khmer_baray_construction
 		}
 		min = 0
 		max = 0.1
@@ -9758,6 +10003,7 @@ pp_pb_lacquerware_guild = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_wares_1 }
 			min = 0.25
 			multiply = 210
+			multiply = pp_pb_price_std_guild_construction
 		}
 		min = 0
 		max = 0.1
@@ -9820,6 +10066,7 @@ pp_pb_lacquerware_manufactory = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_wares_3 }
 			min = 0.25
 			multiply = 1030
+			multiply = pp_pb_price_std_manufactory_construction
 		}
 		min = 0
 		max = 0.1
@@ -9843,6 +10090,7 @@ pp_pb_land_clearance = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_8 }
 			min = 0.25
 			multiply = 935
+			multiply = pp_pb_price_std_village_construction
 		}
 		min = 0
 		max = 0.1
@@ -9965,6 +10213,7 @@ pp_pb_lead_mine = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_mercury_patio_construction
 		}
 		min = 0
 		max = 0.1
@@ -10081,6 +10330,7 @@ pp_pb_lead_mine_bole_smelting = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_3 }
 			min = 0.25
 			multiply = 175
+			multiply = pp_pb_price_std_manufactory_construction
 		}
 		min = 0
 		max = 0.1
@@ -10193,6 +10443,7 @@ pp_pb_lead_mine_cupola_smelting = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_5 }
 			min = 0.25
 			multiply = 280
+			multiply = pp_pb_price_std_manufactory_construction
 		}
 		min = 0
 		max = 0.1
@@ -10216,6 +10467,7 @@ pp_pb_legume_farm = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_village_construction
 		}
 		min = 0
 		max = 0.1
@@ -10242,6 +10494,7 @@ pp_pb_legume_farmstead = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_2 }
 			min = 0.25
 			multiply = 175
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -10271,6 +10524,7 @@ pp_pb_legume_model_farm = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_6 }
 			min = 0.25
 			multiply = 420
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -10298,6 +10552,7 @@ pp_pb_legume_rotations = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_3 }
 			min = 0.25
 			multiply = 280
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -10439,6 +10694,7 @@ pp_pb_lumber_mill = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_forest_works_2 }
 			min = 0.25
 			multiply = 140
+			multiply = pp_pb_price_std_basic_construction_needs
 		}
 		min = 0
 		max = 0.1
@@ -10572,6 +10828,7 @@ pp_pb_lumber_mill_improved = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_forest_works_5 }
 			min = 0.25
 			multiply = 315
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -10660,6 +10917,7 @@ pp_pb_maghreb_palm_irrigation = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_maghreb_palm_irrigation_building_construction
 		}
 		min = 0
 		max = 0.1
@@ -10683,6 +10941,7 @@ pp_pb_maize_farm = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_village_construction
 		}
 		min = 0
 		max = 0.1
@@ -10709,6 +10968,7 @@ pp_pb_maize_farmstead = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_2 }
 			min = 0.25
 			multiply = 175
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -10738,6 +10998,7 @@ pp_pb_maize_model_farm = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_6 }
 			min = 0.25
 			multiply = 420
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -10765,6 +11026,7 @@ pp_pb_maize_rotations = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_3 }
 			min = 0.25
 			multiply = 280
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -10869,6 +11131,7 @@ pp_pb_managed_cocoa_grove = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_plantations_4 }
 			min = 0.25
 			multiply = 280
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -11011,6 +11274,7 @@ pp_pb_managed_forest_village = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_forest_works_3 }
 			min = 0.25
 			multiply = 175
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -11107,6 +11371,7 @@ pp_pb_managed_pepper_garden = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_plantations_4 }
 			min = 0.25
 			multiply = 280
+			multiply = pp_pb_price_std_basic_construction_needs
 		}
 		min = 0
 		max = 0.1
@@ -11217,6 +11482,7 @@ pp_pb_marble_quarry = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_mercury_patio_construction
 		}
 		min = 0
 		max = 0.1
@@ -11323,6 +11589,7 @@ pp_pb_marble_saw_yard = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_3 }
 			min = 0.25
 			multiply = 175
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -11415,6 +11682,7 @@ pp_pb_market_cotton_farm = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_plantations_4 }
 			min = 0.25
 			multiply = 280
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -11507,6 +11775,7 @@ pp_pb_market_tobacco_farm = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_plantations_4 }
 			min = 0.25
 			multiply = 280
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -11572,6 +11841,7 @@ pp_pb_mason = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mills_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_basic_construction_needs
 		}
 		min = 0
 		max = 0.1
@@ -11595,6 +11865,7 @@ pp_pb_millet_farm = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_village_construction
 		}
 		min = 0
 		max = 0.1
@@ -11621,6 +11892,7 @@ pp_pb_millet_farmstead = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_2 }
 			min = 0.25
 			multiply = 175
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -11650,6 +11922,7 @@ pp_pb_millet_model_farm = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_6 }
 			min = 0.25
 			multiply = 420
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -11677,6 +11950,7 @@ pp_pb_millet_rotations = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_3 }
 			min = 0.25
 			multiply = 280
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -11744,6 +12018,7 @@ pp_pb_naval_supplies_guild = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_arms_1 }
 			min = 0.25
 			multiply = 210
+			multiply = pp_pb_price_std_guild_construction
 		}
 		min = 0
 		max = 0.1
@@ -11815,6 +12090,7 @@ pp_pb_naval_supplies_manufactory = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_arms_5 }
 			min = 0.25
 			multiply = 1030
+			multiply = pp_pb_price_std_manufactory_construction
 		}
 		min = 0
 		max = 0.1
@@ -11882,6 +12158,7 @@ pp_pb_naval_supplies_mill = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mills_4 }
 			min = 0.25
 			multiply = 1550
+			multiply = pp_pb_price_mill_mill_construction
 		}
 		min = 0
 		max = 0.1
@@ -11951,6 +12228,7 @@ pp_pb_naval_supplies_workshop = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_arms_2 }
 			min = 0.25
 			multiply = 355
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -12109,6 +12387,7 @@ pp_pb_net_curing_yard = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_2 }
 			min = 0.25
 			multiply = 175
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -12229,6 +12508,7 @@ pp_pb_nursery_orchard = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_2 }
 			min = 0.25
 			multiply = 175
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -12323,6 +12603,7 @@ pp_pb_ocean_fishery = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_village_construction
 		}
 		min = 0
 		max = 0.1
@@ -12438,6 +12719,7 @@ pp_pb_offshore_fishery = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_7 }
 			min = 0.25
 			multiply = 605
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -12461,6 +12743,7 @@ pp_pb_olive_farm = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_village_construction
 		}
 		min = 0
 		max = 0.1
@@ -12487,6 +12770,7 @@ pp_pb_olive_farmstead = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_2 }
 			min = 0.25
 			multiply = 175
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -12516,6 +12800,7 @@ pp_pb_olive_model_farm = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_6 }
 			min = 0.25
 			multiply = 420
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -12543,6 +12828,7 @@ pp_pb_olive_rotations = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_3 }
 			min = 0.25
 			multiply = 280
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -12566,6 +12852,7 @@ pp_pb_paddy_water_control = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_7 }
 			min = 0.25
 			multiply = 880
+			multiply = pp_pb_price_std_village_construction
 		}
 		min = 0
 		max = 0.1
@@ -12650,6 +12937,7 @@ pp_pb_paper_guild = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_learned_crafts_1 }
 			min = 0.25
 			multiply = 210
+			multiply = pp_pb_price_std_guild_construction
 		}
 		min = 0
 		max = 0.1
@@ -12746,6 +13034,7 @@ pp_pb_paper_manufactory = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_learned_crafts_4 }
 			min = 0.25
 			multiply = 840
+			multiply = pp_pb_price_std_manufactory_construction
 		}
 		min = 0
 		max = 0.1
@@ -12843,6 +13132,7 @@ pp_pb_paper_mill = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mills_4 }
 			min = 0.25
 			multiply = 1550
+			multiply = pp_pb_price_mill_mill_construction
 		}
 		min = 0
 		max = 0.1
@@ -12927,6 +13217,7 @@ pp_pb_paper_workshop = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_learned_crafts_2 }
 			min = 0.25
 			multiply = 355
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -13009,6 +13300,7 @@ pp_pb_pearl_fishery = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_basic_construction_needs
 		}
 		min = 0
 		max = 0.1
@@ -13103,6 +13395,7 @@ pp_pb_pepper_garden = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_plantations_2 }
 			min = 0.25
 			multiply = 140
+			multiply = pp_pb_price_std_basic_construction_needs
 		}
 		min = 0
 		max = 0.1
@@ -13162,6 +13455,7 @@ pp_pb_perfumery = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_learned_crafts_5 }
 			min = 0.25
 			multiply = 1030
+			multiply = pp_pb_price_std_mill_construction
 		}
 		min = 0
 		max = 0.1
@@ -13185,6 +13479,7 @@ pp_pb_polders = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_6 }
 			min = 0.25
 			multiply = 795
+			multiply = pp_pb_price_std_polders_construction
 		}
 		min = 0
 		max = 0.1
@@ -13297,6 +13592,7 @@ pp_pb_pomological_orchard = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_3 }
 			min = 0.25
 			multiply = 280
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -13363,6 +13659,7 @@ pp_pb_porcelain_guild = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_wares_1 }
 			min = 0.25
 			multiply = 210
+			multiply = pp_pb_price_std_guild_construction
 		}
 		min = 0
 		max = 0.1
@@ -13425,6 +13722,7 @@ pp_pb_porcelain_manufactory = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_wares_3 }
 			min = 0.25
 			multiply = 1030
+			multiply = pp_pb_price_std_manufactory_construction
 		}
 		min = 0
 		max = 0.1
@@ -13448,6 +13746,7 @@ pp_pb_potato_farm = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_village_construction
 		}
 		min = 0
 		max = 0.1
@@ -13474,6 +13773,7 @@ pp_pb_potato_farmstead = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_2 }
 			min = 0.25
 			multiply = 175
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -13503,6 +13803,7 @@ pp_pb_potato_model_farm = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_6 }
 			min = 0.25
 			multiply = 420
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -13530,6 +13831,7 @@ pp_pb_potato_rotations = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_3 }
 			min = 0.25
 			multiply = 280
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -13596,6 +13898,7 @@ pp_pb_pottery_guild = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_wares_1 }
 			min = 0.25
 			multiply = 210
+			multiply = pp_pb_price_std_guild_construction
 		}
 		min = 0
 		max = 0.1
@@ -13676,6 +13979,7 @@ pp_pb_pottery_manufactory = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_wares_3 }
 			min = 0.25
 			multiply = 1030
+			multiply = pp_pb_price_std_manufactory_construction
 		}
 		min = 0
 		max = 0.1
@@ -13752,6 +14056,7 @@ pp_pb_pottery_mill = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mills_4 }
 			min = 0.25
 			multiply = 1550
+			multiply = pp_pb_price_mill_mill_construction
 		}
 		min = 0
 		max = 0.1
@@ -13820,6 +14125,7 @@ pp_pb_pottery_workshop = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_wares_2 }
 			min = 0.25
 			multiply = 605
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -13878,6 +14184,7 @@ pp_pb_pounamou_carver = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_wares_1 }
 			min = 0.25
 			multiply = 210
+			multiply = pp_pb_price_std_guild_construction
 		}
 		min = 0
 		max = 0.1
@@ -13956,6 +14263,7 @@ pp_pb_pp_banjara_tanda = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_carriers_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_pp_banjara_tanda_construction
 		}
 		min = 0
 		max = 0.1
@@ -14036,6 +14344,7 @@ pp_pb_pp_caravanserai = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_carriers_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_pp_caravanserai_construction
 		}
 		min = 0
 		max = 0.1
@@ -14114,6 +14423,7 @@ pp_pb_pp_llama_caravan_post = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_carriers_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_pp_llama_caravan_post_construction
 		}
 		min = 0
 		max = 0.1
@@ -14192,6 +14502,7 @@ pp_pb_pp_oasis_caravan_station = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_carriers_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_pp_oasis_caravan_station_construction
 		}
 		min = 0
 		max = 0.1
@@ -14273,6 +14584,7 @@ pp_pb_pp_yam_station = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_carriers_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_pp_yam_station_construction
 		}
 		min = 0
 		max = 0.1
@@ -14370,6 +14682,7 @@ pp_pb_printing_manufactory = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_learned_crafts_5 }
 			min = 0.25
 			multiply = 1030
+			multiply = pp_pb_price_std_manufactory_construction
 		}
 		min = 0
 		max = 0.1
@@ -14463,6 +14776,7 @@ pp_pb_printing_mill = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mills_4 }
 			min = 0.25
 			multiply = 1550
+			multiply = pp_pb_price_mill_mill_construction
 		}
 		min = 0
 		max = 0.1
@@ -14558,6 +14872,7 @@ pp_pb_printing_press_shop = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_learned_crafts_2 }
 			min = 0.25
 			multiply = 355
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -14818,6 +15133,7 @@ pp_pb_public_kitchen = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_food_stores_4 }
 			min = 0.25
 			multiply = 140
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -14917,6 +15233,7 @@ pp_pb_purveyors_store = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_victualling_1 }
 			min = 0.25
 			multiply = 50
+			multiply = pp_pb_price_std_victuals_trade_construction
 		}
 		min = 0
 		max = 0.1
@@ -14982,6 +15299,7 @@ pp_pb_putrefaction_mill = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mills_4 }
 			min = 0.25
 			multiply = 1550
+			multiply = pp_pb_price_std_mill_construction
 		}
 		min = 0
 		max = 0.1
@@ -15051,6 +15369,7 @@ pp_pb_putrefaction_works = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_arms_5 }
 			min = 0.25
 			multiply = 1030
+			multiply = pp_pb_price_std_manufactory_construction
 		}
 		min = 0
 		max = 0.1
@@ -15074,6 +15393,7 @@ pp_pb_qanats = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_4 }
 			min = 0.25
 			multiply = 605
+			multiply = pp_pb_price_std_village_construction
 		}
 		min = 0
 		max = 0.1
@@ -15172,6 +15492,7 @@ pp_pb_quicksilver_retort = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_3 }
 			min = 0.25
 			multiply = 175
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -15257,6 +15578,7 @@ pp_pb_regulated_sericulture_farm = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_plantations_3 }
 			min = 0.25
 			multiply = 175
+			multiply = pp_pb_price_std_basic_construction_needs
 		}
 		min = 0
 		max = 0.1
@@ -15280,6 +15602,7 @@ pp_pb_rice_farm = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_village_construction
 		}
 		min = 0
 		max = 0.1
@@ -15306,6 +15629,7 @@ pp_pb_rice_farmstead = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_2 }
 			min = 0.25
 			multiply = 175
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -15335,6 +15659,7 @@ pp_pb_rice_model_farm = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_6 }
 			min = 0.25
 			multiply = 420
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -15362,6 +15687,7 @@ pp_pb_rice_rotations = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_3 }
 			min = 0.25
 			multiply = 280
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -15445,6 +15771,7 @@ pp_pb_river_boatmen_yard = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_carriers_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_pp_river_boatmen_yard_construction
 		}
 		min = 0
 		max = 0.1
@@ -15532,6 +15859,7 @@ pp_pb_rural_clothmaker = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mills_2 }
 			min = 0.25
 			multiply = 210
+			multiply = pp_pb_price_std_village_construction
 		}
 		min = 0
 		max = 0.1
@@ -15603,6 +15931,7 @@ pp_pb_rural_daywork_yard = {
 			value = 1
 			min = 0.25
 			multiply = 95
+			multiply = pp_pb_price_std_village_construction
 		}
 		min = 0
 		max = 0.1
@@ -15676,6 +16005,7 @@ pp_pb_rural_glassmaker = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mills_2 }
 			min = 0.25
 			multiply = 210
+			multiply = pp_pb_price_std_village_construction
 		}
 		min = 0
 		max = 0.1
@@ -15764,6 +16094,7 @@ pp_pb_saffron_croft = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_plantations_2 }
 			min = 0.25
 			multiply = 140
+			multiply = pp_pb_price_std_basic_construction_needs
 		}
 		min = 0
 		max = 0.1
@@ -15859,6 +16190,7 @@ pp_pb_saffron_kiln_croft = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_plantations_4 }
 			min = 0.25
 			multiply = 280
+			multiply = pp_pb_price_std_basic_construction_needs
 		}
 		min = 0
 		max = 0.1
@@ -15954,6 +16286,7 @@ pp_pb_salt_collector = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_farm_constructions
 		}
 		min = 0
 		max = 0.1
@@ -16044,6 +16377,7 @@ pp_pb_salt_mine = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_basic_construction_needs
 		}
 		min = 0
 		max = 0.1
@@ -16130,6 +16464,7 @@ pp_pb_salt_mine_improved = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_3 }
 			min = 0.25
 			multiply = 175
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -16200,6 +16535,7 @@ pp_pb_saltpeter_beds = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_basic_construction_needs
 		}
 		min = 0
 		max = 0.1
@@ -16265,6 +16601,7 @@ pp_pb_saltpeter_guild = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_arms_1 }
 			min = 0.25
 			multiply = 210
+			multiply = pp_pb_price_std_guild_construction
 		}
 		min = 0
 		max = 0.1
@@ -16332,6 +16669,7 @@ pp_pb_saltpeter_workshop = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_arms_3 }
 			min = 0.25
 			multiply = 420
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -16407,6 +16745,7 @@ pp_pb_sand_pit = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_basic_construction_needs
 		}
 		min = 0
 		max = 0.1
@@ -16492,6 +16831,7 @@ pp_pb_sand_washery = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_3 }
 			min = 0.25
 			multiply = 175
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -16553,6 +16893,7 @@ pp_pb_schwaz_mine = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_basic_construction_needs
 		}
 		min = 0
 		max = 0.1
@@ -16628,6 +16969,7 @@ pp_pb_scriptorium = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_schools_4 }
 			min = 0.25
 			multiply = 210
+			multiply = pp_pb_price_std_guild_construction
 		}
 		min = 0
 		max = 0.1
@@ -16710,6 +17052,7 @@ pp_pb_sericulture_farm = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_plantations_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_basic_construction_needs
 		}
 		min = 0
 		max = 0.1
@@ -16812,6 +17155,7 @@ pp_pb_sheep_farms = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_farm_constructions
 		}
 		min = 0
 		max = 0.1
@@ -16870,6 +17214,7 @@ pp_pb_silk_production_guild = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_textiles_1 }
 			min = 0.25
 			multiply = 210
+			multiply = pp_pb_price_std_guild_construction
 		}
 		min = 0
 		max = 0.1
@@ -16990,6 +17335,7 @@ pp_pb_silver_mine = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_2 }
 			min = 0.25
 			multiply = 140
+			multiply = pp_pb_price_std_mercury_patio_construction
 		}
 		min = 0
 		max = 0.1
@@ -17098,6 +17444,7 @@ pp_pb_silver_mine_improved = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_4 }
 			min = 0.25
 			multiply = 210
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -17180,6 +17527,7 @@ pp_pb_simplers_grove = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_plantations_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_basic_construction_needs
 		}
 		min = 0
 		max = 0.1
@@ -17253,6 +17601,7 @@ pp_pb_slave_labor_yard = {
 			value = 1
 			min = 0.25
 			multiply = 125
+			multiply = pp_pb_price_std_plantation_construction
 		}
 		min = 0
 		max = 0.1
@@ -17312,6 +17661,7 @@ pp_pb_steel_mill = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mills_4 }
 			min = 0.25
 			multiply = 1550
+			multiply = pp_pb_price_mill_mill_construction
 		}
 		min = 0
 		max = 0.1
@@ -17388,6 +17738,7 @@ pp_pb_stone_quarry = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_basic_construction_needs
 		}
 		min = 0
 		max = 0.1
@@ -17483,6 +17834,7 @@ pp_pb_stone_quarry_improved = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_3 }
 			min = 0.25
 			multiply = 175
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -17566,6 +17918,7 @@ pp_pb_stud_farm = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_forest_works_3 }
 			min = 0.25
 			multiply = 175
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -17656,6 +18009,7 @@ pp_pb_sugarcane_farm = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_plantations_2 }
 			min = 0.25
 			multiply = 140
+			multiply = pp_pb_price_std_basic_construction_needs
 		}
 		min = 0
 		max = 0.1
@@ -17733,6 +18087,7 @@ pp_pb_tannery = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_textiles_1 }
 			min = 0.25
 			multiply = 210
+			multiply = pp_pb_price_std_guild_construction
 		}
 		min = 0
 		max = 0.1
@@ -17814,6 +18169,7 @@ pp_pb_tannery_manufactory = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_textiles_3 }
 			min = 0.25
 			multiply = 1030
+			multiply = pp_pb_price_std_manufactory_construction
 		}
 		min = 0
 		max = 0.1
@@ -17891,6 +18247,7 @@ pp_pb_tannery_mill = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_forest_works_6 }
 			min = 0.25
 			multiply = 1550
+			multiply = pp_pb_price_mill_mill_construction
 		}
 		min = 0
 		max = 0.1
@@ -17970,6 +18327,7 @@ pp_pb_tanning_workshop = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_textiles_2 }
 			min = 0.25
 			multiply = 605
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -18028,6 +18386,7 @@ pp_pb_tar_kiln = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_forest_works_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_guild_construction
 		}
 		min = 0
 		max = 0.1
@@ -18090,6 +18449,7 @@ pp_pb_tavern = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_food_stores_5 }
 			min = 0.25
 			multiply = 145
+			multiply = pp_pb_price_std_victuals_trade_construction
 		}
 		min = 0
 		max = 0.1
@@ -18179,6 +18539,7 @@ pp_pb_tea_garden = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_plantations_2 }
 			min = 0.25
 			multiply = 140
+			multiply = pp_pb_price_std_basic_construction_needs
 		}
 		min = 0
 		max = 0.1
@@ -18272,6 +18633,7 @@ pp_pb_tea_sorting_garden = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_plantations_4 }
 			min = 0.25
 			multiply = 280
+			multiply = pp_pb_price_std_basic_construction_needs
 		}
 		min = 0
 		max = 0.1
@@ -18377,6 +18739,7 @@ pp_pb_terraced_coffee_grove = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_plantations_4 }
 			min = 0.25
 			multiply = 280
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -18479,6 +18842,7 @@ pp_pb_textile_mill = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mills_4 }
 			min = 0.25
 			multiply = 1550
+			multiply = pp_pb_price_mill_mill_construction
 		}
 		min = 0
 		max = 0.1
@@ -18586,6 +18950,7 @@ pp_pb_tin_stamping_mill = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_3 }
 			min = 0.25
 			multiply = 175
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -18704,6 +19069,7 @@ pp_pb_tin_streamworks = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mines_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_mercury_patio_construction
 		}
 		min = 0
 		max = 0.1
@@ -18794,6 +19160,7 @@ pp_pb_tobacco_farm = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_plantations_2 }
 			min = 0.25
 			multiply = 140
+			multiply = pp_pb_price_std_basic_construction_needs
 		}
 		min = 0
 		max = 0.1
@@ -18880,6 +19247,7 @@ pp_pb_tools_guild = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_arms_1 }
 			min = 0.25
 			multiply = 210
+			multiply = pp_pb_price_std_guild_construction
 		}
 		min = 0
 		max = 0.1
@@ -18968,6 +19336,7 @@ pp_pb_tools_workshop = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_arms_4 }
 			min = 0.25
 			multiply = 605
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -19050,6 +19419,7 @@ pp_pb_transport_office = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_carriers_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_pp_transport_office_construction
 		}
 		min = 0
 		max = 0.1
@@ -19141,6 +19511,7 @@ pp_pb_trapiche_sugarcane_farm = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_plantations_4 }
 			min = 0.25
 			multiply = 280
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -19261,6 +19632,7 @@ pp_pb_victualling_yard = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_victualling_2 }
 			min = 0.25
 			multiply = 85
+			multiply = pp_pb_price_std_victuals_trade_construction
 		}
 		min = 0
 		max = 0.1
@@ -19330,6 +19702,7 @@ pp_pb_vineyard_estate = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_plantations_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_farm_constructions
 		}
 		min = 0
 		max = 0.1
@@ -19467,6 +19840,7 @@ pp_pb_water_sawmill = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_forest_works_4 }
 			min = 0.25
 			multiply = 210
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -19561,6 +19935,7 @@ pp_pb_weapon_factory = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_mills_4 }
 			min = 0.25
 			multiply = 1550
+			multiply = pp_pb_price_mill_mill_construction
 		}
 		min = 0
 		max = 0.1
@@ -19645,6 +20020,7 @@ pp_pb_weapon_guild = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_arms_1 }
 			min = 0.25
 			multiply = 210
+			multiply = pp_pb_price_std_guild_construction
 		}
 		min = 0
 		max = 0.1
@@ -19734,6 +20110,7 @@ pp_pb_weapon_manufactory = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_arms_5 }
 			min = 0.25
 			multiply = 1030
+			multiply = pp_pb_price_std_manufactory_construction
 		}
 		min = 0
 		max = 0.1
@@ -19821,6 +20198,7 @@ pp_pb_weapon_workshop = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_arms_2 }
 			min = 0.25
 			multiply = 355
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -19844,6 +20222,7 @@ pp_pb_wheat_farm = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_1 }
 			min = 0.25
 			multiply = 105
+			multiply = pp_pb_price_std_village_construction
 		}
 		min = 0
 		max = 0.1
@@ -19870,6 +20249,7 @@ pp_pb_wheat_farmstead = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_2 }
 			min = 0.25
 			multiply = 175
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -19899,6 +20279,7 @@ pp_pb_wheat_model_farm = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_6 }
 			min = 0.25
 			multiply = 420
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -19926,6 +20307,7 @@ pp_pb_wheat_rotations = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_farms_3 }
 			min = 0.25
 			multiply = 280
+			multiply = pp_pb_price_std_workshop_construction
 		}
 		min = 0
 		max = 0.1
@@ -20010,6 +20392,7 @@ pp_pb_winery = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_drink_1 }
 			min = 0.25
 			multiply = 210
+			multiply = pp_pb_price_std_default_construct_building
 		}
 		min = 0
 		max = 0.1
@@ -20110,6 +20493,7 @@ pp_pb_winery_manufactory = {
 			owner ?= { subtract = pp_cg_cut_pp_cg_drink_3 }
 			min = 0.25
 			multiply = 840
+			multiply = pp_pb_price_std_manufactory_construction
 		}
 		min = 0
 		max = 0.1

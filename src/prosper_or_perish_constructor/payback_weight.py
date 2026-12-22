@@ -24,7 +24,9 @@ production methods:
   idle-hands scaling where the predecessor employs the same class. Elsewhere it counts like a new building.
 * The crown's price of the NEXT level: the gold of the building's price key x (1 - the cut in force on it) x (1 +
   increase_per_level_cost x the levels standing [+ UPGRADE_PRICE_MODIFIER where a predecessor stands, its levels
-  counted too]). A cut the estates pay needs no term of its own: it shortens the payback.
+  counted too]) x what the engine charges of a list price here (2026-12-22, ``pp_pb_price_*``): the construction goods'
+  price factor / max(0.5, 1 + build efficiency), over ``price_usual``. A cut the estates pay needs no term of its own:
+  it shortens the payback.
 
 Sized on the saved build lists of runs f79aaf52 and f8dec246 (pp_workspace/ai_econ_study/rp_sim.py): large countries
 earn about three times as much on their building gold as with the game's order, with the price loss of the standing
@@ -69,6 +71,7 @@ class Config:
     food_only: frozenset[str]
     land_groups: frozenset[str] = frozenset()
     control_scale: float = 0.0       # the profit part x control_scale x local_control; 0 = control not read
+    price_usual: float = 1.0         # goods factor / efficiency of the usual order: a level there counts at its list price
     land_food: float = 0.0           # no longer read (2026-12-16 proposal): the land term counts A + B below
     # land term, part A (farm option): the reference farm (its food a level and its workers) and the land of one of its
     # levels; part B (location conditions): the peasants' eating lines of overpopulation and available_free_land,
@@ -117,6 +120,7 @@ def load_config(project: Path) -> Config:
                   float(section["food_months"]), float(section["hands_floor"]), float(section["min_price_share"]),
                   frozenset(section.get("food_only", ())), frozenset(section.get("land_groups", ())),
                   control_scale=float(section.get("control_scale", 0.0)),
+                  price_usual=float(section.get("price_usual", 1.0)),
                   land_food=float(section.get("land_food", 0.0)),
                   land_farm=str(section.get("land_farm", "")), land_farm_land=float(section.get("land_farm_land", 5.0)),
                   work_floor=float(section.get("work_floor", 1.0)),
@@ -241,12 +245,29 @@ class Tier:
     staff: tuple[str, float] | None  # (pop type, workers a level)
     land: float = 0.0                # land improvements: arable land a level (local_population_capacity), else 0
     eats: tuple[int, ...] = ()       # per predecessor: its levels one new level takes away (replaced_levels)
+    price: str = ""                  # the script value of what the engine charges of its list price here (price_value)
 
     def discount(self, pred: str, upgrade: float) -> float:
         """The upgrade term of the price where ``pred`` stands. An upgrade that skips tiers takes k of its levels for one
         new one: k old levels brought up are one level at the upgrade price and k - 1 at the full price, so per level the
         upgrade price cuts only a k-th."""
         return round(upgrade / self.eats[self.predecessors.index(pred)], 5) if self.eats else upgrade
+
+
+def price_value(cost: cp.BuildingCost) -> str:
+    return f"{PREFIX}price_{cost.category}_{cost.demand}"
+
+
+def render_prices(costs: dict[str, cp.BuildingCost], config: Config) -> str:
+    """pp_pb_price_<category>_<demand>: the share of its list price a level costs here, against the usual order. The
+    engine's price is list x (1 + level growth) x the construction goods' factor / max(0.5, 1 + build efficiency); both
+    parts are the Construction Plan's own values (fitted there on 158 real constructions, all within 1 %)."""
+    out = ["# What the engine charges here of a building's list price, against the usual order (price_usual): the\n"
+           "# construction goods' price factor / (1 + build efficiency), both from pp_construction_plan.txt.\n"]
+    for value, cost in sorted({price_value(c): c for c in costs.values()}.items()):
+        out.append(f"{value} = {{\n\tvalue = pp_cplan_cd_{cost.demand}\n\tdivide = pp_cplan_eff_{cost.category}\n"
+                   f"\tdivide = {_n(config.price_usual)}\n}}\n")
+    return "".join(out) + "\n"
 
 
 def earlier_tiers(name: str, direct: dict[str, tuple[str, ...]]) -> tuple[str, ...]:
@@ -282,7 +303,9 @@ def line_root(name: str, preds: dict[str, tuple[str, ...]]) -> str:
 
 def build_tiers(payback: dict[str, tuple[str, str, float, str]], recipes: dict[str, list[list[cp.Recipe]]],
                 database: dict[str, tuple[dict[str, str], str]], staff: dict[str, tuple[str, float]],
-                numbers: dict[str, float], config: Config) -> dict[str, Tier]:
+                numbers: dict[str, float], config: Config,
+                costs: dict[str, cp.BuildingCost] | None = None) -> dict[str, Tier]:
+    price = {name: price_value(costs[name]) for name in payback if name in costs} if costs else {}
     direct = {name: tuple(p for p in obsolete_of(body) if p in database) for name, (_keys, body) in database.items()}
     preds = {name: tuple(p for p in earlier_tiers(name, direct) if p in payback) for name in payback}
     eats = {name: tuple(replaced_levels(name, p, direct) for p in preds[name]) for name in payback}
@@ -296,7 +319,7 @@ def build_tiers(payback: dict[str, tuple[str, str, float, str]], recipes: dict[s
                                  "no_weight_buildings (config/estate_copay.toml) or give it a term of its own")
             # scored by render_land: part A (farm option) + part B (location conditions), not by a fixed food
             tiers[name] = Tier(name, group, key, gold, good, 0.0, True, preds[name], increase_per_level(keys, numbers), None, land,
-                               eats[name])
+                               eats[name], price.get(name, ""))
             continue
         else:
             root = line_root(name, preds)
@@ -307,7 +330,7 @@ def build_tiers(payback: dict[str, tuple[str, str, float, str]], recipes: dict[s
                          and f"market_price(goods:{r_good})" in ai_weight(r_body))
             food = food_per_level(recipes.get(name, []), body)
         tiers[name] = Tier(name, group, key, gold, good, food, food_only, preds[name],
-                           increase_per_level(keys, numbers), staff.get(name), 0.0, eats[name])
+                           increase_per_level(keys, numbers), staff.get(name), 0.0, eats[name], price.get(name, ""))
     return tiers
 
 
@@ -379,6 +402,10 @@ def _chain(branches: list[tuple[str, str]], indent: str) -> str:
     return "".join(out)
 
 
+def _price_here(value: str) -> str:
+    return f"\t\t\tmultiply = {value}\n" if value else ""
+
+
 def render_term(tier: Tier, tiers: dict[str, Tier], config: Config, upgrade: float) -> str:
     """pp_pb_<building> = weight x clamp(12 x gain of a level / the crown's price of the next level, 0, cap).
 
@@ -443,7 +470,7 @@ def render_term(tier: Tier, tiers: dict[str, Tier], config: Config, upgrade: flo
         + "".join(lines)
         + "\t\tdivide = {\n\t\t\tvalue = 1\n"
         + (f"\t\t\towner ?= {{ subtract = pp_cg_cut_{stem} }}\n" if tier.group else "")  # no group: no estate pays a part
-        + f"\t\t\tmin = {_n(config.min_price_share)}\n\t\t\tmultiply = {_n(max(tier.gold, 1.0))}\n\t\t}}\n"
+        + f"\t\t\tmin = {_n(config.min_price_share)}\n\t\t\tmultiply = {_n(max(tier.gold, 1.0))}\n{_price_here(tier.price)}\t\t}}\n"
         f"\t\tmin = 0\n\t\tmax = {_n(config.cap)}\n\t\tmultiply = {_n(config.weight)}\n"
         + (f"\t\tmultiply = {PREFIX}site_factor\n" if name in config.site_buildings and not preds else "")
         + "\t}\n}\n"
@@ -563,16 +590,19 @@ def render_land_term(tier: Tier, tiers: dict[str, Tier], config: Config, upgrade
         f"{PREFIX}{name} = {{\n\tvalue = 0\n\tif = {{\n\t\tlimit = {{ exists = market exists = owner }}\n"
         + gold + "\t\tmultiply = 12\n" + divide
         + f"\t\tdivide = {{\n\t\t\tvalue = 1\n\t\t\towner ?= {{ subtract = pp_cg_cut_{stem} }}\n"
-        f"\t\t\tmin = {_n(config.min_price_share)}\n\t\t\tmultiply = {_n(max(tier.gold, 1.0))}\n\t\t}}\n"
+        f"\t\t\tmin = {_n(config.min_price_share)}\n\t\t\tmultiply = {_n(max(tier.gold, 1.0))}\n{_price_here(tier.price)}\t\t}}\n"
         f"\t\tmin = 0\n\t\tmax = {_n(config.cap)}\n\t\tmultiply = {_n(config.weight)}\n\t}}\n}}\n"
     )
 
 
 def render(payback: dict[str, tuple[str, str, float, str]], recipes: dict[str, list[list[cp.Recipe]]],
            database: dict[str, tuple[dict[str, str], str]], staff: dict[str, tuple[str, float]], config: Config,
-           result: Result | None = None, numbers: dict[str, float] | None = None, upgrade: float = -0.4) -> str:
+           result: Result | None = None, numbers: dict[str, float] | None = None, upgrade: float = -0.4,
+           costs: dict[str, cp.BuildingCost] | None = None) -> str:
+    """``costs``: per building with a payback term (the trade line's too) its efficiency category and construction demand
+    (construction_plan.building_costs); without it the term counts the list price."""
     result = result if result is not None else Result()
-    tiers = build_tiers(payback, recipes, database, staff, numbers or {}, config)
+    tiers = build_tiers(payback, recipes, database, staff, numbers or {}, config, costs)
     out = [HEADER,
            "# What a unit of Province Food a month is worth here, in gold: all of it at an empty store.\n"
            f"{PREFIX}food_worth = {{\n\tvalue = 1\n"
@@ -589,6 +619,8 @@ def render(payback: dict[str, tuple[str, str, float, str]], recipes: dict[str, l
            f"\tmin = 0\n\tdivide = {_n(config.work_ref)}\n\tmax = {_n(config.work_max)}\n"
            f"\tmultiply = {_n(1 - config.work_floor)}\n\tadd = {_n(config.work_floor)}\n}}\n\n"]
     out.append(render_control(config))
+    if costs:
+        out.append(render_prices({n: costs[n] for n in (*payback, *config.trade_buildings) if n in costs}, config))
     if any(n in tiers for n in config.site_buildings):
         out.append(render_site_factor(config))
     if any(t.land for t in tiers.values()):
@@ -657,6 +689,7 @@ class TradeTier:
     gold: float                            # the price key's gold (the list price, before any estate cut)
     ipl: float = 0.0                       # increase_per_level_cost
     predecessor: str = ""                  # the tier of the line it replaces (obsolete), if any
+    price: str = ""                        # what the engine charges of the list price here (price_value)
 
     def upkeep_at(self, prices: dict[str, float], factor: float = 1.0) -> float:
         return sum(amount * prices[good] * factor for good, amount in self.upkeep)
@@ -682,7 +715,7 @@ def trade_score(tier: TradeTier, income_per_capacity: float, upkeep: float, conf
 
 
 def trade_tiers(database: dict[str, tuple[dict[str, str], str]], prices: dict[str, tuple[dict[str, str], str]],
-                config: Config) -> list[TradeTier]:
+                config: Config, costs: dict[str, cp.BuildingCost] | None = None) -> list[TradeTier]:
     tiers = []
     recipes = cp.built_recipes(database, list(config.trade_buildings))
     for name in config.trade_buildings:
@@ -700,7 +733,8 @@ def trade_tiers(database: dict[str, tuple[dict[str, str], str]], prices: dict[st
         if gold is None:
             raise ValueError(f"[payback_weight.trade]: {name}'s price {key or '(none)'} has no gold")
         pred = next((p for p in obsolete_of(body) if p in config.trade_buildings), "")
-        tiers.append(TradeTier(name, capacity, methods[0].inputs, key, float(gold), increase_per_level(keys, {}), pred))
+        tiers.append(TradeTier(name, capacity, methods[0].inputs, key, float(gold), increase_per_level(keys, {}), pred,
+                               price_value(costs[name]) if costs else ""))
     return tiers
 
 
@@ -735,7 +769,7 @@ def render_trade(tiers: list[TradeTier], config: Config, upgrade: float = -0.4) 
             f"{_trade_upgrade(tier, by_name.get(tier.predecessor), upgrade)}"
             "\t\tmultiply = 12\n"
             f"\t\tdivide = {{\n\t\t\tvalue = 1\n{cut}"
-            f"\t\t\tmin = {_n(config.min_price_share)}\n\t\t\tmultiply = {_n(max(tier.gold, 1.0))}\n\t\t}}\n"
+            f"\t\t\tmin = {_n(config.min_price_share)}\n\t\t\tmultiply = {_n(max(tier.gold, 1.0))}\n{_price_here(tier.price)}\t\t}}\n"
             f"\t\tmin = 0\n\t\tmax = {_n(config.cap)}\n\t\tmultiply = {_n(config.weight)}\n\t}}\n"
             f"{first}\tmultiply = pp_merchant_capacity_booked\n}}\n\n")
     return "".join(out)
@@ -771,7 +805,8 @@ def apply(project: Path, mod_root: Path, vanilla_root: Path, payback: dict[str, 
     numbers = cp.script_value_numbers(mod_root, vanilla_root)
     staff = cp.staffing(database, numbers)
     upgrade = upgrade_price_modifier(mod_root, vanilla_root)
-    text = render(payback, recipes, database, staff, config, result, numbers, upgrade)
+    costs, _demands = cp.building_costs(mod_root, vanilla_root, database)
+    text = render(payback, recipes, database, staff, config, result, numbers, upgrade, costs)
     path = mod_root / OUTPUT
     old = path.read_text(encoding="utf-8-sig") if path.is_file() else None
     result.changed = old != text
@@ -781,7 +816,7 @@ def apply(project: Path, mod_root: Path, vanilla_root: Path, payback: dict[str, 
     if not payback and write and path.is_file():
         path.unlink()
     if config.trade_buildings:
-        result.trade = trade_tiers(database, cp._database(mod_root, vanilla_root, PRICES), config)
+        result.trade = trade_tiers(database, cp._database(mod_root, vanilla_root, PRICES), config, costs)
         trade_text = render_trade(result.trade, config, upgrade)
         trade_path = mod_root / TRADE_OUTPUT
         old = trade_path.read_text(encoding="utf-8-sig") if trade_path.is_file() else None

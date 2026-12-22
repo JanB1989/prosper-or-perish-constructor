@@ -3859,6 +3859,11 @@ building gold of countries with 100+ locations, a random order 0.7 %).
      A line that lists one tier only (improved fields over first fields: 2 x 10k land for 1 x 20k) counted as a new site
      with its full land or profit. `earlier_tiers` now walks the whole chain, the term counts the gain per old level, and
      the upgrade price cuts a k-th (`Tier.discount`; the saves show the engine charges the 40 % there too).
+  7. *The price was the list price.* The engine charges list x level growth x the construction goods' price factor /
+     (1 + build efficiency); 24,000 orders of the run cost 0.16-0.6 of list, mountains and jungle about 1.6 times a river
+     plain. `pp_pb_price_<category>_<demand>` = the Construction Plan's own two values (`pp_cplan_cd_*`,
+     `pp_cplan_eff_*`) over `price_usual` 0.45, so the scores keep their size; the Marketplace line reads it too. Ranked
+     again, best fifth of the gold per gold really paid: 2.53 -> 2.64 % (1502-1650), 1.73 -> 1.79 % (later).
   Ranked again inside each country on 17,000 craft purchases of that run, own profit x control a year: the best fifth of
   the gold 1.42 -> 1.61 % after 1650 (random 0.82), 2.34 -> 2.54 % 1502-1650 (random 1.60). Points 1 and 2 also hold for
   the estimate of the player's Construction Plan (same code, `construction_plan.best_method`).

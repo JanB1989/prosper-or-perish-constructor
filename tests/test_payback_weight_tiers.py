@@ -28,7 +28,7 @@ PROJECT = REPO / "constructor.toml"
 MOD = REPO / "mod" / "pp"
 VALUES = MOD / pw.OUTPUT
 GROUPS = REPO / "artifacts" / "data" / "estate_copay" / "groups.csv"
-HELPERS = ("now_", "est_", "s_", "m_", "staffed_", "food_worth", "people_worth", "site_factor")
+HELPERS = ("now_", "est_", "s_", "m_", "staffed_", "food_worth", "people_worth", "site_factor", "price_")
 
 pytestmark = pytest.mark.skipif(not VALUES.is_file() or not GROUPS.is_file(), reason="mod not built")
 
@@ -126,7 +126,7 @@ def _names(text: str, ref: str) -> bool:
 
 
 def _gold(term: str) -> float:
-    return float(re.search(r"multiply = ([0-9.]+)\n\t\t\}", term).group(1))
+    return float(re.search(r"multiply = ([0-9.]+)\n(?:\t\t\tmultiply = pp_pb_price_\w+\n)?\t\t\}", term).group(1))
 
 
 def _food(term: str) -> float:
@@ -411,7 +411,7 @@ def ev():
 def _ctx(buildings: dict[str, tuple[int, float]], stored: float = 12.0, control: float = 1.0) -> dict:
     """A location with a market and an owner, everyone at work (people worth at its maximum share), the given standing
     buildings as (levels, monthly profit of the whole building), at the given control."""
-    return {"market": {}, "owner": {"modifiers": {}}, "booked": True, "builder": {},
+    return {"market": {}, "owner": {"modifiers": {}}, "booked": True, "builder": {}, "price_here": 1.0,
             "game": {"pp_location_stored_months": stored, "pp_land_bar_population": 10.0, "pp_subsistence_peasants": 0.0, "population": 10.0, "local_control": control},
             "modifiers": {},
             "buildings": {name: {"level": levels, "game": {"building_profit": profit, "building_level": levels}}
@@ -569,6 +569,32 @@ def test_a_standing_line_is_upgraded_by_what_the_better_recipe_adds(ev, terms, d
     assert gain(1.0, 1.0) == pytest.approx(want, rel=1e-3)
     assert gain(-3.0, 1.0) == pytest.approx(gain(3.0, 1.0), rel=1e-9)      # its own good or bad year does not matter
     assert gain(1.0, 0.5) == pytest.approx(0.5 * gain(1.0, 1.0), rel=1e-3)  # half the hands, half the gain
+
+
+def test_the_price_is_the_one_the_engine_charges_here(ev, terms, db, config):
+    """Until 2026-12-22 the term read the list price; the orders of run f934fde2 cost 0.16-0.6 of it: the construction
+    goods' prices and the build efficiency (terrain, river, port, advances) were missing."""
+    costs, _demands = cp.building_costs(MOD, _vanilla(), db)
+    for name, term in terms.items():
+        value = f"{pw.PREFIX}price_{costs[name].category}_{costs[name].demand}"
+        assert term.count(f"multiply = {value}\n") == 1 and term.count(f"{pw.PREFIX}price_") == 1, name
+    trade = (MOD / pw.TRADE_OUTPUT).read_text(encoding="utf-8-sig")
+    assert trade.count(f"multiply = {pw.PREFIX}price_std_") == len(config.trade_buildings)
+
+    def price(terrain: float, country: float, rural: float = 0.0) -> float:
+        ctx = _recipe_ctx({})  # every good at its default price
+        del ctx["price_here"]
+        ctx["game"]["is_city"] = "False"  # a rural settlement: the evaluator compares a trigger's text with yes / no
+        ctx["modifiers"]["local_build_buildings_efficiency"] = terrain
+        ctx["owner"]["modifiers"].update({"global_build_buildings_efficiency": country, "global_rural_build_buildings_efficiency": rural})
+        return ev.value(f"{pw.PREFIX}price_std_village_construction", ctx)
+
+    plain = price(0.0, 0.0)
+    assert plain == pytest.approx(1 / config.price_usual, rel=1e-3)
+    assert price(-0.35, 0.4) == pytest.approx(plain / 1.05, rel=1e-3)   # mountains
+    assert price(0.3, 0.4) == pytest.approx(plain / 1.7, rel=1e-3)      # a great river
+    assert price(0.0, 0.2, 0.2) == pytest.approx(plain / 1.4, rel=1e-3)
+    assert price(-0.9, 0.0) == pytest.approx(plain / 0.5, rel=1e-3)     # never below half
 
 
 def test_land_reads_the_profit_of_every_crop_farm_tier_and_the_control(ev, config):

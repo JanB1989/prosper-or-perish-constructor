@@ -23,12 +23,17 @@ INCOME = 0.8  # late-game trade income a month per point of merchant capacity
 
 class TradeEval(ScriptEval):
     """ScriptEval plus the few scope links the trade terms use: the builder (scope:owner), the market's booked check,
-    exists, the market's prices and the building list trigger of the producers' term."""
+    exists, the market's prices and the building list trigger of the producers' term. ``price_here`` in the context
+    stands for what the engine charges of a list price there (pp_pb_price_*), 1 = the usual order."""
 
     def value(self, expr, ctx):
         name = str(expr).strip('"')
         if name.startswith("scope:owner."):
             return float(ctx["builder"][name.split(".", 1)[1]])
+        if name.startswith(f"{pw.PREFIX}price_") and "price_here" in ctx:
+            return float(ctx["price_here"])
+        if name.startswith("default_price(goods:"):
+            return 1.0
         found = re.fullmatch(r"market\.market_price\(goods:(\w+)\)", name)
         if found:
             return float(ctx["market"][found[1]])
@@ -87,7 +92,7 @@ def _ctx(prices: dict[str, float], income: float, capacity: float = 100.0, booke
     return {"market": {g: p * price_factor for g, p in prices.items()}, "booked": booked,
             "builder": {"monthly_trade_income": income * capacity, "total_merchant_capacity": capacity},
             "owner": {"modifiers": {f"pp_cg_trade_{n}_price_cost_modifier": -cut for n in range(1, 7)}},
-            "game": {}, "modifiers": {}, "buildings": {}}
+            "game": {}, "modifiers": {}, "buildings": {}, "price_here": 1.0}
 
 
 def _expected(building: str, data, config, income: float, price_factor: float = 1.0) -> float:

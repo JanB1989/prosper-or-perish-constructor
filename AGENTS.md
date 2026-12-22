@@ -3897,7 +3897,7 @@ building gold of countries with 100+ locations, a random order 0.7 %).
   location tax +2.4 % +-2.0, new jobs filled +2.6 points +-1.5. Two games each over 55 years: gold built +11 and +7 % from 1502, +2 and
   +4 % from 1777 (old games +-2 %); people +2 and -0.5 % from 1502, -1 % in both from 1777. The missing people are in Europe:
   there the AI adds 18 % fewer farm levels and 14 % less farmland from 1777 and builds workshops instead; stores stay full
-  (24.5 months), and a one-off loss of 3 million in France falls into some of the games. Watch Europe's people in the next run.
+  (24.5 months), and some of the games have what looks like an epidemic in France, 3 million dead. Watch Europe's people in the next run.
 - Script time: about 1.5 s more per game year (4 %), two thirds of it from point 8.
 
 ## One Direction: Render Output -> Finalize -> Mod (2026-12-14, Jan)

@@ -916,8 +916,8 @@ good the sites behind it are. Shut sites (2.5b, the margin gate) score 0 and are
 
 `important_for_AI = yes` in the building type has one effect: a negative site no longer ends the walk. Tried on all 243 buildings
 with a payback term and taken out the same day (2026-12-22): the lists get 2-7 % longer, but 20 years on nothing moves (nine games
-with it against six without, all with the term's fixes and 2.5b: return on workshops, mines and mills +1.5 % +-5.7, gold built
-+0.5 % +-2.4, people -0.8 % +-0.9, location tax -1.5 % +-2.5; more land improvements, less craft), and it costs about a second a
+with it against nine without, all with the term's fixes and 2.5b: return on workshops, mines and mills 0.0 % +-5.0, gold built
++0.1 % +-2.1, people -0.9 % +-0.8, location tax -1.1 % +-2.2; more land improvements, less craft), and it costs about a second a
 game year.
 
 Kept markets are not rated whole either: every site that scores above 0 but below the best so far uses up a budget the size

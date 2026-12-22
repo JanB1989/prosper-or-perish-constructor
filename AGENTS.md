@@ -3877,8 +3877,8 @@ building gold of countries with 100+ locations, a random order 0.7 %).
   the gold 1.42 -> 1.61 % after 1650 (random 0.82), 2.34 -> 2.54 % 1502-1650 (random 1.60). Points 1 and 2 also hold for
   the estimate of the player's Construction Plan (same code, `construction_plan.best_method`).
   Tried and dropped, nothing measurable on top: `important_for_AI = yes` on all 243 rated buildings, so that one bad site no
-  longer hides a market for a year (rulebook 2.5d; lists 2-7 % longer; the flag alone over 20 years, 9 games against 6: return
-  +1.5 % +-5.7, gold built +0.5 % +-2.4, people -0.8 % +-0.9, tax -1.5 % +-2.5, about a second a game year; it was live for an
+  longer hides a market for a year (rulebook 2.5d; lists 2-7 % longer; the flag alone over 20 years, 9 games against 9: return
+  0.0 % +-5.0, gold built +0.1 % +-2.1, people -0.9 % +-0.8, tax -1.1 % +-2.2, about a second a game year; it was live for an
   hour as d1bf625c1), a higher `cap` (0.2, 0.3), discounts for upgrades and new sites, a factor
   for the crew and for the size of the market, nine other land scores, idle hands for further levels of a standing workshop
   (a fresh site has that factor; measured on the whole location over ten years, the best-rated third gains 8.3 instead of
@@ -3893,11 +3893,11 @@ building gold of countries with 100+ locations, a random order 0.7 %).
   and +13 % there through higher prices, no more buildings or people; nothing from 1502 and 1652), and
   `AI_CONSTRUCTION_QUEUE_REPEAT_MULT` back at vanilla's 0.9 (ten levels at one site earn as much per gold as one).
   Test games (headless, from the run's saves of 1502, 1652 and 1777; the figures are for all fixes together, +- is the 90 %
-  range): after 20 years the workshops, mines and mills the AI bought return 10.5 % +-5.3 more per gold, gold built +1.9 % +-2.2, people +0.6 % +-0.9,
-  location tax +2.3 % +-2.4, new jobs filled +2.9 points +-1.8, laborers and burghers +1.6 % +-0.7 (6 games against 12). Two games each
+  range): after 20 years the workshops, mines and mills the AI bought return 12.0 % +-4.7 more per gold, gold built +2.2 % +-2.0, people +0.7 % +-0.8,
+  location tax +1.9 % +-2.0, new jobs filled +3.1 points +-1.6, laborers and burghers +1.5 % +-0.6 (9 games against 12). Two games each
   over 55 years (these with the site flag of the dropped point on 142 buildings): gold built +11 and +7 % from 1502, +2 and
   +4 % from 1777 (old games +-2 %); people +2 and -0.5 % from 1502, -1 % in both from 1777. The missing people are in Europe:
-  there the AI adds 18 % fewer farm levels and 14 % less farmland from 1777 and builds workshops instead; stores stay full
+  there the AI adds 21 % fewer farm levels and 20 % less farmland from 1777 and builds workshops instead; stores stay full
   (24.5 months), and some of the games have what looks like an epidemic in France, 3 million dead. Watch Europe's people in the next run.
 - Script time: about half a second more per game year.
 

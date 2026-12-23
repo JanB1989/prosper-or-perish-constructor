@@ -1153,6 +1153,22 @@ the ones for the same things elsewhere in this file.
 - The goods market percentage and maintenance efficiency still apply on top. The AI spends a fixed share of income on
   its navy, so cheaper late ships mean larger AI navies. Not tested in game.
 
+## Clove Demand by History (2026-12-23, Jan; not tested in game)
+
+The good `cloves` stands for the fine spices (cloves, nutmeg, mace). History by weight: about a quarter of the world's
+pepper around 1515 (2,200 t to 9,000 t), cloves alone about 500 t a year around 1700. In the runs the pops wanted
+0.1-1 unit a month until 1752 (pepper use 6-50), then 27-34: a pop asks for a good its market does not make only when the
+markets its owner knows supply more than the age's `known_goods_demand_threshold`, and cloves never reached it.
+- Courts buy cloves from the start (`config/slider_demand.toml`, 4 % of the European and the Islamic / Indian court
+  basket, 2 % of the East Asian one, taken from cloth, jewelry and lumber); court demand has no such bar.
+- The bar is 4 in age 5 (vanilla 20) and 2 in age 6 (10), `age/pp_age_adjustments.txt`, pinned by a test. Not lower
+  before 1637: there it releases coffee, cocoa, tobacco and chili (+4-5 % of all pop demand) and still no cloves.
+- Pop demand per head halved (`config/pop_demand.csv`), region rows South East Asia 3, South Asia 2, Middle East 1.5,
+  East Asia 0.5 (`config/pop_demand_regions.csv`).
+- The spice trade event (`prices.8`) never fires: it asked for about 594 units a month each of cloves and pepper.
+- Expected world use a month (run bc694a42's countries, no price or supply response): 1.1 in 1402, 1.7 in 1502, 3 in
+  1602, 10 in 1702, 12 in 1752, 23 in 1802, 32 in 1837; about a fifth to a third of pepper's.
+
 ## Classes, Labour Yards and Peasant Demand (2026-11-30, Jan)
 
 Jan's aim: an economy of many peasants is worth less, one with burghers, laborers, soldiers and clergy more. Measured

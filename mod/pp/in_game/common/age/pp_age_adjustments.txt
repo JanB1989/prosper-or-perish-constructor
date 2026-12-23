@@ -57,6 +57,9 @@ TRY_INJECT:age_4_reformation = {
 	}
 }
 TRY_INJECT:age_5_absolutism = {
+	# 2026-12-23, Jan: vanilla 20. A pop asks for a good its market does not make only when the owner's known markets
+	# supply more than this a month; PP cut the luxuries' volumes and cloves (3-8 a month) never got there
+	known_goods_demand_threshold = 4
 	efficiency = 1.0
 	price_stability = 0.20
 	max_price = 3
@@ -70,6 +73,9 @@ TRY_INJECT:age_5_absolutism = {
 	}
 }
 TRY_INJECT:age_6_revolutions = {
+	# 2026-12-23, Jan: vanilla 10. A pop asks for a good its market does not make only when the owner's known markets
+	# supply more than this a month; PP cut the luxuries' volumes and cloves (3-8 a month) never got there
+	known_goods_demand_threshold = 2
 	efficiency = 1.0
 	price_stability = 0.20
 	max_price = 3

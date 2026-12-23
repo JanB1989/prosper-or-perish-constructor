@@ -34,38 +34,11 @@ template pp_slider_goods_court {
 								vbox = {
 									set_parent_dimension_to_minimum = height
 									layoutpolicy_horizontal = expanding
-									hbox = { # cloth
-										layoutpolicy_horizontal = expanding
-										minimumsize = { -1 26 }
-										margin = { 10 0 }
-										spacing = 5
-										icon = {
-											size = { 20 20 }
-											texture = "gfx/interface/icons/trade_goods/icon_goods_cloth.dds"
-										}
-										text_single = {
-											autoresize = yes
-											align = left|nobaseline
-											raw_text = "[ShowGoodsName('cloth')|e]"
-										}
-										expand = {}
-										text_single = {
-											autoresize = yes
-											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.02151')|2]"
-										}
-										text_single = {
-											minimumsize = { 70 -1 }
-											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.1')|2]@gold!"
-										}
-									}
 									hbox = { # livestock
 										layoutpolicy_horizontal = expanding
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
-										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_livestock.dds"
@@ -92,6 +65,7 @@ template pp_slider_goods_court {
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
+										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_wine.dds"
@@ -118,7 +92,6 @@ template pp_slider_goods_court {
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
-										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_horses.dds"
@@ -127,6 +100,33 @@ template pp_slider_goods_court {
 											autoresize = yes
 											align = left|nobaseline
 											raw_text = "[ShowGoodsName('horses')|e]"
+										}
+										expand = {}
+										text_single = {
+											autoresize = yes
+											align = right|nobaseline
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.0172')|2]"
+										}
+										text_single = {
+											minimumsize = { 70 -1 }
+											align = right|nobaseline
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.08')|2]@gold!"
+										}
+									}
+									hbox = { # cloth
+										layoutpolicy_horizontal = expanding
+										minimumsize = { -1 26 }
+										margin = { 10 0 }
+										spacing = 5
+										background = { using = tooltip_table_field_texture }
+										icon = {
+											size = { 20 20 }
+											texture = "gfx/interface/icons/trade_goods/icon_goods_cloth.dds"
+										}
+										text_single = {
+											autoresize = yes
+											align = left|nobaseline
+											raw_text = "[ShowGoodsName('cloth')|e]"
 										}
 										expand = {}
 										text_single = {
@@ -193,38 +193,11 @@ template pp_slider_goods_court {
 											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.07')|2]@gold!"
 										}
 									}
-									hbox = { # jewelry
-										layoutpolicy_horizontal = expanding
-										minimumsize = { -1 26 }
-										margin = { 10 0 }
-										spacing = 5
-										icon = {
-											size = { 20 20 }
-											texture = "gfx/interface/icons/trade_goods/icon_goods_jewelry.dds"
-										}
-										text_single = {
-											autoresize = yes
-											align = left|nobaseline
-											raw_text = "[ShowGoodsName('jewelry')|e]"
-										}
-										expand = {}
-										text_single = {
-											autoresize = yes
-											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00774')|2]"
-										}
-										text_single = {
-											minimumsize = { 70 -1 }
-											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.06')|2]@gold!"
-										}
-									}
 									hbox = { # beeswax
 										layoutpolicy_horizontal = expanding
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
-										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_beeswax.dds"
@@ -246,11 +219,65 @@ template pp_slider_goods_court {
 											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.06')|2]@gold!"
 										}
 									}
+									hbox = { # jewelry
+										layoutpolicy_horizontal = expanding
+										minimumsize = { -1 26 }
+										margin = { 10 0 }
+										spacing = 5
+										background = { using = tooltip_table_field_texture }
+										icon = {
+											size = { 20 20 }
+											texture = "gfx/interface/icons/trade_goods/icon_goods_jewelry.dds"
+										}
+										text_single = {
+											autoresize = yes
+											align = left|nobaseline
+											raw_text = "[ShowGoodsName('jewelry')|e]"
+										}
+										expand = {}
+										text_single = {
+											autoresize = yes
+											align = right|nobaseline
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00645')|2]"
+										}
+										text_single = {
+											minimumsize = { 70 -1 }
+											align = right|nobaseline
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.05')|2]@gold!"
+										}
+									}
+									hbox = { # cloves
+										layoutpolicy_horizontal = expanding
+										minimumsize = { -1 26 }
+										margin = { 10 0 }
+										spacing = 5
+										icon = {
+											size = { 20 20 }
+											texture = "gfx/interface/icons/trade_goods/icon_goods_cloves.dds"
+										}
+										text_single = {
+											autoresize = yes
+											align = left|nobaseline
+											raw_text = "[ShowGoodsName('cloves')|e]"
+										}
+										expand = {}
+										text_single = {
+											autoresize = yes
+											align = right|nobaseline
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00607')|2]"
+										}
+										text_single = {
+											minimumsize = { 70 -1 }
+											align = right|nobaseline
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.04')|2]@gold!"
+										}
+									}
 									hbox = { # masonry
 										layoutpolicy_horizontal = expanding
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
+										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_masonry.dds"
@@ -277,7 +304,6 @@ template pp_slider_goods_court {
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
-										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_fish.dds"
@@ -304,6 +330,7 @@ template pp_slider_goods_court {
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
+										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_beer.dds"
@@ -330,7 +357,6 @@ template pp_slider_goods_court {
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
-										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_fur.dds"
@@ -345,32 +371,6 @@ template pp_slider_goods_court {
 											autoresize = yes
 											align = right|nobaseline
 											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00842')|2]"
-										}
-										text_single = {
-											minimumsize = { 70 -1 }
-											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.03')|2]@gold!"
-										}
-									}
-									hbox = { # lumber
-										layoutpolicy_horizontal = expanding
-										minimumsize = { -1 26 }
-										margin = { 10 0 }
-										spacing = 5
-										icon = {
-											size = { 20 20 }
-											texture = "gfx/interface/icons/trade_goods/icon_goods_lumber.dds"
-										}
-										text_single = {
-											autoresize = yes
-											align = left|nobaseline
-											raw_text = "[ShowGoodsName('lumber')|e]"
-										}
-										expand = {}
-										text_single = {
-											autoresize = yes
-											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.01106')|2]"
 										}
 										text_single = {
 											minimumsize = { 70 -1 }
@@ -537,12 +537,38 @@ template pp_slider_goods_court {
 											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.02')|2]@gold!"
 										}
 									}
-									hbox = { # paper
+									hbox = { # lumber
 										layoutpolicy_horizontal = expanding
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
 										background = { using = tooltip_table_field_texture }
+										icon = {
+											size = { 20 20 }
+											texture = "gfx/interface/icons/trade_goods/icon_goods_lumber.dds"
+										}
+										text_single = {
+											autoresize = yes
+											align = left|nobaseline
+											raw_text = "[ShowGoodsName('lumber')|e]"
+										}
+										expand = {}
+										text_single = {
+											autoresize = yes
+											align = right|nobaseline
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00737')|2]"
+										}
+										text_single = {
+											minimumsize = { 70 -1 }
+											align = right|nobaseline
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.02')|2]@gold!"
+										}
+									}
+									hbox = { # paper
+										layoutpolicy_horizontal = expanding
+										minimumsize = { -1 26 }
+										margin = { 10 0 }
+										spacing = 5
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_paper.dds"
@@ -569,6 +595,7 @@ template pp_slider_goods_court {
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
+										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_pepper.dds"
@@ -595,7 +622,6 @@ template pp_slider_goods_court {
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
-										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_saffron.dds"
@@ -622,6 +648,7 @@ template pp_slider_goods_court {
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
+										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_porcelain.dds"
@@ -648,7 +675,6 @@ template pp_slider_goods_court {
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
-										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_marble.dds"
@@ -675,6 +701,7 @@ template pp_slider_goods_court {
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
+										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_books.dds"
@@ -701,7 +728,6 @@ template pp_slider_goods_court {
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
-										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_medicaments.dds"
@@ -761,38 +787,11 @@ template pp_slider_goods_court {
 								vbox = {
 									set_parent_dimension_to_minimum = height
 									layoutpolicy_horizontal = expanding
-									hbox = { # jewelry
-										layoutpolicy_horizontal = expanding
-										minimumsize = { -1 26 }
-										margin = { 10 0 }
-										spacing = 5
-										icon = {
-											size = { 20 20 }
-											texture = "gfx/interface/icons/trade_goods/icon_goods_jewelry.dds"
-										}
-										text_single = {
-											autoresize = yes
-											align = left|nobaseline
-											raw_text = "[ShowGoodsName('jewelry')|e]"
-										}
-										expand = {}
-										text_single = {
-											autoresize = yes
-											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.01935')|2]"
-										}
-										text_single = {
-											minimumsize = { 70 -1 }
-											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.15')|2]@gold!"
-										}
-									}
 									hbox = { # fine_cloth
 										layoutpolicy_horizontal = expanding
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
-										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_fine_cloth.dds"
@@ -807,6 +806,33 @@ template pp_slider_goods_court {
 											autoresize = yes
 											align = right|nobaseline
 											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.01434')|2]"
+										}
+										text_single = {
+											minimumsize = { 70 -1 }
+											align = right|nobaseline
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.12')|2]@gold!"
+										}
+									}
+									hbox = { # jewelry
+										layoutpolicy_horizontal = expanding
+										minimumsize = { -1 26 }
+										margin = { 10 0 }
+										spacing = 5
+										background = { using = tooltip_table_field_texture }
+										icon = {
+											size = { 20 20 }
+											texture = "gfx/interface/icons/trade_goods/icon_goods_jewelry.dds"
+										}
+										text_single = {
+											autoresize = yes
+											align = left|nobaseline
+											raw_text = "[ShowGoodsName('jewelry')|e]"
+										}
+										expand = {}
+										text_single = {
+											autoresize = yes
+											align = right|nobaseline
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.01548')|2]"
 										}
 										text_single = {
 											minimumsize = { 70 -1 }
@@ -867,38 +893,11 @@ template pp_slider_goods_court {
 											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.08')|2]@gold!"
 										}
 									}
-									hbox = { # cloth
-										layoutpolicy_horizontal = expanding
-										minimumsize = { -1 26 }
-										margin = { 10 0 }
-										spacing = 5
-										icon = {
-											size = { 20 20 }
-											texture = "gfx/interface/icons/trade_goods/icon_goods_cloth.dds"
-										}
-										text_single = {
-											autoresize = yes
-											align = left|nobaseline
-											raw_text = "[ShowGoodsName('cloth')|e]"
-										}
-										expand = {}
-										text_single = {
-											autoresize = yes
-											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.01505')|2]"
-										}
-										text_single = {
-											minimumsize = { 70 -1 }
-											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.07')|2]@gold!"
-										}
-									}
 									hbox = { # rice
 										layoutpolicy_horizontal = expanding
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
-										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_rice.dds"
@@ -913,6 +912,33 @@ template pp_slider_goods_court {
 											autoresize = yes
 											align = right|nobaseline
 											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.03871')|2]"
+										}
+										text_single = {
+											minimumsize = { 70 -1 }
+											align = right|nobaseline
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.06')|2]@gold!"
+										}
+									}
+									hbox = { # cloth
+										layoutpolicy_horizontal = expanding
+										minimumsize = { -1 26 }
+										margin = { 10 0 }
+										spacing = 5
+										background = { using = tooltip_table_field_texture }
+										icon = {
+											size = { 20 20 }
+											texture = "gfx/interface/icons/trade_goods/icon_goods_cloth.dds"
+										}
+										text_single = {
+											autoresize = yes
+											align = left|nobaseline
+											raw_text = "[ShowGoodsName('cloth')|e]"
+										}
+										expand = {}
+										text_single = {
+											autoresize = yes
+											align = right|nobaseline
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.0129')|2]"
 										}
 										text_single = {
 											minimumsize = { 70 -1 }
@@ -999,12 +1025,38 @@ template pp_slider_goods_court {
 											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.04')|2]@gold!"
 										}
 									}
-									hbox = { # porcelain
+									hbox = { # cloves
 										layoutpolicy_horizontal = expanding
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
 										background = { using = tooltip_table_field_texture }
+										icon = {
+											size = { 20 20 }
+											texture = "gfx/interface/icons/trade_goods/icon_goods_cloves.dds"
+										}
+										text_single = {
+											autoresize = yes
+											align = left|nobaseline
+											raw_text = "[ShowGoodsName('cloves')|e]"
+										}
+										expand = {}
+										text_single = {
+											autoresize = yes
+											align = right|nobaseline
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00607')|2]"
+										}
+										text_single = {
+											minimumsize = { 70 -1 }
+											align = right|nobaseline
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.04')|2]@gold!"
+										}
+									}
+									hbox = { # porcelain
+										layoutpolicy_horizontal = expanding
+										minimumsize = { -1 26 }
+										margin = { 10 0 }
+										spacing = 5
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_porcelain.dds"
@@ -1031,6 +1083,7 @@ template pp_slider_goods_court {
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
+										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_masonry.dds"
@@ -1057,7 +1110,6 @@ template pp_slider_goods_court {
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
-										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_incense.dds"
@@ -1084,6 +1136,7 @@ template pp_slider_goods_court {
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
+										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_fruit.dds"
@@ -1110,7 +1163,6 @@ template pp_slider_goods_court {
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
-										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_elephants.dds"
@@ -1137,6 +1189,7 @@ template pp_slider_goods_court {
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
+										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_fur.dds"
@@ -1163,7 +1216,6 @@ template pp_slider_goods_court {
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
-										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_beeswax.dds"
@@ -1190,6 +1242,7 @@ template pp_slider_goods_court {
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
+										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_glass.dds"
@@ -1216,7 +1269,6 @@ template pp_slider_goods_court {
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
-										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_marble.dds"
@@ -1243,6 +1295,7 @@ template pp_slider_goods_court {
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
+										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_paper.dds"
@@ -1269,7 +1322,6 @@ template pp_slider_goods_court {
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
-										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_pepper.dds"
@@ -1296,6 +1348,7 @@ template pp_slider_goods_court {
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
+										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_saffron.dds"
@@ -1322,7 +1375,6 @@ template pp_slider_goods_court {
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
-										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_leather.dds"
@@ -1349,6 +1401,7 @@ template pp_slider_goods_court {
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
+										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_furniture.dds"
@@ -1375,7 +1428,6 @@ template pp_slider_goods_court {
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
-										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_books.dds"
@@ -1402,6 +1454,7 @@ template pp_slider_goods_court {
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
+										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_dyes.dds"
@@ -1620,59 +1673,6 @@ template pp_slider_goods_court {
 											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.06')|2]@gold!"
 										}
 									}
-									hbox = { # cloth
-										layoutpolicy_horizontal = expanding
-										minimumsize = { -1 26 }
-										margin = { 10 0 }
-										spacing = 5
-										icon = {
-											size = { 20 20 }
-											texture = "gfx/interface/icons/trade_goods/icon_goods_cloth.dds"
-										}
-										text_single = {
-											autoresize = yes
-											align = left|nobaseline
-											raw_text = "[ShowGoodsName('cloth')|e]"
-										}
-										expand = {}
-										text_single = {
-											autoresize = yes
-											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.01075')|2]"
-										}
-										text_single = {
-											minimumsize = { 70 -1 }
-											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.05')|2]@gold!"
-										}
-									}
-									hbox = { # jewelry
-										layoutpolicy_horizontal = expanding
-										minimumsize = { -1 26 }
-										margin = { 10 0 }
-										spacing = 5
-										background = { using = tooltip_table_field_texture }
-										icon = {
-											size = { 20 20 }
-											texture = "gfx/interface/icons/trade_goods/icon_goods_jewelry.dds"
-										}
-										text_single = {
-											autoresize = yes
-											align = left|nobaseline
-											raw_text = "[ShowGoodsName('jewelry')|e]"
-										}
-										expand = {}
-										text_single = {
-											autoresize = yes
-											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00645')|2]"
-										}
-										text_single = {
-											minimumsize = { 70 -1 }
-											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.05')|2]@gold!"
-										}
-									}
 									hbox = { # furniture
 										layoutpolicy_horizontal = expanding
 										minimumsize = { -1 26 }
@@ -1719,6 +1719,59 @@ template pp_slider_goods_court {
 											autoresize = yes
 											align = right|nobaseline
 											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.02581')|2]"
+										}
+										text_single = {
+											minimumsize = { 70 -1 }
+											align = right|nobaseline
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.04')|2]@gold!"
+										}
+									}
+									hbox = { # cloth
+										layoutpolicy_horizontal = expanding
+										minimumsize = { -1 26 }
+										margin = { 10 0 }
+										spacing = 5
+										icon = {
+											size = { 20 20 }
+											texture = "gfx/interface/icons/trade_goods/icon_goods_cloth.dds"
+										}
+										text_single = {
+											autoresize = yes
+											align = left|nobaseline
+											raw_text = "[ShowGoodsName('cloth')|e]"
+										}
+										expand = {}
+										text_single = {
+											autoresize = yes
+											align = right|nobaseline
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.0086')|2]"
+										}
+										text_single = {
+											minimumsize = { 70 -1 }
+											align = right|nobaseline
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.04')|2]@gold!"
+										}
+									}
+									hbox = { # jewelry
+										layoutpolicy_horizontal = expanding
+										minimumsize = { -1 26 }
+										margin = { 10 0 }
+										spacing = 5
+										background = { using = tooltip_table_field_texture }
+										icon = {
+											size = { 20 20 }
+											texture = "gfx/interface/icons/trade_goods/icon_goods_jewelry.dds"
+										}
+										text_single = {
+											autoresize = yes
+											align = left|nobaseline
+											raw_text = "[ShowGoodsName('jewelry')|e]"
+										}
+										expand = {}
+										text_single = {
+											autoresize = yes
+											align = right|nobaseline
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00516')|2]"
 										}
 										text_single = {
 											minimumsize = { 70 -1 }
@@ -1938,11 +1991,38 @@ template pp_slider_goods_court {
 											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.03')|2]@gold!"
 										}
 									}
+									hbox = { # cloves
+										layoutpolicy_horizontal = expanding
+										minimumsize = { -1 26 }
+										margin = { 10 0 }
+										spacing = 5
+										icon = {
+											size = { 20 20 }
+											texture = "gfx/interface/icons/trade_goods/icon_goods_cloves.dds"
+										}
+										text_single = {
+											autoresize = yes
+											align = left|nobaseline
+											raw_text = "[ShowGoodsName('cloves')|e]"
+										}
+										expand = {}
+										text_single = {
+											autoresize = yes
+											align = right|nobaseline
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00304')|2]"
+										}
+										text_single = {
+											minimumsize = { 70 -1 }
+											align = right|nobaseline
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.02')|2]@gold!"
+										}
+									}
 									hbox = { # books
 										layoutpolicy_horizontal = expanding
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
+										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_books.dds"
@@ -1969,7 +2049,6 @@ template pp_slider_goods_court {
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
-										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_incense.dds"
@@ -1996,6 +2075,7 @@ template pp_slider_goods_court {
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
+										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_leather.dds"
@@ -2022,7 +2102,6 @@ template pp_slider_goods_court {
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
-										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_dyes.dds"

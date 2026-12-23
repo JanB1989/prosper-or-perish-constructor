@@ -259,6 +259,9 @@ prices.8 = {
 	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_pepper.dds"
 
 	trigger = {
+		# PP 2026-12-23 (Jan): never fires. It asked for fifty times the world's cloves and ten times its pepper for twenty
+		# years; courts and pops carry the spice demand (config/slider_demand.toml, config/pop_demand*.csv).
+		always = no
 
 		num_of_ports >= 10
 		capital = {

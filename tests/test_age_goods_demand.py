@@ -61,4 +61,12 @@ def test_age_modifier_blocks_repeat_vanillas_goods_demand() -> None:
 
 def test_no_mod_line_sits_in_the_dead_goods_demand_block() -> None:
     for age, body in _blocks(MOD_AGES.read_text(encoding="utf-8-sig"), "TRY_INJECT:").items():
-        assert "goods_demand" not in body, age
+        assert not re.search(r"(?m)^\s*goods_demand\b", body), age
+
+
+def test_known_goods_bar_is_lower_only_in_the_last_two_ages() -> None:
+    """2026-12-23, Jan: cloves by history. Lower bars before 1637 release coffee, cocoa and tobacco instead."""
+    bars = {a: re.findall(r"(?m)^	known_goods_demand_threshold = (\S+)", b)
+            for a, b in _blocks(MOD_AGES.read_text(encoding="utf-8-sig"), "TRY_INJECT:").items()}
+    assert {a: v for a, v in bars.items() if v} == {"age_5_absolutism": ["4"], "age_6_revolutions": ["2"]}
+    assert "known_goods_demand_threshold = 20" in _blocks(_vanilla_ages())["age_5_absolutism"]

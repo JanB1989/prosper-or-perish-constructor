@@ -865,9 +865,9 @@ cloves = {
 	custom_tags = { old_world_goods }
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.00123
-		clergy = 0.00012
-		burghers = 0.0001
+		nobles = 0.00062
+		clergy = 0.00006
+		burghers = 0.00005
 		laborers = 0
 		soldiers = 0
 		peasants = 0
@@ -885,7 +885,10 @@ cloves = {
 		slaves = 0.92
 	}
 	sub_continent_demand_modifier = {
-		south_east_asia = 2
+		south_east_asia = 3
+		south_asia = 2
+		middle_east = 1.5
+		east_asia = 0.5
 	}
 }
 

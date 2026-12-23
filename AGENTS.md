@@ -1165,9 +1165,23 @@ markets its owner knows supply more than the age's `known_goods_demand_threshold
   before 1637: there it releases coffee, cocoa, tobacco and chili (+4-5 % of all pop demand) and still no cloves.
 - Pop demand per head halved (`config/pop_demand.csv`), region rows South East Asia 3, South Asia 2, Middle East 1.5,
   East Asia 0.5 (`config/pop_demand_regions.csv`).
-- The spice trade event (`prices.8`) never fires: it asked for about 594 units a month each of cloves and pepper.
+- The spice trade event (`prices.8`) asked for about 594 units a month each of cloves and pepper: see the next section.
 - Expected world use a month (run bc694a42's countries, no price or supply response): 1.1 in 1402, 1.7 in 1502, 3 in
   1602, 10 in 1702, 12 in 1752, 23 in 1802, 32 in 1837; about a fifth to a third of pepper's.
+
+## Event Demand in Proportion (2026-12-23, Jan; not tested in game)
+
+Events add goods demand to markets through the baskets in vanilla's `goods_demand/from_events.txt` and the DLCs' files (129
+baskets). Their amounts fit vanilla's volumes; the mod makes far less of many goods (in the runs the Triangle Trade asked for
+three times the world's sugar and eleven times its tobacco, the spice trade for fifty times its cloves). `event_demand.py`
+(`uv run ppc event-demand apply|check`, part of finalize) writes `goods_demand/zz_pp_event_demands.txt`: every amount at most
+a share of what the world makes in the event's time, never raised (135 amounts limited).
+- `config/event_demand.toml`: a fixed basket 10 % of world production over all its markets; a basket that scales with people
+  at most the world's average use per person on top of theirs; a basket that lowers demand half of that.
+- `config/event_demand.csv`: per basket its year, number of markets, people scale and an optional own `share`. A basket an
+  event uses without a row stops the build (new ones after a game update).
+- `config/event_demand_reference.csv`: world production by year, `uv run python tools/event_demand_reference.py <run> <run>`;
+  redo it when volumes move much. The coffee, tea, sugar and tobacco events of 2026-12-11 stay off.
 
 ## Classes, Labour Yards and Peasant Demand (2026-11-30, Jan)
 

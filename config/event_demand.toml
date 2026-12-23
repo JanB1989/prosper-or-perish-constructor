@@ -1,0 +1,8 @@
+# How much an event's temporary demand may ask for (2026-12-23, Jan). See src/prosper_or_perish_constructor/event_demand.py.
+
+# A basket with a fixed amount: all its markets together, as a share of the world's production of the good.
+fixed_share = 0.1
+# A basket that scales with people: on top of their ordinary use, in units of the world's average use per person.
+people_share = 1.0
+# A basket that lowers demand: this share of the two above at most.
+cut_share = 0.5

@@ -107,11 +107,10 @@ def _apply_intentional_non_rgo_event_fixes(relative_path: Path, text: str) -> st
     if relative_path == Path("economy") / "prices.txt":
         # 2026-12-11 (Jan): the pop-scaled demand spikes for coffee, tea, sugar and tobacco never fire; the pops carry
         # that demand (config/pop_demand*.csv, age/pp_age_adjustments.txt).
-        # 2026-12-23 (Jan): the spice trade event (pepper and cloves) likewise.
-        for event, lines in [*((e, NO_DEMAND_SPIKE_LINES) for e in NO_DEMAND_SPIKE_EVENTS), ("prices.8", NO_SPICE_SPIKE_LINES)]:
+        for event in NO_DEMAND_SPIKE_EVENTS:
             start = re.search(rf"(?m)^{re.escape(event)} = \{{\n", text).end()
             at = text.index("\ttrigger = {\n", start) + len("\ttrigger = {\n")
-            text = text[:at] + lines + text[at:]
+            text = text[:at] + NO_DEMAND_SPIKE_LINES + text[at:]
     return text
 
 
@@ -121,15 +120,10 @@ NO_DEMAND_SPIKE_LINES = (
     "\t\t# grows with the ages (config/pop_demand*.csv, age/pp_age_adjustments.txt), not from a demand spike in one market.\n"
     "\t\talways = no\n"
 )
-NO_SPICE_SPIKE_LINES = (
-    "\t\t# PP 2026-12-23 (Jan): never fires. It asked for fifty times the world's cloves and ten times its pepper for twenty\n"
-    "\t\t# years; courts and pops carry the spice demand (config/slider_demand.toml, config/pop_demand*.csv).\n"
-    "\t\talways = no\n"
-)
 
 
 def test_no_pop_scaled_demand_spike_for_the_cash_crops() -> None:
     prices = (EVENT_ROOT / "economy" / "prices.txt").read_text(encoding="utf-8-sig")
-    for event in (*NO_DEMAND_SPIKE_EVENTS, "prices.8"):
+    for event in NO_DEMAND_SPIKE_EVENTS:
         body = prices[re.search(rf"(?m)^{re.escape(event)} = \{{", prices).end():]
         assert re.split(r"\r?\n\}\r?\n", body)[0].count("always = no") == 1, event

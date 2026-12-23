@@ -478,6 +478,14 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     slider_demand_cmd.add_argument("action", choices=("apply", "check"),
                                    help="apply writes the files; check reports whether they are current and any problem.")
+    event_demand_cmd = _add_command(
+        subcommands,
+        "event-demand",
+        "Goods demand from events, limited to a share of what the mod's world makes (config/event_demand.csv, part of finalize).",
+        _event_demand,
+    )
+    event_demand_cmd.add_argument("action", choices=("apply", "check"),
+                                  help="apply writes the baskets; check reports whether they are current and any problem.")
     ship_build = _add_command(
         subcommands,
         "ship-build",
@@ -1685,6 +1693,28 @@ def _apply_pop_demand(repo: Path, project: Path, mod_root: Path) -> None:
         raise SystemExit("pop demand: " + "; ".join(result.problems))
 
 
+def _event_demand(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
+    if extra:
+        raise SystemExit("event-demand does not accept extra arguments.")
+    from prosper_or_perish_constructor import event_demand
+    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
+
+    result = event_demand.apply(repo, vanilla_root(repo, project) / "game", _project_mod_root(repo, project), write=args.action == "apply")
+    print(event_demand.summary(result, args.action))
+    return 1 if result.problems or (args.action == "check" and result.changed) else 0
+
+
+def _apply_event_demand(repo: Path, project: Path, mod_root: Path) -> None:
+    """Finalize: the events' goods baskets in proportion to the mod's volumes; fatal on a problem."""
+    from prosper_or_perish_constructor import event_demand
+    from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
+
+    result = event_demand.apply(repo, vanilla_root(repo, project) / "game", mod_root)
+    print(event_demand.summary(result), flush=True)
+    if result.problems:
+        raise SystemExit("event demand: " + "; ".join(result.problems))
+
+
 def _slider_demand(args: argparse.Namespace, extra: Sequence[str], repo: Path, project: Path) -> int:
     if extra:
         raise SystemExit("slider-demand does not accept extra arguments.")
@@ -2727,6 +2757,7 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
     shown = estate_copay.apply_show(repo, project, mod_root, _copay_vanilla_root(repo, project))  # after the passes that write its sources
     print(f"Estate co-payment: display lines on {shown} sources.", flush=True)
     _apply_art_works(repo, project, mod_root)    # writes text: before loc_replace and loc_languages
+    _apply_event_demand(repo, project, mod_root)
     _apply_slider_demand(repo, project, mod_root)  # writes text: before loc_replace and loc_languages
     from prosper_or_perish_constructor import start_market_stock
 

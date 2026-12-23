@@ -88,6 +88,17 @@ price = pp_cg_food_stores_2_price # estate_copay was pp_cookshop_price
 			output = 0.484
 			category = building_maintenance
 		}
+		pp_cookshop_harisa_serve = {
+			icon_type = building_type
+			icon = cookshop
+			wheat = 0.316
+			livestock = 0.033
+			cloves = 0.005
+			manual_labor = 0.063
+			produced = offset
+			output = 0.484
+			category = building_maintenance
+		}
 		pp_cookshop_honey_gruel_serve = {
 			icon_type = building_type
 			icon = cookshop

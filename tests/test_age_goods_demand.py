@@ -46,7 +46,7 @@ def _demand(block: str) -> dict[str, float]:
 # then wanted twice the tea it made; "massively reduced").
 # Cloves and pepper: history bought about the same all through, so the higher base fades late (2026-12-23, Jan).
 PP_OWN = {"age_5_absolutism": {"tea": 0.25, "cloves": -0.5, "pepper": -0.5},
-          "age_6_revolutions": {"tea": 0.5, "cloves": -0.75, "pepper": -0.75}}
+          "age_6_revolutions": {"tea": 0.5, "cloves": -0.85, "pepper": -0.75}}
 
 
 def test_age_modifier_blocks_repeat_vanillas_goods_demand() -> None:

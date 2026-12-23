@@ -52,12 +52,12 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.03871')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.03441')|2]"
 										}
 										text_single = {
 											minimumsize = { 70 -1 }
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.09')|2]@gold!"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.08')|2]@gold!"
 										}
 									}
 									hbox = { # wine
@@ -193,25 +193,25 @@ template pp_slider_goods_court {
 											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.07')|2]@gold!"
 										}
 									}
-									hbox = { # beeswax
+									hbox = { # cloves
 										layoutpolicy_horizontal = expanding
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
 										icon = {
 											size = { 20 20 }
-											texture = "gfx/interface/icons/trade_goods/icon_goods_beeswax.dds"
+											texture = "gfx/interface/icons/trade_goods/icon_goods_cloves.dds"
 										}
 										text_single = {
 											autoresize = yes
 											align = left|nobaseline
-											raw_text = "[ShowGoodsName('beeswax')|e]"
+											raw_text = "[ShowGoodsName('cloves')|e]"
 										}
 										expand = {}
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.02277')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00911')|2]"
 										}
 										text_single = {
 											minimumsize = { 70 -1 }
@@ -246,30 +246,30 @@ template pp_slider_goods_court {
 											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.05')|2]@gold!"
 										}
 									}
-									hbox = { # cloves
+									hbox = { # beeswax
 										layoutpolicy_horizontal = expanding
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
 										icon = {
 											size = { 20 20 }
-											texture = "gfx/interface/icons/trade_goods/icon_goods_cloves.dds"
+											texture = "gfx/interface/icons/trade_goods/icon_goods_beeswax.dds"
 										}
 										text_single = {
 											autoresize = yes
 											align = left|nobaseline
-											raw_text = "[ShowGoodsName('cloves')|e]"
+											raw_text = "[ShowGoodsName('beeswax')|e]"
 										}
 										expand = {}
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00607')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.01898')|2]"
 										}
 										text_single = {
 											minimumsize = { 70 -1 }
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.04')|2]@gold!"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.05')|2]@gold!"
 										}
 									}
 									hbox = { # masonry
@@ -805,12 +805,12 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.01434')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.01314')|2]"
 										}
 										text_single = {
 											minimumsize = { 70 -1 }
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.12')|2]@gold!"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.11')|2]@gold!"
 										}
 									}
 									hbox = { # jewelry
@@ -832,12 +832,12 @@ template pp_slider_goods_court {
 										text_single = {
 											autoresize = yes
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.01548')|2]"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.01419')|2]"
 										}
 										text_single = {
 											minimumsize = { 70 -1 }
 											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.12')|2]@gold!"
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.11')|2]@gold!"
 										}
 									}
 									hbox = { # livestock
@@ -919,12 +919,38 @@ template pp_slider_goods_court {
 											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.06')|2]@gold!"
 										}
 									}
-									hbox = { # cloth
+									hbox = { # cloves
 										layoutpolicy_horizontal = expanding
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
 										background = { using = tooltip_table_field_texture }
+										icon = {
+											size = { 20 20 }
+											texture = "gfx/interface/icons/trade_goods/icon_goods_cloves.dds"
+										}
+										text_single = {
+											autoresize = yes
+											align = left|nobaseline
+											raw_text = "[ShowGoodsName('cloves')|e]"
+										}
+										expand = {}
+										text_single = {
+											autoresize = yes
+											align = right|nobaseline
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00911')|2]"
+										}
+										text_single = {
+											minimumsize = { 70 -1 }
+											align = right|nobaseline
+											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.06')|2]@gold!"
+										}
+									}
+									hbox = { # cloth
+										layoutpolicy_horizontal = expanding
+										minimumsize = { -1 26 }
+										margin = { 10 0 }
+										spacing = 5
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_cloth.dds"
@@ -951,6 +977,7 @@ template pp_slider_goods_court {
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
+										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_wheat.dds"
@@ -977,7 +1004,6 @@ template pp_slider_goods_court {
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
-										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_silk.dds"
@@ -1004,6 +1030,7 @@ template pp_slider_goods_court {
 										minimumsize = { -1 26 }
 										margin = { 10 0 }
 										spacing = 5
+										background = { using = tooltip_table_field_texture }
 										icon = {
 											size = { 20 20 }
 											texture = "gfx/interface/icons/trade_goods/icon_goods_sugar.dds"
@@ -1018,33 +1045,6 @@ template pp_slider_goods_court {
 											autoresize = yes
 											align = right|nobaseline
 											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.0086')|2]"
-										}
-										text_single = {
-											minimumsize = { 70 -1 }
-											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.04')|2]@gold!"
-										}
-									}
-									hbox = { # cloves
-										layoutpolicy_horizontal = expanding
-										minimumsize = { -1 26 }
-										margin = { 10 0 }
-										spacing = 5
-										background = { using = tooltip_table_field_texture }
-										icon = {
-											size = { 20 20 }
-											texture = "gfx/interface/icons/trade_goods/icon_goods_cloves.dds"
-										}
-										text_single = {
-											autoresize = yes
-											align = left|nobaseline
-											raw_text = "[ShowGoodsName('cloves')|e]"
-										}
-										expand = {}
-										text_single = {
-											autoresize = yes
-											align = right|nobaseline
-											raw_text = "[Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sd_court_goods').GetValue), '(float)0.00607')|2]"
 										}
 										text_single = {
 											minimumsize = { 70 -1 }

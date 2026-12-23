@@ -1159,14 +1159,17 @@ The good `cloves` stands for the fine spices (cloves, nutmeg, mace). History by 
 pepper around 1515 (2,200 t to 9,000 t), cloves alone about 500 t a year around 1700. In the runs the pops wanted
 0.1-1 unit a month until 1752 (pepper use 6-50), then 27-34: a pop asks for a good its market does not make only when the
 markets its owner knows supply more than the age's `known_goods_demand_threshold`, and cloves never reached it.
-- Courts buy cloves from the start (`config/slider_demand.toml`, 4 % of the European and the Islamic / Indian court
-  basket, 2 % of the East Asian one, taken from cloth, jewelry and lumber); court demand has no such bar.
+- Courts buy cloves from the start (`config/slider_demand.toml`, 6 % of the European and the Islamic / Indian court
+  basket, 2 % of the East Asian one, taken from cloth, jewelry, lumber, beeswax and livestock); court demand has no such bar.
 - The bar is 4 in age 5 (vanilla 20) and 2 in age 6 (10), `age/pp_age_adjustments.txt`, pinned by a test. Not lower
   before 1637: there it releases coffee, cocoa, tobacco and chili (+4-5 % of all pop demand) and still no cloves.
 - Pop demand per head: cloves x1.5, pepper x2 of the values before that day (`config/pop_demand.csv`), and the fashion fades
-  late, `global_cloves_pop_demand` / `global_pepper_pop_demand` -0.5 in age 5 and -0.75 in age 6 (`age/pp_age_adjustments.txt`):
+  late, `global_cloves_pop_demand` / `global_pepper_pop_demand` -0.5 in age 5 and -0.75 (cloves -0.85) in age 6 (`age/pp_age_adjustments.txt`):
   history bought about the same amount of fine spices all through, the game's pop demand grew twentyfold. Region rows for cloves South East Asia 3, South Asia 2, Middle East 1.5,
   East Asia 0.5 (`config/pop_demand_regions.csv`).
+- Kitchens cook cloves in two dishes: pulao (rice) and harisa (wheat and mutton). Harisa is led by wheat because, at the prices
+  of runs bc694a42 and 9522d7d2, that version is the cheapest dish for 200-330 kitchen levels in 1402, 500 in 1502, 700 in
+  1602 and 450-1,900 in 1837, mostly in Europe early; led by mutton it would take 110-140, 620, 750 and 3,000-4,600.
 - The spice trade event (`prices.8`) asked for about 594 units a month each of cloves and pepper: see the next section.
 - Pulao, a rice dish with cloves in the Cookshop and the Public Kitchen beside khichdi with pepper (same plain value): the
   kitchens are the larger buyers of pepper all game, now of both spices.

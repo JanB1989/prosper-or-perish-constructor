@@ -145,6 +145,17 @@ price = pp_cg_food_stores_2_price # estate_copay was pp_cookshop_price
 			output = 0.487
 			category = building_maintenance
 		}
+		pp_cookshop_pulao_serve = {
+			icon_type = building_type
+			icon = cookshop
+			rice = 0.243
+			livestock = 0.033
+			cloves = 0.005
+			manual_labor = 0.051
+			produced = offset
+			output = 0.487
+			category = building_maintenance
+		}
 		pp_cookshop_fish_congee_serve = {
 			icon_type = building_type
 			icon = cookshop

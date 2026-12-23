@@ -1163,11 +1163,16 @@ markets its owner knows supply more than the age's `known_goods_demand_threshold
   basket, 2 % of the East Asian one, taken from cloth, jewelry and lumber); court demand has no such bar.
 - The bar is 4 in age 5 (vanilla 20) and 2 in age 6 (10), `age/pp_age_adjustments.txt`, pinned by a test. Not lower
   before 1637: there it releases coffee, cocoa, tobacco and chili (+4-5 % of all pop demand) and still no cloves.
-- Pop demand per head halved (`config/pop_demand.csv`), region rows South East Asia 3, South Asia 2, Middle East 1.5,
+- Pop demand per head: cloves x1.5, pepper x2 of the values before that day (`config/pop_demand.csv`), and the fashion fades
+  late, `global_cloves_pop_demand` / `global_pepper_pop_demand` -0.5 in age 5 and -0.75 in age 6 (`age/pp_age_adjustments.txt`):
+  history bought about the same amount of fine spices all through, the game's pop demand grew twentyfold. Region rows for cloves South East Asia 3, South Asia 2, Middle East 1.5,
   East Asia 0.5 (`config/pop_demand_regions.csv`).
 - The spice trade event (`prices.8`) asked for about 594 units a month each of cloves and pepper: see the next section.
-- Expected world use a month (run bc694a42's countries, no price or supply response): 1.1 in 1402, 1.7 in 1502, 3 in
-  1602, 10 in 1702, 12 in 1752, 23 in 1802, 32 in 1837; about a fifth to a third of pepper's.
+- Pulao, a rice dish with cloves in the Cookshop and the Public Kitchen beside khichdi with pepper (same plain value): the
+  kitchens are the larger buyers of pepper all game, now of both spices.
+- Expected world use a month (run bc694a42's countries, no price or supply response, pulao taken as half of the pepper
+  dishes): cloves about 6 in 1502, 7 in 1602, 20 in 1702, 40 in 1802, 55 in 1837; pepper 13, 21, 20, 37, 49. History, by
+  the value share of 40 goods, lies at 5-11, 10-20, 16-33, 15-30, 9-18 and 14-29, 18-37, 31-62, 40-80, 37-74.
 
 ## Event Demand in Proportion (2026-12-23, Jan; not tested in game)
 

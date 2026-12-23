@@ -67,6 +67,8 @@ TRY_INJECT:age_5_absolutism = {
 		global_liquor_pop_demand = 1
 		global_tobacco_pop_demand = 1
 		global_coffee_pop_demand = 0.5
+		global_cloves_pop_demand = -0.5 # 2026-12-23, Jan: demand by history, the spice fashion fades after 1650
+		global_pepper_pop_demand = -0.5 # the same
 		global_sugar_pop_demand = 1.25
 		global_tea_pop_demand = 0.25 # PP, vanilla 0.5 (2026-12-09, Jan: East Asia ate all its tea, see age_6)
 		global_free_building_levels_modifier = -0.5 # cancels vanilla's +0.5 (2026-11-24, Jan)
@@ -83,6 +85,8 @@ TRY_INJECT:age_6_revolutions = {
 		global_liquor_pop_demand = 1.5
 		global_tobacco_pop_demand = 1.5
 		global_coffee_pop_demand = 1.25
+		global_cloves_pop_demand = -0.75 # 2026-12-23, Jan: demand by history, the spice fashion fades after 1650
+		global_pepper_pop_demand = -0.75 # the same
 		global_sugar_pop_demand = 1.75
 		# PP, vanilla 1.5 (2026-12-09, Jan: "massively reduced"). Vanilla's late tea fashion reaches every country, and
 		# East Asia already drank tea in 1337: in run 0b1f90e6 its pops wanted twice the tea it made from 1737.

@@ -827,9 +827,9 @@ pepper = {
 	custom_tags = { old_world_goods }
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.00076
-		clergy = 0.00015
-		burghers = 0.00019
+		nobles = 0.00152
+		clergy = 0.0003
+		burghers = 0.00038
 		laborers = 0
 		soldiers = 0
 		peasants = 0
@@ -865,9 +865,9 @@ cloves = {
 	custom_tags = { old_world_goods }
 	# pop demand from config/pop_demand.csv (pop_demand.py, `ppc pop-demand apply`); do not edit
 	demand_add = {
-		nobles = 0.00062
-		clergy = 0.00006
-		burghers = 0.00005
+		nobles = 0.00186
+		clergy = 0.00018
+		burghers = 0.00015
 		laborers = 0
 		soldiers = 0
 		peasants = 0

@@ -3,7 +3,7 @@ tag: public_kitchen
 footprint: manufactory
 labour:
   class: craft_absolutism
-  keep_goods: [salt, pepper, sugar, saffron, chili, wine, beeswax]
+  keep_goods: [salt, pepper, cloves, sugar, saffron, chili, wine, beeswax]
   methods:
     pp_public_kitchen_well_water: keep
 gate_method: pp_public_kitchen_well_water
@@ -29,6 +29,7 @@ building:
         - pp_public_kitchen_camel_stew_serve
         - pp_public_kitchen_labskaus_serve
         - pp_public_kitchen_khichdi_serve
+        - pp_public_kitchen_pulao_serve
         - pp_public_kitchen_fish_congee_serve
         - pp_public_kitchen_saltfish_porridge_serve
         - pp_public_kitchen_pozole_serve
@@ -174,6 +175,15 @@ building:
     			rice = 0.318
     			legumes = 0.066
     			pepper = 0.006
+    			manual_labor = 0.032
+    			produced = offset
+    			output = 0.593
+    			category = building_maintenance
+    		}
+    		pp_public_kitchen_pulao_serve = {
+    			rice = 0.318
+    			livestock = 0.044
+    			cloves = 0.006
     			manual_labor = 0.032
     			produced = offset
     			output = 0.593
@@ -367,6 +377,8 @@ localization:
     pp_public_kitchen_khong_bah_png_serve_desc: "The kitchen braises pork belly in soy and sugar by the panful and spoons it over rice. It is a rich bowl for dock hands and labourers after a long shift."
     pp_public_kitchen_khichdi_serve: Serve Khichdi
     pp_public_kitchen_khichdi_serve_desc: "Huge pots of rice and lentils simmer from dawn. Shrines and charity kitchens across India handed out khichdi like this to pilgrims and the hungry."
+    pp_public_kitchen_pulao_serve: Serve Pulao
+    pp_public_kitchen_pulao_serve_desc: "Great copper cauldrons of rice and mutton, scented with cloves, are sealed with dough and left over the coals. The kitchens of mosques and shrines gave out pulao like this on feast days."
     pp_public_kitchen_labskaus_serve: Serve Labskaus
     pp_public_kitchen_labskaus_serve_desc: "The kitchen mashes salt beef, fish and potatoes into labskaus by the tub. The same hash fed sailors in Hamburg, Bremen and Liverpool, where it became scouse."
     pp_public_kitchen_liquor: Liquor
@@ -407,6 +419,9 @@ evaluation:
     base_output_per_1k: Well Water is the always-available gate method (a little labour for offset at margin 1.2), not a production line.
   production_methods:
     pp_public_kitchen_khichdi_serve:
+      allow_rules:
+        profit_percent: Staple weight (rice 1.3) - the dish takes less rice than a plain dish, so that kitchens keep cooking rice until it is that much dearer than the other staples; tests/test_kitchen_recipes.py holds the dishes to one plain value.
+    pp_public_kitchen_pulao_serve:
       allow_rules:
         profit_percent: Staple weight (rice 1.3) - the dish takes less rice than a plain dish, so that kitchens keep cooking rice until it is that much dearer than the other staples; tests/test_kitchen_recipes.py holds the dishes to one plain value.
     pp_public_kitchen_fish_congee_serve:

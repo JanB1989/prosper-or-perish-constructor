@@ -44,7 +44,9 @@ def _demand(block: str) -> dict[str, float]:
 
 # The mod's own values (2026-12-09, Jan: vanilla's late tea fashion reached East Asia, which drank tea from 1337 and
 # then wanted twice the tea it made; "massively reduced").
-PP_OWN = {"age_5_absolutism": {"tea": 0.25}, "age_6_revolutions": {"tea": 0.5}}
+# Cloves and pepper: history bought about the same all through, so the higher base fades late (2026-12-23, Jan).
+PP_OWN = {"age_5_absolutism": {"tea": 0.25, "cloves": -0.5, "pepper": -0.5},
+          "age_6_revolutions": {"tea": 0.5, "cloves": -0.75, "pepper": -0.75}}
 
 
 def test_age_modifier_blocks_repeat_vanillas_goods_demand() -> None:

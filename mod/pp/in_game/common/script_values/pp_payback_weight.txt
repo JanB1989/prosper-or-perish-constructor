@@ -3943,12 +3943,20 @@ pp_pb_m_cookshop_1_8 = {
 pp_pb_m_cookshop_1_9 = {
 	value = 0
 	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_offset_output_modifier } min = 0 } multiply = 0.487 }
+	subtract = { value = "market.market_price(goods:cloves)" multiply = 0.005 }
+	subtract = { value = "market.market_price(goods:livestock)" multiply = 0.033 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.051 }
+	subtract = { value = "market.market_price(goods:rice)" multiply = 0.243 }
+}
+pp_pb_m_cookshop_1_10 = {
+	value = 0
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_offset_output_modifier } min = 0 } multiply = 0.487 }
 	subtract = { value = "market.market_price(goods:fish)" multiply = 0.059 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.053 }
 	subtract = { value = "market.market_price(goods:pepper)" multiply = 0.005 }
 	subtract = { value = "market.market_price(goods:rice)" multiply = 0.242 }
 }
-pp_pb_m_cookshop_1_10 = {
+pp_pb_m_cookshop_1_11 = {
 	value = 0
 	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_offset_output_modifier } min = 0 } multiply = 0.487 }
 	subtract = { value = "market.market_price(goods:legumes)" multiply = 0.05 }
@@ -3956,7 +3964,7 @@ pp_pb_m_cookshop_1_10 = {
 	subtract = { value = "market.market_price(goods:salt)" multiply = 0.004 }
 	subtract = { value = "market.market_price(goods:wool)" multiply = 0.168 }
 }
-pp_pb_m_cookshop_1_11 = {
+pp_pb_m_cookshop_1_12 = {
 	value = 0
 	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_offset_output_modifier } min = 0 } multiply = 0.487 }
 	subtract = { value = "market.market_price(goods:fish)" multiply = 0.383 }
@@ -3964,7 +3972,7 @@ pp_pb_m_cookshop_1_11 = {
 	subtract = { value = "market.market_price(goods:millet)" multiply = 0.039 }
 	subtract = { value = "market.market_price(goods:salt)" multiply = 0.004 }
 }
-pp_pb_m_cookshop_1_12 = {
+pp_pb_m_cookshop_1_13 = {
 	value = 0
 	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_offset_output_modifier } min = 0 } multiply = 0.488 }
 	subtract = { value = "market.market_price(goods:legumes)" multiply = 0.019 }
@@ -3973,7 +3981,7 @@ pp_pb_m_cookshop_1_12 = {
 	subtract = { value = "market.market_price(goods:rice)" multiply = 0.245 }
 	subtract = { value = "market.market_price(goods:sugar)" multiply = 0.006 }
 }
-pp_pb_m_cookshop_1_13 = {
+pp_pb_m_cookshop_1_14 = {
 	value = 0
 	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_offset_output_modifier } min = 0 } multiply = 0.489 }
 	subtract = { value = "market.market_price(goods:livestock)" multiply = 0.026 }
@@ -3981,7 +3989,7 @@ pp_pb_m_cookshop_1_13 = {
 	subtract = { value = "market.market_price(goods:rice)" multiply = 0.254 }
 	subtract = { value = "market.market_price(goods:sugar)" multiply = 0.006 }
 }
-pp_pb_m_cookshop_1_14 = {
+pp_pb_m_cookshop_1_15 = {
 	value = 0
 	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_offset_output_modifier } min = 0 } multiply = 0.49 }
 	subtract = { value = "market.market_price(goods:fruit)" multiply = 0.05 }
@@ -3989,7 +3997,7 @@ pp_pb_m_cookshop_1_14 = {
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.063 }
 	subtract = { value = "market.market_price(goods:saffron)" multiply = 0.005 }
 }
-pp_pb_m_cookshop_1_15 = {
+pp_pb_m_cookshop_1_16 = {
 	value = 0
 	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_offset_output_modifier } min = 0 } multiply = 0.49 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.063 }
@@ -3997,7 +4005,7 @@ pp_pb_m_cookshop_1_15 = {
 	subtract = { value = "market.market_price(goods:salt)" multiply = 0.004 }
 	subtract = { value = "market.market_price(goods:wild_game)" multiply = 0.306 }
 }
-pp_pb_m_cookshop_1_16 = {
+pp_pb_m_cookshop_1_17 = {
 	value = 0
 	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_offset_output_modifier } min = 0 } multiply = 0.491 }
 	subtract = { value = "market.market_price(goods:fish)" multiply = 0.054 }
@@ -4005,7 +4013,7 @@ pp_pb_m_cookshop_1_16 = {
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.064 }
 	subtract = { value = "market.market_price(goods:potato)" multiply = 0.272 }
 }
-pp_pb_m_cookshop_1_17 = {
+pp_pb_m_cookshop_1_18 = {
 	value = 0
 	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_offset_output_modifier } min = 0 } multiply = 0.496 }
 	subtract = { value = "market.market_price(goods:fish)" multiply = 0.068 }
@@ -4031,6 +4039,7 @@ pp_pb_s_cookshop_1 = {
 	min = pp_pb_m_cookshop_1_15
 	min = pp_pb_m_cookshop_1_16
 	min = pp_pb_m_cookshop_1_17
+	min = pp_pb_m_cookshop_1_18
 }
 pp_pb_m_cookshop_2_1 = {
 	value = 0
@@ -14929,12 +14938,20 @@ pp_pb_m_public_kitchen_1_9 = {
 pp_pb_m_public_kitchen_1_10 = {
 	value = 0
 	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_offset_output_modifier } min = 0 } multiply = 0.593 }
+	subtract = { value = "market.market_price(goods:cloves)" multiply = 0.006 }
+	subtract = { value = "market.market_price(goods:livestock)" multiply = 0.044 }
+	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.032 }
+	subtract = { value = "market.market_price(goods:rice)" multiply = 0.318 }
+}
+pp_pb_m_public_kitchen_1_11 = {
+	value = 0
+	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_offset_output_modifier } min = 0 } multiply = 0.593 }
 	subtract = { value = "market.market_price(goods:fish)" multiply = 0.077 }
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.033 }
 	subtract = { value = "market.market_price(goods:pepper)" multiply = 0.006 }
 	subtract = { value = "market.market_price(goods:rice)" multiply = 0.318 }
 }
-pp_pb_m_public_kitchen_1_11 = {
+pp_pb_m_public_kitchen_1_12 = {
 	value = 0
 	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_offset_output_modifier } min = 0 } multiply = 0.593 }
 	subtract = { value = "market.market_price(goods:fish)" multiply = 0.089 }
@@ -14942,7 +14959,7 @@ pp_pb_m_public_kitchen_1_11 = {
 	subtract = { value = "market.market_price(goods:millet)" multiply = 0.401 }
 	subtract = { value = "market.market_price(goods:salt)" multiply = 0.005 }
 }
-pp_pb_m_public_kitchen_1_12 = {
+pp_pb_m_public_kitchen_1_13 = {
 	value = 0
 	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_offset_output_modifier } min = 0 } multiply = 0.594 }
 	subtract = { value = "market.market_price(goods:chili)" multiply = 0.006 }
@@ -14950,7 +14967,7 @@ pp_pb_m_public_kitchen_1_12 = {
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.039 }
 	subtract = { value = "market.market_price(goods:wild_game)" multiply = 0.066 }
 }
-pp_pb_m_public_kitchen_1_13 = {
+pp_pb_m_public_kitchen_1_14 = {
 	value = 0
 	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_offset_output_modifier } min = 0 } multiply = 0.594 }
 	subtract = { value = "market.market_price(goods:fish)" multiply = 0.485 }
@@ -14958,7 +14975,7 @@ pp_pb_m_public_kitchen_1_13 = {
 	subtract = { value = "market.market_price(goods:olives)" multiply = 0.066 }
 	subtract = { value = "market.market_price(goods:wine)" multiply = 0.013 }
 }
-pp_pb_m_public_kitchen_1_14 = {
+pp_pb_m_public_kitchen_1_15 = {
 	value = 0
 	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_offset_output_modifier } min = 0 } multiply = 0.594 }
 	subtract = { value = "market.market_price(goods:beeswax)" multiply = 0.015 }
@@ -14966,7 +14983,7 @@ pp_pb_m_public_kitchen_1_14 = {
 	subtract = { value = "market.market_price(goods:manual_labor)" multiply = 0.039 }
 	subtract = { value = "market.market_price(goods:wheat)" multiply = 0.429 }
 }
-pp_pb_m_public_kitchen_1_15 = {
+pp_pb_m_public_kitchen_1_16 = {
 	value = 0
 	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_offset_output_modifier } min = 0 } multiply = 0.597 }
 	subtract = { value = "market.market_price(goods:fish)" multiply = 0.502 }
@@ -14974,7 +14991,7 @@ pp_pb_m_public_kitchen_1_15 = {
 	subtract = { value = "market.market_price(goods:millet)" multiply = 0.05 }
 	subtract = { value = "market.market_price(goods:salt)" multiply = 0.005 }
 }
-pp_pb_m_public_kitchen_1_16 = {
+pp_pb_m_public_kitchen_1_17 = {
 	value = 0
 	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_offset_output_modifier } min = 0 } multiply = 0.603 }
 	subtract = { value = "market.market_price(goods:legumes)" multiply = 0.066 }
@@ -14982,7 +14999,7 @@ pp_pb_m_public_kitchen_1_16 = {
 	subtract = { value = "market.market_price(goods:salt)" multiply = 0.005 }
 	subtract = { value = "market.market_price(goods:wool)" multiply = 0.219 }
 }
-pp_pb_m_public_kitchen_1_17 = {
+pp_pb_m_public_kitchen_1_18 = {
 	value = 0
 	add = { value = "market.market_price(goods:offset)" multiply = { value = modifier:local_offset_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_offset_output_modifier } min = 0 } multiply = 0.605 }
 	subtract = { value = "market.market_price(goods:fruit)" multiply = 0.066 }
@@ -15008,6 +15025,7 @@ pp_pb_s_public_kitchen_1 = {
 	min = pp_pb_m_public_kitchen_1_15
 	min = pp_pb_m_public_kitchen_1_16
 	min = pp_pb_m_public_kitchen_1_17
+	min = pp_pb_m_public_kitchen_1_18
 }
 pp_pb_m_public_kitchen_2_1 = {
 	value = 0

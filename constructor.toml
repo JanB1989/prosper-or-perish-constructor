@@ -2233,6 +2233,31 @@ hands_full = 5
 land_full = 10
 spread = 0.15
 
+[payback_weight.best_maker]
+# A workshop's term is compared with the best maker of its good in the same market (best_maker.py; 2026-12-23, Jan: the
+# AI should see where specializing leads to an outstanding maker, like Venice's glass). A site whose workshops make x %
+# less of the same inputs than the best maker there loses slope x x % of its term, down to the floor. A town that holds
+# the good's charter or right gets the term x right. Simulated over three full games 1402-1837
+# (pp_workspace/specialization_2026-12-22): workshop profit +4..+7 %, towns with a right +8..+15 %, luck -3..+1 %.
+slope = 4
+floor = 0.1
+right = 5
+# Holds the workshops' share of the building gold: the comparison alone would cut it by a third (saved build lists of
+# run f934fde2, nine years 1352-1827, split.py: 10.4 % of the picks now, 7.2 % at 1, 10.3 % at 1.3).
+scale = 1.3
+
+[start_town_charters]
+# Towns that begin a new game with the charter of the good they were known for in 1337, where their start workshops meet
+# the charter's own rule (three levels) and a slot is free. Ghent, Ypres and Bruges hold vanilla's Flemish cloth right,
+# which counts as the right for cloth and fine cloth.
+venice = "glass"         # Murano: the furnaces had to move to the island in 1291
+florence = "fine_cloth"  # Arte di Calimala, Arte della Lana
+lucca = "fine_cloth"     # the silk weavers
+milano = "weaponry"      # the armourers' quarter
+brescia = "weaponry"     # arms of the Val Trompia
+toledo = "weaponry"      # sword blades
+damascus = "weaponry"    # sword blades
+
 [payback_weight.trade]
 # The Marketplace line sells no goods (2026-12-14, Jan: score its levels on the same scale as everything else). Its
 # term pp_merchant_level_weight_<building> (written by payback_weight.py into pp_trade_building_values.txt) is the

@@ -32,6 +32,9 @@ Sized on the saved build lists of runs f79aaf52 and f8dec246 (pp_workspace/ai_ec
 earn about three times as much on their building gold as with the game's order, with the price loss of the standing
 producers counted. docs: AGENTS.md "Payback Weight".
 
+The workshops of the specialization lines (2026-12-23) are also compared with the best maker of their good in the market:
+their term ends in ``pp_bm_factor_<good>`` ([payback_weight.best_maker], best_maker.py).
+
 The Marketplace line ([payback_weight.trade], ``render_trade``) sells no goods; its levels get the same term in
 ``pp_trade_building_values.txt`` with the merchants' earnings for profit: the tier's merchant capacity x (the owner's
 trade income per capacity - merchant upkeep) - the tier's maintenance goods at the market's prices, over the crown's
@@ -47,6 +50,7 @@ from pathlib import Path
 import re
 import tomllib
 
+from prosper_or_perish_constructor import best_maker
 from prosper_or_perish_constructor import construction_plan as cp
 
 OUTPUT = Path("in_game/common/script_values/pp_payback_weight.txt")
@@ -406,7 +410,7 @@ def _price_here(value: str) -> str:
     return f"\t\t\tmultiply = {value}\n" if value else ""
 
 
-def render_term(tier: Tier, tiers: dict[str, Tier], config: Config, upgrade: float) -> str:
+def render_term(tier: Tier, tiers: dict[str, Tier], config: Config, upgrade: float, good: str = "") -> str:
     """pp_pb_<building> = weight x clamp(12 x gain of a level / the crown's price of the next level, 0, cap).
 
     Fresh (no predecessor here): the level's profit (pp_pb_now) and its food. Upgrade (a predecessor of its line stands
@@ -473,6 +477,7 @@ def render_term(tier: Tier, tiers: dict[str, Tier], config: Config, upgrade: flo
         + f"\t\t\tmin = {_n(config.min_price_share)}\n\t\t\tmultiply = {_n(max(tier.gold, 1.0))}\n{_price_here(tier.price)}\t\t}}\n"
         f"\t\tmin = 0\n\t\tmax = {_n(config.cap)}\n\t\tmultiply = {_n(config.weight)}\n"
         + (f"\t\tmultiply = {PREFIX}site_factor\n" if name in config.site_buildings and not preds else "")
+        + (f"\t\tmultiply = {best_maker.FACTOR}{good}\n" if good else "")  # against the market's best maker
         + "\t}\n}\n"
     )
 
@@ -598,9 +603,10 @@ def render_land_term(tier: Tier, tiers: dict[str, Tier], config: Config, upgrade
 def render(payback: dict[str, tuple[str, str, float, str]], recipes: dict[str, list[list[cp.Recipe]]],
            database: dict[str, tuple[dict[str, str], str]], staff: dict[str, tuple[str, float]], config: Config,
            result: Result | None = None, numbers: dict[str, float] | None = None, upgrade: float = -0.4,
-           costs: dict[str, cp.BuildingCost] | None = None) -> str:
+           costs: dict[str, cp.BuildingCost] | None = None, workshops: dict[str, str] | None = None) -> str:
     """``costs``: per building with a payback term (the trade line's too) its efficiency category and construction demand
-    (construction_plan.building_costs); without it the term counts the list price."""
+    (construction_plan.building_costs); without it the term counts the list price. ``workshops``: building -> good of the
+    specialization lines, whose term is compared with the market's best maker (best_maker.py)."""
     result = result if result is not None else Result()
     tiers = build_tiers(payback, recipes, database, staff, numbers or {}, config, costs)
     out = [HEADER,
@@ -652,7 +658,7 @@ def render(payback: dict[str, tuple[str, str, float, str]], recipes: dict[str, l
             out.append(render_now(name, tier.staff, config))
             if name in replaced and tier.staff is not None:
                 out.append(render_staffed(name, tier.staff))
-        out.append(render_term(tier, tiers, config, upgrade) + "\n")
+        out.append(render_term(tier, tiers, config, upgrade, (workshops or {}).get(name, "")) + "\n")
     return "".join(out)
 
 
@@ -806,7 +812,8 @@ def apply(project: Path, mod_root: Path, vanilla_root: Path, payback: dict[str, 
     staff = cp.staffing(database, numbers)
     upgrade = upgrade_price_modifier(mod_root, vanilla_root)
     costs, _demands = cp.building_costs(mod_root, vanilla_root, database)
-    text = render(payback, recipes, database, staff, config, result, numbers, upgrade, costs)
+    workshops = best_maker.good_of(mod_root) if best_maker.load_config(project) else {}
+    text = render(payback, recipes, database, staff, config, result, numbers, upgrade, costs, workshops)
     path = mod_root / OUTPUT
     old = path.read_text(encoding="utf-8-sig") if path.is_file() else None
     result.changed = old != text

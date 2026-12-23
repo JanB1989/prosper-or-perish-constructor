@@ -2686,6 +2686,9 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
         + (f"; UNKNOWN buildings: {', '.join(plan.missing)}." if plan.missing else "."),
         flush=True,
     )
+    from prosper_or_perish_constructor import best_maker  # the workshops' comparison the payback terms end in
+
+    print(best_maker.summary(best_maker.apply(project, mod_root, vanilla_root(repo, project))), flush=True)
     from prosper_or_perish_constructor import payback_weight  # after the last pass that rewrites methods
 
     print(payback_weight.summary(payback_weight.apply(project, mod_root, vanilla_root(repo, project), payback_written)), flush=True)

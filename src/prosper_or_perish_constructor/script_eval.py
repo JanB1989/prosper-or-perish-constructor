@@ -24,6 +24,8 @@ A location context::
         "vars": {"pp_gr_t": 100.5},                                                        # var:x, has_variable
         "prices": {"victuals": 2.3},                                                       # the market's prices
         "province": {"game": {"province_food": 1200.0}, "vars": {...}},                    # province ?= { }
+        "market_centre": {...} or None,                                                    # market.location ?= { }
+        "town_rights": {"pp_glass_charter"},                                               # has_town_rights
     }
 """
 
@@ -141,6 +143,12 @@ class ScriptEval:
                 if ctx.get("province") is not None:
                     result = self.block(v, ctx["province"], result)
                 continue
+            if key == "market.location":
+                if not safe:
+                    raise Unknown("market.location = { } in a value (only market.location ?= { } is used)")
+                if ctx.get("market_centre") is not None:
+                    result = self.block(v, ctx["market_centre"], result)
+                continue
             if key == "every_buildings_in_location":
                 for building, state in ctx.get("buildings", {}).items():
                     scope = {"building_type": building, **state}
@@ -219,6 +227,8 @@ class ScriptEval:
             return ctx.get("buildings", {}).get(str(v).split(":")[-1], {}).get("level", 0) > 0
         if key == "can_build_building":
             return str(v).split(":")[-1] in ctx.get("can_build", set())
+        if key == "has_town_rights":
+            return str(v).split(":")[-1] in ctx.get("town_rights", set())
         if key == "has_location_modifier":
             return str(v) in ctx.get("location_modifiers", set())
         if key == "building_type" and "building_type" in ctx:

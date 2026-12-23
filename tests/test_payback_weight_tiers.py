@@ -18,6 +18,7 @@ from pathlib import Path
 
 import pytest
 
+from prosper_or_perish_constructor import best_maker
 from prosper_or_perish_constructor import construction_plan as cp
 from prosper_or_perish_constructor import estate_copay as ec
 from prosper_or_perish_constructor import payback_weight as pw
@@ -474,8 +475,9 @@ def test_a_gold_of_profit_counts_by_the_control_of_its_location(ev, config, term
     growth = float(db[name][0]["increase_per_level_cost"])
     capital = ev.value(f"pp_pb_{name}", _ctx({name: (6, 6 * 0.6)}, control=1.0))
     town = ev.value(f"pp_pb_{name}", _ctx({name: (1, 0.6)}, control=0.3))
-    assert capital == pytest.approx(_score(config, 0.6 * config.control_scale, gold, 1 + growth * 6), rel=1e-6)
-    assert town == pytest.approx(_score(config, 0.6 * 0.3 * config.control_scale, gold, 1 + growth), rel=1e-6)
+    alone = best_maker.load_config(PROJECT).scale  # no best maker known in these markets
+    assert capital == pytest.approx(alone * _score(config, 0.6 * config.control_scale, gold, 1 + growth * 6), rel=1e-6)
+    assert town == pytest.approx(alone * _score(config, 0.6 * 0.3 * config.control_scale, gold, 1 + growth), rel=1e-6)
     assert capital > town
     assert 0.6 / (1 + growth * 6) < 0.6 / (1 + growth)
 
@@ -566,6 +568,7 @@ def test_a_standing_line_is_upgraded_by_what_the_better_recipe_adds(ev, terms, d
     assert step > 0
     growth = float(db[new][0]["increase_per_level_cost"])
     want = _score(config, step * 0.5 * config.control_scale, _gold(terms[new]), 1 + growth * 2 + _upgrade())
+    want *= best_maker.load_config(PROJECT).scale  # no best maker known in this market
     assert gain(1.0, 1.0) == pytest.approx(want, rel=1e-3)
     assert gain(-3.0, 1.0) == pytest.approx(gain(3.0, 1.0), rel=1e-9)      # its own good or bad year does not matter
     assert gain(1.0, 0.5) == pytest.approx(0.5 * gain(1.0, 1.0), rel=1e-3)  # half the hands, half the gain

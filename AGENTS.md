@@ -3766,6 +3766,28 @@ retyped, event retype 5/5, 193 commissions at historic places -> 111 historic wo
 finished by the event, no error. `tests/test_art_works.py`; `test_building_links.py` treats the art text as historic
 prose (real titles name castles and cathedrals).
 
+## Best Maker of the Market (2026-12-23, Jan: the AI should see where specializing leads to an outstanding maker; not tested in game)
+
+A judgement of the AI only: no building, good, right or price changed. `best_maker.py` (finalize, before `payback_weight.py`;
+`[payback_weight.best_maker]`, `[start_town_charters]`), outputs `pp_best_maker.txt` in script values, scripted effects and
+on_action.
+
+- The payback term of the 68 workshop types (18 specialization lines) ends in `pp_bm_factor_<good>` = 1.3 x (x 5 where the town
+  holds the good's charter or right) x max(0.1, 1 - 4 x how much less it makes of the same inputs than the market's best maker).
+  The bonus is local + national output modifiers + production efficiency, read live at both places. No maker in the market: 1.3.
+- The best maker is a LOCATION on the market's centre (`market.location`, variables `pp_best_maker_<good>`, `pp_next_maker_<good>`),
+  kept by `on_building_built` (one offer per finished workshop level) and one pass on day 6 of a new game. No timer. A stored
+  maker without a standing workshop or in another market counts as none.
+- 1.3 holds the workshops' share of the AI's picks (saved lists of run f934fde2, nine years: 10.4 % now, 7.2 % without it); the
+  picked workshops' mean factor goes 0.69 -> 0.87. Which rights count as a good's is read from the compiled town rights (Flemish
+  cloth, Constantinople's silk, Bergslag and tar privileges included).
+- Start charters (day 3, `grant_town_rights`): Venice glass; Florence, Lucca fine cloth; Milano, Brescia, Toledo, Damascus
+  weaponry; only where three levels of the line stand and a slot is free. Coventry has one cloth workshop at the start, York
+  none: left out.
+- Payback tooltip of a workshop (build panel, location view): its output against the best rival of the market.
+- Simulated 1402-1837 on three games (pp_workspace/specialization_2026-12-22, `dom.py`): workshop profit +6 / +4 / +7 %, towns
+  with a right +14 / +8 / +15 %, by luck alone -3 to +1 %. To take it out: revert the one commit, or remove both sections.
+
 ## Payback Weight (2026-12-14, Jan; branch `estate-copay`, not tested in game)
 
 Goal: large AI countries decide better with the same economy. The builder's score barely follows what a level earns for

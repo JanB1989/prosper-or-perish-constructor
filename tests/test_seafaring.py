@@ -109,7 +109,8 @@ def test_one_modifier_each_way_and_never_both() -> None:
 def test_both_modifiers_have_a_name_and_a_plain_description() -> None:
     text = LOC.read_text(encoding="utf-8-sig")
     for name in _objects(AUTO):
-        assert re.search(rf'^AUTO_MODIFIER_NAME_{name}: ".+"$', text, re.MULTILINE)
+        # A breakdown prints only the name, so the name itself opens the description.
+        assert re.search(rf'^AUTO_MODIFIER_NAME_{name}: "#TOOLTIP:SIMPLE_CUSTOM,AUTO_MODIFIER_DESC_{name} #L [A-Z][A-Za-z ]+#!#!"$', text, re.MULTILINE)
         desc = re.search(rf'^AUTO_MODIFIER_DESC_{name}: "(.+)"$', text, re.MULTILINE)
         assert desc and not re.search(r"\d", re.sub(r"\[[^\]]*\]", "", desc.group(1)))
 

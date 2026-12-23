@@ -1391,6 +1391,8 @@ not building a navy should hurt. All numbers sized by replay on run ff42658a, no
   country's people in sea ports (those in the capital's area at 0.6; river ports out), halved or x0.7 where the capital is off the
   coast, + 0.08 per colonial subject; push = 1.5 x (that - 0.35) a month, -0.5..+0.6. The AI splits its military budget by Land vs
   Naval. Replay 1702: England 15 -> 66, Naples 35 -> 68, Denmark 3 -> 45, Venice 94 -> 98, Muscovy 22 -> -41, Austria 8 -> -44.
+  A value breakdown prints an auto modifier's name only, so both names carry their description as a tooltip
+  (`#TOOLTIP:SIMPLE_CUSTOM,AUTO_MODIFIER_DESC_<key> #L <name>#!#!`).
 - **Sea presence** of ships x2 (`global_maritime_presence_modifier = 1` in `pp_country_base_values.txt`): it is what ships pay with.
 - **Blockade capacity** per category (`[blockade_capacity]`): galley x2.5, light x1, heavy x4 = 1 : 2 : 4 per ship of an age. Need:
   river port +0.5 (`config/river_navigation.json`), dock line +0.25 per tier in `raw_modifier`. Forts and protected harbours carry

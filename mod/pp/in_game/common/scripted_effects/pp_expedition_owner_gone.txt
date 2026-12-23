@@ -1,0 +1,15 @@
+﻿# Country scope: the mod's own expeditions of this country fail (on_action/pp_expedition_owner_gone.txt).
+pp_fail_own_expeditions = {
+	every_expedition = {
+		limit = {
+			OR = {
+				expedition_type = expedition_type:pp_trade_mission_expedition
+				expedition_type = expedition_type:pp_prospecting_expedition
+				expedition_type = expedition_type:pp_coastal_survey_expedition
+				expedition_type = expedition_type:pp_botanical_expedition
+			}
+		}
+		save_scope_as = pp_ownerless_expedition
+		fail_expedition = scope:pp_ownerless_expedition
+	}
+}

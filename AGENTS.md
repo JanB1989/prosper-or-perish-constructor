@@ -3785,10 +3785,12 @@ prose (real titles name castles and cathedrals).
 
 ## Expeditions End with Their Country (2026-12-23)
 
-The game keeps running the expeditions of an annexed country and calls their monthly effects without a country (one
-script error a month each; three of twelve expeditions at sea in 1837 belonged to nobody). `on_annexed` now fails
-those of our own four types (`on_action/pp_expedition_owner_gone.txt`). Every other line that fills a late game's error.log is vanilla's: nine
-tenths are `cabinet_actions/promote_culture.txt` asking empty locations for their dominant culture.
+The game keeps running the expeditions of a country that is gone; a trade mission's monthly effect then runs without a
+country (one script error a month: Yuan China, taken over by its rebels about 1351, still had a mission at sea in 1837).
+`on_action/pp_expedition_owner_gone.txt` fails our own four types when their country is annexed (`on_annexed`) or loses
+its civil war with no land left (`on_civil_war_lost`, `scope:loser`; the game calls no annexation there). Every other
+line that fills a late game's error.log is vanilla's: nine tenths are `cabinet_actions/promote_culture.txt` asking empty
+locations for their dominant culture.
 
 ## Best Maker of the Market (2026-12-23, Jan: the AI should see where specializing leads to an outstanding maker; in game 2026-12-23: makers stored, charters granted)
 

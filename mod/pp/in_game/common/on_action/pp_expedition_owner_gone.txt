@@ -1,33 +1,41 @@
 ﻿# Prosper or Perish - our expeditions end with the country that sent them (2026-12-23).
-# The game keeps running the expeditions of a country that was annexed. A trade mission's monthly effect then runs
-# without a country: one script error a month for as long as the game lasts (game of 23 Dec, 1837: three expeditions at
-# sea belonged to nobody, one of them a trade mission). Only the mod's own types; vanilla's are left alone.
-# The game calls this itself, once per annexation: nothing runs on a schedule.
+# The game keeps running the expeditions of a country that is gone. A trade mission's monthly effect then runs without
+# a country: one script error a month for as long as the game lasts (game of 23 Dec: the trade mission of Yuan China,
+# taken over by its rebels about 1351, was still at sea in 1837; two surveys of other dead countries as well). Only the
+# mod's own types; vanilla's are left alone. The game calls both on_actions itself: nothing runs on a schedule.
+
 # root = the country doing the annexing, scope:target = the country that is gone.
 on_annexed = {
 	on_actions = {
-		pp_fail_expeditions_of_the_annexed
+		pp_expeditions_of_the_annexed
 	}
 }
 
-pp_fail_expeditions_of_the_annexed = {
+pp_expeditions_of_the_annexed = {
 	effect = {
 		if = {
 			limit = { exists = scope:target }
-			scope:target = {
-				every_expedition = {
-					limit = {
-						OR = {
-							expedition_type = expedition_type:pp_trade_mission_expedition
-							expedition_type = expedition_type:pp_prospecting_expedition
-							expedition_type = expedition_type:pp_coastal_survey_expedition
-							expedition_type = expedition_type:pp_botanical_expedition
-						}
-					}
-					save_scope_as = pp_ownerless_expedition
-					fail_expedition = scope:pp_ownerless_expedition
-				}
+			scope:target = { pp_fail_own_expeditions = yes }
+		}
+	}
+}
+
+# Rebels who win take the country over as a new one, without an annexation: the old one is left without land.
+# scope:loser = the country that lost its civil war.
+on_civil_war_lost = {
+	on_actions = {
+		pp_expeditions_of_the_overthrown
+	}
+}
+
+pp_expeditions_of_the_overthrown = {
+	effect = {
+		if = {
+			limit = {
+				exists = scope:loser
+				scope:loser = { num_locations < 1 }
 			}
+			scope:loser = { pp_fail_own_expeditions = yes }
 		}
 	}
 }

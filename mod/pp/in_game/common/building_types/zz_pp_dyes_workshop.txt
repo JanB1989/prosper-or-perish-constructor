@@ -63,6 +63,7 @@ price = pp_cg_learned_crafts_3_price # estate_copay was pp_dyes_workshop_price
 		value = 0
 		add = pp_pb_dyes_workshop
 		add = pp_market_short_dyes
+		add = pp_wh_stop_dyes_workshop
 	}
 }
 # <<< eu5-building-pipeline:dyes_workshop:building

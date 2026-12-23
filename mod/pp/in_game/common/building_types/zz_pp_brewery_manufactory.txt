@@ -101,6 +101,7 @@ ai_construct_weight = {
     divide = { value = scope:owner.monthly_income_total add = 10 }
     add = pp_pb_brewery_manufactory
     add = pp_market_short_beer
+    add = pp_wh_stop_brewery_manufactory
 }
 	can_close = no # building_shutdown
 	forbidden_for_estates = yes # building_shutdown

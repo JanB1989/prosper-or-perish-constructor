@@ -3792,6 +3792,30 @@ its civil war with no land left (`on_civil_war_lost`, `scope:loser`; the game ca
 line that fills a late game's error.log is vanilla's: nine tenths are `cabinet_actions/promote_culture.txt` asking empty
 locations for their dominant culture.
 
+## Workshops Need Hands (2026-12-23, Jan: open jobs may pull people in, but the AI "shouldn't endlessly build more")
+
+A judgement of the AI only, like the best maker: no building, price or right changed. `workshop_hands.py` (finalize, hands its
+term to `construct_weight.py`), `[workshop_hands]`, output `script_values/pp_workshop_hands.txt`; tests
+`tests/test_workshop_hands.py` (run on the generated script).
+
+- Why: the engine skips its worker check where an earlier tier stands, so towns stacked empty levels. Worst case: the last tier of
+  the craft lines employs laborers, the tiers before it burghers. Cologne (run d85320ae) replaced its workshops by 180 mill levels
+  with 5,000 laborers in town; 57,000 burghers at work became none. World, mean of five games: 3 M gold went into such mills, 1.4 M
+  of it stood in mills under a tenth staffed in 1832.
+- `pp_wh_stop_<building>` = -10000, the last term of the score of 151 producers with laborers or burghers (not victuals, slave
+  markets or makers of Province Food). Standing building: its places, queue included, go more than two levels beyond its line's
+  workers + the idle of its class + a tenth of the idle peasants, AND over a fifth of them are empty. Not standing yet: 4,000 open
+  jobs in town (the migration pull is at its most there), nobody for one level, over 40 % of the town's places empty.
+- A full workshop may always grow, also in a town short of people: that gold earned 2-4 gold of monthly profit per thousand,
+  people move to the better work. The old finding stands that pricing idle hands into every further level loses laborers and
+  burghers (`~/pp_ai_run/knowledge/payback-weight-audit.md`); this rule touches only the far end.
+- Replay on five full games 1402-1822 (`pp_workspace/workshop_hands_2026-12-23`): stops 4.1 of 49.8 M gold a game (8 %; 15 % after
+  1800), which had brought 0.4 workers and 0.7 gold of monthly profit per thousand gold fifteen years on (all of it: 1.4 and 1.6).
+- In game (2026-12-23, ten years from the 1802 save of run bc694a42, against the same years as played; one game, the Tavern cap fix
+  is in it too): no script error, 26 s a game year. Workshop and mine gold that ended in empty places 2.4 -> 1.6 M; Cologne 54k ->
+  2k gold, Mogadishu 68k -> 0, Nuremberg 70k -> 25k (its full glass mill grew, the empty mills next to it did not); burghers at
+  work 9.8 -> 10.0 M, laborers 113.6 -> 114.0 M, workshop profit 75 -> 73k a month: the totals are within one game's luck.
+
 ## Best Maker of the Market (2026-12-23, Jan: the AI should see where specializing leads to an outstanding maker; in game 2026-12-23: makers stored, charters granted)
 
 A judgement of the AI only: no building, good, right or price changed. `best_maker.py` (finalize, before `payback_weight.py`;

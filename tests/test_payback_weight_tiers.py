@@ -171,7 +171,7 @@ def test_the_term_is_last_in_the_weight_after_any_divide(db, terms):
     for name in terms:
         weight = _weight(db[name][1]) or ""
         index = weight.find(f"add = {pw.PREFIX}{name}")
-        rest = re.sub(r"add = pp_market_short_\w+", "", weight[index + len(f"add = {pw.PREFIX}{name}"):])
+        rest = re.sub(r"add = pp_(?:market_short|wh_stop)_\w+", "", weight[index + len(f"add = {pw.PREFIX}{name}"):])
         rest = re.sub(r"#[^\n]*", "", rest)
         rest = re.sub(r"if = \{ limit = \{[^\n]*\} multiply = 0 subtract = 10000 \}", "", rest).strip()
         if index < 0 or rest:

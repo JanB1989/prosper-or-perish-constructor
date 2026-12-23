@@ -1643,6 +1643,23 @@ tax_base_full = 2000
 # outputs that are not goods anyone stocks: a building is never there for these
 not_goods = ["offset", "logistics", "local_food", "manual_labor", "province_food_sales", "export_sales", "export_tally", "manual_labor_cost", "province_food_purchase"]
 
+[workshop_hands]
+# The AI stops adding levels to a workshop or mine whose places stay empty (workshop_hands.py, finalize; 2026-12-23, Jan:
+# open jobs may pull people in, but it "shouldn't endlessly build more"). Standing building: stop where its places go
+# more than `levels` levels beyond the workers of its line, the idle people of its class and `peasants` of the idle
+# peasants, and more than `empty` of them are empty. Not standing: stop where the open jobs pull migrants at their most
+# (4,000), nobody is free for one level and more than `town_empty` of all places in the town are empty. Replayed over
+# five full games (pp_workspace/workshop_hands_2026-12-23): 8 % of the workshop and mine gold, which earned less than half
+# as much and brought a third of the workers. One level instead of two stops gold that still brought most of its workers.
+empty = 0.2
+levels = 2
+peasants = 0.1
+town_empty = 0.4
+# taken off the builder's score (candidates score up to some hundreds)
+stop = 10000
+# judged by hunger or by war, not by workers; makers of Province Food are left out too
+not_goods = ["victuals", "slaves_goods"]
+
 [construction_plan]
 # Player-only construction rules (branch player-construction-manager, 2026-11-06, Jan; construction_plan.py writes the
 # generated parts at finalize, docs/player_construction_manager.md). The AI never runs them: the monthly pass fires only

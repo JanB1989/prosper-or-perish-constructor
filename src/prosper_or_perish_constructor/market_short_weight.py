@@ -127,7 +127,7 @@ def _goods_prices(mod_root: Path, vanilla_root: Path) -> dict[str, float]:
     return prices
 
 
-def _slots(mod_root: Path, vanilla_root: Path) -> dict[str, list[list[Method]]]:
+def building_slots(mod_root: Path, vanilla_root: Path) -> dict[str, list[list[Method]]]:
     """building -> its production slots, as the game merges its definition and injects."""
     shared: dict[str, Method] = {}
     for path, _ in st.load_order(PRODUCTION_METHODS, mod_root, vanilla_root):
@@ -159,7 +159,7 @@ def main_goods(project: Path, mod_root: Path, vanilla_root: Path) -> Result:
     config = load_config(project)
     prices = _goods_prices(mod_root, vanilla_root)
     result = Result()
-    for name, slots in sorted(_slots(mod_root, vanilla_root).items()):
+    for name, slots in sorted(building_slots(mod_root, vanilla_root).items()):
         good = main_good(slots, prices, config.not_goods)
         if good is not None:
             result.main_good[name] = good

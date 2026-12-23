@@ -104,6 +104,7 @@ price = pp_cg_drink_3_price # estate_copay was pp_winery_manufactory_price
 		value = 0
 		add = pp_pb_winery_manufactory
 		add = pp_market_short_wine
+		add = pp_wh_stop_winery_manufactory
 	}
 }
 # <<< eu5-building-pipeline:winery_manufactory:building

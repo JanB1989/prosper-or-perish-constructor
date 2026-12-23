@@ -117,6 +117,7 @@ construction_demand = farm_constructions
 		value = 0
 		add = pp_pb_salt_collector
 		add = pp_market_short_salt
+		add = pp_wh_stop_salt_collector
 	}
 }
 # <<< eu5-building-pipeline:salt_collector:building

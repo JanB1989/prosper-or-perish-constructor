@@ -64,6 +64,7 @@ price = pp_cg_learned_crafts_1_price # estate_copay was pp_apothecary_price
 		value = 0
 		add = pp_pb_apothecary
 		add = pp_market_short_medicaments
+		add = pp_wh_stop_apothecary
 	}
 }
 # <<< eu5-building-pipeline:apothecary:building

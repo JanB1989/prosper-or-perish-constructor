@@ -30,6 +30,7 @@ WEIGHT = "ai_construct_weight"
 SOURCES: dict[str, tuple[str, ...]] = {
     "estate_copay": ("pp_pb_", "pp_cg_weight_"),   # estate_copay.py: the payback term (payback_weight.py)
     "market_short": ("pp_market_short_",),          # market_short_weight.py
+    "workshop_hands": ("pp_wh_stop_",),             # workshop_hands.py: the stop at places that stay empty
 }
 _ALL_PREFIXES = tuple(prefix for prefixes in SOURCES.values() for prefix in prefixes)
 

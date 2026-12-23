@@ -57,6 +57,7 @@ price = pp_cg_textiles_1_price # estate_copay was pp_silk_production_guild_price
 		value = 0
 		add = pp_pb_silk_production_guild
 		add = pp_market_short_silk
+		add = pp_wh_stop_silk_production_guild
 	}
 }
 # <<< eu5-building-pipeline:silk_production_guild:building

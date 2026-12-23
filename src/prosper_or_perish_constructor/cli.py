@@ -2649,6 +2649,9 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
     short = market_short_weight.apply(project, mod_root, vanilla_root(repo, project), weights)
     print(f"Short market weight: {short.producers} producers of {short.goods} goods ({short.files_changed} files changed).",
           flush=True)
+    from prosper_or_perish_constructor import workshop_hands  # no more levels where the places stay empty
+
+    print(workshop_hands.summary(workshop_hands.apply(project, mod_root, vanilla_root(repo, project), weights)), flush=True)
     # the one writer of ai_construct_weight: after the last pass that hands it a term, before any pass that reads weights
     try:
         written = construct_weight.write(mod_root, vanilla_root(repo, project), weights, render_snapshot.store_dir(repo))

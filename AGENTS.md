@@ -3766,7 +3766,7 @@ retyped, event retype 5/5, 193 commissions at historic places -> 111 historic wo
 finished by the event, no error. `tests/test_art_works.py`; `test_building_links.py` treats the art text as historic
 prose (real titles name castles and cathedrals).
 
-## Best Maker of the Market (2026-12-23, Jan: the AI should see where specializing leads to an outstanding maker; not tested in game)
+## Best Maker of the Market (2026-12-23, Jan: the AI should see where specializing leads to an outstanding maker; in game 2026-12-23: makers stored, charters granted)
 
 A judgement of the AI only: no building, good, right or price changed. `best_maker.py` (finalize, before `payback_weight.py`;
 `[payback_weight.best_maker]`, `[start_town_charters]`), outputs `pp_best_maker.txt` in script values, scripted effects and

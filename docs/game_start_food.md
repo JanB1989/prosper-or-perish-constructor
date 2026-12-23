@@ -70,14 +70,18 @@ The farming village is split into eight crop farms (`wheat_farm`, `rice_farm`,
 village had (`max_farm_levels_per_location`, 6). `Simulation` spreads it with
 `worldbuilder/crop_allocation.py` (`[worldbuilder.start.crops]`):
 
-- only goods **available** there count: rice, maize, potato and olives only in
-  their native sub-continents or regions (the same gates as the crop-farm
-  advances), and only goods whose tier-0 farm passes its live cap
+- only goods **available** there count: every crop only in its native
+  sub-continents or regions (the rule of the crop-farm advances; since
+  2026-12-23 for all eight, before that wheat and millet farms started in
+  Mexico), and only goods whose tier-0 farm passes its live cap
   (rank, `location_potential`, `allow`, `max_levels`) right now;
 - livestock takes `round(g x levels)`, `g` the location's grazing share,
   clipped to `livestock_share_min..max`; the crops share the rest by their World
   Builder output rows, the RGO crop with a bonus;
-- the levels are then placed farm by farm (most planned levels first), one level
+- before the mix, land whose raw material is a farm good gets the raw
+  material's own farm levels (`rgo_buildings.place_own_farms`, 2026-12-23);
+- the levels are then placed farm by farm (the raw material's own farm first,
+  then most planned levels first), one level
   at a time through the ordinary checks (cap, workers, shared land, pops within
   capacity). Levels a farm refuses go to the RGO crop's farm, else to the
   heaviest other candidate, livestock last and at most one level beyond its

@@ -1195,7 +1195,10 @@ livestock_bonus = 0.1              # added on livestock_rgos and grasslands/spar
                                    # (0.2 with max 0.5 still gave cattle 43 %; lowered 2026-09-25)
 livestock_rgos = ["livestock", "wool", "horses", "camels"]   # pastoral RGOs (camels: EU5 1.4)
 livestock_source = "../EU5WorldBuilder/artifacts/locations/locations.csv"
-gated_goods = ["rice", "maize", "potato", "olives"]   # only in their native sub-continents/regions (config/crop_farms.toml [unlocks] gates)
+# Every crop only in its native lands at game start (2026-12-23, Jan: nobody grows at the start what their part of the
+# world did not grow): the regions with the good as a raw material, or a whole sub-continent where most regions have it
+# (the rule of config/crop_farms.toml [unlocks]). Wheat and millet were open everywhere before: 38 levels stood in Mexico.
+gated_goods = ["wheat", "rice", "millet", "maize", "legumes", "potato", "olives", "livestock"]
 # the staple crops of grain_min_levels_from: the staple_group "crops" of config/goods_categories.csv (staple_foods.py)
 buildings = { wheat = "wheat_farm", rice = "rice_farm", millet = "millet_farm", maize = "maize_farm", legumes = "legume_farm", potato = "potato_farm", olives = "olive_farm", livestock = "cattle_farm" }
 

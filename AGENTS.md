@@ -3489,6 +3489,16 @@ fixed separately with building buffs. Together with the Purveyor's Store (sectio
   and never queues it (private `rgo_expansion_149.md`). `tests/test_rgo_expansion_price.py`. The 0.11 line keeps
   1,950-4,950. Slaves who worked an RGO stay slaves.
 
+- **The land's own farm first, every start farm in its native lands (2026-12-23, Jan, after a player's suggestion on
+  Discord):** where the raw material's main building is a land farm, the RGO's levels of it are placed before the mixed
+  farms (`rgo_buildings.place_own_farms`), and `place_crops` starts with the raw material's own farm. Before, the mix
+  took the peasants and the land first. Farm levels on their own raw material 54 -> 62 %, farm-good locations without
+  a farm of their good 464 -> 168 (left: land or workers). The cattle cap (`livestock_share_max`) stays: lifting it
+  gave +36 % cattle and fixed no further location. Native lands: `gated_goods` holds all eight crops, and the levels a
+  good could not place (`spill`) go only into its native lands (`native_lands`, the rule of `[unlocks]`); before,
+  Mexico and Central America started with wheat, millet, horse breeders and bog iron. `start_market_goods.csv` lost
+  those goods in eight markets by hand; the next `ppc start-stock presence` run writes it anew. Game start only: the AI
+  may still build wheat, millet and horse farms there later. `tests/test_start_own_farms.py`. Not tested in game.
 - **Known Great Sites on another RGO start with buildings too (2026-12-04, Jan; 407cc0d5, synced, not tested in
   game):** a site known in 1337 whose location has another RGO gets the site good's main building, as many levels as
   the location's RGO had, under every start rule (`rgo_buildings.place_sites`; report `great_site_buildings.csv` beside

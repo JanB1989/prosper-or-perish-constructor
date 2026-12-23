@@ -16,8 +16,9 @@ start. ``[worldbuilder.start.rgo_buildings] enabled`` switches the step on; off,
   every building whose main good (``market_short_weight.main_good``) is the good, tier 0 (no ``obsolete``), player
   buildable (``location_profiles._player_buildable``: no unique, event, estate or foreign building) and of a primary
   labour class (a raw producer, not a craft that buys the good's inputs).
-- Placed through ``Simulation.add`` after the rural start buildings and before the food chain, so every existing rule
-  holds: the owner's starting technology group (ladder advances), rank, ``location_potential`` and ``allow``, max levels,
+- The land's own farm first (2026-12-23): where that main building is a farm that takes land, its levels are placed
+  before the location's mixed farms (``place_own_farms``), every other raw material's after the rural start buildings.
+- Placed through ``Simulation.add`` before the food chain, so every existing rule holds: the owner's starting technology group (ladder advances), rank, ``location_potential`` and ``allow``, max levels,
   land and population capacity, and the location's workers. A building whose every unlocking advance is of a later age
   is held by nobody at the start. The levels add to what the start placement already places there.
 - Great Sites known at game start (2026-12-04, Jan; config/great_sites.csv): their markers go into the start model
@@ -134,6 +135,10 @@ class Plan:
     # start goods balance (start_goods_balance.py): raw material -> share of the RGO levels that become building levels
     scale: dict[str, float] = field(default_factory=dict)
     _carry: dict[str, float] = field(default_factory=dict)
+    # raw material -> the locations of its native lands (native_lands); a good without an entry is native everywhere
+    native: dict[str, frozenset[str]] = field(default_factory=dict)
+    # what place_own_farms already placed: location -> (levels wanted, {"placed": Counter, "missing": Counter})
+    own_farms: dict[str, tuple[int, dict[str, Counter]]] = field(default_factory=dict)
 
     def want(self, good: str, level: int) -> int:
         """The levels a location with ``level`` RGO levels of ``good`` gets: level x the good's scale, the fractions
@@ -187,7 +192,18 @@ def start_sites(repo: Path) -> dict[str, list[StartSite]]:
     return dict(out)
 
 
-def prepare(*, repo: Path, known: set[str] | frozenset[str]) -> Plan:
+def native_lands(locations, goods, threshold: float) -> dict[str, frozenset[str]]:
+    """raw material -> every location of its native lands, by the rule of the crop farms (``crop_farms.
+    derive_rgo_unlock_gates``): the regions that have the good as a raw material, or the whole sub-continent where at
+    least ``threshold`` of the regions have it."""
+    from prosper_or_perish_constructor.crop_farms import derive_rgo_unlock_gates
+
+    lands = locations.select("location_tag", "macro_region", "region").rows()
+    return {gate.good: frozenset(str(tag) for tag, macro, region in lands if macro in gate.subcontinents or region in gate.regions)
+            for gate in derive_rgo_unlock_gates(locations, sorted(goods), threshold)}
+
+
+def prepare(*, repo: Path, known: set[str] | frozenset[str], locations=None, threshold: float = 0.0) -> Plan:
     path = Path(repo) / CANDIDATES_CSV
     if not path.is_file():
         raise ValueError(f"rgo buildings: {CANDIDATES_CSV} is missing (written before the stage by ppc build / ppc sync)")
@@ -203,7 +219,8 @@ def prepare(*, repo: Path, known: set[str] | frozenset[str]) -> Plan:
             if row.get("site_gate") == "yes":
                 bound.add((row["raw_material"], row["building"]))
     return Plan(levels=rgo_levels(repo), candidates=dict(candidates), later_only=frozenset(later), sites=start_sites(repo),
-                site_bound=frozenset(bound), scale=load_scale(repo))
+                site_bound=frozenset(bound), scale=load_scale(repo),
+                native=native_lands(locations, candidates, threshold) if locations is not None else {})
 
 
 def mark_sites(sim, plan: Plan) -> int:
@@ -333,8 +350,9 @@ SPILL_REASONS = ("workers", "max levels", "land / capacity")
 def spill(sim, plan: Plan, goods: dict[str, dict[str, Any]]) -> None:
     """Start goods balance: a good the start world makes too little of (scale above 1) and whose RGO locations could
     not take their levels (workers, max levels, land) gets the rest elsewhere: one level per owned location where the
-    good's building may stand (its own gate: stone on hills, clay by water or on clay soil, ...), most populous first,
-    round after round. ``row["spilled"]`` counts them."""
+    good's building may stand (its own gate: stone on hills, clay by water or on clay soil, ...) in the good's native
+    lands (2026-12-23: horse breeders and bog iron had spilled into Mexico), most populous first, round after round.
+    ``row["spilled"]`` counts them."""
     import hashlib
 
     def people(tag: str) -> float:
@@ -347,13 +365,14 @@ def spill(sim, plan: Plan, goods: dict[str, dict[str, Any]]) -> None:
             continue
         left = sum(row["missing"].get(reason, 0) for reason in SPILL_REASONS)
         row["spilled"] = 0
+        native = plan.native.get(good)
         for _ in range(2):
             if left <= 0:
                 break
             for tag in order:
                 if left <= 0:
                     break
-                if raw_material(sim.locations[tag]) == good:
+                if raw_material(sim.locations[tag]) == good or (native is not None and tag not in native):
                     continue
                 trial = {"placed": Counter(), "missing": Counter()}
                 _take(sim, plan, tag, good, 1, trial)
@@ -368,6 +387,27 @@ def spill(sim, plan: Plan, goods: dict[str, dict[str, Any]]) -> None:
             if cut:
                 row["missing"][reason] -= cut
                 taken -= cut
+
+
+def place_own_farms(sim, plan: Plan) -> None:
+    """The land's own farm first (2026-12-23, Jan, after a player's suggestion): where the raw material's main building
+    is a farm that takes land, the RGO's levels of it are placed before the location's mixed farms. Placed after them,
+    464 farm-good locations (1337) held other crops' farms and none of their own: the mix had taken the peasants or
+    the land. The land gives its own good the raw-material bonus, so its own farm is also the better one there. Kept in
+    ``plan.own_farms``; ``place`` counts them in its report and does not place them again."""
+    from prosper_or_perish_constructor.rural_capacity import LAND_FARM_BUILDINGS
+
+    plan.own_farms = {}
+    for tag in sorted(sim.locations):
+        good = raw_material(sim.locations[tag])
+        names = plan.candidates.get(good) or []
+        level = plan.levels.get(tag)
+        if not names or names[0] not in LAND_FARM_BUILDINGS or level is None:
+            continue
+        row: dict[str, Counter] = {"placed": Counter(), "missing": Counter()}
+        want = plan.want(good, level)
+        _take(sim, plan, tag, good, want, row)
+        plan.own_farms[tag] = (want, row)
 
 
 def place(sim, plan: Plan) -> dict[str, Any]:
@@ -387,6 +427,12 @@ def place(sim, plan: Plan) -> dict[str, Any]:
         want = plan.levels.get(tag)
         if want is None:
             row["missing"][REASON_LEVEL] += 1   # locations, not levels: the level is unknown
+            continue
+        if tag in plan.own_farms:   # placed before the mixed farms (place_own_farms)
+            want, own = plan.own_farms[tag]
+            row["rgo_levels"] += want
+            row["placed"].update(own["placed"])
+            row["missing"].update(own["missing"])
             continue
         want = plan.want(good, want)   # the start goods balance: the world makes about what it uses
         row["rgo_levels"] += want

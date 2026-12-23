@@ -1004,8 +1004,9 @@ class Simulation:
         """Spread the location's farm levels (``max_farm_levels_per_location``) over the crop farms.
 
         The plan is ``crop_allocation.allocate`` over the goods that are available here (native gates) and whose farm
-        passes its live cap; it replaces the location's entry in ``crop_plan``. Levels are placed farm by farm, most
-        planned levels first, each through ``add`` (caps, workers, shared land, pops within capacity). Levels a farm
+        passes its live cap; it replaces the location's entry in ``crop_plan``. Levels are placed farm by farm, the
+        farm of the location's own raw material first (2026-12-23), then most planned levels first, each through
+        ``add`` (caps, workers, shared land, pops within capacity). Levels a farm
         refuses go to the RGO crop's farm, else the heaviest other candidate, livestock last and never beyond one level
         over its planned share (a herd level takes little land and would otherwise absorb every refused level); what
         no farm takes is not placed (rejection ``crop farms: no room``). Placing stops as soon as no peasant is left
@@ -1023,10 +1024,11 @@ class Simulation:
         if not plan:
             return 0
         rank = {key: i for i, key in enumerate(cfg.buildings.values())}
+        own = cfg.buildings.get(rgo)
         placed_here = self.__dict__.setdefault("crop_placed", defaultdict(Counter))[tag]
         placed = 0
         refused = set()
-        for key, wanted in sorted(plan.items(), key=lambda kv: (-kv[1], rank[kv[0]])):
+        for key, wanted in sorted(plan.items(), key=lambda kv: (kv[0] != own, -kv[1], rank[kv[0]])):
             n = self.add(tag, key, min(wanted, budget - placed))
             placed_here[key] += n
             placed += n
@@ -1846,6 +1848,12 @@ class Simulation:
 
     def place(self):
         self.food_stage("setup")
+        # the land's own farm first (2026-12-23): the RGO levels of the farm goods, before the mixed farms take the
+        # location's peasants and land
+        if self.rgo_plan is not None:
+            from . import rgo_buildings
+
+            rgo_buildings.place_own_farms(self, self.rgo_plan)
         for tag in sorted(self.locations):
             loc = self.locations[tag]
             proc = sp.processor_for(loc, self.start.processors)
@@ -2957,7 +2965,8 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
     rgo_cfg = rgo_buildings.RgoBuildingsConfig.from_raw((cfg.raw.get("start") or {}).get("rgo_buildings"))
     rgo_buildings.write_country_value(mod_root, rgo_cfg)   # zero_output mode; tiny_rgo's shrink is job_room.py's
     if rgo_cfg.enabled:
-        sim.rgo_plan = rgo_buildings.prepare(repo=repo, known=set(sim.numbers))
+        sim.rgo_plan = rgo_buildings.prepare(repo=repo, known=set(sim.numbers), locations=locations,
+                                             threshold=load_crop_table(repo).threshold)
         rgo_buildings.mark_sites(sim, sim.rgo_plan)   # the known Great Sites' markers: their gates and cap rows read as in game
     if rgo_cfg.active("tiny_rgo"):
         # the RGOs keep one worker from a day in (job_room.tiny_rgo_shrink): their people staff buildings or farm

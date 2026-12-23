@@ -2861,6 +2861,21 @@ traditional method beside it that anyone can run.
   Africa +5 %, Asia -11 % (-14 % in 1702); gainers Norway, England, Castile, Portugal, Brittany, Denmark, losers the
   inland Chinese and Indian realms. Capacity is ~98 % used, so trade moves with it.
 
+## Tavern Cap: Enough to Feed the Province (2026-12-23, Jan: "in the upper parts, it seems to not rise enough")
+
+- `tavern_max_level` has no upper limit any more (a flat 36 before) and is never below the levels whose meals cover all
+  the province eats (`pp_tavern_levels_feeding_province` = the province variable `pp_sf_cons` / `tavern.province_food`,
+  32 meals a level, `config/victuals_logistics.json`; cap row "Enough to feed the whole province"). The other rows are
+  unchanged, so no cap falls. Whether a level is built is the build rule's business (`pp_tavern_build_open`: store
+  short in 24 months at its real rate, the level at least half used, one at a time).
+- Why: in the game of 23 Dec 02:13 Venice stood at 36 Taverns from 1742 to 1837, all at full service and earning 20-66
+  gold a month, for a province that ate 2,000 food a month. Its store went from 20,600 (1782) to nothing (1797) and
+  stayed empty, and the city fell from 529,000 to 273,000 people while influenza came twice. Six towns stood at 36 in
+  1837 (Cologne, Kyoto, Stockholm, Baghdad, Hormuz, Venice); Venice was the only one with a short store.
+- The start planner reads the same script; a province has no `pp_sf_cons` before the first refresh, so start placement
+  does not change (`start_rules.Rules.test`, key `province`).
+- Tests: `tests/test_victuals_logistics_caps.py`.
+
 ## Trade Missions (2026-12-14, Jan; branch `estate-copay`, not tested in game)
 
 A fourth expedition, **Trade Mission** (`pp_trade_mission_expedition`, commercial, by sea; players see "Merchant Voyage",
@@ -3767,6 +3782,13 @@ Tested in game on the test layer (2026-12-09, pp_workspace/art_works/README.md):
 retyped, event retype 5/5, 193 commissions at historic places -> 111 historic works, 172 interaction commissions all
 finished by the event, no error. `tests/test_art_works.py`; `test_building_links.py` treats the art text as historic
 prose (real titles name castles and cathedrals).
+
+## Expeditions End with Their Country (2026-12-23)
+
+The game keeps running the expeditions of an annexed country and calls their monthly effects without a country (one
+script error a month each; three of twelve expeditions at sea in 1837 belonged to nobody). `on_annexed` now fails
+those of our own four types (`on_action/pp_expedition_owner_gone.txt`). Every other line that fills a late game's error.log is vanilla's: nine
+tenths are `cabinet_actions/promote_culture.txt` asking empty locations for their dominant culture.
 
 ## Best Maker of the Market (2026-12-23, Jan: the AI should see where specializing leads to an outstanding maker; in game 2026-12-23: makers stored, charters granted)
 

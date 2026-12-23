@@ -330,3 +330,16 @@ def test_presence_counts_only_merchant_houses_abroad():
         assert len(foreign) == 1, key
         types = {e.value for e in _walk(foreign[0]) if e.key == "building_type"}
         assert types == {f"building_type:{h}" for h in HOUSES}, key
+
+
+def test_the_mods_expeditions_end_when_their_country_is_annexed():
+    """2026-12-23: an annexed country's trade mission kept calling its monthly effect without a country."""
+    import re
+    from pathlib import Path
+
+    common = Path(__file__).resolve().parents[1] / "mod/pp/in_game/common"
+    text = (common / "on_action/pp_expedition_owner_gone.txt").read_text(encoding="utf-8-sig")
+    named = set(re.findall(r"expedition_type:(\w+)", text))
+    ours = {name for path in (common / "expedition_types").glob("pp_*.txt")
+            for name in re.findall(r"(?m)^(pp_\w+_expedition) = \{", path.read_text(encoding="utf-8-sig"))}
+    assert ours and named == ours

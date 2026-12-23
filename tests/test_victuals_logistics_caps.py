@@ -65,3 +65,19 @@ def test_cap_row_labels_link_the_buildings_they_name(tmp_path: Path):
              "grange": "Grange"}
     assert typed_names(loc, None, names) == []
     assert "[ShowBuildingTypeName('victualling_yard')|e] site" in loc
+
+
+def test_tavern_cap_has_no_upper_limit_and_can_always_feed_the_province():
+    """2026-12-23 (Jan): Venice stood at a flat limit of 36 for a century while its province starved. The cap is never
+    below the levels whose meals cover what the province eats; a level's meals are the Hot Meals recipe."""
+    from prosper_or_perish_constructor.script_eval import ScriptEval
+
+    body = _tavern_cap()
+    assert "PP_VM_CAP_MAXIMUM" not in body and "max =" not in body.replace("max = 3 min = 0", "")
+    assert body.index("PP_VM_CAP_PROVINCE_FOOD") < body.index("PP_VM_CAP_SITE_TAVERN")      # non-capitals stay at 0
+    blueprint = (REPO / "blueprints/accepted/buildings/tavern.yml").read_text(encoding="utf-8")
+    meals = float(re.search(r"(?m)^\s*output = (\d+)\s*$", blueprint).group(1))
+    game = ScriptEval(MOD)
+    for eaten in (0.0, 440.0, 2044.0, 5980.0):
+        place = {"province": {"vars": {"pp_sf_cons": eaten} if eaten else {}}}
+        assert game.value("pp_tavern_levels_feeding_province", place) == pytest.approx(eaten / meals)

@@ -353,6 +353,9 @@ class Rules:
                     {"variables": {}, "buildings": {}, "has_advance": False},
                     depth + 1,
                 )
+            if key == "province":
+                # No province variables before the game's first monthly refresh.
+                return self.test(v, {"variables": {}}, depth + 1)
             if key == "has_advance":
                 return False
             if key == "current_age":

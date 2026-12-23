@@ -16,7 +16,7 @@
     },
     "food_rgo": 0,
     "farmland": 0,
-    "maximum": 36
+    "province_food": 32
   },
   "victualling_yard": {
     "harbor_capacity": 8,
@@ -71,6 +71,7 @@
   "notes": [
     "Capacity is logistical potential; starting Taverns and Victualling Yards additionally require deficit/surplus and available workers.",
     "Tavern coefficients are 1.5x the former 90-food Victualler caps, so a location can still take in the same food at 60 food per level.",
+    "Tavern (2026-12-23, Jan: the cap did not rise enough in its upper part): no upper limit any more (was 36), and never fewer levels than it takes to serve all the province eats (province variable pp_sf_cons, kept by the monthly Stored Food refresh) at province_food meals a level (the Hot Meals recipe of the Tavern blueprint). Run 23 Dec 02:13: Venice stood at 36 levels from 1742 to 1837, all at full service, for a province eating 2,000 food a month, and its store ran dry; no other town was held by its cap while its store was short.",
     "The Victualling Yard (harbour, burghers) ships in grain and packs a little of the store: its cap is harbour capacity (natural harbour, river mouth and harbour buildings) x harbor_capacity + market centre + development, minus the threshold, at least minimum on a Yard site and 0 elsewhere. Most sites hold one level; great harbours, market centres and ports with docks more.",
     "River road state is read from the navigation map variables updated on completion and destruction.",
     "All coefficients are balance choices; no location is hardcoded as a Tavern or Victualling Yard site.",

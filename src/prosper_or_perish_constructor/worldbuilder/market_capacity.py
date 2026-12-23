@@ -34,6 +34,7 @@ def write(repo, mod_root):
         # (2026-10-01). No floor = yes: the engine floors max_levels to whole levels itself.
         "MINIMUM": "Minimum",
         "MAXIMUM": "Upper limit",
+        "PROVINCE_FOOD": "Enough to feed the whole province",
         "SITE_TAVERN": "Not a [province_capital|e]",
         "SITE_YARD": f"Not a {YARD} site, a [market_center|e] or on a great waterway",
         "INLAND_MARKET": "Inland market centre",
@@ -115,10 +116,26 @@ def write(repo, mod_root):
             body.append(f"{keyword} = {{ limit = {{ topography = {terrain} }} {add('TERRAIN', n)} }}")
         # Province capitals only, whatever their rank (2026-10-04, Jan; towns and larger 2026-10-01 to 10-04), as the
         # building's potential. Elsewhere 0, so the four-yearly cull clears Taverns an old save left in non-capitals.
+        # Never fewer levels than feed the whole province, and no upper limit (2026-12-23, Jan; 36 before: Venice's
+        # Taverns stood at it for a century, full and paying, while the province's store ran dry). The AI's own build
+        # rule (pp_tavern_build_open) asks for a level only where the store stays short, one at a time.
+        body.append(clamp("min", "PROVINCE_FOOD", "pp_tavern_levels_feeding_province"))
         body.append(zero_unless("is_province_capital = no", "SITE_TAVERN"))
-        body += [clamp("min", "MINIMUM", 0), clamp("max", "MAXIMUM", spec["maximum"])]
+        body.append(clamp("min", "MINIMUM", 0))
         lines.append(
             f"{role}_max_level = {{\n " + "\n ".join(body) + "\n}"
+        )
+        lines.append(
+            "# Location scope: Tavern levels whose meals cover all the province eats (the figure the monthly Stored Food\n"
+            "# refresh keeps; 0 before the first refresh of a new game).\n"
+            "pp_tavern_levels_feeding_province = {\n"
+            "\tvalue = 0\n"
+            "\tif = {\n"
+            "\t\tlimit = { province ?= { has_variable = pp_sf_cons } }\n"
+            "\t\tprovince ?= { add = var:pp_sf_cons }\n"
+            f"\t\tdivide = {spec['province_food']}\n"
+            "\t}\n"
+            "}"
         )
     # The harbour Victualling Yard: harbour capacity (natural harbour + river mouth + docks and shipyards), market centre
     # and development, minus a threshold, at least `minimum` on a Yard site. An inland market centre (2026-10-03) gets a

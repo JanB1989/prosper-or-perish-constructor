@@ -1,0 +1,16 @@
+﻿# Location scope, for the AI (2026-12-24): what founding a town here is worth, in the points of the buildings' payback
+# weight. Counted on eight games (the same place founded in one and left rural in another): a town adds 0.7 gold of tax a
+# month after ten years, 1.2 after 25, 2.1 after 50, about in step with the possible tax of the place; below 3 it loses.
+# Less where control is full already, where the province's store is short (townspeople eat more) and for small owners.
+pp_town_rank_weight = {
+	value = location_potential_tax_base
+	subtract = 3
+	multiply = 12
+	min = 0
+	max = 120
+	if = { limit = { local_control > 0.85 } multiply = 0.7 }
+	multiply = { value = pp_location_stored_months divide = 12 max = 1 }
+	multiply = { value = owner.country_tax_base divide = 60 max = 1 }
+	# A bailiff stands in villages only, a town tears it down: what its control brings here (stands last on purpose).
+	if = { limit = { has_building = building_type:bailiff } subtract = { value = location_potential_tax_base multiply = 8 } }
+}

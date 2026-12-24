@@ -340,3 +340,9 @@ why = "Flavour text of the mod's version; only the object's own name or a goods 
 "saiger_process_discovery_desc" = ["$lead$", "$silver$"]
 "slitting_mills_desc" = ["$iron$"]
 "trade_office_desc" = ["$trade_office$"]
+
+[[text]]
+why = "The slider's value is shown never below zero, with the reason it is capped (Culture Investment at Full Prestige)."
+[text.removed]
+"EXPENSE_MAINT_TT_TEXT_LONG" = ["[MaintenanceSetting.GetSliderValue|2=%V]"]
+"LIST_TITLE_SOURCES_CULT" = ["[MaintenanceSetting.GetSliderValue|2=%V]"]

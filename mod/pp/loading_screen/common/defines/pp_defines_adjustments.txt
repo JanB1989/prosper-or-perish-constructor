@@ -15,6 +15,10 @@ NAI = {
 	AI_MARKET_LOW_FOOD_THRESHOLD = -0.5 # 0.5
 	AI_MARKET_CRITICAL_FOOD_THRESHOLD = -0.5 # 0.1
 	AI_PROVINCE_FOOD_STOCKPILE_UTILITY = 1.0 # 0.1; raised 2026-09-30 so large full provinces (Paris) value granaries: their capacity term was 0.06-0.09 against a 0.23-0.48 gold cost
+	# The share of a province's places the AI turns into towns (rounded up). At 0.2 most provinces were full with one town and
+	# the AI founded about three a year in the whole world; where, is decided by script_values/pp_town_rank_weight.txt
+	# (2026-12-24).
+	AI_PROVINCE_DEFINITION_MAX_URBANIZATION = 0.33 # 0.2
 	# AI_MAXIMUM_EXPECT_TOWN_RATIO = 0.2
 	# AI_MIN_ALLOWED_URBANIZE_FOOD_LOCATION_RATIO = 0.15
 	# AI_MAX_ALLOWED_URBANIZE_FOOD_LOCATION_RATIO = 0.25
@@ -33,6 +37,19 @@ NAI = {
 	AI_ALLOWED_BUILDING_MAINTENANCE = 0.15 # 0.25; build budget and reopen line
 	AI_BUILDING_MAINTENANCE_LEEWAY = 2.5 # 1.2; close line = 0.15 x 2.5 = 0.375 of income
 	AI_DEVELOPMENT_UTILITY = 0.2
+	# What the AI thinks more raw material sites are worth when it weighs laws, privileges and advances: here every site keeps
+	# one worker for good (constructor.toml rgo_buildings), so it is nothing. With vanilla's value large countries curtailed
+	# the peasants' rights for it, a law that costs them a tenth of their income (2026-12-24).
+	AI_GLOBAL_RGO_SIZE_UTIL = 0 # 0.6
+	AI_GLOBAL_RURAL_RGO_SIZE_UTIL = 0 # 0.3
+	# What the AI thinks +1 % output of the town workshops is worth. In eight games 5 % was worth 58 to 161 points of its
+	# scale, at vanilla's value it saw 4 to 17; it turned down strong guilds, which add 7 % profit per worker (2026-12-24).
+	AI_TOWN_RATIO_PRODUCTION_EFFICIENCY_UTIL = 10 # 2
+	# Land improvements: the game adds this x tax base term x the land wherever people fill nine tenths of the land, blind to
+	# price, stores and farms, on top of the mod's own estimate of what the land brings (payback_weight.py). At 0.01 land
+	# took a quarter of the crowns' building gold after 1700 and returned a fifth to a half of what farms, mines or
+	# workshops return, in all eight games compared (2026-12-24).
+	AI_LOCAL_POPULATION_CAPACITY_UTILITY = 0.003 # 0.01
 	AI_PROFIT_MARGIN_TARGET = 0.10
 	AI_BUILDING_PROFIT_MARGIN_THRESHOLD = 1.05 # 1.2; minimum revenue/input cost (the gate method's) for the AI to build a new producing building; many PP methods sit near break-even
 	# EU5 1.4: AI_BUILDING_PROFIT_THRESHOLD (vanilla 0.25) is a second gate, the summed monthly profit of one level (best
@@ -46,7 +63,10 @@ NAI = {
 	# out before the gold, so the schools placed by payback since 2026-12-24 (60-150 gold each) took the starts of
 	# workshops and farms; at 0.035 both are built (AGENTS.md "Schools by Payback").
 	AI_CONSTRUCTION_QUEUE_PARALLEL_BUILD_RATIO = 0.035 # 0.025
-	AI_CONSTRUCTION_QUEUE_PARALLEL_CHECK_RATIO = 0.07 # 0.05; candidates scored again a month, twice the starts as in vanilla
+	# How many entries of its list a country may look at a month: 1 + its locations x this. Two of three looks end without
+	# an order (no workers, a full slot, too dear), so mid-size countries ran out of looks with gold in the chest. Goes with
+	# AI_LOCAL_POPULATION_CAPACITY_UTILITY above: what replaces a land level is cheaper and needs more orders (2026-12-24).
+	AI_CONSTRUCTION_QUEUE_PARALLEL_CHECK_RATIO = 0.15 # 0.05
 	AI_CONSTRUCTION_QUEUE_PARALLEL_BUILD_MAX = 42 # 30; the same 1.4 for the empires that reach the maximum
 	AI_CONSTRUCTION_QUEUE_PARALLEL_CHECK_MAX = 84 # 60
 	AI_CONSTRUCTION_QUEUE_REPEAT_MULT = 0.99 # 0.9; next level re-queued at utility x this^level: more stacking, stacked levels gain production efficiency
@@ -81,7 +101,15 @@ NAI = {
 	AI_HIGH_DEBT_RATIO_TO_TAX_BASE = 3					# If debt is x times larger than the tax base of a country, high saving mode is enabled
 	MAX_ALLOWED_INFLATION = 0.02 
 	AI_SAVING_MODE_ALLOWED_INFLATION_MODIFIER_LOW = 2 # Mult max allowed inflation by this much when in low saving mode
-	AI_IMPORT_POP_NEED_SCORE_BONUS = 10 # 5; imports that cover a pop shortage win merchant capacity from luxury arbitrage
+	# Fewer changes of trade (2026-12-24, docs/market_rulebook.md 8j): many countries see the same price gap, all book it and
+	# it is gone when the goods arrive; five years on the best trade not held pays less than the one held. The AI searches
+	# less, moves less capacity a month and only for a clear gain. Replayed on saves of eight dates: trade profit +2.5 to
+	# +4.4 %, goods shipped and people's supply unchanged, building inputs a little better, a fifth fewer new trades.
+	AI_PERFORMANCE_TRADE_ATTEMPT_PER_GOOD = 3 # 5
+	AI_STEAL_MERCHANT_CAPACITY_RATIO = 0.03 # 0.1
+	AI_STEAL_MERCHANT_CAPACITY_PROFIT_MARGIN = 1.75 # 1.25
+	AI_IMPORT_INPUT_GOODS_SCORE_BONUS = 5 # 2; imports the local buildings lack
+	AI_IMPORT_POP_NEED_SCORE_BONUS = 5 # 5; was 10 from 2026-10-01: in a game each people were supplied as well at 5
 	# EU5 1.4 split the import loss limit: AI_WELFARE_IMPORT_PROFIT_CUTOFF (-1) now covers building inputs and slaves only.
 	AI_POP_NEED_IMPORT_PROFIT_CUTOFF = -1.0 # -0.1; pop shortages are answered by imports from producers even at a loss, as in 1.3 and the raw-material trade runs
 	ADJUST_TRADE_ROUTE_CHANCE = 0.25 # 0.5; 2026-11-04, Jan: the AI rolls this on each possible new trade, best first. Fewer traders jump on one gap in one month: country trade flows change 12 instead of 15 % a month (docs/market_rulebook.md 8f)

@@ -33,6 +33,10 @@ building:
             is_province_capital = yes
         }
         important_for_AI = yes
+        # 2026-12-24: a Granary's upkeep is a pinch of stone. The AI starts no building with upkeep while its other
+        # buildings take more than AI_ALLOWED_BUILDING_MAINTENANCE of its income, so a hungry country over that line
+        # built no Granary at all.
+        ai_ignore_maintenance = yes
         build_time = government_build_time
         unique_production_methods = {
             pp_granary_maintenance = {

@@ -851,6 +851,7 @@ in_game/common/bureaucracies,court_eunuchs_bureaucracy,e5a922c8e397
 in_game/common/bureaucracies,makhzan_bureaucracy,78d30c73878d
 in_game/common/bureaucracies,marinid_madaris_bureaucracy,2fde105b0aa3
 in_game/common/cabinet_actions,develop_province,db7d49dfc685
+in_game/common/cabinet_actions,increase_control_province,d0c2ef1213b0
 in_game/common/cabinet_actions,kbo_sharia_courts,69e540b7375e
 in_game/common/cabinet_actions,peasant_labor_rights_action,42e7c2168a81
 in_game/common/casus_belli,cb_make_tributary,9aeaa725a2c3
@@ -883,12 +884,17 @@ in_game/common/expedition_types,cartographic_survey_expedition,2298e28aee02
 in_game/common/expedition_types,mining_survey_expedition,8da4aac95761
 in_game/common/formable_countries,PRU_f,e12665db549d
 in_game/common/formable_countries,RUS_f,f6eb839c9902
+in_game/common/generic_actions,demote_local_aristocracy,ccaad7130ff9
+in_game/common/generic_actions,elevate_local_aristocracy,05f3a89de858
 in_game/common/generic_actions,embrace_the_reformation,7cd6efb911f9
 in_game/common/generic_actions,enforce_rationing_policies,339fe80e12a9
 in_game/common/generic_actions,expand_provincial_food_production,2507b531f9e6
+in_game/common/generic_actions,institute_governmental_purges,3f021503c535
 in_game/common/generic_actions,move_nw_good_to_new_location,bd3bc9a24d37
 in_game/common/generic_actions,move_ow_good_to_new_location,0f29e5edc34c
+in_game/common/generic_actions,reestablish_the_parliament,65ec5252dc88
 in_game/common/generic_actions,send_food_aid,00201447ca56
+in_game/common/generic_actions,suppress_foreign_revolutionaries,e83e7104453b
 in_game/common/gods,ganesha_god,cc466b4e71e5
 in_game/common/gods,odin_god,f5f5323aed58
 in_game/common/goods_demand,a_champions_maintenance,8fac6cbbe4b9
@@ -1100,6 +1106,7 @@ in_game/common/laws,ashta_pradhan_council_law,46b4ebed8210
 in_game/common/laws,bled_makhzen_siba_law,44af7c68635c
 in_game/common/laws,dahsala_system,220118609687
 in_game/common/laws,divine_cause_law,2a39e2d8ff1b
+in_game/common/laws,economical_policies_law,9ed61948221c
 in_game/common/laws,education_elites_law,ae555b6fd435+970552680cc0
 in_game/common/laws,education_masses_law,2451f6caf8d4
 in_game/common/laws,factory_working_conditions_law,59e96f2e27ea

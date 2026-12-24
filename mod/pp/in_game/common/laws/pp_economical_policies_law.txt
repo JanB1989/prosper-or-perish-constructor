@@ -1,0 +1,100 @@
+﻿# The law on economic policy: vanilla's block (laws/01_common.txt) with a weight for the AI on one policy
+# (tools/ai_choice_copies.py; a policy inside a law cannot be injected into). The AI sets its mint to the highest rate
+# without inflation; this policy allows a higher one, which its own scoring of laws does not see. Countries that took
+# it had 5 % more income per head after ten years than those that stayed.
+TRY_REPLACE:economical_policies_law = {
+	law_category = socioeconomic
+	lockean_proviso_policy = {
+		country_modifier = {
+			global_raw_material_output = 0.05
+			global_monthly_development = 0.002
+		}
+		years = 2
+	}
+	war_economy_policy = {
+		allow = {
+			modifier:ban_exports_of_firearms = no
+			modifier:ban_exports_of_cannons = no
+			modifier:ban_exports_of_weaponry = no
+		}
+		country_modifier = {
+			global_firearms_output_modifier = 0.1
+			global_cannons_output_modifier = 0.1
+			global_weaponry_output_modifier = 0.1
+			army_maintenance_efficiency = 0.1
+			max_tariff = 0.15
+		}
+		estate_preferences = {
+			crown_estate
+		}
+		years = 2
+	}
+	embrace_the_economic_theory_policy = {
+		country_modifier = {
+			bank_interest = -0.01
+			monthly_inflation = -0.0005
+		}
+		estate_preferences = {
+			burghers_estate
+		}
+		years = 2
+		ai_will_do = {
+			add = 100 # PP
+		}
+	}
+	free_trade_policy = {
+		country_modifier = {
+			global_merchant_power = 0.1
+			monthly_towards_free_trade = societal_value_monthly_move
+			max_tariff = -0.1
+		}
+		estate_preferences = {
+			burghers_estate
+		}
+		years = 2
+	}
+	royal_charter_policy = {
+		country_modifier = {
+			merchant_power_from_maritime_modifier = 0.1
+			navy_maintenance_efficiency = 0.1
+			export_impact_on_demand = 0.05
+			max_trade_subventions = 0.1
+		}
+		estate_preferences = {
+			nobles_estate
+		}
+		years = 2
+	}
+	cameralism_policy = {
+		unique = yes
+		potential = {
+			culture = { has_culture_group = culture_group:german_group }
+			has_advance = manufactories_advance
+		}
+		country_modifier = {
+			monthly_towards_land = societal_value_monthly_move
+			monthly_towards_free_subjects = societal_value_monthly_move
+			legislative_efficiency = 0.15
+			global_migration_speed_modifier = 0.1
+			max_tariff = 0.1
+			max_trade_subventions = 0.1
+		}
+		estate_preferences = {
+			burghers_estate
+			peasants_estate
+		}
+		years = 2
+	}
+	black_market_consortium = {
+		unique = yes
+		potential = { has_reform = government_reform:pirate_brethren_reform }
+		country_modifier = {
+			enable_black_market_buildings = yes
+			import_efficiency = small_trade_efficiency_bonus
+		}
+		estate_preferences = {
+			burghers_estate
+		}
+		years = 2
+	}
+}

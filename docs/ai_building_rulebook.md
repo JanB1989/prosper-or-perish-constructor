@@ -516,7 +516,7 @@ No random jitter: the terms sum exactly to the saved utility.
 The capacity step is exact (to − from = added, in thousands). Two paths, switched by the location's fill before the
 building:
 - **Pop ≥ 90 % of capacity** (free land 1 − pop/capacity ≤ 0.10, sharp in the data):
-  **V = `AI_LOCAL_POPULATION_CAPACITY_UTILITY` × T × Δcapacity**. The define is vanilla 0.01; PP does not set it.
+  **V = `AI_LOCAL_POPULATION_CAPACITY_UTILITY` × T × Δcapacity**. The define is vanilla 0.01; PP sets 0.003 since 2026-12-24.
   Ratio 0.0100 in 10,836 nodes. There is no gold marginal, food price or country size in it; only T. Negative
   capacity (footprint) costs the same per point.
   - **Confirmed:** the define counts when pop ÷ capacity > 0.90000 (5-decimal precision), or when capacity is 0.

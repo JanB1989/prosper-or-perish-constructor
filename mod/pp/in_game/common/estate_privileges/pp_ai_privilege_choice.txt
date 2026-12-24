@@ -1,0 +1,8 @@
+﻿# The AI and one privilege (2026-12-24): Peasants Own Their Food takes 5 % of the output of every building, a sixth of its
+# profit, and with it a fifth of the country's income per head (eight games, no trend before the grant). The AI prices that
+# line far too low; the peasants' other privileges cost it nothing.
+TRY_INJECT:peasant_owns_their_food = {
+	ai_weight = {
+		add = -100
+	}
+}

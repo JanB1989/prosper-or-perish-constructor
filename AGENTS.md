@@ -3867,6 +3867,50 @@ its civil war with no land left (`on_civil_war_lost`, `scope:loser`; the game ca
 line that fills a late game's error.log is vanilla's: nine tenths are `cabinet_actions/promote_culture.txt` asking empty
 locations for their dominant culture.
 
+## AI Judgement (2026-12-24, Jan: find where the AI wastes its gold; no buff, no nerf, no slower game)
+
+What the AI countries choose, never what a thing does or costs: no price, effect, rule or level cap changed, players keep every
+action. Found on eight full games (saves every five years, about 30 studies, each checked by a second reader); sizes are estimates
+from those games. Tests: `tests/test_ai_choices.py`. Copies of vanilla blocks: `python tools/ai_choice_copies.py` (again after a game
+update; `check` in the tests).
+
+- **Land improvements** (`AI_LOCAL_POPULATION_CAPACITY_UTILITY` 0.01 -> 0.003, Field Management's estimate in `payback_weight.py`, the
+  Granary's `ai_ignore_maintenance`, `AI_CONSTRUCTION_QUEUE_PARALLEL_CHECK_RATIO` 0.07 -> 0.15). The game's own term for land counts
+  neither price nor stores nor farms and took a quarter of the crowns' building gold after 1700, at a fifth to a half of what farms,
+  mines or workshops return. The mod's estimate (land the peasants and farms can use) decides now. The improved Field Management
+  takes two old levels and adds no land then; its estimate had counted 10k. These four belong together: land alone at 0.003 lowers
+  the building gold, because what replaces it is cheaper and needs more orders than a country may look at in a month.
+- **Bailiffs and modern council halls** (`script_values/pp_control_weight.txt`): the game's price for more control divides it by the
+  number of locations, so realms of 200+ places held 0 to 6 bailiffs of some 55 worth having. The weight is the tax the control
+  brings the crown.
+- **Towns** (`script_values/pp_town_rank_weight.txt`, `AI_PROVINCE_DEFINITION_MAX_URBANIZATION` 0.2 -> 0.33): the AI founded about three
+  towns a year in the world and chose blindly. The weight is what a town of that wealth gained in the games that founded it.
+- **Privilege and laws**: Peasants Own Their Food carries `ai_weight` -100 (a sixth of every building's profit, a fifth of the income
+  per head); raw material size is worth 0 to the AI (`AI_GLOBAL_RGO_SIZE_UTIL`, `AI_GLOBAL_RURAL_RGO_SIZE_UTIL`: sites keep one worker in
+  this mod), so it no longer curtails the peasants' rights for it; town output counts five times as much
+  (`AI_TOWN_RATIO_PRODUCTION_EFFICIENCY_UTIL` 10), which turns the burghers' law to strong guilds; +100 on the economic theory policy and
+  the gold standard, which let a crown mint more without inflation.
+- **Parliament**: a crown that cannot pay the nobles' sponsored army (24 months of a mercenary company) passes the issue over;
+  no tax relief for nobles or burghers that costs more than two months of income.
+- **The Revolution**: vanilla gives five of its actions a flat 20, so every country repeated purges and raised and lowered the same
+  nobles every few months, and its court bill rose. Purges, demotion and elevation are 0 for the AI, foreign suppression only against
+  neighbours that still exist, the parliament only where burghers and peasants are both unhappy.
+- **Trade** (five defines, `docs/market_rulebook.md` 8j): fewer changes of trade, only for a clear gain.
+- **Control seat**: the cabinet action that raises a province's control had no weight and stood behind culture (2 to 6); 5 now.
+
+**Tested the same day: seven pairs of headless games, 20 years each** (from 1402, 1502, 1652, 1777 of game a3068a3e and 1602, 1702,
+1777 of game bc694a42; the same save with and without the set; the game is deterministic, a second seed gives the same game). Change
+after 20 years, median and range: gold built +8 % (-5 to +20, up in 6 of 7), crafts +17 %, extraction +11 %, farms +14 %, land
+improvements -39 %, location tax +3.5 % (+1 to +13, up in 7 of 7), crown income +5 % (-2 to +16, up in 6), burghers at work +3 %,
+goods made +4 %, prices -3 %, people -0.4 %. From 1777 the gains are largest (income +10 and +16 %). The one weak pair (1602) lost 5 %
+of its people between 1612 and 1617, in provinces with full stores as well, most likely an epidemic only one of the two games had.
+The same places in both games: a place that became a town only with the set pays 11-53 % more location tax, one with a new
+bailiff 24-50 % more (one place in the 1402 pair left out). Peasants Own Their Food falls from a third of the crowns' income to about nothing after 1700. Trade value and shortages
+within noise. Seconds per game year 42.6 without, 42.1 with. The peasants' law and the early effect of the privilege need a full game.
+
+Looked at and left alone, with the reason in the private notes: the Grand Palace, the share of upgrades, a higher payback weight,
+governor seats, early council halls, banal lordship, crown power laws, production method switching, loans, wars, events.
+
 ## Schools by Payback (2026-12-24, Jan: place the promotion buildings where they pay, so promotion speeds up the economy)
 
 A judgement of the AI only: no price, effect or level cap changed. `payback_weight.py` (`[payback_weight.promotion]`), output

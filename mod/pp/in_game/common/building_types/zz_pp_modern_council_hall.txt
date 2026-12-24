@@ -1,6 +1,12 @@
 ﻿# >>> eu5-building-pipeline:modern_council_hall:building
 INJECT:modern_council_hall = {
 # Vanilla building; ppc build fills in raw_modifier local_population_capacity from the footprint class.
+# 2026-12-24: as the bailiff (script_values/pp_control_weight.txt): the control it adds, in the crown's tax.
+ai_ignore_maintenance = yes
+important_for_AI = yes
+ai_construct_weight = {
+    value = pp_ctl_weight_modern_council_hall
+}
 	can_close = no # building_shutdown
 	ai_forbid_shutdown = yes # building_shutdown
 	modifier = {

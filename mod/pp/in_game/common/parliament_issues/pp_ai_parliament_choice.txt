@@ -1,0 +1,19 @@
+﻿# The AI picks a parliament issue without reading its price. The nobles' sponsored army is a mercenary company the crown
+# pays for 24 months; a crown that cannot pay it passes the issue over (2026-12-24). The bands are the issue's own
+# (exactly 10 or 20 regiments hire nobody).
+TRY_INJECT:support_noble_sponsored_armies = {
+	wants_this_parliament_issue_bias = {
+		if = {
+			limit = { expected_army_size < 10 monthly_balance < 130 gold < 3000 }
+			add = { desc = "the crown cannot pay the company" value = -1000 }
+		}
+		else_if = {
+			limit = { expected_army_size > 10 expected_army_size < 20 monthly_balance < 400 gold < 9000 }
+			add = { desc = "the crown cannot pay the company" value = -1000 }
+		}
+		else_if = {
+			limit = { expected_army_size > 20 monthly_balance < 700 gold < 15000 }
+			add = { desc = "the crown cannot pay the company" value = -1000 }
+		}
+	}
+}

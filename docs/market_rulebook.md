@@ -703,6 +703,23 @@ capacity for the same trades -4 to -6 % from 1652, surcharged value 18 % -> 6 % 
 use of the spare capacity is not modelled. Named route costs from the matrices in
 `pp_workspace/trade_range_study/sim/data` (run 77768726).
 
+## 8j. The AI's own trades: fewer changes (2026-12-24, eight full games)
+
+Many countries see the same price gap in the same month, all book it, and it is gone when the goods arrive. Five years on, the best
+trade a country does not hold pays less than the one it holds. Each move also leaves capacity idle while the new trade starts.
+
+| Define | Vanilla | PP | What it does |
+| --- | --- | --- | --- |
+| `AI_PERFORMANCE_TRADE_ATTEMPT_PER_GOOD` | 5 | 3 | tries per good and market in the monthly search |
+| `AI_STEAL_MERCHANT_CAPACITY_RATIO` | 0.1 | 0.03 | share of a market's capacity it may move a month (never less than one unit) |
+| `AI_STEAL_MERCHANT_CAPACITY_PROFIT_MARGIN` | 1.25 | 1.75 | how much better the new trade must be |
+| `AI_IMPORT_INPUT_GOODS_SCORE_BONUS` | 2 | 5 | imports the local buildings lack |
+| `AI_IMPORT_POP_NEED_SCORE_BONUS` | 5 | 5 | imports the people lack (was 10 here from 2026-10-01) |
+
+Replayed on saves of eight dates with nine assumptions about prices and supply: trade profit +2.5 to +4.4 %, value shipped -0.8 to
++1.1 %, unmet pop demand about 0, unmet building inputs -2 to -5 %, new trades -21 %. At two tries the profit rises further, but less
+is shipped: part of it is a price gap left open. Players' automated trades read the same values.
+
 ## 7. Open
 
 - Treaty flows (per country pair) and the Paris constant (+0.1) in the attraction.

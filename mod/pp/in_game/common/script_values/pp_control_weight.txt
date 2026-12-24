@@ -1,0 +1,29 @@
+﻿# What more control here pays the crown, for the AI (2026-12-24): the control the building still can add x the location's
+# possible tax x the crown's share of it (0.4), less its upkeep and the interest on its price, in the points of the
+# producers' payback weight (2,000 x the yearly return, at most 200). Location scope, read once a year with the AI's
+# building list. The game's own term divides the control by the number of locations, so large realms saw nothing.
+pp_ctl_weight_bailiff = {
+	value = 1
+	subtract = local_control
+	min = 0
+	max = 0.2 # the maximum control a bailiff adds
+	multiply = location_potential_tax_base
+	multiply = 0.4
+	subtract = 1.3 # upkeep 1 gold, 2 to 3 % a year on the price
+	multiply = 125
+	min = -200
+	max = 200
+}
+
+pp_ctl_weight_modern_council_hall = {
+	value = 1
+	subtract = local_control
+	min = 0
+	max = 0.1
+	multiply = location_potential_tax_base
+	multiply = 0.4
+	subtract = 1.9
+	multiply = 70
+	min = -200
+	max = 200
+}

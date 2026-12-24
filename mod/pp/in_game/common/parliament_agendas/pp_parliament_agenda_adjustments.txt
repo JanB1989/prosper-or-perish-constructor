@@ -58,3 +58,38 @@ TRY_REPLACE:pa_move_towards_traditional_economy_peasants = {
 	}
 	chance = 5
 }
+
+# Tax relief for the nobles and the burghers: the AI granted it to win any debate, whatever it cost. The relief gives away
+# up to 20 points of the estate's tax for 60 months (12 x its tax base); the AI refuses where that is more than two months
+# of the crown's income (2026-12-24).
+TRY_INJECT:pa_lessen_tax_burden_for_nobles = {
+	ai_will_do = {
+		subtract = {
+			if = {
+				limit = {
+					monthly_income_trade_and_tax < {
+						value = estate_tax_base:nobles_estate
+						multiply = 6
+					}
+				}
+				value = 1000
+			}
+		}
+	}
+}
+
+TRY_INJECT:pa_lessen_tax_burden_for_burghers = {
+	ai_will_do = {
+		subtract = {
+			if = {
+				limit = {
+					monthly_income_trade_and_tax < {
+						value = estate_tax_base:burghers_estate
+						multiply = 6
+					}
+				}
+				value = 1000
+			}
+		}
+	}
+}

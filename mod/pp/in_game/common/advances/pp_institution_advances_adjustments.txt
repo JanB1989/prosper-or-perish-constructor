@@ -127,3 +127,11 @@ TRY_REPLACE:global_trade_advance = {
 	depth = 0
 	allow = { has_embraced_institution = institution:global_trade }
 }
+
+# The AI mints as much as it can without inflation; this advance lets it mint more and is worth nothing to its own scoring
+# of advances (2026-12-24).
+TRY_INJECT:the_gold_standard = {
+	ai_weight = {
+		add = 100
+	}
+}

@@ -9,3 +9,11 @@ building:
   possible_production_methods: []
   body: |-
     # Vanilla building; ppc build fills in raw_modifier local_population_capacity from the footprint class.
+    # 2026-12-24: the game reads a building's control through the country's average only, so the larger the realm, the less a
+    # bailiff was worth to its AI (realms of 200+ locations held 0 to 6 of some 55). The weight is what the control pays the
+    # crown here; its small upkeep pays for itself, so the AI's limit on building upkeep does not count it.
+    ai_ignore_maintenance = yes
+    important_for_AI = yes
+    ai_construct_weight = {
+        value = pp_ctl_weight_bailiff
+    }

@@ -284,7 +284,11 @@ class Tier:
         """The upgrade term of the price where ``pred`` stands. An upgrade that skips tiers takes k of its levels for one
         new one: k old levels brought up are one level at the upgrade price and k - 1 at the full price, so per level the
         upgrade price cuts only a k-th."""
-        return round(upgrade / self.eats[self.predecessors.index(pred)], 5) if self.eats else upgrade
+        return round(upgrade / self.takes(pred), 5)
+
+    def takes(self, pred: str) -> int:
+        """Levels of ``pred`` one new level takes away (replaced_levels)."""
+        return self.eats[self.predecessors.index(pred)] if self.eats else 1
 
 
 def price_value(cost: cp.BuildingCost) -> str:
@@ -544,7 +548,8 @@ def land_amounts(tiers: dict[str, Tier]) -> list[float]:
     for tier in tiers.values():
         if tier.land:
             found.add(tier.land)
-            found.update(tier.land - tiers[p].land for p in tier.predecessors if tiers[p].land and tier.land > tiers[p].land)
+            preds = [tiers[p] for p in tier.predecessors if tiers[p].land and tier.land > tiers[p].land]
+            found.update(tier.land - taken * p.land for p in preds for taken in {1, tier.takes(p.name)} if tier.land > taken * p.land)
     return sorted(found)
 
 
@@ -605,7 +610,15 @@ def render_land_term(tier: Tier, tiers: dict[str, Tier], config: Config, upgrade
     name = tier.name
     stem = tier.key.removesuffix("_price")
     preds = [tiers[p] for p in tier.predecessors if tiers[p].land and tier.land > tiers[p].land]
-    branches = [(_has(p.name), _land_gold(tier.land - p.land)) for p in preds]
+    branches = []
+    for pred in preds:
+        # An upgrade over a skipped tier takes several old levels for one new one: the improved field management over two
+        # old levels adds no land at all.
+        taken = tier.takes(pred.name)
+        if taken > 1:
+            left = tier.land - taken * pred.land
+            branches.append((f"{_has(pred.name)} {_levels(pred.name)} >= {taken}", _land_gold(left) if left > 0 else "add = 0"))
+        branches.append((_has(pred.name), _land_gold(tier.land - pred.land)))
     if branches:
         gold = _chain(branches, "\t\t") + f"\t\telse = {{ {_land_gold(tier.land)} }}\n"
     else:

@@ -6094,6 +6094,7 @@ pp_pb_field_management_improved = {
 	if = {
 		limit = { exists = market exists = owner }
 		if = { limit = { has_building = building_type:field_management_convertible } add = { value = pp_land_food_5 multiply = pp_pb_food_worth } add = { value = pp_land_farms_5 multiply = pp_land_farm_gold } }
+		else_if = { limit = { has_building = building_type:field_management "location_building_level(building_type:field_management)" >= 2 } add = 0 }
 		else_if = { limit = { has_building = building_type:field_management } add = { value = pp_land_food_10 multiply = pp_pb_food_worth } add = { value = pp_land_farms_10 multiply = pp_land_farm_gold } }
 		else = { add = { value = pp_land_food_20 multiply = pp_pb_food_worth } add = { value = pp_land_farms_20 multiply = pp_land_farm_gold } }
 		multiply = 12

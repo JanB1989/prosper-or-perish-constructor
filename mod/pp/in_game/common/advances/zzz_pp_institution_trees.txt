@@ -319,6 +319,7 @@ REPLACE:the_gold_standard = {
 	icon = banking_advance
 	monthly_inflation = -0.001
 	requires = industrialization_advance
+	ai_weight = { add = 100 }
 }
 
 REPLACE:town_rights_rev_advance = {

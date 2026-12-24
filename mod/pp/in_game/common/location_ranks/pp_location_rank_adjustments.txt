@@ -59,6 +59,8 @@ TRY_INJECT:town = {
 		local_offset_output_modifier = 0.025
 		free_building_levels = 11
 	}
+	# 2026-12-24: where the AI founds towns: what a town here brings, in the points of the buildings' payback weight.
+	ai_construct_weight = pp_town_rank_weight
 }
 
 TRY_INJECT:rural_settlement = {

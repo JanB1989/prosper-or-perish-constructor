@@ -3875,11 +3875,21 @@ A judgement of the AI only: no price, effect or level cap changed. `payback_weig
 - Why: a Village School pays 2.4 times as much tax base per gold as a workshop in the same place where laborer jobs stand open next
   to idle peasants, and about nothing elsewhere. Its weight was divided by the owner's income, so owners over 1,000 income left
   94 % of such places without one (six games; `~/pp_ai_run/knowledge/schools-return-study.md`).
-- `pp_promotion_level_weight_<building>` = the producers' payback term with, for profit, open laborer jobs a level fills x 1.55 gold
-  x control - 1.5 x its upkeep. Open jobs = jobs without a worker - idle laborers, at most a fifth of the idle peasants, less what
+- One sum (same day, Jan: a building's utility is the sum of all its properties, cut none): `pp_promotion_level_weight_<building>` =
+  the producers' payback term with, for profit, open laborer jobs a level fills x 1.55 gold x control + the literacy it adds x what
+  literacy is worth here - 1.5 x its upkeep. `pp_school_literacy_worth` = gold a month if everybody here could read: the peasants'
+  food saved and the extra crops (both read from the pop type's `literacy_impact`) at the food worth and the crown's share, and 0.02
+  gold a thousand readers for goods bought and research. A Village School level adds 1.5 points in 20 years, a University level 4
+  (twins of six full games). Arable land from literacy is left out (under 0.01 gold a level); disease resistance, institution spread,
+  manpower and the laws that ask for literacy have no gold value here, the income-divided weight stays for them.
+- On the saves of 1607 / 1807: a level's literacy is worth 0.03 gold a month in a usual place, 0.17 / 0.11 where over 100,000 people
+  live; its jobs 0.3-0.5 where jobs are open; upkeep 0.2-0.3. All together the new levels return 2.3 / 5.1 % of their price a year by
+  the formula (jobs alone 0.4 / 3.2; random places -2.3 / -1.1; the old rule's levels -0.9 / 2.6). For the same gold the sum's picks are worth 12 / 8 % more than those by jobs alone, and 99 % of
+  the places where a level is worth its upkeep get a score (89 / 94 %). The sum itself was not run in game.
+- Open jobs = jobs without a worker - idle laborers, at most a fifth of the idle peasants, less what
   the Village School and University levels there (queue included) fill already: 0.4 thousand and 1 thousand a level. Nothing below
-  about 0.4 control, where the twins showed no clear gain. The University's term is nearly always 0 (dear upkeep); its levels must be
-  counted, so it stays in the list.
+  about 0.4 control, where the twins showed no clear gain. The University's term is 0 in nearly every place (dear upkeep); its levels
+  must be counted, so it stays in the list.
 - Two limits of the engine stood in the way. (1) No new building without goods while building upkeep is over 15 % of income, which
   holds for four in five countries: `ai_ignore_maintenance = yes` on the Village School; the literacy part of its weight waits
   for the owner's money instead (`pp_village_school_budget`: a first school for literacy alone only where 65 % of the income is

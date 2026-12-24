@@ -1,5 +1,6 @@
 """Payback weight of the schools that speed up promotion (payback_weight.py, [payback_weight.promotion]): they sell no
-goods, so a level is scored by the open laborer jobs it fills with idle peasants, on the producers' payback scale."""
+goods, so a level is scored by the sum of what it does here, the open laborer jobs it fills and the literacy it gives, on
+the producers' payback scale."""
 
 from pathlib import Path
 import re
@@ -29,6 +30,11 @@ class SchoolEval(ScriptEval):
         found = re.fullmatch(r"market\.market_price\(goods:(\w+)\)", name)
         if found:
             return float(ctx["market"][found[1]])
+        if name == f"{pw.PREFIX}food_worth":
+            return float(ctx.get("food_worth", 0.0))
+        found = re.fullmatch(r"num_pop_type:(\w+)", name)
+        if found:
+            return float(ctx["pops"].get(found[1], 0.0))
         return super().value(expr, ctx)
 
     def single(self, key, op, v, safe, ctx):
@@ -64,8 +70,9 @@ def ev() -> SchoolEval:
 
 
 def _ctx(prices, *, places=10.0, workers=4.0, idle_laborers=0.0, idle_peasants=60.0, control=0.8, school=0.0,
-         building=0.0, university=0.0, cut=0.0, closed=0.0) -> dict:
-    """A place in thousands of people: laborer places and the workers in them, idle people, the schools standing."""
+         building=0.0, university=0.0, cut=0.0, closed=0.0, people=0.0, peasants=0.0, food_worth=0.0) -> dict:
+    """A place in thousands of people: laborer places and the workers in them, idle people, the schools standing; with
+    ``people`` and ``peasants`` at 0 literacy is worth nothing."""
     def b(pop, size, employed, level=1.0, queue=0.0, opened=True):
         return {"level": level, "building_pop_type": pop, "is_opened": opened,
                 "game": {"building_employment_size_amount": size, "building_employed_amount": employed,
@@ -77,12 +84,17 @@ def _ctx(prices, *, places=10.0, workers=4.0, idle_laborers=0.0, idle_peasants=6
         buildings["pp_village_school"] = b("clergy", 0.025 * school, 0.0, school, building)
     if university:
         buildings["university"] = b("clergy", 0.025 * university, 0.0, university)
-    return {"market": dict(prices), "buildings": buildings,
+    return {"market": dict(prices), "buildings": buildings, "pops": {"peasants": peasants}, "food_worth": food_worth,
             "owner": {"modifiers": {f"pp_cg_schools_{n}_price_cost_modifier": -cut for n in range(1, 9)}},
             "modifiers": {"local_pp_surplus_laborer_jobs": min(1.0, 0.25 * max(places - workers, 0.0))},
-            "game": {"local_control": control,
+            "game": {"local_control": control, "population": people,
                      "unemployed_laborers": idle_laborers,
                      "unemployed_peasants": idle_peasants}}
+
+
+@pytest.fixture(scope="module")
+def literate() -> tuple[float, float]:
+    return pw.peasant_literacy(cp._database(MOD, vanilla_root(REPO, REPO / "constructor.toml"), pw.POP_TYPES))
 
 
 def _score(ev, name, ctx) -> float:
@@ -141,6 +153,41 @@ def test_no_open_job_no_idle_peasant_or_enough_schools_score_nothing(ev, data, c
     assert _score(ev, name, _ctx(late, places=6.0, school=8)) == 0
     assert _score(ev, name, _ctx(late, places=6.0, school=4, building=4)) == 0
     assert _score(ev, name, _ctx(late, places=6.0, university=2)) == 0
+
+
+def test_literacy_and_jobs_are_one_sum(ev, schools, data, config, literate):
+    """2026-12-24, Jan: a building's utility is the sum of all its properties."""
+    late = {g: p * 0.4 for g, p in data[3].items()}
+    name, school = "pp_village_school", schools["pp_village_school"]
+    upkeep = sum(a * late[g] for g, a in school.upkeep)
+    place = dict(people=300.0, peasants=200.0, idle_peasants=140.0, food_worth=0.15, control=0.5)
+    worth = pw.literacy_worth(200.0, 60.0, 300.0, 0.5, 0.15, config, *literate)
+    assert ev.value(pw.PROMOTION_LITERACY, _ctx(late, **place)) == pytest.approx(worth, abs=1e-3)
+    parts = {}
+    for key, workers in (("jobs", 9.8), ("no jobs", 10.0)):
+        ctx = _ctx(late, workers=workers, **place)
+        parts[key] = _score(ev, name, ctx)
+        assert parts[key] == pytest.approx(
+            pw.promotion_score(school, 10.0 - workers, 0.5, upkeep, config, literacy=worth), abs=1e-2)
+    unread = _score(ev, name, _ctx(late, workers=9.8, control=0.5, idle_peasants=140.0))
+    assert parts["jobs"] > max(parts["no jobs"], unread)
+    # the literacy of a small place does not carry the upkeep alone, that of a big one short of food does
+    assert _score(ev, name, _ctx(late, workers=10.0, people=20.0, peasants=15.0, idle_peasants=10.0, food_worth=0.1)) == 0
+    assert _score(ev, name, _ctx(late, workers=10.0, people=600.0, peasants=450.0, idle_peasants=300.0, food_worth=0.2)) > 0
+
+
+def test_literacy_is_worth_the_same_to_a_rich_owner(data):
+    """The term stands after the income divide and holds no owner's income (the flat literacy weight alone shrinks with it)."""
+    text = re.sub(r"#[^\n]*", "", VALUES.read_text(encoding="utf-8-sig"))
+    assert "income" not in text and text.count(f"value = {pw.PROMOTION_LITERACY} multiply") == 2
+
+
+def test_the_peasants_literacy_comes_from_the_built_pop_type(literate):
+    saved, crops = literate
+    text = (MOD / "in_game/common/pop_types/pp_pop_adjustments.txt").read_text(encoding="utf-8-sig")
+    block = text[text.index("REPLACE:peasants"):]
+    assert saved == -float(re.search(r"local_peasants_food_consumption = (-[\d.]+)", block)[1]) > 0
+    assert crops == float(re.search(r"local_wheat_output_modifier = ([\d.]+)", block)[1]) > 0
 
 
 def test_a_level_there_a_cut_and_control_move_the_score_as_they_move_the_payback(ev, data):

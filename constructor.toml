@@ -2308,6 +2308,15 @@ worker_gold = 1.55   # tax base a month of a thousand workers at full control
 upkeep = 1.5         # the crown pays the upkeep alone and gets a part of the tax base; pays from control 0.4 up
 idle_min = 2         # thousand idle peasants a place needs
 idle_share = 0.2     # of them the schools can move up
+# Literacy counts in the same sum (2026-12-24, Jan: a building's utility is the sum of all its properties). Until then only
+# the income-divided weight stood for it, so a rich owner saw none of it. What it does to the peasants is read from the pop
+# type (food saved, crop output); the numbers here are measured (~/pp_ai_run/knowledge/schools-return-study.md).
+# On the saves of 1607 and 1807: a level's literacy is worth 0.03 gold a month in a usual place and 0.11-0.17 where over
+# 100,000 people live, its jobs 0.3-0.5 where jobs are open, its upkeep 0.2-0.3. The same gold buys 8-12 % more.
+literacy_points = { pp_village_school = 1.5, university = 4 }   # points a level adds to every class here in 20 years
+crop_gold = 0.5      # gold of crops a thousand farm workers make a month (0.38 in 1607, 0.63 in 1807)
+crop_food = 1.8      # and Province Food
+reader_gold = 0.02   # a thousand readers buy 0.05 gold more goods a month, 0.4 of it profit; research 0.002
 
 [estate_copay]
 max_cut = 0.75

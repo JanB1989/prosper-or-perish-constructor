@@ -389,7 +389,7 @@ cuts = { textiles = 0.10, wares = 0.10, arms = 0.10 }
 
 [[tool]]
 key = "allow_trade_center_sponsorship"
-name = "Trade Centre Sponsorship: the Estate Helps Pay"
+name = "Allow Trade Center Sponsorship: the Estate Helps Pay"
 desc = "While this holds, the estate pays part of the price of some buildings."
 trigger = "has_estate_privilege = estate_privilege:allow_trade_center_sponsorship"
 cuts = { trade = 0.10, victualling = 0.10 }
@@ -403,14 +403,14 @@ cuts = { offices = 0.15 }
 
 [[tool]]
 key = "building_roads_rights"
-name = "Road Rights: the Estate Helps Pay"
+name = "Building Roads Rights: the Estate Helps Pay"
 desc = "While this holds, the estate pays part of the price of some buildings."
 trigger = "has_estate_privilege = estate_privilege:building_roads_rights"
 cuts = { carriers = 0.15 }
 
 [[tool]]
 key = "commercial_advisory_council"
-name = "Commercial Council: the Estate Helps Pay"
+name = "Commercial Advisory Council: the Estate Helps Pay"
 desc = "While this holds, the estate pays part of the price of some buildings."
 trigger = "has_estate_privilege = estate_privilege:commercial_advisory_council"
 cuts = { trade = 0.05, offices = 0.05 }
@@ -424,7 +424,7 @@ cuts = { town_culture = 0.15 }
 
 [[tool]]
 key = "sponsor_maritime_contracts"
-name = "Maritime Contracts: the Estate Helps Pay"
+name = "Sponsored Maritime Contracts: the Estate Helps Pay"
 desc = "While this holds, the estate pays part of the price of some buildings."
 trigger = "has_estate_privilege = estate_privilege:sponsor_maritime_contracts"
 cuts = { arms = 0.10, victualling = 0.10 }
@@ -438,14 +438,14 @@ cuts = { victualling = 0.10 }
 
 [[tool]]
 key = "nobles_land_rights"
-name = "Land Rights of the Nobility: the Estate Helps Pay"
+name = "Land Rights: the Estate Helps Pay"
 desc = "While this holds, the estate pays part of the price of some buildings."
 trigger = "has_estate_privilege = estate_privilege:nobles_land_rights"
 cuts = { farms = 0.15, land_works = 0.15 }
 
 [[tool]]
 key = "noble_serfdom_rights"
-name = "Serfdom Rights: the Estate Helps Pay"
+name = "Nobility Controlled Serfdom: the Estate Helps Pay"
 desc = "While this holds, the estate pays part of the price of some buildings."
 trigger = "has_estate_privilege = estate_privilege:noble_serfdom_rights"
 cuts = { farms = 0.15, plantations = 0.15 }
@@ -466,63 +466,63 @@ cuts = { mills = 0.10, food_stores = 0.15 }
 
 [[tool]]
 key = "auxilium_et_consilium"
-name = "Aid and Counsel: the Estate Helps Pay"
+name = "Auxilium et Consilium: the Estate Helps Pay"
 desc = "While this holds, the estate pays part of the price of some buildings."
 trigger = "has_estate_privilege = estate_privilege:auxilium_et_consilium"
 cuts = { military = 0.15, courts = 0.10 }
 
 [[tool]]
 key = "noble_fortification_licenses"
-name = "Fortification Licences: the Estate Helps Pay"
+name = "Fortification Licenses: the Estate Helps Pay"
 desc = "While this holds, the estate pays part of the price of some buildings."
 trigger = "has_estate_privilege = estate_privilege:noble_fortification_licenses"
 cuts = { forts = 0.20, military = 0.05 }
 
 [[tool]]
 key = "noble_sponsored_navy"
-name = "Noble Sponsored Navy: the Estate Helps Pay"
+name = "Noble Navy: the Estate Helps Pay"
 desc = "While this holds, the estate pays part of the price of some buildings."
 trigger = "has_estate_privilege = estate_privilege:noble_sponsored_navy"
 cuts = { ports = 0.20 }
 
 [[tool]]
 key = "elaborate_court_ceremonies"
-name = "Court Ceremonies: the Estate Helps Pay"
+name = "Elaborate Court Life: the Estate Helps Pay"
 desc = "While this holds, the estate pays part of the price of some buildings."
 trigger = "has_estate_privilege = estate_privilege:elaborate_court_ceremonies"
 cuts = { courts = 0.15 }
 
 [[tool]]
 key = "nobles_mining_law"
-name = "Mining Rights of the Nobility: the Estate Helps Pay"
+name = "Nobility-Controlled Mining Operations: the Estate Helps Pay"
 desc = "While this holds, the estate pays part of the price of some buildings."
 trigger = "has_policy = nobles_mining_law"
 cuts = { mines = 0.20 }
 
 [[tool]]
 key = "clergy_literacy_rights"
-name = "Literacy Rights of the Clergy: the Estate Helps Pay"
+name = "Religious Literacy Rights: the Estate Helps Pay"
 desc = "While this holds, the estate pays part of the price of some buildings."
 trigger = "has_estate_privilege = estate_privilege:clergy_literacy_rights"
 cuts = { schools = 0.20 }
 
 [[tool]]
 key = "embellish_great_works_of_faith"
-name = "Great Works of Faith: the Estate Helps Pay"
+name = "Embellish Great Works of Faith: the Estate Helps Pay"
 desc = "While this holds, the estate pays part of the price of some buildings."
 trigger = "has_estate_privilege = estate_privilege:embellish_great_works_of_faith"
 cuts = { temples = 0.15 }
 
 [[tool]]
 key = "clergy_land_rights"
-name = "Land Rights of the Clergy: the Estate Helps Pay"
+name = "Religious Land Rights: the Estate Helps Pay"
 desc = "While this holds, the estate pays part of the price of some buildings."
 trigger = "has_estate_privilege = estate_privilege:clergy_land_rights"
 cuts = { temples = 0.05, hospitals = 0.15 }
 
 [[tool]]
 key = "clerical_advisory_council"
-name = "Clerical Council: the Estate Helps Pay"
+name = "Religious Advisory Council: the Estate Helps Pay"
 desc = "While this holds, the estate pays part of the price of some buildings."
 trigger = "has_estate_privilege = estate_privilege:clerical_advisory_council"
 cuts = { schools = 0.05, hospitals = 0.05 }
@@ -726,7 +726,7 @@ cuts = { food_stores = 0.08 }
 
 [[tool]]
 key = "peasant_owns_their_food"
-name = "Peasants Own Their Food: the Estate Helps Pay"
+name = "Means of Production: the Estate Helps Pay"
 desc = "While this holds, the estate pays part of the price of some buildings."
 trigger = "has_estate_privilege = estate_privilege:peasant_owns_their_food"
 payer = "peasants"
@@ -734,7 +734,7 @@ cuts = { food_stores = 0.04 }
 
 [[tool]]
 key = "peasants_free_peasantry"
-name = "Free Peasantry: the Estate Helps Pay"
+name = "Free Mobility for the Common People: the Estate Helps Pay"
 desc = "While this holds, the estate pays part of the price of some buildings."
 trigger = "has_estate_privilege = estate_privilege:peasants_free_peasantry"
 payer = "peasants"

@@ -3885,7 +3885,7 @@ update; `check` in the tests).
   brings the crown.
 - **Towns** (`script_values/pp_town_rank_weight.txt`, `AI_PROVINCE_DEFINITION_MAX_URBANIZATION` 0.2 -> 0.33): the AI founded about three
   towns a year in the world and chose blindly. The weight is what a town of that wealth gained in the games that founded it.
-- **Privilege and laws**: Peasants Own Their Food carries `ai_weight` -100 (a sixth of every building's profit, a fifth of the income
+- **Privilege and laws**: Means of Production (`peasant_owns_their_food`) carries `ai_weight` -100 (a sixth of every building's profit, a fifth of the income
   per head); raw material size is worth 0 to the AI (`AI_GLOBAL_RGO_SIZE_UTIL`, `AI_GLOBAL_RURAL_RGO_SIZE_UTIL`: sites keep one worker in
   this mod), so it no longer curtails the peasants' rights for it; town output counts five times as much
   (`AI_TOWN_RATIO_PRODUCTION_EFFICIENCY_UTIL` 10), which turns the burghers' law to strong guilds; +100 on the economic theory policy and
@@ -3905,8 +3905,16 @@ improvements -39 %, location tax +3.5 % (+1 to +13, up in 7 of 7), crown income 
 goods made +4 %, prices -3 %, people -0.4 %. From 1777 the gains are largest (income +10 and +16 %). The one weak pair (1602) lost 5 %
 of its people between 1612 and 1617, in provinces with full stores as well, most likely an epidemic only one of the two games had.
 The same places in both games: a place that became a town only with the set pays 11-53 % more location tax, one with a new
-bailiff 24-50 % more (one place in the 1402 pair left out). Peasants Own Their Food falls from a third of the crowns' income to about nothing after 1700. Trade value and shortages
-within noise. Seconds per game year 42.6 without, 42.1 with. The peasants' law and the early effect of the privilege need a full game.
+bailiff 24-50 % more (one place in the 1402 pair left out). Means of Production (the peasants' privilege) falls from a third of the crowns' income to about nothing after 1700. Trade value and shortages
+within noise. Seconds per game year 42.6 without, 42.1 with.
+
+**Full observer game the same day** (24 Dec 10:06, run 88e2bb72, commit 265dfa92b; the schools by payback and the known goods are in it
+too; one game). 1837 against the last game / the best game before: gold put into buildings 252 M (175 / 236), crown income 162k a month
+(101k / 124k), goods made by 1,000 working burghers 36.2 (29.1 / 32.0), burghers and laborers 156 M (127 / 147), people 1,097 M (1,092 /
+1,171), literacy 22 % (10 / 11). Countries with 74 % of the income strengthen the peasants' rights (22-25 % before), under 1 % hold
+Means of Production (33-38 %). Towns 3,203 (1,631), still rising. Weak spots: food in store 16 months (20), raw goods 48 % of base price
+(45), Western Europe 152 M people (191 / 198): 50 M fewer peasants, as many burghers and laborers and as much tax as the best game;
+about two thirds of its slower growth is known (higher classes eat more, towns grow slower, a little more disease). 22.4 seconds a year.
 
 Looked at and left alone, with the reason in the private notes: the Grand Palace, the share of upgrades, a higher payback weight,
 governor seats, early council halls, banal lordship, crown power laws, production method switching, loans, wars, events.

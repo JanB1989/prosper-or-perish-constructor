@@ -5,7 +5,13 @@
 # fashion moved there too. tests/test_age_goods_demand.py keeps them equal to vanilla's block except the mod's own
 # values listed there (tea in ages 5 and 6 since 2026-12-09); if a game patch makes goods_demand work, these would
 # count twice: remove them then. The age tooltip still shows vanilla's goods_demand block.
+# known_goods_demand_threshold (2026-12-24, Jan: "adjust the age stuff a little bit ... so we fit better"): a pop asks for
+# a good its market does not make only when the markets its owner knows supply more than this a month, one number for every
+# good. PP makes far less of the luxuries than vanilla, so vanilla's 100 to 40 kept pepper, cloves and incense from
+# Europe's pops until 1550-1640. The bar is low from the start, and the goods history took up later (coffee, tobacco,
+# cocoa, chili, firearms) are held back by their own lines below instead.
 TRY_INJECT:age_1_traditions = {
+	known_goods_demand_threshold = 4 # vanilla 100
 	efficiency = 1.0
 	price_stability = 0.20
 	max_price = 3
@@ -19,6 +25,7 @@ TRY_INJECT:age_1_traditions = {
 	}
 }
 TRY_INJECT:age_2_renaissance = {
+	known_goods_demand_threshold = 4 # vanilla 80
 	efficiency = 1.0
 	price_stability = 0.20
 	max_price = 3
@@ -28,28 +35,35 @@ TRY_INJECT:age_2_renaissance = {
 		global_coffee_pop_demand = -0.5
 		global_sugar_pop_demand = -0.1
 		global_tea_pop_demand = -0.25
+		global_firearms_pop_demand = -0.75 # PP, vanilla none: guns in private hands come in the 1500s
 		global_fur_pop_demand = 0.5 # 2026-10-14, Jan: medieval fur fashion (miniver, sable), fades after 1537
 	}
 }
 TRY_INJECT:age_3_discovery = {
+	known_goods_demand_threshold = 4 # vanilla 60
 	efficiency = 1.0
 	price_stability = 0.20
 	max_price = 3
 	modifier = {
 		global_tobacco_pop_demand = -0.25
-		global_coffee_pop_demand = -0.25
+		global_coffee_pop_demand = -0.75 # PP, vanilla -0.25: drunk in Arabia and Egypt only
+		global_firearms_pop_demand = -0.5 # PP, vanilla none
 		global_sugar_pop_demand = 0.25
 		global_tea_pop_demand = -0.1
 		global_fur_pop_demand = 0.25 # 2026-10-14, Jan: medieval fur fashion (miniver, sable), fades after 1537
 	}
 }
 TRY_INJECT:age_4_reformation = {
+	known_goods_demand_threshold = 4 # vanilla 40
 	efficiency = 1.0
 	price_stability = 0.20
 	max_price = 3
 	modifier = {
 		global_liquor_pop_demand = 0.5
-		global_tobacco_pop_demand = 0.5
+		global_tobacco_pop_demand = -0.5 # PP, vanilla 0.5: smoking spreads from about 1600
+		global_coffee_pop_demand = -0.75 # PP, vanilla 0: Ottoman lands, Europe from about 1650
+		global_cocoa_pop_demand = -0.5 # PP, vanilla none: a Spanish court drink
+		global_chili_pop_demand = -0.5 # PP, vanilla none
 		global_sugar_pop_demand = 0.75
 		# 2026-11-24, Jan: the ages give no percent on free building levels (an inject can only add, so this cancels
 		# vanilla's +0.25); every country has +1.0 from its base values instead (pp_country_base_values.txt)
@@ -57,16 +71,14 @@ TRY_INJECT:age_4_reformation = {
 	}
 }
 TRY_INJECT:age_5_absolutism = {
-	# 2026-12-23, Jan: vanilla 20. A pop asks for a good its market does not make only when the owner's known markets
-	# supply more than this a month; PP cut the luxuries' volumes and cloves (3-8 a month) never got there
-	known_goods_demand_threshold = 4
+	known_goods_demand_threshold = 4 # vanilla 20
 	efficiency = 1.0
 	price_stability = 0.20
 	max_price = 3
 	modifier = {
 		global_liquor_pop_demand = 1
-		global_tobacco_pop_demand = 1
-		global_coffee_pop_demand = 0.5
+		global_tobacco_pop_demand = 0.5 # PP, vanilla 1: a step on the way to age 6
+		global_coffee_pop_demand = -0.25 # PP, vanilla 0.5: the coffee houses fill after 1700
 		global_cloves_pop_demand = -0.5 # 2026-12-23, Jan: demand by history, the spice fashion fades after 1650
 		global_pepper_pop_demand = -0.5 # the same
 		global_sugar_pop_demand = 1.25
@@ -75,9 +87,7 @@ TRY_INJECT:age_5_absolutism = {
 	}
 }
 TRY_INJECT:age_6_revolutions = {
-	# 2026-12-23, Jan: vanilla 10. A pop asks for a good its market does not make only when the owner's known markets
-	# supply more than this a month; PP cut the luxuries' volumes and cloves (3-8 a month) never got there
-	known_goods_demand_threshold = 2
+	known_goods_demand_threshold = 2 # vanilla 10
 	efficiency = 1.0
 	price_stability = 0.20
 	max_price = 3

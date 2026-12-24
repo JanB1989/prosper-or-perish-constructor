@@ -1161,8 +1161,7 @@ pepper around 1515 (2,200 t to 9,000 t), cloves alone about 500 t a year around 
 markets its owner knows supply more than the age's `known_goods_demand_threshold`, and cloves never reached it.
 - Courts buy cloves from the start (`config/slider_demand.toml`, 6 % of the European and the Islamic / Indian court
   basket, 2 % of the East Asian one, taken from cloth, jewelry, lumber, beeswax and livestock); court demand has no such bar.
-- The bar is 4 in age 5 (vanilla 20) and 2 in age 6 (10), `age/pp_age_adjustments.txt`, pinned by a test. Not lower
-  before 1637: there it releases coffee, cocoa, tobacco and chili (+4-5 % of all pop demand) and still no cloves.
+- The bar: 4 in every age, 2 in age 6 (2026-12-24, next section; ages 1-4 had vanilla's 100 to 40 for a day).
 - Pop demand per head: cloves x1.5, pepper x2 of the values before that day (`config/pop_demand.csv`), and the fashion fades
   late, `global_cloves_pop_demand` / `global_pepper_pop_demand` -0.5 in age 5 and -0.75 (cloves -0.85) in age 6 (`age/pp_age_adjustments.txt`):
   history bought about the same amount of fine spices all through, the game's pop demand grew twentyfold. Region rows for cloves South East Asia 3, South Asia 2, Middle East 1.5,
@@ -1176,6 +1175,22 @@ markets its owner knows supply more than the age's `known_goods_demand_threshold
 - Expected world use a month (run bc694a42's countries, no price or supply response, pulao taken as half of the pepper
   dishes): cloves about 6 in 1502, 7 in 1602, 20 in 1702, 40 in 1802, 55 in 1837; pepper 13, 21, 20, 37, 49. History, by
   the value share of 40 goods, lies at 5-11, 10-20, 16-33, 15-30, 9-18 and 14-29, 18-37, 31-62, 40-80, 37-74.
+
+## Goods Known From the Start, Late Goods Held Back (2026-12-24, Jan; not tested in game)
+
+`known_goods_demand_threshold` is one number per age for every good: a pop asks for a good its market does not make only
+when the markets its owner knows supply more than that a month. The mod makes far less of the luxuries than vanilla, so
+vanilla's 100 / 80 / 60 / 40 kept Europe's pops from pepper and cloves until 1637 and from incense until 1550-1600, and
+at the fall to 4 in 1637 coffee, tobacco and cocoa opened everywhere at once (17-45 % of the wish met in 1642).
+- `age/pp_age_adjustments.txt`: the bar is 4 in ages 1-5 and 2 in age 6. Goods history took up later are held back by
+  their own age lines, against vanilla's: coffee -0.75 in ages 3 and 4, -0.25 in age 5; tobacco -0.5 in age 4, 0.5 in
+  age 5; cocoa and chili -0.5 in age 4; firearms -0.75 in age 2, -0.5 in age 3 (`tests/test_age_goods_demand.py`).
+- `config/pop_demand_regions.csv`: coffee and cocoa x0.05-0.15 in South, South East and East Asia.
+- Tea has no line of its own in age 4: East Asia drinks it from the start and an age line is world-wide.
+- Calculated on run a3068a3e's supply, prices and discovery (`pp_workspace/known_goods_bar_2026-12-24`, `cells.py` then
+  `final.py`; open or shut right in 97-99 % of markets for these goods): all pop demand by value +10 % in 1342, +5 % in
+  1402, +2-3 % 1452-1632, -1 % after 1637. In the first two decades most of it is furniture (178 units wanted, 55 made).
+  Pepper, cloves, saffron and incense stand at a third to two thirds of their default price before 1637.
 
 ## Event Demand in Proportion (2026-12-23, Jan; not tested in game)
 

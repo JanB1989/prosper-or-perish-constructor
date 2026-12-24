@@ -323,6 +323,9 @@ cocoa = {
 	}
 	sub_continent_demand_modifier = {
 		south_america = 1.5
+		south_asia = 0.05
+		south_east_asia = 0.1
+		east_asia = 0.05
 	}
 }
 
@@ -367,6 +370,9 @@ coffee = {
 	sub_continent_demand_modifier = {
 		western_europe = 2
 		eastern_europe = 1.5
+		south_asia = 0.15
+		south_east_asia = 0.1
+		east_asia = 0.05
 	}
 }
 

@@ -170,13 +170,9 @@ def test_school_caps_and_weights() -> None:
         v = _values(values[key])
         return str(v["value"]), _num(v["multiply"]), _num(v["add"]), _num(v["max"])
 
-    # the Village School adds a second term after its maximum (2026-12-09): free jobs next to idle peasants
-    village = values["pp_village_school_ai_weight"].entries
-    assert [(e.key, str(e.value)) for e in village[:4]] == [("value", "population"), ("multiply", "2"), ("add", "30"),
-                                                             ("max", "150")]
-    signal = _values(village[4].value)
-    assert village[4].key == "add" and len(village) == 5
-    assert (str(signal["value"]), _num(signal["multiply"])) == ("pp_promotion_signal", 60)
+    # the promotion the Village School gives is scored by payback, outside this weight (2026-12-24,
+    # tests/test_promotion_payback_weight.py)
+    assert weight("pp_village_school_ai_weight") == ("population", 2, 30, 150)
     assert weight("pp_trade_school_ai_weight") == ("num_pop_type:burghers", 10, 30, 150)
 
 

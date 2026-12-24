@@ -83,7 +83,7 @@ Each month the country walks its queue **from the highest utility down** and sta
      - Lab prices are the buildings' recorded prices, so "affordable" is approximate at the edge.
      - The lab rescores queues every month. In a normal game the entry it saves for can be an old, frozen score.
 3. **Starts per month = floor(1 + owned locations × 0.025)**, max 30 (vanilla `AI_CONSTRUCTION_QUEUE_PARALLEL_BUILD_RATIO`
-   / `_MAX`): 98.8 % of country-months stay within it, 92 % hit it exactly. Most countries are small: 1 start a month.
+   / `_MAX`; PP 0.035 and 42 since 2026-12-24, AGENTS.md "Schools by Payback"): 98.8 % of country-months stay within it, 92 % hit it exactly. Most countries are small: 1 start a month.
    The 30-cap countries (median treasury ~11,000) go down to queue rank 15-30, which is how villages and clay pits
    get built (their median queue rank at start is 15-27).
 4. Constructions already running do not block new ones.

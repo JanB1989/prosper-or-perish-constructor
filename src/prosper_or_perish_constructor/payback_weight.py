@@ -40,6 +40,10 @@ The Marketplace line ([payback_weight.trade], ``render_trade``) sells no goods; 
 trade income per capacity - merchant upkeep) - the tier's maintenance goods at the market's prices, over the crown's
 price of that tier. Like a producer's upgrade, a tier counts its gain over the tier below where that stands, at the
 upgrade price.
+
+The schools that speed up promotion ([payback_weight.promotion], ``render_promotion``, 2026-12-24) sell nothing either:
+in ``pp_promotion_building_values.txt`` a level earns the open laborer jobs it fills with idle peasants, times what a
+worker adds to the tax base, less its maintenance goods.
 """
 
 from __future__ import annotations
@@ -92,6 +96,13 @@ class Config:
     merchant_upkeep: float = 0.0
     first_building: str = ""
     first_return: float = 0.0
+    # [payback_weight.promotion]: the schools that speed up promotion, which sell nothing either
+    promotion_buildings: tuple[str, ...] = ()
+    promotion_workers: float = 0.0      # thousand open jobs a level fills per point of local_pop_promotion_speed
+    promotion_worker_gold: float = 0.0  # tax base a month of a thousand workers at full control
+    promotion_upkeep: float = 1.0       # weight of the level's maintenance goods against that tax base
+    promotion_idle_min: float = 2.0     # thousand idle peasants a place needs
+    promotion_idle_share: float = 0.2   # share of the idle peasants the schools can move up
     # [payback_weight.site] (2026-12-16, Jan: farms should spread to land-rich rural sites): a fresh level of these
     # buildings has its term multiplied by pp_pb_site_factor = (floor + min(1, idle peasants / hands_full) x
     # clamp(arable land left / land_full, 0, 1)) / (1 + spread x farm levels already here)
@@ -114,12 +125,15 @@ class Result:
     no_recipe: list[str] = field(default_factory=list)
     trade: list["TradeTier"] = field(default_factory=list)
     trade_changed: bool = False
+    promotion: list["PromotionBuilding"] = field(default_factory=list)
+    promotion_changed: bool = False
 
 
 def load_config(project: Path) -> Config:
     section = tomllib.loads(Path(project).read_text(encoding="utf-8-sig"))["payback_weight"]
     trade = section.get("trade", {})
     site = section.get("site", {})
+    promotion = section.get("promotion", {})
     return Config(float(section["weight"]), float(section["cap"]), float(section["food_worth"]),
                   float(section["food_months"]), float(section["hands_floor"]), float(section["min_price_share"]),
                   frozenset(section.get("food_only", ())), frozenset(section.get("land_groups", ())),
@@ -131,6 +145,12 @@ def load_config(project: Path) -> Config:
                   work_ref=float(section.get("work_ref", 1.0)), work_max=float(section.get("work_max", 1.0)),
                   trade_buildings=tuple(trade.get("buildings", ())), merchant_upkeep=float(trade.get("merchant_upkeep", 0.0)),
                   first_building=str(trade.get("first_building", "")), first_return=float(trade.get("first_return", 0.0)),
+                  promotion_buildings=tuple(promotion.get("buildings", ())),
+                  promotion_workers=float(promotion.get("workers", 0.0)),
+                  promotion_worker_gold=float(promotion.get("worker_gold", 0.0)),
+                  promotion_upkeep=float(promotion.get("upkeep", 1.0)),
+                  promotion_idle_min=float(promotion.get("idle_min", 2.0)),
+                  promotion_idle_share=float(promotion.get("idle_share", 0.2)),
                   site_buildings=tuple(site.get("buildings", ())), site_floor=float(site.get("floor", 0.35)),
                   site_hands_full=float(site.get("hands_full", 5.0)), site_land_full=float(site.get("land_full", 10.0)),
                   site_spread=float(site.get("spread", 0.15)))
@@ -626,7 +646,8 @@ def render(payback: dict[str, tuple[str, str, float, str]], recipes: dict[str, l
            f"\tmultiply = {_n(1 - config.work_floor)}\n\tadd = {_n(config.work_floor)}\n}}\n\n"]
     out.append(render_control(config))
     if costs:
-        out.append(render_prices({n: costs[n] for n in (*payback, *config.trade_buildings) if n in costs}, config))
+        out.append(render_prices({n: costs[n] for n in (*payback, *config.trade_buildings, *config.promotion_buildings)
+                                  if n in costs}, config))
     if any(n in tiers for n in config.site_buildings):
         out.append(render_site_factor(config))
     if any(t.land for t in tiers.values()):
@@ -799,6 +820,131 @@ def _trade_upgrade(tier: TradeTier, pred: TradeTier | None, upgrade: float) -> s
     return "".join(lines)
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# The schools that speed up promotion (2026-12-24, Jan: place them where they pay, as an accelerator for the economy).
+
+PROMOTION_OUTPUT = Path("in_game/common/script_values/pp_promotion_building_values.txt")
+PROMOTION_PREFIX = "pp_promotion_level_weight_"
+PROMOTION_UPKEEP = "pp_promotion_upkeep_"
+PROMOTION_JOBS = "pp_promotion_open_jobs"
+PROMOTION_SPEED = "local_pop_promotion_speed"
+PRODUCTION_METHODS = Path("in_game/common/production_methods")
+PROMOTION_HEADER = (
+    "# Generated by ppc finalize (payback_weight.py) from [payback_weight.promotion]; do not edit by hand.\n"
+    "# Location scope, in a building's ai_construct_weight. The schools sell no goods; what they earn is work: they\n"
+    "# speed up promotion, so idle peasants reach the open laborer jobs next to them. Their levels get the producers'\n"
+    "# payback term with that for profit:\n"
+    "#   pp_promotion_level_weight_<building> = weight x clamp(12 x a level's monthly gain / the crown's price of the\n"
+    "#   next level, 0, cap), gain = the open jobs a level fills x the tax base of a worker x control - the level's\n"
+    "#   maintenance goods at the market's prices.\n"
+    "# Nothing where nobody waits for work, where no job is open or where the levels standing fill the open jobs.\n\n"
+)
+
+
+@dataclass(frozen=True)
+class PromotionBuilding:
+    """One school, as the game loads it."""
+
+    name: str
+    speed: float                           # local_pop_promotion_speed of one level
+    upkeep: tuple[tuple[str, float], ...]  # maintenance goods of one level
+    price_key: str
+    gold: float
+    ipl: float = 0.0
+    price: str = ""
+
+    def fills(self, config: Config) -> float:
+        """Thousand open jobs one level fills with idle peasants within a generation."""
+        return self.speed * config.promotion_workers
+
+
+def shared_methods(body: str, methods: dict[str, tuple[dict[str, str], str]]) -> list[cp.Recipe]:
+    """The methods a building names in ``possible_production_methods`` (``methods``: common/production_methods as the
+    game loads it)."""
+    found = []
+    for block in re.findall(r"\bpossible_production_methods\s*=\s*\{([^{}]*)\}", _clean(body)):
+        for name in block.split():
+            keys = methods[name][0]
+            goods = {k: float(v) for k, v in keys.items() if k != "output" and re.fullmatch(r"[0-9.]+", v)}
+            found.append(cp.Recipe(keys.get("produced", ""), float(keys.get("output", 0) or 0), tuple(sorted(goods.items()))))
+    return found
+
+
+def promotion_buildings(database: dict[str, tuple[dict[str, str], str]], prices: dict[str, tuple[dict[str, str], str]],
+                        config: Config, costs: dict[str, cp.BuildingCost] | None = None,
+                        methods: dict[str, tuple[dict[str, str], str]] | None = None) -> list[PromotionBuilding]:
+    """``methods``: the shared production methods (PRODUCTION_METHODS) the schools name for their maintenance."""
+    schools = []
+    recipes = cp.built_recipes(database, list(config.promotion_buildings))
+    for name in config.promotion_buildings:
+        if name not in database:
+            raise ValueError(f"[payback_weight.promotion]: no building {name}")
+        keys, body = database[name]
+        speed = cp._modifier_number(body, PROMOTION_SPEED)
+        if speed <= 0:
+            raise ValueError(f"[payback_weight.promotion]: {name} gives no {PROMOTION_SPEED}")
+        used = [m for slot in recipes.get(name, []) for m in slot] + shared_methods(body, methods or {})
+        if any(m.produced for m in used) or len(used) != 1:
+            raise ValueError(f"[payback_weight.promotion]: {name} must have one maintenance method and no output")
+        key = keys.get("price", "")
+        gold = prices.get(key, ({}, ""))[0].get("gold")
+        if gold is None:
+            raise ValueError(f"[payback_weight.promotion]: {name}'s price {key or '(none)'} has no gold")
+        schools.append(PromotionBuilding(name, speed, used[0].inputs, key, float(gold), increase_per_level(keys, {}),
+                                         price_value(costs[name]) if costs else ""))
+    return schools
+
+
+def promotion_score(school: PromotionBuilding, jobs: float, control: float, upkeep: float, config: Config,
+                    levels: float = 0.0, cut: float = 0.0) -> float:
+    """The term's value (the script's formula, for tests and reports): ``jobs`` = the open jobs left for a level."""
+    gain = (min(max(jobs, 0.0), school.fills(config)) * config.promotion_worker_gold * control
+            * (config.control_scale or 1.0) - upkeep * config.promotion_upkeep)
+    ret = 12 * gain / (1 + school.ipl * levels) / (max(1 - cut, config.min_price_share) * school.gold)
+    return config.weight * min(max(ret, 0.0), config.cap)
+
+
+def render_promotion(schools: list[PromotionBuilding], config: Config) -> str:
+    laborers = '"unemployed_pops_of_pop_type_in_location(pop_type:laborers)"'
+    peasants = '"unemployed_pops_of_pop_type_in_location(pop_type:peasants)"'
+    out = [PROMOTION_HEADER,
+           "# Thousand open laborer jobs that promotion can fill here and the schools standing (or building) do not fill\n"
+           "# yet: jobs without a worker less the laborers without a job, at most a share of the idle peasants.\n"
+           f"{PROMOTION_JOBS} = {{\n\tvalue = 0\n\tif = {{\n\t\tlimit = {{\n"
+           "\t\t\tmodifier:local_pp_surplus_laborer_jobs > 0\n"
+           f"\t\t\t{peasants} >= {_n(config.promotion_idle_min)}\n\t\t}}\n"
+           "\t\tevery_buildings_in_location = { limit = { building_pop_type = laborers is_opened = yes } "
+           "add = building_employment_size_amount subtract = building_employed_amount }\n"
+           f"\t\tsubtract = {laborers}\n"
+           f"\t\tmax = {{ value = {peasants} multiply = {_n(config.promotion_idle_share)} }}\n"
+           + "".join(f"\t\tevery_buildings_in_location = {{ limit = {{ building_type = building_type:{s.name} }} subtract = "
+                     f"{{ value = building_level add = building_levels_under_construction multiply = {_n(s.fills(config))} }} }}\n"
+                     for s in schools)
+           + "\t\tmin = 0\n\t}\n}\n\n"]
+    for school in schools:
+        out.append(f"# {school.name}: a level fills {_n(school.fills(config))} thousand open jobs, price {school.price_key}\n")
+        out.append(f"{PROMOTION_UPKEEP}{school.name} = {{\n\tvalue = 0\n" + "".join(
+            f"\tadd = {{ value = \"market.market_price(goods:{good})\" multiply = {_n(amount)} }}\n"
+            for good, amount in school.upkeep) + "}\n")
+        cut = ""
+        if school.price_key.startswith("pp_cg_"):
+            cut = f"\t\t\towner ?= {{ subtract = pp_cg_cut_{school.price_key.removesuffix('_price')} }}\n"
+        growth = ""
+        if school.ipl:
+            growth = (f"\t\tdivide = {{\n\t\t\tvalue = 1\n\t\t\tif = {{ limit = {{ {_has(school.name)} }} add = {{ value = "
+                      f"{_levels(school.name)} multiply = {_n(school.ipl)} }} }}\n\t\t}}\n")
+        control = f"\t\tmultiply = {PREFIX}control\n" if config.control_scale else ""
+        out.append(
+            f"{PROMOTION_PREFIX}{school.name} = {{\n\tvalue = 0\n\tif = {{\n\t\tlimit = {{ exists = market exists = owner }}\n"
+            f"\t\tvalue = {PROMOTION_JOBS}\n\t\tmax = {_n(school.fills(config))}\n"
+            f"\t\tmultiply = {_n(config.promotion_worker_gold)}\n{control}"
+            f"\t\tsubtract = {{ value = {PROMOTION_UPKEEP}{school.name} multiply = {_n(config.promotion_upkeep)} }}\n"
+            f"\t\tmultiply = 12\n{growth}\t\tdivide = {{\n\t\t\tvalue = 1\n{cut}"
+            f"\t\t\tmin = {_n(config.min_price_share)}\n\t\t\tmultiply = {_n(max(school.gold, 1.0))}\n{_price_here(school.price)}\t\t}}\n"
+            f"\t\tmin = 0\n\t\tmax = {_n(config.cap)}\n\t\tmultiply = {_n(config.weight)}\n\t}}\n}}\n\n")
+    return "".join(out)
+
+
 def apply(project: Path, mod_root: Path, vanilla_root: Path, payback: dict[str, tuple[str, str, float, str]],
           write: bool = True) -> Result:
     config = load_config(project)
@@ -831,6 +977,15 @@ def apply(project: Path, mod_root: Path, vanilla_root: Path, payback: dict[str, 
         if write and result.trade_changed:
             trade_path.parent.mkdir(parents=True, exist_ok=True)
             trade_path.write_text(trade_text, encoding="utf-8-sig", newline="\n")
+    if config.promotion_buildings:
+        result.promotion = promotion_buildings(database, cp._database(mod_root, vanilla_root, PRICES), config, costs,
+                                               cp._database(mod_root, vanilla_root, PRODUCTION_METHODS))
+        promotion_text = render_promotion(result.promotion, config)
+        promotion_path = mod_root / PROMOTION_OUTPUT
+        old = promotion_path.read_text(encoding="utf-8-sig") if promotion_path.is_file() else None
+        result.promotion_changed = old != promotion_text
+        if write and result.promotion_changed:
+            promotion_path.write_text(promotion_text, encoding="utf-8-sig", newline="\n")
     return result
 
 
@@ -839,8 +994,12 @@ def summary(result: Result) -> str:
     if result.trade:
         trade = (f" Trade line: {len(result.trade)} buildings by merchant earnings"
                  + (" (rewritten)." if result.trade_changed else " (unchanged)."))
+    promotion = ""
+    if result.promotion:
+        promotion = (f" Schools: {len(result.promotion)} by the open jobs they fill"
+                     + (" (rewritten)." if result.promotion_changed else " (unchanged)."))
     return (f"Payback weight: {result.buildings} producers ({result.with_recipe} by profit, {result.food_only} by food "
             f"worth alone, {result.land} of them land improvements, {result.food_makers} make Province Food, "
             f"{result.upgrades} scored as upgrades where a predecessor stands)"
             + (f"; no recipe: {', '.join(result.no_recipe)}" if result.no_recipe else "")
-            + (" (rewritten)." if result.changed else " (unchanged).") + trade)
+            + (" (rewritten)." if result.changed else " (unchanged).") + trade + promotion)

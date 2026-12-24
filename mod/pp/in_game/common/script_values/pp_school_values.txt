@@ -72,9 +72,22 @@ pp_village_school_ai_weight = {
 	multiply = 2
 	add = 30
 	max = 150
-	# promotion (2026-12-09, Jan): the school speeds promotion, so free jobs next to idle peasants add up to 60
-	# (pp_promotion_signal, full at 4k free jobs)
-	add = { value = pp_promotion_signal multiply = 60 }
+	# The promotion it gives left this weight on 2026-12-24 (+60 at 4k free jobs until then): divided by the
+	# owner's income it was worth nothing to the rich. pp_promotion_level_weight_pp_village_school counts it by payback.
+}
+
+# A first Village School built for literacy alone (the part above, and the capital's) needs an owner that keeps 65 % of
+# its income: about as many countries as the engine's own upkeep limit lets through (one in five), which the school
+# skips for the places where it pays. 1 or 0; a place with a school goes on, as under the engine's limit.
+pp_village_school_budget = {
+	value = 1
+	if = {
+		limit = {
+			NOT = { has_building = building_type:pp_village_school }
+			scope:owner ?= { last_months_balance < { value = monthly_income_total multiply = 0.65 } }
+		}
+		value = 0
+	}
 }
 
 # Trade School: 30 + 10 per 1,000 burghers of the location, at most 150.
@@ -282,12 +295,12 @@ pp_spare_room_weight_burghers = {
 	}
 }
 
-# AI: the University's weight (location scope; divided by the owner's income there). The promotion term it had, plus a
-# flat push once the owner can build the Academy of Sciences: the engine never builds a University in order to raise
-# the Academy's cap (and values the Academy itself at almost nothing: pp_academy_ai_weight, 2026-11-28).
+# AI: the University's weight (location scope; divided by the owner's income there). A flat push once the owner can build
+# the Academy of Sciences: the engine never builds a University in order to raise the Academy's cap (and values the
+# Academy itself at almost nothing: pp_academy_ai_weight, 2026-11-28). Its promotion counts by payback since 2026-12-24
+# (pp_promotion_level_weight_university; 150 at 4k free jobs here until then).
 pp_university_ai_weight = {
-	value = pp_promotion_signal
-	multiply = 150
+	value = 0
 	if = {
 		limit = { scope:owner ?= { has_advance = pp_academy_of_sciences_advance } }
 		add = 100

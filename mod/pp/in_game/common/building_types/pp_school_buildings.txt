@@ -36,10 +36,17 @@ pp_village_school = {
 	price = pp_cg_schools_2_price # estate_copay was pp_village_school_price
 	increase_per_level_cost = 0.25
 
+	# The AI opens no new building without goods while its building upkeep is over 15 % of its income, and from 1450 on
+	# four in five countries are. The school's upkeep is in its score below, so that rule is off here (2026-12-24, Jan:
+	# place the schools where they pay); a school for literacy alone waits for the money (pp_village_school_budget).
+	ai_ignore_maintenance = yes
+
 	ai_construct_weight = {
 		value = pp_village_school_ai_weight
 		divide = { value = scope:owner.monthly_income_total add = 10 }
 		add = pp_capital_education_weight # 2026-12-17 (Jan): the capital builds its schools, whatever the owner's income
+		multiply = pp_village_school_budget
+		add = pp_promotion_level_weight_pp_village_school # 2026-12-24 (Jan): the open jobs it fills, on the producers' payback scale
 	}
 
 	modifier = {

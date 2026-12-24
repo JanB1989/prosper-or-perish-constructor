@@ -91,7 +91,7 @@ TRY_INJECT:surplus_jobs = {
 	# the cap): -0.025 and +0.005 per 1k
 	local_construction_speed = 0.075
 	local_peasant_enfranchisment = -0.015
-	# the promotion signal the University and Village School AI weights read (pp_promotion_signal): 0..1, full at 4k
+	# the gate of the schools' payback weight (pp_promotion_open_jobs): 0..1, full at 4k
 	local_pp_surplus_laborer_jobs = 0.25
 }
 

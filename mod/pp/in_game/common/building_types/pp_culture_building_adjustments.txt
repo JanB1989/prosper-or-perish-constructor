@@ -30,7 +30,7 @@ REPLACE:library = {
 
 	# AI (literacy rework 2026-11-25): the literacy cap of nobles, burghers and clergy (pp_library_ai_weight, more of
 	# them weigh more), like the other PP weights divided by the owner's income. Until then the weight read open laborer
-	# jobs (pp_promotion_signal x 200): the promotion moved to the Village School.
+	# jobs: the promotion moved to the Village School.
 	ai_construct_weight = {
 		value = pp_library_ai_weight
 		add = { value = pp_spare_room_weight_burghers multiply = 0.5 } # spare room (2026-11-27): a small share of it here
@@ -90,13 +90,14 @@ REPLACE:university = {
 
 	build_time = large_cultural_building_time
 
-	# AI: pp_university_ai_weight (script_values/pp_school_values.txt): the promotion term, plus a push once the owner
-	# can build the Academy of Sciences.
+	# AI: pp_university_ai_weight (script_values/pp_school_values.txt): a push once the owner can build the Academy
+	# of Sciences; the promotion it gives counts by payback (pp_promotion_level_weight_university, 2026-12-24).
 	ai_construct_weight = {
 		value = pp_university_ai_weight
 		add = pp_spare_room_weight_burghers # spare room (2026-11-27): the University gives the most of it
 		divide = { value = scope:owner.monthly_income_total add = 10 }
 		add = pp_capital_education_weight # 2026-12-17 (Jan): the capital builds its schools, whatever the owner's income
+		add = pp_promotion_level_weight_university # 2026-12-24 (Jan): the open jobs it fills, on the producers' payback scale
 	}
 
 	forbidden_for_estates = yes

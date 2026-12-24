@@ -77,6 +77,11 @@ pp_pb_price_std_khmer_baray_construction = {
 	divide = pp_cplan_eff_std
 	divide = 0.45
 }
+pp_pb_price_std_library_construction = {
+	value = pp_cplan_cd_library_construction
+	divide = pp_cplan_eff_std
+	divide = 0.45
+}
 pp_pb_price_std_maghreb_palm_irrigation_building_construction = {
 	value = pp_cplan_cd_maghreb_palm_irrigation_building_construction
 	divide = pp_cplan_eff_std
@@ -149,6 +154,11 @@ pp_pb_price_std_pp_yam_station_construction = {
 }
 pp_pb_price_std_town_building_construction = {
 	value = pp_cplan_cd_town_building_construction
+	divide = pp_cplan_eff_std
+	divide = 0.45
+}
+pp_pb_price_std_university_construction = {
+	value = pp_cplan_cd_university_construction
 	divide = pp_cplan_eff_std
 	divide = 0.45
 }

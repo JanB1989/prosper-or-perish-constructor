@@ -42,6 +42,13 @@ NAI = {
 	AI_BUILDING_PROFIT_THRESHOLD = -1000
 	# Construction queue: an entry keeps the score it got when it was queued, new candidates only enter when the queue is rebuilt.
 	AI_CONSTRUCTIONS_CLEAR_QUEUE_MONTHS = 12 # 60; the AI reacted to food and storage changes years late (taverns queued while starving, built after recovery); 18-24 if tick time suffers
+	# How many buildings a country may start a month: 1 + its locations x this. Above 1,000 gold of income the starts run
+	# out before the gold, so the schools placed by payback since 2026-12-24 (60-150 gold each) took the starts of
+	# workshops and farms; at 0.035 both are built (AGENTS.md "Schools by Payback").
+	AI_CONSTRUCTION_QUEUE_PARALLEL_BUILD_RATIO = 0.035 # 0.025
+	AI_CONSTRUCTION_QUEUE_PARALLEL_CHECK_RATIO = 0.07 # 0.05; candidates scored again a month, twice the starts as in vanilla
+	AI_CONSTRUCTION_QUEUE_PARALLEL_BUILD_MAX = 42 # 30; the same 1.4 for the empires that reach the maximum
+	AI_CONSTRUCTION_QUEUE_PARALLEL_CHECK_MAX = 84 # 60
 	AI_CONSTRUCTION_QUEUE_REPEAT_MULT = 0.99 # 0.9; next level re-queued at utility x this^level: more stacking, stacked levels gain production efficiency
 	AI_PROFITABILITY_THRESHOLD_FOR_MISSING_GOODS_UTIL = 1.01
 	# Shortage and export reaction (raw-material trade, 2026-10-01). In the building utility, "Missing pop need" (pops' missing

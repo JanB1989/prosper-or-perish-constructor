@@ -2293,6 +2293,22 @@ merchant_upkeep = 0.25
 first_building = "marketplace"
 first_return = 0.005
 
+[payback_weight.promotion]
+# The schools that speed up promotion sell no goods either (2026-12-24, Jan: place them where they pay, so promotion
+# speeds up the economy). Their term pp_promotion_level_weight_<building> (pp_promotion_building_values.txt) is the
+# producers' weight x clamp(12 x a level's monthly gain / the crown's price of the next level, 0, cap), gain = open
+# laborer jobs a level fills x worker_gold x control - upkeep x its maintenance goods. Measured on 793 pairs of like
+# places with and without a Village School in six full games (~/pp_ai_run/knowledge/schools-return-study.md): workers
+# after 20 years rise by what the levels can fill or the open jobs without a free laborer, whichever is less, and by
+# nothing where no job is open; the place's profit per worker does not predict it. Until then the promotion part stood
+# in the income-divided weight, so owners over 1,000 income left 94 % of such places without a school.
+buildings = ["pp_village_school", "university"]
+workers = 400        # thousand workers after 20 years per point of promotion speed (a Village School level: 0.4)
+worker_gold = 1.55   # tax base a month of a thousand workers at full control
+upkeep = 1.5         # the crown pays the upkeep alone and gets a part of the tax base; pays from control 0.4 up
+idle_min = 2         # thousand idle peasants a place needs
+idle_share = 0.2     # of them the schools can move up
+
 [estate_copay]
 max_cut = 0.75
 reserve = 50

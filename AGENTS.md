@@ -849,6 +849,7 @@ the ones for the same things elsewhere in this file.
   locations have more laborers than laborer jobs and get nothing (more promotion would only add unemployed laborers).
   Since 2026-12-09 (Jan) the signal is 0.25 per 1k free jobs up to 4k (the engine counts every class but peasants,
   tribesmen and slaves) and the Village School, which speeds promotion too, adds 60 x the signal to its weight.
+  Gone 2026-12-24: the signal and both terms, replaced by the payback of the jobs a level fills ("Schools by Payback").
 - Free-jobs migration pull (2026-12-09, Jan: a village with 1,000 free jobs must not pull like a city that needs
   thousands): `NPop.POP_JOB_SURPLUS_SCALE_CAP` 1 -> 4 and the `surplus_jobs` inject 1.9 -> 1.4, so +1.5 attraction per
   1k free jobs up to +6 at 4k (was +2 at 1k; free land gives +1, +2 on almost empty land). The same static modifier's
@@ -1584,7 +1585,7 @@ Jan: "we reduce ship prices. Make them fair, there should be upgrades ... in con
   room. Levels: 1 (Reckoning Schools, Banking tree) + a specialization town right (`pp_has_specialization_town_rights`,
   every PP charter and rights by name; `tests/test_schools.py` keeps the list whole). Both open to estates (clergy,
   burghers pay for their own pop type's buildings); AI weights 30 + 2 per 1,000 people / + 10 per 1,000 burghers, max
-  150, / (owner income + 10). Library: upper-class caps only, no promotion or room; its weight follows nobles, burghers
+  150, / (owner income + 10); since 2026-12-24 the Village School also by payback ("Schools by Payback"). Library: upper-class caps only, no promotion or room; its weight follows nobles, burghers
   and clergy (`pp_library_ai_weight`).
 - Clergy, laborers and peasants are full `REPLACE:` copies in `pop_types/pp_pop_adjustments.txt` (pinned): whether an
   injected `literacy_impact` replaces vanilla's block or adds to it is not established, and the laborers' vanilla
@@ -3865,6 +3866,37 @@ country (one script error a month: Yuan China, taken over by its rebels about 13
 its civil war with no land left (`on_civil_war_lost`, `scope:loser`; the game calls no annexation there). Every other
 line that fills a late game's error.log is vanilla's: nine tenths are `cabinet_actions/promote_culture.txt` asking empty
 locations for their dominant culture.
+
+## Schools by Payback (2026-12-24, Jan: place the promotion buildings where they pay, so promotion speeds up the economy)
+
+A judgement of the AI only: no price, effect or level cap changed. `payback_weight.py` (`[payback_weight.promotion]`), output
+`script_values/pp_promotion_building_values.txt`; tests `tests/test_promotion_payback_weight.py` (run on the generated script).
+
+- Why: a Village School pays 2.4 times as much tax base per gold as a workshop in the same place where laborer jobs stand open next
+  to idle peasants, and about nothing elsewhere. Its weight was divided by the owner's income, so owners over 1,000 income left
+  94 % of such places without one (six games; `~/pp_ai_run/knowledge/schools-return-study.md`).
+- `pp_promotion_level_weight_<building>` = the producers' payback term with, for profit, open laborer jobs a level fills x 1.55 gold
+  x control - 1.5 x its upkeep. Open jobs = jobs without a worker - idle laborers, at most a fifth of the idle peasants, less what
+  the Village School and University levels there (queue included) fill already: 0.4 thousand and 1 thousand a level. Nothing below
+  about 0.4 control, where the twins showed no clear gain. The University's term is nearly always 0 (dear upkeep); its levels must be
+  counted, so it stays in the list.
+- Two limits of the engine stood in the way. (1) No new building without goods while building upkeep is over 15 % of income, which
+  holds for four in five countries: `ai_ignore_maintenance = yes` on the Village School; the literacy part of its weight waits
+  for the owner's money instead (`pp_village_school_budget`: a first school for literacy alone only where 65 % of the income is
+  left over, about as many countries as the engine lets through). (2) Starts a month: a country may start 1 + 0.025 x its
+  locations, at most 30, and the rich run out of starts before gold, so cheap schools took the place of workshops and farms.
+  `AI_CONSTRUCTION_QUEUE_PARALLEL_BUILD_RATIO` 0.035, `_CHECK_RATIO` 0.07, `_BUILD_MAX` 42, `_CHECK_MAX` 84 (all x 1.4).
+- In game, headless from saves of one run, each against the same years without the change:
+  - 1807, five years: Village School levels 7,010 -> 8,590, the new ones where about 5,000 laborer jobs stood open at control 0.8.
+    Places that got three or more levels gained 750 (standard error 180) more laborers at work than the same places without. World:
+    laborers at work +0.9 %, burghers +1.6 %, income +3.9 %, crown gold put into buildings +7 % (one game, luck is 1-2 %).
+  - 1607, ten years (before the two maxima were raised, no country reaches them then): levels 2,240 -> 2,780, places with three or
+    more levels +1,190 (240) laborers, world laborers +3.2 %, burghers +2.7 %, income unchanged. 1457, ten years (upkeep factor 2,
+    engine limit on): 11 more levels, nothing moved.
+  - Unchanged: people, province stores, closed buildings, library and trade school levels, script errors. Building upkeep +7 % in
+    1812 (1 % of income). The tax base of the school places after five years moves either way (-2 to +8 %), too early to read.
+  - With the score alone (starts as in vanilla) crown gold into buildings fell by 3 %; with the engine's 15 % limit in place only
+    150 schools were added in ten years from 1607 instead of 540.
 
 ## Workshops Need Hands (2026-12-23, Jan: open jobs may pull people in, but the AI "shouldn't endlessly build more")
 

@@ -1,0 +1,6 @@
+﻿l_english:
+ # Vanilla texts of the slider tooltip (interfaces_l_english.yml), corrected 2026-12-24. The game pays for culture only
+ # up to the prestige still to gain and does not stop that at zero, so a country at full prestige read "-39.23%
+ # investment" and "Works of Art progress at a rate of -39.23%". The works really follow the slider itself (GetDefault).
+ EXPENSE_MAINT_TT_TEXT_LONG: "At [Max_float(FixedPointToFloat(MaintenanceSetting.GetSliderValue), '(float)0')|2=%V] investment, the [MaintenanceSetting.GetNameWithNoTooltip|V] of [MaintenanceSetting.GetSettingOwner.GetName] is [MaintenanceSetting.GetExpenseWithCurrency] of [MaintenanceSetting.GetMaxExpenseWithCurrency], resulting in a monthly change of [MaintenanceSetting.GetExpenseBenefit].[SelectLocalization(And(MaintenanceSetting.IsCultural, GreaterThan_float(Subtract_float(MaintenanceSetting.GetDefault, FixedPointToFloat(MaintenanceSetting.GetSliderValue)), '(float)0.001')), 'PP_CULTURE_INVESTMENT_CAPPED', 'PP_EMPTY_LOC')]"
+ LIST_TITLE_SOURCES_CULT: "[works_of_art|e] progress at [MaintenanceSetting.GetDefault|0%V] of their full speed."

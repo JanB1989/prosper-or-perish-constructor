@@ -3995,6 +3995,8 @@
  pp_start_adjustments.2.desc: "Prosper or Perish starts [ROOT.GetCountry.GetName] with far less [gold|e] than vanilla: its [treasury|e] sits deep below zero. The empire of 1337 is worn out by civil war and lost provinces, and within a few years it will pawn its crown jewels to Venice. In test games a well-funded [ROOT.GetCountry.GetName] held together too easily and took the Ottomans' land.\n\nThe AI always takes this start. You may take it too, or keep the vanilla start."
  pp_start_adjustments.3.title: "Kalita's Moneybag"
  pp_start_adjustments.3.desc: "Prosper or Perish starts [ROOT.GetCountry.GetName] with more [gold|e] in the [treasury|e] than vanilla. Its prince Ivan, called Kalita, the Moneybag, collects the Golden Horde's tribute from the other Russian princes and buys land and favour with it. In test games [ROOT.GetCountry.GetName] stayed small while its neighbours grew; the extra gold starts it on gathering the Russian lands.\n\nThe AI always takes this start. You may take it too, or keep the vanilla start."
+ # pp_culture_investment_l_english.yml
+ PP_CULTURE_INVESTMENT_CAPPED: "\n\nOur [prestige|e] has hardly any room left to rise, so the treasury is charged little or nothing. Our [artists|e] keep working at the full pace we have set."
  # pp_debug_l_english.yml
  pp_population_baseline_debug.1.title: "DEBUG: Snapshot Population Baselines"
  pp_population_baseline_debug.1.desc: "Saves current population for every ownable location and each parent geographic scope, replacing the reference baseline. The Population Delta map modes then measure change from this moment rather than from the reference campaign."

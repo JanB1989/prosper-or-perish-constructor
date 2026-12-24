@@ -3831,6 +3831,17 @@ retyped, event retype 5/5, 193 commissions at historic places -> 111 historic wo
 finished by the event, no error. `tests/test_art_works.py`; `test_building_links.py` treats the art text as historic
 prose (real titles name castles and cathedrals).
 
+## Culture Investment at Full Prestige (2026-12-24, beta report "-39.23% investment")
+
+A display fault of the game, not of the mod. The game charges culture for the smaller of the slider and the prestige still
+to gain, and does not stop the second at zero. At full prestige the room is almost nothing, and an employed painter's
+prestige (vanilla, scales with the slider) takes half a point of it per point of slider: the tooltip rises to about 7 %,
+then falls below zero. Nothing goes backwards: the bill stops at zero, and works of art and the artists' own effects follow
+the slider itself, so at full prestige a high slider is free. Two vanilla texts are overridden
+(`localization/replace/english/pp_culture_investment_l_english.yml`): the charged share never reads below zero and says why
+it is capped, the works show the slider. `tests/test_culture_investment_text.py` fails when a game update rewords them.
+Not looked at in game. The slider's goods demand (`pp_sd_cult_seff`) follows the bill and is zero there too.
+
 ## Expeditions End with Their Country (2026-12-23)
 
 The game keeps running the expeditions of a country that is gone; a trade mission's monthly effect then runs without a

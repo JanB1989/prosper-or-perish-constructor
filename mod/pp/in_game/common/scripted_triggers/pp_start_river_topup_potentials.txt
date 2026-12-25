@@ -67,6 +67,7 @@ pp_start_topup_fishing_village_potential = {
 }
 
 pp_start_topup_fruit_orchard_potential = {
+	pp_farm_land_for_fruit = yes
 	OR = {
 		AND = {
 			has_variable = pp_fruit_orchard_eligible
@@ -307,6 +308,7 @@ pp_start_topup_ocean_fishery_potential = {
 
 pp_start_topup_olive_farm_potential = {
 	pp_olive_farm_location_potential = yes
+	pp_farm_land_for_olives = yes
 }
 
 pp_start_topup_purveyors_store_potential = {
@@ -319,6 +321,7 @@ pp_start_topup_purveyors_store_potential = {
 
 pp_start_topup_rice_farm_potential = {
 	pp_rice_farm_location_potential = yes
+	pp_farm_land_for_rice = yes
 }
 
 pp_start_topup_salt_collector_potential = {

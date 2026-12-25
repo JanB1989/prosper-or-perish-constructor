@@ -284,6 +284,33 @@ the ones for the same things elsewhere in this file.
   grows" stage on Potato Cultivation (only its new part, subpolar land outside tundra, went to the model farm, same
   age).
 
+## Own Farm on Farm Land (2026-12-25; not tested in game)
+
+- Rule: on a farm raw material the basic farm must be the land's own; on any other raw material (lumber, ores, fish,
+  beeswax, wine ...) every basic farm its site rule allows. Upgrades keep their sites, so other crops reach farm land
+  with the first upgrade.
+- Data: `[own_land]` in `config/crop_farms.toml`: the 27 farm raw materials (beeswax and wine left out on purpose) and
+  the 12 basic buildings that needed a condition. `ppc crop-farms --write` renders `pp_exclusive_farm_rgo` and one
+  `pp_farm_land_for_<good>` per building; the building asks for it beside its site rule (fruit orchard: outside the OR,
+  for every branch). Never put it into a shared site trigger (`pp_<crop>_farm_location_potential`,
+  `pp_pasture_friendly_location_potential` ...): the upgrades read those.
+- Resource Sites: the great-sites pass gives each basic farm its age-1 copy, so a known site opens its good's farm on
+  other farm land.
+- The other 15 basic farms already ask for their raw material or a Resource Site; vineyard, royal forest and slave
+  plantations are unchanged.
+- The World Builder reads the condition as it is (`start_rules.Rules.test`), no code change.
+- Checked with every trigger expanded: of 648 buildings only the 12 have another rule than before.
+- **Start farms (stand-in):** `14_pp_start_buildings.txt` was converted by a one-off script, not placed by the World
+  Builder: per owner and location the farm levels on another farm's raw material (Resource Sites open at the start
+  excepted) became the land's own basic farm, as many as fit in the same land, never more than were removed, none where
+  the owner has no such start farm. Basic farm levels 24,582 -> 22,634 (6,135 removed, 4,187 added), flat food of all
+  start buildings -7.5 %. The next World Builder run places the farms under the rule and changes these numbers. Kilwa's
+  three fiber farms (`07_cities_and_buildings.txt`) -> two millet farms; the river topup's guards for rice, olives and
+  fruit carry the condition (68 of its 95 farm rows, 91 levels, no longer apply).
+- Start market stock not rewritten (it needs the World Builder handover); the next build does it.
+- Watch: food in the first years.
+- Tests: `tests/test_own_farm_land.py`. Not tested in game.
+
 ## Legacy Methods
 
 - An upgrade never takes a recipe away (2026-10-04, Jan). Vanilla's manufacturing lines (guild -> workshop ->

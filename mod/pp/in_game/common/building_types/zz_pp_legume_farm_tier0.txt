@@ -21,6 +21,7 @@ construction_demand = village_construction
 
 location_potential = {
     pp_gs_age1_legumes__pp_legume_farm_location_potential = yes
+    pp_gs_age1_legumes__pp_farm_land_for_legumes = yes
 }
 ai_construct_weight = {
     value = 0

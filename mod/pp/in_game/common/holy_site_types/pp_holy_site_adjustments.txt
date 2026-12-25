@@ -1,0 +1,9 @@
+﻿# Holy cities (15 places: Constantinople, Rome, Varanasi, Kanchipuram, ...): vanilla's block without
+# local_population_capacity_modifier = 0.5 (2026-12-25, Jan: capacity is farmland, no percentage anywhere).
+# Port it on game updates; tests/test_project_config.py compares it with vanilla.
+REPLACE:city = {
+	location_modifier = {
+		local_clergy_desired_pop = 0.05
+		local_institution_growth_modifier = 0.02
+	}
+}

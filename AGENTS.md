@@ -2955,6 +2955,10 @@ rule: a fed people always grows; `tests/test_overused_land.py`).
   levels, 12,580 levels of the two top field tiers. World 1,241 M (1,097, history 1,124): above history in Europe (316 against
   240), the Middle East and North Africa (131 against 33), below in East Asia (339 against 465).
 
+Holy cities (same day, Jan): the 15 holy sites of type `city` (Constantinople, Rome, Varanasi, Kanchipuram, ...) kept
+vanilla's +50 % population capacity, the last sizeable capacity percentage in the game. `holy_site_types/pp_holy_site_adjustments.txt`
+is vanilla's block without that line (tested against vanilla in `tests/test_project_config.py`). Not tested in game.
+
 ## Tavern Cap: Enough to Feed the Province (replaced 2026-12-25 by the section above; 2026-12-23, Jan: "in the upper parts, it seems to not rise enough")
 
 - `tavern_max_level` has no upper limit any more (a flat 36 before) and is never below the levels whose meals cover all

@@ -2675,6 +2675,19 @@ def test_capitals_colonial_nations_and_ville_franche_give_no_population_capacity
     assert "global_population_capacity_modifier" not in _entry_values(subject_modifier)
 
 
+def test_holy_sites_give_no_population_capacity_percent() -> None:
+    # 2026-12-25 (Jan): vanilla's holy cities had +50 %; our copy is vanilla's block without that line
+    config = LoadOrderConfig.load(ROOT / "constructor.load_order.toml")
+    def blocks(profile: str) -> dict:
+        found = {}
+        for entry in load_merged_directory(config.profile(profile), "holy_site_types").entries:
+            found[entry.key] = {e.key: e.value for block in entry.value.values("location_modifier") for e in block.entries}
+        return found
+    ours, vanilla = blocks("constructor"), blocks("vanilla")
+    assert [name for name, values in ours.items() if "local_population_capacity_modifier" in values] == []
+    assert ours["city"] == {k: v for k, v in vanilla["city"].items() if k != "local_population_capacity_modifier"}
+
+
 def test_colonial_nations_set_no_trade_policy_and_focus_plantation_crops() -> None:
     # 2026-11-27 (Jan): colonial nations may not tariff or subsidise. A rate is held between minus the subvention cap
     # and the tariff cap, each clamped to 0..1, so each total must stay at or below 0.

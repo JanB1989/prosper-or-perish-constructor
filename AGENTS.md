@@ -284,6 +284,24 @@ the ones for the same things elsewhere in this file.
   grows" stage on Potato Cultivation (only its new part, subpolar land outside tundra, went to the model farm, same
   age).
 
+## Own Farm on Farm Land (2026-12-25; not tested in game)
+
+- Rule: on a farm raw material the basic farm must be the land's own; on any other raw material (lumber, ores, fish,
+  beeswax, wine ...) every basic farm its site rule allows. Upgrades keep their sites, so other crops reach farm land
+  with the first upgrade.
+- Data: `[own_land]` in `config/crop_farms.toml`: the 27 farm raw materials (beeswax and wine left out on purpose) and
+  the 12 basic buildings that needed a condition. `ppc crop-farms --write` renders `pp_exclusive_farm_rgo` and one
+  `pp_farm_land_for_<good>` per building; the building asks for it beside its site rule (fruit orchard: outside the OR,
+  for every branch). Never put it into a shared site trigger (`pp_<crop>_farm_location_potential`,
+  `pp_pasture_friendly_location_potential` ...): the upgrades read those.
+- Resource Sites: the great-sites pass gives each basic farm its age-1 copy, so a known site opens its good's farm on
+  other farm land.
+- The other 15 basic farms already ask for their raw material or a Resource Site; vineyard, royal forest and slave
+  plantations are unchanged.
+- The World Builder reads the condition as it is (`start_rules.Rules.test`), no code change.
+- Checked with every trigger expanded: of 648 buildings only the 12 have another rule than before.
+- Tests: `tests/test_own_farm_land.py`. Not tested in game.
+
 ## Legacy Methods
 
 - An upgrade never takes a recipe away (2026-10-04, Jan). Vanilla's manufacturing lines (guild -> workshop ->

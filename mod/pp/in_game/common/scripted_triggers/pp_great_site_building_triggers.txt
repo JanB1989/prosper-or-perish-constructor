@@ -2,6 +2,13 @@
 # Copies of the mod's raw-material triggers in which a known Great Site of the good stands in for the
 # raw material, for the buildings of that good unlocked in the age named (pp_gs_age<age>_<good>__<trigger>).
 
+pp_gs_age1_fiber_crops__pp_farm_land_for_fiber_crops = {
+	OR = {
+		OR = { raw_material = goods:fiber_crops pp_great_site_allows_fiber_crops_age_1 = yes }
+		pp_exclusive_farm_rgo = no
+	}
+}
+
 pp_gs_age1_fiber_crops__pp_fiber_crops_farm_location_potential = {
 	OR = {
 		OR = { raw_material = goods:fiber_crops pp_great_site_allows_fiber_crops_age_1 = yes }
@@ -24,6 +31,13 @@ pp_gs_age1_fiber_crops__pp_fiber_crops_farm_location_potential = {
 	}
 }
 
+pp_gs_age1_fruit__pp_farm_land_for_fruit = {
+	OR = {
+		OR = { raw_material = goods:fruit pp_great_site_allows_fruit_age_1 = yes }
+		pp_exclusive_farm_rgo = no
+	}
+}
+
 pp_gs_age1_fruit__pp_fruit_orchard_location_potential = {
 	is_ownable = yes
 	OR = {
@@ -43,6 +57,13 @@ pp_gs_age1_fruit__pp_fruit_orchard_location_potential = {
 	}
 }
 
+pp_gs_age1_horses__pp_farm_land_for_horses = {
+	OR = {
+		OR = { raw_material = goods:horses pp_great_site_allows_horses_age_1 = yes }
+		pp_exclusive_farm_rgo = no
+	}
+}
+
 pp_gs_age1_horses__pp_horse_breeders_location_potential = {
 	OR = {
 		OR = { raw_material = goods:horses pp_great_site_allows_horses_age_1 = yes }
@@ -59,6 +80,13 @@ pp_gs_age1_horses__pp_horse_breeders_location_potential = {
 		vegetation = farmland
 		OR = { vegetation = grasslands vegetation = ha1300_veg_savanna vegetation = ha1300_veg_marsh }
 		OR = { vegetation = sparse vegetation = ha1300_veg_scrubland vegetation = ha1300_veg_tundra }
+	}
+}
+
+pp_gs_age1_legumes__pp_farm_land_for_legumes = {
+	OR = {
+		OR = { raw_material = goods:legumes pp_great_site_allows_legumes_age_1 = yes }
+		pp_exclusive_farm_rgo = no
 	}
 }
 
@@ -104,6 +132,13 @@ pp_gs_age1_livestock__pp_cattle_farm_location_potential = {
 	}
 }
 
+pp_gs_age1_livestock__pp_farm_land_for_livestock = {
+	OR = {
+		OR = { raw_material = goods:livestock pp_great_site_allows_livestock_age_1 = yes }
+		pp_exclusive_farm_rgo = no
+	}
+}
+
 pp_gs_age1_livestock__pp_general_farmable_food_location_potential = {
 	is_ownable = yes
 	OR = {
@@ -128,6 +163,13 @@ pp_gs_age1_livestock__pp_pasture_friendly_location_potential = {
 		OR = { raw_material = goods:livestock pp_great_site_allows_livestock_age_1 = yes }
 		raw_material = goods:wool
 		raw_material = goods:horses
+	}
+}
+
+pp_gs_age1_maize__pp_farm_land_for_maize = {
+	OR = {
+		OR = { raw_material = goods:maize pp_great_site_allows_maize_age_1 = yes }
+		pp_exclusive_farm_rgo = no
 	}
 }
 
@@ -161,6 +203,13 @@ pp_gs_age1_maize__pp_maize_farm_location_potential = {
 	}
 }
 
+pp_gs_age1_millet__pp_farm_land_for_millet = {
+	OR = {
+		OR = { raw_material = goods:millet pp_great_site_allows_millet_age_1 = yes }
+		pp_exclusive_farm_rgo = no
+	}
+}
+
 pp_gs_age1_millet__pp_general_farmable_food_location_potential = {
 	is_ownable = yes
 	OR = {
@@ -191,6 +240,13 @@ pp_gs_age1_millet__pp_millet_farm_location_potential = {
 	}
 }
 
+pp_gs_age1_olives__pp_farm_land_for_olives = {
+	OR = {
+		OR = { raw_material = goods:olives pp_great_site_allows_olives_age_1 = yes }
+		pp_exclusive_farm_rgo = no
+	}
+}
+
 pp_gs_age1_olives__pp_general_farmable_food_location_potential = {
 	is_ownable = yes
 	OR = {
@@ -215,6 +271,13 @@ pp_gs_age1_olives__pp_olive_farm_location_potential = {
 	OR = {
 		OR = { raw_material = goods:olives pp_great_site_allows_olives_age_1 = yes }
 		climate = mediterranean
+	}
+}
+
+pp_gs_age1_potato__pp_farm_land_for_potato = {
+	OR = {
+		OR = { raw_material = goods:potato pp_great_site_allows_potato_age_1 = yes }
+		pp_exclusive_farm_rgo = no
 	}
 }
 
@@ -250,6 +313,13 @@ pp_gs_age1_potato__pp_potato_farm_location_potential = {
 				topography = plateau
 			}
 		}
+	}
+}
+
+pp_gs_age1_rice__pp_farm_land_for_rice = {
+	OR = {
+		OR = { raw_material = goods:rice pp_great_site_allows_rice_age_1 = yes }
+		pp_exclusive_farm_rgo = no
 	}
 }
 
@@ -300,6 +370,13 @@ pp_gs_age1_rice__pp_rice_farm_location_potential = {
 	}
 }
 
+pp_gs_age1_wheat__pp_farm_land_for_wheat = {
+	OR = {
+		OR = { raw_material = goods:wheat pp_great_site_allows_wheat_age_1 = yes }
+		pp_exclusive_farm_rgo = no
+	}
+}
+
 pp_gs_age1_wheat__pp_general_farmable_food_location_potential = {
 	is_ownable = yes
 	OR = {
@@ -327,6 +404,13 @@ pp_gs_age1_wheat__pp_wheat_farm_location_potential = {
 			NOT = { OR = { climate = arctic climate = subpolar } }
 			NOT = { OR = { vegetation = jungle vegetation = ha1300_veg_tundra } }
 		}
+	}
+}
+
+pp_gs_age1_wool__pp_farm_land_for_wool = {
+	OR = {
+		OR = { raw_material = goods:wool pp_great_site_allows_wool_age_1 = yes }
+		pp_exclusive_farm_rgo = no
 	}
 }
 

@@ -182,7 +182,9 @@ def test_gated_chains_share_their_gates_on_every_tier(table: crop_farms.CropTabl
         countries = {_block(body, "country_potential") for body in bodies}
 
         # the first tier keeps the crop's rule; the upgrades add their own sites to it (tests/test_staple_sites.py)
-        assert _block(bodies[0], "location_potential") == f"location_potential = {{\n    pp_{crop.stem}_farm_location_potential = yes\n}}"
+        # and it alone keeps to its own farm land (tests/test_own_farm_land.py)
+        assert _block(bodies[0], "location_potential") == (
+            f"location_potential = {{\n    pp_{crop.stem}_farm_location_potential = yes\n    pp_farm_land_for_{crop.good} = yes\n}}")
         for tier, body in zip(crop_farms.TIERS, bodies):
             potential = _block(body, "location_potential")
             for entry in crop_farms.location_potential_entries(table, crop, tier):

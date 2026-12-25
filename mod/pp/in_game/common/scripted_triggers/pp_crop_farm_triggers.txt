@@ -554,6 +554,122 @@ pp_vineyard_estate_new_sites = {
 	}
 }
 
+pp_exclusive_farm_rgo = {
+	OR = {
+		raw_material = goods:wheat
+		raw_material = goods:rice
+		raw_material = goods:millet
+		raw_material = goods:maize
+		raw_material = goods:legumes
+		raw_material = goods:potato
+		raw_material = goods:olives
+		raw_material = goods:livestock
+		raw_material = goods:wool
+		raw_material = goods:horses
+		raw_material = goods:camels
+		raw_material = goods:elephants
+		raw_material = goods:fruit
+		raw_material = goods:silk
+		raw_material = goods:fiber_crops
+		raw_material = goods:cotton
+		raw_material = goods:sugar
+		raw_material = goods:tobacco
+		raw_material = goods:tea
+		raw_material = goods:coffee
+		raw_material = goods:cocoa
+		raw_material = goods:dyes
+		raw_material = goods:incense
+		raw_material = goods:saffron
+		raw_material = goods:pepper
+		raw_material = goods:cloves
+		raw_material = goods:chili
+	}
+}
+
+pp_farm_land_for_wheat = {
+	OR = {
+		raw_material = goods:wheat
+		pp_exclusive_farm_rgo = no
+	}
+}
+
+pp_farm_land_for_rice = {
+	OR = {
+		raw_material = goods:rice
+		pp_exclusive_farm_rgo = no
+	}
+}
+
+pp_farm_land_for_millet = {
+	OR = {
+		raw_material = goods:millet
+		pp_exclusive_farm_rgo = no
+	}
+}
+
+pp_farm_land_for_maize = {
+	OR = {
+		raw_material = goods:maize
+		pp_exclusive_farm_rgo = no
+	}
+}
+
+pp_farm_land_for_legumes = {
+	OR = {
+		raw_material = goods:legumes
+		pp_exclusive_farm_rgo = no
+	}
+}
+
+pp_farm_land_for_potato = {
+	OR = {
+		raw_material = goods:potato
+		pp_exclusive_farm_rgo = no
+	}
+}
+
+pp_farm_land_for_olives = {
+	OR = {
+		raw_material = goods:olives
+		pp_exclusive_farm_rgo = no
+	}
+}
+
+pp_farm_land_for_livestock = {
+	OR = {
+		raw_material = goods:livestock
+		pp_exclusive_farm_rgo = no
+	}
+}
+
+pp_farm_land_for_wool = {
+	OR = {
+		raw_material = goods:wool
+		pp_exclusive_farm_rgo = no
+	}
+}
+
+pp_farm_land_for_horses = {
+	OR = {
+		raw_material = goods:horses
+		pp_exclusive_farm_rgo = no
+	}
+}
+
+pp_farm_land_for_fruit = {
+	OR = {
+		raw_material = goods:fruit
+		pp_exclusive_farm_rgo = no
+	}
+}
+
+pp_farm_land_for_fiber_crops = {
+	OR = {
+		raw_material = goods:fiber_crops
+		pp_exclusive_farm_rgo = no
+	}
+}
+
 pp_rice_native_country = {
 	original_capital ?= {
 		OR = {

@@ -21,6 +21,7 @@ construction_demand = village_construction
 
 location_potential = {
     pp_gs_age1_millet__pp_millet_farm_location_potential = yes
+    pp_gs_age1_millet__pp_farm_land_for_millet = yes
 }
 ai_construct_weight = {
     value = 0

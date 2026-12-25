@@ -689,6 +689,11 @@ def _normalized_first_script_block(text: str, name: str) -> str:
 _NEW_SITES_LINE = re.compile(r"pp_\w+_new_sites = yes")
 
 
+def _without_own_land(requirement: str) -> str:
+    """The first tier's rule without the own-land condition only basic farms carry (tests/test_own_farm_land.py)."""
+    return re.sub(r"(?m)^pp_farm_land_for_\w+ = yes\n", "", requirement)
+
+
 def _widened_by_new_sites(requirement: str, initial: str) -> bool:
     """Staple sites (2026-12-01, Jan): an upgrade of a staple food line may add sites to its line's first rule, as an
     OR of that rule and ``pp_<building>_new_sites`` triggers (tests/test_staple_sites.py proves the superset)."""
@@ -1401,16 +1406,16 @@ def test_enabled_upgrade_chain_location_requirements_match_initial_building() ->
             offenders.append(f"{family}: first enabled tier is {initial_tier} ({initial_key}), expected 0")
             continue
         initial_body = blueprints[initial_key]["building"]["body"]
-        initial_requirement = _normalized_first_script_block(initial_body, "location_potential")
+        initial_requirement = _without_own_land(_normalized_first_script_block(initial_body, "location_potential"))
         initial_building_key = blueprints[initial_key]["building"]["key"]
         initial_generated_path = generated_paths_by_key.get(initial_building_key)
         if initial_generated_path is None:
             offenders.append(f"{family}: missing generated building output for {initial_building_key}")
             continue
-        initial_generated_requirement = _normalized_first_script_block(
+        initial_generated_requirement = _without_own_land(_normalized_first_script_block(
             great_site_unapply(initial_generated_path.read_text(encoding="utf-8-sig")),
             "location_potential",
-        )
+        ))
         for tier, key in members[1:]:
             body = blueprints[key]["building"]["body"]
             requirement = _normalized_first_script_block(body, "location_potential")

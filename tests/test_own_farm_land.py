@@ -15,6 +15,8 @@ from eu5gameparser.clausewitz.syntax import CList
 from prosper_or_perish_constructor import building_footprint as bf
 from prosper_or_perish_constructor import crop_farms
 from prosper_or_perish_constructor import great_site_buildings as gsb
+from prosper_or_perish_constructor import great_sites_data as gsd
+from prosper_or_perish_constructor.location_baseline import load_current_location_frame
 from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
 from prosper_or_perish_constructor.worldbuilder.start_rules import Rules
 
@@ -108,3 +110,29 @@ def test_a_resource_site_opens_its_farm_on_other_farm_land(rules) -> None:
 
         assert on_site(1), good
         assert not on_site(3), good   # a site of a later age waits for its age
+
+
+def test_no_start_farm_stands_on_another_farms_land() -> None:
+    raw = dict(load_current_location_frame(ROOT, ROOT / "constructor.toml").select("location_tag", "raw_material").rows())
+    open_sites = {(s.location, s.good) for s in gsd.load_sites(ROOT) if s.known and s.min_age == 1 and s.open_age == 1}
+    seen, wrong = 0, []
+    for path in sorted((MOD / "main_menu/setup/1337").glob("*.txt")):
+        for building, tag in re.findall(r"(?m)^\s*(\w+) = \{ tag = \w+ level = \d+ location = (\w+)", path.read_text(encoding="utf-8-sig")):
+            if building in OWN:
+                seen += 1
+                if raw[tag] in TABLE.own_land_goods and raw[tag] != OWN[building] and (tag, OWN[building]) not in open_sites:
+                    wrong.append((path.name, building, tag, raw[tag]))
+    assert seen > 1000 and not wrong, wrong[:10]
+
+
+def test_the_river_topup_adds_no_basic_farm_on_another_farms_land() -> None:
+    """The start topup's guards are copies of the buildings' own rules (start_simulation.write_topup)."""
+    text = (MOD / "in_game/common/scripted_triggers/pp_start_river_topup_potentials.txt").read_text(encoding="utf-8-sig")
+    guards = {entry.key: entry.value for entry in parse_text(text).entries}
+    found = 0
+    for building, good in OWN.items():
+        guard = guards.get(f"pp_start_topup_{building}_potential")
+        if guard is not None:
+            found += 1
+            assert f"pp_farm_land_for_{good}" in {entry.key for entry in guard.entries}, building
+    assert found

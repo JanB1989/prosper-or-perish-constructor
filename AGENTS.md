@@ -300,6 +300,15 @@ the ones for the same things elsewhere in this file.
   plantations are unchanged.
 - The World Builder reads the condition as it is (`start_rules.Rules.test`), no code change.
 - Checked with every trigger expanded: of 648 buildings only the 12 have another rule than before.
+- **Start farms (stand-in):** `14_pp_start_buildings.txt` was converted by a one-off script, not placed by the World
+  Builder: per owner and location the farm levels on another farm's raw material (Resource Sites open at the start
+  excepted) became the land's own basic farm, as many as fit in the same land, never more than were removed, none where
+  the owner has no such start farm. Basic farm levels 24,582 -> 22,634 (6,135 removed, 4,187 added), flat food of all
+  start buildings -7.5 %. The next World Builder run places the farms under the rule and changes these numbers. Kilwa's
+  three fiber farms (`07_cities_and_buildings.txt`) -> two millet farms; the river topup's guards for rice, olives and
+  fruit carry the condition (68 of its 95 farm rows, 91 levels, no longer apply).
+- Start market stock not rewritten (it needs the World Builder handover); the next build does it.
+- Watch: food in the first years.
 - Tests: `tests/test_own_farm_land.py`. Not tested in game.
 
 ## Legacy Methods

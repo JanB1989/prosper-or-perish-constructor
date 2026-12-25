@@ -2949,6 +2949,11 @@ rule: a fed people always grows; `tests/test_overused_land.py`).
 - **An old save starts with a famine:** its crowded places suddenly eat up to twice as much, so the people under 4 stored months
   go 7 -> 16 % after 1602 and 8 -> 31 % after 1702, back to 10 and 18 % within 20 years. A game played from the start never
   builds that pile; judge the set only by such a game.
+- **Full game 25 Dec 08:28 (8540516e) against 24 Dec 10:06, one game each:** people in places over twice full 1602 102 -> 20 M, 1702
+  200 -> 31, 1837 417 -> 91; subsistence peasants 62 -> 57 % of people in 1837 (history 42); laborers 142 -> 185 M, burghers
+  14.5 -> 18.0, location tax 173k -> 260k, gold put into buildings 252 -> 386 M, hunger 4.2 -> 3.6 %, Taverns 9,550 -> 4,846
+  levels, 12,580 levels of the two top field tiers. World 1,241 M (1,097, history 1,124): above history in Europe (316 against
+  240), the Middle East and North Africa (131 against 33), below in East Asia (339 against 465).
 
 ## Tavern Cap: Enough to Feed the Province (replaced 2026-12-25 by the section above; 2026-12-23, Jan: "in the upper parts, it seems to not rise enough")
 

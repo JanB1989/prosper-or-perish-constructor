@@ -1,0 +1,92 @@
+version: 2
+tag: double_rice_paddies
+output_tag: paddy_water_control_tier2
+footprint: capacity_source
+labour:
+  class: keep
+upgrade_chain:
+  family: paddy_water_control
+  tier: 2
+  previous: winter_cropped_paddies
+  next: null
+  unlock_advance: pp_agricultural_manuals_advance
+building:
+  key: double_rice_paddies
+  mode: CREATE
+  source: pp_new_buildings.txt
+  production_method_slots:
+  - name: slot_0
+    methods:
+    - pp_double_rice_paddies_upkeep
+  possible_production_methods: []
+  body: |-
+    # Tier 3 of 3: two rice harvests a year. Each level built converts one Winter-Cropped Paddies level; its cap leaves both lower tiers out.
+    audio_tier = 3
+    is_foreign = no
+    is_indestructible = yes
+    # Bankruptcy exemption (2026-11-27): the engine's bankruptcy skips building types with a non-empty country_potential;
+    # side effect: estates never pick this type for their own construction.
+    country_potential = { always = yes }
+    max_levels = pp_wb_cap_double_rice_paddies
+    increase_per_level_cost = 0.13
+    pop_type = peasants
+    employment_size = 0
+    price = pp_double_rice_paddies_price
+    category = infrastructure_category
+    custom_tags = { pp_food_security_priority pp_water_control_priority }
+    icon = double_rice_paddies
+    obsolete = winter_cropped_paddies
+    rural_settlement = yes
+    town = yes
+    city = yes
+    megalopolis = yes
+    build_time = infrastructure_build_time
+
+    location_potential = {
+      OR = { climate = subtropical climate = ha1300_climate_subtropical_monsoon climate = tropical climate = ha1300_climate_tropical_monsoon climate = ha1300_climate_highland_monsoon climate = ha1300_climate_continental_monsoon climate = ha1300_climate_savanna }
+      OR = { topography = flatland topography = ha1300_topo_floodplains topography = wetlands topography = ha1300_topo_deltas topography = ha1300_topo_valleys topography = hills topography = plateau }
+    }
+
+    construction_demand = village_construction
+
+    raw_modifier = {
+      local_population_capacity = 30
+      pp_wb_levels_double_rice_paddies = 1
+      free_building_levels = 0.5
+      local_monthly_development = 0.00078
+    }
+
+    unique_production_methods = {
+        pp_double_rice_paddies_upkeep = {
+            category = building_maintenance
+        }
+    }
+
+    modifier = {
+    }
+
+    forbidden_for_estates = no
+    ai_forbid_shutdown = yes
+localization:
+  entries:
+    double_rice_paddies_slot_0: Upkeep
+    pp_double_rice_paddies_upkeep: Village Upkeep
+    pp_double_rice_paddies_upkeep_desc: Village labour raises the seedlings, works the pumps and sets the second rice.
+    double_rice_paddies: Double-Rice Paddies
+    double_rice_paddies_desc: 'Early and late rice from the same paddy in one summer: seedlings wait in their beds while the first crop ripens, treadle pumps lift the water, and bean cake pays the soil back. Building it converts a level of [ShowBuildingTypeName(''winter_cropped_paddies'')|e].'
+    pp_double_rice_paddies_price: '[ShowBuildingTypeName(''double_rice_paddies'')|e] Price'
+prices:
+- key: pp_double_rice_paddies_price
+  body: '{gold = 1156}'
+icon:
+  source_png: ../assets/icons/double_rice_paddies.png
+  output_dds: double_rice_paddies.dds
+  size: 512
+  prompt: 'Procedural drawing: assets/icon_drawings/double_rice_paddies/draw.py'
+evaluation:
+  production_methods:
+    pp_double_rice_paddies_upkeep:
+      allow_rules:
+        profit_percent: Land improvements are capacity infrastructure whose payoff is carried by location modifiers.
+        input_throughput: Village crews provide light upkeep rather than full worked production.
+        output_throughput: Land improvements provide capacity rather than a directly traded good.

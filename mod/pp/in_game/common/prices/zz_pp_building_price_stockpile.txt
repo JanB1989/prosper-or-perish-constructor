@@ -19,6 +19,7 @@
 # management 2,600 (history 2,425 / 3,700), Jiangnan Hill Terraces 4,000 (9,000). Constructor AGENTS.md.
 # Irrigated fields and paddy water control x0.6 (2026-12-16, Jan: the improvement types that stand where land runs out
 # first, the wet-rice lands, cheaper; 1,470 -> 880). pp_workspace/improvement_cost_2026-12-16/findings.md.
+# Their later tiers (2026-12-25) cost what the dry fields' tiers cost for a third to a half more land.
 TRY_INJECT:p_building_age_1_traditions = { gold = 105 } # 50 (vanilla, build_price_age_of_tradition)
 TRY_INJECT:p_building_age_2_renaissance = { gold = 210 } # 100 (vanilla, build_price_age_of_renaissance)
 TRY_INJECT:p_building_age_3_discovery = { gold = 355 } # 200 (vanilla, build_price_age_of_discovery) x0.85 age step
@@ -63,6 +64,10 @@ TRY_INJECT:pp_hired_labor_yard_price = { gold = 170 } # 80 (pp_hired_labor_yard.
 TRY_INJECT:pp_hsa_burgtor_price = { gold = 1075 } # 513 (pp_hsa_burgtor.txt)
 TRY_INJECT:pp_incamisana_price = { gold = 2145 } # 1022 (pp_incamisana.txt)
 TRY_INJECT:pp_irrigated_fields_price = { gold = 880 } # 420 (pp_irrigated_fields.txt) x0.6 2026-12-16
+TRY_INJECT:pp_double_cropped_fields_price = { gold = 1680 } # 800 (pp_double_cropped_fields.txt)
+TRY_INJECT:pp_garden_fields_price = { gold = 2430 } # 1156 (pp_garden_fields.txt)
+TRY_INJECT:pp_winter_cropped_paddies_price = { gold = 1680 } # 800 (pp_winter_cropped_paddies.txt)
+TRY_INJECT:pp_double_rice_paddies_price = { gold = 2430 } # 1156 (pp_double_rice_paddies.txt)
 TRY_INJECT:pp_irrigation_systems_price = { gold = 675 } # 322 (pp_irrigation_systems.txt)
 TRY_INJECT:pp_jewelry_guild_price = { gold = 210 } # 100 (pp_jewelry_guild.txt)
 TRY_INJECT:pp_jiangnan_canal_network_price = { gold = 1720 } # 820 (pp_jiangnan_canal_network.txt)

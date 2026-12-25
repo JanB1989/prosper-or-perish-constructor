@@ -2915,7 +2915,31 @@ traditional method beside it that anyone can run.
   Africa +5 %, Asia -11 % (-14 % in 1702); gainers Norway, England, Castile, Portugal, Brittany, Denmark, losers the
   inland Chinese and Indian realms. Capacity is ~98 % used, so trade moves with it.
 
-## Tavern Cap: Enough to Feed the Province (2026-12-23, Jan: "in the upper parts, it seems to not rise enough")
+## Overused Land: Subsistence Peasants Leave (2026-12-25, Jan: no endless stacks of subsistence peasants; the start stays)
+
+The late game piled subsistence peasants onto land that could not hold them: 407 M people lived in places over twice
+full in 1837. The engine applies the static modifier `overpopulation` at strength people / capacity - 1, every month and
+without an upper limit, so the whole mechanism sits in that one modifier. No script, no pulse, no brake on births (Jan's
+rule: a fed people always grows; `tests/test_overused_land.py`).
+
+- `static_modifiers/pp_capacity_pressure_effects.txt`, per unit over the land: `local_migration_attraction` -10 (-0.75),
+  `local_peasants_migration_allowed = yes` (peasants of serf realms may leave overused land), peasant food +50 % (+25 %;
+  the start food models read `overpopulation_consumption` 0.5), Tavern takings -25 % (`local_pp_tavern_sales_output_modifier`).
+  An open job still weighs more in a town moderately over its land (+1.5 per 1,000 open jobs, up to 4,000 of them).
+- **The Tavern does not feed subsistence peasants.** The Stored Food refresh keeps the province variable `pp_sf_guests` =
+  what the province eats less what its subsistence peasants eat (`pp_subsistence_eating`), from the walk it does anyway
+  (`[stored_food] walk_sums`). `tavern_max_level` = the levels whose Hot Meals cover the guests, whole levels
+  (`pp_tavern_levels_for_guests`); the old rows (rank, development, harbour, terrain) count only before a province's first
+  refresh, so the start placement does not change.
+- **Later tiers of the two great wet-land improvements**, so Asia's land can grow with its people: Irrigated Fields (10k)
+  -> Double-Cropped Fields (20k) -> Garden Fields (30k); Paddy Water Control (10k) -> Winter-Cropped Paddies (20k) ->
+  Double-Rice Paddies (30k). One shared cap per line (`[worldbuilder] upgrades`, strength 2/3), prices 1,680 and 2,430
+  gold, unlocked by the free farming advances Green Manuring (age 4) and Agricultural Manuals (age 5), because Asia holds
+  the farming institutions two centuries late.
+- The render snapshot never keeps `script_values` or `setup` files any more (`render_snapshot.NOT_RENDERED`): a stale copy
+  took the caps of these four buildings back out on every build.
+
+## Tavern Cap: Enough to Feed the Province (replaced 2026-12-25 by the section above; 2026-12-23, Jan: "in the upper parts, it seems to not rise enough")
 
 - `tavern_max_level` has no upper limit any more (a flat 36 before) and is never below the levels whose meals cover all
   the province eats (`pp_tavern_levels_feeding_province` = the province variable `pp_sf_cons` / `tavern.province_food`,

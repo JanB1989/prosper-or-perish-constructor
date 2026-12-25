@@ -67,17 +67,32 @@ def test_cap_row_labels_link_the_buildings_they_name(tmp_path: Path):
     assert "[ShowBuildingTypeName('victualling_yard')|e] site" in loc
 
 
-def test_tavern_cap_has_no_upper_limit_and_can_always_feed_the_province():
-    """2026-12-23 (Jan): Venice stood at a flat limit of 36 for a century while its province starved. The cap is never
-    below the levels whose meals cover what the province eats; a level's meals are the Hot Meals recipe."""
+def test_tavern_cap_feeds_everyone_but_the_subsistence_peasants():
+    """2026-12-25 (Jan): subsistence peasants must not be feedable by the Tavern. Once a province's Stored Food refresh
+    ran, the cap is the levels whose meals cover what everyone else eats, whole levels, at least one; a level's meals are
+    the Hot Meals recipe times the production efficiency. No flat upper limit (2026-12-23, Jan: Venice's 36 Taverns stood
+    full for a century while its store ran dry)."""
     from prosper_or_perish_constructor.script_eval import ScriptEval
 
     body = _tavern_cap()
     assert "PP_VM_CAP_MAXIMUM" not in body and "max =" not in body.replace("max = 3 min = 0", "")
-    assert body.index("PP_VM_CAP_PROVINCE_FOOD") < body.index("PP_VM_CAP_SITE_TAVERN")      # non-capitals stay at 0
+    assert body.index("PP_VM_CAP_GUESTS") < body.index("else = {") < body.index("PP_VM_CAP_BASE") < body.index("PP_VM_CAP_SITE_TAVERN")
     blueprint = (REPO / "blueprints/accepted/buildings/tavern.yml").read_text(encoding="utf-8")
     meals = float(re.search(r"(?m)^\s*output = (\d+)\s*$", blueprint).group(1))
     game = ScriptEval(MOD)
-    for eaten in (0.0, 440.0, 2044.0, 5980.0):
-        place = {"province": {"vars": {"pp_sf_cons": eaten} if eaten else {}}}
-        assert game.value("pp_tavern_levels_feeding_province", place) == pytest.approx(eaten / meals)
+    for eaten, levels in ((0.01, 1), (meals, 1), (440.0, 14), (2044.0, 64)):
+        place = {"province": {"vars": {"pp_sf_guests": eaten}}, "triggers": {"is_province_capital": True}}
+        assert game.value("pp_tavern_levels_for_guests", place) == levels
+    assert game.value("pp_tavern_levels_for_guests", {"province": {"vars": {}}}) == 0          # before the first refresh
+    assert game.value("pp_tavern_levels_for_guests", {"province": {"vars": {"pp_sf_guests": 440.0}},
+                                                      "modifiers": {"local_production_efficiency": 0.5}}) == 10
+
+
+def test_subsistence_peasants_are_not_counted_among_the_guests():
+    """The guests' eating is the province's eating less the subsistence peasants', from the refresh's one walk."""
+    effect = (MOD / "in_game/common/scripted_effects/pp_tavern_throughput.txt").read_text(encoding="utf-8-sig")
+    assert ("set_variable = { name = pp_sf_guests value = { value = local_var:pp_stored_food_consumption "
+            "subtract = local_var:pp_sf_subs_eat min = 0.01 } }") in effect
+    eating = (MOD / "in_game/common/script_values/pp_subsistence_peasants.txt").read_text(encoding="utf-8-sig").split("pp_subsistence_eating = {")[1]
+    assert "value = pp_subsistence_peasants" in eating
+    assert "modifier:local_peasants_food_consumption" in eating and "modifier:global_peasants_food_consumption" in eating

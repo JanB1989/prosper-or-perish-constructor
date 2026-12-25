@@ -2469,3 +2469,35 @@ pp_cg_land_works_14_price_cost_modifier={
 		category=country
 	}
 }
+
+pp_double_cropped_fields_price_cost_modifier={
+	color=bad
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+pp_double_rice_paddies_price_cost_modifier={
+	color=bad
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+pp_garden_fields_price_cost_modifier={
+	color=bad
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+pp_winter_cropped_paddies_price_cost_modifier={
+	color=bad
+	percent=yes
+	game_data={
+		category=country
+	}
+}

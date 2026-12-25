@@ -10,6 +10,8 @@
 # plain advance (Written Alphabet, config/starting_technology.toml [ai_weight]): every AI takes it early in its age.
 # Start food set 3 (2026-12-04, Jan): base value +35 %, each of the four gave 8 % back; the same night back to the base
 # value +25 % and 5 / 5 / 6 / 6 % (Jan, after the test game: the +10 % hit South Asia, not Europe).
+# The later tiers of irrigated fields and paddies (2026-12-25, Jan: more land from improvements for later Asia) open with
+# Green Manuring and Agricultural Manuals: free tree, so India and China hold them when their land fills up.
 # Research cost: the age's normal one. Icons: vanilla country advances about farming.
 
 # Age of Discovery: two harvests a year from the same field (early-ripening rice, winter grain after the summer crop).
@@ -27,6 +29,8 @@ pp_green_manuring_advance = {
 	icon = fla_prospering_agriculture
 	requires = pharmacology_advance
 	global_peasants_food_consumption = -0.013
+	unlock_building = double_cropped_fields
+	unlock_building = winter_cropped_paddies
 	ai_weight = { add = 300 }
 }
 
@@ -36,6 +40,8 @@ pp_agricultural_manuals_advance = {
 	icon = dan_danish_agriculture
 	requires = sanitation_advance
 	global_peasants_food_consumption = -0.015
+	unlock_building = garden_fields
+	unlock_building = double_rice_paddies
 	ai_weight = { add = 300 }
 }
 

@@ -1,0 +1,92 @@
+version: 2
+tag: winter_cropped_paddies
+output_tag: paddy_water_control_tier1
+footprint: capacity_source
+labour:
+  class: keep
+upgrade_chain:
+  family: paddy_water_control
+  tier: 1
+  previous: paddy_water_control
+  next: double_rice_paddies
+  unlock_advance: pp_green_manuring_advance
+building:
+  key: winter_cropped_paddies
+  mode: CREATE
+  source: pp_new_buildings.txt
+  production_method_slots:
+  - name: slot_0
+    methods:
+    - pp_winter_cropped_paddies_upkeep
+  possible_production_methods: []
+  body: |-
+    # Tier 2 of 3: a winter crop after the rice. Each level built converts one Paddy Water Control level and shares its cap.
+    audio_tier = 2
+    is_foreign = no
+    is_indestructible = yes
+    # Bankruptcy exemption (2026-11-27): the engine's bankruptcy skips building types with a non-empty country_potential;
+    # side effect: estates never pick this type for their own construction.
+    country_potential = { always = yes }
+    max_levels = pp_wb_cap_winter_cropped_paddies
+    increase_per_level_cost = 0.13
+    pop_type = peasants
+    employment_size = 0
+    price = pp_winter_cropped_paddies_price
+    category = infrastructure_category
+    custom_tags = { pp_food_security_priority pp_water_control_priority }
+    icon = winter_cropped_paddies
+    obsolete = paddy_water_control
+    rural_settlement = yes
+    town = yes
+    city = yes
+    megalopolis = yes
+    build_time = infrastructure_build_time
+
+    location_potential = {
+      OR = { climate = subtropical climate = ha1300_climate_subtropical_monsoon climate = tropical climate = ha1300_climate_tropical_monsoon climate = ha1300_climate_highland_monsoon climate = ha1300_climate_continental_monsoon climate = ha1300_climate_savanna }
+      OR = { topography = flatland topography = ha1300_topo_floodplains topography = wetlands topography = ha1300_topo_deltas topography = ha1300_topo_valleys topography = hills topography = plateau }
+    }
+
+    construction_demand = village_construction
+
+    raw_modifier = {
+      local_population_capacity = 20
+      pp_wb_levels_winter_cropped_paddies = 1
+      free_building_levels = 0.5
+      local_monthly_development = 0.00052
+    }
+
+    unique_production_methods = {
+        pp_winter_cropped_paddies_upkeep = {
+            category = building_maintenance
+        }
+    }
+
+    modifier = {
+    }
+
+    forbidden_for_estates = no
+    ai_forbid_shutdown = yes
+localization:
+  entries:
+    winter_cropped_paddies_slot_0: Upkeep
+    pp_winter_cropped_paddies_upkeep: Village Upkeep
+    pp_winter_cropped_paddies_upkeep_desc: Village labour drains the paddies in autumn and floods them again for the rice.
+    winter_cropped_paddies: Winter-Cropped Paddies
+    winter_cropped_paddies_desc: Deeper drains let the paddies fall dry after the rice harvest, so milk vetch, wheat or rapeseed can stand on them through the winter. The vetch is ploughed in and feeds the next rice. Building it converts a level of [ShowBuildingTypeName('paddy_water_control')|e].
+    pp_winter_cropped_paddies_price: '[ShowBuildingTypeName(''winter_cropped_paddies'')|e] Price'
+prices:
+- key: pp_winter_cropped_paddies_price
+  body: '{gold = 800}'
+icon:
+  source_png: ../assets/icons/winter_cropped_paddies.png
+  output_dds: winter_cropped_paddies.dds
+  size: 512
+  prompt: 'Procedural drawing: assets/icon_drawings/winter_cropped_paddies/draw.py'
+evaluation:
+  production_methods:
+    pp_winter_cropped_paddies_upkeep:
+      allow_rules:
+        profit_percent: Land improvements are capacity infrastructure whose payoff is carried by location modifiers.
+        input_throughput: Village crews provide light upkeep rather than full worked production.
+        output_throughput: Land improvements provide capacity rather than a directly traded good.

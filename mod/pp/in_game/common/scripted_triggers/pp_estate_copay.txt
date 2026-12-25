@@ -44,10 +44,10 @@ pp_cg_on_pp_cg_hospitals_1 = { OR = { building_type = building_type:darussifa bu
 pp_cg_on_pp_cg_hospitals_2 = { OR = { building_type = building_type:ribat } }
 pp_cg_on_pp_cg_hospitals_3 = { OR = { building_type = building_type:lazaretto } }
 pp_cg_on_pp_cg_hospitals_4 = { OR = { building_type = building_type:incamisana } }
-pp_cg_on_pp_cg_land_works_10 = { OR = { building_type = building_type:field_management_convertible } }
+pp_cg_on_pp_cg_land_works_10 = { OR = { building_type = building_type:double_cropped_fields building_type = building_type:field_management_convertible building_type = building_type:winter_cropped_paddies } }
 pp_cg_on_pp_cg_land_works_11 = { OR = { building_type = building_type:jiangnan_canal_network } }
 pp_cg_on_pp_cg_land_works_12 = { OR = { building_type = building_type:aqueduct_system } }
-pp_cg_on_pp_cg_land_works_13 = { OR = { building_type = building_type:field_management_improved building_type = building_type:khmer_baray } }
+pp_cg_on_pp_cg_land_works_13 = { OR = { building_type = building_type:double_rice_paddies building_type = building_type:field_management_improved building_type = building_type:garden_fields building_type = building_type:khmer_baray } }
 pp_cg_on_pp_cg_land_works_14 = { OR = { building_type = building_type:jiangnan_hill_terraces } }
 pp_cg_on_pp_cg_land_works_1 = { OR = { building_type = building_type:windmill } }
 pp_cg_on_pp_cg_land_works_2 = { OR = { building_type = building_type:terraces } }
@@ -321,6 +321,8 @@ pp_cp_is_upgrade_here = {
 		AND = { building_type = building_type:distiller_manufactory location = { any_buildings_in_location = { OR = { building_type = building_type:distillers_workshop } building_level >= 1 } } }
 		AND = { building_type = building_type:distiller_mill location = { any_buildings_in_location = { OR = { building_type = building_type:distiller_manufactory } building_level >= 1 } } }
 		AND = { building_type = building_type:distillers_workshop location = { any_buildings_in_location = { OR = { building_type = building_type:distillers_guild } building_level >= 1 } } }
+		AND = { building_type = building_type:double_cropped_fields location = { any_buildings_in_location = { OR = { building_type = building_type:irrigated_fields } building_level >= 1 } } }
+		AND = { building_type = building_type:double_rice_paddies location = { any_buildings_in_location = { OR = { building_type = building_type:winter_cropped_paddies } building_level >= 1 } } }
 		AND = { building_type = building_type:drift_net_fishery location = { any_buildings_in_location = { OR = { building_type = building_type:ocean_fishery } building_level >= 1 } } }
 		AND = { building_type = building_type:dry_dock location = { any_buildings_in_location = { OR = { building_type = building_type:dock } building_level >= 1 } } }
 		AND = { building_type = building_type:dyes_mill location = { any_buildings_in_location = { OR = { building_type = building_type:dyesworks } building_level >= 1 } } }
@@ -340,6 +342,7 @@ pp_cp_is_upgrade_here = {
 		AND = { building_type = building_type:furniture_manufactory location = { any_buildings_in_location = { OR = { building_type = building_type:furniture_workshop } building_level >= 1 } } }
 		AND = { building_type = building_type:furniture_mill location = { any_buildings_in_location = { OR = { building_type = building_type:furniture_manufactory } building_level >= 1 } } }
 		AND = { building_type = building_type:furniture_workshop location = { any_buildings_in_location = { OR = { building_type = building_type:furniture_guild } building_level >= 1 } } }
+		AND = { building_type = building_type:garden_fields location = { any_buildings_in_location = { OR = { building_type = building_type:double_cropped_fields } building_level >= 1 } } }
 		AND = { building_type = building_type:gem_sluice location = { any_buildings_in_location = { OR = { building_type = building_type:gem_gravel_pit } building_level >= 1 } } }
 		AND = { building_type = building_type:glass_mill location = { any_buildings_in_location = { OR = { building_type = building_type:glassworks } building_level >= 1 } } }
 		AND = { building_type = building_type:glass_workshop location = { any_buildings_in_location = { OR = { building_type = building_type:glass_guild } building_level >= 1 } } }
@@ -438,5 +441,6 @@ pp_cp_is_upgrade_here = {
 		AND = { building_type = building_type:wheat_model_farm location = { any_buildings_in_location = { OR = { building_type = building_type:wheat_rotations building_type = building_type:wheat_farmstead building_type = building_type:wheat_farm } building_level >= 1 } } }
 		AND = { building_type = building_type:wheat_rotations location = { any_buildings_in_location = { OR = { building_type = building_type:wheat_farmstead building_type = building_type:wheat_farm } building_level >= 1 } } }
 		AND = { building_type = building_type:winery_manufactory location = { any_buildings_in_location = { OR = { building_type = building_type:winery } building_level >= 1 } } }
+		AND = { building_type = building_type:winter_cropped_paddies location = { any_buildings_in_location = { OR = { building_type = building_type:paddy_water_control } building_level >= 1 } } }
 	}
 }

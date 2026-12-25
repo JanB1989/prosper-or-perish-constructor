@@ -1,6 +1,11 @@
 ﻿# Generated from config/victuals_logistics.json. Both the planner and game use these values.
 
 tavern_max_level = {
+ if = { limit = { province ?= { has_variable = pp_sf_guests } } add = {
+ 	desc = PP_VM_CAP_GUESTS
+ 	value = this.tavern_max_level_pp_vm_cap_guests
+ } }
+ else = {
  add = { desc = PP_VM_CAP_BASE value = 1.5 }
  add = {
  	desc = PP_VM_CAP_DEVELOPMENT
@@ -26,15 +31,16 @@ tavern_max_level = {
  else_if = { limit = { location_rank ?= location_rank:megalopolis } add = { desc = PP_VM_CAP_RANK value = 6 } }
  if = { limit = { topography = mountains } add = { desc = PP_VM_CAP_TERRAIN value = -2 } }
  else_if = { limit = { topography = hills } add = { desc = PP_VM_CAP_TERRAIN value = -1 } }
- min = {
- 	desc = PP_VM_CAP_PROVINCE_FOOD
- 	value = this.tavern_max_level_pp_vm_cap_province_food
  }
  if = { limit = { is_province_capital = no } multiply = { desc = PP_VM_CAP_SITE_TAVERN value = 0 } }
  min = { desc = PP_VM_CAP_MINIMUM value = 0 }
 }
 
 # Tooltip helpers of tavern_max_level (cap_tooltips.py): each is one row of the cap, read through this.
+tavern_max_level_pp_vm_cap_guests = {
+	value = pp_tavern_levels_for_guests
+}
+
 tavern_max_level_pp_vm_cap_development = {
 	value = development multiply = 0.18
 }
@@ -47,18 +53,15 @@ tavern_max_level_pp_vm_cap_harbor = {
 	value = modifier:natural_harbor_suitability max = 3 min = 0 multiply = 2.25
 }
 
-tavern_max_level_pp_vm_cap_province_food = {
-	value = pp_tavern_levels_feeding_province
-}
-
-# Location scope: Tavern levels whose meals cover all the province eats (the figure the monthly Stored Food
-# refresh keeps; 0 before the first refresh of a new game).
-pp_tavern_levels_feeding_province = {
+# Location scope: Tavern levels whose meals cover what the province's people eat who do not live off their own
+# plots (province variable pp_sf_guests, kept by the monthly Stored Food refresh; 0 before the first one).
+pp_tavern_levels_for_guests = {
 	value = 0
 	if = {
-		limit = { province ?= { has_variable = pp_sf_cons } }
-		province ?= { add = var:pp_sf_cons }
-		divide = 32
+		limit = { province ?= { has_variable = pp_sf_guests } }
+		province ?= { add = var:pp_sf_guests }
+		divide = { value = 32 multiply = pp_tavern_pe_factor }
+		ceiling = yes
 	}
 }
 

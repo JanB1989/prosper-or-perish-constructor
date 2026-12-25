@@ -3,6 +3,10 @@
 # pp_tav_on (province) marks a province that carries pp_tavern_service. The location variable pp_tav_d (+100) keeps
 # the last step for the Food Subsidies refund.
 pp_tavern_throughput = {
+	# what the Tavern's guests eat a month (2026-12-25, Jan: subsistence peasants must not be feedable by the Tavern):
+	# all the province eats less what its subsistence peasants eat, both summed in the refresh's own walk ([stored_food]
+	# walk_sums, locals + 100). Never 0, because a variable at 0 reads as unset. The Tavern's maximum level reads it.
+	set_variable = { name = pp_sf_guests value = { value = local_var:pp_stored_food_consumption subtract = local_var:pp_sf_subs_eat min = 0.01 } }
 	# the store's real change, averaged over 24 months (Jan's averaging trick): what the store gained or lost from one
 	# refresh to the next, so decay, occupation and everything else count (2026-12-15 evening; until then production +
 	# consumption, which left out decay and read +9 % of eating where stores stood still: London at 1.7 months never

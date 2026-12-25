@@ -30,6 +30,16 @@ pp_wb_levels_bund = {
 	negative = "gfx/interface/icons/buildings/irrigation_systems.dds"
 }
 
+pp_wb_levels_double_cropped_fields = {
+	positive = "gfx/interface/icons/buildings/irrigated_fields.dds"
+	negative = "gfx/interface/icons/buildings/irrigated_fields.dds"
+}
+
+pp_wb_levels_double_rice_paddies = {
+	positive = "gfx/interface/icons/buildings/paddy_water_control.dds"
+	negative = "gfx/interface/icons/buildings/paddy_water_control.dds"
+}
+
 pp_wb_levels_field_drainage = {
 	positive = "gfx/interface/icons/buildings/irrigation_systems.dds"
 	negative = "gfx/interface/icons/buildings/irrigation_systems.dds"
@@ -50,9 +60,19 @@ pp_wb_levels_field_management_improved = {
 	negative = "gfx/interface/icons/buildings/field_management.dds"
 }
 
+pp_wb_levels_garden_fields = {
+	positive = "gfx/interface/icons/buildings/irrigated_fields.dds"
+	negative = "gfx/interface/icons/buildings/irrigated_fields.dds"
+}
+
 pp_wb_levels_incamisana = {
 	positive = "gfx/interface/icons/buildings/irrigation_systems.dds"
 	negative = "gfx/interface/icons/buildings/irrigation_systems.dds"
+}
+
+pp_wb_levels_irrigated_fields = {
+	positive = "gfx/interface/icons/buildings/irrigated_fields.dds"
+	negative = "gfx/interface/icons/buildings/irrigated_fields.dds"
 }
 
 pp_wb_levels_irrigation_systems = {
@@ -88,4 +108,9 @@ pp_wb_levels_polders = {
 pp_wb_levels_qanats = {
 	positive = "gfx/interface/icons/buildings/irrigation_systems.dds"
 	negative = "gfx/interface/icons/buildings/irrigation_systems.dds"
+}
+
+pp_wb_levels_winter_cropped_paddies = {
+	positive = "gfx/interface/icons/buildings/paddy_water_control.dds"
+	negative = "gfx/interface/icons/buildings/paddy_water_control.dds"
 }

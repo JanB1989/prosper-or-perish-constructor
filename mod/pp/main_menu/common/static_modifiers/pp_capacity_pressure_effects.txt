@@ -114,13 +114,23 @@ TRY_REPLACE:overpopulation = {
 	pp_land_overpopulation = 1
 	cap_maximum_population_growth_at_zero = no
 	local_pop_demotion_speed_modifier = 1
-	# 2026-11-29, Jan: -0.25 -> -0.75; run 0f0a5482: Aden 380k people on land for 74k kept drawing migrants.
-	local_migration_attraction = -0.75
+	# 2026-12-25, Jan: people leave places that outgrow their land. -0.75 -> -10 (vanilla -25): a place sends migrants only
+	# while its attraction is below its market's mean. Open jobs weigh +1.5 per 1,000 jobs up to +6, so a town that is
+	# short of hands still draws people until it stands about 60 % over its land; idle people pull that way themselves,
+	# because only subsistence peasants use up land. -0.25 until 2026-11-29 (Aden: 380k people on land for 74k).
+	local_migration_attraction = -10
+	# Serfs may leave overused land too (2026-12-25; elsewhere they are bound unless the realm leans to free subjects,
+	# auto_modifiers/pp_free_movement.txt). The engine applies a yes/no line at any strength.
+	local_peasants_migration_allowed = yes
 	local_migration_speed = 0.0025
 	local_disease_resistance = -0.03
-	# Scaled by the share over capacity: 0.25 (was 0.5) so far-over-capacity outliers are not starved out by a linear
-	# penalty; the food sim (2026-10-01) kept every band near capacity unchanged.
-	local_peasants_food_consumption = 0.25
+	# Scaled by the share over capacity: the plots shrink, so the same family has less to spare. 0.25 -> 0.5 (2026-12-25,
+	# Jan; 0.5 until 2026-10-01): by 1837 a third of the world's people lived on land twice as full as it can feed.
+	# Fed people always grow; crowded land feeds fewer of them.
+	local_peasants_food_consumption = 0.5
+	# Subsistence peasants are poor guests (2026-12-25, Jan: a Tavern must not feed them): the house earns less where
+	# the land is overused, so it stops serving at a lower store.
+	local_pp_tavern_sales_output_modifier = -0.25
 	# local_population_growth = -0.0015
 	local_mercenaries_modifier = 0.5
 }

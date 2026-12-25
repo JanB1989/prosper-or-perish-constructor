@@ -45,7 +45,7 @@ Its sibling for market membership is linked in `market_rulebook.md`.
 | `raw_material_relative_price` | +0.05 | relative price of the RGO good (can be negative) |
 | `abundant_free_land` | +2.0 | 1 − pop/capacity when pop/capacity < 0.1 and pop < 10k |
 | `available_free_land` | +1.0 | ≈ 1 − pop/capacity otherwise, while below capacity |
-| `overpopulation` | −0.25 | max(0, pop/capacity − 1) |
+| `overpopulation` | −10 (−0.25 until 2026-11-29, −0.75 until 2026-12-25); also lets peasants of serf realms leave | max(0, pop/capacity − 1) |
 | `province_starving` | −7.5 | province starving |
 | `positive_province_food_growth` (EU5 1.3); EU5 1.4: the Stored Food modifier `pp_stored_food` | +0.045 | stored food in years (cap 2), applied as the modifier's size |
 | `capital` / `province_capital` / `market_center` | +0.025 / +0.01 / +0.025 | 1 |

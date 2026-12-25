@@ -4440,7 +4440,7 @@
  MODIFIER_TYPE_DESC_pp_cg_land_works_9_price_cost_modifier: "Changes the price of [ShowBuildingTypeName('field_management')|e]. An estate pays what the crown saves, as long as it is content and has the gold."
  pp_cg_land_works_10_price: "Land Improvement X"
  MODIFIER_TYPE_NAME_pp_cg_land_works_10_price_cost_modifier: "Land Improvement Cost X"
- MODIFIER_TYPE_DESC_pp_cg_land_works_10_price_cost_modifier: "Changes the price of [ShowBuildingTypeName('field_management_convertible')|e]. An estate pays what the crown saves, as long as it is content and has the gold."
+ MODIFIER_TYPE_DESC_pp_cg_land_works_10_price_cost_modifier: "Changes the price of [ShowBuildingTypeName('double_cropped_fields')|e], [ShowBuildingTypeName('field_management_convertible')|e], [ShowBuildingTypeName('winter_cropped_paddies')|e]. An estate pays what the crown saves, as long as it is content and has the gold."
  pp_cg_land_works_11_price: "Land Improvement XI"
  MODIFIER_TYPE_NAME_pp_cg_land_works_11_price_cost_modifier: "Land Improvement Cost XI"
  MODIFIER_TYPE_DESC_pp_cg_land_works_11_price_cost_modifier: "Changes the price of [ShowBuildingTypeName('jiangnan_canal_network')|e]. An estate pays what the crown saves, as long as it is content and has the gold."
@@ -4449,7 +4449,7 @@
  MODIFIER_TYPE_DESC_pp_cg_land_works_12_price_cost_modifier: "Changes the price of [ShowBuildingTypeName('aqueduct_system')|e]. An estate pays what the crown saves, as long as it is content and has the gold."
  pp_cg_land_works_13_price: "Land Improvement XIII"
  MODIFIER_TYPE_NAME_pp_cg_land_works_13_price_cost_modifier: "Land Improvement Cost XIII"
- MODIFIER_TYPE_DESC_pp_cg_land_works_13_price_cost_modifier: "Changes the price of [ShowBuildingTypeName('field_management_improved')|e], [ShowBuildingTypeName('khmer_baray')|e]. An estate pays what the crown saves, as long as it is content and has the gold."
+ MODIFIER_TYPE_DESC_pp_cg_land_works_13_price_cost_modifier: "Changes the price of [ShowBuildingTypeName('double_rice_paddies')|e], [ShowBuildingTypeName('field_management_improved')|e], [ShowBuildingTypeName('garden_fields')|e], [ShowBuildingTypeName('khmer_baray')|e]. An estate pays what the crown saves, as long as it is content and has the gold."
  pp_cg_land_works_14_price: "Land Improvement XIV"
  MODIFIER_TYPE_NAME_pp_cg_land_works_14_price_cost_modifier: "Land Improvement Cost XIV"
  MODIFIER_TYPE_DESC_pp_cg_land_works_14_price_cost_modifier: "Changes the price of [ShowBuildingTypeName('jiangnan_hill_terraces')|e]. An estate pays what the crown saves, as long as it is content and has the gold."
@@ -4896,7 +4896,7 @@
  MODIFIER_TYPE_NAME_pp_cg_show_hospitals_clergy: "Care of the Sick Cost, Paid by the Clergy"
  MODIFIER_TYPE_DESC_pp_cg_show_hospitals_clergy: "#T Buildings#!\n[ShowBuildingTypeName('darussifa')|e], [ShowBuildingTypeName('fortress_church')|e], [ShowBuildingTypeName('hospital')|e], [ShowBuildingTypeName('incamisana')|e], [ShowBuildingTypeName('lazaretto')|e], [ShowBuildingTypeName('ribat')|e].\n\nThe Clergy pay this share when a level is ordered: all of it while they are content and have gold to spare, less as either runs low.\n\n#T The Clergy now#!\nPurse: @gold! #V [GetPlayer.MakeScope.ScriptValue('pp_cp_clergy_purse')|0]#!\nSatisfaction: #V [GetPlayer.MakeScope.ScriptValue('pp_cp_clergy_satisfaction')|0%]#!\nPaying: #V [GetPlayer.MakeScope.ScriptValue('pp_cp_clergy_share')|0%]#! of this share"
  MODIFIER_TYPE_NAME_pp_cg_show_land_works_nobles: "Land Improvement Cost, Paid by the Nobles"
- MODIFIER_TYPE_DESC_pp_cg_show_land_works_nobles: "#T Buildings#!\n[ShowBuildingTypeName('aqueduct_system')|e], [ShowBuildingTypeName('bund')|e], [ShowBuildingTypeName('field_drainage')|e], [ShowBuildingTypeName('field_management')|e], [ShowBuildingTypeName('field_management_convertible')|e], [ShowBuildingTypeName('field_management_improved')|e], [ShowBuildingTypeName('irrigated_fields')|e], [ShowBuildingTypeName('irrigation_systems')|e], [ShowBuildingTypeName('jiangnan_canal_network')|e], [ShowBuildingTypeName('jiangnan_hill_terraces')|e], [ShowBuildingTypeName('khmer_baray')|e], [ShowBuildingTypeName('land_clearance')|e], [ShowBuildingTypeName('paddy_water_control')|e], [ShowBuildingTypeName('polders')|e], [ShowBuildingTypeName('qanats')|e], [ShowBuildingTypeName('terraces')|e], [ShowBuildingTypeName('windmill')|e].\n\nThe Nobles pay this share when a level is ordered: all of it while they are content and have gold to spare, less as either runs low.\n\n#T The Nobles now#!\nPurse: @gold! #V [GetPlayer.MakeScope.ScriptValue('pp_cp_nobles_purse')|0]#!\nSatisfaction: #V [GetPlayer.MakeScope.ScriptValue('pp_cp_nobles_satisfaction')|0%]#!\nPaying: #V [GetPlayer.MakeScope.ScriptValue('pp_cp_nobles_share')|0%]#! of this share"
+ MODIFIER_TYPE_DESC_pp_cg_show_land_works_nobles: "#T Buildings#!\n[ShowBuildingTypeName('aqueduct_system')|e], [ShowBuildingTypeName('bund')|e], [ShowBuildingTypeName('double_cropped_fields')|e], [ShowBuildingTypeName('double_rice_paddies')|e], [ShowBuildingTypeName('field_drainage')|e], [ShowBuildingTypeName('field_management')|e], [ShowBuildingTypeName('field_management_convertible')|e], [ShowBuildingTypeName('field_management_improved')|e], [ShowBuildingTypeName('garden_fields')|e], [ShowBuildingTypeName('irrigated_fields')|e], [ShowBuildingTypeName('irrigation_systems')|e], [ShowBuildingTypeName('jiangnan_canal_network')|e], [ShowBuildingTypeName('jiangnan_hill_terraces')|e], [ShowBuildingTypeName('khmer_baray')|e], [ShowBuildingTypeName('land_clearance')|e], [ShowBuildingTypeName('paddy_water_control')|e], [ShowBuildingTypeName('polders')|e], [ShowBuildingTypeName('qanats')|e], [ShowBuildingTypeName('terraces')|e], [ShowBuildingTypeName('windmill')|e], [ShowBuildingTypeName('winter_cropped_paddies')|e].\n\nThe Nobles pay this share when a level is ordered: all of it while they are content and have gold to spare, less as either runs low.\n\n#T The Nobles now#!\nPurse: @gold! #V [GetPlayer.MakeScope.ScriptValue('pp_cp_nobles_purse')|0]#!\nSatisfaction: #V [GetPlayer.MakeScope.ScriptValue('pp_cp_nobles_satisfaction')|0%]#!\nPaying: #V [GetPlayer.MakeScope.ScriptValue('pp_cp_nobles_share')|0%]#! of this share"
  MODIFIER_TYPE_NAME_pp_cg_show_learned_crafts_burghers: "Paper, Print and Dye Works Cost, Paid by the Burghers"
  MODIFIER_TYPE_DESC_pp_cg_show_learned_crafts_burghers: "#T Buildings#!\n[ShowBuildingTypeName('apothecary')|e], [ShowBuildingTypeName('dyes_guild')|e], [ShowBuildingTypeName('dyes_workshop')|e], [ShowBuildingTypeName('dyesworks')|e], [ShowBuildingTypeName('paper_guild')|e], [ShowBuildingTypeName('paper_manufactory')|e], [ShowBuildingTypeName('paper_workshop')|e], [ShowBuildingTypeName('perfumery')|e], [ShowBuildingTypeName('printing_manufactory')|e], [ShowBuildingTypeName('printing_press_shop')|e].\n\nThe Burghers pay this share when a level is ordered: all of it while they are content and have gold to spare, less as either runs low.\n\n#T The Burghers now#!\nPurse: @gold! #V [GetPlayer.MakeScope.ScriptValue('pp_cp_burghers_purse')|0]#!\nSatisfaction: #V [GetPlayer.MakeScope.ScriptValue('pp_cp_burghers_satisfaction')|0%]#!\nPaying: #V [GetPlayer.MakeScope.ScriptValue('pp_cp_burghers_share')|0%]#! of this share"
  MODIFIER_TYPE_NAME_pp_cg_show_military_nobles: "Army Works Cost, Paid by the Nobles"
@@ -13363,6 +13363,26 @@ PP_BUILDING_MAINTENANCE_RULE_ACTIVE: ""
   irrigated_fields_desc: "Leveled fields, low earthen bunds, feeder channels and small sluices retain and control water throughout the crop cycle, whether the crop is rice, wheat or vegetables."
   pp_irrigated_fields_price: "[ShowBuildingTypeName('irrigated_fields')|e] Price"
 # <<< eu5-building-pipeline:irrigated_fields:localization
+ # pp_irrigated_fields_tier1_l_english.yml
+
+# >>> eu5-building-pipeline:double_cropped_fields:localization
+  double_cropped_fields_slot_0: "Upkeep"
+  pp_double_cropped_fields_upkeep: "Village Upkeep"
+  pp_double_cropped_fields_upkeep_desc: "Village labour keeps the channels clear and turns the field around between the two harvests."
+  double_cropped_fields: "Double-Cropped Fields"
+  double_cropped_fields_desc: "Winter wheat, beans or oilseed follow the summer crop on the same watered field, and vetch and bean straw ploughed in between keep the soil strong enough to bear both. Building it converts a level of [ShowBuildingTypeName('irrigated_fields')|e]."
+  pp_double_cropped_fields_price: "[ShowBuildingTypeName('double_cropped_fields')|e] Price"
+# <<< eu5-building-pipeline:double_cropped_fields:localization
+ # pp_irrigated_fields_tier2_l_english.yml
+
+# >>> eu5-building-pipeline:garden_fields:localization
+  garden_fields_slot_0: "Upkeep"
+  pp_garden_fields_upkeep: "Village Upkeep"
+  pp_garden_fields_upkeep_desc: "Village labour waters, hoes and feeds the beds all year round."
+  garden_fields: "Garden Fields"
+  garden_fields_desc: "Fields worked like gardens: small beds watered from wells and channels, three or four crops overlapping through the year, every plant hoed and fed by hand with night soil, bean cake or dried fish. Few lands on earth feed so many people from an acre. Building it converts a level of [ShowBuildingTypeName('double_cropped_fields')|e]."
+  pp_garden_fields_price: "[ShowBuildingTypeName('garden_fields')|e] Price"
+# <<< eu5-building-pipeline:garden_fields:localization
  # pp_irrigation_systems_l_english.yml
 
 # >>> eu5-building-pipeline:irrigation_systems:localization
@@ -15762,6 +15782,14 @@ PP_BUILDING_MAINTENANCE_RULE_ACTIVE: ""
   MODIFIER_TYPE_NAME_pp_sugar_plantation_price_cost_modifier: "[ShowBuildingTypeName('sugar_plantation')|e] Cost"
   MODIFIER_TYPE_DESC_pp_tobacco_plantation_price_cost_modifier: "Affects the cost of building [ShowBuildingTypeName('tobacco_plantation')|e]."
   MODIFIER_TYPE_NAME_pp_tobacco_plantation_price_cost_modifier: "[ShowBuildingTypeName('tobacco_plantation')|e] Cost"
+  MODIFIER_TYPE_DESC_pp_double_cropped_fields_price_cost_modifier: "Affects the cost of building [ShowBuildingTypeName('double_cropped_fields')|e]."
+  MODIFIER_TYPE_NAME_pp_double_cropped_fields_price_cost_modifier: "[ShowBuildingTypeName('double_cropped_fields')|e] Cost"
+  MODIFIER_TYPE_DESC_pp_double_rice_paddies_price_cost_modifier: "Affects the cost of building [ShowBuildingTypeName('double_rice_paddies')|e]."
+  MODIFIER_TYPE_NAME_pp_double_rice_paddies_price_cost_modifier: "[ShowBuildingTypeName('double_rice_paddies')|e] Cost"
+  MODIFIER_TYPE_DESC_pp_garden_fields_price_cost_modifier: "Affects the cost of building [ShowBuildingTypeName('garden_fields')|e]."
+  MODIFIER_TYPE_NAME_pp_garden_fields_price_cost_modifier: "[ShowBuildingTypeName('garden_fields')|e] Cost"
+  MODIFIER_TYPE_DESC_pp_winter_cropped_paddies_price_cost_modifier: "Affects the cost of building [ShowBuildingTypeName('winter_cropped_paddies')|e]."
+  MODIFIER_TYPE_NAME_pp_winter_cropped_paddies_price_cost_modifier: "[ShowBuildingTypeName('winter_cropped_paddies')|e] Cost"
  # pp_modifiers_l_english.yml
 STATIC_MODIFIER_NAME_pp_harder_ai_harder_modifier: "Harder AI Food Efficiency"
 STATIC_MODIFIER_NAME_pp_harder_ai_very_hard_modifier: "Very Hard AI Food Efficiency"
@@ -17121,6 +17149,26 @@ AUTO_MODIFIER_DESC_pp_continental_nation: "Few of our people live in [ports|e] o
   paddy_water_control_desc: "Sluices, feeder canals, dikes and water gates bring water onto the wet-rice fields and drain it off again at the right time of the crop. Village crews keep the channels open."
   pp_paddy_water_control_price: "[ShowBuildingTypeName('paddy_water_control')|e] Price"
 # <<< eu5-building-pipeline:paddy_water_control:localization
+ # pp_paddy_water_control_tier1_l_english.yml
+
+# >>> eu5-building-pipeline:winter_cropped_paddies:localization
+  winter_cropped_paddies_slot_0: "Upkeep"
+  pp_winter_cropped_paddies_upkeep: "Village Upkeep"
+  pp_winter_cropped_paddies_upkeep_desc: "Village labour drains the paddies in autumn and floods them again for the rice."
+  winter_cropped_paddies: "Winter-Cropped Paddies"
+  winter_cropped_paddies_desc: "Deeper drains let the paddies fall dry after the rice harvest, so milk vetch, wheat or rapeseed can stand on them through the winter. The vetch is ploughed in and feeds the next rice. Building it converts a level of [ShowBuildingTypeName('paddy_water_control')|e]."
+  pp_winter_cropped_paddies_price: "[ShowBuildingTypeName('winter_cropped_paddies')|e] Price"
+# <<< eu5-building-pipeline:winter_cropped_paddies:localization
+ # pp_paddy_water_control_tier2_l_english.yml
+
+# >>> eu5-building-pipeline:double_rice_paddies:localization
+  double_rice_paddies_slot_0: "Upkeep"
+  pp_double_rice_paddies_upkeep: "Village Upkeep"
+  pp_double_rice_paddies_upkeep_desc: "Village labour raises the seedlings, works the pumps and sets the second rice."
+  double_rice_paddies: "Double-Rice Paddies"
+  double_rice_paddies_desc: "Early and late rice from the same paddy in one summer: seedlings wait in their beds while the first crop ripens, treadle pumps lift the water, and bean cake pays the soil back. Building it converts a level of [ShowBuildingTypeName('winter_cropped_paddies')|e]."
+  pp_double_rice_paddies_price: "[ShowBuildingTypeName('double_rice_paddies')|e] Price"
+# <<< eu5-building-pipeline:double_rice_paddies:localization
  # pp_paper_guild_l_english.yml
 
 # >>> eu5-building-pipeline:paper_guild:localization
@@ -19477,7 +19525,7 @@ PP_RGO_CHIP_HELP: "The raw material this [location|e] produces. Its natural [rgo
 
 # >>> eu5-building-pipeline:tavern:localization
   tavern: "Tavern"
-  tavern_desc: "Brings the trade good [ShowGoodsName('victuals')|e] into the province and turns them into [ShowGoodsName('pp_tavern_fare')|e]; every [province_capital|e] can build one. It works best where the province cannot grow enough food itself and victuals are cheap. It serves for as long as that pays, so the cheaper victuals are in its market, the fuller it keeps the province's store and the faster the province grows. With a [subsidy|e] it keeps serving where victuals no longer pay, up to the fastest growth the store has room for."
+  tavern_desc: "Brings the trade good [ShowGoodsName('victuals')|e] into the province and turns them into [ShowGoodsName('pp_tavern_fare')|e]; every [province_capital|e] can build one. Its guests are townsfolk, soldiers and hired hands, so it grows with them; [ShowPopTypeName('peasants')|e] who live off their own plots have no coin to spend there. It works best where the province cannot grow enough food itself and victuals are cheap. It serves for as long as that pays, so the cheaper victuals are in its market, the fuller it keeps the province's store and the faster the province grows. With a [subsidy|e] it keeps serving where victuals no longer pay, up to the fastest growth the store has room for."
   tavern_slot_0: "Serving"
   tavern_slot_1: "Takings"
   tavern_slot_2: "House Table"
@@ -20945,7 +20993,7 @@ PP_RGO_CHIP_HELP: "The raw material this [location|e] produces. Its natural [rgo
  PP_VM_CAP_THRESHOLD: "Established harbor trade"
  PP_VM_CAP_MINIMUM: "Minimum"
  PP_VM_CAP_MAXIMUM: "Upper limit"
- PP_VM_CAP_PROVINCE_FOOD: "Enough to feed the whole province"
+ PP_VM_CAP_GUESTS: "Enough for everyone but the subsistence [ShowPopTypeName('peasants')|e]"
  PP_VM_CAP_SITE_TAVERN: "Not a [province_capital|e]"
  PP_VM_CAP_SITE_YARD: "Not a [ShowBuildingTypeName('victualling_yard')|e] site, a [market_center|e] or on a great waterway"
  PP_VM_CAP_INLAND_MARKET: "Inland market centre"
@@ -21094,10 +21142,13 @@ PP_RGO_CHIP_HELP: "The raw material this [location|e] produces. Its natural [rgo
   BUILDING_LEVEL_WB_FERTILITY_VERY_HIGH: "Very High [ha1300_fertility|e]"
   BUILDING_LEVEL_WB_FERTILITY_VERY_LOW: "Very Low [ha1300_fertility|e]"
   BUILDING_LEVEL_WB_SHARED_BUND: "Used by [ShowBuildingTypeName('bund')|e]"
+  BUILDING_LEVEL_WB_SHARED_DOUBLE_CROPPED_FIELDS: "Used by [ShowBuildingTypeName('double_cropped_fields')|e]"
+  BUILDING_LEVEL_WB_SHARED_DOUBLE_RICE_PADDIES: "Used by [ShowBuildingTypeName('double_rice_paddies')|e]"
   BUILDING_LEVEL_WB_SHARED_FIELD_DRAINAGE: "Used by [ShowBuildingTypeName('field_drainage')|e]"
   BUILDING_LEVEL_WB_SHARED_FIELD_MANAGEMENT: "Used by [ShowBuildingTypeName('field_management')|e]"
   BUILDING_LEVEL_WB_SHARED_FIELD_MANAGEMENT_CONVERTIBLE: "Used by [ShowBuildingTypeName('field_management_convertible')|e]"
   BUILDING_LEVEL_WB_SHARED_FIELD_MANAGEMENT_IMPROVED: "Used by [ShowBuildingTypeName('field_management_improved')|e]"
+  BUILDING_LEVEL_WB_SHARED_GARDEN_FIELDS: "Used by [ShowBuildingTypeName('garden_fields')|e]"
   BUILDING_LEVEL_WB_SHARED_INCAMISANA: "Used by [ShowBuildingTypeName('incamisana')|e]"
   BUILDING_LEVEL_WB_SHARED_IRRIGATION_SYSTEMS: "Used by [ShowBuildingTypeName('irrigation_systems')|e]"
   BUILDING_LEVEL_WB_SHARED_JIANGNAN_CANAL_NETWORK: "Used by [ShowBuildingTypeName('jiangnan_canal_network')|e]"
@@ -21106,6 +21157,7 @@ PP_RGO_CHIP_HELP: "The raw material this [location|e] produces. Its natural [rgo
   BUILDING_LEVEL_WB_SHARED_PADDY_WATER_CONTROL: "Used by [ShowBuildingTypeName('paddy_water_control')|e]"
   BUILDING_LEVEL_WB_SHARED_POLDERS: "Used by [ShowBuildingTypeName('polders')|e]"
   BUILDING_LEVEL_WB_SHARED_QANATS: "Used by [ShowBuildingTypeName('qanats')|e]"
+  BUILDING_LEVEL_WB_SHARED_WINTER_CROPPED_PADDIES: "Used by [ShowBuildingTypeName('winter_cropped_paddies')|e]"
   BUILDING_LEVEL_WB_TOPOGRAPHY_ATOLL: "$atoll$ ([topography|e])"
   BUILDING_LEVEL_WB_TOPOGRAPHY_DELTAS: "$ha1300_topo_deltas$ ([topography|e])"
   BUILDING_LEVEL_WB_TOPOGRAPHY_FLOODPLAINS: "$ha1300_topo_floodplains$ ([topography|e])"
@@ -21137,11 +21189,15 @@ PP_RGO_CHIP_HELP: "The raw material this [location|e] produces. Its natural [rgo
   MODIFIER_TYPE_NAME_pp_wb_capacity_water_control: "[ShowBuildingTypeName('irrigation_systems')|e] Capacity"
   MODIFIER_TYPE_DESC_pp_wb_capacity_water_control: "How many levels of [ShowBuildingTypeName('irrigation_systems')|e] this [location|e] can hold. [ShowBuildingTypeName('qanats')|e], [ShowBuildingTypeName('bund')|e], [ShowBuildingTypeName('field_drainage')|e], [ShowBuildingTypeName('polders')|e], [ShowBuildingTypeName('khmer_baray')|e] and [ShowBuildingTypeName('incamisana')|e] share this limit."
   MODIFIER_TYPE_NAME_pp_wb_capacity_irrigated_fields: "[ShowBuildingTypeName('irrigated_fields')|e] Capacity"
-  MODIFIER_TYPE_DESC_pp_wb_capacity_irrigated_fields: "How many levels of [ShowBuildingTypeName('irrigated_fields')|e] this [location|e] can hold."
+  MODIFIER_TYPE_DESC_pp_wb_capacity_irrigated_fields: "How many levels of [ShowBuildingTypeName('irrigated_fields')|e] this [location|e] can hold. [ShowBuildingTypeName('double_cropped_fields')|e] and [ShowBuildingTypeName('garden_fields')|e] share this limit."
   MODIFIER_TYPE_NAME_pp_wb_capacity_paddy_water_control: "[ShowBuildingTypeName('paddy_water_control')|e] Capacity"
-  MODIFIER_TYPE_DESC_pp_wb_capacity_paddy_water_control: "How many levels of [ShowBuildingTypeName('paddy_water_control')|e] this [location|e] can hold. [ShowBuildingTypeName('jiangnan_canal_network')|e] share this limit."
+  MODIFIER_TYPE_DESC_pp_wb_capacity_paddy_water_control: "How many levels of [ShowBuildingTypeName('paddy_water_control')|e] this [location|e] can hold. [ShowBuildingTypeName('winter_cropped_paddies')|e], [ShowBuildingTypeName('double_rice_paddies')|e] and [ShowBuildingTypeName('jiangnan_canal_network')|e] share this limit."
   MODIFIER_TYPE_NAME_pp_wb_levels_bund: "Uses [ShowBuildingTypeName('irrigation_systems')|e] Capacity"
   MODIFIER_TYPE_DESC_pp_wb_levels_bund: "Each level of [ShowBuildingTypeName('bund')|e] takes one level of the [ShowBuildingTypeName('irrigation_systems')|e] Capacity it shares with related [buildings|e]."
+  MODIFIER_TYPE_NAME_pp_wb_levels_double_cropped_fields: "Uses [ShowBuildingTypeName('irrigated_fields')|e] Capacity"
+  MODIFIER_TYPE_DESC_pp_wb_levels_double_cropped_fields: "Each level of [ShowBuildingTypeName('double_cropped_fields')|e] takes one level of the [ShowBuildingTypeName('irrigated_fields')|e] Capacity it shares with related [buildings|e]."
+  MODIFIER_TYPE_NAME_pp_wb_levels_double_rice_paddies: "Uses [ShowBuildingTypeName('paddy_water_control')|e] Capacity"
+  MODIFIER_TYPE_DESC_pp_wb_levels_double_rice_paddies: "Each level of [ShowBuildingTypeName('double_rice_paddies')|e] takes one level of the [ShowBuildingTypeName('paddy_water_control')|e] Capacity it shares with related [buildings|e]."
   MODIFIER_TYPE_NAME_pp_wb_levels_field_drainage: "Uses [ShowBuildingTypeName('irrigation_systems')|e] Capacity"
   MODIFIER_TYPE_DESC_pp_wb_levels_field_drainage: "Each level of [ShowBuildingTypeName('field_drainage')|e] takes one level of the [ShowBuildingTypeName('irrigation_systems')|e] Capacity it shares with related [buildings|e]."
   MODIFIER_TYPE_NAME_pp_wb_levels_field_management: "Uses [ShowBuildingTypeName('field_management')|e] Capacity"
@@ -21150,8 +21206,12 @@ PP_RGO_CHIP_HELP: "The raw material this [location|e] produces. Its natural [rgo
   MODIFIER_TYPE_DESC_pp_wb_levels_field_management_convertible: "Each level of [ShowBuildingTypeName('field_management_convertible')|e] takes one level of the [ShowBuildingTypeName('field_management')|e] Capacity it shares with related [buildings|e]."
   MODIFIER_TYPE_NAME_pp_wb_levels_field_management_improved: "Uses [ShowBuildingTypeName('field_management')|e] Capacity"
   MODIFIER_TYPE_DESC_pp_wb_levels_field_management_improved: "Each level of [ShowBuildingTypeName('field_management_improved')|e] takes one level of the [ShowBuildingTypeName('field_management')|e] Capacity it shares with related [buildings|e]."
+  MODIFIER_TYPE_NAME_pp_wb_levels_garden_fields: "Uses [ShowBuildingTypeName('irrigated_fields')|e] Capacity"
+  MODIFIER_TYPE_DESC_pp_wb_levels_garden_fields: "Each level of [ShowBuildingTypeName('garden_fields')|e] takes one level of the [ShowBuildingTypeName('irrigated_fields')|e] Capacity it shares with related [buildings|e]."
   MODIFIER_TYPE_NAME_pp_wb_levels_incamisana: "Uses [ShowBuildingTypeName('irrigation_systems')|e] Capacity"
   MODIFIER_TYPE_DESC_pp_wb_levels_incamisana: "Each level of [ShowBuildingTypeName('incamisana')|e] takes one level of the [ShowBuildingTypeName('irrigation_systems')|e] Capacity it shares with related [buildings|e]."
+  MODIFIER_TYPE_NAME_pp_wb_levels_irrigated_fields: "Uses [ShowBuildingTypeName('irrigated_fields')|e] Capacity"
+  MODIFIER_TYPE_DESC_pp_wb_levels_irrigated_fields: "Each level of [ShowBuildingTypeName('irrigated_fields')|e] takes one level of the [ShowBuildingTypeName('irrigated_fields')|e] Capacity it shares with related [buildings|e]."
   MODIFIER_TYPE_NAME_pp_wb_levels_irrigation_systems: "Uses [ShowBuildingTypeName('irrigation_systems')|e] Capacity"
   MODIFIER_TYPE_DESC_pp_wb_levels_irrigation_systems: "Each level of [ShowBuildingTypeName('irrigation_systems')|e] takes one level of the [ShowBuildingTypeName('irrigation_systems')|e] Capacity it shares with related [buildings|e]."
   MODIFIER_TYPE_NAME_pp_wb_levels_jiangnan_canal_network: "Uses [ShowBuildingTypeName('paddy_water_control')|e] Capacity"
@@ -21166,6 +21226,8 @@ PP_RGO_CHIP_HELP: "The raw material this [location|e] produces. Its natural [rgo
   MODIFIER_TYPE_DESC_pp_wb_levels_polders: "Each level of [ShowBuildingTypeName('polders')|e] takes one level of the [ShowBuildingTypeName('irrigation_systems')|e] Capacity it shares with related [buildings|e]."
   MODIFIER_TYPE_NAME_pp_wb_levels_qanats: "Uses [ShowBuildingTypeName('irrigation_systems')|e] Capacity"
   MODIFIER_TYPE_DESC_pp_wb_levels_qanats: "Each level of [ShowBuildingTypeName('qanats')|e] takes one level of the [ShowBuildingTypeName('irrigation_systems')|e] Capacity it shares with related [buildings|e]."
+  MODIFIER_TYPE_NAME_pp_wb_levels_winter_cropped_paddies: "Uses [ShowBuildingTypeName('paddy_water_control')|e] Capacity"
+  MODIFIER_TYPE_DESC_pp_wb_levels_winter_cropped_paddies: "Each level of [ShowBuildingTypeName('winter_cropped_paddies')|e] takes one level of the [ShowBuildingTypeName('paddy_water_control')|e] Capacity it shares with related [buildings|e]."
  # pp_wb_cap_factor_l_english.yml
   MODIFIER_TYPE_NAME_pp_polders_cap_factor: "Larger [ShowBuildingTypeName('polders')|e] Works"
   MODIFIER_TYPE_DESC_pp_polders_cap_factor: "Each point lets every location of ours hold the room of its [ShowBuildingTypeName('polders')|e] once more."

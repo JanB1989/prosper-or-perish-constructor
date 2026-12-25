@@ -585,6 +585,8 @@ pp_cplan_no_room = {
 		AND = { scope:pp_cplan_btype = building_type:distillers_workshop pp_cplan_room_distillers_workshop < 1 }
 		AND = { scope:pp_cplan_btype = building_type:dock pp_cplan_room_dock < 1 }
 		AND = { scope:pp_cplan_btype = building_type:doges_palace pp_cplan_room_doges_palace < 1 }
+		AND = { scope:pp_cplan_btype = building_type:double_cropped_fields pp_cplan_room_double_cropped_fields < 1 }
+		AND = { scope:pp_cplan_btype = building_type:double_rice_paddies pp_cplan_room_double_rice_paddies < 1 }
 		AND = { scope:pp_cplan_btype = building_type:drift_net_fishery pp_cplan_room_drift_net_fishery < 1 }
 		AND = { scope:pp_cplan_btype = building_type:dry_dock pp_cplan_room_dry_dock < 1 }
 		AND = { scope:pp_cplan_btype = building_type:dun_fort pp_cplan_room_dun_fort < 1 }
@@ -640,6 +642,7 @@ pp_cplan_no_room = {
 		AND = { scope:pp_cplan_btype = building_type:galata pp_cplan_room_galata < 1 }
 		AND = { scope:pp_cplan_btype = building_type:galley_barracks pp_cplan_room_galley_barracks < 1 }
 		AND = { scope:pp_cplan_btype = building_type:gallowglass_sept pp_cplan_room_gallowglass_sept < 1 }
+		AND = { scope:pp_cplan_btype = building_type:garden_fields pp_cplan_room_garden_fields < 1 }
 		AND = { scope:pp_cplan_btype = building_type:gem_gravel_pit pp_cplan_room_gem_gravel_pit < 1 }
 		AND = { scope:pp_cplan_btype = building_type:gem_sluice pp_cplan_room_gem_sluice < 1 }
 		AND = { scope:pp_cplan_btype = building_type:general_archive_of_simancas pp_cplan_room_general_archive_of_simancas < 1 }
@@ -1080,6 +1083,7 @@ pp_cplan_no_room = {
 		AND = { scope:pp_cplan_btype = building_type:windmill pp_cplan_room_windmill < 1 }
 		AND = { scope:pp_cplan_btype = building_type:winery pp_cplan_room_winery < 1 }
 		AND = { scope:pp_cplan_btype = building_type:winery_manufactory pp_cplan_room_winery_manufactory < 1 }
+		AND = { scope:pp_cplan_btype = building_type:winter_cropped_paddies pp_cplan_room_winter_cropped_paddies < 1 }
 		AND = { scope:pp_cplan_btype = building_type:wisselbank pp_cplan_room_wisselbank < 1 }
 		AND = { scope:pp_cplan_btype = building_type:woodhenge_of_cahokia pp_cplan_room_woodhenge_of_cahokia < 1 }
 		AND = { scope:pp_cplan_btype = building_type:yakata pp_cplan_room_yakata < 1 }

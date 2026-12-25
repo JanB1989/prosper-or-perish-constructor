@@ -1,6 +1,12 @@
 version: 2
 tag: paddy_water_control
 footprint: capacity_source
+upgrade_chain:
+  family: paddy_water_control
+  tier: 0
+  previous: null
+  next: winter_cropped_paddies
+  unlock_advance: null
 building:
   key: paddy_water_control
   mode: CREATE

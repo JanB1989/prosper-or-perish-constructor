@@ -1,0 +1,10 @@
+﻿l_english:
+
+# >>> eu5-building-pipeline:winter_cropped_paddies:localization
+  winter_cropped_paddies_slot_0: "Upkeep"
+  pp_winter_cropped_paddies_upkeep: "Village Upkeep"
+  pp_winter_cropped_paddies_upkeep_desc: "Village labour drains the paddies in autumn and floods them again for the rice."
+  winter_cropped_paddies: "Winter-Cropped Paddies"
+  winter_cropped_paddies_desc: "Deeper drains let the paddies fall dry after the rice harvest, so milk vetch, wheat or rapeseed can stand on them through the winter. The vetch is ploughed in and feeds the next rice. Building it converts a level of [ShowBuildingTypeName('paddy_water_control')|e]."
+  pp_winter_cropped_paddies_price: "[ShowBuildingTypeName('winter_cropped_paddies')|e] Price"
+# <<< eu5-building-pipeline:winter_cropped_paddies:localization

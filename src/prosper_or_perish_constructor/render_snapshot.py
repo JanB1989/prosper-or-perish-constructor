@@ -22,6 +22,9 @@ from pathlib import Path
 STORE_RELATIVE = Path("artifacts") / "build" / "render_snapshot"
 MANIFEST = "manifest.json"
 SUFFIXES = frozenset({".txt", ".yml"})
+# Never render output, whatever changed while a render ran (a World Builder stage of another session, 2026-12-25: a kept
+# copy of the building caps took the caps of new buildings back out on every build).
+NOT_RENDERED = ("in_game/common/script_values/", "main_menu/setup/")
 
 
 def store_dir(repo: Path) -> Path:
@@ -41,7 +44,7 @@ def _manifest(store: Path) -> list[str]:
     path = store / MANIFEST
     if not path.is_file():
         return []
-    return list(json.loads(path.read_text(encoding="utf-8")))
+    return [r for r in json.loads(path.read_text(encoding="utf-8")) if not r.startswith(NOT_RENDERED)]
 
 
 def kept(store: Path) -> list[str]:
@@ -54,7 +57,8 @@ def record(mod_root: Path, store: Path, before: dict[str, str]) -> int:
     it). Files it kept earlier and did not change this time stay as they are: the render wrote the same text again
     only where a finalize had not changed it. Entries whose mod file is gone are dropped. Returns the files kept now."""
     after = tree_hashes(mod_root)
-    changed = [relative for relative, digest in after.items() if before.get(relative) != digest]
+    changed = [relative for relative, digest in after.items()
+               if before.get(relative) != digest and not relative.startswith(NOT_RENDERED)]
     for relative in changed:
         target = store / relative
         target.parent.mkdir(parents=True, exist_ok=True)

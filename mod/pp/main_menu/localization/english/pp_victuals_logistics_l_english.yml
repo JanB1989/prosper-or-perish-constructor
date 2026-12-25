@@ -14,7 +14,7 @@
  PP_VM_CAP_THRESHOLD: "Established harbor trade"
  PP_VM_CAP_MINIMUM: "Minimum"
  PP_VM_CAP_MAXIMUM: "Upper limit"
- PP_VM_CAP_PROVINCE_FOOD: "Enough to feed the whole province"
+ PP_VM_CAP_GUESTS: "Enough for everyone but the subsistence [ShowPopTypeName('peasants')|e]"
  PP_VM_CAP_SITE_TAVERN: "Not a [province_capital|e]"
  PP_VM_CAP_SITE_YARD: "Not a [ShowBuildingTypeName('victualling_yard')|e] site, a [market_center|e] or on a great waterway"
  PP_VM_CAP_INLAND_MARKET: "Inland market centre"

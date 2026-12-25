@@ -243,7 +243,7 @@ pp_land_fill_after_5 = { value = population divide = { value = pp_land_cap add =
 pp_land_food_5 = {
 	value = pp_land_over
 	subtract = { value = pp_land_fill_after_5 subtract = 1 min = 0 }
-	multiply = 0.25
+	multiply = 0.5
 	add = { value = 1 subtract = pp_land_fill_after_5 min = 0 subtract = pp_land_free multiply = 0.05 }
 	multiply = pp_subsistence_peasants
 	min = 0
@@ -267,7 +267,7 @@ pp_land_fill_after_7_5 = { value = population divide = { value = pp_land_cap add
 pp_land_food_7_5 = {
 	value = pp_land_over
 	subtract = { value = pp_land_fill_after_7_5 subtract = 1 min = 0 }
-	multiply = 0.25
+	multiply = 0.5
 	add = { value = 1 subtract = pp_land_fill_after_7_5 min = 0 subtract = pp_land_free multiply = 0.05 }
 	multiply = pp_subsistence_peasants
 	min = 0
@@ -291,7 +291,7 @@ pp_land_fill_after_10 = { value = population divide = { value = pp_land_cap add 
 pp_land_food_10 = {
 	value = pp_land_over
 	subtract = { value = pp_land_fill_after_10 subtract = 1 min = 0 }
-	multiply = 0.25
+	multiply = 0.5
 	add = { value = 1 subtract = pp_land_fill_after_10 min = 0 subtract = pp_land_free multiply = 0.05 }
 	multiply = pp_subsistence_peasants
 	min = 0
@@ -315,7 +315,7 @@ pp_land_fill_after_15 = { value = population divide = { value = pp_land_cap add 
 pp_land_food_15 = {
 	value = pp_land_over
 	subtract = { value = pp_land_fill_after_15 subtract = 1 min = 0 }
-	multiply = 0.25
+	multiply = 0.5
 	add = { value = 1 subtract = pp_land_fill_after_15 min = 0 subtract = pp_land_free multiply = 0.05 }
 	multiply = pp_subsistence_peasants
 	min = 0
@@ -339,7 +339,7 @@ pp_land_fill_after_20 = { value = population divide = { value = pp_land_cap add 
 pp_land_food_20 = {
 	value = pp_land_over
 	subtract = { value = pp_land_fill_after_20 subtract = 1 min = 0 }
-	multiply = 0.25
+	multiply = 0.5
 	add = { value = 1 subtract = pp_land_fill_after_20 min = 0 subtract = pp_land_free multiply = 0.05 }
 	multiply = pp_subsistence_peasants
 	min = 0
@@ -363,7 +363,7 @@ pp_land_fill_after_25 = { value = population divide = { value = pp_land_cap add 
 pp_land_food_25 = {
 	value = pp_land_over
 	subtract = { value = pp_land_fill_after_25 subtract = 1 min = 0 }
-	multiply = 0.25
+	multiply = 0.5
 	add = { value = 1 subtract = pp_land_fill_after_25 min = 0 subtract = pp_land_free multiply = 0.05 }
 	multiply = pp_subsistence_peasants
 	min = 0
@@ -387,7 +387,7 @@ pp_land_fill_after_30 = { value = population divide = { value = pp_land_cap add 
 pp_land_food_30 = {
 	value = pp_land_over
 	subtract = { value = pp_land_fill_after_30 subtract = 1 min = 0 }
-	multiply = 0.25
+	multiply = 0.5
 	add = { value = 1 subtract = pp_land_fill_after_30 min = 0 subtract = pp_land_free multiply = 0.05 }
 	multiply = pp_subsistence_peasants
 	min = 0
@@ -5108,6 +5108,61 @@ pp_pb_distillers_workshop = {
 	}
 }
 
+pp_pb_double_cropped_fields = {
+	value = 0
+	if = {
+		limit = { exists = market exists = owner }
+		if = { limit = { has_building = building_type:irrigated_fields } add = { value = pp_land_food_10 multiply = pp_pb_food_worth } add = { value = pp_land_farms_10 multiply = pp_land_farm_gold } }
+		else = { add = { value = pp_land_food_20 multiply = pp_pb_food_worth } add = { value = pp_land_farms_20 multiply = pp_land_farm_gold } }
+		multiply = 12
+		divide = {
+			value = 1
+			if = { limit = { has_building = building_type:double_cropped_fields } add = { value = "location_building_level(building_type:double_cropped_fields)" multiply = 0.059 } }
+			if = { limit = { has_building = building_type:irrigated_fields } add = { value = "location_building_level(building_type:irrigated_fields)" multiply = 0.059 } add = -0.4 }
+			min = 0.1
+		}
+		divide = {
+			value = 1
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_10 }
+			min = 0.25
+			multiply = 1680
+			multiply = pp_pb_price_std_village_construction
+		}
+		min = 0
+		max = 0.1
+		multiply = 2000
+	}
+}
+
+pp_pb_double_rice_paddies = {
+	value = 0
+	if = {
+		limit = { exists = market exists = owner }
+		if = { limit = { has_building = building_type:winter_cropped_paddies } add = { value = pp_land_food_10 multiply = pp_pb_food_worth } add = { value = pp_land_farms_10 multiply = pp_land_farm_gold } }
+		else_if = { limit = { has_building = building_type:paddy_water_control "location_building_level(building_type:paddy_water_control)" >= 2 } add = { value = pp_land_food_10 multiply = pp_pb_food_worth } add = { value = pp_land_farms_10 multiply = pp_land_farm_gold } }
+		else_if = { limit = { has_building = building_type:paddy_water_control } add = { value = pp_land_food_20 multiply = pp_pb_food_worth } add = { value = pp_land_farms_20 multiply = pp_land_farm_gold } }
+		else = { add = { value = pp_land_food_30 multiply = pp_pb_food_worth } add = { value = pp_land_farms_30 multiply = pp_land_farm_gold } }
+		multiply = 12
+		divide = {
+			value = 1
+			if = { limit = { has_building = building_type:double_rice_paddies } add = { value = "location_building_level(building_type:double_rice_paddies)" multiply = 0.059 } }
+			if = { limit = { has_building = building_type:winter_cropped_paddies } add = { value = "location_building_level(building_type:winter_cropped_paddies)" multiply = 0.059 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:paddy_water_control } add = { value = "location_building_level(building_type:paddy_water_control)" multiply = 0.059 } add = -0.2 }
+			min = 0.1
+		}
+		divide = {
+			value = 1
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_13 }
+			min = 0.25
+			multiply = 2430
+			multiply = pp_pb_price_std_village_construction
+		}
+		min = 0
+		max = 0.1
+		multiply = 2000
+	}
+}
+
 pp_pb_m_drift_net_fishery_1_1 = {
 	value = 0
 	add = { value = "market.market_price(goods:fish)" multiply = { value = modifier:local_fish_output_modifier add = 1 add = pp_production_efficiency_here owner ?= { add = modifier:global_fish_output_modifier } min = 0 } multiply = 0.103 }
@@ -7490,6 +7545,35 @@ pp_pb_furniture_workshop = {
 		max = 0.1
 		multiply = 2000
 		multiply = pp_bm_factor_furniture
+	}
+}
+
+pp_pb_garden_fields = {
+	value = 0
+	if = {
+		limit = { exists = market exists = owner }
+		if = { limit = { has_building = building_type:double_cropped_fields } add = { value = pp_land_food_10 multiply = pp_pb_food_worth } add = { value = pp_land_farms_10 multiply = pp_land_farm_gold } }
+		else_if = { limit = { has_building = building_type:irrigated_fields "location_building_level(building_type:irrigated_fields)" >= 2 } add = { value = pp_land_food_10 multiply = pp_pb_food_worth } add = { value = pp_land_farms_10 multiply = pp_land_farm_gold } }
+		else_if = { limit = { has_building = building_type:irrigated_fields } add = { value = pp_land_food_20 multiply = pp_pb_food_worth } add = { value = pp_land_farms_20 multiply = pp_land_farm_gold } }
+		else = { add = { value = pp_land_food_30 multiply = pp_pb_food_worth } add = { value = pp_land_farms_30 multiply = pp_land_farm_gold } }
+		multiply = 12
+		divide = {
+			value = 1
+			if = { limit = { has_building = building_type:garden_fields } add = { value = "location_building_level(building_type:garden_fields)" multiply = 0.059 } }
+			if = { limit = { has_building = building_type:double_cropped_fields } add = { value = "location_building_level(building_type:double_cropped_fields)" multiply = 0.059 } add = -0.4 }
+			else_if = { limit = { has_building = building_type:irrigated_fields } add = { value = "location_building_level(building_type:irrigated_fields)" multiply = 0.059 } add = -0.2 }
+			min = 0.1
+		}
+		divide = {
+			value = 1
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_13 }
+			min = 0.25
+			multiply = 2430
+			multiply = pp_pb_price_std_village_construction
+		}
+		min = 0
+		max = 0.1
+		multiply = 2000
 	}
 }
 
@@ -20383,6 +20467,32 @@ pp_pb_winery_manufactory = {
 			min = 0.25
 			multiply = 840
 			multiply = pp_pb_price_std_manufactory_construction
+		}
+		min = 0
+		max = 0.1
+		multiply = 2000
+	}
+}
+
+pp_pb_winter_cropped_paddies = {
+	value = 0
+	if = {
+		limit = { exists = market exists = owner }
+		if = { limit = { has_building = building_type:paddy_water_control } add = { value = pp_land_food_10 multiply = pp_pb_food_worth } add = { value = pp_land_farms_10 multiply = pp_land_farm_gold } }
+		else = { add = { value = pp_land_food_20 multiply = pp_pb_food_worth } add = { value = pp_land_farms_20 multiply = pp_land_farm_gold } }
+		multiply = 12
+		divide = {
+			value = 1
+			if = { limit = { has_building = building_type:winter_cropped_paddies } add = { value = "location_building_level(building_type:winter_cropped_paddies)" multiply = 0.059 } }
+			if = { limit = { has_building = building_type:paddy_water_control } add = { value = "location_building_level(building_type:paddy_water_control)" multiply = 0.059 } add = -0.4 }
+			min = 0.1
+		}
+		divide = {
+			value = 1
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_10 }
+			min = 0.25
+			multiply = 1680
+			multiply = pp_pb_price_std_village_construction
 		}
 		min = 0
 		max = 0.1

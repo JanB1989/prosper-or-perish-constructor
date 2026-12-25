@@ -3696,6 +3696,8 @@ REPLACE:pp_agricultural_manuals_advance = {
 	icon = dan_danish_agriculture
 	requires = sanitation_advance
 	global_peasants_food_consumption = -0.015
+	unlock_building = garden_fields
+	unlock_building = double_rice_paddies
 	ai_weight = { add = 300 }
 }
 
@@ -3712,6 +3714,8 @@ REPLACE:pp_green_manuring_advance = {
 	icon = fla_prospering_agriculture
 	requires = pharmacology_advance
 	global_peasants_food_consumption = -0.013
+	unlock_building = double_cropped_fields
+	unlock_building = winter_cropped_paddies
 	ai_weight = { add = 300 }
 }
 

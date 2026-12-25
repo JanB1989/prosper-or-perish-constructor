@@ -40,7 +40,7 @@ match = { pops = ["laborers"], goods = ["lumber", "tar", "fur", "ivory", "horses
 [groups.land_works]
 name = "Land Improvement"
 estate = "nobles"
-match = { names = ["field_drainage", "field_management", "field_management_convertible", "field_management_improved", "irrigated_fields", "irrigation_systems", "jiangnan_canal_network", "jiangnan_hill_terraces", "land_clearance", "paddy_water_control", "aqueduct_system", "bund", "polders", "qanats", "terraces", "khmer_baray", "windmill"] }
+match = { names = ["field_drainage", "field_management", "field_management_convertible", "field_management_improved", "irrigated_fields", "double_cropped_fields", "garden_fields", "winter_cropped_paddies", "double_rice_paddies", "irrigation_systems", "jiangnan_canal_network", "jiangnan_hill_terraces", "land_clearance", "paddy_water_control", "aqueduct_system", "bund", "polders", "qanats", "terraces", "khmer_baray", "windmill"] }
 
 [groups.carriers]
 name = "Carrier"

@@ -691,7 +691,7 @@ pp_cplan_btype_data = {
 		save_temporary_scope_value_as = { name = pp_cplan_ipl value = 0.054 }
 	}
 	else_if = {
-		limit = { OR = { scope:pp_cplan_btype = building_type:cookshop scope:pp_cplan_btype = building_type:field_management scope:pp_cplan_btype = building_type:field_management_convertible scope:pp_cplan_btype = building_type:field_management_improved scope:pp_cplan_btype = building_type:irrigated_fields scope:pp_cplan_btype = building_type:jiangnan_canal_network scope:pp_cplan_btype = building_type:jiangnan_hill_terraces scope:pp_cplan_btype = building_type:land_clearance scope:pp_cplan_btype = building_type:paddy_water_control scope:pp_cplan_btype = building_type:public_kitchen } }
+		limit = { OR = { scope:pp_cplan_btype = building_type:cookshop scope:pp_cplan_btype = building_type:double_cropped_fields scope:pp_cplan_btype = building_type:double_rice_paddies scope:pp_cplan_btype = building_type:field_management scope:pp_cplan_btype = building_type:field_management_convertible scope:pp_cplan_btype = building_type:field_management_improved scope:pp_cplan_btype = building_type:garden_fields scope:pp_cplan_btype = building_type:irrigated_fields scope:pp_cplan_btype = building_type:jiangnan_canal_network scope:pp_cplan_btype = building_type:jiangnan_hill_terraces scope:pp_cplan_btype = building_type:land_clearance scope:pp_cplan_btype = building_type:paddy_water_control scope:pp_cplan_btype = building_type:public_kitchen scope:pp_cplan_btype = building_type:winter_cropped_paddies } }
 		save_temporary_scope_value_as = { name = pp_cplan_ipl value = 0.059 }
 	}
 	else_if = {
@@ -1218,7 +1218,7 @@ pp_cplan_btype_data = {
 		save_temporary_scope_value_as = { name = pp_cplan_pf value = pp_cplan_cd_victuals_trade_construction } save_temporary_scope_value_as = { name = pp_cplan_gok value = 1 } if = { limit = { NOT = { pp_cplan_goods_here_victuals_trade_construction = yes } } save_temporary_scope_value_as = { name = pp_cplan_gok value = 0 } }
 	}
 	else_if = {
-		limit = { OR = { scope:pp_cplan_btype = building_type:bubu_building scope:pp_cplan_btype = building_type:bund scope:pp_cplan_btype = building_type:cattle_farm scope:pp_cplan_btype = building_type:debere_meshwae scope:pp_cplan_btype = building_type:elephant_hunting_grounds scope:pp_cplan_btype = building_type:eng_royal_forest scope:pp_cplan_btype = building_type:field_drainage scope:pp_cplan_btype = building_type:field_management scope:pp_cplan_btype = building_type:field_management_convertible scope:pp_cplan_btype = building_type:field_management_improved scope:pp_cplan_btype = building_type:fishing_village scope:pp_cplan_btype = building_type:forest_village scope:pp_cplan_btype = building_type:fulani_cattle_rearing_pen scope:pp_cplan_btype = building_type:irrigated_fields scope:pp_cplan_btype = building_type:irrigation_systems scope:pp_cplan_btype = building_type:jiangnan_canal_network scope:pp_cplan_btype = building_type:jiangnan_hill_terraces scope:pp_cplan_btype = building_type:land_clearance scope:pp_cplan_btype = building_type:legume_farm scope:pp_cplan_btype = building_type:maize_farm scope:pp_cplan_btype = building_type:market_village scope:pp_cplan_btype = building_type:miaphysite_monastery scope:pp_cplan_btype = building_type:millet_farm scope:pp_cplan_btype = building_type:ocean_fishery scope:pp_cplan_btype = building_type:olive_farm scope:pp_cplan_btype = building_type:orthodox_monastery scope:pp_cplan_btype = building_type:paddy_water_control scope:pp_cplan_btype = building_type:potato_farm scope:pp_cplan_btype = building_type:qanats scope:pp_cplan_btype = building_type:rice_farm scope:pp_cplan_btype = building_type:rural_clothmaker scope:pp_cplan_btype = building_type:rural_daywork_yard scope:pp_cplan_btype = building_type:rural_glassmaker scope:pp_cplan_btype = building_type:wheat_farm } }
+		limit = { OR = { scope:pp_cplan_btype = building_type:bubu_building scope:pp_cplan_btype = building_type:bund scope:pp_cplan_btype = building_type:cattle_farm scope:pp_cplan_btype = building_type:debere_meshwae scope:pp_cplan_btype = building_type:double_cropped_fields scope:pp_cplan_btype = building_type:double_rice_paddies scope:pp_cplan_btype = building_type:elephant_hunting_grounds scope:pp_cplan_btype = building_type:eng_royal_forest scope:pp_cplan_btype = building_type:field_drainage scope:pp_cplan_btype = building_type:field_management scope:pp_cplan_btype = building_type:field_management_convertible scope:pp_cplan_btype = building_type:field_management_improved scope:pp_cplan_btype = building_type:fishing_village scope:pp_cplan_btype = building_type:forest_village scope:pp_cplan_btype = building_type:fulani_cattle_rearing_pen scope:pp_cplan_btype = building_type:garden_fields scope:pp_cplan_btype = building_type:irrigated_fields scope:pp_cplan_btype = building_type:irrigation_systems scope:pp_cplan_btype = building_type:jiangnan_canal_network scope:pp_cplan_btype = building_type:jiangnan_hill_terraces scope:pp_cplan_btype = building_type:land_clearance scope:pp_cplan_btype = building_type:legume_farm scope:pp_cplan_btype = building_type:maize_farm scope:pp_cplan_btype = building_type:market_village scope:pp_cplan_btype = building_type:miaphysite_monastery scope:pp_cplan_btype = building_type:millet_farm scope:pp_cplan_btype = building_type:ocean_fishery scope:pp_cplan_btype = building_type:olive_farm scope:pp_cplan_btype = building_type:orthodox_monastery scope:pp_cplan_btype = building_type:paddy_water_control scope:pp_cplan_btype = building_type:potato_farm scope:pp_cplan_btype = building_type:qanats scope:pp_cplan_btype = building_type:rice_farm scope:pp_cplan_btype = building_type:rural_clothmaker scope:pp_cplan_btype = building_type:rural_daywork_yard scope:pp_cplan_btype = building_type:rural_glassmaker scope:pp_cplan_btype = building_type:wheat_farm scope:pp_cplan_btype = building_type:winter_cropped_paddies } }
 		save_temporary_scope_value_as = { name = pp_cplan_pf value = pp_cplan_cd_village_construction } save_temporary_scope_value_as = { name = pp_cplan_gok value = 1 } if = { limit = { NOT = { pp_cplan_goods_here_village_construction = yes } } save_temporary_scope_value_as = { name = pp_cplan_gok value = 0 } }
 	}
 	else_if = {
@@ -1310,11 +1310,33 @@ pp_cplan_try_improve_here = {
 		}
 	}
 	if = {
+		limit = { location_and_owner_can_build = { building_type = double_cropped_fields } pp_cplan_room_double_cropped_fields >= 1 NOT = { any_buildings_in_location = { building_type = building_type:double_cropped_fields building_levels_under_construction > 0 } } pp_cplan_imp_double_cropped_fields > var:pp_cplan_best }
+		if = {
+			limit = { pp_cplan_goods_here_village_construction = yes }
+			set_variable = { name = pp_cplan_best value = pp_cplan_imp_double_cropped_fields }
+			set_variable = { name = pp_cplan_pick value = 102 }
+		}
+		else = {
+			save_temporary_scope_value_as = { name = pp_cplan_ng value = 1 }
+		}
+	}
+	if = {
+		limit = { location_and_owner_can_build = { building_type = double_rice_paddies } pp_cplan_room_double_rice_paddies >= 1 NOT = { any_buildings_in_location = { building_type = building_type:double_rice_paddies building_levels_under_construction > 0 } } pp_cplan_imp_double_rice_paddies > var:pp_cplan_best }
+		if = {
+			limit = { pp_cplan_goods_here_village_construction = yes }
+			set_variable = { name = pp_cplan_best value = pp_cplan_imp_double_rice_paddies }
+			set_variable = { name = pp_cplan_pick value = 103 }
+		}
+		else = {
+			save_temporary_scope_value_as = { name = pp_cplan_ng value = 1 }
+		}
+	}
+	if = {
 		limit = { location_and_owner_can_build = { building_type = field_drainage } pp_cplan_room_field_drainage >= 1 NOT = { any_buildings_in_location = { building_type = building_type:field_drainage building_levels_under_construction > 0 } } pp_cplan_imp_field_drainage > var:pp_cplan_best }
 		if = {
 			limit = { pp_cplan_goods_here_village_construction = yes }
 			set_variable = { name = pp_cplan_best value = pp_cplan_imp_field_drainage }
-			set_variable = { name = pp_cplan_pick value = 102 }
+			set_variable = { name = pp_cplan_pick value = 104 }
 		}
 		else = {
 			save_temporary_scope_value_as = { name = pp_cplan_ng value = 1 }
@@ -1325,7 +1347,7 @@ pp_cplan_try_improve_here = {
 		if = {
 			limit = { pp_cplan_goods_here_village_construction = yes }
 			set_variable = { name = pp_cplan_best value = pp_cplan_imp_field_management }
-			set_variable = { name = pp_cplan_pick value = 103 }
+			set_variable = { name = pp_cplan_pick value = 105 }
 		}
 		else = {
 			save_temporary_scope_value_as = { name = pp_cplan_ng value = 1 }
@@ -1336,7 +1358,7 @@ pp_cplan_try_improve_here = {
 		if = {
 			limit = { pp_cplan_goods_here_village_construction = yes }
 			set_variable = { name = pp_cplan_best value = pp_cplan_imp_field_management_convertible }
-			set_variable = { name = pp_cplan_pick value = 104 }
+			set_variable = { name = pp_cplan_pick value = 106 }
 		}
 		else = {
 			save_temporary_scope_value_as = { name = pp_cplan_ng value = 1 }
@@ -1347,7 +1369,18 @@ pp_cplan_try_improve_here = {
 		if = {
 			limit = { pp_cplan_goods_here_village_construction = yes }
 			set_variable = { name = pp_cplan_best value = pp_cplan_imp_field_management_improved }
-			set_variable = { name = pp_cplan_pick value = 105 }
+			set_variable = { name = pp_cplan_pick value = 107 }
+		}
+		else = {
+			save_temporary_scope_value_as = { name = pp_cplan_ng value = 1 }
+		}
+	}
+	if = {
+		limit = { location_and_owner_can_build = { building_type = garden_fields } pp_cplan_room_garden_fields >= 1 NOT = { any_buildings_in_location = { building_type = building_type:garden_fields building_levels_under_construction > 0 } } pp_cplan_imp_garden_fields > var:pp_cplan_best }
+		if = {
+			limit = { pp_cplan_goods_here_village_construction = yes }
+			set_variable = { name = pp_cplan_best value = pp_cplan_imp_garden_fields }
+			set_variable = { name = pp_cplan_pick value = 108 }
 		}
 		else = {
 			save_temporary_scope_value_as = { name = pp_cplan_ng value = 1 }
@@ -1358,7 +1391,7 @@ pp_cplan_try_improve_here = {
 		if = {
 			limit = { pp_cplan_goods_here_incamisana_construction = yes }
 			set_variable = { name = pp_cplan_best value = pp_cplan_imp_incamisana }
-			set_variable = { name = pp_cplan_pick value = 106 }
+			set_variable = { name = pp_cplan_pick value = 109 }
 		}
 		else = {
 			save_temporary_scope_value_as = { name = pp_cplan_ng value = 1 }
@@ -1369,7 +1402,7 @@ pp_cplan_try_improve_here = {
 		if = {
 			limit = { pp_cplan_goods_here_village_construction = yes }
 			set_variable = { name = pp_cplan_best value = pp_cplan_imp_irrigated_fields }
-			set_variable = { name = pp_cplan_pick value = 107 }
+			set_variable = { name = pp_cplan_pick value = 110 }
 		}
 		else = {
 			save_temporary_scope_value_as = { name = pp_cplan_ng value = 1 }
@@ -1380,7 +1413,7 @@ pp_cplan_try_improve_here = {
 		if = {
 			limit = { pp_cplan_goods_here_village_construction = yes }
 			set_variable = { name = pp_cplan_best value = pp_cplan_imp_irrigation_systems }
-			set_variable = { name = pp_cplan_pick value = 108 }
+			set_variable = { name = pp_cplan_pick value = 111 }
 		}
 		else = {
 			save_temporary_scope_value_as = { name = pp_cplan_ng value = 1 }
@@ -1391,7 +1424,7 @@ pp_cplan_try_improve_here = {
 		if = {
 			limit = { pp_cplan_goods_here_village_construction = yes }
 			set_variable = { name = pp_cplan_best value = pp_cplan_imp_jiangnan_canal_network }
-			set_variable = { name = pp_cplan_pick value = 109 }
+			set_variable = { name = pp_cplan_pick value = 112 }
 		}
 		else = {
 			save_temporary_scope_value_as = { name = pp_cplan_ng value = 1 }
@@ -1402,7 +1435,7 @@ pp_cplan_try_improve_here = {
 		if = {
 			limit = { pp_cplan_goods_here_village_construction = yes }
 			set_variable = { name = pp_cplan_best value = pp_cplan_imp_jiangnan_hill_terraces }
-			set_variable = { name = pp_cplan_pick value = 110 }
+			set_variable = { name = pp_cplan_pick value = 113 }
 		}
 		else = {
 			save_temporary_scope_value_as = { name = pp_cplan_ng value = 1 }
@@ -1413,7 +1446,7 @@ pp_cplan_try_improve_here = {
 		if = {
 			limit = { pp_cplan_goods_here_khmer_baray_construction = yes }
 			set_variable = { name = pp_cplan_best value = pp_cplan_imp_khmer_baray }
-			set_variable = { name = pp_cplan_pick value = 111 }
+			set_variable = { name = pp_cplan_pick value = 114 }
 		}
 		else = {
 			save_temporary_scope_value_as = { name = pp_cplan_ng value = 1 }
@@ -1424,7 +1457,7 @@ pp_cplan_try_improve_here = {
 		if = {
 			limit = { pp_cplan_goods_here_village_construction = yes }
 			set_variable = { name = pp_cplan_best value = pp_cplan_imp_land_clearance }
-			set_variable = { name = pp_cplan_pick value = 112 }
+			set_variable = { name = pp_cplan_pick value = 115 }
 		}
 		else = {
 			save_temporary_scope_value_as = { name = pp_cplan_ng value = 1 }
@@ -1435,7 +1468,7 @@ pp_cplan_try_improve_here = {
 		if = {
 			limit = { pp_cplan_goods_here_village_construction = yes }
 			set_variable = { name = pp_cplan_best value = pp_cplan_imp_paddy_water_control }
-			set_variable = { name = pp_cplan_pick value = 113 }
+			set_variable = { name = pp_cplan_pick value = 116 }
 		}
 		else = {
 			save_temporary_scope_value_as = { name = pp_cplan_ng value = 1 }
@@ -1446,7 +1479,7 @@ pp_cplan_try_improve_here = {
 		if = {
 			limit = { pp_cplan_goods_here_polders_construction = yes }
 			set_variable = { name = pp_cplan_best value = pp_cplan_imp_polders }
-			set_variable = { name = pp_cplan_pick value = 114 }
+			set_variable = { name = pp_cplan_pick value = 117 }
 		}
 		else = {
 			save_temporary_scope_value_as = { name = pp_cplan_ng value = 1 }
@@ -1457,7 +1490,18 @@ pp_cplan_try_improve_here = {
 		if = {
 			limit = { pp_cplan_goods_here_village_construction = yes }
 			set_variable = { name = pp_cplan_best value = pp_cplan_imp_qanats }
-			set_variable = { name = pp_cplan_pick value = 115 }
+			set_variable = { name = pp_cplan_pick value = 118 }
+		}
+		else = {
+			save_temporary_scope_value_as = { name = pp_cplan_ng value = 1 }
+		}
+	}
+	if = {
+		limit = { location_and_owner_can_build = { building_type = winter_cropped_paddies } pp_cplan_room_winter_cropped_paddies >= 1 NOT = { any_buildings_in_location = { building_type = building_type:winter_cropped_paddies building_levels_under_construction > 0 } } pp_cplan_imp_winter_cropped_paddies > var:pp_cplan_best }
+		if = {
+			limit = { pp_cplan_goods_here_village_construction = yes }
+			set_variable = { name = pp_cplan_best value = pp_cplan_imp_winter_cropped_paddies }
+			set_variable = { name = pp_cplan_pick value = 119 }
 		}
 		else = {
 			save_temporary_scope_value_as = { name = pp_cplan_ng value = 1 }
@@ -1469,59 +1513,75 @@ pp_cplan_try_improve_here = {
 	}
 	if = {
 		limit = { var:pp_cplan_pick > 101.5 var:pp_cplan_pick < 102.5 }
-		pp_cplan_construct_cost = { type = field_drainage why = 106 ipl = 0.032 demand = village_construction cat = std }
+		pp_cplan_construct_cost = { type = double_cropped_fields why = 106 ipl = 0.059 demand = village_construction cat = std }
 	}
 	if = {
 		limit = { var:pp_cplan_pick > 102.5 var:pp_cplan_pick < 103.5 }
-		pp_cplan_construct_cost = { type = field_management why = 106 ipl = 0.059 demand = village_construction cat = std }
+		pp_cplan_construct_cost = { type = double_rice_paddies why = 106 ipl = 0.059 demand = village_construction cat = std }
 	}
 	if = {
 		limit = { var:pp_cplan_pick > 103.5 var:pp_cplan_pick < 104.5 }
-		pp_cplan_construct_cost = { type = field_management_convertible why = 106 ipl = 0.059 demand = village_construction cat = std }
+		pp_cplan_construct_cost = { type = field_drainage why = 106 ipl = 0.032 demand = village_construction cat = std }
 	}
 	if = {
 		limit = { var:pp_cplan_pick > 104.5 var:pp_cplan_pick < 105.5 }
-		pp_cplan_construct_cost = { type = field_management_improved why = 106 ipl = 0.059 demand = village_construction cat = std }
+		pp_cplan_construct_cost = { type = field_management why = 106 ipl = 0.059 demand = village_construction cat = std }
 	}
 	if = {
 		limit = { var:pp_cplan_pick > 105.5 var:pp_cplan_pick < 106.5 }
-		pp_cplan_construct_cost = { type = incamisana why = 106 ipl = 0.032 demand = incamisana_construction cat = std }
+		pp_cplan_construct_cost = { type = field_management_convertible why = 106 ipl = 0.059 demand = village_construction cat = std }
 	}
 	if = {
 		limit = { var:pp_cplan_pick > 106.5 var:pp_cplan_pick < 107.5 }
-		pp_cplan_construct_cost = { type = irrigated_fields why = 106 ipl = 0.059 demand = village_construction cat = std }
+		pp_cplan_construct_cost = { type = field_management_improved why = 106 ipl = 0.059 demand = village_construction cat = std }
 	}
 	if = {
 		limit = { var:pp_cplan_pick > 107.5 var:pp_cplan_pick < 108.5 }
-		pp_cplan_construct_cost = { type = irrigation_systems why = 106 ipl = 0.032 demand = village_construction cat = std }
+		pp_cplan_construct_cost = { type = garden_fields why = 106 ipl = 0.059 demand = village_construction cat = std }
 	}
 	if = {
 		limit = { var:pp_cplan_pick > 108.5 var:pp_cplan_pick < 109.5 }
-		pp_cplan_construct_cost = { type = jiangnan_canal_network why = 106 ipl = 0.059 demand = village_construction cat = std }
+		pp_cplan_construct_cost = { type = incamisana why = 106 ipl = 0.032 demand = incamisana_construction cat = std }
 	}
 	if = {
 		limit = { var:pp_cplan_pick > 109.5 var:pp_cplan_pick < 110.5 }
-		pp_cplan_construct_cost = { type = jiangnan_hill_terraces why = 106 ipl = 0.059 demand = village_construction cat = std }
+		pp_cplan_construct_cost = { type = irrigated_fields why = 106 ipl = 0.059 demand = village_construction cat = std }
 	}
 	if = {
 		limit = { var:pp_cplan_pick > 110.5 var:pp_cplan_pick < 111.5 }
-		pp_cplan_construct_cost = { type = khmer_baray why = 106 ipl = 0.032 demand = khmer_baray_construction cat = std }
+		pp_cplan_construct_cost = { type = irrigation_systems why = 106 ipl = 0.032 demand = village_construction cat = std }
 	}
 	if = {
 		limit = { var:pp_cplan_pick > 111.5 var:pp_cplan_pick < 112.5 }
-		pp_cplan_construct_cost = { type = land_clearance why = 106 ipl = 0.059 demand = village_construction cat = std }
+		pp_cplan_construct_cost = { type = jiangnan_canal_network why = 106 ipl = 0.059 demand = village_construction cat = std }
 	}
 	if = {
 		limit = { var:pp_cplan_pick > 112.5 var:pp_cplan_pick < 113.5 }
-		pp_cplan_construct_cost = { type = paddy_water_control why = 106 ipl = 0.059 demand = village_construction cat = std }
+		pp_cplan_construct_cost = { type = jiangnan_hill_terraces why = 106 ipl = 0.059 demand = village_construction cat = std }
 	}
 	if = {
 		limit = { var:pp_cplan_pick > 113.5 var:pp_cplan_pick < 114.5 }
-		pp_cplan_construct_cost = { type = polders why = 106 ipl = 0.032 demand = polders_construction cat = std }
+		pp_cplan_construct_cost = { type = khmer_baray why = 106 ipl = 0.032 demand = khmer_baray_construction cat = std }
 	}
 	if = {
 		limit = { var:pp_cplan_pick > 114.5 var:pp_cplan_pick < 115.5 }
+		pp_cplan_construct_cost = { type = land_clearance why = 106 ipl = 0.059 demand = village_construction cat = std }
+	}
+	if = {
+		limit = { var:pp_cplan_pick > 115.5 var:pp_cplan_pick < 116.5 }
+		pp_cplan_construct_cost = { type = paddy_water_control why = 106 ipl = 0.059 demand = village_construction cat = std }
+	}
+	if = {
+		limit = { var:pp_cplan_pick > 116.5 var:pp_cplan_pick < 117.5 }
+		pp_cplan_construct_cost = { type = polders why = 106 ipl = 0.032 demand = polders_construction cat = std }
+	}
+	if = {
+		limit = { var:pp_cplan_pick > 117.5 var:pp_cplan_pick < 118.5 }
 		pp_cplan_construct_cost = { type = qanats why = 106 ipl = 0.032 demand = village_construction cat = std }
+	}
+	if = {
+		limit = { var:pp_cplan_pick > 118.5 var:pp_cplan_pick < 119.5 }
+		pp_cplan_construct_cost = { type = winter_cropped_paddies why = 106 ipl = 0.059 demand = village_construction cat = std }
 	}
 	if = {
 		limit = { var:pp_cplan_pick < 100.5 scope:pp_cplan_ng > 0.5 }

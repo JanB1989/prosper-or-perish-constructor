@@ -1,6 +1,12 @@
 version: 2
 tag: irrigated_fields
 footprint: capacity_source
+upgrade_chain:
+  family: irrigated_fields
+  tier: 0
+  previous: null
+  next: double_cropped_fields
+  unlock_advance: null
 building:
   key: irrigated_fields
   mode: CREATE
@@ -39,6 +45,7 @@ building:
 
     raw_modifier = {
       local_population_capacity = 10
+      pp_wb_levels_irrigated_fields = 1
       free_building_levels = 0.5
       local_monthly_development = 0.00024
     }

@@ -65,7 +65,7 @@ def test_price_pass_carries_the_same_factor() -> None:
     config = tier_lines.load_config(PROJECT)
     text = (MOD / "in_game/common/prices/zz_pp_building_price_stockpile.txt").read_text(encoding="utf-8-sig")
     rows = re.findall(r"(?m)^TRY_INJECT:(\w+) = \{ gold = (\d+) \} # ([\d.]+) (.*)$", text)
-    assert len(rows) == 75
+    assert len(rows) == 79
     for key, gold, old, rest in rows:
         # age steps x1.7 instead of x2 (2026-12-10): the age 3-6 keys name their extra factor after the old value
         step = re.search(r" x([\d.]+) age step$", rest.rstrip())

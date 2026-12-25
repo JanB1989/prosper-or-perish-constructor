@@ -573,6 +573,14 @@ pp_cplan_country_upgrade_building = {
 			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = iron_mine_deep demand = manufactory_construction ipl = 0.045 cat = std } }
 		}
 		else_if = {
+			limit = { building_type = building_type:irrigated_fields scope:pp_cplan_country = { can_build_building = building_type:double_cropped_fields } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = double_cropped_fields demand = village_construction ipl = 0.059 cat = std } }
+		}
+		else_if = {
+			limit = { building_type = building_type:double_cropped_fields scope:pp_cplan_country = { can_build_building = building_type:garden_fields } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = garden_fields demand = village_construction ipl = 0.059 cat = std } }
+		}
+		else_if = {
 			limit = { building_type = building_type:lead_mine scope:pp_cplan_country = { can_build_building = building_type:lead_mine_bole_smelting } }
 			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = lead_mine_bole_smelting demand = manufactory_construction ipl = 0.045 cat = std } }
 		}
@@ -723,6 +731,14 @@ pp_cplan_country_upgrade_building = {
 		else_if = {
 			limit = { building_type = building_type:olive_farm scope:pp_cplan_country = { can_build_building = building_type:olive_model_farm } }
 			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = olive_model_farm demand = workshop_construction ipl = 0.027 cat = std } }
+		}
+		else_if = {
+			limit = { building_type = building_type:paddy_water_control scope:pp_cplan_country = { can_build_building = building_type:winter_cropped_paddies } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = winter_cropped_paddies demand = village_construction ipl = 0.059 cat = std } }
+		}
+		else_if = {
+			limit = { building_type = building_type:winter_cropped_paddies scope:pp_cplan_country = { can_build_building = building_type:double_rice_paddies } }
+			scope:pp_cplan_up_site = { pp_cplan_country_upgrade_to = { type = double_rice_paddies demand = village_construction ipl = 0.059 cat = std } }
 		}
 		else_if = {
 			limit = { building_type = building_type:pepper_garden scope:pp_cplan_country = { can_build_building = building_type:managed_pepper_garden } }

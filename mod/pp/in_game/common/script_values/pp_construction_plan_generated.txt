@@ -4691,6 +4691,26 @@ pp_cplan_imp_bund = {
 		min = 1
 	}
 }
+pp_cplan_imp_double_cropped_fields = {
+	value = 20000
+	divide = {
+		value = "location_building_level(building_type:double_cropped_fields)"
+		multiply = 0.059
+		add = 1
+		multiply = building_type:double_cropped_fields.building_base_cost_in_gold
+		min = 1
+	}
+}
+pp_cplan_imp_double_rice_paddies = {
+	value = 30000
+	divide = {
+		value = "location_building_level(building_type:double_rice_paddies)"
+		multiply = 0.059
+		add = 1
+		multiply = building_type:double_rice_paddies.building_base_cost_in_gold
+		min = 1
+	}
+}
 pp_cplan_imp_field_drainage = {
 	value = 5000
 	divide = {
@@ -4728,6 +4748,16 @@ pp_cplan_imp_field_management_improved = {
 		multiply = 0.059
 		add = 1
 		multiply = building_type:field_management_improved.building_base_cost_in_gold
+		min = 1
+	}
+}
+pp_cplan_imp_garden_fields = {
+	value = 30000
+	divide = {
+		value = "location_building_level(building_type:garden_fields)"
+		multiply = 0.059
+		add = 1
+		multiply = building_type:garden_fields.building_base_cost_in_gold
 		min = 1
 	}
 }
@@ -4828,6 +4858,16 @@ pp_cplan_imp_qanats = {
 		multiply = 0.032
 		add = 1
 		multiply = building_type:qanats.building_base_cost_in_gold
+		min = 1
+	}
+}
+pp_cplan_imp_winter_cropped_paddies = {
+	value = 20000
+	divide = {
+		value = "location_building_level(building_type:winter_cropped_paddies)"
+		multiply = 0.059
+		add = 1
+		multiply = building_type:winter_cropped_paddies.building_base_cost_in_gold
 		min = 1
 	}
 }
@@ -27454,6 +27494,14 @@ pp_cplan_room_doges_palace = {
 	value = 1
 	subtract = "location_building_level(building_type:doges_palace)"
 }
+pp_cplan_room_double_cropped_fields = {
+	value = pp_wb_cap_double_cropped_fields
+	subtract = "location_building_level(building_type:double_cropped_fields)"
+}
+pp_cplan_room_double_rice_paddies = {
+	value = pp_wb_cap_double_rice_paddies
+	subtract = "location_building_level(building_type:double_rice_paddies)"
+}
 pp_cplan_room_drift_net_fishery = {
 	value = fish_capacity_max_drift_net_fishery
 	subtract = "location_building_level(building_type:drift_net_fishery)"
@@ -27691,6 +27739,10 @@ pp_cplan_room_galley_barracks = {
 pp_cplan_room_gallowglass_sept = {
 	value = guild_max_level
 	subtract = "location_building_level(building_type:gallowglass_sept)"
+}
+pp_cplan_room_garden_fields = {
+	value = pp_wb_cap_garden_fields
+	subtract = "location_building_level(building_type:garden_fields)"
 }
 pp_cplan_room_gem_gravel_pit = {
 	value = rural_building_cap_site_gems_age_1
@@ -29478,6 +29530,10 @@ pp_cplan_room_winery = {
 pp_cplan_room_winery_manufactory = {
 	value = manufactory_max_level
 	subtract = "location_building_level(building_type:winery_manufactory)"
+}
+pp_cplan_room_winter_cropped_paddies = {
+	value = pp_wb_cap_winter_cropped_paddies
+	subtract = "location_building_level(building_type:winter_cropped_paddies)"
 }
 pp_cplan_room_wisselbank = {
 	value = 1

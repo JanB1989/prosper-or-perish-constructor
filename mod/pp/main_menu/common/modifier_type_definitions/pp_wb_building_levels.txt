@@ -44,6 +44,20 @@ pp_wb_levels_bund = {
 	}
 }
 
+pp_wb_levels_double_cropped_fields = {
+	decimals = 0
+	game_data = {
+		category = location
+	}
+}
+
+pp_wb_levels_double_rice_paddies = {
+	decimals = 0
+	game_data = {
+		category = location
+	}
+}
+
 pp_wb_levels_field_drainage = {
 	decimals = 0
 	game_data = {
@@ -72,7 +86,21 @@ pp_wb_levels_field_management_improved = {
 	}
 }
 
+pp_wb_levels_garden_fields = {
+	decimals = 0
+	game_data = {
+		category = location
+	}
+}
+
 pp_wb_levels_incamisana = {
+	decimals = 0
+	game_data = {
+		category = location
+	}
+}
+
+pp_wb_levels_irrigated_fields = {
 	decimals = 0
 	game_data = {
 		category = location
@@ -122,6 +150,13 @@ pp_wb_levels_polders = {
 }
 
 pp_wb_levels_qanats = {
+	decimals = 0
+	game_data = {
+		category = location
+	}
+}
+
+pp_wb_levels_winter_cropped_paddies = {
 	decimals = 0
 	game_data = {
 		category = location

@@ -1059,6 +1059,8 @@ pp_pclose_never_type = {
 		building_type = building_type:distillers_guild
 		building_type = building_type:distillers_workshop
 		building_type = building_type:dock
+		building_type = building_type:double_cropped_fields
+		building_type = building_type:double_rice_paddies
 		building_type = building_type:drift_net_fishery
 		building_type = building_type:dry_dock
 		building_type = building_type:dye_plantation
@@ -1093,6 +1095,7 @@ pp_pclose_never_type = {
 		building_type = building_type:furniture_manufactory
 		building_type = building_type:furniture_mill
 		building_type = building_type:furniture_workshop
+		building_type = building_type:garden_fields
 		building_type = building_type:gem_gravel_pit
 		building_type = building_type:gem_sluice
 		building_type = building_type:glass_guild
@@ -1300,6 +1303,7 @@ pp_pclose_never_type = {
 		building_type = building_type:windmill
 		building_type = building_type:winery
 		building_type = building_type:winery_manufactory
+		building_type = building_type:winter_cropped_paddies
 		building_type = building_type:zhixian
 	}
 }

@@ -1,0 +1,10 @@
+﻿l_english:
+
+# >>> eu5-building-pipeline:double_rice_paddies:localization
+  double_rice_paddies_slot_0: "Upkeep"
+  pp_double_rice_paddies_upkeep: "Village Upkeep"
+  pp_double_rice_paddies_upkeep_desc: "Village labour raises the seedlings, works the pumps and sets the second rice."
+  double_rice_paddies: "Double-Rice Paddies"
+  double_rice_paddies_desc: "Early and late rice from the same paddy in one summer: seedlings wait in their beds while the first crop ripens, treadle pumps lift the water, and bean cake pays the soil back. Building it converts a level of [ShowBuildingTypeName('winter_cropped_paddies')|e]."
+  pp_double_rice_paddies_price: "[ShowBuildingTypeName('double_rice_paddies')|e] Price"
+# <<< eu5-building-pipeline:double_rice_paddies:localization

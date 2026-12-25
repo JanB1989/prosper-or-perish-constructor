@@ -63,6 +63,19 @@ def test_a_removed_file_stays_removed_and_an_unchanged_one_stays_kept(tmp_path: 
     assert rs.restore(mod, store) == 1
 
 
+def test_files_the_render_never_writes_are_neither_kept_nor_put_back(tmp_path: Path) -> None:
+    """2026-12-25: a kept copy of pp_wb_building_caps.txt took the caps of four new buildings back out on every build."""
+    mod, store = _mod(tmp_path)
+    before = rs.tree_hashes(mod)
+    caps = mod / "in_game/common/script_values/pp_wb_building_caps.txt"
+    caps.parent.mkdir(parents=True, exist_ok=True)
+    caps.write_text("old = 1\n", encoding="utf-8")
+    rs.record(mod, store, before)
+    assert "in_game/common/script_values/pp_wb_building_caps.txt" not in rs.kept(store)
+    (store / rs.MANIFEST).write_text('["in_game/common/script_values/pp_wb_building_caps.txt"]', encoding="utf-8")
+    assert rs.kept(store) == []
+
+
 def test_without_a_recorded_render_nothing_is_touched(tmp_path: Path) -> None:
     mod, store = _mod(tmp_path)
     assert rs.restore(mod, store) is None

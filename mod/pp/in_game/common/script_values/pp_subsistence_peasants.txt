@@ -7,3 +7,15 @@ pp_subsistence_peasants = {
 	value = "unemployed_pops_of_pop_type_in_location(pop_type:peasants)"
 	min = 0
 }
+
+# Location scope: what the subsistence peasants eat a month (2026-12-25): one food per 1,000 times the peasants' eating
+# modifiers here and in the country. The province's sum sizes the Tavern (scripted_effects/pp_tavern_throughput.txt).
+pp_subsistence_eating = {
+	value = pp_subsistence_peasants
+	multiply = {
+		value = 1
+		add = modifier:local_peasants_food_consumption
+		owner ?= { add = modifier:global_peasants_food_consumption }
+		min = 0
+	}
+}

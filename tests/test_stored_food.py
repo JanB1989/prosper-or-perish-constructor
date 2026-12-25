@@ -246,11 +246,13 @@ def test_refresh_picks_the_nearest_step_with_hysteresis() -> None:
             "\tset_local_variable = { name = pp_stored_food_production value = 100 }\n"
             "\tset_local_variable = { name = pp_sf_subs value = 100 }\n"
             "\tset_local_variable = { name = pp_sf_pop value = 100 }\n"
+            "\tset_local_variable = { name = pp_sf_subs_eat value = 100 }\n"
             "\tevery_location_in_province = {\n"
             "\t\tchange_local_variable = { name = pp_stored_food_consumption subtract = food_consumption }\n"
             "\t\tchange_local_variable = { name = pp_stored_food_production add = food_production }\n"
             "\t\tchange_local_variable = { name = pp_sf_subs add = pp_subsistence_peasants }\n"
             "\t\tchange_local_variable = { name = pp_sf_pop add = population }\n"
+            "\t\tchange_local_variable = { name = pp_sf_subs_eat add = pp_subsistence_eating }\n"
             "\t}") in effect
     # the payback weight's sums ride the same walk ([stored_food] walk_sums, 2026-12-17)
     payback = _read(MOD_ROOT / "in_game/common/scripted_effects/pp_payback_province.txt")

@@ -1,0 +1,10 @@
+﻿l_english:
+
+# >>> eu5-building-pipeline:double_cropped_fields:localization
+  double_cropped_fields_slot_0: "Upkeep"
+  pp_double_cropped_fields_upkeep: "Village Upkeep"
+  pp_double_cropped_fields_upkeep_desc: "Village labour keeps the channels clear and turns the field around between the two harvests."
+  double_cropped_fields: "Double-Cropped Fields"
+  double_cropped_fields_desc: "Winter wheat, beans or oilseed follow the summer crop on the same watered field, and vetch and bean straw ploughed in between keep the soil strong enough to bear both. Building it converts a level of [ShowBuildingTypeName('irrigated_fields')|e]."
+  pp_double_cropped_fields_price: "[ShowBuildingTypeName('double_cropped_fields')|e] Price"
+# <<< eu5-building-pipeline:double_cropped_fields:localization

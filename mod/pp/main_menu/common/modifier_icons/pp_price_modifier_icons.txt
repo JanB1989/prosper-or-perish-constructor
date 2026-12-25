@@ -484,6 +484,12 @@ pp_cotton_plantation_price_cost_modifier = {
 pp_distillers_guild_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
+pp_double_cropped_fields_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_double_rice_paddies_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
 pp_dyes_guild_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
@@ -530,6 +536,9 @@ pp_fruit_orchard_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
 pp_furniture_guild_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_garden_fields_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
 pp_gem_gravel_pit_price_cost_modifier = {
@@ -926,5 +935,8 @@ pp_winery_manufactory_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }
 pp_winery_price_cost_modifier = {
+	positive = "gfx/interface/icons/modifier_types/_default.dds"
+}
+pp_winter_cropped_paddies_price_cost_modifier = {
 	positive = "gfx/interface/icons/modifier_types/_default.dds"
 }

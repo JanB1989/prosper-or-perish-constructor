@@ -1299,13 +1299,7 @@ pp_wb_queued_pp_wb_cap_polders = {
 	}
 }
 
-pp_wb_cap_irrigated_fields = {
-	add = pp_wb_cap_irrigated_fields_terms
-	if = { limit = { pp_wb_cap_irrigated_fields_terms >= 0.799 pp_wb_cap_irrigated_fields_terms < 1 } min = { desc = "BUILDING_LEVEL_WB_FIRST_LEVEL" value = 1 } }
-	if = { limit = { development > 8 pp_wb_cap_irrigated_fields_terms > 8 } max = { desc = "BUILDING_LEVEL_WB_MAXIMUM" value = 8 } }
-}
-
-pp_wb_cap_irrigated_fields_terms = {
+pp_wb_cap_irrigated_fields_shared = {
 	add = {
 		desc = "BUILDING_LEVEL_WB_BASE"
 		value = 2.8
@@ -1515,14 +1509,118 @@ pp_wb_cap_irrigated_fields_terms = {
 	}
 	add = {
 		desc = "BUILDING_LEVEL_WB_DEVELOPMENT"
-		value = this.pp_wb_cap_irrigated_fields_terms_building_level_wb_development
+		value = this.pp_wb_cap_irrigated_fields_shared_building_level_wb_development
 	}
 }
 
-# Tooltip helpers of pp_wb_cap_irrigated_fields_terms (cap_tooltips.py): each is one row of the cap, read through this.
-pp_wb_cap_irrigated_fields_terms_building_level_wb_development = {
+# Tooltip helpers of pp_wb_cap_irrigated_fields_shared (cap_tooltips.py): each is one row of the cap, read through this.
+pp_wb_cap_irrigated_fields_shared_building_level_wb_development = {
 	value = development
 	multiply = 0.025
+}
+
+pp_wb_cap_irrigated_fields = {
+	add = pp_wb_cap_irrigated_fields_shared
+	if = { limit = { pp_wb_cap_irrigated_fields_shared >= 0.799 pp_wb_cap_irrigated_fields_shared < 1 } min = { desc = "BUILDING_LEVEL_WB_FIRST_LEVEL" value = 1 } }
+	if = { limit = { development > 8 pp_wb_cap_irrigated_fields_shared > 8 } max = { desc = "BUILDING_LEVEL_WB_MAXIMUM" value = 8 } }
+	if = { limit = { pp_wb_standing_double_cropped_fields > 0 } subtract = {
+		desc = "BUILDING_LEVEL_WB_SHARED_DOUBLE_CROPPED_FIELDS"
+		value = this.pp_wb_cap_irrigated_fields_building_level_wb_shared_double_cropped_
+	} }
+	if = { limit = { pp_wb_standing_garden_fields > 0 } subtract = {
+		desc = "BUILDING_LEVEL_WB_SHARED_GARDEN_FIELDS"
+		value = this.pp_wb_cap_irrigated_fields_building_level_wb_shared_garden_fields
+	} }
+	if = { limit = { pp_wb_queued_pp_wb_cap_irrigated_fields > 0 } subtract = {
+		desc = "BUILDING_LEVEL_WB_QUEUED"
+		value = this.pp_wb_cap_irrigated_fields_building_level_wb_queued
+	} }
+	if = { limit = { OR = { pp_wb_standing_double_cropped_fields > 0 pp_wb_standing_garden_fields > 0 pp_wb_queued_pp_wb_cap_irrigated_fields > 0 } pp_wb_cap_irrigated_fields_open < 0 } min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 } }
+}
+
+# Tooltip helpers of pp_wb_cap_irrigated_fields (cap_tooltips.py): each is one row of the cap, read through this.
+pp_wb_cap_irrigated_fields_building_level_wb_shared_double_cropped_ = {
+	value = pp_wb_standing_double_cropped_fields
+}
+
+pp_wb_cap_irrigated_fields_building_level_wb_shared_garden_fields = {
+	value = pp_wb_standing_garden_fields
+}
+
+pp_wb_cap_irrigated_fields_building_level_wb_queued = {
+	value = pp_wb_queued_pp_wb_cap_irrigated_fields
+}
+
+pp_wb_cap_irrigated_fields_open = {
+	value = pp_wb_cap_irrigated_fields_shared
+	max = 8
+	subtract = pp_wb_standing_double_cropped_fields
+	subtract = pp_wb_standing_garden_fields
+	subtract = pp_wb_queued_pp_wb_cap_irrigated_fields
+}
+
+pp_wb_queued_pp_wb_cap_irrigated_fields = {
+	value = 0
+	if = {
+		limit = { num_civil_constructions > 0 }
+		every_buildings_in_location = {
+			limit = { building_levels_under_construction >= 1 OR = { building_type = building_type:double_cropped_fields building_type = building_type:garden_fields } }
+			add = 1 if = { limit = { building_levels_under_construction >= 2 } add = 1 } if = { limit = { building_levels_under_construction >= 3 } add = 1 } if = { limit = { building_levels_under_construction >= 4 } add = 1 } if = { limit = { building_levels_under_construction >= 5 } add = 1 }
+		}
+	}
+}
+
+pp_wb_cap_double_cropped_fields = {
+	add = pp_wb_cap_irrigated_fields_shared
+	if = { limit = { pp_wb_cap_irrigated_fields_shared >= 0.799 pp_wb_cap_irrigated_fields_shared < 1 } min = { desc = "BUILDING_LEVEL_WB_FIRST_LEVEL" value = 1 } }
+	if = { limit = { development > 8 pp_wb_cap_irrigated_fields_shared > 8 } max = { desc = "BUILDING_LEVEL_WB_MAXIMUM" value = 8 } }
+	if = { limit = { pp_wb_standing_garden_fields > 0 } subtract = {
+		desc = "BUILDING_LEVEL_WB_SHARED_GARDEN_FIELDS"
+		value = this.pp_wb_cap_double_cropped_fields_building_level_wb_shared_garden_fields
+	} }
+	if = { limit = { pp_wb_queued_pp_wb_cap_double_cropped_fields > 0 } subtract = {
+		desc = "BUILDING_LEVEL_WB_QUEUED"
+		value = this.pp_wb_cap_double_cropped_fields_building_level_wb_queued
+	} }
+	if = { limit = { OR = { pp_wb_standing_garden_fields > 0 pp_wb_queued_pp_wb_cap_double_cropped_fields > 0 } pp_wb_cap_double_cropped_fields_open < 0 } min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 } }
+}
+
+# Tooltip helpers of pp_wb_cap_double_cropped_fields (cap_tooltips.py): each is one row of the cap, read through this.
+pp_wb_cap_double_cropped_fields_building_level_wb_shared_garden_fields = {
+	value = pp_wb_standing_garden_fields
+}
+
+pp_wb_cap_double_cropped_fields_building_level_wb_queued = {
+	value = pp_wb_queued_pp_wb_cap_double_cropped_fields
+}
+
+pp_wb_cap_double_cropped_fields_open = {
+	value = pp_wb_cap_irrigated_fields_shared
+	max = 8
+	subtract = pp_wb_standing_garden_fields
+	subtract = pp_wb_queued_pp_wb_cap_double_cropped_fields
+}
+
+pp_wb_queued_pp_wb_cap_double_cropped_fields = {
+	value = 0
+	if = {
+		limit = { num_civil_constructions > 0 }
+		every_buildings_in_location = {
+			limit = { building_levels_under_construction >= 1 OR = { building_type = building_type:garden_fields } }
+			add = 1 if = { limit = { building_levels_under_construction >= 2 } add = 1 } if = { limit = { building_levels_under_construction >= 3 } add = 1 } if = { limit = { building_levels_under_construction >= 4 } add = 1 } if = { limit = { building_levels_under_construction >= 5 } add = 1 }
+		}
+	}
+}
+
+pp_wb_cap_garden_fields = {
+	add = pp_wb_cap_irrigated_fields_shared
+	if = { limit = { pp_wb_cap_irrigated_fields_shared >= 0.799 pp_wb_cap_irrigated_fields_shared < 1 } min = { desc = "BUILDING_LEVEL_WB_FIRST_LEVEL" value = 1 } }
+	if = { limit = { development > 8 pp_wb_cap_irrigated_fields_shared > 8 } max = { desc = "BUILDING_LEVEL_WB_MAXIMUM" value = 8 } }
+}
+
+pp_wb_cap_garden_fields_open = {
+	value = pp_wb_cap_irrigated_fields_shared
+	max = 8
 }
 
 pp_wb_cap_paddy_water_control_shared = {
@@ -1749,6 +1847,14 @@ pp_wb_cap_paddy_water_control = {
 	add = pp_wb_cap_paddy_water_control_shared
 	if = { limit = { pp_wb_cap_paddy_water_control_shared >= 0.799 pp_wb_cap_paddy_water_control_shared < 1 } min = { desc = "BUILDING_LEVEL_WB_FIRST_LEVEL" value = 1 } }
 	if = { limit = { development > 8 pp_wb_cap_paddy_water_control_shared > 8 } max = { desc = "BUILDING_LEVEL_WB_MAXIMUM" value = 8 } }
+	if = { limit = { pp_wb_standing_winter_cropped_paddies > 0 } subtract = {
+		desc = "BUILDING_LEVEL_WB_SHARED_WINTER_CROPPED_PADDIES"
+		value = this.pp_wb_cap_paddy_water_control_building_level_wb_shared_winter_cropped_
+	} }
+	if = { limit = { pp_wb_standing_double_rice_paddies > 0 } subtract = {
+		desc = "BUILDING_LEVEL_WB_SHARED_DOUBLE_RICE_PADDIES"
+		value = this.pp_wb_cap_paddy_water_control_building_level_wb_shared_double_rice_pad
+	} }
 	if = { limit = { pp_wb_standing_jiangnan_canal_network > 0 } subtract = {
 		desc = "BUILDING_LEVEL_WB_SHARED_JIANGNAN_CANAL_NETWORK"
 		value = this.pp_wb_cap_paddy_water_control_building_level_wb_shared_jiangnan_canal_
@@ -1757,10 +1863,18 @@ pp_wb_cap_paddy_water_control = {
 		desc = "BUILDING_LEVEL_WB_QUEUED"
 		value = this.pp_wb_cap_paddy_water_control_building_level_wb_queued
 	} }
-	if = { limit = { OR = { pp_wb_standing_jiangnan_canal_network > 0 pp_wb_queued_pp_wb_cap_paddy_water_control > 0 } pp_wb_cap_paddy_water_control_open < 0 } min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 } }
+	if = { limit = { OR = { pp_wb_standing_winter_cropped_paddies > 0 pp_wb_standing_double_rice_paddies > 0 pp_wb_standing_jiangnan_canal_network > 0 pp_wb_queued_pp_wb_cap_paddy_water_control > 0 } pp_wb_cap_paddy_water_control_open < 0 } min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 } }
 }
 
 # Tooltip helpers of pp_wb_cap_paddy_water_control (cap_tooltips.py): each is one row of the cap, read through this.
+pp_wb_cap_paddy_water_control_building_level_wb_shared_winter_cropped_ = {
+	value = pp_wb_standing_winter_cropped_paddies
+}
+
+pp_wb_cap_paddy_water_control_building_level_wb_shared_double_rice_pad = {
+	value = pp_wb_standing_double_rice_paddies
+}
+
 pp_wb_cap_paddy_water_control_building_level_wb_shared_jiangnan_canal_ = {
 	value = pp_wb_standing_jiangnan_canal_network
 }
@@ -1772,11 +1886,106 @@ pp_wb_cap_paddy_water_control_building_level_wb_queued = {
 pp_wb_cap_paddy_water_control_open = {
 	value = pp_wb_cap_paddy_water_control_shared
 	max = 8
+	subtract = pp_wb_standing_winter_cropped_paddies
+	subtract = pp_wb_standing_double_rice_paddies
 	subtract = pp_wb_standing_jiangnan_canal_network
 	subtract = pp_wb_queued_pp_wb_cap_paddy_water_control
 }
 
 pp_wb_queued_pp_wb_cap_paddy_water_control = {
+	value = 0
+	if = {
+		limit = { num_civil_constructions > 0 }
+		every_buildings_in_location = {
+			limit = { building_levels_under_construction >= 1 OR = { building_type = building_type:winter_cropped_paddies building_type = building_type:double_rice_paddies building_type = building_type:jiangnan_canal_network } }
+			add = 1 if = { limit = { building_levels_under_construction >= 2 } add = 1 } if = { limit = { building_levels_under_construction >= 3 } add = 1 } if = { limit = { building_levels_under_construction >= 4 } add = 1 } if = { limit = { building_levels_under_construction >= 5 } add = 1 }
+		}
+	}
+}
+
+pp_wb_cap_winter_cropped_paddies = {
+	add = pp_wb_cap_paddy_water_control_shared
+	if = { limit = { pp_wb_cap_paddy_water_control_shared >= 0.799 pp_wb_cap_paddy_water_control_shared < 1 } min = { desc = "BUILDING_LEVEL_WB_FIRST_LEVEL" value = 1 } }
+	if = { limit = { development > 8 pp_wb_cap_paddy_water_control_shared > 8 } max = { desc = "BUILDING_LEVEL_WB_MAXIMUM" value = 8 } }
+	if = { limit = { pp_wb_standing_double_rice_paddies > 0 } subtract = {
+		desc = "BUILDING_LEVEL_WB_SHARED_DOUBLE_RICE_PADDIES"
+		value = this.pp_wb_cap_winter_cropped_paddies_building_level_wb_shared_double_rice_pad
+	} }
+	if = { limit = { pp_wb_standing_jiangnan_canal_network > 0 } subtract = {
+		desc = "BUILDING_LEVEL_WB_SHARED_JIANGNAN_CANAL_NETWORK"
+		value = this.pp_wb_cap_winter_cropped_paddies_building_level_wb_shared_jiangnan_canal_
+	} }
+	if = { limit = { pp_wb_queued_pp_wb_cap_winter_cropped_paddies > 0 } subtract = {
+		desc = "BUILDING_LEVEL_WB_QUEUED"
+		value = this.pp_wb_cap_winter_cropped_paddies_building_level_wb_queued
+	} }
+	if = { limit = { OR = { pp_wb_standing_double_rice_paddies > 0 pp_wb_standing_jiangnan_canal_network > 0 pp_wb_queued_pp_wb_cap_winter_cropped_paddies > 0 } pp_wb_cap_winter_cropped_paddies_open < 0 } min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 } }
+}
+
+# Tooltip helpers of pp_wb_cap_winter_cropped_paddies (cap_tooltips.py): each is one row of the cap, read through this.
+pp_wb_cap_winter_cropped_paddies_building_level_wb_shared_double_rice_pad = {
+	value = pp_wb_standing_double_rice_paddies
+}
+
+pp_wb_cap_winter_cropped_paddies_building_level_wb_shared_jiangnan_canal_ = {
+	value = pp_wb_standing_jiangnan_canal_network
+}
+
+pp_wb_cap_winter_cropped_paddies_building_level_wb_queued = {
+	value = pp_wb_queued_pp_wb_cap_winter_cropped_paddies
+}
+
+pp_wb_cap_winter_cropped_paddies_open = {
+	value = pp_wb_cap_paddy_water_control_shared
+	max = 8
+	subtract = pp_wb_standing_double_rice_paddies
+	subtract = pp_wb_standing_jiangnan_canal_network
+	subtract = pp_wb_queued_pp_wb_cap_winter_cropped_paddies
+}
+
+pp_wb_queued_pp_wb_cap_winter_cropped_paddies = {
+	value = 0
+	if = {
+		limit = { num_civil_constructions > 0 }
+		every_buildings_in_location = {
+			limit = { building_levels_under_construction >= 1 OR = { building_type = building_type:double_rice_paddies building_type = building_type:jiangnan_canal_network } }
+			add = 1 if = { limit = { building_levels_under_construction >= 2 } add = 1 } if = { limit = { building_levels_under_construction >= 3 } add = 1 } if = { limit = { building_levels_under_construction >= 4 } add = 1 } if = { limit = { building_levels_under_construction >= 5 } add = 1 }
+		}
+	}
+}
+
+pp_wb_cap_double_rice_paddies = {
+	add = pp_wb_cap_paddy_water_control_shared
+	if = { limit = { pp_wb_cap_paddy_water_control_shared >= 0.799 pp_wb_cap_paddy_water_control_shared < 1 } min = { desc = "BUILDING_LEVEL_WB_FIRST_LEVEL" value = 1 } }
+	if = { limit = { development > 8 pp_wb_cap_paddy_water_control_shared > 8 } max = { desc = "BUILDING_LEVEL_WB_MAXIMUM" value = 8 } }
+	if = { limit = { pp_wb_standing_jiangnan_canal_network > 0 } subtract = {
+		desc = "BUILDING_LEVEL_WB_SHARED_JIANGNAN_CANAL_NETWORK"
+		value = this.pp_wb_cap_double_rice_paddies_building_level_wb_shared_jiangnan_canal_
+	} }
+	if = { limit = { pp_wb_queued_pp_wb_cap_double_rice_paddies > 0 } subtract = {
+		desc = "BUILDING_LEVEL_WB_QUEUED"
+		value = this.pp_wb_cap_double_rice_paddies_building_level_wb_queued
+	} }
+	if = { limit = { OR = { pp_wb_standing_jiangnan_canal_network > 0 pp_wb_queued_pp_wb_cap_double_rice_paddies > 0 } pp_wb_cap_double_rice_paddies_open < 0 } min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 } }
+}
+
+# Tooltip helpers of pp_wb_cap_double_rice_paddies (cap_tooltips.py): each is one row of the cap, read through this.
+pp_wb_cap_double_rice_paddies_building_level_wb_shared_jiangnan_canal_ = {
+	value = pp_wb_standing_jiangnan_canal_network
+}
+
+pp_wb_cap_double_rice_paddies_building_level_wb_queued = {
+	value = pp_wb_queued_pp_wb_cap_double_rice_paddies
+}
+
+pp_wb_cap_double_rice_paddies_open = {
+	value = pp_wb_cap_paddy_water_control_shared
+	max = 8
+	subtract = pp_wb_standing_jiangnan_canal_network
+	subtract = pp_wb_queued_pp_wb_cap_double_rice_paddies
+}
+
+pp_wb_queued_pp_wb_cap_double_rice_paddies = {
 	value = 0
 	if = {
 		limit = { num_civil_constructions > 0 }
@@ -1795,16 +2004,32 @@ pp_wb_cap_jiangnan_canal_network = {
 		desc = "BUILDING_LEVEL_WB_SHARED_PADDY_WATER_CONTROL"
 		value = this.pp_wb_cap_jiangnan_canal_network_building_level_wb_shared_paddy_water_con
 	} }
+	if = { limit = { pp_wb_standing_winter_cropped_paddies > 0 } subtract = {
+		desc = "BUILDING_LEVEL_WB_SHARED_WINTER_CROPPED_PADDIES"
+		value = this.pp_wb_cap_jiangnan_canal_network_building_level_wb_shared_winter_cropped_
+	} }
+	if = { limit = { pp_wb_standing_double_rice_paddies > 0 } subtract = {
+		desc = "BUILDING_LEVEL_WB_SHARED_DOUBLE_RICE_PADDIES"
+		value = this.pp_wb_cap_jiangnan_canal_network_building_level_wb_shared_double_rice_pad
+	} }
 	if = { limit = { pp_wb_queued_pp_wb_cap_jiangnan_canal_network > 0 } subtract = {
 		desc = "BUILDING_LEVEL_WB_QUEUED"
 		value = this.pp_wb_cap_jiangnan_canal_network_building_level_wb_queued
 	} }
-	if = { limit = { OR = { pp_wb_standing_paddy_water_control > 0 pp_wb_queued_pp_wb_cap_jiangnan_canal_network > 0 } pp_wb_cap_jiangnan_canal_network_open < 0 } min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 } }
+	if = { limit = { OR = { pp_wb_standing_paddy_water_control > 0 pp_wb_standing_winter_cropped_paddies > 0 pp_wb_standing_double_rice_paddies > 0 pp_wb_queued_pp_wb_cap_jiangnan_canal_network > 0 } pp_wb_cap_jiangnan_canal_network_open < 0 } min = { desc = "BUILDING_LEVEL_WB_MINIMUM" value = 0 } }
 }
 
 # Tooltip helpers of pp_wb_cap_jiangnan_canal_network (cap_tooltips.py): each is one row of the cap, read through this.
 pp_wb_cap_jiangnan_canal_network_building_level_wb_shared_paddy_water_con = {
 	value = pp_wb_standing_paddy_water_control
+}
+
+pp_wb_cap_jiangnan_canal_network_building_level_wb_shared_winter_cropped_ = {
+	value = pp_wb_standing_winter_cropped_paddies
+}
+
+pp_wb_cap_jiangnan_canal_network_building_level_wb_shared_double_rice_pad = {
+	value = pp_wb_standing_double_rice_paddies
 }
 
 pp_wb_cap_jiangnan_canal_network_building_level_wb_queued = {
@@ -1815,6 +2040,8 @@ pp_wb_cap_jiangnan_canal_network_open = {
 	value = pp_wb_cap_paddy_water_control_shared
 	max = 8
 	subtract = pp_wb_standing_paddy_water_control
+	subtract = pp_wb_standing_winter_cropped_paddies
+	subtract = pp_wb_standing_double_rice_paddies
 	subtract = pp_wb_queued_pp_wb_cap_jiangnan_canal_network
 }
 
@@ -1823,7 +2050,7 @@ pp_wb_queued_pp_wb_cap_jiangnan_canal_network = {
 	if = {
 		limit = { num_civil_constructions > 0 }
 		every_buildings_in_location = {
-			limit = { building_levels_under_construction >= 1 OR = { building_type = building_type:paddy_water_control } }
+			limit = { building_levels_under_construction >= 1 OR = { building_type = building_type:paddy_water_control building_type = building_type:winter_cropped_paddies building_type = building_type:double_rice_paddies } }
 			add = 1 if = { limit = { building_levels_under_construction >= 2 } add = 1 } if = { limit = { building_levels_under_construction >= 3 } add = 1 } if = { limit = { building_levels_under_construction >= 4 } add = 1 } if = { limit = { building_levels_under_construction >= 5 } add = 1 }
 		}
 	}
@@ -1831,6 +2058,14 @@ pp_wb_queued_pp_wb_cap_jiangnan_canal_network = {
 
 pp_wb_standing_bund = {
 	value = "location_building_level(building_type:bund)"
+}
+
+pp_wb_standing_double_cropped_fields = {
+	value = "location_building_level(building_type:double_cropped_fields)"
+}
+
+pp_wb_standing_double_rice_paddies = {
+	value = "location_building_level(building_type:double_rice_paddies)"
 }
 
 pp_wb_standing_field_drainage = {
@@ -1849,8 +2084,16 @@ pp_wb_standing_field_management_improved = {
 	value = "location_building_level(building_type:field_management_improved)"
 }
 
+pp_wb_standing_garden_fields = {
+	value = "location_building_level(building_type:garden_fields)"
+}
+
 pp_wb_standing_incamisana = {
 	value = "location_building_level(building_type:incamisana)"
+}
+
+pp_wb_standing_irrigated_fields = {
+	value = "location_building_level(building_type:irrigated_fields)"
 }
 
 pp_wb_standing_irrigation_systems = {
@@ -1879,4 +2122,8 @@ pp_wb_standing_polders = {
 
 pp_wb_standing_qanats = {
 	value = "location_building_level(building_type:qanats)"
+}
+
+pp_wb_standing_winter_cropped_paddies = {
+	value = "location_building_level(building_type:winter_cropped_paddies)"
 }

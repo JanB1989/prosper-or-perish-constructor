@@ -64,7 +64,7 @@ def test_inputs_round_trip_and_run_file(tmp_path):
     assert back[0].overpop == [(10.0, 1.5), (5.0, 0.5)] and back[1].province == "fed" and back[2].yield_ == 2.0
     summary = fs.run_file(tmp_path, {"harvest": False}, months=24)
     assert summary["months"] == 24 and (folder / "pools.csv").is_file() and (folder / "summary.json").is_file()
-    assert fs.overpopulation(back[0], 1.0) == 0.25 * 10.0 * 0.5
+    assert fs.overpopulation(back[0], 1.0) == 0.5 * 10.0 * 0.5
 
 
 def tribal_pool(**kw):

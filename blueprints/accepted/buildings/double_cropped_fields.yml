@@ -1,0 +1,92 @@
+version: 2
+tag: double_cropped_fields
+output_tag: irrigated_fields_tier1
+footprint: capacity_source
+labour:
+  class: keep
+upgrade_chain:
+  family: irrigated_fields
+  tier: 1
+  previous: irrigated_fields
+  next: garden_fields
+  unlock_advance: pp_green_manuring_advance
+building:
+  key: double_cropped_fields
+  mode: CREATE
+  source: pp_new_buildings.txt
+  production_method_slots:
+  - name: slot_0
+    methods:
+    - pp_double_cropped_fields_upkeep
+  possible_production_methods: []
+  body: |-
+    # Tier 2 of 3: two harvests a year. Each level built converts one Irrigated Fields level and shares its cap.
+    audio_tier = 2
+    is_foreign = no
+    is_indestructible = yes
+    # Bankruptcy exemption (2026-11-27): the engine's bankruptcy skips building types with a non-empty country_potential;
+    # side effect: estates never pick this type for their own construction.
+    country_potential = { always = yes }
+    max_levels = pp_wb_cap_double_cropped_fields
+    increase_per_level_cost = 0.13
+    pop_type = peasants
+    employment_size = 0
+    price = pp_double_cropped_fields_price
+    category = infrastructure_category
+    custom_tags = { pp_food_security_priority pp_water_control_priority }
+    icon = double_cropped_fields
+    obsolete = irrigated_fields
+    rural_settlement = yes
+    town = yes
+    city = yes
+    megalopolis = yes
+    build_time = infrastructure_build_time
+
+    location_potential = {
+      OR = { climate = subtropical climate = ha1300_climate_subtropical_monsoon climate = tropical climate = ha1300_climate_tropical_monsoon climate = ha1300_climate_highland_monsoon climate = ha1300_climate_continental_monsoon climate = ha1300_climate_savanna }
+      OR = { topography = flatland topography = ha1300_topo_floodplains topography = wetlands topography = ha1300_topo_deltas topography = ha1300_topo_valleys topography = hills topography = plateau }
+    }
+
+    construction_demand = village_construction
+
+    raw_modifier = {
+      local_population_capacity = 20
+      pp_wb_levels_double_cropped_fields = 1
+      free_building_levels = 0.5
+      local_monthly_development = 0.00048
+    }
+
+    unique_production_methods = {
+        pp_double_cropped_fields_upkeep = {
+            category = building_maintenance
+        }
+    }
+
+    modifier = {
+    }
+
+    forbidden_for_estates = no
+    ai_forbid_shutdown = yes
+localization:
+  entries:
+    double_cropped_fields_slot_0: Upkeep
+    pp_double_cropped_fields_upkeep: Village Upkeep
+    pp_double_cropped_fields_upkeep_desc: Village labour keeps the channels clear and turns the field around between the two harvests.
+    double_cropped_fields: Double-Cropped Fields
+    double_cropped_fields_desc: Winter wheat, beans or oilseed follow the summer crop on the same watered field, and vetch and bean straw ploughed in between keep the soil strong enough to bear both. Building it converts a level of [ShowBuildingTypeName('irrigated_fields')|e].
+    pp_double_cropped_fields_price: '[ShowBuildingTypeName(''double_cropped_fields'')|e] Price'
+prices:
+- key: pp_double_cropped_fields_price
+  body: '{gold = 800}'
+icon:
+  source_png: ../assets/icons/double_cropped_fields.png
+  output_dds: double_cropped_fields.dds
+  size: 512
+  prompt: 'Procedural drawing: assets/icon_drawings/double_cropped_fields/draw.py'
+evaluation:
+  production_methods:
+    pp_double_cropped_fields_upkeep:
+      allow_rules:
+        profit_percent: Land improvements are capacity infrastructure whose payoff is carried by location modifiers.
+        input_throughput: Village crews provide light upkeep rather than full worked production.
+        output_throughput: Land improvements provide capacity rather than a directly traded good.

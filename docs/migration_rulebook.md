@@ -68,7 +68,7 @@ month's `A` within 0.05 for 96 % of locations.
   `auto_modifiers/pp_country_base_values.txt`).
 - PP migration set J (2026-12-09, Jan; sized by a one-month replay of run ac3b60ce's own migrations,
   `pp_workspace/migration_study/migration_proposal.md`): migration_factor nobles 0.2, clergy 0.2 (vanilla default 1),
-  laborers 0.4, peasants 0.15 (0.1), burghers 0.5; peasants and laborers may move where the country leans to free subjects
+  laborers 0.4, peasants 0.15 (0.1), burghers 0.15 (0.5, since 2026-12-25); peasants and laborers may move where the country leans to free subjects
   (`societal_value:serfdom_vs_free_subjects > 0`, auto modifier `pp_free_movement`); `global_migration_speed_modifier`
   +0.15 Banking, +0.15 Printing Press, +0.3 Global Trade, +0.3 Newspapers (first advance after Scientific Revolution;
   1.9x the base with all four).

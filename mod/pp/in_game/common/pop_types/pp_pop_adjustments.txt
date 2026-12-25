@@ -107,7 +107,7 @@ REPLACE:burghers = {
 	
 	migration_factor = 0.2 # PP (vanilla 1, the default; 2026-12-09 with the migration speed x20)
 	
-	migration_factor = 0.5
+	migration_factor = 0.15 # PP (vanilla 0.5; 2026-12-25: citizens with a house and a trade leave a crowded city no faster than its landless)
 	
 	upper = yes
 	has_cap = yes

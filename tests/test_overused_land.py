@@ -60,3 +60,14 @@ def test_wet_land_tiers_upgrade_in_order_and_open_in_the_free_trees():
             text = (ROOT / f"blueprints/accepted/buildings/{key}.yml").read_text(encoding="utf-8")
             assert f"obsolete = {previous}\n" in text and f"local_population_capacity = {land}\n" in text
             assert f"max_levels = pp_wb_cap_{key}\n" in text and "employment_size = 0\n" in text
+
+
+def test_citizens_leave_a_crowded_city_no_faster_than_its_landless():
+    """Attraction is one number for a whole place, so the class's own migration factor decides who goes first."""
+    text = (MOD / "in_game/common/pop_types/pp_pop_adjustments.txt").read_text(encoding="utf-8-sig")
+    factor = {}
+    for name in ("burghers", "peasants"):
+        block = re.search(rf"(?ms)^(?:\w+:)?{name} = \{{(.*?)^\}}", text).group(1)
+        factor[name] = float(re.findall(r"(?m)^\tmigration_factor = ([\d.]+)", block)[-1])
+        assert factor[name] == mig.MIGRATION_FACTOR[name]
+    assert factor["burghers"] <= factor["peasants"]

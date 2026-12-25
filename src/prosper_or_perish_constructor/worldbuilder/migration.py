@@ -13,8 +13,8 @@ import math
 from dataclasses import dataclass, field
 from typing import Callable, Iterable, Mapping
 
-# migration_factor: PP's pop_types/pp_pop_adjustments.txt (2026-12-09, set J), else vanilla 00_default.txt (tribesmen the default 1)
-MIGRATION_FACTOR = {"nobles": 0.2, "clergy": 0.2, "burghers": 0.5, "laborers": 0.4, "soldiers": 0.05, "peasants": 0.15,
+# migration_factor: PP's pop_types/pp_pop_adjustments.txt (2026-12-09, set J; burghers 2026-12-25), else vanilla 00_default.txt (tribesmen the default 1)
+MIGRATION_FACTOR = {"nobles": 0.2, "clergy": 0.2, "burghers": 0.15, "laborers": 0.4, "soldiers": 0.05, "peasants": 0.15,
                     "tribesmen": 1.0, "slaves": 0.01}
 # country_base_values: which types may migrate without a local or global *_migration_allowed modifier
 BASE_ALLOWED = frozenset({"nobles", "clergy", "burghers"})

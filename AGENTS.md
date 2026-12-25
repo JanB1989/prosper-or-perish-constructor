@@ -2943,6 +2943,9 @@ rule: a fed people always grows; `tests/test_overused_land.py`).
   4.6 -> 5.0k. People in places over twice full after 20 years: 1422 15 -> 8 M, 1522 47 -> 23, 1622 123 -> 55, 1722 206 -> 81.
   Towns short of hands gain more people than before (+0.2 -> +1.0 % a year after 1602). Location tax +0.9 / -3.7 / -9.2 / -1.6 %.
   Places of 200,000 and more lose 8-19 % of their people and 8-17 % of their burghers, smaller places gain.
+- **Burghers `migration_factor` 0.5 -> 0.15** (the peasants' own): in the test from 1777 the burghers of 165 crowded cities left at 2-3 %
+  a year, faster than the landless (1.7 %), and Niihari fell from 44,000 to 18,000. Everywhere else nothing much changes: most
+  burgher moves are the one person a small group always sends, and new burghers come from promotion (266k a year against 80k moving).
 - **An old save starts with a famine:** its crowded places suddenly eat up to twice as much, so the people under 4 stored months
   go 7 -> 16 % after 1602 and 8 -> 31 % after 1702, back to 10 and 18 % within 20 years. A game played from the start never
   builds that pile; judge the set only by such a game.

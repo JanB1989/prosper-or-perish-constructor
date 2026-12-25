@@ -2938,6 +2938,14 @@ rule: a fed people always grows; `tests/test_overused_land.py`).
   the farming institutions two centuries late.
 - The render snapshot never keeps `script_values` or `setup` files any more (`render_snapshot.NOT_RENDERED`): a stale copy
   took the caps of these four buildings back out on every build.
+- Tested in game (pairs of 20 years with and without the set from saves of 1402, 1502, 1602, 1702 and 1777, 15 years from a new
+  game). Start: people the same to the thousand, +0.4 % start building levels, 1352 people 290 -> 284 M (the plague differs), tax
+  4.6 -> 5.0k. People in places over twice full after 20 years: 1422 15 -> 8 M, 1522 47 -> 23, 1622 123 -> 55, 1722 206 -> 81.
+  Towns short of hands gain more people than before (+0.2 -> +1.0 % a year after 1602). Location tax +0.9 / -3.7 / -9.2 / -1.6 %.
+  Places of 200,000 and more lose 8-19 % of their people and 8-17 % of their burghers, smaller places gain.
+- **An old save starts with a famine:** its crowded places suddenly eat up to twice as much, so the people under 4 stored months
+  go 7 -> 16 % after 1602 and 8 -> 31 % after 1702, back to 10 and 18 % within 20 years. A game played from the start never
+  builds that pile; judge the set only by such a game.
 
 ## Tavern Cap: Enough to Feed the Province (replaced 2026-12-25 by the section above; 2026-12-23, Jan: "in the upper parts, it seems to not rise enough")
 

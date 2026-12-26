@@ -2915,7 +2915,7 @@ traditional method beside it that anyone can run.
   Africa +5 %, Asia -11 % (-14 % in 1702); gainers Norway, England, Castile, Portugal, Brittany, Denmark, losers the
   inland Chinese and Indian realms. Capacity is ~98 % used, so trade moves with it.
 
-## Life in the Desert (2026-12-26, Jan: development and cost maluses on location attributes, sized with the World Builder; in game: see the end)
+## Life in the Desert (2026-12-26, Jan: development and cost maluses on location attributes, sized with the World Builder; 100 years in game)
 
 In the full games the desert climates (`arid`, `cold_arid`) ended with 73 to 93 million people. History had about 30 from 1500 to
 1700 and 35 in 1837, and the World Builder's own maximum for that land is 34: the only climates far above it (steppe and
@@ -2941,6 +2941,13 @@ country or date; people who are fed still grow (`growth only from food`).
 - **Sizing** (province simulator on three games, `pp_workspace/overpop_2026-12-25/peasants/cost_sim6.py`; desert people in millions,
   1502 / 1602 / 1702 / 1837): history 28 / 30 / 30 / 35, without the set 33 / 39 / 48 / 76, with it 25 / 27 / 33 / 56. Eating +20 % starves
   the deserts before 1500 (18 / 20 / 26 / 48) and fits history worse; the other regions hardly move.
+- **In game** (new game to 1437 and the 25 Dec game continued 1702-1732, against that game and four others): desert people 29.8 M in
+  1437 (five games 30.3-33.5, mean 32.4), rest of the world inside the spread; desert peasants' eating +10 % is about +5 % of a
+  desert province's food, stores 2 to 3.5 months lower, 27 % of desert people under 3 stored months in 1437 (17 %). From 1702 the 30
+  years cost 1.5 % of the people (simulated 7 %) and not one field or clearing level was built (16 in the old game): the
+  simulator overstates the eating by about two thirds, so +10 % in game does what +6 % does there: 28 / 31 / 37 / 60 M, on
+  history in 1502 and 1602, above it later. The price: same country, same building, x3 in the marked climates (one-year test).
+- `TRY_INJECT` into a climate the game does not have is silent; `improvement_price.apply` checks the names.
 
 ## Overused Land: Subsistence Peasants Leave (2026-12-25, Jan: no endless stacks of subsistence peasants; the start stays)
 

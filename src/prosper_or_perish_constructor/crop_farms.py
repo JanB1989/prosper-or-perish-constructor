@@ -52,6 +52,11 @@ an OR of the first tier's trigger and the new-sites triggers of every tier up to
 the start placement (first tiers only) does not move. ``[[site_lines]]`` renders the same kind of trigger for the
 hand-kept orchard and sheep tiers, whose blueprints name it. ``tests/test_staple_sites.py`` proves every tier a
 superset of the one below it.
+
+Own farm on farm land (2026-12-25): ``[own_land]`` lists the farm raw materials and the 12 basic buildings that, on one
+of them, may stand only where it is their own good. It is rendered as ``pp_exclusive_farm_rgo`` and one
+``pp_farm_land_for_<good>`` per building; the first tiers ask for theirs beside their site trigger (the hand-kept
+orchard, sheep, horse and fiber blueprints name it), the upgrades never do.
 """
 
 from __future__ import annotations
@@ -74,6 +79,7 @@ TABLE_RELATIVE_PATH = Path("config/crop_farms.toml")
 BLUEPRINT_ROOT_RELATIVE = Path("blueprints/accepted/buildings")
 ICON_ROOT_RELATIVE = Path("blueprints/accepted/assets/icons")
 MANIFEST_RELATIVE_PATH = Path("blueprints/buildings.manifest.yml")
+EXCLUSIVE_LAND_TRIGGER = "pp_exclusive_farm_rgo"   # the location's raw material is a farm raw material ([own_land])
 TRIGGERS_RELATIVE_PATH = Path("in_game/common/scripted_triggers/pp_crop_farm_triggers.txt")
 # location-scope script values pp_cf_spare_<tier 1-3 building>: hands of the line left for one more level of the tier
 STAFFING_RELATIVE_PATH = Path("in_game/common/script_values/pp_crop_farm_staffing.txt")
@@ -160,6 +166,16 @@ class CropTable:
     @property
     def unlocks(self) -> dict[str, Any]:
         return self.raw.get("unlocks", {})
+
+    @property
+    def own_land_goods(self) -> tuple[str, ...]:
+        """The farm raw materials: on one of them only its own basic farm may be built."""
+        return tuple(str(good) for good in self.raw["own_land"]["raw_materials"])
+
+    @property
+    def own_land_buildings(self) -> dict[str, str]:
+        """Basic building -> its good, the ones that ask for ``land_trigger``."""
+        return {str(building): str(good) for building, good in self.raw["own_land"]["buildings"].items()}
 
     @property
     def gated_goods(self) -> tuple[str, ...]:
@@ -264,6 +280,12 @@ def _validate_table(table: CropTable) -> None:
     lines = [str(line["building"]) for line in table.raw.get("site_lines", [])]
     if len(set(lines)) != len(lines):
         raise ValueError(f"{TABLE_RELATIVE_PATH}: [[site_lines]] lists a building twice")
+    goods, own = table.own_land_goods, table.own_land_buildings
+    if len(set(goods)) != len(goods) or len(set(own.values())) != len(own) or not set(own.values()) <= set(goods):
+        raise ValueError(f"{TABLE_RELATIVE_PATH}: [own_land] repeats a good or names a building's good that is not listed")
+    for crop in table.crops:
+        if own.get(table.building(crop, 0)) != crop.good:
+            raise ValueError(f"{TABLE_RELATIVE_PATH}: [own_land.buildings] must give {table.building(crop, 0)} = {crop.good}")
     for good in table.gated_goods:
         if not any(crop.good == good and crop.gated for crop in table.crops):
             raise ValueError(f"{TABLE_RELATIVE_PATH}: [unlocks].goods names {good}, which is not a gated crop")
@@ -379,6 +401,11 @@ def location_trigger(crop: Crop) -> str:
 def site_trigger(building: str) -> str:
     """The scripted trigger with the sites an upgrade tier adds to its line (staple sites, 2026-12-01)."""
     return f"pp_{building}_new_sites"
+
+
+def land_trigger(good: str) -> str:
+    """The scripted trigger a basic farm asks for beside its site rule: its own land, or no farm raw material."""
+    return f"pp_farm_land_for_{good}"
 
 
 def location_potential_entries(table: CropTable, crop: Crop, tier: int) -> list[str]:
@@ -696,7 +723,9 @@ def render_blueprint(table: CropTable, crop: Crop, tier: int, context: RenderCon
     body.append("")
     potential = location_potential_entries(table, crop, tier)
     if len(potential) == 1:
-        body.extend(["location_potential = {", f"    {potential[0]} = yes", "}"])
+        # the basic farm alone keeps to its own land ([own_land]); an upgrade without new sites has the bare rule
+        own = [f"    {land_trigger(crop.good)} = yes"] if tier == 0 else []
+        body.extend(["location_potential = {", f"    {potential[0]} = yes", *own, "}"])
     else:
         body.extend(["location_potential = {", "    OR = {", *(f"        {entry} = yes" for entry in potential), "    }", "}"])
     if crop.gated:
@@ -1147,6 +1176,14 @@ def render_triggers(table: CropTable, gates: Mapping[str, RgoUnlockGate]) -> str
         lines.extend(f"\t{line}" if line.strip() else "" for line in stage.rule.splitlines())
         lines.append("}")
         lines.append("")
+    # own farm on farm land ([own_land]): the basic buildings' extra condition
+    lines.append(f"{EXCLUSIVE_LAND_TRIGGER} = {{")
+    lines.append("\tOR = {")
+    lines.extend(f"\t\traw_material = goods:{good}" for good in table.own_land_goods)
+    lines.extend(["\t}", "}", ""])
+    for good in table.own_land_buildings.values():
+        lines.append(f"{land_trigger(good)} = {{")
+        lines.extend(["\tOR = {", f"\t\traw_material = goods:{good}", f"\t\t{EXCLUSIVE_LAND_TRIGGER} = no", "\t}", "}", ""])
     for crop in table.crops:
         if not crop.gated:
             continue

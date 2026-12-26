@@ -48,6 +48,7 @@ building:
 
     location_potential = {
         pp_horse_breeders_location_potential = yes
+        pp_farm_land_for_horses = yes # [own_land] in config/crop_farms.toml
     }
 
     unique_production_methods = {

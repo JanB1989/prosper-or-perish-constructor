@@ -86,8 +86,9 @@ def _potential(building: str) -> str:
 
 
 def _disjuncts(building: str) -> set[str]:
-    """The location rule as a set of alternatives: the children of a lone OR, else the whole rule as one."""
-    statements = _statements(_potential(building))
+    """The location rule as a set of alternatives: the children of a lone OR, else the whole rule as one. The basic
+    farms' own-land condition only narrows them, so it is left out (tests/test_own_farm_land.py)."""
+    statements = [s for s in _statements(_potential(building)) if not s.startswith("pp_farm_land_for_")]
     if len(statements) == 1 and statements[0].startswith("OR = {"):
         return set(_statements(statements[0][len("OR = {"):-1]))
     return {" ".join(statements)}

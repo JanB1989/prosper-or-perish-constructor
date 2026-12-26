@@ -15,6 +15,7 @@ megalopolis = yes
 
 location_potential = {
     pp_gs_age1_fiber_crops__pp_fiber_crops_farm_location_potential = yes
+    pp_gs_age1_fiber_crops__pp_farm_land_for_fiber_crops = yes # [own_land] in config/crop_farms.toml
 }
 
 category = rgo_building_category

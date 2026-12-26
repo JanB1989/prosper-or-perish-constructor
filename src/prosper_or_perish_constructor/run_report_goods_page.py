@@ -5,7 +5,7 @@ save (written by `run_report_goods`), fetched when needed, so the page itself st
 the left (grouped, searchable, share of output, share of the workforce, stock and price), save / region / detail pickers on top, then for the chosen good its
 figures, a flow chart (inputs -> producers -> good -> users -> products, by value at base price; any good in it
 opens that good), producer and user tables (buildings that open into their production methods, with the recipe per
-level), the run over time and the split by world region. State lives in the URL hash (#g=cloth&s=12&r=...&d=method).
+level), the run over time, the split by world region and the production efficiency of every good. State lives in the URL hash (#g=cloth&s=12&r=...&d=method).
 """
 
 from __future__ import annotations
@@ -42,7 +42,7 @@ body{margin:0}
 .bar button{cursor:pointer;min-width:30px} .bar label{display:flex;align-items:center;gap:6px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
 .seg button{border:none!important;border-radius:0!important;background:transparent!important;color:var(--muted)!important}
-.seg button.on{background:var(--accent)!important;color:#fff!important}
+.seg button.on,.views button.on{background:var(--accent)!important;color:#fff!important}
 .ghead{display:flex;align-items:center;gap:14px;margin:4px 0 6px} .ghead img{width:48px;height:48px}
 .ghead h1{margin:0;font-size:26px} .ghead .muted{font-size:13px}
 .chipg{display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border-radius:999px;background:var(--chip);font-size:12px;color:var(--ink)}
@@ -66,6 +66,8 @@ table.gt tr.sub td:first-child{padding-left:34px}
 tr.more-row td{text-align:center} tr.more-row button{font:inherit;font-size:13px;background:none;border:none;color:var(--accent);cursor:pointer;padding:4px}
 .empty{padding:30px;text-align:center;color:var(--muted)}
 .howto{font-size:13px;color:var(--muted);padding:6px 16px 14px;max-width:110ch} .howto b{color:var(--ink)}
+table.eff td.eff{min-width:52px} table.eff tr{cursor:pointer} table.eff tr.sum td{font-weight:600} table.eff tr.on td:first-child{color:var(--accent);font-weight:600}
+table.eff img{width:16px;height:16px;vertical-align:-3px;margin-right:6px} table.eff thead th{position:sticky;top:0;background:var(--card);z-index:1} .efftable{max-height:560px;overflow:auto}
 .loading{opacity:.55;transition:opacity .2s}
 @media (max-width:900px){.app{grid-template-columns:1fr}.side{position:static;height:auto;max-height:42vh;border-right:none;border-bottom:1px solid var(--line)}.main{padding:0 12px 40px}}
 """
@@ -90,6 +92,7 @@ GOODS_JS = r"""
   const rnum = v => (v == null || !isFinite(v)) ? '–' : Math.abs(v) >= 100 ? num(v) : String(Number(v.toPrecision(3)));
   const pct = f => (f == null || !isFinite(f)) ? '–' : (f * 100).toFixed(Math.abs(f) < 0.1 ? 1 : 0) + '%';
   const ratio = v => (v == null || !isFinite(v)) ? '–' : v.toFixed(2) + '×';
+  const gain = v => (v == null || !isFinite(v)) ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(Math.round(v * 100)) + ' %';
 
   let IX = null, SUM = null;
   const SAVES = new Map();
@@ -129,6 +132,8 @@ GOODS_JS = r"""
   }
   const inRegion = reg => S.r < 0 || reg === S.r;
 
+  // production efficiency of a set of buildings: their output with it ÷ without it (null: not worked out)
+  const gainOf = t => t.plain > 0 ? t.efficient / t.plain - 1 : null;
   // what the chosen good's producers and users did in the chosen region
   function compute(D, g) {
     const rows = D.by[g];
@@ -142,7 +147,7 @@ GOODS_JS = r"""
       f(e.methods.get(mk).t);
     };
     const inc = (t, k, v) => { t[k] = (t[k] || 0) + (v || 0); };
-    for (const r of rows.p) if (inRegion(r[3])) add(prod, r[1], r[2], t => { inc(t, 'amount', r[4]); inc(t, 'levels', r[5]); inc(t, 'count', r[6]); inc(t, 'workers', r[7]); inc(t, 'recipe', r[8]); });
+    for (const r of rows.p) if (inRegion(r[3])) add(prod, r[1], r[2], t => { inc(t, 'amount', r[4]); inc(t, 'levels', r[5]); inc(t, 'count', r[6]); inc(t, 'workers', r[7]); inc(t, 'recipe', r[8]); inc(t, 'plain', r[9]); inc(t, 'efficient', r[10]); });
     for (const r of rows.c) if (inRegion(r[3])) add(cons, r[1], r[2], t => { inc(t, 'wanted', r[4]); inc(t, 'received', r[5]); inc(t, 'recipe', r[6]); });
     const dem = IX.demand.map(() => ({wanted: 0, received: 0})), sup = IX.supply.map(() => 0);
     for (const r of rows.d) if (inRegion(r[2])) { dem[r[1]].wanted += r[3] || 0; dem[r[1]].received += r[4] || 0; }
@@ -163,7 +168,8 @@ GOODS_JS = r"""
     const bIn = IX.supply.reduce((a, s, i) => a + (s.id === 'BurgherTrades' ? sup[i] : 0), 0);
     const bOut = IX.demand.reduce((a, d, i) => a + (d.id === 'BurgherTrades' ? dem[i].received : 0), 0);
     const recipeMade = producers.filter(e => !['rgo', '_other', '_idle'].includes(IX.buildings[e.b].id)).reduce((a, e) => [a[0] + (e.t.amount || 0), a[1] + (e.t.recipe || 0)], [0, 0]);
-    return {g, producers, consumers, dem, sup, mk, made, used: usedB + usedD, usedB, usedD, wanted, imports, exports, burgher: bIn - bOut,
+    const lifted = producers.reduce((a, e) => [a[0] + (e.t.efficient || 0), a[1] + (e.t.plain || 0)], [0, 0]);
+    return {g, producers, consumers, dem, sup, mk, made, gain: gainOf({efficient: lifted[0], plain: lifted[1]}), used: usedB + usedD, usedB, usedD, wanted, imports, exports, burgher: bIn - bOut,
             efficiency: recipeMade[1] > 0 ? recipeMade[0] / recipeMade[1] : null};
   }
 
@@ -355,7 +361,7 @@ GOODS_JS = r"""
     const total = X.made || 1, pg = goodPrice(X.g);
     if (!X.producers.length) return '<div class=empty>Nothing makes this good here in this save.</div>';
     const groups = [];
-    let h = `<table class=gt><thead><tr><th>Producer</th><th class=num>Per month</th><th class=num>Value</th><th class=num>Share</th><th class=num title="Building levels running these methods">Levels</th><th class=num>Buildings</th><th class=num title="Workers, thousands">Workers</th><th class=num title="What they made ÷ their recipe (output per level × levels × staffing): production efficiency, output modifiers, throughput, input shortages and market access, roughly">Output ÷ recipe</th></tr></thead><tbody>`;
+    let h = `<table class=gt><thead><tr><th>Producer</th><th class=num>Per month</th><th class=num>Value</th><th class=num>Share</th><th class=num title="Building levels running these methods">Levels</th><th class=num>Buildings</th><th class=num title="Workers, thousands">Workers</th><th class=num title="Production efficiency: what general efficiency and the good's output modifiers add to the output, worked back from the buildings' profits">Efficiency</th><th class=num title="What they made ÷ their recipe (output per level × levels × staffing): production efficiency, output modifiers, throughput, input shortages and market access, roughly">Output ÷ recipe</th></tr></thead><tbody>`;
     X.producers.forEach((e, k) => {
       let h = '';
       const bid = IX.buildings[e.b].id, rgo = bid === 'rgo', idle = bid === '_idle', other = bid === '_other' || idle;
@@ -365,15 +371,15 @@ GOODS_JS = r"""
       h += `<tr class="grp${flat ? ' flat' : ''}" data-k="p${k}"><td><span class=tog>${flat ? '' : '▸'}</span>${esc(bName(e.b))}${rgo ? `<span class=cat>raw material, ${esc(goodName(X.g))}</span>` : cat}</td>` +
         `<td class=num>${num(t.amount)}</td><td class=num>${num((t.amount || 0) * pg)}</td><td class=num>${sbar((t.amount || 0) / total)}${pct((t.amount || 0) / total)}</td>` +
         `<td class=num>${rgo || other ? '–' : num(t.levels)}</td><td class=num>${other ? '–' : num(t.count)}${rgo ? '<span class=cat>locations</span>' : ''}</td><td class=num>${other && !idle ? '–' : num(t.workers)}${idle ? '<span class=cat>idle peasants</span>' : ''}</td>` +
-        `<td class=num title="${rgo ? 'per 1,000 RGO workers' : ''}">${other ? '–' : ratio(t.recipe > 0 ? t.amount / t.recipe : null)}</td></tr>`;
+        `<td class=num>${gain(gainOf(t))}</td><td class=num title="${rgo ? 'per 1,000 RGO workers' : ''}">${other ? '–' : ratio(t.recipe > 0 ? t.amount / t.recipe : null)}</td></tr>`;
       for (const me of methods) {
         const mt = me.t;
         h += `<tr class=sub data-p="p${k}" hidden><td>${esc(mName(me.m))}${recipeHtml(me.m)}</td><td class=num>${num(mt.amount)}</td><td class=num>${num((mt.amount || 0) * pg)}</td><td class=num>${pct((mt.amount || 0) / total)}</td>` +
-          `<td class=num>${num(mt.levels)}</td><td class=num>${num(mt.count)}</td><td class=num>${num(mt.workers)}</td><td class=num>${ratio(mt.recipe > 0 ? mt.amount / mt.recipe : null)}</td></tr>`;
+          `<td class=num>${num(mt.levels)}</td><td class=num>${num(mt.count)}</td><td class=num>${num(mt.workers)}</td><td class=num>${gain(gainOf(mt))}</td><td class=num>${ratio(mt.recipe > 0 ? mt.amount / mt.recipe : null)}</td></tr>`;
       }
       groups.push(h);
     });
-    return h + capped(groups, 8) + '</tbody></table>';
+    return h + capped(groups, 9) + '</tbody></table>';
   }
   function consumersTable(X) {
     const pg = goodPrice(X.g);
@@ -444,23 +450,34 @@ GOODS_JS = r"""
                {type: 'value', min: 0, axisLabel: {formatter: v => v + ' mo'}}, [IX.priceScale.normalMonths]),
       bandView(e.bands && e.bands.fill, '#8c8c88', v => Math.round(v * 100) + ' %',
                {type: 'value', min: 0, max: 1, axisLabel: {formatter: v => Math.round(v * 100) + ' %'}}, null),
+      efficiencyView(e.eff),
     ];
     const option = views[S.tv];
     option.series[0].markLine = option.ref == null ? marker : {...marker, data: [...marker.data, ...[...new Set(option.ref)].map(yAxis => ({yAxis}))]};
     delete option.ref;
     return option;
-    // the spread over markets: median line, middle half and 80 % as stacked areas on an invisible 10 % line
-    function bandView(rows, color, fmt, yAxis, ref) {
+    // the spread of production efficiency over the good's buildings, with the average and all goods' median beside it
+    function efficiencyView(eff) {
+      const v = bandView(eff && eff.bands, '#c98a00', gain, {type: 'value', axisLabel: {formatter: gain}}, [0], 'output', eff && eff.top);
+      const all = SUM._all && SUM._all.eff;
+      const line = (name, values, color, type) => ({type: 'line', name, showSymbol: false, color, lineStyle: {width: 1.5, type}, z: 2, data: values.map((x, j) => [xs[j], x])});
+      if (eff) { v.series.push(line('Average', eff.mean, '#e34948', 'solid')); v.legend.data.push('Average'); }
+      if (eff && all) { v.series.push(line('Median of all goods', all.bands.map(b => b ? b[2] : null), MUTED, 'dashed')); v.legend.data.push('Median of all goods'); }
+      return v;
+    }
+    // the spread over markets: median line, middle half and 80 % as stacked areas on an invisible 10 % line. The areas stack
+    // from the 10 % line up, also where it is below zero
+    function bandView(rows, color, fmt, yAxis, ref, what = 'volume', top = null) {
       const at = (j, k) => rows && rows[j] ? rows[j][k] : null;
       const gap = (j, a, b) => rows && rows[j] ? rows[j][b] - rows[j][a] : null;
-      const layer = (name, opacity, f) => ({type: 'line', name, stack: 'band', showSymbol: false, silent: true, color, lineStyle: {width: 0},
+      const layer = (name, opacity, f) => ({type: 'line', name, stack: 'band', stackStrategy: 'all', showSymbol: false, silent: true, color, lineStyle: {width: 0},
         emphasis: {disabled: true}, ...(opacity ? {areaStyle: {color, opacity}, itemStyle: {opacity: Math.min(1, 2 * opacity)}} : {}),
         data: xs.map((x, j) => [x, f(j)])});
       const tip = ps => {
         const j = ps[0].dataIndex, r = rows && rows[j];
         const head = `<b>${esc(IX.saves[j].label)}</b>`;
-        if (!r) return `${head}<br>no market trades it`;
-        return head + [['90 % of the volume below', 4], ['75 % below', 3], ['Median', 2], ['25 % below', 1], ['10 % below', 0]]
+        if (!r) return `${head}<br>${top || what !== 'volume' ? 'nothing makes it' : 'no market trades it'}`;
+        return head + (top ? `<br>99 % of the ${what} below <b>${fmt(top[j])}</b>` : '') + [[`90 % of the ${what} below`, 4], ['75 % below', 3], ['Median', 2], ['25 % below', 1], ['10 % below', 0]]
           .map(([n, k]) => `<br>${n} <b>${fmt(r[k])}</b>`).join('');
       };
       return {...base, ref, yAxis,
@@ -532,6 +549,26 @@ GOODS_JS = r"""
     const option = views[S.xv] || views[0];
     option.series[0].markLine = S.xv === 3 ? {...marker, data: [...marker.data, {yAxis: IX.priceScale.normal}]} : marker;
     return {height: 340, option};
+  }
+  // every good's production efficiency over the run: the median at saves spread over it, and the spread at the chosen one
+  const effColor = v => v == null ? '' : ` style="background:color-mix(in srgb,#c98a00 ${Math.round(Math.max(0, Math.min(1, v / 1.5)) * 70)}%,transparent)"`;
+  function efficiencyTable() {
+    if (!SUM || !SUM._all) return '<div class=empty>This report has no production efficiency.</div>';
+    const last = IX.saves.length - 1, n = Math.min(9, last + 1);
+    const cols = [...new Set(Array.from({length: n}, (_, i) => n > 1 ? Math.round(i * last / (n - 1)) : 0))];
+    const row = (name, eff, cls, attrs) => {
+      const now = eff.bands[S.s];
+      return `<tr class="${cls}"${attrs}><td>${name}</td>` + cols.map(j => { const b = eff.bands[j]; return `<td class="num eff"${effColor(b ? b[2] : null)}>${b ? gain(b[2]) : '–'}</td>`; }).join('') +
+        `<td class="num eff">${now ? gain(now[0]) : '–'}</td><td class="num eff"${effColor(now ? now[2] : null)}>${now ? gain(now[2]) : '–'}</td><td class="num eff"${effColor(now ? now[4] : null)}>${now ? gain(now[4]) : '–'}</td><td class="num eff">${now ? gain(eff.top[S.s]) : '–'}</td></tr>`;
+    };
+    const goods = IX.goods.map((g, i) => i).filter(i => (SUM[IX.goods[i].id] || {}).eff).map(i => ({i, eff: SUM[IX.goods[i].id].eff}));
+    const key = e => e.eff.bands[S.s] ? e.eff.bands[S.s][2] : -9;
+    goods.sort((a, b) => key(b) - key(a));
+    const sums = [['_all', 'All goods'], ['_raw', 'Raw goods'], ['_manufactured', 'Manufactured goods']].filter(([k]) => SUM[k]);
+    return `<table class="gt eff"><thead><tr><th>Median by year</th>${cols.map(j => `<th class=num>${esc(IX.saves[j].label)}</th>`).join('')}` +
+      `<th class=num title="a tenth of the output lies below">${esc(IX.saves[S.s].label)}: 10 %</th><th class=num>median</th><th class=num title="a tenth of the output lies above">90 %</th><th class=num title="a hundredth of the output lies above">99 %</th></tr></thead><tbody>` +
+      sums.map(([k, name]) => row(name, SUM[k].eff, 'sum', '')).join('') +
+      goods.map(({i, eff}) => row(imgHtml(i) + esc(goodName(i)), eff, i === S.g ? 'on' : '', ` data-good="${i}"`)).join('') + '</tbody></table>';
   }
   function regionOption(D, g) {
     const rows = D.by[g], pg = goodPrice(g);
@@ -671,6 +708,7 @@ GOODS_JS = r"""
     const priceRatio = X.mk.vol > 0 ? X.mk.pv / X.mk.vol / pg : null;
     const unmet = X.wanted > 0 ? 1 - X.used / X.wanted : null;
     const T = tradeOf(D, X.g), world = S.r < 0, tr = SUM && SUM[IX.goods[X.g].id] && SUM[IX.goods[X.g].id].trade;
+    const eff = SUM && SUM[IX.goods[X.g].id] && SUM[IX.goods[X.g].id].eff, effNow = eff && eff.bands[S.s];
     const t = [
       ['Made', num(X.made) + ' / mo', num(X.made * pg) + ' gold at base price'],
       ['Share of output', shareText(O.share[X.g]), `of everything made in ${S.r >= 0 ? IX.regions[S.r].name : 'the world'} (${num(O.total)} gold / mo)`],
@@ -680,6 +718,7 @@ GOODS_JS = r"""
       ['Merchant trade', num(T.min) + ' in', `${num(T.mout)} out per month${world && tr && tr.cg[S.s] != null ? ' · ' + pct(tr.cg[S.s]) + ' into gluts' : ''}`],
       ['Burgher trade', num(T.bin) + ' in', `${num(T.bout)} out per month${world && tr && tr.bg[S.s] != null ? ' · ' + pct(tr.bg[S.s]) + ' into gluts' : ''}`],
       ['Price ÷ base', ratio(priceRatio), `base price ${num(pg)} gold`],
+      ['Production efficiency', gain(X.gain), effNow ? `average of its buildings · world: middle half ${gain(effNow[1])} to ${gain(effNow[3])}, a tenth above ${gain(effNow[4])}` : 'average of its buildings'],
       ['Output ÷ recipe', ratio(X.efficiency), 'buildings, roughly: efficiency, modifiers, inputs, access'],
       ['Markets', `${X.mk.short} short`, `${X.mk.surplus} in surplus of ${X.mk.markets}`],
       ['Months stored', O.months[X.g] == null ? '–' : monthsText(O.months[X.g]), `in the typical market · ${num(X.mk.stock)} in stock in all`],
@@ -727,6 +766,7 @@ GOODS_JS = r"""
     const tc = chart('tradechart');
     tc.resize();
     tc.setOption(tro.option, true);
+    $('#efftable').innerHTML = SUM ? efficiencyTable() : '<div class=empty>Loading…</div>';
     const reg = regionOption(D, g);
     document.getElementById('regions').style.height = reg.height + 'px';
     const rc = chart('regions');
@@ -830,20 +870,22 @@ def goods_page_html(run_name: str, years: tuple[int, int]) -> str:
   <div class=split>
     <section class=card><header><h3>Producers</h3><span class=muted id=pcount></span></header><div class=table-wrap id=ptable></div>
       <p class=caption>Click a building to see its production methods and their recipe per level. Output ÷ recipe: what they made
-      against their recipe, i.e. production efficiency, output modifiers, throughput, input shortages and market access together,
+      against their recipe, i.e. production efficiency (the column before it, alone), output modifiers, throughput, input shortages and market access together,
       roughly. RGOs: units per 1,000 workers.</p></section>
     <section class=card><header><h3>Users</h3><span class=muted id=ccount></span></header><div class=table-wrap id=ctable></div>
       <p class=caption>Buildings (by method) and the other demand of the markets: pops, construction, armies and navies (upkeep and
       new units), roads, minting (gold, silver and copper, by each country's coin law), slaves for slave RGOs, religious orders and
       government (bureaucracy, colonial charters). Crown: the goods the court, diplomatic and cultural budget sliders buy in the market of each country's capital; events: the rest of the temporary demand. Got: what they received ÷ what they wanted.</p></section>
   </div>
-  <section class=card><header><h3>Over the run</h3><div class=views id=timeviews><button type=button>Producers</button><button type=button>Users</button><button type=button>Made, used, price</button><button type=button>Price across markets</button><button type=button>Months across markets</button><button type=button>Fill across markets</button></div></header>
+  <section class=card><header><h3>Over the run</h3><div class=views id=timeviews><button type=button>Producers</button><button type=button>Users</button><button type=button>Made, used, price</button><button type=button>Price across markets</button><button type=button>Months across markets</button><button type=button>Fill across markets</button><button type=button>Production efficiency</button></div></header>
     <div id=time class=chart style="height:400px"></div>
     <p class=caption>World totals per save, the eight largest producers or users and the rest. Across markets: how the markets that trade
     the good spread; the line is the median, the dark band the middle half and the light band 80 % of the markets, each weighted by its
     demand (months) or its supply + demand of the good (price, fill). Price ÷ the good's base price (dashed: the normal price and 1×); months = the
     market's stock of the good ÷ its demand, 24 or more reads 24 (dashed: normal); fill = its stock ÷ its stockpile cap, the same cap for every
-    good, so it shows which markets are full, not how long a stock lasts. The dashed vertical line marks the chosen save.</p></section>
+    good, so it shows which markets are full, not how long a stock lasts. Production efficiency: how much more the good's buildings make
+    per level than their recipe says, by general efficiency and every output modifier of the good; the save does not store it, so it is
+    worked back from each building's profit, prices and inputs. Each building weighs what it would make without it. The dashed vertical line marks the chosen save.</p></section>
   <section class=card id=trade><header><h3>Trade: merchants and burghers</h3><div class=views id=tradeviews><button type=button>Units moved</button><button type=button>Share of what is made</button><button type=button>Where it lands</button><button type=button>Price where it lands and leaves</button><button type=button>By region, this save</button></div></header>
     <div id=tradechart class=chart style="height:340px"></div>
     <p class=caption>Two ways this good moves between markets. Merchants: the routes countries run on their merchant capacity. Burghers:
@@ -854,6 +896,10 @@ def goods_page_html(run_name: str, years: tuple[int, int]) -> str:
     of each world region's markets in the chosen save. All goods together: <a href="trade.html#trade_health">Trade</a>.</p></section>
   <section class=card><header><h3>By world region</h3></header><div id=regions class=chart style="height:320px"></div>
     <p class=caption>Value made and used per world region in the chosen save. Click a region to show only it (again for the world).</p></section>
+  <section class=card id=efficiency><header><h3>Production efficiency of every good</h3></header><div class="table-wrap efftable" id=efftable></div>
+    <p class=caption>The world's median over the run, and how it spreads in the chosen save: a tenth of the output is made below the
+    first figure, a tenth above the 90 % one, a hundredth above the 99 % one. +100 % = twice the recipe's output from the same inputs and
+    workers. Goods together are weighted by value at the default price; without RGOs, labour and bookkeeping goods. Click a good to open it.</p></section>
   <!--pp-moved-sections-->
 </div>
 </div>

@@ -376,6 +376,10 @@ Knowledge and work, Migration, Disease and war, Society · World: Maps, Resource
 - `goods.html`: one good at a time (what makes and uses it, over the run, by region) with the card **Trade: merchants
   and burghers** (units moved by country trade and by burgher trade, as a share of what is made, where it lands, the
   price where it lands and leaves, by region in the chosen save).
+  It also shows **production efficiency** per good: how it spreads over the good's buildings along the run, per producer and
+  method, and a table of every good. The save does not store it; `run_report_efficiency.py` works it back from each building's
+  profit, prices and inputs (the rebuilt world output is within 1 % of the save's). Runs without the dataset table
+  `building_method_inputs` (saves gone before 2026-12-26) take every method as fully supplied.
 - `trade.html`: all goods together: world trade, trade between regions, and **Does trade go where goods are short?**
   (`run_report_trade.py`): country trade (merchant capacity) against burgher trade by where the goods land (importing
   market short, normal or on a glut before the imports), which way the price runs, exports out of markets short

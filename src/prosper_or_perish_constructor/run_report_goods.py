@@ -5,7 +5,7 @@
 - `goods/index.js`: saves, world regions, goods (display order, group, icon, base price), buildings, production
   methods (name, building, recipe per level) and the demand types;
 - `goods/<n>.js`, one per save: producers ``p`` [good, building, method, region, amount, levels, buildings, workers,
-  recipe], building inputs ``c`` [good, building, method, region, wanted, received, recipe], other demand ``d``
+  recipe, output without efficiency, output with it (production efficiency, run_report_efficiency)], building inputs ``c`` [good, building, method, region, wanted, received, recipe], other demand ``d``
   [good, bucket, region, wanted, received], trade and other supply ``s`` [good, bucket, region, amount], market
   figures ``m`` [good, region, price x volume, volume, supply, demand, stockpile, markets short, markets in surplus,
   markets, months stored], months stored in the world ``w`` [good, months], trade between world regions ``x`` [good,
@@ -14,7 +14,9 @@
   indices point into the index lists (-1 = none); months stored = the typical market's stock ÷ its demand (`_weighted_median`);
 - `goods/summary.js`: per good and save the world production, use and price, production / use by building type,
   the spread over markets of the price, the months stored and the stock fill (`market_bands`), and what merchants and
-  burghers moved, where it landed and at which prices (`trade`, run_report_trade.good_series), for the charts over the run.
+  burghers moved, where it landed and at which prices (`trade`, run_report_trade.good_series), for the charts over the run;
+  `eff` = the spread of production efficiency over the good's buildings, and under `_all`, `_raw` and `_manufactured` that
+  of all goods together.
 
 How production is split. A market's totals per good are exact (`supplied_Production`, `demanded_Building`,
 `taken_Building`). A good's `base_production` x the market's idle peasants (thousands) is part of that production
@@ -50,6 +52,7 @@ import numpy as np
 import polars as pl
 
 from prosper_or_perish_constructor.run_report_data import write_data
+from prosper_or_perish_constructor.run_report_efficiency import ALL, MANUFACTURED, RAW, building_efficiency, efficiency_bands
 from prosper_or_perish_constructor.run_report_charts import (
     COUNTED_GOODS,
     LABOUR_GOOD,
@@ -62,7 +65,7 @@ from prosper_or_perish_constructor.run_report_charts import (
 if TYPE_CHECKING:
     from prosper_or_perish_constructor.run_report import RunData
 
-CACHE_VERSION = "goods-12"
+CACHE_VERSION = "goods-13"
 # What the goods page shows: the counted goods and labour, which it lists as a good of its own (what makes it, which
 # buildings buy it, its price over the markets).
 SHOWN_GOODS = COUNTED_GOODS | {LABOUR_GOOD}
@@ -128,7 +131,7 @@ PAGE_GROUP_BY_SUBCATEGORY = {
     "luxury_crafts": "crafts", "books_and_paper": "crafts", "medicinals": "crafts",
     "metal_goods": "industry", "military_goods": "industry", "naval_goods": "industry", "industrial_inputs": "industry",
 }
-FLOW_TABLES = ("producers", "consumers", "demand", "supply", "market", "stock_months", "trade", "workforce")
+FLOW_TABLES = ("producers", "consumers", "demand", "supply", "market", "stock_months", "trade", "workforce", "efficiency")
 FACTOR_LIMITS = (0.02, 50.0)
 
 
@@ -170,6 +173,8 @@ class Recipes:
         for frame in (self.outputs.sort("method", "good_id"), self.inputs.sort("method", "good_id"), self.workers.sort("building_type")):
             digest.update(frame.write_csv().encode())
         digest.update(json.dumps(self.base_production, sort_keys=True).encode())
+        self.manufactured = manufactured_goods(repo)
+        digest.update(",".join(sorted(self.manufactured)).encode())
         self.slider_baskets = load_slider_baskets(project)
         if self.slider_baskets.height:
             digest.update(self.slider_baskets.sort("name", "good_id").write_csv().encode())
@@ -179,6 +184,14 @@ class Recipes:
         out = self.outputs.filter(pl.col("method") == method).select("good_id", "per_level").rows()
         inp = self.inputs.filter(pl.col("method") == method).select("good_id", "per_level").rows()
         return {"out": [list(r) for r in out], "in": [list(r) for r in inp]}
+
+
+def manufactured_goods(repo: Path) -> frozenset[str]:
+    """The goods made from other goods: category `manufactured` of config/goods_categories.csv."""
+    path = repo / "config" / "goods_categories.csv"
+    if not path.is_file():
+        return frozenset()
+    return frozenset(pl.read_csv(path, infer_schema=False).filter(pl.col("category") == "manufactured")["good"])
 
 
 def parse_slider_baskets(text: str) -> pl.DataFrame:
@@ -376,6 +389,20 @@ def save_flows(dataset: Path, playthrough: str, snapshot: str, recipes: Recipes)
         .join(scale.select(*keys, "fb", "fr", "s"), on=keys, how="inner")
         .with_columns((pl.col("recipe") * pl.when(pl.col("kind") == "b").then(pl.col("fb")).otherwise(pl.col("fr")) * pl.col("s")).alias("amount"))
     )
+    # -- production efficiency: worked back from every building's profit, checked against what the market's buildings made
+    by_rgo = pl.col("r") * pl.col("fr") * pl.col("s")
+    sites = building_efficiency(read, recipes, scale.filter(pl.col("actual") > 0).select(
+        *keys, (pl.col("actual") - by_rgo).alias("made"), (by_rgo / pl.col("actual")).alias("rgo_share")))
+    sites = sites.filter(pl.col("good_id").is_in(sorted(SHOWN_GOODS)))
+    efficiency = efficiency_bands(sites.filter(pl.col("good_id").is_in(sorted(COUNTED_GOODS))),
+                                  goods.group_by("good_id").agg(pl.col("default_price").max()), getattr(recipes, "manufactured", ()))
+    # per method row: the building's output without and with its efficiency, split over its methods by their recipe
+    by_method = (
+        made.join(sites.select("building_id", "good_id", "base", "efficiency"), on=["building_id", "good_id"])
+        .with_columns((pl.col("base") * pl.col("per_level") / pl.col("per_level").sum().over("building_id", "good_id")).alias("plain"))
+        .group_by("good_id", "building_type", "method", "region")
+        .agg(pl.col("plain").sum(), (pl.col("plain") * (1.0 + pl.col("efficiency"))).sum().alias("efficient"))
+    )
     # above rounding noise: production minus base production leaves ~1e-15 in markets where the idle peasants make it all
     unexplained = scale.filter((pl.col("weighted") <= 0) & (pl.col("actual") > 1e-6)).join(markets, on="market_id", how="left").select(
         "good_id", pl.col("region").fill_null(OTHER_REGION), pl.lit(OTHER).alias("building_type"), pl.lit(None, dtype=pl.String).alias("method"),
@@ -387,7 +414,7 @@ def save_flows(dataset: Path, playthrough: str, snapshot: str, recipes: Recipes)
         producers.group_by(group).agg(pl.col("amount", "levels", "workers", "count", "recipe").sum()),
         unexplained.group_by(group).agg(pl.col("amount", "levels", "workers", "count", "recipe").sum()),
         idle_rows.group_by(group).agg(pl.col("amount", "levels", "workers", "count", "recipe").sum()),
-    ], how="diagonal_relaxed").filter(pl.col("amount") > 0)
+    ], how="diagonal_relaxed").filter(pl.col("amount") > 0).join(by_method, on=group, how="left")
 
     # -- building inputs: split what the market's buildings wanted and received over the recipe inputs
     need = used.group_by(keys).agg(pl.col("recipe").sum().alias("total"))
@@ -441,7 +468,7 @@ def save_flows(dataset: Path, playthrough: str, snapshot: str, recipes: Recipes)
             pl.col("imports", "exports").fill_null(0.0)).filter(pl.col("imports") + pl.col("exports") > 0)
     workforce = save_workforce(buildings, methods, locations, goods, recipes)
     return {"producers": producers, "consumers": consumers, "demand": demand, "supply": supply, "market": market, "stock_months": stock_months,
-            "trade": trade, "workforce": workforce}
+            "trade": trade, "workforce": workforce, "efficiency": efficiency}
 
 
 def save_workforce(buildings: pl.DataFrame, methods: pl.DataFrame, locations: pl.DataFrame, goods: pl.DataFrame,
@@ -519,7 +546,8 @@ def encode_save(flows: dict[str, Any], index: Index) -> dict[str, list[list[Any]
     buckets = {b: i for i, (b, _, _) in enumerate(DEMAND_BUCKETS)}
     supplies = {b: i for i, (b, _, _) in enumerate(SUPPLY_BUCKETS)}
     p = [[of("good", r["good_id"]), of("building", r["building_type"]), of("method", r["method"]), of("region", r["region"]),
-          _sig(r["amount"]), _sig(r["levels"], 3), _sig(r["count"], 3), _sig(r["workers"], 3), _sig(r["recipe"])]
+          _sig(r["amount"]), _sig(r["levels"], 3), _sig(r["count"], 3), _sig(r["workers"], 3), _sig(r["recipe"]),
+          *([_sig(r["plain"]), _sig(r["efficient"])] if r["plain"] else [])]
          for r in flows["producers"].sort("amount", descending=True).iter_rows(named=True)]
     c = [[of("good", r["good_id"]), of("building", r["building_type"]), of("method", r["method"]), of("region", r["region"]),
           _sig(r["wanted"]), _sig(r["received"]), _sig(r["recipe"])]
@@ -583,6 +611,18 @@ def market_bands(market_goods: pl.DataFrame, snapshots: list[str]) -> dict[str, 
             if snapshot in at:
                 entry = out.setdefault(good, {k: [None] * len(snapshots) for k in ("price", "months", "fill")})
                 entry[value][at[snapshot]] = [_sig(round(v, 3), 3) if value == "fill" else _sig(v, 3) for v in values]
+    return out
+
+
+def efficiency_series(tables: list[pl.DataFrame]) -> dict[str, dict[str, list[Any]]]:
+    """Per good (and ALL, RAW, MANUFACTURED) the spread of production efficiency over the run, one entry per save or None:
+    `bands` [10, 25, 50, 75, 90 % of the output below], `top` (99 %) and `mean`; 0.5 = +50 %."""
+    out: dict[str, dict[str, list[Any]]] = {}
+    for n, table in enumerate(tables):
+        for r in table.iter_rows(named=True):
+            entry = out.setdefault(r["good_id"], {k: [None] * len(tables) for k in ("bands", "top", "mean")})
+            entry["bands"][n] = [round(r[f"q{i}"], 3) for i in range(len(BAND_SHARES))]
+            entry["top"][n], entry["mean"][n] = round(r["top"], 3), round(r["mean"], 3)
     return out
 
 
@@ -672,7 +712,7 @@ def build_goods_data(run: RunData, dataset: Path, out: Path, recipes: Recipes, *
     for key, _, _ in palette:
         index.of("region", key)
     index.of("region", OTHER_REGION)
-    saves, summaries = [], []
+    saves, summaries, spreads = [], [], []
     snapshots = run.snapshots.select("snapshot_id", "year", "date").to_dicts()
     for n, snap in enumerate(snapshots):
         snapshot = snap["snapshot_id"]
@@ -691,11 +731,13 @@ def build_goods_data(run: RunData, dataset: Path, out: Path, recipes: Recipes, *
         name = f"goods/{n:03d}.js"
         write_data(out, name, encode_save(flows, index))
         summaries.append(_summary_rows(flows))
+        spreads.append(flows["efficiency"])
         saves.append({"id": snapshot, "label": str(snap.get("year") or snap.get("date") or snapshot), "date": snap.get("date"), "file": name})
     log(f"goods page: {len(saves)} saves")
 
     # over the run: production by building type and use by building type / bucket (top 8 + other) per good
     summary: dict[str, Any] = {}
+    efficiency = efficiency_series(spreads)
     bands = market_bands(page_market_goods(run), [s["snapshot_id"] for s in snapshots])
     from prosper_or_perish_constructor.run_report_trade import good_series
 
@@ -710,6 +752,8 @@ def build_goods_data(run: RunData, dataset: Path, out: Path, recipes: Recipes, *
         }
         if good in bands:
             entry["bands"] = bands[good]
+        if good in efficiency:
+            entry["eff"] = efficiency[good]
         if good in traded:
             entry["trade"] = traded[good]
         for side in ("made", "used"):
@@ -730,6 +774,7 @@ def build_goods_data(run: RunData, dataset: Path, out: Path, recipes: Recipes, *
             for key in entry[side]:
                 if not key.startswith("@") and key != "_rest":
                     index.of("building", key)
+    summary.update({key: {"eff": efficiency[key]} for key in (ALL, RAW, MANUFACTURED) if key in efficiency})
     write_data(out, "goods/summary.js", summary)
     return {"saves": saves, "index": index, "palette": palette}
 

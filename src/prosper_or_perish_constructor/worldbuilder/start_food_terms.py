@@ -119,6 +119,7 @@ class FoodTerms:
     winter: dict[str, dict[str, float]] = field(default_factory=dict)       # winter level -> pop type -> consumption
     winter_by_climate: dict[str, str] = field(default_factory=dict)         # climate -> its winter level
     winter_share: float = 0.0          # share of the year the winter lines apply (months / 12 x scale)
+    climate_lines: dict[str, dict[str, float]] = field(default_factory=dict)  # climate -> pop type -> consumption
     # the food privileges and law policies the AI enacts in its first years (third round, 2026-12-04;
     # config/start_food_ai_adoptions.csv, ``ai_adoptions``): the settled budget counts all of them, the day-0 budget
     # those enacted in the first month
@@ -128,6 +129,11 @@ class FoodTerms:
     def winter_level(self, climate: str | None) -> str:
         key = str(climate or "")
         return self.winter_by_climate.get(f"{CLIMATE_PREFIX}{key}", self.winter_by_climate.get(key, "none"))
+
+    def climate_eating(self, climate: str | None) -> dict[str, float]:
+        """The climate class's own consumption lines (the deserts' peasants eat more, 2026-12-26), all year round."""
+        key = str(climate or "")
+        return self.climate_lines.get(f"{CLIMATE_PREFIX}{key}", self.climate_lines.get(key, {}))
 
     def scales(self, pop_k: float, capacity_k: float) -> tuple[float, float, float]:
         """(abundant_free_land, available_free_land, overpopulation) scales on the engine capacity (migration.py)."""
@@ -165,6 +171,7 @@ class FoodTerms:
             "privileges": eat(self.country_lines.get(owner, {}))
             + eat((self.adopted_lines if settled else self.adopted_lines_day0).get(owner, {})),
             "winter": self.winter_share * eat(self.winter.get(self.winter_level(climate), {})) if self.winter_share else 0.0,
+            "climate": eat(self.climate_eating(climate)),
         }
 
 
@@ -206,6 +213,12 @@ def load_terms(rules, *, buildings: Iterable[str] = (), mod_root: Path | None = 
             level = body.first("winter")
             if isinstance(level, str):
                 terms.winter_by_climate[str(key)] = level
+            lines: dict[str, float] = {}
+            for block in body.values("location_modifier"):
+                for t, v in pop_food_lines(block).items():
+                    lines[t] = lines.get(t, 0.0) + v
+            if lines:
+                terms.climate_lines[str(key)] = lines
     for key, body in statics.items():
         if key.startswith(RGO_BONUS_PREFIX):
             lines = pop_food_lines(body)

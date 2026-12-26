@@ -56,6 +56,7 @@ import tomllib
 
 from prosper_or_perish_constructor import best_maker
 from prosper_or_perish_constructor import construction_plan as cp
+from prosper_or_perish_constructor import improvement_price
 
 OUTPUT = Path("in_game/common/script_values/pp_payback_weight.txt")
 DEFINES = Path("loading_screen/common/defines")
@@ -78,6 +79,7 @@ class Config:
     min_price_share: float
     food_only: frozenset[str]
     land_groups: frozenset[str] = frozenset()
+    local_price: frozenset[str] = frozenset()  # buildings a location's climate can make dearer (improvement_price.py)
     control_scale: float = 0.0       # the profit part x control_scale x local_control; 0 = control not read
     price_usual: float = 1.0         # goods factor / efficiency of the usual order: a level there counts at its list price
     land_food: float = 0.0           # no longer read (2026-12-16 proposal): the land term counts A + B below
@@ -142,6 +144,7 @@ def load_config(project: Path) -> Config:
     return Config(float(section["weight"]), float(section["cap"]), float(section["food_worth"]),
                   float(section["food_months"]), float(section["hands_floor"]), float(section["min_price_share"]),
                   frozenset(section.get("food_only", ())), frozenset(section.get("land_groups", ())),
+                  local_price=frozenset(improvement_price.load_config(Path(project)).family_of),
                   control_scale=float(section.get("control_scale", 0.0)),
                   price_usual=float(section.get("price_usual", 1.0)),
                   land_food=float(section.get("land_food", 0.0)),
@@ -279,6 +282,7 @@ class Tier:
     land: float = 0.0                # land improvements: arable land a level (local_population_capacity), else 0
     eats: tuple[int, ...] = ()       # per predecessor: its levels one new level takes away (replaced_levels)
     price: str = ""                  # the script value of what the engine charges of its list price here (price_value)
+    local: str = ""                  # and of what the location's climate makes of it (improvement_price.py)
 
     def discount(self, pred: str, upgrade: float) -> float:
         """The upgrade term of the price where ``pred`` stands. An upgrade that skips tiers takes k of its levels for one
@@ -355,8 +359,9 @@ def build_tiers(payback: dict[str, tuple[str, str, float, str]], recipes: dict[s
                 raise ValueError(f"payback_weight: land improvement {name} gives no arable land; list it in "
                                  "no_weight_buildings (config/estate_copay.toml) or give it a term of its own")
             # scored by render_land: part A (farm option) + part B (location conditions), not by a fixed food
+            local = improvement_price.value_name(key) if name in config.local_price else ""
             tiers[name] = Tier(name, group, key, gold, good, 0.0, True, preds[name], increase_per_level(keys, numbers), None, land,
-                               eats[name], price.get(name, ""))
+                               eats[name], price.get(name, ""), local)
             continue
         else:
             root = line_root(name, preds)
@@ -637,7 +642,7 @@ def render_land_term(tier: Tier, tiers: dict[str, Tier], config: Config, upgrade
         f"{PREFIX}{name} = {{\n\tvalue = 0\n\tif = {{\n\t\tlimit = {{ exists = market exists = owner }}\n"
         + gold + "\t\tmultiply = 12\n" + divide
         + f"\t\tdivide = {{\n\t\t\tvalue = 1\n\t\t\towner ?= {{ subtract = pp_cg_cut_{stem} }}\n"
-        f"\t\t\tmin = {_n(config.min_price_share)}\n\t\t\tmultiply = {_n(max(tier.gold, 1.0))}\n{_price_here(tier.price)}\t\t}}\n"
+        f"\t\t\tmin = {_n(config.min_price_share)}\n\t\t\tmultiply = {_n(max(tier.gold, 1.0))}\n{_price_here(tier.price)}{_price_here(tier.local)}\t\t}}\n"
         f"\t\tmin = 0\n\t\tmax = {_n(config.cap)}\n\t\tmultiply = {_n(config.weight)}\n\t}}\n}}\n"
     )
 

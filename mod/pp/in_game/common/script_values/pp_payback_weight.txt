@@ -5123,7 +5123,7 @@ pp_pb_double_cropped_fields = {
 		}
 		divide = {
 			value = 1
-			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_10 }
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_8 }
 			min = 0.25
 			multiply = 1680
 			multiply = pp_pb_price_std_village_construction
@@ -5152,7 +5152,7 @@ pp_pb_double_rice_paddies = {
 		}
 		divide = {
 			value = 1
-			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_13 }
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_11 }
 			min = 0.25
 			multiply = 2430
 			multiply = pp_pb_price_std_village_construction
@@ -6107,10 +6107,11 @@ pp_pb_field_management = {
 		}
 		divide = {
 			value = 1
-			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_9 }
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_fields_1 }
 			min = 0.25
 			multiply = 1470
 			multiply = pp_pb_price_std_village_construction
+			multiply = pp_ip_pp_cg_land_works_fields_1
 		}
 		min = 0
 		max = 0.1
@@ -6133,10 +6134,11 @@ pp_pb_field_management_convertible = {
 		}
 		divide = {
 			value = 1
-			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_10 }
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_fields_2 }
 			min = 0.25
 			multiply = 1680
 			multiply = pp_pb_price_std_village_construction
+			multiply = pp_ip_pp_cg_land_works_fields_2
 		}
 		min = 0
 		max = 0.1
@@ -6162,10 +6164,11 @@ pp_pb_field_management_improved = {
 		}
 		divide = {
 			value = 1
-			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_13 }
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_fields_3 }
 			min = 0.25
 			multiply = 2430
 			multiply = pp_pb_price_std_village_construction
+			multiply = pp_ip_pp_cg_land_works_fields_3
 		}
 		min = 0
 		max = 0.1
@@ -7566,7 +7569,7 @@ pp_pb_garden_fields = {
 		}
 		divide = {
 			value = 1
-			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_13 }
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_11 }
 			min = 0.25
 			multiply = 2430
 			multiply = pp_pb_price_std_village_construction
@@ -9953,7 +9956,7 @@ pp_pb_jiangnan_canal_network = {
 		}
 		divide = {
 			value = 1
-			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_11 }
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_9 }
 			min = 0.25
 			multiply = 1720
 			multiply = pp_pb_price_std_village_construction
@@ -9977,7 +9980,7 @@ pp_pb_jiangnan_hill_terraces = {
 		}
 		divide = {
 			value = 1
-			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_14 }
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_12 }
 			min = 0.25
 			multiply = 3735
 			multiply = pp_pb_price_std_village_construction
@@ -10001,7 +10004,7 @@ pp_pb_khmer_baray = {
 		}
 		divide = {
 			value = 1
-			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_13 }
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_11 }
 			min = 0.25
 			multiply = 2430
 			multiply = pp_pb_price_std_khmer_baray_construction
@@ -10157,10 +10160,11 @@ pp_pb_land_clearance = {
 		}
 		divide = {
 			value = 1
-			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_8 }
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_clearing_1 }
 			min = 0.25
 			multiply = 935
 			multiply = pp_pb_price_std_village_construction
+			multiply = pp_ip_pp_cg_land_works_clearing_1
 		}
 		min = 0
 		max = 0.1
@@ -20489,7 +20493,7 @@ pp_pb_winter_cropped_paddies = {
 		}
 		divide = {
 			value = 1
-			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_10 }
+			owner ?= { subtract = pp_cg_cut_pp_cg_land_works_8 }
 			min = 0.25
 			multiply = 1680
 			multiply = pp_pb_price_std_village_construction

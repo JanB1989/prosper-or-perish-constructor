@@ -1814,14 +1814,6 @@ pp_cg_land_works_12_price_cost_modifier={
 	}
 }
 
-pp_cg_land_works_13_price_cost_modifier={
-	color=bad
-	percent=yes
-	game_data={
-		category=country
-	}
-}
-
 pp_cg_land_works_1_price_cost_modifier={
 	color=bad
 	percent=yes
@@ -2462,14 +2454,6 @@ pp_cg_settlements_2_price_cost_modifier={
 	}
 }
 
-pp_cg_land_works_14_price_cost_modifier={
-	color=bad
-	percent=yes
-	game_data={
-		category=country
-	}
-}
-
 pp_double_cropped_fields_price_cost_modifier={
 	color=bad
 	percent=yes
@@ -2495,6 +2479,38 @@ pp_garden_fields_price_cost_modifier={
 }
 
 pp_winter_cropped_paddies_price_cost_modifier={
+	color=bad
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+pp_cg_land_works_clearing_1_price_cost_modifier={
+	color=bad
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+pp_cg_land_works_fields_1_price_cost_modifier={
+	color=bad
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+pp_cg_land_works_fields_2_price_cost_modifier={
+	color=bad
+	percent=yes
+	game_data={
+		category=country
+	}
+}
+
+pp_cg_land_works_fields_3_price_cost_modifier={
 	color=bad
 	percent=yes
 	game_data={

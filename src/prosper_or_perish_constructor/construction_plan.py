@@ -1277,10 +1277,12 @@ def _method_value(name: str, recipe: Recipe) -> str:
     return "\n".join(lines) + "\n"
 
 
-def render_improvements(improvements: list[tuple[str, float]], costs: dict[str, BuildingCost]) -> tuple[str, str]:
+def render_improvements(improvements: list[tuple[str, float]], costs: dict[str, BuildingCost],
+                        local_price: dict[str, str] | None = None) -> tuple[str, str]:
     """Values and the picker of the improvements rule (Jan 2026-11-08): where people fill the owner's share of a
     location's capacity, the improvement that adds the most capacity per gold (its raw_modifier capacity per level over
-    its price at the levels standing: cheap and much first)."""
+    its price at the levels standing: cheap and much first). ``local_price``: building -> the script value of what the
+    location's climate makes of its price (improvement_price.py)."""
     values = [
         "\n# ---- Improvements (location scope): capacity a level adds per 1,000 gold of its price here ----\n"
         "# (base price x (1 + increase_per_level_cost x the levels standing); the location's build efficiency and the\n"
@@ -1296,12 +1298,14 @@ def render_improvements(improvements: list[tuple[str, float]], costs: dict[str, 
         "\tset_variable = { name = pp_cplan_pick value = 100 }\n"
         "\tsave_temporary_scope_value_as = { name = pp_cplan_ng value = 0 }\n"
     ]
+    local_price = local_price or {}
     for number, (key, land) in enumerate(improvements, 101):
         ipl = costs.get(key, BuildingCost(0.0, DEFAULT_DEMAND, "std")).ipl
         values.append(
             f"pp_cplan_imp_{key} = {{\n\tvalue = {_num(land * 1000)}\n\tdivide = {{\n"
             f"\t\tvalue = \"location_building_level(building_type:{key})\"\n\t\tmultiply = {_num(ipl)}\n\t\tadd = 1\n"
-            f"\t\tmultiply = building_type:{key}.building_base_cost_in_gold\n\t\tmin = 1\n\t}}\n}}\n"
+            f"\t\tmultiply = building_type:{key}.building_base_cost_in_gold\n"
+            + (f"\t\tmultiply = {local_price[key]}\n" if key in local_price else "") + "\t\tmin = 1\n\t}\n}\n"
         )
         effects.append(
             f"\tif = {{\n\t\tlimit = {{ {_can_site(key)} pp_cplan_imp_{key} > var:pp_cplan_best }}\n"
@@ -1963,7 +1967,8 @@ def apply(repo: Path, project: Path, mod_root: Path, vanilla_root: Path, write: 
     from prosper_or_perish_constructor import arable_land_bar
     improvements = [(b.key, b.land) for b in arable_land_bar.model(mod_root, vanilla_root / "game").improvements]
     result.improvements = [key for key, _ in improvements]
-    improve_values, improve_effects = render_improvements(improvements, costs)
+    from prosper_or_perish_constructor import improvement_price
+    improve_values, improve_effects = render_improvements(improvements, costs, improvement_price.by_building(mod_root))
     room_values, room_triggers = render_room(database)
 
     # businesses (Jan 2026-11-09): every producer of a market good, without the other rules' own buildings

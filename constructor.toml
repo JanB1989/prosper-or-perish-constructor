@@ -177,6 +177,18 @@ woods = 0.075
 peat = 0.15                        # bog ground
 clay = 0.075                      # mud in the wet season
 
+# Land improvements that cost more in a climate (2026-12-26, Jan): the share added to a level's price, per family of
+# improvements (improvement_price.py). Sizes from the World Builder's capacity ledger: what field work makes possible in
+# the desert climates is a third of the average place's (0.35 / 0.33), what clearing does a half (0.55 / 0.49); water
+# works lie above the average there (1.23 / 0.85), so they cost what they cost elsewhere.
+[worldbuilder.improvement_price.buildings]
+fields = ["field_management", "field_management_convertible", "field_management_improved"]
+clearing = ["land_clearance"]
+
+[worldbuilder.improvement_price.climate]
+arid = { fields = 2.0, clearing = 1.0 }
+cold_arid = { fields = 2.0, clearing = 1.0 }
+
 # Hand-set attribute effects (2026-11-22, Jan; first values, to be tuned): small flavour lines per World Builder class,
 # `<class> = { <modifier> = <value> }`. `ppc worldbuilder apply` writes them into the climate/vegetation/topography class
 # injects and the soil/fertility static modifiers, like the hostile movement cost above, and adds them on top of what the
@@ -187,6 +199,12 @@ clay = 0.075                      # mud in the wet season
 arctic = { local_fur_output_modifier = 0.10 }             # fur RGOs, Forest Villages
 subpolar = { local_fur_output_modifier = 0.10 }
 subpolar_oceanic = { local_fur_output_modifier = 0.05 }
+# Life in the desert (2026-12-26, Jan): in the World Builder's own estimate the desert climates carry 34 million people at
+# their most, history had 29 (1500) to 35 (1837), the games 35 to 93. Fields lie fallow every other year, water is lifted
+# and canals are cleared by hand, so a peasant family eats more of what it grows and the land gains less by being lived
+# on. Sized in the province simulator (pp_workspace/overpop_2026-12-25/peasants/cost_sim5.py).
+arid = { local_peasants_food_consumption = 0.10, local_monthly_development_modifier = -0.5 }
+cold_arid = { local_peasants_food_consumption = 0.10, local_monthly_development_modifier = -0.5 }
 
 [worldbuilder.attribute_effects.vegetation]
 tundra = { local_fur_output_modifier = 0.05 }             # adds to the cold climates' line

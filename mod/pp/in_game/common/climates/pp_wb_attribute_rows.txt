@@ -72,6 +72,8 @@ TRY_INJECT:arid = {
 		free_building_levels = -2
 		local_build_buildings_efficiency = -0.06
 		local_construction_speed = -0.06
+		local_peasants_food_consumption = 0.1
+		local_monthly_development_modifier = -0.5
 	}
 }
 
@@ -106,6 +108,8 @@ TRY_INJECT:cold_arid = {
 		free_building_levels = -3
 		local_build_buildings_efficiency = -0.08
 		local_construction_speed = -0.08
+		local_peasants_food_consumption = 0.1
+		local_monthly_development_modifier = -0.5
 	}
 }
 

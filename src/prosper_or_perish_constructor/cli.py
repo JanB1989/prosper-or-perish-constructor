@@ -2563,6 +2563,10 @@ def _finalize_constructor_mod(repo: Path, project: Path) -> None:
 
     copay = estate_copay.apply(repo, project, mod_root, _copay_vanilla_root(repo, project), weights)
     print(estate_copay.summary(copay), flush=True)
+    from prosper_or_perish_constructor import improvement_price  # before the location window, which lists the climates' lines
+
+    print(improvement_price.summary(improvement_price.apply(project, mod_root, _copay_vanilla_root(repo, project), copay.local_keys),
+                                    copay.local_keys), flush=True)
     from prosper_or_perish_constructor import estate_power
 
     power = estate_power.apply(repo, mod_root, _copay_vanilla_root(repo, project))  # reads the co-payment's group table

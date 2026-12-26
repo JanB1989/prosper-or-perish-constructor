@@ -2915,6 +2915,33 @@ traditional method beside it that anyone can run.
   Africa +5 %, Asia -11 % (-14 % in 1702); gainers Norway, England, Castile, Portugal, Brittany, Denmark, losers the
   inland Chinese and Indian realms. Capacity is ~98 % used, so trade moves with it.
 
+## Life in the Desert (2026-12-26, Jan: development and cost maluses on location attributes, sized with the World Builder; in game: see the end)
+
+In the full games the desert climates (`arid`, `cold_arid`) ended with 73 to 93 million people. History had about 30 from 1500 to
+1700 and 35 in 1837, and the World Builder's own maximum for that land is 34: the only climates far above it (steppe and
+Mediterranean stay below theirs). Two causes: nothing made life there dearer than elsewhere, and a level of land improvement
+gives the same 10,000 or 20,000 people of land everywhere at the same price. Three lines on the climate, nothing by region,
+country or date; people who are fed still grow (`growth only from food`).
+
+- **Peasants eat 10 % more** and **development grows at half speed**: `[worldbuilder.attribute_effects.climate]` in
+  `constructor.toml` (`local_peasants_food_consumption = 0.10`, `local_monthly_development_modifier = -0.5`), written into the class
+  injects by `ppc worldbuilder apply`. History: fields lie fallow every other year, water is lifted and canals are cleared
+  by hand. The start food model reads the eating line (`climate` in `start_food_terms.py`, the budget and the 96-month
+  validator), so the planner answers it at the start (+56 Taverns, +67 fisheries, +48 Granaries in the deserts).
+- **Land improvements cost more there**: `[worldbuilder.improvement_price]`, families of improvements and the share added per
+  climate: field management +200 %, clearing +100 %, water works nothing. Sizes from the World Builder's capacity ledger:
+  what field work makes possible in the deserts is a third of the average place's (0.35 / 0.33), clearing a half
+  (0.55 / 0.49), water works lie above the average (1.23 / 0.85).
+- **How the price works** (`improvement_price.py`, part of finalize, right after the estate co-payment): the engine looks up
+  `local_<price key>_cost_modifier` on the location for every price. Vanilla defines none; a modifier type of that name is
+  enough. A key is shared by every building of one gold price, so `estate_copay.plan` gives the families keys of their own
+  (`pp_cg_land_works_fields_1_price`). Files: the climates' lines `climates/pp_wb_improvement_price.txt`, modifier types, icons,
+  texts, and `script_values/pp_improvement_price.txt` with `pp_ip_<key>` = what the place makes of the price. The estates' full
+  price, the AI's payback term and the Construction Plan multiply by it; a new reader of a building's price has to as well.
+- **Sizing** (province simulator on three games, `pp_workspace/overpop_2026-12-25/peasants/cost_sim6.py`; desert people in millions,
+  1502 / 1602 / 1702 / 1837): history 28 / 30 / 30 / 35, without the set 33 / 39 / 48 / 76, with it 25 / 27 / 33 / 56. Eating +20 % starves
+  the deserts before 1500 (18 / 20 / 26 / 48) and fits history worse; the other regions hardly move.
+
 ## Overused Land: Subsistence Peasants Leave (2026-12-25, Jan: no endless stacks of subsistence peasants; the start stays)
 
 The late game piled subsistence peasants onto land that could not hold them: 407 M people lived in places over twice

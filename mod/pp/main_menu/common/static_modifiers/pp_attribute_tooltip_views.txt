@@ -27,6 +27,12 @@ pp_tt_climate_arid = {
 	free_building_levels = -2
 	local_build_buildings_efficiency = -0.06
 	local_construction_speed = -0.06
+	local_peasants_food_consumption = 0.1
+	local_monthly_development_modifier = -0.5
+	local_pp_cg_land_works_clearing_1_price_cost_modifier = 1
+	local_pp_cg_land_works_fields_1_price_cost_modifier = 2
+	local_pp_cg_land_works_fields_2_price_cost_modifier = 2
+	local_pp_cg_land_works_fields_3_price_cost_modifier = 2
 	pp_wb_capacity_field_management = -3
 }
 
@@ -38,6 +44,12 @@ pp_tt_climate_cold_arid = {
 	free_building_levels = -3
 	local_build_buildings_efficiency = -0.08
 	local_construction_speed = -0.08
+	local_peasants_food_consumption = 0.1
+	local_monthly_development_modifier = -0.5
+	local_pp_cg_land_works_clearing_1_price_cost_modifier = 1
+	local_pp_cg_land_works_fields_1_price_cost_modifier = 2
+	local_pp_cg_land_works_fields_2_price_cost_modifier = 2
+	local_pp_cg_land_works_fields_3_price_cost_modifier = 2
 	pp_wb_capacity_field_management = -3
 }
 

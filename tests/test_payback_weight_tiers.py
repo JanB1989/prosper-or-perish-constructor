@@ -127,7 +127,7 @@ def _names(text: str, ref: str) -> bool:
 
 
 def _gold(term: str) -> float:
-    return float(re.search(r"multiply = ([0-9.]+)\n(?:\t\t\tmultiply = pp_pb_price_\w+\n)?\t\t\}", term).group(1))
+    return float(re.search(r"multiply = ([0-9.]+)\n(?:\t\t\tmultiply = pp_pb_price_\w+\n)?(?:\t\t\tmultiply = pp_ip_\w+\n)?\t\t\}", term).group(1))
 
 
 def _food(term: str) -> float:

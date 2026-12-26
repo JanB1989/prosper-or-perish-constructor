@@ -943,7 +943,7 @@ def pools_from_simulation(sim, budgets: Mapping[tuple, Mapping[str, Any]]) -> li
         # the start demand counts the tribesmen at their rate; the static consumption modifiers (RGO statics, literacy,
         # serfdom, kitchens) scale with the pops, free land and overpopulation follow the pool below
         demand0 = (b["demand_base"] - tribesmen_food * tribesmen + sum(float(b.get(term, 0.0)) for term in
-                   ("rgo_statics", "literacy", "serfdom", "kitchens", "privileges")))
+                   ("rgo_statics", "literacy", "serfdom", "kitchens", "privileges", "climate")))
         jobless = b["subsistence_workers_k"]
         yield_ = b["subsistence"] / jobless if jobless > 1e-9 else sum(sim.location_yield(t) for t in tags) / len(tags)
         out.append(Pool(

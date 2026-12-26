@@ -222,6 +222,7 @@ pp_cplan_est_cost = {
 	}
 	divide = scope:pp_cplan_ef
 	multiply = scope:pp_cplan_pf
+	multiply = pp_ip_plan_building # a land improvement costs more in a desert (improvement_price.py)
 }
 
 # Years the next level of scope:pp_cplan_btype takes to pay back its cost from the profit per level standing here

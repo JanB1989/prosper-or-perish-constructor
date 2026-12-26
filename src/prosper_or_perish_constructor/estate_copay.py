@@ -164,6 +164,8 @@ class Config:
     satisfaction_full: float = 0.45
     purse_full: float = 150.0
     purse_months: float = 12.0
+    # building -> family with price keys of its own (improvement_price.py: a location's climate can raise their price)
+    families: tuple[tuple[str, str], ...] = ()
 
     def estate_of(self, group: str) -> str:
         return next(g.estate for g in self.groups if g.key == group)
@@ -198,9 +200,12 @@ class Result:
     tools: int = 0
     # building -> (group, price key, gold of the key, main good): the producers whose weight ends in pp_pb_<building>
     payback: dict[str, tuple[str, str, float, str]] = field(default_factory=dict)
+    local_keys: dict[str, tuple[str, tuple[str, ...]]] = field(default_factory=dict)  # Plan.local_keys
 
 
 def load_config(repo: Path, project: Path) -> Config:
+    from prosper_or_perish_constructor import improvement_price
+
     settings = tomllib.loads(project.read_text(encoding="utf-8")).get("estate_copay", {})
     data = tomllib.loads((repo / CONFIG).read_text(encoding="utf-8"))
     groups = []
@@ -258,7 +263,8 @@ def load_config(repo: Path, project: Path) -> Config:
                   satisfaction_zero=float(settings.get("satisfaction_zero", 0.30)),
                   satisfaction_full=float(settings.get("satisfaction_full", 0.45)),
                   purse_full=float(settings.get("purse_full", 150.0)),
-                  purse_months=float(settings.get("purse_months", 12.0)))
+                  purse_months=float(settings.get("purse_months", 12.0)),
+                  families=tuple(sorted(improvement_price.load_config(project).family_of.items())))
 
 
 def _num(value: float) -> str:
@@ -310,6 +316,8 @@ class Plan:
     obsolete: dict[str, list[str]]
     open_to_estates: list[str]
     rows: list[dict]
+    # price key -> (family, its buildings): the keys whose price the location changes too (improvement_price.py)
+    local_keys: dict[str, tuple[str, tuple[str, ...]]] = field(default_factory=dict)
 
 
 def plan(repo: Path, project: Path, mod_root: Path, vanilla_root: Path, config: Config) -> Plan:
@@ -344,14 +352,24 @@ def plan(repo: Path, project: Path, mod_root: Path, vanilla_root: Path, config: 
     assigned: dict[str, tuple[str, str]] = {}
     all_keys: dict[str, float] = {}
     group_keys: dict[str, list[str]] = {}
+    family_of = dict(config.families)
+    local_keys: dict[str, tuple[str, tuple[str, ...]]] = {}
     for group in config.groups:
-        golds = sorted({gold for _name, gold in members[group.key]})
-        key_of = {gold: f"pp_cg_{group.key}_{index + 1}_price" for index, gold in enumerate(golds)}
-        group_keys[group.key] = [key_of[gold] for gold in golds]
-        for gold in golds:
-            all_keys[key_of[gold]] = gold
+        # one key per gold price; a family with a price of its own in some places gets keys of its own
+        kinds = sorted({(family_of.get(name, ""), gold) for name, gold in members[group.key]})
+        key_of: dict[tuple[str, float], str] = {}
+        for family in dict.fromkeys(family for family, _gold in kinds):
+            stem = f"pp_cg_{group.key}_{family}" if family else f"pp_cg_{group.key}"
+            for index, kind in enumerate(kind for kind in kinds if kind[0] == family):
+                key_of[kind] = f"{stem}_{index + 1}_price"
+        group_keys[group.key] = [key_of[kind] for kind in kinds]
+        for kind in kinds:
+            all_keys[key_of[kind]] = kind[1]
+            if kind[0]:
+                local_keys[key_of[kind]] = (kind[0], tuple(sorted(
+                    name for name, gold in members[group.key] if (family_of.get(name, ""), gold) == kind)))
         for name, gold in members[group.key]:
-            assigned[name] = (group.key, key_of[gold])
+            assigned[name] = (group.key, key_of[(family_of.get(name, ""), gold)])
     obsolete: dict[str, list[str]] = {}
     for name in assigned:
         found = re.findall(r"^\s*obsolete\s*=\s*([A-Za-z0-9_]+)", database[name][1], re.MULTILINE)
@@ -361,7 +379,7 @@ def plan(repo: Path, project: Path, mod_root: Path, vanilla_root: Path, config: 
     # Estates may again build what the mod leaves open to them (no production building: building_shutdown.py). The
     # engine does not call the construction hook for an estate's own order, so nothing is charged twice.
     open_to_estates: list[str] = []
-    return Plan(assigned, all_keys, group_keys, skipped, ungrouped, obsolete, open_to_estates, rows)
+    return Plan(assigned, all_keys, group_keys, skipped, ungrouped, obsolete, open_to_estates, rows, local_keys)
 
 
 MARKER = "# estate_copay"
@@ -517,6 +535,14 @@ def _key_trigger(key: str) -> str:
     return f"pp_cg_on_{key.removesuffix('_price')}"
 
 
+def _local_price(found: Plan) -> str:
+    """The location's part of the price (improvement_price.py), for the buildings whose keys have one."""
+    from prosper_or_perish_constructor import improvement_price
+
+    return "".join(f"\tif = {{\n\t\tlimit = {{ {_key_trigger(key)} = yes }}\n\t\tlocation ?= {{\n"
+                   f"\t\t\tmultiply = {improvement_price.value_name(key)}\n\t\t}}\n\t}}\n" for key in sorted(found.local_keys))
+
+
 def render_values(found: Plan, config: Config) -> str:
     out = [HEADER, f"""
 pp_cp_reserve = {{ value = {_num(config.reserve)} }}
@@ -544,7 +570,7 @@ pp_cp_full_price = {{
 	}}
 	multiply = scope:pp_cplan_pf
 	divide = scope:pp_cplan_ef
-}}
+{_local_price(found)}}}
 """]
     sat_slope = 1.0 / (config.satisfaction_full - config.satisfaction_zero)
     purse_span = config.purse_full - config.reserve
@@ -911,12 +937,15 @@ def render_loc(found: Plan, config: Config) -> str:
         members.setdefault(key, []).append(name)
     for group in config.groups:
         keys = found.group_keys.get(group.key, [])
-        for index, key in enumerate(keys):
-            step = f" {ROMAN[index]}" if len(keys) > 1 and index < len(ROMAN) else ""
+        shared = [key for key in keys if key not in found.local_keys]
+        for key in keys:
+            index = shared.index(key) if key in shared else len(ROMAN)
+            step = f" {ROMAN[index]}" if len(shared) > 1 and index < len(ROMAN) else ""
             names = ", ".join(f"[ShowBuildingTypeName('{name}')|e]" for name in sorted(members.get(key, []))[:12])
             more = " and others" if len(members.get(key, [])) > 12 else ""
-            lines.append(f' {key}: "{group.name}{step}"\n')
-            lines.append(f' MODIFIER_TYPE_NAME_{key}_cost_modifier: "{group.name} Cost{step}"\n')
+            title = names if key in found.local_keys else group.name  # a family's key is named after its buildings
+            lines.append(f' {key}: "{title}{step}"\n')
+            lines.append(f' MODIFIER_TYPE_NAME_{key}_cost_modifier: "{title} Cost{step}"\n')
             lines.append(f' MODIFIER_TYPE_DESC_{key}_cost_modifier: "Changes the price of {names}{more}. An '
                          f'estate pays what the crown saves, as long as it is content and has the gold."\n')
     for tool in config.tools:
@@ -961,7 +990,7 @@ def apply(repo: Path, project: Path, mod_root: Path, vanilla_root: Path, weights
     }
     result = Result(keys=len(found.keys), skipped=found.skipped, ungrouped=found.ungrouped,
                     forbidden=len(found.open_to_estates), blocks_written=written, tools=len(config.tools),
-                    payback=payback)
+                    payback=payback, local_keys=found.local_keys)
     for group in config.groups:
         result.covered[group.key] = sorted(name for name, (owner, _k) in found.assigned.items() if owner == group.key)
     for relative, text in texts.items():

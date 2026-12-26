@@ -55,8 +55,11 @@ def _object_blocks(folder: str, name: str) -> list[str]:
 
 
 def _auto_cuts(config: ec.Config) -> dict[str, dict[str, float]]:
-    """tool -> {show key: -cut} as the auto modifiers in the build carry them."""
+    """tool -> {show key: -cut} as the auto modifiers in the build carry them. A family with price keys of its own
+    (improvement_price.py) counts under its group: the same cut on more keys, one line on the source."""
     text = (MOD / ec.AUTO_FILE).read_text(encoding="utf-8-sig")
+    groups = {group.key for group in config.groups}
+    families = {family for _building, family in config.families}
     cuts: dict[str, dict[str, float]] = {}
     for tool in config.tools:
         if tool.privilege:
@@ -65,7 +68,11 @@ def _auto_cuts(config: ec.Config) -> dict[str, dict[str, float]]:
             for body in _sub_blocks(text, ec.auto_key(tool, estate, config)):
                 for prefix, value in _CUT_RE.findall(body):
                     group = prefix.removeprefix("pp_cg_")
-                    cuts.setdefault(tool.key, {})[ec.show_key(group, estate)] = float(value)
+                    if group not in groups:
+                        group, family = group.rsplit("_", 1)
+                        assert group in groups and family in families, prefix
+                    found = cuts.setdefault(tool.key, {})
+                    assert found.setdefault(ec.show_key(group, estate), float(value)) == float(value), prefix
     return cuts
 
 

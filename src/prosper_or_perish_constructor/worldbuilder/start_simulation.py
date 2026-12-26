@@ -1534,7 +1534,7 @@ class Simulation:
         producers = dict(v.get("producers") or {})
         pop_scale = float(v.get("pop_demand_scale", 0.0) or 0.0)
         names = ("free_land", "forage", "overpopulation", "rgo_statics", "literacy", "serfdom", "kitchens", "prosperity",
-                 "privileges", "winter")
+                 "privileges", "winter", "climate")
         rows = {}
         market = defaultdict(lambda: [0.0, 0.0])    # catchment -> [victuals supply, victuals the pops and Taverns want]
         made_by = defaultdict(float)                # catchment -> victuals the buildings make (not the common good)
@@ -1628,7 +1628,7 @@ class Simulation:
                 acc["store"] += sum(n * per_level.get(k, 0.0) for k, n in staffed.items() if n)
             capacity = fm.food_capacity(cap_rows, model) + acc["store"]
             eats = (acc["demand"] + acc["overpopulation"] + acc["free_land"] + acc["rgo_statics"] + acc["literacy"]
-                    + acc["serfdom"] + acc["kitchens"] + acc["privileges"] + acc["winter"])
+                    + acc["serfdom"] + acc["kitchens"] + acc["privileges"] + acc["winter"] + acc["climate"])
             fed = acc["subs"] + acc["own_food"] + acc["provision_raw"] + acc["serve_food"] + acc["forage"]
             months = self.store_months_for(capacity, eats, fed - eats, settled)
             # the owner's Province Food output modifier (its start objects and societal values,
@@ -1735,6 +1735,7 @@ class Simulation:
                 "prosperity": prosperity,
                 "privileges": acc["privileges"],
                 "winter": acc["winter"],
+                "climate": acc["climate"],
                 "food_output_modifier": terms.food_output_by_owner.get(group[0], 0.0) if terms is not None else 0.0,
                 "subsistence": acc["subs"],
                 "subsistence_workers_k": acc["jobless"],
@@ -3305,10 +3306,10 @@ def run(*, repo, project, mod_root, vanilla_root, cfg, contract, caps, locations
             "settled": bool(sim.settle_budget),
             **{term: round(sum(b.get(term, 0.0) for b in budgets.values())) for term in
                ("free_land", "rgo_statics", "literacy", "serfdom", "kitchens", "prosperity", "forage", "provision_food",
-                "tavern_food", "country_modifier", "privileges", "winter", "tribal_food", "flat_food")},
+                "tavern_food", "country_modifier", "privileges", "winter", "climate", "tribal_food", "flat_food")},
             "day0": {key: round(sum(b.get(key, 0.0) for b in day0.values())) for key in
                      ("demand", "supply", "balance", "subsistence", "laborers_k", "burghers_k", "peasants_k", "slaves_k",
-                      "privileges", "winter", "provision_food", "tavern_food")},
+                      "privileges", "winter", "climate", "provision_food", "tavern_food")},
             "day0_victuals_start_stock": round(sum(getattr(sim, "victuals_day0_stock", {}).values()), 1),
             # winter is a yearly average: the season length is an assumption to fit later (docs/game_start_food.md)
             "winter_assumption": {"winter_months": sim.store_rules.winter_months,

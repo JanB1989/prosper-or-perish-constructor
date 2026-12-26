@@ -4728,6 +4728,7 @@ pp_cplan_imp_field_management = {
 		multiply = 0.059
 		add = 1
 		multiply = building_type:field_management.building_base_cost_in_gold
+		multiply = pp_ip_pp_cg_land_works_fields_1
 		min = 1
 	}
 }
@@ -4738,6 +4739,7 @@ pp_cplan_imp_field_management_convertible = {
 		multiply = 0.059
 		add = 1
 		multiply = building_type:field_management_convertible.building_base_cost_in_gold
+		multiply = pp_ip_pp_cg_land_works_fields_2
 		min = 1
 	}
 }
@@ -4748,6 +4750,7 @@ pp_cplan_imp_field_management_improved = {
 		multiply = 0.059
 		add = 1
 		multiply = building_type:field_management_improved.building_base_cost_in_gold
+		multiply = pp_ip_pp_cg_land_works_fields_3
 		min = 1
 	}
 }
@@ -4828,6 +4831,7 @@ pp_cplan_imp_land_clearance = {
 		multiply = 0.059
 		add = 1
 		multiply = building_type:land_clearance.building_base_cost_in_gold
+		multiply = pp_ip_pp_cg_land_works_clearing_1
 		min = 1
 	}
 }

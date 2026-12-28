@@ -591,9 +591,11 @@ sawmill = {
 		OR = {
 			OR = { vegetation = woods vegetation = ha1300_veg_thicket vegetation = ha1300_veg_dry_forest }
 			OR = { vegetation = forest vegetation = ha1300_veg_coniferous_forest vegetation = ha1300_veg_mixed_forest vegetation = ha1300_veg_swamp }
-			vegetation = farmland
 			vegetation = jungle
 			raw_material = goods:lumber
+			pp_great_site_allows_lumber_age_1 = yes
+			raw_material = goods:fur
+			raw_material = goods:wild_game
 		}
 	}
 

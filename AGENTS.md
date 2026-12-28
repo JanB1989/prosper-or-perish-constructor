@@ -4265,6 +4265,10 @@ payback weight twice on 123 first-tier producers (later builds seven times), and
 
 Rules for new work:
 - A pass gets its input from the render output and its config, never from what an earlier finalize left.
+- The store holds render output only: never `script_values`, `setup`, `ha1300_*` texts (`NOT_RENDERED`) or a file with the
+  World Builder's header (`WORLDBUILDER_HEADER`, 2026-12-28). A copy of `rural_buildings.txt` kept on 2026-12-17 put the
+  old text back on every build, so a changed rule in it never reached the mod. After a config change look at the
+  compiled file once: the build says nothing when a later step undoes it.
 - Never run a single `ppc <pass> apply` on the built mod and deploy that; run `ppc build` or `ppc sync`. A finalize
   without a recorded render stops (`Finalize needs the render output`).
 - **`ai_construct_weight` has one writer (`construct_weight.py`, 2026-12-14, Jan: one responsibility, nothing silent).**
@@ -4282,6 +4286,16 @@ Rules for new work:
   one finalize. The target is that they hand their lines to one writer that renders each building block
   once; their strip code is dead weight since this change and goes with that step.
 - `tests/test_render_snapshot.py`, `tests/test_construct_weight.py`, `tests/test_estate_copay.py::test_the_pass_writes_no_weight_it_hands_its_terms_over`.
+
+## Sawmill Sites (2026-12-28, Jan, from a Steam comment; not tested in game)
+
+The sawmill (+20 % lumber of its location) stands exactly where a lumber mill may stand: `[[worldbuilder.compat.replacements]]`
+for `rural_buildings.txt` in `constructor.toml`, kept equal to `lumber_mill` by `tests/test_sawmill_sites.py`. Vanilla also
+takes any farmland, where nothing makes lumber (856 owned locations in 1342), and leaves out the fur and wild game land
+where the mod's lumber mill stands (309). An INJECT cannot do it: the engine drops a second `location_potential`. The AI hardly
+fell for it: in the last three full games all but 8 of 1,393 sawmills went up beside a standing lumber building, those 8
+where one had stood before; 2 to 4 a game stood on farmland and the like in 1837. 76 to 92 a game have lost their mill by
+1837. Windmill and local smelters ask for their raw material and have no such gap.
 
 ## Population Report in the Console (2026-12-16, Jan: the pop data command never gives him the sums)
 

@@ -76,6 +76,25 @@ def test_files_the_render_never_writes_are_neither_kept_nor_put_back(tmp_path: P
     assert rs.kept(store) == []
 
 
+def test_world_builder_files_are_neither_kept_nor_put_back(tmp_path: Path) -> None:
+    """2026-12-28: a kept copy of rural_buildings.txt (a World Builder copy of the vanilla file) put the sawmill's old
+    location rule back on every build."""
+    mod, store = _mod(tmp_path)
+    before = rs.tree_hashes(mod)
+    relative = "in_game/common/building_types/rural_buildings.txt"
+    fresh = f"\ufeff{rs.WORLDBUILDER_HEADER}: vanilla file\nsawmill = {{ new = yes }}\n"
+    path = mod / relative
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(fresh, encoding="utf-8")
+    assert rs.record(mod, store, before) == 0 and rs.kept(store) == []
+    # an entry kept before this rule existed is ignored, and gone from the record after the next render
+    (store / relative).parent.mkdir(parents=True, exist_ok=True)
+    (store / relative).write_text(fresh.replace("new", "old"), encoding="utf-8")
+    (store / rs.MANIFEST).write_text(f'["{relative}"]', encoding="utf-8")
+    assert rs.kept(store) == [] and not rs.restore(mod, store)
+    assert path.read_text(encoding="utf-8") == fresh
+
+
 def test_without_a_recorded_render_nothing_is_touched(tmp_path: Path) -> None:
     mod, store = _mod(tmp_path)
     assert rs.restore(mod, store) is None

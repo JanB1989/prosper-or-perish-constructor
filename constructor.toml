@@ -377,6 +377,18 @@ removed_objects = { "in_game/common/building_types/rural_buildings.txt" = ["farm
 
 # Exact replacements of vanilla references to deleted objects (fail when vanilla changes; on top of the widening).
 [[worldbuilder.compat.replacements]]
+# 2026-12-28 (Jan, from a Steam comment): the sawmill (+20 % lumber of its location) stands where a lumber mill may
+# stand and nowhere else. Vanilla also takes any farmland, where nothing makes lumber (about 860 owned locations at game
+# start), and leaves out the fur and wild game forests where the mod's lumber mill stands. An INJECT cannot change a
+# location_potential vanilla already has. Same rule as blueprints/accepted/buildings/lumber_mill.yml with the Resource
+# Site gate of its age (tests/test_sawmill_sites.py keeps the two equal); the site gate is a line of its own because
+# great_site_buildings.py takes its own "OR = { raw_material ... }" form out of every building file.
+file = "in_game/common/building_types/rural_buildings.txt"
+replace = [
+  { find = "vegetation = farmland\n\t\t\tvegetation = jungle\n\t\t\traw_material = goods:lumber", with = "vegetation = jungle\n\t\t\traw_material = goods:lumber\n\t\t\tpp_great_site_allows_lumber_age_1 = yes\n\t\t\traw_material = goods:fur\n\t\t\traw_material = goods:wild_game", count = 1 },
+]
+
+[[worldbuilder.compat.replacements]]
 # option c of the English farming event: any farm or orchard instead of the farming village
 file = "in_game/events/DHE/flavor_ENG.txt"
 replace = [

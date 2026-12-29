@@ -33,7 +33,7 @@ Hand-tuned changes for single countries, one entry each: what and why.
 - **Castile/Spain and Portugal never conquer each other, the whole game** (2026-10-11, Jan; NOT tested in game).
   Supersedes the Castile-Portugal parts of the 2026-10-07 entry and of the lucky-nations entry below (no 1450 end).
   Found: Castile's conquest tooltip on Viseu (save 1367) listed no preference line and 71 % desire although CAS held
-  `pp_castile_spare_portugal` (-1). Decompile (1.4, same day): the conquer desire is multiplied by (1 + modifier) per
+  `pp_castile_spare_portugal` (-1). How it works (1.4): the conquer desire is multiplied by (1 + modifier) per
   matching preference and clamped at 0, so -1 already gives 0; the missing line means the preference check did not run
   in that game (it needs the historical AI choices rule and a per-area check). The peace AI floors every location's
   cede desire at 1.0 afterwards and never filters adjacent land, so no conquest preference stops a winner taking

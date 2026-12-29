@@ -320,7 +320,7 @@ buildings were scaled x0.4 in inputs, outputs and food modifier together, see be
 Each staffed level lowers its own leg by 0.2 so staffing settles (kept per level through the x0.4 scaling, so the
 same number of levels staffs and the throughput really falls).
 
-**Scaling of 2026-09-30.** The engine hook run on a 1375 test game (h03) showed the AI ranked the Tavern and the
+**Scaling of 2026-09-30.** A 1375 test game showed the AI ranked the Tavern and the
 Victualling Yard 3-4x as often into its top three as ordinary buildings (the Tavern's +60 food, the Yard's sailors and
 food capacity). Tavern, Grange and harbour Yard were scaled x0.4 together (30 food per victual kept, the victuals
 balance between them unchanged), the Yard's sailors went 0.01 -> 0.003 and its food capacity 100 -> 0, and the Cookshop

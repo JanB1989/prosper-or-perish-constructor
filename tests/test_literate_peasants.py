@@ -2,7 +2,7 @@
 land and cuts peasant food by 30 % at full literacy, and writes the same land into a marker the land bars read.
 
 The engine applies a pop type's literacy_impact to its location at the type's average literacy (0..1) and only takes
-location modifiers there (private notes literacy_ai_149.md 7.1/7.2); capacity stays a flat sum (no percentage anywhere).
+location modifiers there; capacity stays a flat sum (no percentage anywhere).
 """
 
 from __future__ import annotations

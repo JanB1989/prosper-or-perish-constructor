@@ -31,7 +31,7 @@ VANILLA_FORMAT_FILES = (
     "loading_screen/gui/fonttemplates.gui",
     "main_menu/gui/shared/labels.gui",
 )
-# engine primitives next to the formatter's error message in eu5.exe (TOOLTIP: vanilla loc's #TOOLTIP:TYPE,KEY);
+# the engine's own primitives (TOOLTIP: vanilla loc's #TOOLTIP:TYPE,KEY);
 # the others are read from vanilla format strings
 ENGINE_PRIMITIVES = frozenset(
     {"bold", "italic", "underline", "strikethrough", "color", "font", "size", "glow_color", "glow_offset",

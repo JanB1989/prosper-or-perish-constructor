@@ -34,9 +34,6 @@ building, building_shutdown.py); the engine does not call the construction hook 
   scope), for cases where the cut alone does not move the builder; with ``payback`` on, a goods producer's term is
   ``pp_pb_<building>`` (payback_weight.py). This pass writes no weight: it hands the terms to construct_weight.py.
 - A cancelled construction gives the estate nothing back (the crown gets the engine's refund of its own part).
-
-Engine facts behind it: memory ``estate-copay-construction``; private ``construction_hook_1410.md``,
-``price_cost_modifier_1410.md``, ``estate_gold_effects_1410.md``.
 """
 
 from __future__ import annotations

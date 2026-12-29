@@ -3,8 +3,8 @@
 # subsidised building's loss, max(0, input cost - revenue) a month (EU5 1.4.9), and a subsidised building's profit
 # stays negative (Jan's save of 2026-12-15: the subsidised buildings the game's own list showed above 0 were the ones
 # with last month's profit below 0), so the cost is the loss building_profit reads.
-# The game's bill is another figure: full-service input cost less the revenue of what is served (private notes
-# subsidy_bill_exact_1410.md), so a Tavern serving little is billed far above its loss. The country modifier
+# The game's bill is another figure: full-service input cost less the revenue of what is served,
+# so a Tavern serving little is billed far above its loss. The country modifier
 # pp_tavern_refund (monthly_gold_income, size = gold) pays the difference back in the same monthly budget. Its size is
 # set here for the NEXT bill: service after the controller's stored step (location variable pp_tav_d), victuals price
 # moved on by its last monthly change, and what the last bill's refund missed (country variable pp_tav_ref_debt; the

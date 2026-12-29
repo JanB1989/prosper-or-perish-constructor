@@ -3,7 +3,7 @@
 The engine prices a ship's monthly upkeep as the category's gold price (prices/02_units.txt: heavy 1, light, galley and
 transport 0.5) x 2^(age index of the ship type) (NUnit.BASE_SCALE_SHIP_DOUBLE_PER_AGE, an integer: 0 makes ships free,
 no other growth rate is possible), then x the goods cost at the home market (its maintenance_demand basket's prices
-against their defaults) and x maintenance efficiency (private notes military_transport_140.md). The basket is only
+against their defaults) and x maintenance efficiency. The basket is only
 market demand: an age-6 three-decker charged 32 for goods worth ~11.5, an age-1 heavy ship 1 for ~2.5.
 
 A unit-specific price `<unit_type>_maintenance` adds to its category's price before the age doubling (vanilla

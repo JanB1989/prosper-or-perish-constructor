@@ -192,8 +192,8 @@ def render_values(config: dict, k: dict[str, float]) -> str:
     default = str(court.get("default_variant", COURT_VARIANTS[0]))
     mapping = _variant_of(config)
     L = [f"# {_HEADER}",
-         "# Country scope. The bills replay the engine's monthly charge on the three budget sliders (EU5 1.4.9 code,",
-         "# pp_workspace/ai_econ_study/slider_demand_engine.md); the constants are the game's defines at build time.",
+         "# Country scope. The bills replay the engine's monthly charge on the three budget sliders (EU5 1.4.9);",
+         "# the constants are the game's defines at build time.",
          ""]
     for slider in SLIDERS:
         share = float((sliders.get(slider) or {}).get("goods_share", 0))

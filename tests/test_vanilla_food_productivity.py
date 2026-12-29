@@ -53,7 +53,7 @@ def _write(path: Path, text: str) -> None:
 
 
 def test_script_value_override_rule_of_eu5_1_4(tmp_path: Path) -> None:
-    """The rule the game follows (in-game error.log 2026-10-01, the executable, a 1.3 run), which the resolver models:
+    """The rule the game follows (in-game error.log 2026-10-01, a 1.3 run), which the resolver models:
     a scalar REPLACE: is dropped (the 1.4 nil that left vanilla's +7.5 % in game), a block REPLACE: replaces, a plain
     redefinition loses to the first definition, a same-name file replaces vanilla's file."""
     vanilla = tmp_path / "vanilla/game"

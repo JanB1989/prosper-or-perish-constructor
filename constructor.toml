@@ -2340,7 +2340,7 @@ first_return = 0.005
 # speeds up the economy). Their term pp_promotion_level_weight_<building> (pp_promotion_building_values.txt) is the
 # producers' weight x clamp(12 x a level's monthly gain / the crown's price of the next level, 0, cap), gain = open
 # laborer jobs a level fills x worker_gold x control - upkeep x its maintenance goods. Measured on 793 pairs of like
-# places with and without a Village School in six full games (~/pp_ai_run/knowledge/schools-return-study.md): workers
+# places with and without a Village School in six full games: workers
 # after 20 years rise by what the levels can fill or the open jobs without a free laborer, whichever is less, and by
 # nothing where no job is open; the place's profit per worker does not predict it. Until then the promotion part stood
 # in the income-divided weight, so owners over 1,000 income left 94 % of such places without a school.
@@ -2352,7 +2352,7 @@ idle_min = 2         # thousand idle peasants a place needs
 idle_share = 0.2     # of them the schools can move up
 # Literacy counts in the same sum (2026-12-24, Jan: a building's utility is the sum of all its properties). Until then only
 # the income-divided weight stood for it, so a rich owner saw none of it. What it does to the peasants is read from the pop
-# type (food saved, crop output); the numbers here are measured (~/pp_ai_run/knowledge/schools-return-study.md).
+# type (food saved, crop output); the numbers here are measured.
 # On the saves of 1607 and 1807: a level's literacy is worth 0.03 gold a month in a usual place and 0.11-0.17 where over
 # 100,000 people live, its jobs 0.3-0.5 where jobs are open, its upkeep 0.2-0.3. The same gold buys 8-12 % more.
 literacy_points = { pp_village_school = 1.5, university = 4 }   # points a level adds to every class here in 20 years

@@ -1,6 +1,6 @@
 ﻿# Goods demand by age (2026-12-04, Jan: "fix the script ... so it actually works"): EU5 1.4.9 reads an age's
-# goods_demand block only for the age tooltip; pop demand never sees it (private notes pop_goods_demand_141.md, hub
-# demand_study/age_demand.md). The same keys in the age's modifier block are country modifiers and do reach pop demand,
+# goods_demand block only for the age tooltip; pop demand never sees it.
+# The same keys in the age's modifier block are country modifiers and do reach pop demand,
 # so vanilla's per-age values for liquor, tobacco, coffee, sugar and tea are repeated there, and the mod's medieval fur
 # fashion moved there too. tests/test_age_goods_demand.py keeps them equal to vanilla's block except the mod's own
 # values listed there (tea in ages 5 and 6 since 2026-12-09); if a game patch makes goods_demand work, these would

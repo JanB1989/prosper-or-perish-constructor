@@ -15,7 +15,7 @@ every variable only the GUI reads (36,000 lines at load for 7,290 variables, see
 both maps itself (it fills them only when they are missing), so they count as used. Advances that exist only in a
 DLC folder are left out (their scope would not resolve without the DLC); they show no chip.
 
-Cost (engine, private notes advance_ai_149.md; the same for every country):
+Cost (engine; the same for every country):
     max(1, (base + past) x (1 + AGE_RESEARCH_MODIFIER x age index + research_cost))
     base = BASE_UNIQUE_RESEARCH_COST when the advance's ``potential`` names a country (``has_or_had_tag``), else
     BASE_RESEARCH_COST; past = PREVIOUS_AGE_REDUCTION for an advance of a past age, else 0.

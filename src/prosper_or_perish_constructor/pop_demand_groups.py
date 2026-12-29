@@ -10,11 +10,11 @@ demand). Scopes and the script line each becomes:
 - country (key = a tag of the game's setup): `global_<good>_pop_demand = factor - 1` in one permanent country modifier
   per tag (`pp_national_tastes_<TAG>`), added once at game start by a generated on_action.
 
-Lever semantics (engine, private notes `pop_goods_demand_141.md`, 1.4.1 / 1.4.3 code; vanilla tooltip keys
+Lever semantics (engine, 1.4.1 / 1.4.3; vanilla tooltip keys
 POP_DEMAND_FROM_RELIGION / _CULTURE / _CLERGY / _COUNTRY, all "x$VAL$"): amount = base x Rel x Cul x Clergy x ... x
 (1 + global_<good>_pop_demand). Rel = religion group value x religion value, Cul = product of the culture's groups'
-values x the culture's value, Clergy = clergy group value x clergy religion value (the code reads 1 + a stored field;
-vanilla's numbers only make sense as the written value being the multiplier: muslim group wine 0 = none, Jain's ten
+values x the culture's value, Clergy = clergy group value x clergy religion value
+(vanilla's numbers only make sense as the written value being the multiplier: muslim group wine 0 = none, Jain's ten
 goods 0, andean potato 4). `global_<good>_pop_demand` is additive: every country modifier carrying it sums, and the
 sum + 1 multiplies; so a national factor combines additively with the ages' and societal values' lines.
 

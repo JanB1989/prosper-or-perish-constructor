@@ -109,7 +109,7 @@ in locations.png:
   `src/prosper_or_perish_constructor/logistics.py`. Regional variants of the Carrier Inn follow the geography-only
   zones in `pp_logistics_zone_triggers.txt`.
 - `raw_modifier` is not scaled by staffing but by input fulfilment: the engine applies it x level x the average over the
-  building's production-method slots of each slot's input fulfilment (decompiled FUN_144612a10 / FUN_1443c9470; the save
+  building's production-method slots of each slot's input fulfilment (the save
   stores it per method as `building_manager.database.*.<method>.input`, eu5q table `building_method_inputs`; not stored =
   full). Inputs are bought in proportion to market access, so at access 0 a building demands nothing and its fulfilment
   is 0; `manual_labor` is an input like any other. In run pp_lr_1830, 393 of 1544 logistics buildings (1078 levels) had
@@ -195,7 +195,7 @@ Venice +1.5M, Pest +0.8M). 96-month food sim: starving pools 280 → 287, collap
 +1.09 % → +1.07 %. Monthly jitter is not measured yet: the monthly saves of the observer run were deleted; the terms
 that drove it (building levels, staffing of walls, rank changes) are gone, development now moves twice as much.
 
-## 6b. When markets are founded and dissolved (2026-09-29, confirmed in the engine and in 4 runs)
+## 6b. When markets are founded and dissolved (2026-09-29, confirmed in 4 runs)
 
 **The AI founds a market by a fixed rule, not by utility.** Each AI tick for a country (the trade AI), it founds a
 market in its capital when all of these hold:
@@ -277,7 +277,7 @@ have `ai_tick = never`. Only script removes markets:
   0.25.
 - The observer run's countries that met rules 1–3 but never founded (BNL, HSL, CHI, cholistan) all have rural
   capitals with access 0.26–0.52, which rule 4 blocks.
-- War status is not in the dataset, so rule 1 is checked only in the engine.
+- War status is not in the dataset, so rule 1 is not checked on the runs.
 
 **Levers for the mod:**
 - The founding rule cannot be tuned by defines.

@@ -15,7 +15,7 @@ in its class's equilibrium and applies none of its own lines): every producer ge
 and nothing else, whatever its class says and whatever its definition says (an explicit ``can_close = yes`` is
 replaced). ``can_close`` is the engine's last check for the player's button and the AI's close alike, so nobody closes
 it; without ``ai_forbid_shutdown`` the building stays in the AI's close / subsidy pass, so the AI still subsidises it
-(read in the 1.4.9 code, not tested in game). A producer that loses money lays workers off instead. A blueprint's
+(EU5 1.4.9, not tested in game). A producer that loses money lays workers off instead. A blueprint's
 ``shutdown: keep`` leaves a producer closable.
 
 Estates build no production building (2026-12-09, Jan: keep the estates' gold, they build senseless producers): every

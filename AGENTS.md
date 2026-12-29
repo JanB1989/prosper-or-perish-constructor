@@ -135,7 +135,7 @@ shot, not tested in game, no run.
   sets the floor every recipe is balanced on.
 - **Hiring Fair** employs 250 peasants a level (750): a level took 750 idle peasants and their common labour out
   of the market, more than it made.
-- **Engine facts behind the sizing** (private `market_allocation_141.md`; behaviour only here): the common good is
+- **Engine facts behind the sizing**: the common good is
   `base_production` x the market's idle peasants and no modifier scales it; a market's stock has one ceiling for
   every good, set by the market centre, does not decay, and counts a third of itself as supply in the price, so
   in a busy market the labour price mostly reads that stock against labour use; the AI stops building producers of
@@ -683,8 +683,8 @@ the ones for the same things elsewhere in this file.
   improvements that name laborers (bund, khmer_baray, polders, qanats) have no jobs and no line. A vanilla building the mod only injects into gets the line in
   its INJECT (modifier blocks add up). `not_buildings` takes single buildings out. The size follows the building's
   final `employment_size` at every build.
-- Laborers and RGOs (2026-11-27, Jan: "RGO workers can give their stuff back by RGO level"; read in the 1.4.9 code,
-  private `headcount_laborers_149.md`; live since 2026-11-28 with the pops setup below, withdrawn for a day in
+- Laborers and RGOs (2026-11-27, Jan: "RGO workers can give their stuff back by RGO level";
+  live since 2026-11-28 with the pops setup below, withdrawn for a day in
   between): an RGO is no building and the engine counts no jobs for it.
   Its room is the `rgo_level` static modifier, applied at the RGO's size (1.0 = 1,000 workers) whether anyone works
   there or not. Only laborers work in an RGO (slaves first where the owner allows slave demand), the RGO hires before
@@ -717,7 +717,7 @@ the ones for the same things elsewhere in this file.
   in game from each location's summed `local_burghers_desired_pop`: -0.93 per unfilled job in a building with workers,
   -0.02 per job in a building without, and in run defb89f2 85-88 % of unfilled burgher jobs stood in buildings without
   any worker. That pair is gone from every building. Only `always_add_demands = yes` keeps a block alive in an empty
-  building, and then it buys its full inputs every month (private `input_fulfilment_149.md`).
+  building, and then it buys its full inputs every month.
 - Checked in game the same night (two new games as observer, three years, each location's summed
   `local_burghers_desired_pop` and `local_burghers_desired_pop_scaled` written into location variables by a console
   run file at six dates and compared with the save's people and buildings):
@@ -727,10 +727,10 @@ the ones for the same things elsewhere in this file.
     year 2 2.14 M (1.91 / 0.23), year 3 1.97 M (1.70 / 0.28). The pair of the first version stood at 2.82 M
     (1.87 / 0.96) at the same date, runs before it at 3.65 M (2.05 / 1.61) in 1347;
   - no script error from it.
-- Known costs, from the 1.4.9 code (private `headcount_room_149.md`) and the test:
+- Known costs, calculated and from the test:
   - **Swing.** The engine sizes a promotion or demotion for a fixed cap, but every person who moves shifts the room
     by 5, so the class never settles: it swings by about min(4 x promotion, promotion + demotion speed) people a
-    month (simulated from the engine's rules, private note). People at work are lost only where that swing is larger
+    month (simulated from the engine's rules). People at work are lost only where that swing is larger
     than the idle allowance, i.e. in a fully staffed location with little flat room. That is the likely reason for
     0.17 M fewer burghers at work than under the pair in the second test game (town flat room 0.2 then, 40 idle
     allowed); flat room x 5 and the slower demotion came after that game and have not been run.
@@ -811,7 +811,7 @@ the ones for the same things elsewhere in this file.
 - The Construction Plan's booster test ignores a building's room for its own workers' class
   (`construction_plan_country.booster_goods`): it is no effect of the building.
 - The burgher rule is tested in game (above). Laborers, flat room x 5, devastation's numbers and the slower demotion
-  are read from the code and checked on saves only: no game since.
+  are checked on saves only: no game since.
 - `tests/test_job_room.py`; the build prints the counts. No full run yet.
 
 ## Building Shutdown (2026-10-05, Jan)
@@ -828,8 +828,8 @@ the ones for the same things elsewhere in this file.
   closes a production building. The same step writes `can_close = no` and nothing else into every one (241), whatever
   its class says; an explicit `can_close = yes` of the definition is replaced. `can_close` is the last check of the
   player's button and of the AI's close alike, so both are gone; without `ai_forbid_shutdown` the building stays in the
-  AI's close / subsidy pass, so the AI still subsidises it (score above 0) and a negative score does nothing (read in
-  the 1.4.9 code, private `notes/close_destroy_149.md`; the run confirms only that `ai_forbid_shutdown` removes both;
+  AI's close / subsidy pass, so the AI still subsidises it (score above 0) and a negative score does nothing (EU5
+  1.4.9; the run confirms only that `ai_forbid_shutdown` removes both;
   seen in game 2026-11-27: after three years no producer closed, seven subsidised). A producer that loses money lays
   workers off, and their room goes with them for the classes of "Job Room" above. A
   blueprint's `shutdown: keep` leaves a producer closable (none today). Why: a closed building keeps all its jobs in
@@ -993,7 +993,7 @@ the ones for the same things elsewhere in this file.
   The Market legs run at margin 1.06 (steel 1.12): they open at 0.64x the default price / the good's factor, about 2.9 months
   of stock (5.0 with +20 % output), and that gate is where stocks settle, whatever the demand. Iron and lumber lost
   `ai_rgo_expansion_priority` (0 here, 0.025 on 0.10).
-- Price brake (2026-11-03, Jan, not tested in game): `NMarket.DEMAND_ELASTICITY_COEFFICIENT` 1.0 (vanilla 0.40). The exe fixes its start at
+- Price brake (2026-11-03, Jan, not tested in game): `NMarket.DEMAND_ELASTICITY_COEFFICIENT` 1.0 (vanilla 0.40). The engine fixes its start at
   1x default; a good below default has stock or surplus, so the brake acts only in real shortage (it reduces strain on goods already too
   much in demand). Static estimate from run ebdb631e: 2-4 % of pop demand value, three quarters of it tea, fur, cocoa and amber (at 1652
   amber -26 %, cocoa -24 %, coffee -22 %, tea -7 %, wheat -2 %). Watch: less unmet demand also means a weaker missing-goods term in the AI's
@@ -1060,7 +1060,7 @@ the ones for the same things elsewhere in this file.
   lumber mill tiers have a two-method slot "Forest Elephants" whose method loses money at default prices and pays with elephants
   near the floor and lumber from about 1.4 (`location_allow`: the market breeds elephants; safe in a two-method slot).
 - Not changed: marketplace building caps (vanilla 20-100), tariffs. Engine costs that scale by market / default price
-  (unit upkeep and the like) run about 35-50 % lower at normal stocks. Simulation: `~/pp_ai_run/tradesim` (private).
+  (unit upkeep and the like) run about 35-50 % lower at normal stocks.
 
 ## Upgrades Never Worse (2026-11-06, Jan)
 
@@ -1293,7 +1293,7 @@ start market stock; spec `pp_workspace/demand_overhaul/SPEC_v1.md`).
   culture / culture_group / clergy_religion / clergy_religion_group / country; `factor` is a plain multiplier on that
   good's pop demand for the group (1 = none). Only `set` goods; keys checked against vanilla objects; country rows
   only for tags that exist at game start (the setup's countries); factor 0..5 (0..10 for the clergy scopes: vanilla's
-  clergy wine 10); at most five decimals. Engine (private `pop_goods_demand_141.md`, tooltips "x$VAL$"): religion
+  clergy wine 10); at most five decimals. Engine (tooltips "x$VAL$"): religion
   group x religion, culture groups x culture, clergy group x clergy religion are multipliers, the written value is the
   factor; `global_<good>_pop_demand` sums over all country modifiers and multiplies by 1 + sum, so country rows are
   written as factor - 1 (additive with the ages' lines). A row is the final value of its good in that object's block;
@@ -1470,8 +1470,8 @@ not building a navy should hurt. All numbers sized by replay on run ff42658a, no
 
 Jan: "we reduce ship prices. Make them fair, there should be upgrades ... in consideration to what they do."
 
-- **What was wrong:** the build price doubles every age like the upkeep did (category build gold x 2^(age index); the
-  older private notes said it does not). Measured on observer run 9c48e8ee, gold spent per running order: heavy ship
+- **What was wrong:** the build price doubles every age like the upkeep did (category build gold x 2^(age index)).
+  Measured on observer run 9c48e8ee, gold spent per running order: heavy ship
   275 / 539 / 964 / 1,780 / 3,767 for ages 2 to 6, light ship 141 / 274 / 520 / 901 / 1,868 (nominal x about 0.6 from
   modifiers). Hull and cannons grow by a quarter to two thirds an age (heavy 20 / 40 to 60 / 120), so a sixth-age ship
   had three times the guns of a second-age one for fourteen times the gold.
@@ -1629,8 +1629,8 @@ Jan: "we reduce ship prices. Make them fair, there should be upgrades ... in con
     `pp_academy_gold_spare`); then 0.02 x the next level's price (200 to 4,000, about 3.7x the cost term). Not divided
     by income. `tests/test_schools.py` checks each rule.
   - Capital rule: no `remove_if`, no `location_potential`; `allow = { is_capital = yes country_has_no_other_copy_of_building }`.
-    The engine applies `capital_country_modifier` only for the current capital's buildings (private
-    `education_pyramid_149.md` 3), so levels outside the capital stand without effect and are kept (a cap below the
+    The engine applies `capital_country_modifier` only for the current capital's buildings,
+    so levels outside the capital stand without effect and are kept (a cap below the
     standing levels removes nothing). A capital lost for a while: the levels come back to work with it. A capital
     moved for good: the old Society idles and the one-per-country rule blocks a new one until it is destroyed or the
     capital returns. A new owner whose capital it becomes uses it if it has no Society of its own.
@@ -1652,7 +1652,7 @@ Jan: "we reduce ship prices. Make them fair, there should be upgrades ... in con
 - **Society of Sciences local effects, cap 30, capital education weight (2026-12-17, Jan; not tested in game).** In
   the 1797 save of game 22958ba6 London (482k people) held 21 Society levels and no Library level, so no University
   could stand there (it needs four Library levels); 174k of its 407k peasants were idle with no idle burgher or
-  laborer. Cause read from the script, not hook-verified: the Library's and University's weights are divided by the
+  laborer. Cause read from the script, not tested: the Library's and University's weights are divided by the
   owner's income and nothing prefers the capital. Now `pp_capital_education_weight` (300 in the owner's capital) is
   added AFTER the income divide on the Village School, Trade School, Library and University. Society: at most thirty
   levels (forty; all thirty cost 612,000 gold); per staffed level in the capital literacy speed 0.001 and promotion
@@ -1809,7 +1809,7 @@ Jan: "we reduce ship prices. Make them fair, there should be upgrades ... in con
   `local_peasants_food_consumption = -0.3`, plus the marker `local_pp_literate_peasant_land = 10` (the same land;
   `modifier_type_definitions/pp_school_modifier_types.txt`). Why: schooling should pay off on the land; "a little bit"
   of land (Jan), the food line carries most of it.
-- Engine rule (private `literacy_ai_149.md` 7.1/7.2, `growth_pass_early_modifiers_144.md`): a pop type's
+- Engine rule: a pop type's
   `literacy_impact` goes into the location's own modifier set at strength = that type's size-weighted average literacy
   there (0..1), not scaled by the type's share or size; the block accepts location modifiers only (both lines are
   Location in script_docs `modifiers.log`). The growth pass applies it (pop-type loop) before the capacity getter, so the
@@ -1838,7 +1838,7 @@ Jan: "we reduce ship prices. Make them fair, there should be upgrades ... in con
   same-path copy of vanilla, two numbers) Europe 0.1 -> 0.08, the Asian and African regions 0.4 -> 0.37: cut by about
   twice what literacy adds in 1347, still below the 0.5 at which the plague's stagnation and R0 cut start. The Great
   Pestilence and the other diseases keep vanilla's start; the Americas gain at most +0.006 by 1502 (literacy 2-3 %).
-- Engine (EU5 1.4.9, private decompile `re/c149/f_2f310c0.ann.c`): the modifier resistance of a location is max(0, its
+- Engine (EU5 1.4.9): the modifier resistance of a location is max(0, its
   local sum) + the owner's global + rural (non-city) + the disease's own modifier, clamped to 0..
   `NDisease.MAX_INTRINSIC_DISEASE_RESISTANCE`; so a negative local line never cancels a global one. How it combines
   with the stored per-disease resistance of the setup and enters mortality and spread was NOT traced (no disease
@@ -1850,7 +1850,7 @@ Jan: "we reduce ship prices. Make them fair, there should be upgrades ... in con
   besides the Black Death (~75 M dead) two global bubonic waves, 1547 (~67 M) and 1829 (108 M). Changed: mortality
   `{ 0.45 0.55 }` while `situation:black_death` has not ended (spawn included), `{ 0.34 0.42 }` for every later outbreak
   (was `{ 0.40 0.50 }` always; `[[worldbuilder.compat.replacements]]` in constructor.toml); literacy line 0.25 -> 0.5;
-  Sanitation 0.11 -> 0.17, Vaccination 0.13 -> 0.20. Engine (private `notes/disease_engine_149.md`): resistance never
+  Sanitation 0.11 -> 0.17, Vaccination 0.13 -> 0.20. Engine: resistance never
   scales mortality, deaths = fated x mortality x (1 + impact modifier), survivors become stored resistance, and the leak
   (0.0002 a month) runs only where there is no outbreak; a wave ends at about 0.85-0.9 total resistance through the
   plague's own stagnation roll. Wave model `pp_workspace/plague_sim/psim.py` (calibrated on run ac3b60ce: a new wave
@@ -2064,7 +2064,7 @@ upgrading buildings"; defence should follow the economy ("NATO says 2 % of GDP")
   was 12-20 % of a large European country's income from 1450 on (Asia: none until 1550, 13 % by 1800), 3.6 times the
   pay of all standing regiments; Europe's surplus fell from 41 % of income (1400) to 22-29 %, Asia's stayed near 40 %.
   It all sat in the AI's building maintenance budget and crowded out everything else there.
-- **What the engine does** (1.4.9 code, private notes `army_ai_149.md`): the AI recruits until its regiments' manpower
+- **What the engine does** (1.4.9): the AI recruits until its regiments' manpower
   maintenance reaches about 80 % of manpower income (the margin define sets the share); gold never binds; the value
   of a building's manpower never saturates because the army grows with it; extra levels of a building the country
   already has skip the maintenance budget.
@@ -2450,7 +2450,7 @@ no AI condition.
   unowned land (Cahokia, Chimu, Kanem, Songhai, Great Zimbabwe and Kongo in every save, the Tarascans in most; Discord
   report 2026-11) and let countries with at most 3 open-sea ports through by size: 14 overseas jumps in the 9 runs (Bohemia 7,
   Hungary 3, Kyiv, Austria, Guelders, Muscovy). No charter cap is cut now.
-- Engine behaviour (checked against the runs, details in the private notes): land next to our own or a subject's land
+- Engine behaviour (checked against the runs): land next to our own or a subject's land
   (also across wasteland) can be chartered whatever the range, so frontier colonisation (Siberia, the natives'
   backyard) never depends on range. Any other target must be a port location within naval distance: the shortest sea
   path from one of our own ports (port, its sea zone, sea zones, the target's sea zone, the target), each step the
@@ -2824,7 +2824,7 @@ the run's advance timing: `pp_workspace/tier0_audit/` (report.txt, audit.csv, ad
 building stays open to all; the slot that carries most of its value gets its full method behind an advance, and a
 traditional method beside it that anyone can run.
 
-- **Engine (1.4.9 code, the audit agent):** the method picker (new building, setup building, AI valuation) skips a
+- **Engine (1.4.9):** the method picker (new building, setup building, AI valuation) skips a
   locked method and takes the most profitable allowed one whose inputs are in the market, else the allowed one with
   the largest output; the first method only when every method of the slot is locked or the location has no market.
   Run c1778a60's 1342 save: none of 231 wheat farms without `pp_heavy_plough` run Heavy Plough. The AI's method switcher
@@ -2890,7 +2890,7 @@ traditional method beside it that anyone can run.
   with the group scales: gold diggings -1.2 %, silver mine -1.07 %, bog iron -1.0 %, iron mine -0.53 %, lumber mill -1.47 %,
   amber collector -1.36 %, sugar plantation -0.95 %, wheat farm -0.51 %, cattle farm -0.39 %; cloth guild +1.2 %, tools
   guild +0.9 %, textile mill +2.7 %, Jingdezhen porcelain +3 %.
-- AI (1.4.9 code, private `notes/level_scaling_ai_149.md`): `local_<good>_output_modifier` has its own AI currency; a new
+- AI (1.4.9): `local_<good>_output_modifier` has its own AI currency; a new
   level's score carries today's per-level profit (k already applied to the stack) minus k x the location's whole output of
   the good, so the AI stops near the real peak; the Market leg's margin reads the modifier too, so the gate shuts the good in
   that location for every producer once the stack is deep enough. A fresh site sees no cost.
@@ -2907,8 +2907,7 @@ traditional method beside it that anyone can run.
   and the port buildings' own capacity (1 / 2 / 4 / 7.5 / 10) unchanged.
 - Why natural and not Harbor Capacity (`harbor`): harbor capacity is natural suitability plus port buildings, so it would
   count the coast twice and let capacity be bought again; natural suitability never changes, so the AI never values the
-  line (local_merchant_capacity on the development modifier crashed the AI's development valuation in 1.3.11, private
-  `notes/trade_engine.md`).
+  line (local_merchant_capacity on the development modifier crashed the AI's development valuation in 1.3.11).
 - Size on run 879afa56 (local capacity before country multipliers; world capacity 2,190 in 1342, 18,725 in 1837): owned
   ports with positive suitability ~990 (1342) -> 1,240 (1837), 386 -> 500 points, so +386 -> +500; the cut -401 (1342),
   -501 (1452), -641 (1602), -756 (1702). By super-region in 1452, against its own trade-building capacity: Europe +5 %,
@@ -3129,7 +3128,7 @@ names them, read `0.11`.
   cannot). While the setting "Grant a plan's charter and rights" is on, Towns and Buildings grants a planned town the
   good's real specialization charter (18 goods; iron its rights) and swaps charter for rights by revoke + grant
   (`pp_cplan_country_plan_rights`), at the normal influence prices.
-- Engine (static analysis of 1.4.9; behaviour only, internals stay private; for the real charters): a script grant
+- Engine (1.4.9; for the real charters): a script grant
   skips every check and can stack duplicates (every grant is guarded); every held right counts against the slots; a
   rank change revokes the newest rights above the slot count; every script grant / revoke sends the game's town rights
   message. For the plans (in game 2026-11-21): `on_location_changed_owner` fires for `create_country_from_location`
@@ -3554,7 +3553,7 @@ fixed separately with building buffs. Together with the Purveyor's Store (sectio
     engine's start pass sized goes to size 0.001 = one worker (`change_max_raw_material_workers`, by
     `max_rgo_workers`; the max size is never touched, RGOs at 0 stay 0). The output multiplier stays positive, so the
     RGO still marks its good for the raw material in province bonus (the engine counts a good while an RGO of the
-    province has workers and a multiplier above 0; private `rgo_province_bonus_size_149.md`). Global flag `pp_tiny_rgo`
+    province has workers and a multiplier above 0). Global flag `pp_tiny_rgo`
     keeps the four-yearly `pp_raise_owned_zero_rgo_max_workers` off.
   - `zero_output`: the generated country base value `global_raw_material_output = -10`
     (`auto_modifiers/pp_zero_rgo_output.txt`, written by the stage only in this mode): RGOs keep size and workers and
@@ -3586,7 +3585,7 @@ fixed separately with building buffs. Together with the Purveyor's Store (sectio
   `prices/pp_rgo_adjustments.txt` sets all five `expand_rgo_<category>` prices to 999,000 gold: a country pays that x
   (0.5 + 0.25 x the good's default price), at least about 624,000; an estate needs 2 x 999,000
   (`ESTATE_MAX_PRICE_MULTIPLIER`); the cost modifiers are redirected away, and the AI's scorer sees the price as a cost
-  and never queues it (private `rgo_expansion_149.md`). `tests/test_rgo_expansion_price.py`. The 0.11 line keeps
+  and never queues it. `tests/test_rgo_expansion_price.py`. The 0.11 line keeps
   1,950-4,950. Slaves who worked an RGO stay slaves.
 
 - **The land's own farm first, every start farm in its native lands (2026-12-23, Jan, after a player's suggestion on
@@ -3918,7 +3917,7 @@ types (`pp_art_types.txt`, vanilla icons copied); the artist kind rolled from wh
 `hire_artist.txt`); the work type rolled from the kind and the country, the artist busy, and the hidden event
 `pp_art_works.1` finishing the work 7-10 years later (4-7 with cultural spending of at least 0.5), quality from skill
 (same-path copy of `commission_art.txt`). Why: the engine moves a work in progress only while the country pays for
-culture, and the AI never does (1,990 of 2,124 countries at 0 in 1602; private notes). One event per commission, no
+culture, and the AI never does (1,990 of 2,124 countries at 0 in 1602). One event per commission, no
 pulse, AI and players alike. The creation hook (`on_action/pp_art_works.txt`) makes vanilla event works again with
 their new type (destroy + create, same key), turns a finished commission with the table chance into a historic work of
 its owner (same type, owner holds the location, its age has come, not made before: global mark `<key>_made` survives a
@@ -4000,7 +3999,7 @@ Means of Production (33-38 %). Towns 3,203 (1,631), still rising. Weak spots: fo
 (45), Western Europe 152 M people (191 / 198): 50 M fewer peasants, as many burghers and laborers and as much tax as the best game;
 about two thirds of its slower growth is known (higher classes eat more, towns grow slower, a little more disease). 22.4 seconds a year.
 
-Looked at and left alone, with the reason in the private notes: the Grand Palace, the share of upgrades, a higher payback weight,
+Looked at and left alone: the Grand Palace, the share of upgrades, a higher payback weight,
 governor seats, early council halls, banal lordship, crown power laws, production method switching, loans, wars, events.
 
 ## Schools by Payback (2026-12-24, Jan: place the promotion buildings where they pay, so promotion speeds up the economy)
@@ -4010,7 +4009,7 @@ A judgement of the AI only: no price, effect or level cap changed. `payback_weig
 
 - Why: a Village School pays 2.4 times as much tax base per gold as a workshop in the same place where laborer jobs stand open next
   to idle peasants, and about nothing elsewhere. Its weight was divided by the owner's income, so owners over 1,000 income left
-  94 % of such places without one (six games; `~/pp_ai_run/knowledge/schools-return-study.md`).
+  94 % of such places without one (six games).
 - One sum (same day, Jan: a building's utility is the sum of all its properties, cut none): `pp_promotion_level_weight_<building>` =
   the producers' payback term with, for profit, open laborer jobs a level fills x 1.55 gold x control + the literacy it adds x what
   literacy is worth here - 1.5 x its upkeep. `pp_school_literacy_worth` = gold a month if everybody here could read: the peasants'
@@ -4060,7 +4059,7 @@ term to `construct_weight.py`), `[workshop_hands]`, output `script_values/pp_wor
   jobs in town (the migration pull is at its most there), nobody for one level, over 40 % of the town's places empty.
 - A full workshop may always grow, also in a town short of people: that gold earned 2-4 gold of monthly profit per thousand,
   people move to the better work. The old finding stands that pricing idle hands into every further level loses laborers and
-  burghers (`~/pp_ai_run/knowledge/payback-weight-audit.md`); this rule touches only the far end.
+  burghers; this rule touches only the far end.
 - Replay on five full games 1402-1822 (`pp_workspace/workshop_hands_2026-12-23`): stops 4.1 of 49.8 M gold a game (8 %; 15 % after
   1800), which had brought 0.4 workers and 0.7 gold of monthly profit per thousand gold fifteen years on (all of it: 1.4 and 1.6).
 - In game (2026-12-23, ten years from the 1802 save of run bc694a42, against the same years as played; one game, the Tavern cap fix
@@ -4170,12 +4169,12 @@ building gold of countries with 100+ locations, a random order 0.7 %).
   next bullet but one), its food less the predecessor's, the
   recipe without the idle-hands scaling where the predecessor employs the same class, over the upgrade price list x
   (1 + increase_per_level_cost x (own + predecessor levels) + UPGRADE_PRICE_MODIFIER); elsewhere like a new building.
-  Engine: the upgrade price term is BUILDING_UPGRADE_COST ("Upgrading from <building>: -40%", private
-  `price_cost_modifier_1410.md`); an upgrade replaces a predecessor level (the player command builds one level per
-  predecessor level, `construction_hook_1410.md`; the AI utility counts "removal of obsolete upkeep" and subtracts the
-  predecessor's modifier blocks, `utility_terms_143.md`, `modifier_currencies_149.md`); upgrades skip the worker margin
-  (`ai_building_rulebook_full.md` rule 5); an upgrade can be built fresh where no predecessor stands (empty sites offer
-  only the newest tier, same file). Inferred, not decoded: one predecessor level removed per upgrade level, the workers
+  Engine: the upgrade price term is BUILDING_UPGRADE_COST ("Upgrading from <building>: -40%");
+  an upgrade replaces a predecessor level (the player command builds one level per
+  predecessor level; the AI utility counts "removal of obsolete upkeep" and subtracts the
+  predecessor's modifier blocks); upgrades skip the worker margin;
+  an upgrade can be built fresh where no predecessor stands (empty sites offer
+  only the newest tier). Inferred: one predecessor level removed per upgrade level, the workers
   carry over (pops are not tied to a building), which levels the price's level term counts (taken as own + predecessor,
   the reading that scores lower). (6) The price is that of the NEXT level: x (1 + increase_per_level_cost x the levels
   standing, `"location_building_level(building_type:<b>)"` behind `has_building`); levels under construction are not

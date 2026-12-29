@@ -1,7 +1,7 @@
 """Promote Industry from one table (2026-12-08, Jan's demand overhaul): `config/industries.csv` owns the industry
 types (`in_game/common/industry_types`).
 
-What the engine does with an industry type (vanilla `industry_types/readme.txt`, private notes, measured in run
+What the engine does with an industry type (vanilla `industry_types/readme.txt`, measured in run
 4d1153be; pp_workspace/demand_overhaul/industry/mechanics.txt): per good of its `goods` list it generates
 `local_<good>_output_modifier = output` for the locations of the granted area the granting country owns, and
 `global_<good>_pop_demand = pop_demand` on the granting country. A country may hold the same industry in several areas,

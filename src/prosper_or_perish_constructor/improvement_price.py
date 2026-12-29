@@ -6,8 +6,8 @@ of land improvements and, per climate class, the share added to their price.
 
 The game looks up two modifiers for every price: ``<price key>_cost_modifier`` on the country (the estate co-payment
 uses it) and ``local_<price key>_cost_modifier`` on the location. Vanilla defines no local one; a modifier type of that
-name is all it takes, and the payment, the AI's score and the building tooltip read it (private notes
-``price_cost_modifier_1410.md``). A price key is shared by all land improvements of one gold price, so the families get
+name is all it takes, and the payment, the AI's score and the building tooltip read it.
+A price key is shared by all land improvements of one gold price, so the families get
 price keys of their own (estate_copay.plan).
 
 This pass writes the modifier types, their icons and texts, the climates' lines (injects of their own beside the World

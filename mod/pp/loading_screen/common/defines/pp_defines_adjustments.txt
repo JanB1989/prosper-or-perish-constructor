@@ -73,7 +73,7 @@ NAI = {
 	AI_PROFITABILITY_THRESHOLD_FOR_MISSING_GOODS_UTIL = 1.01
 	# Shortage and export reaction (raw-material trade, 2026-10-01). In the building utility, "Missing pop need" (pops' missing
 	# amount, at most the building's output, x factor), "Producing input goods shortage" and "Export profit" (goods the country
-	# exports at a profit with no surplus left, x profit per unit) were 0.03-0.06 % of all utility terms (hook run h03):
+	# exports at a profit with no surplus left, x profit per unit) were 0.03-0.06 % of all utility terms:
 	# the AI reacted to a shortage only through the price inside the profit term.
 	POP_MISSING_GOODS_UTILITY_FACTOR = 0.25 # 0.02
 	INPUT_GOODS_SHORTAGE_UTILITY_FACTOR = 0.1 # 0.02
@@ -161,7 +161,7 @@ NAI = {
 	# army from levies, Ottomans 29 %). At 0.5 a regular counts as 6 levies. Not tested in game.
 	WAR_BALANCE_LEVIES_IMPORTANCE = 0.5 # 1
 	# Army cost on the regiments (2026-11-29, Jan: defence should follow the economy, the surplus goes into building
-	# first). Read in the 1.4.9 code (private notes army_ai_149.md): the AI recruits until its regiments' manpower
+	# first). In EU5 1.4.9 the AI recruits until its regiments' manpower
 	# maintenance reaches monthly manpower x (1 - margin + margin x (1 - margin) x pool fill), about 80 % at the
 	# vanilla margin; gold never binds; a building's manpower is valued on two curves that never saturate because the
 	# army grows with the manpower, so the AI kept buying armories until its building maintenance budget was full.
@@ -248,7 +248,7 @@ NMarket = {
 	BURGHER_TRADE_IMPACT_ON_SUPPLY_SCALE = 1.0 # 0.25 (0.1 before EU5 1.4)
 	MIN_PRICE_IMPACT = -0.5
  	MAX_PRICE_IMPACT = 1.5 # 6
-	# Pop demand price brake (2026-11-03, Jan): pop demand x clamp(1 - this x (price / default - 1), floor 0.35, 1). The exe fixes
+	# Pop demand price brake (2026-11-03, Jan): pop demand x clamp(1 - this x (price / default - 1), floor 0.35, 1). The engine fixes
 	# the start at 1x default. Stock keeps prices below default, so on this branch the brake acts only where a market is empty and
 	# short, and it can be steep: -50 % at 1.5x, the floor at 1.65x. Run ebdb631e, static: 2-4 % of pop demand value, three
 	# quarters of it tea, fur, cocoa and amber; common goods about 1 % or less.
@@ -366,7 +366,7 @@ NCountry = {
 	# an empty location (natives people near 0) at 1,500 settlers instead of 1,000 (2,000 for an hour). Migration flows only while
 	# a charter runs and ends when the location is taken, so each new colony starts with half again the settlers and new
 	# colonies come at about two thirds of the pace per charter. The target still rises to MAX (15,000) with the location's own
-	# people, and power projection against a rival moves it (private notes expedition_ai_140.md section 5).
+	# people, and power projection against a rival moves it.
 	COLONIAL_CHARTER_MIN_POPS_TO_TAKE_LOCATION = 1.25 # vanilla 1 (thousand); 1.5 from 2026-12-09 to 12-12: three runs on it owned 2,939-3,174 American locations in 1837, four runs before 3,346-3,971 (Canada, Plains, West Coast thin)
 }
 
@@ -384,7 +384,7 @@ NDiplomacy = {
 	# subject's AI counts every other subject of its overlord as a defender); docs/peace_deal_rulebook.md "Subjects".
 	LOYALTY_FROM_INDEPENDENCE_MOVEMENT_SCALE = 12.5 # 10
 	LOYALTY_FROM_INDEPENDENCE_MOVEMENT_MAX = 25 # 20
-	# 2026-10-16 (Jan's goal: a side that wins its battles should see the war as winnable; docs/war_ai_rulebook.md 8).
+	# 2026-10-16 (Jan's goal: a side that wins its battles should see the war as winnable; docs/war_ai_rulebook.md "A stronger army that gives up").
 	# AI peace acceptance weighs war enthusiasm; past 24 months it fell 0.01 a month and spent manpower took up to 0.2
 	# more, so a defender that wins its battles while the attacker sieges ceded land worth about twice the war score.
 	# Halved both: in 10-year observer runs from 1807 and 1667 (~45 fought wars each) battle winners ceded 73
@@ -394,7 +394,7 @@ NDiplomacy = {
 }
 
 NCombat = {
-	# 2026-10-16 (Jan, docs/war_ai_rulebook.md 8): the war score of a war comes almost entirely from occupied land (a
+	# 2026-10-16 (Jan, docs/war_ai_rulebook.md "A stronger army that gives up"): the war score of a war comes almost entirely from occupied land (a
 	# battle counts its losses against the whole side's army, about one point per war at PP army sizes), and AI defenders
 	# chase enemy stacks instead of besieging. Sieges of locations without a fort take as long per phase as fort sieges,
 	# so besiegers sit longer where the defender's field armies can break the siege, and land falls more slowly.

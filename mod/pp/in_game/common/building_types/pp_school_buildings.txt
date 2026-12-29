@@ -3,7 +3,7 @@
 # (peasants, laborers, soldiers) their literacy cap, the Trade School the burghers'. Both are open to the estates whose
 # people work in them (an estate pays for buildings of its own pop type: clergy for the Village School, burghers for the
 # Trade School; docs/mod_authoring_rules.md "Estates may build every production building").
-# The AI values class literacy caps at about zero (private notes literacy_ai_149.md), so each school carries a positive
+# The AI values class literacy caps at about zero, so each school carries a positive
 # ai_construct_weight (script_values/pp_school_values.txt): bigger places first, divided by the owner's income like the
 # Library's. Levels: script_values/pp_school_values.txt. Upkeep: production_methods/pp_culture_maintenance_adjustments.txt.
 # Icons are vanilla placeholders until the drawn ones are installed (icon = ... here and on the maintenance methods).
@@ -127,8 +127,8 @@ pp_trade_school = {
 # Academy of Sciences (education pyramid 2026-11-27, Jan): the top of the pyramid, in the capital. Shown to the player as the
 # "Society of Sciences" (Jan: vanilla has two event buildings named Academy of Sciences, Russia's and Bavaria's).
 # Each staffed level gives the whole country research speed and maximum literacy (capital_country_modifier: the engine
-# applies it only for the CURRENT capital's buildings, scaled by level, staffing and upkeep bought; private notes
-# education_pyramid_149.md 3). Unlocked by the advance pp_academy_of_sciences_advance (Scientific Revolution tree).
+# applies it only for the CURRENT capital's buildings, scaled by level, staffing and upkeep bought).
+# Unlocked by the advance pp_academy_of_sciences_advance (Scientific Revolution tree).
 # Rework 2026-11-28 (Jan: "If they are rich, they should be building it. It should be very expensive to build ... each
 # level costing more and more, so it's a good money sink, giving literacy for big empires ... they need to come in
 # slowly also"; run 2ae8dd7a: 6 of 23 countries that could built it, 14 of 50 levels):

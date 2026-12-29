@@ -420,7 +420,7 @@ def building_costs(mod_root: Path, vanilla_root: Path,
     """Per building type the cost data (increase_per_level_cost, construction demand, efficiency category) and the
     construction demands they use (good -> amount). Category as the engine picks it: a fort_level in the building's
     modifier -> fort, max_ships_built_at_same_time -> port, is_foreign -> foreign, is_mill -> mill (no category term),
-    else urban or rural by the location (construction_efficiency_140.md, calibrated 2026-11-06)."""
+    else urban or rural by the location (calibrated 2026-11-06)."""
     buildings = database if database is not None else _database(mod_root, vanilla_root, BUILDING_TYPES)
     demand_blocks = _database(mod_root, vanilla_root, GOODS_DEMAND)
     costs: dict[str, BuildingCost] = {}

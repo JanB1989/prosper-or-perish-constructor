@@ -651,7 +651,7 @@ on 2026-11-09 (two tabs). Payback and the guards stay.
   queues a second level of a building in a location while one is under construction; the plan never adds a level to
   a closed building (`is_opened`); with Buildings on, the game also builds by its own judgement everywhere, from the
   same treasury (the plan keeps its reserve). The AI's own destroy paths are forts, proximity sources and late "swap"
-  pairs only (private notes `queue_logic.md`), so no destroy-rebuild loop with the plan's buildings.
+  pairs only, so no destroy-rebuild loop with the plan's buildings.
 - **One construction at a time per location.** The engine builds a location's constructions one after another (test
   world: a Cookshop moved 344 days in a year while the Granary, Grange and Carrier Inn the plan had started beside it
   moved 0). The plan starts nothing where `num_civil_constructions` > 0, whoever started it (gold paid for a waiting

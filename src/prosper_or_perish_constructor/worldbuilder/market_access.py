@@ -1,4 +1,4 @@
-"""EU5 market access for every location and market (engine rules reverse-engineered 2026-09-27;
+"""EU5 market access for every location and market (engine rules as of 2026-09-27;
 docs/market_rulebook.md section 3).
 
     access(L, M) = clamp(1 - C(centre(M) -> L) + local_market_access(L), 0, 1)

@@ -442,7 +442,7 @@ def test_society_price_rises_with_every_level() -> None:
     assert first == 3000 and step == 0.4
     academy = _values(_blocks(SCHOOLS)["pp_academy_of_sciences"])
     assert "expensive" not in academy                                  # its own price, not the age's expensive one
-    # engine: multiplier = 1 + increase_per_level_cost x levels standing (private construction_efficiency_140.md)
+    # engine: multiplier = 1 + increase_per_level_cost x levels standing
     prices = [round(first * (1 + step * standing)) for standing in range(30)]  # thirty levels since 2026-12-17
     assert all(b > a for a, b in zip(prices, prices[1:]))
     assert prices[9] == 13800 and prices[-1] == 37800 and sum(prices) == 612000

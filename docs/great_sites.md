@@ -89,8 +89,6 @@ unsurveyed land of the family (its own or a subject's).
 
 ## What the AI does
 
-Behaviour only; the engine side is in the private notes.
-
 - The AI looks at each expedition type every third month and rolls `ai_chance_to_check` (0.15), and only while it
   holds 99 political influence. Gold, debt and war do not enter its choice; our `can_start` adds war and gold.
 - It answers the events itself: nearest area first, press on while the purse lasts.

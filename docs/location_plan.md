@@ -412,7 +412,7 @@ with a color mode `map_color` and `tooltip_key` are ignored; marker types load o
 `map_markers*.gui`; a mod loaded after PP that overrides `map_markers.gui` hides the icons; a map mode's `index` is its
 row in the category menu (economy shows rows 0-3).
 
-## Engine behaviour relied on (static analysis of EU5 1.4.9; the owner change, the free script revoke and the old
+## Engine behaviour relied on (EU5 1.4.9; the owner change, the free script revoke and the old
 saves' typeless rights were confirmed in game on 2026-11-20 and 2026-11-21)
 
 These now matter only for the real charters and rights a plan grants:

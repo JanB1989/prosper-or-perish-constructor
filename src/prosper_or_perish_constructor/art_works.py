@@ -18,7 +18,7 @@ Writes:
 - `generic_actions/hire_artist.txt` (same path): the artist kind is rolled from what the country is.
 - `character_interactions/commission_art.txt` (same path): the type is rolled from the kind and the country, the
   artist is busy, and the hidden event `pp_art_works.1` finishes the work after the delay. The game moves a work in
-  progress only while the country pays for culture, which the AI never does (private notes), so no work is started
+  progress only while the country pays for culture, which the AI never does, so no work is started
   in the game's own way; the same for AI and players. No pulse: one event per commission.
 - `on_action/pp_art_works.txt`: on every created work, vanilla event works with a new type are made again with it;
   a finished commission becomes a fitting historic work of its owner (chance from the table: same type, the owner

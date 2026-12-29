@@ -146,7 +146,7 @@ jewelry = 0.03
 beeswax = 0.02
 
 # --- Engine rule ---------------------------------------------------------------------------------------------------
-# The bills are the engine's own (EU5 1.4.9/1.4.10 code, pp_workspace/ai_econ_study/slider_demand_engine.md). The
+# The bills are the engine's own (EU5 1.4.9 / 1.4.10). The
 # constants are read from the game's defines at every build (vanilla, then the mod's overrides), so a patch that
 # changes one changes the replica; a missing define fails the build.
 [engine]

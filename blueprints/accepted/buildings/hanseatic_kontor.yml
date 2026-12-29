@@ -114,7 +114,7 @@ building:
     # scaled_gold_to_building_owner (2026-11-27, Jan: another little buff to the Hansa, it earns where its host towns
     # prosper): each staffed step pays the League 1 % of the host town's tax base a month (vanilla's banking office
     # takes 2.5 % per office). The engine pays it only from this block, creates the gold (the host loses nothing) and
-    # pays nothing where control is zero; the AI counts it as plain gold (private notes gold_modifiers_149.md).
+    # pays nothing where control is zero; the AI counts it as plain gold.
     modifier = {
     	merchant_power_from_building = 10
     	building_owner_maritime_presence = 0.5

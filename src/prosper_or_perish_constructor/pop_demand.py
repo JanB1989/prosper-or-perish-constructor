@@ -24,7 +24,7 @@ for a `set` good: the hand-written injects (pp_goods_adjustments.txt),
 the stockpile prices pass (its per-good `demand_multiply all`) and the peasant pass (`demand_multiply peasants`) skip
 `set` goods, and `apply`/`check` report any file that still does. So for a `set` good the engine sees one add per pop
 type and no multiply at all.
-The engine reading (private notes `pop_goods_demand_141.md`): add (+=) and multiply (*=) on one per-pop-type array,
+The engine reading: add (+=) and multiply (*=) on one per-pop-type array,
 "applied in file order" is marked [M], i.e. not proven against a later normalisation pass; measured in game
 (2026-11-30) only that injected adds add and injected multiplies multiply. A delta written last against the earlier
 layers would be right only under the file-order reading for every good with a vanilla multiply (coal `upper` 25 ...),
@@ -34,7 +34,7 @@ line removed the written value is the final one. In-game check still worth doing
 noble and one peasant for a `set` good with a vanilla multiply (coal, beer) shows exactly the table's base.
 
 Fixed point. The engine stores every number x 1e5, drops a number with more than five decimals (measured) and
-truncates every multiplication to five decimals (population capacity code, notes `population_capacity_143.md`).
+truncates every multiplication to five decimals.
 `effective()` evaluates the goods files the same way (integer units of 1e-5, in file order), so the seed table
 (today's effective values) reproduces today's game exactly where the engine evaluates in file order.
 The table: at most five decimals, no negative number; a non-zero value below 0.00001 is an error.

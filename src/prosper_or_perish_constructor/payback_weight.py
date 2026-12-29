@@ -196,7 +196,7 @@ def _clean(body: str) -> str:
 
 def obsolete_of(body: str) -> list[str]:
     """The building's top-level ``obsolete = <predecessor>`` lines, in file order (the engine reads the first standing
-    one: pp_ai_run/notes/utility_model.md 0x49caa40)."""
+    one)."""
     found, depth = [], 0
     for line in _clean(body).splitlines():
         if depth == 0:

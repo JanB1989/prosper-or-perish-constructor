@@ -2,8 +2,7 @@
 
 Measured 2026-09-28 on EU5 1.3.11 with Prosper or Perish only (no other mods), observer game from 1337.4.1:
 14 daily saves (April 1337), 57 monthly saves (June 1337 - August 1340), 97 yearly saves (1341 - 1437), and three
-controlled experiments that branch from one save. Saves and tables: WSL `~/pp_ai_run/` (`saves/`, `tables/<save>/`,
-analysis scripts `explore*.py`, `exp*.py`, `estates1.py`); the game's own saves `save games/pp_ai_*.eu5`.
+controlled experiments that branch from one save.
 Save engine tables used (eu5-game-parser, added for this study): `building_candidates` (AI queue with utility),
 `constructions` (who builds what, where), `country_ai` (treasury, income, expense, queue timers), `war_participants`,
 `estates` (estate treasury and planned project).
@@ -11,8 +10,7 @@ Save engine tables used (eu5-game-parser, added for this study): `building_candi
 Labels: **verified** = seen in the data or caused in an experiment; **inferred** = consistent with the data, not
 tested directly.
 
-This public rulebook holds the game behaviour and what it means for building design. The measurement tooling and
-engine-level notes are kept in a separate private research repository.
+This rulebook holds the game behaviour and what it means for building design.
 
 ## 1. Who builds
 
@@ -66,7 +64,7 @@ Each month the country walks its queue **from the highest utility down** and sta
 
    - The 37 "lower instead" cases cost about the same as the top entry (median price ratio 1.0).
    - Even when it can afford the top entry, it starts it in only about 1 month in 5.
-   - **Decoded 2026-09-29:** that is a gold buffer plus the processing interval.
+   - **Found 2026-09-29:** that is a gold buffer plus the processing interval.
      - The walk starts only when treasury ≥ the "Gold Buffer Target" = **3 × the country's tax base** (sum of
        location tax; `AI_BUFFER_TAX_BASE_FACTOR`, doubled in some war state).
      - Checked: the logged target ÷ (3 × Σ tax) has median 0.99, and 95 % of lab starts had treasury ≥ the target.
@@ -87,10 +85,10 @@ Each month the country walks its queue **from the highest utility down** and sta
    The 30-cap countries (median treasury ~11,000) go down to queue rank 15-30, which is how villages and clay pits
    get built (their median queue rank at start is 15-27).
 4. Constructions already running do not block new ones.
-5. **Which month (confirmed in the engine):** a country walks its queue in the months where month index mod k =
+5. **Which month (confirmed):** a country walks its queue in the months where month index mod k =
    country id mod k, with k = max(4 − rank, 1). Without any fitting, 88 % of lab starts fall in those months.
 
-### 2.2b Player automation uses the same AI (confirmed in the engine, 2026-09-29)
+### 2.2b Player automation uses the same AI (confirmed 2026-09-29)
 
 The automation panel's building systems are not a separate brain:
 - **"Buildings"** (and **"R.G.O."**): a player country with either switched on runs the same building queue as an AI
@@ -118,7 +116,7 @@ The automation panel's building systems are not a separate brain:
 - The per-location candidate list and utilities are the AI's. The PP rule "give buildings the AI should want a
   valued effect" (2.4d) applies to automation as well.
 
-### 2.2c Prices in other currencies (EU5 1.4.9, read in the engine 2026-11-22; checked on saves, not tested in game)
+### 2.2c Prices in other currencies (EU5 1.4.9, 2026-11-22; checked on saves, not tested in game)
 
 A building's `price` can hold any price currency, `political_influence` included. No vanilla, DLC or PP building
 costs political influence. Seven vanilla buildings cost religious influence: the orthodox and miaphysite monasteries,
@@ -208,7 +206,7 @@ in consecutive months.
 
 Method: 40 peaceful mid-size countries, queues cleared with `building_queue_clear` in branches loaded fresh from one
 save (1340.8.14), one change per branch, one month; the engine re-scores every candidate and the same candidates are
-compared across branches (`~/pp_ai_run/ucompare.py`, `gold_shape.py`, `gold_curve.py`).
+compared across branches.
 
 1. **Utility is computed once, when the entry enters the queue, and then frozen**: 98.8 % of surviving entries keep
    exactly the same value month to month (163,183 checks). A queue can hold years-old scores (France's top cookshop
@@ -236,8 +234,7 @@ compared across branches (`~/pp_ai_run/ucompare.py`, `gold_shape.py`, `gold_curv
    the utility at zero gold is only 1-13 % of the utility at full buffer (tags DGH 4 %, GRA 13 %, HAB 6 %, HOL 13 %,
    SGN and WAL 1-2 %). So **u ≈ V · (a₀ + (1 − a₀) · min(gold, K) / K)** with a₀ ≈ 0.02-0.13: a
    poor country scales its whole queue down, the order inside the queue barely moves (90-96 % of candidate pairs keep
-   exactly the same ratio between neighbouring gold levels). K is the engine's "Gold Buffer Target" (label in the
-   executable, see 2.4c).
+   exactly the same ratio between neighbouring gold levels). K is the "Gold Buffer Target" (see 2.4c).
 8. **Mass re-score (2026-09-28, `pp_ai_U_ALL1`):** all 984 queues cleared on 1340.8.14, one month ticked: 4,297 fresh
    candidates in 709 countries, all scored on the same day. The engine is deterministic (two identical branches: 99.8 %
    of candidates identical, within-country spread 0.008 in log10 utility). Variance of log10 utility: country alone
@@ -283,7 +280,7 @@ Read off so far:
   multiplies the whole sum (utility = 0.9 × Σ terms).
 
 **Per-modifier valuation (probe mod, 2026-09-28).** Test mod "PP AI Probe" (playset "PP AI Probe" = main mod + probe,
-`eu5_playset.ps1 -Mode probe`, generator `~/pp_ai_run/probe/gen_pm_probes.py`) adds 71 one-gold-cost probe buildings
+`eu5_playset.ps1 -Mode probe`) adds 71 one-gold-cost probe buildings
 that each carry up to five of the 323 modifiers used by building definitions, one per block (`modifier`,
 `raw_modifier`, `capital_modifier`, `market_center_modifier`, `capital_country_modifier`); each block is one line in
 Reasons. Read for France in Paris (capital + market center), 13 Sep 1340. Table: `docs/data/ai_modifier_valuation_FRA_paris_1340.csv`
@@ -312,7 +309,7 @@ Reasons. Read for France in Paris (capital + market center), 13 Sep 1340. Table:
 
 ### 2.4e Measured at scale: the PP AI Lab run (2026-09-28)
 
-Test mod "PP AI Lab" = live main mod (constructor 884115fa) + measurement layer (`~/pp_ai_run/lab/gen_lab.py --sync`):
+Test mod "PP AI Lab" = live main mod (constructor 884115fa) + measurement layer:
 `AI_CONSTRUCTIONS_CLEAR_QUEUE_MONTHS = 1` (every queue rescored monthly), `AI_EARLY_GAME_MONTHS = 0`, queue size min 120 /
 2 × locations, monthly telemetry of summed country and location modifiers into save variables, 42 carrier-pair probe
 buildings in every capital (scored, never built: 200 gold, allowed only below 40 gold). New game 1337.4 → 1339.5,
@@ -333,7 +330,7 @@ the country, control. On probe countries, adding the probe-measured value of the
 in-queue Spearman from 0.68 to 0.75.
 
 **What the probes say (value of the tested modifier on top of a 0.5 local-manpower building, relative to that
-building; `~/pp_ai_run/lab/lab_probe_summary.csv`):**
+building):**
 - Valued in (almost) every country-month: local and global development, monthly gold income, trade-centre power, fort
   level, sailors, local population growth, max literacy, institution growth, estate max tax, research speed, crown
   power, gold to building owner. Relative value falls with country size (Spearman -0.5 to -0.75 with owned locations).
@@ -356,10 +353,9 @@ enrichment, Food Utility, location-dependent modifier values) are computed by th
 margin and capital-only probes do not reproduce. The next gain is reading those terms from the engine's own
 breakdown (2.4f), not a better model.
 
-### 2.4f The engine's own breakdown for every candidate (logged, 2026-09-28)
+### 2.4f The engine's own breakdown for every candidate (2026-09-28)
 
-**Method.** The same term breakdown the `ai_debug` tooltip shows (2.4c) was logged for every candidate the engine
-scored during one month. The tooling is in the private research repository.
+**Method.** The term breakdown the `ai_debug` tooltip shows (2.4c), taken over every candidate of one month.
 
 The run: 1339.5.3 → 1339.6.3 in the PP AI Lab game, 161,064 scored candidates, save `pp_ai_lab_h01`. 99.5 % of the
 saved queue entries match a logged row exactly on the raw utility.
@@ -410,8 +406,6 @@ Rare large terms decide the top of queues:
 | Victualling yard | scaled modifier | +124 |
 | Mason | producing goods for construction | +71 |
 
-The scripts and tables behind this section are in the private research repository.
-
 **Food is valued by the food situation, not as a flat bonus** (`food_value.py`, `stock_curve.py`, `vy_analysis.py`).
 Province food state comes from the save: the engine's `province_food` table now has `food_current`,
 `cached_food_change`, `base_food_consumption` and more.
@@ -427,7 +421,7 @@ Two currencies carry food:
   - Within a province the value is linear in the added capacity (no diminishing return); a log form fits no better.
   - The size scales like the food term (T² × market food price × gold marginal value) times a province factor that
     falls with province size (log correlation −0.40 to −0.47 with stock, capacity and consumption). The exact formula
-    is not decoded yet.
+    is not known.
 - **ProvinceFoodStockpile (earlier, blurrier view).** The currency's value is the province's food **capacity**: "from"
   equals `max_food_value`, so +400 is valued as capacity C → C + 400. No food is created. It is valued only while the
   province's **stock** covers less than about **24 months of consumption**:
@@ -557,8 +551,8 @@ on a candidate counts twice. Both parts are gold per month, valued like profit (
    - Measured: value ÷ (T^1.5 × monthly gold × gold marginal) = 0.999 (median).
    - Its monthly gold is exactly linear in Δmodifier × price ÷ (1 + current modifier) within a location and good
      (spread 0.004 %).
-   - **Its base is not decoded**, i.e. which output and which shares it counts.
-2. **"X profit to state from <good> output"** (confirmed in the engine), added straight to the total utility:
+   - **Its base is not known**, i.e. which output and which shares it counts.
+2. **"X profit to state from <good> output"** (confirmed), added straight to the total utility:
    - Δmodifier × market price × base output of the good in the location. Base output = the location's RGO output of
      that good plus the output of the country's own buildings there making it, divided by the current output
      multiplier (1 + modifier).
@@ -603,7 +597,7 @@ the logged month: 197 lines; `consumption_*.py`).
 - Non-food → food: 99 % go to the higher margin.
 - Food → non-food: only 4 % go to the higher margin. The AI leaves food methods even when they pay more, and these
   switches happen in provinces that are not in food deficit.
-- **Rule (EU5 1.4, decoded and measured 2026-10-02).** Once a month, per country, building type, market and method
+- **Rule (EU5 1.4, measured 2026-10-02).** Once a month, per country, building type, market and method
   slot with more than one method:
   1. The AI picks a favourite: among the methods whose inputs are in the market, the one with the highest market
      access × (output value − input cost); ties go to the method listed later. "In the market" means, for every
@@ -616,13 +610,13 @@ the logged month: 197 lines; `consumption_*.py`).
      10 %, more); if it is already on the favourite, nothing moves this month.
   - So at most one building moves per country × type × market × slot per month, and it slows down as the conversion
     proceeds: N buildings take about N × (1 + 1/2 + … + 1/N) months (5 ≈ 1 year, 10 ≈ 2.5 years, 50 ≈ 19 years).
-    Switching back runs at the same rate. (Inferred from the code, not measured in game.)
+    Switching back runs at the same rate. (Inferred, not measured in game.)
   - **Gates on methods only block the move.** There is no fallback to the best allowed method, and nothing moves a
     building off a method that stopped being allowed. Where the locked method is the favourite, buildings stay on
     whatever they run. Only this switcher ignores gates: the build valuation, the profit gate and the player's method
     choice respect them. For the player a gated method is disabled with the failing condition in its tooltip, but a
     building that already runs it keeps it when the condition turns false; no part of the engine re-checks running
-    methods (read from the code, not tested in game).
+    methods (not tested in game).
   - **`location_allow`** (new in 1.4, location-scoped trigger on a method) works the same way. It is safe when the lock
     matches input availability (vanilla's Fortress Granary: "this market produces wheat" on the wheat method) or when
     the slot has only two methods (where the lock says no, staying on the other one is the right answer, as long as the
@@ -679,7 +673,7 @@ way to exact coefficients is a define sweep (each `NAI` utility define changes o
 mode but need a mod in the active playset to carry them. Next console experiments: a finer treasury grid around K,
 loan capacity changes, and market prices via `stockpile` per good.
 
-### 2.4g Farms in Jan's game (save 1398.3.6, FOOD_PRICE 0.10; `hook/farms_*.py`)
+### 2.4g Farms in Jan's game (save 1398.3.6, FOOD_PRICE 0.10)
 
 Measured from the save's queues and running constructions. The save has no term breakdowns.
 - **In practice only countries build farms.** At the time of this run every crop farm was `forbidden_for_estates`.
@@ -709,7 +703,7 @@ Expected from the valuation rules and the farm definitions (inferred, not measur
 - **Cross effects:** the legume and cattle farms' output bonuses for other crops count only where those crops are
   produced.
 
-### 2.4h The AI's food slider (budget; save 1398.3.6, confirmed in the engine)
+### 2.4h The AI's food slider (budget; save 1398.3.6)
 
 The food slider (`FoodMaintenance`) is set by the AI's budget routine, which sets all ten sliders. There is **no
 utility valuation**: no currency and no food need enter it. It depends only on the country's saving mode (save:
@@ -1124,7 +1118,7 @@ stays at the money gate for 100 years while the richest tenth hoards.
 
 - `tick_day N` advances **2N hours** in 1.3.11 (N=366 ≈ one month, 4,380 = one year; ~5 s per month, <60 s per year).
 - The game autosaves once when a `tick_day` finishes (with the monthly autosave setting): tick + autosave replaces
-  manual saves. Autosaves rotate after 100; `~/pp_ai_run/watch_auto.py` copies each one out.
+  manual saves. Autosaves rotate after 100.
 - Console output (`building_queue_*`, `ai_monthly_print`, trigger results) is written to `logs/debug.log`.
 - Observer mode blocks `declarewar`; use `effect c:A = { declare_war_with_cb = { target = c:B type = casus_belli:cb_war_from_event } }`.
 - Money: `effect c:TAG = { add_gold = N }`, estates `add_gold_to_estate = { estate_type = estate_type:burghers_estate value = N }`.

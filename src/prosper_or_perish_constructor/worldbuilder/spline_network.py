@@ -5,7 +5,7 @@ A road between two anchors without a strip logs ``Could not find spline network 
 road redraw, which for the ~8,000 navigation connections floods ``error.log`` in bursts. This module
 copies the vanilla file and appends one straight strip per navigation connection.
 
-Layout (reverse-engineered from EU5 1.3): a header with the three section counts, then
+Layout of the file (EU5 1.3): a header with the three section counts, then
 
 * points ``{ id = u32  pos = { f32 f32 } }`` sorted by id: anchors use the 1-based location index in
   ``definitions.txt`` order (unchanged in EU5 1.4: every 1337 setup road has its strip under that order),

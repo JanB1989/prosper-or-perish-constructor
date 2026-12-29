@@ -65,7 +65,7 @@ class RgoBuildingsConfig:
     - ``tiny_rgo`` (default): every RGO is set to size 0.001 (one worker) a day into a new game, after the engine's own
       start pass sized it (``pp_job_room_start``, job_room.py). The output multiplier stays positive, so the RGO still
       marks its good for the "raw material in province" bonus (the engine counts a good only while an RGO of the
-      province has workers and an output multiplier above 0; private ``rgo_province_bonus_size_149.md``).
+      province has workers and an output multiplier above 0).
     - ``zero_output``: the country base value ``global_raw_material_output = -10`` (``COUNTRY_VALUE``); every RGO keeps
       its size and workers and makes nothing, and the province bonus is gone everywhere.
     """

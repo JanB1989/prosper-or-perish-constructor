@@ -9,8 +9,8 @@ L levels therefore stands for
 gold. Prices and ipl come from the built mod files through the parser (after the constructor's scaling), so every
 snapshot, old ones included, is valued with today's catalog.
 
-The engine divides a level's price by ``max(0.5, 1 + e)``, e = the location's ``local_build_buildings_efficiency``
-(private engine notes, building_limit_ai.md). ``investment_local`` applies that per location: e is summed from the
+The engine divides a level's price by ``max(0.5, 1 + e)``, e = the location's ``local_build_buildings_efficiency``.
+``investment_local`` applies that per location: e is summed from the
 built mod's modifiers the location carries through its map attributes (topography, vegetation, climate, river level,
 port) and, per snapshot, its rank, development and unemployed peasants (``LocationCostModel``). Country-wide
 efficiency (advances, laws, estates) and timed event modifiers are not in it: the save keeps neither.

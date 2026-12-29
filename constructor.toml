@@ -1235,7 +1235,7 @@ livestock_share_max = 0.35         # 0.7 -> 49 % cattle, 0.5 -> 43 %, 0.35 -> 28
 livestock_bonus = 0.1              # added on livestock_rgos and grasslands/sparse vegetation, then clipped
                                    # (0.2 with max 0.5 still gave cattle 43 %; lowered 2026-09-25)
 livestock_rgos = ["livestock", "wool", "horses", "camels"]   # pastoral RGOs (camels: EU5 1.4)
-livestock_source = "../EU5WorldBuilder/artifacts/locations/locations.csv"
+livestock_source = "../EU5WorldBuilder/artifacts/handover/latest/location_land_use.csv"
 # Every crop only in its native lands at game start (2026-12-23, Jan: nobody grows at the start what their part of the
 # world did not grow): the regions with the good as a raw material, or a whole sub-continent where most regions have it
 # (the rule of config/crop_farms.toml [unlocks]). Wheat and millet were open everywhere before: 38 levels stood in Mexico.

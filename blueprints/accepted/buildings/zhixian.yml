@@ -9,7 +9,7 @@ building:
   production_method_slots:
   - name: slot_0
     methods:
-    - zhixian_maintenance
+    - pp_zhixian_maintenance
   possible_production_methods: []
   body: |
     # Vanilla's county magistrate office (emperor of China only), Jan 2026-12-18: half vanilla's upkeep goods, twice
@@ -41,7 +41,7 @@ building:
         }
     }
     unique_production_methods = {
-        zhixian_maintenance = {
+        pp_zhixian_maintenance = {
             icon_type = building_type
             icon = zhixian
             paper = 0.125
@@ -58,10 +58,11 @@ building:
     }
 localization:
   entries:
-    zhixian_maintenance_desc: Clerks, runners and a small guard keep the county seat working; its paper, arms and robes of office are charged to the throne.
+    pp_zhixian_maintenance: $zhixian_maintenance$
+    pp_zhixian_maintenance_desc: Clerks, runners and a small guard keep the county seat working; its paper, arms and robes of office are charged to the throne.
 evaluation:
   production_methods:
-    zhixian_maintenance:
+    pp_zhixian_maintenance:
       allow_rules:
         profit_percent: A county office sells nothing; it gives maximum control.
         input_throughput: Upkeep goods of an office, half of what vanilla charges.

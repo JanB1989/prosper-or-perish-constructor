@@ -224,7 +224,7 @@ def sync_geography(export_dir: Path, mod_root: Path, repo: Path) -> dict[str, ob
     for rel in export_files(export_dir):
         src = export_dir / rel
         if not src.is_file():
-            continue
+            raise FileNotFoundError(f"World Builder geography export is incomplete: {src} is missing")
         dst = mod_root / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         digest = _sha(src)

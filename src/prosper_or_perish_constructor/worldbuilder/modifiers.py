@@ -21,7 +21,7 @@ from __future__ import annotations
 import csv
 import re
 import warnings
-from collections import Counter, defaultdict
+from collections import defaultdict
 from collections.abc import Iterable, Mapping
 from pathlib import Path
 
@@ -54,11 +54,7 @@ ATTRIBUTE_EFFECT_ATTRIBUTES = ("climate", "vegetation", "topography", "soil_type
 STATIC_ATTRIBUTES = {"fertility": "pp_wb_fertility_", "soil_type": "pp_wb_soil_"}   # one static modifier per class
 _OUTPUT_KEY = re.compile(r"local_(\w+)_output_modifier")
 MODIFIER_TYPES_DIR = Path("game/main_menu/common/modifier_type_definitions")
-ASSIGNMENT_FILES = {
-    "climate": ("climate_assignments.csv", "vanilla_climate", "game_climate"),
-    "vegetation": ("vegetation_assignments.csv", "vanilla_vegetation", "applied_game_vegetation"),
-    "topography": ("topography_assignments.csv", "vanilla_topography", "game_topography"),
-}
+VANILLA_COUNTS_FILE = "class_vanilla_counts.csv"   # handover: vanilla classes behind each class, most common first
 LEGACY_EFFECTS_DIR = Path("data/worldbuilder/legacy_class_effects")
 # EU5 1.4 split these vanilla climates off the 1.3 classes that the legacy effects and the free-building-levels sheet are
 # keyed by; the World Builder renamed its own hot/cold steppe and subarctic to them. They keep the effects of the 1.3
@@ -211,19 +207,15 @@ def parse_legacy_effects(path: Path) -> dict[str, dict[str, str]]:
     return effects
 
 
-def dominant_parents(export_dir: Path, attribute: str) -> dict[str, str]:
+def dominant_parents(handover: Path, attribute: str) -> dict[str, str]:
     """World Builder game key -> most common vanilla class among its locations (EU5 1.4 classes read as their 1.3 parent,
     ``LEGACY_PARENT_ALIASES``)."""
     aliases = LEGACY_PARENT_ALIASES.get(attribute, {})
-    name, vanilla_col, game_col = ASSIGNMENT_FILES[attribute]
-    counts: dict[str, Counter] = defaultdict(Counter)
-    with (export_dir / name).open("r", encoding="utf-8-sig", newline="") as handle:
+    parents: dict[str, str] = {}
+    with (Path(handover) / VANILLA_COUNTS_FILE).open("r", encoding="utf-8", newline="") as handle:
         for row in csv.DictReader(handle):
-            game = (row.get(game_col) or "").strip()
-            vanilla = (row.get(vanilla_col) or "").strip()
-            if game and vanilla:
-                counts[game][vanilla] += 1
-    parents = {game: counter.most_common(1)[0][0] for game, counter in counts.items()}
+            if row["attribute"] == attribute:
+                parents.setdefault(row["game_key"], row["vanilla_class"])
     return {game: aliases.get(parent, parent) for game, parent in parents.items()}
 
 
@@ -378,7 +370,7 @@ def write_class_injects(contract: Contract, export_dir: Path, mod_root: Path, re
         legacy_path = repo / LEGACY_EFFECTS_DIR / f"{directory}.txt"
         legacy = parse_legacy_effects(legacy_path) if legacy_path.is_file() else {}
         legacy = with_sheet_free_building_levels(legacy, attribute, repo)
-        parents = dominant_parents(export_dir, attribute) if legacy else {}
+        parents = dominant_parents(contract.root, attribute) if legacy else {}
         blocks: list[str] = []
         keys: set[str] = set()
         for (attr, value), mods in sorted(rows.items()):

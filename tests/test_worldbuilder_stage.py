@@ -1029,3 +1029,11 @@ def test_handover_caps_carry_only_reachable_terms_and_keep_every_cap():
             for term in dead[kind]:
                 label = f'BUILDING_LEVEL_WB_{str(term["attribute"]).upper()}_{str(term["value"]).upper()}"'
                 assert label not in block, (name, term)
+
+
+def test_dominant_parents_take_the_first_vanilla_class_of_the_handover(tmp_path):
+    (tmp_path / wb_modifiers.VANILLA_COUNTS_FILE).write_text(
+        "attribute,game_key,vanilla_class,locations\nclimate,steppe,cold_semi_arid,9\nclimate,steppe,arid,2\n"
+        "vegetation,bog,forest,3\n", encoding="utf-8")
+    assert wb_modifiers.dominant_parents(tmp_path, "climate") == {"steppe": "cold_arid"}   # the 1.4 class reads as its parent
+    assert wb_modifiers.dominant_parents(tmp_path, "vegetation") == {"bog": "forest"}

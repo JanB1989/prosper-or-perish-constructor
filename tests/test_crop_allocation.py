@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import dataclasses
 import tomllib
 from pathlib import Path
 
@@ -194,9 +195,15 @@ def test_load_crop_config_reads_constructor_toml():
     assert set(cfg.gated_goods) == set(cfg.goods)   # every crop only in its native lands (2026-12-23)
     assert set(cfg.staple_crops) == {"wheat", "millet", "rice", "maize", "legumes", "potato"}
     assert cfg.buildings == ca.DEFAULT_BUILDINGS
-    assert cfg.livestock_source == (ROOT / "../EU5WorldBuilder/artifacts/locations/locations.csv").resolve()
+    assert cfg.livestock_source == (ROOT / "../EU5WorldBuilder/artifacts/handover/latest/location_land_use.csv").resolve()
     # missing section -> defaults
     assert ca.load_crop_config({}) == ca.CropConfig()
+
+
+def test_a_missing_grazing_table_stops_the_build(tmp_path):
+    cfg = dataclasses.replace(CFG, livestock_source=tmp_path / "location_land_use.csv")
+    with pytest.raises(FileNotFoundError, match="livestock_source not found"):
+        ca.crop_weights(_contract(tmp_path), _frame(), cfg)
 
 
 def test_grazing_shares_read_by_column_name(tmp_path):

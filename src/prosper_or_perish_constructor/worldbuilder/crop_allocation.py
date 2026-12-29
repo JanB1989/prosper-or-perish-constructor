@@ -62,7 +62,7 @@ class CropConfig:
     livestock_bonus: float = 0.2             # grazing share added on pastoral RGOs and open vegetation
     livestock_rgos: tuple[str, ...] = ("livestock", "wool", "horses", "camels")
     livestock_vegetation: tuple[str, ...] = ("grasslands", "sparse")
-    livestock_source: Path | None = None     # EU5WorldBuilder artifacts/locations/locations.csv
+    livestock_source: Path | None = None     # location_land_use.csv of the World Builder handover
     gated_goods: tuple[str, ...] = ("rice", "maize", "potato", "olives")
     # the staple crops (staple_foods.py: the staple_group column of config/goods_categories.csv, 2026-10-04; was the
     # config list `grains`): from grain_min_levels_from levels on, at least one of them is placed
@@ -115,7 +115,7 @@ def load_crop_config(project_toml: Mapping[str, Any], repo: Path | None = None) 
 
 def load_grazing_shares(path: Path) -> dict[str, float]:
     """location tag -> ``grazing_area_ha / (grazing_area_ha + source_starting_crop_ha)`` from the World Builder
-    locations table; locations with no grazing and no crop area are left out (they take the default)."""
+    land-use table; locations with no grazing and no crop area are left out (they take the default)."""
     columns = ("location_tag", "grazing_area_ha", "source_starting_crop_ha")
     frame = pl.read_csv(path, columns=list(columns), infer_schema_length=100000).select(columns)   # read_csv keeps file order
     out: dict[str, float] = {}
@@ -147,11 +147,15 @@ def crop_weights(
     weight for each crop, and for ``"livestock"`` the location's clipped grazing share (see :func:`livestock_share`),
     which :func:`allocate` turns into a share of the levels.
 
-    ``grazing_shares`` defaults to :func:`load_grazing_shares` of ``cfg.livestock_source`` (when the file exists).
+    ``grazing_shares`` defaults to :func:`load_grazing_shares` of ``cfg.livestock_source``; a configured file that is
+    missing stops the build (the default share everywhere would place the wrong number of cattle farms).
     """
     if grazing_shares is None:
         source = cfg.livestock_source
-        grazing_shares = load_grazing_shares(source) if source is not None and Path(source).is_file() else {}
+        if source is not None and not Path(source).is_file():
+            raise FileNotFoundError(f"[worldbuilder.start.crops] livestock_source not found: {source} (part of the "
+                                    "World Builder handover; update the EU5WorldBuilder checkout)")
+        grazing_shares = load_grazing_shares(source) if source is not None else {}
     rows = class_rows(contract)
     attrs = contract.location_attributes
     columns = sorted(a for a in {attr for attr, _ in rows} if a in attrs.columns)

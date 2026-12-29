@@ -186,7 +186,11 @@ uv run ppc build                             # runs apply, renders blueprints, v
 
 The handover is produced by `uv run worldbuilder handover` in `EU5WorldBuilder` (contract.json,
 attribute_rows.csv, building_types.csv, location_buildings.csv, location_targets.csv,
-location_attributes.csv, goods_floor.csv; all values in people, 1 game unit = 1,000 people).
+location_attributes.csv, goods_floor.csv; all values in people, 1 game unit = 1,000 people; and
+location_land_use.csv, the grazing and cultivated hectares behind the game-start cattle farms, and
+class_vanilla_counts.csv, the vanilla classes behind each map class). The map files come from
+its geography export, `artifacts/geography_test/EU5 World Builder`. Both are in the `EU5WorldBuilder` repository, so a
+checkout next to this one is enough to build; a missing file stops the build.
 
 Static gameplay
 tuning such as climate/topography/vegetation modifiers, advance modifiers, location-rank modifiers,

@@ -21421,5 +21421,6 @@ PP_RGO_CHIP_HELP: "The raw material this [location|e] produces. Its natural [rgo
  # pp_zhixian_l_english.yml
 
 # >>> eu5-building-pipeline:zhixian:localization
-  zhixian_maintenance_desc: "Clerks, runners and a small guard keep the county seat working; its paper, arms and robes of office are charged to the throne."
+  pp_zhixian_maintenance: "$zhixian_maintenance$"
+  pp_zhixian_maintenance_desc: "Clerks, runners and a small guard keep the county seat working; its paper, arms and robes of office are charged to the throne."
 # <<< eu5-building-pipeline:zhixian:localization

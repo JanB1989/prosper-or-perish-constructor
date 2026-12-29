@@ -7,7 +7,7 @@ defined (an INJECT of the negative, or a REPLACE without the line). A cancelling
 plain number would push food below zero once vanilla switched that object to a zeroed script value, so the merged
 result is checked, not the patch files.
 
-Script values in EU5 1.4 (in-game error.log, the executable and a 1.3 run, 2026-10-01): a scalar
+Script values in EU5 1.4 (in-game error.log and a 1.3 run, 2026-10-01): a scalar
 ``REPLACE:name = 0`` is read as the scope link ``replace:name`` (error.log: "Feeding data into an event target link
 that doesn't require data. Link replace") and leaves vanilla's ``name`` untouched; that is why the first 1.4 nil
 (``pp_food_productivity_nil.txt``) showed vanilla food percentages in game. ``REPLACE:name = { ... }`` (block form) does

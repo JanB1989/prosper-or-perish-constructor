@@ -400,7 +400,7 @@ def test_every_market_good_building_gates_on_its_leg_and_no_gate_buys_its_main_g
 
 
 def test_only_iron_and_lumber_skip_the_margin_check() -> None:
-    """Engine (1.4 decompile 2026-10-09): a building that outputs a good with ai_rgo_expansion_priority > 0 skips the
+    """Engine (1.4): a building that outputs a good with ai_rgo_expansion_priority > 0 skips the
     profit-margin check and gets a construction-shortage bonus; vanilla gives it to seven goods. pp_goods_adjustments
     sets them to 0 (masonry glut, 10-09), so every producer follows its Market leg, except iron and lumber, which keep
     vanilla's 0.025 since 2026-10-28 (Jan: the AI answers their shortages). The last entry wins (TRY_INJECT replaces

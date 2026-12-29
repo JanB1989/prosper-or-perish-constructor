@@ -277,13 +277,11 @@ bonus back to 50; v9 union juniors, samantas, coastal pieces reaching outside th
 location, pieces up to 6, subject types by nation; v11 subjects only within diplomatic capacity, governed enclaves
 (control 0.5+) kept; v12 independent instead of vassals (tributaries only where allowed).
 
-Metric: `~/pp_ai_run/splinter/scripts/splinter2.py <playthrough>` (stuck splinter episodes, how they end). Test kit
-there: `enc_rep.py` (replicate table), `enc_errors.py` (error rates per run), `enc_fates.py`, `enc_lost.py`,
-`enc_followup.py`; runner `~/pp_ai_run/splinter/runner/enc_variant.ps1` (`-Perturb` for the day-1 change).
+Metric: stuck splinter episodes and how they end, over replicates that differ by a day-1 change.
 
 ## How to measure
 
-Kit in the private research repo (`~/pp_ai_run/bordergore`): location adjacency from `locations.png` + `adjacencies.csv`,
+Location adjacency from `locations.png` + `adjacencies.csv`,
 yearly saves read with the save engine (new tables `wars` and `peace_offers`), metrics per run:
 
 - detached share: transferred locations (gainer existed before) whose land component of the gainer holds none of
@@ -322,7 +320,7 @@ PP (`subject_types/pp_vassal.txt`, `pp_fiefdom.txt`, `pp_tributary.txt`, `pp_sec
 whole): `strength_vs_overlord` -0.75 for vassals and fiefdoms (vanilla -0.5), tributaries (-0.25) and secessionists
 (-0.1); secessionists' `loyalty_to_overlord` 10 (vanilla 50). The term only bites above 25 % bloc share, so strong
 overlords with small subjects are untouched; colonial nations, HRE and Hanseatic members, appanages and samantas keep
-vanilla. Kit: `~/pp_ai_run/splinter/scripts/adhoc/subject_bloc.py`, `subject_offenders.py`.
+vanilla.
 
 How blocs break (checked in game 2026-10-13, observer game ac43ec8a with the change above):
 

@@ -572,7 +572,7 @@ def patch_improvement_blueprints(contract: Contract, cfg: WorldBuilderConfig, re
         raw = {"local_population_capacity": _fmt(float(info["unit_units"]))}
         if info.get("shared"):
             raw[LEVELS_MODIFIER.format(key=key)] = "1"
-        # The engine's unsupported-level count takes raw levels of every building (decompiled FUN_144612a10). Capacity
+        # The engine's unsupported-level count takes raw levels of every building. Capacity
         # improvements are farmland units, not buildings that need logistics (62 % of all levels at game start), so each
         # level supports itself (2026-09-30).
         raw["free_building_levels"] = "1"

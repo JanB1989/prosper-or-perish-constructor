@@ -387,8 +387,8 @@ values (the list no longer skips it; the Stored Food chip stays).
 Jan's target: world growth about 0.3 %/yr, not uniform, set through food or minimal changes to growth from storage, no
 financial or growth buffs. Test bed: PP + EU5 Mini World for PP, profile `europe` (5,543 land locations, 78.4M people at
 start, the rest of the world empty and non-ownable), observer at top speed, five-yearly autosaves, 1337-1437 (100
-years in about 25 minutes; runs 3 and 4 went on to 1522, 185 years in about 50 minutes). Saves are extracted to
-`~/pp_ai_run/tables/miniN_*`; the scripts (session scratchpad) report growth per step, stores, starvation, food
+years in about 25 minutes; runs 3 and 4 went on to 1522, 185 years in about 50 minutes). Scripts over
+the saves report growth per step, stores, starvation, food
 buildings and a population-weighted fit of province growth on stored years. Run 4 starts from run 3's start save.
 
 | Run | Rules | 1337-1347 | Black Death 1347-1352 | 1352-1437 | 1437-1522 | Store (mean) | Fit 1352-1437 |

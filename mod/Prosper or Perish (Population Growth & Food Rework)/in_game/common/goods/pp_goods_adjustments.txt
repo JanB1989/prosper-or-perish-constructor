@@ -1,6 +1,6 @@
 ﻿# Prosper or Perish - Goods Adjustments
 # All goods need to have 0 food value. TRY_INJECT replaces `food`, it does not add to vanilla: a negative value
-# makes every RGO of that good subtract food (eu5.exe adds RGO workers x food with no sign check), so write 0.
+# makes every RGO of that good subtract food (the game adds RGO workers x food, negative or not), so write 0.
 TRY_INJECT:wool = {
 	block_rgo_upgrade = yes
 	food = 0 # EU5 1.4.2 made wool a food good again (3.0)

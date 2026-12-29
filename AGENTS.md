@@ -4486,3 +4486,12 @@ presets hand every town of a region the same guilds; 1,193 of 1,244 Fine Cloth G
   -> 1,010, scriptorium 577 -> 796.
 - Not redone: `config/start_job_fill.csv`, `start_market_goods.csv` and the start market stock calibration (they need a
   new game's saves). Unfilled job places give idle burghers room, so the start has less room for idle burghers.
+
+## Slider Demand: Proximity Sources (2026-12-18, contributed by Vandalusi)
+
+- **Where:** each slider's goods gold is split over the country's proximity sources (`modifier:local_proximity_source` >
+  0), share = strength / the country's total, each into its own market; no source: the capital. A state spends where its
+  administration sits. Every source buys the country's own baskets (the court's by the capital's sub-continent).
+- The sources are kept on the country (`pp_sd_sources`, `pp_sd_weights`, `pp_sd_weight_total`): rebuilt monthly for
+  players (in the pass), yearly for the AI (`yearly_country_pulse`), on `on_capital_moved`, and at once when a listed
+  source changed hands, so no share goes to a market the country left.

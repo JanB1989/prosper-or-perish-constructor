@@ -29,8 +29,8 @@ shortages and market access, so per good one factor for buildings and one for RG
 factor. "Output vs recipe" (amount / recipe) is that rough efficiency. Building inputs are split the same way over
 the recipe's input amounts, scaled to what the market's buildings wanted and received.
 
-Crown spending (slider demand, slider_demand.py). The court, diplomatic and cultural sliders buy goods in the market of
-each country's capital. The game books that as temporary demand, in one figure with the demand of events. The save also
+Crown spending (slider demand, slider_demand.py). The court, diplomatic and cultural sliders buy goods in the markets
+of each country's proximity sources. The game books that as temporary demand, in one figure with the demand of events. The save also
 keeps, on every market's centre location, the gold of goods each demand basket asked for this month (dataset table
 `slider_demand_markets`), and one gold of a basket is a fixed list of goods (`goods_demand/pp_slider_demand.txt` of the
 mod the game ran). So per market and good the slider's part = gold x the basket's amount of the good, never more than

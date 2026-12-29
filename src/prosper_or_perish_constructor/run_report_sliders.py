@@ -2,7 +2,7 @@
 
 The mod turns a share of every country's court, diplomatic and cultural bill into goods bought in the markets of its
 proximity sources (slider_demand.py). Data, per save:
-- `slider_demand_markets` (dataset table, the `pp_sd_*` variables on each market's centre location): the gold of goods
+- `slider_demand_markets` (dataset table, the `pp_sd_*` variables on each market's centre location): the gold of goods, at base prices,
   every demand basket asked for in that market this month. One gold of a basket is a fixed list of goods
   (run_report_goods.load_slider_baskets), so gold x the basket's amount of a good is the units asked for, and x the
   good's base price it is gold again.
@@ -113,8 +113,9 @@ def build_slider_section(run: RunData, dataset: Path, baskets: pl.DataFrame | No
     charts = [chart(
         "crown_goods", SECTION, "Goods the crown buys",
         "Gold of goods a month, at base prices, that the countries' court, diplomatic and cultural spending asks for in the markets of "
-        "their proximity sources: by slider, by the world region of the market, and next to the bills the goods are a share of. The bill is "
-        "what the countries pay on the three sliders; the rest of it buys no goods.",
+        "their proximity sources: by slider, by the world region of the market, and next to the bills. The bill is what the "
+        "countries pay on the three sliders. A share of it buys the goods at each market's own prices, so where those are below "
+        "base price the goods are worth more here than the gold paid for them.",
         [view("By slider", "gold", line_option(xs, [{"name": name[b], "values": by_slider[b], "color": _COLOUR[b]} for b in buckets], unit="gold", stack=True)),
          view("By world region", "gold", line_option(xs, region_series, unit="gold", stack=True)),
          view("Bills and goods", "gold", line_option(xs, [

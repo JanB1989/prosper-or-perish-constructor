@@ -7,14 +7,16 @@ split over the country's proximity sources (the owned locations with `local_prox
 share = its strength / the country's total: a state spends where its administration sits. A country without a source
 buys in its capital's market. Every source buys the country's own basket in its own market, and the summed gold of
 every country in a market becomes one temporary demand per basket.
-One unit of a basket's scale is one gold of goods a month at the engine's default prices, so the market entry's scale
-is the goods gold itself. The crown's gold still leaves the economy as before (nobody is paid for a temporary demand);
-the goods it stands for are now taken out of the market and raise its prices.
+One unit of a basket's scale is one gold of goods a month at the engine's default prices; the pass divides each market's
+gold by the basket's price in that market (`pp_sd_price_<basket>`, 1 at default prices), so the gold spent stays the same
+and buys fewer dear goods and more cheap ones. The crown's gold still leaves the economy as before (nobody is paid for a
+temporary demand); the goods it stands for are now taken out of the market and raise its prices.
 
 Config: `config/slider_demand.toml` (shares, the court variants by the capital's sub-continent, the baskets). Writes:
 - `in_game/common/goods_demand/pp_slider_demand.txt`: one demand object per basket.
 - `in_game/common/script_values/pp_slider_demand_values.txt`: the three bills (the engine's formulas with the constants
-  read from the game's defines at build time), the goods shares, the court variant of a country, the control relief.
+  read from the game's defines at build time), the goods shares, the court variant of a country, each basket's price in
+  a market, the control relief.
 - `in_game/common/scripted_effects/pp_slider_demand_effects.txt` + `on_action/pp_slider_demand.txt`: the monthly pass.
   The first country pulse of a month runs it for the whole world: every country with a capital stores its bills and
   goods gold (country variables the budget cards read) and adds each source's share to that source's market total per
@@ -138,7 +140,7 @@ def render_demands(units: dict[str, dict[str, float]]) -> str:
     lines = [
         f"# {_HEADER}",
         "# One unit of scale = one gold of goods a month at the game's default prices; the monthly slider pass",
-        "# (on_action/pp_slider_demand.txt) adds each to the markets of the proximity sources with scale = the goods gold there.",
+        "# (on_action/pp_slider_demand.txt) adds each to the markets of the proximity sources with scale = the goods gold / the basket's price there.",
     ]
     for name, goods in units.items():
         lines.append(f"pp_sd_{name} = {{")
@@ -189,7 +191,22 @@ def engine_constants(config: dict, game: Path, mod_root: Path) -> dict[str, floa
     return out
 
 
-def render_values(config: dict, k: dict[str, float]) -> str:
+def render_prices(config: dict, prices: dict[str, float]) -> list[str]:
+    """Location scope (a market centre): what each basket costs in its market today, exactly 1 at default prices (from
+    the shares, not from the demand objects' rounded units). A good the market does not trade counts at its default
+    price, which is what market_price gives for it."""
+    L = ["", "# Location scope (a market centre): each basket's price in this market, 1 at default prices: the sum of",
+         "# market price / default price x the good's share."]
+    for name in basket_names(config):
+        L.append(f"pp_sd_price_{name} = {{")
+        L.append("\tvalue = 0")
+        for good, share in config["baskets"][name].items():
+            L.append(f'\tadd = {{ value = "market.market_price(goods:{good})" divide = {_fmt(prices[good])} multiply = {_fmt(float(share))} }}')
+        L.append("}")
+    return L
+
+
+def render_values(config: dict, k: dict[str, float], prices: dict[str, float]) -> str:
     sliders = config.get("sliders") or {}
     general = config.get("general") or {}
     relief = config.get("relief") or {}
@@ -287,6 +304,7 @@ def render_values(config: dict, k: dict[str, float]) -> str:
         tests = " ".join(f"capital.sub_continent ?= sub_continent:{r}" for r in regions)
         L.append(f"\tif = {{ limit = {{ OR = {{ {tests} }} }} value = {COURT_VARIANTS.index(variant) + 1} }}")
     L.append("}")
+    L += render_prices(config, prices)
     return "\n".join(L) + "\n"
 
 
@@ -314,9 +332,13 @@ def render_effects(config: dict, units: dict[str, dict[str, float]]) -> str:
           "\tevery_market_in_world = {",
           "\t\tlimit = { location ?= { has_variable = pp_sd_any } }"]
     for name in units:
+        # scale = gold / the basket's price here; the total is left holding it (goods at base prices, for the run report)
         L += ["\t\tif = {",
               f"\t\t\tlimit = {{ location = {{ has_variable = pp_sd_{name} }} }}",
-              f"\t\t\tlocation = {{ save_temporary_scope_value_as = {{ name = pp_sd_v value = var:pp_sd_{name} }} }}",
+              "\t\t\tlocation = {",
+              f"\t\t\t\tset_variable = {{ name = pp_sd_{name} value = {{ value = var:pp_sd_{name} divide = pp_sd_price_{name} }} }}",
+              f"\t\t\t\tsave_temporary_scope_value_as = {{ name = pp_sd_v value = var:pp_sd_{name} }}",
+              "\t\t\t}",
               f"\t\t\tadd_temporary_demand = {{ type = demand:pp_sd_{name} scale = scope:pp_sd_v months = {months} }}",
               "\t\t}"]
     L += ["\t}", "}", "",
@@ -493,7 +515,8 @@ def apply(repo: Path, project: Path, mod_root: Path, *, write: bool = True) -> R
 
     result = Result()
     config = load_config(repo)
-    units, problems = basket_units(config, engine_prices(repo, project))
+    prices = engine_prices(repo, project)
+    units, problems = basket_units(config, prices)
     result.baskets = units
     result.problems += problems
     for variant in set(_variant_of(config).values()) | {str(((config.get("sliders") or {}).get("court") or {}).get("default_variant", ""))}:
@@ -507,7 +530,7 @@ def apply(repo: Path, project: Path, mod_root: Path, *, write: bool = True) -> R
     if result.problems:
         return result
     result.constants = constants
-    texts = {DEMANDS: render_demands(units), SHARES: render_values(config, constants), EFFECTS: render_effects(config, units),
+    texts = {DEMANDS: render_demands(units), SHARES: render_values(config, constants, prices), EFFECTS: render_effects(config, units),
              ON_ACTION: render_on_action(), RELIEF: render_relief(), LOCALIZATION: render_localization()}
     for rel, text in texts.items():
         if _write(Path(mod_root) / rel, text, write):

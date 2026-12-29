@@ -3,8 +3,7 @@
 budget"; later that day: no goods list under the slider, one thing to hover). Each card's header carries the goods gold
 of the month; its tooltip lists the basket.
 
-The figures are generated from config/slider_demand.toml at the game's default prices, so a basket or price change that
-is not ported fails here.
+The figures are generated from config/slider_demand.toml, so a basket change that is not ported fails here.
 """
 
 from __future__ import annotations
@@ -64,19 +63,18 @@ def test_the_rows_are_generated_from_the_config(tool, baskets) -> None:
         assert gui.count(f"template pp_slider_goods_{group} {{") == 1
 
 
-def test_every_basket_shows_its_goods_at_the_demand_objects_numbers(tool, baskets) -> None:
-    """Units a month per gold of goods = share / the game's default price: the numbers slider_demand.py gives its demand
-    objects. The card shows the goods gold alone, the tooltip every good."""
+def test_every_basket_shows_its_goods_and_their_gold(tool, baskets) -> None:
+    """The card shows the goods gold alone, the tooltip every good's gold at base prices (goods gold x its share). No
+    units: each market buys at its own prices."""
     from prosper_or_perish_constructor import slider_demand
 
     config = slider_demand.load_config(REPO)
-    units, _ = slider_demand.basket_units(config, slider_demand.engine_prices(REPO, REPO / "constructor.toml"))
     assert set(baskets) == set(slider_demand.basket_names(config))
     rows = _rows(tool.slider_goods_gui(baskets))
     assert set(rows) == set(baskets)
     for basket, goods in baskets.items():
-        assert dict(goods) == units[basket], basket
-        shares = [float(config["baskets"][basket][g]) for g, _ in goods]
+        assert dict(goods) == config["baskets"][basket], basket
+        shares = [share for _, share in goods]
         assert shares == sorted(shares, reverse=True), basket
         row = rows[basket]
         strip = row[:row.index("tooltipwidget")]
@@ -85,11 +83,10 @@ def test_every_basket_shows_its_goods_at_the_demand_objects_numbers(tool, basket
         assert "icon = {" not in strip and "Multiply_float" not in strip   # no goods in the card: they are in the tooltip
         assert re.findall(r'raw_text = "([^"]*)"', strip) == [f"[{tool._sd_var(slider, 'goods')}.GetValue|2]@goods!"]
         assert re.findall(r"hbox = \{ # (\w+)", tip) == [g for g, _ in goods], basket
-        for good, per_gold in goods:
+        for good, share in goods:
             assert f"ShowGoodsName('{good}')|e]" in tip
-            assert tool._sd_units(slider, per_gold) in tip
-            assert tool._sd_gold(slider, float(config["baskets"][basket][good])) in tip
-            assert abs(float(re.search(r"\(float\)([\d.]+)", tool._sd_units(slider, per_gold)).group(1)) - per_gold) < 1e-6
+            assert tool._sd_gold(slider, share) in tip
+        assert tip.count("Multiply_float") == tip.count("@gold!") == len(goods)
 
 
 def test_the_icons_exist(tool, baskets) -> None:

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+from decimal import Decimal
 from pathlib import Path
 
 from prosper_or_perish_constructor import slider_demand
@@ -53,3 +55,22 @@ def test_the_goods_gold_is_split_over_the_proximity_sources() -> None:
     for hook in ("yearly_country_pulse = {", "on_capital_moved = {", "monthly_country_pulse = {"):
         assert hook in on_action
     assert on_action.count("pp_slider_demand_sources = yes") == 2
+
+
+def test_each_market_buys_at_its_own_prices() -> None:
+    """A basket's gold buys gold / the basket's price in that market. That price is exactly 1 at default prices, so there
+    the pass asks for what a plain goods gold would. The total is left holding the scale, what the run report reads."""
+    config = slider_demand.load_config(REPO)
+    prices = slider_demand.engine_prices(REPO, PROJECT)
+    values = (MOD / slider_demand.SHARES).read_text(encoding="utf-8-sig")
+    effects = (MOD / slider_demand.EFFECTS).read_text(encoding="utf-8-sig")
+    line = re.compile(r'add = \{ value = "market\.market_price\(goods:(\w+)\)" divide = ([\d.]+) multiply = ([\d.]+) \}')
+    for name in slider_demand.basket_names(config):
+        price = values[values.index(f"pp_sd_price_{name} = {{"):]
+        terms = line.findall(price[:price.index("\n}\n")])
+        assert {good: float(share) for good, _, share in terms} == config["baskets"][name], name
+        assert all(Decimal(default) == Decimal(str(prices[good])) for good, default, _ in terms), name
+        assert sum(Decimal(share) for _, _, share in terms) == 1, name
+        assert f"value = {{ value = var:pp_sd_{name} divide = pp_sd_price_{name} }}" in effects
+    world = effects[:effects.index("pp_slider_demand_country = {")]
+    assert world.index("pp_slider_demand_country = yes") < world.index("divide = pp_sd_price_")

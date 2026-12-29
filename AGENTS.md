@@ -4487,7 +4487,7 @@ presets hand every town of a region the same guilds; 1,193 of 1,244 Fine Cloth G
 - Not redone: `config/start_job_fill.csv`, `start_market_goods.csv` and the start market stock calibration (they need a
   new game's saves). Unfilled job places give idle burghers room, so the start has less room for idle burghers.
 
-## Slider Demand: Proximity Sources (2026-12-18, contributed by Vandalusi)
+## Slider Demand: Proximity Sources, Local Prices (2026-12-18, contributed by Vandalusi)
 
 - **Where:** each slider's goods gold is split over the country's proximity sources (`modifier:local_proximity_source` >
   0), share = strength / the country's total, each into its own market; no source: the capital. A state spends where its
@@ -4495,3 +4495,11 @@ presets hand every town of a region the same guilds; 1,193 of 1,244 Fine Cloth G
 - The sources are kept on the country (`pp_sd_sources`, `pp_sd_weights`, `pp_sd_weight_total`): rebuilt monthly for
   players (in the pass), yearly for the AI (`yearly_country_pulse`), on `on_capital_moved`, and at once when a listed
   source changed hands, so no share goes to a market the country left.
+- **Prices:** the pass divides each market's basket gold by the basket's price there (`pp_sd_price_<basket>`: market price /
+  default price x share, summed; exactly 1 at default prices, 0.28-1.43 in the 101 saves of a full game). The gold spent
+  stays, dear goods sell fewer units and cheap ones more. The market total is left holding the goods at base prices,
+  which the run report reads, so its goods can be worth more than the gold paid.
+- Units bought per gold, measured in that game (1337-1836, headless), 0.11 = 1: 1.13 in 1338, 1.52 in 1602, 2.12 in
+  1836, all of it from the prices.
+- A good without a price in a market counts at its default price (`market_price` gives that; seen in one market of a
+  full game), so a basket's price never falls to 0 and needs no floor.

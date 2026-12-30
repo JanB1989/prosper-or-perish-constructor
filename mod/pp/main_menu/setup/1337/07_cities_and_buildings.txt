@@ -11292,138 +11292,13 @@ building_manager = {
 	}
 	fruit_orchard = {
 		tag = CHI
-		level = 4
-		location = guangzhou
-	}
-	fruit_orchard = {
-		tag = CHI
-		level = 4
-		location = hangzhou
-	}
-	fruit_orchard = {
-		tag = CHI
-		level = 4
-		location = chengdu
-	}
-	fruit_orchard = {
-		tag = CHI
-		level = 4
-		location = zigui
-	}
-	fruit_orchard = {
-		tag = CHI
-		level = 3
-		location = shangyuan
-	}
-	fruit_orchard = {
-		tag = CHI
-		level = 3
-		location = wuxian
-	}
-	fruit_orchard = {
-		tag = CHI
 		level = 3
 		location = shaoxing
 	}
 	fruit_orchard = {
 		tag = CHI
-		level = 3
-		location = rangxian
-	}
-	fruit_orchard = {
-		tag = CHI
-		level = 3
-		location = jiangxia
-	}
-	fruit_orchard = {
-		tag = CHI
-		level = 2
-		location = kunming
-	}
-	fruit_orchard = {
-		tag = CHI
-		level = 2
-		location = yiyang
-	}
-	fruit_orchard = {
-		tag = CHI
-		level = 2
-		location = shipai
-	}
-	fruit_orchard = {
-		tag = CHI
-		level = 2
-		location = handan
-	}
-	fruit_orchard = {
-		tag = CHI
-		level = 2
-		location = qufu
-	}
-	fruit_orchard = {
-		tag = CHI
-		level = 2
-		location = dingxing
-	}
-	fruit_orchard = {
-		tag = CHI
-		level = 2
-		location = mengcheng
-	}
-	fruit_orchard = {
-		tag = CHI
-		level = 2
-		location = wuan
-	}
-	fruit_orchard = {
-		tag = CHI
-		level = 2
-		location = liaocheng
-	}
-	fruit_orchard = {
-		tag = CHI
-		level = 2
-		location = luoyang
-	}
-	fruit_orchard = {
-		tag = CHI
-		level = 1
-		location = gaoyou
-	}
-	fruit_orchard = {
-		tag = CHI
-		level = 1
-		location = guancheng_zhengzhou
-	}
-	fruit_orchard = {
-		tag = CHI
-		level = 1
-		location = ningpu
-	}
-	fruit_orchard = {
-		tag = CHI
-		level = 1
-		location = yongcheng
-	}
-	fruit_orchard = {
-		tag = CHI
-		level = 1
-		location = zhaoxin
-	}
-	fruit_orchard = {
-		tag = CHI
-		level = 1
-		location = shizhao
-	}
-	fruit_orchard = {
-		tag = CHI
 		level = 1
 		location = guangde
-	}
-	fruit_orchard = {
-		tag = CHI
-		level = 1
-		location = chuqiu
 	}
 	mamluk_barracks = {
 		tag = MAM
@@ -18821,7 +18696,6 @@ building_manager = {
  temple = { tag = ZAN level = 1 location = kilwa_kisiwani }
  wharf = { tag = ZAN level = 1 location = kilwa_kisiwani }
  charcoal_maker = { tag = ZAN level = 1 location = kisiju }
- fiber_crops_farm = { tag = ZAN level = 1 location = kisiju }
  kilwan_shipwrights = { tag = ZAN level = 1 location = kisiju }
  local_markets = { tag = ZAN level = 1 location = kisiju }
  market_village = { tag = ZAN level = 3 location = kisiju }
@@ -19286,7 +19160,6 @@ building_manager = {
  temple = { tag = ENG level = 1 location = lincoln }
  weapon_guild = { tag = ENG level = 1 location = lincoln }
  charcoal_maker = { tag = ZAN level = 1 location = lindi }
- fiber_crops_farm = { tag = ZAN level = 1 location = lindi }
  kilwan_shipwrights = { tag = ZAN level = 1 location = lindi }
  local_markets = { tag = ZAN level = 1 location = lindi }
  market_village = { tag = ZAN level = 1 location = lindi }
@@ -20045,7 +19918,6 @@ building_manager = {
  wharf = { tag = CHI level = 1 location = minxian }
  zhixian = { tag = CHI level = 1 location = minxian }
  charcoal_maker = { tag = ZAN level = 1 location = mitimiri }
- fiber_crops_farm = { tag = ZAN level = 1 location = mitimiri }
  kilwan_shipwrights = { tag = ZAN level = 1 location = mitimiri }
  local_markets = { tag = ZAN level = 1 location = mitimiri }
  market_village = { tag = ZAN level = 2 location = mitimiri }

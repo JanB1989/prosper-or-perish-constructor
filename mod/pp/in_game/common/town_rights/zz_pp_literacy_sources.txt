@@ -12,7 +12,6 @@ REPLACE:borough_customals = {
 		local_nobles_max_literacy = 2
 		local_clergy_max_literacy = 2
 		local_burghers_max_literacy = 2
-		local_rgo_build_time = 1.0
 	}
 	potential = {
 		culture = { has_culture_group = culture_group:british_group }

@@ -95,3 +95,28 @@ TRY_INJECT:rgo_construction_ren = {
 TRY_INJECT:cli_the_modernization_of_a_nation = {
 	global_construction_speed = 0.05
 }
+
+# Their only lines let a country's RGOs yield a good, which matters once, when the game sizes the RGOs at the start: in
+# play the good comes from buildings, so the advance unlocks the building that makes it.
+TRY_INJECT:agriculture_advance = {
+	unlock_building = wheat_farm
+	unlock_building = rice_farm
+	unlock_building = millet_farm
+	unlock_building = maize_farm
+	unlock_building = legume_farm
+	unlock_building = potato_farm
+}
+TRY_INJECT:mining_advance = {
+	unlock_building = stone_quarry
+	unlock_building = marble_quarry
+}
+TRY_INJECT:bronze_working = {
+	unlock_building = copper_mine
+	unlock_building = tin_streamworks
+	unlock_building = lead_mine
+}
+TRY_INJECT:fine_metals_mining = {
+	unlock_building = gold_diggings
+	unlock_building = silver_mine
+	unlock_building = cinnabar_pit
+}

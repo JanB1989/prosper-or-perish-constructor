@@ -270,3 +270,18 @@ TRY_REPLACE:logothesion_of_the_drome = {
 
 	years = 2
 }
+
+# No RGO is ever expanded and raw material output is next to nothing in the mod (blank_effects.py): production efficiency.
+TRY_INJECT:production_quota_bureaus = {
+	country_modifier = {
+		global_raw_material_output = -0.1
+		global_production_efficiency = medium_production_efficiency_bonus
+	}
+}
+TRY_INJECT:rural_oligarchy_reform = {
+	country_modifier = {
+		global_raw_material_output = -0.1
+		global_rgo_build_time = 0.2
+		global_production_efficiency = medium_production_efficiency_bonus
+	}
+}

@@ -16,3 +16,15 @@ TRY_REPLACE:green_thumb = {
 		global_livestock_output_modifier = 0.025
 	}
 }
+
+# Raw material output is next to nothing in the mod (blank_effects.py): production efficiency instead.
+TRY_REPLACE:industrious = {
+	category = ruler
+	custom_tags = { diplomatic economical }
+	flavor = interests
+
+	modifier = {
+		global_production_efficiency = small_production_efficiency_bonus
+		bias_for_capitalist_policies = 25
+	}
+}

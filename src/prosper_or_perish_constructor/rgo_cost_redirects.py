@@ -475,6 +475,8 @@ def _render_source_replacement_block(
                 f"{indent}{modifier_key} = {_format_number(float(modifier_value))}"
                 for modifier_key, modifier_value in replacements[index]
             )
+        elif re.match(r"\s*(global|local)_rgo_build_time\s*=", line):
+            continue   # no RGO is ever expanded: it does nothing in the mod (blank_effects.py)
         else:
             rendered.append(line)
     extra = [f"	{key} = {_format_number(value)}" for key, value in compensations]

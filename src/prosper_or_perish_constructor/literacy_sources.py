@@ -870,6 +870,8 @@ def render(scope: FolderScope, blocks: dict[str, tuple[str, tuple[Stmt, ...]]]) 
     ]
     for key in sorted(blocks):
         mode, body = blocks[key]
+        if mode.endswith("REPLACE"):   # a copy of the whole object leaves out what does nothing in the mod
+            body = st.without_dead_modifiers(body)
         lines += ["", f"{mode}:{key} = {{", *st.render_statements(body, 1), "}"]
     # the statement renderer puts a colour's `rgb { ... }` on two lines (same tokens); keep it on one as vanilla does
     return re.sub(r"= (rgb|hsv|hsv360)\n\t*\{", r"= \1 {", "\n".join(lines) + "\n")

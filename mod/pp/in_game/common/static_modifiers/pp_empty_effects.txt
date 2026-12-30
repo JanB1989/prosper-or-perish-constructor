@@ -94,3 +94,287 @@ TRY_INJECT:volcanic_soil = {
 	local_olives_output_modifier = 0.25
 	local_livestock_output_modifier = 0.25
 }
+
+# Raw material output is next to nothing in the mod: every RGO keeps one worker and buildings make the goods
+# (blank_effects.py NO_EFFECT_ALONE). A modifier that had only that gives output of the goods it is about, which reaches
+# their buildings too: the same number for one or two goods (at most a third), less where it covers many; production
+# efficiency where no good is named. The raw line goes with the opposite number.
+TRY_INJECT:sublimis_deus_not_enforced = {
+	global_raw_material_output = -0.05
+	global_sugar_output_modifier = 0.05
+	global_tobacco_output_modifier = 0.05
+	global_cotton_output_modifier = 0.05
+	global_cocoa_output_modifier = 0.05
+	global_goods_gold_output_modifier = 0.05
+	global_silver_output_modifier = 0.05
+}
+TRY_INJECT:serf_exploitation = {
+	global_raw_material_output = -0.1
+	global_wheat_output_modifier = 0.05
+	global_rice_output_modifier = 0.05
+	global_millet_output_modifier = 0.05
+	global_maize_output_modifier = 0.05
+	global_legumes_output_modifier = 0.05
+	global_potato_output_modifier = 0.05
+	global_olives_output_modifier = 0.05
+	global_livestock_output_modifier = 0.05
+}
+TRY_INJECT:encomienda_system = {
+	local_raw_material_output = -1
+	local_goods_gold_output_modifier = 0.25
+	local_silver_output_modifier = 0.25
+	local_sugar_output_modifier = 0.25
+	local_tobacco_output_modifier = 0.25
+	local_cotton_output_modifier = 0.25
+	local_cocoa_output_modifier = 0.25
+	local_dyes_output_modifier = 0.25
+	local_maize_output_modifier = 0.25
+}
+TRY_INJECT:thorough_survey = {
+	global_raw_material_output = -0.05
+	global_goods_gold_output_modifier = 0.05
+	global_silver_output_modifier = 0.05
+	global_iron_output_modifier = 0.05
+	global_copper_output_modifier = 0.05
+	global_tin_output_modifier = 0.05
+	global_lead_output_modifier = 0.05
+	global_coal_output_modifier = 0.05
+	global_gems_output_modifier = 0.05
+	global_alum_output_modifier = 0.05
+}
+TRY_INJECT:embezzled_goods = {
+	local_raw_material_output = 0.33
+	local_production_efficiency = -0.05
+}
+TRY_INJECT:good_harvest = {
+	local_raw_material_output = -0.25
+	local_wheat_output_modifier = 0.25
+	local_rice_output_modifier = 0.25
+	local_millet_output_modifier = 0.25
+	local_maize_output_modifier = 0.25
+}
+TRY_INJECT:damaged_soil = {
+	local_raw_material_output = 0.25
+	local_wheat_output_modifier = -0.25
+	local_rice_output_modifier = -0.25
+	local_millet_output_modifier = -0.25
+	local_maize_output_modifier = -0.25
+	local_legumes_output_modifier = -0.25
+	local_potato_output_modifier = -0.25
+	local_olives_output_modifier = -0.25
+}
+TRY_INJECT:state_textiles_modifier = {
+	local_raw_material_output = -0.2
+	local_rgo_build_time = 0.33
+	local_silk_output_modifier = 0.2
+}
+TRY_INJECT:mint_of_elentir_modifier = {
+	local_raw_material_output = -0.33
+	local_goods_gold_output_modifier = 0.33
+	local_silver_output_modifier = 0.33
+}
+TRY_INJECT:reduced_wool_production_modifier = {
+	local_raw_material_output = 1
+	local_wool_output_modifier = -0.33
+}
+TRY_INJECT:lower_lumber_production_modifier = {
+	local_raw_material_output = 0.5
+	local_lumber_output_modifier = -0.33
+}
+TRY_INJECT:increased_extraction_efforts = {
+	local_raw_material_output = -0.2
+	local_goods_gold_output_modifier = 0.2
+	local_silver_output_modifier = 0.2
+	local_iron_output_modifier = 0.2
+	local_copper_output_modifier = 0.2
+	local_tin_output_modifier = 0.2
+	local_lead_output_modifier = 0.2
+	local_gems_output_modifier = 0.2
+	local_alum_output_modifier = 0.2
+}
+TRY_INJECT:cotton_gin = {
+	local_raw_material_output = -0.2
+	local_cotton_output_modifier = 0.2
+}
+TRY_INJECT:expanded_production_of_raw_goods_modifier = {
+	local_raw_material_output = -0.2
+	local_wheat_output_modifier = 0.2
+	local_rice_output_modifier = 0.2
+	local_millet_output_modifier = 0.2
+	local_maize_output_modifier = 0.2
+	local_legumes_output_modifier = 0.2
+	local_potato_output_modifier = 0.2
+	local_olives_output_modifier = 0.2
+	local_livestock_output_modifier = 0.2
+	local_fruit_output_modifier = 0.2
+	local_fish_output_modifier = 0.2
+}
+TRY_INJECT:spa_potosi_silver = {
+	local_raw_material_output = -0.33
+	local_silver_output_modifier = 0.33
+}
+TRY_INJECT:secured_raw_materials_modifier = {
+	local_raw_material_output = -0.2
+	local_clay_output_modifier = 0.2
+	local_lumber_output_modifier = 0.2
+	local_sand_output_modifier = 0.2
+	local_stone_output_modifier = 0.2
+}
+TRY_INJECT:expanded_mines_modifier = {
+	local_raw_material_output = -0.2
+	local_silver_output_modifier = 0.2
+	local_goods_gold_output_modifier = 0.2
+	local_copper_output_modifier = 0.2
+}
+TRY_INJECT:benefits_from_mining_discoveries_modifier = {
+	local_raw_material_output = -0.1
+	local_goods_gold_output_modifier = 0.1
+	local_silver_output_modifier = 0.1
+	local_iron_output_modifier = 0.1
+	local_copper_output_modifier = 0.1
+	local_tin_output_modifier = 0.1
+	local_lead_output_modifier = 0.1
+}
+TRY_INJECT:economic_development_entrepreneur = {
+	local_raw_material_output = -0.15
+	local_production_efficiency = 0.03
+}
+TRY_INJECT:economic_downturn_modifier = {
+	local_raw_material_output = 0.15
+	local_production_efficiency = -0.03
+}
+
+# The same where the raw line stood beside others and the event names its goods.
+TRY_INJECT:refused_merino_wool = {
+	local_raw_material_output = 0.5
+	local_wool_output_modifier = -0.33
+}
+TRY_INJECT:quality_merino_wool = {
+	local_raw_material_output = -0.5
+	local_wool_output_modifier = 0.33
+}
+TRY_INJECT:hun_city_leagues_protected = {
+	local_raw_material_output = -0.2
+	local_goods_gold_output_modifier = 0.2
+	local_iron_output_modifier = 0.2
+	local_copper_output_modifier = 0.2
+}
+TRY_INJECT:italian_culture_rival_wool_trade = {
+	local_raw_material_output = -0.25
+	local_wool_output_modifier = 0.25
+}
+TRY_INJECT:introduction_of_watt_engine = {
+	local_raw_material_output = -0.15
+	local_coal_output_modifier = 0.15
+	local_iron_output_modifier = 0.15
+	local_copper_output_modifier = 0.15
+}
+TRY_INJECT:introduction_of_flying_shuttle = {
+	local_raw_material_output = -0.1
+	local_cotton_output_modifier = 0.1
+	local_silk_output_modifier = 0.1
+	local_wool_output_modifier = 0.1
+}
+TRY_INJECT:introduction_of_spinning_jenny = {
+	local_raw_material_output = -0.15
+	local_cotton_output_modifier = 0.15
+	local_silk_output_modifier = 0.15
+	local_wool_output_modifier = 0.15
+}
+TRY_INJECT:modern_industry_modifier = {
+	local_raw_material_output = -0.5
+	local_iron_output_modifier = 0.33
+	local_copper_output_modifier = 0.33
+}
+TRY_INJECT:mines_of_tzantzakon_modifier = {
+	local_raw_material_output = -1
+	local_silver_output_modifier = 0.33
+}
+TRY_INJECT:sierra_plata_discovered = {
+	local_raw_material_output = -0.2
+	local_silver_output_modifier = 0.2
+}
+TRY_INJECT:rice_compensation = {
+	local_raw_material_output = 0.2
+	local_rice_output_modifier = -0.2
+}
+# These name their goods already.
+TRY_INJECT:el_dorado_discovered = {
+	local_raw_material_output = -0.15
+}
+TRY_INJECT:fewer_fisheries_modifier = {
+	local_raw_material_output = 0.33
+}
+TRY_INJECT:mam_granary_of_the_mediterranean = {
+	local_raw_material_output = -0.2
+}
+
+# No RGO is ever expanded, so nothing is built faster (WITHOUT_FUNCTION): vanilla's building time goes. The ones about
+# mines and silk give output of those goods instead.
+TRY_INJECT:introduction_of_steam_power_blast = {
+	local_raw_material_output = -0.1
+	local_rgo_build_time = 0.25
+	local_coal_output_modifier = 0.1
+	local_iron_output_modifier = 0.1
+	local_copper_output_modifier = 0.1
+}
+TRY_INJECT:seda_de_granada = {
+	local_raw_material_output = -0.1
+	local_rgo_build_time = 0.2
+	local_silk_output_modifier = 0.1
+}
+TRY_INJECT:mining_rush = {
+	local_rgo_build_time = 0.5
+	local_goods_gold_output_modifier = 0.1
+	local_silver_output_modifier = 0.1
+	local_iron_output_modifier = 0.1
+	local_copper_output_modifier = 0.1
+	local_tin_output_modifier = 0.1
+	local_lead_output_modifier = 0.1
+}
+TRY_INJECT:freiberger_berggeschrey = {
+	local_rgo_build_time = 0.1
+	local_silver_output_modifier = 0.1
+}
+TRY_INJECT:schladming_bergordnung = {
+	local_rgo_build_time = 0.1
+	local_silver_output_modifier = 0.1
+	local_copper_output_modifier = 0.1
+}
+TRY_INJECT:increased_incense_production = {
+	local_rgo_build_time = 0.3
+	local_incense_output_modifier = 0.1
+}
+TRY_INJECT:introduction_of_newcommen_engine = {
+	local_rgo_build_time = 0.25
+	local_coal_output_modifier = 0.1
+}
+TRY_INJECT:birth_of_a_new_city_dip = {
+	local_rgo_build_time = 0.1
+}
+TRY_INJECT:capital_authority_modifier = {
+	local_rgo_build_time = 0.25
+}
+TRY_INJECT:introduction_of_self_sharpening_plows = {
+	local_rgo_build_time = 0.25
+}
+TRY_INJECT:lit_grain_supply_of_europe = {
+	local_rgo_build_time = 0.35
+}
+TRY_INJECT:pap_drained_marshes = {
+	local_rgo_build_time = 0.25
+}
+TRY_INJECT:spa_efficient_market_system = {
+	local_rgo_build_time = 0.35
+}
+TRY_INJECT:volcanic_soil = {
+	local_rgo_build_time = 0.25
+}
+TRY_INJECT:invest_in_members_economy_modifier = {
+	global_rgo_build_time = 0.5
+}
+
+# Empty in vanilla: what the Emperor holds for years after enforcing the peace of the Empire (hre_demand_internal_peace).
+TRY_INJECT:hre_internal_peace_enforced = {
+	monthly_prestige = 0.1
+}

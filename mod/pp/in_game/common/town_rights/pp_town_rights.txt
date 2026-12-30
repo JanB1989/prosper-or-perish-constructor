@@ -40,3 +40,20 @@ TRY_INJECT:ville_franche_town_rights = {
 		local_population_capacity = 20
 	}
 }
+
+# No RGO is ever expanded, so nothing is built faster or slower (blank_effects.py): vanilla's building time goes.
+TRY_INJECT:swedish_city_rights = {
+	location_modifier = {
+		local_rgo_build_time = -1
+	}
+}
+TRY_INJECT:scandinavian_bergslag_privileges = {
+	location_modifier = {
+		local_rgo_build_time = -0.5
+	}
+}
+TRY_INJECT:upper_bergregal = {
+	location_modifier = {
+		local_rgo_build_time = -0.5
+	}
+}

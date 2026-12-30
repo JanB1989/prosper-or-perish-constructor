@@ -393,6 +393,18 @@ def without_dead_lines(advances: dict[str, Advance], vanilla_root: Path, mod_roo
     return out
 
 
+def without_dead_modifiers(body: tuple[Stmt, ...]) -> tuple[Stmt, ...]:
+    """A block's statements, at any depth, without the modifiers that do nothing in the mod (blank_effects.py), for the
+    passes that write whole objects. The RGO cost redirects keep their own pairs."""
+    from prosper_or_perish_constructor.blank_effects import WITHOUT_FUNCTION
+
+    return tuple(
+        dataclasses.replace(stmt, value=without_dead_modifiers(stmt.value)) if isinstance(stmt.value, tuple) else stmt
+        for stmt in body
+        if stmt.is_block or stmt.key not in WITHOUT_FUNCTION or stmt.key.startswith("expand_rgo_")
+    )
+
+
 def _classify_allow(block: tuple[Stmt, ...]) -> tuple[set[str], bool, set[str]]:
     """(institutions, other condition, institutions inside an OR with other conditions) of one ``allow``."""
     text = flat_text(block)

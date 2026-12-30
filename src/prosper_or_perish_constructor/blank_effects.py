@@ -13,7 +13,7 @@ exception list. ``ppc build`` and ``ppc sync`` stop on any of the checks, the te
   (``WITHOUT_FUNCTION``). Borough Privileges offered nine town rights the mod had switched off, each one "None." in its
   tooltip (reported 2026-11-18 and 2026-12-30): they exist, so the check of the time let them pass.
 - ``dead_modifier_blocks``: a modifier block in every other database folder where something is written and all of it
-  comes to nothing, and an object the mod left without the modifier lines vanilla gives it, unless it is switched off
+  comes to nothing (raw material output counts as nothing on its own, ``NO_EFFECT_ALONE``), and an object the mod left without the modifier lines vanilla gives it, unless it is switched off
   (``always = no`` in a gate; a static modifier by an empty REPLACE).
 
 The passes that write whole advances (``start_technology.py``, ``institution_trees.py``) leave dead lines out of what they
@@ -22,6 +22,7 @@ copy (``start_technology.without_dead_lines``), so switching an object off also 
 
 from __future__ import annotations
 
+import re
 from collections import defaultdict
 from collections.abc import Callable, Collection, Iterator, Mapping
 from pathlib import Path
@@ -71,6 +72,12 @@ WITHOUT_FUNCTION = {
     "expand_rgo_hunting_cost_modifier", "expand_rgo_mining_cost_modifier",
     "food_purchase_efficiency",   # markets hold no food
 }
+# Next to nothing in play, so an object that has only this shows a number and does nothing: one worker is left in every
+# RGO, they make well under a thousandth of all goods. "Can extract" lines only count when the game sizes the RGOs at the
+# start. Beside a live line they may stay.
+NO_EFFECT_ALONE = re.compile(r"(global|local)_raw_material_output|can_extract_\w+")
+# Blocks of modifiers that do not say so in their name.
+MODIFIER_BLOCK_KEYS = {"satisfaction", "high_power", "low_power", "power", "literacy_impact", "pop_percentage_impact"}
 # unlock_* key -> collection holding its targets. unlock_policy, unlock_production_method and unlock_diplomacy are read
 # by UnlockTargets itself; a key it does not know is a fault, so a new kind of a game update gets its line here.
 UNLOCK_COLLECTIONS = {
@@ -102,7 +109,7 @@ def card_lines(advance: CList, values: Mapping[str, float], exists: Callable[[st
     totals: dict[str, float] = defaultdict(float)
     rest: list[tuple[str, Value]] = []
     for item in advance.entries:
-        if item.key not in STRUCTURAL_KEYS and item.key not in WITHOUT_FUNCTION:
+        if item.key not in STRUCTURAL_KEYS and item.key not in WITHOUT_FUNCTION and not NO_EFFECT_ALONE.fullmatch(item.key):
             value = item.value
             if isinstance(value, str) and value in values and values[value] == values[value]:
                 value = values[value]
@@ -260,7 +267,7 @@ def is_dead_block(block: CList, values: Mapping[str, float], modifier_types: Col
         if item.key not in modifier_types or isinstance(item.value, CList):
             continue
         value = item.value
-        if item.key in WITHOUT_FUNCTION:
+        if item.key in WITHOUT_FUNCTION or NO_EFFECT_ALONE.fullmatch(item.key):
             value = 0
         if isinstance(value, str) and value in values and values[value] == values[value]:
             value = values[value]
@@ -281,11 +288,15 @@ def _gives_something(blocks: list[tuple[str, CList]], values: Mapping[str, float
     )
 
 
+def is_modifier_block_key(key: str) -> bool:
+    return "modifier" in key or key in MODIFIER_BLOCK_KEYS
+
+
 def _modifier_blocks(value: CList, path: str = "") -> Iterator[tuple[str, CList]]:
     for item in value.entries:
         if isinstance(item.value, CList):
             here = f"{path}/{item.key}" if path else item.key
-            if "modifier" in item.key or item.key == "satisfaction":
+            if is_modifier_block_key(item.key):
                 yield here, item.value
             yield from _modifier_blocks(item.value, here)
 

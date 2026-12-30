@@ -235,7 +235,6 @@ pp_tt_climate_ha1300_climate_continental_monsoon = {
 
 pp_tt_vegetation_desert = {
 	game_data = { category = location }
-	local_rgo_build_time = 0.5
 	local_road_building_time = 1
 	local_monthly_development_modifier = -0.33
 	local_monthly_food_modifier = monthly_food_productivity_radical_penalty
@@ -298,7 +297,6 @@ pp_tt_vegetation_woods = {
 pp_tt_vegetation_forest = {
 	game_data = { category = location }
 	local_frontage_allowed = -3
-	local_rgo_build_time = 0.33
 	local_road_building_time = 1
 	local_monthly_development_modifier = -0.25
 	blocks_vision_from_land = yes
@@ -313,7 +311,6 @@ pp_tt_vegetation_forest = {
 pp_tt_vegetation_jungle = {
 	game_data = { category = location }
 	local_frontage_allowed = -4
-	local_rgo_build_time = 0.5
 	local_road_building_time = 3
 	local_monthly_development_modifier = -0.45
 	local_monthly_food_modifier = monthly_food_productivity_severe_bonus
@@ -374,7 +371,6 @@ pp_tt_vegetation_ha1300_veg_tundra = {
 pp_tt_vegetation_ha1300_veg_coniferous_forest = {
 	game_data = { category = location }
 	local_frontage_allowed = -3
-	local_rgo_build_time = 0.33
 	local_road_building_time = 1
 	local_monthly_development_modifier = -0.25
 	blocks_vision_from_land = yes
@@ -391,7 +387,6 @@ pp_tt_vegetation_ha1300_veg_coniferous_forest = {
 pp_tt_vegetation_ha1300_veg_mixed_forest = {
 	game_data = { category = location }
 	local_frontage_allowed = -3
-	local_rgo_build_time = 0.33
 	local_road_building_time = 1
 	local_monthly_development_modifier = -0.25
 	blocks_vision_from_land = yes
@@ -441,7 +436,6 @@ pp_tt_vegetation_ha1300_veg_marsh = {
 pp_tt_vegetation_ha1300_veg_swamp = {
 	game_data = { category = location }
 	local_frontage_allowed = -3
-	local_rgo_build_time = 0.33
 	local_road_building_time = 1.3
 	local_population_capacity = 1.3
 	local_monthly_development_modifier = -0.25
@@ -465,7 +459,6 @@ pp_tt_topography_flatland = {
 pp_tt_topography_mountains = {
 	game_data = { category = location }
 	local_frontage_allowed = -4
-	local_rgo_build_time = 1
 	local_road_building_time = 3
 	local_monthly_development_modifier = -0.5
 	local_monthly_food_modifier = monthly_food_productivity_extreme_penalty
@@ -482,7 +475,6 @@ pp_tt_topography_mountains = {
 pp_tt_topography_hills = {
 	game_data = { category = location }
 	local_frontage_allowed = -3
-	local_rgo_build_time = 0.25
 	local_road_building_time = 1
 	local_monthly_development_modifier = -0.25
 	local_monthly_food_modifier = monthly_food_productivity_mild_penalty
@@ -501,7 +493,6 @@ pp_tt_topography_hills = {
 pp_tt_topography_plateau = {
 	game_data = { category = location }
 	local_frontage_allowed = -1
-	local_rgo_build_time = 0.25
 	local_road_building_time = 0.5
 	local_monthly_development_modifier = -0.1
 	blocks_vision_from_sea = yes
@@ -518,7 +509,6 @@ pp_tt_topography_plateau = {
 pp_tt_topography_wetlands = {
 	game_data = { category = location }
 	local_frontage_allowed = -3
-	local_rgo_build_time = 0.25
 	local_road_building_time = 1
 	local_monthly_development_modifier = -0.3
 	local_monthly_food_modifier = monthly_food_productivity_mild_penalty

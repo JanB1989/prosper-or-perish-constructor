@@ -910,6 +910,25 @@ the ones for the same things elsewhere in this file.
   purchase). `dead_modifier_blocks`: in every other database folder, a modifier block where lines are written and all of
   them come to 0, and an object the mod emptied without switching it off. Buildings: `tests/test_building_effects.py`,
   which reads the script values as well.
+- **Proof instead of known faults (2026-12-30, Jan: "They cannot be doing nothing", advances, events and everything
+  else).** The checks above only find the ways of being dead somebody thought of; five reports were each a new one.
+  `effect_proof.py` (same gate: fatal in `ppc build` / `ppc sync`, `tests/test_effect_proof.py`, about 6 s) turns it
+  around: a modifier line counts as dead until script reads its type, vanilla gives that type itself (and what read it in
+  vanilla's script is still there), vanilla has the same type for other goods / terrains / diseases / prices and the one
+  named exists, or it is a line for the player's eyes whose carrier exists (`DISPLAY_LINES`). It covers every modifier
+  block of every folder, buildings included. Also faults: a line of `WITHOUT_FUNCTION` beside live ones, a key that is no
+  modifier type (typing error, removed by a game update), an empty modifier handed out by script that no script asks
+  about, location lines on a modifier given to a country (and the reverse), a town right / building / privilege / reform
+  handed out by script that is gone or switched off.
+- **Raw material output and "can extract" lines are no effect on their own** (`NO_EFFECT_ALONE`): every RGO keeps one
+  worker, buildings make the goods. An object that had only that gets output of the goods it names or a little production
+  efficiency (`static_modifiers/pp_empty_effects.txt`). Agriculture, Mining, Bronze Working and Fine Metals Mining had
+  only "can extract" lines and now unlock the first-tier farms, quarries and mines of those goods.
+- **When you switch a mechanic off by other means than `always = no`** (a price nobody can pay, a cap of 0), put the
+  modifiers that act on it into `WITHOUT_FUNCTION` in the same commit: the game's own code is the one thing the check
+  cannot read.
+- New modifier types of the mod need a reader. One that only informs goes into `DISPLAY_LINES` with what carries the
+  effect.
 - Switching an object off takes it off its advance by itself: `start_technology.py` and `institution_trees.py` copy whole
   advances and leave dead lines out (`without_dead_lines`; an advance with one is written even if nothing else about it
   changes). Why: the 18 vanilla specialization rights were switched off on 2026-10-06, Borough Privileges and City

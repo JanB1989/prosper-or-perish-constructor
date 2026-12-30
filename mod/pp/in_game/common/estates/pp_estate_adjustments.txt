@@ -8,6 +8,17 @@ TRY_INJECT:crown_estate = {
 # Tribes estate taxed like the peasants (2026-10-11, Jan, after MEIOU and Taxes)
 TRY_INJECT:tribes_estate = {
 	tax_per_pop = 1 # vanilla 0.01
+	# vanilla's satisfaction bonus was raw material output and the food modifier, neither of which does anything in PP
+	satisfaction = {
+		global_raw_material_output = -0.05
+		global_livestock_output_modifier = 0.05
+		global_wool_output_modifier = 0.05
+		global_horses_output_modifier = 0.05
+		global_camels_output_modifier = 0.05
+		global_fur_output_modifier = 0.05
+		global_wild_game_output_modifier = 0.05
+		global_fish_output_modifier = 0.05
+	}
 }
 
 # Peasants estate: replace global_monthly_food_modifier with per-good output bonuses in satisfaction

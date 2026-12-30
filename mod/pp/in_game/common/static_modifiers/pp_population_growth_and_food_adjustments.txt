@@ -186,41 +186,15 @@ TRY_INJECT:location_base_values = {
 	# its own on top ([worldbuilder.hostile_movement] in constructor.toml)
 }
 
-# Little ice age
+# The event of the 1650s (prices.11), ten years on every country: its text names ruined crops, spoiled wine and fish gone to
+# warmer waters. Country lines: until 2026-12-30 it held location lines, which reach nothing on a country. Small, because
+# the failed harvests of the Little Ice Age come by place and year (config/little_ice_age_locations.csv).
 TRY_INJECT:the_little_ice_age = {
-	local_nobles_food_consumption = 0.05
-	local_clergy_food_consumption = 0.05
-	local_burghers_food_consumption = 0.05
-	local_laborers_food_consumption = 0.05
-	local_peasants_food_consumption = 0.05
-	local_slaves_food_consumption = 0.05
-	
-	local_wheat_output_modifier = -0.25
-	local_rice_output_modifier = -0.25
-	local_millet_output_modifier = -0.25
-	local_maize_output_modifier = -0.25
-	local_legumes_output_modifier = -0.15
-	local_fruit_output_modifier = -0.35
-	local_olives_output_modifier = -0.20
-	local_potato_output_modifier = -0.10
-	local_livestock_output_modifier = -0.05
-	local_beeswax_output_modifier = -0.10
-	local_wool_output_modifier = 0.0
-	local_fish_output_modifier = 0.0
-	local_wild_game_output_modifier = 0.05
-	local_fur_output_modifier = 0.05
-	local_fiber_crops_output_modifier = -0.0625
-	local_cotton_output_modifier = -0.20
-	local_sugar_output_modifier = -0.20
-	local_tobacco_output_modifier = -0.20
-	local_cocoa_output_modifier = -0.20
-	local_tea_output_modifier = -0.20
-	local_coffee_output_modifier = -0.20
-	local_silk_output_modifier = -0.20
-	local_incense_output_modifier = -0.20
-	local_saffron_output_modifier = -0.20
-	local_pepper_output_modifier = -0.20
-	local_cloves_output_modifier = -0.20
-	local_chili_output_modifier = -0.20
-	local_horses_output_modifier = -0.0125
+	global_wheat_output_modifier = -0.05
+	global_millet_output_modifier = -0.05
+	global_legumes_output_modifier = -0.05
+	global_olives_output_modifier = -0.05
+	global_fruit_output_modifier = -0.05
+	global_wine_output_modifier = -0.05
+	global_fish_output_modifier = -0.05
 }

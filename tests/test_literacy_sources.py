@@ -191,13 +191,15 @@ def test_written_blocks_are_the_effective_objects_with_only_literacy_numbers_cha
                 assert all(ls.LITERACY_KEY.match(s.key) for b in body for s in b.value), f"{name}/{key}: non-literacy line"
                 continue
             assert mode == ("REPLACE" if effective[key].base_defined else "TRY_REPLACE"), key
-            assert body == carried, key
+            # a copy of the whole object leaves out the modifiers that do nothing in the mod (blank_effects.py)
+            assert body == st.without_dead_modifiers(carried), key
 
             def strip(stmts):
                 return tuple(st.Stmt(s.key, s.op, strip(s.value)) if s.is_block else s
                              for s in stmts if s.is_block or not (s.key and ls.LITERACY_KEY.match(s.key)))
 
-            assert strip(body) == strip(carry(result.paths[name], key, effective[key].body)), \
+            whole = st.without_dead_modifiers(carry(result.paths[name], key, effective[key].body))
+            assert strip(body) == strip(whole), \
                 f"{name}/{key}: more than literacy numbers and the groups table's demand lines changed"
 
 

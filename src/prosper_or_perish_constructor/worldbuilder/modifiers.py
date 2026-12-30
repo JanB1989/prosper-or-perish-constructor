@@ -34,6 +34,8 @@ CAPACITY_KEYS = ("local_population_capacity", "local_population_capacity_modifie
 FOOD_KEY = "local_monthly_food_modifier"   # the mod has no food production on attributes: cancelled exactly, never inherited
 # EU5 1.4 food productivity: the percentage above plus a multiplier applied after everything else; both cancelled
 FOOD_KEYS = (FOOD_KEY, "local_food_production_mult")
+# No RGO is ever expanded: vanilla's RGO building time on a class does nothing (blank_effects.py) and is cancelled too
+CANCELLED_KEYS = (*FOOD_KEYS, "local_rgo_build_time")
 # EU5 1.4 writes most food percentages as these named script values; the mod sets every one of them to 0
 # (its same-name copy of main_menu/common/script_values/default_values.txt, written at finalize by
 # vanilla_food_productivity.py), so a class carrying one needs no cancelling line
@@ -153,7 +155,7 @@ def parse_class_capacity(paths: Iterable[Path], script_values: Mapping[str, floa
                     current = match.group("key")
                     found[current] = {}
             if current is not None and depth >= 1:
-                for key, token in re.findall(r"\b(local_population_capacity(?:_modifier)?|local_[a-z_]+_output_modifier|local_monthly_food_modifier|local_food_production_mult)\s*=\s*(-?\d+(?:\.\d+)?|[A-Za-z_][A-Za-z0-9_]*)", line):
+                for key, token in re.findall(r"\b(local_population_capacity(?:_modifier)?|local_[a-z_]+_output_modifier|local_monthly_food_modifier|local_food_production_mult|local_rgo_build_time)\s*=\s*(-?\d+(?:\.\d+)?|[A-Za-z_][A-Za-z0-9_]*)", line):
                     if key not in found[current]:
                         value = resolve_modifier_value(key, token, script_values)
                         if value is not None:
@@ -395,7 +397,7 @@ def write_class_injects(contract: Contract, export_dir: Path, mod_root: Path, re
                 if _OUTPUT_KEY.fullmatch(name):
                     lines[name] = _fmt_fine(v - vanilla.get(name, 0.0))
             for name, v in vanilla.items():
-                if (name.endswith("_output_modifier") or name in FOOD_KEYS) and name not in lines and abs(v) >= 0.005:
+                if (name.endswith("_output_modifier") or name in CANCELLED_KEYS) and name not in lines and abs(v) >= 0.005:
                     lines[name] = _fmt(-v)
             for name, v in legacy.get(parents.get(key, key), {}).items():
                 lines.setdefault(name, v)
@@ -417,9 +419,9 @@ def write_class_injects(contract: Contract, export_dir: Path, mod_root: Path, re
                 lines["local_population_capacity"] = _fmt(-vanilla["local_population_capacity"])
             if vanilla.get("local_population_capacity_modifier"):
                 lines["local_population_capacity_modifier"] = _fmt(-vanilla["local_population_capacity_modifier"])
-            for food_key in FOOD_KEYS:
-                if abs(vanilla.get(food_key, 0.0)) >= 0.005:
-                    lines[food_key] = _fmt(-vanilla[food_key])
+            for dead_key in CANCELLED_KEYS:
+                if abs(vanilla.get(dead_key, 0.0)) >= 0.005:
+                    lines[dead_key] = _fmt(-vanilla[dead_key])
             for name, v in legacy.get(parents.get(key, key), {}).items():
                 lines.setdefault(name, v)
             if attribute == "topography":

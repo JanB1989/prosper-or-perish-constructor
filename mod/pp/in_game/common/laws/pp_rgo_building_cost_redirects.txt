@@ -1088,7 +1088,6 @@ TRY_REPLACE:mining_law = {
 	}
 	nobles_mining_law = {
 		country_modifier = {
-			global_rgo_build_time = -0.1
 			monthly_towards_traditional_economy = societal_value_minor_monthly_move
 			monthly_towards_aristocracy = societal_value_monthly_move
 			nobles_estate_target_satisfaction = small_permanent_target_satisfaction
@@ -1131,7 +1130,6 @@ TRY_REPLACE:mining_law = {
 			}
 		}
 		country_modifier = {
-			global_rgo_build_time = -0.2
 			monthly_towards_traditional_economy = societal_value_monthly_move
 			town_upgrade_cost_modifier = -0.05
 		}

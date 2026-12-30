@@ -2399,19 +2399,24 @@ def _build_stages(clock: "_StageClock", extra: Sequence[str], repo: Path, projec
 def _check_blank_effects(repo: Path) -> int:
     """Fatal, unlike the summaries above: what would show nothing in game never builds or deploys."""
     from prosper_or_perish_constructor.blank_effects import dead_advance_lines, dead_modifier_blocks, empty_advances
+    from prosper_or_perish_constructor.effect_proof import effects_without_proof
 
     empty = empty_advances(repo / CONSTRUCTOR_LOAD_ORDER)
     lines = dead_advance_lines(repo / CONSTRUCTOR_LOAD_ORDER)
     dead = dead_modifier_blocks(repo / CONSTRUCTOR_LOAD_ORDER)
+    unproven = effects_without_proof(repo / CONSTRUCTOR_LOAD_ORDER)
     for line in empty:
         print(f"Empty advance: {line}", flush=True)
     for line in lines:
         print(f"Dead line on an advance: {line}", flush=True)
     for line in dead:
         print(f"Dead modifier block: {line}", flush=True)
-    if empty or lines or dead:
-        print(f"{len(empty) + len(lines) + len(dead)} show nothing in game: give each a live effect line "
-              "(a pure_tooltip_entry does not show on an advance's card).", flush=True)
+    for line in unproven:
+        print(f"Effect without proof: {line}", flush=True)
+    if empty or lines or dead or unproven:
+        print(f"{len(empty) + len(lines) + len(dead) + len(unproven)} show or do nothing in game: give each a live effect "
+              "line (a pure_tooltip_entry does not show on an advance's card); what counts as proof: effect_proof.py.",
+              flush=True)
         return 1
     print("Blank effects: none.", flush=True)
     return 0

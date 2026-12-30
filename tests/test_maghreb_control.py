@@ -17,6 +17,7 @@ from eu5gameparser.clausewitz.parser import parse_file
 from eu5gameparser.clausewitz.serializer import render_value
 from eu5gameparser.clausewitz.syntax import CList
 from eu5gameparser.load_order import LoadOrderConfig
+from prosper_or_perish_constructor.blank_effects import WITHOUT_FUNCTION
 
 ROOT = Path(__file__).resolve().parents[1]
 MOD = ROOT / "mod" / "pp"
@@ -104,7 +105,8 @@ def _number(text: str) -> float:
                          ids=[case[3] for case in CASES])
 def test_gift_cut_against_vanilla(mod_file, mod_key, vanilla_file, vanilla_key, bands, extra) -> None:
     own = _leaves(_block(MOD / mod_file, mod_key))
-    old = _leaves(_block(GAME / vanilla_file, vanilla_key))
+    old = {leaf: value for leaf, value in _leaves(_block(GAME / vanilla_file, vanilla_key)).items()
+           if leaf.split("/")[-1].split("[")[0] not in WITHOUT_FUNCTION}   # does nothing in the mod, left out
     assert set(own) == set(old) | set(extra), (set(own) ^ (set(old) | set(extra)))
     for leaf, (lo, hi) in bands.items():
         ratio = _number(own[leaf]) / _number(old[leaf])

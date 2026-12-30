@@ -52,3 +52,11 @@ TRY_REPLACE:dlh_famine_reductions = {
 	}
 	chance = 25
 }
+
+# Peasants: grain imports -> half of what the passed issue gives (parl_grain_imports_mod) while debated (2026-12-30).
+TRY_INJECT:subsidize_grain_imports = {
+	modifier_when_in_debate = {
+		food_purchase_efficiency = -0.1 # cancels vanilla's +0.1
+		global_victuals_output_modifier = 0.015
+	}
+}

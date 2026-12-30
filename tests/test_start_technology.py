@@ -31,7 +31,7 @@ def ladder() -> st.Ladder:
 
 @pytest.fixture(scope="module")
 def advances(vanilla: Path) -> dict[str, st.Advance]:
-    return st.effective_advances(vanilla, MOD)
+    return st.without_dead_lines(st.effective_advances(vanilla, MOD, mod_last=True), vanilla, MOD)
 
 
 @pytest.fixture(scope="module")
@@ -152,7 +152,8 @@ def test_generated_blocks_match_the_effective_advances(ladder: st.Ladder, advanc
         # a specific advance moved by [requires] carries a level only if it had one (then the remapped level)
         assert level == ([str(plan.final_levels[key])] if key in plan.final_levels else []), key
         if key not in ladder.levels:
-            assert key in plan.specific and set(_configured_keys(ladder, key)) == {st.LEVEL_KEY, "requires", "depth"}
+            allowed = {st.LEVEL_KEY, "requires", "depth"} if key in ladder.requires else {st.LEVEL_KEY}
+            assert key in plan.specific and set(_configured_keys(ladder, key)) == allowed
         if key in ladder.requires:
             assert [s.value for s in body if s.key == "requires"] == ladder.requires[key], key
         if key in ladder.research_cost:
@@ -165,6 +166,8 @@ def test_generated_blocks_match_the_effective_advances(ladder: st.Ladder, advanc
     assert not off, f"REPLACE blocks that differ from the effective advance: {off} (run uv run ppc start-tech apply)"
     # the engine ignores an inject into a block another mod file replaced: those must be replaced again here
     assert not [k for k in plan.injects if advances[k].replaced]
+    # and so must an advance with lines that give nothing: only a replace takes them off its card
+    assert not [k for k in plan.injects if advances[k].dropped]
     # an advance the literacy cut changes is replaced here, never injected (its numbers would stay vanilla's)
     assert not [k for k in plan.injects if st.literacy_body(ladder, advances[k]) != advances[k].body]
 

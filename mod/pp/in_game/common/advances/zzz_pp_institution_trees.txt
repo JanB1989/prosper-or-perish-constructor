@@ -2,7 +2,8 @@
 # No economy outside the institution trees (config/institution_trees.toml): from the second age on an advance
 # that improves the economy hangs under an institution's root advance; an advance that required a moved one
 # requires that advance's nearest kept ancestor instead. Every block is the effective block (vanilla, DLC
-# folders, the mod's other files) with only its requires changed.
+# folders, the mod's other files) with only its requires changed and without the lines that give nothing in the
+# mod (start_technology.without_dead_lines).
 
 # the constants the copied blocks use, with the value of the file that defines them
 @fort_limit_modifier_increase = 0.1
@@ -52,14 +53,14 @@ REPLACE:rgo_build_time_advance = {
 	age = age_2_renaissance
 	requires = banking_advance
 	country_type = location
-	global_rgo_build_time = -0.1
+	global_construction_speed = 0.05
 }
 
 REPLACE:rgo_construction_ren = {
 	age = age_2_renaissance
 	icon = efficient_mining
 	requires = banking_advance
-	global_rgo_build_time = -0.1
+	global_construction_speed = 0.05
 }
 
 REPLACE:rgo_size_advance_renaissance = {
@@ -525,15 +526,6 @@ REPLACE:town_rights_enable = {
 	age = age_3_discovery
 	icon = town_rights_advance
 	requires = printing_press_advance
-	unlock_town_rights = royal_tooling_rights
-	unlock_town_rights = royal_jewelry_rights
-	unlock_town_rights = royal_naval_rights
-	unlock_town_rights = royal_textile_rights
-	unlock_town_rights = royal_weaponry_rights
-	unlock_town_rights = royal_book_rights
-	unlock_town_rights = royal_artisan_rights
-	unlock_town_rights = royal_brewing_rights
-	unlock_town_rights = royal_masonry_rights
 	unlock_town_rights = royal_market_rights
 	unlock_town_rights = royal_staple_rights
 	ai_weight = { add = 400 multiply = num_of_non_rural divide = num_locations }
@@ -699,8 +691,6 @@ REPLACE:bavarian_brewing_expertise = {
 			has_or_had_tag = BAV
 		}
 	}
-	unlock_production_method = bavarian_brewery_maintenance
-	unlock_production_method = bavarian_beer_workshop_maintenance
 	requires = banking_advance
 	unlock_production_method = pp_beer_workshop_bavarian_beer_workshop_maintenance
 	unlock_production_method = pp_brewery_bavarian_brewery_maintenance
@@ -1041,7 +1031,6 @@ REPLACE:precious_stones_art = {
 REPLACE:refined_obsidian_weaponry = {
 	age = age_2_renaissance
 	potential = { is_capital_mesoamerica = yes }
-	unlock_production_method = weapon_guild_obsidian_maintenance
 	requires = banking_advance
 	unlock_production_method = pp_weapon_guild_weapon_guild_obsidian_maintenance
 }
@@ -5150,6 +5139,46 @@ REPLACE:yoga = {
 	potential = { religion.group = religion_group:dharmic }
 	global_life_expectancy = 2
 	requires = pharmacology_advance
+}
+
+# in its old place, without the lines that give nothing in the mod (blank_effects.py)
+
+REPLACE:cli_the_modernization_of_a_nation = {
+	age = age_6_revolutions
+	icon = serbian_mining
+	potential = { has_or_had_tag = CLI }
+	global_max_rgo_size_modifier = 0.2
+	requires = industrialization_advance
+	global_construction_speed = 0.05
+}
+
+REPLACE:paper_guild_cloth_maintenance_advance = {
+	age = age_2_renaissance
+	requires = standardized_coins
+	unlock_production_method = pp_paper_guild_paper_guild_cloth_maintenance
+}
+
+REPLACE:paper_guild_wood_pulp_maintenance_advance = {
+	age = age_6_revolutions
+	requires = paper_mill_advance
+	unlock_production_method = pp_paper_mill_paper_wood_pulp_maintenance
+}
+
+REPLACE:scottish_whisky = {
+	content_priority = 800
+	age = age_6_revolutions
+	icon = scottish_whisky
+	requires = revolutions_subject_opinions_advance
+	potential = {
+		OR = {
+			has_or_had_tag = SCO
+			culture = { has_culture_group = culture_group:scottish_group }
+		}
+	}
+	global_liquor_output_modifier = 0.2
+	global_millet_output_modifier = 0.1
+	unlock_production_method = pp_distiller_manufactory_scottish_whisky_distillery_maintenance
+	unlock_production_method = pp_distiller_mill_scottish_whisky_distillery_mill_maintenance
 }
 
 # economy in an advance the RGO cost redirects inject into: gated where it stands, no replace

@@ -903,10 +903,18 @@ the ones for the same things elsewhere in this file.
 
 - What would show nothing in game never builds, deploys or passes the tests (`blank_effects.py`, fatal in `ppc build` and
   `ppc sync`, `tests/test_blank_effects.py`). It reads the merged objects with the mod's script values: a key's copies add
-  up, a net 0 is not a line. There is no exception list. `empty_advances`: an advance with nothing on its card (an unlock
-  must reach something too). `dead_modifier_blocks`: in every other database folder, a modifier block where lines are
-  written and all of them come to 0; a block left empty on purpose (a REPLACE without lines) is not dead. Buildings:
-  `tests/test_building_effects.py`, which reads the script values as well.
+  up, a net 0 is not a line. There is no exception list. `empty_advances`: an advance with nothing on its card.
+  `dead_advance_lines` (2026-12-30): every single line of every advance, whatever stands beside it: an unlock of
+  something missing or switched off (`always = no` in a gate), of a method no building runs, of a kind the check does not
+  know, or a modifier the mod left without a function (`WITHOUT_FUNCTION`: RGO building time and expansion cost, food
+  purchase). `dead_modifier_blocks`: in every other database folder, a modifier block where lines are written and all of
+  them come to 0, and an object the mod emptied without switching it off. Buildings: `tests/test_building_effects.py`,
+  which reads the script values as well.
+- Switching an object off takes it off its advance by itself: `start_technology.py` and `institution_trees.py` copy whole
+  advances and leave dead lines out (`without_dead_lines`; an advance with one is written even if nothing else about it
+  changes). Why: the 18 vanilla specialization rights were switched off on 2026-10-06, Borough Privileges and City
+  Building kept offering them ("None." in the tooltip; reported 2026-11-18 and 2026-12-30), and the old check only asked
+  whether the unlocked thing exists.
 - A line the mod zeroes gets a live one in the folder's `pp_empty_effects.txt` (advances: `pp_empty_advance_effects.txt`):
   vanilla's food tier number as output of the goods the object is about, every crop farm good when it is about farming in
   general. An advance that only gates something says so with a `pure_tooltip_entry` (the canals, the four gated crops from

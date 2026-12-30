@@ -78,6 +78,7 @@ WORLDBUILDER_CODE_AND_DATA = (
     "src/prosper_or_perish_constructor/staple_foods.py",          # the staple crops of the start crop allocation
     "src/prosper_or_perish_constructor/start_technology.py",      # the start buildings a ladder group keeps
     "src/prosper_or_perish_constructor/literacy_sources.py",      # the ladder applies the literacy cut to its advances
+    "src/prosper_or_perish_constructor/blank_effects.py",         # the ladder leaves dead lines out of its advances
     "src/prosper_or_perish_constructor/stored_food.py",           # store_lever (start-food validator) reads its config
     "src/prosper_or_perish_constructor/store_lever.py",           # the start-food validator reads the store lever's numbers
     "src/prosper_or_perish_constructor/vanilla_food_productivity.py",   # script value resolution (EU5 1.4 override rule)
@@ -2397,16 +2398,19 @@ def _build_stages(clock: "_StageClock", extra: Sequence[str], repo: Path, projec
 
 def _check_blank_effects(repo: Path) -> int:
     """Fatal, unlike the summaries above: what would show nothing in game never builds or deploys."""
-    from prosper_or_perish_constructor.blank_effects import dead_modifier_blocks, empty_advances
+    from prosper_or_perish_constructor.blank_effects import dead_advance_lines, dead_modifier_blocks, empty_advances
 
     empty = empty_advances(repo / CONSTRUCTOR_LOAD_ORDER)
+    lines = dead_advance_lines(repo / CONSTRUCTOR_LOAD_ORDER)
     dead = dead_modifier_blocks(repo / CONSTRUCTOR_LOAD_ORDER)
     for line in empty:
         print(f"Empty advance: {line}", flush=True)
+    for line in lines:
+        print(f"Dead line on an advance: {line}", flush=True)
     for line in dead:
         print(f"Dead modifier block: {line}", flush=True)
-    if empty or dead:
-        print(f"{len(empty) + len(dead)} show nothing in game: give each a live effect line "
+    if empty or lines or dead:
+        print(f"{len(empty) + len(lines) + len(dead)} show nothing in game: give each a live effect line "
               "(a pure_tooltip_entry does not show on an advance's card).", flush=True)
         return 1
     print("Blank effects: none.", flush=True)

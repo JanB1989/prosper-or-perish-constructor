@@ -40,7 +40,7 @@ def result(config: it.Config, vanilla: Path) -> it.Plan:
 
 @pytest.fixture(scope="module")
 def before(vanilla: Path) -> dict[str, st.Advance]:
-    return st.effective_advances(vanilla, MOD, skip=(it.OUTPUT_NAME,), mod_last=True)
+    return st.without_dead_lines(st.effective_advances(vanilla, MOD, skip=(it.OUTPUT_NAME,), mod_last=True), vanilla, MOD)
 
 
 @pytest.fixture(scope="module")

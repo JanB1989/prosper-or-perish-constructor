@@ -366,25 +366,19 @@ def test_advance_unlocks_reach_existing_buildings_and_methods() -> None:
             for item in (vanilla_entry.value.entries if vanilla_entry is not None else [])
             if item.key == "unlock_production_method"
         }
+        # the passes that write advances leave vanilla's line for a renamed method out; the copy must still be gated here
+        for target in sorted(vanilla_methods - methods):
+            if not any(method.startswith("pp_") and method.endswith(f"_{target}") for method in unlocked_methods & methods):
+                offenders.append(
+                    f"{key}: vanilla unlock_production_method = {target} reaches no method and no pp_* copy is "
+                    "gated by the same advance"
+                )
         for item in entry.value.entries:
             target = _scalar(item.value)
             if item.key == "unlock_building" and target not in buildings:
                 offenders.append(f"{key}: unlock_building = {target} does not exist")
             elif item.key == "unlock_production_method" and target not in methods:
-                copies = {
-                    method
-                    for method in unlocked_methods & methods
-                    if method.startswith("pp_") and method.endswith(f"_{target}")
-                }
-                if target in vanilla_methods and copies:
-                    continue  # vanilla's line for a method the mod renamed; the same advance gates the pp_* copy
-                if target in vanilla_methods:
-                    offenders.append(
-                        f"{key}: vanilla unlock_production_method = {target} reaches no method and no pp_* copy is "
-                        "gated by the same advance"
-                    )
-                else:
-                    offenders.append(f"{key}: unlock_production_method = {target} does not exist")
+                offenders.append(f"{key}: unlock_production_method = {target} does not exist")
             elif item.key in UNLOCK_COLLECTIONS and _mod_touched(entry):
                 if target not in _merged(UNLOCK_COLLECTIONS[item.key]):
                     offenders.append(f"{key}: {item.key} = {target} does not exist")

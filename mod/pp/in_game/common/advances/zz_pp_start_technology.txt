@@ -2,7 +2,8 @@
 # Starting technology ladder (config/starting_technology.toml): a country starts with the first-age advances
 # whose level is at most its group. REPLACE blocks are the effective block with the ladder's requires,
 # research cost and AI weight (or a block another mod file already replaced: the engine ignores injects there),
-# and with the country-wide literacy cut of config/literacy_sources.toml (literacy_sources.py).
+# and with the country-wide literacy cut of config/literacy_sources.toml (literacy_sources.py), without the lines
+# that give nothing in the mod (without_dead_lines).
 
 # general first-age advances
 INJECT:agriculture_advance = { starting_technology_level = 2 }
@@ -46,7 +47,6 @@ INJECT:efficient_logistics = { starting_technology_level = 8 }
 INJECT:hospital_advance = { starting_technology_level = 8 }
 INJECT:ledgers_double_checking = { starting_technology_level = 8 }
 INJECT:non_inheritable_offices = { starting_technology_level = 8 }
-INJECT:paper_guild_fiber_pulp_maintenance_advance = { starting_technology_level = 8 }
 INJECT:power_projection_advance_1 = { starting_technology_level = 8 }
 INJECT:province_governors = { starting_technology_level = 8 }
 INJECT:right_to_rule = { starting_technology_level = 8 }
@@ -68,6 +68,18 @@ INJECT:medicinal_infusions = { starting_technology_level = 6 }  # was 2
 INJECT:nomadic_tendencies = { starting_technology_level = 10 }  # was 4
 INJECT:system_of_tributaries = { starting_technology_level = 10 }  # was 4
 INJECT:valley_irrigation = { starting_technology_level = 10 }  # was 4
+
+REPLACE:copperworking = {
+	age = age_1_traditions
+	potential = { is_capital_mesoamerica = yes }
+	global_copper_output_modifier = 0.1
+	requires = war_bonfires
+	unlock_production_method = pp_iron_foundry_legacy_copper_tools_guild_maintenance
+	unlock_production_method = pp_iron_mill_legacy_copper_tools_guild_maintenance
+	unlock_production_method = pp_jewelry_guild_copper_base
+	unlock_production_method = pp_tools_guild_copper_tools_guild_maintenance
+	unlock_production_method = pp_tools_workshop_legacy_copper_tools_guild_maintenance
+}
 
 REPLACE:feudal_de_jure_law_advance = {
 	age = age_1_traditions
@@ -195,15 +207,6 @@ REPLACE:city_building_advance = {
 	research_cost = 3.0
 	can_build_cities = yes
 	can_grant_town_rights = yes
-	unlock_town_rights = tooling_charter
-	unlock_town_rights = jewelry_charter
-	unlock_town_rights = naval_charter
-	unlock_town_rights = textile_charter
-	unlock_town_rights = weaponry_charter
-	unlock_town_rights = book_charter
-	unlock_town_rights = artisan_charter
-	unlock_town_rights = brewing_charter
-	unlock_town_rights = masonry_charter
 	requires = agriculture_advance
 	ai_weight = { add = 50 }
 	starting_technology_level = 5
@@ -328,6 +331,13 @@ REPLACE:paper_guild_advance = {
 	requires = scriptorium_advance
 	research_speed = 0.1
 	ai_weight = { add = 200 }
+	starting_technology_level = 8
+}
+
+REPLACE:paper_guild_fiber_pulp_maintenance_advance = {
+	age = age_1_traditions
+	requires = paper_guild_advance
+	unlock_production_method = pp_paper_guild_paper_guild_fiber_pulp_maintenance
 	starting_technology_level = 8
 }
 

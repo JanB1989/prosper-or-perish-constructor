@@ -82,3 +82,16 @@ TRY_INJECT:panama_canal_advance = {
 	trade_range_modifier = 0.1
 	pure_tooltip_entry = pp_panama_canal_advance_tt
 }
+
+# Vanilla's only (Slovenes: second) line shortens the building time of RGO levels, which nobody can expand here; the
+# extraction buildings took their place. Half the number as construction speed, because that speeds up every building.
+# institution_trees.py leaves vanilla's line out (2026-12-30).
+TRY_INJECT:rgo_build_time_advance = {
+	global_construction_speed = 0.05
+}
+TRY_INJECT:rgo_construction_ren = {
+	global_construction_speed = 0.05
+}
+TRY_INJECT:cli_the_modernization_of_a_nation = {
+	global_construction_speed = 0.05
+}

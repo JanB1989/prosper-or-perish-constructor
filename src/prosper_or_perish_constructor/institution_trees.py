@@ -170,6 +170,7 @@ class Plan:
     gated: dict[str, tuple[str, str]] = field(default_factory=dict)  # advance -> (inject mode, institution): allow injected
     left_under: list[tuple[str, str]] = field(default_factory=list)  # (advance, moved parent) the redirects inject into
     free_economy: dict[str, str] = field(default_factory=dict)      # advance kept with its economy -> its new parent
+    cleaned: dict[str, tuple[str, ...]] = field(default_factory=dict)  # advance written only to leave dead lines out
     problems: list[str] = field(default_factory=list)
     free: set[str] = field(default_factory=set)                     # general, no institution, second age on
     specific: set[str] = field(default_factory=set)                 # country / culture / religion / government, same
@@ -242,7 +243,8 @@ def free_advances(advances: dict[str, st.Advance]) -> set[str]:
 
 
 def plan(config: Config, vanilla_root: Path, mod_root: Path) -> Plan:
-    advances = st.effective_advances(vanilla_root, mod_root, skip=(OUTPUT_NAME,), mod_last=True)
+    advances = st.without_dead_lines(
+        st.effective_advances(vanilla_root, mod_root, skip=(OUTPUT_NAME,), mod_last=True), vanilla_root, mod_root)
     info = buildings(vanilla_root, mod_root)
     out = Plan()
     out.free, out.specific = outside_institutions(advances)
@@ -368,6 +370,11 @@ def plan(config: Config, vanilla_root: Path, mod_root: Path) -> Plan:
         out.blocks[key] = (mode_of(adv), st._replace_body(adv, level=adv.level, requires=new, research_cost=None,
                                                           ai_weight=None))
         out.reparented[key] = new
+    for key, adv in sorted(advances.items()):   # its place in the tree stays, the lines that give nothing go
+        if adv.dropped and key not in out.blocks and adv.age != FIRST_AGE and not redirect_owned(adv):
+            out.blocks[key] = (mode_of(adv), st._replace_body(adv, level=adv.level, requires=None, research_cost=None,
+                                                              ai_weight=None))
+            out.cleaned[key] = adv.dropped
     # a block copied here leaves the file that defined its @constants: this file defines the ones its blocks use
     # (seen in game 2026-11-29: "Failed to find a valid event target link '@fort_limit_modifier_increase'")
     defined, clash = file_variables(vanilla_root, mod_root)
@@ -387,7 +394,8 @@ def render(result: Plan) -> str:
         "# No economy outside the institution trees (config/institution_trees.toml): from the second age on an advance",
         "# that improves the economy hangs under an institution's root advance; an advance that required a moved one",
         "# requires that advance's nearest kept ancestor instead. Every block is the effective block (vanilla, DLC",
-        "# folders, the mod's other files) with only its requires changed.",
+        "# folders, the mod's other files) with only its requires changed and without the lines that give nothing in the",
+        "# mod (start_technology.without_dead_lines).",
         "",
     ]
     if result.variables:
@@ -400,7 +408,9 @@ def render(result: Plan) -> str:
                         ("# country, culture, religion and government advances moved into an institution tree", specific),
                         ("# economy kept in the free tree on purpose ([free_economy]): under the advance named there",
                          sorted(result.free_economy)),
-                        ("# required a moved advance: now under its nearest kept ancestor", sorted(result.reparented))):
+                        ("# required a moved advance: now under its nearest kept ancestor", sorted(result.reparented)),
+                        ("# in its old place, without the lines that give nothing in the mod (blank_effects.py)",
+                         sorted(result.cleaned))):
         lines.append(title)
         for key in keys:
             mode, body = result.blocks[key]

@@ -295,6 +295,7 @@ class Advance:
     history: list[tuple[str, str, str]] = field(default_factory=list)   # (mode, layer, file name)
     replaced: bool = False            # a REPLACE / TRY_REPLACE rewrote the block (the engine ignores later injects)
     mod_keys: set[str] = field(default_factory=set)   # keys a mod file wrote (inject or replace)
+    dropped: tuple[str, ...] = ()     # the lines without_dead_lines took out
 
     @property
     def age(self) -> str:
@@ -368,6 +369,28 @@ def effective_advances(vanilla_root: Path, mod_root: Path, *, skip: tuple[str, .
                 existing.history.append(record)
                 existing.mod_keys |= mod_keys
     return db
+
+
+def without_dead_lines(advances: dict[str, Advance], vanilla_root: Path, mod_root: Path) -> dict[str, Advance]:
+    """The advances without the lines that give nothing in the mod (blank_effects.py): vanilla's unlocks of what the mod
+    switched off or renamed, modifiers without a function. ``Advance.dropped`` names what went, so the pass that writes
+    the advance replaces the block instead of adding to it. The RGO cost redirects keep their own pairs."""
+    from prosper_or_perish_constructor.blank_effects import WITHOUT_FUNCTION, UnlockTargets
+
+    targets = UnlockTargets.of(vanilla_root, mod_root)
+
+    def dead(stmt: Stmt) -> bool:
+        if stmt.key is None or stmt.is_block:
+            return False
+        if stmt.key.startswith("unlock_"):
+            return targets.drops(stmt.key, str(stmt.value))
+        return stmt.key in WITHOUT_FUNCTION and not stmt.key.startswith("expand_rgo_")
+
+    out: dict[str, Advance] = {}
+    for key, adv in advances.items():
+        gone = tuple(_flat(stmt) for stmt in adv.body if dead(stmt))
+        out[key] = dataclasses.replace(adv, body=tuple(s for s in adv.body if not dead(s)), dropped=gone) if gone else adv
+    return out
 
 
 def _classify_allow(block: tuple[Stmt, ...]) -> tuple[set[str], bool, set[str]]:
@@ -702,7 +725,7 @@ def plan_advances(ladder: Ladder, advances: dict[str, Advance]) -> AdvancePlan:
         adv = advances[key]
         final[key] = level
         cut = literacy_body(ladder, adv)
-        if key in ladder.replaced or adv.replaced or cut != adv.body:
+        if key in ladder.replaced or adv.replaced or adv.dropped or cut != adv.body:
             replaces[key] = _replace_body(
                 dataclasses.replace(adv, body=cut),
                 level=level,
@@ -713,9 +736,11 @@ def plan_advances(ladder: Ladder, advances: dict[str, Advance]) -> AdvancePlan:
             )
         else:
             injects[key] = level
-    for key in sorted(set(ladder.requires) - set(targets)):   # a specific advance without a level: new parents only
-        replaces[key] = _replace_body(dataclasses.replace(advances[key], body=literacy_body(ladder, advances[key])), level=None, requires=ladder.requires[key], research_cost=None,
-                                      ai_weight=None)
+    # a specific advance without a level: new parents, or only the lines that give nothing left out
+    dropped = {key for key, adv in first_age(advances).items() if adv.dropped}
+    for key in sorted((set(ladder.requires) | dropped) - set(targets)):
+        replaces[key] = _replace_body(dataclasses.replace(advances[key], body=literacy_body(ladder, advances[key])),
+                                      level=None, requires=ladder.requires.get(key), research_cost=None, ai_weight=None)
     for key, adv in first_age(advances).items():
         if key not in final and adv.level is not None:
             final[key] = adv.level
@@ -729,7 +754,8 @@ def render_advances(ladder: Ladder, plan: AdvancePlan) -> str:
         "# Starting technology ladder (config/starting_technology.toml): a country starts with the first-age advances",
         "# whose level is at most its group. REPLACE blocks are the effective block with the ladder's requires,",
         "# research cost and AI weight (or a block another mod file already replaced: the engine ignores injects there),",
-        "# and with the country-wide literacy cut of config/literacy_sources.toml (literacy_sources.py).",
+        "# and with the country-wide literacy cut of config/literacy_sources.toml (literacy_sources.py), without the lines",
+        "# that give nothing in the mod (without_dead_lines).",
         "",
     ]
     general = sorted((k for k in plan.injects if k in plan.general), key=lambda k: (plan.injects[k], k))
@@ -1426,7 +1452,8 @@ def apply(repo: Path, project: Path, mod_root: Path | None = None, vanilla_root:
     mod_root = Path(mod_root) if mod_root is not None else repo / "mod" / MOD_FOLDER
     vanilla_root = Path(vanilla_root) if vanilla_root is not None else configured_vanilla_root(repo, project)
     ladder = load_ladder(repo)
-    advances = effective_advances(vanilla_root, mod_root)
+    # the mod's files last, as the game reads them: an inject into a vanilla file that sorts after it would be lost here
+    advances = without_dead_lines(effective_advances(vanilla_root, mod_root, mod_last=True), vanilla_root, mod_root)
     plan = plan_advances(ladder, advances)
     countries = country_blocks(vanilla_root, mod_root)
     groups = country_groups(repo, vanilla_root, mod_root, ladder, countries)

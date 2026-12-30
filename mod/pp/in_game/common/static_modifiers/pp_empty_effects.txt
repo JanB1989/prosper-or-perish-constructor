@@ -82,3 +82,15 @@ TRY_INJECT:fordicidia_modifier = {
 	global_wheat_output_modifier = 0.05
 	global_livestock_output_modifier = 0.05
 }
+
+# Fertile ash after an eruption: every crop farm good. Vanilla's other line, the RGO building time, does nothing here.
+TRY_INJECT:volcanic_soil = {
+	local_wheat_output_modifier = 0.25
+	local_rice_output_modifier = 0.25
+	local_millet_output_modifier = 0.25
+	local_maize_output_modifier = 0.25
+	local_legumes_output_modifier = 0.25
+	local_potato_output_modifier = 0.25
+	local_olives_output_modifier = 0.25
+	local_livestock_output_modifier = 0.25
+}

@@ -3,24 +3,38 @@
 What counts is the merged object with the mod's script values, the way the game lists it. The copies of a modifier add
 up and a line that comes to 0 is not listed, so a vanilla object whose only line is a food value the mod zeroes
 (``vanilla_food_productivity.py``), or one an inject cancels, comes out empty while no file looks wrong. There is no
-exception list. ``ppc build`` and ``ppc sync`` stop on either check, the tests too (tests/test_blank_effects.py).
+exception list. ``ppc build`` and ``ppc sync`` stop on any of the checks, the tests too (tests/test_blank_effects.py).
 
 - ``empty_advances``: an advance with nothing on its card. A ``pure_tooltip_entry`` is no card line: the game prints it
   in the tooltip's header only, the card stays blank and the tooltip lists "None." (Potato Cultivation, 2026-11-14). One
   that only gates something (a decision, a building through ``country_potential``) needs a live line besides it.
+- ``dead_advance_lines``: a single line on an advance that gives nothing, however many live ones stand beside it: an
+  unlock of something that is not there or switched off, a modifier the mod left nothing to act on
+  (``WITHOUT_FUNCTION``). Borough Privileges offered nine town rights the mod had switched off, each one "None." in its
+  tooltip (reported 2026-11-18 and 2026-12-30): they exist, so the check of the time let them pass.
 - ``dead_modifier_blocks``: a modifier block in every other database folder where something is written and all of it
-  comes to nothing. A block left empty on purpose (a REPLACE without lines) is not dead.
+  comes to nothing, and an object the mod left without the modifier lines vanilla gives it, unless it is switched off
+  (``always = no`` in a gate; a static modifier by an empty REPLACE).
+
+The passes that write whole advances (``start_technology.py``, ``institution_trees.py``) leave dead lines out of what they
+copy (``start_technology.without_dead_lines``), so switching an object off also takes it off the advance that offered it.
 """
 
 from __future__ import annotations
 
 from collections import defaultdict
 from collections.abc import Callable, Collection, Iterator, Mapping
-from functools import cache
 from pathlib import Path
 
 from eu5gameparser.clausewitz.syntax import CList, Value
-from eu5gameparser.load_order import DataProfile, LoadOrderConfig, load_merged_directory, load_profile
+from eu5gameparser.load_order import (
+    DataProfile,
+    GameLayer,
+    LoadOrderConfig,
+    MergedEntry,
+    load_merged_directory,
+    load_profile,
+)
 
 from prosper_or_perish_constructor.vanilla_food_productivity import _InGameStaticModifiersLayer, script_values
 
@@ -48,7 +62,17 @@ STRUCTURAL_KEYS = {
     "ai_preference_tags", "allow_children", "modifier_while_progressing", "pure_tooltip_entry",
     "is_content_highlighted",
 }
-# unlock_* key -> collection holding its targets. Other unlock_* keys count as effect lines unchecked.
+# Modifier types with nothing left to act on in the mod: a line of one is no effect, whatever its number.
+WITHOUT_FUNCTION = {
+    # no RGO is ever expanded: every raw good blocks it and the price is out of reach (tests/test_rgo_expansion_price.py);
+    # the cost modifiers are sent on to the extraction buildings (rgo_cost_redirects.py)
+    "global_rgo_build_time", "local_rgo_build_time",
+    "expand_rgo_farming_cost_modifier", "expand_rgo_forestry_cost_modifier", "expand_rgo_gathering_cost_modifier",
+    "expand_rgo_hunting_cost_modifier", "expand_rgo_mining_cost_modifier",
+    "food_purchase_efficiency",   # markets hold no food
+}
+# unlock_* key -> collection holding its targets. unlock_policy, unlock_production_method and unlock_diplomacy are read
+# by UnlockTargets itself; a key it does not know is a fault, so a new kind of a game update gets its line here.
 UNLOCK_COLLECTIONS = {
     "unlock_building": "building_types",
     "unlock_unit": "unit_types",
@@ -61,7 +85,15 @@ UNLOCK_COLLECTIONS = {
     "unlock_subject_type": "subject_types",
     "unlock_casus_belli": "casus_belli",
     "unlock_law": "laws",
+    "unlock_ability": "unit_abilities",
+    "unlock_chivalric_order": "chivalric_orders",
+    "unlock_country_interaction": "country_interactions",
+    "unlock_heir_selection": "heir_selections",
+    "unlock_interaction": "character_interactions",
 }
+ENGINE_DIPLOMACY = {"supportrebels", "infiltrate_administration"}   # the game's own actions, in no database folder
+# Blocks that decide whether anyone may ever have an object.
+GATES = ("potential", "allow", "country_potential", "location_potential", "visible", "enabled")
 
 
 def card_lines(advance: CList, values: Mapping[str, float], exists: Callable[[str, str], bool]) -> Iterator[str]:
@@ -70,7 +102,7 @@ def card_lines(advance: CList, values: Mapping[str, float], exists: Callable[[st
     totals: dict[str, float] = defaultdict(float)
     rest: list[tuple[str, Value]] = []
     for item in advance.entries:
-        if item.key not in STRUCTURAL_KEYS:
+        if item.key not in STRUCTURAL_KEYS and item.key not in WITHOUT_FUNCTION:
             value = item.value
             if isinstance(value, str) and value in values and values[value] == values[value]:
                 value = values[value]
@@ -80,10 +112,10 @@ def card_lines(advance: CList, values: Mapping[str, float], exists: Callable[[st
                 rest.append((item.key, item.value))
     yield from (key for key, total in totals.items() if abs(total) > 1e-9)
     for key, value in rest:
-        if isinstance(value, CList):
+        if key.startswith("unlock_"):
+            shown = any(exists(key, target) for target in _targets(value))
+        elif isinstance(value, CList):
             shown = bool(value.entries or value.items)
-        elif key.startswith("unlock_"):
-            shown = exists(key, str(value))
         elif isinstance(value, bool) or str(value) in ("yes", "no"):
             shown = value is True or value == "yes"
         else:   # a formula, an @constant of its file; any other name is no value the game can read
@@ -92,42 +124,133 @@ def card_lines(advance: CList, values: Mapping[str, float], exists: Callable[[st
             yield key
 
 
-def _unlock_targets(load_order_path: Path) -> Callable[[str, str], bool]:
-    profile = load_profile(PROFILE, load_order_path)
+def _targets(value: Value) -> list[str]:
+    """What an unlock line names: one key, or a list of them in braces."""
+    return [str(item) for item in value.items] if isinstance(value, CList) else [str(value)]
 
-    @cache
-    def keys(collection: str) -> frozenset[str]:
-        return frozenset(entry.key for entry in load_merged_directory(profile, collection, scope="in_game").entries)
 
-    @cache
-    def methods() -> frozenset[str]:
-        found = set(keys("production_methods"))
-        for building in load_merged_directory(profile, "building_types", scope="in_game").entries:
-            if isinstance(building.value, CList):
-                for slot in building.value.values("unique_production_methods"):
+def switched_off(value: Value) -> bool:
+    """Nobody can ever have the object: a gate at its top level says ``always = no``."""
+    return isinstance(value, CList) and any(
+        str(item.value).lower() in ("no", "false")
+        for gate in GATES for block in value.values(gate) if isinstance(block, CList)
+        for item in block.entries if item.key == "always"
+    )
+
+
+class UnlockTargets:
+    """What the ``unlock_*`` lines of advances reach in the merged game."""
+
+    def __init__(self, profile: DataProfile) -> None:
+        self._profile = profile
+        self._objects: dict[str, dict[str, Value]] = {}
+
+    @classmethod
+    def of(cls, vanilla_root: Path, mod_root: Path) -> UnlockTargets:
+        """For the passes that write advances: they know the two roots, not the load order file."""
+        return cls(DataProfile(PROFILE, (
+            GameLayer(id="vanilla", name="Vanilla", root=Path(vanilla_root), kind="vanilla"),
+            GameLayer(id=PROFILE, name=PROFILE, root=Path(mod_root), kind="mod"),
+        )))
+
+    def _folder(self, name: str) -> dict[str, Value]:
+        if name not in self._objects:
+            self._objects[name] = {
+                entry.key: entry.value for entry in load_merged_directory(self._profile, name, scope="in_game").entries
+            }
+        return self._objects[name]
+
+    def _policies(self) -> dict[str, Value]:
+        """A policy is a block inside its law."""
+        if "a law's policies" not in self._objects:
+            self._objects["a law's policies"] = {
+                item.key: item.value for law in self._folder("laws").values() if isinstance(law, CList)
+                for item in law.entries if isinstance(item.value, CList)
+            }
+        return self._objects["a law's policies"]
+
+    def _methods(self) -> dict[str, Value]:
+        """The production methods some building runs: its own, and the shared ones it lists."""
+        if "a building's methods" not in self._objects:
+            shared = self._folder("production_methods")
+            found: dict[str, Value] = {}
+            for building in self._folder("building_types").values():
+                if not isinstance(building, CList):
+                    continue
+                for slot in building.values("unique_production_methods"):
                     if isinstance(slot, CList):
-                        found.update(method.key for method in slot.entries)
-        return frozenset(found)
+                        found.update((method.key, method.value) for method in slot.entries)
+                for slot in building.values("possible_production_methods"):
+                    if isinstance(slot, CList):
+                        names = [*map(str, slot.items), *(item.key for item in slot.entries)]
+                        found.update((name, shared[name]) for name in names if name in shared)
+            self._objects["a building's methods"] = found
+        return self._objects["a building's methods"]
 
-    def exists(key: str, target: str) -> bool:
-        if key == "unlock_production_method":
-            return target in methods()
-        return key not in UNLOCK_COLLECTIONS or target in keys(UNLOCK_COLLECTIONS[key])
+    def fault(self, key: str, target: str) -> str | None:
+        """Why the unlock gives nothing, or None."""
+        if key == "unlock_diplomacy":
+            return None if target in ENGINE_DIPLOMACY else "is no diplomatic action we know (ENGINE_DIPLOMACY)"
+        if key == "unlock_policy":
+            objects = self._policies()
+        elif key == "unlock_production_method":
+            objects = self._methods()
+        elif key in UNLOCK_COLLECTIONS:
+            objects = self._folder(UNLOCK_COLLECTIONS[key])
+        else:
+            return "is an unlock of a kind nobody checks yet (UNLOCK_COLLECTIONS)"
+        if target not in objects:
+            return "is a method no building runs" if key == "unlock_production_method" else "does not exist"
+        return "is switched off" if switched_off(objects[target]) else None
 
-    return exists
+    def drops(self, key: str, target: str) -> bool:
+        """Whether a pass that writes an advance leaves the unlock out: vanilla's line for something the mod switched
+        off or renamed (a replaced building runs our copies of its methods). Any other fault stops the build."""
+        return self.fault(key, target) in ("is switched off", "is a method no building runs")
+
+
+def _advances(load_order_path: Path) -> list[MergedEntry]:
+    entries = load_merged_directory(load_profile(PROFILE, load_order_path), "advances", scope="in_game").entries
+    return [entry for entry in entries if isinstance(entry.value, CList)]
 
 
 def empty_advances(load_order_path: Path) -> list[str]:
     """One line per advance that shows a bare title in game: its key, file and what is written in it."""
     config = LoadOrderConfig.load(load_order_path)
     values = script_values(config.vanilla_root / "game", config.layer(PROFILE).root)
-    exists = _unlock_targets(load_order_path)
+    targets = UnlockTargets(load_profile(PROFILE, load_order_path))
     empty: list[str] = []
-    for entry in load_merged_directory(load_profile(PROFILE, load_order_path), "advances", scope="in_game").entries:
-        if isinstance(entry.value, CList) and next(card_lines(entry.value, values, exists), None) is None:
+    for entry in _advances(load_order_path):
+        if next(card_lines(entry.value, values, lambda key, target: targets.fault(key, target) is None), None) is None:
             written = [f"{item.key} = {item.value}" for item in entry.value.entries if item.key not in STRUCTURAL_KEYS]
             empty.append(f"{entry.key} ({Path(entry.source_file).name}): {', '.join(written) or 'no effect line'}")
     return sorted(empty)
+
+
+def dead_lines(advance: CList, fault: Callable[[str, str], str | None]) -> Iterator[str]:
+    """The lines of one advance that give nothing, each with the reason. A pair that cancels out is no line (the RGO cost
+    redirects write one beside the building cost they turn it into)."""
+    totals: dict[str, float] = defaultdict(float)
+    for item in advance.entries:
+        if item.key in WITHOUT_FUNCTION:
+            totals[item.key] += float(item.value) if isinstance(item.value, (int, float)) else 1.0
+    yield from (f"{key} = {total:g} does nothing in the mod" for key, total in totals.items() if abs(total) > 1e-9)
+    for item in advance.entries:
+        if item.key.startswith("unlock_"):
+            for target in _targets(item.value):
+                reason = fault(item.key, target)
+                if reason:
+                    yield f"{item.key} = {target} {reason}"
+
+
+def dead_advance_lines(load_order_path: Path) -> list[str]:
+    """One line per dead line of an advance: the advance, its file, the line and why it gives nothing."""
+    targets = UnlockTargets(load_profile(PROFILE, load_order_path))
+    return sorted(
+        f"{entry.key} ({Path(entry.source_file).name}): {line}"
+        for entry in _advances(load_order_path)
+        for line in dead_lines(entry.value, targets.fault)
+    )
 
 
 def is_dead_block(block: CList, values: Mapping[str, float], modifier_types: Collection[str]) -> bool:
@@ -137,6 +260,8 @@ def is_dead_block(block: CList, values: Mapping[str, float], modifier_types: Col
         if item.key not in modifier_types or isinstance(item.value, CList):
             continue
         value = item.value
+        if item.key in WITHOUT_FUNCTION:
+            value = 0
         if isinstance(value, str) and value in values and values[value] == values[value]:
             value = values[value]
         if isinstance(value, (int, float)) and not isinstance(value, bool):
@@ -146,6 +271,14 @@ def is_dead_block(block: CList, values: Mapping[str, float], modifier_types: Col
         else:   # `no`, or a name the game cannot read
             totals[item.key] += 0.0
     return bool(totals) and all(abs(total) <= 1e-9 for total in totals.values())
+
+
+def _gives_something(blocks: list[tuple[str, CList]], values: Mapping[str, float], modifier_types: Collection[str]) -> bool:
+    return any(
+        any(item.key in modifier_types and not isinstance(item.value, CList) for item in block.entries)
+        and not is_dead_block(block, values, modifier_types)
+        for _path, block in blocks
+    )
 
 
 def _modifier_blocks(value: CList, path: str = "") -> Iterator[tuple[str, CList]]:
@@ -158,11 +291,11 @@ def _modifier_blocks(value: CList, path: str = "") -> Iterator[tuple[str, CList]
 
 
 def dead_modifier_blocks(load_order_path: Path) -> list[str]:
-    """One line per dead modifier block: its folder, object and block."""
+    """One line per dead modifier block (its folder, object and block) and per object the mod emptied."""
     config = LoadOrderConfig.load(load_order_path)
     vanilla, mod = config.layer("vanilla"), config.layer(PROFILE)
     game = config.vanilla_root / "game"
-    values = script_values(game, mod.root)
+    values, vanilla_values = script_values(game, mod.root), script_values(game)
     profile = DataProfile(PROFILE, (vanilla, mod))
     modifier_types = {
         entry.key for entry in load_merged_directory(profile, "modifier_type_definitions", scope="main_menu").entries
@@ -180,12 +313,29 @@ def dead_modifier_blocks(load_order_path: Path) -> list[str]:
             if (scope, directory) == ("main_menu", "static_modifiers"):
                 in_game = _InGameStaticModifiersLayer(id=f"{PROFILE}_in_game", name=mod.name, root=mod.root, kind="mod")
                 layers = DataProfile(PROFILE, (vanilla, mod, in_game))
+            before: dict[str, Value] = {}
+            if (mod.root / scope / "common" / directory).is_dir():
+                before = {
+                    entry.key: entry.value
+                    for entry in load_merged_directory(DataProfile("vanilla", (vanilla,)), directory, scope=scope).entries
+                }
+
+            def blocks_of(value: Value, itself: bool = directory in BLOCK_OBJECT_DIRS) -> list[tuple[str, CList]]:
+                return [*_modifier_blocks(value), *([("", value)] if itself else [])] if isinstance(value, CList) else []
+
             for entry in load_merged_directory(layers, directory, scope=scope).entries:
                 if not isinstance(entry.value, CList):
                     continue
-                blocks = list(_modifier_blocks(entry.value))
-                if directory in BLOCK_OBJECT_DIRS:
-                    blocks.append(("", entry.value))
+                blocks = blocks_of(entry.value)
+                # a static modifier has no gate: an empty REPLACE is how the mod switches off one the engine applies
+                if (
+                    entry.key in before
+                    and directory not in BLOCK_OBJECT_DIRS
+                    and not switched_off(entry.value)
+                    and not _gives_something(blocks, values, modifier_types)
+                    and _gives_something(blocks_of(before[entry.key]), vanilla_values, modifier_types)
+                ):
+                    dead.append(f"{directory} {entry.key} (emptied by the mod) ({Path(entry.source_file).name})")
                 dead.extend(
                     f"{directory} {entry.key} {path or '(the object)'} ({Path(entry.source_file).name})"
                     for path, block in blocks

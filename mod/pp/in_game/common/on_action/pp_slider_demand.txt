@@ -17,3 +17,35 @@ pp_slider_demand_pulse = {
 		pp_slider_demand_world_pass = yes
 	}
 }
+
+# The AI's proximity sources follow once a year and when a capital moves (players' every month, in the pass).
+yearly_country_pulse = {
+	on_actions = {
+		pp_slider_demand_sources_yearly
+	}
+}
+
+pp_slider_demand_sources_yearly = {
+	trigger = {
+		is_ai = yes
+		exists = capital
+	}
+	effect = {
+		pp_slider_demand_sources = yes
+	}
+}
+
+on_capital_moved = {
+	on_actions = {
+		pp_slider_demand_sources_capital
+	}
+}
+
+pp_slider_demand_sources_capital = {
+	trigger = {
+		exists = capital
+	}
+	effect = {
+		pp_slider_demand_sources = yes
+	}
+}

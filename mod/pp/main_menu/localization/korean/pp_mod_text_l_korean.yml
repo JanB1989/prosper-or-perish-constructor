@@ -6981,6 +6981,7 @@ PP_BUILDING_MAINTENANCE_RULE_ACTIVE: ""
 
  # Resource Sites expeditions (in_game/common/expedition_types/pp_great_site_expeditions.txt)
  pp_prospecting_expedition: "Prospecting Expedition"
+ pp_expedition_survey: "Expedition Camps"
  pp_prospecting_expedition_desc: "Send prospectors and assayers through our lands, district by district, to sink trial shafts, wash the streambeds and break open the outcrops. Wherever a great deposit still lies unknown in a district they work, they will find it."
  pp_prospecting_expedition_historical_info: "Princes and mining towns sent out prospectors long before geology had a name. They followed old workings, the colour of streams and the talk of shepherds, and staked what they found under the mining law of the land. Georgius Agricola's #italic De re metallica#! (1556) describes their trial pits, their assays in small crucibles and their divining rods."
  pp_prospecting_expedition_outcome_overview: "$BULLET$The prospectors work one district of our land or of our [subjects|e] at a time, the nearest first, and every great deposit hidden there becomes known.\n$BULLET$A district that holds no great deposit may still show a rich seam in one of its mines for some years.\n$BULLET$After each district we decide whether they press on or come home; what is left of their purse returns to the treasury."

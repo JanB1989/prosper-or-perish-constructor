@@ -65,9 +65,11 @@ STRUCTURAL_KEYS = {
 }
 # Modifier types with nothing left to act on in the mod: a line of one is no effect, whatever its number.
 WITHOUT_FUNCTION = {
-    # no RGO is ever expanded: every raw good blocks it and the price is out of reach (tests/test_rgo_expansion_price.py);
-    # the cost modifiers are sent on to the extraction buildings (rgo_cost_redirects.py)
-    "global_rgo_build_time", "local_rgo_build_time",
+    # no RGO is ever expanded: no market holds the goods and the price is out of reach (tests/test_no_rgo_expansion.py,
+    # tests/test_rgo_expansion_price.py); the cost modifiers are sent on to the extraction buildings (rgo_cost_redirects.py)
+    "global_rgo_build_time", "local_rgo_build_time", "overlord_blocked_from_building_rgos",
+    *(f"{estate}_estate_allowed_to_build_rgo" for estate in (
+        "burghers", "clergy", "cossacks", "crown", "dhimmi", "nobles", "peasants", "tribes")),
     "expand_rgo_farming_cost_modifier", "expand_rgo_forestry_cost_modifier", "expand_rgo_gathering_cost_modifier",
     "expand_rgo_hunting_cost_modifier", "expand_rgo_mining_cost_modifier",
     "food_purchase_efficiency",   # markets hold no food

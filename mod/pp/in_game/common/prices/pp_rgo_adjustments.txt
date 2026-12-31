@@ -1,7 +1,6 @@
-﻿# Zero RGO Output experiment (branch zero-rgo-output): every RGO stays at one worker. Expanding an RGO costs
-# 999,000 gold in every category, so neither a country, the AI nor an estate can ever pay for it. The engine
-# multiplies it by 0.5 + 0.25 x the good's default price (country) or by ESTATE_MAX_PRICE_MULTIPLIER (estates);
-# the expand_rgo_*_cost_modifier lines are redirected away (rgo_cost_redirects.py).
+﻿# Every RGO stays at one worker. Expanding one costs 999,000 gold in every category; the engine multiplies it by
+# 0.5 + 0.25 x the good's default price. What switches expansion off is goods_demand/pp_rgo_expansion_demands.txt: a price
+# alone leaves estates saving for it. The expand_rgo_*_cost_modifier lines are redirected away (rgo_cost_redirects.py).
 TRY_INJECT:expand_rgo_mining = {
 	gold = 999000
 }

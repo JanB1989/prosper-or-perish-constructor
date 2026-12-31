@@ -4530,3 +4530,10 @@ presets hand every town of a region the same guilds; 1,193 of 1,244 Fine Cloth G
   1836, all of it from the prices.
 - A good without a price in a market counts at its default price (`market_price` gives that; seen in one market of a
   full game), so a basket's price never falls to 0 and needs no floor.
+- **Tooltip (2026-12-31):** the goods figure on the three cards names the markets. One market: in the text, with its price
+  level against default prices; several: a table (share, gold, price level), largest share first; below it the units
+  bought, summed over the markets. `slider_demand_view.py` writes `pp_slider_demand_player_view` (played countries only,
+  the end of `pp_slider_demand_country`), which keeps all of it on the country (`pp_sdv_*`); the interface
+  (`tools/port_vanilla_gui.py`) reads plain figures, no script value.
+- "Failed parsing localized text" for `[..._maintenance|e]` in a headless game's error log is not a wrong concept: that
+  game reads the interface before the concepts (about 290-300 such lines, mostly vanilla's own files); with a window: none.

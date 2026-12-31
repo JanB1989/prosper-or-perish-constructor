@@ -309,6 +309,8 @@ def render_values(config: dict, k: dict[str, float], prices: dict[str, float]) -
 
 
 def render_effects(config: dict, units: dict[str, dict[str, float]]) -> str:
+    from prosper_or_perish_constructor import slider_demand_view
+
     months = int((config.get("general") or {}).get("entry_months", 1))
     L = [f"# {_HEADER}",
          "# The monthly slider pass for the whole world (run by the first country pulse of a month, see",
@@ -388,7 +390,7 @@ def render_effects(config: dict, units: dict[str, dict[str, float]]) -> str:
         L.append(f"\t\t\t\tlimit = {{ scope:pp_sd_country.var:pp_sd_{sh}_goods > 0 }}")
         L += add(f"pp_sd_{slider}", f"pp_sd_{sh}_goods")
         L.append("\t\t\t}")
-    L += ["\t\t}", "\t}", "}", "",
+    L += ["\t\t}", "\t}", slider_demand_view.CALL, "}", "",
           "# Country scope: the proximity sources and their strengths, kept on the country so the monthly pass does not walk",
           "# every owned location. A country without a source buys in its capital's market.",
           "pp_slider_demand_sources = {",
@@ -510,6 +512,7 @@ def _write(path: Path, text: str, write: bool, bom: bool = True) -> bool:
 
 
 def apply(repo: Path, project: Path, mod_root: Path, *, write: bool = True) -> Result:
+    from prosper_or_perish_constructor import slider_demand_view
     from prosper_or_perish_constructor.cap_tooltips import game_root
     from prosper_or_perish_constructor.worldbuilder.stage import vanilla_root
 
@@ -531,7 +534,8 @@ def apply(repo: Path, project: Path, mod_root: Path, *, write: bool = True) -> R
         return result
     result.constants = constants
     texts = {DEMANDS: render_demands(units), SHARES: render_values(config, constants, prices), EFFECTS: render_effects(config, units),
-             ON_ACTION: render_on_action(), RELIEF: render_relief(), LOCALIZATION: render_localization()}
+             ON_ACTION: render_on_action(), RELIEF: render_relief(), LOCALIZATION: render_localization(),
+             **slider_demand_view.files()}
     for rel, text in texts.items():
         if _write(Path(mod_root) / rel, text, write):
             result.files_changed.append(rel)

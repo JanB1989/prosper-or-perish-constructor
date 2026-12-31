@@ -4530,6 +4530,8 @@ presets hand every town of a region the same guilds; 1,193 of 1,244 Fine Cloth G
   no share goes to a market the country left. The shares divide by the sum over the list itself.
 - **Cost:** a country whose only source is its capital (nearly all) keeps no list and buys straight in the capital's
   market; the court basket is looked up with the sources, the fixed goods share is written as a number.
+  Measured per century (ten-year headless games from 1342, 1437, 1537, 1637, 1737, 1832 saves): 1.3 ms a month less to
+  1.3 ms more than the pass on 0.11 before, at most 0.016 s a game year; without the short way 0.03-0.05 s a game year.
 - **Prices:** the pass divides each market's basket gold by the basket's price there (`pp_sd_price_<basket>`: market price /
   default price x share, summed; exactly 1 at default prices, 0.28-1.43 in the 101 saves of a full game). The gold spent
   stays, dear goods sell fewer units and cheap ones more. The market's demand (`pp_sd_<basket>`) is in goods at base
@@ -4540,6 +4542,9 @@ presets hand every town of a region the same guilds; 1,193 of 1,244 Fine Cloth G
   `pp_sd_in_<basket>` and removes it, `pp_sd_<basket>` stays from month to month. Why: basket prices move about 1 % a
   month, but the AI moves its sliders by whole steps (a court bill of 189 gold became 1,218 in a month) and a second
   source takes up to half a country's demand to another market at once.
+  Measured over 18 months from an 1832 save, one game each: demand that goes up and down again 7.9 % of all slider demand
+  a month on 0.11 before this, 8.0 % with local prices, 0.9 % smoothed; largest step of one market 1,009 / 2,360 / 219
+  gold at base prices. A change is done by two thirds after a year, by nearly nine tenths after two.
 - Units bought per gold, measured in that game (1337-1836, headless), 0.11 = 1: 1.13 in 1338, 1.52 in 1602, 2.12 in
   1836, all of it from the prices.
 - A good without a price in a market counts at its default price (`market_price` gives that; seen in one market of a

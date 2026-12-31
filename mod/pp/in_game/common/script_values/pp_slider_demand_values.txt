@@ -83,3 +83,126 @@ pp_sd_court_variant_value = {
 	if = { limit = { OR = { capital.sub_continent ?= sub_continent:middle_east capital.sub_continent ?= sub_continent:central_asia capital.sub_continent ?= sub_continent:south_asia capital.sub_continent ?= sub_continent:north_africa capital.sub_continent ?= sub_continent:east_africa capital.sub_continent ?= sub_continent:west_africa } } value = 2 }
 	if = { limit = { OR = { capital.sub_continent ?= sub_continent:east_asia capital.sub_continent ?= sub_continent:north_asia capital.sub_continent ?= sub_continent:south_east_asia } } value = 3 }
 }
+
+# Location scope (a market centre): each basket's price in this market, 1 at default prices: the sum of
+# market price / default price x the good's share.
+pp_sd_price_court_europe = {
+	value = 0
+	add = { value = "market.market_price(goods:wheat)" divide = 1.55 multiply = 0.07 }
+	add = { value = "market.market_price(goods:livestock)" divide = 2.325 multiply = 0.08 }
+	add = { value = "market.market_price(goods:fish)" divide = 1.55 multiply = 0.03 }
+	add = { value = "market.market_price(goods:wine)" divide = 3.1 multiply = 0.08 }
+	add = { value = "market.market_price(goods:beer)" divide = 3.1 multiply = 0.03 }
+	add = { value = "market.market_price(goods:liquor)" divide = 3.875 multiply = 0.02 }
+	add = { value = "market.market_price(goods:sugar)" divide = 4.65 multiply = 0.02 }
+	add = { value = "market.market_price(goods:pepper)" divide = 6.5875 multiply = 0.01 }
+	add = { value = "market.market_price(goods:saffron)" divide = 6.5875 multiply = 0.01 }
+	add = { value = "market.market_price(goods:cloves)" divide = 6.5875 multiply = 0.06 }
+	add = { value = "market.market_price(goods:horses)" divide = 4.65 multiply = 0.08 }
+	add = { value = "market.market_price(goods:leather)" divide = 4.65 multiply = 0.02 }
+	add = { value = "market.market_price(goods:cloth)" divide = 4.65 multiply = 0.08 }
+	add = { value = "market.market_price(goods:fine_cloth)" divide = 8.37 multiply = 0.08 }
+	add = { value = "market.market_price(goods:silk)" divide = 5.58 multiply = 0.02 }
+	add = { value = "market.market_price(goods:fur)" divide = 3.565 multiply = 0.03 }
+	add = { value = "market.market_price(goods:jewelry)" divide = 7.75 multiply = 0.05 }
+	add = { value = "market.market_price(goods:beeswax)" divide = 2.635 multiply = 0.05 }
+	add = { value = "market.market_price(goods:lumber)" divide = 2.7125 multiply = 0.02 }
+	add = { value = "market.market_price(goods:furniture)" divide = 4.65 multiply = 0.03 }
+	add = { value = "market.market_price(goods:glass)" divide = 5.115 multiply = 0.03 }
+	add = { value = "market.market_price(goods:porcelain)" divide = 4.65 multiply = 0.01 }
+	add = { value = "market.market_price(goods:masonry)" divide = 1.395 multiply = 0.04 }
+	add = { value = "market.market_price(goods:marble)" divide = 6.5875 multiply = 0.01 }
+	add = { value = "market.market_price(goods:paper)" divide = 3.41 multiply = 0.02 }
+	add = { value = "market.market_price(goods:books)" divide = 5.115 multiply = 0.01 }
+	add = { value = "market.market_price(goods:medicaments)" divide = 1.395 multiply = 0.01 }
+}
+pp_sd_price_court_islamic_indian = {
+	value = 0
+	add = { value = "market.market_price(goods:rice)" divide = 1.55 multiply = 0.06 }
+	add = { value = "market.market_price(goods:wheat)" divide = 1.55 multiply = 0.05 }
+	add = { value = "market.market_price(goods:livestock)" divide = 2.325 multiply = 0.09 }
+	add = { value = "market.market_price(goods:sugar)" divide = 4.65 multiply = 0.04 }
+	add = { value = "market.market_price(goods:fruit)" divide = 1.55 multiply = 0.02 }
+	add = { value = "market.market_price(goods:pepper)" divide = 6.5875 multiply = 0.01 }
+	add = { value = "market.market_price(goods:saffron)" divide = 6.5875 multiply = 0.01 }
+	add = { value = "market.market_price(goods:cloves)" divide = 6.5875 multiply = 0.06 }
+	add = { value = "market.market_price(goods:horses)" divide = 4.65 multiply = 0.08 }
+	add = { value = "market.market_price(goods:elephants)" divide = 6.5875 multiply = 0.02 }
+	add = { value = "market.market_price(goods:leather)" divide = 4.65 multiply = 0.01 }
+	add = { value = "market.market_price(goods:cloth)" divide = 4.65 multiply = 0.06 }
+	add = { value = "market.market_price(goods:fine_cloth)" divide = 8.37 multiply = 0.11 }
+	add = { value = "market.market_price(goods:silk)" divide = 5.58 multiply = 0.05 }
+	add = { value = "market.market_price(goods:fur)" divide = 3.565 multiply = 0.02 }
+	add = { value = "market.market_price(goods:jewelry)" divide = 7.75 multiply = 0.11 }
+	add = { value = "market.market_price(goods:beeswax)" divide = 2.635 multiply = 0.02 }
+	add = { value = "market.market_price(goods:porcelain)" divide = 4.65 multiply = 0.03 }
+	add = { value = "market.market_price(goods:furniture)" divide = 4.65 multiply = 0.01 }
+	add = { value = "market.market_price(goods:glass)" divide = 5.115 multiply = 0.02 }
+	add = { value = "market.market_price(goods:masonry)" divide = 1.395 multiply = 0.03 }
+	add = { value = "market.market_price(goods:marble)" divide = 6.5875 multiply = 0.02 }
+	add = { value = "market.market_price(goods:paper)" divide = 3.41 multiply = 0.02 }
+	add = { value = "market.market_price(goods:books)" divide = 5.115 multiply = 0.01 }
+	add = { value = "market.market_price(goods:dyes)" divide = 5.58 multiply = 0.01 }
+	add = { value = "market.market_price(goods:incense)" divide = 3.875 multiply = 0.03 }
+}
+pp_sd_price_court_east_asia = {
+	value = 0
+	add = { value = "market.market_price(goods:rice)" divide = 1.55 multiply = 0.12 }
+	add = { value = "market.market_price(goods:wheat)" divide = 1.55 multiply = 0.03 }
+	add = { value = "market.market_price(goods:livestock)" divide = 2.325 multiply = 0.06 }
+	add = { value = "market.market_price(goods:fish)" divide = 1.55 multiply = 0.04 }
+	add = { value = "market.market_price(goods:tea)" divide = 4.65 multiply = 0.03 }
+	add = { value = "market.market_price(goods:cloves)" divide = 6.5875 multiply = 0.02 }
+	add = { value = "market.market_price(goods:liquor)" divide = 3.875 multiply = 0.03 }
+	add = { value = "market.market_price(goods:horses)" divide = 4.65 multiply = 0.06 }
+	add = { value = "market.market_price(goods:leather)" divide = 4.65 multiply = 0.01 }
+	add = { value = "market.market_price(goods:cloth)" divide = 4.65 multiply = 0.04 }
+	add = { value = "market.market_price(goods:fine_cloth)" divide = 8.37 multiply = 0.08 }
+	add = { value = "market.market_price(goods:silk)" divide = 5.58 multiply = 0.1 }
+	add = { value = "market.market_price(goods:jewelry)" divide = 7.75 multiply = 0.04 }
+	add = { value = "market.market_price(goods:beeswax)" divide = 2.635 multiply = 0.03 }
+	add = { value = "market.market_price(goods:lumber)" divide = 2.7125 multiply = 0.03 }
+	add = { value = "market.market_price(goods:porcelain)" divide = 4.65 multiply = 0.08 }
+	add = { value = "market.market_price(goods:lacquerware)" divide = 7.75 multiply = 0.04 }
+	add = { value = "market.market_price(goods:furniture)" divide = 4.65 multiply = 0.05 }
+	add = { value = "market.market_price(goods:masonry)" divide = 1.395 multiply = 0.03 }
+	add = { value = "market.market_price(goods:paper)" divide = 3.41 multiply = 0.03 }
+	add = { value = "market.market_price(goods:books)" divide = 5.115 multiply = 0.02 }
+	add = { value = "market.market_price(goods:dyes)" divide = 5.58 multiply = 0.01 }
+	add = { value = "market.market_price(goods:incense)" divide = 3.875 multiply = 0.02 }
+}
+pp_sd_price_diplomatic = {
+	value = 0
+	add = { value = "market.market_price(goods:fine_cloth)" divide = 8.37 multiply = 0.18 }
+	add = { value = "market.market_price(goods:silk)" divide = 5.58 multiply = 0.1 }
+	add = { value = "market.market_price(goods:cloth)" divide = 4.65 multiply = 0.05 }
+	add = { value = "market.market_price(goods:fur)" divide = 3.565 multiply = 0.1 }
+	add = { value = "market.market_price(goods:jewelry)" divide = 7.75 multiply = 0.15 }
+	add = { value = "market.market_price(goods:horses)" divide = 4.65 multiply = 0.1 }
+	add = { value = "market.market_price(goods:glass)" divide = 5.115 multiply = 0.05 }
+	add = { value = "market.market_price(goods:porcelain)" divide = 4.65 multiply = 0.04 }
+	add = { value = "market.market_price(goods:weaponry)" divide = 5.115 multiply = 0.05 }
+	add = { value = "market.market_price(goods:amber)" divide = 7.13 multiply = 0.02 }
+	add = { value = "market.market_price(goods:wine)" divide = 3.1 multiply = 0.06 }
+	add = { value = "market.market_price(goods:livestock)" divide = 2.325 multiply = 0.04 }
+	add = { value = "market.market_price(goods:wheat)" divide = 1.55 multiply = 0.03 }
+	add = { value = "market.market_price(goods:sugar)" divide = 4.65 multiply = 0.03 }
+}
+pp_sd_price_cultural = {
+	value = 0
+	add = { value = "market.market_price(goods:masonry)" divide = 1.395 multiply = 0.14 }
+	add = { value = "market.market_price(goods:stone)" divide = 1.3175 multiply = 0.06 }
+	add = { value = "market.market_price(goods:marble)" divide = 6.5875 multiply = 0.1 }
+	add = { value = "market.market_price(goods:lumber)" divide = 2.7125 multiply = 0.1 }
+	add = { value = "market.market_price(goods:lead)" divide = 3.1 multiply = 0.03 }
+	add = { value = "market.market_price(goods:glass)" divide = 5.115 multiply = 0.08 }
+	add = { value = "market.market_price(goods:dyes)" divide = 5.58 multiply = 0.1 }
+	add = { value = "market.market_price(goods:goods_gold)" divide = 13.95 multiply = 0.04 }
+	add = { value = "market.market_price(goods:paper)" divide = 3.41 multiply = 0.08 }
+	add = { value = "market.market_price(goods:books)" divide = 5.115 multiply = 0.08 }
+	add = { value = "market.market_price(goods:fine_cloth)" divide = 8.37 multiply = 0.06 }
+	add = { value = "market.market_price(goods:silk)" divide = 5.58 multiply = 0.04 }
+	add = { value = "market.market_price(goods:furniture)" divide = 4.65 multiply = 0.04 }
+	add = { value = "market.market_price(goods:jewelry)" divide = 7.75 multiply = 0.03 }
+	add = { value = "market.market_price(goods:beeswax)" divide = 2.635 multiply = 0.02 }
+}

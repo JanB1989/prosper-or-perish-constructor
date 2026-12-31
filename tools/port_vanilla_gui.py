@@ -1701,11 +1701,11 @@ def port_economy_view(t: str) -> str:
 
 # Slider goods (branch slider-demand, Jan 2026-12-17). The court, diplomatic and cultural cards carry one small figure
 # in their header, left of the slider's cost: the gold of goods the slider buys this month, with the goods mark. Hovering
-# it lists the whole basket (units and gold per good), the share of the cost and the market. (A first version drew a
+# it lists the whole basket (gold per good at base prices) and the share of the cost. (A first version drew a
 # row of goods icons under each card; Jan the same day: too many goods to show there, one thing to hover instead.) The
 # cards keep vanilla's size. The monthly pass (scripted_effects/pp_slider_demand_effects.txt) keeps every figure in a
-# country variable; the tooltip only multiplies one of them by a constant per good (units per gold = share / the game's
-# default price, the same numbers as the demand objects of slider_demand.py), so nothing runs script per frame.
+# country variable; the tooltip only multiplies one of them by a constant per good (its share of the basket), so nothing
+# runs script per frame. No units: each market buys at its own prices.
 SLIDER_GOODS_GUI = "shared/pp_slider_goods.gui"
 SLIDER_GOODS_MARK = "### PP: slider goods"
 SLIDER_GOODS_ROW_HEIGHT = 26
@@ -1725,29 +1725,12 @@ def goods_icon(good: str) -> str:
 
 
 def slider_goods_baskets(repo: Path = REPO) -> dict[str, list[tuple[str, float]]]:
-    """Basket -> [(good, units a month per gold of goods)], largest share first (config order on ties).
-
-    The units come from slider_demand.basket_units at the engine's default prices, the numbers its demand objects
-    carry; a good the game does not know is left out there and here alike (slider-demand check reports it)."""
+    """Basket -> [(good, its share of the basket's gold)], largest share first (config order on ties)."""
     from prosper_or_perish_constructor import slider_demand
 
     config = slider_demand.load_config(repo)
-    units, _problems = slider_demand.basket_units(config, slider_demand.engine_prices(repo, repo / "constructor.toml"))
-    shares = config.get("baskets") or {}
-    out: dict[str, list[tuple[str, float]]] = {}
-    for name in slider_demand.basket_names(config):
-        basket = units.get(name, {})
-        order = sorted(basket, key=lambda good: -float(shares[name][good]))
-        out[name] = [(good, basket[good]) for good in order]
-    return out
-
-
-def slider_goods_shares(repo: Path = REPO) -> dict[str, dict[str, float]]:
-    """Basket -> good -> its share of the basket's gold (config/slider_demand.toml)."""
-    from prosper_or_perish_constructor import slider_demand
-
-    return {name: {g: float(v) for g, v in goods.items()}
-            for name, goods in (slider_demand.load_config(repo).get("baskets") or {}).items()}
+    return {name: sorted(((good, float(share)) for good, share in config["baskets"][name].items()), key=lambda row: -row[1])
+            for name in slider_demand.basket_names(config)}
 
 
 def _slider_of(basket: str) -> str:
@@ -1758,12 +1741,6 @@ def _sd_var(slider: str, what: str) -> str:
     from prosper_or_perish_constructor.slider_demand import SHORT
 
     return f"GetPlayer.MakeScope.Var('pp_sd_{SHORT[slider]}_{what}')"
-
-
-def _sd_units(slider: str, per_gold: float) -> str:
-    """GUI expression (float): units a month of a good = the goods gold x units per gold."""
-    factor = f"{per_gold:.6f}".rstrip("0").rstrip(".")
-    return f"Multiply_float(FixedPointToFloat({_sd_var(slider, 'goods')}.GetValue), '(float){factor}')"
 
 
 def slider_goods_visible(basket: str) -> str:
@@ -1784,12 +1761,12 @@ def slider_goods_visible(basket: str) -> str:
 
 
 def _sd_gold(slider: str, share: float) -> str:
-    """GUI expression (float): gold a month of a good = the goods gold x its share of the basket."""
+    """GUI expression (float): gold a month of a good at base prices = the goods gold x its share of the basket."""
     factor = f"{share:.5f}".rstrip("0").rstrip(".")
     return f"Multiply_float(FixedPointToFloat({_sd_var(slider, 'goods')}.GetValue), '(float){factor}')"
 
 
-def _slider_goods_row(basket: str, goods: list[tuple[str, float]], shares: dict[str, float]) -> list[str]:
+def _slider_goods_row(basket: str, goods: list[tuple[str, float]]) -> list[str]:
     slider = _slider_of(basket)
     lines = [
         f"\thbox = {{ # {basket}",
@@ -1824,7 +1801,7 @@ def _slider_goods_row(basket: str, goods: list[tuple[str, float]], shares: dict[
         "\t\t\t\t\t\t\t\t\tlayoutpolicy_horizontal = expanding",
     ]
     # every good of the basket, in the look of vanilla's tooltip lists (every other row shaded)
-    for index, (good, per_gold) in enumerate(goods):
+    for index, (good, share) in enumerate(goods):
         lines += [
             f"\t\t\t\t\t\t\t\t\thbox = {{ # {good}",
             "\t\t\t\t\t\t\t\t\t\tlayoutpolicy_horizontal = expanding",
@@ -1846,14 +1823,9 @@ def _slider_goods_row(basket: str, goods: list[tuple[str, float]], shares: dict[
             "\t\t\t\t\t\t\t\t\t\t}",
             "\t\t\t\t\t\t\t\t\t\texpand = {}",
             "\t\t\t\t\t\t\t\t\t\ttext_single = {",
-            "\t\t\t\t\t\t\t\t\t\t\tautoresize = yes",
-            "\t\t\t\t\t\t\t\t\t\t\talign = right|nobaseline",
-            f'\t\t\t\t\t\t\t\t\t\t\traw_text = "[{_sd_units(slider, per_gold)}|2]"',
-            "\t\t\t\t\t\t\t\t\t\t}",
-            "\t\t\t\t\t\t\t\t\t\ttext_single = {",
             "\t\t\t\t\t\t\t\t\t\t\tminimumsize = { 70 -1 }",
             "\t\t\t\t\t\t\t\t\t\t\talign = right|nobaseline",
-            f'\t\t\t\t\t\t\t\t\t\t\traw_text = "[{_sd_gold(slider, shares[good])}|2]@gold!"',
+            f'\t\t\t\t\t\t\t\t\t\t\traw_text = "[{_sd_gold(slider, share)}|2]@gold!"',
             "\t\t\t\t\t\t\t\t\t\t}",
             "\t\t\t\t\t\t\t\t\t}",
         ]
@@ -1870,20 +1842,19 @@ def _slider_goods_row(basket: str, goods: list[tuple[str, float]], shares: dict[
     return lines
 
 
-def slider_goods_gui(baskets: dict[str, list[tuple[str, float]]], shares: dict[str, dict[str, float]] | None = None) -> str:
+def slider_goods_gui(baskets: dict[str, list[tuple[str, float]]]) -> str:
     """shared/pp_slider_goods.gui: one template per maintenance list, holding the goods figures of its sliders."""
-    shares = shares if shares is not None else slider_goods_shares()
     lines = [
         "# GENERATED by tools/port_vanilla_gui.py (slider_goods_gui) from config/slider_demand.toml; do not edit.",
         "# Prosper or Perish - the goods figure in the header of the court, diplomatic and cultural cards of the Economy view",
         "# (economy_lateralview.gui). Figures: country variables pp_sd_<slider>_goods / _share / pp_sd_court_variant,",
-        "# kept by the monthly slider pass; units a month = goods gold x the good's units per gold (share / default price).",
+        "# kept by the monthly slider pass; gold a month of a good at base prices = goods gold x its share of the basket.",
     ]
     for group, sliders in SLIDER_GOODS_LISTS.items():
         lines += ["", f"template pp_slider_goods_{group} {{"]
         for basket, goods in baskets.items():
             if _slider_of(basket) in sliders:
-                lines += _slider_goods_row(basket, goods, (shares or {}).get(basket, {}))
+                lines += _slider_goods_row(basket, goods)
         lines += ["}"]
     return "\n".join(lines) + "\n"
 
@@ -2383,7 +2354,7 @@ def ported(vanilla_game: Path, mod_root: Path) -> dict[str, str | None]:
     out[OBJECTIVE_GROUP] = port_objective_group(_read(vanilla_game / GUI / OBJECTIVE_GROUP))
     out[ADVANCE_TIME_GUI] = advance_time_gui()
     out[TAVERN_SPONSOR_GUI] = tavern_sponsor_gui()
-    out[SLIDER_GOODS_GUI] = slider_goods_gui(slider_goods_baskets(), slider_goods_shares())
+    out[SLIDER_GOODS_GUI] = slider_goods_gui(slider_goods_baskets())
     for rel in RETIRED:
         out[rel] = None
     return out

@@ -1,7 +1,7 @@
 # Slider demand (branch slider-demand, Jan 2026-12-17): the gold a country pays on its court, diplomatic and cultural
-# sliders is bought as goods in its capital's market. Each month the pass replays the engine's own bill for every
-# country, takes `goods_share` of it as goods gold and adds it to the capital market's demand, summed over every
-# country whose capital lies in that market. Read by src/prosper_or_perish_constructor/slider_demand.py
+# sliders is bought as goods. Each month the pass replays the engine's own bill for every country, takes `goods_share`
+# of it as goods gold and splits it over the markets of the country's proximity sources by their strength (none: the
+# capital's market), where it buys the basket at that market's prices. Read by src/prosper_or_perish_constructor/slider_demand.py
 # (`uv run ppc slider-demand apply|check`, part of finalize) and tools/port_vanilla_gui.py (budget cards).
 # Basket shares are shares of the goods gold at default prices (each basket sums to 1). Sources:
 # pp_workspace/ai_econ_study/slider_baskets.md (household accounts, poor relief, gift and patronage records).

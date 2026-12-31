@@ -36,22 +36,27 @@ def test_each_market_record_applies_once_a_month() -> None:
 
 
 def test_the_goods_gold_is_split_over_the_proximity_sources() -> None:
-    """Each proximity source buys its share (its strength / the country's total) of the country's own baskets in its own
-    market. The sources are kept on the country: rebuilt every month for players, once a year for the AI, when the capital
-    moves and when a source changed hands; the capital stands in for a country without one."""
+    """Each proximity source buys its share (its strength / the sum over the list itself) of the country's own baskets in
+    its own market. The sources are looked up every month for players, once a year for the AI, when the capital moves and
+    when a source changed hands. A country whose only source is its capital keeps no list and buys in the capital's market."""
     effects = (MOD / slider_demand.EFFECTS).read_text(encoding="utf-8-sig")
     on_action = (MOD / slider_demand.ON_ACTION).read_text(encoding="utf-8-sig")
     country = effects[effects.index("pp_slider_demand_country = {"):effects.index("pp_slider_demand_sources = {")]
-    assert "every_in_list = {\n\t\tvariable = pp_sd_sources" in country
-    assert '"prev.variable_map(pp_sd_weights|scope:pp_sd_source)" divide = prev.var:pp_sd_weight_total' in country
-    assert "capital.market.location" not in country and "\t\tmarket.location ?= {" in country
+    split, direct = country[country.index("limit = { has_variable_list = pp_sd_sources }"):].split("\telse = {\n\t\tcapital.market.location ?= {")
+    assert '"prev.variable_map(pp_sd_weights|scope:pp_sd_source)" divide = local_var:pp_sd_total' in split
+    assert split.count("every_in_list = {") == 2 and "\t\t\tmarket.location ?= {" in split
+    assert "pp_sd_weight_total" not in effects   # a stored total goes stale when a listed source is lost
     assert "is_ai = no" in country and "NOT = { owner ?= scope:pp_sd_country }" in country
     for index, variant in enumerate(slider_demand.COURT_VARIANTS, start=1):
-        assert f"scope:pp_sd_country.var:pp_sd_court_variant = {index} }}" in country   # the country's basket, not the source's
+        for body in (split, direct):   # the country's basket, not the source's
+            assert body.count(f"scope:pp_sd_country.var:pp_sd_court_variant = {index} }}") == 1
         assert (f"name = pp_sd_court_{variant} add = {{ value = scope:pp_sd_country.var:pp_sd_court_goods "
-                "multiply = local_var:pp_sd_f }") in country
+                "multiply = local_var:pp_sd_f }") in split
+        assert f"name = pp_sd_court_{variant} add = scope:pp_sd_country.var:pp_sd_court_goods }}" in direct
+    assert "local_var:pp_sd_f" not in direct
     sources = effects[effects.index("pp_slider_demand_sources = {"):]
-    assert "limit = { modifier:local_proximity_source > 0 }" in sources and "capital ?= {" in sources
+    assert "limit = { modifier:local_proximity_source > 0 }" in sources and "is_capital = no" in sources
+    assert sources.index("clear_variable_list = pp_sd_sources") < sources.index("any_owned_location = {")
     for hook in ("yearly_country_pulse = {", "on_capital_moved = {", "monthly_country_pulse = {"):
         assert hook in on_action
     assert on_action.count("pp_slider_demand_sources = yes") == 2

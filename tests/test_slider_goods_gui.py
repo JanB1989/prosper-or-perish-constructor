@@ -96,7 +96,7 @@ def test_every_basket_shows_the_amounts_bought(tool, baskets) -> None:
         assert re.findall(r"hbox = \{ # (\w+)", bought) == [g for g, _ in goods], basket
         for good, per_basket in goods:
             assert f"ShowGoodsName('{good}')|e]" in bought
-            assert f"[{tool._sd_units(slider, per_basket)}|2]" in bought
+            assert f"[{tool._sd_units(slider, per_basket)}|3]" in bought
             assert abs(float(re.search(r"\(float\)([\d.]+)", tool._sd_units(slider, per_basket)).group(1)) - per_basket) < 1e-6
         assert bought.count("Multiply_float") == len(goods) and "@gold!" not in bought
         assert f"pp_sdv_{slider_demand.SHORT[slider]}_units" in bought and 'text = "PP_SD_BOUGHT"' in bought
@@ -129,7 +129,7 @@ def test_the_markets_stand_in_a_table_only_when_there_are_several(tool, baskets)
         share = "GetPlayer.MakeScope.GetVariableFromVariableMap('pp_sdv_share', Scope.GetLocation.MakeScope).GetValue"
         price = share.replace("pp_sdv_share", f"pp_sdv_{short}_price")
         assert re.findall(r'raw_text = "([^"]*)"', item) == [
-            "@market! [Scope.GetLocation.GetMarket.GetShortName]", f"[{share}|0%]",
+            "@market! [Scope.GetLocation.GetMarket.GetShortName]", f"[{share}|1%]",
             f"[Multiply_float(FixedPointToFloat({tool._sd_var(slider, 'goods')}.GetValue), FixedPointToFloat({share}))|2]@gold!",
             f"[{price}|-=0%]"]
 

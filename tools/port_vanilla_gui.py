@@ -1810,7 +1810,7 @@ def _slider_goods_markets(slider: str) -> list[str]:
     head = _slider_goods_columns('text = "PP_SD_COLUMN_MARKET"',
                                  {column: f'text = "PP_SD_COLUMN_{column.upper()}"' for column in SLIDER_GOODS_COLUMNS})
     row = _slider_goods_columns('raw_text = "@market! [Scope.GetLocation.GetMarket.GetShortName]"', {
-        "share": f'raw_text = "[{SDV_SHARE}|0%]"',
+        "share": f'raw_text = "[{SDV_SHARE}|1%]"',
         "gold": f'raw_text = "[{_sd_market_gold(slider)}|2]@gold!"',
         "prices": f'raw_text = "[{_sdv_price(slider)}|-=0%]"',
     })
@@ -1884,7 +1884,7 @@ def _slider_goods_bought(slider: str, goods: list[tuple[str, float]]) -> list[st
             "\ttext_single = {",
             "\t\tminimumsize = { 70 -1 }",
             "\t\talign = right|nobaseline",
-            f'\t\traw_text = "[{_sd_units(slider, per_basket)}|2]"',
+            f'\t\traw_text = "[{_sd_units(slider, per_basket)}|3]"',
             "\t}",
             "}",
         ]

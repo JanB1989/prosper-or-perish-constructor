@@ -4519,9 +4519,11 @@ presets hand every town of a region the same guilds; 1,193 of 1,244 Fine Cloth G
 - **Where:** each slider's goods gold is split over the country's proximity sources (`modifier:local_proximity_source` >
   0), share = strength / the country's total, each into its own market; no source: the capital. A state spends where its
   administration sits. Every source buys the country's own baskets (the court's by the capital's sub-continent).
-- The sources are kept on the country (`pp_sd_sources`, `pp_sd_weights`, `pp_sd_weight_total`): rebuilt monthly for
-  players (in the pass), yearly for the AI (`yearly_country_pulse`), on `on_capital_moved`, and at once when a listed
-  source changed hands, so no share goes to a market the country left.
+- The sources are kept on the country (`pp_sd_sources`, `pp_sd_weights`): looked up monthly for players (in the pass),
+  yearly for the AI (`yearly_country_pulse`), on `on_capital_moved`, and at once when a listed source changed hands, so
+  no share goes to a market the country left. The shares divide by the sum over the list itself.
+- **Cost:** a country whose only source is its capital (nearly all) keeps no list and buys straight in the capital's
+  market; the court basket is looked up with the sources, the fixed goods share is written as a number.
 - **Prices:** the pass divides each market's basket gold by the basket's price there (`pp_sd_price_<basket>`: market price /
   default price x share, summed; exactly 1 at default prices, 0.28-1.43 in the 101 saves of a full game). The gold spent
   stays, dear goods sell fewer units and cheap ones more. The market total is left holding the goods at base prices,

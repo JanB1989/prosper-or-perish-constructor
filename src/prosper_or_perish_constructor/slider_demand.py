@@ -344,82 +344,100 @@ def render_effects(config: dict, units: dict[str, dict[str, float]]) -> str:
               f"\t\t\tadd_temporary_demand = {{ type = demand:pp_sd_{name} scale = scope:pp_sd_v months = {months} }}",
               "\t\t}"]
     L += ["\t}", "}", "",
-          "# Country scope: store the bills and goods gold (the budget cards read these) and add each proximity source's",
-          "# share of the goods gold to its market's total of the country's baskets.",
+          "# Country scope: store the bills and goods gold (the budget cards read these) and add the goods gold to the totals",
+          "# of its markets. Nearly every country has one proximity source, its capital: it keeps no list and pays the direct",
+          "# way. The others split by the sources' strengths, summed from the list itself, so a lost source cannot skew them.",
           "pp_slider_demand_country = {"]
     for slider in SLIDERS:
         sh = SHORT[slider]
+        share = _fmt(float(((config.get("sliders") or {}).get(slider) or {}).get("goods_share", 0)))
         L += [f"\tset_variable = {{ name = pp_sd_{sh}_bill value = pp_sd_{sh}_bill_value }}",
-              f"\tset_variable = {{ name = pp_sd_{sh}_share value = pp_sd_{sh}_share_value }}",
-              f"\tset_variable = {{ name = pp_sd_{sh}_goods value = {{ value = var:pp_sd_{sh}_bill multiply = var:pp_sd_{sh}_share }} }}"]
-    L.append("\tset_variable = { name = pp_sd_court_variant value = pp_sd_court_variant_value }")
+              f"\tset_variable = {{ name = pp_sd_{sh}_goods value = {{ value = var:pp_sd_{sh}_bill multiply = {share} }} }}"]
     L += ["\tsave_scope_as = pp_sd_country",
-          "\t# players' sources follow every month; a source that changed hands is dropped at once",
           "\tif = {",
+          "\t\tlimit = { is_ai = no }"]
+    L += [f"\t\tset_variable = {{ name = pp_sd_{SHORT[s]}_share value = pp_sd_{SHORT[s]}_share_value }}" for s in SLIDERS]
+    L += ["\t\tpp_slider_demand_sources = yes",
+          "\t}",
+          "\t# never looked at yet, or a source changed hands",
+          "\telse_if = {",
           "\t\tlimit = {",
           "\t\t\tOR = {",
-          "\t\t\t\tis_ai = no",
-          "\t\t\t\tNOT = { has_variable_list = pp_sd_sources }",
-          "\t\t\t\tany_in_list = { variable = pp_sd_sources NOT = { owner ?= scope:pp_sd_country } }",
+          "\t\t\t\tNOT = { has_variable = pp_sd_court_variant }",
+          "\t\t\t\tAND = {",
+          "\t\t\t\t\thas_variable_list = pp_sd_sources",
+          "\t\t\t\t\tany_in_list = { variable = pp_sd_sources NOT = { owner ?= scope:pp_sd_country } }",
+          "\t\t\t\t}",
           "\t\t\t}",
           "\t\t}",
           "\t\tpp_slider_demand_sources = yes",
           "\t}",
-          "\tevery_in_list = {",
-          "\t\tvariable = pp_sd_sources",
-          "\t\tsave_temporary_scope_as = pp_sd_source",
-          "\t\t# this source's share of the country's goods gold",
-          '\t\tset_local_variable = { name = pp_sd_f value = { value = "prev.variable_map(pp_sd_weights|scope:pp_sd_source)" '
-          "divide = prev.var:pp_sd_weight_total } }",
-          "\t\tmarket.location ?= {"]
-
-    def add(var_name: str, source: str) -> list[str]:
-        amount = f"{{ value = scope:pp_sd_country.var:{source} multiply = local_var:pp_sd_f }}"
-        return [f"\t\t\t\tif = {{ limit = {{ has_variable = {var_name} }} change_variable = {{ name = {var_name} add = {amount} }} }}",
-                f"\t\t\t\telse = {{ set_variable = {{ name = {var_name} value = {amount} }} }}",
-                "\t\t\t\tset_variable = { name = pp_sd_any value = 1 }"]
-
-    for i, variant in enumerate(COURT_VARIANTS, start=1):
-        L.append("\t\t\tif = {")
-        L.append(f"\t\t\t\tlimit = {{ scope:pp_sd_country.var:pp_sd_court_goods > 0 scope:pp_sd_country.var:pp_sd_court_variant = {i} }}")
-        L += add(f"pp_sd_court_{variant}", "pp_sd_court_goods")
-        L.append("\t\t\t}")
-    for slider in SLIDERS[1:]:
-        sh = SHORT[slider]
-        L.append("\t\t\tif = {")
-        L.append(f"\t\t\t\tlimit = {{ scope:pp_sd_country.var:pp_sd_{sh}_goods > 0 }}")
-        L += add(f"pp_sd_{slider}", f"pp_sd_{sh}_goods")
-        L.append("\t\t\t}")
+          "\tif = {",
+          "\t\tlimit = { has_variable_list = pp_sd_sources }",
+          "\t\tset_local_variable = { name = pp_sd_total value = 0 }",
+          "\t\tevery_in_list = {",
+          "\t\t\tvariable = pp_sd_sources",
+          "\t\t\tsave_temporary_scope_as = pp_sd_source",
+          '\t\t\tchange_local_variable = { name = pp_sd_total add = "prev.variable_map(pp_sd_weights|scope:pp_sd_source)" }',
+          "\t\t}",
+          "\t\tevery_in_list = {",
+          "\t\t\tvariable = pp_sd_sources",
+          "\t\t\tsave_temporary_scope_as = pp_sd_source",
+          "\t\t\t# this source's share of the country's goods gold",
+          '\t\t\tset_local_variable = { name = pp_sd_f value = { value = "prev.variable_map(pp_sd_weights|scope:pp_sd_source)" '
+          "divide = local_var:pp_sd_total } }",
+          "\t\t\tmarket.location ?= {"]
+    L += _add_to_market("\t\t\t\t", " multiply = local_var:pp_sd_f")
+    L += ["\t\t\t}", "\t\t}", "\t}", "\telse = {", "\t\tcapital.market.location ?= {"]
+    L += _add_to_market("\t\t\t", "")
     L += ["\t\t}", "\t}", slider_demand_view.CALL, "}", "",
-          "# Country scope: the proximity sources and their strengths, kept on the country so the monthly pass does not walk",
-          "# every owned location. A country without a source buys in its capital's market.",
+          "# Country scope: the court basket and the proximity sources with their strengths, looked up once a year, when the",
+          "# capital moves and when a source is lost. A country whose only source is its capital keeps no list.",
           "pp_slider_demand_sources = {",
+          "\tset_variable = { name = pp_sd_court_variant value = pp_sd_court_variant_value }",
           "\tclear_variable_list = pp_sd_sources",
           "\tclear_variable_map = pp_sd_weights",
-          "\tset_variable = { name = pp_sd_weight_total value = 0 }",
-          "\tevery_owned_location = {",
-          "\t\tlimit = { modifier:local_proximity_source > 0 }",
-          "\t\tsave_temporary_scope_as = pp_sd_location",
-          "\t\tset_local_variable = { name = pp_sd_w value = modifier:local_proximity_source }",
-          "\t\tprev = {",
-          "\t\t\tadd_to_variable_list = { name = pp_sd_sources target = scope:pp_sd_location }",
-          "\t\t\tadd_to_variable_map = { name = pp_sd_weights key = scope:pp_sd_location value = local_var:pp_sd_w }",
-          "\t\t\tchange_variable = { name = pp_sd_weight_total add = local_var:pp_sd_w }",
-          "\t\t}",
-          "\t}",
           "\tif = {",
-          "\t\tlimit = { NOT = { has_variable_list = pp_sd_sources } }",
-          "\t\tcapital ?= {",
+          "\t\tlimit = {",
+          "\t\t\tany_owned_location = {",
+          "\t\t\t\tis_capital = no",
+          "\t\t\t\tmodifier:local_proximity_source > 0",
+          "\t\t\t}",
+          "\t\t}",
+          "\t\tevery_owned_location = {",
+          "\t\t\tlimit = { modifier:local_proximity_source > 0 }",
           "\t\t\tsave_temporary_scope_as = pp_sd_location",
+          "\t\t\tset_local_variable = { name = pp_sd_w value = modifier:local_proximity_source }",
           "\t\t\tprev = {",
           "\t\t\t\tadd_to_variable_list = { name = pp_sd_sources target = scope:pp_sd_location }",
-          "\t\t\t\tadd_to_variable_map = { name = pp_sd_weights key = scope:pp_sd_location value = 1 }",
-          "\t\t\t\tset_variable = { name = pp_sd_weight_total value = 1 }",
+          "\t\t\t\tadd_to_variable_map = { name = pp_sd_weights key = scope:pp_sd_location value = local_var:pp_sd_w }",
           "\t\t\t}",
           "\t\t}",
           "\t}",
           "}"]
     return "\n".join(L) + "\n"
+
+
+def _add_to_market(tabs: str, factor: str) -> list[str]:
+    """Location scope (a market centre): add the country's goods gold, times `factor`, to the totals of its baskets."""
+    def add(name: str, source: str, inner: str) -> list[str]:
+        gold = f"scope:pp_sd_country.var:{source}"
+        amount = f"{{ value = {gold}{factor} }}" if factor else gold
+        return [f"{inner}if = {{ limit = {{ has_variable = {name} }} change_variable = {{ name = {name} add = {amount} }} }}",
+                f"{inner}else = {{ set_variable = {{ name = {name} value = {amount} }} }}"]
+
+    L = [f"{tabs}if = {{", f"{tabs}\tlimit = {{ scope:pp_sd_country.var:pp_sd_court_goods > 0 }}",
+         f"{tabs}\tset_variable = {{ name = pp_sd_any value = 1 }}"]
+    for i, variant in enumerate(COURT_VARIANTS, start=1):
+        L += [f"{tabs}\t{'if' if i == 1 else 'else_if'} = {{",
+              f"{tabs}\t\tlimit = {{ scope:pp_sd_country.var:pp_sd_court_variant = {i} }}",
+              *add(f"pp_sd_court_{variant}", "pp_sd_court_goods", tabs + "\t\t"), f"{tabs}\t}}"]
+    L.append(f"{tabs}}}")
+    for slider in SLIDERS[1:]:
+        gold = f"pp_sd_{SHORT[slider]}_goods"
+        L += [f"{tabs}if = {{", f"{tabs}\tlimit = {{ scope:pp_sd_country.var:{gold} > 0 }}",
+              f"{tabs}\tset_variable = {{ name = pp_sd_any value = 1 }}", *add(f"pp_sd_{slider}", gold, tabs + "\t"), f"{tabs}}}"]
+    return L
 
 
 def render_on_action() -> str:

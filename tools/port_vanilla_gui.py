@@ -1700,12 +1700,14 @@ def port_economy_view(t: str) -> str:
 
 
 # Slider goods (branch slider-demand, Jan 2026-12-17). The court, diplomatic and cultural cards carry one small figure
-# in their header, left of the slider's cost: the gold of goods the slider buys this month, with the goods mark. Hovering
-# it lists the whole basket (units and gold per good), the share of the cost and the market. (A first version drew a
-# row of goods icons under each card; Jan the same day: too many goods to show there, one thing to hover instead.) The
-# cards keep vanilla's size. The monthly pass (scripted_effects/pp_slider_demand_effects.txt) keeps every figure in a
-# country variable; the tooltip only multiplies one of them by a constant per good (units per gold = share / the game's
-# default price, the same numbers as the demand objects of slider_demand.py), so nothing runs script per frame.
+# in their header, left of the slider's cost: the gold of goods the slider buys this month, with the goods mark. (A first
+# version drew a row of goods icons under each card; Jan the same day: too many goods to show there, one thing to hover
+# instead.) The cards keep vanilla's size. The gold is spent in the markets of the country's proximity sources at their own
+# prices (2026-12-31), so the tooltip says where: one market is named in the text with its price level; several stand in a
+# table (share, gold, price level against default prices, largest share first). Below that the whole basket in the
+# amounts really bought. Every figure is kept on the country by a monthly effect (slider_demand_view.py); the tooltip
+# only multiplies two of them, or one by a constant per good (units per basket = share / default price, the numbers of
+# the demand objects of slider_demand.py), so nothing runs script per frame.
 SLIDER_GOODS_GUI = "shared/pp_slider_goods.gui"
 SLIDER_GOODS_MARK = "### PP: slider goods"
 SLIDER_GOODS_ROW_HEIGHT = 26
@@ -1717,6 +1719,12 @@ SLIDER_GOODS_CONCEPT = {"court": "court_maintenance", "diplomatic": "diplomatic_
                         "cultural": "cultural_maintenance"}
 SLIDER_GOODS_LISTS = {"court": ("court",), "rest": ("diplomatic", "cultural")}   # which rows each maintenance list holds
 SLIDER_GOODS_DATAMODEL = 'datamodel = "[EconomyView.GetMaintenanceSettings]"'
+SLIDER_GOODS_COLUMNS = {"share": 60, "gold": 90, "prices": 110}   # widths of the market table's figures
+SLIDER_GOODS_MARKET_ROWS = 5   # markets shown at once, the table scrolls beyond
+TOOLTIP_TABLE_ROW_HEIGHT = 30   # vanilla's TooltipTableField
+SDV_COUNT = "GetPlayer.MakeScope.Var('pp_sdv_count')"
+SDV_SEVERAL = f"GreaterThan_CFixedPoint({SDV_COUNT}.GetValue, '(CFixedPoint)1')"
+SDV_SHARE = "GetPlayer.MakeScope.GetVariableFromVariableMap('pp_sdv_share', Scope.GetLocation.MakeScope).GetValue"
 
 
 def goods_icon(good: str) -> str:
@@ -1725,29 +1733,16 @@ def goods_icon(good: str) -> str:
 
 
 def slider_goods_baskets(repo: Path = REPO) -> dict[str, list[tuple[str, float]]]:
-    """Basket -> [(good, units a month per gold of goods)], largest share first (config order on ties).
+    """Basket -> [(good, units in one basket)], largest share of the gold first (config order on ties).
 
-    The units come from slider_demand.basket_units at the engine's default prices, the numbers its demand objects
-    carry; a good the game does not know is left out there and here alike (slider-demand check reports it)."""
+    The units are slider_demand.basket_units at the engine's default prices, the numbers its demand objects carry; a good
+    the game does not know is left out there and here alike (slider-demand check reports it)."""
     from prosper_or_perish_constructor import slider_demand
 
     config = slider_demand.load_config(repo)
     units, _problems = slider_demand.basket_units(config, slider_demand.engine_prices(repo, repo / "constructor.toml"))
-    shares = config.get("baskets") or {}
-    out: dict[str, list[tuple[str, float]]] = {}
-    for name in slider_demand.basket_names(config):
-        basket = units.get(name, {})
-        order = sorted(basket, key=lambda good: -float(shares[name][good]))
-        out[name] = [(good, basket[good]) for good in order]
-    return out
-
-
-def slider_goods_shares(repo: Path = REPO) -> dict[str, dict[str, float]]:
-    """Basket -> good -> its share of the basket's gold (config/slider_demand.toml)."""
-    from prosper_or_perish_constructor import slider_demand
-
-    return {name: {g: float(v) for g, v in goods.items()}
-            for name, goods in (slider_demand.load_config(repo).get("baskets") or {}).items()}
+    shares = config["baskets"]
+    return {name: sorted(units[name].items(), key=lambda row: -float(shares[name][row[0]])) for name in slider_demand.basket_names(config)}
 
 
 def _slider_of(basket: str) -> str:
@@ -1760,10 +1755,11 @@ def _sd_var(slider: str, what: str) -> str:
     return f"GetPlayer.MakeScope.Var('pp_sd_{SHORT[slider]}_{what}')"
 
 
-def _sd_units(slider: str, per_gold: float) -> str:
-    """GUI expression (float): units a month of a good = the goods gold x units per gold."""
-    factor = f"{per_gold:.6f}".rstrip("0").rstrip(".")
-    return f"Multiply_float(FixedPointToFloat({_sd_var(slider, 'goods')}.GetValue), '(float){factor}')"
+def _sdv_price(slider: str) -> str:
+    """GUI expression (fixed point), in a row of the market table: the market's price of the basket against default."""
+    from prosper_or_perish_constructor.slider_demand import SHORT
+
+    return f"GetPlayer.MakeScope.GetVariableFromVariableMap('pp_sdv_{SHORT[slider]}_price', Scope.GetLocation.MakeScope).GetValue"
 
 
 def slider_goods_visible(basket: str) -> str:
@@ -1772,7 +1768,8 @@ def slider_goods_visible(basket: str) -> str:
 
     slider = _slider_of(basket)
     goods = _sd_var(slider, "goods")
-    terms = [SLIDER_GOODS_SETTING[slider], f"{goods}.IsSet", f"GreaterThan_CFixedPoint({goods}.GetValue, '(CFixedPoint)0')"]
+    terms = [SLIDER_GOODS_SETTING[slider], f"{SDV_COUNT}.IsSet", f"{goods}.IsSet",
+             f"GreaterThan_CFixedPoint({goods}.GetValue, '(CFixedPoint)0')"]
     if slider == "court":
         variant = COURT_VARIANTS.index(basket.removeprefix("court_")) + 1
         terms += [f"{_sd_var(slider, 'variant')}.IsSet",
@@ -1783,15 +1780,129 @@ def slider_goods_visible(basket: str) -> str:
     return f"[{expr}]"
 
 
-def _sd_gold(slider: str, share: float) -> str:
-    """GUI expression (float): gold a month of a good = the goods gold x its share of the basket."""
-    factor = f"{share:.5f}".rstrip("0").rstrip(".")
-    return f"Multiply_float(FixedPointToFloat({_sd_var(slider, 'goods')}.GetValue), '(float){factor}')"
+def _sd_units(slider: str, per_basket: float) -> str:
+    """GUI expression (float): units a month of a good = the baskets bought x its units in one basket."""
+    from prosper_or_perish_constructor.slider_demand import SHORT
+
+    factor = f"{per_basket:.6f}".rstrip("0").rstrip(".")
+    return f"Multiply_float(FixedPointToFloat(GetPlayer.MakeScope.Var('pp_sdv_{SHORT[slider]}_units').GetValue), '(float){factor}')"
 
 
-def _slider_goods_row(basket: str, goods: list[tuple[str, float]], shares: dict[str, float]) -> list[str]:
-    slider = _slider_of(basket)
+def _sd_market_gold(slider: str) -> str:
+    """GUI expression (float), in a row of the market table: the goods gold x the market's share."""
+    return f"Multiply_float(FixedPointToFloat({_sd_var(slider, 'goods')}.GetValue), FixedPointToFloat({SDV_SHARE}))"
+
+
+def _slider_goods_text(key: str, visible: str) -> list[str]:
+    return ["TooltipTextBlock = {", f'\tvisible = "[{visible}]"', f'\tblockoverride "text" {{ text = "{key}" }}', "}"]
+
+
+def _slider_goods_columns(name: str, figures: dict[str, str]) -> list[str]:
+    """The content of a row of the market table: the market on the left, the figures in columns on the right."""
+    lines = ['blockoverride "field_content" {', "\tspacing = 5",
+             "\ttext_single = {", "\t\tautoresize = yes", "\t\talign = left|nobaseline", f"\t\t{name}", "\t}", "\texpand = {}"]
+    for column, text in figures.items():
+        lines += ["\ttext_single = {", f"\t\tminimumsize = {{ {SLIDER_GOODS_COLUMNS[column]} -1 }}", "\t\talign = right|nobaseline",
+                  f"\t\t{text}", "\t}"]
+    return [*lines, "}"]
+
+
+def _slider_goods_markets(slider: str) -> list[str]:
+    """The table of the markets, only when there are several: vanilla's tooltip table rows, headed like its columns."""
+    head = _slider_goods_columns('text = "PP_SD_COLUMN_MARKET"',
+                                 {column: f'text = "PP_SD_COLUMN_{column.upper()}"' for column in SLIDER_GOODS_COLUMNS})
+    row = _slider_goods_columns('raw_text = "@market! [Scope.GetLocation.GetMarket.GetShortName]"', {
+        "share": f'raw_text = "[{SDV_SHARE}|1%]"',
+        "gold": f'raw_text = "[{_sd_market_gold(slider)}|2]@gold!"',
+        "prices": f'raw_text = "[{_sdv_price(slider)}|-=0%]"',
+    })
+    return [
+        "TooltipListBase = { # markets",
+        f'\tvisible = "[{SDV_SEVERAL}]"',
+        "\tTooltipTableField = {",
+        '\t\tblockoverride "field_background" {',
+        "\t\t\tbackground = {",
+        "\t\t\t\tusing = tile_background_squared_texture",
+        "\t\t\t\tframe_grid = { 1 2 }",
+        "\t\t\t\tspriteborder_bottom = 0",
+        "\t\t\t\talpha = 0.4",
+        "\t\t\t\tmodify_texture = { using = color_turquoise_texture }",
+        "\t\t\t}",
+        "\t\t}",
+        *(f"\t\t{line}" for line in head),
+        "\t}",
+        "\tTooltipListScrollArea = {",
+        f'\t\tblockoverride "block_scrollarea" {{ maximumsize = {{ -1 {SLIDER_GOODS_MARKET_ROWS * TOOLTIP_TABLE_ROW_HEIGHT} }} }}',
+        '\t\tblockoverride "scrollarea_content" {',
+        "\t\t\tvbox = {",
+        "\t\t\t\tset_parent_dimension_to_minimum = height",
+        "\t\t\t\tlayoutpolicy_horizontal = expanding",
+        "\t\t\t\tdatamodel = \"[GetPlayer.MakeScope.GetList('pp_sdv_markets')]\"",
+        "\t\t\t\titem = {",
+        "\t\t\t\t\tTooltipTableField = {",
+        *(f"\t\t\t\t\t\t{line}" for line in row),
+        "\t\t\t\t\t}",
+        "\t\t\t\t}",
+        "\t\t\t}",
+        "\t\t}",
+        "\t}",
+        "}",
+    ]
+
+
+def _slider_goods_bought(slider: str, goods: list[tuple[str, float]]) -> list[str]:
+    """Every good of the basket with the amount bought, in the look of vanilla's tooltip lists (every other row shaded)."""
     lines = [
+        "TooltipListBase = { # goods",
+        '\tblockoverride "block_title" { text = "PP_SD_BOUGHT" }',
+        "\tTooltipListScrollArea = {",
+        '\t\tblockoverride "block_scrollarea" { maximumsize = { -1 400 } }',
+        '\t\tblockoverride "scrollarea_content" {',
+        "\t\t\tvbox = {",
+        "\t\t\t\tset_parent_dimension_to_minimum = height",
+        "\t\t\t\tlayoutpolicy_horizontal = expanding",
+    ]
+    for index, (good, per_basket) in enumerate(goods):
+        row = [
+            f"hbox = {{ # {good}",
+            "\tlayoutpolicy_horizontal = expanding",
+            f"\tminimumsize = {{ -1 {SLIDER_GOODS_ROW_HEIGHT} }}",
+            "\tmargin = { 10 0 }",
+            "\tspacing = 5",
+        ]
+        if index % 2:
+            row += ["\tbackground = { using = tooltip_table_field_texture }"]
+        row += [
+            "\ticon = {",
+            f"\t\tsize = {{ {SLIDER_GOODS_ICON} {SLIDER_GOODS_ICON} }}",
+            f'\t\ttexture = "{goods_icon(good)}"',
+            "\t}",
+            "\ttext_single = {",
+            "\t\tautoresize = yes",
+            "\t\talign = left|nobaseline",
+            f"\t\traw_text = \"[ShowGoodsName('{good}')|e]\"",
+            "\t}",
+            "\texpand = {}",
+            "\ttext_single = {",
+            "\t\tminimumsize = { 70 -1 }",
+            "\t\talign = right|nobaseline",
+            f'\t\traw_text = "[{_sd_units(slider, per_basket)}|3]"',
+            "\t}",
+            "}",
+        ]
+        lines += [f"\t\t\t\t{line}" for line in row]
+    return [*lines, "\t\t\t}", "\t\t}", "\t}", "}"]
+
+
+def _slider_goods_row(basket: str, goods: list[tuple[str, float]]) -> list[str]:
+    slider = _slider_of(basket)
+    content = [
+        *_slider_goods_text(f"PP_SD_GOODS_{slider.upper()}", f"Not({SDV_SEVERAL})"),
+        *_slider_goods_text(f"PP_SD_GOODS_{slider.upper()}_MARKETS", SDV_SEVERAL),
+        *_slider_goods_markets(slider),
+        *_slider_goods_bought(slider, goods),
+    ]
+    return [
         f"\thbox = {{ # {basket}",
         f'\t\tvisible = "{slider_goods_visible(basket)}"',
         "\t\ttext_single = {",
@@ -1812,78 +1923,28 @@ def _slider_goods_row(basket: str, goods: list[tuple[str, float]], shares: dict[
         "\t\t\t\t}",
         f'\t\t\t\tblockoverride "concept_link" {{ text = "[{SLIDER_GOODS_CONCEPT[slider]}|e]" }}',
         '\t\t\t\tblockoverride "tooltip_content" {',
-        "\t\t\t\t\tTooltipTextBlock = {",
-        f'\t\t\t\t\t\tblockoverride "text" {{ text = "PP_SD_GOODS_{slider.upper()}" }}',
-        "\t\t\t\t\t}",
-        "\t\t\t\t\tTooltipListBase = {",
-        "\t\t\t\t\t\tTooltipListScrollArea = {",
-        '\t\t\t\t\t\t\tblockoverride "block_scrollarea" { maximumsize = { -1 400 } }',
-        '\t\t\t\t\t\t\tblockoverride "scrollarea_content" {',
-        "\t\t\t\t\t\t\t\tvbox = {",
-        "\t\t\t\t\t\t\t\t\tset_parent_dimension_to_minimum = height",
-        "\t\t\t\t\t\t\t\t\tlayoutpolicy_horizontal = expanding",
-    ]
-    # every good of the basket, in the look of vanilla's tooltip lists (every other row shaded)
-    for index, (good, per_gold) in enumerate(goods):
-        lines += [
-            f"\t\t\t\t\t\t\t\t\thbox = {{ # {good}",
-            "\t\t\t\t\t\t\t\t\t\tlayoutpolicy_horizontal = expanding",
-            f"\t\t\t\t\t\t\t\t\t\tminimumsize = {{ -1 {SLIDER_GOODS_ROW_HEIGHT} }}",
-            "\t\t\t\t\t\t\t\t\t\tmargin = { 10 0 }",
-            "\t\t\t\t\t\t\t\t\t\tspacing = 5",
-        ]
-        if index % 2:
-            lines += ["\t\t\t\t\t\t\t\t\t\tbackground = { using = tooltip_table_field_texture }"]
-        lines += [
-            "\t\t\t\t\t\t\t\t\t\ticon = {",
-            f"\t\t\t\t\t\t\t\t\t\t\tsize = {{ {SLIDER_GOODS_ICON} {SLIDER_GOODS_ICON} }}",
-            f'\t\t\t\t\t\t\t\t\t\t\ttexture = "{goods_icon(good)}"',
-            "\t\t\t\t\t\t\t\t\t\t}",
-            "\t\t\t\t\t\t\t\t\t\ttext_single = {",
-            "\t\t\t\t\t\t\t\t\t\t\tautoresize = yes",
-            "\t\t\t\t\t\t\t\t\t\t\talign = left|nobaseline",
-            f"\t\t\t\t\t\t\t\t\t\t\traw_text = \"[ShowGoodsName('{good}')|e]\"",
-            "\t\t\t\t\t\t\t\t\t\t}",
-            "\t\t\t\t\t\t\t\t\t\texpand = {}",
-            "\t\t\t\t\t\t\t\t\t\ttext_single = {",
-            "\t\t\t\t\t\t\t\t\t\t\tautoresize = yes",
-            "\t\t\t\t\t\t\t\t\t\t\talign = right|nobaseline",
-            f'\t\t\t\t\t\t\t\t\t\t\traw_text = "[{_sd_units(slider, per_gold)}|2]"',
-            "\t\t\t\t\t\t\t\t\t\t}",
-            "\t\t\t\t\t\t\t\t\t\ttext_single = {",
-            "\t\t\t\t\t\t\t\t\t\t\tminimumsize = { 70 -1 }",
-            "\t\t\t\t\t\t\t\t\t\t\talign = right|nobaseline",
-            f'\t\t\t\t\t\t\t\t\t\t\traw_text = "[{_sd_gold(slider, shares[good])}|2]@gold!"',
-            "\t\t\t\t\t\t\t\t\t\t}",
-            "\t\t\t\t\t\t\t\t\t}",
-        ]
-    lines += [
-        "\t\t\t\t\t\t\t\t}",
-        "\t\t\t\t\t\t\t}",
-        "\t\t\t\t\t\t}",
-        "\t\t\t\t\t}",
+        *(f"\t\t\t\t\t{line}" for line in content),
         "\t\t\t\t}",
         "\t\t\t}",
         "\t\t}",
         "\t}",
     ]
-    return lines
 
 
-def slider_goods_gui(baskets: dict[str, list[tuple[str, float]]], shares: dict[str, dict[str, float]] | None = None) -> str:
+def slider_goods_gui(baskets: dict[str, list[tuple[str, float]]]) -> str:
     """shared/pp_slider_goods.gui: one template per maintenance list, holding the goods figures of its sliders."""
-    shares = shares if shares is not None else slider_goods_shares()
     lines = [
         "# GENERATED by tools/port_vanilla_gui.py (slider_goods_gui) from config/slider_demand.toml; do not edit.",
         "# Prosper or Perish - the goods figure in the header of the court, diplomatic and cultural cards of the Economy view",
-        "# (economy_lateralview.gui). Figures: country variables pp_sd_<slider>_goods / _share / pp_sd_court_variant,",
-        "# kept by the monthly slider pass; units a month = goods gold x the good's units per gold (share / default price).",
+        "# (economy_lateralview.gui). Figures: country variables pp_sd_<slider>_goods / _share / pp_sd_court_variant of the",
+        "# monthly slider pass and the pp_sdv_ ones of pp_slider_demand_player_view (the markets, their share and price",
+        "# level, the baskets bought); units a month of a good = baskets bought x its units in one basket.",
     ]
     for group, sliders in SLIDER_GOODS_LISTS.items():
         lines += ["", f"template pp_slider_goods_{group} {{"]
         for basket, goods in baskets.items():
             if _slider_of(basket) in sliders:
-                lines += _slider_goods_row(basket, goods, (shares or {}).get(basket, {}))
+                lines += _slider_goods_row(basket, goods)
         lines += ["}"]
     return "\n".join(lines) + "\n"
 
@@ -2383,7 +2444,7 @@ def ported(vanilla_game: Path, mod_root: Path) -> dict[str, str | None]:
     out[OBJECTIVE_GROUP] = port_objective_group(_read(vanilla_game / GUI / OBJECTIVE_GROUP))
     out[ADVANCE_TIME_GUI] = advance_time_gui()
     out[TAVERN_SPONSOR_GUI] = tavern_sponsor_gui()
-    out[SLIDER_GOODS_GUI] = slider_goods_gui(slider_goods_baskets(), slider_goods_shares())
+    out[SLIDER_GOODS_GUI] = slider_goods_gui(slider_goods_baskets())
     for rel in RETIRED:
         out[rel] = None
     return out

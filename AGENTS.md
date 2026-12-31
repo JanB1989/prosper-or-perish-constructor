@@ -4519,3 +4519,40 @@ presets hand every town of a region the same guilds; 1,193 of 1,244 Fine Cloth G
   -> 1,010, scriptorium 577 -> 796.
 - Not redone: `config/start_job_fill.csv`, `start_market_goods.csv` and the start market stock calibration (they need a
   new game's saves). Unfilled job places give idle burghers room, so the start has less room for idle burghers.
+
+## Slider Demand: Proximity Sources, Local Prices (2026-12-18, contributed by Vandalusi)
+
+- **Where:** each slider's goods gold is split over the country's proximity sources (`modifier:local_proximity_source` >
+  0), share = strength / the country's total, each into its own market; no source: the capital. A state spends where its
+  administration sits. Every source buys the country's own baskets (the court's by the capital's sub-continent).
+- The sources are kept on the country (`pp_sd_sources`, `pp_sd_weights`): looked up monthly for players (in the pass),
+  yearly for the AI (`yearly_country_pulse`), on `on_capital_moved`, and at once when a listed source changed hands, so
+  no share goes to a market the country left. The shares divide by the sum over the list itself.
+- **Cost:** a country whose only source is its capital (nearly all) keeps no list and buys straight in the capital's
+  market; the court basket is looked up with the sources, the fixed goods share is written as a number.
+  Measured per century (ten-year headless games from 1342, 1437, 1537, 1637, 1737, 1832 saves): 1.3 ms a month less to
+  1.3 ms more than the pass on 0.11 before, at most 0.016 s a game year; without the short way 0.03-0.05 s a game year.
+- **Prices:** the pass divides each market's basket gold by the basket's price there (`pp_sd_price_<basket>`: market price /
+  default price x share, summed; exactly 1 at default prices, 0.28-1.43 in the 101 saves of a full game). The gold spent
+  stays, dear goods sell fewer units and cheap ones more. The market's demand (`pp_sd_<basket>`) is in goods at base
+  prices, which the run report reads, so its goods can be worth more than the gold paid.
+- **No jumps (2026-12-31, Jan: "i dont mind delay, but i hate jitter"):** each market closes a twelfth of the gap between
+  its demand and what the countries ask for a month (`smoothing_months` in `config/slider_demand.toml`); only the first
+  month of a game starts at the full figure, and what nobody buys any more fades out. The pass gathers the month's gold in
+  `pp_sd_in_<basket>` and removes it, `pp_sd_<basket>` stays from month to month. Why: basket prices move about 1 % a
+  month, but the AI moves its sliders by whole steps (a court bill of 189 gold became 1,218 in a month) and a second
+  source takes up to half a country's demand to another market at once.
+  Measured over 18 months from an 1832 save, one game each: demand that goes up and down again 7.9 % of all slider demand
+  a month on 0.11 before this, 8.0 % with local prices, 0.9 % smoothed; largest step of one market 1,009 / 2,360 / 219
+  gold at base prices. A change is done by two thirds after a year, by nearly nine tenths after two.
+- Units bought per gold, measured in that game (1337-1836, headless), 0.11 = 1: 1.13 in 1338, 1.52 in 1602, 2.12 in
+  1836, all of it from the prices.
+- A good without a price in a market counts at its default price (`market_price` gives that; seen in one market of a
+  full game), so a basket's price never falls to 0 and needs no floor.
+- **Tooltip (2026-12-31):** the goods figure on the three cards names the markets. One market: in the text, with its price
+  level against default prices; several: a table (share, gold, price level), largest share first; below it the units
+  bought, summed over the markets. `slider_demand_view.py` writes `pp_slider_demand_player_view` (played countries only,
+  the end of `pp_slider_demand_country`), which keeps all of it on the country (`pp_sdv_*`); the interface
+  (`tools/port_vanilla_gui.py`) reads plain figures, no script value.
+- "Failed parsing localized text" for `[..._maintenance|e]` in a headless game's error log is not a wrong concept: that
+  game reads the interface before the concepts (about 290-300 such lines, mostly vanilla's own files); with a window: none.

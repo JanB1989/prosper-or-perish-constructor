@@ -1255,3 +1255,35 @@ TRY_REPLACE:iqta_law = {
 		years = 2
 	}
 }
+
+# Vanilla without the line that keeps the overlord from expanding RGOs: nobody expands one (2026-12-31).
+TRY_REPLACE:colonial_representation_law = {
+	law_category = estates
+	potential = {
+		is_colonial_subject = yes
+	}
+
+	colonial_representation_law_no = { #Colonial Nation has no representation
+		country_modifier = {
+			parliament_abolished = yes
+		}
+		on_activate = {
+			set_parliament_active = no
+		}
+		years = 2
+	}
+	
+	colonial_representation_law_yes = { #Colonial Nation has representation
+		potential = { #this is granted through give_colony_representation
+			has_policy = colonial_representation_law_yes
+		}
+		country_modifier = {
+			overlord_blocked_from_recruiting_regiments = yes
+			overlord_blocked_from_building_ships = yes
+			overlord_blocked_from_building_roads = yes
+			overlord_blocked_from_building_buildings = yes
+			loyalty_to_overlord = 10
+		}
+		years = 2
+	}
+}

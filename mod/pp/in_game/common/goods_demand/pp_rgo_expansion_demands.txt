@@ -1,0 +1,36 @@
+﻿# RGO expansion is off for everyone: countries, the AI, estates and overlords (2026-12-31, Jan).
+# The game refuses an expansion while the market cannot supply its goods, and checks an estate's plan against that every
+# month. No market ever holds this much (the largest had about 14,000 lumber in three full games), so no estate picks an
+# expansion and one already planned is dropped. The price (prices/pp_rgo_adjustments.txt) alone left the estates saving
+# for it forever, with nothing else planned meanwhile. Vanilla's amount stands in the comment.
+# Nothing else may use these five: the expeditions have their own (pp_expedition_survey).
+TRY_REPLACE:upgrade_rgo_demand_mining = {
+	lumber = 1000000 # 0.1
+	category = building_construction
+}
+
+TRY_REPLACE:upgrade_rgo_demand_farming = {
+	lumber = 1000000 # 0.1
+	category = building_construction
+}
+
+TRY_REPLACE:upgrade_rgo_demand_hunting = {
+	lumber = 1000000 # 0.1
+	category = building_construction
+}
+
+TRY_REPLACE:upgrade_rgo_demand_gathering = {
+	lumber = 1000000 # 0.1
+	category = building_construction
+}
+
+TRY_REPLACE:upgrade_rgo_demand_forestry = {
+	masonry = 1000000 # 0.1
+	category = building_construction
+}
+
+# What an expedition's camp takes while it works an area (scripted_effects/pp_great_site_expedition_effects.txt).
+pp_expedition_survey = {
+	lumber = 0.1
+	category = building_construction
+}

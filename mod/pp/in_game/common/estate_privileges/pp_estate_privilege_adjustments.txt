@@ -165,3 +165,52 @@ TRY_REPLACE:tribes_pasture_access = {
 		research_speed = -0.075
 	}
 }
+
+# Vanilla without the estate's right to expand RGOs: nobody expands one (2026-12-31, goods_demand/pp_rgo_expansion_demands.txt).
+TRY_REPLACE:nobles_land_rights = {
+	estate = nobles_estate
+
+	country_modifier = {
+		allow_noble_villa = yes
+		nobles_estate_target_satisfaction = medium_privilege_target_satisfaction
+		global_nobles_estate_power = 0.75
+
+		global_peasant_enfranchisment = -0.10
+
+		monthly_towards_land = societal_value_minor_monthly_move
+		monthly_towards_serfdom = societal_value_monthly_move
+		monthly_towards_aristocracy = societal_value_monthly_move
+		pp_cg_show_farms_nobles = -0.188 # estate_copay show
+		pp_cg_show_land_works_nobles = -0.188 # estate_copay show
+	}
+}
+
+# Vanilla without the estate's right to expand RGOs: nobody expands one (2026-12-31, goods_demand/pp_rgo_expansion_demands.txt).
+TRY_REPLACE:peasants_free_peasantry = {
+	estate = peasants_estate
+
+	potential = {
+	}
+	allow = {
+		trigger_if = {
+			limit = { has_estate_privilege = estate_privilege:statutes_of_piotrkow }
+			NOT = { has_estate_privilege = estate_privilege:statutes_of_piotrkow }
+		}
+		NOT = {	has_estate_privilege = estate_privilege:ordinance_of_laborers }
+	}
+	
+	can_revoke = {
+		NOT = { has_estate_privilege = estate_privilege:land_owning_farmers }
+	}
+
+	country_modifier = {
+		peasants_estate_target_satisfaction = medium_privilege_target_satisfaction
+		nobles_estate_target_satisfaction = medium_privilege_target_satisfaction_penalty
+		global_peasants_migration_allowed = yes
+		global_laborers_migration_allowed = yes
+		global_peasants_estate_power = 0.5
+		global_peasant_enfranchisment = 0.1
+		monthly_towards_free_subjects = societal_value_monthly_move
+		pp_cg_show_settlements_peasants = -0.188 # estate_copay show
+	}
+}

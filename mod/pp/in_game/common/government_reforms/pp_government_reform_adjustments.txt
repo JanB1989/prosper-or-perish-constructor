@@ -285,3 +285,26 @@ TRY_INJECT:rural_oligarchy_reform = {
 		global_production_efficiency = medium_production_efficiency_bonus
 	}
 }
+
+# Vanilla without the estate's right to expand RGOs: nobody expands one (2026-12-31, goods_demand/pp_rgo_expansion_demands.txt).
+TRY_REPLACE:urban_guilds = {
+	age = age_2_renaissance
+
+	potential = {
+		has_societal_value = societal_value_type:latinization_vs_hellenization
+		has_dlc = "d008_fate_of_the_phoenix"
+	}
+	
+	societal_values = {
+		latinization_focus
+		plutocracy_focus
+	}
+
+	country_modifier = {
+		global_urban_build_buildings_efficiency = 0.1
+		global_max_urban_control = 0.02
+		burghers_estate_max_tax = 0.05
+	}
+
+	years = 2
+}

@@ -9,7 +9,6 @@ TRY_INJECT:commercial_advisory_council = { country_modifier = { pp_cg_show_offic
 TRY_INJECT:urban_development_grants = { country_modifier = { pp_cg_show_town_culture_burghers = -0.188 } }
 TRY_INJECT:sponsor_maritime_contracts = { country_modifier = { pp_cg_show_arms_burghers = -0.125 pp_cg_show_victualling_burghers = -0.125 } }
 TRY_INJECT:shipwright_contracts = { country_modifier = { pp_cg_show_victualling_burghers = -0.125 } }
-TRY_INJECT:nobles_land_rights = { country_modifier = { pp_cg_show_farms_nobles = -0.188 pp_cg_show_land_works_nobles = -0.188 } }
 TRY_INJECT:noble_serfdom_rights = { country_modifier = { pp_cg_show_farms_nobles = -0.188 pp_cg_show_plantations_nobles = -0.188 } }
 TRY_INJECT:manorial_courts = { country_modifier = { pp_cg_show_forest_works_nobles = -0.188 pp_cg_show_mills_nobles = -0.188 } }
 TRY_INJECT:banal_lordship = { country_modifier = { pp_cg_show_food_stores_nobles = -0.188 pp_cg_show_mills_nobles = -0.125 } }
@@ -23,5 +22,4 @@ TRY_INJECT:clerical_advisory_council = { country_modifier = { pp_cg_show_hospita
 TRY_INJECT:communal_lands = { country_modifier = { pp_cg_show_food_stores_peasants = -0.1 pp_cg_show_settlements_peasants = -0.125 } }
 TRY_INJECT:partial_yield = { country_modifier = { pp_cg_show_food_stores_peasants = -0.1 } }
 TRY_INJECT:peasant_owns_their_food = { country_modifier = { pp_cg_show_food_stores_peasants = -0.05 } }
-TRY_INJECT:peasants_free_peasantry = { country_modifier = { pp_cg_show_settlements_peasants = -0.188 } }
 TRY_INJECT:peasants_autonomous_villages = { country_modifier = { pp_cg_show_settlements_peasants = -0.125 } }

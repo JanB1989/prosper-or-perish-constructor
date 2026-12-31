@@ -885,6 +885,8 @@ in_game/common/estate_privileges,local_tribal_strongholds,532942ed6f0e
 in_game/common/estate_privileges,lon_san_isidoro_patronage,94ea7b487574
 in_game/common/estate_privileges,market_fairs,e014f161a903
 in_game/common/estate_privileges,noble_sponsored_navy,bdd58af0671e
+in_game/common/estate_privileges,nobles_land_rights,de17982cd964
+in_game/common/estate_privileges,peasants_free_peasantry,10c2aa447763
 in_game/common/estate_privileges,tribes_pasture_access,be1bb4eb03cb
 in_game/common/expedition_types,cartographic_survey_expedition,2298e28aee02
 in_game/common/expedition_types,mining_survey_expedition,8da4aac95761
@@ -1084,6 +1086,11 @@ in_game/common/goods_demand,triangle_trade_america,c34c5f3a97dc
 in_game/common/goods_demand,triangle_trade_europe,e27d843bd614
 in_game/common/goods_demand,tur_trade_with_fra,87388af18636
 in_game/common/goods_demand,tur_turkish_delight,7765b10bffc9
+in_game/common/goods_demand,upgrade_rgo_demand_farming,8664e3f1ed8b
+in_game/common/goods_demand,upgrade_rgo_demand_forestry,2a91d2f05d0b
+in_game/common/goods_demand,upgrade_rgo_demand_gathering,8664e3f1ed8b
+in_game/common/goods_demand,upgrade_rgo_demand_hunting,8664e3f1ed8b
+in_game/common/goods_demand,upgrade_rgo_demand_mining,8664e3f1ed8b
 in_game/common/goods_demand,ven_coffeehouses_banned,bc1529d543b1
 in_game/common/goods_demand,wheat_prices_forcibly_reduced,a83051b0e4e7
 in_game/common/goods_demand,wood_for_egypt,96335330a0ea
@@ -1104,6 +1111,7 @@ in_game/common/government_reforms,school_of_first_letters_reform,9701217652c6
 in_game/common/government_reforms,the_education_act,a388f64f9ebc
 in_game/common/government_reforms,tle_support_of_banu_al_wad,04563b8805dc+c47614470a47
 in_game/common/government_reforms,trade_guards_reform,f8b176b9cb1c
+in_game/common/government_reforms,urban_guilds,f3a6200b5d1a
 in_game/common/government_reforms,vij_astadiggajas,d1543311bf63
 in_game/common/government_reforms,visionary_thinkers,23ba94ae280e
 in_game/common/holy_site_types,city,11149838b07a
@@ -1112,6 +1120,7 @@ in_game/common/laws,administrative_system,ce3a626ba7ec
 in_game/common/laws,ashta_pradhan_council_law,46b4ebed8210
 in_game/common/laws,bled_makhzen_siba_law,44af7c68635c
 in_game/common/laws,clan_residence,5cd80a525138
+in_game/common/laws,colonial_representation_law,996649c1c19e
 in_game/common/laws,dahsala_system,220118609687
 in_game/common/laws,divine_cause_law,2a39e2d8ff1b
 in_game/common/laws,economical_policies_law,9ed61948221c

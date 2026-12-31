@@ -190,7 +190,7 @@ pp_exp_start_work_minerals = {
 			}
 			start_expedition_wait_construction = {
 				duration = 25
-				goods_demand = demand:upgrade_rgo_demand_mining
+				goods_demand = demand:pp_expedition_survey
 			}
 		}
 		else_if = {
@@ -205,13 +205,13 @@ pp_exp_start_work_minerals = {
 			}
 			start_expedition_wait_construction = {
 				duration = 40
-				goods_demand = demand:upgrade_rgo_demand_mining
+				goods_demand = demand:pp_expedition_survey
 			}
 		}
 		else = {
 			start_expedition_wait_construction = {
 				duration = 60
-				goods_demand = demand:upgrade_rgo_demand_mining
+				goods_demand = demand:pp_expedition_survey
 			}
 		}
 	}
@@ -325,7 +325,7 @@ pp_exp_start_work_coastal = {
 			}
 			start_expedition_wait_construction = {
 				duration = 25
-				goods_demand = demand:upgrade_rgo_demand_gathering
+				goods_demand = demand:pp_expedition_survey
 			}
 		}
 		else_if = {
@@ -340,13 +340,13 @@ pp_exp_start_work_coastal = {
 			}
 			start_expedition_wait_construction = {
 				duration = 40
-				goods_demand = demand:upgrade_rgo_demand_gathering
+				goods_demand = demand:pp_expedition_survey
 			}
 		}
 		else = {
 			start_expedition_wait_construction = {
 				duration = 60
-				goods_demand = demand:upgrade_rgo_demand_gathering
+				goods_demand = demand:pp_expedition_survey
 			}
 		}
 	}
@@ -460,7 +460,7 @@ pp_exp_start_work_land = {
 			}
 			start_expedition_wait_construction = {
 				duration = 25
-				goods_demand = demand:upgrade_rgo_demand_farming
+				goods_demand = demand:pp_expedition_survey
 			}
 		}
 		else_if = {
@@ -475,13 +475,13 @@ pp_exp_start_work_land = {
 			}
 			start_expedition_wait_construction = {
 				duration = 40
-				goods_demand = demand:upgrade_rgo_demand_farming
+				goods_demand = demand:pp_expedition_survey
 			}
 		}
 		else = {
 			start_expedition_wait_construction = {
 				duration = 60
-				goods_demand = demand:upgrade_rgo_demand_farming
+				goods_demand = demand:pp_expedition_survey
 			}
 		}
 	}

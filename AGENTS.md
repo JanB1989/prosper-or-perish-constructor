@@ -3606,14 +3606,20 @@ fixed separately with building buffs. Together with the Purveyor's Store (sectio
   for, the RGO still has its full room then), the start promotes the workers of the new buildings itself; 31 days in
   (`pp_tiny_rgo_trim`, after the first monthly pass, when the RGO's employment follows its size) the setup's laborers
   beyond the rank's flat room go back to the peasants, never more than are idle: 28.5 M in 12,413 locations.
-- RGO expansion priced out (2026-12-12, Jan). `block_rgo_upgrade` (every raw good in `pp_goods_adjustments.txt`)
-  blocks only at size 1+, so a 0.001 RGO could be expanded once to 1.0 at the expand_rgo prices (1,950-4,950 gold);
-  a max size below 1 would block it but the monthly pass then wipes the 0.001. On this branch only,
-  `prices/pp_rgo_adjustments.txt` sets all five `expand_rgo_<category>` prices to 999,000 gold: a country pays that x
-  (0.5 + 0.25 x the good's default price), at least about 624,000; an estate needs 2 x 999,000
-  (`ESTATE_MAX_PRICE_MULTIPLIER`); the cost modifiers are redirected away, and the AI's scorer sees the price as a cost
-  and never queues it. `tests/test_rgo_expansion_price.py`. The 0.11 line keeps
-  1,950-4,950. Slaves who worked an RGO stay slaves.
+- **RGO expansion is off for everyone (2026-12-31, Jan; not tested in game).** `goods_demand/pp_rgo_expansion_demands.txt`:
+  the five `upgrade_rgo_demand_<category>` bundles ask for 1,000,000 lumber or masonry, which no market holds, and the game
+  refuses an expansion its market cannot supply (country, AI, estate, overlord). It checks an estate's plan against that
+  every month, so plans made in older saves are dropped too. No estate has the right any more: `nobles_land_rights`,
+  `peasants_free_peasantry` and `urban_guilds` are copies without `<estate>_allowed_to_build_rgo`,
+  `colonial_representation_law` without `overlord_blocked_from_building_rgos`; all these lines are in `WITHOUT_FUNCTION`.
+  The Resource Sites expeditions used three of the bundles and have their own now (`pp_expedition_survey`); never point
+  anything at `upgrade_rgo_demand_*`. Guard: `tests/test_no_rgo_expansion.py`.
+  Why the 999,000 gold price (2026-12-12, `prices/pp_rgo_adjustments.txt`, stays) was not enough: `block_rgo_upgrade`
+  blocks only at size 1+, so a 0.001 RGO still counts as expandable; an estate has one slot for its next project and saves
+  for it without a limit. 384 of 599 noble estates of living countries were stuck that way in 1602, 176 of 550 in 1837,
+  with 72 % and 25 % of all noble gold (runs of 25 and 26 Dec). A maximum size below 1 would block it too, but the monthly
+  pass then wipes the 0.001. Expect more estate-only buildings and less idle noble gold in the next run.
+  Slaves who worked an RGO stay slaves.
 
 - **The land's own farm first, every start farm in its native lands (2026-12-23, Jan, after a player's suggestion on
   Discord):** where the raw material's main building is a land farm, the RGO's levels of it are placed before the mixed

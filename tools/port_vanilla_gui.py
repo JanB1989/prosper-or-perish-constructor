@@ -1720,6 +1720,8 @@ SLIDER_GOODS_CONCEPT = {"court": "court_maintenance", "diplomatic": "diplomatic_
 SLIDER_GOODS_LISTS = {"court": ("court",), "rest": ("diplomatic", "cultural")}   # which rows each maintenance list holds
 SLIDER_GOODS_DATAMODEL = 'datamodel = "[EconomyView.GetMaintenanceSettings]"'
 SLIDER_GOODS_COLUMNS = {"share": 60, "gold": 90, "prices": 110}   # widths of the market table's figures
+SLIDER_GOODS_MARKET_ROWS = 5   # markets shown at once, the table scrolls beyond
+TOOLTIP_TABLE_ROW_HEIGHT = 30   # vanilla's TooltipTableField
 SDV_COUNT = "GetPlayer.MakeScope.Var('pp_sdv_count')"
 SDV_SEVERAL = f"GreaterThan_CFixedPoint({SDV_COUNT}.GetValue, '(CFixedPoint)1')"
 SDV_SHARE = "GetPlayer.MakeScope.GetVariableFromVariableMap('pp_sdv_share', Scope.GetLocation.MakeScope).GetValue"
@@ -1830,7 +1832,7 @@ def _slider_goods_markets(slider: str) -> list[str]:
         *(f"\t\t{line}" for line in head),
         "\t}",
         "\tTooltipListScrollArea = {",
-        '\t\tblockoverride "block_scrollarea" { maximumsize = { -1 180 } }',
+        f'\t\tblockoverride "block_scrollarea" {{ maximumsize = {{ -1 {SLIDER_GOODS_MARKET_ROWS * TOOLTIP_TABLE_ROW_HEIGHT} }} }}',
         '\t\tblockoverride "scrollarea_content" {',
         "\t\t\tvbox = {",
         "\t\t\t\tset_parent_dimension_to_minimum = height",

@@ -9,6 +9,10 @@
 [general]
 # How many market ticks one record applies (the pass runs every month: 1 = each month's goods once).
 entry_months = 1
+# A market's demand follows what the countries ask for by a twelfth of the gap a month (Jan 2026-12-31: a delay is fine,
+# jumps are not). The AI moves its sliders by whole steps (a court bill of 189 gold became 1,218 within a month), and a
+# new proximity source moves up to half a country's demand to another market at once. 1 = no smoothing.
+smoothing_months = 12
 
 [sliders.court]
 goods_share = 0.5

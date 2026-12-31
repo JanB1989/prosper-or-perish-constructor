@@ -50,9 +50,9 @@ def test_the_goods_gold_is_split_over_the_proximity_sources() -> None:
     for index, variant in enumerate(slider_demand.COURT_VARIANTS, start=1):
         for body in (split, direct):   # the country's basket, not the source's
             assert body.count(f"scope:pp_sd_country.var:pp_sd_court_variant = {index} }}") == 1
-        assert (f"name = pp_sd_court_{variant} add = {{ value = scope:pp_sd_country.var:pp_sd_court_goods "
+        assert (f"name = pp_sd_in_court_{variant} add = {{ value = scope:pp_sd_country.var:pp_sd_court_goods "
                 "multiply = local_var:pp_sd_f }") in split
-        assert f"name = pp_sd_court_{variant} add = scope:pp_sd_country.var:pp_sd_court_goods }}" in direct
+        assert f"name = pp_sd_in_court_{variant} add = scope:pp_sd_country.var:pp_sd_court_goods }}" in direct
     assert "local_var:pp_sd_f" not in direct
     sources = effects[effects.index("pp_slider_demand_sources = {"):]
     assert "limit = { modifier:local_proximity_source > 0 }" in sources and "is_capital = no" in sources
@@ -64,7 +64,7 @@ def test_the_goods_gold_is_split_over_the_proximity_sources() -> None:
 
 def test_each_market_buys_at_its_own_prices() -> None:
     """A basket's gold buys gold / the basket's price in that market. That price is exactly 1 at default prices, so there
-    the pass asks for what a plain goods gold would. The total is left holding the scale, what the run report reads."""
+    the pass asks for what a plain goods gold would."""
     config = slider_demand.load_config(REPO)
     prices = slider_demand.engine_prices(REPO, PROJECT)
     values = (MOD / slider_demand.SHARES).read_text(encoding="utf-8-sig")
@@ -76,6 +76,25 @@ def test_each_market_buys_at_its_own_prices() -> None:
         assert {good: float(share) for good, _, share in terms} == config["baskets"][name], name
         assert all(Decimal(default) == Decimal(str(prices[good])) for good, default, _ in terms), name
         assert sum(Decimal(share) for _, _, share in terms) == 1, name
-        assert f"value = {{ value = var:pp_sd_{name} divide = pp_sd_price_{name} }}" in effects
+        assert f"value = {{ value = var:pp_sd_in_{name} divide = pp_sd_price_{name} }}" in effects
     world = effects[:effects.index("pp_slider_demand_country = {")]
     assert world.index("pp_slider_demand_country = yes") < world.index("divide = pp_sd_price_")
+
+
+def test_a_market_never_jumps() -> None:
+    """A market's demand closes a twelfth of the gap to what the countries ask for each month (Jan: a delay is fine, jumps
+    are not). Only the first month of a game starts at the full figure; what nobody buys any more fades out. The kept
+    figure is what the market is asked for (the run report reads it), the month's gold is gone when the pass ends."""
+    config = slider_demand.load_config(REPO)
+    assert config["general"]["smoothing_months"] == 12
+    effects = (MOD / slider_demand.EFFECTS).read_text(encoding="utf-8-sig")
+    world = effects[:effects.index("pp_slider_demand_country = {")]
+    for name in slider_demand.basket_names(config):
+        now, new = f"pp_sd_{name}", f"pp_sd_in_{name}"
+        assert f"change_variable = {{ name = {now} add = {{ value = local_var:pp_sd_to subtract = var:{now} divide = 12 }} }}" in world
+        assert (f"limit = {{ has_global_variable = pp_sd_started }} set_variable = {{ name = {now} "
+                "value = { value = local_var:pp_sd_to divide = 12 } }") in world
+        assert f"save_temporary_scope_value_as = {{ name = pp_sd_v value = var:{now} }}" in world
+        assert world.count(f"remove_variable = {new}\n") == 1 and f"location = {{ remove_variable = {now} }}" in world
+        assert f"name = {now} " not in effects[len(world):]   # the countries bring gold, only the market moves its demand
+    assert world.index("set_global_variable = { name = pp_sd_started") > world.rindex("add_temporary_demand")

@@ -123,6 +123,7 @@ def test_the_markets_stand_in_a_table_only_when_there_are_several(tool, baskets)
         assert re.search(r'visible = "\[([^"]*)\]"', markets).group(1) == SEVERAL
         assert markets.count("datamodel = \"[GetPlayer.MakeScope.GetList('pp_sdv_markets')]\"") == 1
         head, item = markets.split("datamodel", 1)
+        assert "maximumsize = { -1 150 }" in head   # five rows of 30, the rest scrolls
         columns = [f"PP_SD_COLUMN_{c}" for c in ("MARKET", "SHARE", "GOLD", "PRICES")]
         assert re.findall(r'text = "(\w+)"', head) == columns
         assert re.findall(r"minimumsize = \{ (\d+) -1 \}", head) == re.findall(r"minimumsize = \{ (\d+) -1 \}", item)   # aligned

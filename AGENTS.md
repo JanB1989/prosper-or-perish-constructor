@@ -4526,8 +4526,14 @@ presets hand every town of a region the same guilds; 1,193 of 1,244 Fine Cloth G
   market; the court basket is looked up with the sources, the fixed goods share is written as a number.
 - **Prices:** the pass divides each market's basket gold by the basket's price there (`pp_sd_price_<basket>`: market price /
   default price x share, summed; exactly 1 at default prices, 0.28-1.43 in the 101 saves of a full game). The gold spent
-  stays, dear goods sell fewer units and cheap ones more. The market total is left holding the goods at base prices,
-  which the run report reads, so its goods can be worth more than the gold paid.
+  stays, dear goods sell fewer units and cheap ones more. The market's demand (`pp_sd_<basket>`) is in goods at base
+  prices, which the run report reads, so its goods can be worth more than the gold paid.
+- **No jumps (2026-12-31, Jan: "i dont mind delay, but i hate jitter"):** each market closes a twelfth of the gap between
+  its demand and what the countries ask for a month (`smoothing_months` in `config/slider_demand.toml`); only the first
+  month of a game starts at the full figure, and what nobody buys any more fades out. The pass gathers the month's gold in
+  `pp_sd_in_<basket>` and removes it, `pp_sd_<basket>` stays from month to month. Why: basket prices move about 1 % a
+  month, but the AI moves its sliders by whole steps (a court bill of 189 gold became 1,218 in a month) and a second
+  source takes up to half a country's demand to another market at once.
 - Units bought per gold, measured in that game (1337-1836, headless), 0.11 = 1: 1.13 in 1338, 1.52 in 1602, 2.12 in
   1836, all of it from the prices.
 - A good without a price in a market counts at its default price (`market_price` gives that; seen in one market of a

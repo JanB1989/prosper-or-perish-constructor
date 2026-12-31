@@ -9,7 +9,8 @@ buys in its capital's market. Every source buys the country's own basket in its 
 every country in a market becomes one temporary demand per basket.
 One unit of a basket's scale is one gold of goods a month at the engine's default prices; the pass divides each market's
 gold by the basket's price in that market (`pp_sd_price_<basket>`, 1 at default prices), so the gold spent stays the same
-and buys fewer dear goods and more cheap ones. The crown's gold still leaves the economy as before (nobody is paid for a
+and buys fewer dear goods and more cheap ones. The market's demand follows that figure by a twelfth of the gap a month
+(`smoothing_months`), so an AI slider moved by a whole step or a new proximity source never shows as a jump. The crown's gold still leaves the economy as before (nobody is paid for a
 temporary demand); the goods it stands for are now taken out of the market and raise its prices.
 
 Config: `config/slider_demand.toml` (shares, the court variants by the capital's sub-continent, the baskets). Writes:
@@ -20,9 +21,9 @@ Config: `config/slider_demand.toml` (shares, the court variants by the capital's
 - `in_game/common/scripted_effects/pp_slider_demand_effects.txt` + `on_action/pp_slider_demand.txt`: the monthly pass.
   The first country pulse of a month runs it for the whole world: every country with a capital stores its bills and
   goods gold (country variables the budget cards read) and adds each source's share to that source's market total per
-  basket; then every market with a total gets one temporary demand record per basket (`months = 1`: it applies at the
-  next market tick, once). One pass and one record per basket and market a month. The sources and their strengths are
-  kept on the country (`pp_sd_sources`, `pp_sd_weights`, `pp_sd_weight_total`): rebuilt every month for players, once a
+  basket (`pp_sd_in_<basket>`); then every market moves its smoothed demand (`pp_sd_<basket>`, kept in the save) towards it
+  and gets one temporary demand record per basket (`months = 1`: it applies at the next market tick, once). One pass and one record per basket and market a month. The sources and their strengths are
+  kept on the country (`pp_sd_sources`, `pp_sd_weights`; none for a country whose only source is its capital): rebuilt every month for players, once a
   year for the AI, when the capital moves, and at once when a source has changed hands.
 - `in_game/common/auto_modifiers/pp_slider_cost_relief.txt`: court and stability cost efficiency = control point -
   average control.
@@ -312,38 +313,46 @@ def render_effects(config: dict, units: dict[str, dict[str, float]]) -> str:
     from prosper_or_perish_constructor import slider_demand_view
 
     months = int((config.get("general") or {}).get("entry_months", 1))
+    smooth = int((config.get("general") or {}).get("smoothing_months", 1))
     L = [f"# {_HEADER}",
          "# The monthly slider pass for the whole world (run by the first country pulse of a month, see",
-         "# on_action/pp_slider_demand.txt). A market scope holds no variables, so the totals sit on the market's",
-         "# centre location (market.location).",
+         "# on_action/pp_slider_demand.txt). A market scope holds no variables, so the figures sit on the market's",
+         "# centre location (market.location): pp_sd_in_<basket> = the gold the countries bring this month, gone at the end of",
+         "# the pass; pp_sd_<basket> = the goods the market is asked for, at base prices, kept from month to month.",
          "pp_slider_demand_world_pass = {",
-         "\tevery_market_in_world = {",
-         "\t\tlocation ?= {",
-         "\t\t\tif = {",
-         "\t\t\t\tlimit = { has_variable = pp_sd_any }",
-         "\t\t\t\tremove_variable = pp_sd_any"]
+         "\tevery_country = {",
+         "\t\tlimit = { exists = capital }",
+         "\t\tpp_slider_demand_country = yes",
+         "\t}",
+         f"\t# gold / the basket's price here = the goods wanted; the demand closes 1/{smooth} of the gap a month, so no market jumps",
+         "\tevery_market_in_world = {"]
     for name in units:
-        L.append(f"\t\t\t\tif = {{ limit = {{ has_variable = pp_sd_{name} }} remove_variable = pp_sd_{name} }}")
-    L += ["\t\t\t}",
-          "\t\t}",
-          "\t}",
-          "\tevery_country = {",
-          "\t\tlimit = { exists = capital }",
-          "\t\tpp_slider_demand_country = yes",
-          "\t}",
-          "\tevery_market_in_world = {",
-          "\t\tlimit = { location ?= { has_variable = pp_sd_any } }"]
-    for name in units:
-        # scale = gold / the basket's price here; the total is left holding it (goods at base prices, for the run report)
-        L += ["\t\tif = {",
-              f"\t\t\tlimit = {{ location = {{ has_variable = pp_sd_{name} }} }}",
+        new, now = f"pp_sd_in_{name}", f"pp_sd_{name}"
+        L += ["\t\tif = {   # nobody buys here any more and the rest has faded",
+              f"\t\t\tlimit = {{ location ?= {{ has_variable = {now} NOT = {{ has_variable = {new} }} var:{now} < 0.01 }} }}",
+              f"\t\t\tlocation = {{ remove_variable = {now} }}",
+              "\t\t}",
+              "\t\telse_if = {",
+              f"\t\t\tlimit = {{ location ?= {{ OR = {{ has_variable = {new} has_variable = {now} }} }} }}",
               "\t\t\tlocation = {",
-              f"\t\t\t\tset_variable = {{ name = pp_sd_{name} value = {{ value = var:pp_sd_{name} divide = pp_sd_price_{name} }} }}",
-              f"\t\t\t\tsave_temporary_scope_value_as = {{ name = pp_sd_v value = var:pp_sd_{name} }}",
+              "\t\t\t\tset_local_variable = { name = pp_sd_to value = 0 }",
+              "\t\t\t\tif = {",
+              f"\t\t\t\t\tlimit = {{ has_variable = {new} }}",
+              f"\t\t\t\t\tset_local_variable = {{ name = pp_sd_to value = {{ value = var:{new} divide = pp_sd_price_{name} }} }}",
+              f"\t\t\t\t\tremove_variable = {new}",
+              "\t\t\t\t}",
+              f"\t\t\t\tif = {{ limit = {{ has_variable = {now} }} change_variable = {{ name = {now} "
+              f"add = {{ value = local_var:pp_sd_to subtract = var:{now} divide = {smooth} }} }} }}",
+              f"\t\t\t\telse_if = {{ limit = {{ has_global_variable = pp_sd_started }} "
+              f"set_variable = {{ name = {now} value = {{ value = local_var:pp_sd_to divide = {smooth} }} }} }}",
+              f"\t\t\t\telse = {{ set_variable = {{ name = {now} value = local_var:pp_sd_to }} }}   # the first month of a game",
+              f"\t\t\t\tsave_temporary_scope_value_as = {{ name = pp_sd_v value = var:{now} }}",
               "\t\t\t}",
               f"\t\t\tadd_temporary_demand = {{ type = demand:pp_sd_{name} scale = scope:pp_sd_v months = {months} }}",
               "\t\t}"]
-    L += ["\t}", "}", "",
+    L += ["\t}",
+          "\tif = { limit = { NOT = { has_global_variable = pp_sd_started } } set_global_variable = { name = pp_sd_started value = 1 } }"]
+    L += ["}", "",
           "# Country scope: store the bills and goods gold (the budget cards read these) and add the goods gold to the totals",
           "# of its markets. Nearly every country has one proximity source, its capital: it keeps no list and pays the direct",
           "# way. The others split by the sources' strengths, summed from the list itself, so a lost source cannot skew them.",
@@ -426,17 +435,16 @@ def _add_to_market(tabs: str, factor: str) -> list[str]:
         return [f"{inner}if = {{ limit = {{ has_variable = {name} }} change_variable = {{ name = {name} add = {amount} }} }}",
                 f"{inner}else = {{ set_variable = {{ name = {name} value = {amount} }} }}"]
 
-    L = [f"{tabs}if = {{", f"{tabs}\tlimit = {{ scope:pp_sd_country.var:pp_sd_court_goods > 0 }}",
-         f"{tabs}\tset_variable = {{ name = pp_sd_any value = 1 }}"]
+    L = [f"{tabs}if = {{", f"{tabs}\tlimit = {{ scope:pp_sd_country.var:pp_sd_court_goods > 0 }}"]
     for i, variant in enumerate(COURT_VARIANTS, start=1):
         L += [f"{tabs}\t{'if' if i == 1 else 'else_if'} = {{",
               f"{tabs}\t\tlimit = {{ scope:pp_sd_country.var:pp_sd_court_variant = {i} }}",
-              *add(f"pp_sd_court_{variant}", "pp_sd_court_goods", tabs + "\t\t"), f"{tabs}\t}}"]
+              *add(f"pp_sd_in_court_{variant}", "pp_sd_court_goods", tabs + "\t\t"), f"{tabs}\t}}"]
     L.append(f"{tabs}}}")
     for slider in SLIDERS[1:]:
         gold = f"pp_sd_{SHORT[slider]}_goods"
         L += [f"{tabs}if = {{", f"{tabs}\tlimit = {{ scope:pp_sd_country.var:{gold} > 0 }}",
-              f"{tabs}\tset_variable = {{ name = pp_sd_any value = 1 }}", *add(f"pp_sd_{slider}", gold, tabs + "\t"), f"{tabs}}}"]
+              *add(f"pp_sd_in_{slider}", gold, tabs + "\t"), f"{tabs}}}"]
     return L
 
 

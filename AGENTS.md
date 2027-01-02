@@ -284,6 +284,44 @@ the ones for the same things elsewhere in this file.
   grows" stage on Potato Cultivation (only its new part, subpolar land outside tundra, went to the model farm, same
   age).
 
+## Own Farm on Farm Land (2026-12-25; one full game)
+
+- Rule: on a farm raw material the basic farm must be the land's own; on any other raw material (lumber, ores, fish,
+  beeswax, wine ...) every basic farm its site rule allows. Upgrades keep their sites, so other crops reach farm land
+  with the first upgrade.
+- Data: `[own_land]` in `config/crop_farms.toml`: the 27 farm raw materials (beeswax and wine left out on purpose) and
+  the 12 basic buildings that needed a condition. `ppc crop-farms --write` renders `pp_exclusive_farm_rgo` and one
+  `pp_farm_land_for_<good>` per building; the building asks for it beside its site rule (fruit orchard: outside the OR,
+  for every branch). Never put it into a shared site trigger (`pp_<crop>_farm_location_potential`,
+  `pp_pasture_friendly_location_potential` ...): the upgrades read those.
+- Resource Sites: the great-sites pass gives each basic farm its age-1 copy, so a known site opens its good's farm on
+  other farm land.
+- The other 15 basic farms already ask for their raw material or a Resource Site; vineyard, royal forest and slave
+  plantations are unchanged.
+- The World Builder reads the condition as it is (`start_rules.Rules.test`), no code change.
+- Checked with every trigger expanded: of 648 buildings only the 12 have another rule than before.
+- Start farms (2026-12-30): placed by the World Builder stage under the rule. Basic farm levels 24,664 -> 23,021 (cattle
+  5,509 -> 4,886, millet 2,534 -> 1,920, legumes 2,432 -> 2,087, wheat 5,159 -> 5,009, rice 2,127 -> 2,351), flat food
+  of all start buildings -4.1 % (France -7.9 %, Italy -7.5 %, deserts -7.4 %). Levels on another farm's raw material
+  6,238 -> 19, all on Resource Sites open at the start. 28 rows of `07_cities_and_buildings.txt` go: 25 Chinese
+  orchards, Kilwa's three fiber farms. River topup 947 -> 870 levels (rice 157 -> 64).
+- Start market stock rewritten by the same build: 23,348 -> 23,691 units.
+- The settled food model against the 1342 reference falls from -7.1 to -7.9 points world-wide; MENA (-8.6 -> -10.0,
+  bound -9.5) and Other (-8.0 -> -8.7, bound -8.0) leave `SETTLED_BOUNDS`, so
+  `test_model_balance_at_the_games_class_mix_stays_near_the_game` fails. The reference save (run 3cabaf2a) was played
+  with the old start farms. Bounds not moved.
+- Played for one full headless game (1337-1836) next to plain 0.11. One game per version, no noise twins. This rule at
+  52b787b9c (on 59bde361e), plain at d788e88a5; 59bde361e differs from that only in comments and one method name.
+  Both games were played before 635e1a605 and 8178652f1, which change crop events and the farm unlock.
+  - Food balance in 1342, % of the food eaten, plain -> this rule: W Europe -10.9 -> -10.5, E Europe -14.5 -> -15.5,
+    MENA -3.9 -> -2.8, South Asia 12.2 -> 16.0, East Asia -1.9 -> -1.6, SE Asia -5.0 -> -3.2, Other -11.9 -> -12.7,
+    world -2.0 -> -0.5.
+  - Food made in the world, 1338 / 1342 / 1362: 100.3 / 103.5 / 94.4 % of plain.
+  - Orchards in 1602, upgrades included: 14,474 -> 7,695 levels, on other farm land 10,088 -> 366. Fruit price 0.58 ->
+    0.69 of base. The Nursery and Pomological Orchard keep all their sites.
+  - Speed: 200.7 -> 206.2 min.
+- Tests: `tests/test_own_farm_land.py`.
+
 ## Legacy Methods
 
 - An upgrade never takes a recipe away (2026-10-04, Jan). Vanilla's manufacturing lines (guild -> workshop ->

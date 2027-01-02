@@ -54,6 +54,7 @@ building:
 
     location_potential = {
         pp_cattle_farm_location_potential = yes
+        pp_farm_land_for_livestock = yes
     }
     ai_construct_weight = {
         value = 0

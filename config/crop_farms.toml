@@ -336,6 +336,34 @@ Paddies = "The paddies themselves: what the rice land yields with plain work bef
 Groves = "The groves themselves: what the olive trees yield with plain care before any improved husbandry."
 Pastures = "The pastures themselves: what the grazing herd yields with plain herding before any improved husbandry."
 
+# Own farm on farm land (2026-12-25): on a farm raw material only the land's own basic farm may be built, on any other
+# raw material every basic farm its site rule allows. Rendered as pp_exclusive_farm_rgo (the raw material is listed) and
+# pp_farm_land_for_<good> (the good's own raw material, or none of the list), which the building's own location_potential
+# asks for beside its site rule. The great-sites pass adds the Resource Sites. Upgrades never ask for it, so it must stay
+# out of the site triggers they share. Beeswax and wine are left out on purpose: any basic farm may stand there.
+[own_land]
+raw_materials = [
+  "wheat", "rice", "millet", "maize", "legumes", "potato", "olives", "livestock", "wool", "horses", "camels", "elephants",
+  "fruit", "silk", "fiber_crops", "cotton", "sugar", "tobacco", "tea", "coffee", "cocoa", "dyes", "incense", "saffron",
+  "pepper", "cloves", "chili",
+]
+
+# basic building -> its good; the first eight are generated here, the last four are hand-kept blueprints that name the
+# trigger. The basic farms of the other 15 goods already ask for their raw material or a Resource Site.
+[own_land.buildings]
+wheat_farm = "wheat"
+rice_farm = "rice"
+millet_farm = "millet"
+maize_farm = "maize"
+legume_farm = "legumes"
+potato_farm = "potato"
+olive_farm = "olives"
+cattle_farm = "livestock"
+sheep_farms = "wool"
+horse_breeders = "horses"
+fruit_orchard = "fruit"
+fiber_crops_farm = "fiber_crops"
+
 # ---------------------------------------------------------------------------------------------------------------------
 # Crops
 # ---------------------------------------------------------------------------------------------------------------------

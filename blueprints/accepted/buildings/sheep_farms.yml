@@ -55,6 +55,7 @@ building:
         ai_forbid_shutdown = no
         location_potential = {
             pp_pasture_friendly_location_potential = yes
+            pp_farm_land_for_wool = yes # [own_land] in config/crop_farms.toml
         }
         unique_production_methods = {
             pp_sheep_farm_base_wool = {
